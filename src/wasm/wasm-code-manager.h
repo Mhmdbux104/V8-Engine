@@ -138,6 +138,7 @@ class V8_EXPORT_PRIVATE WasmCode final {
   Kind kind() const { return kind_; }
   NativeModule* native_module() const { return native_module_; }
   ExecutionTier tier() const { return tier_; }
+  ExecutionTier requested_tier() const { return requested_tier_; }
   Address constant_pool() const;
   Address handler_table() const;
   uint32_t handler_table_size() const;
@@ -220,7 +221,7 @@ class V8_EXPORT_PRIVATE WasmCode final {
                protected_instructions,
            OwnedVector<const byte> reloc_info,
            OwnedVector<const byte> source_position_table, Kind kind,
-           ExecutionTier tier)
+           ExecutionTier tier, ExecutionTier requested_tier)
       : instructions_(instructions),
         reloc_info_(std::move(reloc_info)),
         source_position_table_(std::move(source_position_table)),
@@ -235,7 +236,8 @@ class V8_EXPORT_PRIVATE WasmCode final {
         code_comments_offset_(code_comments_offset),
         unpadded_binary_size_(unpadded_binary_size),
         protected_instructions_(std::move(protected_instructions)),
-        tier_(tier) {
+        tier_(tier),
+        requested_tier_(requested_tier) {
     DCHECK_LE(safepoint_table_offset, unpadded_binary_size);
     DCHECK_LE(handler_table_offset, unpadded_binary_size);
     DCHECK_LE(code_comments_offset, unpadded_binary_size);
@@ -283,6 +285,7 @@ class V8_EXPORT_PRIVATE WasmCode final {
   int trap_handler_index_ = -1;
   OwnedVector<trap_handler::ProtectedInstructionData> protected_instructions_;
   ExecutionTier tier_;
+  ExecutionTier requested_tier_;
 
   // WasmCode is ref counted. Counters are held by:
   //   1) The jump table / code table.
@@ -595,8 +598,8 @@ class V8_EXPORT_PRIVATE NativeModule final {
       OwnedVector<trap_handler::ProtectedInstructionData>
           protected_instructions,
       OwnedVector<const byte> source_position_table, WasmCode::Kind kind,
-      ExecutionTier tier, Vector<uint8_t> code_space,
-      const JumpTablesRef& jump_tables_ref);
+      ExecutionTier tier, ExecutionTier requested_tier,
+      Vector<uint8_t> code_space, const JumpTablesRef& jump_tables_ref);
 
   WasmCode* CreateEmptyJumpTableInRegion(
       uint32_t jump_table_size, base::AddressRegion,

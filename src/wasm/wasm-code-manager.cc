@@ -884,7 +884,8 @@ WasmCode* NativeModule::AddCodeForTesting(Handle<Code> code) {
       std::move(reloc_info),                    // reloc_info
       std::move(source_pos),                    // source positions
       WasmCode::kFunction,                      // kind
-      ExecutionTier::kNone}};                   // tier
+      ExecutionTier::kNone,                     // tier
+      ExecutionTier::kNone}};                   // requested_tier
   new_code->MaybePrint(nullptr);
   new_code->Validate();
 
@@ -939,7 +940,7 @@ std::unique_ptr<WasmCode> NativeModule::AddCode(
   return AddCodeWithCodeSpace(index, desc, stack_slots, tagged_parameter_slots,
                               std::move(protected_instructions),
                               std::move(source_position_table), kind, tier,
-                              code_space, jump_table_ref);
+                              ExecutionTier::kNone, code_space, jump_table_ref);
 }
 
 std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
@@ -947,8 +948,8 @@ std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
     uint32_t tagged_parameter_slots,
     OwnedVector<ProtectedInstructionData> protected_instructions,
     OwnedVector<const byte> source_position_table, WasmCode::Kind kind,
-    ExecutionTier tier, Vector<uint8_t> dst_code_bytes,
-    const JumpTablesRef& jump_tables_ref) {
+    ExecutionTier tier, ExecutionTier requested_tier,
+    Vector<uint8_t> dst_code_bytes, const JumpTablesRef& jump_tables_ref) {
   OwnedVector<byte> reloc_info;
   if (desc.reloc_size > 0) {
     reloc_info = OwnedVector<byte>::New(desc.reloc_size);
@@ -1005,7 +1006,8 @@ std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
       this, index, dst_code_bytes, stack_slots, tagged_parameter_slots,
       safepoint_table_offset, handler_table_offset, constant_pool_offset,
       code_comments_offset, instr_size, std::move(protected_instructions),
-      std::move(reloc_info), std::move(source_position_table), kind, tier}};
+      std::move(reloc_info), std::move(source_position_table), kind, tier,
+      requested_tier}};
   code->MaybePrint();
   code->Validate();
 
@@ -1105,7 +1107,7 @@ WasmCode* NativeModule::AddDeserializedCode(
       safepoint_table_offset, handler_table_offset, constant_pool_offset,
       code_comments_offset, unpadded_binary_size,
       std::move(protected_instructions), std::move(reloc_info),
-      std::move(source_position_table), kind, tier}};
+      std::move(source_position_table), kind, tier, ExecutionTier::kNone}};
 
   // Note: we do not flush the i-cache here, since the code needs to be
   // relocated anyway. The caller is responsible for flushing the i-cache later.
@@ -1165,7 +1167,8 @@ WasmCode* NativeModule::CreateEmptyJumpTableInRegion(
       OwnedVector<const uint8_t>{},             // reloc_info
       OwnedVector<const uint8_t>{},             // source_pos
       WasmCode::kJumpTable,                     // kind
-      ExecutionTier::kNone}};                   // tier
+      ExecutionTier::kNone,                     // tier
+      ExecutionTier::kNone}};                   // requested_tier
   return PublishCode(std::move(code));
 }
 
@@ -1784,7 +1787,8 @@ std::vector<WasmCode*> NativeModule::AddCompiledCode(
         result.func_index, result.code_desc, result.frame_slot_count,
         result.tagged_parameter_slots, std::move(result.protected_instructions),
         std::move(result.source_positions), GetCodeKind(result),
-        result.result_tier, this_code_space, jump_tables_ref));
+        result.result_tier, result.requested_tier, this_code_space,
+        jump_tables_ref));
   }
   DCHECK_EQ(0, code_space.size());
 
@@ -1810,6 +1814,7 @@ void NativeModule::TierDown(Isolate* isolate) {
   // Set the flag.
   {
     base::MutexGuard lock(&allocation_mutex_);
+    if (tier_down_) return;
     tier_down_ = true;
   }
   // Tier down all functions.
