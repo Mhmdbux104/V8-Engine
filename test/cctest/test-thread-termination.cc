@@ -780,6 +780,7 @@ TEST(TerminationInInnerTryCall) {
   {
     v8::TryCatch try_catch(isolate);
     CompileRun("inner_try_call_terminate()");
+    CHECK(try_catch.HasCaught());
     CHECK(try_catch.HasTerminated());
     // Any further exectutions in this TryCatch scope would fail.
     CHECK(isolate->IsExecutionTerminating());
@@ -804,19 +805,11 @@ TEST(TerminateAndTryCall) {
   {
     v8::TryCatch try_catch(isolate);
     CHECK(!isolate->IsExecutionTerminating());
-    // Terminate execution has been triggered inside TryCall, but re-requested
-    // to trigger later.
+    // Terminate execution has been triggered inside TryCall.
     CHECK(CompileRun("terminate(); reference_error();").IsEmpty());
     CHECK(try_catch.HasCaught());
-    CHECK(!isolate->IsExecutionTerminating());
-    v8::Local<v8::Value> value =
-        CcTest::global()
-            ->Get(isolate->GetCurrentContext(), v8_str("terminate"))
-            .ToLocalChecked();
-    CHECK(value->IsFunction());
+    CHECK(try_catch.HasTerminated());
     // Any further executions in this TryCatch scope fail.
-    CHECK(!isolate->IsExecutionTerminating());
-    CHECK(CompileRun("1 + 1").IsEmpty());
     CHECK(isolate->IsExecutionTerminating());
   }
   // Leaving the TryCatch cleared the termination exception.

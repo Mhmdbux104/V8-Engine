@@ -1524,6 +1524,10 @@ Object Isolate::Throw(Object raw_exception, MessageLocation* location) {
   // Notify debugger of exception.
   if (is_catchable_by_javascript(raw_exception)) {
     debug()->OnThrow(exception);
+    if (stack_guard()->CheckTerminateExecution()) {
+      stack_guard()->ClearTerminateExecution();
+      return TerminateExecution();
+    }
   }
 
   // Generate the message if required.
