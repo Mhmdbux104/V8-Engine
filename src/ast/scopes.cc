@@ -163,7 +163,7 @@ ClassScope::ClassScope(Isolate* isolate, Zone* zone,
     : Scope(zone, CLASS_SCOPE, scope_info),
       rare_data_and_is_parsing_heritage_(nullptr) {
   set_language_mode(LanguageMode::kStrict);
-  if (scope_info->HasClassBrand()) {
+  if (scope_info->RequiresPrivateBrandInitialization()) {
     Variable* brand =
         LookupInScopeInfo(ast_value_factory->dot_brand_string(), this);
     DCHECK_NOT_NULL(brand);
@@ -221,6 +221,9 @@ DeclarationScope::DeclarationScope(Zone* zone, ScopeType scope_type,
     DCHECK(!is_eval_scope());
     sloppy_eval_can_extend_vars_ = true;
   }
+  if (scope_info->RequiresPrivateBrandInitialization()) {
+    outer_class_scope_has_private_brand_ = true;
+  }
 }
 
 Scope::Scope(Zone* zone, const AstRawString* catch_variable_name,
@@ -257,6 +260,7 @@ void DeclarationScope::SetDefaults() {
   has_this_declaration_ =
       (is_function_scope() && !is_arrow_scope()) || is_module_scope();
   needs_private_name_context_chain_recalc_ = false;
+  outer_class_scope_has_private_brand_ = false;
   has_rest_ = false;
   receiver_ = nullptr;
   new_target_ = nullptr;
@@ -1426,6 +1430,18 @@ bool Scope::IsOuterScopeOf(Scope* other) const {
   return false;
 }
 
+bool Scope::RequiresPrivateBrandInitialization() const {
+  if (is_class_scope()) {
+    return AsClassScope()->brand() != nullptr;
+  } else if (is_declaration_scope()) {
+    if (!IsClassConstructor(AsDeclarationScope()->function_kind())) {
+      return false;
+    }
+    return AsDeclarationScope()->outer_class_scope_has_private_brand();
+  }
+  return false;
+}
+
 void Scope::CollectNonLocals(DeclarationScope* max_outer_scope,
                              Isolate* isolate, ParseInfo* info,
                              Handle<StringSet>* non_locals) {
@@ -1790,6 +1806,9 @@ void Scope::Print(int n) {
     if (scope->ShouldEagerCompile()) Indent(n1, "// will be compiled\n");
     if (scope->needs_private_name_context_chain_recalc()) {
       Indent(n1, "// needs #-name context chain recalc\n");
+    }
+    if (scope->outer_class_scope_has_private_brand()) {
+      Indent(n1, "// outer class scope has private brand\n");
     }
   }
   if (num_stack_slots_ > 0) {
@@ -2678,6 +2697,18 @@ Variable* ClassScope::LookupPrivateNameInScopeInfo(const AstRawString* name) {
   DCHECK(was_added);
   var->AllocateTo(VariableLocation::CONTEXT, index);
   return var;
+}
+
+void ClassScope::MarkConstructorHasPrivateBrand() {
+  DCHECK_NOT_NULL(brand());
+  for (Scope* scope = inner_scope_; scope != nullptr; scope = scope->sibling_) {
+    if (!scope->is_declaration_scope()) continue;
+    DeclarationScope* decl_scope = scope->AsDeclarationScope();
+    if (!IsClassConstructor(decl_scope->function_kind())) continue;
+    decl_scope->set_outer_class_scope_has_private_brand(true);
+    return;
+  }
+  return;
 }
 
 Variable* ClassScope::LookupPrivateName(VariableProxy* proxy) {

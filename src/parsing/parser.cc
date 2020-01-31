@@ -805,6 +805,20 @@ FunctionLiteral* Parser::ParseFunction(Isolate* isolate, ParseInfo* info,
   if (result != nullptr) {
     Handle<String> inferred_name(shared_info->inferred_name(), isolate);
     result->set_inferred_name(inferred_name);
+    if (shared_info->HasUncompiledData()) {
+      Handle<UncompiledData> data(shared_info->uncompiled_data(), isolate);
+      bool brand = data->outer_class_scope_has_private_brand();
+      result->set_outer_class_scope_has_private_brand(brand);
+      result->scope()->set_outer_class_scope_has_private_brand(brand);
+    } else {
+      Handle<ScopeInfo> scope_info(shared_info->scope_info(), isolate);
+      // TODO(joyee): is it safe to remove this condition?
+      if (!scope_info.is_null()) {
+        bool brand = scope_info->RequiresPrivateBrandInitialization();
+        result->set_outer_class_scope_has_private_brand(brand);
+        result->scope()->set_outer_class_scope_has_private_brand(brand);
+      }
+    }
   }
 
   if (V8_UNLIKELY(FLAG_log_function_events) && result != nullptr) {
@@ -2990,6 +3004,12 @@ Expression* Parser::RewriteClassLiteral(ClassScope* block_scope,
     class_info->constructor->set_requires_instance_members_initializer(true);
     class_info->constructor->add_expected_properties(
         class_info->instance_fields->length());
+  }
+
+  if (class_info->requires_brand) {
+    class_info->constructor->scope()->set_outer_class_scope_has_private_brand(
+        true);
+    class_info->constructor->set_outer_class_scope_has_private_brand(true);
   }
 
   ClassLiteral* class_literal = factory()->NewClassLiteral(

@@ -75,8 +75,12 @@ class ScopeInfo : public FixedArray, public TorqueGeneratedScopeFlagsFields {
   // or context-allocated?
   bool HasAllocatedReceiver() const;
 
-  // Does this scope has class brand (for private methods)?
-  bool HasClassBrand() const;
+  // Does this scope requires private class brand initialization for
+  // private instance methods?
+  // This is true if this scope is either a class scope with a private
+  // brand, or a declaration scope of a constructor whose class has a
+  // private brand.
+  bool RequiresPrivateBrandInitialization() const;
 
   // Does this scope contains a saved class variable context local slot index
   // for checking receivers of static private methods?
