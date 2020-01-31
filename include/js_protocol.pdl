@@ -1343,6 +1343,8 @@ domain Runtime
       experimental optional boolean accessorPropertiesOnly
       # Whether preview should be generated for the results.
       experimental optional boolean generatePreview
+      # Terminate execution after timing out (number of milliseconds).
+      experimental optional TimeDelta timeout
     returns
       # Object properties.
       array of PropertyDescriptor result

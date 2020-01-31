@@ -397,6 +397,7 @@ void V8RuntimeAgentImpl::callFunctionOn(
 Response V8RuntimeAgentImpl::getProperties(
     const String16& objectId, Maybe<bool> ownProperties,
     Maybe<bool> accessorPropertiesOnly, Maybe<bool> generatePreview,
+    Maybe<double> timeout,
     std::unique_ptr<protocol::Array<protocol::Runtime::PropertyDescriptor>>*
         result,
     Maybe<protocol::Array<protocol::Runtime::InternalPropertyDescriptor>>*
@@ -418,13 +419,25 @@ Response V8RuntimeAgentImpl::getProperties(
     return Response::Error("Value with given id is not an object");
 
   v8::Local<v8::Object> object = scope.object().As<v8::Object>();
-  response = scope.injectedScript()->getProperties(
-      object, scope.objectGroupName(), ownProperties.fromMaybe(false),
-      accessorPropertiesOnly.fromMaybe(false),
-      generatePreview.fromMaybe(false) ? WrapMode::kWithPreview
-                                       : WrapMode::kNoPreview,
-      result, exceptionDetails);
-  if (!response.isSuccess()) return response;
+
+  {
+    V8InspectorImpl::EvaluateScope evaluateScope(scope);
+    if (timeout.isJust()) {
+      response = evaluateScope.setTimeout(timeout.fromJust() / 1000.0);
+      if (!response.isSuccess()) {
+        return Response::InternalError();
+      }
+    }
+
+    response = scope.injectedScript()->getProperties(
+        object, scope.objectGroupName(), ownProperties.fromMaybe(false),
+        accessorPropertiesOnly.fromMaybe(false),
+        generatePreview.fromMaybe(false) ? WrapMode::kWithPreview
+                                         : WrapMode::kNoPreview,
+        result, exceptionDetails);
+    if (!response.isSuccess()) return response;
+  }
+
   if (exceptionDetails->isJust() || accessorPropertiesOnly.fromMaybe(false))
     return Response::OK();
   std::unique_ptr<protocol::Array<InternalPropertyDescriptor>>
