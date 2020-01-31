@@ -30,6 +30,7 @@
 #include "src/objects/string-table.h"
 #include "src/objects/visitors.h"
 #include "src/roots/roots.h"
+#include "src/tasks/cancelable-task.h"
 #include "src/utils/allocation.h"
 #include "testing/gtest/include/gtest/gtest_prod.h"
 
@@ -66,6 +67,7 @@ class ConcurrentMarking;
 class GCIdleTimeHandler;
 class GCIdleTimeHeapState;
 class GCTracer;
+class FinalizationGroupCleanupTask;
 class HeapObjectAllocationTracker;
 class HeapObjectsFilter;
 class HeapStats;
@@ -787,11 +789,12 @@ class Heap {
   // See also: FLAG_interpreted_frames_native_stack.
   void SetInterpreterEntryTrampolineForProfiling(Code code);
 
-  // Add finalization_group into the dirty_js_finalization_groups list.
-  void AddDirtyJSFinalizationGroup(
-      JSFinalizationGroup finalization_group,
-      std::function<void(HeapObject object, ObjectSlot slot, Object target)>
-          gc_notify_updated_slot);
+  // Called from both Bootstrapper::DetachGlobal and
+  // Heap::NotifyContextDisposed, to remove all FinalizationGroups with
+  // {context} from the dirty list when the context e.g. navigates away or is
+  // detached. If the dirty list is empty afterwards, the cleanup task is
+  // canceled if it is scheduled.
+  void RemoveDirtyFinalizationGroupsOnContext(NativeContext context);
 
   V8_EXPORT_PRIVATE void KeepDuringJob(Handle<JSReceiver> target);
   void ClearKeptObjects();
@@ -1859,6 +1862,18 @@ class Heap {
   std::vector<Handle<NativeContext>> FindAllNativeContexts();
   MemoryMeasurement* memory_measurement() { return memory_measurement_.get(); }
 
+  // ===========================================================================
+  // FinalizationGroups ========================================================
+  // ===========================================================================
+
+  // Add finalization_group into the dirty_js_finalization_groups list.
+  void AddDirtyJSFinalizationGroup(
+      JSFinalizationGroup finalization_group,
+      std::function<void(HeapObject object, ObjectSlot slot, Object target)>
+          gc_notify_updated_slot);
+  MaybeHandle<JSFinalizationGroup> TakeOneDirtyJSFinalizationGroup();
+  void PostFinalizationGroupCleanupTask();
+
   // The amount of memory that has been freed concurrently.
   std::atomic<uintptr_t> external_memory_concurrently_freed_{0};
 
@@ -2138,6 +2153,9 @@ class Heap {
 
   std::vector<HeapObjectAllocationTracker*> allocation_trackers_;
 
+  CancelableTaskManager::Id finalization_group_cleanup_task_id_ =
+      CancelableTaskManager::kInvalidTaskId;
+
   std::unique_ptr<third_party_heap::Heap> tp_heap_;
 
   // Classes in "heap" can be friends.
@@ -2147,6 +2165,7 @@ class Heap {
   friend class ConcurrentMarking;
   friend class GCCallbacksScope;
   friend class GCTracer;
+  friend class FinalizationGroupCleanupTask;
   friend class HeapObjectIterator;
   friend class IdleScavengeObserver;
   friend class IncrementalMarking;

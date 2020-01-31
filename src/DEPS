@@ -12,6 +12,7 @@ include_rules = [
   "+src/heap/embedder-tracing.h",
   "+src/heap/factory.h",
   "+src/heap/factory-inl.h",
+  "+src/heap/finalization-group-cleanup-task.h",
   "+src/heap/heap.h",
   "+src/heap/heap-inl.h",
   "+src/heap/heap-write-barrier-inl.h",
