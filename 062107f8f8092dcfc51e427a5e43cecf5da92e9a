@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81d20f31_9334666f",
+        "filename": "test/message/wasm-trace-memory-liftoff-nosimd.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-01-31T07:19:25Z",
+      "side": 1,
+      "message": "nit: can you follow the style above and put a dash after \"no\", i.e. \"--no-enable-sse3\" and \"--no-enable-sse4-1\"? That\u0027s the common way to write this.",
+      "revId": "062107f8f8092dcfc51e427a5e43cecf5da92e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
