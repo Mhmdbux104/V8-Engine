@@ -46,6 +46,30 @@
       "revId": "49ce3b272b025a3e7452f63d5312de628f0237a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "157cfb56_0699e380",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-01-31T08:48:06Z",
+      "side": 1,
+      "message": "Can you put this comment to the commit message? \"Drive-by change: ...\"\n\nI admit I don\u0027t know if this would deserve a separate CL or not.",
+      "parentUuid": "bd935f08_243e2e8a",
+      "range": {
+        "startLine": 447,
+        "startChar": 28,
+        "endLine": 447,
+        "endChar": 29
+      },
+      "revId": "49ce3b272b025a3e7452f63d5312de628f0237a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
