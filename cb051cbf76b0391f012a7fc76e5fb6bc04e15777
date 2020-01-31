@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "952d2f4d_2d24199f",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-01-31T18:56:50Z",
+      "side": 1,
+      "message": "I can\u0027t seem to find the exact thing I\u0027m talking about, but if you haven\u0027t already seen this, this might be useful as well - https://v8.dev/docs/gdb-jit.",
+      "parentUuid": "ccd847fe_c40fdcac",
+      "range": {
+        "startLine": 607,
+        "startChar": 8,
+        "endLine": 607,
+        "endChar": 27
+      },
+      "revId": "cb051cbf76b0391f012a7fc76e5fb6bc04e15777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9ec284c_8cb8aad2",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 3
