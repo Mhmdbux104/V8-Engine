@@ -506,26 +506,25 @@ class WasmInstanceObject : public JSObject {
   V8_EXPORT_PRIVATE static Handle<WasmInstanceObject> New(
       Isolate*, Handle<WasmModuleObject>);
 
-  Address GetCallTarget(uint32_t func_index);
+  Address GetCallTarget(int func_index);
 
   static int IndirectFunctionTableSize(Isolate* isolate,
                                        Handle<WasmInstanceObject> instance,
-                                       uint32_t table_index);
+                                       int table_index);
 
   // Copies table entries. Returns {false} if the ranges are out-of-bounds.
   static bool CopyTableEntries(Isolate* isolate,
                                Handle<WasmInstanceObject> instance,
-                               uint32_t table_dst_index,
-                               uint32_t table_src_index, uint32_t dst,
-                               uint32_t src,
+                               int table_dst_index, int table_src_index,
+                               uint32_t dst, uint32_t src,
                                uint32_t count) V8_WARN_UNUSED_RESULT;
 
   // Copy table entries from an element segment. Returns {false} if the ranges
   // are out-of-bounds.
   static bool InitTableEntries(Isolate* isolate,
                                Handle<WasmInstanceObject> instance,
-                               uint32_t table_index, uint32_t segment_index,
-                               uint32_t dst, uint32_t src,
+                               int table_index, int segment_index, uint32_t dst,
+                               uint32_t src,
                                uint32_t count) V8_WARN_UNUSED_RESULT;
 
   // Iterates all fields in the object except the untagged fields.

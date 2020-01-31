@@ -632,7 +632,7 @@ class ModuleDecoderImpl : public Decoder {
     module_->functions.reserve(total_function_count);
     module_->num_declared_functions = functions_count;
     for (uint32_t i = 0; i < functions_count; ++i) {
-      uint32_t func_index = static_cast<uint32_t>(module_->functions.size());
+      int func_index = static_cast<int>(module_->functions.size());
       module_->functions.push_back({nullptr,     // sig
                                     func_index,  // func_index
                                     0,           // sig_index
@@ -874,7 +874,8 @@ class ModuleDecoderImpl : public Decoder {
   }
 
   bool CheckFunctionsCount(uint32_t functions_count, uint32_t offset) {
-    if (functions_count != module_->num_declared_functions) {
+    if (functions_count > kMaxInt ||
+        static_cast<int>(functions_count) != module_->num_declared_functions) {
       Reset(nullptr, nullptr, offset);
       errorf(nullptr, "function body count %u mismatch (%u expected)",
              functions_count, module_->num_declared_functions);
@@ -898,7 +899,9 @@ class ModuleDecoderImpl : public Decoder {
 
   bool CheckDataSegmentsCount(uint32_t data_segments_count) {
     if (has_seen_unordered_section(kDataCountSectionCode) &&
-        data_segments_count != module_->num_declared_data_segments) {
+        (data_segments_count > kMaxInt ||
+         static_cast<int>(data_segments_count) !=
+             module_->num_declared_data_segments)) {
       errorf(pc(), "data segments count %u mismatch (%u expected)",
              data_segments_count, module_->num_declared_data_segments);
       return false;
@@ -1019,8 +1022,9 @@ class ModuleDecoderImpl : public Decoder {
 
     // Ensure exactly one compilation hint per function.
     uint32_t hint_count = decoder.consume_u32v("compilation hint count");
-    if (hint_count != module_->num_declared_functions) {
-      decoder.errorf(decoder.pc(), "Expected %u compilation hints (%u found)",
+    if (hint_count > kMaxInt ||
+        static_cast<int>(hint_count) != module_->num_declared_functions) {
+      decoder.errorf(decoder.pc(), "Expected %d compilation hints (%u found)",
                      module_->num_declared_functions, hint_count);
     }
 
@@ -1355,24 +1359,24 @@ class ModuleDecoderImpl : public Decoder {
     }
   }
 
-  uint32_t consume_sig_index(WasmModule* module, FunctionSig** sig) {
+  int consume_sig_index(WasmModule* module, FunctionSig** sig) {
     const byte* pos = pc_;
     uint32_t sig_index = consume_u32v("signature index");
     if (sig_index >= module->signatures.size()) {
-      errorf(pos, "signature index %u out of bounds (%d signatures)", sig_index,
-             static_cast<int>(module->signatures.size()));
+      errorf(pos, "signature index %u out of bounds (%zu signatures)",
+             sig_index, module->signatures.size());
       *sig = nullptr;
       return 0;
     }
     *sig = module->signatures[sig_index];
-    return sig_index;
+    return static_cast<int>(sig_index);
   }
 
-  uint32_t consume_exception_sig_index(WasmModule* module, FunctionSig** sig) {
+  int consume_exception_sig_index(WasmModule* module, FunctionSig** sig) {
     const byte* pos = pc_;
-    uint32_t sig_index = consume_sig_index(module, sig);
+    int sig_index = consume_sig_index(module, sig);
     if (*sig && (*sig)->return_count() != 0) {
-      errorf(pos, "exception signature %u has non-void return", sig_index);
+      errorf(pos, "exception signature %d has non-void return", sig_index);
       *sig = nullptr;
       return 0;
     }
@@ -1389,20 +1393,20 @@ class ModuleDecoderImpl : public Decoder {
     return count;
   }
 
-  uint32_t consume_func_index(WasmModule* module, WasmFunction** func,
-                              const char* name) {
+  int consume_func_index(WasmModule* module, WasmFunction** func,
+                         const char* name) {
     return consume_index(name, &module->functions, func);
   }
 
-  uint32_t consume_global_index(WasmModule* module, WasmGlobal** global) {
+  int consume_global_index(WasmModule* module, WasmGlobal** global) {
     return consume_index("global index", &module->globals, global);
   }
 
-  uint32_t consume_table_index(WasmModule* module, WasmTable** table) {
+  int consume_table_index(WasmModule* module, WasmTable** table) {
     return consume_index("table index", &module->tables, table);
   }
 
-  uint32_t consume_exception_index(WasmModule* module, WasmException** except) {
+  int consume_exception_index(WasmModule* module, WasmException** except) {
     return consume_index("exception index", &module->exceptions, except);
   }
 
@@ -1503,7 +1507,7 @@ class ModuleDecoderImpl : public Decoder {
     switch (opcode) {
       case kExprGlobalGet: {
         GlobalIndexImmediate<Decoder::kValidate> imm(this, pc() - 1);
-        if (module->globals.size() <= imm.index) {
+        if (imm.index >= static_cast<int>(module->globals.size())) {
           error("global index is out of bounds");
           expr.kind = WasmInitExpr::kNone;
           expr.val.i32_const = 0;
@@ -1562,7 +1566,7 @@ class ModuleDecoderImpl : public Decoder {
       case kExprRefFunc: {
         if (enabled_features_.has_anyref()) {
           FunctionIndexImmediate<Decoder::kValidate> imm(this, pc() - 1);
-          if (module->functions.size() <= imm.index) {
+          if (module->functions.size() <= static_cast<size_t>(imm.index)) {
             errorf(pc() - 1, "invalid function index: %u", imm.index);
             break;
           }

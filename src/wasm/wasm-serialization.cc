@@ -487,8 +487,8 @@ bool NativeModuleDeserializer::Read(Reader* reader) {
 }
 
 bool NativeModuleDeserializer::ReadHeader(Reader* reader) {
-  size_t functions = reader->Read<uint32_t>();
-  size_t imports = reader->Read<uint32_t>();
+  int functions = reader->Read<int32_t>();
+  int imports = reader->Read<int32_t>();
   return functions == native_module_->num_functions() &&
          imports == native_module_->num_imported_functions();
 }

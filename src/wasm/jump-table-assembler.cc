@@ -14,7 +14,7 @@ namespace wasm {
 // The implementation is compact enough to implement it inline here. If it gets
 // much bigger, we might want to split it in a separate file per architecture.
 #if V8_TARGET_ARCH_X64
-void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
+void JumpTableAssembler::EmitLazyCompileJumpSlot(int func_index,
                                                  Address lazy_compile_target) {
   // Use a push, because mov to an extended register takes 6 bytes.
   pushq_imm32(func_index);            // 5 bytes
@@ -60,7 +60,7 @@ void JumpTableAssembler::NopBytes(int bytes) {
 }
 
 #elif V8_TARGET_ARCH_IA32
-void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
+void JumpTableAssembler::EmitLazyCompileJumpSlot(int func_index,
                                                  Address lazy_compile_target) {
   mov(kWasmCompileLazyFuncIndexRegister, func_index);  // 5 bytes
   jmp(lazy_compile_target, RelocInfo::NONE);           // 5 bytes
@@ -86,7 +86,7 @@ void JumpTableAssembler::NopBytes(int bytes) {
 }
 
 #elif V8_TARGET_ARCH_ARM
-void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
+void JumpTableAssembler::EmitLazyCompileJumpSlot(int func_index,
                                                  Address lazy_compile_target) {
   // Load function index to a register.
   // This generates [movw, movt] on ARMv7 and later, [ldr, constant pool marker,
@@ -131,7 +131,7 @@ void JumpTableAssembler::NopBytes(int bytes) {
 }
 
 #elif V8_TARGET_ARCH_ARM64
-void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
+void JumpTableAssembler::EmitLazyCompileJumpSlot(int func_index,
                                                  Address lazy_compile_target) {
   int start = pc_offset();
   Mov(kWasmCompileLazyFuncIndexRegister.W(), func_index);  // 1-2 instr
@@ -189,7 +189,7 @@ void JumpTableAssembler::NopBytes(int bytes) {
 }
 
 #elif V8_TARGET_ARCH_S390X
-void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
+void JumpTableAssembler::EmitLazyCompileJumpSlot(int func_index,
                                                  Address lazy_compile_target) {
   // Load function index to r7. 6 bytes
   lgfi(kWasmCompileLazyFuncIndexRegister, Operand(func_index));
@@ -222,7 +222,7 @@ void JumpTableAssembler::NopBytes(int bytes) {
 }
 
 #elif V8_TARGET_ARCH_MIPS || V8_TARGET_ARCH_MIPS64
-void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
+void JumpTableAssembler::EmitLazyCompileJumpSlot(int func_index,
                                                  Address lazy_compile_target) {
   int start = pc_offset();
   li(kWasmCompileLazyFuncIndexRegister, func_index);  // max. 2 instr
@@ -257,7 +257,7 @@ void JumpTableAssembler::NopBytes(int bytes) {
 }
 
 #elif V8_TARGET_ARCH_PPC64
-void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
+void JumpTableAssembler::EmitLazyCompileJumpSlot(int func_index,
                                                  Address lazy_compile_target) {
   int start = pc_offset();
   // Load function index to register. max 5 instrs
