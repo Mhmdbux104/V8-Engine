@@ -1256,6 +1256,15 @@ const Operator* SimplifiedOperatorBuilder::AssertType(Type type) {
                                       "AssertType", 1, 0, 0, 1, 0, 0, type);
 }
 
+const Operator* SimplifiedOperatorBuilder::FastApiCall(
+    const CFunctionInfo* signature) {
+  // function, c args
+  int arg_count = signature->ArgumentCount() + 1;
+  return new (zone()) Operator1<const CFunctionInfo*>(
+      IrOpcode::kFastApiCall, Operator::kNoThrow, "FastApiCall", arg_count, 1,
+      1, 1, 1, 1, signature);
+}
+
 const Operator* SimplifiedOperatorBuilder::CheckIf(
     DeoptimizeReason reason, const FeedbackSource& feedback) {
   if (!feedback.IsValid()) {
@@ -1677,6 +1686,24 @@ const Operator* SimplifiedOperatorBuilder::NewArgumentsElements(
 int NewArgumentsElementsMappedCountOf(const Operator* op) {
   DCHECK_EQ(IrOpcode::kNewArgumentsElements, op->opcode());
   return OpParameter<int>(op);
+}
+
+const CFunctionInfo* SignatureOf(const Operator* op) {
+  DCHECK_EQ(IrOpcode::kFastApiCall, op->opcode());
+  return OpParameter<FastApiCallParameters>(op).signature();
+}
+
+std::ostream& operator<<(std::ostream& os, FastApiCallParameters const& p) {
+  return os << p.signature();
+}
+
+size_t hash_value(FastApiCallParameters const& p) {
+  return base::hash_value(p.signature());
+}
+
+bool operator==(FastApiCallParameters const& lhs,
+                FastApiCallParameters const& rhs) {
+  return lhs.signature() == rhs.signature();
 }
 
 const Operator* SimplifiedOperatorBuilder::Allocate(Type type,
