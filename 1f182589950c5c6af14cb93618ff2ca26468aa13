@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e177ec6c_5596d915",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2117,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-31T14:33:23Z",
+      "side": 1,
+      "message": "UNREACHABLE()?",
+      "revId": "1f182589950c5c6af14cb93618ff2ca26468aa13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "062642ec_1450cc1a",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-01-31T14:33:23Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me why we need to deal with terminate execution here when throwing catchable exceptions (which terminate execution isn\u0027t). Offline you mentioned it being related to an exception-related breakpoint causing the terminate afterwards; can we deal with this case there instead (where it seems to belong), so there\u0027s a clear connection?",
+      "revId": "1f182589950c5c6af14cb93618ff2ca26468aa13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
