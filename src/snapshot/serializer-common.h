@@ -20,6 +20,9 @@ namespace internal {
 class CallHandlerInfo;
 class Isolate;
 
+static const bool kEncodeObjectsWithIndices =
+    true || V8_ENABLE_THIRD_PARTY_HEAP_BOOL;
+
 class ExternalReferenceEncoder {
  public:
   class Value {
