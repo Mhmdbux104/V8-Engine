@@ -37,6 +37,8 @@ Address DeserializerAllocator::AllocateRaw(SnapshotSpace space, int size) {
   } else {
     DCHECK(IsPreAllocatedSpace(space));
     Address address = high_water_[space_number];
+    if (kEncodeObjectsWithIndices)
+      allocated_objs_[space_number].push_back(address);
     DCHECK_NE(address, kNullAddress);
     high_water_[space_number] += size;
 #ifdef DEBUG
@@ -59,14 +61,21 @@ Address DeserializerAllocator::Allocate(SnapshotSpace space, int size) {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) {
     AllocationType type = (space == SnapshotSpace::kCode)
                               ? AllocationType::kCode
-                              : AllocationType::kYoung;
-    return heap_->DeserializerAllocate(type, size);
+                              : (space == SnapshotSpace::kReadOnlyHeap)
+                                    ? AllocationType::kReadOnly
+                                    : AllocationType::kYoung;
+    Address address = heap_->DeserializerAllocate(type, size);
+    if (space == SnapshotSpace::kMap) next_map_index_++;
+    allocated_objs_[static_cast<int>(space)].push_back(address);
+    return address;
   }
   // TODO(steveblackburn) The following logic and AllocateRaw() above should
   // be lifted into Heap, pushing the logic to heap_->DeserializerAllocate().
   // The implementation below and AllocateRaw() above leak heap abstractions
   // such as particular structure of heap spaces.
   if (next_alignment_ != kWordAligned) {
+    DCHECK(space != SnapshotSpace::kLargeObject &&
+           space != SnapshotSpace::kMap);
     const int reserved = size + Heap::GetMaximumFillToAlign(next_alignment_);
     address = AllocateRaw(space, reserved);
     obj = HeapObject::FromAddress(address);
@@ -78,6 +87,8 @@ Address DeserializerAllocator::Allocate(SnapshotSpace space, int size) {
     DCHECK(ReadOnlyRoots(heap_).two_pointer_filler_map().IsMap());
     obj = heap_->AlignWithFiller(obj, size, reserved, next_alignment_);
     address = obj.address();
+    if (kEncodeObjectsWithIndices)
+      allocated_objs_[static_cast<int>(space)].push_back(address);
     next_alignment_ = kWordAligned;
     return address;
   } else {
@@ -86,6 +97,7 @@ Address DeserializerAllocator::Allocate(SnapshotSpace space, int size) {
 }
 
 void DeserializerAllocator::MoveToNextChunk(SnapshotSpace space) {
+  if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return;
   DCHECK(IsPreAllocatedSpace(space));
   const int space_number = static_cast<int>(space);
   uint32_t chunk_index = current_chunk_[space_number];
@@ -103,6 +115,14 @@ HeapObject DeserializerAllocator::GetMap(uint32_t index) {
   return HeapObject::FromAddress(allocated_maps_[index]);
 }
 
+HeapObject DeserializerAllocator::GetObject(SnapshotSpace space,
+                                            uint32_t index) {
+  DCHECK(kEncodeObjectsWithIndices);
+  DCHECK_LT(index, allocated_objs_[static_cast<uint32_t>(space)].size());
+  return HeapObject::FromAddress(
+      allocated_objs_[static_cast<uint32_t>(space)][index]);
+}
+
 HeapObject DeserializerAllocator::GetLargeObject(uint32_t index) {
   DCHECK_LT(index, deserialized_large_objects_.size());
   return deserialized_large_objects_[index];
@@ -111,6 +131,7 @@ HeapObject DeserializerAllocator::GetLargeObject(uint32_t index) {
 HeapObject DeserializerAllocator::GetObject(SnapshotSpace space,
                                             uint32_t chunk_index,
                                             uint32_t chunk_offset) {
+  DCHECK(!kEncodeObjectsWithIndices);
   DCHECK(IsPreAllocatedSpace(space));
   const int space_number = static_cast<int>(space);
   DCHECK_LE(chunk_index, current_chunk_[space_number]);
