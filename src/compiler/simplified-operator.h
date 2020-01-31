@@ -580,6 +580,27 @@ DeoptimizeReason DeoptimizeReasonOf(const Operator* op) V8_WARN_UNUSED_RESULT;
 
 int NewArgumentsElementsMappedCountOf(const Operator* op) V8_WARN_UNUSED_RESULT;
 
+class FastApiCallParameters {
+ public:
+  explicit FastApiCallParameters(const v8::CFunction::TypeInfo* signature)
+      : signature_(signature) {}
+
+  const v8::CFunction::TypeInfo* signature() const { return signature_; }
+
+ private:
+  const v8::CFunction::TypeInfo* signature_;
+};
+
+const v8::CFunction::TypeInfo* SignatureOf(const Operator* op)
+    V8_WARN_UNUSED_RESULT;
+
+V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream&,
+                                           FastApiCallParameters const&);
+
+size_t hash_value(FastApiCallParameters const&);
+
+bool operator==(FastApiCallParameters const&, FastApiCallParameters const&);
+
 // Interface for building simplified operators, which represent the
 // medium-level operations of V8, including adding numbers, allocating objects,
 // indexing into objects and arrays, etc.
@@ -919,6 +940,9 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* AssertType(Type type);
 
   const Operator* DateNow();
+
+  // Stores the signature of a fast C call
+  const Operator* FastApiCall(const v8::CFunction::TypeInfo* signature);
 
  private:
   Zone* zone() const { return zone_; }
