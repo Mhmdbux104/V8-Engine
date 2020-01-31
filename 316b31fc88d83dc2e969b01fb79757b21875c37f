@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7222bef1_1227cbbb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-01-31T14:23:36Z",
+      "side": 1,
+      "message": "Asynchronous modules are implemented as async functions. Do you want to change that too?",
+      "revId": "316b31fc88d83dc2e969b01fb79757b21875c37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99a185f3_ccceb47e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-01-31T14:23:36Z",
+      "side": 1,
+      "message": "How about calling those record_global_*_declaration for clarity? I always find it confusing if there is do_somewith_with_foo and do_something_with_special_foo.",
+      "revId": "316b31fc88d83dc2e969b01fb79757b21875c37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8939b68e_1e397743",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-01-31T14:23:36Z",
+      "side": 1,
+      "message": "And this has_top_level_declaration. I guess the whole class should be renamed too... some other time.",
+      "range": {
+        "startLine": 800,
+        "startChar": 7,
+        "endLine": 800,
+        "endChar": 29
+      },
+      "revId": "316b31fc88d83dc2e969b01fb79757b21875c37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2d5f9b0_cc25ef5f",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-01-31T14:23:36Z",
+      "side": 1,
+      "message": "Please add a description or use a more descriptive name, e.g. InitializeLocalsWithTheHole.",
+      "revId": "316b31fc88d83dc2e969b01fb79757b21875c37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d93e186_8f8ffc91",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-01-31T14:23:36Z",
+      "side": 1,
+      "message": "native might be a better name.",
+      "range": {
+        "startLine": 373,
+        "startChar": 24,
+        "endLine": 373,
+        "endChar": 29
+      },
+      "revId": "316b31fc88d83dc2e969b01fb79757b21875c37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fe15807_d0881051",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-01-31T14:23:36Z",
+      "side": 1,
+      "message": "Why can we assume that this is the native context?",
+      "revId": "316b31fc88d83dc2e969b01fb79757b21875c37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d99687c0_c42d6597",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-01-31T14:23:36Z",
+      "side": 1,
+      "message": "Doesn\u0027t Execution::Call already do that?",
+      "revId": "316b31fc88d83dc2e969b01fb79757b21875c37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
