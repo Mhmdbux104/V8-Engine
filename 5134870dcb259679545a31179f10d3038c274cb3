@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "a0b9cbf6_5372ccbe",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 11043,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-31T20:05:39Z",
+      "side": 1,
+      "message": "Because that\u0027s part of the explicit API that\u0027s now deprecated. With your above comment, I\u0027ll refactor out a static in api.h and have FinalizationGroup::Cleanup call that as well.",
+      "parentUuid": "276989af_9edb64e7",
+      "revId": "5134870dcb259679545a31179f10d3038c274cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "840815d3_df7e1875",
         "filename": "src/heap/finalization-group-cleanup-task.cc",
         "patchSetId": 8
@@ -56,6 +74,30 @@
       "revId": "5134870dcb259679545a31179f10d3038c274cb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "900de808_c1c3b23b",
+        "filename": "src/heap/finalization-group-cleanup-task.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-31T20:05:39Z",
+      "side": 1,
+      "message": "The placement is leftover from a previous iteration. Should be fine to move it to the bottom.",
+      "parentUuid": "840815d3_df7e1875",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 10
+      },
+      "revId": "5134870dcb259679545a31179f10d3038c274cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +124,30 @@
     },
     {
       "key": {
+        "uuid": "f33ae27a_df71017a",
+        "filename": "src/heap/finalization-group-cleanup-task.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-31T20:05:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c7fed36c_6ac094de",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 45
+      },
+      "revId": "5134870dcb259679545a31179f10d3038c274cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05cc9520_ee35da62",
         "filename": "src/heap/heap.cc",
         "patchSetId": 8
@@ -96,6 +162,24 @@
       "revId": "5134870dcb259679545a31179f10d3038c274cb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a4df007_0682880a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5988,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-31T20:05:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "05cc9520_ee35da62",
+      "revId": "5134870dcb259679545a31179f10d3038c274cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +206,30 @@
     },
     {
       "key": {
+        "uuid": "efac7f7e_0efdec60",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6017,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-31T20:05:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5e0e4262_4f10b00e",
+      "range": {
+        "startLine": 6016,
+        "startChar": 6,
+        "endLine": 6017,
+        "endChar": 43
+      },
+      "revId": "5134870dcb259679545a31179f10d3038c274cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd847b10_52071a91",
         "filename": "src/heap/heap.cc",
         "patchSetId": 8
@@ -142,6 +250,30 @@
       "revId": "5134870dcb259679545a31179f10d3038c274cb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03162e62_a9c29e02",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6030,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-01-31T20:05:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fd847b10_52071a91",
+      "range": {
+        "startLine": 6030,
+        "startChar": 9,
+        "endLine": 6030,
+        "endChar": 43
+      },
+      "revId": "5134870dcb259679545a31179f10d3038c274cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
