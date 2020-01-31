@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09c2b671_8a7396ba",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 11032,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-31T11:29:04Z",
+      "side": 1,
+      "message": "We shouldn\u0027t be defining the implementation of FinalizationGroupCleanupTask in api.cc (it should all be defined in finalization-group-cleanup-task.cc). If this needs to live in api.cc for some reason it should probably be a static function like InvokeFunctionCallback above, defined in api.h.",
+      "revId": "5134870dcb259679545a31179f10d3038c274cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "276989af_9edb64e7",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 11043,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-31T11:29:04Z",
+      "side": 1,
+      "message": "This all seems very similar to FinalizationGroup::Cleanup - could we just call that instead or at least have a common helper function?",
+      "revId": "5134870dcb259679545a31179f10d3038c274cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "840815d3_df7e1875",
+        "filename": "src/heap/finalization-group-cleanup-task.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-31T11:29:04Z",
+      "side": 1,
+      "message": "Should we do this after running the finalization group, or is there a reason to do it here?",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 10
+      },
+      "revId": "5134870dcb259679545a31179f10d3038c274cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7fed36c_6ac094de",
+        "filename": "src/heap/finalization-group-cleanup-task.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-31T11:29:04Z",
+      "side": 1,
+      "message": "Could you make this a function (clear_finalization_group_cleanup_task_id() or similar) to avoid having to modify the field directly and make FinalizationGroupCleanupTask a friend class.",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 45
+      },
+      "revId": "5134870dcb259679545a31179f10d3038c274cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05cc9520_ee35da62",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5988,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-31T11:29:04Z",
+      "side": 1,
+      "message": "DCHECK(!is_finalization_cleanup_task_posted()) (see comment on helper function below)",
+      "revId": "5134870dcb259679545a31179f10d3038c274cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e0e4262_4f10b00e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6017,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-31T11:29:04Z",
+      "side": 1,
+      "message": "Might be clearer with a is_finalization_group_cleanup_task_posted() helper function",
+      "range": {
+        "startLine": 6016,
+        "startChar": 6,
+        "endLine": 6017,
+        "endChar": 43
+      },
+      "revId": "5134870dcb259679545a31179f10d3038c274cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd847b10_52071a91",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6030,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-01-31T11:29:04Z",
+      "side": 1,
+      "message": "nit - you could just \"return {}\";",
+      "range": {
+        "startLine": 6030,
+        "startChar": 9,
+        "endLine": 6030,
+        "endChar": 43
+      },
+      "revId": "5134870dcb259679545a31179f10d3038c274cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
