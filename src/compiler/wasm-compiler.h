@@ -128,7 +128,7 @@ std::unique_ptr<OptimizedCompilationJob> NewJSToWasmCompilationJob(
 // interpreter. It's ABI compatible with the compiled wasm function.
 V8_EXPORT_PRIVATE wasm::WasmCompilationResult CompileWasmInterpreterEntry(
     wasm::WasmEngine*, const wasm::WasmFeatures& enabled_features,
-    uint32_t func_index, wasm::FunctionSig*);
+    int func_index, wasm::FunctionSig*);
 
 // Compiles a stub with JS linkage that serves as an adapter for function
 // objects constructed via {WebAssembly.Function}. It performs a round-trip
@@ -194,7 +194,7 @@ class WasmGraphBuilder {
   Node* CreateOrMergeIntoEffectPhi(Node* merge, Node* tnode, Node* fnode);
   Node* EffectPhi(unsigned count, Node** effects_and_control);
   Node* RefNull();
-  Node* RefFunc(uint32_t function_index);
+  Node* RefFunc(int function_index);
   Node* Uint32Constant(uint32_t value);
   Node* Int32Constant(int32_t value);
   Node* Int64Constant(int64_t value);
@@ -206,11 +206,11 @@ class WasmGraphBuilder {
   Node* Unop(wasm::WasmOpcode opcode, Node* input,
              wasm::WasmCodePosition position = wasm::kNoCodePosition);
   Node* MemoryGrow(Node* input);
-  Node* Throw(uint32_t exception_index, const wasm::WasmException* exception,
+  Node* Throw(int exception_index, const wasm::WasmException* exception,
               const Vector<Node*> values, wasm::WasmCodePosition position);
   Node* Rethrow(Node* except_obj);
   Node* ExceptionTagEqual(Node* caught_tag, Node* expected_tag);
-  Node* LoadExceptionTagFromTable(uint32_t exception_index);
+  Node* LoadExceptionTagFromTable(int exception_index);
   Node* GetExceptionTag(Node* except_obj);
   Node* GetExceptionValues(Node* except_obj,
                            const wasm::WasmException* exception,
@@ -255,24 +255,22 @@ class WasmGraphBuilder {
   }
   Node* Unreachable(wasm::WasmCodePosition position);
 
-  Node* CallDirect(uint32_t index, Vector<Node*> args, Vector<Node*> rets,
+  Node* CallDirect(int index, Vector<Node*> args, Vector<Node*> rets,
                    wasm::WasmCodePosition position);
-  Node* CallIndirect(uint32_t table_index, uint32_t sig_index,
-                     Vector<Node*> args, Vector<Node*> rets,
-                     wasm::WasmCodePosition position);
+  Node* CallIndirect(int table_index, int sig_index, Vector<Node*> args,
+                     Vector<Node*> rets, wasm::WasmCodePosition position);
 
-  Node* ReturnCall(uint32_t index, Vector<Node*> args,
+  Node* ReturnCall(int index, Vector<Node*> args,
                    wasm::WasmCodePosition position);
-  Node* ReturnCallIndirect(uint32_t table_index, uint32_t sig_index,
-                           Vector<Node*> args, wasm::WasmCodePosition position);
+  Node* ReturnCallIndirect(int table_index, int sig_index, Vector<Node*> args,
+                           wasm::WasmCodePosition position);
 
   Node* Invert(Node* node);
 
-  Node* GlobalGet(uint32_t index);
-  Node* GlobalSet(uint32_t index, Node* val);
-  Node* TableGet(uint32_t table_index, Node* index,
-                 wasm::WasmCodePosition position);
-  Node* TableSet(uint32_t table_index, Node* index, Node* val,
+  Node* GlobalGet(int index);
+  Node* GlobalSet(int index, Node* val);
+  Node* TableGet(int table_index, Node* index, wasm::WasmCodePosition position);
+  Node* TableSet(int table_index, Node* index, Node* val,
                  wasm::WasmCodePosition position);
   //-----------------------------------------------------------------------
   // Operations that concern the linear memory.
@@ -314,11 +312,11 @@ class WasmGraphBuilder {
   void GetBaseAndOffsetForImportedMutableAnyRefGlobal(
       const wasm::WasmGlobal& global, Node** base, Node** offset);
 
-  void BoundsCheckTable(uint32_t table_index, Node* index,
+  void BoundsCheckTable(int table_index, Node* index,
                         wasm::WasmCodePosition position,
                         wasm::TrapReason trap_reason, Node** base_node);
 
-  void GetTableBaseAndOffset(uint32_t table_index, Node* index,
+  void GetTableBaseAndOffset(int table_index, Node* index,
                              wasm::WasmCodePosition position, Node** base_node,
                              Node** offset_node);
 
@@ -361,22 +359,22 @@ class WasmGraphBuilder {
                  wasm::WasmCodePosition position);
   Node* AtomicFence();
 
-  Node* MemoryInit(uint32_t data_segment_index, Node* dst, Node* src,
-                   Node* size, wasm::WasmCodePosition position);
+  Node* MemoryInit(int data_segment_index, Node* dst, Node* src, Node* size,
+                   wasm::WasmCodePosition position);
   Node* MemoryCopy(Node* dst, Node* src, Node* size,
                    wasm::WasmCodePosition position);
-  Node* DataDrop(uint32_t data_segment_index, wasm::WasmCodePosition position);
+  Node* DataDrop(int data_segment_index, wasm::WasmCodePosition position);
   Node* MemoryFill(Node* dst, Node* fill, Node* size,
                    wasm::WasmCodePosition position);
 
-  Node* TableInit(uint32_t table_index, uint32_t elem_segment_index, Node* dst,
+  Node* TableInit(int table_index, int elem_segment_index, Node* dst, Node* src,
+                  Node* size, wasm::WasmCodePosition position);
+  Node* ElemDrop(int elem_segment_index, wasm::WasmCodePosition position);
+  Node* TableCopy(int table_dst_index, int table_src_index, Node* dst,
                   Node* src, Node* size, wasm::WasmCodePosition position);
-  Node* ElemDrop(uint32_t elem_segment_index, wasm::WasmCodePosition position);
-  Node* TableCopy(uint32_t table_dst_index, uint32_t table_src_index, Node* dst,
-                  Node* src, Node* size, wasm::WasmCodePosition position);
-  Node* TableGrow(uint32_t table_index, Node* value, Node* delta);
-  Node* TableSize(uint32_t table_index);
-  Node* TableFill(uint32_t table_index, Node* start, Node* value, Node* count);
+  Node* TableGrow(int table_index, Node* value, Node* delta);
+  Node* TableSize(int table_index);
+  Node* TableFill(int table_index, Node* start, Node* value, Node* count);
 
   bool has_simd() const { return has_simd_; }
 
@@ -434,12 +432,11 @@ class WasmGraphBuilder {
                       wasm::WasmCodePosition position, Node* instance_node,
                       const Operator* op);
   // Helper function for {BuildIndirectCall}.
-  void LoadIndirectFunctionTable(uint32_t table_index, Node** ift_size,
+  void LoadIndirectFunctionTable(int table_index, Node** ift_size,
                                  Node** ift_sig_ids, Node** ift_targets,
                                  Node** ift_instances);
-  Node* BuildIndirectCall(uint32_t table_index, uint32_t sig_index,
-                          Vector<Node*> args, Vector<Node*> rets,
-                          wasm::WasmCodePosition position,
+  Node* BuildIndirectCall(int table_index, int sig_index, Vector<Node*> args,
+                          Vector<Node*> rets, wasm::WasmCodePosition position,
                           IsReturnCall continuation);
   Node* BuildWasmCall(wasm::FunctionSig* sig, Vector<Node*> args,
                       Vector<Node*> rets, wasm::WasmCodePosition position,
@@ -532,10 +529,10 @@ class WasmGraphBuilder {
   Node* BuildAsmjsLoadMem(MachineType type, Node* index);
   Node* BuildAsmjsStoreMem(MachineType type, Node* index, Node* val);
 
-  void BuildEncodeException32BitValue(Node* values_array, uint32_t* index,
+  void BuildEncodeException32BitValue(Node* values_array, int* index,
                                       Node* value);
-  Node* BuildDecodeException32BitValue(Node* values_array, uint32_t* index);
-  Node* BuildDecodeException64BitValue(Node* values_array, uint32_t* index);
+  Node* BuildDecodeException32BitValue(Node* values_array, int* index);
+  Node* BuildDecodeException64BitValue(Node* values_array, int* index);
 
   Node* BuildMultiReturnFixedArrayFromIterable(const wasm::FunctionSig* sig,
                                                Node* iterable, Node* context);

@@ -501,16 +501,16 @@ base::SmallVector<base::AddressRegion, 1> SplitRangeByReservationsIfNeeded(
   return split_ranges;
 }
 
-int NumWasmFunctionsInFarJumpTable(uint32_t num_declared_functions) {
+int NumWasmFunctionsInFarJumpTable(int num_declared_functions) {
   return NativeModule::kNeedsFarJumpsBetweenCodeSpaces &&
                  FLAG_wasm_far_jump_table
-             ? static_cast<int>(num_declared_functions)
+             ? num_declared_functions
              : 0;
 }
 
 // Returns an overapproximation of the code size overhead per new code space
 // created by the jump tables.
-size_t OverheadPerCodeSpace(uint32_t num_declared_functions) {
+size_t OverheadPerCodeSpace(int num_declared_functions) {
   // Overhead for the jump table.
   size_t overhead = RoundUp<kCodeAlignment>(
       JumpTableAssembler::SizeForNumberOfSlots(num_declared_functions));
@@ -758,7 +758,7 @@ NativeModule::NativeModule(WasmEngine* engine, const WasmFeatures& enabled,
   code_allocator_.Init(this);
 }
 
-void NativeModule::ReserveCodeTableForTesting(uint32_t max_functions) {
+void NativeModule::ReserveCodeTableForTesting(int max_functions) {
   WasmCodeRefScope code_ref_scope;
   DCHECK_LE(module_->num_declared_functions, max_functions);
   auto new_table = std::make_unique<WasmCode*[]>(max_functions);
@@ -891,13 +891,13 @@ WasmCode* NativeModule::AddCodeForTesting(Handle<Code> code) {
   return PublishCode(std::move(new_code));
 }
 
-void NativeModule::UseLazyStub(uint32_t func_index) {
+void NativeModule::UseLazyStub(int func_index) {
   DCHECK_LE(module_->num_imported_functions, func_index);
   DCHECK_LT(func_index,
             module_->num_imported_functions + module_->num_declared_functions);
 
   if (!lazy_compile_table_) {
-    uint32_t num_slots = module_->num_declared_functions;
+    int num_slots = module_->num_declared_functions;
     WasmCodeRefScope code_ref_scope;
     base::AddressRegion single_code_space_region;
     {
@@ -917,7 +917,7 @@ void NativeModule::UseLazyStub(uint32_t func_index) {
   }
 
   // Add jump table entry for jump to the lazy compile stub.
-  uint32_t slot_index = declared_function_index(module(), func_index);
+  int slot_index = declared_function_index(module(), func_index);
   DCHECK_NULL(code_table_[slot_index]);
   Address lazy_compile_target =
       lazy_compile_table_->instruction_start() +
@@ -927,7 +927,7 @@ void NativeModule::UseLazyStub(uint32_t func_index) {
 }
 
 std::unique_ptr<WasmCode> NativeModule::AddCode(
-    uint32_t index, const CodeDesc& desc, uint32_t stack_slots,
+    int index, const CodeDesc& desc, uint32_t stack_slots,
     uint32_t tagged_parameter_slots,
     OwnedVector<trap_handler::ProtectedInstructionData> protected_instructions,
     OwnedVector<const byte> source_position_table, WasmCode::Kind kind,
@@ -943,7 +943,7 @@ std::unique_ptr<WasmCode> NativeModule::AddCode(
 }
 
 std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
-    uint32_t index, const CodeDesc& desc, uint32_t stack_slots,
+    int index, const CodeDesc& desc, uint32_t stack_slots,
     uint32_t tagged_parameter_slots,
     OwnedVector<ProtectedInstructionData> protected_instructions,
     OwnedVector<const byte> source_position_table, WasmCode::Kind kind,
@@ -1050,7 +1050,7 @@ WasmCode* NativeModule::PublishCodeLocked(std::unique_ptr<WasmCode> code) {
     // Unless tier down to Liftoff: update code table but avoid to fall back to
     // less optimized code. We use the new code if it was compiled with a higher
     // tier.
-    uint32_t slot_idx = declared_function_index(module(), code->index());
+    int slot_idx = declared_function_index(module(), code->index());
     WasmCode* prior_code = code_table_[slot_idx];
     bool update_code_table =
         tier_down_ ? !prior_code || code->tier() == ExecutionTier::kLiftoff
@@ -1088,7 +1088,7 @@ WasmCode* NativeModule::PublishCodeLocked(std::unique_ptr<WasmCode> code) {
 }
 
 WasmCode* NativeModule::AddDeserializedCode(
-    uint32_t index, Vector<const byte> instructions, uint32_t stack_slots,
+    int index, Vector<const byte> instructions, uint32_t stack_slots,
     uint32_t tagged_parameter_slots, size_t safepoint_table_offset,
     size_t handler_table_offset, size_t constant_pool_offset,
     size_t code_comments_offset, size_t unpadded_binary_size,
@@ -1120,14 +1120,14 @@ std::vector<WasmCode*> NativeModule::SnapshotCodeTable() const {
   return std::vector<WasmCode*>{start, end};
 }
 
-WasmCode* NativeModule::GetCode(uint32_t index) const {
+WasmCode* NativeModule::GetCode(int index) const {
   base::MutexGuard guard(&allocation_mutex_);
   WasmCode* code = code_table_[declared_function_index(module(), index)];
   if (code) WasmCodeRefScope::AddRef(code);
   return code;
 }
 
-bool NativeModule::HasCode(uint32_t index) const {
+bool NativeModule::HasCode(int index) const {
   base::MutexGuard guard(&allocation_mutex_);
   return code_table_[declared_function_index(module(), index)] != nullptr;
 }
@@ -1142,7 +1142,7 @@ WasmModuleSourceMap* NativeModule::GetWasmSourceMap() const {
 }
 
 WasmCode* NativeModule::CreateEmptyJumpTableInRegion(
-    uint32_t jump_table_size, base::AddressRegion region,
+    int jump_table_size, base::AddressRegion region,
     const WasmCodeAllocator::OptionalLock& allocator_lock) {
   // Only call this if we really need a jump table.
   DCHECK_LT(0, jump_table_size);
@@ -1169,7 +1169,7 @@ WasmCode* NativeModule::CreateEmptyJumpTableInRegion(
   return PublishCode(std::move(code));
 }
 
-void NativeModule::PatchJumpTablesLocked(uint32_t slot_index, Address target) {
+void NativeModule::PatchJumpTablesLocked(int slot_index, Address target) {
   // The caller must hold the {allocation_mutex_}, thus we fail to lock it here.
   DCHECK(!allocation_mutex_.TryLock());
 
@@ -1181,7 +1181,7 @@ void NativeModule::PatchJumpTablesLocked(uint32_t slot_index, Address target) {
 }
 
 void NativeModule::PatchJumpTableLocked(const CodeSpaceData& code_space_data,
-                                        uint32_t slot_index, Address target) {
+                                        int slot_index, Address target) {
   // The caller must hold the {allocation_mutex_}, thus we fail to lock it here.
   DCHECK(!allocation_mutex_.TryLock());
 
@@ -1237,7 +1237,7 @@ void NativeModule::AddCodeSpace(
   WasmCodeRefScope code_ref_scope;
   WasmCode* jump_table = nullptr;
   WasmCode* far_jump_table = nullptr;
-  const uint32_t num_wasm_functions = module_->num_declared_functions;
+  const int num_wasm_functions = module_->num_declared_functions;
   const bool has_functions = num_wasm_functions > 0;
   const bool is_first_code_space = code_space_data_.empty();
   // TODO(clemensb): Avoid additional jump table if the code space is close
@@ -1286,8 +1286,7 @@ void NativeModule::AddCodeSpace(
     // Patch the new jump table(s) with existing functions. If this is the first
     // code space, there cannot be any functions that have been compiled yet.
     const CodeSpaceData& new_code_space_data = code_space_data_.back();
-    for (uint32_t slot_index = 0; slot_index < num_wasm_functions;
-         ++slot_index) {
+    for (int slot_index = 0; slot_index < num_wasm_functions; ++slot_index) {
       if (code_table_[slot_index]) {
         PatchJumpTableLocked(new_code_space_data, slot_index,
                              code_table_[slot_index]->instruction_start());
@@ -1341,12 +1340,12 @@ WasmCode* NativeModule::Lookup(Address pc) const {
   return candidate;
 }
 
-uint32_t NativeModule::GetJumpTableOffset(uint32_t func_index) const {
-  uint32_t slot_idx = declared_function_index(module(), func_index);
+uint32_t NativeModule::GetJumpTableOffset(int func_index) const {
+  int slot_idx = declared_function_index(module(), func_index);
   return JumpTableAssembler::JumpSlotIndexToOffset(slot_idx);
 }
 
-Address NativeModule::GetCallTargetForFunction(uint32_t func_index) const {
+Address NativeModule::GetCallTargetForFunction(int func_index) const {
   // Return the jump table slot for that function index.
   DCHECK_NOT_NULL(main_jump_table_);
   uint32_t slot_offset = GetJumpTableOffset(func_index);
@@ -1407,7 +1406,7 @@ WasmCode::RuntimeStubId NativeModule::GetRuntimeStubId(Address target) const {
     if (code_space_data.far_jump_table->contains(target)) {
       uint32_t offset = static_cast<uint32_t>(
           target - code_space_data.far_jump_table->instruction_start());
-      uint32_t index = JumpTableAssembler::FarJumpSlotOffsetToIndex(offset);
+      int index = JumpTableAssembler::FarJumpSlotOffsetToIndex(offset);
       if (index >= WasmCode::kRuntimeStubCount) continue;
       if (JumpTableAssembler::FarJumpSlotIndexToOffset(index) != offset) {
         continue;
@@ -1644,7 +1643,7 @@ size_t WasmCodeManager::EstimateNativeModuleMetaDataSize(
     const WasmModule* module) {
   size_t wasm_module_estimate = EstimateStoredSize(module);
 
-  uint32_t num_wasm_functions = module->num_declared_functions;
+  int num_wasm_functions = module->num_declared_functions;
 
   // TODO(wasm): Include wire bytes size.
   size_t native_module_estimate =
@@ -1801,7 +1800,7 @@ std::vector<WasmCode*> NativeModule::AddCompiledCode(
   return code_vector;
 }
 
-bool NativeModule::IsRedirectedToInterpreter(uint32_t func_index) {
+bool NativeModule::IsRedirectedToInterpreter(int func_index) {
   base::MutexGuard lock(&allocation_mutex_);
   return has_interpreter_redirection(func_index);
 }
@@ -1827,8 +1826,8 @@ void NativeModule::TierUp(Isolate* isolate) {
 
   // Tier up all functions.
   // TODO(duongn): parallelize this eventually.
-  for (uint32_t index = module_->num_imported_functions;
-       index < num_functions(); index++) {
+  for (int index = module_->num_imported_functions; index < num_functions();
+       index++) {
     isolate->wasm_engine()->CompileFunction(isolate, this, index,
                                             ExecutionTier::kTurbofan);
     DCHECK(!compilation_state()->failed());

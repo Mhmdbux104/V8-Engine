@@ -135,23 +135,23 @@ struct WasmException;
 // Helpers for decoding different kinds of immediates which follow bytecodes.
 template <Decoder::ValidateFlag validate>
 struct LocalIndexImmediate {
-  uint32_t index;
+  int index;
   ValueType type = kWasmStmt;
   uint32_t length;
 
   inline LocalIndexImmediate(Decoder* decoder, const byte* pc) {
-    index = decoder->read_u32v<validate>(pc + 1, &length, "local index");
+    index = decoder->read_u32v_i<validate>(pc + 1, &length, "local index");
   }
 };
 
 template <Decoder::ValidateFlag validate>
 struct ExceptionIndexImmediate {
-  uint32_t index;
+  int index;
   const WasmException* exception = nullptr;
   uint32_t length;
 
   inline ExceptionIndexImmediate(Decoder* decoder, const byte* pc) {
-    index = decoder->read_u32v<validate>(pc + 1, &length, "exception index");
+    index = decoder->read_u32v_i<validate>(pc + 1, &length, "exception index");
   }
 };
 
@@ -197,13 +197,13 @@ struct ImmF64Immediate {
 
 template <Decoder::ValidateFlag validate>
 struct GlobalIndexImmediate {
-  uint32_t index;
+  int index;
   ValueType type = kWasmStmt;
   const WasmGlobal* global = nullptr;
   uint32_t length;
 
   inline GlobalIndexImmediate(Decoder* decoder, const byte* pc) {
-    index = decoder->read_u32v<validate>(pc + 1, &length, "global index");
+    index = decoder->read_u32v_i<validate>(pc + 1, &length, "global index");
   }
 };
 
@@ -255,7 +255,7 @@ struct SelectTypeImmediate {
   ValueType type;
 
   inline SelectTypeImmediate(Decoder* decoder, const byte* pc) {
-    uint8_t num_types =
+    uint32_t num_types =
         decoder->read_u32v<validate>(pc + 1, &length, "number of select types");
     if (!VALIDATE(num_types == 1)) {
       decoder->error(
@@ -276,7 +276,7 @@ template <Decoder::ValidateFlag validate>
 struct BlockTypeImmediate {
   uint32_t length = 1;
   ValueType type = kWasmStmt;
-  uint32_t sig_index = 0;
+  int sig_index = 0;
   FunctionSig* sig = nullptr;
 
   inline BlockTypeImmediate(const WasmFeatures& enabled, Decoder* decoder,
@@ -290,29 +290,29 @@ struct BlockTypeImmediate {
       }
       if (!VALIDATE(decoder->ok())) return;
       int32_t index =
-          decoder->read_i32v<validate>(pc + 1, &length, "block arity");
+          decoder->read_i32v<validate>(pc + 1, &length, "block type index");
       if (!VALIDATE(length > 0 && index >= 0)) {
         decoder->error(pc + 1, "invalid block type index");
         return;
       }
-      sig_index = static_cast<uint32_t>(index);
+      sig_index = index;
     }
   }
 
-  uint32_t in_arity() const {
+  int in_arity() const {
     if (type != kWasmBottom) return 0;
-    return static_cast<uint32_t>(sig->parameter_count());
+    return static_cast<int>(sig->parameter_count());
   }
-  uint32_t out_arity() const {
+  int out_arity() const {
     if (type == kWasmStmt) return 0;
     if (type != kWasmBottom) return 1;
-    return static_cast<uint32_t>(sig->return_count());
+    return static_cast<int>(sig->return_count());
   }
-  ValueType in_type(uint32_t index) {
+  ValueType in_type(int index) {
     DCHECK_EQ(kWasmBottom, type);
     return sig->GetParam(index);
   }
-  ValueType out_type(uint32_t index) {
+  ValueType out_type(int index) {
     if (type == kWasmBottom) return sig->GetReturn(index);
     DCHECK_NE(kWasmStmt, type);
     DCHECK_EQ(0, index);
@@ -343,10 +343,10 @@ struct BranchOnExceptionImmediate {
 
 template <Decoder::ValidateFlag validate>
 struct FunctionIndexImmediate {
-  uint32_t index = 0;
+  int index = 0;
   uint32_t length = 1;
   inline FunctionIndexImmediate(Decoder* decoder, const byte* pc) {
-    index = decoder->read_u32v<validate>(pc + 1, &length, "function index");
+    index = decoder->read_u32v_i<validate>(pc + 1, &length, "function index");
   }
 };
 
@@ -365,28 +365,28 @@ struct MemoryIndexImmediate {
 
 template <Decoder::ValidateFlag validate>
 struct TableIndexImmediate {
-  uint32_t index = 0;
+  int index = 0;
   unsigned length = 1;
   inline TableIndexImmediate() = default;
   inline TableIndexImmediate(Decoder* decoder, const byte* pc) {
-    index = decoder->read_u32v<validate>(pc + 1, &length, "table index");
+    index = decoder->read_u32v_i<validate>(pc + 1, &length, "table index");
   }
 };
 
 template <Decoder::ValidateFlag validate>
 struct CallIndirectImmediate {
-  uint32_t table_index;
-  uint32_t sig_index;
+  int table_index;
+  int sig_index;
   FunctionSig* sig = nullptr;
   uint32_t length = 0;
   inline CallIndirectImmediate(const WasmFeatures enabled, Decoder* decoder,
                                const byte* pc) {
     uint32_t len = 0;
-    sig_index = decoder->read_u32v<validate>(pc + 1, &len, "signature index");
+    sig_index = decoder->read_u32v_i<validate>(pc + 1, &len, "signature index");
     TableIndexImmediate<validate> table(decoder, pc + len);
     if (!VALIDATE((table.index == 0 && table.length == 1) ||
                   enabled.has_anyref())) {
-      decoder->errorf(pc + 1 + len, "expected table index 0, found %u",
+      decoder->errorf(pc + 1 + len, "expected table index 0, found %d",
                       table.index);
     }
     table_index = table.index;
@@ -396,11 +396,11 @@ struct CallIndirectImmediate {
 
 template <Decoder::ValidateFlag validate>
 struct CallFunctionImmediate {
-  uint32_t index;
+  int index;
   FunctionSig* sig = nullptr;
   uint32_t length;
   inline CallFunctionImmediate(Decoder* decoder, const byte* pc) {
-    index = decoder->read_u32v<validate>(pc + 1, &length, "function index");
+    index = decoder->read_u32v_i<validate>(pc + 1, &length, "function index");
   }
 };
 
@@ -504,14 +504,14 @@ struct Simd8x16ShuffleImmediate {
 
 template <Decoder::ValidateFlag validate>
 struct MemoryInitImmediate {
-  uint32_t data_segment_index = 0;
+  int data_segment_index = 0;
   MemoryIndexImmediate<validate> memory;
   unsigned length = 0;
 
   inline MemoryInitImmediate(Decoder* decoder, const byte* pc) {
     uint32_t len = 0;
     data_segment_index =
-        decoder->read_u32v<validate>(pc + 2, &len, "data segment index");
+        decoder->read_u32v_i<validate>(pc + 2, &len, "data segment index");
     memory = MemoryIndexImmediate<validate>(decoder, pc + 1 + len);
     length = len + memory.length;
   }
@@ -519,11 +519,12 @@ struct MemoryInitImmediate {
 
 template <Decoder::ValidateFlag validate>
 struct DataDropImmediate {
-  uint32_t index;
+  int index;
   unsigned length;
 
   inline DataDropImmediate(Decoder* decoder, const byte* pc) {
-    index = decoder->read_u32v<validate>(pc + 2, &length, "data segment index");
+    index =
+        decoder->read_u32v_i<validate>(pc + 2, &length, "data segment index");
   }
 };
 
@@ -543,14 +544,14 @@ struct MemoryCopyImmediate {
 
 template <Decoder::ValidateFlag validate>
 struct TableInitImmediate {
-  uint32_t elem_segment_index = 0;
+  int elem_segment_index = 0;
   TableIndexImmediate<validate> table;
   unsigned length = 0;
 
   inline TableInitImmediate(Decoder* decoder, const byte* pc) {
     uint32_t len = 0;
     elem_segment_index =
-        decoder->read_u32v<validate>(pc + 2, &len, "elem segment index");
+        decoder->read_u32v_i<validate>(pc + 2, &len, "elem segment index");
     table = TableIndexImmediate<validate>(decoder, pc + 1 + len);
     length = len + table.length;
   }
@@ -558,11 +559,12 @@ struct TableInitImmediate {
 
 template <Decoder::ValidateFlag validate>
 struct ElemDropImmediate {
-  uint32_t index;
+  int index;
   unsigned length;
 
   inline ElemDropImmediate(Decoder* decoder, const byte* pc) {
-    index = decoder->read_u32v<validate>(pc + 2, &length, "elem segment index");
+    index =
+        decoder->read_u32v_i<validate>(pc + 2, &length, "elem segment index");
   }
 };
 
@@ -797,10 +799,8 @@ class WasmDecoder : public Decoder {
 
   ZoneVector<ValueType>* local_types_;
 
-  uint32_t total_locals() const {
-    return local_types_ == nullptr
-               ? 0
-               : static_cast<uint32_t>(local_types_->size());
+  int total_locals() const {
+    return local_types_ == nullptr ? 0 : static_cast<int>(local_types_->size());
   }
 
   static bool DecodeLocals(const WasmFeatures& enabled, Decoder* decoder,
@@ -922,8 +922,7 @@ class WasmDecoder : public Decoder {
         case kExprLocalSet:  // fallthru
         case kExprLocalTee: {
           LocalIndexImmediate<validate> imm(decoder, pc);
-          if (assigned->length() > 0 &&
-              imm.index < static_cast<uint32_t>(assigned->length())) {
+          if (assigned->length() > 0 && imm.index < assigned->length()) {
             // Unverified code might have an out-of-bounds index.
             assigned->Add(imm.index);
           }
@@ -953,9 +952,14 @@ class WasmDecoder : public Decoder {
     return VALIDATE(decoder->ok()) ? assigned : nullptr;
   }
 
+  static inline bool ValidateIndex(int index, size_t size) {
+    DCHECK_LE(size, kMaxInt);
+    return index < static_cast<int>(size);
+  }
+
   inline bool Validate(const byte* pc, LocalIndexImmediate<validate>& imm) {
     if (!VALIDATE(imm.index < total_locals())) {
-      errorf(pc + 1, "invalid local index: %u", imm.index);
+      errorf(pc + 1, "invalid local index: %d", imm.index);
       return false;
     }
     imm.type = local_types_ ? local_types_->at(imm.index) : kWasmStmt;
@@ -964,7 +968,7 @@ class WasmDecoder : public Decoder {
 
   inline bool Complete(const byte* pc, ExceptionIndexImmediate<validate>& imm) {
     if (!VALIDATE(module_ != nullptr &&
-                  imm.index < module_->exceptions.size())) {
+                  ValidateIndex(imm.index, module_->exceptions.size()))) {
       return false;
     }
     imm.exception = &module_->exceptions[imm.index];
@@ -973,15 +977,16 @@ class WasmDecoder : public Decoder {
 
   inline bool Validate(const byte* pc, ExceptionIndexImmediate<validate>& imm) {
     if (!Complete(pc, imm)) {
-      errorf(pc + 1, "Invalid exception index: %u", imm.index);
+      errorf(pc + 1, "Invalid exception index: %d", imm.index);
       return false;
     }
     return true;
   }
 
   inline bool Validate(const byte* pc, GlobalIndexImmediate<validate>& imm) {
-    if (!VALIDATE(module_ != nullptr && imm.index < module_->globals.size())) {
-      errorf(pc + 1, "invalid global index: %u", imm.index);
+    if (!VALIDATE(module_ != nullptr &&
+                  ValidateIndex(imm.index, module_->globals.size()))) {
+      errorf(pc + 1, "invalid global index: %d", imm.index);
       return false;
     }
     imm.global = &module_->globals[imm.index];
@@ -1001,7 +1006,7 @@ class WasmDecoder : public Decoder {
 
   inline bool Complete(const byte* pc, CallFunctionImmediate<validate>& imm) {
     if (!VALIDATE(module_ != nullptr &&
-                  imm.index < module_->functions.size())) {
+                  ValidateIndex(imm.index, module_->functions.size()))) {
       return false;
     }
     imm.sig = module_->functions[imm.index].sig;
@@ -1012,13 +1017,13 @@ class WasmDecoder : public Decoder {
     if (Complete(pc, imm)) {
       return true;
     }
-    errorf(pc + 1, "invalid function index: %u", imm.index);
+    errorf(pc + 1, "invalid function index: %d", imm.index);
     return false;
   }
 
   inline bool Complete(const byte* pc, CallIndirectImmediate<validate>& imm) {
     if (!VALIDATE(module_ != nullptr &&
-                  imm.sig_index < module_->signatures.size())) {
+                  ValidateIndex(imm.sig_index, module_->signatures.size()))) {
       return false;
     }
     imm.sig = module_->signatures[imm.sig_index];
@@ -1027,7 +1032,7 @@ class WasmDecoder : public Decoder {
 
   inline bool Validate(const byte* pc, CallIndirectImmediate<validate>& imm) {
     if (!VALIDATE(module_ != nullptr &&
-                  imm.table_index < module_->tables.size())) {
+                  ValidateIndex(imm.table_index, module_->tables.size()))) {
       error("function table has to exist to execute call_indirect");
       return false;
     }
@@ -1037,7 +1042,7 @@ class WasmDecoder : public Decoder {
       return false;
     }
     if (!Complete(pc, imm)) {
-      errorf(pc + 1, "invalid signature index: #%u", imm.sig_index);
+      errorf(pc + 1, "invalid signature index: #%d", imm.sig_index);
       return false;
     }
     return true;
@@ -1116,7 +1121,8 @@ class WasmDecoder : public Decoder {
 
   inline bool Complete(BlockTypeImmediate<validate>& imm) {
     if (imm.type != kWasmBottom) return true;
-    if (!VALIDATE(module_ && imm.sig_index < module_->signatures.size())) {
+    if (!VALIDATE(module_ &&
+                  ValidateIndex(imm.sig_index, module_->signatures.size()))) {
       return false;
     }
     imm.sig = module_->signatures[imm.sig_index];
@@ -1134,7 +1140,7 @@ class WasmDecoder : public Decoder {
 
   inline bool Validate(const byte* pc, FunctionIndexImmediate<validate>& imm) {
     if (!VALIDATE(module_ != nullptr &&
-                  imm.index < module_->functions.size())) {
+                  ValidateIndex(imm.index, module_->functions.size()))) {
       errorf(pc, "invalid function index: %u", imm.index);
       return false;
     }
@@ -1177,7 +1183,8 @@ class WasmDecoder : public Decoder {
   }
 
   inline bool Validate(const byte* pc, TableIndexImmediate<validate>& imm) {
-    if (!VALIDATE(module_ != nullptr && imm.index < module_->tables.size())) {
+    if (!VALIDATE(module_ != nullptr &&
+                  ValidateIndex(imm.index, module_->tables.size()))) {
       errorf(pc, "invalid table index: %u", imm.index);
       return false;
     }
@@ -1186,7 +1193,8 @@ class WasmDecoder : public Decoder {
 
   inline bool Validate(TableInitImmediate<validate>& imm) {
     if (!VALIDATE(module_ != nullptr &&
-                  imm.elem_segment_index < module_->elem_segments.size())) {
+                  ValidateIndex(imm.elem_segment_index,
+                                module_->elem_segments.size()))) {
       errorf(pc_ + 2, "invalid element segment index: %u",
              imm.elem_segment_index);
       return false;
@@ -1198,7 +1206,7 @@ class WasmDecoder : public Decoder {
 
   inline bool Validate(ElemDropImmediate<validate>& imm) {
     if (!VALIDATE(module_ != nullptr &&
-                  imm.index < module_->elem_segments.size())) {
+                  ValidateIndex(imm.index, module_->elem_segments.size()))) {
       errorf(pc_ + 2, "invalid element segment index: %u", imm.index);
       return false;
     }
