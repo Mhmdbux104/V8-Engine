@@ -769,6 +769,7 @@ class RuntimeCallTimer final {
   V(Isolate_DateTimeConfigurationChangeNotification)       \
   V(Isolate_LocaleConfigurationChangeNotification)         \
   V(FinalizationGroup_Cleanup)                             \
+  V(FinalizationGroupCleanupTask_InvokeCleanup)            \
   V(JSON_Parse)                                            \
   V(JSON_Stringify)                                        \
   V(Map_AsArray)                                           \

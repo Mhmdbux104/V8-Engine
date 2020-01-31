@@ -48,6 +48,7 @@
 #include "src/execution/vm-state-inl.h"
 #include "src/handles/global-handles.h"
 #include "src/heap/embedder-tracing.h"
+#include "src/heap/finalization-group-cleanup-task.h"
 #include "src/heap/heap-inl.h"
 #include "src/init/bootstrapper.h"
 #include "src/init/icu_util.h"
@@ -11025,6 +11026,21 @@ void InvokeFunctionCallback(const v8::FunctionCallbackInfo<v8::Value>& info,
   VMState<EXTERNAL> state(isolate);
   ExternalCallbackScope call_scope(isolate, callback_address);
   callback(info);
+}
+
+// static
+Maybe<bool> FinalizationGroupCleanupTask::InvokeCleanup(
+    Handle<Context> context, Handle<JSFinalizationGroup> finalization_group,
+    Handle<Object> callback) {
+  Isolate* isolate = finalization_group->native_context().GetIsolate();
+  Local<v8::Context> api_context = Utils::ToLocal(context);
+  ENTER_V8(isolate, api_context, FinalizationGroupCleanupTask, InvokeCleanup,
+           Nothing<bool>(), i::HandleScope);
+  has_pending_exception =
+      JSFinalizationGroup::Cleanup(isolate, finalization_group, callback)
+          .IsNothing();
+  RETURN_ON_FAILED_EXECUTION_PRIMITIVE(bool);
+  return Just(true);
 }
 
 // Undefine macros for jumbo build.
