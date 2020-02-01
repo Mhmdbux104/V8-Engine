@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14fc24d0_212bec2b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2440,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-02-01T00:44:22Z",
+      "side": 1,
+      "message": "I wonder if compilation_progress_ shows the truth. \n\nThe code publish operation does update code table just before it update compilation_progress_. Is this possible that at the time we query compilation_progress and initialize recompilation, it shows that all functions are tiered down so no recompilation but one (or more) functions has just been tiered up in the code table? \n\nIn the code https://cs.chromium.org/chromium/src/v8/src/wasm/module-compiler.cc?rcl\u003da4dcd39d521d14c4b1cac020812e44ee04a7f244\u0026l\u003d1054 I don\u0027t see how these 2 operations are locked together?\n\nI sometimes still see the flakiness (either failing or timeout) in this but it is very very rarely (1/300000 or so) (potential because of this???)\n\n\nIf compilation_progress is actually the truth, we might be able to do better here if we return a vector of un-tiered-down functions then only recompile those?\n\n@clemens: WDYT?",
+      "revId": "6208da9d76687aa46577c9008bff8188f22ffe0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
