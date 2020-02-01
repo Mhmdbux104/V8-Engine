@@ -30,6 +30,7 @@
 #include "src/objects/string-table.h"
 #include "src/objects/visitors.h"
 #include "src/roots/roots.h"
+#include "src/tasks/cancelable-task.h"
 #include "src/utils/allocation.h"
 #include "testing/gtest/include/gtest/gtest_prod.h"
 
@@ -792,6 +793,22 @@ class Heap {
       JSFinalizationGroup finalization_group,
       std::function<void(HeapObject object, ObjectSlot slot, Object target)>
           gc_notify_updated_slot);
+
+  MaybeHandle<JSFinalizationGroup> TakeOneDirtyJSFinalizationGroup();
+
+  enum FinalizationGroupCleanupTaskEvent {
+    kAddedOrRemovedDirtyFinalizationGroups,
+    kRanFinalizationGroupCleanupTask
+  };
+  void OnFinalizationGroupCleanupTaskEvent(
+      FinalizationGroupCleanupTaskEvent event);
+
+  // Called from both Bootstrapper::DetachGlobal and
+  // Heap::NotifyContextDisposed, to remove all FinalizationGroups with
+  // {context} from the dirty list when the context e.g. navigates away or is
+  // detached. If the dirty list is empty afterwards, the cleanup task is
+  // aborted if needed.
+  void RemoveDirtyFinalizationGroupsOnContext(NativeContext context);
 
   V8_EXPORT_PRIVATE void KeepDuringJob(Handle<JSReceiver> target);
   void ClearKeptObjects();
@@ -2137,6 +2154,9 @@ class Heap {
   std::map<int, RetainingPathOption> retaining_path_target_option_;
 
   std::vector<HeapObjectAllocationTracker*> allocation_trackers_;
+
+  CancelableTaskManager::Id finalization_group_cleanup_task_id_ =
+      CancelableTaskManager::kInvalidTaskId;
 
   std::unique_ptr<third_party_heap::Heap> tp_heap_;
 
