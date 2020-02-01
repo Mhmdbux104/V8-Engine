@@ -2533,6 +2533,10 @@ void MarkCompactCollector::ClearJSWeakRefs() {
       RecordSlot(weak_cell, slot, HeapObject::cast(*slot));
     }
   }
+  if (!isolate()->host_cleanup_finalization_group_callback()) {
+    heap()->OnFinalizationGroupCleanupTaskEvent(
+        Heap::kAddedOrRemovedDirtyFinalizationGroups);
+  }
 }
 
 void MarkCompactCollector::AbortWeakObjects() {
