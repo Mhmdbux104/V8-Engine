@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "4c161803_c3aa30db",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 11043,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-02-01T00:08:46Z",
+      "side": 1,
+      "message": "I ended up keeping the two separate to keep the the deprecated FinalizationGroup::Cleanup call keep the exact same behavior as before. It\u0027ll be slated for removal so the duplication is temporary.",
+      "parentUuid": "a0b9cbf6_5372ccbe",
+      "revId": "5134870dcb259679545a31179f10d3038c274cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "840815d3_df7e1875",
         "filename": "src/heap/finalization-group-cleanup-task.cc",
         "patchSetId": 8
