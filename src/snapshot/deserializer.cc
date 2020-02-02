@@ -81,7 +81,8 @@ Deserializer::~Deserializer() {
   // Check that we only have padding bytes remaining.
   while (source_.HasMore()) DCHECK_EQ(kNop, source_.Get());
   // Check that we've fully used all reserved space.
-  DCHECK(allocator()->ReservationsAreFullyUsed());
+  if (!V8_ENABLE_THIRD_PARTY_HEAP_BOOL)
+    DCHECK(allocator()->ReservationsAreFullyUsed());
 #endif  // DEBUG
 }
 
@@ -335,24 +336,32 @@ HeapObject Deserializer::GetBackReferencedObject(SnapshotSpace space) {
       break;
     case SnapshotSpace::kReadOnlyHeap: {
       uint32_t chunk_index = source_.GetInt();
-      uint32_t chunk_offset = source_.GetInt();
-      if (isolate()->heap()->deserialization_complete()) {
-        PagedSpace* read_only_space = isolate()->heap()->read_only_space();
-        Page* page = read_only_space->first_page();
-        for (uint32_t i = 0; i < chunk_index; ++i) {
-          page = page->next_page();
-        }
-        Address address = page->OffsetToAddress(chunk_offset);
-        obj = HeapObject::FromAddress(address);
+      if (kEncodeObjectsWithIndices) {
+        obj = allocator()->GetObject(space, chunk_index);
       } else {
-        obj = allocator()->GetObject(space, chunk_index, chunk_offset);
+        uint32_t chunk_offset = source_.GetInt();
+        if (isolate()->heap()->deserialization_complete()) {
+          PagedSpace* read_only_space = isolate()->heap()->read_only_space();
+          Page* page = read_only_space->first_page();
+          for (uint32_t i = 0; i < chunk_index; ++i) {
+            page = page->next_page();
+          }
+          Address address = page->OffsetToAddress(chunk_offset);
+          obj = HeapObject::FromAddress(address);
+        } else {
+          obj = allocator()->GetObject(space, chunk_index, chunk_offset);
+        }
       }
       break;
     }
     default: {
       uint32_t chunk_index = source_.GetInt();
-      uint32_t chunk_offset = source_.GetInt();
-      obj = allocator()->GetObject(space, chunk_index, chunk_offset);
+      if (kEncodeObjectsWithIndices) {
+        obj = allocator()->GetObject(space, chunk_index);
+      } else {
+        uint32_t chunk_offset = source_.GetInt();
+        obj = allocator()->GetObject(space, chunk_index, chunk_offset);
+      }
       break;
     }
   }
