@@ -49,6 +49,7 @@ class DeserializerAllocator final {
   bool next_reference_is_weak() const { return next_reference_is_weak_; }
 #endif
 
+  HeapObject GetObject(SnapshotSpace space, uint32_t index);
   HeapObject GetMap(uint32_t index);
   HeapObject GetLargeObject(uint32_t index);
   HeapObject GetObject(SnapshotSpace space, uint32_t chunk_index,
@@ -74,6 +75,8 @@ class DeserializerAllocator final {
  private:
   static constexpr int kNumberOfPreallocatedSpaces =
       static_cast<int>(SnapshotSpace::kNumberOfPreallocatedSpaces);
+  static constexpr int kNumberOfAllocationTypes =
+      static_cast<int>(AllocationType::kNumberOfAllocationTypes);
   static constexpr int kNumberOfSpaces =
       static_cast<int>(SnapshotSpace::kNumberOfSpaces);
 
@@ -97,6 +100,8 @@ class DeserializerAllocator final {
   // Allocated large objects are kept in this map and may be fetched later as
   // back-references.
   std::vector<HeapObject> deserialized_large_objects_;
+
+  std::vector<Address> allocated_objs_[kNumberOfAllocationTypes];
 
   Heap* heap_;
 
