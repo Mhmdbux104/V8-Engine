@@ -30,6 +30,7 @@ static uint32_t PageSizeOfSpace(SnapshotSpace space) {
 }
 
 uint32_t SerializerAllocator::TargetChunkSize(SnapshotSpace space) {
+  if (kEncodeObjectsWithIndices) return 0;
   if (custom_chunk_size_ == 0) return PageSizeOfSpace(space);
   DCHECK_LE(custom_chunk_size_, PageSizeOfSpace(space));
   return custom_chunk_size_;
@@ -55,6 +56,7 @@ SerializerReference SerializerAllocator::Allocate(SnapshotSpace space,
     new_chunk_size = size;
   }
   uint32_t offset = pending_chunk_[space_number];
+  DCHECK_IMPLIES(kEncodeObjectsWithIndices, offset == 0);
   pending_chunk_[space_number] = new_chunk_size;
   return SerializerReference::BackReference(
       space, static_cast<uint32_t>(completed_chunks_[space_number].size()),
