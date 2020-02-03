@@ -382,7 +382,8 @@ class CompilationStateImpl {
   void InitializeCompilationProgress(bool lazy_module, int num_wrappers);
 
   // Initialize compilation progress for recompilation of the whole module.
-  void InitializeRecompilationProgress(ExecutionTier tier);
+  // Return a vector of function to recompile.
+  std::vector<int> InitializeRecompilationProgress(ExecutionTier tier);
 
   // Add the callback function to be called on compilation events. Needs to be
   // set before {AddCompilationUnits} is run to ensure that it receives all
@@ -1213,13 +1214,13 @@ void InitializeCompilationUnits(Isolate* isolate, NativeModule* native_module) {
   builder.Commit();
 }
 
-void AddBaselineCompilationUnits(NativeModule* native_module) {
+void AddBaselineCompilationUnits(NativeModule* native_module,
+                                 std::vector<int> recompilation_functions) {
   CompilationUnitBuilder builder(native_module);
-  auto* module = native_module->module();
 
-  uint32_t start = module->num_imported_functions;
-  uint32_t end = start + module->num_declared_functions;
-  for (uint32_t func_index = start; func_index < end; func_index++) {
+  for (int func_index : recompilation_functions) {
+    DCHECK_LE(native_module->num_imported_functions(), func_index);
+    DCHECK_LT(func_index, native_module->num_functions());
     builder.AddBaselineUnit(func_index);
   }
 
@@ -1438,8 +1439,9 @@ void RecompileNativeModule(Isolate* isolate, NativeModule* native_module,
       });
 
   // Initialize the compilation units and kick off background compile tasks.
-  compilation_state->InitializeRecompilationProgress(tier);
-  AddBaselineCompilationUnits(native_module);
+  std::vector<int> recompilation_functions =
+      compilation_state->InitializeRecompilationProgress(tier);
+  AddBaselineCompilationUnits(native_module, recompilation_functions);
 
   // The main thread contributes to the compilation, except if we need
   // deterministic compilation; in that case, the single background task will
@@ -2502,28 +2504,25 @@ void CompilationStateImpl::InitializeCompilationProgress(bool lazy_module,
   }
 }
 
-void CompilationStateImpl::InitializeRecompilationProgress(ExecutionTier tier) {
+std::vector<int> CompilationStateImpl::InitializeRecompilationProgress(
+    ExecutionTier tier) {
   DCHECK(!failed());
-  auto* module = native_module_->module();
 
+  std::vector<int> recompilation_functions;
   base::MutexGuard guard(&callbacks_mutex_);
+
   // Ensure that we don't trigger recompilation if another recompilation is
   // already happening.
   DCHECK_EQ(0, outstanding_recompilation_functions_);
-  int start = module->num_imported_functions;
-  int end = start + module->num_declared_functions;
-  for (int function_index = start; function_index < end; function_index++) {
-    int slot_index = function_index - start;
-    DCHECK_LT(slot_index, compilation_progress_.size());
-    ExecutionTier reached_tier =
-        ReachedTierField::decode(compilation_progress_[slot_index]);
-    if (reached_tier != tier) {
-      outstanding_recompilation_functions_++;
-    }
+  // If compilation hasn't started yet then code would be keep as tiered-down
+  // and don't need to recompile.
+  if (compilation_progress_.size() > 0) {
+    recompilation_functions = native_module_->GetFunctionsToRecompile(tier);
+    outstanding_recompilation_functions_ += recompilation_functions.size();
+    DCHECK_LE(0, outstanding_recompilation_functions_);
+    DCHECK_LE(outstanding_recompilation_functions_,
+              module->num_declared_functions);
   }
-  DCHECK_LE(0, outstanding_recompilation_functions_);
-  DCHECK_LE(outstanding_recompilation_functions_,
-            module->num_declared_functions);
 
   // Trigger callbacks if module needs no recompilation.
   if (outstanding_recompilation_functions_ == 0) {
@@ -2531,6 +2530,8 @@ void CompilationStateImpl::InitializeRecompilationProgress(ExecutionTier tier) {
       callback(CompilationEvent::kFinishedRecompilation);
     }
   }
+
+  return recompilation_functions;
 }
 
 void CompilationStateImpl::AddCallback(CompilationState::callback_t callback) {
@@ -2674,8 +2675,7 @@ void CompilationStateImpl::OnFinishedUnits(Vector<WasmCode*> code_vector) {
       // counter once a function reaches Liftoff.
       if (outstanding_recompilation_functions_ > 0) {
         // TODO(duongn): extend this logic for tier up.
-        if (code->tier() == ExecutionTier::kLiftoff &&
-            reached_tier != ExecutionTier::kLiftoff) {
+        if (code->requested_tier() == ExecutionTier::kLiftoff) {
           outstanding_recompilation_functions_--;
           // Update function's compilation progress.
           compilation_progress_[slot_index] = ReachedTierField::update(
