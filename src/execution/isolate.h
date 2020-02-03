@@ -1063,7 +1063,8 @@ class Isolate final : private HiddenFactory {
 
   THREAD_LOCAL_TOP_ACCESSOR(ExternalCallbackScope*, external_callback_scope)
 
-  THREAD_LOCAL_TOP_ACCESSOR(StateTag, current_vm_state)
+  void set_current_vm_state(StateTag state);
+  StateTag current_vm_state() const;
 
   void SetData(uint32_t slot, void* data) {
     DCHECK_LT(slot, Internals::kNumIsolateDataSlots);

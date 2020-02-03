@@ -85,6 +85,7 @@ class V8InspectorImpl : public V8Inspector {
   void resetContextGroup(int contextGroupId) override;
   void idleStarted() override;
   void idleFinished() override;
+  void threadStateChanged(v8::StateTag state) override;
   unsigned exceptionThrown(v8::Local<v8::Context>, const StringView& message,
                            v8::Local<v8::Value> exception,
                            const StringView& detailedMessage,

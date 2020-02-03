@@ -125,6 +125,7 @@ class V8RuntimeAgentImpl : public protocol::Runtime::Backend {
   void reset();
   void reportExecutionContextCreated(InspectedContext*);
   void reportExecutionContextDestroyed(InspectedContext*);
+  void reportThreadStateChanged(v8::StateTag);
   void inspect(std::unique_ptr<protocol::Runtime::RemoteObject> objectToInspect,
                std::unique_ptr<protocol::DictionaryValue> hints);
   void messageAdded(V8ConsoleMessage*);
@@ -143,6 +144,8 @@ class V8RuntimeAgentImpl : public protocol::Runtime::Backend {
   protocol::Runtime::Frontend m_frontend;
   V8InspectorImpl* m_inspector;
   bool m_enabled;
+  String16 m_threadState =
+      protocol::Runtime::ThreadStateChanged::StateEnum::Running;
   std::unordered_map<String16, std::unique_ptr<v8::Global<v8::Script>>>
       m_compiledScripts;
 

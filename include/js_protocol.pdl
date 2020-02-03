@@ -1536,6 +1536,15 @@ domain Runtime
       RemoteObject object
       object hints
 
+  # Issued when the thread state changes.
+  event threadStateChanged
+    parameters
+      # State of the main thread.
+      enum state
+        idle
+        running
+        atomics_wait
+
 # This domain is deprecated.
 deprecated domain Schema
 
