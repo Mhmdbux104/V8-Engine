@@ -136,6 +136,23 @@
       "revId": "228f23e4634bcdf0b594ebfd4f655979aeb781fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d3a95ab_6b6d51f0",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1793,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-03T12:22:02Z",
+      "side": 1,
+      "message": "I doubt that truncating semantics is correct here.",
+      "revId": "228f23e4634bcdf0b594ebfd4f655979aeb781fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
