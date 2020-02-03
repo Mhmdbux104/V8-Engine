@@ -1576,6 +1576,10 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       CheckTypeIs(node, Type::BigInt());
       break;
 
+    case IrOpcode::kFastApiCall:
+      // TODO(mslekova): what are the constraints on these?
+      break;
+
     // Machine operators
     // -----------------------
     case IrOpcode::kLoad:

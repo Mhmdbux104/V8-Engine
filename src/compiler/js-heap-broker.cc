@@ -226,6 +226,8 @@ class FunctionTemplateInfoData : public HeapObjectData {
 
   void SerializeCallCode(JSHeapBroker* broker);
   CallHandlerInfoData* call_code() const { return call_code_; }
+  Address c_function() const { return c_function_; }
+  const CFunctionInfo* c_signature() const { return c_signature_; }
   KnownReceiversMap& known_receivers() { return known_receivers_; }
 
  private:
@@ -234,6 +236,8 @@ class FunctionTemplateInfoData : public HeapObjectData {
   bool has_call_code_ = false;
 
   CallHandlerInfoData* call_code_ = nullptr;
+  Address c_function_;
+  const CFunctionInfo* c_signature_ = nullptr;
   KnownReceiversMap known_receivers_;
 };
 
@@ -257,6 +261,7 @@ FunctionTemplateInfoData::FunctionTemplateInfoData(
     JSHeapBroker* broker, ObjectData** storage,
     Handle<FunctionTemplateInfo> object)
     : HeapObjectData(broker, storage, object),
+      c_function_(v8::ToCData<Address>(object->GetCFunction())),
       known_receivers_(broker->zone()) {
   auto function_template_info = Handle<FunctionTemplateInfo>::cast(object);
   is_signature_undefined_ =
@@ -299,6 +304,10 @@ void FunctionTemplateInfoData::SerializeCallCode(JSHeapBroker* broker) {
   call_code_ = broker->GetOrCreateData(function_template_info->call_code())
                    ->AsCallHandlerInfo();
   call_code_->Serialize(broker);
+
+  c_function_ = v8::ToCData<Address>(function_template_info->GetCFunction());
+  c_signature_ = reinterpret_cast<CFunctionInfo*>(
+      v8::ToCData<Address>(function_template_info->GetCSignature()));
 }
 
 void CallHandlerInfoData::Serialize(JSHeapBroker* broker) {
@@ -3674,6 +3683,20 @@ Address CallHandlerInfoRef::callback() const {
     return v8::ToCData<Address>(object()->callback());
   }
   return HeapObjectRef::data()->AsCallHandlerInfo()->callback();
+}
+
+Address FunctionTemplateInfoRef::c_function() const {
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    return v8::ToCData<Address>(object()->GetCFunction());
+  }
+  return HeapObjectRef::data()->AsFunctionTemplateInfo()->c_function();
+}
+
+const CFunctionInfo* FunctionTemplateInfoRef::c_signature() const {
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    return v8::ToCData<CFunctionInfo*>(object()->GetCSignature());
+  }
+  return HeapObjectRef::data()->AsFunctionTemplateInfo()->c_signature();
 }
 
 bool StringRef::IsSeqString() const {
