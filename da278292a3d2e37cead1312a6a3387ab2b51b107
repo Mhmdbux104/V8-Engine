@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1d9e7730_51efebe1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-02-03T19:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b120c9a_4ad6fa3c",
+      "range": {
+        "startLine": 728,
+        "startChar": 25,
+        "endLine": 728,
+        "endChar": 33
+      },
+      "revId": "da278292a3d2e37cead1312a6a3387ab2b51b107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8735d8b2_5505472a",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-03T13:46:41Z",
       "side": 1,
       "message": "can you extract these to something like AllocateModuleFunctionDeclaration (etc.) to parallel the \"record\" methods below? Then we could also extract the sizes into constants and DCHECK that we increment the array index by the right amount.",
+      "range": {
+        "startLine": 746,
+        "startChar": 0,
+        "endLine": 756,
+        "endChar": 63
+      },
+      "revId": "da278292a3d2e37cead1312a6a3387ab2b51b107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2774935_6533a812",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-02-03T19:05:25Z",
+      "side": 1,
+      "message": "Extracting this into helper functions requires a gazillion local variables (data, generator, f, var, isolate) to be passed over, making it seem even more complex than it already is.... What about DCHECKing at the end that the entire array was filled at the end, and possibly in between that we indeed allocate as many as we predeclared?",
+      "parentUuid": "8735d8b2_5505472a",
       "range": {
         "startLine": 746,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7afb768b_1dc61b64",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-02-03T19:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9761b467_11b8f651",
+      "range": {
+        "startLine": 796,
+        "startChar": 58,
+        "endLine": 796,
+        "endChar": 59
+      },
+      "revId": "da278292a3d2e37cead1312a6a3387ab2b51b107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4eeee7f_3576f0a4",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "da278292a3d2e37cead1312a6a3387ab2b51b107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "678aa3b6_4d44006c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-02-03T19:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4eeee7f_3576f0a4",
+      "range": {
+        "startLine": 806,
+        "startChar": 6,
+        "endLine": 806,
+        "endChar": 14
+      },
+      "revId": "da278292a3d2e37cead1312a6a3387ab2b51b107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "467ca66b_74a6d806",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-02-03T19:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0422398a_2ff39f9e",
+      "range": {
+        "startLine": 1185,
+        "startChar": 6,
+        "endLine": 1186,
+        "endChar": 41
+      },
+      "revId": "da278292a3d2e37cead1312a6a3387ab2b51b107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16cc1b33_c691223f",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 6
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "385dfafe_3e6c3252",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1418,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-02-03T19:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16cc1b33_c691223f",
+      "range": {
+        "startLine": 1418,
+        "startChar": 6,
+        "endLine": 1418,
+        "endChar": 17
+      },
+      "revId": "da278292a3d2e37cead1312a6a3387ab2b51b107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce66deea_637870f9",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 6
@@ -160,6 +304,30 @@
       "revId": "da278292a3d2e37cead1312a6a3387ab2b51b107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd0bad49_0ccc8452",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1494,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-02-03T19:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce66deea_637870f9",
+      "range": {
+        "startLine": 1494,
+        "startChar": 8,
+        "endLine": 1494,
+        "endChar": 12
+      },
+      "revId": "da278292a3d2e37cead1312a6a3387ab2b51b107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
