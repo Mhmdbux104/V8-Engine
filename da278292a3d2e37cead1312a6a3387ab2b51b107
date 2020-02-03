@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b120c9a_4ad6fa3c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-03T13:46:41Z",
+      "side": 1,
+      "message": "very nitty nit: Top-level is two words, so this should be TopLevel",
+      "range": {
+        "startLine": 728,
+        "startChar": 25,
+        "endLine": 728,
+        "endChar": 33
+      },
+      "revId": "da278292a3d2e37cead1312a6a3387ab2b51b107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8735d8b2_5505472a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-03T13:46:41Z",
+      "side": 1,
+      "message": "can you extract these to something like AllocateModuleFunctionDeclaration (etc.) to parallel the \"record\" methods below? Then we could also extract the sizes into constants and DCHECK that we increment the array index by the right amount.",
+      "range": {
+        "startLine": 746,
+        "startChar": 0,
+        "endLine": 756,
+        "endChar": 63
+      },
+      "revId": "da278292a3d2e37cead1312a6a3387ab2b51b107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9761b467_11b8f651",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-03T13:46:41Z",
+      "side": 1,
+      "message": "as above, these would be better extracted as constants (and DCHECKed against the length of the data added for each var during allocation)",
+      "range": {
+        "startLine": 796,
+        "startChar": 58,
+        "endLine": 796,
+        "endChar": 59
+      },
+      "revId": "da278292a3d2e37cead1312a6a3387ab2b51b107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4eeee7f_3576f0a4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-03T13:46:41Z",
+      "side": 1,
+      "message": "nit: entry_slots? array_length? maybe best to avoid the word \"entry\" since we use it for the constant pool already...",
+      "range": {
+        "startLine": 806,
+        "startChar": 6,
+        "endLine": 806,
+        "endChar": 14
+      },
+      "revId": "da278292a3d2e37cead1312a6a3387ab2b51b107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0422398a_2ff39f9e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-03T13:46:41Z",
+      "side": 1,
+      "message": "Does this deserve to be its own method? Something like \"NeedsContextInitialization\"?",
+      "range": {
+        "startLine": 1185,
+        "startChar": 6,
+        "endLine": 1186,
+        "endChar": 41
+      },
+      "revId": "da278292a3d2e37cead1312a6a3387ab2b51b107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16cc1b33_c691223f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1418,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-03T13:46:41Z",
+      "side": 1,
+      "message": "nit: here and above, dedupe with VariableLocation::UNALLOCATED?",
+      "range": {
+        "startLine": 1418,
+        "startChar": 6,
+        "endLine": 1418,
+        "endChar": 17
+      },
+      "revId": "da278292a3d2e37cead1312a6a3387ab2b51b107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce66deea_637870f9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1494,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-03T13:46:41Z",
+      "side": 1,
+      "message": "DCHECK IsVariableDeclaration",
+      "range": {
+        "startLine": 1494,
+        "startChar": 8,
+        "endLine": 1494,
+        "endChar": 12
+      },
+      "revId": "da278292a3d2e37cead1312a6a3387ab2b51b107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
