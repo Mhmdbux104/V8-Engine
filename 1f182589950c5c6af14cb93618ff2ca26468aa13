@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6ca7445c_c0525138",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2117,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-02-03T12:58:06Z",
+      "side": 1,
+      "message": "Sorry, this is a leftover - I was trying to figure out whether we have test-coverage for this case.",
+      "parentUuid": "e177ec6c_5596d915",
+      "revId": "1f182589950c5c6af14cb93618ff2ca26468aa13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "062642ec_1450cc1a",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 14
@@ -33,6 +51,24 @@
       "revId": "1f182589950c5c6af14cb93618ff2ca26468aa13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad61c6de_12719be7",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-02-03T12:58:06Z",
+      "side": 1,
+      "message": "This is here to ensure that a \"break-on-exception\" breakpoint can terminate execution (and prevent the exception from being thrown). I\u0027ve moved the handling into OnThrow and added a return value to make it more local.",
+      "parentUuid": "062642ec_1450cc1a",
+      "revId": "1f182589950c5c6af14cb93618ff2ca26468aa13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
