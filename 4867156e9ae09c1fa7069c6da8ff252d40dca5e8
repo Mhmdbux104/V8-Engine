@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fef630b_34c0a9cb",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1740,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-02-03T14:38:32Z",
+      "side": 1,
+      "message": "How about adding a UNREACHABLE(); for the Uint64 and Float64 case?",
+      "revId": "4867156e9ae09c1fa7069c6da8ff252d40dca5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c6c480b_1b13006d",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3681,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-02-03T14:38:32Z",
+      "side": 1,
+      "message": "Cool, but I think you can follow the customary ordering of doing the actual graph change last. So you\u0027ll end up with:\n\n...\nTypeFastApiCall(node, SignatureOf(node-\u003eop()));\nif (lower()) {\n  (void) VisitFastApiCall(node);\n}",
+      "revId": "4867156e9ae09c1fa7069c6da8ff252d40dca5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0036edd5_73b62121",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1580,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-02-03T14:38:32Z",
+      "side": 1,
+      "message": "Good point. I think the TODO can be a little more descriptive, for example you might want to verify that the input types are conformant with the c_signature.",
+      "revId": "4867156e9ae09c1fa7069c6da8ff252d40dca5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
