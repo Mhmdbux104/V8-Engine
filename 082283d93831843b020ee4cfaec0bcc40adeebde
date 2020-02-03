@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66f79595_6642a227",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-03T10:52:35Z",
+      "side": 1,
+      "message": "Why is this CL *undoing* the re-format done in https://crrev.com/c/2026730? Can you please update your system (depot tools, gclient sync), and run \"git cl format\" again? This change should disappear. Otherwise, please include machenbach@ to clarify why this goes back and forth.",
+      "revId": "082283d93831843b020ee4cfaec0bcc40adeebde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
