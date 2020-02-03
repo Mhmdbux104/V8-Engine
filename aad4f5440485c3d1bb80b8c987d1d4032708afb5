@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2a30171_f96c96e7",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-02-03T13:31:34Z",
+      "side": 1,
+      "message": "MUST_USE_RESULT",
+      "revId": "aad4f5440485c3d1bb80b8c987d1d4032708afb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
