@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cf39fa9_317c3a4a",
+        "filename": "include/v8config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-03T12:03:45Z",
+      "side": 1,
+      "message": "Can you add a short comment saying why we need this, ideally linking some page describing the missing support of VS2015?",
+      "revId": "127a96549048b2b23917caa8b10077a464364628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
