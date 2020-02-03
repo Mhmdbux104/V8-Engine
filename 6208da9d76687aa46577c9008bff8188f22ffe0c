@@ -16,6 +16,24 @@
       "revId": "6208da9d76687aa46577c9008bff8188f22ffe0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "474e303e_ee9ed64b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2440,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-03T12:20:55Z",
+      "side": 1,
+      "message": "Yes, this indeed looks like a bug. The proposed fix looks ok: Just return the vector of functions to tier down.",
+      "parentUuid": "14fc24d0_212bec2b",
+      "revId": "6208da9d76687aa46577c9008bff8188f22ffe0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
