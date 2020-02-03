@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "543ffc7f_71b5d483",
+        "filename": "src/heap/finalization-group-cleanup-task.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-03T09:31:11Z",
+      "side": 1,
+      "message": "I think this enum is unused, please remove.",
+      "revId": "fd90a3d6e8ed38e1eeedd41745c2ae608bb73885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb989d75_5fa4dc97",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6017,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-03T09:31:11Z",
+      "side": 1,
+      "message": "I\u0027m not sure you need all this logic and the event type. cCan\u0027t you just clear the running task id at the end of the running task then do:\n\nif (!has_dirty_finalization_groups \u0026\u0026 is_cleanup_task_posted) {\n  // clear and abort\n} else if (has_dirty_finalization_groups) {\n  // repost\n}\n\nI think this would be simpler.",
+      "revId": "fd90a3d6e8ed38e1eeedd41745c2ae608bb73885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98f0c03f_d9057dbf",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6067,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-03T09:31:11Z",
+      "side": 1,
+      "message": "could you add a helper for has_dirty_js_finalization_groups()",
+      "revId": "fd90a3d6e8ed38e1eeedd41745c2ae608bb73885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
