@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d8de34a6_44a9f5cc",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-03T13:16:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d92a7db_ea55b9b7",
+      "range": {
+        "startLine": 889,
+        "startChar": 49,
+        "endLine": 889,
+        "endChar": 54
+      },
+      "revId": "228f23e4634bcdf0b594ebfd4f655979aeb781fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "238bdf4d_710976d5",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "71eb9c6f_7b364fa6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-03T13:16:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "238bdf4d_710976d5",
+      "range": {
+        "startLine": 894,
+        "startChar": 32,
+        "endLine": 894,
+        "endChar": 50
+      },
+      "revId": "228f23e4634bcdf0b594ebfd4f655979aeb781fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ab2d151_331562c4",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 2
@@ -59,6 +107,24 @@
       "writtenOn": "2020-02-03T11:30:59Z",
       "side": 1,
       "message": "What about kFunctionArgCount?",
+      "revId": "228f23e4634bcdf0b594ebfd4f655979aeb781fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "031c02eb_69001da9",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-03T13:16:59Z",
+      "side": 1,
+      "message": "It\u0027s initialized when i \u003d\u003d 0 in the loop above.",
+      "parentUuid": "3ab2d151_331562c4",
       "revId": "228f23e4634bcdf0b594ebfd4f655979aeb781fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "442ceef3_15305f7a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-03T13:16:59Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "b8b32e4c_9c1d254e",
+      "revId": "228f23e4634bcdf0b594ebfd4f655979aeb781fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c357ff00_7bfdac8e",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 2
@@ -93,6 +177,24 @@
       "writtenOn": "2020-02-03T11:30:59Z",
       "side": 1,
       "message": "Please add a comment here on why it does nothing for other types.",
+      "revId": "228f23e4634bcdf0b594ebfd4f655979aeb781fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a84a6a44_273df6d7",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-03T13:16:59Z",
+      "side": 1,
+      "message": "Came up with a better name for the method - ConvertArgumentIfJSWrapper.",
+      "parentUuid": "c357ff00_7bfdac8e",
       "revId": "228f23e4634bcdf0b594ebfd4f655979aeb781fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -113,6 +215,24 @@
       "revId": "228f23e4634bcdf0b594ebfd4f655979aeb781fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c26529b7_2340a0e1",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3557,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-03T13:16:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "672ef862_87f612ef",
+      "revId": "228f23e4634bcdf0b594ebfd4f655979aeb781fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "8799d001_ca4ec5c1",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3559,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-03T13:16:59Z",
+      "side": 1,
+      "message": "Done modulo the coinciding check - they are not stored in the node, so I\u0027m not sure what you mean by \"which can then DCHECK that they coincide with those in the node\".",
+      "parentUuid": "5d03285c_6850a0d8",
+      "range": {
+        "startLine": 3559,
+        "startChar": 48,
+        "endLine": 3559,
+        "endChar": 71
+      },
+      "revId": "228f23e4634bcdf0b594ebfd4f655979aeb781fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d3a95ab_6b6d51f0",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 2
@@ -150,6 +294,24 @@
       "writtenOn": "2020-02-03T12:22:02Z",
       "side": 1,
       "message": "I doubt that truncating semantics is correct here.",
+      "revId": "228f23e4634bcdf0b594ebfd4f655979aeb781fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fba4431_c18caaf5",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1793,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-03T13:16:59Z",
+      "side": 1,
+      "message": "That\u0027s what is used in {VisitCall} too. If you look into the internals of the {TruncatingUseInfoFromRepresentation} function, it does an actual truncation only in the cases kFloat64\nkWord32\nfrom the ones this CL is supporting. Let\u0027s discuss with Nico what would be a possible better semantics.",
+      "parentUuid": "9d3a95ab_6b6d51f0",
       "revId": "228f23e4634bcdf0b594ebfd4f655979aeb781fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
