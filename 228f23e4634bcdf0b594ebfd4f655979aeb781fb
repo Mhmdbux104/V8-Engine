@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d92a7db_ea55b9b7",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-03T11:30:59Z",
+      "side": 1,
+      "message": "I\u0027d call this \"inputs\".",
+      "range": {
+        "startLine": 889,
+        "startChar": 49,
+        "endLine": 889,
+        "endChar": 54
+      },
+      "revId": "228f23e4634bcdf0b594ebfd4f655979aeb781fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "238bdf4d_710976d5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-03T11:30:59Z",
+      "side": 1,
+      "message": "\u003c ValueInputCount()\nThen you don\u0027t need to add that function.",
+      "range": {
+        "startLine": 894,
+        "startChar": 32,
+        "endLine": 894,
+        "endChar": 50
+      },
+      "revId": "228f23e4634bcdf0b594ebfd4f655979aeb781fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ab2d151_331562c4",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-03T11:30:59Z",
+      "side": 1,
+      "message": "What about kFunctionArgCount?",
+      "revId": "228f23e4634bcdf0b594ebfd4f655979aeb781fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8b32e4c_9c1d254e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-03T11:30:59Z",
+      "side": 1,
+      "message": "We know the offset statically so we should probably be using LoadField.",
+      "revId": "228f23e4634bcdf0b594ebfd4f655979aeb781fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c357ff00_7bfdac8e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-03T11:30:59Z",
+      "side": 1,
+      "message": "Please add a comment here on why it does nothing for other types.",
+      "revId": "228f23e4634bcdf0b594ebfd4f655979aeb781fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "672ef862_87f612ef",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3557,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-03T11:30:59Z",
+      "side": 1,
+      "message": "Is the signature optional? If not we should have a CHECK_NOT_NULL(c_signature) here instead of the condition.",
+      "revId": "228f23e4634bcdf0b594ebfd4f655979aeb781fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d03285c_6850a0d8",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3559,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-03T11:30:59Z",
+      "side": 1,
+      "message": "We will never want to call this method with other arguments, right? It makes more sense to me to pass them to the constructor (which can then DCHECK that they coincide with those in the node and are non-null).",
+      "range": {
+        "startLine": 3559,
+        "startChar": 48,
+        "endLine": 3559,
+        "endChar": 71
+      },
+      "revId": "228f23e4634bcdf0b594ebfd4f655979aeb781fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
