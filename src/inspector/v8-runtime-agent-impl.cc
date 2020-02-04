@@ -782,6 +782,8 @@ Response V8RuntimeAgentImpl::enable() {
   for (const auto& message : storage->messages()) {
     if (!reportMessage(message.get(), false)) break;
   }
+  m_frontend.threadStateChanged(m_threadState);
+  m_frontend.flush();
   return Response::OK();
 }
 
@@ -835,6 +837,38 @@ void V8RuntimeAgentImpl::reportExecutionContextDestroyed(
     context->setReported(m_session->sessionId(), false);
     m_frontend.executionContextDestroyed(context->contextId());
   }
+}
+
+namespace {
+
+String16 ThreadStateFromTag(v8::StateTag state) {
+  switch (state) {
+    case v8::JS:
+    case v8::GC:
+    case v8::PARSER:
+    case v8::BYTECODE_COMPILER:
+    case v8::COMPILER:
+    case v8::OTHER:
+    case v8::EXTERNAL:
+      return protocol::Runtime::ThreadStateChanged::StateEnum::Running;
+    case v8::ATOMICS_WAIT:
+      return protocol::Runtime::ThreadStateChanged::StateEnum::Atomics_wait;
+    case v8::IDLE:
+      return protocol::Runtime::ThreadStateChanged::StateEnum::Idle;
+  }
+}
+
+}  // namespace
+
+void V8RuntimeAgentImpl::reportThreadStateChanged(v8::StateTag state) {
+  // Always store the thread state so that it can be sent when enable() is
+  // called, but only send a notification when enabled and it actually changed.
+  String16 newState = ThreadStateFromTag(state);
+  if (m_enabled && newState != m_threadState) {
+    m_frontend.threadStateChanged(newState);
+    m_frontend.flush();
+  }
+  m_threadState = newState;
 }
 
 void V8RuntimeAgentImpl::inspect(

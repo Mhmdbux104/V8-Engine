@@ -4362,7 +4362,6 @@ void Isolate::PrintWithTimestamp(const char* format, ...) {
 }
 
 void Isolate::SetIdle(bool is_idle) {
-  if (!is_profiling()) return;
   StateTag state = current_vm_state();
   DCHECK(state == EXTERNAL || state == IDLE);
   if (js_entry_sp() != kNullAddress) return;
@@ -4524,6 +4523,15 @@ void Isolate::RemoveCodeMemoryChunk(MemoryChunk* chunk) {
   // Atomically switch out the pointer
   SetCodePages(new_code_pages);
 #endif  // !defined(V8_TARGET_ARCH_ARM)
+}
+
+void Isolate::set_current_vm_state(StateTag state) {
+  thread_local_top()->current_vm_state_ = state;
+  if (inspector_) inspector_->threadStateChanged(state);
+}
+
+StateTag Isolate::current_vm_state() const {
+  return thread_local_top()->current_vm_state_;
 }
 
 #undef TRACE_ISOLATE
