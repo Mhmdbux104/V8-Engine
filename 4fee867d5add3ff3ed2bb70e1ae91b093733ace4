@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cf9e285_c998be2f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-04T11:12:48Z",
+      "side": 1,
+      "message": "It would be fine to make this a DCHECK_NE since you\u0027re checking it already at the only callsite.",
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "586b0ce1_d365eefe",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-04T11:12:48Z",
+      "side": 1,
+      "message": "This can be private.",
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d90159cb_aad3b2fc",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-04T11:12:48Z",
+      "side": 1,
+      "message": "Please make them const.",
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49157790_e43bf397",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3560,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-04T11:12:48Z",
+      "side": 1,
+      "message": "Please move this into the branch.",
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

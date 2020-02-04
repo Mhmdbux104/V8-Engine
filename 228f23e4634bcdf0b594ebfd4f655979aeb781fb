@@ -131,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "d55119c4_151fa27b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-04T11:12:48Z",
+      "side": 1,
+      "message": "I had tought that you were forgetting to add it to the index in these two assignments, but it turns out to be correct because \"kEffectControlCount - 1\" covers the function arg. This is a little hard to read. How about creating nodes with size 0 and then using emplace_back()?\n\nnodes.emplace_back(function_node);\nloop ... \n  nodes.emplace_back(something);\n...\nnodes.emplace_back(effect());\nnodes.emplace_back(control());\n\n\nThen you can get rid of some of the constants as well.",
+      "parentUuid": "031c02eb_69001da9",
+      "revId": "228f23e4634bcdf0b594ebfd4f655979aeb781fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b8b32e4c_9c1d254e",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 2
@@ -271,6 +289,30 @@
       "side": 1,
       "message": "Done modulo the coinciding check - they are not stored in the node, so I\u0027m not sure what you mean by \"which can then DCHECK that they coincide with those in the node\".",
       "parentUuid": "5d03285c_6850a0d8",
+      "range": {
+        "startLine": 3559,
+        "startChar": 48,
+        "endLine": 3559,
+        "endChar": 71
+      },
+      "revId": "228f23e4634bcdf0b594ebfd4f655979aeb781fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3df63485_eafeb2b8",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3559,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-04T11:12:48Z",
+      "side": 1,
+      "message": "There is a relationship between the node and the c_function \u0026 c_signature pair, namely the latter are extracted from the SFI that in turn was obtained from the node (depending on whether the node\u0027s target input is a JSFunction constant or a CreateClosure). But I realize now that the DCHECK would look a little complex, so feel free to skip it.",
+      "parentUuid": "8799d001_ca4ec5c1",
       "range": {
         "startLine": 3559,
         "startChar": 48,
