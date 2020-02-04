@@ -19,6 +19,167 @@
     },
     {
       "key": {
+        "uuid": "514ef2f5_e27164f9",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-04T12:22:10Z",
+      "side": 1,
+      "message": "nit: don\u0027t call these \"FooBit\", \"None, IsArray, IsStrict\" are fine.",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f98b9797_2d0e2ae2",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-04T12:22:10Z",
+      "side": 1,
+      "message": "should this be shifted, or are you relying on alignment? If it\u0027s the latter, should you CHECK that the lower bits of the pointer are zero?",
+      "range": {
+        "startLine": 37,
+        "startChar": 21,
+        "endLine": 37,
+        "endChar": 67
+      },
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfdb901a_d06eec9f",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-04T12:22:10Z",
+      "side": 1,
+      "message": "Does this need to be masked? Shouldn\u0027t it CHECK instead that the type fits in the mask?",
+      "range": {
+        "startLine": 44,
+        "startChar": 58,
+        "endLine": 44,
+        "endChar": 67
+      },
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ecdde64_a860444b",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-04T12:22:10Z",
+      "side": 1,
+      "message": "if everything above the type in the payload is zero, then you also don\u0027t need this mask. Might be worth keeping it to stay defensive though.",
+      "range": {
+        "startLine": 53,
+        "startChar": 41,
+        "endLine": 53,
+        "endChar": 50
+      },
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05e59167_b0d02820",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-04T12:22:10Z",
+      "side": 1,
+      "message": "why not simply 3, same as the wrapper type info? Or, if you want fast byte-aligned access, 8? Putting it in the msb of the pointer may make constant initialization more expensive (because it has to embed a full 64-bit constant in the assembly)",
+      "range": {
+        "startLine": 67,
+        "startChar": 45,
+        "endLine": 67,
+        "endChar": 78
+      },
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5a353ac_4ad8bdf0",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-04T12:22:10Z",
+      "side": 1,
+      "message": "these should probably all go into an internal namespace",
+      "range": {
+        "startLine": 96,
+        "startChar": 7,
+        "endLine": 96,
+        "endChar": 15
+      },
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9918a502_5751248c",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-04T12:22:10Z",
+      "side": 1,
+      "message": "should this constructor be private?",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 65
+      },
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4cf9e285_c998be2f",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 7
