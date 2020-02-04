@@ -255,6 +255,23 @@ void V8InspectorImpl::idleStarted() { m_isolate->SetIdle(true); }
 
 void V8InspectorImpl::idleFinished() { m_isolate->SetIdle(false); }
 
+void V8InspectorImpl::threadStateChanged(v8::StateTag state) {
+  // For the idle state, there might not be a current context, so send the
+  // notification to all sessions. Idle vs. running is really per-isolate, not
+  // per-context anyway.
+  if (!m_isolate->InContext()) {
+    forAllSessions([state](V8InspectorSessionImpl* session) {
+      session->runtimeAgent()->reportThreadStateChanged(state);
+    });
+    return;
+  }
+  v8::HandleScope handleScope(m_isolate);
+  int groupId = contextGroupId(m_isolate->GetCurrentContext());
+  forEachSession(groupId, [state](V8InspectorSessionImpl* session) {
+    session->runtimeAgent()->reportThreadStateChanged(state);
+  });
+}
+
 unsigned V8InspectorImpl::exceptionThrown(
     v8::Local<v8::Context> context, const StringView& message,
     v8::Local<v8::Value> exception, const StringView& detailedMessage,
@@ -422,6 +439,15 @@ void V8InspectorImpl::forEachSession(
     if (it == m_sessions.end()) continue;
     auto sessionIt = it->second.find(sessionId);
     if (sessionIt != it->second.end()) callback(sessionIt->second);
+  }
+}
+
+void V8InspectorImpl::forAllSessions(
+    const std::function<void(V8InspectorSessionImpl*)>& callback) {
+  for (auto& group : m_sessions) {
+    for (auto& session_pair : group.second) {
+      callback(session_pair.second);
+    }
   }
 }
 
