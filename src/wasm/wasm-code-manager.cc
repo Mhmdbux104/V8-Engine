@@ -1075,6 +1075,23 @@ WasmCode* NativeModule::PublishCodeLocked(std::unique_ptr<WasmCode> code) {
   return result;
 }
 
+std::vector<int> NativeModule::GetFunctionsToRecompile(ExecutionTier tier) {
+  std::vector<int> results;
+  {
+    base::MutexGuard guard(&allocation_mutex_);
+    int start = module()->num_imported_functions;
+    int end = num_functions();
+    for (int func_index = start; func_index < end; func_index++) {
+      uint32_t slot_idx = declared_function_index(module(), func_index);
+      WasmCode* code = code_table_[slot_idx];
+      if (!code || code->tier() != tier) {
+        results.push_back(func_index);
+      }
+    }
+  }
+  return results;
+}
+
 WasmCode* NativeModule::AddDeserializedCode(
     uint32_t index, Vector<const byte> instructions, uint32_t stack_slots,
     uint32_t tagged_parameter_slots, size_t safepoint_table_offset,
@@ -1792,9 +1809,12 @@ bool NativeModule::IsRedirectedToInterpreter(uint32_t func_index) {
 }
 
 void NativeModule::TierDown(Isolate* isolate) {
+  // Do not tier down asm.js.
+  if (module()->origin != kWasmOrigin) return;
   // Set the flag.
   {
     base::MutexGuard lock(&allocation_mutex_);
+    if (tier_down_) return;
     tier_down_ = true;
   }
   // Tier down all functions.

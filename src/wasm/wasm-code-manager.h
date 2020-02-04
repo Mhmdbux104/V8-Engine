@@ -430,6 +430,9 @@ class V8_EXPORT_PRIVATE NativeModule final {
       OwnedVector<const byte> source_position_table, WasmCode::Kind kind,
       ExecutionTier tier);
 
+  // Return a vector of function index that need to recompile to tier.
+  std::vector<int> GetFunctionsToRecompile(ExecutionTier tier);
+
   // Adds anonymous code for testing purposes.
   WasmCode* AddCodeForTesting(Handle<Code> code);
 
