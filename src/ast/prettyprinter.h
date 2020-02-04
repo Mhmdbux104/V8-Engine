@@ -19,7 +19,8 @@ class IncrementalStringBuilder;  // to avoid including string-builder-inl.h
 
 class CallPrinter final : public AstVisitor<CallPrinter> {
  public:
-  explicit CallPrinter(Isolate* isolate, bool is_user_js);
+  explicit CallPrinter(Isolate* isolate, bool is_user_js,
+                       bool is_spread_args = false);
   ~CallPrinter();
 
   // The following routine prints the node with position |position| into a
@@ -33,6 +34,7 @@ class CallPrinter final : public AstVisitor<CallPrinter> {
     kCallAndAsyncIterator
   };
   ErrorHint GetErrorHint() const;
+  Expression* spread_arg() const { return spread_arg_; }
   ObjectLiteralProperty* destructuring_prop() const {
     return destructuring_prop_;
   }
@@ -59,11 +61,13 @@ class CallPrinter final : public AstVisitor<CallPrinter> {
   bool found_;
   bool done_;
   bool is_user_js_;
+  bool is_error_in_spread_args_;
   bool is_iterator_error_;
   bool is_async_iterator_error_;
   bool is_call_error_;
   ObjectLiteralProperty* destructuring_prop_;
   Assignment* destructuring_assignment_;
+  Expression* spread_arg_;
   FunctionKind function_kind_;
   DEFINE_AST_VISITOR_SUBCLASS_MEMBERS();
 
