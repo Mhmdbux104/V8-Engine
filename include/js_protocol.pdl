@@ -1543,6 +1543,17 @@ domain Runtime
       RemoteObject object
       object hints
 
+  # Issued when the thread state changes. Thread state distinguishes between
+  # interesting states that the VM might be in. Issued on enable() and on every
+  # state changed while enabled.
+  event threadStateChanged
+    parameters
+      # The current state of the VM.
+      enum state
+        idle
+        running
+        atomics_wait
+
 # This domain is deprecated.
 deprecated domain Schema
 

@@ -1,0 +1,2 @@
+Checks that threadStateChanged events are emitted on Runtime.enable()
+State changed: running
