@@ -1576,6 +1576,13 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       CheckTypeIs(node, Type::BigInt());
       break;
 
+    case IrOpcode::kFastApiCall:
+      // TODO(mslekova): Add the constraints on these. For instance:
+      // - check that the function arg is an ExternalConstant;
+      // - check that the arg types are conformant with the c_signature;
+      // - check that the output tyep conforms to the c_signature.
+      break;
+
     // Machine operators
     // -----------------------
     case IrOpcode::kLoad:
