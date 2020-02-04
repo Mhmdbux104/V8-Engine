@@ -22,6 +22,7 @@ struct HandleTraits<OffThreadIsolate> {
   using HandleType = OffThreadHandle<T>;
   template <typename T>
   using MaybeHandleType = OffThreadHandle<T>;
+  using HandleScopeType = OffThreadHandleScope;
 };
 
 // HiddenOffThreadFactory parallels Isolate's HiddenFactory
@@ -49,6 +50,8 @@ class V8_EXPORT_PRIVATE OffThreadIsolate : private HiddenOffThreadFactory {
     return (
         v8::internal::OffThreadFactory*)this;  // NOLINT(readability/casting)
   }
+
+  bool has_pending_exception() { return false; }
 
   template <typename T>
   OffThreadHandle<T> Throw(OffThreadHandle<Object> exception) {
