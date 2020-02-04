@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7023a1e7_2243168b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-04T11:44:00Z",
+      "side": 1,
+      "message": "deserialization",
+      "revId": "bd36c0ccaeb49d0ff44b9deaf0fdf64dc3f7c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "779c1368_7e83c0db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-04T11:44:00Z",
+      "side": 1,
+      "message": "Note that just modifying the current system to alloc 1 chunk per object would mean the table at deserialization-time is of size `nr of objects`, not `nr of backrefs`.",
+      "revId": "bd36c0ccaeb49d0ff44b9deaf0fdf64dc3f7c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "823cc66b_6a6dd413",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-04T11:44:00Z",
+      "side": 1,
+      "message": "deserialization",
+      "revId": "bd36c0ccaeb49d0ff44b9deaf0fdf64dc3f7c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86cebed6_32dc837b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-04T11:44:00Z",
+      "side": 1,
+      "message": "Let\u0027s put this behavioral switch behind some readable config option (chunk size 0 is rather implicit and requires understanding of how the reservation system works).",
+      "revId": "bd36c0ccaeb49d0ff44b9deaf0fdf64dc3f7c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "780a8af3_d5460e9a",
+        "filename": "src/common/globals.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-04T11:44:00Z",
+      "side": 1,
+      "message": "UNREACHABLE(), or do we expect this to happen?",
+      "revId": "bd36c0ccaeb49d0ff44b9deaf0fdf64dc3f7c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e348c8c_00e90fcc",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-04T11:44:00Z",
+      "side": 1,
+      "message": "Is this a bugfix?",
+      "revId": "bd36c0ccaeb49d0ff44b9deaf0fdf64dc3f7c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4beeb787_f6e1d97d",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-04T11:44:00Z",
+      "side": 1,
+      "message": "nit: stale comment",
+      "revId": "bd36c0ccaeb49d0ff44b9deaf0fdf64dc3f7c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "215a518e_6fea86e3",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-04T11:44:00Z",
+      "side": 1,
+      "message": "q: Is this change still needed? (If so, let\u0027s go with #ifdefs here too.)",
+      "revId": "bd36c0ccaeb49d0ff44b9deaf0fdf64dc3f7c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "254f0ef7_43f73971",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-04T11:44:00Z",
+      "side": 1,
+      "message": "General q for all changes in deserializer*: are these needed, or would just setting a custom chunk size of 1 work? (More discussion of this idea in a later comment.)",
+      "revId": "bd36c0ccaeb49d0ff44b9deaf0fdf64dc3f7c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcbc8efc_8f9834ae",
+        "filename": "src/snapshot/serializer-allocator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-04T11:44:00Z",
+      "side": 1,
+      "message": "We already have the custom_chunk_size_ mechanism, wdyt about reusing that? Serializers could UseCustomChunkSize(1) in their constructor if TPH is enabled. Perhaps the rest of the system could remain unmodified this way?",
+      "revId": "bd36c0ccaeb49d0ff44b9deaf0fdf64dc3f7c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b9a8eb9_dc258cff",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-04T11:44:00Z",
+      "side": 1,
+      "message": "nit: In general, please always {} around multiline ifs.",
+      "revId": "bd36c0ccaeb49d0ff44b9deaf0fdf64dc3f7c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
