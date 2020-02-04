@@ -84,6 +84,57 @@
       "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53b90da8_054fd091",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27023,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-04T12:03:47Z",
+      "side": 1,
+      "message": "That shouldn\u0027t be needed.",
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4fc7867_e768c03c",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27101,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-04T12:03:47Z",
+      "side": 1,
+      "message": "It would be good to also test that we did/didn\u0027t deopt.",
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "796b2a3d_2f0d8add",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27103,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-04T12:03:47Z",
+      "side": 1,
+      "message": "CHECK(checker.executed)",
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
