@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71ded362_d4bfcb87",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-04T17:15:32Z",
+      "side": 1,
+      "message": "Let\u0027s replace this by \"if (bytes.begin() \u003d\u003d other.bytes.begin())\" to make this a more general fast path.\nYou could modify the comment to say that this also catches the nullptr case.",
+      "revId": "9176be8badfc4b3e28566e9696d8c765203a51f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
