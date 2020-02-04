@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c52f6441_a53db125",
+        "filename": "BUILD.gn",
+        "patchSetId": 14
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-02-04T17:28:32Z",
+      "side": 1,
+      "message": "I added finalization-group-cleanup-task.{cc,h} to BUILD.gn and git cl format insisted on formatting the entire file :(",
+      "parentUuid": "adf6826c_7b3fb89f",
+      "revId": "75dfe1a53466903ede22c0afe06ebec44b4b774a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "660eea50_3af70a4e",
         "filename": "src/heap/finalization-group-cleanup-task.cc",
         "patchSetId": 14
@@ -30,6 +48,24 @@
       "writtenOn": "2020-02-04T10:42:29Z",
       "side": 1,
       "message": "1) Can you check if this works in workers in Blink as well?\n\n2) Can you double check with the bindings folks this works in all cases? Kentaro and Yuki seemed to agree that this wouldn\u0027t work here: https://chromium-review.googlesource.com/c/chromium/src/+/1873754/10/third_party/blink/renderer/bindings/core/v8/v8_initializer.cc#559\n\nMaybe we all missed something then",
+      "revId": "75dfe1a53466903ede22c0afe06ebec44b4b774a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63242c0b_ffdf971b",
+        "filename": "src/heap/finalization-group-cleanup-task.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-02-04T17:28:32Z",
+      "side": 1,
+      "message": "1) Ack. Will check in workers.\n\n2) What Yuki and Kentaro are talking about there is how ScriptState clears the v8::Context reference and disposes PerContextData on navigation and iframe removal, so that we can\u0027t use ScriptState without first checking IsContextValid. A plain v8::Context will continue to work as long as you have a reference to it (or things on it). This is why you can still call into script on removed iframes. Yuki says something to this below your link: \"Then let\u0027s pass in the context directly to the bound callback without creating a ScriptState.\" (https://chromium-review.googlesource.com/c/chromium/src/+/1873754/10/third_party/blink/renderer/bindings/core/v8/v8_initializer.cc#560)\n\nRelatedly, for HTML integration, I think it\u0027s desirable to cancel scheduled finalizers when a context is disposed (https://github.com/whatwg/html/pull/4571#discussion_r370916508). When ScriptState disposes context for navigation or removal, it notifies V8 of the context disposal: https://cs.chromium.org/chromium/src/third_party/blink/renderer/bindings/core/v8/local_window_proxy.cc?sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d134\n\nIn this CL, FGs for the disposed context are removed from the dirty list in ContextDisposedNotification so they don\u0027t artificially keep the disposed context alive longer. In the case of removed iframes, note that the FGs may still be accessible, so future uses may put them back on the dirty list. But that\u0027s fine, just weird, like all the other removed iframe script uses.",
+      "parentUuid": "660eea50_3af70a4e",
       "revId": "75dfe1a53466903ede22c0afe06ebec44b4b774a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
