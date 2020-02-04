@@ -39,6 +39,24 @@
       "revId": "7d025e0ba6e3f297abcbefd7b5dedb3b7ab93492",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5de0a79e_2b46377f",
+        "filename": "tools/clusterfuzz/v8_mock_webassembly.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2020-02-04T12:26:10Z",
+      "side": 1,
+      "message": "lgtm",
+      "parentUuid": "7f62c759_12171cc4",
+      "revId": "7d025e0ba6e3f297abcbefd7b5dedb3b7ab93492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
