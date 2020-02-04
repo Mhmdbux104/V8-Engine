@@ -2211,6 +2211,14 @@ class LiftoffCompiler {
               __ emit_i32x4_splat(dst, src);
             });
         break;
+#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_IA32
+      case wasm::kExprI16x8Splat:
+        EmitUnOp<kWasmI32, kWasmS128>(
+            [=](LiftoffRegister dst, LiftoffRegister src) {
+              __ emit_i16x8_splat(dst, src);
+            });
+        break;
+#endif  // V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_IA32
       default:
         unsupported(decoder, kSimd, "simd");
     }

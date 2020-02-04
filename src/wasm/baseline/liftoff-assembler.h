@@ -681,6 +681,9 @@ class LiftoffAssembler : public TurboAssembler {
 
   inline void emit_f32x4_splat(LiftoffRegister dst, LiftoffRegister src);
   inline void emit_i32x4_splat(LiftoffRegister dst, LiftoffRegister src);
+#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_IA32
+  inline void emit_i16x8_splat(LiftoffRegister dst, LiftoffRegister src);
+#endif  // V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_IA32
 
   inline void StackCheck(Label* ool_code, Register limit_address);
 
