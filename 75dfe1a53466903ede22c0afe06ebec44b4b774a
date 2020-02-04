@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adf6826c_7b3fb89f",
+        "filename": "BUILD.gn",
+        "patchSetId": 14
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-02-04T10:42:29Z",
+      "side": 1,
+      "message": "unrelated changes?",
+      "revId": "75dfe1a53466903ede22c0afe06ebec44b4b774a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "660eea50_3af70a4e",
+        "filename": "src/heap/finalization-group-cleanup-task.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-02-04T10:42:29Z",
+      "side": 1,
+      "message": "1) Can you check if this works in workers in Blink as well?\n\n2) Can you double check with the bindings folks this works in all cases? Kentaro and Yuki seemed to agree that this wouldn\u0027t work here: https://chromium-review.googlesource.com/c/chromium/src/+/1873754/10/third_party/blink/renderer/bindings/core/v8/v8_initializer.cc#559\n\nMaybe we all missed something then",
+      "revId": "75dfe1a53466903ede22c0afe06ebec44b4b774a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
