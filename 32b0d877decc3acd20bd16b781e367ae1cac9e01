@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6337e72_38aff104",
+        "filename": "test/mjsunit/wasm/liftoff-simd-params.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-04T10:08:18Z",
+      "side": 1,
+      "message": "Uhh, yes, clang-format runs on JS files now :/\nCan you add a comment after each instruction (\"// -\") to force meaningful line breaks?",
+      "revId": "32b0d877decc3acd20bd16b781e367ae1cac9e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
