@@ -1,0 +1,3 @@
+Checks that threadStateChanged events are emitted for Atomics.wait()
+State changed: atomics_wait
+State changed: running

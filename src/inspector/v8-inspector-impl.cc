@@ -255,6 +255,15 @@ void V8InspectorImpl::idleStarted() { m_isolate->SetIdle(true); }
 
 void V8InspectorImpl::idleFinished() { m_isolate->SetIdle(false); }
 
+void V8InspectorImpl::threadStateChanged(v8::StateTag state) {
+  if (!m_isolate->InContext()) return;
+  v8::HandleScope handleScope(m_isolate);
+  int groupId = contextGroupId(m_isolate->GetCurrentContext());
+  forEachSession(groupId, [state](V8InspectorSessionImpl* session) {
+    session->runtimeAgent()->reportThreadStateChanged(state);
+  });
+}
+
 unsigned V8InspectorImpl::exceptionThrown(
     v8::Local<v8::Context> context, const StringView& message,
     v8::Local<v8::Value> exception, const StringView& detailedMessage,
