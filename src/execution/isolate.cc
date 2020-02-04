@@ -4512,6 +4512,15 @@ void Isolate::RemoveCodeMemoryChunk(MemoryChunk* chunk) {
 #endif  // !defined(V8_TARGET_ARCH_ARM)
 }
 
+void Isolate::set_current_vm_state(StateTag state) {
+  thread_local_top()->current_vm_state_ = state;
+  if (inspector_) inspector_->threadStateChanged(state);
+}
+
+StateTag Isolate::current_vm_state() const {
+  return thread_local_top()->current_vm_state_;
+}
+
 #undef TRACE_ISOLATE
 
 }  // namespace internal
