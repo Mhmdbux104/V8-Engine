@@ -69,8 +69,16 @@ class NativeModuleCache {
       if (prefix_hash != other.prefix_hash) {
         return prefix_hash < other.prefix_hash;
       }
-      return std::lexicographical_compare(
-          bytes.begin(), bytes.end(), other.bytes.begin(), other.bytes.end());
+      if (bytes.size() != other.bytes.size()) {
+        return bytes.size() < other.bytes.size();
+      }
+      // Check the {nullptr} case explicitly since it is UB for memcmp.
+      if (bytes.begin() == nullptr && other.bytes.begin() == nullptr) {
+        return false;
+      }
+      DCHECK_NOT_NULL(bytes.begin());
+      DCHECK_NOT_NULL(other.bytes.begin());
+      return memcmp(bytes.begin(), other.bytes.begin(), bytes.size()) < 0;
     }
   };
 
