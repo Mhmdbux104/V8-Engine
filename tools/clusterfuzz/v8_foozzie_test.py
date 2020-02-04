@@ -52,10 +52,9 @@ class ConfigTest(unittest.TestCase):
 
 class UnitTest(unittest.TestCase):
   def testDiff(self):
-    # TODO(machenbach): Mock out suppression configuration.
-    suppress = v8_suppressions.get_suppression(
-        'x64', 'ignition', 'x64', 'ignition_turbo')
-    def diff_fun(one, two):
+    def diff_fun(one, two, skip=False):
+      suppress = v8_suppressions.get_suppression(
+          'x64', 'ignition', 'x64', 'ignition_turbo', skip)
       return suppress.diff_lines(one.splitlines(), two.splitlines())
 
     one = ''
@@ -117,6 +116,20 @@ otherfile.js: TypeError: undefined is not a constructor
     diff = """- somefile.js: TypeError: undefined is not a constructor
 + otherfile.js: TypeError: undefined is not a constructor""", None
     self.assertEquals(diff, diff_fun(one, two))
+
+    # Test that skipping suppressions works.
+    one = """
+v8-foozzie source: foo
+23:TypeError: bar is not a function
+"""
+    two = """
+v8-foozzie source: foo
+42:TypeError: baz is not a function
+"""
+    self.assertEquals((None, 'foo'), diff_fun(one, two))
+    diff = """- 23:TypeError: bar is not a function
++ 42:TypeError: baz is not a function""", 'foo'
+    self.assertEquals(diff, diff_fun(one, two, skip=True))
 
   def testOutputCapping(self):
     def output(stdout, is_crash):
