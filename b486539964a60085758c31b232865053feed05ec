@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d162b30c_daee67b5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-04T17:21:16Z",
+      "side": 1,
+      "message": "typo: functions",
+      "range": {
+        "startLine": 385,
+        "startChar": 24,
+        "endLine": 385,
+        "endChar": 32
+      },
+      "revId": "b486539964a60085758c31b232865053feed05ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "552b0636_342ea432",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-04T17:21:16Z",
+      "side": 1,
+      "message": "Since this method does not rely on the fact that it\u0027s a std::vector, and it does not take ownership anyway, you can pass this as \"Vector\u003cint\u003e\", which is more generic.\nYou can generate the Vector from the std::vector via {VectorOf(std_vector)}.",
+      "revId": "b486539964a60085758c31b232865053feed05ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66d989e2_7b30d37a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-04T17:21:16Z",
+      "side": 1,
+      "message": "here you are creating an unnecessary copy. VectorOf (as proposed above) fixes that. Otherwise (with the current implementation) a std::move would have avoided the copy.",
+      "range": {
+        "startLine": 1444,
+        "startChar": 45,
+        "endLine": 1444,
+        "endChar": 68
+      },
+      "revId": "b486539964a60085758c31b232865053feed05ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efdbbad5_7766ed5d",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1815,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-04T17:21:16Z",
+      "side": 1,
+      "message": "There is still issue https://crbug.com/1047494 about tiering down asm.js modules (which is illegal, since asm.js modules should never hit Liftoff).\nWe should also fix that in this CL.",
+      "revId": "b486539964a60085758c31b232865053feed05ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "babcb166_a9085556",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-04T17:21:16Z",
+      "side": 1,
+      "message": "Sorry, this is not what I meant. I was hoping that we could just use the requested_tier in the WasmCompilationResult. We should not permanently store it, as we never use it again later.",
+      "revId": "b486539964a60085758c31b232865053feed05ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
