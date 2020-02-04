@@ -34,6 +34,24 @@
       "revId": "6208da9d76687aa46577c9008bff8188f22ffe0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b00e2a80_d81c2266",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2440,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-02-04T00:01:26Z",
+      "side": 1,
+      "message": "I changed this to look into code_table instead of compilation_progress.\n\nCompilation_progress and code_table are not always show the same code tier because it update compilation_progress before updating code_table. If recompilation (tier_down_ \u003d true) happen in the middle of that operation, then we end up not recompile some Turbofan code (since it show as Liftoff in compilation progress).",
+      "parentUuid": "474e303e_ee9ed64b",
+      "revId": "6208da9d76687aa46577c9008bff8188f22ffe0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
