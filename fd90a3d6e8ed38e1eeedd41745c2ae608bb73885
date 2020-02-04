@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "677f2d8e_e14fd529",
+        "filename": "src/heap/finalization-group-cleanup-task.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-02-04T02:53:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "543ffc7f_71b5d483",
+      "revId": "fd90a3d6e8ed38e1eeedd41745c2ae608bb73885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb989d75_5fa4dc97",
         "filename": "src/heap/heap.cc",
         "patchSetId": 11
@@ -30,6 +48,24 @@
       "writtenOn": "2020-02-03T09:31:11Z",
       "side": 1,
       "message": "I\u0027m not sure you need all this logic and the event type. cCan\u0027t you just clear the running task id at the end of the running task then do:\n\nif (!has_dirty_finalization_groups \u0026\u0026 is_cleanup_task_posted) {\n  // clear and abort\n} else if (has_dirty_finalization_groups) {\n  // repost\n}\n\nI think this would be simpler.",
+      "revId": "fd90a3d6e8ed38e1eeedd41745c2ae608bb73885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1099eaf_b5f95e42",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6017,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-02-04T02:53:16Z",
+      "side": 1,
+      "message": "Done.\n\nAn early draft had it that way, but I felt odd clearing the task id from within the task. Reading the old version again, I do agree on the simplicity tradeoff being easier to understand.\n\nThe else branch needs to be (has_dirty_finalization_groups \u0026\u0026 !is_cleanup_task_posted) for the case of posting tasks from AddDirtyJSFinalizationGroup.",
+      "parentUuid": "cb989d75_5fa4dc97",
       "revId": "fd90a3d6e8ed38e1eeedd41745c2ae608bb73885",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "fd90a3d6e8ed38e1eeedd41745c2ae608bb73885",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48a6a9dd_5ae3cb37",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6067,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-02-04T02:53:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98f0c03f_d9057dbf",
+      "revId": "fd90a3d6e8ed38e1eeedd41745c2ae608bb73885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
