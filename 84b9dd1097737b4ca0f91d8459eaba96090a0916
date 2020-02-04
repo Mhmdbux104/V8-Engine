@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7f142c6_9268f9e4",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-04T11:56:04Z",
+      "side": 0,
+      "message": "I guess you\u0027re dropping this case because it\u0027s currently unused? The code was there in anticipation of https://github.com/tc39/proposal-number-fromstring, but I\u0027m not sure what the status of that proposal is. Fine to remove for now.",
+      "range": {
+        "startLine": 863,
+        "startChar": 8,
+        "endLine": 863,
+        "endChar": 46
+      },
+      "revId": "84b9dd1097737b4ca0f91d8459eaba96090a0916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
