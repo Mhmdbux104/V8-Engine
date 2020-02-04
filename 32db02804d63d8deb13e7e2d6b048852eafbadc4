@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9cb0684_72faf89a",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-04T11:06:41Z",
+      "side": 1,
+      "message": "q: could/should this include be in the .cc file instead?",
+      "revId": "32db02804d63d8deb13e7e2d6b048852eafbadc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16512220_48fc1ba0",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-04T11:06:41Z",
+      "side": 1,
+      "message": "nit: the cast is not needed since inputs store raw Node* (also ConvertArgumentIfJSWrapper already contains a TNode\u003cObject\u003e).",
+      "range": {
+        "startLine": 897,
+        "startChar": 12,
+        "endLine": 897,
+        "endChar": 41
+      },
+      "revId": "32db02804d63d8deb13e7e2d6b048852eafbadc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5eeeed6_dc6ccf88",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-04T11:06:41Z",
+      "side": 1,
+      "message": "nit: This still feels confusing to me; the index here contains the function arg at index 0, but the function is not mentioned in the index calculation. IMO, simplest would be to keep a cursor index, incremented by each write:\n\n int cursor \u003d 0;\n inputs[cursor++] \u003d function_node;\n for (...) {\n  inputs[cursor++] \u003d ...\n }\n inputs[cursor++] \u003d effect();\n inputs[cursor++] \u003d control();\n DCHECK_EQ(cursor, kFunctionArgCount + kEffectControlCount + c_arg_count);\n\nwdyt?",
+      "revId": "32db02804d63d8deb13e7e2d6b048852eafbadc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84e2427d_f69a9474",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-04T11:06:41Z",
+      "side": 1,
+      "message": "Will this change? Is this constant used anywhere else? Please add a short comment.",
+      "revId": "32db02804d63d8deb13e7e2d6b048852eafbadc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b25a4149_1ddbf7c5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-04T11:06:41Z",
+      "side": 1,
+      "message": "What kind of objects are we expecting here? HeapObject as the input, RawPtrT as output?",
+      "revId": "32db02804d63d8deb13e7e2d6b048852eafbadc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8d11ad3_f44675df",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-04T11:06:41Z",
+      "side": 1,
+      "message": "Could both of these be const?",
+      "revId": "32db02804d63d8deb13e7e2d6b048852eafbadc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db0ef4be_2f9536eb",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3560,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-04T11:06:41Z",
+      "side": 1,
+      "message": "nit: perhaps move this inside the if.",
+      "revId": "32db02804d63d8deb13e7e2d6b048852eafbadc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c69836e3_42cb68ae",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3566,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-04T11:06:41Z",
+      "side": 1,
+      "message": "I\u0027d go with `return ReplaceWithSubgraph(...)` just to stay consistent with other similar spots (that also contains logic to properly handle IfException nodes, if they exist).",
+      "revId": "32db02804d63d8deb13e7e2d6b048852eafbadc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
