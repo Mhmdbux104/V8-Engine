@@ -22,6 +22,30 @@
       "revId": "84b9dd1097737b4ca0f91d8459eaba96090a0916",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fd33cac_4416abd3",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-04T12:01:39Z",
+      "side": 0,
+      "message": "Dropping it because it\u0027s unused and because otherwise I\u0027d have to support (at least syntactically) the creation of SyntaxErrors in the off-thread factory, which is a can of worms. We can always add it back in later.",
+      "parentUuid": "a7f142c6_9268f9e4",
+      "range": {
+        "startLine": 863,
+        "startChar": 8,
+        "endLine": 863,
+        "endChar": 46
+      },
+      "revId": "84b9dd1097737b4ca0f91d8459eaba96090a0916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
