@@ -1129,6 +1129,7 @@ PipelineCompilationJob::Status PipelineCompilationJob::ExecuteJobImpl(
   // and not during finalization as that might be on a different thread.
   PipelineJobScope scope(&data_, stats);
   if (data_.broker()->is_concurrent_inlining()) {
+    base::MutexGuard guard(pipeline_.isolate()->heap()->relocation_mutex());
     if (!pipeline_.CreateGraph()) {
       return AbortOptimization(BailoutReason::kGraphBuildingFailed);
     }
