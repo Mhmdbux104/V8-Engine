@@ -102,6 +102,7 @@ v8_source_set("inspector") {
     ":inspector_test_headers",
     ":protocol_generated_sources",
     "../../:v8_libbase",
+    "../../:v8_tracing",
   ]
 
   configs = [ ":inspector_config" ]
