@@ -45,10 +45,12 @@ Address DeserializerAllocator::AllocateRaw(SnapshotSpace space, int size) {
     int chunk_index = current_chunk_[space_number];
     DCHECK_LE(high_water_[space_number], reservation[chunk_index].end);
 #endif
+#ifndef V8_ENABLE_THIRD_PARTY_HEAP
     if (space == SnapshotSpace::kCode)
       MemoryChunk::FromAddress(address)
           ->GetCodeObjectRegistry()
           ->RegisterNewlyAllocatedCodeObject(address);
+#endif
     return address;
   }
 }
@@ -56,12 +58,8 @@ Address DeserializerAllocator::AllocateRaw(SnapshotSpace space, int size) {
 Address DeserializerAllocator::Allocate(SnapshotSpace space, int size) {
   Address address;
   HeapObject obj;
-  if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) {
-    AllocationType type = (space == SnapshotSpace::kCode)
-                              ? AllocationType::kCode
-                              : AllocationType::kYoung;
-    return heap_->DeserializerAllocate(type, size);
-  }
+  if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return AllocateRaw(space, size);
+
   // TODO(steveblackburn) The following logic and AllocateRaw() above should
   // be lifted into Heap, pushing the logic to heap_->DeserializerAllocate().
   // The implementation below and AllocateRaw() above leak heap abstractions
@@ -140,7 +138,6 @@ void DeserializerAllocator::DecodeReservation(
 }
 
 bool DeserializerAllocator::ReserveSpace() {
-  DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
 #ifdef DEBUG
   for (int i = 0; i < kNumberOfSpaces; ++i) {
     DCHECK_GT(reservations_[i].size(), 0);
