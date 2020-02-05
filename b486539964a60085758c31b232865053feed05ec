@@ -156,6 +156,24 @@
       "revId": "b486539964a60085758c31b232865053feed05ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc5b73cb_9660b819",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-02-05T05:12:01Z",
+      "side": 1,
+      "message": "I pass WasmCompilationResult in OnFinishedUnit. WDYT?",
+      "parentUuid": "babcb166_a9085556",
+      "revId": "b486539964a60085758c31b232865053feed05ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
