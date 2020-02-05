@@ -69,6 +69,24 @@
       "revId": "75dfe1a53466903ede22c0afe06ebec44b4b774a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b557a558_c8061c8f",
+        "filename": "src/heap/finalization-group-cleanup-task.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-02-05T10:50:00Z",
+      "side": 1,
+      "message": "Sorry, I wasn\u0027t talking about the context, I meant this statement from Kentaro:\n\n\u003e I see. If the expectation is to trigger window.onerror, I agree that it should be handled in Blink.\n\nI think we were all just confused about the window.onerror stuff, but it\u0027d be good to confirm.",
+      "parentUuid": "63242c0b_ffdf971b",
+      "revId": "75dfe1a53466903ede22c0afe06ebec44b4b774a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
