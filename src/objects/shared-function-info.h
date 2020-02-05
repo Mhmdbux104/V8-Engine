@@ -97,13 +97,18 @@ class PreparseData
 // Abstract class representing extra data for an uncompiled function, which is
 // not stored in the SharedFunctionInfo.
 class UncompiledData
-    : public TorqueGeneratedUncompiledData<UncompiledData, HeapObject> {
+    : public TorqueGeneratedUncompiledData<UncompiledData, HeapObject>,
+      public TorqueGeneratedUncompiledDataFlagsFields {
  public:
   inline void Init(
       String inferred_name, int start_position, int end_position,
       std::function<void(HeapObject object, ObjectSlot slot, HeapObject target)>
           gc_notify_updated_slot =
               [](HeapObject object, ObjectSlot slot, HeapObject target) {});
+
+  // Whether this function is a constructor whose class requires private
+  // brand initialization because it contains private instance methdos.
+  DECL_BOOLEAN_ACCESSORS(outer_class_scope_has_private_brand)
 
   using BodyDescriptor =
       FixedBodyDescriptor<kStartOfStrongFieldsOffset, kEndOfStrongFieldsOffset,

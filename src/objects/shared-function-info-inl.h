@@ -628,6 +628,7 @@ void UncompiledData::Init(
                          inferred_name);
   set_start_position(start_position);
   set_end_position(end_position);
+  set_outer_class_scope_has_private_brand(false);
 }
 
 void UncompiledDataWithPreparseData::Init(
@@ -642,6 +643,9 @@ void UncompiledDataWithPreparseData::Init(
       *this, RawField(UncompiledDataWithPreparseData::kPreparseDataOffset),
       scope_data);
 }
+
+BIT_FIELD_ACCESSORS(UncompiledData, flags, outer_class_scope_has_private_brand,
+                    UncompiledData::OuterClassScopeHasPrivateBrandBit)
 
 bool SharedFunctionInfo::HasWasmExportedFunctionData() const {
   return function_data().IsWasmExportedFunctionData();

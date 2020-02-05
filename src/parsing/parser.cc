@@ -804,6 +804,21 @@ FunctionLiteral* Parser::ParseFunction(Isolate* isolate, ParseInfo* info,
   if (result != nullptr) {
     Handle<String> inferred_name(shared_info->inferred_name(), isolate);
     result->set_inferred_name(inferred_name);
+
+    bool has_brand = false;
+    if (shared_info->HasUncompiledData()) {
+      // Fix up the AST with UncompiledData during code generation.
+      Handle<UncompiledData> data(shared_info->uncompiled_data(), isolate);
+      has_brand = data->outer_class_scope_has_private_brand();
+    } else {
+      // Fix up the AST with ScopeInfo when reparsing is done to
+      // collect source positions for errors.
+      Handle<ScopeInfo> scope_info(shared_info->scope_info(), isolate);
+      DCHECK(!scope_info.is_null());
+      has_brand = scope_info->RequiresPrivateBrandInitialization();
+    }
+    result->set_outer_class_scope_has_private_brand(has_brand);
+    result->scope()->set_outer_class_scope_has_private_brand(has_brand);
   }
 
   if (V8_UNLIKELY(FLAG_log_function_events) && result != nullptr) {
@@ -2989,6 +3004,12 @@ Expression* Parser::RewriteClassLiteral(ClassScope* block_scope,
     class_info->constructor->set_requires_instance_members_initializer(true);
     class_info->constructor->add_expected_properties(
         class_info->instance_fields->length());
+  }
+
+  if (class_info->requires_brand) {
+    class_info->constructor->scope()->set_outer_class_scope_has_private_brand(
+        true);
+    class_info->constructor->set_outer_class_scope_has_private_brand(true);
   }
 
   ClassLiteral* class_literal = factory()->NewClassLiteral(
