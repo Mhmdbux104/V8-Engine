@@ -468,6 +468,7 @@ PropertyAccessInfo AccessInfoFactory::ComputeAccessorDescriptorAccessInfo(
     Handle<Name> cached_property_name;
     if (FunctionTemplateInfo::TryGetCachedPropertyName(isolate(), accessor)
             .ToHandle(&cached_property_name)) {
+      DCHECK(cached_property_name->IsPrivate());
       PropertyAccessInfo access_info =
           ComputePropertyAccessInfo(map, cached_property_name, access_mode);
       if (!access_info.IsInvalid()) return access_info;

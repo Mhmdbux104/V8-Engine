@@ -1210,6 +1210,7 @@ bool LookupIterator::LookupCachedProperty() {
 
   // We have found a cached property! Modify the iterator accordingly.
   name_ = maybe_name.ToHandleChecked();
+  DCHECK(name_->IsPrivate());
   Restart();
   CHECK_EQ(state(), LookupIterator::DATA);
   return true;

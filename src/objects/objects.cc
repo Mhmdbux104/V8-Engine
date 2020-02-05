@@ -8004,7 +8004,10 @@ MaybeHandle<Name> FunctionTemplateInfo::TryGetCachedPropertyName(
         Handle<FunctionTemplateInfo>::cast(getter);
     // Check if the accessor uses a cached property.
     if (!fti->cached_property_name().IsTheHole(isolate)) {
-      return handle(Name::cast(fti->cached_property_name()), isolate);
+      Handle<Name> name =
+          handle(Name::cast(fti->cached_property_name()), isolate);
+      DCHECK(name->IsPrivate());
+      return name;
     }
   }
   return MaybeHandle<Name>();

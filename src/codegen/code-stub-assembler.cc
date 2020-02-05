@@ -8697,6 +8697,7 @@ TNode<Object> CodeStubAssembler::CallGetterIfAccessor(
             getter, FunctionTemplateInfo::kCachedPropertyNameOffset);
         GotoIfNot(IsTheHole(cached_property_name), if_bailout);
 
+        CSA_ASSERT(this, IsPrivateName(cached_property_name));
         TNode<NativeContext> creation_context =
             GetCreationContext(CAST(receiver), if_bailout);
         var_value = CallBuiltin(
