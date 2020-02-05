@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e66b157f_c24aada8",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-05T19:47:16Z",
+      "side": 1,
+      "message": "Maybe a better option would be to change the argument of Object::OptimalElementsKind(...) to ReadOnlyRoots or even to templatisolatify it too ))",
+      "range": {
+        "startLine": 700,
+        "startChar": 41,
+        "endLine": 700,
+        "endChar": 62
+      },
+      "revId": "42a2890895135ebab05c125f91ef42921fb4f4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
