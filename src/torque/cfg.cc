@@ -209,6 +209,31 @@ void CfgAssembler::OptimizeCfg() {
       [&](Block* b) { return predecessor_count[b->id()] == 0; });
 }
 
+void CfgAssembler::ComputeInputDefinitions() {
+  // Setup start block.
+  Stack<DefinitionLocation> parameter_defs;
+  for (std::size_t i = 0; i < cfg_.ParameterCount(); ++i) {
+    parameter_defs.Push(DefinitionLocation::Parameter(i));
+  }
+  cfg_.start()->MergeInputDefinitions(parameter_defs);
+
+  // Run fixpoint algorithm.
+  Worklist<Block*> worklist;
+  worklist.Enqueue(cfg_.start());
+  while (!worklist.IsEmpty()) {
+    Block* block = worklist.Dequeue();
+    Stack<DefinitionLocation> definitions = block->InputDefinitions();
+
+    // Propagate through block's instructions.
+    for (const auto& instruction : block->instructions())
+      instruction.RecomputeDefinitionLocations(&definitions, block, &worklist);
+  }
+
+  for (Block* block : cfg_.blocks()) {
+    DCHECK_EQ(block->InputDefinitions().Size(), block->InputTypes().Size());
+  }
+}
+
 }  // namespace torque
 }  // namespace internal
 }  // namespace v8
