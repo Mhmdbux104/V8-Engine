@@ -10,6 +10,8 @@
 
 #include "src/tracing/trace-event.h"
 
+#if !defined(V8_USE_PERFETTO)
+
 namespace {
 
 struct MockTraceObject {
@@ -123,8 +125,8 @@ TEST(TraceEventNoArgs) {
   MockTracingPlatform platform;
 
   // Enabled category will add 2 events.
-  TRACE_EVENT_BEGIN0("v8-cat", "e1");
-  TRACE_EVENT_END0("v8-cat", "e1");
+  TRACE_EVENT_BEGIN0("v8.cat", "e1");
+  TRACE_EVENT_END0("v8.cat", "e1");
 
   CHECK_EQ(2, platform.NumberOfTraceObjects());
   CHECK_EQ('B', platform.GetTraceObject(0)->phase);
@@ -384,3 +386,5 @@ TEST(BuiltinsTrace) {
     CHECK_EQ(1, platform.GetTraceObject(1)->num_args);
   }
 }
+
+#endif  // !defined(V8_USE_PERFETTO)
