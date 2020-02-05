@@ -1090,7 +1090,8 @@ StepResult IncrementalMarking::Step(double max_step_size_in_ms,
         max_step_size_in_ms,
         heap()->tracer()->IncrementalMarkingSpeedInBytesPerMillisecond());
     bytes_to_process = Min(ComputeStepSizeInBytes(step_origin), max_step_size);
-    const bool only_single_step = bytes_to_process == 0;
+    const bool only_single_step =
+        bytes_to_process == 0 && step_origin == StepOrigin::kV8;
     bytes_to_process = Max(bytes_to_process, kMinStepSizeInBytes);
     size_t remaining_bytes = bytes_to_process;
     const bool using_embedder_tracer =
