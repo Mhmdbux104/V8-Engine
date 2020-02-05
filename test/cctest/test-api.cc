@@ -37,6 +37,7 @@
 #include <unistd.h>  // NOLINT
 #endif
 
+#include "include/v8-fast-api-calls.h"
 #include "include/v8-util.h"
 #include "src/api/api-inl.h"
 #include "src/base/overflowing-math.h"
@@ -27007,3 +27008,212 @@ UNINITIALIZED_TEST(NestedIsolates) {
 }
 
 #undef THREADED_PROFILED_TEST
+
+namespace {
+// The following should correspond to Chromium's kV8DOMWrapperObjectIndex.
+static const int kV8WrapperTypeIndex = 0;
+static const int kV8WrapperObjectIndex = 1;
+
+template <typename T>
+struct ApiNumberChecker {
+  explicit ApiNumberChecker(T value) : initial_value(value) {}
+
+  static void CheckArgValue(ApiNumberChecker<T>* receiver, T argument) {
+    CHECK_NE(receiver, nullptr);
+    receiver->executed = true;
+    receiver->actual_value = argument;
+  }
+
+  static void CheckArgValueCallback(
+      const v8::FunctionCallbackInfo<v8::Value>& info) {
+    CHECK_EQ(info.Length(), 1);
+
+    v8::Object* receiver = v8::Object::Cast(*info.Holder());
+    ApiNumberChecker<T>* checker = static_cast<ApiNumberChecker<T>*>(
+        receiver->GetAlignedPointerFromInternalField(kV8WrapperObjectIndex));
+
+    T argument = v8::Number::Cast(*info[0])->Value();
+    CHECK_EQ(argument, checker->initial_value);
+  }
+
+  static void DeoptArgValueCallback(
+      const v8::FunctionCallbackInfo<v8::Value>& info) {
+    CHECK_EQ(info.Length(), 1);
+
+    v8::Object* receiver = v8::Object::Cast(*info.Holder());
+    ApiNumberChecker<T>* checker = static_cast<ApiNumberChecker<T>*>(
+        receiver->GetAlignedPointerFromInternalField(kV8WrapperObjectIndex));
+
+    CHECK_NOT_NULL(checker);
+    (checker->deopted_count)++;
+  }
+
+  T initial_value;
+  T actual_value = T();
+  bool executed = false;
+  int deopted_count = 0;
+};
+
+template <typename F>
+class V8CFunction {
+  static_assert(sizeof(F) != sizeof(F),
+                "CFunction must be created from a function pointer.");
+};
+
+template <typename R, typename... Args>
+class V8CFunction<R (*)(Args...)> {
+ public:
+  static v8::CFunction Make(R (*func)(Args...)) {
+    return v8::CFunction::Make<R, Args...>(reinterpret_cast<const void*>(func),
+                                           kV8WrapperTypeIndex,
+                                           kV8WrapperObjectIndex);
+  }
+};
+
+template <typename F>
+v8::CFunction MakeV8CFunction(F* func) {
+  return V8CFunction<F*>::Make(func);
+}
+
+// TODO(mslekova): Add ClampBehaviour and EnforceRangeBehaviour
+enum class DefaultBehavior {
+  kPass,  // The C function should be called with the expected value, which ==
+          // initial
+  kConvertToZero,  // The C function should be called with 0
+  kPassByModulo,   // The C function should be called with the expected value,
+                   // which == initial % type_size
+  kThrow,          // Implies taking the slow path and throwing an exception
+  kDeopt  // Implies taking the slow path and successfully calling the callback
+};
+
+template <typename T>
+void CallAndCheck(T initial, DefaultBehavior behavior,
+                  const std::string& initial_str = "value") {
+  v8::Isolate* isolate = CcTest::isolate();
+  v8::HandleScope scope(isolate);
+  LocalContext env;
+
+  ApiNumberChecker<T> checker(initial);
+
+  v8::CFunction c_func = MakeV8CFunction(ApiNumberChecker<T>::CheckArgValue);
+
+  Local<v8::FunctionTemplate> checker_templ = v8::FunctionTemplate::New(
+      isolate,
+      behavior == DefaultBehavior::kPass
+          ? ApiNumberChecker<T>::CheckArgValueCallback
+          : ApiNumberChecker<T>::DeoptArgValueCallback,
+      v8::Local<v8::Value>(), v8::Local<v8::Signature>(), 1,
+      v8::ConstructorBehavior::kAllow, v8::SideEffectType::kHasSideEffect,
+      &c_func);
+
+  v8::Local<v8::ObjectTemplate> object_template =
+      v8::ObjectTemplate::New(isolate);
+  object_template->SetInternalFieldCount(kV8WrapperObjectIndex + 1);
+  object_template->Set(v8_str("api_func"), checker_templ);
+
+  v8::Local<v8::Object> object =
+      object_template->NewInstance(env.local()).ToLocalChecked();
+  object->SetAlignedPointerInInternalField(kV8WrapperObjectIndex, &checker);
+
+  CHECK(env->Global()->Set(env.local(), v8_str("receiver"), object).FromJust());
+  if (initial_str == "value") {
+    // Set the initial value.
+    CHECK(env->Global()
+              ->Set(env.local(), v8_str("value"), v8_num(initial))
+              .FromJust());
+  }
+  v8::TryCatch try_catch(isolate);
+  CompileRun(("function func() { receiver.api_func(" + initial_str + "); }" +
+              "%PrepareFunctionForOptimization(func);" + "func();" +
+              "%OptimizeFunctionOnNextCall(func);" + "func();")
+                 .c_str());
+
+  if (behavior == DefaultBehavior::kThrow) {
+    CHECK(try_catch.HasCaught());
+    CHECK_EQ(checker.executed, false);
+  } else if (behavior == DefaultBehavior::kDeopt) {
+    // The slow version callback should have been called twice.
+    CHECK_EQ(checker.deopted_count, 2);
+  } else {
+    CHECK_NE(initial_str, "");
+    CHECK(checker.executed);
+
+    switch (behavior) {
+      case DefaultBehavior::kPass:
+        CHECK_EQ(checker.actual_value, initial);
+        break;
+      case DefaultBehavior::kConvertToZero:
+        CHECK_EQ(checker.actual_value, 0);
+        break;
+      case DefaultBehavior::kPassByModulo:
+        CHECK_EQ(checker.actual_value, std::numeric_limits<T>::max() + initial);
+        break;
+      default:
+        UNREACHABLE();
+    }
+  }
+}
+
+}  // namespace
+
+namespace v8 {
+template <typename T>
+class GetWrapperTypeInfoHelper<ApiNumberChecker<T>> {
+ public:
+  static constexpr void* Get() { return nullptr; }
+};
+}  // namespace v8
+
+TEST(FastApiCalls) {
+#ifndef V8_LITE_MODE
+  if (i::FLAG_jitless) return;
+
+  i::FLAG_turbo_fast_api_calls = true;
+  i::FLAG_opt = true;
+  i::FLAG_allow_natives_syntax = true;
+  // Disable --always_opt, otherwise haven't generated the necessary
+  // feedback to go down the "best optimization" path for the fast call.
+  i::FLAG_always_opt = false;
+
+  // Main cases (the value fits in the type)
+  CallAndCheck<int32_t>(-42, DefaultBehavior::kPass);
+  CallAndCheck<uint32_t>(i::Smi::kMaxValue, DefaultBehavior::kPass);
+#ifdef V8_TARGET_ARCH_X64
+  CallAndCheck<int64_t>(static_cast<int64_t>(i::Smi::kMaxValue) + 1,
+                        DefaultBehavior::kPass);
+  CallAndCheck<uint64_t>(static_cast<uint64_t>(i::Smi::kMaxValue) << 32,
+                         DefaultBehavior::kPass);
+#endif  // V8_TARGET_ARCH_X64
+
+  // Corner cases (the value is out of bounds or of different type)
+  CallAndCheck<int32_t>(0, DefaultBehavior::kConvertToZero, "NaN");
+  CallAndCheck<int32_t>(0, DefaultBehavior::kConvertToZero, "Infinity");
+  CallAndCheck<int32_t>(0, DefaultBehavior::kDeopt, "'some_string'");
+  CallAndCheck<int32_t>(0, DefaultBehavior::kDeopt, "{}");
+  CallAndCheck<int32_t>(0, DefaultBehavior::kDeopt, "[]");
+  // TODO(mslekova): The BigInt case should throw. Same below.
+  CallAndCheck<int32_t>(0, DefaultBehavior::kDeopt, "BigInt(42)");
+  char max_int32_plus_1[12];
+  snprintf(max_int32_plus_1, sizeof(max_int32_plus_1), "%d",
+           std::numeric_limits<int32_t>::max() - 1);
+  CallAndCheck<int32_t>(-1, DefaultBehavior::kPassByModulo, max_int32_plus_1);
+  CallAndCheck<int32_t>(3, DefaultBehavior::kPass, "3.14");
+
+  CallAndCheck<uint32_t>(0, DefaultBehavior::kConvertToZero, "NaN");
+  CallAndCheck<uint32_t>(0, DefaultBehavior::kConvertToZero, "Infinity");
+  CallAndCheck<uint32_t>(0, DefaultBehavior::kDeopt, "'some_string'");
+  CallAndCheck<uint32_t>(0, DefaultBehavior::kDeopt, "{}");
+  CallAndCheck<uint32_t>(0, DefaultBehavior::kDeopt, "[]");
+  CallAndCheck<uint32_t>(0, DefaultBehavior::kDeopt, "BigInt(42)");
+  char max_uint32_plus_1[12];
+  snprintf(max_uint32_plus_1, sizeof(max_uint32_plus_1), "%u",
+           std::numeric_limits<uint32_t>::max() - 1);
+  CallAndCheck<uint32_t>(-1, DefaultBehavior::kPassByModulo, max_uint32_plus_1);
+  CallAndCheck<uint32_t>(3, DefaultBehavior::kPass, "3.14");
+
+  // TODO(mslekova): Add corner cases for 64-bit values.
+  // TODO(mslekova): Add main cases for bool, float and double.
+  // TODO(mslekova): Restructure the tests so that the fast optimized calls
+  // are compared against the slow optimized calls.
+#endif  // V8_LITE_MODE
+}
