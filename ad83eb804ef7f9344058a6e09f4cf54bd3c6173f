@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "72141ae5_67d6fae3",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-02-05T17:39:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d12e08b7_b2a6f3f7",
+      "revId": "ad83eb804ef7f9344058a6e09f4cf54bd3c6173f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a9ffdf0_b9cc254d",
         "filename": "src/wasm/wasm-engine.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "ad83eb804ef7f9344058a6e09f4cf54bd3c6173f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d346fb46_30d03be3",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-02-05T17:39:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a9ffdf0_b9cc254d",
+      "revId": "ad83eb804ef7f9344058a6e09f4cf54bd3c6173f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "032aa89f_9b06d493",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-02-05T17:39:03Z",
+      "side": 1,
+      "message": "This is to mirror the streaming decoder behavior, which skips the code section completely if there are no functions to process. Left a comment.",
+      "parentUuid": "7059f37b_f962bfea",
+      "revId": "ad83eb804ef7f9344058a6e09f4cf54bd3c6173f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f03f85f_72ad9366",
         "filename": "src/wasm/wasm-engine.h",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2020-02-05T16:40:58Z",
       "side": 1,
       "message": "Checking for hash collisions here? ;)",
+      "revId": "ad83eb804ef7f9344058a6e09f4cf54bd3c6173f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9aa9629_73083be6",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-02-05T17:39:03Z",
+      "side": 1,
+      "message": "This merely checks that identical bytes get identical hashes (or equivalently that different hashes come from different bytes), which should always hold. Hash collisions should not be an issue.",
+      "parentUuid": "6f03f85f_72ad9366",
       "revId": "ad83eb804ef7f9344058a6e09f4cf54bd3c6173f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
