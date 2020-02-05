@@ -178,7 +178,10 @@ BUILTIN(Trace) {
     std::unique_ptr<JsonTraceValue> traced_value;
     traced_value.reset(
         new JsonTraceValue(isolate, Handle<String>::cast(result)));
+#if !defined(V8_USE_PERFETTO)
+    // TODO(skyostil): Implement for Perfetto
     tracing::SetTraceValue(std::move(traced_value), &arg_type, &arg_value);
+#endif
     num_args++;
   }
 

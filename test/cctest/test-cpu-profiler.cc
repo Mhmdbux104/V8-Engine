@@ -2631,6 +2631,7 @@ class CpuProfilerListener : public platform::tracing::TraceEventListener {
   void ProcessPacket(const ::perfetto::protos::TracePacket& packet) {
     for (const ::perfetto::protos::ChromeTraceEvent& trace_event :
          packet.chrome_events().trace_events()) {
+      // TODO(skyostil): Switch to track event.
       if (trace_event.name() != std::string("Profile") &&
           trace_event.name() != std::string("ProfileChunk"))
         return;
@@ -2757,9 +2758,11 @@ TEST(TracingCpuProfiler) {
                  ->IsTrue();
   }
 
+#ifndef V8_USE_PERFETTO
   static_cast<v8::platform::tracing::TracingController*>(
       i::V8::GetCurrentPlatform()->GetTracingController())
       ->Initialize(nullptr);
+#endif  // !V8_USE_PERFETTO
 }
 
 TEST(Issue763073) {
