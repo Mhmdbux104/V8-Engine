@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "201db45e_7050d087",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-05T11:05:51Z",
+      "side": 1,
+      "message": "Not sure what you mean? We do need InstanceOf only for the pointer types, but also for the arguments.",
+      "parentUuid": "5d6c5752_22485d2d",
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "514ef2f5_e27164f9",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 7
@@ -30,6 +48,30 @@
       "writtenOn": "2020-02-04T12:22:10Z",
       "side": 1,
       "message": "nit: don\u0027t call these \"FooBit\", \"None, IsArray, IsStrict\" are fine.",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b64eecae_97af09c0",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-05T11:05:51Z",
+      "side": 1,
+      "message": "There are name clashes because of the \"IsArray\" and \"IsStrict\" getters.",
+      "parentUuid": "514ef2f5_e27164f9",
       "range": {
         "startLine": 30,
         "startChar": 2,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "723a26a9_1eadf975",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-05T11:05:51Z",
+      "side": 1,
+      "message": "Relying on alignment, added a CHECK, thanks!",
+      "parentUuid": "f98b9797_2d0e2ae2",
+      "range": {
+        "startLine": 37,
+        "startChar": 21,
+        "endLine": 37,
+        "endChar": 67
+      },
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfdb901a_d06eec9f",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 7
@@ -76,6 +142,30 @@
       "writtenOn": "2020-02-04T12:22:10Z",
       "side": 1,
       "message": "Does this need to be masked? Shouldn\u0027t it CHECK instead that the type fits in the mask?",
+      "range": {
+        "startLine": 44,
+        "startChar": 58,
+        "endLine": 44,
+        "endChar": 67
+      },
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13c67db2_bc83d5db",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-05T11:05:51Z",
+      "side": 1,
+      "message": "After offline discussion, decided to fit the type in the LSB and the mask is now computed from the TypeOffset.",
+      "parentUuid": "cfdb901a_d06eec9f",
       "range": {
         "startLine": 44,
         "startChar": 58,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "04cd63cd_1895d426",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-05T11:05:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4ecdde64_a860444b",
+      "range": {
+        "startLine": 53,
+        "startChar": 41,
+        "endLine": 53,
+        "endChar": 50
+      },
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05e59167_b0d02820",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 7
@@ -122,6 +236,30 @@
       "writtenOn": "2020-02-04T12:22:10Z",
       "side": 1,
       "message": "why not simply 3, same as the wrapper type info? Or, if you want fast byte-aligned access, 8? Putting it in the msb of the pointer may make constant initialization more expensive (because it has to embed a full 64-bit constant in the assembly)",
+      "range": {
+        "startLine": 67,
+        "startChar": 45,
+        "endLine": 67,
+        "endChar": 78
+      },
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17ffb8b7_73613e3c",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-05T11:05:51Z",
+      "side": 1,
+      "message": "Again, moved the type to the LSB.",
+      "parentUuid": "05e59167_b0d02820",
       "range": {
         "startLine": 67,
         "startChar": 45,
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "937388d6_c023c119",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-05T11:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5a353ac_4ad8bdf0",
+      "range": {
+        "startLine": 96,
+        "startChar": 7,
+        "endLine": 96,
+        "endChar": 15
+      },
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9918a502_5751248c",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 7
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "ed626ad9_e5d313e5",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-05T11:05:51Z",
+      "side": 1,
+      "message": "Good point, yes.",
+      "parentUuid": "9918a502_5751248c",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 65
+      },
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cf9e285_c998be2f",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 7
@@ -194,6 +380,24 @@
       "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4073c41_c04c5abe",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-05T11:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cf9e285_c998be2f",
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -214,6 +418,24 @@
     },
     {
       "key": {
+        "uuid": "7eb34418_9c526204",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-05T11:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "586b0ce1_d365eefe",
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d90159cb_aad3b2fc",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 7
@@ -228,6 +450,24 @@
       "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cda3eab2_5b12c182",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-05T11:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d90159cb_aad3b2fc",
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -248,6 +488,24 @@
     },
     {
       "key": {
+        "uuid": "70719e84_a5a4680c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3560,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-05T11:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49157790_e43bf397",
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53b90da8_054fd091",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 7
@@ -259,6 +517,24 @@
       "writtenOn": "2020-02-04T12:03:47Z",
       "side": 1,
       "message": "That shouldn\u0027t be needed.",
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beda9395_92caac1c",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27023,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-05T11:05:51Z",
+      "side": 1,
+      "message": "It\u0027s needed, because the v8_str and v8_num helpers allocate handles.",
+      "parentUuid": "53b90da8_054fd091",
       "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -282,6 +558,24 @@
     },
     {
       "key": {
+        "uuid": "d5baec2c_73970bee",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27101,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-05T11:05:51Z",
+      "side": 1,
+      "message": "PTAL at the new version of the tests, specifically the `DeoptArgValueCallback` method.",
+      "parentUuid": "a4fc7867_e768c03c",
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "796b2a3d_2f0d8add",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 7
@@ -296,6 +590,24 @@
       "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "936448ee_9bda383f",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27103,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-05T11:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "796b2a3d_2f0d8add",
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

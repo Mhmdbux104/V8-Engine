@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e72a929f_aa7013db",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-05T11:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9cb0684_72faf89a",
+      "revId": "32db02804d63d8deb13e7e2d6b048852eafbadc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16512220_48fc1ba0",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 6
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "4e532260_19d64a8f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-05T11:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16512220_48fc1ba0",
+      "range": {
+        "startLine": 897,
+        "startChar": 12,
+        "endLine": 897,
+        "endChar": 41
+      },
+      "revId": "32db02804d63d8deb13e7e2d6b048852eafbadc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5eeeed6_dc6ccf88",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 6
@@ -56,6 +98,24 @@
       "revId": "32db02804d63d8deb13e7e2d6b048852eafbadc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68ccdeab_401b892a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-05T11:05:51Z",
+      "side": 1,
+      "message": "Thanks for the comment, I\u0027ll fix this as Georg suggested, using emplace_back.",
+      "parentUuid": "d5eeeed6_dc6ccf88",
+      "revId": "32db02804d63d8deb13e7e2d6b048852eafbadc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "4f71089a_d1b1a2b6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-05T11:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84e2427d_f69a9474",
+      "revId": "32db02804d63d8deb13e7e2d6b048852eafbadc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b25a4149_1ddbf7c5",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 6
@@ -90,6 +168,24 @@
       "revId": "32db02804d63d8deb13e7e2d6b048852eafbadc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68440168_4a27f088",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-05T11:05:51Z",
+      "side": 1,
+      "message": "Good point, yes.",
+      "parentUuid": "b25a4149_1ddbf7c5",
+      "revId": "32db02804d63d8deb13e7e2d6b048852eafbadc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "4034822f_a20a63de",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-05T11:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8d11ad3_f44675df",
+      "revId": "32db02804d63d8deb13e7e2d6b048852eafbadc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db0ef4be_2f9536eb",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 6
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "0446bce9_0fafb2f9",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3560,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-05T11:05:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db0ef4be_2f9536eb",
+      "revId": "32db02804d63d8deb13e7e2d6b048852eafbadc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c69836e3_42cb68ae",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 6
@@ -141,6 +273,24 @@
       "revId": "32db02804d63d8deb13e7e2d6b048852eafbadc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38fc0095_0bfa9452",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3566,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-05T11:05:51Z",
+      "side": 1,
+      "message": "Good idea, thanks.",
+      "parentUuid": "c69836e3_42cb68ae",
+      "revId": "32db02804d63d8deb13e7e2d6b048852eafbadc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
