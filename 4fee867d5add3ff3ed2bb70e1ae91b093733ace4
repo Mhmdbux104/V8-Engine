@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "848bc3a5_18f2bcf1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-05T12:50:10Z",
+      "side": 1,
+      "message": "I mean you only support void functions at the moment.",
+      "parentUuid": "201db45e_7050d087",
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "514ef2f5_e27164f9",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 7
@@ -535,6 +553,24 @@
       "side": 1,
       "message": "It\u0027s needed, because the v8_str and v8_num helpers allocate handles.",
       "parentUuid": "53b90da8_054fd091",
+      "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c05eab30_1f66d276",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27023,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-05T12:50:10Z",
+      "side": 1,
+      "message": "You are not using them here.",
+      "parentUuid": "beda9395_92caac1c",
       "revId": "4fee867d5add3ff3ed2bb70e1ae91b093733ace4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
