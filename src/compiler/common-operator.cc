@@ -4,6 +4,7 @@
 
 #include "src/compiler/common-operator.h"
 
+#include "src/base/bits.h"
 #include "src/base/lazy-instance.h"
 #include "src/compiler/linkage.h"
 #include "src/compiler/node.h"
@@ -260,59 +261,16 @@ std::ostream& operator<<(std::ostream& os,
   return os << p.value() << ", " << p.rmode() << ", " << p.type();
 }
 
-SparseInputMask::InputIterator::InputIterator(
-    SparseInputMask::BitMaskType bit_mask, Node* parent)
-    : bit_mask_(bit_mask), parent_(parent), real_index_(0) {
-#if DEBUG
-  if (bit_mask_ != SparseInputMask::kDenseBitMask) {
-    DCHECK_EQ(base::bits::CountPopulation(bit_mask_) -
-                  base::bits::CountPopulation(kEndMarker),
-              parent->InputCount());
-  }
-#endif
+size_t hash_value(SparseInputMask const& p) {
+  return base::hash_value(p.mask());
 }
 
-void SparseInputMask::InputIterator::Advance() {
-  DCHECK(!IsEnd());
-
-  if (IsReal()) {
-    ++real_index_;
-  }
-  bit_mask_ >>= 1;
+bool SparseInputMask::InputIterator::IsEndDense() const {
+  return bit_mask_ == kDenseBitMask && real_index_ >= parent_->InputCount();
 }
 
 Node* SparseInputMask::InputIterator::GetReal() const {
-  DCHECK(IsReal());
   return parent_->InputAt(real_index_);
-}
-
-bool SparseInputMask::InputIterator::IsEnd() const {
-  return (bit_mask_ == kEndMarker) ||
-         (bit_mask_ == SparseInputMask::kDenseBitMask &&
-          real_index_ >= parent_->InputCount());
-}
-
-int SparseInputMask::CountReal() const {
-  DCHECK(!IsDense());
-  return base::bits::CountPopulation(bit_mask_) -
-         base::bits::CountPopulation(kEndMarker);
-}
-
-SparseInputMask::InputIterator SparseInputMask::IterateOverInputs(Node* node) {
-  DCHECK(IsDense() || CountReal() == node->InputCount());
-  return InputIterator(bit_mask_, node);
-}
-
-bool operator==(SparseInputMask const& lhs, SparseInputMask const& rhs) {
-  return lhs.mask() == rhs.mask();
-}
-
-bool operator!=(SparseInputMask const& lhs, SparseInputMask const& rhs) {
-  return !(lhs == rhs);
-}
-
-size_t hash_value(SparseInputMask const& p) {
-  return base::hash_value(p.mask());
 }
 
 std::ostream& operator<<(std::ostream& os, SparseInputMask const& p) {
