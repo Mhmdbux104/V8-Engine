@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32a256e4_bf7e1de0",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2663,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-05T15:49:57Z",
+      "side": 1,
+      "message": "nit: size_t",
+      "range": {
+        "startLine": 2663,
+        "startChar": 7,
+        "endLine": 2663,
+        "endChar": 15
+      },
+      "revId": "93d55215ddbe2f3e388e04e0642c557e13b6eaed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc0cd8d4_dbbd0c08",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2730,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-05T15:49:57Z",
+      "side": 1,
+      "message": "nit: Please add a newline before this line.",
+      "revId": "93d55215ddbe2f3e388e04e0642c557e13b6eaed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fd621df_14278424",
+        "filename": "test/debugger/debug/wasm/debug-enabled-tier-down-wasm-unsupported-liftoff.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-05T15:49:57Z",
+      "side": 1,
+      "message": "This variable is unused. I think we should use it, to ensure that we get another module for the async test.",
+      "range": {
+        "startLine": 10,
+        "startChar": 24,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "93d55215ddbe2f3e388e04e0642c557e13b6eaed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e04ee24_89be2eed",
+        "filename": "test/debugger/debug/wasm/debug-enabled-tier-down-wasm.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-05T15:49:57Z",
+      "side": 1,
+      "message": "This test should work without any of these flags, right?\nIf so, then please remove them, so we test all variants.",
+      "revId": "93d55215ddbe2f3e388e04e0642c557e13b6eaed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
