@@ -40,7 +40,7 @@
 #include "test/cctest/trace-extension.h"
 
 #ifdef V8_USE_PERFETTO
-#include "perfetto/tracing.h"
+#include "src/tracing/trace-event.h"
 #endif  // V8_USE_PERFETTO
 
 #if V8_OS_WIN
@@ -310,6 +310,7 @@ int main(int argc, char* argv[]) {
   perfetto::TracingInitArgs init_args;
   init_args.backends = perfetto::BackendType::kInProcessBackend;
   perfetto::Tracing::Initialize(init_args);
+  v8::TrackEvent::Register();
 #endif  // V8_USE_PERFETTO
 
   v8::V8::InitializeICUDefaultLocation(argv[0]);
