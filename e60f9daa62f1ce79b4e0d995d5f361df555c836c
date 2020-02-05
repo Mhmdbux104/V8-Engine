@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62fc9689_c442886d",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2348,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-05T14:30:07Z",
+      "side": 1,
+      "message": "nit: indentation within the comment is weird (two spaces after the \"//\").\nAlso, this comment mentions ia32, even though we never execute this code on ia32.",
+      "revId": "e60f9daa62f1ce79b4e0d995d5f361df555c836c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2edece80_66224376",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2355,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-05T14:30:07Z",
+      "side": 1,
+      "message": "I see that we do the same above, but I wonder if it\u0027s safe to do. What if {value} and {expected} share the same register? I think in that case the {expected} value could get overwritten (or reused for {index}).\n\nNow that we don\u0027t care about ia32 any more, do we still need this logic?\nIf yes, I propose to change it:\nInstead of defining {pinned} above, and then clearing later, we should use an explicit {LiftoffRegList::ForRegs(expected)} in the {GetUnusedRegister} above, and define pinned as {LiftoffRegList::ForRegs(value, expected)} after this if.",
+      "revId": "e60f9daa62f1ce79b4e0d995d5f361df555c836c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "465fd49f_02406667",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-05T14:30:07Z",
+      "side": 1,
+      "message": "This code is duplicated now (here and in AtomicBinop). Can you try extracting it to a function?",
+      "range": {
+        "startLine": 607,
+        "startChar": 0,
+        "endLine": 619,
+        "endChar": 3
+      },
+      "revId": "e60f9daa62f1ce79b4e0d995d5f361df555c836c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
