@@ -39,6 +39,31 @@ class IdleTask {
   virtual void Run(double deadline_in_seconds) = 0;
 };
 
+class JobDelegate {
+ public:
+  virtual bool ShouldYield() = 0;
+  virtual void NotifyConcurrencyIncrease() = 0;
+};
+
+class JobState {
+ public:
+  virtual ~JobState() = default;
+
+  virtual void WorkerTask(JobDelegate* delegate) = 0;
+  virtual size_t GetMaxConcurrency() const = 0;
+};
+
+class JobHandle {
+ public:
+  virtual ~JobHandle() = default;
+
+  virtual void NotifyConcurrencyIncrease() = 0;
+  virtual void Join() = 0;
+  virtual void Cancel() = 0;
+  virtual void CancelAndDetach() = 0;
+  virtual void Detach() = 0;
+};
+
 /**
  * A TaskRunner allows scheduling of tasks. The TaskRunner may still be used to
  * post tasks after the isolate gets destructed, but these tasks may not get
@@ -362,6 +387,9 @@ class Platform {
    */
   virtual void CallDelayedOnWorkerThread(std::unique_ptr<Task> task,
                                          double delay_in_seconds) = 0;
+
+  virtual std::unique_ptr<JobHandle> PostJob(
+      std::unique_ptr<JobState> job_state) = 0;
 
   /**
    * Returns true if idle tasks are enabled for the given |isolate|.

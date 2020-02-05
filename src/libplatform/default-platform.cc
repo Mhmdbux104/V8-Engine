@@ -195,6 +195,11 @@ void DefaultPlatform::CallDelayedOnWorkerThread(std::unique_ptr<Task> task,
                                                delay_in_seconds);
 }
 
+std::unique_ptr<JobHandle> DefaultPlatform::PostJob(
+    std::unique_ptr<JobState> job_state) {
+  return nullptr;
+}
+
 bool DefaultPlatform::IdleTasksEnabled(Isolate* isolate) {
   return idle_task_support_ == IdleTaskSupport::kEnabled;
 }
