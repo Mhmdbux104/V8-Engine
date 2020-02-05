@@ -388,8 +388,7 @@ class Platform {
   virtual void CallDelayedOnWorkerThread(std::unique_ptr<Task> task,
                                          double delay_in_seconds) = 0;
 
-  virtual std::unique_ptr<JobHandle> PostJob(
-      std::unique_ptr<JobState> job_state) = 0;
+  virtual std::unique_ptr<JobHandle> PostJob(JobState* job_state) = 0;
 
   /**
    * Returns true if idle tasks are enabled for the given |isolate|.

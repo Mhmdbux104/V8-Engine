@@ -5,11 +5,14 @@
 #ifndef V8_HEAP_SCAVENGER_H_
 #define V8_HEAP_SCAVENGER_H_
 
+#include <queue>
+
 #include "src/base/platform/condition-variable.h"
 #include "src/heap/local-allocator.h"
 #include "src/heap/objects-visiting.h"
 #include "src/heap/slot-set.h"
 #include "src/heap/worklist.h"
+#include "v8/src/base/platform/mutex.h"
 
 namespace v8 {
 namespace internal {
@@ -31,35 +34,20 @@ constexpr int kEphemeronTableListSegmentSize = 128;
 using EphemeronTableList =
     Worklist<EphemeronHashTable, kEphemeronTableListSegmentSize>;
 
-class ScavengerCollector {
+class WorkItem {
  public:
-  static const int kMaxScavengerTasks = 8;
-  static const int kMaxWaitTimeMs = 2;
-
-  explicit ScavengerCollector(Heap* heap);
-
-  void CollectGarbage();
+  bool TryAcquire() {
+    // memory_order_relaxed is sufficient as the WorkItem's state itself hasn't
+    // been modified since the beginning of its associated job. This is only
+    // atomically acquiring the right to work on it.
+    return acquire.exchange(true, std::memory_order_relaxed) == false;
+  }
 
  private:
-  void MergeSurvivingNewLargeObjects(
-      const SurvivingNewLargeObjectsMap& objects);
-
-  int NumberOfScavengeTasks();
-
-  void ProcessWeakReferences(EphemeronTableList* ephemeron_table_list);
-  void ClearYoungEphemerons(EphemeronTableList* ephemeron_table_list);
-  void ClearOldEphemerons();
-  void HandleSurvivingNewLargeObjects();
-
-  void SweepArrayBufferExtensions();
-
-  Isolate* const isolate_;
-  Heap* const heap_;
-  base::Semaphore parallel_scavenge_semaphore_;
-  SurvivingNewLargeObjectsMap surviving_new_large_objects_;
-
-  friend class Scavenger;
+  std::atomic_bool acquire{false};
 };
+
+class ScavengerCollector;
 
 class Scavenger {
  public:
@@ -129,10 +117,11 @@ class Scavenger {
 
   // Processes remaining work (=objects) after single objects have been
   // manually scavenged using ScavengeObject or CheckAndScavengeObject.
-  void Process(OneshotBarrier* barrier = nullptr);
+  bool Process();
 
   // Finalize the Scavenger. Needs to be called from the main thread.
   void Finalize();
+  void Flush();
 
   void AddEphemeronHashTable(EphemeronHashTable table);
 
@@ -269,6 +258,108 @@ class ScavengeVisitor final : public NewSpaceVisitor<ScavengeVisitor> {
   V8_INLINE void VisitPointersImpl(HeapObject host, TSlot start, TSlot end);
 
   Scavenger* const scavenger_;
+};
+
+// A thread-safe data structure that generates heuristic starting point in a
+// range to process items in parallel.
+// Note: we could expose this atomic-binary-search-index-generator in
+// //base/util if it's useful for real-world use cases.
+class IndexGenerator {
+ public:
+  IndexGenerator() = default;
+
+  void Initialize(size_t size) {
+    size_ = size;
+    pending_.push(0);
+    given_.push({0, size_});
+  }
+
+  base::Optional<size_t> GetNext() {
+    base::MutexGuard guard(&mutex_);
+    if (!pending_.empty()) {
+      // Return any pending index first.
+      auto index = pending_.top();
+      pending_.pop();
+      return index;
+    }
+    if (given_.empty()) return base::nullopt;
+
+    // Split the oldest running range in 2 and return the middle index as
+    // starting point.
+    auto range = given_.front();
+    given_.pop();
+    size_t size = range.second - range.first;
+    size_t mid = range.first + size / 2;
+    // Both sides of the range are added to |given_| so they may be further
+    // split if possible. The RHS is prioritized and added first because is was
+    // started last.
+    if (mid - range.first > 1) given_.push({range.first, mid});
+    if (range.second - mid > 1) given_.push({mid, range.second});
+    return mid;
+  }
+
+  void GiveBack(size_t index) {
+    base::MutexGuard guard(&mutex_);
+    // Add |index| to pending indices so GetNext() may return it before anything
+    // else.
+    pending_.push(index);
+  }
+
+ private:
+  base::Mutex mutex_;
+  std::queue<std::pair<size_t, size_t>> given_;
+  std::stack<size_t> pending_;
+  size_t size_;
+
+  DISALLOW_COPY_AND_ASSIGN(IndexGenerator);
+};
+
+class ScavengerCollector : public JobState {
+ public:
+  static const int kMaxScavengerTasks = 8;
+  static const int kMaxWaitTimeMs = 2;
+  static const int kMainThreadId = 7;
+
+  explicit ScavengerCollector(Heap* heap);
+
+  void CollectGarbage();
+
+ private:
+  void MergeSurvivingNewLargeObjects(
+      const SurvivingNewLargeObjectsMap& objects);
+
+  int NumberOfScavengeTasks();
+
+  void ProcessWeakReferences(EphemeronTableList* ephemeron_table_list);
+  void ClearYoungEphemerons(EphemeronTableList* ephemeron_table_list);
+  void ClearOldEphemerons();
+  void HandleSurvivingNewLargeObjects();
+
+  void SweepArrayBufferExtensions();
+
+  void WorkerTask(JobDelegate* delegate) override;
+  size_t GetMaxConcurrency() const override;
+
+  bool ConcurrentScavengePages(Scavenger* scavenger, JobDelegate* delegate);
+  void Finalize();
+
+  Isolate* const isolate_;
+  Heap* const heap_;
+  SurvivingNewLargeObjectsMap surviving_new_large_objects_;
+
+  Worklist<MemoryChunk*, 64> empty_chunks_;
+  Scavenger::CopiedList copied_list_;
+  Scavenger::PromotionList promotion_list_;
+  EphemeronTableList ephemeron_table_list_;
+
+  base::Mutex mutex_;
+  std::vector<std::unique_ptr<Scavenger>> scavengers_;
+  IndexGenerator index_generator_;
+  std::vector<std::pair<bool, MemoryChunk*>> memory_chunks_;
+  std::atomic<size_t> remaining_memory_chunks_;
+  std::atomic<size_t> active_scavengers_;
+
+  friend class Scavenger;
 };
 
 }  // namespace internal

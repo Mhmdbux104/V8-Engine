@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <iostream>
+
 #include "src/heap/item-parallel-job.h"
 
 #include "src/base/platform/semaphore.h"
@@ -52,6 +54,8 @@ void ItemParallelJob::Run() {
   DCHECK_GT(tasks_.size(), 0);
   const size_t num_items = items_.size();
   const size_t num_tasks = tasks_.size();
+
+  std::cout << num_items << " " << num_tasks << std::endl;
 
   TRACE_EVENT_INSTANT2(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
                        "ItemParallelJob::Run", TRACE_EVENT_SCOPE_THREAD,

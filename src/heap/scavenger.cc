@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <iostream>
+
 #include "src/heap/scavenger.h"
 
 #include "src/heap/array-buffer-collector.h"
@@ -24,7 +26,7 @@
 namespace v8 {
 namespace internal {
 
-class PageScavengingItem final : public ItemParallelJob::Item {
+/*class PageScavengingItem final : public ItemParallelJob::Item {
  public:
   explicit PageScavengingItem(MemoryChunk* chunk) : chunk_(chunk) {}
   ~PageScavengingItem() override = default;
@@ -33,9 +35,9 @@ class PageScavengingItem final : public ItemParallelJob::Item {
 
  private:
   MemoryChunk* const chunk_;
-};
+};*/
 
-class ScavengingTask final : public ItemParallelJob::Task {
+/*class ScavengingTask final : public ItemParallelJob::Task {
  public:
   ScavengingTask(Heap* heap, Scavenger* scavenger, OneshotBarrier* barrier)
       : ItemParallelJob::Task(heap->isolate()),
@@ -81,7 +83,7 @@ class ScavengingTask final : public ItemParallelJob::Task {
   Heap* const heap_;
   Scavenger* const scavenger_;
   OneshotBarrier* const barrier_;
-};
+};*/
 
 class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
  public:
@@ -218,8 +220,62 @@ class ScavengeWeakObjectRetainer : public WeakObjectRetainer {
   }
 };
 
+void ScavengerCollector::WorkerTask(JobDelegate* delegate) {
+  std::unique_ptr<Scavenger> scavenger;
+  {
+    base::MutexGuard guard(&mutex_);
+    scavenger = std::move(scavengers_.back());
+    scavengers_.pop_back();
+    active_scavengers_.fetch_add(1, std::memory_order_relaxed);
+  }
+
+  bool done = ConcurrentScavengePages(scavenger.get(), delegate);
+  done = done && scavenger->Process();
+  if (!done) scavenger->Flush();
+
+  {
+    active_scavengers_.fetch_sub(1, std::memory_order_relaxed);
+    scavengers_.push_back(std::move(scavenger));
+  }
+}
+
+bool ScavengerCollector::ConcurrentScavengePages(Scavenger* scavenger,
+                                                 JobDelegate* delegate) {
+  if (remaining_memory_chunks_.load(std::memory_order_relaxed) == 0)
+    return true;
+  auto index = index_generator_.GetNext();
+  if (!index) return true;
+  size_t i = *index;
+  while (remaining_memory_chunks_.load(std::memory_order_relaxed) > 0) {
+    if (delegate->ShouldYield()) {
+      index_generator_.GiveBack(i);
+      return false;
+    }
+    auto work_item = memory_chunks_[i];
+    if (reinterpret_cast<std::atomic<bool>*>(&work_item.first)
+            ->exchange(true, std::memory_order_relaxed) == false)
+      scavenger->ScavengePage(work_item.second);
+    ++i;
+    if (i == memory_chunks_.size()) i = 0;
+  }
+  return true;
+}
+
+size_t ScavengerCollector::GetMaxConcurrency() const {
+  return std::min(
+      kMaxScavengerTasks,
+      std::max(remaining_memory_chunks_.load(std::memory_order_relaxed),
+               active_scavengers_.load(std::memory_order_relaxed) +
+                   copied_list_.GlobalPoolSize() +
+                   promotion_list_.GlobalPoolSize()));
+}
+
 ScavengerCollector::ScavengerCollector(Heap* heap)
-    : isolate_(heap->isolate()), heap_(heap), parallel_scavenge_semaphore_(0) {}
+    : isolate_(heap->isolate()),
+      heap_(heap),
+      copied_list_(kMaxScavengerTasks),
+      promotion_list_(kMaxScavengerTasks),
+      ephemeron_table_list_(kMaxScavengerTasks) {}
 
 // Remove this crashkey after chromium:1010312 is fixed.
 class ScopedFullHeapCrashKey {
@@ -236,6 +292,8 @@ class ScopedFullHeapCrashKey {
 };
 
 void ScavengerCollector::CollectGarbage() {
+  std::cout << "CollectGarbage" << std::endl;
+  const bool is_logging = isolate_->LogObjectRelocation();
   ScopedFullHeapCrashKey collect_full_heap_dump_if_crash(isolate_);
 
   {
@@ -245,23 +303,6 @@ void ScavengerCollector::CollectGarbage() {
   }
 
   DCHECK(surviving_new_large_objects_.empty());
-  ItemParallelJob job(isolate_->cancelable_task_manager(),
-                      &parallel_scavenge_semaphore_);
-  const int kMainThreadId = 0;
-  Scavenger* scavengers[kMaxScavengerTasks];
-  const bool is_logging = isolate_->LogObjectRelocation();
-  const int num_scavenge_tasks = NumberOfScavengeTasks();
-  OneshotBarrier barrier(base::TimeDelta::FromMilliseconds(kMaxWaitTimeMs));
-  Worklist<MemoryChunk*, 64> empty_chunks;
-  Scavenger::CopiedList copied_list(num_scavenge_tasks);
-  Scavenger::PromotionList promotion_list(num_scavenge_tasks);
-  EphemeronTableList ephemeron_table_list(num_scavenge_tasks);
-  for (int i = 0; i < num_scavenge_tasks; i++) {
-    scavengers[i] =
-        new Scavenger(this, heap_, is_logging, &empty_chunks, &copied_list,
-                      &promotion_list, &ephemeron_table_list, i);
-    job.AddTask(new ScavengingTask(heap_, scavengers[i], &barrier));
-  }
 
   {
     Sweeper* sweeper = heap_->mark_compact_collector()->sweeper();
@@ -277,12 +318,20 @@ void ScavengerCollector::CollectGarbage() {
       return !page->ContainsSlots<OLD_TO_NEW>() && !page->sweeping_slot_set();
     });
 
-    RememberedSet<OLD_TO_NEW>::IterateMemoryChunks(
-        heap_, [&job](MemoryChunk* chunk) {
-          job.AddItem(new PageScavengingItem(chunk));
-        });
+    for (int i = 0; i < kMaxScavengerTasks; ++i) {
+      scavengers_.emplace_back(
+          new Scavenger(this, heap_, is_logging, &empty_chunks_, &copied_list_,
+                        &promotion_list_, &ephemeron_table_list_, i));
+    }
 
-    RootScavengeVisitor root_scavenge_visitor(scavengers[kMainThreadId]);
+    RememberedSet<OLD_TO_NEW>::IterateMemoryChunks(
+        heap_, [this](MemoryChunk* chunk) {
+          memory_chunks_.emplace_back(false, chunk);
+        });
+    remaining_memory_chunks_ = memory_chunks_.size();
+    index_generator_.Initialize(memory_chunks_.size());
+
+    RootScavengeVisitor root_scavenge_visitor(scavengers_[kMainThreadId].get());
 
     {
       // Identify weak unmodified handles. Requires an unmodified graph.
@@ -300,9 +349,10 @@ void ScavengerCollector::CollectGarbage() {
     {
       // Parallel phase scavenging all copied and promoted objects.
       TRACE_GC(heap_->tracer(), GCTracer::Scope::SCAVENGER_SCAVENGE_PARALLEL);
-      job.Run();
-      DCHECK(copied_list.IsEmpty());
-      DCHECK(promotion_list.IsEmpty());
+      // job.Run();
+      V8::GetCurrentPlatform()->PostJob(this);
+      // DCHECK(copied_list.IsEmpty());
+      // DCHECK(promotion_list.IsEmpty());
     }
     {
       // Scavenge weak global handles.
@@ -312,10 +362,10 @@ void ScavengerCollector::CollectGarbage() {
           &IsUnscavengedHeapObjectSlot);
       isolate_->global_handles()->IterateYoungWeakUnmodifiedRootsForFinalizers(
           &root_scavenge_visitor);
-      scavengers[kMainThreadId]->Process();
+      scavengers_[kMainThreadId]->Process();
 
-      DCHECK(copied_list.IsEmpty());
-      DCHECK(promotion_list.IsEmpty());
+      // DCHECK(copied_list.IsEmpty());
+      // DCHECK(promotion_list.IsEmpty());
       isolate_->global_handles()
           ->IterateYoungWeakUnmodifiedRootsForPhantomHandles(
               &root_scavenge_visitor, &IsUnscavengedHeapObjectSlot);
@@ -326,12 +376,7 @@ void ScavengerCollector::CollectGarbage() {
       TRACE_GC(heap_->tracer(), GCTracer::Scope::SCAVENGER_SCAVENGE_FINALIZE);
 
       DCHECK(surviving_new_large_objects_.empty());
-
-      for (int i = 0; i < num_scavenge_tasks; i++) {
-        scavengers[i]->Finalize();
-        delete scavengers[i];
-      }
-
+      Finalize();
       HandleSurvivingNewLargeObjects();
     }
   }
@@ -354,7 +399,7 @@ void ScavengerCollector::CollectGarbage() {
     }
   }
 
-  ProcessWeakReferences(&ephemeron_table_list);
+  ProcessWeakReferences(&ephemeron_table_list_);
 
   // Set age mark.
   heap_->new_space_->set_age_mark(heap_->new_space()->top());
@@ -374,7 +419,7 @@ void ScavengerCollector::CollectGarbage() {
     TRACE_GC(heap_->tracer(), GCTracer::Scope::SCAVENGER_FREE_REMEMBERED_SET);
     MemoryChunk* chunk;
 
-    while (empty_chunks.Pop(kMainThreadId, &chunk)) {
+    while (empty_chunks_.Pop(kMainThreadId, &chunk)) {
       RememberedSet<OLD_TO_NEW>::CheckPossiblyEmptyBuckets(chunk);
     }
 
@@ -533,12 +578,11 @@ void Scavenger::ScavengePage(MemoryChunk* page) {
   AddPageToSweeperIfNecessary(page);
 }
 
-void Scavenger::Process(OneshotBarrier* barrier) {
+bool Scavenger::Process() {
   ScavengeVisitor scavenge_visitor(this);
 
-  const bool have_barrier = barrier != nullptr;
   bool done;
-  size_t objects = 0;
+  // size_t objects = 0;
   do {
     done = true;
     ObjectAndSize object_and_size;
@@ -546,11 +590,6 @@ void Scavenger::Process(OneshotBarrier* barrier) {
            copied_list_.Pop(&object_and_size)) {
       scavenge_visitor.Visit(object_and_size.first);
       done = false;
-      if (have_barrier && ((++objects % kInterruptThreshold) == 0)) {
-        if (!copied_list_.IsGlobalPoolEmpty()) {
-          barrier->NotifyAll();
-        }
-      }
     }
 
     struct PromotionListEntry entry;
@@ -558,11 +597,6 @@ void Scavenger::Process(OneshotBarrier* barrier) {
       HeapObject target = entry.heap_object;
       IterateAndScavengePromotedObject(target, entry.map, entry.size);
       done = false;
-      if (have_barrier && ((++objects % kInterruptThreshold) == 0)) {
-        if (!promotion_list_.IsGlobalPoolEmpty()) {
-          barrier->NotifyAll();
-        }
-      }
     }
   } while (!done);
 }
