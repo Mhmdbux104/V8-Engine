@@ -17,3 +17,13 @@ assertEquals(undefined, %FooBar());
 
 // Check whitelisted intrinsic.
 assertNotEquals(undefined, %IsBeingInterpreted());
+
+// Too many args should not raise a syntax error when we pass
+// --allow-natives-for-fuzzing.
+%GetUndetectable(undefined);
+
+// Whitelisted runtime fuctions with too few args are ignored.
+assertEquals(undefined, %DeoptimizeFunction());
+
+// Superfluous arguments are ignored.
+%DeoptimizeFunction(function (){}, undefined);
