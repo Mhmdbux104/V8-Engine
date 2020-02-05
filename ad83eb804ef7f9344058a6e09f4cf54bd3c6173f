@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d12e08b7_b2a6f3f7",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-05T16:40:58Z",
+      "side": 1,
+      "message": "A bit simpler, and similary expressive, would be:\nDCHECK_EQ(0, map_.count(key));\nmap_.emplace(key, base::nullopt);\nreturn true;",
+      "revId": "ad83eb804ef7f9344058a6e09f4cf54bd3c6173f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a9ffdf0_b9cc254d",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-05T16:40:58Z",
+      "side": 1,
+      "message": "Doesn\u0027t erase return a size_t?\nMaybe something similar as above would be a bit nicer here:\nKey key{prefix_hash, {}};\nDCHECK_EQ(1, map_.count(key));\nmap_.erase(key);",
+      "revId": "ad83eb804ef7f9344058a6e09f4cf54bd3c6173f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7059f37b_f962bfea",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-05T16:40:58Z",
+      "side": 1,
+      "message": "Interesting. Why is this change needed? Is it worth a comment?",
+      "revId": "ad83eb804ef7f9344058a6e09f4cf54bd3c6173f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f03f85f_72ad9366",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-05T16:40:58Z",
+      "side": 1,
+      "message": "Checking for hash collisions here? ;)",
+      "revId": "ad83eb804ef7f9344058a6e09f4cf54bd3c6173f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
