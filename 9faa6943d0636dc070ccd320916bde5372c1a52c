@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a16daf2f_d94389e1",
+        "filename": "src/inspector/string-16.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-02-05T02:27:58Z",
+      "side": 1,
+      "message": "Hi Johannes,\n\nWith \"Value::parseBinary\" now being revamped by edaec0c and making use of \"cbor::ParseCBOR\", this endianness check seems to be not needed anymore as \"ParseCBOR\" already switches the byte order in this line:\n\ncrdtp/cbor.cc\nvoid ParseUTF16String(CBORTokenizer* tokenizer, ParserHandler* out) {\n  ....\n  for (size_t ii \u003d 0; ii \u003c rep.size(); ii +\u003d 2)\n  value.push_back((rep[ii + 1] \u003c\u003c 8) | rep[ii]);\n  ...\n\nAnd the above ifdef switches the order back which is causing test failures on our BE machines.\nRemoving the ifdef works however it makes the added \"String16EndianTest\" in this CL to fail as it\u0027s not going through \"ParseUTF16String\" mentioned above.\n\nI like to confirm the above with you and ask if you recommend removing the ifdef and the added cctest?",
+      "revId": "9faa6943d0636dc070ccd320916bde5372c1a52c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
