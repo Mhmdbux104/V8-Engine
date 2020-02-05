@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cedc2a5b_30c578cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1381601
+      },
+      "writtenOn": "2020-02-05T18:33:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7023a1e7_2243168b",
+      "revId": "bd36c0ccaeb49d0ff44b9deaf0fdf64dc3f7c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "779c1368_7e83c0db",
         "filename": "/COMMIT_MSG",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "bd36c0ccaeb49d0ff44b9deaf0fdf64dc3f7c73e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd970ea0_f36a6f2d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1381601
+      },
+      "writtenOn": "2020-02-05T18:33:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "779c1368_7e83c0db",
+      "revId": "bd36c0ccaeb49d0ff44b9deaf0fdf64dc3f7c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1da2ce73_e396ef73",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1381601
+      },
+      "writtenOn": "2020-02-05T18:33:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "823cc66b_6a6dd413",
+      "revId": "bd36c0ccaeb49d0ff44b9deaf0fdf64dc3f7c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86cebed6_32dc837b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 8
@@ -67,6 +121,24 @@
       "revId": "bd36c0ccaeb49d0ff44b9deaf0fdf64dc3f7c73e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff219895_01bf5e27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1381601
+      },
+      "writtenOn": "2020-02-05T18:33:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "86cebed6_32dc837b",
+      "revId": "bd36c0ccaeb49d0ff44b9deaf0fdf64dc3f7c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "3d6f17f9_5ed44c5e",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1381601
+      },
+      "writtenOn": "2020-02-05T18:33:57Z",
+      "side": 1,
+      "message": "Yes, I think so.  I\u0027d forgotten.   Shall I move to a separate CL?",
+      "parentUuid": "7e348c8c_00e90fcc",
+      "revId": "bd36c0ccaeb49d0ff44b9deaf0fdf64dc3f7c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4beeb787_f6e1d97d",
         "filename": "src/heap/read-only-heap.cc",
         "patchSetId": 8
@@ -132,6 +222,24 @@
       "writtenOn": "2020-02-04T11:44:00Z",
       "side": 1,
       "message": "q: Is this change still needed? (If so, let\u0027s go with #ifdefs here too.)",
+      "revId": "bd36c0ccaeb49d0ff44b9deaf0fdf64dc3f7c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9a9015f_371d4b18",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1381601
+      },
+      "writtenOn": "2020-02-05T18:33:57Z",
+      "side": 1,
+      "message": "Yes, it is still needed.   The TPH won\u0027t use reservations at all.   The regular V8 system does (even with object indexing).   Happy to use #if.",
+      "parentUuid": "215a518e_6fea86e3",
       "revId": "bd36c0ccaeb49d0ff44b9deaf0fdf64dc3f7c73e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
