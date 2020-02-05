@@ -14,6 +14,8 @@ v8_source_set("crdtp") {
   sources = [
     "crdtp/cbor.cc",
     "crdtp/cbor.h",
+    "crdtp/error_support.h",
+    "crdtp/error_support.cc",
     "crdtp/export.h",
     "crdtp/glue.h",
     "crdtp/json.cc",
@@ -49,6 +51,7 @@ v8_source_set("crdtp_platform") {
 v8_source_set("crdtp_test") {
   sources = [
     "crdtp/cbor_test.cc",
+    "crdtp/error_support_test.cc",
     "crdtp/glue_test.cc",
     "crdtp/json_test.cc",
     "crdtp/serializable_test.cc",
