@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0067b65e_a5739d9a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2348,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-05T17:45:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62fc9689_c442886d",
+      "revId": "e60f9daa62f1ce79b4e0d995d5f361df555c836c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2edece80_66224376",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "e60f9daa62f1ce79b4e0d995d5f361df555c836c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76ee724a_9ebfe7cc",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2355,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-05T17:45:35Z",
+      "side": 1,
+      "message": "Indeed, this is not needed anymore. There is also no need that value and result share a register. This was just needed for ia32. I just got rid of all of this, and pass both result and value as parameters to AtomicCompareExchange.",
+      "parentUuid": "2edece80_66224376",
+      "revId": "e60f9daa62f1ce79b4e0d995d5f361df555c836c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "e60f9daa62f1ce79b4e0d995d5f361df555c836c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b73f0fa1_1025a4ad",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-05T17:45:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "465fd49f_02406667",
+      "range": {
+        "startLine": 607,
+        "startChar": 0,
+        "endLine": 619,
+        "endChar": 3
+      },
+      "revId": "e60f9daa62f1ce79b4e0d995d5f361df555c836c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
