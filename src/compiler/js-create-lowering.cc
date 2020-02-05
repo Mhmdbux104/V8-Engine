@@ -1079,19 +1079,21 @@ Reduction JSCreateLowering::ReduceJSCreateLiteralArrayOrObject(Node* node) {
   Node* control = NodeProperties::GetControlInput(node);
   ProcessedFeedback const& feedback =
       broker()->GetFeedbackForArrayOrObjectLiteral(p.feedback());
-  if (!feedback.IsInsufficient()) {
-    AllocationSiteRef site = feedback.AsLiteral().value();
-    if (site.IsFastLiteral()) {
-      AllocationType allocation = AllocationType::kYoung;
-      if (FLAG_allocation_site_pretenuring) {
-        allocation = dependencies()->DependOnPretenureMode(site);
+  if (!FLAG_turbo_nci) {
+    if (!feedback.IsInsufficient()) {
+      AllocationSiteRef site = feedback.AsLiteral().value();
+      if (site.IsFastLiteral()) {
+        AllocationType allocation = AllocationType::kYoung;
+        if (FLAG_allocation_site_pretenuring) {
+          allocation = dependencies()->DependOnPretenureMode(site);
+        }
+        dependencies()->DependOnElementsKinds(site);
+        JSObjectRef boilerplate = site.boilerplate().value();
+        Node* value = effect =
+            AllocateFastLiteral(effect, control, boilerplate, allocation);
+        ReplaceWithValue(node, value, effect, control);
+        return Replace(value);
       }
-      dependencies()->DependOnElementsKinds(site);
-      JSObjectRef boilerplate = site.boilerplate().value();
-      Node* value = effect =
-          AllocateFastLiteral(effect, control, boilerplate, allocation);
-      ReplaceWithValue(node, value, effect, control);
-      return Replace(value);
     }
   }
 
@@ -1103,21 +1105,23 @@ Reduction JSCreateLowering::ReduceJSCreateEmptyLiteralArray(Node* node) {
   FeedbackParameter const& p = FeedbackParameterOf(node->op());
   ProcessedFeedback const& feedback =
       broker()->GetFeedbackForArrayOrObjectLiteral(p.feedback());
-  if (!feedback.IsInsufficient()) {
-    AllocationSiteRef site = feedback.AsLiteral().value();
-    DCHECK(!site.PointsToLiteral());
-    MapRef initial_map =
-        native_context().GetInitialJSArrayMap(site.GetElementsKind());
-    AllocationType const allocation =
-        dependencies()->DependOnPretenureMode(site);
-    dependencies()->DependOnElementsKind(site);
-    Node* length = jsgraph()->ZeroConstant();
-    DCHECK(!initial_map.IsInobjectSlackTrackingInProgress());
-    SlackTrackingPrediction slack_tracking_prediction(
-        initial_map, initial_map.instance_size());
-    return ReduceNewArray(node, length, 0, initial_map,
-                          initial_map.elements_kind(), allocation,
-                          slack_tracking_prediction);
+  if (!FLAG_turbo_nci) {
+    if (!feedback.IsInsufficient()) {
+      AllocationSiteRef site = feedback.AsLiteral().value();
+      DCHECK(!site.PointsToLiteral());
+      MapRef initial_map =
+          native_context().GetInitialJSArrayMap(site.GetElementsKind());
+      AllocationType const allocation =
+          dependencies()->DependOnPretenureMode(site);
+      dependencies()->DependOnElementsKind(site);
+      Node* length = jsgraph()->ZeroConstant();
+      DCHECK(!initial_map.IsInobjectSlackTrackingInProgress());
+      SlackTrackingPrediction slack_tracking_prediction(
+          initial_map, initial_map.instance_size());
+      return ReduceNewArray(node, length, 0, initial_map,
+                            initial_map.elements_kind(), allocation,
+                            slack_tracking_prediction);
+    }
   }
   return NoChange();
 }

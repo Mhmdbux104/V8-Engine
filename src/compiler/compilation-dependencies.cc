@@ -505,12 +505,14 @@ bool CompilationDependencies::AreValid() const {
 }
 
 bool CompilationDependencies::Commit(Handle<Code> code) {
+  int ndeps = 0;
   for (auto dep : dependencies_) {
     if (!dep->IsValid()) {
       dependencies_.clear();
       return false;
     }
     dep->PrepareInstall();
+    ndeps++;
   }
 
   DisallowCodeDependencyChange no_dependency_change;
@@ -542,6 +544,8 @@ bool CompilationDependencies::Commit(Handle<Code> code) {
     CHECK_IMPLIES(!dep->IsValid(), dep->IsPretenureModeDependency());
   }
 #endif
+
+  CHECK_IMPLIES(FLAG_turbo_nci, ndeps == 0);
 
   dependencies_.clear();
   return true;

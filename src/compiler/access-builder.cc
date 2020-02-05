@@ -590,6 +590,16 @@ FieldAccess AccessBuilder::ForMapInstanceType() {
 }
 
 // static
+FieldAccess AccessBuilder::ForMapNativeContext() {
+  FieldAccess access = {
+      kTaggedBase,         Map::kConstructorOrBackPointerOrNativeContextOffset,
+      Handle<Name>(),      MaybeHandle<Map>(),
+      Type::Internal(),    MachineType::TaggedPointer(),
+      kPointerWriteBarrier};
+  return access;
+}
+
+// static
 FieldAccess AccessBuilder::ForMapPrototype() {
   FieldAccess access = {kTaggedBase,         Map::kPrototypeOffset,
                         Handle<Name>(),      MaybeHandle<Map>(),

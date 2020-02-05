@@ -200,6 +200,9 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   // Provides access to Map::instance_type() field.
   static FieldAccess ForMapInstanceType();
 
+  // Provides access to Map::native_context() field.
+  static FieldAccess ForMapNativeContext();
+
   // Provides access to Map::prototype() field.
   static FieldAccess ForMapPrototype();
 

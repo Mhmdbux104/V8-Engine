@@ -488,6 +488,10 @@ DEFINE_NEG_IMPLICATION(turboprop, turbo_inlining)
 DEFINE_IMPLICATION(turboprop, concurrent_inlining)
 DEFINE_VALUE_IMPLICATION(turboprop, interrupt_budget, 10 * KB)
 
+DEFINE_BOOL(turbo_nci, false,
+            "enable experimental native-context-independent code.")
+DEFINE_NEG_IMPLICATION(turboprop, turbo_inlining)
+
 // Flags for concurrent recompilation.
 DEFINE_BOOL(concurrent_recompilation, true,
             "optimizing hot functions asynchronously on a separate thread")

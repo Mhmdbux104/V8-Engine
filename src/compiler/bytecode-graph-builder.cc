@@ -369,6 +369,9 @@ class BytecodeGraphBuilder {
   NativeContextRef native_context() const { return native_context_; }
   SharedFunctionInfoRef shared_info() const { return shared_info_; }
 
+  Node* GetNativeContext();
+  Node* native_context_node_ = nullptr;
+
   bool should_disallow_heap_access() const {
     return broker_->is_concurrent_inlining();
   }
@@ -1010,10 +1013,31 @@ Node* BytecodeGraphBuilder::GetFunctionClosure() {
   return function_closure_.get();
 }
 
+Node* BytecodeGraphBuilder::GetNativeContext() {
+  if (FLAG_turbo_nci) {
+    Environment* env = environment();
+    Node* control = env->GetControlDependency();
+    Node* effect = env->GetEffectDependency();
+    Node* context = env->Context();
+
+    Node* context_map = effect =
+        graph()->NewNode(simplified()->LoadField(AccessBuilder::ForMap()),
+                         context, effect, control);
+    Node* native_context = effect = graph()->NewNode(
+        simplified()->LoadField(AccessBuilder::ForMapNativeContext()),
+        context_map, effect, control);
+
+    env->UpdateEffectDependency(effect);
+    native_context_node_ = native_context;
+    return native_context_node_;
+  } else {
+    return jsgraph()->Constant(native_context());
+  }
+}
+
 Node* BytecodeGraphBuilder::BuildLoadNativeContextField(int index) {
   Node* result = NewNode(javascript()->LoadContext(0, index, true));
-  NodeProperties::ReplaceContextInput(result,
-                                      jsgraph()->Constant(native_context()));
+  NodeProperties::ReplaceContextInput(result, GetNativeContext());
   return result;
 }
 
@@ -4016,7 +4040,7 @@ Node* BytecodeGraphBuilder::MakeNode(const Operator* op, int value_input_count,
     if (has_context) {
       *current_input++ = OperatorProperties::NeedsExactContext(op)
                              ? environment()->Context()
-                             : jsgraph()->Constant(native_context());
+                             : GetNativeContext();
     }
     if (has_frame_state) {
       // The frame state will be inserted later. Here we misuse the {Dead} node

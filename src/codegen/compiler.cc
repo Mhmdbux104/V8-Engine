@@ -2048,6 +2048,7 @@ MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
         script_details.column_offset, origin_options, isolate->native_context(),
         language_mode);
     if (!maybe_result.is_null()) {
+      printf("Compiler::GetSharedFunctionInfoForScript\n");
       compile_timer.set_hit_isolate_cache();
     } else if (can_consume_code_cache) {
       compile_timer.set_consuming_code_cache();
@@ -2219,6 +2220,7 @@ Compiler::GetSharedFunctionInfoForStreamedScript(
           script_details.column_offset, origin_options,
           isolate->native_context(), parse_info->language_mode());
   if (!maybe_result.is_null()) {
+    printf("Compiler::GetSharedFunctionInfoForScript\n");
     compile_timer.set_hit_isolate_cache();
   }
 
