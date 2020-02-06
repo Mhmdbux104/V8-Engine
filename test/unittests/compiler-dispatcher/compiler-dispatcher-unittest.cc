@@ -137,6 +137,10 @@ class MockPlatform : public v8::Platform {
     UNREACHABLE();
   }
 
+  std::unique_ptr<JobHandle> PostJob(JobState* job_state) override {
+    return nullptr;
+  }
+
   bool IdleTasksEnabled(v8::Isolate* isolate) override { return true; }
 
   double MonotonicallyIncreasingTime() override {

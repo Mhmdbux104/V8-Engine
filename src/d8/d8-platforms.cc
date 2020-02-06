@@ -53,6 +53,10 @@ class PredictablePlatform : public Platform {
     // Never run delayed tasks.
   }
 
+  std::unique_ptr<JobHandle> PostJob(JobState* job_state) override {
+    return nullptr;
+  }
+
   bool IdleTasksEnabled(Isolate* isolate) override { return false; }
 
   double MonotonicallyIncreasingTime() override {
@@ -145,6 +149,10 @@ class DelayedTasksPlatform : public Platform {
                                  double delay_in_seconds) override {
     platform_->CallDelayedOnWorkerThread(MakeDelayedTask(std::move(task)),
                                          delay_in_seconds);
+  }
+
+  std::unique_ptr<JobHandle> PostJob(JobState* job_state) override {
+    return nullptr;
   }
 
   bool IdleTasksEnabled(Isolate* isolate) override {
