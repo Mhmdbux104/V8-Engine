@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f7b8a6f_119dbb6a",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-02-06T11:32:35Z",
+      "side": 1,
+      "message": "My C++ foo is still not great. I feel there might be a more idiomatic way to slice this?",
+      "range": {
+        "startLine": 411,
+        "startChar": 2,
+        "endLine": 414,
+        "endChar": 3
+      },
+      "revId": "79519f0b05f4e4dc3b7e82424c34c21456c8f812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
