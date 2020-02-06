@@ -162,6 +162,8 @@ bool AstRawString::Compare(void* a, void* b) {
 
 template <typename Isolate>
 HandleFor<Isolate, String> AstConsString::Allocate(Isolate* isolate) const {
+  DCHECK(string_.is_null());
+
   if (IsEmpty()) {
     return isolate->factory()->empty_string();
   }
@@ -177,11 +179,10 @@ HandleFor<Isolate, String> AstConsString::Allocate(Isolate* isolate) const {
   }
   return tmp;
 }
-template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
-    Handle<String> AstConsString::Allocate<Isolate>(Isolate* isolate) const;
-template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
-    OffThreadHandle<String> AstConsString::Allocate<OffThreadIsolate>(
-        OffThreadIsolate* isolate) const;
+template Handle<String> AstConsString::Allocate<Isolate>(
+    Isolate* isolate) const;
+template OffThreadHandle<String> AstConsString::Allocate<OffThreadIsolate>(
+    OffThreadIsolate* isolate) const;
 
 template <typename Isolate>
 HandleFor<Isolate, String> AstConsString::AllocateFlat(Isolate* isolate) const {
