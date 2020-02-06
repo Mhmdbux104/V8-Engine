@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "5f5a1292_a4a05413",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-06T12:08:12Z",
+      "side": 1,
+      "message": "Yes this is the intended pattern for using GraphAssembler; reductions are implemented in ReduceX() methods, and related functionality is bundled in subclasses. Each assembler is intended to be used only for a single reduction, that\u0027s why the node is part of its state.\n\nSee also other related \u0027new-style\u0027 graph assembler uses in e.g. JSCallReducer::ReduceArrayForEach.",
+      "parentUuid": "1e84a9a9_f80771cc",
+      "range": {
+        "startLine": 869,
+        "startChar": 0,
+        "endLine": 869,
+        "endChar": 65
+      },
+      "revId": "5f55180bc29ec90d8aad3d7950529cdbc13abdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ccef286b_f88dc587",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 12
