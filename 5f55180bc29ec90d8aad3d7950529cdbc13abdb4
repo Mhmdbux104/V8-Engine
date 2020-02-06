@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "229642ec_3c0b7bde",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-06T11:39:40Z",
+      "side": 1,
+      "message": "Sgtm, let\u0027s discuss it offline.",
+      "parentUuid": "1775b9aa_37241031",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 66
+      },
+      "revId": "5f55180bc29ec90d8aad3d7950529cdbc13abdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d820ea91_61d55dee",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 12
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "54ea7dc8_a16d96cd",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-06T11:39:40Z",
+      "side": 1,
+      "message": "Good idea, switched to a macro.",
+      "parentUuid": "d820ea91_61d55dee",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 2
+      },
+      "revId": "5f55180bc29ec90d8aad3d7950529cdbc13abdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0cb487a_3d3c0b71",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 12
@@ -59,6 +107,30 @@
       "writtenOn": "2020-02-06T10:06:03Z",
       "side": 1,
       "message": "Do we need this additional class? Why not adding a function on the JSCallReducer? Having the node to reduce be part of the reducer\u0027s state feels very wrong to me (from an architectural pov).",
+      "range": {
+        "startLine": 869,
+        "startChar": 0,
+        "endLine": 869,
+        "endChar": 65
+      },
+      "revId": "5f55180bc29ec90d8aad3d7950529cdbc13abdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e84a9a9_f80771cc",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-06T11:39:40Z",
+      "side": 1,
+      "message": "From what I understood, this is how JSCallReducerAssembler is supposed to be used. @Jakob could you comment on that?",
+      "parentUuid": "e0cb487a_3d3c0b71",
       "range": {
         "startLine": 869,
         "startChar": 0,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "4d3d7342_363eacea",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-06T11:39:40Z",
+      "side": 1,
+      "message": "I think the idea was to remove the machine types out of JSCallReducer, but that\u0027s just the type of the TNode, so I think it\u0027s fine here. Didn\u0027t quite get your second advice.",
+      "parentUuid": "ccef286b_f88dc587",
+      "range": {
+        "startLine": 922,
+        "startChar": 2,
+        "endLine": 922,
+        "endChar": 16
+      },
+      "revId": "5f55180bc29ec90d8aad3d7950529cdbc13abdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de586156_36f4a76b",
         "filename": "src/compiler/linkage.h",
         "patchSetId": 12
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "cc731b95_d012ce3f",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-06T11:39:40Z",
+      "side": 1,
+      "message": "No specific reason, changing to pascal case.",
+      "parentUuid": "de586156_36f4a76b",
+      "range": {
+        "startLine": 361,
+        "startChar": 7,
+        "endLine": 363,
+        "endChar": 38
+      },
+      "revId": "5f55180bc29ec90d8aad3d7950529cdbc13abdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "983b8d9a_06293ab1",
         "filename": "src/compiler/representation-change.cc",
         "patchSetId": 12
@@ -128,6 +248,30 @@
       "writtenOn": "2020-02-06T10:06:03Z",
       "side": 1,
       "message": "You are introducing an operator here that expects a tagged input, but this path is taken only if the input is a word32 (see line 886). I guess a non-Signed32, non-Unsigned32 Number is never stored in a word32 anyway, this is why this case was missing.",
+      "range": {
+        "startLine": 901,
+        "startChar": 27,
+        "endLine": 901,
+        "endChar": 47
+      },
+      "revId": "5f55180bc29ec90d8aad3d7950529cdbc13abdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13b18f97_af04e791",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-06T11:39:40Z",
+      "side": 1,
+      "message": "Isn\u0027t the {output_rep} from line 886 corresponding to the end use of the node, i.e. the end of the chain?",
+      "parentUuid": "983b8d9a_06293ab1",
       "range": {
         "startLine": 901,
         "startChar": 27,
