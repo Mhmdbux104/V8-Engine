@@ -87,6 +87,24 @@
       "revId": "75dfe1a53466903ede22c0afe06ebec44b4b774a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d1fa8a8_d42208b6",
+        "filename": "src/heap/finalization-group-cleanup-task.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-02-06T00:48:37Z",
+      "side": 1,
+      "message": "Oh yeah `onerror` is for sure called. The onerror listener is fired via the message handler in the main thread in [1] and in workers in [2]. The message handler is called either when the topmost TryCatch on the stack is verbose, or if there is no TryCatch on the stack, thus the explicit verbose TryCatch here.\n\n[1] https://cs.chromium.org/chromium/src/third_party/blink/renderer/bindings/core/v8/v8_initializer.cc?sq\u003dpackage:chromium\u0026dr\u0026g\u003d0\u0026l\u003d182\n[2] https://cs.chromium.org/chromium/src/third_party/blink/renderer/bindings/core/v8/v8_initializer.cc?sq\u003dpackage:chromium\u0026dr\u0026g\u003d0\u0026l\u003d227",
+      "parentUuid": "b557a558_c8061c8f",
+      "revId": "75dfe1a53466903ede22c0afe06ebec44b4b774a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
