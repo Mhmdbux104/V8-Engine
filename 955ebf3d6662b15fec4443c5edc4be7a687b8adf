@@ -16,6 +16,24 @@
       "revId": "955ebf3d6662b15fec4443c5edc4be7a687b8adf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79adcc55_0525b6fa",
+        "filename": "test/debugger/debugger.status",
+        "patchSetId": 18
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-02-06T20:19:03Z",
+      "side": 1,
+      "message": "The test is just testing if the compiled module is not liftoff and in unsupported liftoff architecture, it would be the case. I don\u0027t think it will hang or crash",
+      "parentUuid": "bae973f3_843574b5",
+      "revId": "955ebf3d6662b15fec4443c5edc4be7a687b8adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
