@@ -5,6 +5,7 @@
 #include "src/libplatform/default-platform.h"
 
 #include <algorithm>
+#include <iostream>
 #include <queue>
 
 #include "include/libplatform/libplatform.h"
@@ -193,6 +194,51 @@ void DefaultPlatform::CallDelayedOnWorkerThread(std::unique_ptr<Task> task,
   EnsureBackgroundTaskRunnerInitialized();
   worker_threads_task_runner_->PostDelayedTask(std::move(task),
                                                delay_in_seconds);
+}
+
+class JobThread : public NON_EXPORTED_BASE(base::Thread), public JobDelegate {
+ public:
+  explicit JobThread(v8::JobState* job_state)
+      : Thread(Options("Job WorkerThread")), job_state_(job_state) {
+    CHECK(Start());
+  }
+  ~JobThread() override = default;
+
+  bool ShouldYield() override { return false; }
+  void NotifyConcurrencyIncrease() override {}
+
+  // Thread implementation.
+  void Run() override {
+    // std::cout << "Run" << std::endl;
+    while (job_state_->GetMaxConcurrency() > 0) job_state_->WorkerTask(this);
+  }
+
+ private:
+  v8::JobState* job_state_;
+
+  DISALLOW_COPY_AND_ASSIGN(JobThread);
+};
+
+class JobHandleImpl : public JobHandle {
+ public:
+  JobHandleImpl(v8::JobState* job_state)
+      : job_thread_(std::make_unique<JobThread>(job_state)) {}
+  ~JobHandleImpl() override = default;
+
+  void NotifyConcurrencyIncrease() override {
+    // handle_.NotifyConcurrencyIncrease();
+  }
+  void Join() override { job_thread_->Join(); }
+  void Cancel() override {}
+  void CancelAndDetach() override {}
+  void Detach() override { job_thread_.reset(); }
+
+ private:
+  std::unique_ptr<JobThread> job_thread_;
+};
+
+std::unique_ptr<JobHandle> DefaultPlatform::PostJob(JobState* job_state) {
+  return std::make_unique<JobHandleImpl>(job_state);
 }
 
 bool DefaultPlatform::IdleTasksEnabled(Isolate* isolate) {
