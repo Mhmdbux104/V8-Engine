@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "662f2fe7_a630514b",
+        "filename": "src/runtime/runtime.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-02-06T13:47:40Z",
+      "side": 1,
+      "message": "@Michael: Double checking if this is safe to be used by fuzzers. Is there anything else we could add? See also previous CL that drops the checks for the argument number.",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 31
+      },
+      "revId": "361ab812609684eed785f90804e9076a32818d62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fac6f7c_436223c9",
+        "filename": "src/runtime/runtime.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-02-06T13:47:40Z",
+      "side": 1,
+      "message": "@Jakob, Hannes: Are those safe to be used by fuzzers? Can any of those run into spurious dchecks?",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 40
+      },
+      "revId": "361ab812609684eed785f90804e9076a32818d62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
