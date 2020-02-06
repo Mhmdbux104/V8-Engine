@@ -22,6 +22,30 @@
       "revId": "42a2890895135ebab05c125f91ef42921fb4f4e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2abc7906_57e18fd2",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-06T14:59:18Z",
+      "side": 1,
+      "message": "In principle yes, that would be nice, but IsNumber goes through an instance_type check rather than a map check, and I wouldn\u0027t want to change that behaviour in this CL. Changing the single-map instance_type checks to map checks against RORoots would be a good separate CL though.",
+      "parentUuid": "e66b157f_c24aada8",
+      "range": {
+        "startLine": 700,
+        "startChar": 41,
+        "endLine": 700,
+        "endChar": 62
+      },
+      "revId": "42a2890895135ebab05c125f91ef42921fb4f4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
