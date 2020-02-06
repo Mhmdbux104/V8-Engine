@@ -162,7 +162,7 @@ RUNTIME_FUNCTION(Runtime_ConstructSlicedString) {
 
 RUNTIME_FUNCTION(Runtime_DeoptimizeFunction) {
   HandleScope scope(isolate);
-  DCHECK_EQ(1, args.length());
+  CHECK_EQ(1, args.length());
 
   // This function is used by fuzzers to get coverage in compiler.
   // Ignore calls on non-function objects to avoid runtime errors.
