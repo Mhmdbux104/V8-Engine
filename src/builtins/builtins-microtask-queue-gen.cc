@@ -124,7 +124,8 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
       is_promise_fulfill_reaction_job(this),
       is_promise_reject_reaction_job(this),
       is_promise_resolve_thenable_job(this),
-      is_unreachable(this, Label::kDeferred), done(this);
+      is_unreachable(this, Label::kDeferred),
+      cleanup_after_promise_reaction_job(this), done(this);
 
   int32_t case_values[] = {CALLABLE_TASK_TYPE, CALLBACK_TASK_TYPE,
                            PROMISE_FULFILL_REACTION_JOB_TASK_TYPE,
@@ -219,6 +220,11 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
     const TNode<HeapObject> promise_or_capability = CAST(LoadObjectField(
         microtask, PromiseReactionJobTask::kPromiseOrCapabilityOffset));
 
+    TNode<Object> incumbent_context = LoadObjectField(
+        microtask, PromiseReactionJobTask::kIncumbentContextOffset);
+    StoreContextElement(native_context, Context::INCUMBENT_CONTEXT_INDEX,
+                        incumbent_context);
+
     // Run the promise before/debug hook if enabled.
     RunPromiseHook(Runtime::kPromiseHookBefore, microtask_context,
                    promise_or_capability);
@@ -234,7 +240,7 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
 
     RewindEnteredContext(saved_entered_context_count);
     SetCurrentContext(current_context);
-    Goto(&done);
+    Goto(&cleanup_after_promise_reaction_job);
   }
 
   BIND(&is_promise_reject_reaction_job);
@@ -252,6 +258,11 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
     const TNode<HeapObject> promise_or_capability = CAST(LoadObjectField(
         microtask, PromiseReactionJobTask::kPromiseOrCapabilityOffset));
 
+    TNode<Object> incumbent_context = LoadObjectField(
+        microtask, PromiseReactionJobTask::kIncumbentContextOffset);
+    StoreContextElement(native_context, Context::INCUMBENT_CONTEXT_INDEX,
+                        incumbent_context);
+
     // Run the promise before/debug hook if enabled.
     RunPromiseHook(Runtime::kPromiseHookBefore, microtask_context,
                    promise_or_capability);
@@ -267,7 +278,7 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
 
     RewindEnteredContext(saved_entered_context_count);
     SetCurrentContext(current_context);
-    Goto(&done);
+    Goto(&cleanup_after_promise_reaction_job);
   }
 
   BIND(&is_unreachable);
@@ -280,6 +291,17 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
                 var_exception.value());
     RewindEnteredContext(saved_entered_context_count);
     SetCurrentContext(current_context);
+    Goto(&done);
+  }
+
+  BIND(&cleanup_after_promise_reaction_job);
+  {
+    TNode<Context> microtask_context = LoadObjectField<Context>(
+        microtask, PromiseReactionJobTask::kContextOffset);
+    TNode<NativeContext> native_context = LoadNativeContext(microtask_context);
+    PrepareForContext(native_context, &done);
+    StoreContextElement(native_context, Context::INCUMBENT_CONTEXT_INDEX,
+                        UndefinedConstant());
     Goto(&done);
   }
 

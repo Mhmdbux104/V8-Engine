@@ -59,6 +59,7 @@ namespace promise {
       handler: Callable|Undefined,
       promiseOrCapability: JSPromise|PromiseCapability|
       Undefined): PromiseReactionJobTask {
+    const nativeContext = LoadNativeContext(handlerContext);
     const taskHeapObject =
         promise_internal::AllocatePromiseReactionJobTask(context);
     taskHeapObject.map = map;
@@ -67,6 +68,8 @@ namespace promise {
     jobTask.context = handlerContext;
     jobTask.handler = handler;
     jobTask.promise_or_capability = promiseOrCapability;
+    jobTask.incumbent_context =
+        nativeContext[NativeContextSlot::INCUMBENT_CONTEXT_INDEX];
     return jobTask;
   }
 
@@ -113,16 +116,19 @@ namespace promise {
   }
 
   macro NewPromiseReaction(implicit context: Context)(
-      next: Zero|PromiseReaction,
+      handlerContext: Context, next: Zero|PromiseReaction,
       promiseOrCapability: JSPromise|PromiseCapability|Undefined,
       fulfillHandler: Callable|Undefined,
       rejectHandler: Callable|Undefined): PromiseReaction {
+    const nativeContext = LoadNativeContext(handlerContext);
     return new PromiseReaction{
       map: PromiseReactionMapConstant(),
       next: next,
       reject_handler: rejectHandler,
       fulfill_handler: fulfillHandler,
-      promise_or_capability: promiseOrCapability
+      promise_or_capability: promiseOrCapability,
+      incumbent_context:
+          nativeContext[NativeContextSlot::INCUMBENT_CONTEXT_INDEX]
     };
   }
 

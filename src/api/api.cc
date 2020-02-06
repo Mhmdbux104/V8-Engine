@@ -8731,6 +8731,22 @@ void Isolate::RemoveMicrotasksCompletedCallback(
       callback, data);
 }
 
+Local<Value> Isolate::GetIncumbentScriptContext() const {
+  i::Isolate* isolate =
+      reinterpret_cast<i::Isolate*>(const_cast<Isolate*>(this));
+  i::Handle<i::Object> context(isolate->native_context()->incumbent_context(),
+                               isolate);
+  return ToApiHandle<Object>(context);
+}
+
+void Isolate::SetIncumbentScriptContext(Local<Value> context) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  if (context.IsEmpty())
+    context = v8::Undefined(reinterpret_cast<v8::Isolate*>(isolate));
+  isolate->native_context()->set_incumbent_context(
+      *i::Handle<i::HeapObject>::cast(Utils::OpenHandle(*context)));
+}
+
 void Isolate::SetUseCounterCallback(UseCounterCallback callback) {
   reinterpret_cast<i::Isolate*>(this)->SetUseCounterCallback(callback);
 }
