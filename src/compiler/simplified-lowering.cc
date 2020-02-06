@@ -6,8 +6,11 @@
 
 #include <limits>
 
+#include "include/v8-fast-api-calls.h"
 #include "src/base/bits.h"
+#include "src/base/small-vector.h"
 #include "src/codegen/code-factory.h"
+#include "src/codegen/machine-type.h"
 #include "src/codegen/tick-counter.h"
 #include "src/compiler/access-builder.h"
 #include "src/compiler/common-operator.h"
@@ -1695,6 +1698,93 @@ class RepresentationSelector {
     }
   }
 
+  static MachineType MachineTypeFor(CTypeInfo::Type type) {
+    switch (type) {
+      case CTypeInfo::Type::kVoid:
+        return MachineType::Int32();
+      case CTypeInfo::Type::kBool:
+        return MachineType::Bool();
+      case CTypeInfo::Type::kInt32:
+        return MachineType::Int32();
+      case CTypeInfo::Type::kUint32:
+        return MachineType::Uint32();
+      case CTypeInfo::Type::kInt64:
+        return MachineType::Int64();
+      case CTypeInfo::Type::kUint64:
+        return MachineType::Uint64();
+      case CTypeInfo::Type::kFloat32:
+        return MachineType::Float32();
+      case CTypeInfo::Type::kFloat64:
+        return MachineType::Float64();
+      case CTypeInfo::Type::kJSWrapper:
+        return MachineType::Pointer();
+    }
+  }
+
+  UseInfo UseInfoFor(CTypeInfo::Type type) {
+    switch (type) {
+      case CTypeInfo::Type::kVoid:
+      case CTypeInfo::Type::kBool:
+        return UseInfo::AnyTagged();
+      case CTypeInfo::Type::kInt32:
+      case CTypeInfo::Type::kUint32:
+      case CTypeInfo::Type::kFloat32:
+        return UseInfo::CheckedNumberAsWord32(FeedbackSource());
+      case CTypeInfo::Type::kInt64:
+        return UseInfo::CheckedSigned64AsWord64(kIdentifyZeros,
+                                                FeedbackSource());
+      case CTypeInfo::Type::kFloat64:
+        return UseInfo::CheckedNumberAsFloat64(kIdentifyZeros,
+                                               FeedbackSource());
+      case CTypeInfo::Type::kUint64:
+        return UseInfo::Word64();
+      case CTypeInfo::Type::kJSWrapper:
+        return UseInfo::Word();
+    }
+  }
+
+  static constexpr int kMaxFastApiCallArgumentsCount = 10;
+
+  void VisitFastApiCall(Node* node) {
+    const CFunctionInfo* c_signature = SignatureOf(node->op());
+    int c_arg_count = c_signature->ArgumentCount();
+    int value_input_count = node->op()->ValueInputCount();
+    // function, ... C args
+    CHECK_EQ(c_arg_count + 1, value_input_count);
+
+    // Propagate representation information from TypeInfo.
+    ProcessInput(node, 0, UseInfo::Word());
+    for (int i = 1; i < value_input_count; i++) {
+      ProcessInput(node, i,
+                   UseInfoFor(c_signature->ArgumentInfo()[i - 1].GetType()));
+    }
+
+    MachineType return_type =
+        MachineTypeFor(c_signature->ReturnInfo().GetType());
+    SetOutput(node, return_type.representation());
+
+    if (lower()) {
+      base::SmallVector<MachineType, kMaxFastApiCallArgumentsCount> arg_types(
+          c_arg_count);
+      for (int i = 0; i < c_arg_count; ++i) {
+        arg_types[i] = MachineTypeFor(c_signature->ArgumentInfo()[i].GetType());
+      }
+
+      MachineSignature::Builder builder(graph()->zone(), 1, c_arg_count);
+      builder.AddReturn(return_type);
+      for (int i = 0; i < c_arg_count; ++i) {
+        builder.AddParam(arg_types[i]);
+      }
+
+      CallDescriptor* call_descriptor = Linkage::GetSimplifiedCDescriptor(
+          graph()->zone(), builder.Build(), CallDescriptor::kNoFlags);
+
+      call_descriptor->SetTypeInfo(c_signature);
+
+      NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
+    }
+  }
+
   // Dispatching routine for visiting the node {node} with the usage {use}.
   // Depending on the operator, propagate new usage info to the inputs.
   void VisitNode(Node* node, Truncation truncation,
@@ -2954,6 +3044,13 @@ class RepresentationSelector {
         VisitUnop(node, UseInfoForBasePointer(access), representation);
         return;
       }
+      case IrOpcode::kLoadFromObject: {
+        ObjectAccess access = ObjectAccessOf(node->op());
+        MachineRepresentation const representation =
+            access.machine_type.representation();
+        VisitBinop(node, UseInfo::AnyTagged(), UseInfo::Word(), representation);
+        return;
+      }
       case IrOpcode::kStoreField: {
         FieldAccess access = FieldAccessOf(node->op());
         Node* value_node = node->InputAt(1);
@@ -3554,6 +3651,11 @@ class RepresentationSelector {
           VisitBinop(node, UseInfo::AnyTagged(),
                      MachineRepresentation::kTaggedSigned);
         }
+        return;
+      }
+
+      case IrOpcode::kFastApiCall: {
+        VisitFastApiCall(node);
         return;
       }
 
