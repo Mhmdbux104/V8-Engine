@@ -20,6 +20,7 @@ import argparse
 import os
 import os.path
 import re
+import subprocess
 import sys
 
 # TODO(clemensb): Extend to tests.
@@ -54,6 +55,8 @@ def parse_args():
                       help='Add an exclude pattern (regex)')
   parser.add_argument('-v', '--verbose', action='store_true',
                       help='Be verbose')
+  parser.add_argument('-d', '--dir', type=str, action='store',
+                      help='Build directory containing args.gn')
   args = parser.parse_args()
   args.exclude = (args.exclude or []) + AUTO_EXCLUDE_PATTERNS
   args.exclude += ['^' + re.escape(x) + '$' for x in AUTO_EXCLUDE]
@@ -68,27 +71,40 @@ def printv(line):
 
 def find_all_headers():
   printv('Searching for headers...')
-  header_files = []
-  exclude_patterns = [re.compile(x) for x in args.exclude]
-  def add_recursively(filename):
-    full_name = os.path.join(V8_DIR, filename)
-    if not os.path.exists(full_name):
-      sys.exit('File does not exist: {}'.format(full_name))
-    if os.path.isdir(full_name):
-      for subfile in os.listdir(full_name):
-        full_name = os.path.join(filename, subfile)
-        printv('Scanning {}'.format(full_name))
-        add_recursively(full_name)
-    elif filename.endswith('.h'):
-      printv('--> Found header file {}'.format(filename))
-      for p in exclude_patterns:
-        if p.search(filename):
-          printv('--> EXCLUDED (matches {})'.format(p.pattern))
-          return
-      header_files.append(filename)
+  if args.dir:
+    contents = subprocess.check_output(
+        ['ninja', '-C', args.dir, '-t', 'targets', 'all'])
+    # Find all header files at the start of lines (skipping the : that
+    # follows them).
+    # TODO(delphick): We could stop skipping generated header files if we
+    # added a build rule to generate the header first.
+    header_files = [
+        l for l in re.findall(r'^[^ ]+\.h(?=:)', contents, re.MULTILINE)
+        if not l.startswith('gen/')
+    ]
+  else:
+    header_files = []
+    exclude_patterns = [re.compile(x) for x in args.exclude]
 
-  for filename in args.input:
-    add_recursively(filename)
+    def add_recursively(filename):
+      full_name = os.path.join(V8_DIR, filename)
+      if not os.path.exists(full_name):
+        sys.exit('File does not exist: {}'.format(full_name))
+      if os.path.isdir(full_name):
+        for subfile in os.listdir(full_name):
+          full_name = os.path.join(filename, subfile)
+          printv('Scanning {}'.format(full_name))
+          add_recursively(full_name)
+      elif filename.endswith('.h'):
+        printv('--> Found header file {}'.format(filename))
+        for p in exclude_patterns:
+          if p.search(filename):
+            printv('--> EXCLUDED (matches {})'.format(p.pattern))
+            return
+        header_files.append(filename)
+
+    for filename in args.input:
+      add_recursively(filename)
 
   return header_files
 
