@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8216c2da_a81d3994",
+        "filename": "src/builtins/builtins-microtask-queue-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1115930
+      },
+      "writtenOn": "2020-02-06T20:13:19Z",
+      "side": 1,
+      "message": "I originally had this cleanup tstep inlined in is_promise_fulfill_reaction_job and is_promise_reject_reaction_job. However, it seems like the assmebler verifier got confused by storing to the same context slot twice in the same code block? Splitting it into this separate cleanup step resolves the issue, but it\u0027s not clear to me if there\u0027s a better workaround...",
+      "revId": "796fa6d5fa7a00f9d74890afbc0efcd13f0b30fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12b005f4_5cf6f591",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1115930
+      },
+      "writtenOn": "2020-02-06T20:13:19Z",
+      "side": 1,
+      "message": "I can\u0027t figure out what the intended ordering in this enum is, so I just added at the bottom. Where should it go?",
+      "revId": "796fa6d5fa7a00f9d74890afbc0efcd13f0b30fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
