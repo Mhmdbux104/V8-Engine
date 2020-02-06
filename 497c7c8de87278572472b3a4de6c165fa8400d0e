@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08b79f0c_cd156eb5",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-06T10:27:06Z",
+      "side": 1,
+      "message": "If you make this a std::initializer_list, you save the dynamic allocation.",
+      "range": {
+        "startLine": 469,
+        "startChar": 31,
+        "endLine": 469,
+        "endChar": 37
+      },
+      "revId": "497c7c8de87278572472b3a4de6c165fa8400d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd582736_6e65a758",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-06T10:27:06Z",
+      "side": 1,
+      "message": "I would propose only iterating once.\nSomething like\n\nRegister replacement \u003d no_reg;\nfor (Register* use : possible_uses) {\n  if (reg !\u003d *use) continue;\n  if (replacement \u003d\u003d no_reg) {\n    replacement \u003d __ GetUnusedRegister(...);\n    __ movq(...);\n  }\n  *use \u003d replacement;\n}",
+      "revId": "497c7c8de87278572472b3a4de6c165fa8400d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
