@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d0037a4_e91d781d",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-06T14:52:27Z",
+      "side": 1,
+      "message": "Temporarily manipulating the end pointer looks dangerous. Wouldn\u0027t it be simpler to just read the section name, and check afterwards that it was fully within the section? If not, we do not care that we read too many bytes anyway, since we will be in an error state then and will not decode further.",
+      "revId": "22c5c3be4b1c8d55e0b4ea3437d6c8169d55281b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3c53831_099681e1",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-06T14:52:27Z",
+      "side": 1,
+      "message": "Wait, this resets the decoder bytes, unconditionally? Why is this legal to do? Does the caller not use the decoder any more afterwards?\nShouldn\u0027t the caller then reset the decoder to the right position instead of passing {bytes} and {offset} to this method?",
+      "revId": "22c5c3be4b1c8d55e0b4ea3437d6c8169d55281b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
