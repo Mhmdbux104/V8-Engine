@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d71ce301_35db4262",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-06T06:33:06Z",
+      "side": 1,
+      "message": "nit: the size is 1 now.",
+      "revId": "cfe5b653cf47547b4a0ebde56959d71ed53ee45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b267f79a_9f6bef0c",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1295,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-06T06:33:06Z",
+      "side": 1,
+      "message": "Should this flag still be configurable at runtime with TPH? If not you could make it read-only (see the similar BOOL_READONLY macro).",
+      "revId": "cfe5b653cf47547b4a0ebde56959d71ed53ee45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
