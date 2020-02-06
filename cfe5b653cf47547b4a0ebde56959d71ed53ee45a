@@ -33,6 +33,23 @@
       "revId": "cfe5b653cf47547b4a0ebde56959d71ed53ee45a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17cefff8_58993a22",
+        "filename": "src/snapshot/deserializer-allocator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-06T06:37:29Z",
+      "side": 1,
+      "message": "If alignment requests are currently lost with TPH, do you plan to fix that in a follow-up?",
+      "revId": "cfe5b653cf47547b4a0ebde56959d71ed53ee45a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
