@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1775b9aa_37241031",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-02-06T10:06:03Z",
+      "side": 1,
+      "message": "We should move these low-level bit manipulations in a more high-level bitfield description. Can we use the same mechanism that is used for object headers?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 66
+      },
+      "revId": "5f55180bc29ec90d8aad3d7950529cdbc13abdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d820ea91_61d55dee",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-02-06T10:06:03Z",
+      "side": 1,
+      "message": "Did you consider using a macro?",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 2
+      },
+      "revId": "5f55180bc29ec90d8aad3d7950529cdbc13abdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0cb487a_3d3c0b71",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-02-06T10:06:03Z",
+      "side": 1,
+      "message": "Do we need this additional class? Why not adding a function on the JSCallReducer? Having the node to reduce be part of the reducer\u0027s state feels very wrong to me (from an architectural pov).",
+      "range": {
+        "startLine": 869,
+        "startChar": 0,
+        "endLine": 869,
+        "endChar": 65
+      },
+      "revId": "5f55180bc29ec90d8aad3d7950529cdbc13abdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccef286b_f88dc587",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-02-06T10:06:03Z",
+      "side": 1,
+      "message": "Can we introduce machine-level types in the JsCallReducer? Can the following passes handle that and is it not violating any invariants.",
+      "range": {
+        "startLine": 922,
+        "startChar": 2,
+        "endLine": 922,
+        "endChar": 16
+      },
+      "revId": "5f55180bc29ec90d8aad3d7950529cdbc13abdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de586156_36f4a76b",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-02-06T10:06:03Z",
+      "side": 1,
+      "message": "Why snake case here?",
+      "range": {
+        "startLine": 361,
+        "startChar": 7,
+        "endLine": 363,
+        "endChar": 38
+      },
+      "revId": "5f55180bc29ec90d8aad3d7950529cdbc13abdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "983b8d9a_06293ab1",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-02-06T10:06:03Z",
+      "side": 1,
+      "message": "You are introducing an operator here that expects a tagged input, but this path is taken only if the input is a word32 (see line 886). I guess a non-Signed32, non-Unsigned32 Number is never stored in a word32 anyway, this is why this case was missing.",
+      "range": {
+        "startLine": 901,
+        "startChar": 27,
+        "endLine": 901,
+        "endChar": 47
+      },
+      "revId": "5f55180bc29ec90d8aad3d7950529cdbc13abdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b488f9fc_987f3932",
+        "filename": "src/compiler/representation-change.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-02-06T10:06:03Z",
+      "side": 1,
+      "message": "type-cheching uses are typically named Checked..., having the TCK as an argument works around that. I think it is not so easy to do typechecking by just passing a TCK here, because if operators are introduced that may deopt, the original node has to be in the effect chain. Furthermore, Checked... UseInfos are taking a FeedbackSource to prevent deopt loops. This is missing here completely.\n\nWhat is the semantic difference between CheckedSigned32AsWord32(IdentifyZeros::kIdentifyZeros) and Word32(TypeCheckKind::kSigned32)? I think they are in the end doing the same thing. We should try hard to avoid adding more ways to do the same thing in the SimplifiedLowering/RepresentationChanger.",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 31
+      },
+      "revId": "5f55180bc29ec90d8aad3d7950529cdbc13abdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e053bd0_1cb07f6f",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-02-06T10:06:03Z",
+      "side": 1,
+      "message": "There are already so many of these functions that convert between MachineRepresentation, MachineType and UseInfo in the code base (quick search found TruncatingUseInfoFromRepresentation, GetOutputInfoForPhi, MachineTypeOf, DeoptMachineTypeOf, TypeForRepresentation, MachineRepresentationFromArrayType, CheckedUseInfoAsWord32FromHint, CheckedUseInfoAsWord64FromHint). \n\nI think we should try to reduce those to (/ keep them at) a minimum as it gets more and more difficult to understand what their difference is, when to use which and to keep them in sync.\n\nCan you please check if one of them can be used for what you are trying to do here or whether they can be combined in a reasonable way.",
+      "range": {
+        "startLine": 159,
+        "startChar": 8,
+        "endLine": 159,
+        "endChar": 49
+      },
+      "revId": "5f55180bc29ec90d8aad3d7950529cdbc13abdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e29ea573_71d8c4df",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-02-06T10:06:03Z",
+      "side": 1,
+      "message": "Did you see MachineTypeForC? Sounds like this would do a similar thing.",
+      "range": {
+        "startLine": 1730,
+        "startChar": 21,
+        "endLine": 1730,
+        "endChar": 35
+      },
+      "revId": "5f55180bc29ec90d8aad3d7950529cdbc13abdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6157d04b_be8685ad",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1777,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-02-06T10:06:03Z",
+      "side": 1,
+      "message": "As already discussed: VisitFastApiCall and TypeFastApiCall should be merged.",
+      "range": {
+        "startLine": 1777,
+        "startChar": 7,
+        "endLine": 1777,
+        "endChar": 23
+      },
+      "revId": "5f55180bc29ec90d8aad3d7950529cdbc13abdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42064c1e_0f0ca0e6",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3097,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-02-06T10:06:03Z",
+      "side": 1,
+      "message": "I\u0027m curious if this is the way deadness has to be propagated and which operators need to handle this case, because I think most of the operators don\u0027t handle TruncationKind::kNone in a special way.",
+      "range": {
+        "startLine": 3095,
+        "startChar": 8,
+        "endLine": 3097,
+        "endChar": 9
+      },
+      "revId": "5f55180bc29ec90d8aad3d7950529cdbc13abdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
