@@ -517,6 +517,8 @@ class V8_EXPORT_PRIVATE CodeAssembler {
     return value ? Int32TrueConstant() : Int32FalseConstant();
   }
 
+  bool IsMapOffsetConstant(Node* node);
+
   bool ToInt32Constant(Node* node, int32_t* out_value);
   bool ToInt64Constant(Node* node, int64_t* out_value);
   bool ToIntPtrConstant(Node* node, intptr_t* out_value);
@@ -658,6 +660,7 @@ class V8_EXPORT_PRIVATE CodeAssembler {
                        TNode<IntPtrT> offset);
 
   // Load a value from the root array.
+  Node* LoadFiller(RootIndex root_index);
   TNode<Object> LoadRoot(RootIndex root_index);
 
   // Store value to raw memory location.
@@ -693,7 +696,7 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   void OptimizedStoreFieldUnsafeNoWriteBarrier(MachineRepresentation rep,
                                                TNode<HeapObject> object,
                                                int offset, Node* value);
-  void OptimizedStoreMap(TNode<HeapObject> object, TNode<Map>);
+  void OptimizedStoreMapWord(TNode<HeapObject> object, Node*);
   // {value_high} is used for 64-bit stores on 32-bit platforms, must be
   // nullptr in other cases.
   Node* AtomicStore(MachineRepresentation rep, Node* base, Node* offset,
