@@ -4,6 +4,7 @@
 
 #include "src/compiler/state-values-utils.h"
 
+#include "src/compiler/common-operator.h"
 #include "src/utils/bit-vector.h"
 
 namespace v8 {
@@ -305,16 +306,25 @@ Node* StateValuesCache::GetNodeForValues(Node** values, size_t count,
 }
 
 size_t StateValuesAccess::size() {
-  size_t count = 0;
   SparseInputMask mask = SparseInputMaskOf(node_->op());
-
+  size_t count = 0;
   SparseInputMask::InputIterator iterator = mask.IterateOverInputs(node_);
 
-  for (; !iterator.IsEnd(); iterator.Advance()) {
-    if (iterator.IsEmpty()) {
-      count++;
-    } else {
-      Node* value = iterator.GetReal();
+  if (mask.IsDense()) {
+    for (; !iterator.IsEnd();) {
+      Node* value = iterator.ConsumeReal();
+      if (value->opcode() == IrOpcode::kStateValues ||
+          value->opcode() == IrOpcode::kTypedStateValues) {
+        count += StateValuesAccess(value).size();
+      } else {
+        count++;
+      }
+    }
+  } else {
+    // Ensure it's pointing at a real value before entering the loop.
+    count += iterator.AdvanceToNextRealOrEnd();
+    for (; !iterator.IsEnd(); count += iterator.AdvanceToNextRealOrEnd()) {
+      Node* value = iterator.ConsumeReal();
       if (value->opcode() == IrOpcode::kStateValues ||
           value->opcode() == IrOpcode::kTypedStateValues) {
         count += StateValuesAccess(value).size();
@@ -323,7 +333,6 @@ size_t StateValuesAccess::size() {
       }
     }
   }
-
   return count;
 }
 

@@ -5,6 +5,7 @@
 #ifndef V8_COMPILER_COMMON_OPERATOR_H_
 #define V8_COMPILER_COMMON_OPERATOR_H_
 
+#include "src/base/bits.h"
 #include "src/base/compiler-specific.h"
 #include "src/codegen/machine-type.h"
 #include "src/codegen/reloc-info.h"
@@ -12,6 +13,7 @@
 #include "src/common/globals.h"
 #include "src/compiler/feedback-source.h"
 #include "src/compiler/frame-states.h"
+#include "src/compiler/node.h"
 #include "src/deoptimizer/deoptimize-reason.h"
 #include "src/zone/zone-containers.h"
 #include "src/zone/zone-handle-set.h"
@@ -260,18 +262,58 @@ class SparseInputMask final {
   class V8_EXPORT_PRIVATE InputIterator final {
    public:
     InputIterator() = default;
-    InputIterator(BitMaskType bit_mask, Node* parent);
+    InputIterator(SparseInputMask::BitMaskType bit_mask, Node* parent)
+        : bit_mask_(bit_mask), parent_(parent), real_index_(0) {
+#if DEBUG
+      if (bit_mask_ != SparseInputMask::kDenseBitMask) {
+        DCHECK_EQ(base::bits::CountPopulation(bit_mask_) -
+                      base::bits::CountPopulation(kEndMarker),
+                  parent->InputCount());
+      }
+#endif
+    }
 
     Node* parent() const { return parent_; }
     int real_index() const { return real_index_; }
 
     // Advance the iterator to the next sparse input. Only valid if the iterator
     // has not reached the end.
-    void Advance();
+    void Advance() {
+      DCHECK(!IsEnd());
+
+      if (IsReal()) {
+        ++real_index_;
+      }
+      bit_mask_ >>= 1;
+    }
 
     // Get the current sparse input's real node value. Only valid if the
     // current sparse input is real.
     Node* GetReal() const;
+
+    // Advance to the next real value or the end. Only valid if the iterator is
+    // not dense and the iterator has not reached the end. Returns the number of
+    // empty values that were skipped. This can return 0 and in that case, it
+    // does not advance, so you must use ConsumeReal instead of GetReal if
+    // iterating over all the inputs using this function.
+    size_t AdvanceToNextRealOrEnd() {
+      DCHECK(!IsEnd());
+      DCHECK(!IsDense());
+
+      size_t count = base::bits::CountTrailingZeros(bit_mask_);
+      bit_mask_ >>= count;
+      return count;
+    }
+
+    // Get the current sparse input's real node value and advances to the next
+    // value. Only valid if the current sparse input is real.
+    Node* ConsumeReal() {
+      DCHECK(IsReal());
+      Node* n = GetReal();
+      bit_mask_ >>= 1;
+      ++real_index_;
+      return n;
+    }
 
     // Get the current sparse input, returning either a real input node if
     // the current sparse input is real, or the given {empty_value} if the
@@ -280,17 +322,20 @@ class SparseInputMask final {
       return IsReal() ? GetReal() : empty_value;
     }
 
+    bool IsDense() const { return bit_mask_ == SparseInputMask::kDenseBitMask; }
+
     // True if the current sparse input is a real input node.
-    bool IsReal() const {
-      return bit_mask_ == SparseInputMask::kDenseBitMask ||
-             (bit_mask_ & kEntryMask);
-    }
+    bool IsReal() const { return IsDense() || (bit_mask_ & kEntryMask); }
 
     // True if the current sparse input is an empty value.
     bool IsEmpty() const { return !IsReal(); }
 
     // True if the iterator has reached the end of the sparse inputs.
-    bool IsEnd() const;
+    bool IsEndSparse() const { return bit_mask_ == kEndMarker; }
+
+    bool IsEndDense() const;
+
+    bool IsEnd() const { return IsEndSparse() || IsEndDense(); }
 
    private:
     BitMaskType bit_mask_;
@@ -309,10 +354,17 @@ class SparseInputMask final {
 
   // Counts how many real values are in the sparse array. Only valid for
   // non-dense masks.
-  int CountReal() const;
+  int CountReal() const {
+    DCHECK(!IsDense());
+    return base::bits::CountPopulation(bit_mask_) -
+           base::bits::CountPopulation(kEndMarker);
+  }
 
   // Returns an iterator over the sparse inputs of {node}.
-  V8_EXPORT_PRIVATE InputIterator IterateOverInputs(Node* node);
+  V8_EXPORT_PRIVATE InputIterator IterateOverInputs(Node* node) {
+    DCHECK(IsDense() || CountReal() == node->InputCount());
+    return InputIterator(bit_mask_, node);
+  }
 
  private:
   //
@@ -333,8 +385,13 @@ class SparseInputMask final {
   BitMaskType bit_mask_;
 };
 
-bool operator==(SparseInputMask const& lhs, SparseInputMask const& rhs);
-bool operator!=(SparseInputMask const& lhs, SparseInputMask const& rhs);
+inline bool operator==(SparseInputMask const& lhs, SparseInputMask const& rhs) {
+  return lhs.mask() == rhs.mask();
+}
+
+inline bool operator!=(SparseInputMask const& lhs, SparseInputMask const& rhs) {
+  return !(lhs == rhs);
+}
 
 class TypedStateValueInfo final {
  public:

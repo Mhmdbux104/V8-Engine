@@ -202,6 +202,7 @@ class V8_EXPORT_PRIVATE StateValuesAccess {
   explicit StateValuesAccess(Node* node) : node_(node) {}
 
   size_t size();
+
   iterator begin() { return iterator(node_); }
   iterator end() { return iterator(); }
 
