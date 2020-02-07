@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "493f722a_19fb2f70",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-07T15:21:16Z",
+      "side": 1,
+      "message": "Nit: I guess it would be better to have this comment in a separate line, and not next to the field declaration.",
+      "revId": "ed09f94f1616a39ed41e348b4b5a0ec6506bbcd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

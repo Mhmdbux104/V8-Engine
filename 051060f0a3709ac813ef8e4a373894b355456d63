@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6365d8f_6256ceb9",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-07T15:21:16Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this condition is correct with the additional sections added by the exception proposal. Can you add a TODO here that we remember to take a look? Alternatively we can also just do the check before the code section, and at the end of the module. Or maybe it does not hurt if we do this check too often.",
+      "range": {
+        "startLine": 1124,
+        "startChar": 9,
+        "endLine": 1124,
+        "endChar": 43
+      },
+      "revId": "051060f0a3709ac813ef8e4a373894b355456d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3d713f2_7302397b",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-07T15:21:16Z",
+      "side": 1,
+      "message": "Nit: just change this to an early return, then you decrease the indentation level.",
+      "range": {
+        "startLine": 1123,
+        "startChar": 4,
+        "endLine": 1125,
+        "endChar": 48
+      },
+      "revId": "051060f0a3709ac813ef8e4a373894b355456d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5a292fe_029fd47a",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-07T15:21:16Z",
+      "side": 1,
+      "message": "I think this code here will not be called in the case of streaming compilation. Take a look at --wasm-test-streaming to see how you could test it.",
+      "range": {
+        "startLine": 1176,
+        "startChar": 8,
+        "endLine": 1176,
+        "endChar": 34
+      },
+      "revId": "051060f0a3709ac813ef8e4a373894b355456d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75d366fd_c05ed62f",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-07T15:21:16Z",
+      "side": 1,
+      "message": "please add a comment which describes what kind of values the pairs in this map hold.",
+      "revId": "051060f0a3709ac813ef8e4a373894b355456d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
