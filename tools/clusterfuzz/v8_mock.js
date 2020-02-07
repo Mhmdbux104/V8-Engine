@@ -79,28 +79,45 @@ var prettyPrinted = function prettyPrinted(msg) { return msg; };
 })();
 
 // Mock performance methods.
-performance.now = function () { return 1.2; }
-performance.measureMemory = function () { return []; }
+performance.now = function () { return 1.2; };
+performance.measureMemory = function () { return []; };
 
 // Mock readline so that test cases don't hang.
-readline = function () { return "foo"; }
+readline = function () { return "foo"; };
 
 // Mock stack traces.
-Error.prepareStackTrace = function (error, structuredStackTrace) {
-  return "";
-};
-Object.defineProperty(
-    Error, 'prepareStackTrace', { configurable: false, writable: false });
+//Error.prepareStackTrace = function (error, structuredStackTrace) {
+//  return "";
+//};
+//Object.defineProperty(
+//    Error, 'prepareStackTrace', { configurable: false, writable: false });
 
 // Mock buffer access in float typed arrays because of varying NaN patterns.
 (function () {
   const origIsNaN = isNaN;
   const mock = function(arrayType) {
+    let set = arrayType.prototype.set;
+    arrayType.prototype.set = function(array, offset) {
+      for (let i = 0; i < array.length; i++) {
+        if (origIsNaN(array[i])) {
+          array[i] = 1;
+        }
+      }
+      set.apply(this, [array, offset]);
+    };
     const handler = {
       construct: function(target, args) {
         for (let i = 0; i < args.length; i++) {
-          if (origIsNaN(args[i])) {
-            args[i] = 1;
+          if (args[i] != null && typeof args[i][Symbol.iterator] === 'function') {
+            // Consume iterators.
+            args[i] = Array.from(args[i]);
+          }
+          if (Array.isArray(args[i])) {
+            for (let j = 0; j < args[i].length; j++) {
+              if (origIsNaN(args[i][j])) {
+                args[i][j] = 1;
+              }
+            }
           }
         }
         const obj = new (
@@ -111,6 +128,13 @@ Object.defineProperty(
               return x[prop].bind(obj)
             return x[prop];
           },
+          set: function(target, prop, value, receiver) {
+            if (origIsNaN(value)) {
+              value = 1;
+            }
+            target[prop] = value;
+            return value;
+          }
         });
       },
     };
