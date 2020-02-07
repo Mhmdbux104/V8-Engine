@@ -28,6 +28,7 @@ const Debug = new DebugWrapper();
 Debug.enable();
 check(instance);
 
+
 // Async.
 async function testTierDownToLiftoffAsync() {
   Debug.disable();

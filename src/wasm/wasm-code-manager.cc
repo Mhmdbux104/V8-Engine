@@ -1799,15 +1799,20 @@ bool NativeModule::IsRedirectedToInterpreter(uint32_t func_index) {
   return has_interpreter_redirection(func_index);
 }
 
-void NativeModule::TierDown(Isolate* isolate) {
+bool NativeModule::SetKeepTieredDown() {
   // Do not tier down asm.js.
-  if (module()->origin != kWasmOrigin) return;
-  // Set the flag.
+  if (module()->origin != kWasmOrigin) return false;
   {
     base::MutexGuard lock(&allocation_mutex_);
-    if (tier_down_) return;
+    if (tier_down_) return false;
     tier_down_ = true;
   }
+  return true;
+}
+
+void NativeModule::TierDown(Isolate* isolate) {
+  // Set the flag.
+  if (!SetKeepTieredDown()) return;
   // Tier down all functions.
   isolate->wasm_engine()->RecompileAllFunctions(isolate, this,
                                                 ExecutionTier::kLiftoff);
