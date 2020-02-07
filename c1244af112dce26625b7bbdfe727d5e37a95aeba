@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ccf652b3_afbfe2c2",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-07T15:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6841216f_1ec30c3a",
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb8d5a0e_026386a0",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 15
@@ -30,6 +48,30 @@
       "writtenOn": "2020-02-07T13:16:51Z",
       "side": 1,
       "message": "Given that all the others refer to C types, it\u0027s odd that this one talks about JS. In fact, it\u0027s not the JS wrapper object that will get passed but the underlying C pointer, right?",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 14
+      },
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "475d9425_5b436213",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-07T15:13:50Z",
+      "side": 1,
+      "message": "Yes. So I guess kCPointer is a better name, WDYT?",
+      "parentUuid": "bb8d5a0e_026386a0",
       "range": {
         "startLine": 26,
         "startChar": 4,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "1108bdfa_bf8c66da",
+        "filename": "include/v8.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 6425,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-07T15:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dde6cbf2_b3221cc6",
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f5417b5_e0fa15c9",
         "filename": "include/v8.h",
         "patchSetId": 15
@@ -73,6 +133,24 @@
       "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d57d155_ff752945",
+        "filename": "include/v8.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 6467,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-07T15:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f5417b5_e0fa15c9",
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "f6c06c9b_46600836",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27021,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-07T15:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b5c709e_1efef007",
+      "range": {
+        "startLine": 27021,
+        "startChar": 4,
+        "endLine": 27021,
+        "endChar": 12
+      },
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35e12016_2c0f230e",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 15
@@ -119,6 +221,30 @@
       "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "268163c1_d2f9afcb",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27028,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-07T15:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35e12016_2c0f230e",
+      "range": {
+        "startLine": 27028,
+        "startChar": 14,
+        "endLine": 27028,
+        "endChar": 27
+      },
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -145,6 +271,30 @@
     },
     {
       "key": {
+        "uuid": "e46d0147_b7f23163",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27034,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-07T15:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82d2f3dc_fd5b2f21",
+      "range": {
+        "startLine": 27034,
+        "startChar": 14,
+        "endLine": 27034,
+        "endChar": 35
+      },
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad285777_e2bac421",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 15
@@ -156,6 +306,24 @@
       "writtenOn": "2020-02-07T13:16:51Z",
       "side": 1,
       "message": "Why the early return here?",
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fac54059_c0c41af3",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27043,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-07T15:13:50Z",
+      "side": 1,
+      "message": "Because I\u0027m calling the function twice, and in case the rest is called the second time (in the Deopted case), the call to scope.Escape will fail.",
+      "parentUuid": "ad285777_e2bac421",
       "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -185,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "30b82675_aa48528c",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27050,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-07T15:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3ba3767_1f3a8a11",
+      "range": {
+        "startLine": 27050,
+        "startChar": 4,
+        "endLine": 27050,
+        "endChar": 16
+      },
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d716e31_fbbdaf19",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 15
@@ -208,6 +400,30 @@
     },
     {
       "key": {
+        "uuid": "59794f86_849284f1",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27052,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-07T15:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d716e31_fbbdaf19",
+      "range": {
+        "startLine": 27052,
+        "startChar": 23,
+        "endLine": 27052,
+        "endChar": 34
+      },
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1ef0d57_bdee1bb2",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 15
@@ -228,6 +444,30 @@
       "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df5a5216_7a051e0f",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27078,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-07T15:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1ef0d57_bdee1bb2",
+      "range": {
+        "startLine": 27078,
+        "startChar": 11,
+        "endLine": 27078,
+        "endChar": 26
+      },
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -277,6 +517,54 @@
     },
     {
       "key": {
+        "uuid": "00fd32e5_7a7f2d60",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27123,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-07T15:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "378034c0_0c857282",
+      "range": {
+        "startLine": 27123,
+        "startChar": 20,
+        "endLine": 27123,
+        "endChar": 28
+      },
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a6adddc7_bf820f2a",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27123,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-07T15:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef578d07_d46e6bd1",
+      "range": {
+        "startLine": 27123,
+        "startChar": 46,
+        "endLine": 27123,
+        "endChar": 54
+      },
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3e7aff3_474937bc",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 15
@@ -300,6 +588,30 @@
     },
     {
       "key": {
+        "uuid": "fce05799_8cf0d289",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27124,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-07T15:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3e7aff3_474937bc",
+      "range": {
+        "startLine": 27124,
+        "startChar": 39,
+        "endLine": 27124,
+        "endChar": 46
+      },
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "691c0f80_7052b3a0",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 15
@@ -311,6 +623,24 @@
       "writtenOn": "2020-02-07T13:16:51Z",
       "side": 1,
       "message": "Oh this is surprising. Can\u0027t we do that on the use-site where needed? So that this function always takes the actual JS value.",
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52b6ea5a_02c96b23",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27150,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-07T15:13:50Z",
+      "side": 1,
+      "message": "I guess we could use `eval`, but that produces even more unexpected behaviour.",
+      "parentUuid": "691c0f80_7052b3a0",
       "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -334,6 +664,24 @@
     },
     {
       "key": {
+        "uuid": "02f16d87_d94dd540",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27164,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-07T15:13:50Z",
+      "side": 1,
+      "message": "Generally yes, but where should I reset the state? Also, by \"state\" you mean the result?",
+      "parentUuid": "685262bb_3f7de0fe",
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c9b69b87_f6bc03b8",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 15
@@ -345,6 +693,24 @@
       "writtenOn": "2020-02-07T13:16:51Z",
       "side": 1,
       "message": "This is the value from the call before optimization? Maybe leave that out, it\u0027s a bit confusing.",
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2991ef87_f4c2a457",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27172,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-07T15:13:50Z",
+      "side": 1,
+      "message": "I think it\u0027s better to check against it nevertheless. When I\u0027m writing new tests, sometimes the expected value that I put is wrong and that\u0027s a good reality-check (it showed me for instance that the 64-bit support is not there yet).",
+      "parentUuid": "c9b69b87_f6bc03b8",
       "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -368,6 +734,24 @@
     },
     {
       "key": {
+        "uuid": "f173b873_e3893aea",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27216,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-07T15:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "161383ac_8a42b6c6",
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69166f76_16b6dc47",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 15
@@ -382,6 +766,24 @@
       "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2387f1b9_f9a0827b",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27218,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-07T15:13:50Z",
+      "side": 1,
+      "message": "Good point, thanks! Changed to `new Object()` and now it deopts as it should.",
+      "parentUuid": "69166f76_16b6dc47",
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -402,6 +804,24 @@
     },
     {
       "key": {
+        "uuid": "5eaabc73_9abcbbf6",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27220,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-07T15:13:50Z",
+      "side": 1,
+      "message": "So initially we talked that when a fast call expecting an int32 receives a BigInt, it should throw. But the fast call is not supposed to be called at all. Currently what we get is a deopt (go through the slow path) and if it throws, then we\u0027ll get the exception, but I can\u0027t test that. Should I just remove the kThrow behaviour altogether?",
+      "parentUuid": "12ea009b_263adbdd",
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc347c76_36f837d0",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 15
@@ -416,6 +836,24 @@
       "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f86b25f9_86fc1d92",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27239,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-07T15:13:50Z",
+      "side": 1,
+      "message": "It needed some further support and the tests were missing. Added them now.",
+      "parentUuid": "fc347c76_36f837d0",
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

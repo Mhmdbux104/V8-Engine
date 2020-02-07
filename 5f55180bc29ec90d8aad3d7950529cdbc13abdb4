@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "76db06df_b6b780f6",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-07T15:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f617e93c_a40eda92",
+      "range": {
+        "startLine": 268,
+        "startChar": 30,
+        "endLine": 268,
+        "endChar": 32
+      },
+      "revId": "5f55180bc29ec90d8aad3d7950529cdbc13abdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0cb487a_3d3c0b71",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 12
@@ -282,6 +306,30 @@
       "revId": "5f55180bc29ec90d8aad3d7950529cdbc13abdb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e27680db_6b749908",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-07T15:13:50Z",
+      "side": 1,
+      "message": "After offline discussion, changed back to Object.",
+      "parentUuid": "4d3d7342_363eacea",
+      "range": {
+        "startLine": 922,
+        "startChar": 2,
+        "endLine": 922,
+        "endChar": 16
+      },
+      "revId": "5f55180bc29ec90d8aad3d7950529cdbc13abdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
