@@ -22,6 +22,30 @@
       "revId": "ae1e1224aef3320a4d689b656939b604cb7ccada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd28bcd9_87056c53",
+        "filename": "src/execution/isolate-utils-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-07T11:37:34Z",
+      "side": 1,
+      "message": "Actually this is currently allowed (because we currently still allow access the heap for off-thread objects). Going via the isolate is awkward, but valid.",
+      "parentUuid": "465f0b15_7e4f2b36",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 57
+      },
+      "revId": "ae1e1224aef3320a4d689b656939b604cb7ccada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
