@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04b0e625_44639d75",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6904,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-07T13:34:38Z",
+      "side": 1,
+      "message": "Nit: size_t{2}",
+      "range": {
+        "startLine": 6904,
+        "startChar": 30,
+        "endLine": 6904,
+        "endChar": 52
+      },
+      "revId": "687045241e4f0c2acecd29d33f1c57470ed3381e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
