@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ca76a0f_75ccca8f",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-07T14:45:47Z",
+      "side": 1,
+      "message": "Limit",
+      "range": {
+        "startLine": 1108,
+        "startChar": 5,
+        "endLine": 1108,
+        "endChar": 10
+      },
+      "revId": "748ec3bae2c02bc11af4ef2facee5a513c9918d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85536cb4_f5a19836",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-07T14:45:47Z",
+      "side": 1,
+      "message": "V8_EXPORT_PRIVATE",
+      "revId": "748ec3bae2c02bc11af4ef2facee5a513c9918d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
