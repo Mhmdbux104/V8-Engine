@@ -27,9 +27,7 @@ v8_source_set("crdtp") {
     "crdtp/status.h",
   ]
   configs = [ ":crdtp_config" ]
-  deps = [
-    ":crdtp_platform",
-  ]
+  deps = [ ":crdtp_platform" ]
 }
 
 # A small adapter library which only :crdtp may depend on.
@@ -39,9 +37,7 @@ v8_source_set("crdtp_platform") {
     "crdtp/json_platform.h",
     "crdtp/json_platform_v8.cc",
   ]
-  public_deps = [
-    "../..:v8_libbase",
-  ]
+  public_deps = [ "../..:v8_libbase" ]
   configs = [ ":crdtp_config" ]
 }
 
@@ -59,9 +55,7 @@ v8_source_set("crdtp_test") {
     "crdtp/status_test_support.h",
   ]
   configs = [ ":crdtp_config" ]
-  deps = [
-    ":crdtp_test_platform",
-  ]
+  deps = [ ":crdtp_test_platform" ]
   testonly = true
 }
 
@@ -75,7 +69,7 @@ v8_source_set("crdtp_test_platform") {
   public_deps = [
     ":crdtp",
     "../..:v8_libbase",
-    "../../src/inspector:inspector_string_conversions",
+    "../../src/inspector:inspector_strings",
     "//testing/gmock",
     "//testing/gtest",
   ]
