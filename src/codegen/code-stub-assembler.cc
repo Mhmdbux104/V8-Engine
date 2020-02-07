@@ -709,13 +709,34 @@ TNode<BoolT> CodeStubAssembler::IsValidSmi(TNode<Smi> smi) {
   return Int32TrueConstant();
 }
 
-TNode<BoolT> CodeStubAssembler::IsValidSmiIndex(TNode<Smi> smi) {
+TNode<BoolT> CodeStubAssembler::IsValidTaggedIndex(TNode<Smi> smi) {
   if (COMPRESS_POINTERS_BOOL) {
     return WordEqual(
         BitcastTaggedToWordForTagAndSmiBits(smi),
         BitcastTaggedToWordForTagAndSmiBits(NormalizeSmiIndex(smi)));
   }
   return Int32TrueConstant();
+}
+
+TNode<IntPtrT> CodeStubAssembler::TaggedIndexToIntPtr(
+    TNode<TaggedIndex> value) {
+  intptr_t constant_value;
+  if (ToIntPtrConstant(value, &constant_value)) {
+    return IntPtrConstant(constant_value >> kSmiTagSize);
+  }
+  return Signed(WordSar(BitcastTaggedToWordForTagAndSmiBits(value),
+                        IntPtrConstant(kSmiTagSize)));
+}
+
+TNode<TaggedIndex> CodeStubAssembler::IntPtrToTaggedIndex(
+    TNode<IntPtrT> value) {
+  intptr_t constant_value;
+  if (ToIntPtrConstant(value, &constant_value) &&
+      TaggedIndex::IsValid(constant_value)) {
+    return TaggedIndexConstant(constant_value);
+  }
+  return ReinterpretCast<TaggedIndex>(
+      BitcastWordToTaggedSigned(WordShl(value, IntPtrConstant(kSmiTagSize))));
 }
 
 TNode<Smi> CodeStubAssembler::NormalizeSmiIndex(TNode<Smi> smi_index) {
