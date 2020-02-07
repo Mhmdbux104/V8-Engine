@@ -37,6 +37,7 @@
 #include <unistd.h>  // NOLINT
 #endif
 
+#include "include/v8-fast-api-calls.h"
 #include "include/v8-util.h"
 #include "src/api/api-inl.h"
 #include "src/base/overflowing-math.h"
@@ -27007,3 +27008,244 @@ UNINITIALIZED_TEST(NestedIsolates) {
 }
 
 #undef THREADED_PROFILED_TEST
+
+namespace {
+// The following should correspond to Chromium's kV8DOMWrapperObjectIndex.
+static const int kV8WrapperTypeIndex = 0;
+static const int kV8WrapperObjectIndex = 1;
+
+template <typename T>
+struct ApiNumberChecker {
+  enum Result {
+    kNotCalled,
+    kSlowCalled,
+    kFastCalled,
+  };
+
+  explicit ApiNumberChecker(T value) : scope(CcTest::isolate()) {}
+
+  static void CheckArgFast(ApiNumberChecker<T>* receiver, T argument) {
+    CHECK_NE(receiver, nullptr);
+    receiver->result = kFastCalled;
+    receiver->fast_value = argument;
+  }
+
+  static void CheckArgSlow(const v8::FunctionCallbackInfo<v8::Value>& info) {
+    CHECK_EQ(info.Length(), 1);
+
+    v8::Object* receiver = v8::Object::Cast(*info.Holder());
+    ApiNumberChecker<T>* checker = static_cast<ApiNumberChecker<T>*>(
+        receiver->GetAlignedPointerFromInternalField(kV8WrapperObjectIndex));
+
+    CHECK_NOT_NULL(checker);
+    if (checker->result == kSlowCalled) return;
+    checker->result = kSlowCalled;
+
+    checker->slow_value = checker->scope.Escape(info[0]);
+  }
+
+  T fast_value = T();
+  Result result = kNotCalled;
+  v8::Local<v8::Value> slow_value;
+  v8::EscapableHandleScope scope;
+};
+
+template <typename F>
+class V8CFunction {
+  static_assert(sizeof(F) != sizeof(F),
+                "CFunction must be created from a function pointer.");
+};
+
+template <typename R, typename... Args>
+class V8CFunction<R (*)(Args...)> {
+ public:
+  static v8::CFunction Make(R (*func)(Args...)) {
+    return v8::CFunction::Make<R, Args...>(reinterpret_cast<const void*>(func),
+                                           kV8WrapperTypeIndex,
+                                           kV8WrapperObjectIndex);
+  }
+};
+
+template <typename F>
+v8::CFunction MakeV8CFunction(F* func) {
+  return V8CFunction<F*>::Make(func);
+}
+
+// TODO(mslekova): Add ClampBehavior and EnforceRangeBehavior
+enum class Behavior {
+  kPass,   // The C function should be called with the expected value, which ==
+           // initial
+  kThrow,  // Implies taking the slow path and throwing an exception
+  kDeopt   // Implies taking the slow path and successfully calling the callback
+};
+
+template <typename T>
+struct GetDeoptValue {
+  static T Get(v8::Local<v8::Value> value, v8::Local<v8::Context> context);
+};
+
+template <>
+struct GetDeoptValue<int32_t> {
+  static int32_t Get(v8::Local<v8::Value> value,
+                     v8::Local<v8::Context> context) {
+    return value->Int32Value(context).ToChecked();
+  }
+};
+
+template <>
+struct GetDeoptValue<uint32_t> {
+  static uint32_t Get(v8::Local<v8::Value> value,
+                      v8::Local<v8::Context> context) {
+    return value->Uint32Value(context).ToChecked();
+  }
+};
+
+template <>
+struct GetDeoptValue<int64_t> {
+  static int64_t Get(v8::Local<v8::Value> value,
+                     v8::Local<v8::Context> context) {
+    return value->IntegerValue(context).ToChecked();
+  }
+};
+
+template <>
+struct GetDeoptValue<uint64_t> {
+  static uint64_t Get(v8::Local<v8::Value> value,
+                      v8::Local<v8::Context> context) {
+    return static_cast<uint64_t>(value->NumberValue(context).ToChecked());
+  }
+};
+
+template <>
+struct GetDeoptValue<bool> {
+  static bool Get(v8::Local<v8::Value> value, v8::Local<v8::Context> context) {
+    return value->BooleanValue(CcTest::isolate());
+  }
+};
+
+template <typename T>
+void CallAndCheck(T expected_value, Behavior expected_behavior,
+                  v8::Local<v8::Value> initial_value) {
+  v8::Isolate* isolate = CcTest::isolate();
+  LocalContext env;
+
+  ApiNumberChecker<T> checker(expected_value);
+
+  v8::CFunction c_func = MakeV8CFunction(ApiNumberChecker<T>::CheckArgFast);
+
+  Local<v8::FunctionTemplate> checker_templ = v8::FunctionTemplate::New(
+      isolate, ApiNumberChecker<T>::CheckArgSlow, v8::Local<v8::Value>(),
+      v8::Local<v8::Signature>(), 1, v8::ConstructorBehavior::kAllow,
+      v8::SideEffectType::kHasSideEffect, &c_func);
+
+  v8::Local<v8::ObjectTemplate> object_template =
+      v8::ObjectTemplate::New(isolate);
+  object_template->SetInternalFieldCount(kV8WrapperObjectIndex + 1);
+  object_template->Set(v8_str("api_func"), checker_templ);
+
+  v8::Local<v8::Object> object =
+      object_template->NewInstance(env.local()).ToLocalChecked();
+  object->SetAlignedPointerInInternalField(kV8WrapperObjectIndex, &checker);
+
+  CHECK(env->Global()->Set(env.local(), v8_str("receiver"), object).FromJust());
+  if (initial_value->IsString()) {
+    initial_value = CompileRun(*v8::String::Utf8Value(isolate, initial_value));
+  }
+  CHECK(env->Global()
+            ->Set(env.local(), v8_str("value"), initial_value)
+            .FromJust());
+  v8::TryCatch try_catch(isolate);
+  CompileRun(
+      "function func() { receiver.api_func(value); }"
+      "%PrepareFunctionForOptimization(func);"
+      "func();"
+      "%OptimizeFunctionOnNextCall(func);"
+      "func();");
+
+  if (expected_behavior == Behavior::kThrow) {
+    CHECK(try_catch.HasCaught());
+    CHECK_NE(checker.result, ApiNumberChecker<T>::kFastCalled);
+  } else if (expected_behavior == Behavior::kDeopt) {
+    // The slow version callback should have been called twice.
+    CHECK_EQ(checker.result, ApiNumberChecker<T>::kSlowCalled);
+    CHECK(checker.slow_value->SameValue(initial_value));
+  } else {
+    CHECK_EQ(expected_behavior, Behavior::kPass);
+    CHECK_EQ(checker.result, ApiNumberChecker<T>::kFastCalled);
+    CHECK_EQ(checker.fast_value, expected_value);
+
+    T slow_value = GetDeoptValue<T>::Get(checker.slow_value, env.local());
+    CHECK_EQ(slow_value, expected_value);
+  }
+}
+
+}  // namespace
+
+namespace v8 {
+template <typename T>
+class GetWrapperTypeInfoHelper<ApiNumberChecker<T>> {
+ public:
+  static constexpr void* Get() { return nullptr; }
+};
+}  // namespace v8
+
+TEST(FastApiCalls) {
+#ifndef V8_LITE_MODE
+  if (i::FLAG_jitless) return;
+
+  i::FLAG_turbo_fast_api_calls = true;
+  i::FLAG_opt = true;
+  i::FLAG_allow_natives_syntax = true;
+  // Disable --always_opt, otherwise we haven't generated the necessary
+  // feedback to go down the "best optimization" path for the fast call.
+  i::FLAG_always_opt = false;
+
+  v8::Isolate* isolate = CcTest::isolate();
+  v8::HandleScope scope(isolate);
+
+  // Main cases (the value fits in the type)
+  CallAndCheck<int32_t>(-42, Behavior::kPass, v8_num(-42));
+  CallAndCheck<uint32_t>(i::Smi::kMaxValue, Behavior::kPass,
+                         v8_num(i::Smi::kMaxValue));
+#ifdef V8_TARGET_ARCH_X64
+  CallAndCheck<int64_t>(static_cast<int64_t>(i::Smi::kMaxValue) + 1,
+                        Behavior::kPass,
+                        v8_num(static_cast<int64_t>(i::Smi::kMaxValue) + 1));
+  CallAndCheck<uint64_t>(
+      static_cast<uint64_t>(i::Smi::kMaxValue) << 32, Behavior::kPass,
+      v8_num(static_cast<uint64_t>(i::Smi::kMaxValue) << 32));
+#endif  // V8_TARGET_ARCH_X64
+
+  CallAndCheck<bool>(false, Behavior::kPass, v8_str("false"));
+  CallAndCheck<bool>(true, Behavior::kPass, v8_str("true"));
+
+  // Corner cases (the value is out of bounds or of different type)
+  CallAndCheck<int32_t>(0, Behavior::kPass, v8_str("-0"));
+  CallAndCheck<int32_t>(0, Behavior::kPass, v8_str("NaN"));
+  CallAndCheck<int32_t>(0, Behavior::kPass, v8_str("Infinity"));
+  CallAndCheck<int32_t>(0, Behavior::kDeopt, v8_str("'some_string'"));
+  CallAndCheck<int32_t>(0, Behavior::kDeopt, v8_str("new Object()"));
+  CallAndCheck<int32_t>(0, Behavior::kDeopt, v8_str("[]"));
+  // TODO(mslekova): The BigInt case should throw. Same below.
+  CallAndCheck<int32_t>(0, Behavior::kDeopt, v8_str("BigInt(42)"));
+  CallAndCheck<int32_t>(std::numeric_limits<int32_t>::min(), Behavior::kPass,
+                        v8_num(std::numeric_limits<int32_t>::max() + 1));
+  CallAndCheck<int32_t>(3, Behavior::kPass, v8_num(3.14));
+
+  CallAndCheck<uint32_t>(0, Behavior::kPass, v8_str("-0"));
+  CallAndCheck<uint32_t>(0, Behavior::kPass, v8_str("NaN"));
+  CallAndCheck<uint32_t>(0, Behavior::kPass, v8_str("Infinity"));
+  CallAndCheck<uint32_t>(0, Behavior::kDeopt, v8_str("'some_string'"));
+  CallAndCheck<uint32_t>(0, Behavior::kDeopt, v8_str("new Object()"));
+  CallAndCheck<uint32_t>(0, Behavior::kDeopt, v8_str("[]"));
+  CallAndCheck<uint32_t>(0, Behavior::kDeopt, v8_str("BigInt(42)"));
+  CallAndCheck<uint32_t>(std::numeric_limits<uint32_t>::min(), Behavior::kPass,
+                         v8_num(std::numeric_limits<uint32_t>::max() + 1));
+  CallAndCheck<uint32_t>(3, Behavior::kPass, v8_num(3.14));
+
+  // TODO(mslekova): Add corner cases for 64-bit values.
+  // TODO(mslekova): Add main cases for float and double.
+  // TODO(mslekova): Restructure the tests so that the fast optimized calls
+  // are compared against the slow optimized calls.
+#endif  // V8_LITE_MODE
+}
