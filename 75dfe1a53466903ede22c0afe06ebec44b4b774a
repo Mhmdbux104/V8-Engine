@@ -123,6 +123,24 @@
       "revId": "75dfe1a53466903ede22c0afe06ebec44b4b774a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ffbcee1_8c124ab3",
+        "filename": "src/heap/finalization-group-cleanup-task.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-02-07T22:23:39Z",
+      "side": 1,
+      "message": "I checked that workers work. Will add tests chromium-side as follow up.",
+      "parentUuid": "dd515556_f24f05e6",
+      "revId": "75dfe1a53466903ede22c0afe06ebec44b4b774a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
