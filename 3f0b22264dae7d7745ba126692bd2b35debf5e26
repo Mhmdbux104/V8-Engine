@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d70d3f8_844ff037",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-02-07T10:03:13Z",
+      "side": 1,
+      "message": "In case of compressed heap, we need max_size \u003d std::min(max_size * 2, 4GB - slack) where slack is at least kPageSize maybe we want to set it to be a bit larger.\n\nThe same logic is required in Heap::InvokeNearHeapLimitCallback.\n\nPlease feel free to #ifdef the logic in both places and I will refactor it in another CL.",
+      "range": {
+        "startLine": 292,
+        "startChar": 4,
+        "endLine": 292,
+        "endChar": 18
+      },
+      "revId": "3f0b22264dae7d7745ba126692bd2b35debf5e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
