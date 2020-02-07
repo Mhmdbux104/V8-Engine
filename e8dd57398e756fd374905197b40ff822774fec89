@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56f4510c_12cc3a2d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5958,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-02-07T12:20:16Z",
+      "side": 1,
+      "message": "Can the sweeper be running concurrently here?",
+      "range": {
+        "startLine": 5958,
+        "startChar": 9,
+        "endLine": 5958,
+        "endChar": 49
+      },
+      "revId": "e8dd57398e756fd374905197b40ff822774fec89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72d8bdfb_7adf4c0f",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2230,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-02-07T12:20:16Z",
+      "side": 1,
+      "message": "How about extracting this into a function? e.g BytesSlow()",
+      "range": {
+        "startLine": 2224,
+        "startChar": 4,
+        "endLine": 2230,
+        "endChar": 5
+      },
+      "revId": "e8dd57398e756fd374905197b40ff822774fec89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
