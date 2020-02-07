@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ae930cdf_f642acc8",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5958,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-02-07T13:17:53Z",
+      "side": 1,
+      "message": "As discussed offline let\u0027s add separate counters here",
+      "parentUuid": "68388f41_916b3c27",
+      "range": {
+        "startLine": 5958,
+        "startChar": 9,
+        "endLine": 5958,
+        "endChar": 49
+      },
+      "revId": "e8dd57398e756fd374905197b40ff822774fec89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "72d8bdfb_7adf4c0f",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 8
