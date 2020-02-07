@@ -172,6 +172,13 @@ void PrintCommaSeparatedList(std::ostream& os, const T& list) {
 
 struct BottomOffset {
   size_t offset;
+  BottomOffset(std::nullptr_t zero = 0)  // NOLINT(runtime/explicit)
+      : offset(0) {}
+  explicit BottomOffset(std::size_t offset) : offset(offset) {}
+  BottomOffset& operator=(std::size_t offset) {
+    this->offset = offset;
+    return *this;
+  }
   BottomOffset& operator++() {
     ++offset;
     return *this;
@@ -486,6 +493,31 @@ class ResidueClass {
   // size_t values are modulo 2^kMaxModulusLog2, so we don't consider larger
   // modulus.
   static const size_t kMaxModulusLog2 = 8 * sizeof(size_t);
+};
+
+template <typename T>
+class Worklist {
+ public:
+  bool IsEmpty() const { return queue_.empty(); }
+
+  bool Enqueue(T value) {
+    if (std::find(queue_.begin(), queue_.end(), value) != queue_.end()) {
+      return false;
+    }
+
+    queue_.push_back(value);
+    return true;
+  }
+
+  T Dequeue() {
+    DCHECK(!IsEmpty());
+    T value = queue_[0];
+    queue_.erase(queue_.begin());
+    return value;
+  }
+
+ private:
+  std::vector<T> queue_;
 };
 
 }  // namespace torque
