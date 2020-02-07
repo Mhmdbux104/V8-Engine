@@ -3289,6 +3289,8 @@ class V8_EXPORT_PRIVATE LargeObjectSpace : public Space {
 
   std::unique_ptr<ObjectIterator> GetObjectIterator(Heap* heap) override;
 
+  virtual bool is_off_thread() const { return false; }
+
 #ifdef VERIFY_HEAP
   virtual void Verify(Isolate* isolate);
 #endif
@@ -3392,6 +3394,8 @@ class V8_EXPORT_PRIVATE OffThreadLargeObjectSpace : public LargeObjectSpace {
   V8_WARN_UNUSED_RESULT AllocationResult AllocateRaw(int object_size);
 
   void FreeUnmarkedObjects() override;
+
+  bool is_off_thread() const override { return true; }
 
  protected:
   // OldLargeObjectSpace can mess with OffThreadLargeObjectSpace during merging.
