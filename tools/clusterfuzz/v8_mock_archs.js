@@ -62,7 +62,7 @@
   for (let typedArrayType of typedArrayTypes) {
     let set = typedArrayType.prototype.set
     typedArrayType.prototype.set = function(array, offset) {
-      set.apply(this, [array, offset > 1048576 ? 1048576 : offset])
+      set.apply(this, [array, offset > 16384 ? 16384 : offset]);
     };
   }
 })();
