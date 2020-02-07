@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb469ffd_900d5795",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-02-07T12:27:58Z",
+      "side": 1,
+      "message": "The CSA pipeline now includes the MachineOperatorReducer, which also does such reductions, so this is probably unnecessary, unless there is some other CSA code that relies on this being a constant already.\nSame for the constant-folding below.",
+      "range": {
+        "startLine": 724,
+        "startChar": 0,
+        "endLine": 726,
+        "endChar": 3
+      },
+      "revId": "cd20de37f3eb8906cab999b6eff3a1d04934a43d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8770d697_a420bf20",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-02-07T12:27:58Z",
+      "side": 1,
+      "message": "Can\u0027t we DCHECK this instead?",
+      "range": {
+        "startLine": 735,
+        "startChar": 5,
+        "endLine": 735,
+        "endChar": 42
+      },
+      "revId": "cd20de37f3eb8906cab999b6eff3a1d04934a43d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
