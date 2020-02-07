@@ -599,6 +599,24 @@
     },
     {
       "key": {
+        "uuid": "773d4dfe_2d64d4cf",
+        "filename": "src/execution/pointer-authentication.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-02-07T10:51:21Z",
+      "side": 1,
+      "message": "I\u0027ve changed the macros into functions now (although inline ones, to match the rest). As Ross said, we have to work on removing them altogether, anyway.",
+      "parentUuid": "9bc0130a_e2500a33",
+      "revId": "3fb7ef89883a8adbd7810fe1ce22cee2b0f5a29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aca18f12_95a6b84a",
         "filename": "src/regexp/regexp-macro-assembler.cc",
         "patchSetId": 8
