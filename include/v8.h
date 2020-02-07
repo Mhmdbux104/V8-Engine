@@ -9035,6 +9035,9 @@ class V8_EXPORT Isolate {
   void RemoveMicrotasksCompletedCallback(
       MicrotasksCompletedCallbackWithData callback, void* data = nullptr);
 
+  Local<Value> GetContinuationPreservedEmbedderData() const;
+  void SetContinuationPreservedEmbedderData(Local<Value> context);
+
   /**
    * Sets a callback for counting the number of times a feature of V8 is used.
    */

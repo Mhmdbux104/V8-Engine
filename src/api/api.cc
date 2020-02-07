@@ -8726,6 +8726,23 @@ void Isolate::RemoveMicrotasksCompletedCallback(
       callback, data);
 }
 
+Local<Value> Isolate::GetContinuationPreservedEmbedderData() const {
+  i::Isolate* isolate =
+      reinterpret_cast<i::Isolate*>(const_cast<Isolate*>(this));
+  i::Handle<i::Object> context(
+      isolate->native_context()->continuation_preserved_embedder_data(),
+      isolate);
+  return ToApiHandle<Object>(context);
+}
+
+void Isolate::SetContinuationPreservedEmbedderData(Local<Value> context) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  if (context.IsEmpty())
+    context = v8::Undefined(reinterpret_cast<v8::Isolate*>(isolate));
+  isolate->native_context()->set_continuation_preserved_embedder_data(
+      *i::Handle<i::HeapObject>::cast(Utils::OpenHandle(*context)));
+}
+
 void Isolate::SetUseCounterCallback(UseCounterCallback callback) {
   reinterpret_cast<i::Isolate*>(this)->SetUseCounterCallback(callback);
 }
