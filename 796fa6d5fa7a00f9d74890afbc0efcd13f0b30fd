@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2f02286c_919d32fa",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 9054,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-07T12:36:08Z",
+      "side": 1,
+      "message": "I agree that this naming isn\u0027t ideal, particularly since \"Context\" is already a very overloaded term in the API (mostly for contexts in the JavaScript sense).\n\nMaybe something about this being a continuation-aware blob, meaningful only to the embedder? \"ContinuationAwareState\" or \"ContinuationPreservedEmbedderData\", or something like that?",
+      "range": {
+        "startLine": 9054,
+        "startChar": 15,
+        "endLine": 9054,
+        "endChar": 40
+      },
+      "revId": "796fa6d5fa7a00f9d74890afbc0efcd13f0b30fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8216c2da_a81d3994",
         "filename": "src/builtins/builtins-microtask-queue-gen.cc",
         "patchSetId": 8
@@ -19,6 +42,47 @@
     },
     {
       "key": {
+        "uuid": "52003629_6c42117a",
+        "filename": "src/builtins/builtins-microtask-queue-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-07T12:36:08Z",
+      "side": 1,
+      "message": "Apparently the issue was setting the context slot before the GotoIfException, nothing to do with setting it twice in one block. It\u0027s probably best to move it back there.",
+      "parentUuid": "8216c2da_a81d3994",
+      "revId": "796fa6d5fa7a00f9d74890afbc0efcd13f0b30fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40ef4572_9db43f41",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-07T12:36:08Z",
+      "side": 1,
+      "message": "this could be placed alongside EMBEDDER_DATA_INDEX",
+      "range": {
+        "startLine": 371,
+        "startChar": 4,
+        "endLine": 371,
+        "endChar": 27
+      },
+      "revId": "796fa6d5fa7a00f9d74890afbc0efcd13f0b30fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12b005f4_5cf6f591",
         "filename": "src/objects/contexts.tq",
         "patchSetId": 8
@@ -30,6 +94,24 @@
       "writtenOn": "2020-02-06T20:13:19Z",
       "side": 1,
       "message": "I can\u0027t figure out what the intended ordering in this enum is, so I just added at the bottom. Where should it go?",
+      "revId": "796fa6d5fa7a00f9d74890afbc0efcd13f0b30fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2b0c871_2629e501",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-07T12:36:08Z",
+      "side": 1,
+      "message": "Slots here are grouped based on use/behaviour -- since this kind of slot doesn\u0027t have a real precedent here, it can go anywhere (at the bottom is fine).",
+      "parentUuid": "12b005f4_5cf6f591",
       "revId": "796fa6d5fa7a00f9d74890afbc0efcd13f0b30fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
