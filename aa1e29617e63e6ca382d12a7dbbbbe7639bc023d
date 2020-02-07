@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bcc0e79_c6d7ce23",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-07T09:35:32Z",
+      "side": 1,
+      "message": "It seems like the machine representation is redundant in the macro list. You could initialize the MachineRepresentation array via the MachineType (this should all be constexpr).\nOr you avoid it all-together as proposed below.",
+      "revId": "aa1e29617e63e6ca382d12a7dbbbbe7639bc023d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28d8664f_36c0ca45",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-07T09:35:32Z",
+      "side": 1,
+      "message": "Do you think implementing this as {MachineTypeFor(type).representation()} would be slower? I could imagine that this just loads the one field directly from the machine type array.",
+      "revId": "aa1e29617e63e6ca382d12a7dbbbbe7639bc023d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
