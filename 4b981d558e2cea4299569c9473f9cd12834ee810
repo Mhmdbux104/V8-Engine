@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c3ea5c7_556168d5",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3264,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-02-07T10:12:01Z",
+      "side": 1,
+      "message": "This name is rather confusing. Sounds like it checks whether all bits are set. How about all_single_bits, all_1bit_fields or something that alike?",
+      "range": {
+        "startLine": 3264,
+        "startChar": 11,
+        "endLine": 3264,
+        "endChar": 22
+      },
+      "revId": "4b981d558e2cea4299569c9473f9cd12834ee810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
