@@ -12,6 +12,7 @@ group("v8_mjsunit") {
 
   data = [
     "./",
+    "../../tools/clusterfuzz/v8_mock.js",
     "../../tools/codemap.js",
     "../../tools/consarray.js",
     "../../tools/csvparser.js",
