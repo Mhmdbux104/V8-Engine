@@ -23,11 +23,11 @@ Handle<Object> BuiltinArguments::atOrUndefined(Isolate* isolate,
 Handle<Object> BuiltinArguments::receiver() const { return at<Object>(0); }
 
 Handle<JSFunction> BuiltinArguments::target() const {
-  return Arguments::at<JSFunction>(Arguments::length() - 1 - kTargetOffset);
+  return Handle<JSFunction>(address_of_arg_at(kTargetOffset));
 }
 
 Handle<HeapObject> BuiltinArguments::new_target() const {
-  return Arguments::at<HeapObject>(Arguments::length() - 1 - kNewTargetOffset);
+  return Handle<HeapObject>(address_of_arg_at(kNewTargetOffset));
 }
 
 }  // namespace internal

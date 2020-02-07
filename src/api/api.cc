@@ -9934,11 +9934,10 @@ debug::ConsoleCallArguments::ConsoleCallArguments(
 
 debug::ConsoleCallArguments::ConsoleCallArguments(
     const internal::BuiltinArguments& args)
-    : v8::FunctionCallbackInfo<v8::Value>(
-          nullptr,
-          // Drop the first argument (receiver, i.e. the "console" object).
-          args.address_of_arg_at(args.length() > 1 ? 1 : 0),
-          args.length() - 1) {}
+    : v8::FunctionCallbackInfo<v8::Value>(nullptr, args.arguments_no_receiver(),
+                                          args.length() - 1) {
+  DCHECK_GE(args.length(), 1);
+}
 
 int debug::GetStackFrameId(v8::Local<v8::StackFrame> frame) {
   return Utils::OpenHandle(*frame)->id();

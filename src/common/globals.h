@@ -1616,6 +1616,8 @@ enum class StubCallMode {
   kCallBuiltinPointer,
 };
 
+static const uint16_t kDontAdaptArgumentsSentinel = static_cast<uint16_t>(-1);
+
 constexpr int kFunctionLiteralIdInvalid = -1;
 constexpr int kFunctionLiteralIdTopLevel = 0;
 
