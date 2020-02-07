@@ -1,0 +1,421 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6841216f_1ec30c3a",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-07T13:16:51Z",
+      "side": 1,
+      "message": "Please add a few sentences here on what this file is about.",
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb8d5a0e_026386a0",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-07T13:16:51Z",
+      "side": 1,
+      "message": "Given that all the others refer to C types, it\u0027s odd that this one talks about JS. In fact, it\u0027s not the JS wrapper object that will get passed but the underlying C pointer, right?",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 14
+      },
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dde6cbf2_b3221cc6",
+        "filename": "include/v8.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 6425,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-07T13:16:51Z",
+      "side": 1,
+      "message": "Please explain the new argument here. In particular, please mention the requirement that these functions must not trigger GC or call into V8 in any  other way.",
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f5417b5_e0fa15c9",
+        "filename": "include/v8.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 6467,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-07T13:16:51Z",
+      "side": 1,
+      "message": "And here refer back to the above explanation.",
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b5c709e_1efef007",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27021,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-07T13:16:51Z",
+      "side": 1,
+      "message": "How about kSlowCalled instead? In general this may not only be due to a deopt. E.g. in your upcoming no-deopt-loop test, the last call will take the slow path but not deopt.",
+      "range": {
+        "startLine": 27021,
+        "startChar": 4,
+        "endLine": 27021,
+        "endChar": 12
+      },
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35e12016_2c0f230e",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27028,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-07T13:16:51Z",
+      "side": 1,
+      "message": "CheckArgFast",
+      "range": {
+        "startLine": 27028,
+        "startChar": 14,
+        "endLine": 27028,
+        "endChar": 27
+      },
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82d2f3dc_fd5b2f21",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27034,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-07T13:16:51Z",
+      "side": 1,
+      "message": "CheckArgSlow",
+      "range": {
+        "startLine": 27034,
+        "startChar": 14,
+        "endLine": 27034,
+        "endChar": 35
+      },
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad285777_e2bac421",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27043,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-07T13:16:51Z",
+      "side": 1,
+      "message": "Why the early return here?",
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3ba3767_1f3a8a11",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27050,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-07T13:16:51Z",
+      "side": 1,
+      "message": "fast_value",
+      "range": {
+        "startLine": 27050,
+        "startChar": 4,
+        "endLine": 27050,
+        "endChar": 16
+      },
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d716e31_fbbdaf19",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27052,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-07T13:16:51Z",
+      "side": 1,
+      "message": "slow_value",
+      "range": {
+        "startLine": 27052,
+        "startChar": 23,
+        "endLine": 27052,
+        "endChar": 34
+      },
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1ef0d57_bdee1bb2",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27078,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-07T13:16:51Z",
+      "side": 1,
+      "message": "I don\u0027t understand the \"Default\" part, just \"Behavior\" makes more sense to me.",
+      "range": {
+        "startLine": 27078,
+        "startChar": 11,
+        "endLine": 27078,
+        "endChar": 26
+      },
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "378034c0_0c857282",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27123,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-07T13:16:51Z",
+      "side": 1,
+      "message": "expected_value",
+      "range": {
+        "startLine": 27123,
+        "startChar": 20,
+        "endLine": 27123,
+        "endChar": 28
+      },
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef578d07_d46e6bd1",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27123,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-07T13:16:51Z",
+      "side": 1,
+      "message": "expected_behavior",
+      "range": {
+        "startLine": 27123,
+        "startChar": 46,
+        "endLine": 27123,
+        "endChar": 54
+      },
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3e7aff3_474937bc",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27124,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-07T13:16:51Z",
+      "side": 1,
+      "message": "Please choose a clearer name.",
+      "range": {
+        "startLine": 27124,
+        "startChar": 39,
+        "endLine": 27124,
+        "endChar": 46
+      },
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "691c0f80_7052b3a0",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27150,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-07T13:16:51Z",
+      "side": 1,
+      "message": "Oh this is surprising. Can\u0027t we do that on the use-site where needed? So that this function always takes the actual JS value.",
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "685262bb_3f7de0fe",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27164,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-07T13:16:51Z",
+      "side": 1,
+      "message": "I think we\u0027re only interested in the last call. Maybe reset the state before?",
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9b69b87_f6bc03b8",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27172,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-07T13:16:51Z",
+      "side": 1,
+      "message": "This is the value from the call before optimization? Maybe leave that out, it\u0027s a bit confusing.",
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "161383ac_8a42b6c6",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27216,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-07T13:16:51Z",
+      "side": 1,
+      "message": "Please test -0 too.",
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69166f76_16b6dc47",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27218,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-07T13:16:51Z",
+      "side": 1,
+      "message": "This probably doesn\u0027t test what you had in mind. {} as script is an empty block and evaluates to undefined.",
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12ea009b_263adbdd",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27220,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-07T13:16:51Z",
+      "side": 1,
+      "message": "You mean it doesn\u0027t throw, i.e., there\u0027s a bug?\nOr it does throw (after the deopt) but you can\u0027t test that?\n\n(Perhaps pass/throw should be orthogonal to stay-optimized/get-deoptimized.)",
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc347c76_36f837d0",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27239,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-07T13:16:51Z",
+      "side": 1,
+      "message": "Is bool implemented?",
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
