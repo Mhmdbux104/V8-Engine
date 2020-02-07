@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8475fa2_b2c97328",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-02-07T23:40:14Z",
+      "side": 1,
+      "message": "remove that condition !prior_code is kind of risky IMO. When is debug_info_ get created? Is this always after the initial compilation? If not, since Turbofan is not store in code table, some unsupported-Liftoff function might not link to any compiled code.",
+      "revId": "002003912ea563eefc0355dbcedf26c66703ff91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
