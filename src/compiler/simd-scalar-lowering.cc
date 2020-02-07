@@ -4,6 +4,7 @@
 
 #include "src/compiler/simd-scalar-lowering.h"
 
+#include "src/codegen/machine-type.h"
 #include "src/compiler/diamond.h"
 #include "src/compiler/linkage.h"
 #include "src/compiler/machine-operator.h"
@@ -283,6 +284,14 @@ void SimdScalarLowering::SetLoweredType(Node* node, Node* output) {
         case LoadTransformation::kS32x4LoadSplat:
           replacements_[node->id()].type = SimdType::kInt32x4;
           break;
+        case LoadTransformation::kI16x8Load8x8S:
+        case LoadTransformation::kI16x8Load8x8U:
+          replacements_[node->id()].type = SimdType::kInt16x8;
+          break;
+        case LoadTransformation::kI32x4Load16x4S:
+        case LoadTransformation::kI32x4Load16x4U:
+          replacements_[node->id()].type = SimdType::kInt32x4;
+          break;
         default:
           UNIMPLEMENTED();
       }
@@ -448,47 +457,75 @@ void SimdScalarLowering::LowerLoadOp(Node* node, SimdType type) {
 
 void SimdScalarLowering::LowerLoadTransformOp(Node* node, SimdType type) {
   LoadTransformParameters params = LoadTransformParametersOf(node->op());
+  MachineType load_type = MachineType::None();
+  SimdType half_type = type;
+
+  // Load extends have a different machine type for loading.
   switch (params.transformation) {
-    // Lowering for s64x2 is not implemented since lowering for 64x2 operations
-    // doesn't work properly yet.
+    case LoadTransformation::kI16x8Load8x8S:
+      load_type = MachineType::Int8();
+      half_type = SimdType::kInt8x16;
+      break;
+    case LoadTransformation::kI16x8Load8x8U:
+      load_type = MachineType::Uint8();
+      half_type = SimdType::kInt8x16;
+      break;
+    case LoadTransformation::kI32x4Load16x4S:
+      load_type = MachineType::Int16();
+      half_type = SimdType::kInt16x8;
+      break;
+    case LoadTransformation::kI32x4Load16x4U:
+      load_type = MachineType::Uint16();
+      half_type = SimdType::kInt16x8;
+      break;
     case LoadTransformation::kS8x16LoadSplat:
     case LoadTransformation::kS16x8LoadSplat:
     case LoadTransformation::kS32x4LoadSplat:
+      load_type = MachineTypeFrom(type);
       break;
     default:
+      // Lowering for s64x2 is not implemented since lowering for 64x2
+      // operations doesn't work properly yet.
       UNIMPLEMENTED();
   }
+
+  DCHECK_NE(load_type, MachineType::None());
 
   const Operator* load_op;
   switch (params.kind) {
     case LoadKind::kNormal:
-      load_op = machine()->Load(MachineTypeFrom(type));
+      load_op = machine()->Load(load_type);
       break;
     case LoadKind::kUnaligned:
-      load_op = machine()->UnalignedLoad(MachineTypeFrom(type));
+      load_op = machine()->UnalignedLoad(load_type);
       break;
     case LoadKind::kProtected:
-      load_op = machine()->ProtectedLoad(MachineTypeFrom(type));
+      load_op = machine()->ProtectedLoad(load_type);
       break;
-    default:
-      UNREACHABLE();
   }
 
   Node* base = node->InputAt(0);
   Node* index = node->InputAt(1);
   int num_lanes = NumLanes(type);
+
   Node** rep_nodes = zone()->NewArray<Node*>(num_lanes);
-  rep_nodes[0] = node;
-  NodeProperties::ChangeOp(rep_nodes[0], load_op);
+  // we extend a smaller size to larger size, so we double the number of lanes
+  // in order to reuse the GetIndexNodes logic
+  Node** indices = zone()->NewArray<Node*>(num_lanes * 2);
+  GetIndexNodes(index, indices, half_type);
 
   Node* effect_input = node->InputAt(2);
   Node* control_input = node->InputAt(3);
-  for (int i = num_lanes - 1; i > 0; --i) {
-    rep_nodes[i] =
-        graph()->NewNode(load_op, base, index, effect_input, control_input);
+  for (int i = num_lanes - 1; i >= 0; --i) {
+    if (type != half_type) {
+      rep_nodes[i] = graph()->NewNode(load_op, base, indices[i], effect_input,
+                                      control_input);
+    } else {
+      rep_nodes[i] =
+          graph()->NewNode(load_op, base, index, effect_input, control_input);
+    }
     effect_input = rep_nodes[i];
   }
-  rep_nodes[0]->ReplaceInput(2, rep_nodes[1]);
   ReplaceNode(node, rep_nodes, num_lanes);
 }
 
