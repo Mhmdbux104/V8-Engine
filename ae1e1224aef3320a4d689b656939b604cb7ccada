@@ -46,6 +46,30 @@
       "revId": "ae1e1224aef3320a4d689b656939b604cb7ccada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "890dc0ba_03c34cd7",
+        "filename": "src/execution/isolate-utils-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-02-07T11:38:57Z",
+      "side": 1,
+      "message": "I mean when we use third-party heap, off-thread compilation cannot work because it is coupled with our heap implementation.",
+      "parentUuid": "dd28bcd9_87056c53",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 57
+      },
+      "revId": "ae1e1224aef3320a4d689b656939b604cb7ccada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
