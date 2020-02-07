@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "92489b92_2997be97",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-02-07T17:46:22Z",
+      "side": 1,
+      "message": "It might now always be correct, but it doesn\u0027t hurt to do this check too often since it will clear the deferred tasks after the first execution.\nHowever, it must not happen after the first global section before all element sections have been parsed to avoid false positives. And according to the spec proposal, the event section would be inserted in between the global and the export section.\nThis would then also break CheckSectionOrder (which I took as reference for the ordering) as the exception section would be wrongly reported as out-of-order. The best solution would likely be to translate the numerical IDs into an expected order which could then be used by all function to determine correctness.",
+      "parentUuid": "c6365d8f_6256ceb9",
+      "range": {
+        "startLine": 1124,
+        "startChar": 9,
+        "endLine": 1124,
+        "endChar": 43
+      },
+      "revId": "051060f0a3709ac813ef8e4a373894b355456d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3d713f2_7302397b",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "051060f0a3709ac813ef8e4a373894b355456d63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab188f49_335e1f22",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-02-07T17:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3d713f2_7302397b",
+      "range": {
+        "startLine": 1123,
+        "startChar": 4,
+        "endLine": 1125,
+        "endChar": 48
+      },
+      "revId": "051060f0a3709ac813ef8e4a373894b355456d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2f901b64_4a6db4af",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-02-07T17:46:22Z",
+      "side": 1,
+      "message": "I don\u0027t understand what the issue would be as in that case also the sections shouldn\u0027t be decoded either. If I add the --wasm-test-streaming flag to the tests, the errors still seems to be reported properly.",
+      "parentUuid": "e5a292fe_029fd47a",
+      "range": {
+        "startLine": 1176,
+        "startChar": 8,
+        "endLine": 1176,
+        "endChar": 34
+      },
+      "revId": "051060f0a3709ac813ef8e4a373894b355456d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "75d366fd_c05ed62f",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 7
@@ -85,6 +157,24 @@
       "revId": "051060f0a3709ac813ef8e4a373894b355456d63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "711f3147_8b3b0e1f",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-02-07T17:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75d366fd_c05ed62f",
+      "revId": "051060f0a3709ac813ef8e4a373894b355456d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
