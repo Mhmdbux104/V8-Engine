@@ -13,9 +13,9 @@
 // Mock maximum typed-array length and limit to 1MiB.
 (function () {
   // Math.min might be manipulated in test cases.
-  let min = Math.min;
-  let mock = function(arrayType) {
-    let handler = {
+  const min = Math.min;
+  const mock = function(arrayType) {
+    const handler = {
       construct: function(target, args) {
         for (let i = 0; i < args.length; i++) {
           if (typeof args[i] != "object") {
@@ -60,9 +60,9 @@
     Float64Array,
   ];
   for (let typedArrayType of typedArrayTypes) {
-    let set = typedArrayType.prototype.set
+    const set = typedArrayType.prototype.set;
     typedArrayType.prototype.set = function(array, offset) {
-      set.apply(this, [array, offset > 1048576 ? 1048576 : offset])
+      set.apply(this, [array, offset > 16384 ? 16384 : offset]);
     };
   }
 })();
