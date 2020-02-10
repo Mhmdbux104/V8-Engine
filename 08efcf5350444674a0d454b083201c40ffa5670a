@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa4be09_17b41840",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 27196,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-10T14:16:33Z",
+      "side": 1,
+      "message": "This test doesn\u0027t make sense for arbitrary initial_value, so I would just hard-code the one you want to use for your deopt loop test.",
+      "revId": "08efcf5350444674a0d454b083201c40ffa5670a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42b3d9c3_42cf32d8",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 27205,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-10T14:16:33Z",
+      "side": 1,
+      "message": "Is the cast to Object necessary?",
+      "revId": "08efcf5350444674a0d454b083201c40ffa5670a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "686240d3_deca3f81",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 27264,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-10T14:16:33Z",
+      "side": 1,
+      "message": "Is this obsolete now?",
+      "revId": "08efcf5350444674a0d454b083201c40ffa5670a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
