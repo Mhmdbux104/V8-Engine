@@ -45,6 +45,30 @@
       "revId": "88dbfcb4c83c91962b7f14c9a5ce5a64f818a909",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3769f50_abe9c556",
+        "filename": "src/heap/off-thread-factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-10T14:03:41Z",
+      "side": 1,
+      "message": "I was thinking of doing this via the OffThreadLogger actually, rather than via the script list, but this would also make sense. The former is more general though. I don\u0027t think this is currently important, but it\u0027s a TODO on the logger to make sure we do actually log things if required.\n\nDoes that seem reasonable?",
+      "parentUuid": "fc79b22d_adce65e9",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 47
+      },
+      "revId": "88dbfcb4c83c91962b7f14c9a5ce5a64f818a909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
