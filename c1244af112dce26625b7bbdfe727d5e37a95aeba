@@ -647,6 +647,24 @@
     },
     {
       "key": {
+        "uuid": "5403d8f2_4e9cf8b4",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27150,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-10T09:26:31Z",
+      "side": 1,
+      "message": "We don\u0027t need to use eval.\n\nFor example, when you want to pass a BigInt, you use the API to create one and then pass that: CallAndCheck(..., BigInt::New(isolate, 42));",
+      "parentUuid": "52b6ea5a_02c96b23",
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "685262bb_3f7de0fe",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 15
@@ -816,6 +834,24 @@
       "side": 1,
       "message": "So initially we talked that when a fast call expecting an int32 receives a BigInt, it should throw. But the fast call is not supposed to be called at all. Currently what we get is a deopt (go through the slow path) and if it throws, then we\u0027ll get the exception, but I can\u0027t test that. Should I just remove the kThrow behaviour altogether?",
       "parentUuid": "12ea009b_263adbdd",
+      "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7b4a92f_4bfbcaf6",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27220,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-10T09:26:31Z",
+      "side": 1,
+      "message": "If you make pass/throw orthogonal to stay-optimized/get-deoptimized then you can test it, or am I missing something?",
+      "parentUuid": "5eaabc73_9abcbbf6",
       "revId": "c1244af112dce26625b7bbdfe727d5e37a95aeba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
