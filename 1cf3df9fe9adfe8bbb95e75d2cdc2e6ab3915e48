@@ -22,6 +22,40 @@
       "revId": "1cf3df9fe9adfe8bbb95e75d2cdc2e6ab3915e48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41f1d117_0f89b8e3",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 27232,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-10T09:35:29Z",
+      "side": 1,
+      "message": "Please add tests for bool with non-bool inputs.",
+      "revId": "1cf3df9fe9adfe8bbb95e75d2cdc2e6ab3915e48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "916045be_becb8ebf",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 27259,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-10T09:35:29Z",
+      "side": 1,
+      "message": "Let\u0027s make the no-deopt-loop test a separate TEST function, then we don\u0027t need to make the CallAndCheck so complicated.",
+      "revId": "1cf3df9fe9adfe8bbb95e75d2cdc2e6ab3915e48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
