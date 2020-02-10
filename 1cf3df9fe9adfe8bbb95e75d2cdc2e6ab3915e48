@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d16c4d5c_9f8b0ab4",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1739,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-02-10T09:15:08Z",
+      "side": 1,
+      "message": "This is one of the very subtle things that can cause trouble when extending Lowering/RepChanger. UseInfo::Word64 does not progatate any TypeCheckKind, so it relies on the implicit assumption that Word64 representation only holds numbers or smis, which is already no longer true with BigInts. By now, BigInts are handled in a very conservative way to make sure they don\u0027t fall into that pit, but future changes may break this here.\n\nI\u0027m not sure what we should do about that. Since this is already spread across SimplifiedLowering, it might not make it much simpler to introduce an explicit TCK here, but we should at least be aware of this fact and that any future type using Word64 representation may break this silently.",
+      "range": {
+        "startLine": 1739,
+        "startChar": 15,
+        "endLine": 1739,
+        "endChar": 32
+      },
+      "revId": "1cf3df9fe9adfe8bbb95e75d2cdc2e6ab3915e48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
