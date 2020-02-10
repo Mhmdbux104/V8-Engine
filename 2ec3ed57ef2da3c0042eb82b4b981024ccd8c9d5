@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d1e4854_66222e6d",
+        "filename": "src/base/atomic-utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-02-10T14:01:39Z",
+      "side": 1,
+      "message": "Oh what a wonderful world we have created here :)",
+      "range": {
+        "startLine": 112,
+        "startChar": 11,
+        "endLine": 112,
+        "endChar": 22
+      },
+      "revId": "2ec3ed57ef2da3c0042eb82b4b981024ccd8c9d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
