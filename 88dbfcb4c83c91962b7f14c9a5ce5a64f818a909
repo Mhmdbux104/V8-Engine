@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e9fbd0b_cbf58952",
+        "filename": "src/heap/off-thread-factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-02-10T12:06:43Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 170,
+        "startChar": 39,
+        "endLine": 170,
+        "endChar": 41
+      },
+      "revId": "88dbfcb4c83c91962b7f14c9a5ce5a64f818a909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc79b22d_adce65e9",
+        "filename": "src/heap/off-thread-factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-02-10T12:06:43Z",
+      "side": 1,
+      "message": "Do we need to issue log events for the new scripts here:\nLOG(isolate(), ScriptEvent(Logger::ScriptEventType::kCreate, script_id));\n\nIf that\u0027s not important, shall we delete the existing log events as they are not accurate anymore.",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 47
+      },
+      "revId": "88dbfcb4c83c91962b7f14c9a5ce5a64f818a909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
