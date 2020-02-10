@@ -121,6 +121,7 @@ template<typename T> class ReturnValue;
 
 namespace internal {
 class Arguments;
+class JSArguments;
 class DeferredHandles;
 class Heap;
 class HeapObject;
@@ -11056,13 +11057,13 @@ FunctionCallbackInfo<T>::FunctionCallbackInfo(internal::Address* implicit_args,
 template<typename T>
 Local<Value> FunctionCallbackInfo<T>::operator[](int i) const {
   if (i < 0 || length_ <= i) return Local<Value>(*Undefined(GetIsolate()));
-  return Local<Value>(reinterpret_cast<Value*>(values_ - i));
+  return Local<Value>(reinterpret_cast<Value*>(values_ + i));
 }
 
 
 template<typename T>
 Local<Object> FunctionCallbackInfo<T>::This() const {
-  return Local<Object>(reinterpret_cast<Object*>(values_ + 1));
+  return Local<Object>(reinterpret_cast<Object*>(values_ - 1));
 }
 
 

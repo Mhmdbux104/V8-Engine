@@ -535,7 +535,7 @@ TEST_F(BytecodeArrayBuilderTest, Parameters) {
 
   Register receiver(builder.Receiver());
   Register param8(builder.Parameter(8));
-  CHECK_EQ(param8.index() - receiver.index(), 9);
+  CHECK_EQ(receiver.index() - param8.index(), 9);
 }
 
 TEST_F(BytecodeArrayBuilderTest, Constants) {

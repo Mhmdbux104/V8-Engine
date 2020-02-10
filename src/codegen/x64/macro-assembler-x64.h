@@ -42,14 +42,10 @@ class StackArgumentsAccessor {
  public:
   StackArgumentsAccessor(Register base_reg, Register argument_count_reg,
                          StackArgumentsAccessorReceiverMode receiver_mode =
-                             ARGUMENTS_CONTAIN_RECEIVER,
-                         int extra_displacement_to_last_argument = 0)
+                             ARGUMENTS_CONTAIN_RECEIVER)
       : base_reg_(base_reg),
         argument_count_reg_(argument_count_reg),
-        argument_count_immediate_(0),
-        receiver_mode_(receiver_mode),
-        extra_displacement_to_last_argument_(
-            extra_displacement_to_last_argument) {}
+        receiver_mode_(receiver_mode) {}
 
   Operand GetArgumentOperand(int index);
   Operand GetReceiverOperand() {
@@ -60,9 +56,7 @@ class StackArgumentsAccessor {
  private:
   const Register base_reg_;
   const Register argument_count_reg_;
-  const int argument_count_immediate_;
   const StackArgumentsAccessorReceiverMode receiver_mode_;
-  const int extra_displacement_to_last_argument_;
 
   DISALLOW_IMPLICIT_CONSTRUCTORS(StackArgumentsAccessor);
 };

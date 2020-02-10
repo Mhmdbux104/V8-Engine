@@ -1676,8 +1676,10 @@ void AccessorAssembler::HandleStoreICProtoHandler(
       BIND(&store);
       Callable callable = CodeFactory::CallApiCallback(isolate());
       TNode<IntPtrT> argc = IntPtrConstant(1);
+      // Note: arguments after the api_holder need to reversed (in the JS
+      // order).
       Return(CallStub(callable, context, callback, argc, data,
-                      api_holder.value(), p->receiver(), p->value()));
+                      api_holder.value(), p->value(), p->receiver()));
     }
 
     BIND(&if_store_global_proxy);
