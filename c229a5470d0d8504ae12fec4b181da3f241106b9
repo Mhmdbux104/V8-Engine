@@ -16,6 +16,24 @@
       "revId": "c229a5470d0d8504ae12fec4b181da3f241106b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a2483b3_6562e5cb",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9317,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-10T10:35:18Z",
+      "side": 1,
+      "message": "What do you mean by \"an explicit non-pointer-compression\"?\nThe bots that say \"pointer_compression\" are the ones running without (confusing, I know), i.e v8_linux64_arm64_pointer_compression_rel_ng and v8_linux64_pointer_compression_rel_ng",
+      "parentUuid": "4957f2bb_0aeec97c",
+      "revId": "c229a5470d0d8504ae12fec4b181da3f241106b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
