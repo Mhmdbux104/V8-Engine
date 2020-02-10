@@ -52,6 +52,24 @@
       "revId": "c229a5470d0d8504ae12fec4b181da3f241106b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfa82b51_8174f066",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9317,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-10T12:11:24Z",
+      "side": 1,
+      "message": "This CL is incomplete and worked by accident because of 31-bit Smis. With 32-bit Smis it shows more places that have to be fixed. \nProbably we should enable 32-bit smis in non-ptr-compr builds.",
+      "parentUuid": "a8541eeb_408254a6",
+      "revId": "c229a5470d0d8504ae12fec4b181da3f241106b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
