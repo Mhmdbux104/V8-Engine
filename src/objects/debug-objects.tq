@@ -18,8 +18,6 @@ extern class BreakPointInfo extends Struct {
   break_points: FixedArray|BreakPoint|Undefined;
 }
 
-type CoverageInfo extends FixedArray;
-
 @generateCppClass
 extern class DebugInfo extends Struct {
   shared: SharedFunctionInfo;
@@ -36,4 +34,18 @@ extern class DebugInfo extends Struct {
   break_points: FixedArray;
   flags: Smi;
   coverage_info: CoverageInfo|Undefined;
+}
+
+@export
+struct CoverageInfoSlot {
+  start_source_position: int32;
+  end_source_position: int32;
+  block_count: int32;
+  padding: int32;  // Padding to make the index count 4.
+}
+
+@generateCppClass
+extern class CoverageInfo extends HeapObject {
+  slot_count: int32;
+  slots[slot_count]: CoverageInfoSlot;
 }

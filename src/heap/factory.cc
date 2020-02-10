@@ -3304,13 +3304,20 @@ Handle<DebugInfo> Factory::NewDebugInfo(Handle<SharedFunctionInfo> shared) {
 Handle<CoverageInfo> Factory::NewCoverageInfo(
     const ZoneVector<SourceRange>& slots) {
   const int slot_count = static_cast<int>(slots.size());
+  CHECK_GE(slot_count, 0);
 
-  const int length = CoverageInfo::FixedArrayLengthForSlotCount(slot_count);
-  Handle<CoverageInfo> info =
-      Handle<CoverageInfo>::cast(NewUninitializedFixedArray(length));
+  int size = CoverageInfo::SizeFor(slot_count);
+  Map map = read_only_roots().coverage_info_map();
+  HeapObject result =
+      AllocateRawWithImmortalMap(size, AllocationType::kYoung, map);
+  Handle<CoverageInfo> info = handle(CoverageInfo::cast(result), isolate());
 
+  info->set_slot_count(slot_count);
   for (int i = 0; i < slot_count; i++) {
     SourceRange range = slots[i];
+    // Note that InitializeSlot leaves padding data uninitialized, so these
+    // objects are not fit for inclusion in snapshots (which must be
+    // deterministic).
     info->InitializeSlot(i, range.start, range.end);
   }
 
