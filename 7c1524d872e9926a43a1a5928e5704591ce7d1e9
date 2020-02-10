@@ -1,0 +1,244 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afaa5d71_7f3eade9",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-10T18:01:27Z",
+      "side": 1,
+      "message": "Do we need this constructor?",
+      "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1273305_39dbb0a5",
+        "filename": "src/api/api.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1571,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-10T18:01:27Z",
+      "side": 1,
+      "message": "We should never allow a null address and have a DCHECK here instead (see the other comment).",
+      "range": {
+        "startLine": 1571,
+        "startChar": 31,
+        "endLine": 1571,
+        "endChar": 66
+      },
+      "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dcbed12_f94256a8",
+        "filename": "src/api/api.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 10914,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-10T18:01:27Z",
+      "side": 1,
+      "message": "CHECK_NOT_NULL(address);",
+      "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecd4ebad_3f63f581",
+        "filename": "src/api/api.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 10917,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-10T18:01:27Z",
+      "side": 1,
+      "message": "must have their length ...",
+      "range": {
+        "startLine": 10917,
+        "startChar": 20,
+        "endLine": 10917,
+        "endChar": 26
+      },
+      "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83b0810f_7ba6e32f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 10918,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-10T18:01:27Z",
+      "side": 1,
+      "message": "DCHECK_LT",
+      "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58bf48bc_f4e6fbc9",
+        "filename": "src/api/api.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 10926,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-10T18:01:27Z",
+      "side": 1,
+      "message": "UNREACHABLE();",
+      "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dfa4d63_a55b3c47",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-10T18:01:27Z",
+      "side": 1,
+      "message": "Nit: just inline that",
+      "range": {
+        "startLine": 885,
+        "startChar": 22,
+        "endLine": 885,
+        "endChar": 40
+      },
+      "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5c06059_39d18c74",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-10T18:01:27Z",
+      "side": 1,
+      "message": "I\u0027d inline that too.",
+      "range": {
+        "startLine": 914,
+        "startChar": 16,
+        "endLine": 914,
+        "endChar": 27
+      },
+      "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c36322d_c7606163",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-10T18:01:27Z",
+      "side": 1,
+      "message": "Such an argument could be a Smi, so this looks unsafe to me. This makes me wonder about the status of CPointer support in this CL. It\u0027s only partially implemented and there are no tests. What\u0027s your plan regarding this?",
+      "range": {
+        "startLine": 942,
+        "startChar": 36,
+        "endLine": 942,
+        "endChar": 74
+      },
+      "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f784935_2cd220d5",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-10T18:01:27Z",
+      "side": 1,
+      "message": "No need for the default initialization, the constructor always sets it.",
+      "range": {
+        "startLine": 241,
+        "startChar": 42,
+        "endLine": 241,
+        "endChar": 51
+      },
+      "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31dfb9b2_daf12ad6",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-10T18:01:27Z",
+      "side": 1,
+      "message": "Why is this included here?",
+      "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51924bc6_1fa31bae",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-10T18:01:27Z",
+      "side": 1,
+      "message": "Hmm why isn\u0027t this called GetCFunctionInfo or similar?",
+      "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
