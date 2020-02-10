@@ -22,6 +22,30 @@
       "revId": "79519f0b05f4e4dc3b7e82424c34c21456c8f812",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec2ff63a_05575259",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-02-10T10:19:58Z",
+      "side": 1,
+      "message": "This is fine. You could add a helper to ScopedList that does this; but I guess it\u0027s not super common so simply do it this way. OTOH are you sure that permissive_args.length() \u003e\u003d function-\u003enargs? Otherwise you\u0027re going to read OOB.",
+      "parentUuid": "6f7b8a6f_119dbb6a",
+      "range": {
+        "startLine": 411,
+        "startChar": 2,
+        "endLine": 414,
+        "endChar": 3
+      },
+      "revId": "79519f0b05f4e4dc3b7e82424c34c21456c8f812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
