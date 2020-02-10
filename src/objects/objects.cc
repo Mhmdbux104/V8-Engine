@@ -7505,9 +7505,10 @@ ExceptionStatus BaseNameDictionary<Derived, Shape>::CollectKeysTo(
       if (!raw_dictionary.ToKey(roots, i, &k)) continue;
       if (k.FilterKey(filter)) continue;
       PropertyDetails details = raw_dictionary.DetailsAt(i);
+
       if ((details.attributes() & filter) != 0) {
-        keys->AddShadowingKey(k);
-        continue;
+        // Ensure we don't have to handle shadowing enumerable keys here.
+        DCHECK_EQ(keys->mode(), KeyCollectionMode::kOwnOnly);
       }
       if (filter & ONLY_ALL_CAN_READ) {
         if (details.kind() != kAccessor) continue;
