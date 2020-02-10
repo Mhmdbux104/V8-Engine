@@ -57,6 +57,7 @@ static unsigned CpuFeaturesImpliedByCompiler() {
 void CpuFeatures::ProbeImpl(bool cross_compile) {
   supported_ |= CpuFeaturesImpliedByCompiler();
   icache_line_size_ = 128;
+  int testvar = 0;
 
   // Only use statically determined features for cross compile (snapshot).
   if (cross_compile) return;
