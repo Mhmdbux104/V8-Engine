@@ -70,6 +70,24 @@
       "revId": "c229a5470d0d8504ae12fec4b181da3f241106b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a089b43_2c5544ae",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9317,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-02-10T12:31:08Z",
+      "side": 1,
+      "message": "Right yeah, that\u0027s what I meant... I guess we don\u0027t have a bot testing that configuration? (Are we going to keep supporting 32bit smis?)",
+      "parentUuid": "bfa82b51_8174f066",
+      "revId": "c229a5470d0d8504ae12fec4b181da3f241106b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
