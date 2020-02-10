@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9654d4b7_a556e65f",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-10T15:19:51Z",
+      "side": 1,
+      "message": "This parameter appears to cause the node failures, I can reproduce them locally with it and can\u0027t reproduce them without it. I don\u0027t see how this CL could be the root cause though.",
+      "range": {
+        "startLine": 737,
+        "startChar": 52,
+        "endLine": 737,
+        "endChar": 73
+      },
+      "revId": "62fa11448f57549cbc9b37a03dc15ed2d4089f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
