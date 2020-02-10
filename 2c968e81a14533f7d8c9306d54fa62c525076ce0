@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "874e4b91_4ffc3db5",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-10T12:14:26Z",
+      "side": 1,
+      "message": "Ah, I misread the definition of __atomic_compare_exchange_n, thinking it unconditionally set \u0026old to current. Thanks for the explanation! Should we document this better in atomicops.h?",
+      "parentUuid": "cfacc97b_93b87792",
+      "range": {
+        "startLine": 590,
+        "startChar": 6,
+        "endLine": 591,
+        "endChar": 14
+      },
+      "revId": "2c968e81a14533f7d8c9306d54fa62c525076ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc3e848e_aa1f002d",
         "filename": "src/heap/heap-inl.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "2c968e81a14533f7d8c9306d54fa62c525076ce0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c425fa4_7ac98d90",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-10T12:14:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc3e848e_aa1f002d",
+      "range": {
+        "startLine": 594,
+        "startChar": 38,
+        "endLine": 594,
+        "endChar": 45
+      },
+      "revId": "2c968e81a14533f7d8c9306d54fa62c525076ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
