@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f5796488_3df17d52",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1739,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-10T11:14:48Z",
+      "side": 1,
+      "message": "Added a comment about this in the code, thanks!",
+      "parentUuid": "d16c4d5c_9f8b0ab4",
+      "range": {
+        "startLine": 1739,
+        "startChar": 15,
+        "endLine": 1739,
+        "endChar": 32
+      },
+      "revId": "1cf3df9fe9adfe8bbb95e75d2cdc2e6ab3915e48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41f1d117_0f89b8e3",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 18
@@ -39,6 +63,24 @@
       "revId": "1cf3df9fe9adfe8bbb95e75d2cdc2e6ab3915e48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "775970aa_2b7e3f44",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 27232,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-10T11:14:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41f1d117_0f89b8e3",
+      "revId": "1cf3df9fe9adfe8bbb95e75d2cdc2e6ab3915e48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
