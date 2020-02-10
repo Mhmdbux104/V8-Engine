@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ea8aef9_bd472f68",
+        "filename": "BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-10T12:27:07Z",
+      "side": 1,
+      "message": "I\u0027m guessing we would need to move this to src/build (and have a non-v8 specific gn args to enable it) to get any benifit for Chromium C++ code?",
+      "range": {
+        "startLine": 557,
+        "startChar": 24,
+        "endLine": 557,
+        "endChar": 49
+      },
+      "revId": "b38bfbbad6d4c6af4a6830b1507364d5b67659a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c88869e1_c83e1eda",
+        "filename": "src/execution/arm64/pointer-authentication-arm64.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-10T12:27:07Z",
+      "side": 1,
+      "message": "I don\u0027t think any of this is necessary (you are already in the v8::internal namespace)",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 6
+      },
+      "revId": "b38bfbbad6d4c6af4a6830b1507364d5b67659a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1316d047_5e5b833c",
+        "filename": "src/execution/arm64/pointer-authentication-arm64.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-10T12:27:07Z",
+      "side": 1,
+      "message": "Is this still the case? Any idea why clang-format fails on this file?",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 62
+      },
+      "revId": "b38bfbbad6d4c6af4a6830b1507364d5b67659a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96858d46_3c88f93f",
+        "filename": "src/execution/arm64/pointer-authentication-arm64.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-10T12:27:07Z",
+      "side": 1,
+      "message": "Can we pull these out into a MACRO and add a TODO to replace them once the compiler supports the new instructions?",
+      "range": {
+        "startLine": 40,
+        "startChar": 24,
+        "endLine": 40,
+        "endChar": 36
+      },
+      "revId": "b38bfbbad6d4c6af4a6830b1507364d5b67659a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7eb01be_d0061f2d",
+        "filename": "src/execution/arm64/pointer-authentication-arm64.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-10T12:27:07Z",
+      "side": 1,
+      "message": "code-\u003esigning code?",
+      "revId": "b38bfbbad6d4c6af4a6830b1507364d5b67659a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3db1ce5a_eeda26ed",
+        "filename": "src/execution/arm64/pointer-authentication-arm64.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-10T12:27:07Z",
+      "side": 1,
+      "message": "I\u0027d rather we did these two operations and had them return variables and CHECK_EQ the variables rather than having the operations embedded in the CHECK (so it\u0027s clear this isn\u0027t just a check but has side-effects).",
+      "range": {
+        "startLine": 94,
+        "startChar": 13,
+        "endLine": 94,
+        "endChar": 31
+      },
+      "revId": "b38bfbbad6d4c6af4a6830b1507364d5b67659a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14a537c9_d834687c",
+        "filename": "src/execution/arm64/pointer-authentication-arm64.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-10T12:27:07Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "b38bfbbad6d4c6af4a6830b1507364d5b67659a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a28514e_cf97cae1",
+        "filename": "src/execution/pointer-authentication.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-10T12:27:07Z",
+      "side": 1,
+      "message": "Rather than this, could we instead declare the class here (for all architectures) and define the implementations in pointer-authentication-[dummy]/[arm64].h files, i.e.:\n\nclass PointerAuthentication : public AllStatic {\n public:\n  // Load return address from {pc_address}.\n  V8_INLINE static Address AuthenticatePC(Address* pc_address,\n                                          unsigned offset_from_sp);\n  ...\n} \n\n// Include architecture specific inline definitions.\n#if V8_ENABLE_CONTROL_FLOW_INTEGRITY\n#include \"src/execution/pointer-authentication-dummy.h\"\n#elif V8_TARGET_ARCH_ARM64\n#include \"src/execution/arm64/pointer-authentication-arm64.h\"\n#else \n# error....\n#endif\n...",
+      "revId": "b38bfbbad6d4c6af4a6830b1507364d5b67659a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
