@@ -20,12 +20,10 @@ namespace internal {
 
 TQ_OBJECT_CONSTRUCTORS_IMPL(BreakPoint)
 TQ_OBJECT_CONSTRUCTORS_IMPL(BreakPointInfo)
-OBJECT_CONSTRUCTORS_IMPL(CoverageInfo, FixedArray)
+TQ_OBJECT_CONSTRUCTORS_IMPL(CoverageInfo)
 TQ_OBJECT_CONSTRUCTORS_IMPL(DebugInfo)
 
 NEVER_READ_ONLY_SPACE_IMPL(DebugInfo)
-
-CAST_ACCESSOR(CoverageInfo)
 
 TQ_SMI_ACCESSORS(DebugInfo, flags)
 TQ_SMI_ACCESSORS(DebugInfo, debugger_hints)
@@ -40,6 +38,16 @@ BIT_FIELD_ACCESSORS(DebugInfo, debugger_hints, debugging_id,
                     DebugInfo::DebuggingIdBits)
 
 TQ_SMI_ACCESSORS(BreakPointInfo, source_position)
+
+int CoverageInfo::synchronized_slot_count() const {
+  return base::AsAtomic32::Acquire_Load(
+      reinterpret_cast<const int32_t*>(FIELD_ADDR(*this, kSlotCountOffset)));
+}
+
+void CoverageInfo::synchronized_set_slot_count(int value) {
+  base::AsAtomic32::Release_Store(
+      reinterpret_cast<int32_t*>(FIELD_ADDR(*this, kSlotCountOffset)), value);
+}
 
 TQ_SMI_ACCESSORS(BreakPoint, id)
 
