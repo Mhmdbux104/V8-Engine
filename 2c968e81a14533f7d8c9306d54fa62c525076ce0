@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfacc97b_93b87792",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-02-10T11:59:02Z",
+      "side": 1,
+      "message": "CAS(old, new) does the following atomically\n1) current \u003d *slot;\n2) if (current \u003d\u003d old) { *slot \u003d new; }\n3) return current;\n\nSo in case of success it returns the _old_ value.\n\nI\u0027d expected the following loop:\ndo {\n  expected_id \u003d last_id;\n  last_id \u003d Smi::cast(last_script_id_slot.Release_CompareAndSwap(expected_id, new_id));\n} while (last_id !\u003d expected_id);\n\nThe existing loop works by \"accident\". With a single thread it always succeeds on the second iteration: 1) the first iteration sets the new value and returns the old last_id 2) the second iteration computes the same new value, CAS fails and returns the new value, so the loop exits.",
+      "range": {
+        "startLine": 590,
+        "startChar": 6,
+        "endLine": 591,
+        "endChar": 14
+      },
+      "revId": "2c968e81a14533f7d8c9306d54fa62c525076ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc3e848e_aa1f002d",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-02-10T11:59:02Z",
+      "side": 1,
+      "message": "Let\u0027s use \"Relaxed\" here unless you rely on Release semantics here and use Acquire for loading the id elsewehre.",
+      "range": {
+        "startLine": 594,
+        "startChar": 38,
+        "endLine": 594,
+        "endChar": 45
+      },
+      "revId": "2c968e81a14533f7d8c9306d54fa62c525076ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
