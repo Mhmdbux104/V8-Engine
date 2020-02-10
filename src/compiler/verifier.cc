@@ -21,6 +21,7 @@
 #include "src/compiler/operator.h"
 #include "src/compiler/schedule.h"
 #include "src/compiler/simplified-operator.h"
+#include "src/compiler/state-values-utils.h"
 #include "src/compiler/type-cache.h"
 #include "src/utils/bit-vector.h"
 #include "src/utils/ostreams.h"
@@ -542,6 +543,7 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       CHECK_EQ(0, control_count);
       CHECK_EQ(0, effect_count);
       CHECK_EQ(6, input_count);
+
       // Check that the parameters and registers are kStateValues or
       // kTypedStateValues.
       for (int i = 0; i < 2; ++i) {
@@ -550,11 +552,43 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
               NodeProperties::GetValueInput(node, i)->opcode() ==
                   IrOpcode::kTypedStateValues);
       }
-      // The accumulator (InputAt(2)) cannot be kStateValues, but it can be
-      // kTypedStateValues (to signal the type). Once AST graph builder
-      // is removed, we should check this here. Until then, AST graph
-      // builder can generate expression stack as InputAt(2), which can
-      // still be kStateValues.
+
+      {
+        const FrameStateInfo& state_info = FrameStateInfoOf(node->op());
+        const FrameStateFunctionInfo* func_info = state_info.function_info();
+        CHECK_EQ(func_info->parameter_count(),
+                 StateValuesAccess(node->InputAt(kFrameStateParametersInput))
+                     .size());
+        CHECK_EQ(
+            func_info->local_count(),
+            StateValuesAccess(node->InputAt(kFrameStateLocalsInput)).size());
+
+        auto acc_opcode = node->InputAt(kFrameStateStackInput)->opcode();
+        if (func_info->type() == FrameStateType::kInterpretedFunction) {
+          // The accumulator (InputAt(2)) cannot be kStateValues, but it can be
+          // kTypedStateValues (to signal the type). Once AST graph builder is
+          // removed, we should check this here. Until then, AST graph builder
+          // can generate expression stack as InputAt(2), which can still be
+          // kStateValues.
+          CHECK_NE(acc_opcode, IrOpcode::kStateValues);
+          if (acc_opcode == IrOpcode::kTypedStateValues) {
+            // For those InterpretedFunction frames, the stack input  will
+            // either contain an accumulator node or a TypedStateValues of
+            // size 1.
+            CHECK_EQ(
+                1,
+                StateValuesAccess(node->InputAt(kFrameStateStackInput)).size());
+          }
+        } else {
+          CHECK(acc_opcode == IrOpcode::kTypedStateValues ||
+                acc_opcode == IrOpcode::kStateValues);
+          // The stack input will be an empty StateValues/TypedStateValues for
+          // non-InterpretedFunction frames.
+          CHECK_EQ(
+              0,
+              StateValuesAccess(node->InputAt(kFrameStateStackInput)).size());
+        }
+      }
       break;
     }
     case IrOpcode::kObjectId:
