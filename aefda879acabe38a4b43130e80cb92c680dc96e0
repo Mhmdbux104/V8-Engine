@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24cb9064_3e14c338",
+        "filename": "src/execution/isolate-utils-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-10T14:47:19Z",
+      "side": 1,
+      "message": "this shouldn\u0027t be necessary, Heap::GetIsolateFromWritableObject(object) and this GetIsolateFromWritableObject free function are distinct, and I do want to forbid the latter for off-thread objects.\n\nI could imagine instead that Heap::InOffThreadSpace(object) returns false unconditionally for TPH.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 42
+      },
+      "revId": "aefda879acabe38a4b43130e80cb92c680dc96e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
