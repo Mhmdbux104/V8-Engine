@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5cd3a2c_fb862f8f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6037,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-02-10T12:14:58Z",
+      "side": 1,
+      "message": "Can we remove this abort logic from here? So that we either post or do not post. If the task runs eventually it will see empty FG list and will be a no-op anyway. (Or it may process new FGs, which is okay).\n\nThat way it would be always safe to call this function and we don\u0027t have to keep track of nesting.",
+      "range": {
+        "startLine": 6031,
+        "startChar": 4,
+        "endLine": 6037,
+        "endChar": 42
+      },
+      "revId": "aa1bd3faf95bdd900122919518a48e6ce8987794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
