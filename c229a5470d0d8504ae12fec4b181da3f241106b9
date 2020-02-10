@@ -34,6 +34,24 @@
       "revId": "c229a5470d0d8504ae12fec4b181da3f241106b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8541eeb_408254a6",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9317,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-10T11:29:23Z",
+      "side": 1,
+      "message": "Non ptr-compr D8 works fine.\nI reproduced this locally with Node.js, investigating.",
+      "parentUuid": "4a2483b3_6562e5cb",
+      "revId": "c229a5470d0d8504ae12fec4b181da3f241106b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
