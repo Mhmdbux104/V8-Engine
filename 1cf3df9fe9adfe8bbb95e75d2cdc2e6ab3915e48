@@ -98,6 +98,24 @@
       "revId": "1cf3df9fe9adfe8bbb95e75d2cdc2e6ab3915e48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47fbe5bf_78689be0",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 27259,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-10T13:36:07Z",
+      "side": 1,
+      "message": "Added a separate helper, PTAL again.",
+      "parentUuid": "916045be_becb8ebf",
+      "revId": "1cf3df9fe9adfe8bbb95e75d2cdc2e6ab3915e48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
