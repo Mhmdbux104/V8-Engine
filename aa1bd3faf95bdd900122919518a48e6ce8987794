@@ -46,6 +46,30 @@
       "revId": "aa1bd3faf95bdd900122919518a48e6ce8987794",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52a31811_a09537ad",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6037,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-02-10T16:46:21Z",
+      "side": 1,
+      "message": "Ack, should be a net simplification. Thanks for the suggestion!",
+      "parentUuid": "21c822bf_88e96ff8",
+      "range": {
+        "startLine": 6031,
+        "startChar": 4,
+        "endLine": 6037,
+        "endChar": 42
+      },
+      "revId": "aa1bd3faf95bdd900122919518a48e6ce8987794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
