@@ -7507,6 +7507,7 @@ ExceptionStatus BaseNameDictionary<Derived, Shape>::CollectKeysTo(
       PropertyDetails details = raw_dictionary.DetailsAt(i);
       if ((details.attributes() & filter) != 0) {
         keys->AddShadowingKey(k);
+        raw_dictionary = *dictionary;
         continue;
       }
       if (filter & ONLY_ALL_CAN_READ) {
