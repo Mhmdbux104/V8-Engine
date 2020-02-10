@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4957f2bb_0aeec97c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9317,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-02-10T10:29:08Z",
+      "side": 1,
+      "message": "Isn\u0027t the shift size for smi on x64 is smaller than SmiTagSize?\nIf this is what\u0027s breaking the node build, don\u0027t we have (should we add) an explicit non-pointer-compression bot to the CQ?",
+      "revId": "c229a5470d0d8504ae12fec4b181da3f241106b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
