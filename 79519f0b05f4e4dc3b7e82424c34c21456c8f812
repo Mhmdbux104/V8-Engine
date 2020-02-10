@@ -70,6 +70,30 @@
       "revId": "79519f0b05f4e4dc3b7e82424c34c21456c8f812",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78f862a1_42e6e70e",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-02-10T13:11:09Z",
+      "side": 1,
+      "message": "Oh I see. Nevermind :)",
+      "parentUuid": "f15bf4dc_62772c5e",
+      "range": {
+        "startLine": 411,
+        "startChar": 2,
+        "endLine": 414,
+        "endChar": 3
+      },
+      "revId": "79519f0b05f4e4dc3b7e82424c34c21456c8f812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
