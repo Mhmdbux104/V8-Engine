@@ -7497,6 +7497,8 @@ ExceptionStatus BaseNameDictionary<Derived, Shape>::CollectKeysTo(
       isolate->factory()->NewFixedArray(dictionary->NumberOfElements());
   int array_size = 0;
   PropertyFilter filter = keys->filter();
+  // Ensure we don't have to handle shadowing enumerable keys here.
+  DCHECK_NE(keys->filter(), ENUMERABLE_STRINGS);
   {
     DisallowHeapAllocation no_gc;
     Derived raw_dictionary = *dictionary;
@@ -7504,12 +7506,8 @@ ExceptionStatus BaseNameDictionary<Derived, Shape>::CollectKeysTo(
       Object k;
       if (!raw_dictionary.ToKey(roots, i, &k)) continue;
       if (k.FilterKey(filter)) continue;
-      PropertyDetails details = raw_dictionary.DetailsAt(i);
-      if ((details.attributes() & filter) != 0) {
-        keys->AddShadowingKey(k);
-        continue;
-      }
       if (filter & ONLY_ALL_CAN_READ) {
+        PropertyDetails details = raw_dictionary.DetailsAt(i);
         if (details.kind() != kAccessor) continue;
         Object accessors = raw_dictionary.ValueAt(i);
         if (!accessors.IsAccessorInfo()) continue;
