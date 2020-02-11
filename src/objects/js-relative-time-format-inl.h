@@ -39,14 +39,14 @@ inline JSRelativeTimeFormat::Style JSRelativeTimeFormat::style() const {
 }
 
 inline void JSRelativeTimeFormat::set_numeric(Numeric numeric) {
-  DCHECK_GE(NumericBits::kMax, numeric);
+  DCHECK_GE(NumericBit::kMax, numeric);
   int hints = flags();
-  hints = NumericBits::update(hints, numeric);
+  hints = NumericBit::update(hints, numeric);
   set_flags(hints);
 }
 
 inline JSRelativeTimeFormat::Numeric JSRelativeTimeFormat::numeric() const {
-  return NumericBits::decode(flags());
+  return NumericBit::decode(flags());
 }
 
 CAST_ACCESSOR(JSRelativeTimeFormat)
