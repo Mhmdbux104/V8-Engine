@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ab5a7146_21d27ef8",
+        "filename": "BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-11T17:11:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4aaa8f3a_9159d7ed",
+      "range": {
+        "startLine": 557,
+        "startChar": 24,
+        "endLine": 557,
+        "endChar": 49
+      },
+      "revId": "b38bfbbad6d4c6af4a6830b1507364d5b67659a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c88869e1_c83e1eda",
         "filename": "src/execution/arm64/pointer-authentication-arm64.h",
         "patchSetId": 13
@@ -143,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "15b45960_31e7df5c",
+        "filename": "src/execution/arm64/pointer-authentication-arm64.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-11T17:11:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "37a93358_fb8621fc",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 62
+      },
+      "revId": "b38bfbbad6d4c6af4a6830b1507364d5b67659a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96858d46_3c88f93f",
         "filename": "src/execution/arm64/pointer-authentication-arm64.h",
         "patchSetId": 13
@@ -222,6 +270,24 @@
       "revId": "b38bfbbad6d4c6af4a6830b1507364d5b67659a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb665bd0_6c12024e",
+        "filename": "src/execution/arm64/pointer-authentication-arm64.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-11T17:11:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3884537c_f6fd9eb5",
+      "revId": "b38bfbbad6d4c6af4a6830b1507364d5b67659a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
