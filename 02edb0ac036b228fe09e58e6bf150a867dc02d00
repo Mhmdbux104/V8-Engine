@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9ff1863_4a1ee92c",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-02-11T18:29:44Z",
+      "side": 1,
+      "message": "Can we use fixed-size maps for classes that don\u0027t have indexed fields?",
+      "revId": "02edb0ac036b228fe09e58e6bf150a867dc02d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd6b5c01_ba77fa78",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4091,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-02-11T18:29:44Z",
+      "side": 1,
+      "message": "This seems to be assuming that tagged fields come before untagged, but I don\u0027t think we have any such guarantee. Also, what if the superclass had some combination of tagged and untagged data?",
+      "revId": "02edb0ac036b228fe09e58e6bf150a867dc02d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f28696f8_7aedb08e",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4096,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-02-11T18:29:44Z",
+      "side": 1,
+      "message": "This should also iterate fields defined by the superclass, right? (Except for the map field on HeapObject, which is special.)",
+      "revId": "02edb0ac036b228fe09e58e6bf150a867dc02d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fc0d435_ee8755f6",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-02-11T18:29:44Z",
+      "side": 1,
+      "message": "nit: could use HasExportAnnotation",
+      "revId": "02edb0ac036b228fe09e58e6bf150a867dc02d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
