@@ -23,6 +23,8 @@ namespace promise {
         // directly from here.
         return RejectPromise(
             UnsafeCast<JSPromise>(promiseOrCapability), reason, False);
+      } else if (promiseOrCapability == Undefined) {
+        return Undefined;
       } else
         deferred {
           assert(IsPromiseCapability(promiseOrCapability));
@@ -59,6 +61,8 @@ namespace promise {
       // directly from here.
       return ResolvePromise(
           context, UnsafeCast<JSPromise>(promiseOrCapability), result);
+    } else if (promiseOrCapability == Undefined) {
+      return Undefined;
     } else
       deferred {
         assert(IsPromiseCapability(promiseOrCapability));
