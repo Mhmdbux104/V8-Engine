@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0ba893a5_54862f8d",
+        "filename": "src/objects/debug-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-02-11T18:42:39Z",
+      "side": 1,
+      "message": "I don\u0027t really know, I was just copying patterns used by other classes which call synchronized accessors when computing sizes in their GC visitors. It might be unnecessary for this object because nobody ever changes the length after construction.",
+      "parentUuid": "a742c494_988e66a4",
+      "range": {
+        "startLine": 188,
+        "startChar": 7,
+        "endLine": 188,
+        "endChar": 19
+      },
+      "revId": "a69c2e154252cc8bb31defa5f40703d536baa701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "45b3483b_888327cc",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ab661805_d56fd368",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3124,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-02-11T18:42:39Z",
+      "side": 1,
+      "message": "Agreed, we don\u0027t seem to gain a lot of benefit from them.",
+      "parentUuid": "45b3483b_888327cc",
+      "range": {
+        "startLine": 3117,
+        "startChar": 0,
+        "endLine": 3124,
+        "endChar": 5
+      },
+      "revId": "a69c2e154252cc8bb31defa5f40703d536baa701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d490c84_1b50cc5c",
         "filename": "src/torque/types.h",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "a69c2e154252cc8bb31defa5f40703d536baa701",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8adbe3df_f6818354",
+        "filename": "src/torque/types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-02-11T18:42:39Z",
+      "side": 1,
+      "message": "Good point, that\u0027s much clearer.",
+      "parentUuid": "2d490c84_1b50cc5c",
+      "range": {
+        "startLine": 578,
+        "startChar": 0,
+        "endLine": 583,
+        "endChar": 4
+      },
+      "revId": "a69c2e154252cc8bb31defa5f40703d536baa701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
