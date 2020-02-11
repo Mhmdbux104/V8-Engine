@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b979c2e4_92804226",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-11T09:43:56Z",
+      "side": 1,
+      "message": "Not any more.",
+      "parentUuid": "afaa5d71_7f3eade9",
+      "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1273305_39dbb0a5",
         "filename": "src/api/api.cc",
         "patchSetId": 21
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "2943ba54_a177c9ac",
+        "filename": "src/api/api.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1571,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-11T09:43:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1273305_39dbb0a5",
+      "range": {
+        "startLine": 1571,
+        "startChar": 31,
+        "endLine": 1571,
+        "endChar": 66
+      },
+      "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9dcbed12_f94256a8",
         "filename": "src/api/api.cc",
         "patchSetId": 21
@@ -56,6 +98,24 @@
       "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4803228f_e39c28dd",
+        "filename": "src/api/api.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 10914,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-11T09:43:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dcbed12_f94256a8",
+      "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "07d52e85_6a9dde53",
+        "filename": "src/api/api.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 10917,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-11T09:43:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecd4ebad_3f63f581",
+      "range": {
+        "startLine": 10917,
+        "startChar": 20,
+        "endLine": 10917,
+        "endChar": 26
+      },
+      "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83b0810f_7ba6e32f",
         "filename": "src/api/api.cc",
         "patchSetId": 21
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "e3ea14c8_0b8eb386",
+        "filename": "src/api/api.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 10918,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-11T09:43:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83b0810f_7ba6e32f",
+      "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58bf48bc_f4e6fbc9",
         "filename": "src/api/api.cc",
         "patchSetId": 21
@@ -113,6 +215,24 @@
       "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26bafd79_10ea2181",
+        "filename": "src/api/api.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 10926,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-11T09:43:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58bf48bc_f4e6fbc9",
+      "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "c7a8c981_ee4d014f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-11T09:43:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dfa4d63_a55b3c47",
+      "range": {
+        "startLine": 885,
+        "startChar": 22,
+        "endLine": 885,
+        "endChar": 40
+      },
+      "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5c06059_39d18c74",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 21
@@ -150,6 +294,30 @@
       "writtenOn": "2020-02-10T18:01:27Z",
       "side": 1,
       "message": "I\u0027d inline that too.",
+      "range": {
+        "startLine": 914,
+        "startChar": 16,
+        "endLine": 914,
+        "endChar": 27
+      },
+      "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "526a047f_79d80212",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-11T09:43:56Z",
+      "side": 1,
+      "message": "According to the usage of the JSCallReducerAssembler, we\u0027re supposed to have similar helper methods instead of calling graph()-\u003eNewNode directly. @Jakob, did I get this correct?",
+      "parentUuid": "a5c06059_39d18c74",
       "range": {
         "startLine": 914,
         "startChar": 16,
@@ -185,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "8df37dc7_a979e313",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-11T09:43:56Z",
+      "side": 1,
+      "message": "CPointer is always tested for the arguments (note the \"receiver\" argument of the fast C calls in test-api.cc). It\u0027s not supported as a return value.\nRegarding the UncheckedCast, it\u0027s not a valid behaviour to pass a Smi as an input of the LoadField node, so crashing if that happens seems like a good option to me. Or am I missing something?",
+      "parentUuid": "4c36322d_c7606163",
+      "range": {
+        "startLine": 942,
+        "startChar": 36,
+        "endLine": 942,
+        "endChar": 74
+      },
+      "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f784935_2cd220d5",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 21
@@ -208,6 +400,30 @@
     },
     {
       "key": {
+        "uuid": "827b6f63_c6991354",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-11T09:43:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f784935_2cd220d5",
+      "range": {
+        "startLine": 241,
+        "startChar": 42,
+        "endLine": 241,
+        "endChar": 51
+      },
+      "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31dfb9b2_daf12ad6",
         "filename": "src/compiler/linkage.h",
         "patchSetId": 21
@@ -225,6 +441,24 @@
     },
     {
       "key": {
+        "uuid": "f387edad_2a8c8d62",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-11T09:43:56Z",
+      "side": 1,
+      "message": "Leftover, thanks for noticing!",
+      "parentUuid": "31dfb9b2_daf12ad6",
+      "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51924bc6_1fa31bae",
         "filename": "src/compiler/linkage.h",
         "patchSetId": 21
@@ -239,6 +473,24 @@
       "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b021ccf9_0b92b168",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-11T09:43:56Z",
+      "side": 1,
+      "message": "Renamed.",
+      "parentUuid": "51924bc6_1fa31bae",
+      "revId": "7c1524d872e9926a43a1a5928e5704591ce7d1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
