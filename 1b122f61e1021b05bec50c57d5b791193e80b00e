@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be61e071_e7bbdee1",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-02-11T15:12:34Z",
+      "side": 1,
+      "message": "Where is ptr updated in the loop?",
+      "range": {
+        "startLine": 1456,
+        "startChar": 30,
+        "endLine": 1456,
+        "endChar": 33
+      },
+      "revId": "1b122f61e1021b05bec50c57d5b791193e80b00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
