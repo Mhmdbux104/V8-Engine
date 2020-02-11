@@ -222,8 +222,7 @@ class Logger : public CodeEventListener {
 
   void CodeNameEvent(Address addr, int pos, const char* code_name);
 
-
-  void ICEvent(const char* type, bool keyed, Map map, Object key,
+  void ICEvent(const char* type, bool keyed, Map map, Handle<Object> key,
                char old_state, char new_state, const char* modifier,
                const char* slow_stub_reason);
 
