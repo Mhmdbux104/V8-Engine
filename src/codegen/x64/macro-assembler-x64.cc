@@ -1028,17 +1028,7 @@ void TurboAssembler::Set(Operand dst, intptr_t x) {
 // Smi tagging, untagging and tag detection.
 
 Register TurboAssembler::GetSmiConstant(Smi source) {
-  STATIC_ASSERT(kSmiTag == 0);
-  int value = source.value();
-  if (value == 0) {
-    xorl(kScratchRegister, kScratchRegister);
-    return kScratchRegister;
-  }
-  if (SmiValuesAre32Bits()) {
-    Move(kScratchRegister, source);
-  } else {
-    movl(kScratchRegister, Immediate(source));
-  }
+  Move(kScratchRegister, source);
   return kScratchRegister;
 }
 
@@ -1048,7 +1038,21 @@ void TurboAssembler::Move(Register dst, Smi source) {
   if (value == 0) {
     xorl(dst, dst);
   } else {
-    Move(dst, source.ptr(), RelocInfo::NONE);
+    if (SmiValuesAre32Bits()) {
+      Move(dst, source.ptr(), RelocInfo::NONE);
+    } else {
+      movl(dst, Immediate(source));
+    }
+  }
+}
+
+void TurboAssembler::Move(Operand dst, Smi source) {
+  if (SmiValuesAre32Bits()) {
+    Register constant = GetSmiConstant(source);
+    mov_tagged(dst, constant);
+  } else {
+    DCHECK(SmiValuesAre31Bits());
+    mov_tagged(dst, Immediate(source));
   }
 }
 
