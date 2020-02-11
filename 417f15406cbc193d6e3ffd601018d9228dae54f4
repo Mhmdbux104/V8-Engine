@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "e7eb719f_223eed43",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-11T17:39:21Z",
+      "side": 1,
+      "message": "It was in the old code but while you are here maybe you could do something...\n\nThis may be potentially unsafe once Maps become movable or if this Map happen to be mortal.\nThe option would be to introduce/use AllocateRawArrayWithImmortalMap() and/or at least DCHECK that the Map is actually immortal.",
+      "revId": "417f15406cbc193d6e3ffd601018d9228dae54f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "429a83bd_5b8f5d20",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-11T17:39:21Z",
+      "side": 1,
+      "message": "I guess it should be safe to verity objects off thread.",
+      "revId": "417f15406cbc193d6e3ffd601018d9228dae54f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00b97a66_4a57563d",
         "filename": "src/heap/factory-base.cc",
         "patchSetId": 1
@@ -19,6 +53,23 @@
         "endLine": 548,
         "endChar": 58
       },
+      "revId": "417f15406cbc193d6e3ffd601018d9228dae54f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a58dc49_25b36fa8",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-11T17:39:21Z",
+      "side": 1,
+      "message": "Same here.",
       "revId": "417f15406cbc193d6e3ffd601018d9228dae54f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
