@@ -38,6 +38,30 @@ enum StackArgumentsAccessorReceiverMode {
   ARGUMENTS_DONT_CONTAIN_RECEIVER
 };
 
+#ifdef V8_REVERSE_JSARGS
+class StackArgumentsAccessor {
+ public:
+  StackArgumentsAccessor(Register base_reg, Register argument_count_reg,
+                         StackArgumentsAccessorReceiverMode receiver_mode =
+                             ARGUMENTS_CONTAIN_RECEIVER)
+      : base_reg_(base_reg),
+        argument_count_reg_(argument_count_reg),
+        receiver_mode_(receiver_mode) {}
+
+  Operand GetArgumentOperand(int index);
+  Operand GetReceiverOperand() {
+    DCHECK(receiver_mode_ == ARGUMENTS_CONTAIN_RECEIVER);
+    return GetArgumentOperand(0);
+  }
+
+ private:
+  const Register base_reg_;
+  const Register argument_count_reg_;
+  const StackArgumentsAccessorReceiverMode receiver_mode_;
+
+  DISALLOW_IMPLICIT_CONSTRUCTORS(StackArgumentsAccessor);
+};
+#else
 class StackArgumentsAccessor {
  public:
   StackArgumentsAccessor(Register base_reg, Register argument_count_reg,
@@ -66,6 +90,7 @@ class StackArgumentsAccessor {
 
   DISALLOW_IMPLICIT_CONSTRUCTORS(StackArgumentsAccessor);
 };
+#endif
 
 class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
  public:
