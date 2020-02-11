@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4aaa8f3a_9159d7ed",
+        "filename": "BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-02-11T14:46:37Z",
+      "side": 1,
+      "message": "Yes, which we ultimately need to do for all of this to make sense.",
+      "parentUuid": "9ea8aef9_bd472f68",
+      "range": {
+        "startLine": 557,
+        "startChar": 24,
+        "endLine": 557,
+        "endChar": 49
+      },
+      "revId": "b38bfbbad6d4c6af4a6830b1507364d5b67659a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c88869e1_c83e1eda",
         "filename": "src/execution/arm64/pointer-authentication-arm64.h",
         "patchSetId": 13
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9a290d5b_cf879837",
+        "filename": "src/execution/arm64/pointer-authentication-arm64.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-02-11T14:46:37Z",
+      "side": 1,
+      "message": "Indeed, leftover from the previous version.",
+      "parentUuid": "c88869e1_c83e1eda",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 6
+      },
+      "revId": "b38bfbbad6d4c6af4a6830b1507364d5b67659a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1316d047_5e5b833c",
         "filename": "src/execution/arm64/pointer-authentication-arm64.h",
         "patchSetId": 13
@@ -59,6 +107,30 @@
       "writtenOn": "2020-02-10T12:27:07Z",
       "side": 1,
       "message": "Is this still the case? Any idea why clang-format fails on this file?",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 62
+      },
+      "revId": "b38bfbbad6d4c6af4a6830b1507364d5b67659a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37a93358_fb8621fc",
+        "filename": "src/execution/arm64/pointer-authentication-arm64.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-02-11T14:46:37Z",
+      "side": 1,
+      "message": "Yes, this is still the case. Since clang-format can\u0027t figure out the file type from the extension, it tries to figure it out from the file contents, and (possibly due to the inline assembly?) guesses incorrectly that it\u0027s Objective-C, for which different formatting rules apply (I get 100 character lines, for example). I found this out by adding \"Language: Cpp\" to .clang-format, which makes clang-format refuse to format the file altogether.\n\nAs a hack, I\u0027ve formatted this file locally by renaming it to .cpp and then back.\n\nThis doesn\u0027t happen with a newer clang-format.",
+      "parentUuid": "1316d047_5e5b833c",
       "range": {
         "startLine": 22,
         "startChar": 3,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "931d443c_ac47c49b",
+        "filename": "src/execution/arm64/pointer-authentication-arm64.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-02-11T14:46:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96858d46_3c88f93f",
+      "range": {
+        "startLine": 40,
+        "startChar": 24,
+        "endLine": 40,
+        "endChar": 36
+      },
+      "revId": "b38bfbbad6d4c6af4a6830b1507364d5b67659a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7eb01be_d0061f2d",
         "filename": "src/execution/arm64/pointer-authentication-arm64.h",
         "patchSetId": 13
@@ -105,6 +201,24 @@
       "writtenOn": "2020-02-10T12:27:07Z",
       "side": 1,
       "message": "code-\u003esigning code?",
+      "revId": "b38bfbbad6d4c6af4a6830b1507364d5b67659a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3884537c_f6fd9eb5",
+        "filename": "src/execution/arm64/pointer-authentication-arm64.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-02-11T14:46:37Z",
+      "side": 1,
+      "message": "Pointer Authentication Code (PAC) is the term used in documentation. I\u0027ve capitalised it and added the abbreviation to hopefully make this more clear.",
+      "parentUuid": "e7eb01be_d0061f2d",
       "revId": "b38bfbbad6d4c6af4a6830b1507364d5b67659a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "8ad0edfb_e8f0d482",
+        "filename": "src/execution/arm64/pointer-authentication-arm64.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-02-11T14:46:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3db1ce5a_eeda26ed",
+      "range": {
+        "startLine": 94,
+        "startChar": 13,
+        "endLine": 94,
+        "endChar": 31
+      },
+      "revId": "b38bfbbad6d4c6af4a6830b1507364d5b67659a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14a537c9_d834687c",
         "filename": "src/execution/arm64/pointer-authentication-arm64.h",
         "patchSetId": 13
@@ -151,6 +289,24 @@
     },
     {
       "key": {
+        "uuid": "2f02ea00_d9a1bc32",
+        "filename": "src/execution/arm64/pointer-authentication-arm64.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-02-11T14:46:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14a537c9_d834687c",
+      "revId": "b38bfbbad6d4c6af4a6830b1507364d5b67659a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a28514e_cf97cae1",
         "filename": "src/execution/pointer-authentication.h",
         "patchSetId": 13
@@ -165,6 +321,24 @@
       "revId": "b38bfbbad6d4c6af4a6830b1507364d5b67659a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da698082_7611d63d",
+        "filename": "src/execution/pointer-authentication.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-02-11T14:46:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a28514e_cf97cae1",
+      "revId": "b38bfbbad6d4c6af4a6830b1507364d5b67659a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
