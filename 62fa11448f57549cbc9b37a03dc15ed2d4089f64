@@ -46,6 +46,30 @@
       "revId": "62fa11448f57549cbc9b37a03dc15ed2d4089f64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aef491d_c17a1c36",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-11T09:40:15Z",
+      "side": 1,
+      "message": "Turned out to be unrelated: https://chromium-review.googlesource.com/c/v8/node-ci/+/2047146",
+      "parentUuid": "a21df460_3590b0c6",
+      "range": {
+        "startLine": 737,
+        "startChar": 52,
+        "endLine": 737,
+        "endChar": 73
+      },
+      "revId": "62fa11448f57549cbc9b37a03dc15ed2d4089f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
