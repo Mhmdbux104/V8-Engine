@@ -16,6 +16,24 @@
       "revId": "ff14e2e7bfb02245f91a630bd2ebe212a7887274",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d9c6329_8fbc9a36",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-02-11T12:17:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0c6b91f4_cd271817",
+      "revId": "ff14e2e7bfb02245f91a630bd2ebe212a7887274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
