@@ -22,6 +22,30 @@
       "revId": "1b122f61e1021b05bec50c57d5b791193e80b00e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2494ff77_596b9f8d",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-11T15:15:56Z",
+      "side": 1,
+      "message": "It\u0027s updated by compare_exchange_weak, which takes it by reference and updates it on failure",
+      "parentUuid": "be61e071_e7bbdee1",
+      "range": {
+        "startLine": 1456,
+        "startChar": 30,
+        "endLine": 1456,
+        "endChar": 33
+      },
+      "revId": "1b122f61e1021b05bec50c57d5b791193e80b00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
