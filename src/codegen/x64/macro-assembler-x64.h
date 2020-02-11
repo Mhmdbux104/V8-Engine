@@ -376,8 +376,13 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void Move(Register dst, Smi source);
 
   void Move(Operand dst, Smi source) {
-    Register constant = GetSmiConstant(source);
-    movq(dst, constant);
+    if (SmiValuesAre32Bits()) {
+      Register constant = GetSmiConstant(source);
+      movq(dst, constant);
+    } else {
+      DCHECK(SmiValuesAre31Bits());
+      movq(dst, Immediate(source));
+    }
   }
 
   void Move(Register dst, ExternalReference ext);
