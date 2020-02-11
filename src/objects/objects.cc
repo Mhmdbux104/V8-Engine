@@ -7423,6 +7423,7 @@ void BaseNameDictionary<Derived, Shape>::CopyEnumKeysTo(
   int properties = 0;
   ReadOnlyRoots roots(isolate);
   for (InternalIndex i : dictionary->IterateEntries()) {
+    AllowHeapAllocation allow_gc;
     Object key;
     if (!dictionary->ToKey(roots, i, &key)) continue;
     bool is_shadowing_key = false;
@@ -7436,7 +7437,7 @@ void BaseNameDictionary<Derived, Shape>::CopyEnumKeysTo(
       }
     }
     if (is_shadowing_key) {
-      accumulator->AddShadowingKey(key);
+      accumulator->AddShadowingKey(key, &allow_gc);
       continue;
     } else {
       storage->set(properties, Smi::FromInt(i.as_int()));
@@ -7497,6 +7498,8 @@ ExceptionStatus BaseNameDictionary<Derived, Shape>::CollectKeysTo(
       isolate->factory()->NewFixedArray(dictionary->NumberOfElements());
   int array_size = 0;
   PropertyFilter filter = keys->filter();
+  // Handle enumerable strings in CopyEnumKeysTo.
+  DCHECK_NE(keys->filter(), ENUMERABLE_STRINGS);
   {
     DisallowHeapAllocation no_gc;
     Derived raw_dictionary = *dictionary;
@@ -7506,10 +7509,13 @@ ExceptionStatus BaseNameDictionary<Derived, Shape>::CollectKeysTo(
       if (k.FilterKey(filter)) continue;
       PropertyDetails details = raw_dictionary.DetailsAt(i);
       if ((details.attributes() & filter) != 0) {
-        keys->AddShadowingKey(k);
+        AllowHeapAllocation gc;
+        keys->AddShadowingKey(k, &gc);
+        raw_dictionary = *dictionary;
         continue;
       }
       if (filter & ONLY_ALL_CAN_READ) {
+        PropertyDetails details = raw_dictionary.DetailsAt(i);
         if (details.kind() != kAccessor) continue;
         Object accessors = raw_dictionary.ValueAt(i);
         if (!accessors.IsAccessorInfo()) continue;
