@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00b97a66_4a57563d",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-02-11T17:04:03Z",
+      "side": 1,
+      "message": "This has to be atomic",
+      "range": {
+        "startLine": 548,
+        "startChar": 25,
+        "endLine": 548,
+        "endChar": 58
+      },
+      "revId": "417f15406cbc193d6e3ffd601018d9228dae54f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96bda984_1d659e16",
+        "filename": "src/objects/free-space-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-02-11T17:04:03Z",
+      "side": 1,
+      "message": "As discussed offline with Steve, this is not going to work with the TPH.\nI guess it is okay to keep it short-term until offthread heap stabilizes.\nLong-term do we want to remove this to avoid leaking heap internals?\n(with multiple allocators design it will be difficult to performs this check without having an instance of the allocator)",
+      "range": {
+        "startLine": 40,
+        "startChar": 16,
+        "endLine": 40,
+        "endChar": 42
+      },
+      "revId": "417f15406cbc193d6e3ffd601018d9228dae54f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
