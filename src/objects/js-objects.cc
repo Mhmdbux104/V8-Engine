@@ -5169,8 +5169,10 @@ void JSFunction::SetInitialMap(Handle<JSFunction> function, Handle<Map> map,
   function->set_prototype_or_initial_map(*map);
   map->SetConstructor(*function);
   if (FLAG_trace_maps) {
-    LOG(function->GetIsolate(), MapEvent("InitialMap", Map(), *map, "",
-                                         function->shared().DebugName()));
+    LOG(function->GetIsolate(),
+        MapEvent("InitialMap", Map(), *map, "",
+                 Handle<HeapObject>(function->shared().DebugName(),
+                                    function->GetIsolate())));
   }
 }
 
