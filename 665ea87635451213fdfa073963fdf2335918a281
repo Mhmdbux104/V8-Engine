@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5668742f_3aaf8e38",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-11T15:29:48Z",
+      "side": 1,
+      "message": "If Logger::ICEvent can allocate, then adding this assert is not correct. In fact, there is a DCHECK(AllowHeapAllocation::IsAllowed()); in SharedFunctionInfo::EnsureSourcePositionsAvailable(), which should fail with this patch?",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 31
+      },
+      "revId": "665ea87635451213fdfa073963fdf2335918a281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73c19898_1dde8129",
+        "filename": "src/logging/log.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-11T15:29:48Z",
+      "side": 1,
+      "message": "Let\u0027s not do partial handlification. If {key} needs to be handlified, then so does {map}.",
+      "range": {
+        "startLine": 225,
+        "startChar": 45,
+        "endLine": 225,
+        "endChar": 52
+      },
+      "revId": "665ea87635451213fdfa073963fdf2335918a281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8268ecab_e85f537d",
+        "filename": "src/logging/log.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-11T15:29:48Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 229,
+        "startChar": 34,
+        "endLine": 229,
+        "endChar": 51
+      },
+      "revId": "665ea87635451213fdfa073963fdf2335918a281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
