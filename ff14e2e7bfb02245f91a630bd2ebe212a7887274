@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c6b91f4_cd271817",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-02-11T12:04:53Z",
+      "side": 1,
+      "message": "Oh and now that the node-tests use --no-concurrent-array-buffer-sweeping, I guess it now makes sense to remove the is_current_gc_force()-check.",
+      "revId": "ff14e2e7bfb02245f91a630bd2ebe212a7887274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
