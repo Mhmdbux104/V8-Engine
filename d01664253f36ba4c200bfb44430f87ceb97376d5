@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75ad3def_aff0d980",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-11T11:07:22Z",
+      "side": 1,
+      "message": "Same comments here about the scope and continue statement as in the CopyEnumKeysTo().\nand maybe add a continue; here.",
+      "revId": "d01664253f36ba4c200bfb44430f87ceb97376d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6176d5fe_6b71b2ef",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 7440,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-11T11:07:22Z",
+      "side": 1,
+      "message": "I\u0027d suggest to move the allow-allocation scope out to the very first line of the function and add a comment here that although this call may allocate we are not going to use raw value \"key\" because we continue.",
+      "revId": "d01664253f36ba4c200bfb44430f87ceb97376d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e446d6e4_18e34193",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 7514,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-11T11:07:22Z",
+      "side": 1,
+      "message": "Is this loop that performance critical? Can we just always use dictionary-\u003e instead of raw_dictionary? The CopyEnumKeysTo() doesn\u0027t seem to bother caching raw dictionary.\nAnd then we can move the AllowHeapAllocation scope to the beginning of the function.\n\nAnd \"continue\" comment as in the function above would be nice.",
+      "revId": "d01664253f36ba4c200bfb44430f87ceb97376d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9932644_1fbdf885",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 7518,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-11T11:07:22Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem necessary.",
+      "revId": "d01664253f36ba4c200bfb44430f87ceb97376d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
