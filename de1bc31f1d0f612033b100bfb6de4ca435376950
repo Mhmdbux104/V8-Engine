@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f338cbe1_aae44baa",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-11T15:15:19Z",
+      "side": 1,
+      "message": "Maybe first give an example with only primitive types, and then follow-up with an example using a custom embedder type",
+      "range": {
+        "startLine": 13,
+        "startChar": 12,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "de1bc31f1d0f612033b100bfb6de4ca435376950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59409552_28b17e9b",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-11T15:15:19Z",
+      "side": 1,
+      "message": "This would be better with a concrete example, e.g. you could give a node class and return an instance_type enum pointer (or similar)",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 54
+      },
+      "revId": "de1bc31f1d0f612033b100bfb6de4ca435376950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24d7aa5c_3db143c0",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-11T15:15:19Z",
+      "side": 1,
+      "message": "This 100% needs more documentation, and an example. Is it that every custom embedder type has to have their JSObject-side type info at the same offset?",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 11
+      },
+      "revId": "de1bc31f1d0f612033b100bfb6de4ca435376950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50c93de2_372dca5b",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-11T15:15:19Z",
+      "side": 1,
+      "message": "nit: messed up comment formatting",
+      "range": {
+        "startLine": 29,
+        "startChar": 13,
+        "endLine": 32,
+        "endChar": 80
+      },
+      "revId": "de1bc31f1d0f612033b100bfb6de4ca435376950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d07ae742_dd5ff244",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-11T15:15:19Z",
+      "side": 1,
+      "message": "kPointerToWrapperType?",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 13
+      },
+      "revId": "de1bc31f1d0f612033b100bfb6de4ca435376950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "055e70e5_8d699ad6",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-11T15:15:19Z",
+      "side": 1,
+      "message": "I think this name isn\u0027t right, it makes it sound too \"internal\". Maybe\n\ntemplate \u003ctypename T\u003e\nclass WrapperTraits {\n public:\n  static const void* GetTypeInfo() {\n    static_assert(\n        sizeof(T) !\u003d sizeof(T),\n        \"WrapperTraits must be specialized for this type.\");\n    return nullptr;\n  }\n}",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 0
+      },
+      "revId": "de1bc31f1d0f612033b100bfb6de4ca435376950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9668e468_8675721b",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-11T15:15:19Z",
+      "side": 1,
+      "message": "If we support only up to a maximum of N arguments, then we could do away with the virtualization of CFunctionInfo and make it unconditionally hold CTypeInfo arg_info_[kMaxArgumentsCount] (filling the remainder with void or whatever)",
+      "range": {
+        "startLine": 294,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 47
+      },
+      "revId": "de1bc31f1d0f612033b100bfb6de4ca435376950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
