@@ -663,7 +663,8 @@ MaybeHandle<Object> DefineClass(
   if (FLAG_trace_maps) {
     LOG(isolate,
         MapEvent("InitialMap", Map(), constructor->map(),
-                 "init class constructor", constructor->shared().DebugName()));
+                 "init class constructor",
+                 Handle<String>(constructor->shared().DebugName(), isolate)));
     LOG(isolate, MapEvent("InitialMap", Map(), prototype->map(),
                           "init class prototype"));
   }
