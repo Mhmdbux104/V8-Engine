@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a742c494_988e66a4",
+        "filename": "src/objects/debug-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-02-11T09:27:14Z",
+      "side": 1,
+      "message": "Interesting, so length fields always have to be synchronized because of concurrent marking? In this case, we should probably change Torque to generate it correctly (not in this CL).",
+      "range": {
+        "startLine": 188,
+        "startChar": 7,
+        "endLine": 188,
+        "endChar": 19
+      },
+      "revId": "a69c2e154252cc8bb31defa5f40703d536baa701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45b3483b_888327cc",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3124,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-02-11T09:27:14Z",
+      "side": 1,
+      "message": "I think we should get rid of these sections altogether. Not in this CL, of course.",
+      "range": {
+        "startLine": 3117,
+        "startChar": 0,
+        "endLine": 3124,
+        "endChar": 5
+      },
+      "revId": "a69c2e154252cc8bb31defa5f40703d536baa701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d490c84_1b50cc5c",
+        "filename": "src/torque/types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-02-11T09:27:14Z",
+      "side": 1,
+      "message": "How about:\nenum class ClassificationFlag {\n    kEmpty \u003d 0,\n    kTagged \u003d 1\u003c\u003c0,\n    kUntagged \u003d 1\u003c\u003c1,\n    kMixed \u003d kTagged|kUntagged,\n  };",
+      "range": {
+        "startLine": 578,
+        "startChar": 0,
+        "endLine": 583,
+        "endChar": 4
+      },
+      "revId": "a69c2e154252cc8bb31defa5f40703d536baa701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
