@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "f45b527d_471b71d7",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-12T10:12:43Z",
+      "side": 1,
+      "message": "In general not necessarily (e.g. some verifiers access the Context), but for SharedFunctionInfo it should yeah. I\u0027ll add an off-thread verifier for SFI.",
+      "parentUuid": "429a83bd_5b8f5d20",
+      "revId": "417f15406cbc193d6e3ffd601018d9228dae54f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00b97a66_4a57563d",
         "filename": "src/heap/factory-base.cc",
         "patchSetId": 1
@@ -47,6 +65,30 @@
       "writtenOn": "2020-02-11T17:04:03Z",
       "side": 1,
       "message": "This has to be atomic",
+      "range": {
+        "startLine": 548,
+        "startChar": 25,
+        "endLine": 548,
+        "endChar": 58
+      },
+      "revId": "417f15406cbc193d6e3ffd601018d9228dae54f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c40ac86_bddf3469",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-12T10:12:43Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you mean, it is atomic?",
+      "parentUuid": "00b97a66_4a57563d",
       "range": {
         "startLine": 548,
         "startChar": 25,
@@ -96,6 +138,30 @@
       "revId": "417f15406cbc193d6e3ffd601018d9228dae54f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4b7a816_1c359f8f",
+        "filename": "src/objects/free-space-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-12T10:12:43Z",
+      "side": 1,
+      "message": "That\u0027s true, but this DCHECK is already leaking heap internals so I\u0027m ok with it leaking more.",
+      "parentUuid": "96bda984_1d659e16",
+      "range": {
+        "startLine": 40,
+        "startChar": 16,
+        "endLine": 40,
+        "endChar": 42
+      },
+      "revId": "417f15406cbc193d6e3ffd601018d9228dae54f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
