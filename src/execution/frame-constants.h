@@ -11,6 +11,19 @@
 namespace v8 {
 namespace internal {
 
+// If V8_REVERSE_JSARGS is set, then the caller frame slots are according
+// to the following order.
+//  slot      JS frame
+//       +-----------------+--------------------------------
+//  -n-1 |   parameter n   |                            ^
+//       |- - - - - - - - -|                            |
+//  -n   |                 |                          Caller
+//  ...  |       ...       |                       frame slots
+//  -2   |   parameter 1   |                       (slot < 0)
+//       |- - - - - - - - -|                            |
+//  -1   |   parameter 0   | (Receiver)                 v
+//  -----+-----------------+--------------------------------
+
 // Every pointer in a frame has a slot id. On 32-bit platforms, doubles consume
 // two slots.
 //
@@ -84,7 +97,7 @@ class CommonFrameConstants : public AllStatic {
 //  -2   |  parameter n-1  |                       (slot < 0)
 //       |- - - - - - - - -|                            |
 //  -1   |   parameter n   |                            v
-//  -----+-----------------+--------------------------------
+//       +-----------------+--------------------------------
 //   0   |   return addr   |   ^                        ^
 //       |- - - - - - - - -|   |                        |
 //   1   | saved frame ptr | Fixed                      |
@@ -132,7 +145,7 @@ class StandardFrameConstants : public CommonFrameConstants {
 //  -2   |  parameter n-1  |                       (slot < 0)
 //       |- - - - - - - - -|                            |
 //  -1   |   parameter n   |                            v
-//  -----+-----------------+--------------------------------
+//       +-----------------+--------------------------------
 //   0   |   return addr   |   ^                        ^
 //       |- - - - - - - - -|   |                        |
 //   1   | saved frame ptr | Fixed                      |
@@ -173,7 +186,7 @@ class OptimizedBuiltinFrameConstants : public StandardFrameConstants {
 //  -2   |  parameter n-1  |                       (slot < 0)
 //       |- - - - - - - - -|                            |
 //  -1   |   parameter n   |                            v
-//  -----+-----------------+--------------------------------
+//       +-----------------+--------------------------------
 //   0   |   return addr   |   ^                        ^
 //       |- - - - - - - - -|   |                        |
 //   1   | saved frame ptr | Fixed                      |
@@ -326,8 +339,13 @@ class InterpreterFrameConstants : public AllStatic {
       StandardFrameConstants::kFixedFrameSizeFromFp + 2 * kSystemPointerSize;
 
   // FP-relative.
+#ifdef V8_REVERSE_JSARGS
+  static constexpr int kFirstParamFromFp =
+      StandardFrameConstants::kCallerSPOffset;
+#else
   static constexpr int kLastParamFromFp =
       StandardFrameConstants::kCallerSPOffset;
+#endif
   static constexpr int kCallerPCOffsetFromFp =
       StandardFrameConstants::kCallerPCOffset;
   static constexpr int kBytecodeArrayFromFp =

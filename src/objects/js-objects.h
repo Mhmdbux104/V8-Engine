@@ -514,10 +514,17 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
                                               Handle<FixedArrayBase> elements,
                                               uint32_t length,
                                               EnsureElementsMode mode);
+#ifdef V8_REVERSE_JSARGS
+  static void EnsureCanContainElements(Handle<JSObject> object,
+                                       JSArguments* arguments,
+                                       uint32_t first_arg, uint32_t arg_count,
+                                       EnsureElementsMode mode);
+#else
   static void EnsureCanContainElements(Handle<JSObject> object,
                                        Arguments* arguments, uint32_t first_arg,
                                        uint32_t arg_count,
                                        EnsureElementsMode mode);
+#endif
 
   // Would we convert a fast elements array to dictionary mode given
   // an access at key?
