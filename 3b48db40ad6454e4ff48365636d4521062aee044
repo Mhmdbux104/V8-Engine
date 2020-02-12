@@ -22,6 +22,30 @@
       "revId": "3b48db40ad6454e4ff48365636d4521062aee044",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90c1aa5e_06f776dd",
+        "filename": "src/snapshot/startup-deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-02-12T19:54:57Z",
+      "side": 1,
+      "message": "Dunno, was cribbing off what set_native_contexts_list was doing above. I do certainly hope there are no dirty FinalizationGroups at serialization time.",
+      "parentUuid": "fb2846cc_5a77abb5",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 48
+      },
+      "revId": "3b48db40ad6454e4ff48365636d4521062aee044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
