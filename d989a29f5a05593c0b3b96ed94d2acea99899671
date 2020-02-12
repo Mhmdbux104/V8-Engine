@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40258896_c4bfc416",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-12T19:01:11Z",
+      "side": 1,
+      "message": "Please add a summarizing sentence here on what the whole block is checking.",
+      "revId": "d989a29f5a05593c0b3b96ed94d2acea99899671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efd5a639_527fe0a4",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-12T19:01:11Z",
+      "side": 1,
+      "message": "Nit: Please make this\nNode* accumulator \u003d node-\u003eInputAt(kFrameStateStackInput);\nand use it below to get opcode etc.",
+      "revId": "d989a29f5a05593c0b3b96ed94d2acea99899671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81985240_acd1e037",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-12T19:01:11Z",
+      "side": 1,
+      "message": "It\u0027s not clear what you mean by \"those\". Those whose accumulator input is a TypedStateValues? Then I don\u0027t get the \"or\" part of the sentence. It\u0027s also not clear what an accumulator node is.",
+      "range": {
+        "startLine": 572,
+        "startChar": 19,
+        "endLine": 572,
+        "endChar": 24
+      },
+      "revId": "d989a29f5a05593c0b3b96ed94d2acea99899671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19379a48_b151aebd",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-12T19:01:11Z",
+      "side": 1,
+      "message": "double blank",
+      "range": {
+        "startLine": 572,
+        "startChar": 68,
+        "endLine": 572,
+        "endChar": 70
+      },
+      "revId": "d989a29f5a05593c0b3b96ed94d2acea99899671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b508aa7_7b9b74e2",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-12T19:01:11Z",
+      "side": 1,
+      "message": "I\u0027d remove that comment, it\u0027s just reading the code out loud.",
+      "revId": "d989a29f5a05593c0b3b96ed94d2acea99899671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
