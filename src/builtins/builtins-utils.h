@@ -15,23 +15,32 @@ namespace v8 {
 namespace internal {
 
 // Arguments object passed to C++ builtins.
-class BuiltinArguments : public Arguments {
+class BuiltinArguments {
  public:
   BuiltinArguments(int length, Address* arguments)
-      : Arguments(length, arguments) {
+      : length_(length), arguments_(arguments) {
     // Check we have at least the receiver.
     DCHECK_LE(1, this->length());
   }
 
   Object operator[](int index) const {
     DCHECK_LT(index, length());
-    return Arguments::operator[](index);
+    return Object(*address_of_arg_at(index + kArgsOffset));
   }
 
   template <class S = Object>
-  Handle<S> at(int index) const {
+  inline Handle<S> at(int index) const {
     DCHECK_LT(index, length());
-    return Arguments::at<S>(index);
+    return Handle<S>(address_of_arg_at(index + kArgsOffset));
+  }
+
+  inline void set_at(int index, Object value) {
+    DCHECK_LT(index, length());
+    *address_of_arg_at(index + kArgsOffset) = value.ptr();
+  }
+
+  inline Address* arguments_no_receiver() const {
+    return address_of_arg_at(kArgsOffset + 1);
   }
 
   static constexpr int kNewTargetOffset = 0;
@@ -42,6 +51,12 @@ class BuiltinArguments : public Arguments {
   static constexpr int kNumExtraArgs = 4;
   static constexpr int kNumExtraArgsWithReceiver = 5;
 
+#ifdef V8_REVERSE_JSARGS
+  static constexpr int kArgsOffset = 4;
+#else
+  static constexpr int kArgsOffset = 0;
+#endif
+
   inline Handle<Object> atOrUndefined(Isolate* isolate, int index) const;
   inline Handle<Object> receiver() const;
   inline Handle<JSFunction> target() const;
@@ -49,7 +64,43 @@ class BuiltinArguments : public Arguments {
 
   // Gets the total number of arguments including the receiver (but
   // excluding extra arguments).
-  int length() const { return Arguments::length() - kNumExtraArgs; }
+  int length() const { return static_cast<int>(length_) - kNumExtraArgs; }
+
+  FullObjectSlot first_slot() const {
+#ifdef V8_REVERSE_JSARGS
+    return slot_at(0);
+#else
+    return slot_at(length() - 1);
+#endif
+  }
+
+  FullObjectSlot last_slot() const {
+#ifdef V8_REVERSE_JSARGS
+    return slot_at(length() - 1);
+#else
+    return slot_at(0);
+#endif
+  }
+
+ private:
+  intptr_t length_;
+  Address* arguments_;
+
+  inline Address* address_of_arg_at(int index) const {
+    DCHECK_LE(static_cast<uint32_t>(index), static_cast<uint32_t>(length_));
+#ifdef V8_REVERSE_JSARGS
+    return reinterpret_cast<Address*>(reinterpret_cast<Address>(arguments_) -
+                                      (length_ - index - 1) *
+                                          kSystemPointerSize);
+#else
+    return reinterpret_cast<Address*>(reinterpret_cast<Address>(arguments_) -
+                                      index * kSystemPointerSize);
+#endif
+  }
+
+  inline FullObjectSlot slot_at(int index) const {
+    return FullObjectSlot(address_of_arg_at(index + kArgsOffset));
+  }
 };
 
 // ----------------------------------------------------------------------------

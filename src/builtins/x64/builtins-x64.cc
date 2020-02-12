@@ -123,6 +123,33 @@ void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
     __ Push(rsi);
     __ Push(rcx);
 
+#ifdef V8_REVERSE_JSARGS
+    // Set up pointer to the first argument (skips receiver).
+    __ leaq(rbx, Operand(rbp, StandardFrameConstants::kCallerSPOffset +
+                                  kSystemPointerSize));
+
+    // Copy arguments and receiver to the expression stack.
+    Label loop, entry;
+    __ movq(rcx, rax);
+    // ----------- S t a t e -------------
+    //  --                      rax: number of arguments (untagged)
+    //  --                      rdi: constructor function
+    //  --                      rdx: new target
+    //  --                      rbx: pointer to last argument
+    //  --                      rcx: counter
+    //  -- sp[0*kSystemPointerSize]: number of arguments (tagged)
+    //  -- sp[1*kSystemPointerSize]: context
+    // -----------------------------------
+    __ jmp(&entry);
+    __ bind(&loop);
+    __ Push(Operand(rbx, rcx, times_system_pointer_size, 0));
+    __ bind(&entry);
+    __ decq(rcx);
+    __ j(greater_equal, &loop, Label::kNear);
+
+    // The receiver for the builtin/api call.
+    __ PushRoot(RootIndex::kTheHoleValue);
+#else   // !V8_REVERSE_JSARGS
     // The receiver for the builtin/api call.
     __ PushRoot(RootIndex::kTheHoleValue);
 
@@ -148,6 +175,7 @@ void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
     __ bind(&entry);
     __ decq(rcx);
     __ j(greater_equal, &loop, Label::kNear);
+#endif  // !V8_REVERSE_JSARGS
 
     // Call the function.
     // rax: number of arguments (untagged)
@@ -245,9 +273,32 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
     // Restore new target.
     __ Pop(rdx);
 
+#ifdef V8_REVERSE_JSARGS
     // Push the allocated receiver to the stack. We need two copies
     // because we may have to return the original one and the calling
     // conventions dictate that the called function pops the receiver.
+    // The second copy is pushed after the arguments, we saved in r8
+    // since rax needs to store the number of arguments before
+    // InvokingFunction.
+    __ Push(rax);
+    __ movq(r8, rax);
+
+    // ----------- S t a t e -------------
+    //  -- sp[0*kSystemPointerSize]  implicit receiver
+    //  -- sp[1*kSystemPointerSize]  padding
+    //  -- sp[2*kSystemPointerSize]  constructor function
+    //  -- sp[3*kSystemPointerSize]  number of arguments (tagged)
+    //  -- sp[4*kSystemPointerSize]  context
+    // -----------------------------------
+
+    // Restore constructor function and argument count.
+    __ movq(rdi, Operand(rbp, ConstructFrameConstants::kConstructorOffset));
+    __ SmiUntag(rax, Operand(rbp, ConstructFrameConstants::kLengthOffset));
+
+    // Set up pointer to the first argument (skips receiver).
+    __ leaq(rbx, Operand(rbp, StandardFrameConstants::kCallerSPOffset +
+                                  kSystemPointerSize));
+#else   // !V8_REVERSE_JSARGS
     __ Push(rax);
     __ Push(rax);
 
@@ -266,6 +317,7 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
 
     // Set up pointer to last argument.
     __ leaq(rbx, Operand(rbp, StandardFrameConstants::kCallerSPOffset));
+#endif  // !V8_REVERSE_JSARGS
 
     // Check if we have enough stack space to push all arguments.
     // Argument count in rax. Clobbers rcx.
@@ -282,6 +334,32 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
 
     __ bind(&enough_stack_space);
 
+#ifdef V8_REVERSE_JSARGS
+    // Copy arguments and receiver to the expression stack.
+    Label loop, entry;
+    __ movq(rcx, rax);
+    // ----------- S t a t e -------------
+    //  --                              rax: number of arguments (untagged)
+    //  --                              rdx: new target
+    //  --                              rbx: pointer to last argument
+    //  --                              rcx: counter (tagged)
+    //  --                               r8: implicit receiver
+    //  --         sp[0*kSystemPointerSize]: implicit receiver
+    //  --         sp[1*kSystemPointerSize]: padding
+    //  -- rdi and sp[2*kSystemPointerSize]: constructor function
+    //  --         sp[3*kSystemPointerSize]: number of arguments (tagged)
+    //  --         sp[4*kSystemPointerSize]: context
+    // -----------------------------------
+    __ jmp(&entry, Label::kNear);
+    __ bind(&loop);
+    __ Push(Operand(rbx, rcx, times_system_pointer_size, 0));
+    __ bind(&entry);
+    __ decq(rcx);
+    __ j(greater_equal, &loop, Label::kNear);
+
+    // Push implicit receiver.
+    __ Push(r8);
+#else   // !V8_REVERSE_JSARGS
     // Copy arguments and receiver to the expression stack.
     Label loop, entry;
     __ movq(rcx, rax);
@@ -303,6 +381,7 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
     __ bind(&entry);
     __ decq(rcx);
     __ j(greater_equal, &loop, Label::kNear);
+#endif  // !V8_REVERSE_JSARGS
 
     // Call the function.
     __ InvokeFunction(rdi, rdx, rax, CALL_FUNCTION);
@@ -613,9 +692,11 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
         IsolateAddressId::kContextAddress, masm->isolate());
     __ movq(rsi, masm->ExternalReferenceAsOperand(context_address));
 
-    // Push the function and the receiver onto the stack.
+    // Push the function onto the stack.
     __ Push(rdi);
+#ifndef V8_REVERSE_JSARGS
     __ Push(arg_reg_4);
+#endif
 
 #ifdef V8_TARGET_OS_WIN
     // Load the previous frame pointer to access C arguments on stack
@@ -627,8 +708,23 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
     // Load the number of arguments and setup pointer to the arguments.
     __ movq(rax, r8);
     __ movq(rbx, r9);
+#ifdef V8_REVERSE_JSARGS
+    __ movq(r9, rcx);  // Temporarily saving the receiver.
+#endif
 #endif  // V8_TARGET_OS_WIN
 
+#ifdef V8_REVERSE_JSARGS
+    // Current stack contents:
+    // [rsp + 1 * kSystemPointerSize ... ] : Internal frame
+    // [rsp + 0 * kSystemPointerSize]      : function
+    // Current register contents:
+    // rax : argc
+    // rbx : argv
+    // rsi : context
+    // rdi : function
+    // rdx : new.target
+    // r9  : receiver
+#else   // !V8_REVERSE_JSARGS
     // Current stack contents:
     // [rsp + 2 * kSystemPointerSize ... ] : Internal frame
     // [rsp + kSystemPointerSize]          : function
@@ -639,6 +735,7 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
     // rsi : context
     // rdi : function
     // rdx : new.target
+#endif  // !V8_REVERSE_JSARGS
 
     // Check if we have enough stack space to push all arguments.
     // Argument count in rax. Clobbers rcx.
@@ -653,6 +750,23 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
 
     __ bind(&enough_stack_space);
 
+#ifdef V8_REVERSE_JSARGS
+    // Copy arguments to the stack in a loop (JS ordering).
+    // Register rbx points to array of pointers to handle locations.
+    // Push the values of these handles.
+    Label loop, entry;
+    __ movq(rcx, rax);
+    __ jmp(&entry, Label::kNear);
+    __ bind(&loop);
+    __ movq(kScratchRegister, Operand(rbx, rcx, times_system_pointer_size, 0));
+    __ Push(Operand(kScratchRegister, 0));  // dereference handle
+    __ bind(&entry);
+    __ decq(rcx);
+    __ j(greater_equal, &loop, Label::kNear);
+
+    // Push the receiver.
+    __ Push(r9);
+#else   // !V8_REVERSE_JSARGS
     // Copy arguments to the stack in a loop.
     // Register rbx points to array of pointers to handle locations.
     // Push the values of these handles.
@@ -666,6 +780,7 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
     __ bind(&entry);
     __ cmpq(rcx, rax);
     __ j(not_equal, &loop, Label::kNear);
+#endif  // !V8_REVERSE_JSARGS
 
     // Invoke the builtin code.
     Handle<Code> builtin = is_construct
@@ -758,9 +873,11 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
   // Pop return address.
   __ PopReturnAddressTo(rax);
 
+#ifndef V8_REVERSE_JSARGS
   // Push receiver.
   __ PushTaggedPointerField(
       FieldOperand(rdx, JSGeneratorObject::kReceiverOffset), decompr_scratch1);
+#endif
 
   // ----------- S t a t e -------------
   //  -- rax    : return address
@@ -779,6 +896,26 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
   __ LoadTaggedPointerField(
       rbx, FieldOperand(rdx, JSGeneratorObject::kParametersAndRegistersOffset));
 
+#ifdef V8_REVERSE_JSARGS
+  {
+    Label done_loop, loop;
+    __ movq(r9, rcx);
+
+    __ bind(&loop);
+    __ decq(r9);
+    __ j(less, &done_loop, Label::kNear);
+    __ PushTaggedAnyField(
+        FieldOperand(rbx, r9, times_tagged_size, FixedArray::kHeaderSize),
+        decompr_scratch1);
+    __ jmp(&loop);
+
+    __ bind(&done_loop);
+  }
+
+  // Push receiver.
+  __ PushTaggedPointerField(
+      FieldOperand(rdx, JSGeneratorObject::kReceiverOffset), decompr_scratch1);
+#else   // !V8_REVERSE_JSARGS
   {
     Label done_loop, loop;
     __ Set(r9, 0);
@@ -794,6 +931,7 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
 
     __ bind(&done_loop);
   }
+#endif  // !V8_REVERSE_JSARGS
 
   // Underlying function needs to have bytecode available.
   if (FLAG_debug_code) {
@@ -1267,6 +1405,16 @@ static void Generate_InterpreterPushArgs(MacroAssembler* masm,
   __ addq(scratch, start_address);
 
   // Push the arguments.
+#ifdef V8_REVERSE_JSARGS
+  Label loop_header, loop_check;
+  __ j(always, &loop_check, Label::kNear);
+  __ bind(&loop_header);
+  __ Push(Operand(scratch, 0));
+  __ bind(&loop_check);
+  __ addq(scratch, Immediate(kSystemPointerSize));
+  __ cmpq(scratch, start_address);
+  __ j(below_equal, &loop_header, Label::kNear);
+#else   // !V8_REVERSE_JSARGS
   Label loop_header, loop_check;
   __ j(always, &loop_check, Label::kNear);
   __ bind(&loop_header);
@@ -1275,8 +1423,75 @@ static void Generate_InterpreterPushArgs(MacroAssembler* masm,
   __ bind(&loop_check);
   __ cmpq(start_address, scratch);
   __ j(above, &loop_header, Label::kNear);
+#endif  // !V8_REVERSE_JSARGS
 }
 
+#ifdef V8_REVERSE_JSARGS
+// static
+void Builtins::Generate_InterpreterPushArgsThenCallImpl(
+    MacroAssembler* masm, ConvertReceiverMode receiver_mode,
+    InterpreterPushArgsMode mode) {
+  DCHECK(mode != InterpreterPushArgsMode::kArrayFunction);
+  // ----------- S t a t e -------------
+  //  -- rax : the number of arguments (not including the receiver)
+  //  -- rbx : the address of the first argument. Subsequent
+  //           arguments should be consecutive above this.
+  //  -- rdi : the target to call (can be any Object).
+  // -----------------------------------
+  Label stack_overflow;
+
+  if (mode == InterpreterPushArgsMode::kWithFinalSpread) {
+    // The spread argument should not be pushed.
+    __ decl(rax);
+  }
+
+  // Number of values to be pushed.
+  __ leal(rcx, Operand(rax, 1));  // Add one for receiver.
+
+  // Add a stack check before pushing arguments.
+  Generate_StackOverflowCheck(masm, rcx, rdx, &stack_overflow);
+
+  if (receiver_mode == ConvertReceiverMode::kNullOrUndefined) {
+    __ decl(rcx);  // Subtract one for receiver.
+  }
+
+  // Pop return address to allow tail-call after pushing arguments.
+  __ PopReturnAddressTo(kScratchRegister);
+
+  // rdx will be modified.
+  Generate_InterpreterPushArgs(masm, rcx, rbx, rdx);
+
+  // Push "undefined" as the receiver arg if we need to.
+  if (receiver_mode == ConvertReceiverMode::kNullOrUndefined) {
+    __ PushRoot(RootIndex::kUndefinedValue);
+  }
+
+  if (mode == InterpreterPushArgsMode::kWithFinalSpread) {
+    // Pass the spread in the register rbx.
+    __ negq(rcx);
+    __ movq(rbx, Operand(rbx, rcx, times_system_pointer_size, 0));
+  }
+
+  // Call the target.
+  __ PushReturnAddressFrom(kScratchRegister);  // Re-push return address.
+
+  if (mode == InterpreterPushArgsMode::kWithFinalSpread) {
+    __ Jump(BUILTIN_CODE(masm->isolate(), CallWithSpread),
+            RelocInfo::CODE_TARGET);
+  } else {
+    __ Jump(masm->isolate()->builtins()->Call(receiver_mode),
+            RelocInfo::CODE_TARGET);
+  }
+
+  // Throw stack overflow exception.
+  __ bind(&stack_overflow);
+  {
+    __ TailCallRuntime(Runtime::kThrowStackOverflow);
+    // This should be unreachable.
+    __ int3();
+  }
+}
+#else   // !V8_REVERSE_JSARGS
 // static
 void Builtins::Generate_InterpreterPushArgsThenCallImpl(
     MacroAssembler* masm, ConvertReceiverMode receiver_mode,
@@ -1333,7 +1548,80 @@ void Builtins::Generate_InterpreterPushArgsThenCallImpl(
     __ int3();
   }
 }
+#endif  // !V8_REVERSE_JSARGS
 
+#ifdef V8_REVERSE_JSARGS
+// static
+void Builtins::Generate_InterpreterPushArgsThenConstructImpl(
+    MacroAssembler* masm, InterpreterPushArgsMode mode) {
+  // ----------- S t a t e -------------
+  //  -- rax : the number of arguments (not including the receiver)
+  //  -- rdx : the new target (either the same as the constructor or
+  //           the JSFunction on which new was invoked initially)
+  //  -- rdi : the constructor to call (can be any Object)
+  //  -- rbx : the allocation site feedback if available, undefined otherwise
+  //  -- rcx : the address of the first argument to be pushed. Subsequent
+  //           arguments should be consecutive above this, in the same order as
+  //           they are to be pushed onto the stack.
+  // -----------------------------------
+  Label stack_overflow;
+
+  // Add a stack check before pushing arguments.
+  Generate_StackOverflowCheck(masm, rax, r8, &stack_overflow);
+
+  if (mode == InterpreterPushArgsMode::kWithFinalSpread) {
+    // The spread argument should not be pushed.
+    __ decl(rax);
+  }
+
+  // Pop return address to allow tail-call after pushing arguments.
+  __ PopReturnAddressTo(kScratchRegister);
+
+  // r8 will be modified.
+  Generate_InterpreterPushArgs(masm, rax, rcx, r8);
+
+  // Push slot for the receiver to be constructed.
+  __ Push(Immediate(0));
+
+  if (mode == InterpreterPushArgsMode::kWithFinalSpread) {
+    // Pass the spread in the register rbx.
+    __ movq(r8, rax);
+    __ negq(r8);
+    __ movq(rbx, Operand(rcx, r8, times_system_pointer_size, 0));
+
+    // Push return address in preparation for the tail-call.
+    __ PushReturnAddressFrom(kScratchRegister);
+  } else {
+    __ PushReturnAddressFrom(kScratchRegister);
+    __ AssertUndefinedOrAllocationSite(rbx);
+  }
+
+  if (mode == InterpreterPushArgsMode::kArrayFunction) {
+    // Tail call to the array construct stub (still in the caller
+    // context at this point).
+    __ AssertFunction(rdi);
+    // Jump to the constructor function (rax, rbx, rdx passed on).
+    Handle<Code> code = BUILTIN_CODE(masm->isolate(), ArrayConstructorImpl);
+    __ Jump(code, RelocInfo::CODE_TARGET);
+  } else if (mode == InterpreterPushArgsMode::kWithFinalSpread) {
+    // Call the constructor (rax, rdx, rdi passed on).
+    __ Jump(BUILTIN_CODE(masm->isolate(), ConstructWithSpread),
+            RelocInfo::CODE_TARGET);
+  } else {
+    DCHECK_EQ(InterpreterPushArgsMode::kOther, mode);
+    // Call the constructor (rax, rdx, rdi passed on).
+    __ Jump(BUILTIN_CODE(masm->isolate(), Construct), RelocInfo::CODE_TARGET);
+  }
+
+  // Throw stack overflow exception.
+  __ bind(&stack_overflow);
+  {
+    __ TailCallRuntime(Runtime::kThrowStackOverflow);
+    // This should be unreachable.
+    __ int3();
+  }
+}
+#else   // !V8_REVERSE_JSARGS
 // static
 void Builtins::Generate_InterpreterPushArgsThenConstructImpl(
     MacroAssembler* masm, InterpreterPushArgsMode mode) {
@@ -1397,6 +1685,7 @@ void Builtins::Generate_InterpreterPushArgsThenConstructImpl(
     __ int3();
   }
 }
+#endif  // !V8_REVERSE_JSARGS
 
 static void Generate_InterpreterEnterBytecode(MacroAssembler* masm) {
   // Set the return address to the correct point in the interpreter entry
@@ -1666,6 +1955,52 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
   }
 }
 
+#ifdef V8_REVERSE_JSARGS
+// static
+void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
+  // Stack Layout:
+  // rsp[0]           : Return address
+  // rsp[8]           : Receiver (callable to call)
+  // rsp[16]          : Argument 1
+  //  ...
+  // rsp[8 * n]       : Argument (n-1)
+  // rsp[8 * (n + 1)] : Argument n
+  //
+  // rax contains the number of arguments, n, not counting the receiver.
+  //
+  // 1. Make sure we have at least one argument.
+  {
+    Label done;
+    __ testq(rax, rax);
+    __ j(not_zero, &done, Label::kNear);
+    __ PopReturnAddressTo(rbx);
+    __ Pop(kScratchRegister);  // Pop the receiver.
+    __ PushRoot(RootIndex::kUndefinedValue);
+    __ Push(kScratchRegister);
+    __ PushReturnAddressFrom(rbx);
+    __ incq(rax);
+    __ bind(&done);
+  }
+
+  // 2. Get the callable to call (passed as receiver) from the stack.
+  {
+    StackArgumentsAccessor args(rsp, rax);
+    __ movq(rdi, args.GetReceiverOperand());
+  }
+
+  // 3. Shift return address one slot down on the stack (overwriting the
+  // original receiver), making the original first argument the new receiver.
+  {
+    __ DropUnderReturnAddress(1, rbx);  // Drop one slot under return address.
+    __ decq(rax);  // One fewer argument (first argument is new receiver).
+  }
+
+  // 4. Call the callable.
+  // Since we did not create a frame for Function.prototype.call() yet,
+  // we use a normal Call builtin here.
+  __ Jump(masm->isolate()->builtins()->Call(), RelocInfo::CODE_TARGET);
+}
+#else   // !V8_REVERSE_JSARGS
 // static
 void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
   // Stack Layout:
@@ -1717,6 +2052,7 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
   // we use a normal Call builtin here.
   __ Jump(masm->isolate()->builtins()->Call(), RelocInfo::CODE_TARGET);
 }
+#endif  // !V8_REVERSE_JSARGS
 
 void Builtins::Generate_ReflectApply(MacroAssembler* masm) {
   // ----------- S t a t e -------------
@@ -1870,14 +2206,17 @@ void Builtins::Generate_ArgumentsAdaptorTrampoline(MacroAssembler* masm) {
   // -----------------------------------
 
   Label dont_adapt_arguments, stack_overflow, skip_adapt_arguments;
-  __ cmpq(rbx, Immediate(SharedFunctionInfo::kDontAdaptArgumentsSentinel));
+  __ cmpq(rbx, Immediate(kDontAdaptArgumentsSentinel));
   __ j(equal, &dont_adapt_arguments);
   __ LoadTaggedPointerField(
       rcx, FieldOperand(rdi, JSFunction::kSharedFunctionInfoOffset));
+
+#ifndef V8_REVERSE_JSARGS
   __ testl(
       FieldOperand(rcx, SharedFunctionInfo::kFlagsOffset),
       Immediate(SharedFunctionInfo::IsSafeToSkipArgumentsAdaptorBit::kMask));
   __ j(not_zero, &skip_adapt_arguments);
+#endif
 
   // -------------------------------------------
   // Adapt arguments.
@@ -1895,7 +2234,11 @@ void Builtins::Generate_ArgumentsAdaptorTrampoline(MacroAssembler* masm) {
     {
       // Copy receiver and all expected arguments.
       const int offset = StandardFrameConstants::kCallerSPOffset;
+#ifdef V8_REVERSE_JSARGS
+      __ leaq(r8, Operand(rbp, rbx, times_system_pointer_size, offset));
+#else
       __ leaq(r8, Operand(rbp, rax, times_system_pointer_size, offset));
+#endif
       __ Set(rax, -1);  // account for receiver
 
       Label copy;
@@ -1911,7 +2254,34 @@ void Builtins::Generate_ArgumentsAdaptorTrampoline(MacroAssembler* masm) {
     // Too few parameters: Actual < expected.
     __ bind(&under_application);
     {
+#ifdef V8_REVERSE_JSARGS
+      // Fill remaining expected arguments with undefined values.
+      Label fill;
+      __ LoadRoot(kScratchRegister, RootIndex::kUndefinedValue);
+      __ movq(r8, rbx);
+      __ subq(r8, rax);
+      __ bind(&fill);
+      __ Push(kScratchRegister);
+      __ decq(r8);
+      __ j(greater, &fill);
+
       // Copy receiver and all actual arguments.
+      const int offset = StandardFrameConstants::kCallerSPOffset;
+      __ leaq(r9, Operand(rbp, rax, times_system_pointer_size, offset));
+      __ Set(r8, -1);  // account for receiver
+
+      Label copy;
+      __ bind(&copy);
+      __ incq(r8);
+      __ Push(Operand(r9, 0));
+      __ subq(r9, Immediate(kSystemPointerSize));
+      __ cmpq(r8, rax);
+      __ j(less, &copy);
+
+      // Update expected number of arguments.
+      __ movq(rax, rbx);
+#else   // !V8_REVERSE_JSARGS
+        // Copy receiver and all actual arguments.
       const int offset = StandardFrameConstants::kCallerSPOffset;
       __ leaq(r9, Operand(rbp, rax, times_system_pointer_size, offset));
       __ Set(r8, -1);  // account for receiver
@@ -1932,6 +2302,7 @@ void Builtins::Generate_ArgumentsAdaptorTrampoline(MacroAssembler* masm) {
       __ Push(kScratchRegister);
       __ cmpq(rax, rbx);
       __ j(less, &fill);
+#endif  // !V8_REVERSE_JSARGS
     }
 
     // Call the entry point.
@@ -2041,7 +2412,53 @@ void Builtins::Generate_CallOrConstructVarargs(MacroAssembler* masm,
   Label stack_overflow;
   Generate_StackOverflowCheck(masm, rcx, r8, &stack_overflow, Label::kNear);
 
-  // Push additional arguments onto the stack.
+#ifdef V8_REVERSE_JSARGS
+  // Move the arguments already in the stack,
+  // including the receiver and the return address.
+  {
+    Label copy, check;
+    Register src = r8, dest = rsp, num = r9, current = r10, tmp = r11;
+    __ movq(src, rsp);
+    __ movq(kScratchRegister, rcx);
+    __ negq(kScratchRegister);
+    __ leaq(rsp, Operand(rsp, kScratchRegister, times_system_pointer_size,
+                         0));       // Update stack pointer.
+    __ leaq(num, Operand(rax, 2));  // Number of words to copy.
+    __ Set(current, 0);
+    __ jmp(&check);
+    __ bind(&copy);
+    __ movq(tmp, Operand(src, current, times_system_pointer_size, 0));
+    __ movq(Operand(dest, current, times_system_pointer_size, 0), tmp);
+    __ incq(current);
+    __ bind(&check);
+    __ cmpq(current, num);
+    __ j(less, &copy);
+    __ leaq(r8, Operand(rsp, num, times_system_pointer_size, 0));
+  }
+
+  // Copy the additional arguments onto the stack.
+  {
+    Register value = scratch;
+    __ Set(r9, 0);
+    Label done, push, loop;
+    __ bind(&loop);
+    __ cmpl(r9, rcx);
+    __ j(equal, &done, Label::kNear);
+    // Turn the hole into undefined as we go.
+    __ LoadAnyTaggedField(value, FieldOperand(rbx, r9, times_tagged_size,
+                                              FixedArray::kHeaderSize));
+    __ CompareRoot(value, RootIndex::kTheHoleValue);
+    __ j(not_equal, &push, Label::kNear);
+    __ LoadRoot(value, RootIndex::kUndefinedValue);
+    __ bind(&push);
+    __ movq(Operand(r8, 0), value);
+    __ addq(r8, Immediate(kSystemPointerSize));
+    __ incl(r9);
+    __ jmp(&loop);
+    __ bind(&done);
+    __ addq(rax, r9);
+  }
+#else   // !V8_REVERSE_JSARGS
   {
     Register value = scratch;
     __ PopReturnAddressTo(r8);
@@ -2064,6 +2481,7 @@ void Builtins::Generate_CallOrConstructVarargs(MacroAssembler* masm,
     __ PushReturnAddressFrom(r8);
     __ addq(rax, r9);
   }
+#endif  // !V8_REVERSE_JSARGS
 
   // Tail-call to the actual Call or Construct builtin.
   __ Jump(code, RelocInfo::CODE_TARGET);
@@ -2314,6 +2732,38 @@ void Generate_PushBoundArguments(MacroAssembler* masm) {
       __ bind(&done);
     }
 
+#ifdef V8_REVERSE_JSARGS
+    // Save Return Address and Receiver into registers.
+    __ Pop(r8);
+    __ Pop(r10);
+
+    // Push [[BoundArguments]] to the stack.
+    {
+      Label loop;
+      __ LoadTaggedPointerField(
+          rcx, FieldOperand(rdi, JSBoundFunction::kBoundArgumentsOffset));
+      __ SmiUntagField(rbx, FieldOperand(rcx, FixedArray::kLengthOffset));
+      __ addq(rax, rbx);  // Adjust effective number of arguments.
+      __ bind(&loop);
+      // Instead of doing decl(rbx) here subtract kTaggedSize from the header
+      // offset in order to move be able to move decl(rbx) right before the loop
+      // condition. This is necessary in order to avoid flags corruption by
+      // pointer decompression code.
+      __ LoadAnyTaggedField(
+          r12, FieldOperand(rcx, rbx, times_tagged_size,
+                            FixedArray::kHeaderSize - kTaggedSize));
+      __ Push(r12);
+      //__ movq(Operand(rsp, rax, times_system_pointer_size, 0), r12);
+      //__ leal(rax, Operand(rax, 1));
+      __ decl(rbx);
+      __ j(greater, &loop);
+    }
+
+    // Recover Receiver and Return Address.
+    __ Push(r10);
+    __ Push(r8);
+  }
+#else   // !V8_REVERSE_JSARGS
     // Reserve stack space for the [[BoundArguments]].
     __ movq(kScratchRegister, rbx);
     __ AllocateStackSpace(kScratchRegister);
@@ -2361,6 +2811,7 @@ void Generate_PushBoundArguments(MacroAssembler* masm) {
     // [[BoundArguments]]), so we need to subtract one for the return address.
     __ decl(rax);
   }
+#endif  // !V8_REVERSE_JSARGS
   __ bind(&no_bound_arguments);
 }
 
@@ -3074,6 +3525,20 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
 // as a C++ trampoline, vastly simplifying the assembly implementation.
 
 void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
+#ifdef V8_REVERSE_JSARGS
+  // ----------- S t a t e -------------
+  //  -- rsi                 : context
+  //  -- rdx                 : api function address
+  //  -- rcx                 : arguments count (not including the receiver)
+  //  -- rbx                 : call data
+  //  -- rdi                 : holder
+  //  -- rsp[0]              : return address
+  //  -- rsp[8]              : receiver
+  //  -- rsp[16]             : first argument
+  //  -- ...
+  //  -- rsp[(argc + 1) * 8] : last argument
+  // -----------------------------------
+#else
   // ----------- S t a t e -------------
   //  -- rsi                 : context
   //  -- rdx                 : api function address
@@ -3086,6 +3551,7 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
   //  -- rsp[argc * 8]       : first argument
   //  -- rsp[(argc + 1) * 8] : receiver
   // -----------------------------------
+#endif
 
   Register api_function_address = rdx;
   Register argc = rcx;
@@ -3144,8 +3610,13 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
 
   // FunctionCallbackInfo::values_ (points at the first varargs argument passed
   // on the stack).
+#ifdef V8_REVERSE_JSARGS
+  __ leaq(scratch,
+          Operand(scratch, (FCA::kArgsLength + 1) * kSystemPointerSize));
+#else
   __ leaq(scratch, Operand(scratch, argc, times_system_pointer_size,
                            (FCA::kArgsLength - 1) * kSystemPointerSize));
+#endif
   __ movq(StackSpaceOperand(1), scratch);
 
   // FunctionCallbackInfo::length_.
@@ -3153,6 +3624,7 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
 
   // We also store the number of bytes to drop from the stack after returning
   // from the API function here.
+
   __ leaq(kScratchRegister,
           Operand(argc, times_system_pointer_size,
                   (FCA::kArgsLength + 1 /* receiver */) * kSystemPointerSize));

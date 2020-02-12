@@ -4563,6 +4563,15 @@ void JSObject::SetImmutableProto(Handle<JSObject> object) {
   object->synchronized_set_map(*new_map);
 }
 
+#ifdef V8_REVERSE_JSARGS
+void JSObject::EnsureCanContainElements(Handle<JSObject> object,
+                                        JSArguments* args, uint32_t first_arg,
+                                        uint32_t arg_count,
+                                        EnsureElementsMode mode) {
+  return EnsureCanContainElements(object, args->slot_at(first_arg), arg_count,
+                                  mode);
+}
+#else
 void JSObject::EnsureCanContainElements(Handle<JSObject> object,
                                         Arguments* args, uint32_t first_arg,
                                         uint32_t arg_count,
@@ -4573,6 +4582,7 @@ void JSObject::EnsureCanContainElements(Handle<JSObject> object,
   return EnsureCanContainElements(
       object, args->slot_at(first_arg + arg_count - 1), arg_count, mode);
 }
+#endif
 
 void JSObject::ValidateElements(JSObject object) {
 #ifdef ENABLE_SLOW_DCHECKS
