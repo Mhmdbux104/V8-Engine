@@ -3055,14 +3055,11 @@ namespace {
 FrameStateDescriptor* GetFrameStateDescriptorInternal(Zone* zone, Node* state) {
   DCHECK_EQ(IrOpcode::kFrameState, state->opcode());
   DCHECK_EQ(kFrameStateInputCount, state->InputCount());
-  FrameStateInfo state_info = FrameStateInfoOf(state->op());
-
-  int parameters = static_cast<int>(
-      StateValuesAccess(state->InputAt(kFrameStateParametersInput)).size());
-  int locals = static_cast<int>(
-      StateValuesAccess(state->InputAt(kFrameStateLocalsInput)).size());
-  int stack = static_cast<int>(
-      StateValuesAccess(state->InputAt(kFrameStateStackInput)).size());
+  const FrameStateInfo& state_info = FrameStateInfoOf(state->op());
+  const FrameStateFunctionInfo* func_info = state_info.function_info();
+  int parameters = func_info->parameter_count();
+  int locals = func_info->local_count();
+  int stack = func_info->type() == FrameStateType::kInterpretedFunction ? 1 : 0;
 
   DCHECK_EQ(parameters, state_info.parameter_count());
   DCHECK_EQ(locals, state_info.local_count());
