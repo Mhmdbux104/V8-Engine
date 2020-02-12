@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3b2c84b_6f8b5f9a",
+        "filename": "src/objects/tagged-index.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-12T12:10:56Z",
+      "side": 1,
+      "message": "DBC: With -O3, clang generates the exact same code for this as it would for the simpler (and hence more readable) alternative:\n\n  return value \u003e\u003d kMinValue \u0026\u0026 value \u003c\u003d kMaxValue;\n\nProof: https://godbolt.org/z/-DrU6f",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 47
+      },
+      "revId": "808a3f23bc4d6340a1f5d081f9a3eda91d20ee9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
