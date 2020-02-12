@@ -79,6 +79,44 @@ inline Handle<Object> Arguments::at(int index) const {
   return Handle<Object>(address_of_arg_at(index));
 }
 
+// JS arguments are reversed compared to Arguments.
+class JSArguments {
+ public:
+  JSArguments(int length, Address* arguments)
+      : length_(length), arguments_(arguments) {
+    DCHECK_GE(length_, 0);
+  }
+
+  Object operator[](int index) const {
+    DCHECK_LT(index, length());
+    return Object(*address_of_arg_at(index));
+  }
+
+  template <class S = Object>
+  inline Handle<S> at(int index) const {
+    DCHECK_LT(index, length());
+    return Handle<S>(address_of_arg_at(index));
+  }
+
+  inline FullObjectSlot slot_at(int index) const {
+    return FullObjectSlot(address_of_arg_at(index));
+  }
+
+  // Get the total number of arguments including the receiver.
+  int length() const { return static_cast<int>(length_); }
+
+ private:
+  intptr_t length_;
+  Address* arguments_;
+
+  inline Address* address_of_arg_at(int index) const {
+    DCHECK_LT(static_cast<uint32_t>(index), static_cast<uint32_t>(length_));
+    return reinterpret_cast<Address*>(reinterpret_cast<Address>(arguments_) -
+                                      (length_ - index - 1) *
+                                          kSystemPointerSize);
+  }
+};
+
 double ClobberDoubleRegisters(double x1, double x2, double x3, double x4);
 
 #ifdef DEBUG
