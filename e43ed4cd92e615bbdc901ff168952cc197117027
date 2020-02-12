@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "310b3b5b_a3d000eb",
+        "filename": "src/builtins/promise-reaction-job.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-12T11:25:24Z",
+      "side": 1,
+      "message": "drive-by question, is Undefined something we expect to see here at runtime, or only possible before the object is fully initialized?",
+      "revId": "e43ed4cd92e615bbdc901ff168952cc197117027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
