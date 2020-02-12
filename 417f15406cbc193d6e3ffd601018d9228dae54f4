@@ -101,6 +101,30 @@
     },
     {
       "key": {
+        "uuid": "db0c02ca_c5636831",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-02-12T11:27:06Z",
+      "side": 1,
+      "message": "Sorry, didn\u0027t see that it was changed to atomic in the CL.",
+      "parentUuid": "1c40ac86_bddf3469",
+      "range": {
+        "startLine": 548,
+        "startChar": 25,
+        "endLine": 548,
+        "endChar": 58
+      },
+      "revId": "417f15406cbc193d6e3ffd601018d9228dae54f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a58dc49_25b36fa8",
         "filename": "src/heap/factory-base.cc",
         "patchSetId": 1
