@@ -195,8 +195,8 @@ bool IsNonEmptyString(Handle<Object> object) {
   return (object->IsString() && String::cast(*object).length() > 0);
 }
 
-void AppendFileLocation(Isolate* isolate, Handle<StackTraceFrame> frame,
-                        IncrementalStringBuilder* builder) {
+void AppendScriptNameOrSourceUrl(Handle<StackTraceFrame> frame,
+                                 IncrementalStringBuilder* builder) {
   Handle<Object> file_name = StackTraceFrame::GetScriptNameOrSourceUrl(frame);
   if (!file_name->IsString() && StackTraceFrame::IsEval(frame)) {
     Handle<Object> eval_origin = StackTraceFrame::GetEvalOrigin(frame);
@@ -213,7 +213,11 @@ void AppendFileLocation(Isolate* isolate, Handle<StackTraceFrame> frame,
     // an eval string.
     builder->AppendCString("<anonymous>");
   }
+}
 
+void AppendFileLocation(Isolate* isolate, Handle<StackTraceFrame> frame,
+                        IncrementalStringBuilder* builder) {
+  AppendScriptNameOrSourceUrl(frame, builder);
   int line_number = StackTraceFrame::GetLineNumber(frame);
   if (line_number != Message::kNoLineNumberInfo) {
     builder->AppendCharacter(':');
@@ -388,6 +392,8 @@ void SerializeWasmStackFrame(Isolate* isolate, Handle<StackTraceFrame> frame,
 
   const int wasm_func_index = StackTraceFrame::GetWasmFunctionIndex(frame);
 
+  AppendScriptNameOrSourceUrl(frame, builder);
+  builder->AppendCString(":");
   builder->AppendCString("wasm-function[");
   builder->AppendInt(wasm_func_index);
   builder->AppendCString("]:");
