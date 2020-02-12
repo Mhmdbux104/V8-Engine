@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f9207831_a48484af",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3064,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-02-12T12:36:13Z",
+      "side": 1,
+      "message": "can\u0027t believe I missed these lines and that the values are actually available on the FrameStateInfo. Thanks",
+      "parentUuid": "5c225bfe_266f0807",
+      "revId": "0683755435e8ecf7fdba03a69f9b2ccd4ebc6231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bad08a8c_7eebcbdd",
         "filename": "src/compiler/verifier.cc",
         "patchSetId": 5
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "6b12c600_ec3af3b0",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-02-12T12:36:13Z",
+      "side": 1,
+      "message": "I\u0027ve removed the reference to the AST graph builder, but the comment still has some value in case.",
+      "parentUuid": "bad08a8c_7eebcbdd",
+      "range": {
+        "startLine": 568,
+        "startChar": 53,
+        "endLine": 571,
+        "endChar": 26
+      },
+      "revId": "0683755435e8ecf7fdba03a69f9b2ccd4ebc6231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b25fced0_de9a1c2e",
         "filename": "src/compiler/verifier.cc",
         "patchSetId": 5
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "473e857e_b5b790cb",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-02-12T12:36:13Z",
+      "side": 1,
+      "message": "Yes, it could be a HeapConstant (optimized_out Oddball). I\u0027ve also seen JSLoadGlobal (I think) and HeapNumber.\n\nSo I\u0027ve partially addressed the comment, in that on the InterpretedFunction path, it cannot be a kStateValues but the above provisos still exist.\n\nFor the non-InterpretedFunction frames case, I think the comment was wrong, since we were attaching empty StateValues to it.",
+      "parentUuid": "b25fced0_de9a1c2e",
+      "revId": "0683755435e8ecf7fdba03a69f9b2ccd4ebc6231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55e08a36_e74bfbc2",
         "filename": "test/unittests/compiler/backend/instruction-selector-unittest.cc",
         "patchSetId": 5
@@ -73,6 +133,24 @@
       "revId": "0683755435e8ecf7fdba03a69f9b2ccd4ebc6231",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "624135c5_96cf1039",
+        "filename": "test/unittests/compiler/backend/instruction-selector-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-02-12T12:36:13Z",
+      "side": 1,
+      "message": "Yes these changes are here because the verifier is now more strict.\n\nPreviously you could add an empty TypedStateValues for stack input, which the verifier will now disallow.\n\nAnd in the other function it added a TypedStateValues with two inputs to the stack input of InterpretedFrame, which is also now prohibited.",
+      "parentUuid": "55e08a36_e74bfbc2",
+      "revId": "0683755435e8ecf7fdba03a69f9b2ccd4ebc6231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
