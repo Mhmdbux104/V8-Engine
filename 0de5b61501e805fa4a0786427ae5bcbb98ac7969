@@ -16,6 +16,24 @@
       "revId": "0de5b61501e805fa4a0786427ae5bcbb98ac7969",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e35fc80b_7481ed3b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-02-12T15:31:28Z",
+      "side": 1,
+      "message": "There is no tracking bug, I have a design doc though: https://docs.google.com/document/d/15SQV4xOhD3K0omGJKM-Nn8QEaskH7Ir1VYJb9_5SjuM/edit",
+      "parentUuid": "7e15a2a9_4d51ce5c",
+      "revId": "0de5b61501e805fa4a0786427ae5bcbb98ac7969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
