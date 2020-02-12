@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b3ae27ee_9cd7e121",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3064,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-12T13:10:46Z",
+      "side": 1,
+      "message": "Would it make sense to DCHECK against the values inside .size() here as well as in the verifier (so essentially preserve the DCHECK identically to before your patch)?",
+      "parentUuid": "f9207831_a48484af",
+      "revId": "0683755435e8ecf7fdba03a69f9b2ccd4ebc6231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bad08a8c_7eebcbdd",
         "filename": "src/compiler/verifier.cc",
         "patchSetId": 5
