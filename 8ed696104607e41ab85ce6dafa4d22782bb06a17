@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7db24535_33a8578a",
+        "filename": "src/builtins/promise-reaction-job.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-02-12T16:40:47Z",
+      "side": 1,
+      "message": "nit: Making Undefined the second case instead of the third is a bit better for performance, since Torque checks the cases in order except for the last one, which doesn\u0027t need any checking, and checking for Undefined is faster than checking for PromiseCapability (an identity check is faster than a map or instance type check).",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 9
+      },
+      "revId": "8ed696104607e41ab85ce6dafa4d22782bb06a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
