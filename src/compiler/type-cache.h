@@ -69,6 +69,7 @@ class V8_EXPORT_PRIVATE TypeCache final {
   Type const kInteger = CreateRange(-V8_INFINITY, V8_INFINITY);
   Type const kIntegerOrMinusZero =
       Type::Union(kInteger, Type::MinusZero(), zone());
+  Type const kIntegerOrNaN = Type::Union(kInteger, Type::NaN(), zone());
   Type const kIntegerOrMinusZeroOrNaN =
       Type::Union(kIntegerOrMinusZero, Type::NaN(), zone());
   Type const kPositiveInteger = CreateRange(0.0, V8_INFINITY);
