@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "54b284da_a424dc42",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-12T14:14:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f338cbe1_aae44baa",
+      "range": {
+        "startLine": 13,
+        "startChar": 12,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "de1bc31f1d0f612033b100bfb6de4ca435376950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59409552_28b17e9b",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 24
@@ -45,6 +69,30 @@
       "revId": "de1bc31f1d0f612033b100bfb6de4ca435376950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a8dca6f_887e5cbb",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-12T14:14:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59409552_28b17e9b",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 54
+      },
+      "revId": "de1bc31f1d0f612033b100bfb6de4ca435376950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4df8ac1a_a17e4724",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-12T14:14:21Z",
+      "side": 1,
+      "message": "Explained this with an example. It\u0027s not an API limit, but if you use such a helper function which always passes the same offsets, this implies having them for all custom embedder types.",
+      "parentUuid": "24d7aa5c_3db143c0",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 11
+      },
+      "revId": "de1bc31f1d0f612033b100bfb6de4ca435376950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50c93de2_372dca5b",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 24
@@ -91,6 +163,30 @@
       "revId": "de1bc31f1d0f612033b100bfb6de4ca435376950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd898a8c_04602b29",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-12T14:14:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50c93de2_372dca5b",
+      "range": {
+        "startLine": 29,
+        "startChar": 13,
+        "endLine": 32,
+        "endChar": 80
+      },
+      "revId": "de1bc31f1d0f612033b100bfb6de4ca435376950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "53890c0b_8dbe1e61",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-12T14:14:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d07ae742_dd5ff244",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 13
+      },
+      "revId": "de1bc31f1d0f612033b100bfb6de4ca435376950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "055e70e5_8d699ad6",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 24
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "21ceaa32_a7e69c12",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-12T14:14:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "055e70e5_8d699ad6",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 0
+      },
+      "revId": "de1bc31f1d0f612033b100bfb6de4ca435376950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9668e468_8675721b",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 24
@@ -160,6 +304,30 @@
       "revId": "de1bc31f1d0f612033b100bfb6de4ca435376950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf2db7a5_5fd2e0e9",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-12T14:14:21Z",
+      "side": 1,
+      "message": "This is not a hard limit actually. I\u0027ll put it back in the backend where it\u0027s used.",
+      "parentUuid": "9668e468_8675721b",
+      "range": {
+        "startLine": 294,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 47
+      },
+      "revId": "de1bc31f1d0f612033b100bfb6de4ca435376950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
