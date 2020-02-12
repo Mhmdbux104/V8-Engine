@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c11bf99_99d2f192",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-12T15:54:09Z",
+      "side": 1,
+      "message": "Bug: v8:9706, chromium:XXX",
+      "revId": "557455977a6fa6ff8188bad0baca3f234b62cb7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7c08c7e_3bbed459",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-12T15:54:09Z",
+      "side": 1,
+      "message": "While you are here, please remove the root_mask-related stuff as well:\n  internal::Address root \u003d GetRootFromOnHeapAddress(heap_object_ptr);\n  return root + static_cast\u003c\u003e(...);",
+      "revId": "557455977a6fa6ff8188bad0baca3f234b62cb7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
