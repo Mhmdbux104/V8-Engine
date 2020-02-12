@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c225bfe_266f0807",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3064,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-12T11:42:11Z",
+      "side": 1,
+      "message": "This is now redundant with the above (it calls info-\u003eparameter_count() underneath). Same with local_count.",
+      "revId": "0683755435e8ecf7fdba03a69f9b2ccd4ebc6231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bad08a8c_7eebcbdd",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-12T11:42:11Z",
+      "side": 1,
+      "message": "Has this comment been fully addressed? Should it be removed?",
+      "range": {
+        "startLine": 568,
+        "startChar": 53,
+        "endLine": 571,
+        "endChar": 26
+      },
+      "revId": "0683755435e8ecf7fdba03a69f9b2ccd4ebc6231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b25fced0_de9a1c2e",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-12T11:42:11Z",
+      "side": 1,
+      "message": "Out of curiosity, do you know what other opcodes are possible here besides kStateValues and kTypedStateValues?",
+      "revId": "0683755435e8ecf7fdba03a69f9b2ccd4ebc6231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
