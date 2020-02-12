@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "5c557bd6_404234f2",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3064,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-02-12T13:33:15Z",
+      "side": 1,
+      "message": "I guess it could, except the verifier is going to do this all the time (when enabled). I guess that\u0027s a question I\u0027d ask Georg. Do we prefer to test things separately than just with  --turbo-verify?",
+      "parentUuid": "b3ae27ee_9cd7e121",
+      "revId": "0683755435e8ecf7fdba03a69f9b2ccd4ebc6231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bad08a8c_7eebcbdd",
         "filename": "src/compiler/verifier.cc",
         "patchSetId": 5
