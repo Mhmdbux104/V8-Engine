@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "feaca293_a8a8a148",
+        "filename": "AUTHORS",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-02-12T20:02:17Z",
+      "side": 1,
+      "message": "nit: alpha sort... at least most names here are sorted.",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 36
+      },
+      "revId": "b34e76f805eaed4be86a4095c0424351683d4785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e5444bf_5503b938",
+        "filename": "gni/v8.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-02-12T20:02:17Z",
+      "side": 1,
+      "message": "Isn\u0027t what we need to remove dependent on symbol_level?",
+      "range": {
+        "startLine": 123,
+        "startChar": 25,
+        "endLine": 123,
+        "endChar": 67
+      },
+      "revId": "b34e76f805eaed4be86a4095c0424351683d4785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
