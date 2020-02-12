@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8e8b7cb0_ee68b6ab",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-12T11:44:11Z",
+      "side": 1,
+      "message": "Please add a DisallowHeapAllocation here, to protect the raw pointer.",
+      "parentUuid": "bd9ca269_a02521d1",
+      "revId": "b02a75ef67e264dcc91ce81f1c60f6460370fcdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d861e56_bcced120",
         "filename": "src/logging/log.cc",
         "patchSetId": 3

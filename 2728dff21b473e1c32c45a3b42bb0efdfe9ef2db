@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d56f1845_b0bd0530",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-12T11:44:11Z",
+      "side": 1,
+      "message": "nit: unneeded; Handle does have a default ctor without args.\n\nThat said: couldn\u0027t you replace this and the next three lines with the following?\n\n  Handle\u003cMap\u003e map \u003d receiver_map();  // Might be empty.",
+      "range": {
+        "startLine": 99,
+        "startChar": 17,
+        "endLine": 99,
+        "endChar": 35
+      },
+      "revId": "2728dff21b473e1c32c45a3b42bb0efdfe9ef2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7f28fe6_103d3f92",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1672,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-12T11:44:11Z",
+      "side": 1,
+      "message": "More wishful thinking, eh?",
+      "range": {
+        "startLine": 1672,
+        "startChar": 2,
+        "endLine": 1672,
+        "endChar": 31
+      },
+      "revId": "2728dff21b473e1c32c45a3b42bb0efdfe9ef2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e459845d_bb5462e7",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5173,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-12T11:44:11Z",
+      "side": 1,
+      "message": "nit: unneeded arguments",
+      "range": {
+        "startLine": 5173,
+        "startChar": 43,
+        "endLine": 5173,
+        "endChar": 72
+      },
+      "revId": "2728dff21b473e1c32c45a3b42bb0efdfe9ef2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "532cd2f8_7bb0cdad",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5175,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-12T11:44:11Z",
+      "side": 1,
+      "message": "nit: just use the \"handle\" shorthand",
+      "range": {
+        "startLine": 5175,
+        "startChar": 17,
+        "endLine": 5175,
+        "endChar": 35
+      },
+      "revId": "2728dff21b473e1c32c45a3b42bb0efdfe9ef2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c42494a_85b4fe36",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-12T11:44:11Z",
+      "side": 1,
+      "message": "nit: handle",
+      "range": {
+        "startLine": 598,
+        "startChar": 39,
+        "endLine": 598,
+        "endChar": 50
+      },
+      "revId": "2728dff21b473e1c32c45a3b42bb0efdfe9ef2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efd1271b_976342c3",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-12T11:44:11Z",
+      "side": 1,
+      "message": "nit: unneeded",
+      "range": {
+        "startLine": 599,
+        "startChar": 38,
+        "endLine": 599,
+        "endChar": 52
+      },
+      "revId": "2728dff21b473e1c32c45a3b42bb0efdfe9ef2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dca2140_5c5ce1a4",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-12T11:44:11Z",
+      "side": 1,
+      "message": "nit: unneeded",
+      "range": {
+        "startLine": 664,
+        "startChar": 26,
+        "endLine": 664,
+        "endChar": 40
+      },
+      "revId": "2728dff21b473e1c32c45a3b42bb0efdfe9ef2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ccf1eae_b8bb3486",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-12T11:44:11Z",
+      "side": 1,
+      "message": "nit: handle",
+      "range": {
+        "startLine": 667,
+        "startChar": 17,
+        "endLine": 667,
+        "endChar": 28
+      },
+      "revId": "2728dff21b473e1c32c45a3b42bb0efdfe9ef2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "932d2043_5e1f9aaf",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-12T11:44:11Z",
+      "side": 1,
+      "message": "nit: handle",
+      "range": {
+        "startLine": 669,
+        "startChar": 17,
+        "endLine": 669,
+        "endChar": 31
+      },
+      "revId": "2728dff21b473e1c32c45a3b42bb0efdfe9ef2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5937d206_c0613c14",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-12T11:44:11Z",
+      "side": 1,
+      "message": "nit: handle",
+      "range": {
+        "startLine": 671,
+        "startChar": 26,
+        "endLine": 671,
+        "endChar": 37
+      },
+      "revId": "2728dff21b473e1c32c45a3b42bb0efdfe9ef2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
