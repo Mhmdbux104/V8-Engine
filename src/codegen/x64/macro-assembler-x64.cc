@@ -34,6 +34,16 @@
 namespace v8 {
 namespace internal {
 
+#ifdef V8_REVERSE_JSARGS
+Operand StackArgumentsAccessor::GetArgumentOperand(int index) {
+  DCHECK_GE(index, 0);
+  int receiver = (receiver_mode_ == ARGUMENTS_CONTAIN_RECEIVER) ? 1 : 0;
+  int displacement_to_first_argument =
+      base_reg_ == rsp ? kPCOnStackSize : kFPOnStackSize + kPCOnStackSize;
+  return Operand(base_reg_, displacement_to_first_argument +
+                                (1 - receiver + index) * kSystemPointerSize);
+}
+#else
 Operand StackArgumentsAccessor::GetArgumentOperand(int index) {
   DCHECK_GE(index, 0);
   int receiver = (receiver_mode_ == ARGUMENTS_CONTAIN_RECEIVER) ? 1 : 0;
@@ -57,6 +67,7 @@ Operand StackArgumentsAccessor::GetArgumentOperand(int index) {
                        (receiver - 1 - index) * kSystemPointerSize);
   }
 }
+#endif
 
 void MacroAssembler::Load(Register destination, ExternalReference source) {
   if (root_array_available_ && options().enable_root_array_delta_access) {
