@@ -22,6 +22,30 @@
       "revId": "8ed696104607e41ab85ce6dafa4d22782bb06a17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6a5b2b8_f629057c",
+        "filename": "src/builtins/promise-reaction-job.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-12T17:09:36Z",
+      "side": 1,
+      "message": "Thanks for the explanation! Done.",
+      "parentUuid": "7db24535_33a8578a",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 9
+      },
+      "revId": "8ed696104607e41ab85ce6dafa4d22782bb06a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
