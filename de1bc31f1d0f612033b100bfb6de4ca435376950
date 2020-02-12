@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "1e306bca_44741e3e",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-12T14:38:28Z",
+      "side": 1,
+      "message": "I don\u0027t understand the new name. The value of that type is not a pointer to a wrapper, it\u0027s the pointer that had been wrapped. Or am I missing something?",
+      "parentUuid": "53890c0b_8dbe1e61",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 13
+      },
+      "revId": "de1bc31f1d0f612033b100bfb6de4ca435376950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "055e70e5_8d699ad6",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 24
