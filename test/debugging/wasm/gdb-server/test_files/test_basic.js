@@ -11,7 +11,7 @@ builder.addFunction('mul', kSig_i_ii)
 .addBody([
   kExprLocalGet, 0, // local.get i0
   kExprLocalGet, 1, // local.get i1
-  kExprI32Mul]) // i32.sub i0 i1
+  kExprI32Mul])     // i32.mul i0 i1
 .exportFunc();
 
 const instance = builder.instantiate();
@@ -23,12 +23,9 @@ function f() {
 }
 
 try {
-    let i = 0;
-    for (let i = 0; i < 100000; i++) {
-        let val = f();
-        print(val);
-    }
+  let val = f();
+  f();
 }
 catch (e) {
-    print('*exception:* ' + e);
+  print('*exception:* ' + e);
 }
