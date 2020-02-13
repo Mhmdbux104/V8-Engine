@@ -43,9 +43,10 @@ std::string Mem2Hex(const std::string& str);
 // with 64 bits, where the first 32 bits identify the module id:
 //
 // 63             32               0
-// +---------------+---------------+
-// |   module_id   |     offset    |
-// +---------------+---------------+
+// +--------------------+--------------------+
+// |     module_id      |       offset       |
+// +--------------------+--------------------+
+//  <----- 32 bit -----> <----- 32 bit ----->
 class wasm_addr_t {
  public:
   wasm_addr_t(uint32_t module_id, uint32_t offset)
