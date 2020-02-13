@@ -46,6 +46,30 @@
       "revId": "3b48db40ad6454e4ff48365636d4521062aee044",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "601fcbac_7452755f",
+        "filename": "src/snapshot/startup-deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-13T06:20:28Z",
+      "side": 1,
+      "message": "If this is an important assumption you could add a DCHECK. \n\nIn general there\u0027s mainly one strong reason to clear out fields at serialization-time, namely to ensure reproducible snapshots (for example, no raw pointers into the C++ address space).",
+      "parentUuid": "90c1aa5e_06f776dd",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 48
+      },
+      "revId": "3b48db40ad6454e4ff48365636d4521062aee044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
