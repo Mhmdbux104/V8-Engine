@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a51c94ab_590699c8",
+        "filename": "src/base/compiler-specific.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-13T22:36:14Z",
+      "side": 1,
+      "message": "nit: Could we just combine these two into one condition?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 34
+      },
+      "revId": "03e0d1d99b9f79277fbc4e459c60e5d8943ff6ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "504ec988_f42f7d85",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2796,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-13T22:36:14Z",
+      "side": 1,
+      "message": "Can you add a comment to say that this is performance critical, pointing at some bug or performance results if possible?",
+      "revId": "03e0d1d99b9f79277fbc4e459c60e5d8943ff6ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
