@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3cd80c0_7f97b27b",
+        "filename": "test/mjsunit/regress/wasm/regress-1051912.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-13T19:08:20Z",
+      "side": 1,
+      "message": "We usually just load the existing wasm-module-builder.js file, see other regression tests, e.g. https://cs.chromium.org/chromium/src/v8/test/mjsunit/regress/wasm/regress-1048241.js?l\u003d7\u0026rcl\u003d7db08fd904cd4cf55484937129f3b9e581504cef",
+      "revId": "fcd1e52cd9c75735ebece18f72d53566223adfd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
