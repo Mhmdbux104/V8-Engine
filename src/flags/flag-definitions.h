@@ -1480,7 +1480,7 @@ DEFINE_DEBUG_BOOL(trace_wasm_instances, false,
 #ifdef V8_ENABLE_WASM_GDB_REMOTE_DEBUGGING
 // Flags for Wasm GDB remote debugging.
 #define DEFAULT_WASM_GDB_REMOTE_PORT 8765
-DEFINE_BOOL(wasm_gdb_remote, false,
+DEFINE_BOOL(wasm_gdb_remote, true,
             "enable GDB-remote for WebAssembly debugging")
 DEFINE_INT(wasm_gdb_remote_port, DEFAULT_WASM_GDB_REMOTE_PORT,
            "default port for WebAssembly debugging with LLDB.")
