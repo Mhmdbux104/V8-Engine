@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e689cd34_b21abf2a",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-13T09:29:22Z",
+      "side": 1,
+      "message": "To avoid confusion \"this static array.\"",
+      "range": {
+        "startLine": 800,
+        "startChar": 20,
+        "endLine": 800,
+        "endChar": 35
+      },
+      "revId": "8c1fae8f49bb70dd6d45491a384643634c9239a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3dbca1e_85f465be",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-13T09:29:22Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 817,
+        "startChar": 20,
+        "endLine": 817,
+        "endChar": 35
+      },
+      "revId": "8c1fae8f49bb70dd6d45491a384643634c9239a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
