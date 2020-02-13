@@ -45,7 +45,7 @@ FactoryBase<OffThreadFactory>::NewHeapNumber<AllocationType::kOld>();
 template <typename Impl>
 HandleFor<Impl, Struct> FactoryBase<Impl>::NewStruct(
     InstanceType type, AllocationType allocation) {
-  Map map = Map::GetStructMap(read_only_roots(), type);
+  Map map = Map::GetInstanceTypeMap(read_only_roots(), type);
   int size = map.instance_size();
   HeapObject result = AllocateRawWithImmortalMap(size, allocation, map);
   HandleFor<Impl, Struct> str = handle(Struct::cast(result), isolate());
