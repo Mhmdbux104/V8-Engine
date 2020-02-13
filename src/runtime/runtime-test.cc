@@ -160,43 +160,106 @@ RUNTIME_FUNCTION(Runtime_ConstructSlicedString) {
   return *sliced_string;
 }
 
-RUNTIME_FUNCTION(Runtime_DeoptimizeFunction) {
-  HandleScope scope(isolate);
-  DCHECK_EQ(1, args.length());
+namespace {
 
-  // This function is used by fuzzers to get coverage in compiler.
-  // Ignore calls on non-function objects to avoid runtime errors.
-  CONVERT_ARG_HANDLE_CHECKED(Object, function_object, 0);
-  if (!function_object->IsJSFunction()) {
+// Does nothing if deoptimization did not occur.
+Object DeoptimizeFunctionIfOptimized(Isolate* isolate,
+                                     Handle<Object> maybe_function) {
+  if (maybe_function.is_null() || !maybe_function->IsJSFunction() ||
+      !Handle<JSFunction>::cast(maybe_function)->IsOptimized()) {
+    // There is no function we could deoptimize.
     return ReadOnlyRoots(isolate).undefined_value();
   }
-  Handle<JSFunction> function = Handle<JSFunction>::cast(function_object);
 
-  // If the function is not optimized, just return.
-  if (!function->IsOptimized()) return ReadOnlyRoots(isolate).undefined_value();
-
+  Handle<JSFunction> function = Handle<JSFunction>::cast(maybe_function);
+  DCHECK(function->IsOptimized());
   Deoptimizer::DeoptimizeFunction(*function);
 
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
+// Throws an exception if deoptimization did not occur.
+Object DeoptimizeFunctionChecked(Isolate* isolate,
+                                 Handle<Object> maybe_function) {
+  if (maybe_function.is_null() || !maybe_function->IsJSFunction() ||
+      !Handle<JSFunction>::cast(maybe_function)->IsOptimized()) {
+    // There is no function we could deoptimize.
+    return isolate->Throw(*isolate->factory()->NewStringFromAsciiChecked(
+        "Deoptimization requested by unoptimized function"));
+  }
+
+  Handle<JSFunction> function = Handle<JSFunction>::cast(maybe_function);
+  DCHECK(function->IsOptimized());
+  Deoptimizer::DeoptimizeFunction(*function);
+
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
+}  // namespace
+
+// TODO(v8:10195): Tests using this function should be audited and switched
+// over to DeoptimizeFunctionChecked, if possible. This function should only be
+// used if the test is still valid if no deoptimization actually occurs. Once
+// all tests are migrated, names should switch:
+// - DeoptimizeFunction -> DeoptimizeFunctionIfOptimized
+// - DeoptimizeFunctionChecked -> DeoptimizeFunction
+RUNTIME_FUNCTION(Runtime_DeoptimizeFunction) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(Object, maybe_function, 0);
+  return DeoptimizeFunctionIfOptimized(isolate, maybe_function);
+}
+
+RUNTIME_FUNCTION(Runtime_DeoptimizeFunctionChecked) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(Object, maybe_function, 0);
+
+  if (FLAG_fuzzing) {
+    // While fuzzing, do nothing. Fuzzers mutate our JS tests randomly,
+    // including calls to this function.
+    return DeoptimizeFunctionIfOptimized(isolate, maybe_function);
+  } else {
+    // Tests that call this should be able to rely on a deopt happening.
+    return DeoptimizeFunctionChecked(isolate, maybe_function);
+  }
+}
+
+// TODO(v8:10195): Tests using this function should be audited and switched
+// over to DeoptimizeNowChecked, if possible. This function should only be used
+// if the test is still valid if no deoptimization actually occurs. Once all
+// tests are migrated, names should switch:
+// - DeoptimizeNow -> DeoptimizeNowIfOptimized
+// - DeoptimizeNowChecked -> DeoptimizeNow
 RUNTIME_FUNCTION(Runtime_DeoptimizeNow) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
 
-  Handle<JSFunction> function;
+  // Find the JavaScript function on the top of the stack.
+  Handle<JSFunction> maybe_function;
+  JavaScriptFrameIterator it(isolate);
+  if (!it.done()) maybe_function = handle(it.frame()->function(), isolate);
+
+  return DeoptimizeFunctionIfOptimized(isolate, maybe_function);
+}
+
+RUNTIME_FUNCTION(Runtime_DeoptimizeNowChecked) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
 
   // Find the JavaScript function on the top of the stack.
+  Handle<JSFunction> maybe_function;
   JavaScriptFrameIterator it(isolate);
-  if (!it.done()) function = handle(it.frame()->function(), isolate);
-  if (function.is_null()) return ReadOnlyRoots(isolate).undefined_value();
+  if (!it.done()) maybe_function = handle(it.frame()->function(), isolate);
 
-  // If the function is not optimized, just return.
-  if (!function->IsOptimized()) return ReadOnlyRoots(isolate).undefined_value();
-
-  Deoptimizer::DeoptimizeFunction(*function);
-
-  return ReadOnlyRoots(isolate).undefined_value();
+  if (FLAG_fuzzing) {
+    // While fuzzing, do nothing. Fuzzers mutate our JS tests randomly,
+    // including calls to this function.
+    return DeoptimizeFunctionIfOptimized(isolate, maybe_function);
+  } else {
+    // Tests that call this should be able to rely on a deopt happening.
+    return DeoptimizeFunctionChecked(isolate, maybe_function);
+  }
 }
 
 RUNTIME_FUNCTION(Runtime_RunningInSimulator) {
