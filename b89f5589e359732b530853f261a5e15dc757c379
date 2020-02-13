@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82da9b34_a7aed9b1",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-02-13T09:27:12Z",
+      "side": 1,
+      "message": "Why not combine this check into the if above, which checks increment_type.Is(typer_-\u003ecache_-\u003ekInteger). The normal phi typing should also work in this case.\nIf we had a type for finite integers, that is, excluding the infinities, then we could just check for it with increment_type.Is(typer_-\u003ecache_-\u003ekFiniteInteger). That would just be a range type from the smallest finite double to the biggest finite double I think.",
+      "range": {
+        "startLine": 879,
+        "startChar": 2,
+        "endLine": 882,
+        "endChar": 3
+      },
+      "revId": "b89f5589e359732b530853f261a5e15dc757c379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
