@@ -853,6 +853,8 @@ Reduction MachineOperatorReducer::Reduce(Node* node) {
       }
       break;
     }
+    case IrOpcode::kBranch:
+      return ReduceBranch(node);
     default:
       break;
   }
@@ -1676,6 +1678,33 @@ Reduction MachineOperatorReducer::ReduceFloat64RoundDown(Node* node) {
   Float64Matcher m(node->InputAt(0));
   if (m.HasValue()) {
     return ReplaceFloat64(std::floor(m.Value()));
+  }
+  return NoChange();
+}
+
+Reduction MachineOperatorReducer::ReduceBranch(Node* node) {
+  DCHECK_EQ(IrOpcode::kBranch, node->opcode());
+  DCHECK_EQ(node->op()->ValueInputCount(), 1);
+  // This reducer only applies operator reductions to the branch condition.
+  // Reductions involving control flow happen elsewhere.
+  NodeMatcher condition(NodeProperties::GetValueInput(node, 0));
+  if (condition.IsWord32And()) {
+    Uint32BinopMatcher mand(condition.node());
+    if ((mand.left().IsWord32Shr() || mand.left().IsWord32Sar()) &&
+        mand.right().HasValue()) {
+      Uint32BinopMatcher mshift(mand.left().node());
+      // Branch condition (x >> K1) & K2 => x & (K2 << K1)
+      if (mshift.right().HasValue()) {
+        auto shift_bits = mshift.right().Value();
+        auto mask = mand.right().Value();
+        // Make sure that we won't shift data off the end.
+        if (shift_bits <= base::bits::CountLeadingZeros(mask)) {
+          NodeProperties::ReplaceValueInput(
+              node, Word32And(mshift.left().node(), mask << shift_bits), 0);
+          return Changed(node);
+        }
+      }
+    }
   }
   return NoChange();
 }
