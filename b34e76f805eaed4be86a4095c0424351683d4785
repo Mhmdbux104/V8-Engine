@@ -93,6 +93,30 @@
       "revId": "b34e76f805eaed4be86a4095c0424351683d4785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e6503f3_c5523be3",
+        "filename": "gni/v8.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-02-13T15:42:31Z",
+      "side": 1,
+      "message": "I was just not sure if \"//build/config/compiler:default_symbols\" is set independent of the value of symbol_level. I thought it might be one off compiler:no_symbols compiler:minimal_symbols or compiler:symbols already - and that you might need to remove that specific setting.\n\nBut it\u0027s fine if it works for you.",
+      "parentUuid": "255e46ff_81db3beb",
+      "range": {
+        "startLine": 123,
+        "startChar": 25,
+        "endLine": 123,
+        "endChar": 67
+      },
+      "revId": "b34e76f805eaed4be86a4095c0424351683d4785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
