@@ -169,7 +169,7 @@ class WasmStackFrame : public StackFrameBase {
 
   Handle<Object> GetFileName() override { return Null(); }
   Handle<Object> GetFunctionName() override;
-  Handle<Object> GetScriptNameOrSourceUrl() override { return Null(); }
+  Handle<Object> GetScriptNameOrSourceUrl() override;
   Handle<Object> GetMethodName() override { return Null(); }
   Handle<Object> GetTypeName() override { return Null(); }
   Handle<Object> GetWasmModuleName() override;
@@ -219,7 +219,6 @@ class AsmJsWasmStackFrame : public WasmStackFrame {
   Handle<Object> GetFunction() const override;
 
   Handle<Object> GetFileName() override;
-  Handle<Object> GetScriptNameOrSourceUrl() override;
 
   int GetPosition() const override;
   int GetLineNumber() override;
