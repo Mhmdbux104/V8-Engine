@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce49a230_cb723613",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-13T10:09:48Z",
+      "side": 1,
+      "message": "Almost certainly yes, the if (current_offset \u003d\u003d current_loop.header_offset) should likely be a while (current_offset \u003d\u003d current_loop.header_offset)",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 73
+      },
+      "revId": "2ae1f7383d86d83aac5ded698e718514cc9b9f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f18deb27_a768219b",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-13T10:09:48Z",
+      "side": 1,
+      "message": "Should this be 0 (for no loop)?",
+      "range": {
+        "startLine": 606,
+        "startChar": 16,
+        "endLine": 606,
+        "endChar": 18
+      },
+      "revId": "2ae1f7383d86d83aac5ded698e718514cc9b9f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1526a917_b51cae28",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-13T10:09:48Z",
+      "side": 1,
+      "message": "the loop level could be encoded in loop_end_to_header",
+      "range": {
+        "startLine": 617,
+        "startChar": 12,
+        "endLine": 617,
+        "endChar": 30
+      },
+      "revId": "2ae1f7383d86d83aac5ded698e718514cc9b9f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8b82646_509e68dc",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-13T10:09:48Z",
+      "side": 1,
+      "message": "this won\u0027t necessarily be zero, e.g.\n\n   .\u003e header\n   | .\u003e header\n   | |\n   | |  \u003c--offset\n   | |\n   | | .\u003e header\n   | | |\n   | | | .\u003e header  \u003c--loop_end_to_header\n   | | | |\n   | | | `- end\n   | | |\n   | | `- end\n   | `- end\n   `- end\n\nSimilarly to the above comment, parent_offset should include the loop level",
+      "range": {
+        "startLine": 636,
+        "startChar": 10,
+        "endLine": 636,
+        "endChar": 12
+      },
+      "revId": "2ae1f7383d86d83aac5ded698e718514cc9b9f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
