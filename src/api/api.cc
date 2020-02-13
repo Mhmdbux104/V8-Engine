@@ -8654,6 +8654,7 @@ void Isolate::RunMicrotasks() {
   DCHECK_NE(MicrotasksPolicy::kScoped, GetMicrotasksPolicy());
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->default_microtask_queue()->RunMicrotasks(isolate);
+  isolate->ClearKeptObjects();
 }
 
 void Isolate::EnqueueMicrotask(Local<Function> v8_function) {

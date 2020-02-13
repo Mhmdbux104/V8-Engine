@@ -3933,6 +3933,7 @@ void Isolate::FireCallCompletedCallback(MicrotaskQueue* microtask_queue) {
 
   if (run_microtasks) {
     microtask_queue->RunMicrotasks(this);
+    ClearKeptObjects();
   }
 
   if (call_completed_callbacks_.empty()) return;
