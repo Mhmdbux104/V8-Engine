@@ -268,7 +268,7 @@ class NodeBase {
   }
 
   NodeBase() {
-    DCHECK_EQ(offsetof(NodeBase, object_), 0);
+    DCHECK_EQ(offsetof(NodeBase, data_.object), 0);
     DCHECK_EQ(offsetof(NodeBase, class_id_), Internals::kNodeClassIdOffset);
     DCHECK_EQ(offsetof(NodeBase, flags_), Internals::kNodeFlagsOffset);
   }
@@ -290,9 +290,8 @@ class NodeBase {
   void Acquire(Object object) {
     DCHECK(!AsChild()->IsInUse());
     CheckFieldsAreCleared();
-    object_ = object.ptr();
+    data_.object = object.ptr();
     AsChild()->MarkAsUsed();
-    data_.parameter = nullptr;
     DCHECK(AsChild()->IsInUse());
   }
 
@@ -302,9 +301,9 @@ class NodeBase {
     DCHECK(!AsChild()->IsInUse());
   }
 
-  Object object() const { return Object(object_); }
-  FullObjectSlot location() { return FullObjectSlot(&object_); }
-  Handle<Object> handle() { return Handle<Object>(&object_); }
+  Object object() const { return Object(data_.object); }
+  FullObjectSlot location() { return FullObjectSlot(&data_.object); }
+  Handle<Object> handle() { return Handle<Object>(&data_.object); }
 
   uint8_t index() const { return index_; }
   void set_index(uint8_t value) { index_ = value; }
@@ -320,28 +319,18 @@ class NodeBase {
     return data_.next_free;
   }
 
-  void set_parameter(void* parameter) {
-    DCHECK(AsChild()->IsInUse());
-    data_.parameter = parameter;
-  }
-  void* parameter() const {
-    DCHECK(AsChild()->IsInUse());
-    return data_.parameter;
-  }
-
  protected:
   Child* AsChild() { return reinterpret_cast<Child*>(this); }
   const Child* AsChild() const { return reinterpret_cast<const Child*>(this); }
 
   void ClearFields() {
     // Zap the values for eager trapping.
-    object_ = kGlobalHandleZapValue;
+    data_.object = kGlobalHandleZapValue;
     class_id_ = v8::HeapProfiler::kPersistentHandleNoClassId;
     AsChild()->ClearImplFields();
   }
 
   void CheckFieldsAreCleared() {
-    DCHECK_EQ(kGlobalHandleZapValue, object_);
     DCHECK_EQ(v8::HeapProfiler::kPersistentHandleNoClassId, class_id_);
     AsChild()->CheckImplFieldsAreCleared();
   }
@@ -352,7 +341,10 @@ class NodeBase {
   // an Object. It is stored as a plain Address for convenience (smallest number
   // of casts), and because it is a private implementation detail: the public
   // interface provides type safety.
-  Address object_;
+  union {
+    Address object;
+    Child* next_free;
+  } data_;
 
   // Class id set by the embedder.
   uint16_t class_id_;
@@ -361,14 +353,6 @@ class NodeBase {
   uint8_t index_;
 
   uint8_t flags_;
-
-  // The meaning of this field depends on node state:
-  // - Node in free list: Stores next free node pointer.
-  // - Otherwise, specific to the node implementation.
-  union {
-    Child* next_free;
-    void* parameter;
-  } data_;
 };
 
 namespace {
@@ -410,12 +394,11 @@ class GlobalHandles::Node final : public NodeBase<GlobalHandles::Node> {
   void Zap() {
     DCHECK(IsInUse());
     // Zap the values for eager trapping.
-    object_ = kGlobalHandleZapValue;
+    data_.object = kGlobalHandleZapValue;
   }
 
   const char* label() const {
-    return state() == NORMAL ? reinterpret_cast<char*>(data_.parameter)
-                             : nullptr;
+    return state() == NORMAL ? reinterpret_cast<char*>(parameter_) : nullptr;
   }
 
   // State and flag accessors.
@@ -431,6 +414,16 @@ class GlobalHandles::Node final : public NodeBase<GlobalHandles::Node> {
   }
   void set_weakness_type(WeaknessType weakness_type) {
     flags_ = NodeWeaknessType::update(flags_, weakness_type);
+  }
+
+  void set_parameter(void* parameter) {
+    DCHECK(AsChild()->IsInUse());
+    parameter_ = parameter;
+  }
+
+  void* parameter() const {
+    DCHECK(AsChild()->IsInUse());
+    return parameter_;
   }
 
   bool IsWeak() const { return state() == WEAK; }
@@ -492,7 +485,7 @@ class GlobalHandles::Node final : public NodeBase<GlobalHandles::Node> {
                 v8::WeakCallbackType type) {
     DCHECK_NOT_NULL(phantom_callback);
     DCHECK(IsInUse());
-    CHECK_NE(object_, kGlobalHandleZapValue);
+    CHECK_NE(data_.object, kGlobalHandleZapValue);
     set_state(WEAK);
     switch (type) {
       case v8::WeakCallbackType::kParameter:
@@ -511,7 +504,7 @@ class GlobalHandles::Node final : public NodeBase<GlobalHandles::Node> {
 
   void MakeWeak(Address** location_addr) {
     DCHECK(IsInUse());
-    CHECK_NE(object_, kGlobalHandleZapValue);
+    CHECK_NE(data_.object, kGlobalHandleZapValue);
     set_state(WEAK);
     set_weakness_type(PHANTOM_WEAK_RESET_HANDLE);
     set_parameter(location_addr);
@@ -528,7 +521,7 @@ class GlobalHandles::Node final : public NodeBase<GlobalHandles::Node> {
 
   void AnnotateStrongRetainer(const char* label) {
     DCHECK_EQ(state(), NORMAL);
-    data_.parameter = const_cast<char*>(label);
+    parameter_ = const_cast<char*>(label);
   }
 
   void CollectPhantomCallbackData(
@@ -599,9 +592,15 @@ class GlobalHandles::Node final : public NodeBase<GlobalHandles::Node> {
 
  private:
   // Fields that are not used for managing node memory.
-  void ClearImplFields() { weak_callback_ = nullptr; }
+  void ClearImplFields() {
+    parameter_ = nullptr;
+    weak_callback_ = nullptr;
+  }
 
-  void CheckImplFieldsAreCleared() { DCHECK_EQ(nullptr, weak_callback_); }
+  void CheckImplFieldsAreCleared() {
+    DCHECK_EQ(nullptr, parameter_);
+    DCHECK_EQ(nullptr, weak_callback_);
+  }
 
   // This stores three flags (independent, partially_dependent and
   // in_young_list) and a State.
@@ -611,6 +610,7 @@ class GlobalHandles::Node final : public NodeBase<GlobalHandles::Node> {
 
   // Handle specific callback - might be a weak reference in disguise.
   WeakCallbackInfo<void>::Callback weak_callback_;
+  void* parameter_;
 
   friend class NodeBase<Node>;
 
@@ -655,6 +655,16 @@ class GlobalHandles::TracedNode final
   bool is_on_stack() const { return IsOnStack::decode(flags_); }
   void set_is_on_stack(bool v) { flags_ = IsOnStack::update(flags_, v); }
 
+  void set_parameter(void* parameter) {
+    DCHECK(AsChild()->IsInUse());
+    parameter_ = parameter;
+  }
+
+  void* parameter() const {
+    DCHECK(AsChild()->IsInUse());
+    return parameter_;
+  }
+
   void SetFinalizationCallback(void* parameter,
                                WeakCallbackInfo<void>::Callback callback) {
     set_parameter(parameter);
@@ -662,7 +672,9 @@ class GlobalHandles::TracedNode final
   }
   bool HasFinalizationCallback() const { return callback_ != nullptr; }
 
-  void CopyObjectReference(const TracedNode& other) { object_ = other.object_; }
+  void CopyObjectReference(const TracedNode& other) {
+    data_.object = other.data_.object;
+  }
 
   void CollectPhantomCallbackData(
       std::vector<std::pair<TracedNode*, PendingPhantomCallback>>*
@@ -686,7 +698,7 @@ class GlobalHandles::TracedNode final
   void ResetPhantomHandle(HandleHolder handle_holder) {
     DCHECK(IsInUse());
     if (handle_holder == HandleHolder::kLive) {
-      Address** handle = reinterpret_cast<Address**>(data_.parameter);
+      Address** handle = reinterpret_cast<Address**>(parameter_);
       *handle = nullptr;
     }
     NodeSpace<TracedNode>::Release(this);
@@ -707,6 +719,7 @@ class GlobalHandles::TracedNode final
     set_root(true);
     // Nodes are black allocated for simplicity.
     set_markbit();
+    parameter_ = nullptr;
     callback_ = nullptr;
     set_is_on_stack(false);
     set_has_destructor(false);
@@ -715,10 +728,12 @@ class GlobalHandles::TracedNode final
   void CheckImplFieldsAreCleared() const {
     DCHECK(is_root());
     DCHECK(markbit());
+    DCHECK_NULL(parameter_);
     DCHECK_NULL(callback_);
   }
 
   WeakCallbackInfo<void>::Callback callback_;
+  void* parameter_;
 
   friend class NodeBase<GlobalHandles::TracedNode>;
 };
