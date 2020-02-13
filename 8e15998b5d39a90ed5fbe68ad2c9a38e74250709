@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00c5aa34_3a200992",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3153,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-02-13T22:55:41Z",
+      "side": 1,
+      "message": "nit: trailing _ on field name",
+      "revId": "8e15998b5d39a90ed5fbe68ad2c9a38e74250709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f37f52d_538552de",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3463,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-02-13T22:55:41Z",
+      "side": 1,
+      "message": "Why is FixedArrayBase special? This seems like it deserves a comment.",
+      "revId": "8e15998b5d39a90ed5fbe68ad2c9a38e74250709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d746434_d043372f",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3467,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-02-13T22:55:41Z",
+      "side": 1,
+      "message": "I see that HeapObject::SizeFromMap generally uses synchronized accessors to fetch length fields. Is there danger in using a normal unsynchronized accessor here?",
+      "revId": "8e15998b5d39a90ed5fbe68ad2c9a38e74250709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7103649d_8f049ba0",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3709,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-02-13T22:55:41Z",
+      "side": 1,
+      "message": "This case is missing the DCHECK from the non-indexed case",
+      "revId": "8e15998b5d39a90ed5fbe68ad2c9a38e74250709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3c0bdff_92f8f878",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4107,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-02-13T22:55:41Z",
+      "side": 1,
+      "message": "Would this catch union types including weak options, like `Map|weak Map`?",
+      "revId": "8e15998b5d39a90ed5fbe68ad2c9a38e74250709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7714d61d_8ae72b95",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-02-13T22:55:41Z",
+      "side": 1,
+      "message": "Elsewhere we use this pattern to get the most specific C++ type for a union:\n\n  base::Optional\u003cconst ClassType*\u003e class_type \u003d ClassSupertype();\n\n  std::string type \u003d\n      class_type ? (*class_type)-\u003eGetGeneratedTNodeTypeName() : \"Object\";",
+      "revId": "8e15998b5d39a90ed5fbe68ad2c9a38e74250709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
