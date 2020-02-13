@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "41017fd4_d76a4697",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3300,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-02-13T21:15:21Z",
+      "side": 1,
+      "message": "Thanks for letting me know. I went ahead and updated it since I\u0027m making more edits anyway.",
+      "parentUuid": "38cb85ab_438e2074",
+      "revId": "ba8b1bd38abcb6f670ad7d30afc57a77997e73b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "608d29f3_928028b0",
         "filename": "src/heap/factory.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "ba8b1bd38abcb6f670ad7d30afc57a77997e73b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "478bd09f_42c87911",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3305,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-02-13T21:15:21Z",
+      "side": 1,
+      "message": "Good point, that seems like much nicer behavior.",
+      "parentUuid": "608d29f3_928028b0",
+      "revId": "ba8b1bd38abcb6f670ad7d30afc57a77997e73b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "5d0049b9_700d8992",
+        "filename": "src/objects/debug-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-02-13T21:15:21Z",
+      "side": 1,
+      "message": "Good point, that makes this file much less cluttered.",
+      "parentUuid": "f3b4ac18_be396177",
+      "range": {
+        "startLine": 362,
+        "startChar": 28,
+        "endLine": 362,
+        "endChar": 67
+      },
+      "revId": "ba8b1bd38abcb6f670ad7d30afc57a77997e73b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "451f6987_d954be24",
         "filename": "src/objects/debug-objects.h",
         "patchSetId": 4
@@ -70,6 +130,24 @@
       "writtenOn": "2020-02-13T06:52:27Z",
       "side": 1,
       "message": "Why the synchronized variant? Honest question, I haven\u0027t seen it used before.\n\nEdit: Oh I see, because of HeapObject::SizeFromMap and CoverageInfo::BodyDescriptor::SizeOf? Possibly worth a comment explaining the reason is concurrent reads by GC.",
+      "revId": "ba8b1bd38abcb6f670ad7d30afc57a77997e73b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b4c8062_9729d26e",
+        "filename": "src/objects/debug-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-02-13T21:15:21Z",
+      "side": 1,
+      "message": "As I mentioned to Tobias in another comment thread, I don\u0027t know if this synchronized access is actually needed since these objects are never resized. I was just following patterns I saw in other classes. If you have any insight, I\u0027d appreciate it.",
+      "parentUuid": "451f6987_d954be24",
       "revId": "ba8b1bd38abcb6f670ad7d30afc57a77997e73b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "fa9b0bd2_0b65ea57",
+        "filename": "src/objects/debug-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-02-13T21:15:21Z",
+      "side": 1,
+      "message": "ClassNamePrint is the pattern used by DECL_PRINTER and the big macro-generated switch statement in objects-printer.cc.",
+      "parentUuid": "c9d85499_88db7f1d",
+      "revId": "ba8b1bd38abcb6f670ad7d30afc57a77997e73b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e02600d5_9e6a346f",
         "filename": "src/objects/debug-objects.tq",
         "patchSetId": 4
@@ -107,6 +203,24 @@
       "revId": "ba8b1bd38abcb6f670ad7d30afc57a77997e73b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47fadcd6_586c2b1c",
+        "filename": "src/objects/debug-objects.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-02-13T21:15:21Z",
+      "side": 1,
+      "message": "The generated code in Builtins_IncBlockCounter still benefits from the padding, even if we don\u0027t refer to kSlotIndexCountLog2 directly.\n\nWithout padding:\n\n486bdb0c        imul    rbx,rbx,0Ch\n8b4c1a0f        mov     ecx,dword ptr [rdx+rbx+0Fh]\n83c101          add     ecx,1\n894c1a0f        mov     dword ptr [rdx+rbx+0Fh],ecx\n\nWith padding:\n\n48c1e304        shl     rbx,4\n8b4c1a0f        mov     ecx,dword ptr [rdx+rbx+0Fh]\n83c101          add     ecx,1\n894c1a0f        mov     dword ptr [rdx+rbx+0Fh],ecx",
+      "parentUuid": "e02600d5_9e6a346f",
+      "revId": "ba8b1bd38abcb6f670ad7d30afc57a77997e73b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "fd34e266_ca7d5f68",
+        "filename": "src/objects/debug-objects.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-02-13T21:15:21Z",
+      "side": 1,
+      "message": "Good point, added.",
+      "parentUuid": "ad5285c0_fbcd86a5",
+      "revId": "ba8b1bd38abcb6f670ad7d30afc57a77997e73b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59289cd1_b51bf2da",
         "filename": "src/objects/objects-body-descriptors-inl.h",
         "patchSetId": 4
@@ -141,6 +273,24 @@
       "revId": "ba8b1bd38abcb6f670ad7d30afc57a77997e73b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0b0ebc5_67e68a6d",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-02-13T21:15:21Z",
+      "side": 1,
+      "message": "Great point. I also updated the others that used the same pattern.",
+      "parentUuid": "59289cd1_b51bf2da",
+      "revId": "ba8b1bd38abcb6f670ad7d30afc57a77997e73b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
