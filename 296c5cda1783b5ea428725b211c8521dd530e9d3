@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cdb7751_c422fb80",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-13T09:24:36Z",
+      "side": 1,
+      "message": "I think this is guaranteed.",
+      "range": {
+        "startLine": 152,
+        "startChar": 20,
+        "endLine": 152,
+        "endChar": 39
+      },
+      "revId": "296c5cda1783b5ea428725b211c8521dd530e9d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9603d79_0afc2d08",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1673,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-13T09:24:36Z",
+      "side": 1,
+      "message": "Same here. A Handle\u003cMap\u003e is either a null handle, or contains a valid Map pointer.",
+      "range": {
+        "startLine": 1673,
+        "startChar": 19,
+        "endLine": 1673,
+        "endChar": 37
+      },
+      "revId": "296c5cda1783b5ea428725b211c8521dd530e9d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
