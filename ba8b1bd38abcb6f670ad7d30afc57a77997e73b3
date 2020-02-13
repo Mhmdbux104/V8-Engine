@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38cb85ab_438e2074",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3300,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-13T06:52:27Z",
+      "side": 1,
+      "message": "Just fyi, the handle() isn\u0027t necessary:\n\n Handle\u003cCoverageInfo\u003e info(CoverageInfo::cast(result), isolate());\n\nNo action needed, marking as resolved.",
+      "revId": "ba8b1bd38abcb6f670ad7d30afc57a77997e73b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "608d29f3_928028b0",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3305,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-13T06:52:27Z",
+      "side": 1,
+      "message": "Thanks for documenting this subtle point.. These should never be part of snapshots but it\u0027d still be nice to fully initialize the objects. Could we zero out padding as well? I\u0027d be okay with zeroing the entire payload section, then initializing slots.",
+      "revId": "ba8b1bd38abcb6f670ad7d30afc57a77997e73b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3b4ac18_be396177",
+        "filename": "src/objects/debug-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-13T06:52:27Z",
+      "side": 1,
+      "message": "Perhaps add a helper method for this. Could be `SlotFieldOffset(int slot, int field_offset)` or similar.",
+      "range": {
+        "startLine": 362,
+        "startChar": 28,
+        "endLine": 362,
+        "endChar": 67
+      },
+      "revId": "ba8b1bd38abcb6f670ad7d30afc57a77997e73b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "451f6987_d954be24",
+        "filename": "src/objects/debug-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-13T06:52:27Z",
+      "side": 1,
+      "message": "Why the synchronized variant? Honest question, I haven\u0027t seen it used before.\n\nEdit: Oh I see, because of HeapObject::SizeFromMap and CoverageInfo::BodyDescriptor::SizeOf? Possibly worth a comment explaining the reason is concurrent reads by GC.",
+      "revId": "ba8b1bd38abcb6f670ad7d30afc57a77997e73b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9d85499_88db7f1d",
+        "filename": "src/objects/debug-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-13T06:52:27Z",
+      "side": 1,
+      "message": "Just `Print`? Or is ClassNamePrint a pattern?",
+      "revId": "ba8b1bd38abcb6f670ad7d30afc57a77997e73b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e02600d5_9e6a346f",
+        "filename": "src/objects/debug-objects.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-13T06:52:27Z",
+      "side": 1,
+      "message": "Is this still beneficial, given we no longer use kSlotIndexCountLog2-based offset calculation?",
+      "revId": "ba8b1bd38abcb6f670ad7d30afc57a77997e73b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad5285c0_fbcd86a5",
+        "filename": "src/objects/debug-objects.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-13T06:52:27Z",
+      "side": 1,
+      "message": "Do we have any verification (besides stale ptrs at runtime) that DATA_ONLY_VISITOR_ID_LIST objects actually contain no tagged ptrs? If not, please add a comment here.",
+      "revId": "ba8b1bd38abcb6f670ad7d30afc57a77997e73b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59289cd1_b51bf2da",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-13T06:52:27Z",
+      "side": 1,
+      "message": "nit: CoverageInfo::SizeFor makes it clear this is a static method.",
+      "revId": "ba8b1bd38abcb6f670ad7d30afc57a77997e73b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

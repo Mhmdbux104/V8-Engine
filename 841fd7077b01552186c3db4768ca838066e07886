@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5455bac_4352bf05",
+        "filename": "src/builtins/cast.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-13T06:52:27Z",
+      "side": 0,
+      "message": "Thanks 😎",
+      "revId": "841fd7077b01552186c3db4768ca838066e07886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
