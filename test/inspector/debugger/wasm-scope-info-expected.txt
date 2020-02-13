@@ -16,11 +16,13 @@ at func (0:69):
    globals: "global#0": 0 (number)
  - scope (local):
    locals: "0": 0 (number), "i32Arg": 4 (number), "local#1": 0 (number), "i64_local": 0 (number), "unicode☼f64": 0 (number)
-   stack: 
+   stack:
 at call_func (0:58):
  - scope (global):
    globals: "global#0": 0 (number)
  - scope (local):
+   locals: "arg#0": 4 (number), "local#1": 7.199999809265137 (number)
+   stack:
 at (anonymous) (0:17):
  - scope (global):
    -- skipped globals
@@ -38,6 +40,8 @@ at call_func (0:58):
  - scope (global):
    globals: "global#0": 0 (number)
  - scope (local):
+   locals: "arg#0": 4 (number), "local#1": 7.199999809265137 (number)
+   stack:
 at (anonymous) (0:17):
  - scope (global):
    -- skipped globals
@@ -50,11 +54,13 @@ at func (0:73):
    globals: "global#0": 0 (number)
  - scope (local):
    locals: "0": 0 (number), "i32Arg": 11 (number), "local#1": 0 (number), "i64_local": 0 (number), "unicode☼f64": 0 (number)
-   stack: 
+   stack:
 at call_func (0:58):
  - scope (global):
    globals: "global#0": 0 (number)
  - scope (local):
+   locals: "arg#0": 4 (number), "local#1": 7.199999809265137 (number)
+   stack:
 at (anonymous) (0:17):
  - scope (global):
    -- skipped globals
@@ -72,6 +78,8 @@ at call_func (0:58):
  - scope (global):
    globals: "global#0": 0 (number)
  - scope (local):
+   locals: "arg#0": 4 (number), "local#1": 7.199999809265137 (number)
+   stack:
 at (anonymous) (0:17):
  - scope (global):
    -- skipped globals
@@ -84,11 +92,13 @@ at func (0:77):
    globals: "global#0": 0 (number)
  - scope (local):
    locals: "0": 0 (number), "i32Arg": 11 (number), "local#1": 47 (number), "i64_local": 0 (number), "unicode☼f64": 0 (number)
-   stack: 
+   stack:
 at call_func (0:58):
  - scope (global):
    globals: "global#0": 0 (number)
  - scope (local):
+   locals: "arg#0": 4 (number), "local#1": 7.199999809265137 (number)
+   stack:
 at (anonymous) (0:17):
  - scope (global):
    -- skipped globals
@@ -106,6 +116,8 @@ at call_func (0:58):
  - scope (global):
    globals: "global#0": 0 (number)
  - scope (local):
+   locals: "arg#0": 4 (number), "local#1": 7.199999809265137 (number)
+   stack:
 at (anonymous) (0:17):
  - scope (global):
    -- skipped globals
@@ -118,11 +130,13 @@ at func (0:90):
    globals: "global#0": 0 (number)
  - scope (local):
    locals: "0": 0 (number), "i32Arg": 11 (number), "local#1": 47 (number), "i64_local": 9223372036854775807 (string), "unicode☼f64": 0 (number)
-   stack: 
+   stack:
 at call_func (0:58):
  - scope (global):
    globals: "global#0": 0 (number)
  - scope (local):
+   locals: "arg#0": 4 (number), "local#1": 7.199999809265137 (number)
+   stack:
 at (anonymous) (0:17):
  - scope (global):
    -- skipped globals
@@ -140,6 +154,8 @@ at call_func (0:58):
  - scope (global):
    globals: "global#0": 0 (number)
  - scope (local):
+   locals: "arg#0": 4 (number), "local#1": 7.199999809265137 (number)
+   stack:
 at (anonymous) (0:17):
  - scope (global):
    -- skipped globals
@@ -152,11 +168,13 @@ at func (0:103):
    globals: "global#0": 0 (number)
  - scope (local):
    locals: "0": 0 (number), "i32Arg": 11 (number), "local#1": 47 (number), "i64_local": -9223372036854775808 (string), "unicode☼f64": 0 (number)
-   stack: 
+   stack:
 at call_func (0:58):
  - scope (global):
    globals: "global#0": 0 (number)
  - scope (local):
+   locals: "arg#0": 4 (number), "local#1": 7.199999809265137 (number)
+   stack:
 at (anonymous) (0:17):
  - scope (global):
    -- skipped globals
@@ -174,6 +192,8 @@ at call_func (0:58):
  - scope (global):
    globals: "global#0": 0 (number)
  - scope (local):
+   locals: "arg#0": 4 (number), "local#1": 7.199999809265137 (number)
+   stack:
 at (anonymous) (0:17):
  - scope (global):
    -- skipped globals
@@ -191,6 +211,8 @@ at call_func (0:58):
  - scope (global):
    globals: "global#0": 0 (number)
  - scope (local):
+   locals: "arg#0": 4 (number), "local#1": 7.199999809265137 (number)
+   stack:
 at (anonymous) (0:17):
  - scope (global):
    -- skipped globals
@@ -208,6 +230,8 @@ at call_func (0:58):
  - scope (global):
    globals: "global#0": 0 (number)
  - scope (local):
+   locals: "arg#0": 4 (number), "local#1": 7.199999809265137 (number)
+   stack:
 at (anonymous) (0:17):
  - scope (global):
    -- skipped globals
@@ -225,6 +249,8 @@ at call_func (0:58):
  - scope (global):
    globals: "global#0": 0 (number)
  - scope (local):
+   locals: "arg#0": 4 (number), "local#1": 7.199999809265137 (number)
+   stack:
 at (anonymous) (0:17):
  - scope (global):
    -- skipped globals
@@ -242,6 +268,8 @@ at call_func (0:58):
  - scope (global):
    globals: "global#0": 0 (number)
  - scope (local):
+   locals: "arg#0": 4 (number), "local#1": 7.199999809265137 (number)
+   stack:
 at (anonymous) (0:17):
  - scope (global):
    -- skipped globals
@@ -254,11 +282,13 @@ at func (0:112):
    globals: "global#0": 0 (number)
  - scope (local):
    locals: "0": 0 (number), "i32Arg": 11 (number), "local#1": 47 (number), "i64_local": -9223372036854775808 (string), "unicode☼f64": 0.14285714285714285 (number)
-   stack: 
+   stack:
 at call_func (0:58):
  - scope (global):
    globals: "global#0": 0 (number)
  - scope (local):
+   locals: "arg#0": 4 (number), "local#1": 7.199999809265137 (number)
+   stack:
 at (anonymous) (0:17):
  - scope (global):
    -- skipped globals
@@ -276,6 +306,8 @@ at call_func (0:58):
  - scope (global):
    globals: "global#0": 0 (number)
  - scope (local):
+   locals: "arg#0": 4 (number), "local#1": 7.199999809265137 (number)
+   stack:
 at (anonymous) (0:17):
  - scope (global):
    -- skipped globals
@@ -288,11 +320,13 @@ at func (0:116):
    globals: "global#0": 15 (number)
  - scope (local):
    locals: "0": 0 (number), "i32Arg": 11 (number), "local#1": 47 (number), "i64_local": -9223372036854775808 (string), "unicode☼f64": 0.14285714285714285 (number)
-   stack: 
+   stack:
 at call_func (0:58):
  - scope (global):
    globals: "global#0": 15 (number)
  - scope (local):
+   locals: "arg#0": 4 (number), "local#1": 7.199999809265137 (number)
+   stack:
 at (anonymous) (0:17):
  - scope (global):
    -- skipped globals
