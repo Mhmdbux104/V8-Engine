@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "66a90db9_698c0f47",
+        "filename": "AUTHORS",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1396878
+      },
+      "writtenOn": "2020-02-13T01:22:26Z",
+      "side": 1,
+      "message": "Thanks a lot for the advice Michael! (And sorry for the inconvenience..)\nI\u0027ve got the new line moved to the right place alphabetically.\nMarking this comment as resolved.",
+      "parentUuid": "feaca293_a8a8a148",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 36
+      },
+      "revId": "b34e76f805eaed4be86a4095c0424351683d4785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e5444bf_5503b938",
         "filename": "gni/v8.gni",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "b34e76f805eaed4be86a4095c0424351683d4785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "255e46ff_81db3beb",
+        "filename": "gni/v8.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1396878
+      },
+      "writtenOn": "2020-02-13T01:22:26Z",
+      "side": 1,
+      "message": "Hi Michael, sorry but I don\u0027t quite get your comment here..\nThe motivation is to exclude the :default_symbols config which is determined by the global symbol_level value, then re-add a specific level based on v8_symbol_level.\nI also referred to the logic when handling v8_optimized_debug (a few lines above in the same file).\n\nMarking as resolved for now -- please feel free to re-open this if there\u0027s still something wrong.",
+      "parentUuid": "4e5444bf_5503b938",
+      "range": {
+        "startLine": 123,
+        "startChar": 25,
+        "endLine": 123,
+        "endChar": 67
+      },
+      "revId": "b34e76f805eaed4be86a4095c0424351683d4785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
