@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "969d7ef0_c47a96eb",
+        "filename": "include/v8.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 9038,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-13T10:47:09Z",
+      "side": 1,
+      "message": "Can you add documentation for this please?\n\nAlso, I think this would be more appropriate on the Context, rather than the Isolate, since it\u0027s context-specific, similar to EmbedderData.",
+      "range": {
+        "startLine": 9038,
+        "startChar": 15,
+        "endLine": 9038,
+        "endChar": 51
+      },
+      "revId": "59f74928172bd2d1a19d8e5a065951cce44b9efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1f3556e_6a855f8b",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-13T10:47:09Z",
+      "side": 1,
+      "message": "nit: can this be one line and const?",
+      "range": {
+        "startLine": 419,
+        "startChar": 6,
+        "endLine": 420,
+        "endChar": 23
+      },
+      "revId": "59f74928172bd2d1a19d8e5a065951cce44b9efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "189030f6_d24d596e",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-13T10:47:09Z",
+      "side": 1,
+      "message": "continuing with the parallels with EmbedderData, that one is actually an array that embedders can set indexed values on.\n\nThat could be nice here, but it introduces issues with mutability of values already stashed on a continuation, so possible it\u0027s less surprising to have a single object here after all.",
+      "range": {
+        "startLine": 66,
+        "startChar": 48,
+        "endLine": 66,
+        "endChar": 58
+      },
+      "revId": "59f74928172bd2d1a19d8e5a065951cce44b9efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
