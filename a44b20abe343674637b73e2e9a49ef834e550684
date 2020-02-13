@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ee1d33d_e0e039d4",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-02-13T01:27:14Z",
+      "side": 0,
+      "message": "this callback can be cleared before InitializeRecompilationProgress.",
+      "revId": "a44b20abe343674637b73e2e9a49ef834e550684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
