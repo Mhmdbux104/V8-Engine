@@ -49,6 +49,7 @@ import sys
 import subprocess
 import multiprocessing
 from subprocess import PIPE
+import time
 
 from testrunner.local import statusfile
 from testrunner.local import testsuite
@@ -80,7 +81,11 @@ TOOLS_PATH = dirname(abspath(__file__))
 def CppLintWorker(command):
   try:
     process = subprocess.Popen(command, stderr=subprocess.PIPE)
+    start = time.time()
     process.wait()
+    end = int(time.time() - start)
+    if end > 2:
+      print('took: %d on %s' % (end, ' '.join(command)))
     out_lines = ""
     error_count = -1
     while True:
@@ -325,7 +330,13 @@ class CppLintProcessor(CacheableSourceFileProcessor):
     return (super(CppLintProcessor, self).IgnoreDir(name)
             or (name == 'third_party'))
 
-  IGNORE_LINT = ['export-template.h', 'flag-definitions.h']
+  IGNORE_LINT = [
+    'export-template.h',
+    'flag-definitions.h',
+    'gay-precision.cc',
+    'gay-shortest.cc',
+    'gay-fixed.cc',
+  ]
 
   def IgnoreFile(self, name):
     return (super(CppLintProcessor, self).IgnoreFile(name)
