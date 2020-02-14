@@ -191,6 +191,10 @@ class TypeOracle : public ContextualClass<TypeOracle> {
     return Get().GetBuiltinType(STRONG_TAGGED_TYPE_STRING);
   }
 
+  static const Type* GetWeakHeapObjectType() {
+    return Get().GetBuiltinType(WEAK_HEAP_OBJECT_TYPE_STRING);
+  }
+
   static const Type* GetUninitializedType() {
     return Get().GetBuiltinType(UNINITIALIZED_TYPE_STRING);
   }
@@ -291,6 +295,10 @@ class TypeOracle : public ContextualClass<TypeOracle> {
 
   static const Type* GetUninitializedIteratorType() {
     return Get().GetBuiltinType(UNINITIALIZED_ITERATOR_TYPE_STRING);
+  }
+
+  static const Type* GetFixedArrayBaseType() {
+    return Get().GetBuiltinType(FIXED_ARRAY_BASE_TYPE_STRING);
   }
 
   static base::Optional<const Type*> ImplicitlyConvertableFrom(
