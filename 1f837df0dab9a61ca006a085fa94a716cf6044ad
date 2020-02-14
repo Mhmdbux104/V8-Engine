@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "4e6b047c_3e6b5bd3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 29
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1306173
+      },
+      "writtenOn": "2020-02-14T23:09:52Z",
+      "side": 1,
+      "message": "nit: create/link a bug to track this work?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "1f837df0dab9a61ca006a085fa94a716cf6044ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73cdd913_dc11c5e8",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1306173
+      },
+      "writtenOn": "2020-02-14T23:09:52Z",
+      "side": 1,
+      "message": "nit: I think this should be v8::CFunction::Make",
+      "range": {
+        "startLine": 18,
+        "startChar": 33,
+        "endLine": 18,
+        "endChar": 48
+      },
+      "revId": "1f837df0dab9a61ca006a085fa94a716cf6044ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "600f7dd2_d4763312",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 29
