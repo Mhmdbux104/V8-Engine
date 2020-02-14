@@ -386,8 +386,16 @@ void SerializeWasmStackFrame(Isolate* isolate, Handle<StackTraceFrame> frame,
     builder->AppendCString(" (");
   }
 
-  const int wasm_func_index = StackTraceFrame::GetWasmFunctionIndex(frame);
+  Handle<WasmInstanceObject> instance = StackTraceFrame::GetWasmInstance(frame);
+  Handle<Object> url(instance->module_object().script().source_url(), isolate);
+  if (!url->IsUndefined() && url->IsString()) {
+    builder->AppendString(Handle<String>::cast(url));
+  } else {
+    builder->AppendCString("<anonymous>");
+  }
+  builder->AppendCString(":");
 
+  const int wasm_func_index = StackTraceFrame::GetWasmFunctionIndex(frame);
   builder->AppendCString("wasm-function[");
   builder->AppendInt(wasm_func_index);
   builder->AppendCString("]:");
