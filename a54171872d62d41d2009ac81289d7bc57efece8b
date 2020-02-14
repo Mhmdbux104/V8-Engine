@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a27995b_fcb8c3ac",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3573,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-14T16:59:16Z",
+      "side": 1,
+      "message": "Drive-by TNodification needed for the removal of the sloppy-ness.\nThere are a couple more TNodifications in the test below.",
+      "range": {
+        "startLine": 3573,
+        "startChar": 50,
+        "endLine": 3573,
+        "endChar": 74
+      },
+      "revId": "a54171872d62d41d2009ac81289d7bc57efece8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
