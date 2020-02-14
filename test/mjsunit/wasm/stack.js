@@ -23,7 +23,7 @@ function verifyStack(frames, expected) {
     assertContains(exp[4], frames[i].getFileName(), "["+i+"].getFileName()");
     var toString;
     if (exp[0]) {
-      toString = "wasm-function[" + exp[6] + "]:" + exp[5];
+      toString = "<anonymous>:wasm-function[" + exp[6] + "]:" + exp[5];
       if (exp[1] !== null) toString = exp[1] + " (" + toString + ")";
     } else {
       toString = exp[4] + ":" + exp[2] + ":";
@@ -70,7 +70,7 @@ var module = builder.instantiate({mod: {func: STACK}});
   var expected_string = 'Error\n' +
       // The line numbers below will change as this test gains / loses lines..
       '    at STACK (stack.js:38:11)\n' +            // --
-      '    at main (wasm-function[1]:0x86)\n' +      // --
+      '    at main (<anonymous>:wasm-function[1]:0x86)\n' +      // --
       '    at testSimpleStack (stack.js:77:18)\n' +  // --
       '    at stack.js:79:3';                        // --
 
