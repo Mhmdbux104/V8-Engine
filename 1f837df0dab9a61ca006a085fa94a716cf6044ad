@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "600f7dd2_d4763312",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-14T14:39:19Z",
+      "side": 1,
+      "message": "nit: Maybe this would be clearer if it just called FastMethod directly.",
+      "range": {
+        "startLine": 69,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 37
+      },
+      "revId": "1f837df0dab9a61ca006a085fa94a716cf6044ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ba87321_2b14a57b",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-14T14:39:19Z",
+      "side": 1,
+      "message": "I would just skip this entirely, the embedder type needs to anyway expose some sort of typeinfo in its wrapper JSObject",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 2
+      },
+      "revId": "1f837df0dab9a61ca006a085fa94a716cf6044ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3efaf8e_54f22884",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-14T14:39:19Z",
+      "side": 1,
+      "message": "private? or, really, just remove and call the constructor directly from ArgUnwrap\u003cF*\u003e::Make.",
+      "range": {
+        "startLine": 389,
+        "startChar": 3,
+        "endLine": 394,
+        "endChar": 3
+      },
+      "revId": "1f837df0dab9a61ca006a085fa94a716cf6044ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
