@@ -1,0 +1,312 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f62dc728_608ac69d",
+        "filename": "include/v8.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 6427,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-14T10:48:07Z",
+      "side": 1,
+      "message": "must not trigger GC or JavaScript execution, or call into V8 in other ways.",
+      "range": {
+        "startLine": 6427,
+        "startChar": 3,
+        "endLine": 6427,
+        "endChar": 48
+      },
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c463f4a6_1d0df2fb",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-14T10:48:07Z",
+      "side": 1,
+      "message": "Nit: These newlines seem arbitrary, I\u0027d remove them.",
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "962658a9_2a6bfeca",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-14T10:48:07Z",
+      "side": 1,
+      "message": "The name and the choice of value here are unclear. It made more sense before, not sure why it changed.",
+      "range": {
+        "startLine": 913,
+        "startChar": 0,
+        "endLine": 913,
+        "endChar": 51
+      },
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcfd1f31_b0ea69e5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-14T10:48:07Z",
+      "side": 1,
+      "message": "This type doesn\u0027t make sense because the result is not tagged. Use TNode\u003cRawPtrT\u003e or Node* instead (I\u0027m not sure which types are supported here).",
+      "range": {
+        "startLine": 923,
+        "startChar": 2,
+        "endLine": 923,
+        "endChar": 15
+      },
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceb4a693_5caba3c4",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-14T10:48:07Z",
+      "side": 1,
+      "message": "How about UnwrapApiObject, in reference to the type UnwrappedApiObject.",
+      "range": {
+        "startLine": 923,
+        "startChar": 16,
+        "endLine": 923,
+        "endChar": 36
+      },
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f873e44_59943adb",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-14T10:48:07Z",
+      "side": 1,
+      "message": "You are converting from int to intptr_t and then back to int again with the cast below. Just declare it as int directly.",
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efdde766_8575ae97",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-14T10:48:07Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 938,
+        "startChar": 8,
+        "endLine": 938,
+        "endChar": 14
+      },
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea95049a_dd9de8ef",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-14T10:48:07Z",
+      "side": 1,
+      "message": "Can\u0027t you directly do v8::ToCData\u003cCFunctionInfo*\u003e?",
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76af242c_691bba57",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-14T10:48:07Z",
+      "side": 1,
+      "message": "Please add a comment here referring to the fast-c-calls api.",
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0ad2d3f_9ffca2c2",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 2230,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-14T10:48:07Z",
+      "side": 1,
+      "message": "Is this change still needed? Also the corresponding one in the verifier and in simplified lowering.",
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "836adf20_28ad71c3",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-14T10:48:07Z",
+      "side": 1,
+      "message": "It\u0027s not clear what objecttype is. fieldtype and elementtype above are the type of the field/element, but here the type of the object is unrelated to the type of the load result.",
+      "range": {
+        "startLine": 1518,
+        "startChar": 21,
+        "endLine": 1518,
+        "endChar": 31
+      },
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abd22d4c_b5988dae",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-14T10:48:07Z",
+      "side": 1,
+      "message": "I don\u0027t see how that would work.",
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a296a37d_f36e544e",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1582,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-14T10:48:07Z",
+      "side": 1,
+      "message": "Spurious newline.",
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb6ece58_72fb708e",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-14T10:48:07Z",
+      "side": 1,
+      "message": "BTW, we could make the function a parameter of FastApiCall rather than an input, and turn it into an input when we lower FastApiCall to Call. Not sure if it\u0027s worth it though.",
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83a1b775_20c8c787",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 27091,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-14T10:48:07Z",
+      "side": 1,
+      "message": "Please move this out of the test file to the implementation.",
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b2b3f7c_45dc4792",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 27300,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-14T10:48:07Z",
+      "side": 1,
+      "message": "Please add some tests where you pass less/more arguments than specified in the signature.",
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
