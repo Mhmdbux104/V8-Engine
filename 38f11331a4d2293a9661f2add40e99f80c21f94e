@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc271542_5ae1b7d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-14T11:37:04Z",
+      "side": 1,
+      "message": "FYI: we don\u0027t have a general rule that \"every CL needs a bug\". You are of course free to file bugs if you like them, but for simple one-off CLs you can save yourself the time.\n\n(Filing bugs is strongly recommended for (1) larger projects that span several related CLs, (2) bug fixes that need to get backmerged, (3) keeping track of tasks that you don\u0027t have time for immediately, (4) facilitating communication with other teams or external users by giving them something to star/CC/monitor, (5) features that need launch approval, etc. \nI\u0027m just saying that for the simple \"file bug, create CL, land CL, close bug\" situation you can skip the bug.)",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 13
+      },
+      "revId": "38f11331a4d2293a9661f2add40e99f80c21f94e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
