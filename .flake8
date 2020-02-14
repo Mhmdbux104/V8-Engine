@@ -1,5 +1,6 @@
 [flake8]
 ignore = E111,E114,E310 # We use 2-space indentation
+max-line-length = 80
 exclude =
  ./third_party/, # third-party code
  ./build/, # third-party code

@@ -16,33 +16,34 @@ from ..testproc.result import Result
 
 
 def get_outproc(test):
-  return OutProc(test.output_proc)
+    return OutProc(test.output_proc)
 
 
 class OutProc(outproc_base.BaseOutProc):
-  """Output processor wrapper for predictable mode. It has custom process and
+    """Output processor wrapper for predictable mode. It has custom process and
   has_unexpected_output implementation, but for all other methods it simply
   calls wrapped output processor.
   """
-  def __init__(self, _outproc):
-    super(OutProc, self).__init__()
-    self._outproc = _outproc
 
-  def has_unexpected_output(self, output):
-    return output.exit_code != 0
+    def __init__(self, _outproc):
+        super(OutProc, self).__init__()
+        self._outproc = _outproc
 
-  def get_outcome(self, output):
-    return self._outproc.get_outcome(output)
+    def has_unexpected_output(self, output):
+        return output.exit_code != 0
 
-  @property
-  def negative(self):
-    return self._outproc.negative
+    def get_outcome(self, output):
+        return self._outproc.get_outcome(output)
 
-  @property
-  def expected_outcomes(self):
-    return self._outproc.expected_outcomes
+    @property
+    def negative(self):
+        return self._outproc.negative
+
+    @property
+    def expected_outcomes(self):
+        return self._outproc.expected_outcomes
 
 
 class PredictableFilterProc(testproc_base.TestProcFilter):
-  def _filter(self, test):
-    return test.skip_predictable()
+    def _filter(self, test):
+        return test.skip_predictable()

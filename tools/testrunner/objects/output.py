@@ -33,48 +33,56 @@ from ..local import utils
 
 
 class Output(object):
+    def __init__(
+        self,
+        exit_code=0,
+        timed_out=False,
+        stdout=None,
+        stderr=None,
+        pid=None,
+        duration=None,
+    ):
+        self.exit_code = exit_code
+        self.timed_out = timed_out
+        self.stdout = stdout
+        self.stderr = stderr
+        self.pid = pid
+        self.duration = duration
 
-  def __init__(self, exit_code=0, timed_out=False, stdout=None, stderr=None,
-               pid=None, duration=None):
-    self.exit_code = exit_code
-    self.timed_out = timed_out
-    self.stdout = stdout
-    self.stderr = stderr
-    self.pid = pid
-    self.duration = duration
+    def without_text(self):
+        """Returns copy of the output without stdout and stderr."""
+        other = copy.copy(self)
+        other.stdout = None
+        other.stderr = None
+        return other
 
-  def without_text(self):
-    """Returns copy of the output without stdout and stderr."""
-    other = copy.copy(self)
-    other.stdout = None
-    other.stderr = None
-    return other
+    def HasCrashed(self):
+        if utils.IsWindows():
+            return 0x80000000 & self.exit_code and not (
+                0x3FFFFF00 & self.exit_code
+            )
+        else:
+            # Timed out tests will have exit_code -signal.SIGTERM.
+            if self.timed_out:
+                return False
+            return self.exit_code < 0 and self.exit_code != -signal.SIGABRT
 
-  def HasCrashed(self):
-    if utils.IsWindows():
-      return 0x80000000 & self.exit_code and not (0x3FFFFF00 & self.exit_code)
-    else:
-      # Timed out tests will have exit_code -signal.SIGTERM.
-      if self.timed_out:
-        return False
-      return (self.exit_code < 0 and
-              self.exit_code != -signal.SIGABRT)
+    def HasTimedOut(self):
+        return self.timed_out
 
-  def HasTimedOut(self):
-    return self.timed_out
+    def IsSuccess(self):
+        return not self.HasCrashed() and not self.HasTimedOut()
 
-  def IsSuccess(self):
-    return not self.HasCrashed() and not self.HasTimedOut()
-
-  @property
-  def exit_code_string(self):
-    return "%d [%02X]" % (self.exit_code, self.exit_code & 0xffffffff)
+    @property
+    def exit_code_string(self):
+        return "%d [%02X]" % (self.exit_code, self.exit_code & 0xFFFFFFFF)
 
 
 class _NullOutput(Output):
-  """Useful to signal that the binary has not been run."""
-  def __init__(self):
-    super(_NullOutput, self).__init__()
+    """Useful to signal that the binary has not been run."""
+
+    def __init__(self):
+        super(_NullOutput, self).__init__()
 
 
 # Default instance of the _NullOutput class above.

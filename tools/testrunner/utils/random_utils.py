@@ -6,8 +6,8 @@ import random
 
 
 def random_seed():
-  """Returns random, non-zero seed."""
-  seed = 0
-  while not seed:
-    seed = random.SystemRandom().randint(-2147483648, 2147483647)
-  return seed
+    """Returns random, non-zero seed."""
+    seed = 0
+    while not seed:
+        seed = random.SystemRandom().randint(-2147483648, 2147483647)
+    return seed

@@ -6,27 +6,29 @@ from . import base
 
 
 def _is_failure_output(self, output):
-  return (
-    output.exit_code != 0 or
-    'FAILED!' in output.stdout
-  )
+    return output.exit_code != 0 or "FAILED!" in output.stdout
 
 
 class OutProc(base.OutProc):
-  """Optimized for positive tests."""
+    """Optimized for positive tests."""
+
+
 OutProc._is_failure_output = _is_failure_output
 
 
 class PassOutProc(base.PassOutProc):
-  """Optimized for positive tests expected to PASS."""
+    """Optimized for positive tests expected to PASS."""
+
+
 PassOutProc._is_failure_output = _is_failure_output
 
 
 class NegOutProc(base.Negative, OutProc):
-  pass
+    pass
+
 
 class NegPassOutProc(base.Negative, PassOutProc):
-  pass
+    pass
 
 
 MOZILLA_PASS_DEFAULT = PassOutProc()
