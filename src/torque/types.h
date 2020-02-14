@@ -113,6 +113,8 @@ class V8_EXPORT_PRIVATE Type : public TypeBase {
   // Used for naming generated code.
   virtual std::string SimpleName() const;
 
+  std::string HandlifiedCppTypeName() const;
+
   const Type* parent() const { return parent_; }
   bool IsVoid() const { return IsAbstractName(VOID_TYPE_STRING); }
   bool IsNever() const { return IsAbstractName(NEVER_TYPE_STRING); }
@@ -129,6 +131,26 @@ class V8_EXPORT_PRIVATE Type : public TypeBase {
   }
   virtual bool IsTransient() const { return false; }
   virtual const Type* NonConstexprVersion() const { return this; }
+  virtual bool ComprisedOnlyOfSubTypesOfImpl(
+      const Type* type, std::set<const Type*>* visited) const {
+    if (visited->count(this) != 0) return true;
+    visited->insert(this);
+    return IsSubtypeOf(type);
+  }
+  virtual bool ComprisedOfSubTypesOfImpl(const Type* type,
+                                         std::set<const Type*>* visited) const {
+    if (visited->count(this) != 0) return false;
+    visited->insert(this);
+    return IsSubtypeOf(type);
+  }
+  bool ComprisedOnlyOfSubTypesOf(const Type* type) const {
+    std::set<const Type*> visited;
+    return ComprisedOnlyOfSubTypesOfImpl(type, &visited);
+  }
+  bool ComprisedOfSubTypesOf(const Type* type) const {
+    std::set<const Type*> visited;
+    return ComprisedOfSubTypesOfImpl(type, &visited);
+  }
   std::string GetConstexprGeneratedTypeName() const;
   base::Optional<const ClassType*> ClassSupertype() const;
   virtual std::vector<RuntimeType> GetRuntimeTypes() const { return {}; }
@@ -445,6 +467,11 @@ class V8_EXPORT_PRIVATE UnionType final : public Type {
     return result;
   }
 
+  bool ComprisedOnlyOfSubTypesOfImpl(
+      const Type* type, std::set<const Type*>* visited) const override;
+  bool ComprisedOfSubTypesOfImpl(const Type* type,
+                                 std::set<const Type*>* visited) const override;
+
  private:
   explicit UnionType(const Type* t) : Type(Kind::kUnionType, t), types_({t}) {}
   void RecomputeParent();
@@ -540,6 +567,11 @@ class AggregateType : public Type {
     return {{name_, ""}};
   }
 
+  bool ComprisedOnlyOfSubTypesOfImpl(
+      const Type* type, std::set<const Type*>* visited) const override;
+  bool ComprisedOfSubTypesOfImpl(const Type* type,
+                                 std::set<const Type*>* visited) const override;
+
  protected:
   AggregateType(Kind kind, const Type* parent, Namespace* nspace,
                 const std::string& name,
@@ -600,12 +632,15 @@ class ClassType final : public AggregateType {
   std::string GetGeneratedTNodeTypeNameImpl() const override;
   bool IsExtern() const { return flags_ & ClassFlag::kExtern; }
   bool ShouldGeneratePrint() const {
-    return (flags_ & ClassFlag::kGeneratePrint || !IsExtern()) &&
-           !HasUndefinedLayout();
+    return !IsExtern() ||
+           ((flags_ & ClassFlag::kGeneratePrint) && !HasUndefinedLayout());
   }
   bool ShouldGenerateVerify() const {
-    return (flags_ & ClassFlag::kGenerateVerify || !IsExtern()) &&
-           !HasUndefinedLayout() && !IsShape();
+    return !IsExtern() || ((flags_ & ClassFlag::kGenerateVerify) &&
+                           (!HasUndefinedLayout() && !IsShape()));
+  }
+  bool ShouldGenerateBodyDescriptor() const {
+    return flags_ & ClassFlag::kGenerateBodyDescriptor || !IsExtern();
   }
   bool IsTransient() const override { return flags_ & ClassFlag::kTransient; }
   bool IsAbstract() const { return flags_ & ClassFlag::kAbstract; }
@@ -613,8 +648,10 @@ class ClassType final : public AggregateType {
     return flags_ & ClassFlag::kHasSameInstanceTypeAsParent;
   }
   bool GenerateCppClassDefinitions() const {
-    return flags_ & ClassFlag::kGenerateCppClassDefinitions || !IsExtern();
+    return flags_ & ClassFlag::kGenerateCppClassDefinitions || !IsExtern() ||
+           ShouldGenerateBodyDescriptor();
   }
+  bool ShouldExport() const { return flags_ & ClassFlag::kExport; }
   bool IsShape() const { return flags_ & ClassFlag::kIsShape; }
   bool HasStaticSize() const;
   bool HasIndexedField() const override;
