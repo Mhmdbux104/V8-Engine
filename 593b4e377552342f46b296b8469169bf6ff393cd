@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "ce8f5a10_89113c9d",
+        "filename": "src/objects/js-relative-time-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-14T11:22:00Z",
+      "side": 1,
+      "message": "nit: I\u0027m having trouble parsing this sentence. Do you mean \"Our build rules exclude ...\"?",
+      "range": {
+        "startLine": 164,
+        "startChar": 7,
+        "endLine": 164,
+        "endChar": 39
+      },
+      "revId": "593b4e377552342f46b296b8469169bf6ff393cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "125d3d32_98a22f60",
+        "filename": "src/objects/js-relative-time-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-14T11:22:00Z",
+      "side": 1,
+      "message": "How about making this check reflect the comment above more accurately by adding:\n\n  \u0026\u0026 numbering_system_str !\u003d nullptr\n\nto the condition?",
+      "range": {
+        "startLine": 168,
+        "startChar": 8,
+        "endLine": 168,
+        "endChar": 42
+      },
+      "revId": "593b4e377552342f46b296b8469169bf6ff393cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d3121496_62c675b7",
         "filename": "src/objects/js-relative-time-format.cc",
         "patchSetId": 1
