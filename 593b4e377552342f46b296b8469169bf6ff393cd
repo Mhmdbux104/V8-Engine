@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "85e79018_a4eaaa8b",
+        "filename": "src/objects/js-relative-time-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2020-02-14T21:46:57Z",
+      "side": 1,
+      "message": "\u003e How about making this check reflect the comment above more accurately by adding:\n\u003e \n\u003e   \u0026\u0026 numbering_system_str !\u003d nullptr\n\u003e \n\u003e to the condition?\n\nno, we cannot do this because the numberingSystem could come from two different places:\n1. the nu in the locale- for example \"en-u-nu-roman\",\n2. the numberingSystem field in option for example : {numberingSytsem: \"roman\"}\nnumbering_system_str at this point only capture the 2nd one. \nnumbering_system_str is nullptr if it is failure because the locale caller pass in is \"en-u-nu-roman\". So we should not add that check.",
+      "parentUuid": "125d3d32_98a22f60",
+      "range": {
+        "startLine": 168,
+        "startChar": 8,
+        "endLine": 168,
+        "endChar": 42
+      },
+      "revId": "593b4e377552342f46b296b8469169bf6ff393cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d3121496_62c675b7",
         "filename": "src/objects/js-relative-time-format.cc",
         "patchSetId": 1
