@@ -3037,12 +3037,8 @@ Handle<Script> CreateWasmScript(Isolate* isolate,
   if (!source_url.empty()) {
     url_str =
         isolate->factory()->NewStringFromUtf8(source_url, AllocationType::kOld);
-  } else {
-    Handle<String> url_prefix =
-        isolate->factory()->InternalizeString(StaticCharVector("wasm://wasm/"));
-    url_str = isolate->factory()->NewConsString(url_prefix, name_str);
+    script->set_source_url(*url_str.ToHandleChecked());
   }
-  script->set_source_url(*url_str.ToHandleChecked());
 
   if (!source_map_url.empty()) {
     MaybeHandle<String> src_map_str = isolate->factory()->NewStringFromUtf8(
