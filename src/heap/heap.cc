@@ -33,7 +33,7 @@
 #include "src/heap/combined-heap.h"
 #include "src/heap/concurrent-marking.h"
 #include "src/heap/embedder-tracing.h"
-#include "src/heap/finalization-group-cleanup-task.h"
+#include "src/heap/finalization-registry-cleanup-task.h"
 #include "src/heap/gc-idle-time-handler.h"
 #include "src/heap/gc-tracer.h"
 #include "src/heap/heap-controller.h"
@@ -206,7 +206,7 @@ Heap::Heap()
 
   set_native_contexts_list(Smi::zero());
   set_allocation_sites_list(Smi::zero());
-  set_dirty_js_finalization_groups_list(Smi::zero());
+  set_dirty_js_finalization_registries_list(Smi::zero());
   // Put a dummy entry in the remembered pages so we can find the list the
   // minidump even if there are no real unmapped pages.
   RememberUnmappedPage(kNullAddress, false);
@@ -1202,9 +1202,10 @@ void Heap::GarbageCollectionEpilogue() {
   if (FLAG_harmony_weak_refs &&
       isolate()->host_cleanup_finalization_group_callback()) {
     HandleScope handle_scope(isolate());
-    Handle<JSFinalizationGroup> finalization_group;
-    while (TakeOneDirtyJSFinalizationGroup().ToHandle(&finalization_group)) {
-      isolate()->RunHostCleanupFinalizationGroupCallback(finalization_group);
+    Handle<JSFinalizationRegistry> finalization_registry;
+    while (
+        TakeOneDirtyJSFinalizationRegistry().ToHandle(&finalization_registry)) {
+      isolate()->RunHostCleanupFinalizationGroupCallback(finalization_registry);
     }
   }
 }
@@ -1659,7 +1660,7 @@ int Heap::NotifyContextDisposed(bool dependant_context) {
   }
   isolate()->AbortConcurrentOptimization(BlockingBehavior::kDontBlock);
   if (!isolate()->context().is_null()) {
-    RemoveDirtyFinalizationGroupsOnContext(isolate()->raw_native_context());
+    RemoveDirtyFinalizationRegistriesOnContext(isolate()->raw_native_context());
   }
 
   number_of_disposed_maps_ = retained_maps().length();
@@ -2652,7 +2653,7 @@ void Heap::UpdateReferencesInExternalStringTable(
 void Heap::ProcessAllWeakReferences(WeakObjectRetainer* retainer) {
   ProcessNativeContexts(retainer);
   ProcessAllocationSites(retainer);
-  ProcessDirtyJSFinalizationGroups(retainer);
+  ProcessDirtyJSFinalizationRegistries(retainer);
 }
 
 
@@ -2674,17 +2675,17 @@ void Heap::ProcessAllocationSites(WeakObjectRetainer* retainer) {
   set_allocation_sites_list(allocation_site_obj);
 }
 
-void Heap::ProcessDirtyJSFinalizationGroups(WeakObjectRetainer* retainer) {
-  Object head = VisitWeakList<JSFinalizationGroup>(
-      this, dirty_js_finalization_groups_list(), retainer);
-  set_dirty_js_finalization_groups_list(head);
+void Heap::ProcessDirtyJSFinalizationRegistries(WeakObjectRetainer* retainer) {
+  Object head = VisitWeakList<JSFinalizationRegistry>(
+      this, dirty_js_finalization_registries_list(), retainer);
+  set_dirty_js_finalization_registries_list(head);
 }
 
 void Heap::ProcessWeakListRoots(WeakObjectRetainer* retainer) {
   set_native_contexts_list(retainer->RetainAs(native_contexts_list()));
   set_allocation_sites_list(retainer->RetainAs(allocation_sites_list()));
-  set_dirty_js_finalization_groups_list(
-      retainer->RetainAs(dirty_js_finalization_groups_list()));
+  set_dirty_js_finalization_registries_list(
+      retainer->RetainAs(dirty_js_finalization_registries_list()));
 }
 
 void Heap::ForeachAllocationSite(
@@ -6055,52 +6056,53 @@ void Heap::SetInterpreterEntryTrampolineForProfiling(Code code) {
   set_interpreter_entry_trampoline_for_profiling(code);
 }
 
-void Heap::PostFinalizationGroupCleanupTaskIfNeeded() {
+void Heap::PostFinalizationRegistryCleanupTaskIfNeeded() {
   DCHECK(!isolate()->host_cleanup_finalization_group_callback());
   // Only one cleanup task is posted at a time.
-  if (!HasDirtyJSFinalizationGroups() ||
-      is_finalization_group_cleanup_task_posted_) {
+  if (!HasDirtyJSFinalizationRegistries() ||
+      is_finalization_registry_cleanup_task_posted_) {
     return;
   }
   auto taskrunner = V8::GetCurrentPlatform()->GetForegroundTaskRunner(
       reinterpret_cast<v8::Isolate*>(isolate()));
-  auto task = std::make_unique<FinalizationGroupCleanupTask>(this);
+  auto task = std::make_unique<FinalizationRegistryCleanupTask>(this);
   taskrunner->PostNonNestableTask(std::move(task));
-  is_finalization_group_cleanup_task_posted_ = true;
+  is_finalization_registry_cleanup_task_posted_ = true;
 }
 
-void Heap::AddDirtyJSFinalizationGroup(
-    JSFinalizationGroup finalization_group,
+void Heap::AddDirtyJSFinalizationRegistry(
+    JSFinalizationRegistry finalization_registry,
     std::function<void(HeapObject object, ObjectSlot slot, Object target)>
         gc_notify_updated_slot) {
-  DCHECK(!HasDirtyJSFinalizationGroups() ||
-         dirty_js_finalization_groups_list().IsJSFinalizationGroup());
-  DCHECK(finalization_group.next_dirty().IsUndefined(isolate()));
-  DCHECK(!finalization_group.scheduled_for_cleanup());
-  finalization_group.set_scheduled_for_cleanup(true);
-  finalization_group.set_next_dirty(dirty_js_finalization_groups_list());
+  DCHECK(!HasDirtyJSFinalizationRegistries() ||
+         dirty_js_finalization_registries_list().IsJSFinalizationRegistry());
+  DCHECK(finalization_registry.next_dirty().IsUndefined(isolate()));
+  DCHECK(!finalization_registry.scheduled_for_cleanup());
+  finalization_registry.set_scheduled_for_cleanup(true);
+  finalization_registry.set_next_dirty(dirty_js_finalization_registries_list());
   gc_notify_updated_slot(
-      finalization_group,
-      finalization_group.RawField(JSFinalizationGroup::kNextDirtyOffset),
-      dirty_js_finalization_groups_list());
-  set_dirty_js_finalization_groups_list(finalization_group);
-  // dirty_js_finalization_groups_list is rescanned by ProcessWeakListRoots.
+      finalization_registry,
+      finalization_registry.RawField(JSFinalizationRegistry::kNextDirtyOffset),
+      dirty_js_finalization_registries_list());
+  set_dirty_js_finalization_registries_list(finalization_registry);
+  // dirty_js_finalization_registries_list is rescanned by ProcessWeakListRoots.
 }
 
-MaybeHandle<JSFinalizationGroup> Heap::TakeOneDirtyJSFinalizationGroup() {
-  if (HasDirtyJSFinalizationGroups()) {
-    Handle<JSFinalizationGroup> finalization_group(
-        JSFinalizationGroup::cast(dirty_js_finalization_groups_list()),
+MaybeHandle<JSFinalizationRegistry> Heap::TakeOneDirtyJSFinalizationRegistry() {
+  if (HasDirtyJSFinalizationRegistries()) {
+    Handle<JSFinalizationRegistry> finalization_registry(
+        JSFinalizationRegistry::cast(dirty_js_finalization_registries_list()),
         isolate());
-    set_dirty_js_finalization_groups_list(finalization_group->next_dirty());
-    finalization_group->set_next_dirty(
+    set_dirty_js_finalization_registries_list(
+        finalization_registry->next_dirty());
+    finalization_registry->set_next_dirty(
         ReadOnlyRoots(isolate()).undefined_value());
-    return finalization_group;
+    return finalization_registry;
   }
   return {};
 }
 
-void Heap::RemoveDirtyFinalizationGroupsOnContext(NativeContext context) {
+void Heap::RemoveDirtyFinalizationRegistriesOnContext(NativeContext context) {
   if (!FLAG_harmony_weak_refs) return;
   if (isolate()->host_cleanup_finalization_group_callback()) return;
 
@@ -6108,23 +6110,25 @@ void Heap::RemoveDirtyFinalizationGroupsOnContext(NativeContext context) {
 
   Isolate* isolate = this->isolate();
   Object prev = ReadOnlyRoots(isolate).undefined_value();
-  Object current = dirty_js_finalization_groups_list();
+  Object current = dirty_js_finalization_registries_list();
   while (!current.IsUndefined(isolate)) {
-    JSFinalizationGroup finalization_group = JSFinalizationGroup::cast(current);
-    if (finalization_group.native_context() == context) {
+    JSFinalizationRegistry finalization_registry =
+        JSFinalizationRegistry::cast(current);
+    if (finalization_registry.native_context() == context) {
       if (prev.IsUndefined(isolate)) {
-        set_dirty_js_finalization_groups_list(finalization_group.next_dirty());
+        set_dirty_js_finalization_registries_list(
+            finalization_registry.next_dirty());
       } else {
-        JSFinalizationGroup::cast(prev).set_next_dirty(
-            finalization_group.next_dirty());
+        JSFinalizationRegistry::cast(prev).set_next_dirty(
+            finalization_registry.next_dirty());
       }
-      finalization_group.set_scheduled_for_cleanup(false);
-      current = finalization_group.next_dirty();
-      finalization_group.set_next_dirty(
+      finalization_registry.set_scheduled_for_cleanup(false);
+      current = finalization_registry.next_dirty();
+      finalization_registry.set_next_dirty(
           ReadOnlyRoots(isolate).undefined_value());
     } else {
       prev = current;
-      current = finalization_group.next_dirty();
+      current = finalization_registry.next_dirty();
     }
   }
 }
