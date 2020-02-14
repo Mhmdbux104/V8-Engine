@@ -154,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "2e4cdcec_f039e1a4",
+        "filename": "src/objects/debug-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-02-14T18:12:38Z",
+      "side": 1,
+      "message": "Removed since Ulan said we don\u0027t need synchronized access.",
+      "parentUuid": "5b4c8062_9729d26e",
+      "revId": "ba8b1bd38abcb6f670ad7d30afc57a77997e73b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9d85499_88db7f1d",
         "filename": "src/objects/debug-objects.h",
         "patchSetId": 4
