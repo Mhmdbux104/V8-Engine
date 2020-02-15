@@ -265,6 +265,51 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
     if ((!params.is_construct || function->IsConstructor()) &&
         function->shared().IsApiFunction() &&
         !function->shared().BreakAtEntry()) {
+//!!!!!!
+      Handle<NativeContext> native_context(isolate->context().native_context(),
+                                           isolate);
+      int reason = native_context->GetDetachedWindowReason();
+      if (reason != v8::Context::kWindowNotDetached) {
+        PrintF("YYYY ReportDetachedWindowAccess %d %ds\n", native_context->GetDetachedWindowReason(), native_context->SecondsSinceDetachedWindow());
+        v8::Isolate::UseCounterFeature counter_main;
+        v8::Isolate::UseCounterFeature counter_10s;
+        v8::Isolate::UseCounterFeature counter_1min;
+        switch (native_context->GetDetachedWindowReason()) {
+          case v8::Context::kDetachedWindowByNavigation:
+      THROW_NEW_ERROR_AND_DW_CRASH(isolate, NewError(MessageTemplate::kCalledFunctionFromDetachedContextByNavigation), reason, MaybeHandle<Object>());
+            counter_main = v8::Isolate::kCallInDetachedWindowByNavigation;
+            counter_10s = v8::Isolate::kCallInDetachedWindowByNavigationAfter10s;
+            counter_1min = v8::Isolate::kCallInDetachedWindowByNavigationAfter1min;
+            break;
+          case v8::Context::kDetachedWindowByClosing:
+      THROW_NEW_ERROR_AND_DW_CRASH(isolate, NewError(MessageTemplate::kCalledFunctionFromDetachedContextByClosing), reason, MaybeHandle<Object>());
+            counter_main = v8::Isolate::kCallInDetachedWindowByClosing;
+            counter_10s = v8::Isolate::kCallInDetachedWindowByClosingAfter10s;
+            counter_1min = v8::Isolate::kCallInDetachedWindowByClosingAfter1min;
+            break;
+          case v8::Context::kDetachedWindowByOtherReason:
+      THROW_NEW_ERROR_AND_DW_CRASH(isolate, NewError(MessageTemplate::kCalledFunctionFromDetachedContextByOtherReason), reason, MaybeHandle<Object>());
+            counter_main = v8::Isolate::kCallInDetachedWindowByOtherReason;
+            counter_10s = v8::Isolate::kCallInDetachedWindowByOtherReasonAfter10s;
+            counter_1min = v8::Isolate::kCallInDetachedWindowByOtherReasonAfter1min;
+            break;
+          default:
+            counter_main = v8::Isolate::kUseCounterFeatureCount;
+            counter_10s = v8::Isolate::kUseCounterFeatureCount;
+            counter_1min = v8::Isolate::kUseCounterFeatureCount;
+            break;
+        }
+        isolate->CountUsage(counter_main);
+        // This can be off by up to 1s in each direction, but that's ok.
+        int secs_passed = native_context->SecondsSinceDetachedWindow();
+        if (secs_passed >= 10) {
+          isolate->CountUsage(counter_10s);
+        }
+        if (secs_passed >= 60) {
+          isolate->CountUsage(counter_1min);
+        }
+      }
+//!!!!!
       SaveAndSwitchContext save(isolate, function->context());
       DCHECK(function->context().global_object().IsJSGlobalObject());
 

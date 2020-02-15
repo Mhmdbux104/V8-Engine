@@ -1467,13 +1467,32 @@ void ReportBootstrappingException(Handle<Object> exception,
 #endif
 }
 
-Object Isolate::Throw(Object raw_exception, MessageLocation* location) {
+Object Isolate::Throw(Object raw_exception, MessageLocation* location, int dw_reason) {
   DCHECK(!has_pending_exception());
 
   HandleScope scope(this);
   Handle<Object> exception(raw_exception, this);
 
-  if (FLAG_print_all_exceptions) {
+switch (dw_reason) {
+  case 1:
+    if (!i::FLAG_test_crash_dw_nav) dw_reason = 0;
+    break;
+  case 2:
+    if (!i::FLAG_test_crash_dw_rm) dw_reason = 0;
+    break;
+  case 3:
+    if (!i::FLAG_test_crash_dw_other) dw_reason = 0;
+    break;
+  default:
+    ; // Do nothing.
+}
+
+  if (FLAG_print_all_exceptions || dw_reason > 0) {
+// If no location was specified we try to use a computed one instead.
+MessageLocation computed_location;
+if (dw_reason > 0 && location == nullptr && ComputeLocation(&computed_location)) {
+  location = &computed_location;
+}
     printf("=========================================================\n");
     printf("Exception thrown:\n");
     if (location) {
@@ -1489,7 +1508,7 @@ Object Isolate::Throw(Object raw_exception, MessageLocation* location) {
 #ifdef DEBUG
       if (AllowHeapAllocation::IsAllowed()) {
 #else
-      if ((false)) {
+      if (dw_reason > 0) {
 #endif
         printf(", %d:%d - %d:%d\n",
                Script::GetLineNumber(script, location->start_pos()) + 1,
@@ -1507,6 +1526,21 @@ Object Isolate::Throw(Object raw_exception, MessageLocation* location) {
     PrintStack(stdout);
     printf("=========================================================\n");
   }
+
+switch (dw_reason) {
+  case 1:
+    CHECK_WITH_MSG(false, "FUNCTION CALL IN WINDOW DETACHED BY NAVIGATION");
+    break;
+  case 2:
+    CHECK_WITH_MSG(false, "FUNCTION CALL IN WINDOW DETACHED BY REMOVAL/CLOSURE");
+    break;
+  case 3:
+    CHECK_WITH_MSG(false, "FUNCTION CALL IN WINDOW DETACHED BY ANOTHER REASON");
+    break;
+  default:
+    ; // Do nothing.
+}
+
 
   // Determine whether a message needs to be created for the given exception
   // depending on the following criteria:
