@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bababa75_678f9058",
+        "filename": "test/mjsunit/tools/foozzie.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2020-02-17T15:44:28Z",
+      "side": 1,
+      "message": ";",
+      "revId": "b6b8f817d97f4b0e5a055fb8bd6717b922ac2c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d8b2946_47bd5713",
+        "filename": "tools/clusterfuzz/v8_mock.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2020-02-17T15:44:28Z",
+      "side": 1,
+      "message": "makeRedunNaNt\n\n...I\u0027ll see myself out.",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 16
+      },
+      "revId": "b6b8f817d97f4b0e5a055fb8bd6717b922ac2c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f802bf6d_ad1656c3",
+        "filename": "tools/clusterfuzz/v8_mock_archs.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2020-02-17T15:44:28Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 81,
+        "startChar": 11,
+        "endLine": 81,
+        "endChar": 15
+      },
+      "revId": "b6b8f817d97f4b0e5a055fb8bd6717b922ac2c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18ad5785_5b431609",
+        "filename": "tools/clusterfuzz/v8_mock_archs.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2020-02-17T15:44:28Z",
+      "side": 1,
+      "message": "No need to construct an array just for `apply`; use `call` instead:\n\n    set.call(this, array, offset);",
+      "revId": "b6b8f817d97f4b0e5a055fb8bd6717b922ac2c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
