@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "039d6d13_a93f69e6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2532,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-17T10:27:12Z",
+      "side": 1,
+      "message": "nit: std::move here, since the callback can be expensive to copy.",
+      "range": {
+        "startLine": 2532,
+        "startChar": 26,
+        "endLine": 2532,
+        "endChar": 57
+      },
+      "revId": "d8ce24ccb591c468a14c18f149fb28d976f00d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "608e1aef_1b5bf10d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2768,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-17T10:27:12Z",
+      "side": 1,
+      "message": "mini-nit: I like the convention to have the expected/constant value first, i.e. \"DCHECK_LT(0, callbacks_.size())\". Generally, \"size \u003e 0\" would be the natural way to write this, but since the operator is merged into the macro name already, I find it easier to also put other \"constant\" parts first. That way, it works similar to \"DCHECK_NOT_NULL\" for example.\n\nAlternative, you could just use the \"empty\" method, as in \"DCHECK(!callbacks_.empty())\".",
+      "revId": "d8ce24ccb591c468a14c18f149fb28d976f00d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
