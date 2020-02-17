@@ -208,6 +208,30 @@
     },
     {
       "key": {
+        "uuid": "cf60f7e5_18ddff2f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-17T13:16:49Z",
+      "side": 1,
+      "message": "The std::vector is harder to pass to graph()-\u003eNewNode(), so I\u0027ll just stick to the old name.",
+      "parentUuid": "71d29fbd_af57daf9",
+      "range": {
+        "startLine": 913,
+        "startChar": 0,
+        "endLine": 913,
+        "endChar": 51
+      },
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bcfd1f31_b0ea69e5",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 28
@@ -326,6 +350,30 @@
     },
     {
       "key": {
+        "uuid": "ee633d10_ce57db56",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-17T13:16:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8628bc6d_c582a486",
+      "range": {
+        "startLine": 923,
+        "startChar": 2,
+        "endLine": 923,
+        "endChar": 15
+      },
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f873e44_59943adb",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 28
@@ -381,6 +429,30 @@
       "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e828987_b196912b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-17T13:16:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "efdde766_8575ae97",
+      "range": {
+        "startLine": 938,
+        "startChar": 8,
+        "endLine": 938,
+        "endChar": 14
+      },
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1069,6 +1141,24 @@
     },
     {
       "key": {
+        "uuid": "2ebdfd4d_6b823d87",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-17T13:16:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "df10522d_ae7c2202",
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83a1b775_20c8c787",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 28
@@ -1119,6 +1209,24 @@
       "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e712f388_a7d6d719",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 27091,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-17T13:16:49Z",
+      "side": 1,
+      "message": "I see your point now. But since I don\u0027t have a design for the clamp/enforce-range yet, I don\u0027t have a good place to put such a TODO, so I\u0027ll just remove these ones.",
+      "parentUuid": "95caf297_777c87f6",
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
