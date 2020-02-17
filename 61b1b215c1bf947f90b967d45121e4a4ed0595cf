@@ -232,6 +232,30 @@
     },
     {
       "key": {
+        "uuid": "3b23fdec_6123cc56",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-17T13:29:04Z",
+      "side": 1,
+      "message": "Sorry if I caused confusion. kMaxArgumentsCount makes only sense if it\u0027s actually tied to the max number of supported arguments defined in the API. Right now it\u0027s not tied to that. How about something like kInlineSize to make it clearer what this is about?\n\nACK about the NewNode usage, I had missed that.",
+      "parentUuid": "cf60f7e5_18ddff2f",
+      "range": {
+        "startLine": 913,
+        "startChar": 0,
+        "endLine": 913,
+        "endChar": 51
+      },
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bcfd1f31_b0ea69e5",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 28

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e52bb005_5d1e196e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-17T13:29:04Z",
+      "side": 1,
+      "message": "TNode\u003cRawPtrT\u003e",
+      "range": {
+        "startLine": 933,
+        "startChar": 2,
+        "endLine": 933,
+        "endChar": 7
+      },
+      "revId": "72f59b6a4b4fa211194be80bfcdc0c8fef6c530d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
