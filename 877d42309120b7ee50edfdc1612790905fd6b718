@@ -22,6 +22,30 @@
       "revId": "877d42309120b7ee50edfdc1612790905fd6b718",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3b0c4b2_9eba85ce",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5128,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-17T15:34:49Z",
+      "side": 1,
+      "message": "Seems reasonable to have it here, unless you want to change the semantics for REPL reasons.",
+      "parentUuid": "469912fc_2ba3c7d3",
+      "range": {
+        "startLine": 5128,
+        "startChar": 6,
+        "endLine": 5128,
+        "endChar": 41
+      },
+      "revId": "877d42309120b7ee50edfdc1612790905fd6b718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
