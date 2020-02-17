@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "570ab5f4_c0c0faee",
+        "filename": "tools/clusterfuzz/v8_foozzie_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-02-17T14:09:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12edf4fc_cc14bc3d",
+      "revId": "cfbb0f2262027be822076f55ac2552ee3b4e3a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48fd8460_097ca1a2",
         "filename": "tools/clusterfuzz/v8_foozzie_test.py",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2020-02-17T13:39:47Z",
       "side": 1,
       "message": "NamedTuple would be better here since I need to look up the meaning of all the args here (e.g. what is 25, what is the rest)",
+      "revId": "cfbb0f2262027be822076f55ac2552ee3b4e3a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14d0ad52_32598d64",
+        "filename": "tools/clusterfuzz/v8_foozzie_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-02-17T14:09:12Z",
+      "side": 1,
+      "message": "This comes from json. The only option I have there is to turn it into dicts with named keys. Could do that but it would bloat the configs.\n\nI agree that readability here in the test is low, but I trade that for simple configs.",
+      "parentUuid": "48fd8460_097ca1a2",
       "revId": "cfbb0f2262027be822076f55ac2552ee3b4e3a9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
