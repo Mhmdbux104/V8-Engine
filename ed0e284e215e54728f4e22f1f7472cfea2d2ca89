@@ -16,6 +16,24 @@
       "revId": "ed0e284e215e54728f4e22f1f7472cfea2d2ca89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "466ed16a_fc7100a4",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2895,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-02-17T12:04:39Z",
+      "side": 1,
+      "message": "Yes, added the assertion and an explanation why this holds.\n\nClaim() already checks that the number of slots we claim is greater than or equal to zero (along with checking that it\u0027s even), but I think it\u0027s reasonable to check again here, as it\u0027s not obvious why the previous version and the new version are equivalent unless you already know about the stack alignment.",
+      "parentUuid": "3d41beeb_02c66d64",
+      "revId": "ed0e284e215e54728f4e22f1f7472cfea2d2ca89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
