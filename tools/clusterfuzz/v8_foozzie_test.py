@@ -37,9 +37,9 @@ class ConfigTest(unittest.TestCase):
     """
     self.assertEqual(
         [
-          '--first-config=ignition',
+          '--first-config=ignition_turbo_opt',
           '--second-config=ignition_turbo_opt',
-          '--second-d8=d8',
+          '--second-d8=clang_x64_pointer_compression/d8',
           '--second-config-extra-flags=--stress-scavenge=100',
           '--second-config-extra-flags=--no-regexp-tier-up',
           '--second-config-extra-flags=--no-enable-ssse3',
