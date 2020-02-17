@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb8240a1_57289cf7",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 9004,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-02-17T10:13:28Z",
+      "side": 1,
+      "message": "Could you please clarify what \"valid\" means here?\nIf it going to be a no-op of the policy is kScoped or is it going to crash?",
+      "range": {
+        "startLine": 9003,
+        "startChar": 66,
+        "endLine": 9004,
+        "endChar": 42
+      },
+      "revId": "ecca26dbc075fe33cda9dced55345f4a662ce842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
