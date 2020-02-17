@@ -15,6 +15,7 @@ template <typename T>
 class Handle;
 
 class RootVisitor;
+struct ScriptDetails;
 
 // The compilation cache consists of several generational sub-caches which uses
 // this class as a base class. A sub-cache contains a compilation cache tables
@@ -78,8 +79,7 @@ class CompilationCacheScript : public CompilationSubCache {
   explicit CompilationCacheScript(Isolate* isolate);
 
   MaybeHandle<SharedFunctionInfo> Lookup(Handle<String> source,
-                                         MaybeHandle<Object> name,
-                                         int line_offset, int column_offset,
+                                         const ScriptDetails& script_details,
                                          ScriptOriginOptions resource_options,
                                          Handle<Context> native_context,
                                          LanguageMode language_mode);
@@ -152,9 +152,9 @@ class V8_EXPORT_PRIVATE CompilationCache {
   // string. Returns an empty handle if the cache doesn't contain a
   // script for the given source string with the right origin.
   MaybeHandle<SharedFunctionInfo> LookupScript(
-      Handle<String> source, MaybeHandle<Object> name, int line_offset,
-      int column_offset, ScriptOriginOptions resource_options,
-      Handle<Context> native_context, LanguageMode language_mode);
+      Handle<String> source, const ScriptDetails& script_details,
+      ScriptOriginOptions resource_options, Handle<Context> native_context,
+      LanguageMode language_mode);
 
   // Finds the shared function info for a source string for eval in a
   // given context.  Returns an empty handle if the cache doesn't

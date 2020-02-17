@@ -1982,8 +1982,7 @@ struct ScriptCompileTimerScope {
 };
 
 Handle<Script> NewScript(Isolate* isolate, ParseInfo* parse_info,
-                         Handle<String> source,
-                         Compiler::ScriptDetails script_details,
+                         Handle<String> source, ScriptDetails script_details,
                          ScriptOriginOptions origin_options,
                          NativesFlag natives) {
   // Create a script object describing the script to be compiled.
@@ -2011,9 +2010,9 @@ Handle<Script> NewScript(Isolate* isolate, ParseInfo* parse_info,
 
 MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
     Isolate* isolate, Handle<String> source,
-    const Compiler::ScriptDetails& script_details,
-    ScriptOriginOptions origin_options, v8::Extension* extension,
-    ScriptData* cached_data, ScriptCompiler::CompileOptions compile_options,
+    const ScriptDetails& script_details, ScriptOriginOptions origin_options,
+    v8::Extension* extension, ScriptData* cached_data,
+    ScriptCompiler::CompileOptions compile_options,
     ScriptCompiler::NoCacheReason no_cache_reason, NativesFlag natives) {
   ScriptCompileTimerScope compile_timer(isolate, no_cache_reason);
 
@@ -2044,8 +2043,7 @@ MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
 
     // First check per-isolate compilation cache.
     maybe_result = compilation_cache->LookupScript(
-        source, script_details.name_obj, script_details.line_offset,
-        script_details.column_offset, origin_options, isolate->native_context(),
+        source, script_details, origin_options, isolate->native_context(),
         language_mode);
     if (!maybe_result.is_null()) {
       compile_timer.set_hit_isolate_cache();
@@ -2107,7 +2105,7 @@ MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
 
 MaybeHandle<JSFunction> Compiler::GetWrappedFunction(
     Handle<String> source, Handle<FixedArray> arguments,
-    Handle<Context> context, const Compiler::ScriptDetails& script_details,
+    Handle<Context> context, const ScriptDetails& script_details,
     ScriptOriginOptions origin_options, ScriptData* cached_data,
     v8::ScriptCompiler::CompileOptions compile_options,
     v8::ScriptCompiler::NoCacheReason no_cache_reason) {
@@ -2214,10 +2212,9 @@ Compiler::GetSharedFunctionInfoForStreamedScript(
   // the code compiled on the background thread.
   CompilationCache* compilation_cache = isolate->compilation_cache();
   MaybeHandle<SharedFunctionInfo> maybe_result =
-      compilation_cache->LookupScript(
-          source, script_details.name_obj, script_details.line_offset,
-          script_details.column_offset, origin_options,
-          isolate->native_context(), parse_info->language_mode());
+      compilation_cache->LookupScript(source, script_details, origin_options,
+                                      isolate->native_context(),
+                                      parse_info->language_mode());
   if (!maybe_result.is_null()) {
     compile_timer.set_hit_isolate_cache();
   }
