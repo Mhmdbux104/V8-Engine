@@ -320,6 +320,9 @@ class ParserBase {
   int loop_nesting_depth() const {
     return function_state_->loop_nesting_depth();
   }
+  int break_nesting_depth() const {
+    return function_state_->break_nesting_depth();
+  }
 
   int GetNextFunctionLiteralId() { return ++function_literal_id_; }
   int GetLastFunctionLiteralId() const { return function_literal_id_; }
@@ -427,20 +430,31 @@ class ParserBase {
       PointerWithPayload<FunctionState, bool, 1> state_and_prev_value_;
     };
 
-    class LoopScope {
+    class BreakScope {
      public:
-      explicit LoopScope(FunctionState* function_state)
+      explicit BreakScope(FunctionState* function_state)
           : function_state_(function_state) {
-        function_state_->loop_nesting_depth_++;
+        function_state_->break_nesting_depth_++;
       }
 
-      ~LoopScope() { function_state_->loop_nesting_depth_--; }
+      ~BreakScope() { function_state_->break_nesting_depth_--; }
 
-     private:
+     protected:
       FunctionState* function_state_;
     };
 
+    class LoopScope : public BreakScope {
+     public:
+      explicit LoopScope(FunctionState* function_state)
+          : BreakScope(function_state) {
+        this->function_state_->loop_nesting_depth_++;
+      }
+
+      ~LoopScope() { this->function_state_->loop_nesting_depth_--; }
+    };
+
     int loop_nesting_depth() const { return loop_nesting_depth_; }
+    int break_nesting_depth() const { return break_nesting_depth_; }
 
    private:
     // Properties count estimation.
@@ -451,6 +465,9 @@ class ParserBase {
 
     // How deeply nested we currently are in this function.
     int loop_nesting_depth_ = 0;
+
+    // Whether we're in a scope that can be targeted by an anonymous break.
+    int break_nesting_depth_ = 0;
 
     FunctionState** function_state_stack_;
     FunctionState* outer_function_state_;
@@ -5438,6 +5455,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseSwitchStatement(
   // CaseClause ::
   //   'case' Expression ':' StatementList
   //   'default' ':' StatementList
+  typename FunctionState::BreakScope break_scope(function_state_);
 
   int switch_pos = peek_position();
 
