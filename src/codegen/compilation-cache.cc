@@ -4,6 +4,7 @@
 
 #include "src/codegen/compilation-cache.h"
 
+#include "src/codegen/compiler.h"
 #include "src/common/globals.h"
 #include "src/heap/factory.h"
 #include "src/logging/counters.h"
@@ -128,10 +129,18 @@ bool CompilationCacheScript::HasOrigin(Handle<SharedFunctionInfo> function_info,
 // will be cached, but subsequent code from different source / line
 // won't.
 MaybeHandle<SharedFunctionInfo> CompilationCacheScript::Lookup(
-    Handle<String> source, MaybeHandle<Object> name, int line_offset,
-    int column_offset, ScriptOriginOptions resource_options,
-    Handle<Context> native_context, LanguageMode language_mode) {
+    Handle<String> source, const ScriptDetails& script_details,
+    ScriptOriginOptions resource_options, Handle<Context> native_context,
+    LanguageMode language_mode) {
   MaybeHandle<SharedFunctionInfo> result;
+
+  {
+    Handle<FixedArray> host_defined_options;
+    if (script_details.host_defined_options.ToHandle(&host_defined_options) &&
+        host_defined_options->length() != 0) {
+      return result;
+    }
+  }
 
   // Probe the script generation tables. Make sure not to leak handles
   // into the caller's handle scope.
@@ -144,9 +153,8 @@ MaybeHandle<SharedFunctionInfo> CompilationCacheScript::Lookup(
         table, source, native_context, language_mode);
     Handle<SharedFunctionInfo> function_info;
     if (probe.ToHandle(&function_info)) {
-      // Break when we've found a suitable shared function info that
-      // matches the origin.
-      if (HasOrigin(function_info, name, line_offset, column_offset,
+      if (HasOrigin(function_info, script_details.name_obj,
+                    script_details.line_offset, script_details.column_offset,
                     resource_options)) {
         result = scope.CloseAndEscape(function_info);
       }
@@ -161,7 +169,8 @@ MaybeHandle<SharedFunctionInfo> CompilationCacheScript::Lookup(
 #ifdef DEBUG
     // Since HasOrigin can allocate, we need to protect the SharedFunctionInfo
     // with handles during the call.
-    DCHECK(HasOrigin(function_info, name, line_offset, column_offset,
+    DCHECK(HasOrigin(function_info, script_details.name_obj,
+                     script_details.line_offset, script_details.column_offset,
                      resource_options));
 #endif
     isolate()->counters()->compilation_cache_hits()->Increment();
@@ -177,6 +186,12 @@ void CompilationCacheScript::Put(Handle<String> source,
                                  LanguageMode language_mode,
                                  Handle<SharedFunctionInfo> function_info) {
   HandleScope scope(isolate());
+
+  Handle<Script> script(Script::cast(function_info->script()), isolate());
+  if (script->host_defined_options().length() != 0) {
+    return;
+  }
+
   Handle<CompilationCacheTable> table = GetFirstTable();
   SetFirstTable(CompilationCacheTable::PutScript(table, source, native_context,
                                                  language_mode, function_info));
@@ -262,13 +277,13 @@ void CompilationCache::Remove(Handle<SharedFunctionInfo> function_info) {
 }
 
 MaybeHandle<SharedFunctionInfo> CompilationCache::LookupScript(
-    Handle<String> source, MaybeHandle<Object> name, int line_offset,
-    int column_offset, ScriptOriginOptions resource_options,
-    Handle<Context> native_context, LanguageMode language_mode) {
+    Handle<String> source, const ScriptDetails& script_details,
+    ScriptOriginOptions resource_options, Handle<Context> native_context,
+    LanguageMode language_mode) {
   if (!IsEnabledScriptAndEval()) return MaybeHandle<SharedFunctionInfo>();
 
-  return script_.Lookup(source, name, line_offset, column_offset,
-                        resource_options, native_context, language_mode);
+  return script_.Lookup(source, script_details, resource_options,
+                        native_context, language_mode);
 }
 
 InfoCellPair CompilationCache::LookupEval(Handle<String> source,

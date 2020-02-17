@@ -33,7 +33,7 @@ MaybeHandle<Object> DebugEvaluate::Global(Isolate* isolate,
               debug::EvaluateGlobalMode::kDisableBreaksAndThrowOnSideEffect);
 
   Handle<Context> context = isolate->native_context();
-  Compiler::ScriptDetails script_details(isolate->factory()->empty_string());
+  ScriptDetails script_details(isolate->factory()->empty_string());
   script_details.repl_mode = repl_mode;
   ScriptOriginOptions origin_options(false, true);
   MaybeHandle<SharedFunctionInfo> maybe_function_info =
