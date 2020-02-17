@@ -16,6 +16,24 @@
       "revId": "002003912ea563eefc0355dbcedf26c66703ff91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1c6f344_015ecbb8",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-17T10:33:06Z",
+      "side": 1,
+      "message": "Ack, if there is no code yet then updating the code table with any code we get looks better. I see that you include the fix in one of your outstanding CLs already, which should be fine.",
+      "parentUuid": "f8475fa2_b2c97328",
+      "revId": "002003912ea563eefc0355dbcedf26c66703ff91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
