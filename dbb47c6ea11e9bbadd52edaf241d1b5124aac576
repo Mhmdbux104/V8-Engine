@@ -22,6 +22,30 @@
       "revId": "dbb47c6ea11e9bbadd52edaf241d1b5124aac576",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f505a7e_7c6f44a4",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-02-17T08:56:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "416b46c9_fdc3c7bf",
+      "range": {
+        "startLine": 372,
+        "startChar": 42,
+        "endLine": 372,
+        "endChar": 51
+      },
+      "revId": "dbb47c6ea11e9bbadd52edaf241d1b5124aac576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
