@@ -9666,6 +9666,10 @@ class V8_EXPORT V8 {
                                         internal::Address** to);
   static void CopyTracedGlobalReference(const internal::Address* const* from,
                                         internal::Address** to);
+  static void MoveTracedReference(internal::Address** from,
+                                  internal::Address** to);
+  static void CopyTracedReference(const internal::Address* const* from,
+                                  internal::Address** to);
   static internal::Address* CopyGlobalReference(internal::Address* from);
   static void DisposeGlobal(internal::Address* global_handle);
   static void DisposeTracedGlobal(internal::Address* global_handle);
