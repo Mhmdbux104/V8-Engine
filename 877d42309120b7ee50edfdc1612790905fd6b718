@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "469912fc_2ba3c7d3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5128,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-02-17T14:38:33Z",
+      "side": 1,
+      "message": "The comment says this is the case for local var/let/const, is this also the correct place for REPL let since they are allocated on the script context?\n\nOr do I have to add it to the bottom case where do a DeleteLookupSlot?",
+      "range": {
+        "startLine": 5128,
+        "startChar": 6,
+        "endLine": 5128,
+        "endChar": 41
+      },
+      "revId": "877d42309120b7ee50edfdc1612790905fd6b718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
