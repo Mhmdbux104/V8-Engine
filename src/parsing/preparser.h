@@ -1190,10 +1190,14 @@ class PreParser : public ParserBase<PreParser> {
   // and targets.
   V8_INLINE PreParserStatement
   LookupBreakTarget(const PreParserIdentifier& label) {
+    if (IsNull(label) && loop_nesting_depth() == 0) {
+      return PreParserStatement::Null();
+    }
     return PreParserStatement::Default();
   }
   V8_INLINE PreParserStatement
   LookupContinueTarget(const PreParserIdentifier& label) {
+    if (loop_nesting_depth() == 0) return PreParserStatement::Null();
     return PreParserStatement::Default();
   }
 
@@ -1498,7 +1502,7 @@ class PreParser : public ParserBase<PreParser> {
   V8_INLINE void ReportMessageAt(Scanner::Location source_location,
                                  MessageTemplate message,
                                  const PreParserIdentifier& arg) {
-    UNREACHABLE();
+    ReportMessageAt(source_location, message, arg.string_);
   }
 
   void ReportMessageAt(Scanner::Location source_location,
