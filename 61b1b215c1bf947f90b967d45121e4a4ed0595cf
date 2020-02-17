@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ef221b03_755f0e7c",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-17T08:36:47Z",
+      "side": 1,
+      "message": "Even in C++ it makes sense only because there it means 0 arguments.",
+      "parentUuid": "689dceaa_a0a5d66e",
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f62dc728_608ac69d",
         "filename": "include/v8.h",
         "patchSetId": 28
@@ -166,6 +184,30 @@
     },
     {
       "key": {
+        "uuid": "71d29fbd_af57daf9",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-17T08:36:47Z",
+      "side": 1,
+      "message": "InitialArgumentsCount is confusing because it\u0027s neither the initial count of arguments nor the count of the initial arguments.\n\n(I\u0027d actually just use std::vector here.)",
+      "parentUuid": "b856b570_0d8faf14",
+      "range": {
+        "startLine": 913,
+        "startChar": 0,
+        "endLine": 913,
+        "endChar": 51
+      },
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bcfd1f31_b0ea69e5",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 28
@@ -248,6 +290,30 @@
       "side": 1,
       "message": "We already head this discussion a few patch sets ago, and the reason against using a RawPtrT was that js-call-reducer is pretty early in the pipeline for introducing such a low-level node. If we can\u0027t come to an agreement, I\u0027ll just switch back to using untyped Nodes.",
       "parentUuid": "bcfd1f31_b0ea69e5",
+      "range": {
+        "startLine": 923,
+        "startChar": 2,
+        "endLine": 923,
+        "endChar": 15
+      },
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8628bc6d_c582a486",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-17T08:36:47Z",
+      "side": 1,
+      "message": "RawPtrT is the right type here.",
+      "parentUuid": "b1f2ce41_9849bd36",
       "range": {
         "startLine": 923,
         "startChar": 2,
@@ -985,6 +1051,24 @@
     },
     {
       "key": {
+        "uuid": "df10522d_ae7c2202",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-17T08:36:47Z",
+      "side": 1,
+      "message": "The call reducer would look a little simpler.",
+      "parentUuid": "78a19d2c_a5e7ee4f",
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "83a1b775_20c8c787",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 28
@@ -1014,6 +1098,24 @@
       "side": 1,
       "message": "I don\u0027t understand your comment. This TODO is in the test file to remind me to extend the tests (and this particular enum) once argument annotations are supported. This is not mentioned in any way in the implementation (if by implementation you mean what is inside the v8-fast-api-calls.h), as none of the other feature extensions are mentioned there. So having the comment there would just leave it pretty much deserted.",
       "parentUuid": "83a1b775_20c8c787",
+      "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95caf297_777c87f6",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 27091,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-02-17T08:36:47Z",
+      "side": 1,
+      "message": "My point was that as long as these behaviors aren\u0027t implemented, there\u0027s no point it adding tests for them. So instead of having a TODO for adding tests, we should have a TODO for implementing these behaviors (adding tests for them is naturally part of implementing).",
+      "parentUuid": "57abdc73_d1e32839",
       "revId": "61b1b215c1bf947f90b967d45121e4a4ed0595cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
