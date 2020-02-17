@@ -1,0 +1,4 @@
+Test Runtime.getProperties's timeout argument
+Starting test
+{"error":{"code":-32603,"message":"Internal error"},"id":2}
+Test finished!
