@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b405d59_fde72568",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-17T10:41:29Z",
+      "side": 1,
+      "message": "--no-lazy-feedback-allocation is clearer than `noLVA`",
+      "revId": "a4efdf4f32f8d07bcb8690ad95d636bdfe497c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
