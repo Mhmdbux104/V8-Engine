@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "721a8c28_f5c39ec9",
+        "filename": "tools/clusterfuzz/v8_foozzie.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-02-17T12:44:31Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "1efa1b34_1a9cf146",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 36
+      },
+      "revId": "7b17b5fb8405698f5818e71aac6581cfc71e75d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98d663ca_1fe2af20",
         "filename": "tools/clusterfuzz/v8_foozzie.py",
         "patchSetId": 3
@@ -60,6 +84,29 @@
       "writtenOn": "2020-02-17T10:51:26Z",
       "side": 0,
       "message": "I am not sure --always-opt would be very useful without --no-lazy-feedback-allocation. I like the idea of passing --no-lazy-feedback-allocation for all second runs with some probability. Though for this configurations that use --always-opt, I am not sure runs with --no-lazy-feedback-allocation would be useful. I am fine with this change, if compiler team finds it useful.",
+      "revId": "7b17b5fb8405698f5818e71aac6581cfc71e75d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17b2f412_159d40a6",
+        "filename": "tools/clusterfuzz/v8_foozzie_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-02-17T12:44:31Z",
+      "side": 0,
+      "message": "This was always annoying. I improved this test with dedicated test data.",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 69
+      },
       "revId": "7b17b5fb8405698f5818e71aac6581cfc71e75d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

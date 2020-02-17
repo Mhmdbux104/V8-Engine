@@ -46,6 +46,30 @@
       "revId": "8742b17180df0f18e238ec34433a8f89c48c3b7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05a58076_80d778c2",
+        "filename": "tools/clusterfuzz/v8_fuzz_flags.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-02-17T12:44:31Z",
+      "side": 1,
+      "message": "Any flag that makes no difference can be kept as it\u0027s a noop then. Only spurious findings would be bad.",
+      "parentUuid": "0014c389_45a62e62",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 52
+      },
+      "revId": "8742b17180df0f18e238ec34433a8f89c48c3b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
