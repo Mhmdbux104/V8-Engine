@@ -22,6 +22,47 @@
       "revId": "7b17b5fb8405698f5818e71aac6581cfc71e75d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1efa1b34_1a9cf146",
+        "filename": "tools/clusterfuzz/v8_foozzie.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-02-17T10:51:26Z",
+      "side": 0,
+      "message": "Yes. This should test the fast pats of the builtins and the runtime implementations. This has found several correctness issues earlier.",
+      "parentUuid": "9ce6bff5_9186ac2b",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 36
+      },
+      "revId": "7b17b5fb8405698f5818e71aac6581cfc71e75d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98d663ca_1fe2af20",
+        "filename": "tools/clusterfuzz/v8_foozzie.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-02-17T10:51:26Z",
+      "side": 0,
+      "message": "I am not sure --always-opt would be very useful without --no-lazy-feedback-allocation. I like the idea of passing --no-lazy-feedback-allocation for all second runs with some probability. Though for this configurations that use --always-opt, I am not sure runs with --no-lazy-feedback-allocation would be useful. I am fine with this change, if compiler team finds it useful.",
+      "revId": "7b17b5fb8405698f5818e71aac6581cfc71e75d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

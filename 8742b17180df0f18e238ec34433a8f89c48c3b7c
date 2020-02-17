@@ -22,6 +22,30 @@
       "revId": "8742b17180df0f18e238ec34433a8f89c48c3b7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0014c389_45a62e62",
+        "filename": "tools/clusterfuzz/v8_fuzz_flags.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-02-17T10:51:26Z",
+      "side": 1,
+      "message": "I think it\u0027s not harmful. It is slightly different from --no-lazy-feedback-allocation. When we set the budget to 0, we would allocate feedback vector on loop or return. I am not sure how useful this is though. It does test a slightly different path but not sure if it is important enough to fuzz. I would be OK to drop this flag.",
+      "parentUuid": "43ecac32_89e35ffb",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 52
+      },
+      "revId": "8742b17180df0f18e238ec34433a8f89c48c3b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

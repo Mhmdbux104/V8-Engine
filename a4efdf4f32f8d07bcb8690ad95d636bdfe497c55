@@ -16,6 +16,23 @@
       "revId": "a4efdf4f32f8d07bcb8690ad95d636bdfe497c55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01941eae_e3353568",
+        "filename": "tools/clusterfuzz/v8_fuzz_flags.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-02-17T10:51:26Z",
+      "side": 1,
+      "message": "How about also fuzzing on a low interrupt_budget. Something like \"--no-lazy-feedback-allocation --interrupt-budget\u003d200\" or something like that. --always-opt configurations try to optimize the function even before we collect feedback, so they test a different path than this. I don\u0027t understand the configuration is too well. If we are already doing this (--interrupt-budget\u003dlow-value + --no-lazy-feedback-allocation) at a different place that should be good too.",
+      "revId": "a4efdf4f32f8d07bcb8690ad95d636bdfe497c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
