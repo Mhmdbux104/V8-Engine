@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12edf4fc_cc14bc3d",
+        "filename": "tools/clusterfuzz/v8_foozzie_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2020-02-17T13:39:47Z",
+      "side": 1,
+      "message": "turning predicates into functions would make it much more readable:\nassert all(map(is_something..., EXPERIMENTS))",
+      "revId": "cfbb0f2262027be822076f55ac2552ee3b4e3a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48fd8460_097ca1a2",
+        "filename": "tools/clusterfuzz/v8_foozzie_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2020-02-17T13:39:47Z",
+      "side": 1,
+      "message": "NamedTuple would be better here since I need to look up the meaning of all the args here (e.g. what is 25, what is the rest)",
+      "revId": "cfbb0f2262027be822076f55ac2552ee3b4e3a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
