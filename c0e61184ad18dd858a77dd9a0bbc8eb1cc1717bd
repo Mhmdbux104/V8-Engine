@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a9b44a4e_0270fdf8",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-02-17T20:39:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecd75b2e_4b99db23",
+      "revId": "c0e61184ad18dd858a77dd9a0bbc8eb1cc1717bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b07992d_e06916e0",
         "filename": "test/inspector/runtime/get-properties-timeout.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "c0e61184ad18dd858a77dd9a0bbc8eb1cc1717bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92c77dc4_41db13b0",
+        "filename": "test/inspector/runtime/get-properties-timeout.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-02-17T20:39:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b07992d_e06916e0",
+      "revId": "c0e61184ad18dd858a77dd9a0bbc8eb1cc1717bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
