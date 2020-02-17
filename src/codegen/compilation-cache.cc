@@ -177,6 +177,12 @@ void CompilationCacheScript::Put(Handle<String> source,
                                  LanguageMode language_mode,
                                  Handle<SharedFunctionInfo> function_info) {
   HandleScope scope(isolate());
+
+  Handle<Script> script(Script::cast(function_info->script()), isolate());
+  if (script->host_defined_options().length() != 0) {
+    return;
+  }
+
   Handle<CompilationCacheTable> table = GetFirstTable();
   SetFirstTable(CompilationCacheTable::PutScript(table, source, native_context,
                                                  language_mode, function_info));
