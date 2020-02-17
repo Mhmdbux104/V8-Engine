@@ -84,6 +84,7 @@ class V8_EXPORT_PRIVATE GlobalHandles final {
   static void MoveTracedGlobal(Address** from, Address** to);
   static void CopyTracedGlobal(const Address* const* from, Address** to);
   static void DestroyTraced(Address* location);
+  static void DestroyTracedReference(Address* location);
   static void SetFinalizationCallbackForTraced(
       Address* location, void* parameter,
       WeakCallbackInfo<void>::Callback callback);
@@ -109,6 +110,8 @@ class V8_EXPORT_PRIVATE GlobalHandles final {
   Handle<Object> CreateTraced(Object value, Address* slot, bool has_destructor);
   Handle<Object> CreateTraced(Address value, Address* slot,
                               bool has_destructor);
+  Handle<Object> CreateTracedReference(Object value, Address* slot,
+                                       bool is_on_stack);
 
   void RecordStats(HeapStats* stats);
 
@@ -204,7 +207,9 @@ class V8_EXPORT_PRIVATE GlobalHandles final {
   class NodeSpace;
   class PendingPhantomCallback;
   class TracedNode;
-  class OnStackTracedNodeSpace;
+  class TracedReferenceNode;
+  template <typename NodeType>
+  class OnStackNodeSpace;
 
   static GlobalHandles* From(const TracedNode*);
 
@@ -235,7 +240,11 @@ class V8_EXPORT_PRIVATE GlobalHandles final {
 
   std::unique_ptr<NodeSpace<TracedNode>> traced_nodes_;
   std::vector<TracedNode*> traced_young_nodes_;
-  std::unique_ptr<OnStackTracedNodeSpace> on_stack_nodes_;
+  std::unique_ptr<OnStackNodeSpace<TracedNode>> on_stack_traced_nodes_;
+  std::unique_ptr<NodeSpace<TracedReferenceNode>> traced_reference_nodes_;
+  std::vector<TracedReferenceNode*> traced_reference_young_nodes_;
+  std::unique_ptr<OnStackNodeSpace<TracedReferenceNode>>
+      on_stack_traced_reference_nodes_;
 
   // Field always containing the number of handles to global objects.
   size_t handles_count_ = 0;
