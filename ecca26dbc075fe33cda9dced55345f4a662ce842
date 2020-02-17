@@ -22,6 +22,29 @@
       "revId": "ecca26dbc075fe33cda9dced55345f4a662ce842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a64199f2_92e4b524",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-17T10:14:09Z",
+      "side": 1,
+      "message": "Maybe just pull this out into a separate helper function and DCHECK(CheckClearedWeakRefObjects()) or similar, rather than having to add an #ifdef DEBUG block.",
+      "range": {
+        "startLine": 313,
+        "startChar": 4,
+        "endLine": 319,
+        "endChar": 5
+      },
+      "revId": "ecca26dbc075fe33cda9dced55345f4a662ce842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
