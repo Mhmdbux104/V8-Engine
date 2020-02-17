@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "416b46c9_fdc3c7bf",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-02-17T08:31:34Z",
+      "side": 1,
+      "message": "Nit: replace `file_name` with `url` or `uri`, since it\u0027s not supposed to be a file name.",
+      "range": {
+        "startLine": 372,
+        "startChar": 42,
+        "endLine": 372,
+        "endChar": 51
+      },
+      "revId": "dbb47c6ea11e9bbadd52edaf241d1b5124aac576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
