@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "77b4dd98_2802bcf3",
+        "filename": "test/mjsunit/wasm/anyref-globals.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-02-17T16:22:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12008b36_4d3b958a",
+      "range": {
+        "startLine": 591,
+        "startChar": 20,
+        "endLine": 591,
+        "endChar": 31
+      },
+      "revId": "cd8128beb157971289207ad9b7da60de4765f80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24f36cf7_37a82a32",
         "filename": "test/mjsunit/wasm/anyref-table.js",
         "patchSetId": 8
@@ -39,6 +63,24 @@
       "revId": "cd8128beb157971289207ad9b7da60de4765f80a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bebb4588_c83bc7ca",
+        "filename": "test/mjsunit/wasm/anyref-table.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-02-17T16:22:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24f36cf7_37a82a32",
+      "revId": "cd8128beb157971289207ad9b7da60de4765f80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "dd21c2be_1e031ba4",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3289,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-02-17T16:22:13Z",
+      "side": 1,
+      "message": "Normally, yes. But the C++ unittests do not actually decode the module, so it relies solely on the information in the function table. And there we set declared \u003d true by default when calling AddFunction() without a second parameter. See test below for the scenario of an undeclared function.",
+      "parentUuid": "7e1753df_0d3997f8",
+      "revId": "cd8128beb157971289207ad9b7da60de4765f80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "57ba8c53_e5611a31",
         "filename": "test/unittests/wasm/module-decoder-unittest.cc",
         "patchSetId": 8
@@ -73,6 +133,24 @@
       "revId": "cd8128beb157971289207ad9b7da60de4765f80a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c729538_a448ae47",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-02-17T16:22:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57ba8c53_e5611a31",
+      "revId": "cd8128beb157971289207ad9b7da60de4765f80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
