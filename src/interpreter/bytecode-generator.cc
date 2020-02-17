@@ -5124,7 +5124,8 @@ void BytecodeGenerator::VisitDelete(UnaryOperation* unary) {
     switch (variable->location()) {
       case VariableLocation::PARAMETER:
       case VariableLocation::LOCAL:
-      case VariableLocation::CONTEXT: {
+      case VariableLocation::CONTEXT:
+      case VariableLocation::REPL_GLOBAL: {
         // Deleting local var/let/const, context variables, and arguments
         // does not have any effect.
         builder()->LoadFalse();
