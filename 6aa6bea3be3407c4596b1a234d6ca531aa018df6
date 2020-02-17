@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "977a3fac_0dd76e06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-02-17T15:56:28Z",
+      "side": 1,
+      "message": "declared",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "6aa6bea3be3407c4596b1a234d6ca531aa018df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4954d846_d3bd85c5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5150,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-02-17T15:56:28Z",
+      "side": 1,
+      "message": "unqualified",
+      "range": {
+        "startLine": 5150,
+        "startChar": 49,
+        "endLine": 5150,
+        "endChar": 59
+      },
+      "revId": "6aa6bea3be3407c4596b1a234d6ca531aa018df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
