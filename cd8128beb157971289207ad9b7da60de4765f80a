@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12008b36_4d3b958a",
+        "filename": "test/mjsunit/wasm/anyref-globals.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-17T13:37:58Z",
+      "side": 1,
+      "message": "Instantiation is not necessary here, compilation is sufficient. You can just call builder.toModule().",
+      "range": {
+        "startLine": 591,
+        "startChar": 20,
+        "endLine": 591,
+        "endChar": 31
+      },
+      "revId": "cd8128beb157971289207ad9b7da60de4765f80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24f36cf7_37a82a32",
+        "filename": "test/mjsunit/wasm/anyref-table.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-17T13:37:58Z",
+      "side": 1,
+      "message": "Here you could use\nassertTraps(kTrapTableOutOfBounds, () \u003d\u003e instance.exports.init());",
+      "revId": "cd8128beb157971289207ad9b7da60de4765f80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e1753df_0d3997f8",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3289,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-17T13:37:58Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this fail validation? Doesn\u0027t it reference a function that is not declared in any segment?",
+      "revId": "cd8128beb157971289207ad9b7da60de4765f80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57ba8c53_e5611a31",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-17T13:37:58Z",
+      "side": 1,
+      "message": "Nit: could you add comments as above to make one entry per line? For readability.",
+      "revId": "cd8128beb157971289207ad9b7da60de4765f80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
