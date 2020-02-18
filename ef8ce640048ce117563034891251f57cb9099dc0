@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ff284fb_ec3d2150",
+        "filename": "src/builtins/builtins-microtask-queue-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-02-18T10:46:44Z",
+      "side": 1,
+      "message": "How about putting this in code-stub-assembler.h? Similar to how we redeclare TNode and so on outside of the compiler namespace.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 39
+      },
+      "revId": "ef8ce640048ce117563034891251f57cb9099dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
