@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "11441f3f_1b5475f1",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-18T11:49:31Z",
+      "side": 1,
+      "message": "That\u0027s certainly possible, the reason I had it this way was for consistency with the AST (where we keep things as HandleOrOffThreadHandle to minimise templating across HandleOrOffThreadHandle-to-HandleOrOffThreadHandle assignments). That argument might not apply here though.",
+      "parentUuid": "a38ec3fe_54feba6e",
+      "range": {
+        "startLine": 168,
+        "startChar": 22,
+        "endLine": 168,
+        "endChar": 38
+      },
+      "revId": "e8d88288ffed1d2443e27f369efa597aeb038014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afde9b78_1e312700",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2020-02-18T11:30:47Z",
       "side": 1,
       "message": "I find it a bit confusing that above the \"Isolate\" is a template specialization referring to a the on-thread isolate, where here Isolate is a template parameter that could be specialized to either Isolate or OffThreadIsolate. Should we maybe make Isolate either \"I\" or IsolateType or IsolateImpl here to make it clear in the code that this is a parameter? If so, could we do this everywhere.",
+      "revId": "e8d88288ffed1d2443e27f369efa597aeb038014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "babfa85b_bee118cd",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2267,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-18T11:49:31Z",
+      "side": 1,
+      "message": "That\u0027s a good question -- the major reason I\u0027ve been doing it this way is to minimise code changes (and a small amount of hope that this is more readable by letting the reader ignore the fact that this is templated on Isolate), but maybe I\u0027m optimizing for abstraction rather than clarity. If I do this I should change all other instances, from previous CLs, of template\u003ctypename Isolate\u003e too.",
+      "parentUuid": "afde9b78_1e312700",
       "revId": "e8d88288ffed1d2443e27f369efa597aeb038014",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -173,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "ad19fe8a_dc8897cb",
+        "filename": "src/interpreter/constant-array-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-18T11:49:31Z",
+      "side": 1,
+      "message": "it\u0027s necessary because NewNumber is a dependent name, dependent on the type of factory(), which itself is dependent on the Isolate type. So, the parser doesn\u0027t know, without the template keyword, whether this is a templated method or not, and therefore doesn\u0027t know if the \u003c is the start of a template or a less-than operator.\n\nC++.",
+      "parentUuid": "2928cba0_b36bb248",
+      "range": {
+        "startLine": 399,
+        "startChar": 33,
+        "endLine": 399,
+        "endChar": 41
+      },
+      "revId": "e8d88288ffed1d2443e27f369efa597aeb038014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6797e3a9_4f62afab",
         "filename": "src/logging/off-thread-logger.h",
         "patchSetId": 1
@@ -184,6 +250,30 @@
       "writtenOn": "2020-02-18T11:30:47Z",
       "side": 1,
       "message": "We will need this for the profiler, etc, won\u0027t we. Do you have a plan for off-thread logging?",
+      "range": {
+        "startLine": 14,
+        "startChar": 18,
+        "endLine": 14,
+        "endChar": 66
+      },
+      "revId": "e8d88288ffed1d2443e27f369efa597aeb038014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57a6c4ac_c4d9e90f",
+        "filename": "src/logging/off-thread-logger.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-18T11:49:31Z",
+      "side": 1,
+      "message": "Yeah, the plan is to collect the log messages, and emit them during merge (this is also the current plan for allocation sampling).",
+      "parentUuid": "6797e3a9_4f62afab",
       "range": {
         "startLine": 14,
         "startChar": 18,
