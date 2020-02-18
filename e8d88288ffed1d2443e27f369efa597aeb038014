@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e2c70a42_db207058",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-18T12:15:46Z",
+      "side": 1,
+      "message": "Right, personally I\u0027d prefer to see HandleOrOffThreadHandle limited to mostly a storage type (and the APIs which need to pass those storage things around), but have most getters and APIs use the HandleFor abstraction since they will be explicitly wanting one or the other handle type.",
+      "parentUuid": "11441f3f_1b5475f1",
+      "range": {
+        "startLine": 168,
+        "startChar": 22,
+        "endLine": 168,
+        "endChar": 38
+      },
+      "revId": "e8d88288ffed1d2443e27f369efa597aeb038014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afde9b78_1e312700",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 1
@@ -78,6 +102,24 @@
       "side": 1,
       "message": "That\u0027s a good question -- the major reason I\u0027ve been doing it this way is to minimise code changes (and a small amount of hope that this is more readable by letting the reader ignore the fact that this is templated on Isolate), but maybe I\u0027m optimizing for abstraction rather than clarity. If I do this I should change all other instances, from previous CLs, of template\u003ctypename Isolate\u003e too.",
       "parentUuid": "afde9b78_1e312700",
+      "revId": "e8d88288ffed1d2443e27f369efa597aeb038014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4712d47_aed171f2",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2267,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-18T12:15:46Z",
+      "side": 1,
+      "message": "Ack, I\u0027m fine with doing this in a followup along with all the other CLs, but I think it would be best to optimize for clarity.",
+      "parentUuid": "babfa85b_bee118cd",
       "revId": "e8d88288ffed1d2443e27f369efa597aeb038014",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -239,6 +281,30 @@
     },
     {
       "key": {
+        "uuid": "7b647f70_b3ce0151",
+        "filename": "src/interpreter/constant-array-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-18T12:15:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ad19fe8a_dc8897cb",
+      "range": {
+        "startLine": 399,
+        "startChar": 33,
+        "endLine": 399,
+        "endChar": 41
+      },
+      "revId": "e8d88288ffed1d2443e27f369efa597aeb038014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6797e3a9_4f62afab",
         "filename": "src/logging/off-thread-logger.h",
         "patchSetId": 1
@@ -274,6 +340,30 @@
       "side": 1,
       "message": "Yeah, the plan is to collect the log messages, and emit them during merge (this is also the current plan for allocation sampling).",
       "parentUuid": "6797e3a9_4f62afab",
+      "range": {
+        "startLine": 14,
+        "startChar": 18,
+        "endLine": 14,
+        "endChar": 66
+      },
+      "revId": "e8d88288ffed1d2443e27f369efa597aeb038014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bca1cf8_15efceca",
+        "filename": "src/logging/off-thread-logger.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-18T12:15:46Z",
+      "side": 1,
+      "message": "Ack. Maybe remove \"Possibly\" from the TODO then ;)",
+      "parentUuid": "57a6c4ac_c4d9e90f",
       "range": {
         "startLine": 14,
         "startChar": 18,
