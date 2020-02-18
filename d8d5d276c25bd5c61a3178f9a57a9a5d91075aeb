@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9e2c0606_7641d386",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2020-02-18T15:22:06Z",
+      "side": 1,
+      "message": "\u003e One requirement of the v8::TaskRunner is that tasks can still be posted even when the isolate gets disposed.\n\nI don’t think that is currently possible to implement correctly. Because `v8::Isolate::Dispose()` is a single operation from the Node.js perspective, we essentially have two choices:\n\n1. First let go of state associated with the Isolate by the platform, then delete the Isolate. This works correctly if V8 does not post new tasks during deinit; I personally read https://github.com/v8/node/pull/86 as an indication from V8 that that is the intention here? But see below…\n2. First delete the Isolate, then let go of platform per-Isolate state. This introduces a race condition: Because the only real way (afaik) to identify an Isolate is by its address, i.e. the `Isolate*` pointer, that is what our platform implementation currently uses. However, between the two operations, a new Isolate might be allocated at the same address as the previous one by a different thread. This fails because the platform implementation cannot tell the two Isolates apart at that point.\n\n\u003e The reason is that background tasks can use the TaskRunner to post foreground tasks, and background tasks may still run when `Isolate::Dispose()` is called.\n\nHm yeah, I thought that `cancelable_task_manager()-\u003eCancelAndWait();` took care of that, but I realize that that still leaves a race condition window in which background tasks might try to schedule foreground tasks before we get to that point.\n\nThat makes it look to me like either way, there’s a race condition currently – Node can only do it a wrong way, either per-Isolate platform state gets released too early or we risk trying to register an Isolate twice.\n\nI’m not sure of the history here, but isn’t the reverse situation why `Isolate::Allocate()` and `Isolate::Initialize()` have been split into two functions? That way the platform can know about the Isolate before it starts posting tasks. Maybe ultimately the reverse should be happening here, i.e. we should have `Isolate::Deinit()` and `Isolate::Deallocate()` as two separate public API functions?\n\n\u003e As you write, this would not really make sense. A good solution, IMO, would be if in the NodePlatform the TaskRunner implementation has a flag that its isolate is getting disposed, and new tasks get dropped when this flag is set. This flag could be set in `UnregisterIsolate`.\n\nThat doesn’t work for the reason mentioned above – the platform impl can’t have any state associated with an Isolate with it after it is deleted because a new one might be allocated at the same address. :/",
+      "parentUuid": "1a0be0ea_3a0711f0",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "d8d5d276c25bd5c61a3178f9a57a9a5d91075aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "874924c2_e165cea9",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 1
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "29f87c28_c8a5c3ac",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2979,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2020-02-18T15:22:06Z",
+      "side": 1,
+      "message": "Yes, I’ve switched to the flag used by the heap.",
+      "parentUuid": "6c9a5467_7910e8a3",
+      "range": {
+        "startLine": 2979,
+        "startChar": 8,
+        "endLine": 2979,
+        "endChar": 21
+      },
+      "revId": "d8d5d276c25bd5c61a3178f9a57a9a5d91075aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9a7367a_8b7bc57e",
         "filename": "src/wasm/wasm-engine.cc",
         "patchSetId": 1
@@ -86,6 +134,24 @@
       "revId": "d8d5d276c25bd5c61a3178f9a57a9a5d91075aeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b06a3ec_ef839a86",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2020-02-18T15:22:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9a7367a_8b7bc57e",
+      "revId": "d8d5d276c25bd5c61a3178f9a57a9a5d91075aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
