@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "c2371623_23351ba5",
+        "filename": "src/codegen/compilation-cache.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-02-18T13:03:19Z",
+      "side": 1,
+      "message": "Quick q: Doesn\u0027t this disable the compilation cache for modules in Blink? Or does blink not use this?",
+      "revId": "52ce1098d7c5e7efdf0dfa5294458daf6429e0dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d68ad165_2c8593e4",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 7
