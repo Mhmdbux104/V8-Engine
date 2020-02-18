@@ -2575,6 +2575,16 @@ void InstructionSelector::VisitWord64AtomicStore(Node* node) {
   V(S128Or)                \
   V(S128Xor)
 
+#define SIMD_SATURATE_LIST(V) \
+  V(I16x8AddSaturateS)        \
+  V(I16x8SubSaturateS)        \
+  V(I16x8AddSaturateU)        \
+  V(I16x8SubSaturateU)        \
+  V(I8x16AddSaturateS)        \
+  V(I8x16SubSaturateS)        \
+  V(I8x16AddSaturateU)        \
+  V(I8x16SubSaturateU)
+
 #define SIMD_UNOP_LIST(V)   \
   V(F32x4Abs)               \
   V(F32x4Neg)               \
@@ -2677,6 +2687,19 @@ SIMD_UNOP_LIST(SIMD_VISIT_UNOP)
 #undef SIMD_VISIT_UNOP
 #undef SIMD_UNOP_LIST
 
+#define SIMD_VISIT_SATURATE(Opcode)                                       \
+  void InstructionSelector::Visit##Opcode(Node* node) {                   \
+    S390OperandGenerator g(this);                                         \
+    InstructionOperand temps[] = {g.TempSimd128Register(),                \
+                                  g.TempSimd128Register()};               \
+    Emit(kS390_##Opcode, g.DefineAsRegister(node),                        \
+         g.UseUniqueRegister(node->InputAt(0)),                           \
+         g.UseUniqueRegister(node->InputAt(1)), arraysize(temps), temps); \
+  }
+SIMD_SATURATE_LIST(SIMD_VISIT_SATURATE)
+#undef SIMD_VISIT_SATURATE
+#undef SIMD_SATURATE_LIST
+
 #define SIMD_VISIT_SHIFT(Opcode)                        \
   void InstructionSelector::Visit##Opcode(Node* node) { \
     S390OperandGenerator g(this);                       \
@@ -2722,43 +2745,11 @@ void InstructionSelector::VisitS128Select(Node* node) {
        g.UseRegister(node->InputAt(2)));
 }
 
-void InstructionSelector::VisitI16x8AddSaturateS(Node* node) {
-  UNIMPLEMENTED();
-}
-
-void InstructionSelector::VisitI16x8SubSaturateS(Node* node) {
-  UNIMPLEMENTED();
-}
-
-void InstructionSelector::VisitI16x8AddSaturateU(Node* node) {
-  UNIMPLEMENTED();
-}
-
-void InstructionSelector::VisitI16x8SubSaturateU(Node* node) {
-  UNIMPLEMENTED();
-}
-
 void InstructionSelector::VisitI16x8RoundingAverageU(Node* node) {
   UNIMPLEMENTED();
 }
 
 void InstructionSelector::VisitI8x16RoundingAverageU(Node* node) {
-  UNIMPLEMENTED();
-}
-
-void InstructionSelector::VisitI8x16AddSaturateS(Node* node) {
-  UNIMPLEMENTED();
-}
-
-void InstructionSelector::VisitI8x16SubSaturateS(Node* node) {
-  UNIMPLEMENTED();
-}
-
-void InstructionSelector::VisitI8x16AddSaturateU(Node* node) {
-  UNIMPLEMENTED();
-}
-
-void InstructionSelector::VisitI8x16SubSaturateU(Node* node) {
   UNIMPLEMENTED();
 }
 
