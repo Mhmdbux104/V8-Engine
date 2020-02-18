@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e032bcd4_b393d387",
+        "filename": "src/codegen/compilation-cache.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-18T17:30:14Z",
+      "side": 1,
+      "message": "Excellent point, Sathya! Blink does use this (e.g. at https://cs.chromium.org/chromium/src/third_party/blink/renderer/bindings/core/v8/v8_script_runner.cc?sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d216).\n\nMaybe Node just wants to set --nocompilation-cache?",
+      "parentUuid": "b40bf465_8132d79b",
+      "revId": "52ce1098d7c5e7efdf0dfa5294458daf6429e0dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d68ad165_2c8593e4",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 7
