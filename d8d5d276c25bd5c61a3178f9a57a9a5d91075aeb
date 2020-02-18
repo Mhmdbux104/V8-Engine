@@ -22,6 +22,30 @@
       "revId": "d8d5d276c25bd5c61a3178f9a57a9a5d91075aeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c9a5467_7910e8a3",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2979,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-18T11:33:08Z",
+      "side": 1,
+      "message": "If we go for this approach, would it make sense to unify this with the new flag?",
+      "parentUuid": "874924c2_e165cea9",
+      "range": {
+        "startLine": 2979,
+        "startChar": 8,
+        "endLine": 2979,
+        "endChar": 21
+      },
+      "revId": "d8d5d276c25bd5c61a3178f9a57a9a5d91075aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
