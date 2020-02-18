@@ -73,6 +73,7 @@ void LoopBuilder::JumpToHeader(int loop_depth, LoopBuilder* parent_loop) {
     DCHECK_NE(parent_loop, nullptr);
     parent_loop->Continue();
   } else {
+    builder()->StackCheck(kNoSourcePosition);
     // Pass the proper loop nesting level to the backwards branch, to trigger
     // on-stack replacement when armed for the given loop nesting depth.
     int level = Min(loop_depth, AbstractCode::kMaxLoopNestingMarker - 1);
