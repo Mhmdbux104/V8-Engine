@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "9f1a67ff_0ca692fa",
+        "filename": "src/codegen/compilation-cache.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-02-18T20:04:41Z",
+      "side": 1,
+      "message": "No... we definitely don\u0027t want to disable the compilation cache.\n\nI originally wanted to solve this bug by separating a script into a cached and uncached component, where the uncached component points to the host defined options and the cached component. However, I don\u0027t really have the time, means, or knowledge of v8 to do something at that level, so I made this change instead. If this change isn\u0027t workable, I\u0027d like to request that someone be assigned to fix the root problem instead.",
+      "parentUuid": "e032bcd4_b393d387",
+      "revId": "52ce1098d7c5e7efdf0dfa5294458daf6429e0dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d68ad165_2c8593e4",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 7
