@@ -6,6 +6,9 @@
 
 namespace internal_coverage {
 
+  const kHasCoverageInfo:
+      constexpr int31 generates 'DebugInfo::kHasCoverageInfo';
+
   const kFirstSlotIndex:
       constexpr int31 generates 'CoverageInfo::kFirstSlotIndex';
   const kSlotBlockCountIndex:
@@ -21,7 +24,7 @@ namespace internal_coverage {
     const debugInfo = Cast<DebugInfo>(shared.script_or_debug_info)
         otherwise goto IfNoCoverageInfo;
 
-    if (!SmiUntag(debugInfo.flags).has_coverage_info) goto IfNoCoverageInfo;
+    if ((debugInfo.flags & kHasCoverageInfo) == 0) goto IfNoCoverageInfo;
     return UnsafeCast<CoverageInfo>(debugInfo.coverage_info);
   }
 
