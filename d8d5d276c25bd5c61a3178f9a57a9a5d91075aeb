@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "5afc1995_65bc4acf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2020-02-18T20:26:55Z",
+      "side": 1,
+      "message": "Yes, you’re right.\n\nI think the reason that this issue has not popped up before is that we explicitly drained all platform tasks before unregistering and then disposing an Isolate, probably to work around a race condition similar to what you described above.\n\nI supposed that isn’t necessary anymore, either.\n\nHere’s a Node.js PR along the lines of your suggestion (written before I saw your commit, tbh): https://github.com/nodejs/node/pull/31853",
+      "parentUuid": "6bd7863d_1853926b",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "d8d5d276c25bd5c61a3178f9a57a9a5d91075aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "874924c2_e165cea9",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 1
