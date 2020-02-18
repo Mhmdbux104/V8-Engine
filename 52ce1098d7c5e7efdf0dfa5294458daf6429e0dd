@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d68ad165_2c8593e4",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 25636,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-18T09:19:48Z",
+      "side": 1,
+      "message": "AFAICS this block and the next are identical except for one number, so how about using a loop instead?\n\n  for (int identity \u003d 42; identity \u003c\u003d 43; identity++) {\n    ...\n    ...(..., v8::Integer::New(isolate, identity));\n    ...\n    CHECK(...(v8::Integer::New(isolate, identity)));\n  }",
+      "range": {
+        "startLine": 25636,
+        "startChar": 2,
+        "endLine": 25636,
+        "endChar": 3
+      },
+      "revId": "52ce1098d7c5e7efdf0dfa5294458daf6429e0dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
