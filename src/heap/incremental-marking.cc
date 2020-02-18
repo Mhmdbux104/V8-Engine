@@ -1061,6 +1061,7 @@ StepResult IncrementalMarking::Step(double max_step_size_in_ms,
   size_t v8_bytes_processed = 0;
   double embedder_duration = 0.0;
   double embedder_deadline = 0.0;
+  double overall_duration = 0.0;
   if (state_ == MARKING) {
     if (FLAG_concurrent_marking) {
       heap_->new_space()->ResetOriginalTop();
@@ -1125,14 +1126,16 @@ StepResult IncrementalMarking::Step(double max_step_size_in_ms,
       marking_worklists()->ShareWorkIfGlobalPoolIsEmpty();
       heap_->concurrent_marking()->RescheduleTasksIfNeeded();
     }
+    const double v8_duration =
+        heap_->MonotonicallyIncreasingTimeInMs() - start - embedder_duration;
+    heap_->tracer()->AddIncrementalMarkingStep(v8_duration, v8_bytes_processed);
   }
-
-  double duration = (heap_->MonotonicallyIncreasingTimeInMs() - start);
+  overall_duration = heap_->MonotonicallyIncreasingTimeInMs() - start;
   if (state_ == MARKING) {
-    // Note that we report zero bytes here when sweeping was in progress or
-    // when we just started incremental marking. In these cases we did not
-    // process the marking deque.
-    heap_->tracer()->AddIncrementalMarkingStep(duration, v8_bytes_processed);
+    // Note that we do not report any marked by in case of finishing sweeping as
+    // we did not process the marking worklist.
+    const double v8_duration = overall_duration - embedder_duration;
+    heap_->tracer()->AddIncrementalMarkingStep(v8_duration, v8_bytes_processed);
   }
   if (FLAG_trace_incremental_marking) {
     heap_->isolate()->PrintWithTimestamp(
@@ -1140,7 +1143,7 @@ StepResult IncrementalMarking::Step(double max_step_size_in_ms,
         "in %.1f\n",
         step_origin == StepOrigin::kV8 ? "in v8" : "in task",
         v8_bytes_processed / KB, bytes_to_process / KB, embedder_duration,
-        embedder_deadline, duration);
+        embedder_deadline, overall_duration);
   }
   return combined_result;
 }
