@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6bd7863d_1853926b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-18T19:06:51Z",
+      "side": 1,
+      "message": "If I understand the node.js code correctly, `NodePlatform::per_isolate_` stores only a shared_ptr to the TaskRunner, a.k.a. the PerIsolatePlatformData. When V8 acquired a TaskRunner by calling `GetForegroundTaskRunner`, then also V8 has a shared_ptr to the TaskRunner. So the NodePlatform does not actually deallocate the TaskRunner/PerIsolatePlatformData, V8 does. I think problem in node.js is not that the TaskRunner does not exist anymore, but that it cannot handle tasks anymore. However, if you have a `shutdown_` flag in the TaskRunner which is set at shutdown and makes `PostTask` a no-op, then I would guess the problem is already gone. Here is a commit that does that: https://github.com/gahaas/node/commit/edf40e7d3b10475547aa33180e85f72bd7a17b65\n\nIf this does not work, wouldn\u0027t that mean that the NodePlatform deallocates memory that is owned by a shared_ptr?",
+      "parentUuid": "9e2c0606_7641d386",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "d8d5d276c25bd5c61a3178f9a57a9a5d91075aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "874924c2_e165cea9",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 1
