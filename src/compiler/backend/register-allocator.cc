@@ -3912,6 +3912,17 @@ void LinearScanAllocator::AllocateRegisters() {
   if (data()->is_trace_alloc()) {
     PrintRangeOverview(std::cout);
   }
+
+  for (TopLevelLiveRange* range : data()->live_ranges()) {
+    if (range != nullptr && range->is_phi() &&
+        range->HasSpillRange()) {
+      TryReuseSpillForPhiAfterAlloc(range);
+    }
+  }
+
+  if (data()->is_trace_alloc()) {
+    PrintRangeOverview(std::cout);
+  }
 }
 
 bool LinearScanAllocator::TrySplitAndSpillSplinter(LiveRange* range) {
@@ -4610,6 +4621,59 @@ bool LinearScanAllocator::TryReuseSpillForPhi(TopLevelLiveRange* range) {
     return true;
   }
   return false;
+}
+
+void LinearScanAllocator::TryReuseSpillForPhiAfterAlloc(
+         TopLevelLiveRange* range) {
+  if (!range->is_phi() || range->spilled()) return;
+
+  DCHECK(!range->HasSpillOperand());
+  if (range->NextRegisterPosition(range->Start()) != nullptr) return;
+
+  // Check how many operands belong to the same bundle as the output.
+  LiveRangeBundle* out_bundle = range->get_bundle();
+  RegisterAllocationData::PhiMapValue* phi_map_value =
+      data()->GetPhiMapValueFor(range);
+  const PhiInstruction* phi = phi_map_value->phi();
+  const InstructionBlock* block = phi_map_value->block();
+  // Count the number of spilled operands.
+  size_t spilled_count = 0;
+  size_t loop_input_count = 0;
+  size_t spilled_count_in_loop = 0;
+  TRACE("Try Reuse phi: %d\n", range->vreg());
+  std::vector<LiveRange*> preds;
+  for (size_t i = 0; i < phi->operands().size(); i++) {
+    int op = phi->operands()[i];
+    LiveRange* op_range = data()->GetOrCreateLiveRangeFor(op);
+
+    const InstructionBlock* pred =
+        code()->InstructionBlockAt(block->predecessors()[i]);
+    LifetimePosition pred_end =
+        LifetimePosition::InstructionFromInstructionIndex(
+            pred->last_instruction_index());
+
+    while (op_range != nullptr && !op_range->CanCover(pred_end.FullStart())) {
+      op_range = op_range->next();
+    }
+    if (op_range != nullptr && op_range->spilled() &&
+          op_range->get_bundle() == out_bundle) {
+      if (op_range->Start() > range->Start())
+        spilled_count_in_loop++;
+      spilled_count++;
+    }
+    if (op_range != nullptr &&
+        op_range->Start() > range->Start())
+      loop_input_count++;
+  }
+
+  // Only continue if more than half of the operands or loop operands
+  // are spilled to the same slot (because part of same bundle).
+  if (spilled_count * 2 <= phi->operands().size() &&
+      spilled_count_in_loop * 2 <= loop_input_count) {
+    return;
+  }
+
+  Spill(range, SpillMode::kSpillAtDefinition);
 }
 
 void LinearScanAllocator::SpillAfter(LiveRange* range, LifetimePosition pos,
