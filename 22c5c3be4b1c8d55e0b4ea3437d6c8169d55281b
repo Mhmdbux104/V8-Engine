@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "12a6bbdf_110f3789",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-18T19:58:59Z",
+      "side": 1,
+      "message": "I did it so that both streaming compilation and async compilation provide the same error message. Creating the same error message with the check you propose is awkward because the error message is actually quite bad (\u0027WebAssembly.compile(): expected 6 bytes, fell off end @+11\u0027). Changing that error message is difficult, because it happens very deep withing the decoder.\nIn the end I thought changing the end pointer would be okay, because that\u0027s what we do already in the error case to avoid further decoding.\nI think the most beautiful solution would be if it were possible to transfer an error from one decoder to another. In that case we could just instantiate a new decoder just for the custom section. If there is an error, we would transfer the error to the actual decoder. I don\u0027t know the decoder too well though, so I couldn\u0027t estimate how much effort that would be, and I didn\u0027t want to waste time.\n\nAll in all I considered changing `end_` the best solution.",
+      "parentUuid": "7d0037a4_e91d781d",
+      "revId": "22c5c3be4b1c8d55e0b4ea3437d6c8169d55281b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a3c53831_099681e1",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "22c5c3be4b1c8d55e0b4ea3437d6c8169d55281b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f2c4e6a_88f0d2ca",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-18T19:58:59Z",
+      "side": 1,
+      "message": "This is a pattern that is already used by DecodeSection. I just used an existing pattern. However, I see now that I forgot the early bailout in the case of an error. I added it now.",
+      "parentUuid": "a3c53831_099681e1",
+      "revId": "22c5c3be4b1c8d55e0b4ea3437d6c8169d55281b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
