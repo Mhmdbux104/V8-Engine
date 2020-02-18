@@ -55,6 +55,9 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void VisitDeclarations(Declaration::List* declarations);
   void VisitStatements(const ZonePtrList<Statement>* statments);
 
+  // TODO(solanes): move to private. Make a good default value
+  size_t previous_offset = -1;
+
  private:
   class ContextScope;
   class ControlScope;

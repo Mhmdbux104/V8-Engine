@@ -108,7 +108,7 @@ class V8_EXPORT_PRIVATE LoopBuilder final : public BreakableControlFlowBuilder {
   }
   ~LoopBuilder() override;
 
-  void LoopHeader();
+  size_t LoopHeader(size_t previous_value);
   void LoopBody();
   void JumpToHeader(int loop_depth);
   void BindContinueTarget();
@@ -128,6 +128,7 @@ class V8_EXPORT_PRIVATE LoopBuilder final : public BreakableControlFlowBuilder {
   BytecodeLabels continue_labels_;
 
   int block_coverage_body_slot_;
+  bool nested_loop_ = false;
 };
 
 
