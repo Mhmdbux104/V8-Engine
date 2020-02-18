@@ -130,35 +130,39 @@ void AsyncFromSyncBuiltinsAssembler::Generate_AsyncFromSyncIteratorMethod(
     BIND(&if_isnotundefined);
   }
 
-  const TNode<Object> iter_result = CallJS(
-      CodeFactory::Call(isolate()), context, method, sync_iterator, sent_value);
-  GotoIfException(iter_result, &reject_promise, &var_exception);
+  {
+    // Reject promise on exception.
+    compiler::ScopedExceptionHandler handler(this, &reject_promise,
+                                             &var_exception);
 
-  TNode<Object> value;
-  TNode<Oddball> done;
-  std::tie(value, done) = LoadIteratorResult(
-      context, native_context, iter_result, &reject_promise, &var_exception);
+    const TNode<Object> iter_result =
+        CallJS(CodeFactory::Call(isolate()), context, method, sync_iterator,
+               sent_value);
 
-  const TNode<JSFunction> promise_fun =
-      CAST(LoadContextElement(native_context, Context::PROMISE_FUNCTION_INDEX));
-  CSA_ASSERT(this, IsConstructor(promise_fun));
+    TNode<Object> value;
+    TNode<Oddball> done;
+    std::tie(value, done) = LoadIteratorResult(
+        context, native_context, iter_result, &reject_promise, &var_exception);
 
-  // Let valueWrapper be PromiseResolve(%Promise%, « value »).
-  const TNode<Object> value_wrapper = CallBuiltin(
-      Builtins::kPromiseResolve, native_context, promise_fun, value);
-  // IfAbruptRejectPromise(valueWrapper, promiseCapability).
-  GotoIfException(value_wrapper, &reject_promise, &var_exception);
+    const TNode<JSFunction> promise_fun = CAST(
+        LoadContextElement(native_context, Context::PROMISE_FUNCTION_INDEX));
+    CSA_ASSERT(this, IsConstructor(promise_fun));
 
-  // Let onFulfilled be a new built-in function object as defined in
-  // Async Iterator Value Unwrap Functions.
-  // Set onFulfilled.[[Done]] to throwDone.
-  const TNode<JSFunction> on_fulfilled =
-      CreateUnwrapClosure(native_context, done);
+    // Let valueWrapper be PromiseResolve(%Promise%, « value »).
+    const TNode<Object> value_wrapper = CallBuiltin(
+        Builtins::kPromiseResolve, native_context, promise_fun, value);
 
-  // Perform ! PerformPromiseThen(valueWrapper,
-  //     onFulfilled, undefined, promiseCapability).
-  Return(CallBuiltin(Builtins::kPerformPromiseThen, context, value_wrapper,
-                     on_fulfilled, UndefinedConstant(), promise));
+    // Let onFulfilled be a new built-in function object as defined in
+    // Async Iterator Value Unwrap Functions.
+    // Set onFulfilled.[[Done]] to throwDone.
+    const TNode<JSFunction> on_fulfilled =
+        CreateUnwrapClosure(native_context, done);
+
+    // Perform ! PerformPromiseThen(valueWrapper,
+    //     onFulfilled, undefined, promiseCapability).
+    Return(CallBuiltin(Builtins::kPerformPromiseThen, context, value_wrapper,
+                       on_fulfilled, UndefinedConstant(), promise));
+  }
 
   BIND(&reject_promise);
   {
@@ -200,17 +204,17 @@ AsyncFromSyncBuiltinsAssembler::LoadIteratorResult(
 
   BIND(&if_slowpath);
   {
+    compiler::ScopedExceptionHandler handler(this, if_exception, var_exception);
+
     // Let nextDone be IteratorComplete(nextResult).
     // IfAbruptRejectPromise(nextDone, promiseCapability).
     const TNode<Object> done =
         GetProperty(context, iter_result, factory()->done_string());
-    GotoIfException(done, if_exception, var_exception);
 
     // Let nextValue be IteratorValue(nextResult).
     // IfAbruptRejectPromise(nextValue, promiseCapability).
     const TNode<Object> value =
         GetProperty(context, iter_result, factory()->value_string());
-    GotoIfException(value, if_exception, var_exception);
 
     var_value = value;
     var_done = done;

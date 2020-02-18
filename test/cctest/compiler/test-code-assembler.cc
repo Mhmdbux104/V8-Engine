@@ -34,11 +34,6 @@ Node* UndefinedConstant(CodeAssembler* m) {
   return m->LoadRoot(RootIndex::kUndefinedValue);
 }
 
-TNode<Smi> SmiFromInt32(CodeAssembler* m, TNode<Int32T> value) {
-  return m->BitcastWordToTaggedSigned(
-      m->WordShl(m->ChangeInt32ToIntPtr(value), kSmiShiftSize + kSmiTagSize));
-}
-
 Node* LoadObjectField(CodeAssembler* m, Node* object, int offset,
                       MachineType type = MachineType::AnyTagged()) {
   return m->Load(type, object, m->IntPtrConstant(offset - kHeapObjectTag));
@@ -445,6 +440,8 @@ TEST(TestOutOfScopeVariable) {
   CHECK(!asm_tester.GenerateCode().is_null());
 }
 
+<<<<<<< HEAD
+=======
 TEST(GotoIfException) {
   Isolate* isolate(CcTest::InitIsolateOnce());
 
@@ -567,6 +564,7 @@ TEST(GotoIfExceptionMultiple) {
   CHECK(constructor->SameValue(*isolate->type_error_function()));
 }
 
+>>>>>>> b0c4f2b090b6668f02b0cef8f605c739288ce49f
 TEST(ExceptionHandler) {
   Isolate* isolate(CcTest::InitIsolateOnce());
   const int kNumParams = 0;
@@ -576,7 +574,7 @@ TEST(ExceptionHandler) {
   CodeAssembler::TVariable<Object> var(m.SmiConstant(0), &m);
   CodeAssemblerLabel exception(&m, {&var}, CodeAssemblerLabel::kDeferred);
   {
-    CodeAssemblerScopedExceptionHandler handler(&m, &exception, &var);
+    ScopedExceptionHandler handler(&m, &exception, &var);
     TNode<Context> context =
         m.HeapConstant(Handle<Context>(isolate->native_context()));
     m.CallRuntime(Runtime::kThrow, context, m.SmiConstant(2));
