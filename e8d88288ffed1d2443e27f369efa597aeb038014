@@ -1,0 +1,215 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a38ec3fe_54feba6e",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-18T11:30:47Z",
+      "side": 1,
+      "message": "Would it be cleaner to make bytecode_array() templated and return a HandleFor instead of a HandleOrOffThreadHandle - i.e.: bytecode_array\u003cIsolate\u003e()-\u003eSizeIncludingMetadata()",
+      "range": {
+        "startLine": 168,
+        "startChar": 22,
+        "endLine": 168,
+        "endChar": 38
+      },
+      "revId": "e8d88288ffed1d2443e27f369efa597aeb038014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afde9b78_1e312700",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2267,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-18T11:30:47Z",
+      "side": 1,
+      "message": "I find it a bit confusing that above the \"Isolate\" is a template specialization referring to a the on-thread isolate, where here Isolate is a template parameter that could be specialized to either Isolate or OffThreadIsolate. Should we maybe make Isolate either \"I\" or IsolateType or IsolateImpl here to make it clear in the code that this is a parameter? If so, could we do this everywhere.",
+      "revId": "e8d88288ffed1d2443e27f369efa597aeb038014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c997adf8_6abf802f",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2312,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-18T11:30:47Z",
+      "side": 1,
+      "message": "nit - newline above",
+      "revId": "e8d88288ffed1d2443e27f369efa597aeb038014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e69fbae5_b79e439d",
+        "filename": "src/codegen/source-position-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-18T11:30:47Z",
+      "side": 1,
+      "message": "ditto (and below)",
+      "revId": "e8d88288ffed1d2443e27f369efa597aeb038014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d1b9edd_beed76fb",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-18T11:30:47Z",
+      "side": 1,
+      "message": "newline between namespace scoping",
+      "revId": "e8d88288ffed1d2443e27f369efa597aeb038014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c49b18b_c5c1b74c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-18T11:30:47Z",
+      "side": 1,
+      "message": "newline",
+      "revId": "e8d88288ffed1d2443e27f369efa597aeb038014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f488622_467a1ecf",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-18T11:30:47Z",
+      "side": 1,
+      "message": "newline",
+      "revId": "e8d88288ffed1d2443e27f369efa597aeb038014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dd398eb_f16b8ec1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1166,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-18T11:30:47Z",
+      "side": 1,
+      "message": "should",
+      "range": {
+        "startLine": 1166,
+        "startChar": 12,
+        "endLine": 1166,
+        "endChar": 18
+      },
+      "revId": "e8d88288ffed1d2443e27f369efa597aeb038014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2928cba0_b36bb248",
+        "filename": "src/interpreter/constant-array-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-18T11:30:47Z",
+      "side": 1,
+      "message": "Is this \"template\" necessary? I can\u0027t see a reason for it but maybe I\u0027m missing something.",
+      "range": {
+        "startLine": 399,
+        "startChar": 33,
+        "endLine": 399,
+        "endChar": 41
+      },
+      "revId": "e8d88288ffed1d2443e27f369efa597aeb038014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6797e3a9_4f62afab",
+        "filename": "src/logging/off-thread-logger.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-18T11:30:47Z",
+      "side": 1,
+      "message": "We will need this for the profiler, etc, won\u0027t we. Do you have a plan for off-thread logging?",
+      "range": {
+        "startLine": 14,
+        "startChar": 18,
+        "endLine": 14,
+        "endChar": 66
+      },
+      "revId": "e8d88288ffed1d2443e27f369efa597aeb038014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c2c0eef_c240bc2f",
+        "filename": "src/objects/templates.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-18T11:30:47Z",
+      "side": 1,
+      "message": "Please add a comment as to why this is needed for compile but never used at runtime.",
+      "revId": "e8d88288ffed1d2443e27f369efa597aeb038014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
