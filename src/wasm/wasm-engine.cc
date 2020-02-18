@@ -1051,6 +1051,7 @@ void WasmEngine::TriggerGC(int8_t gc_sequence_index) {
     NativeModuleInfo* info = entry.second.get();
     if (info->potentially_dead_code.empty()) continue;
     for (auto* isolate : native_modules_[entry.first]->isolates) {
+      if (isolate->is_deiniting()) continue;
       auto& gc_task = current_gc_info_->outstanding_isolates[isolate];
       if (!gc_task) {
         auto new_task = std::make_unique<WasmGCForegroundTask>(isolate);

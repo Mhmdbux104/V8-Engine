@@ -1522,6 +1522,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   void RemoveCodeMemoryChunk(MemoryChunk* chunk);
   void AddCodeRange(Address begin, size_t length_in_bytes);
 
+  inline bool is_deiniting() const { return deiniting_; }
+
  private:
   explicit Isolate(std::unique_ptr<IsolateAllocator> isolate_allocator);
   ~Isolate();
@@ -1684,6 +1686,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
       host_initialize_import_meta_object_callback_ = nullptr;
   base::Mutex rail_mutex_;
   double load_start_time_ms_ = 0;
+  bool deiniting_ = false;
 
 #ifdef V8_INTL_SUPPORT
   std::string default_locale_;
