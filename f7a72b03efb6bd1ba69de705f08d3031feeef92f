@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4a71576_cc2c4b7e",
+        "filename": "test/mjsunit/compiler/osr-block-scope-id.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-02-18T10:24:18Z",
+      "side": 1,
+      "message": "I commented on the bug, I don\u0027t think we need to do this. We only need %PrepareFunctionForOptimization for functions that functions that are optimized using %OptimizeOSR / %OptimizeFunctionOnNextCall.",
+      "revId": "f7a72b03efb6bd1ba69de705f08d3031feeef92f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
