@@ -1206,6 +1206,7 @@ bool WasmScript::RemoveBreakpointFromInfo(Handle<Script> script, int position,
 
 void WasmScript::SetBreakpointsOnNewInstance(
     Handle<Script> script, Handle<WasmInstanceObject> instance) {
+  if (FLAG_debug_in_liftoff) return;
   if (!script->has_wasm_breakpoint_infos()) return;
   Isolate* isolate = script->GetIsolate();
   Handle<WasmDebugInfo> debug_info =
