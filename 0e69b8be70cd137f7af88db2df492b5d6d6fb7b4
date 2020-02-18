@@ -16,6 +16,24 @@
       "revId": "0e69b8be70cd137f7af88db2df492b5d6d6fb7b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6ca8524_389f99cc",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-02-18T19:02:29Z",
+      "side": 1,
+      "message": "Seems like a very good fit, thanks! I\u0027ll leave a TODO and change the implementation in the next CL, as this won\u0027t change the usage of the API.",
+      "parentUuid": "516a174b_604ba216",
+      "revId": "0e69b8be70cd137f7af88db2df492b5d6d6fb7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
