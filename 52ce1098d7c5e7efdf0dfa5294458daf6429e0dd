@@ -57,6 +57,30 @@
       "revId": "52ce1098d7c5e7efdf0dfa5294458daf6429e0dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "537401e1_fdd793b0",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 25636,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-02-18T17:00:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d68ad165_2c8593e4",
+      "range": {
+        "startLine": 25636,
+        "startChar": 2,
+        "endLine": 25636,
+        "endChar": 3
+      },
+      "revId": "52ce1098d7c5e7efdf0dfa5294458daf6429e0dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
