@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b40bf465_8132d79b",
+        "filename": "src/codegen/compilation-cache.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-02-18T16:55:56Z",
+      "side": 1,
+      "message": "If blink uses it I guess it would. I\u0027m not sure what the fix for that would be. If the arrays weren\u0027t mutable I\u0027d suggest making the cache condition whether the two arrays contained the same elements.",
+      "parentUuid": "c2371623_23351ba5",
+      "revId": "52ce1098d7c5e7efdf0dfa5294458daf6429e0dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d68ad165_2c8593e4",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 7
