@@ -189,11 +189,12 @@ class FuzzerProc(base.TestProcProducer):
       i += 1
 
   def _try_send_next_test(self, test):
+    print('Not stopped yet.')
     if not self.is_stopped:
       for subtest in self._gens[test.procid]:
         if self._send_test(subtest):
           return True
-
+    print('Now I stopped!')
     del self._gens[test.procid]
     return False
 

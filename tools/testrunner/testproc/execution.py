@@ -64,6 +64,7 @@ class ExecutionProc(base.TestProc):
 
   def next_test(self, test):
     if self.is_stopped:
+      print("I'm stopped!")
       return False
 
     test_id = test.procid
@@ -80,6 +81,7 @@ class ExecutionProc(base.TestProc):
 
   def stop(self):
     super(ExecutionProc, self).stop()
+    print('Now I stop!')
     self._pool.abort()
 
   def _unpack_result(self, pool_result):
