@@ -365,11 +365,10 @@ std::string CurrencyFromSkeleton(const icu::UnicodeString& skeleton) {
 std::string NumberingSystemFromSkeleton(const icu::UnicodeString& skeleton) {
   std::string str;
   str = skeleton.toUTF8String<std::string>(str);
-  size_t index = str.find("latin");
-  if (index != str.npos) return "latn";
   std::string search("numbering-system/");
-  index = str.find(search);
-  if (index == str.npos) return "";
+  size_t index = str.find(search);
+  // If we are in latn nu, we will not set numbering-system to speed up.
+  if (index == str.npos) return "latn";
   size_t space_index = str.find(" ", index + search.size());
   if (space_index != str.npos) {
     space_index -= index + search.size();
@@ -925,7 +924,11 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
       icu::number::NumberFormatter::withLocale(icu_locale)
           .roundingMode(UNUM_ROUND_HALFUP);
 
-  if (!numbering_system.empty()) {
+  // For 'latn' numbering system, skip the adoptSymbols which would cause
+  // 10.1%-13.7% of regression of JSTests/Intl-NewIntlNumberFormat
+  // See crbug/1052751 so we skip calling adoptSymbols and depending on the
+  // default instead.
+  if (!numbering_system.empty() && numbering_system != "latn") {
     icu_number_formatter = icu_number_formatter.adoptSymbols(
         icu::NumberingSystem::createInstanceByName(numbering_system.c_str(),
                                                    status));
