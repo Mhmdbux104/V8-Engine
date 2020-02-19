@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "ee74f781_94393348",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4738,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-19T14:44:46Z",
+      "side": 1,
+      "message": "element_offset_matches \u003d true means that needs_write_barrier is false (see line 4683). Then, to_array_adjusted will always be the BitcastTaggedToWord if we are in line 4780.\n \nCan we update that DCHECK so that it will check for to_array_adjusted\u0027s input?\n  CHECK_EQ(to_array_adjusted.opcode(), IrOpcode::kBitcastTaggedToWord);\n  CHECK_EQ(to_array, to_array_adjusted.InputAt(0));\nor similar?",
+      "parentUuid": "cf509f58_768cfbd9",
+      "revId": "8d710fc27dfa7c37aef6276cba1f52c462755bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "348bf413_f1b5afae",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 5
