@@ -22,6 +22,30 @@
       "revId": "ffef2f81ee6668db63fd2352bf87df02c3c0fe8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2553f698_cfe41c4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-19T16:06:46Z",
+      "side": 1,
+      "message": "Each jump table has the same size. It contains a near jump per wasm function. In case we need a far jump (because the target is too far away), then the jump table jumps to the respective slot in the neighboring far jump table (where slots are larger), and the far jump table jumps to the actual target (indirectly on most architectures).\n\nJump tables are totally redundant if another jump table is already within reach. This CL makes us just reuse that existing jump table then.",
+      "parentUuid": "3f0370ff_d7df7f61",
+      "range": {
+        "startLine": 12,
+        "startChar": 8,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "ffef2f81ee6668db63fd2352bf87df02c3c0fe8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
