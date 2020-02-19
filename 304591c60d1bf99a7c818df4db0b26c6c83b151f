@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2016f0d9_37c44aad",
+        "filename": "src/wasm/baseline/mips64/liftoff-assembler-mips64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-02-19T07:19:30Z",
+      "side": 1,
+      "message": "Not sure if we should use kUnsupportedArchitecture or kSimd here. Other archs which don\u0027t have this SIMD instruction implemented currently use kSimd. But I think kSimd was initially added when Liftoff didn\u0027t support SIMD at all. And kUnsupportedArchitecture was used to indicate that this particular arch does not support a certain Liftoff operation. WDYT, Clemens?",
+      "range": {
+        "startLine": 1333,
+        "startChar": 10,
+        "endLine": 1333,
+        "endChar": 34
+      },
+      "revId": "304591c60d1bf99a7c818df4db0b26c6c83b151f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
