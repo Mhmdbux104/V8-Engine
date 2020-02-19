@@ -1104,8 +1104,7 @@ void Heap::DeoptMarkedAllocationSites() {
   Deoptimizer::DeoptimizeMarkedCode(isolate_);
 }
 
-
-void Heap::GarbageCollectionEpilogue() {
+void Heap::GarbageCollectionEpilogue(GarbageCollector collector) {
   TRACE_GC(tracer(), GCTracer::Scope::HEAP_EPILOGUE);
   if (Heap::ShouldZapGarbage() || FLAG_clear_free_memory) {
     ZapFromSpace();
@@ -1197,7 +1196,7 @@ void Heap::GarbageCollectionEpilogue() {
 
   {
     TRACE_GC(tracer(), GCTracer::Scope::HEAP_EPILOGUE_REDUCE_NEW_SPACE);
-    ReduceNewSpaceSize();
+    ReduceNewSpaceSize(collector);
   }
 
   if (FLAG_harmony_weak_refs &&
@@ -1598,7 +1597,7 @@ bool Heap::CollectGarbage(AllocationSpace space,
     // unforced GC.
     is_current_gc_forced_ = false;
 
-    GarbageCollectionEpilogue();
+    GarbageCollectionEpilogue(collector);
     if (collector == MARK_COMPACTOR && FLAG_track_detached_contexts) {
       isolate()->CheckDetachedContextsAfterGC();
     }
@@ -2059,6 +2058,10 @@ bool Heap::PerformGarbageCollection(
     // as bytes marked ahead of schedule by the incremental marker.
     incremental_marking()->UpdateMarkedBytesAfterScavenge(
         start_young_generation_size - SurvivedYoungObjectSize());
+
+    // Update average new space size after Minor GCs.
+    average_new_space_size_ =
+        (average_new_space_size_ + new_space_->Size()) / 2;
   }
 
   if (!fast_promotion_mode_ || collector == MARK_COMPACTOR) {
@@ -3395,7 +3398,7 @@ void Heap::ActivateMemoryReducerIfNeeded() {
   }
 }
 
-void Heap::ReduceNewSpaceSize() {
+void Heap::ReduceNewSpaceSize(GarbageCollector collector) {
   // TODO(ulan): Unify this constant with the similar constant in
   // GCIdleTimeHandler once the change is merged to 4.5.
   static const size_t kLowAllocationThroughput = 1000;
@@ -3407,7 +3410,11 @@ void Heap::ReduceNewSpaceSize() {
   if (ShouldReduceMemory() ||
       ((allocation_throughput != 0) &&
        (allocation_throughput < kLowAllocationThroughput))) {
-    new_space_->Shrink();
+    size_t target_capacity =
+        FLAG_always_promote_young_mc && collector == MARK_COMPACTOR
+            ? average_new_space_size_
+            : 0;
+    new_space_->Shrink(target_capacity);
     new_lo_space_->SetCapacity(new_space_->Capacity());
     UncommitFromSpace();
   }
