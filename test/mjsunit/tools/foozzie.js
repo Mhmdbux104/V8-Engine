@@ -69,4 +69,9 @@ function testArrayType(arrayType, pattern) {
 }
 
 testArrayType(Float32Array, [1065353216]);
-testArrayType(Float64Array, [0, 1072693248]);
+if (isBigEndian()){
+  testArrayType(Float64Array, [1072693248, 0]);
+}
+else {
+  testArrayType(Float64Array, [0, 1072693248]);
+}
