@@ -265,6 +265,8 @@ class BytecodeGraphBuilder {
 
   // Helper for building the implicit FunctionEntry StackCheck.
   void BuildFunctionEntryStackCheck();
+  // Helper for building the implicit IterationLoop StackCheck.
+  void BuildIterationLoopStackCheck();
 
   // Control flow plumbing.
   void BuildJump();
@@ -1224,6 +1226,8 @@ void BytecodeGraphBuilder::RemoveMergeEnvironmentsBeforeOffset(
 }
 
 void BytecodeGraphBuilder::BuildFunctionEntryStackCheck() {
+  // TODO(solanes): Delete visited_first_stack_check and related before sending
+  // for review.
   DCHECK(!visited_first_stack_check());
   set_visited_first_stack_check();
   if (!skip_first_stack_check()) {
@@ -1232,6 +1236,13 @@ void BytecodeGraphBuilder::BuildFunctionEntryStackCheck() {
     PrepareFrameState(node, OutputFrameStateCombine::Ignore(),
                       BailoutId(kFunctionEntryBytecodeOffset));
   }
+}
+
+void BytecodeGraphBuilder::BuildIterationLoopStackCheck() {
+  PrepareEagerCheckpoint();
+  Node* node =
+      NewNode(javascript()->StackCheck(StackCheckKind::kJSIterationBody));
+  environment()->RecordAfterState(node, Environment::kAttachFrameState);
 }
 
 // We will iterate through the OSR loop, then its parent, and so on
@@ -3261,7 +3272,10 @@ void BytecodeGraphBuilder::VisitJumpIfUndefinedOrNullConstant() {
   BuildJumpIfEqual(jsgraph()->NullConstant());
 }
 
-void BytecodeGraphBuilder::VisitJumpLoop() { BuildJump(); }
+void BytecodeGraphBuilder::VisitJumpLoop() {
+  BuildIterationLoopStackCheck();
+  BuildJump();
+}
 
 void BytecodeGraphBuilder::BuildSwitchOnSmi(Node* condition) {
   interpreter::JumpTableTargetOffsets offsets =
@@ -3284,17 +3298,10 @@ void BytecodeGraphBuilder::VisitSwitchOnSmiNoFeedback() {
   BuildSwitchOnSmi(acc_smi);
 }
 
+// TODO(solanes): Delete this before sending for review.
 void BytecodeGraphBuilder::VisitStackCheck() {
-  // TODO(v8:9977): In OSR we don't generate a FunctionEntry. However, we visit
-  // the OSR bytecodes. These bytecodes will contain a JumpLoop which will have
-  // an IterationBody stack check. In Non-Osr we guarantee that we have visited
-  // the FunctionEntry StackCheck before visiting the IterationBody ones.
-  DCHECK(osr_ || visited_first_stack_check());
-
-  PrepareEagerCheckpoint();
-  Node* node =
-      NewNode(javascript()->StackCheck(StackCheckKind::kJSIterationBody));
-  environment()->RecordAfterState(node, Environment::kAttachFrameState);
+  // Sanity check
+  UNREACHABLE();
 }
 
 void BytecodeGraphBuilder::VisitSetPendingMessage() {
