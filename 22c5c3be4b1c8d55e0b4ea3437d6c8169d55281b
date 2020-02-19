@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ea75f6e2_8c36ceac",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-19T15:24:11Z",
+      "side": 1,
+      "message": "I see. LGTM to fix the immediate bug. As discussed, it might make the code a lot easier if we just re-validate using the existing validation implementation once all wire bytes are there.\nI opened a bug to try this eventually. We just have to remember to clean up unnecessary code here then.\nIssue: https://crbug.com/v8/10236",
+      "parentUuid": "12a6bbdf_110f3789",
+      "revId": "22c5c3be4b1c8d55e0b4ea3437d6c8169d55281b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a3c53831_099681e1",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "This is a pattern that is already used by DecodeSection. I just used an existing pattern. However, I see now that I forgot the early bailout in the case of an error. I added it now.",
       "parentUuid": "a3c53831_099681e1",
+      "revId": "22c5c3be4b1c8d55e0b4ea3437d6c8169d55281b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bdab4ef_44040488",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-19T15:24:11Z",
+      "side": 1,
+      "message": "Ack, thanks.",
+      "parentUuid": "8f2c4e6a_88f0d2ca",
       "revId": "22c5c3be4b1c8d55e0b4ea3437d6c8169d55281b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
