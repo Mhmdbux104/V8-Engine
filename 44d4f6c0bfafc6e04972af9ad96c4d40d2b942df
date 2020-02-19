@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "72103bea_ba03bede",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-02-19T12:04:50Z",
+      "side": 1,
+      "message": "it\u0027s shorter and it avoids writing FixedArrayBase twice since it appears on the right hand side.\n\nIt\u0027s quite a common pattern in C++:\n\nauto foo \u003d std::make_unique\u003cSomeLongWindedClassName\u003e(...);\n\nas opposed to\n\nstd::unique_ptr\u003cSomeLongWindedClassName\u003e foo \u003d std::make_unique\u003cSomeLongWindedClassName\u003e(...);",
+      "parentUuid": "f549a453_afb854c7",
+      "range": {
+        "startLine": 505,
+        "startChar": 4,
+        "endLine": 505,
+        "endChar": 8
+      },
+      "revId": "44d4f6c0bfafc6e04972af9ad96c4d40d2b942df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba7c50b4_bc3db9d9",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c2b9ffb9_4cfc3bec",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4937,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-02-19T12:04:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba7c50b4_bc3db9d9",
+      "range": {
+        "startLine": 4937,
+        "startChar": 4,
+        "endLine": 4937,
+        "endChar": 13
+      },
+      "revId": "44d4f6c0bfafc6e04972af9ad96c4d40d2b942df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b14cd929_1cf9b0d5",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "44d4f6c0bfafc6e04972af9ad96c4d40d2b942df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "050ba73f_fcd6703e",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3908,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-02-19T12:04:50Z",
+      "side": 1,
+      "message": "I\u0027ve moved it into the private: section of the class since it\u0027s not called elsewhere.",
+      "parentUuid": "b14cd929_1cf9b0d5",
+      "range": {
+        "startLine": 3902,
+        "startChar": 0,
+        "endLine": 3908,
+        "endChar": 0
+      },
+      "revId": "44d4f6c0bfafc6e04972af9ad96c4d40d2b942df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
