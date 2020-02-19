@@ -22,6 +22,30 @@
       "revId": "304591c60d1bf99a7c818df4db0b26c6c83b151f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47bfce4c_0a6f5f34",
+        "filename": "src/wasm/baseline/mips64/liftoff-assembler-mips64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-19T07:23:54Z",
+      "side": 1,
+      "message": "This enum is there mostly for statistics, so we know how often Liftoff bails out because of which reason. This helps us prioritize feature additions.\nI think kSimd is more appropriate here since it\u0027s more specific.",
+      "parentUuid": "2016f0d9_37c44aad",
+      "range": {
+        "startLine": 1333,
+        "startChar": 10,
+        "endLine": 1333,
+        "endChar": 34
+      },
+      "revId": "304591c60d1bf99a7c818df4db0b26c6c83b151f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
