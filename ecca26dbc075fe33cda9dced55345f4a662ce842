@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "db45a2d7_e7235c51",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 9004,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-02-19T01:17:04Z",
+      "side": 1,
+      "message": "Ack. It\u0027s only a DCHECK on the policy, like the old RunMicrotasks. Will clarify to say \"asserts\". It still performs a checkpoint if there are no active MicrotasksScopes, except not necessarily at the right place.",
+      "parentUuid": "cb8240a1_57289cf7",
+      "range": {
+        "startLine": 9003,
+        "startChar": 66,
+        "endLine": 9004,
+        "endChar": 42
+      },
+      "revId": "ecca26dbc075fe33cda9dced55345f4a662ce842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a64199f2_92e4b524",
         "filename": "src/api/api.cc",
         "patchSetId": 2
