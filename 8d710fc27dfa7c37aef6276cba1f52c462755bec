@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "cf509f58_768cfbd9",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4738,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-02-19T13:59:29Z",
+      "side": 1,
+      "message": "I tried changing it but then it runs into the CHECK on kine 4780 where to_array is now not equal to to_array_adjusted. So it seems the code is specifically relying on a new Node not being created.\n\nI could remove that CHECK as well. What do you prefer?",
+      "parentUuid": "3c0e89da_86e6c360",
+      "revId": "8d710fc27dfa7c37aef6276cba1f52c462755bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "348bf413_f1b5afae",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 5
