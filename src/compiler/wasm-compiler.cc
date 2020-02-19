@@ -5895,6 +5895,40 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         break;
       }
       // =======================================================================
+      // === Direct call to API Function in embedder ===========================
+      // =======================================================================
+      case WasmImportCallKind::kWasmToApiMethod: {
+        base::SmallVector<Node*, 16> args(wasm_count - 1 + 7);
+        int pos = 0;
+        Node* function_context =
+            gasm_->Load(MachineType::TaggedPointer(), callable_node,
+                        wasm::ObjectAccess::ContextOffsetInTaggedJSFunction());
+
+        args[pos++] = GetBuiltinPointerTarget(Builtins::kCall_ReceiverIsAny);
+        args[pos++] = callable_node;
+        args[pos++] =
+            mcgraph()->Int32Constant(wasm_count - 1);  // argument count
+        // The receiver is next. It should be the first wasm argument, so we
+        // add it with the rest of the arguments below.
+
+        auto call_descriptor = Linkage::GetStubCallDescriptor(
+            graph()->zone(), CallTrampolineDescriptor{}, wasm_count,
+            CallDescriptor::kNoFlags, Operator::kNoProperties,
+            StubCallMode::kCallBuiltinPointer);
+
+        // Add the receiver and converted wasm values as arguments.
+        pos = AddArgumentNodes(VectorOf(args), pos, wasm_count, sig_);
+
+        args[pos++] = function_context;
+        args[pos++] = effect();
+        args[pos++] = control();
+
+        DCHECK_EQ(pos, args.size());
+        call = graph()->NewNode(mcgraph()->common()->Call(call_descriptor), pos,
+                                args.begin());
+        break;
+      }
+      // =======================================================================
       // === General case of unknown callable ==================================
       // =======================================================================
       case WasmImportCallKind::kUseCallBuiltin: {
@@ -6459,6 +6493,9 @@ std::pair<WasmImportCallKind, Handle<JSReceiver>> ResolveWasmImportCall(
 #undef COMPARE_SIG_FOR_BUILTIN_F64
 #undef COMPARE_SIG_FOR_BUILTIN_F32_F64
 
+    if (shared.IsApiFunction()) {
+      return std::make_pair(WasmImportCallKind::kWasmToApiMethod, callable);
+    }
     if (IsClassConstructor(shared.kind())) {
       // Class constructor will throw anyway.
       return std::make_pair(WasmImportCallKind::kUseCallBuiltin, callable);
