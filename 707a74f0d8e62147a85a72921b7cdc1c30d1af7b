@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d171b23_41a2194b",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-19T20:45:15Z",
+      "side": 1,
+      "message": "Please use appropriate C++ casts, in this case:\n\n  static_cast\u003cint32_t\u003e(std::strlen(currency))\n\nAgain below.",
+      "range": {
+        "startLine": 361,
+        "startChar": 11,
+        "endLine": 361,
+        "endChar": 41
+      },
+      "revId": "707a74f0d8e62147a85a72921b7cdc1c30d1af7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
