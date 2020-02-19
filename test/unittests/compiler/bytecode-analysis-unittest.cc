@@ -238,7 +238,7 @@ TEST_F(BytecodeAnalysisTest, SimpleLoop) {
 
   {
     interpreter::LoopBuilder loop_builder(&builder, nullptr, nullptr);
-    loop_builder.LoopHeader();
+    loop_builder.LoopHeader(-1);
 
     builder.LoadUndefined();
     expected_liveness.emplace_back("L.L.", "L.LL");
@@ -256,7 +256,7 @@ TEST_F(BytecodeAnalysisTest, SimpleLoop) {
     expected_liveness.emplace_back("L..L", "L.L.");
 
     loop_builder.BindContinueTarget();
-    loop_builder.JumpToHeader(0);
+    loop_builder.JumpToHeader(0, nullptr);
     expected_liveness.emplace_back("L.L.", "L.L.");
   }
 
@@ -333,7 +333,7 @@ TEST_F(BytecodeAnalysisTest, DiamondInLoop) {
 
   {
     interpreter::LoopBuilder loop_builder(&builder, nullptr, nullptr);
-    loop_builder.LoopHeader();
+    loop_builder.LoopHeader(-1);
 
     builder.LoadUndefined();
     expected_liveness.emplace_back("L...", "L..L");
@@ -361,7 +361,7 @@ TEST_F(BytecodeAnalysisTest, DiamondInLoop) {
     builder.Bind(&end_label);
 
     loop_builder.BindContinueTarget();
-    loop_builder.JumpToHeader(0);
+    loop_builder.JumpToHeader(0, nullptr);
     expected_liveness.emplace_back("L...", "L...");
   }
 
@@ -404,7 +404,7 @@ TEST_F(BytecodeAnalysisTest, KillingLoopInsideLoop) {
 
   {
     interpreter::LoopBuilder loop_builder(&builder, nullptr, nullptr);
-    loop_builder.LoopHeader();
+    loop_builder.LoopHeader(-1);
 
     // Gen r0.
     builder.LoadAccumulatorWithRegister(reg_0);
@@ -420,7 +420,7 @@ TEST_F(BytecodeAnalysisTest, KillingLoopInsideLoop) {
 
     {
       interpreter::LoopBuilder inner_loop_builder(&builder, nullptr, nullptr);
-      inner_loop_builder.LoopHeader();
+      inner_loop_builder.LoopHeader(-1);
 
       // Kill r0.
       builder.LoadUndefined();
@@ -433,12 +433,12 @@ TEST_F(BytecodeAnalysisTest, KillingLoopInsideLoop) {
       expected_liveness.emplace_back("LL.L", "LL..");
 
       inner_loop_builder.BindContinueTarget();
-      inner_loop_builder.JumpToHeader(1);
+      inner_loop_builder.JumpToHeader(1, nullptr);
       expected_liveness.emplace_back(".L..", ".L..");
     }
 
     loop_builder.BindContinueTarget();
-    loop_builder.JumpToHeader(0);
+    loop_builder.JumpToHeader(0, nullptr);
     expected_liveness.emplace_back("LL..", "LL..");
   }
 
