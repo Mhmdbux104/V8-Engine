@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c07043db_1ef8a823",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1696,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-02-19T13:04:18Z",
+      "side": 1,
+      "message": "There is a bit of a tension between doing this optimization here and the optimizations happening in InstructionSelector::VisitWordCompareZero like folding away comparisons with 0. For example, if we have (x \u003e\u003e K1) \u0026 K2 \u003d\u003d 0 as a branch condition, then this optimization doesn\u0027t trigger and the instruction selector doesn\u0027t do the shift magic... In addition, this optimization wouldn\u0027t trigger for nodes other than Branch that check conditions, like DeoptimizeIf or TrapIf (not sure this really matters though).\nI can think of these alternatives:\n(1.) Move the \u003d\u003d0 optimization from the InstructionSelector to the MachineOperatorReducer. This would require expanding it to other branching nodes like DeoptimizeIf.\n(2.) Implement the optimization as part of the existing InstructionSelector magic. Unfortunately, this part is currently platform-dependent, even though it doesn\u0027t have to be. One could pull out the platform-independent part of InstructionSelector::VisitWordCompareZero and do it there.\n(3.) If K2 equals (1 \u003c\u003c K1), rewrite (x \u003e\u003e K1) \u0026 K2 to x \u0026 (K2 \u003c\u003c K1) !\u003d 0 independently of the Word32And being used as a condition or not. But I\u0027m not sure this is a good idea in any context, and the additional condition seems to be too restrictive.\n\nAfter discussing with Georg, we came to the conclusion that the first option is perferable. You can give it a shot if you\u0027re interested or land the CL as-is.",
+      "range": {
+        "startLine": 1696,
+        "startChar": 26,
+        "endLine": 1696,
+        "endChar": 58
+      },
+      "revId": "75aaf3f351cb37a65154c6f3fe065e773ad40e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
