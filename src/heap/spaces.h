@@ -2823,7 +2823,7 @@ class V8_EXPORT_PRIVATE NewSpace
   void Grow();
 
   // Shrink the capacity of the semispaces.
-  void Shrink();
+  void Shrink(size_t target_capacity = 0);
 
   // Return the allocated bytes in the active semispace.
   size_t Size() final {

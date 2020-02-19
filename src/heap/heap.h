@@ -1653,7 +1653,7 @@ class Heap {
   bool HasLowOldGenerationAllocationRate();
   bool HasLowEmbedderAllocationRate();
 
-  void ReduceNewSpaceSize();
+  void ReduceNewSpaceSize(GarbageCollector collector);
 
   GCIdleTimeHeapState ComputeHeapState();
 
@@ -1723,7 +1723,7 @@ class Heap {
   // Code that should be run before and after each GC.  Includes some
   // reporting/verification activities when compiled with DEBUG set.
   void GarbageCollectionPrologue();
-  void GarbageCollectionEpilogue();
+  void GarbageCollectionEpilogue(GarbageCollector collector);
 
   // Performs a major collection in the whole heap.
   void MarkCompact();
@@ -2067,6 +2067,8 @@ class Heap {
   size_t promoted_objects_size_ = 0;
   double promotion_ratio_ = 0.0;
   double promotion_rate_ = 0.0;
+  // Average new space size after Minor GCs.
+  size_t average_new_space_size_ = 0;
   size_t semi_space_copied_object_size_ = 0;
   size_t previous_semi_space_copied_object_size_ = 0;
   double semi_space_copied_rate_ = 0.0;
