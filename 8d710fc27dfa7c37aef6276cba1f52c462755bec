@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8155cef_b2403ea1",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4738,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-19T12:55:48Z",
+      "side": 1,
+      "message": "Is there a reason for the ReinterpretCast use here instead of BitcastTaggedToWord as above?",
+      "revId": "8d710fc27dfa7c37aef6276cba1f52c462755bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
