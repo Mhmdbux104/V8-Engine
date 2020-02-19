@@ -744,6 +744,12 @@ var prettyPrinted;
            (opt_status & V8OptimizationStatus.kTurboFanned) !== 0;
   }
 
+  // Whenever we use an "arrayType" that is stored as multiple bytes
+  // the host machine's endianness becomes apparent in the result.
+  isBigEndian = function() {
+    return new Uint8Array(new Uint32Array([0xABCD]).buffer)[0] === 0xAB;
+  }
+
   // Custom V8-specific stack trace formatter that is temporarily installed on
   // the Error object.
   MjsUnitAssertionError.prepareStackTrace = function(error, stack) {
