@@ -2377,7 +2377,19 @@ void MarkCompactCollector::TrimDescriptorArray(Map map,
     descriptors.set_number_of_descriptors(number_of_own_descriptors);
     RightTrimDescriptorArray(descriptors, to_trim);
 
-    TrimEnumCache(map, descriptors);
+    int live_enum = map.EnumLength();
+    if (live_enum == kInvalidEnumCacheSentinel ||
+        live_enum < descriptors.enum_cache().keys().length()) {
+      descriptors.ClearEnumCache();
+      HeapObject current = map;
+      do {
+        Map current_map = Map::cast(current);
+        if (current_map.EnumLength() == 0) break;
+        if (current_map.instance_descriptors() != descriptors) break;
+        current_map.SetEnumLength(kInvalidEnumCacheSentinel);
+        current = current_map.GetBackPointer();
+      } while (current != ReadOnlyRoots(heap_).undefined_value());
+    }
     descriptors.Sort();
 
     if (FLAG_unbox_double_fields) {
@@ -2389,25 +2401,6 @@ void MarkCompactCollector::TrimDescriptorArray(Map map,
   }
   DCHECK(descriptors.number_of_descriptors() == number_of_own_descriptors);
   map.set_owns_descriptors(true);
-}
-
-void MarkCompactCollector::TrimEnumCache(Map map, DescriptorArray descriptors) {
-  int live_enum = map.EnumLength();
-  if (live_enum == kInvalidEnumCacheSentinel) {
-    live_enum = map.NumberOfEnumerableProperties();
-  }
-  if (live_enum == 0) return descriptors.ClearEnumCache();
-  EnumCache enum_cache = descriptors.enum_cache();
-
-  FixedArray keys = enum_cache.keys();
-  int to_trim = keys.length() - live_enum;
-  if (to_trim <= 0) return;
-  heap_->RightTrimFixedArray(keys, to_trim);
-
-  FixedArray indices = enum_cache.indices();
-  to_trim = indices.length() - live_enum;
-  if (to_trim <= 0) return;
-  heap_->RightTrimFixedArray(indices, to_trim);
 }
 
 void MarkCompactCollector::ClearWeakCollections() {
