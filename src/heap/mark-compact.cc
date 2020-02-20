@@ -2377,7 +2377,7 @@ void MarkCompactCollector::TrimDescriptorArray(Map map,
     descriptors.set_number_of_descriptors(number_of_own_descriptors);
     RightTrimDescriptorArray(descriptors, to_trim);
 
-    TrimEnumCache(map, descriptors);
+    descriptors.ClearEnumCache();
     descriptors.Sort();
 
     if (FLAG_unbox_double_fields) {
@@ -2389,25 +2389,6 @@ void MarkCompactCollector::TrimDescriptorArray(Map map,
   }
   DCHECK(descriptors.number_of_descriptors() == number_of_own_descriptors);
   map.set_owns_descriptors(true);
-}
-
-void MarkCompactCollector::TrimEnumCache(Map map, DescriptorArray descriptors) {
-  int live_enum = map.EnumLength();
-  if (live_enum == kInvalidEnumCacheSentinel) {
-    live_enum = map.NumberOfEnumerableProperties();
-  }
-  if (live_enum == 0) return descriptors.ClearEnumCache();
-  EnumCache enum_cache = descriptors.enum_cache();
-
-  FixedArray keys = enum_cache.keys();
-  int to_trim = keys.length() - live_enum;
-  if (to_trim <= 0) return;
-  heap_->RightTrimFixedArray(keys, to_trim);
-
-  FixedArray indices = enum_cache.indices();
-  to_trim = indices.length() - live_enum;
-  if (to_trim <= 0) return;
-  heap_->RightTrimFixedArray(indices, to_trim);
 }
 
 void MarkCompactCollector::ClearWeakCollections() {
