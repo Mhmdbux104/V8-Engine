@@ -42,11 +42,13 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
       SourcePositionTableBuilder::RecordingMode source_position_mode =
           SourcePositionTableBuilder::RECORD_SOURCE_POSITIONS);
 
-  Handle<BytecodeArray> ToBytecodeArray(Isolate* isolate);
-  Handle<ByteArray> ToSourcePositionTable(Isolate* isolate);
+  template <typename Isolate>
+  HandleFor<Isolate, BytecodeArray> ToBytecodeArray(Isolate* isolate);
+  template <typename Isolate>
+  HandleFor<Isolate, ByteArray> ToSourcePositionTable(Isolate* isolate);
 
 #ifdef DEBUG
-  int CheckBytecodeMatches(Handle<BytecodeArray> bytecode);
+  int CheckBytecodeMatches(BytecodeArray bytecode);
 #endif
 
   // Get the number of parameters expected by function.
@@ -498,7 +500,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   // Allocates a slot in the constant pool which can later be set.
   size_t AllocateDeferredConstantPoolEntry();
   // Sets the deferred value into an allocated constant pool entry.
-  void SetDeferredConstantPoolEntry(size_t entry, Handle<Object> object);
+  void SetDeferredConstantPoolEntry(size_t entry,
+                                    HandleOrOffThreadHandle<Object> object);
 
   void InitializeReturnPosition(FunctionLiteral* literal);
 
