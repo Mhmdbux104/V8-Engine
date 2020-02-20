@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41baf5d7_363b93f2",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-20T17:17:33Z",
+      "side": 1,
+      "message": "nit - newline",
+      "revId": "17a3fe9596ec35e22ae7db2bbd312d9dd413c3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "171c9ca2_7591cba6",
+        "filename": "src/interpreter/constant-array-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-20T17:17:33Z",
+      "side": 1,
+      "message": "nit - newline",
+      "revId": "17a3fe9596ec35e22ae7db2bbd312d9dd413c3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
