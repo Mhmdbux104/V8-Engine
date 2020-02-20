@@ -7,6 +7,8 @@
 
 // Test foozzie mocks for differential fuzzing.
 
+
+
 // Deterministic Math.random.
 assertEquals(0.1, Math.random());
 assertEquals(0.2, Math.random());
