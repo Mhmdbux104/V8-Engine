@@ -45,6 +45,30 @@
       "revId": "2fce131a4602da5e63aa55a60e4eee240aa37757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be440cb3_86b87063",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2390,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-02-20T10:54:11Z",
+      "side": 1,
+      "message": "The length -1 I guess. So max 1021 in that case I suppose...",
+      "parentUuid": "6ebed474_d3cff525",
+      "range": {
+        "startLine": 2390,
+        "startChar": 6,
+        "endLine": 2390,
+        "endChar": 66
+      },
+      "revId": "2fce131a4602da5e63aa55a60e4eee240aa37757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
