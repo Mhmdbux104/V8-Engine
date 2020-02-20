@@ -2368,6 +2368,8 @@ IGNITION_HANDLER(JumpLoop, InterpreterAssembler) {
   TNode<Int32T> loop_depth = BytecodeOperandImm(1);
   TNode<Int8T> osr_level = LoadOsrNestingLevel();
 
+  PerformStackCheck(GetContext());
+
   // Check if OSR points at the given {loop_depth} are armed by comparing it to
   // the current {osr_level} loaded from the header of the BytecodeArray.
   Label ok(this), osr_armed(this, Label::kDeferred);
