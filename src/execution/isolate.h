@@ -1396,6 +1396,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return ast_string_constants_;
   }
 
+  const AstStringConstants* off_thread_ast_string_constants() const {
+    return off_thread_ast_string_constants_;
+  }
+
   interpreter::Interpreter* interpreter() const { return interpreter_; }
 
   compiler::PerIsolateCompilerCache* compiler_cache() const {
@@ -1734,6 +1738,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   std::unique_ptr<CodeEventDispatcher> code_event_dispatcher_;
 
   const AstStringConstants* ast_string_constants_ = nullptr;
+  const AstStringConstants* off_thread_ast_string_constants_ = nullptr;
 
   interpreter::Interpreter* interpreter_ = nullptr;
 

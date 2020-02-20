@@ -3537,6 +3537,8 @@ bool Isolate::Init(ReadOnlyDeserializer* read_only_deserializer,
   {
     HandleScope scope(this);
     ast_string_constants_ = new AstStringConstants(this, HashSeed(this));
+    off_thread_ast_string_constants_ = new AstStringConstants(
+        ReadOnlyRoots(this), allocator(), HashSeed(this));
   }
 
   initialized_from_snapshot_ = !create_heap_objects;

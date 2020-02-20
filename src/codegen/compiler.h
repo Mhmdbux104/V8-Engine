@@ -10,10 +10,11 @@
 
 #include "src/base/platform/elapsed-timer.h"
 #include "src/codegen/bailout-reason.h"
+#include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/logging/code-events.h"
-#include "src/utils/allocation.h"
 #include "src/objects/contexts.h"
+#include "src/utils/allocation.h"
 #include "src/zone/zone.h"
 
 namespace v8 {
@@ -259,6 +260,11 @@ class UnoptimizedCompilationJob : public CompilationJob {
   V8_WARN_UNUSED_RESULT Status
   FinalizeJob(Handle<SharedFunctionInfo> shared_info, Isolate* isolate);
 
+  // Finalizes the compile job. Can be called on a background thread.
+  V8_WARN_UNUSED_RESULT Status
+  FinalizeJob(OffThreadHandle<SharedFunctionInfo> shared_info,
+              OffThreadIsolate* isolate);
+
   void RecordCompilationStats(Isolate* isolate) const;
   void RecordFunctionCompilation(CodeEventListener::LogEventsAndTags tag,
                                  Handle<SharedFunctionInfo> shared,
@@ -276,6 +282,11 @@ class UnoptimizedCompilationJob : public CompilationJob {
   virtual Status ExecuteJobImpl() = 0;
   virtual Status FinalizeJobImpl(Handle<SharedFunctionInfo> shared_info,
                                  Isolate* isolate) = 0;
+  virtual Status FinalizeJobImpl(
+      OffThreadHandle<SharedFunctionInfo> shared_info,
+      OffThreadIsolate* isolate) {
+    UNREACHABLE();
+  }
 
  private:
   uintptr_t stack_limit_;
@@ -365,13 +376,21 @@ class V8_EXPORT_PRIVATE BackgroundCompileTask {
 
   void Run();
 
-  ParseInfo* info() { return info_.get(); }
+  ParseInfo* info() {
+    DCHECK_NOT_NULL(info_);
+    return info_.get();
+  }
   Parser* parser() { return parser_.get(); }
   UnoptimizedCompilationJob* outer_function_job() {
     return outer_function_job_.get();
   }
   UnoptimizedCompilationJobList* inner_function_jobs() {
     return &inner_function_jobs_;
+  }
+  LanguageMode language_mode() { return language_mode_; }
+  OffThreadIsolate* off_thread_isolate() { return off_thread_isolate_.get(); }
+  OffThreadHandle<SharedFunctionInfo> outer_function_sfi() {
+    return outer_function_sfi_;
   }
 
  private:
@@ -380,6 +399,8 @@ class V8_EXPORT_PRIVATE BackgroundCompileTask {
   // compilation starts.
   std::unique_ptr<ParseInfo> info_;
   std::unique_ptr<Parser> parser_;
+  std::unique_ptr<OffThreadIsolate> off_thread_isolate_;
+  OffThreadHandle<SharedFunctionInfo> outer_function_sfi_;
 
   // Data needed for finalizing compilation after background compilation.
   std::unique_ptr<UnoptimizedCompilationJob> outer_function_job_;
@@ -389,6 +410,7 @@ class V8_EXPORT_PRIVATE BackgroundCompileTask {
   WorkerThreadRuntimeCallStats* worker_thread_runtime_call_stats_;
   AccountingAllocator* allocator_;
   TimedHistogram* timer_;
+  LanguageMode language_mode_;
 
   DISALLOW_COPY_AND_ASSIGN(BackgroundCompileTask);
 };
