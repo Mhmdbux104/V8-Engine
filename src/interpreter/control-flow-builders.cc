@@ -49,13 +49,17 @@ LoopBuilder::~LoopBuilder() {
   DCHECK(continue_labels_.empty() || continue_labels_.is_bound());
 }
 
-void LoopBuilder::LoopHeader() {
+size_t LoopBuilder::LoopHeader(size_t previous_offset) {
   // Jumps from before the loop header into the loop violate ordering
   // requirements of bytecode basic blocks. The only entry into a loop
   // must be the loop header. Surely breaks is okay? Not if nested
   // and misplaced between the headers.
   DCHECK(break_labels_.empty() && continue_labels_.empty());
   builder()->Bind(&loop_header_);
+
+  nested_loop_ = loop_header_.offset() == previous_offset;
+
+  return loop_header_.offset();
 }
 
 void LoopBuilder::LoopBody() {
@@ -65,12 +69,17 @@ void LoopBuilder::LoopBody() {
 }
 
 void LoopBuilder::JumpToHeader(int loop_depth) {
-  // Pass the proper loop nesting level to the backwards branch, to trigger
-  // on-stack replacement when armed for the given loop nesting depth.
-  int level = Min(loop_depth, AbstractCode::kMaxLoopNestingMarker - 1);
-  // Loop must have closed form, i.e. all loop elements are within the loop,
-  // the loop header precedes the body and next elements in the loop.
-  builder()->JumpLoop(&loop_header_, level);
+  if (nested_loop_) {
+    DCHECK_NE(parent_loop_, nullptr);
+    parent_loop_->Continue();
+  } else {
+    // Pass the proper loop nesting level to the backwards branch, to trigger
+    // on-stack replacement when armed for the given loop nesting depth.
+    int level = Min(loop_depth, AbstractCode::kMaxLoopNestingMarker - 1);
+    // Loop must have closed form, i.e. all loop elements are within the loop,
+    // the loop header precedes the body and next elements in the loop.
+    builder()->JumpLoop(&loop_header_, level);
+  }
 }
 
 void LoopBuilder::BindContinueTarget() { continue_labels_.Bind(builder()); }

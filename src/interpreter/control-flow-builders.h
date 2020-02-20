@@ -97,9 +97,11 @@ class V8_EXPORT_PRIVATE BlockBuilder final
 class V8_EXPORT_PRIVATE LoopBuilder final : public BreakableControlFlowBuilder {
  public:
   LoopBuilder(BytecodeArrayBuilder* builder,
-              BlockCoverageBuilder* block_coverage_builder, AstNode* node)
+              BlockCoverageBuilder* block_coverage_builder, AstNode* node,
+              LoopBuilder* parent_loop)
       : BreakableControlFlowBuilder(builder, block_coverage_builder, node),
-        continue_labels_(builder->zone()) {
+        continue_labels_(builder->zone()),
+        parent_loop_(parent_loop) {
     if (block_coverage_builder_ != nullptr) {
       block_coverage_body_slot_ =
           block_coverage_builder_->AllocateBlockCoverageSlot(
@@ -108,7 +110,7 @@ class V8_EXPORT_PRIVATE LoopBuilder final : public BreakableControlFlowBuilder {
   }
   ~LoopBuilder() override;
 
-  void LoopHeader();
+  size_t LoopHeader(size_t previous_value);
   void LoopBody();
   void JumpToHeader(int loop_depth);
   void BindContinueTarget();
@@ -127,7 +129,10 @@ class V8_EXPORT_PRIVATE LoopBuilder final : public BreakableControlFlowBuilder {
   // jumps from checking the loop condition to the header for do-while loops.
   BytecodeLabels continue_labels_;
 
+  LoopBuilder* parent_loop_;
+
   int block_coverage_body_slot_;
+  bool nested_loop_ = false;
 };
 
 
