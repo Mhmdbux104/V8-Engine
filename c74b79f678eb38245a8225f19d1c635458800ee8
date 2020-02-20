@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4a85249_715baa73",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-02-20T16:55:32Z",
+      "side": 1,
+      "message": "It would make sense to use 10 bits, same as max descriptor length.",
+      "revId": "c74b79f678eb38245a8225f19d1c635458800ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
