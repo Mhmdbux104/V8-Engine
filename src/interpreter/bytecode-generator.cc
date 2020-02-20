@@ -1791,15 +1791,18 @@ void BytecodeGenerator::VisitIterationBody(IterationStatement* stmt,
 }
 
 void BytecodeGenerator::VisitDoWhileStatement(DoWhileStatement* stmt) {
-  LoopBuilder loop_builder(builder(), block_coverage_builder_, stmt);
+  LoopBuilder loop_builder(builder(), block_coverage_builder_, stmt,
+                           parent_loop);
   if (stmt->cond()->ToBooleanIsFalse()) {
     VisitIterationBody(stmt, &loop_builder);
   } else if (stmt->cond()->ToBooleanIsTrue()) {
-    loop_builder.LoopHeader();
+    parent_loop = &loop_builder;
+    previous_offset = loop_builder.LoopHeader(previous_offset);
     VisitIterationBody(stmt, &loop_builder);
     loop_builder.JumpToHeader(loop_depth_);
   } else {
-    loop_builder.LoopHeader();
+    parent_loop = &loop_builder;
+    previous_offset = loop_builder.LoopHeader(previous_offset);
     VisitIterationBody(stmt, &loop_builder);
     builder()->SetExpressionAsStatementPosition(stmt->cond());
     BytecodeLabels loop_backbranch(zone());
@@ -1808,17 +1811,21 @@ void BytecodeGenerator::VisitDoWhileStatement(DoWhileStatement* stmt) {
     loop_backbranch.Bind(builder());
     loop_builder.JumpToHeader(loop_depth_);
   }
+  parent_loop = nullptr;
+  previous_offset = -1;
 }
 
 void BytecodeGenerator::VisitWhileStatement(WhileStatement* stmt) {
-  LoopBuilder loop_builder(builder(), block_coverage_builder_, stmt);
+  LoopBuilder loop_builder(builder(), block_coverage_builder_, stmt,
+                           parent_loop);
 
   if (stmt->cond()->ToBooleanIsFalse()) {
     // If the condition is false there is no need to generate the loop.
     return;
   }
 
-  loop_builder.LoopHeader();
+  parent_loop = &loop_builder;
+  previous_offset = loop_builder.LoopHeader(previous_offset);
   if (!stmt->cond()->ToBooleanIsTrue()) {
     builder()->SetExpressionAsStatementPosition(stmt->cond());
     BytecodeLabels loop_body(zone());
@@ -1828,10 +1835,13 @@ void BytecodeGenerator::VisitWhileStatement(WhileStatement* stmt) {
   }
   VisitIterationBody(stmt, &loop_builder);
   loop_builder.JumpToHeader(loop_depth_);
+  parent_loop = nullptr;
+  previous_offset = -1;
 }
 
 void BytecodeGenerator::VisitForStatement(ForStatement* stmt) {
-  LoopBuilder loop_builder(builder(), block_coverage_builder_, stmt);
+  LoopBuilder loop_builder(builder(), block_coverage_builder_, stmt,
+                           parent_loop);
 
   if (stmt->init() != nullptr) {
     Visit(stmt->init());
@@ -1842,7 +1852,8 @@ void BytecodeGenerator::VisitForStatement(ForStatement* stmt) {
     return;
   }
 
-  loop_builder.LoopHeader();
+  parent_loop = &loop_builder;
+  previous_offset = loop_builder.LoopHeader(previous_offset);
   if (stmt->cond() && !stmt->cond()->ToBooleanIsTrue()) {
     builder()->SetExpressionAsStatementPosition(stmt->cond());
     BytecodeLabels loop_body(zone());
@@ -1856,6 +1867,8 @@ void BytecodeGenerator::VisitForStatement(ForStatement* stmt) {
     Visit(stmt->next());
   }
   loop_builder.JumpToHeader(loop_depth_);
+  parent_loop = nullptr;
+  previous_offset = -1;
 }
 
 void BytecodeGenerator::VisitForInStatement(ForInStatement* stmt) {
@@ -1888,8 +1901,10 @@ void BytecodeGenerator::VisitForInStatement(ForInStatement* stmt) {
 
   // The loop
   {
-    LoopBuilder loop_builder(builder(), block_coverage_builder_, stmt);
-    loop_builder.LoopHeader();
+    LoopBuilder loop_builder(builder(), block_coverage_builder_, stmt,
+                             parent_loop);
+    parent_loop = &loop_builder;
+    previous_offset = loop_builder.LoopHeader(previous_offset);
     builder()->SetExpressionAsStatementPosition(stmt->each());
     builder()->ForInContinue(index, cache_length);
     loop_builder.BreakIfFalse(ToBooleanMode::kAlreadyBoolean);
@@ -1912,6 +1927,8 @@ void BytecodeGenerator::VisitForInStatement(ForInStatement* stmt) {
     builder()->ForInStep(index);
     builder()->StoreAccumulatorInRegister(index);
     loop_builder.JumpToHeader(loop_depth_);
+    parent_loop = nullptr;
+    previous_offset = -1;
   }
   builder()->Bind(&subject_undefined_label);
 }
@@ -1962,8 +1979,10 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
       [&]() {
         Register next_result = register_allocator()->NewRegister();
 
-        LoopBuilder loop_builder(builder(), block_coverage_builder_, stmt);
-        loop_builder.LoopHeader();
+        LoopBuilder loop_builder(builder(), block_coverage_builder_, stmt,
+                                 parent_loop);
+        parent_loop = &loop_builder;
+        previous_offset = loop_builder.LoopHeader(previous_offset);
 
         builder()->LoadTrue().StoreAccumulatorInRegister(done);
 
@@ -1997,6 +2016,8 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
         VisitIterationBody(stmt, &loop_builder);
 
         loop_builder.JumpToHeader(loop_depth_);
+        parent_loop = nullptr;
+        previous_offset = -1;
       },
       // Finally block.
       [&](Register iteration_continuation_token) {
@@ -2809,8 +2830,9 @@ void BytecodeGenerator::BuildFillArrayWithIterator(
   DCHECK(index.is_valid());
   DCHECK(value.is_valid());
 
-  LoopBuilder loop_builder(builder(), nullptr, nullptr);
-  loop_builder.LoopHeader();
+  LoopBuilder loop_builder(builder(), nullptr, nullptr, parent_loop);
+  parent_loop = &loop_builder;
+  previous_offset = loop_builder.LoopHeader(previous_offset);
 
   // Call the iterator's .next() method. Break from the loop if the `done`
   // property is truthy, otherwise load the value from the iterator result and
@@ -2834,6 +2856,8 @@ void BytecodeGenerator::BuildFillArrayWithIterator(
       .StoreAccumulatorInRegister(index);
   loop_builder.BindContinueTarget();
   loop_builder.JumpToHeader(loop_depth_);
+  parent_loop = nullptr;
+  previous_offset = -1;
 }
 
 void BytecodeGenerator::BuildCreateArrayLiteral(
@@ -4310,8 +4334,9 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
       //   - One for awaiting the iterator result yielded by the delegated
       //     iterator
 
-      LoopBuilder loop(builder(), nullptr, nullptr);
-      loop.LoopHeader();
+      LoopBuilder loop(builder(), nullptr, nullptr, parent_loop);
+      parent_loop = &loop;
+      previous_offset = loop.LoopHeader(previous_offset);
 
       {
         BytecodeLabels after_switch(zone());
@@ -4425,6 +4450,8 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
 
       loop.BindContinueTarget();
       loop.JumpToHeader(loop_depth_);
+      parent_loop = nullptr;
+      previous_offset = -1;
     }
   }
 
