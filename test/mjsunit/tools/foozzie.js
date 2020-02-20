@@ -7,6 +7,13 @@
 
 // Test foozzie mocks for differential fuzzing.
 
+// Mess with the iterator prototype to ensure it is not used.
+Object.defineProperty([][Symbol.iterator]().__proto__, "next", {
+  value: function() {
+    return {value: undefined, done: true};
+  },
+});
+
 // Deterministic Math.random.
 assertEquals(0.1, Math.random());
 assertEquals(0.2, Math.random());
