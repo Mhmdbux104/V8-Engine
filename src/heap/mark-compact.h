@@ -688,7 +688,6 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
   // trim the corresponding descriptor array if a transition target is non-live.
   void ClearFullMapTransitions();
   void TrimDescriptorArray(Map map, DescriptorArray descriptors);
-  void TrimEnumCache(Map map, DescriptorArray descriptors);
   bool CompactTransitionArray(Map map, TransitionArray transitions,
                               DescriptorArray descriptors);
 
