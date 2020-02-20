@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a63110b_9f62ccb4",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2388,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-02-20T10:46:04Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we check that the map has the same descriptors?",
+      "range": {
+        "startLine": 2388,
+        "startChar": 8,
+        "endLine": 2388,
+        "endChar": 61
+      },
+      "revId": "2fce131a4602da5e63aa55a60e4eee240aa37757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ebed474_d3cff525",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2390,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-02-20T10:46:04Z",
+      "side": 1,
+      "message": "What is the upper bound on the number of iterations? Is it the length of the descriptors?",
+      "range": {
+        "startLine": 2390,
+        "startChar": 6,
+        "endLine": 2390,
+        "endChar": 66
+      },
+      "revId": "2fce131a4602da5e63aa55a60e4eee240aa37757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
