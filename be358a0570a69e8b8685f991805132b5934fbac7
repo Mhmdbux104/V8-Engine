@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b70c825b_3cf5b515",
+        "filename": "src/objects/feedback-cell-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-20T14:25:41Z",
+      "side": 1,
+      "message": "nit - if / else (no need for early return)",
+      "revId": "be358a0570a69e8b8685f991805132b5934fbac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
