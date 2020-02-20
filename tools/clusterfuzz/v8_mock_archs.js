@@ -89,3 +89,5 @@
     };
   }
 })();
+
+Math.pow = function () { return 1.1; };
