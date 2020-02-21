@@ -109,6 +109,9 @@ declare_args() {
   v8_enable_pointer_compression = ""
   v8_enable_31bit_smis_on_64bit_arch = true
 
+  # Reverse JS arguments order in the stack (sets -dV8_REVERSE_JSARGS).
+  v8_reverse_jsargs = false
+
   # Sets -dOBJECT_PRINT.
   v8_enable_object_print = ""
 
@@ -238,6 +241,9 @@ if (v8_enable_test_features == "") {
 }
 if (v8_enable_v8_checks == "") {
   v8_enable_v8_checks = v8_enable_debugging_features
+}
+if (v8_reverse_jsargs) {
+  defines += [ "V8_REVERSE_JSARGS" ]
 }
 if (v8_check_microtasks_scopes_consistency == "") {
   v8_check_microtasks_scopes_consistency =
@@ -414,7 +420,7 @@ config("features") {
   if (v8_enable_future) {
     defines += [ "V8_ENABLE_FUTURE" ]
   }
-  if (v8_enable_lite_mode) {
+  if (v8_enable_lite_mode || v8_reverse_jsargs) {
     defines += [ "V8_LITE_MODE" ]
 
     # TODO(v8:7777): Remove the define once the --jitless runtime flag does
