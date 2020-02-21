@@ -134,7 +134,8 @@ MaybeHandle<JSPluralRules> JSPluralRules::New(Isolate* isolate, Handle<Map> map,
             .roundingMode(UNUM_ROUND_HALFUP);
 
     if (!success) {
-      FATAL("Failed to create ICU PluralRules, are ICU data files missing?");
+      THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kIcuError),
+                      JSPluralRules);
     }
   }
 
