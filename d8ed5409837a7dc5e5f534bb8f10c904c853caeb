@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "665e39a2_b3147d3c",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-21T11:30:17Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the anonymous namespace include the next function (CanonicalizeLanguageTag)?",
+      "range": {
+        "startLine": 844,
+        "startChar": 0,
+        "endLine": 844,
+        "endChar": 25
+      },
+      "revId": "d8ed5409837a7dc5e5f534bb8f10c904c853caeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f86285a6_31db82f2",
+        "filename": "src/objects/js-display-names.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-21T11:30:17Z",
+      "side": 1,
+      "message": "maybe add a comment why this can\u0027t be in the anonymous namespace? (Or can it?)",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 26
+      },
+      "revId": "d8ed5409837a7dc5e5f534bb8f10c904c853caeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
