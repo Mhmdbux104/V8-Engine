@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5e5d749_60de88a8",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-21T11:37:03Z",
+      "side": 1,
+      "message": "DCHECK_NOT_NULL",
+      "range": {
+        "startLine": 372,
+        "startChar": 2,
+        "endLine": 372,
+        "endChar": 16
+      },
+      "revId": "1a1088f4a5cfdcfa776b37db7a7eda9d8fc39011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b0efaa5_9ef64ea4",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-21T11:37:03Z",
+      "side": 1,
+      "message": "DCHECK_NOT_NULL",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 16
+      },
+      "revId": "1a1088f4a5cfdcfa776b37db7a7eda9d8fc39011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52f33bd8_0d558254",
+        "filename": "src/objects/js-plural-rules.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-21T11:37:03Z",
+      "side": 1,
+      "message": "DCHECK_NOT_NULL here too, especially if you extend the checks in lines 127 and 136 to \"!success || icu_plural_rules \u003d\u003d nullptr\" for consistency with the other files.",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 16
+      },
+      "revId": "1a1088f4a5cfdcfa776b37db7a7eda9d8fc39011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
