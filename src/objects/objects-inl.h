@@ -900,6 +900,10 @@ AllocationAlignment HeapObject::RequiredAlignment(Map map) {
   // allocation alignment inconsistency is fixed. For now we keep using
   // unaligned access since both x64 and arm64 architectures (where pointer
   // compression is supported) allow unaligned access to doubles and full words.
+#if !defined(V8_TARGET_ARCH_X64)
+  int instance_type = map.instance_type();
+  if (instance_type == JS_ARRAY_BUFFER_TYPE) return kSystemPointerAligned;
+#endif
 #endif  // V8_COMPRESS_POINTERS
 #ifdef V8_HOST_ARCH_32_BIT
   int instance_type = map.instance_type();
