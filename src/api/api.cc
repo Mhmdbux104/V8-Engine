@@ -2694,7 +2694,12 @@ MaybeLocal<Script> ScriptCompiler::Compile(Local<Context> context,
 
   Local<UnboundScript> generic = ToApiHandle<UnboundScript>(result);
   if (generic.IsEmpty()) return Local<Script>();
-  Local<Script> bound = generic->BindToCurrentContext();
+  Local<Script> bound;
+  {
+    TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+                 "V8.CompileStreamedScript.Bind");
+    bound = generic->BindToCurrentContext();
+  }
   if (bound.IsEmpty()) return Local<Script>();
   RETURN_ESCAPED(bound);
 }

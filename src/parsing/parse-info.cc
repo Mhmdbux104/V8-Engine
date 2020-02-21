@@ -42,13 +42,16 @@ ParseInfo::ParseInfo(AccountingAllocator* zone_allocator)
       source_range_map_(nullptr),
       literal_(nullptr) {}
 
-ParseInfo::ParseInfo(Isolate* isolate, AccountingAllocator* zone_allocator)
+ParseInfo::ParseInfo(Isolate* isolate, AccountingAllocator* zone_allocator,
+                     bool off_thread_constants)
     : ParseInfo(zone_allocator) {
   set_hash_seed(HashSeed(isolate));
   set_stack_limit(isolate->stack_guard()->real_climit());
   set_runtime_call_stats(isolate->counters()->runtime_call_stats());
   set_logger(isolate->logger());
-  set_ast_string_constants(isolate->ast_string_constants());
+  set_ast_string_constants(off_thread_constants
+                               ? isolate->off_thread_ast_string_constants()
+                               : isolate->ast_string_constants());
   set_collect_source_positions(!FLAG_enable_lazy_source_positions ||
                                isolate->NeedsDetailedOptimizedCodeLineInfo());
   if (!isolate->is_best_effort_code_coverage()) set_coverage_enabled();
@@ -68,8 +71,8 @@ ParseInfo::ParseInfo(Isolate* isolate, AccountingAllocator* zone_allocator)
   set_allow_harmony_top_level_await(FLAG_harmony_top_level_await);
 }
 
-ParseInfo::ParseInfo(Isolate* isolate)
-    : ParseInfo(isolate, isolate->allocator()) {
+ParseInfo::ParseInfo(Isolate* isolate, bool off_thread_constants)
+    : ParseInfo(isolate, isolate->allocator(), off_thread_constants) {
   script_id_ = isolate->GetNextScriptId();
   LOG(isolate, ScriptEvent(Logger::ScriptEventType::kReserveId, script_id_));
 }

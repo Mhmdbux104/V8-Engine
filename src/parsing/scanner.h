@@ -14,6 +14,7 @@
 #include "src/base/logging.h"
 #include "src/common/globals.h"
 #include "src/common/message-template.h"
+#include "src/handles/handle-for.h"
 #include "src/parsing/literal-buffer.h"
 #include "src/parsing/token.h"
 #include "src/strings/char-predicates.h"
@@ -253,8 +254,8 @@ class V8_EXPORT_PRIVATE Scanner {
 
   // Representation of an interval of source positions.
   struct Location {
-    Location(int b, int e) : beg_pos(b), end_pos(e) { }
-    Location() : beg_pos(0), end_pos(0) { }
+    Location(int b, int e) : beg_pos(b), end_pos(e) {}
+    Location() : beg_pos(0), end_pos(0) {}
 
     int length() const { return end_pos - beg_pos; }
     bool IsValid() const { return base::IsInRange(beg_pos, 0, end_pos); }
@@ -403,8 +404,10 @@ class V8_EXPORT_PRIVATE Scanner {
     return ScanTemplateSpan();
   }
 
-  Handle<String> SourceUrl(Isolate* isolate) const;
-  Handle<String> SourceMappingUrl(Isolate* isolate) const;
+  template <typename Isolate>
+  HandleFor<Isolate, String> SourceUrl(Isolate* isolate) const;
+  template <typename Isolate>
+  HandleFor<Isolate, String> SourceMappingUrl(Isolate* isolate) const;
 
   bool FoundHtmlComment() const { return found_html_comment_; }
 

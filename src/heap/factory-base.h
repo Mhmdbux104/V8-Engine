@@ -138,6 +138,11 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) FactoryBase {
                                     int32_t end_position,
                                     HandleFor<Impl, PreparseData>);
 
+  // Allocates a FeedbackMedata object and zeroes the data section.
+  HandleFor<Impl, FeedbackMetadata> NewFeedbackMetadata(
+      int slot_count, int feedback_cell_count,
+      AllocationType allocation = AllocationType::kOld);
+
   HandleFor<Impl, CoverageInfo> NewCoverageInfo(
       const ZoneVector<SourceRange>& slots);
 

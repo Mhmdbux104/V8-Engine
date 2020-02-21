@@ -287,6 +287,35 @@ AstStringConstants::AstStringConstants(Isolate* isolate, uint64_t hash_seed)
 #undef F
 }
 
+AstStringConstants::AstStringConstants(ReadOnlyRoots roots,
+                                       AccountingAllocator* allocator,
+                                       uint64_t hash_seed)
+    : zone_(allocator, ZONE_NAME),
+      string_table_(AstRawString::Compare),
+      hash_seed_(hash_seed) {
+  // clang format messes up without a line here.
+  DCHECK(true);
+#define F(name, str)                                                       \
+  {                                                                        \
+    const char* data = str;                                                \
+    Vector<const uint8_t> literal(reinterpret_cast<const uint8_t*>(data),  \
+                                  static_cast<int>(strlen(data)));         \
+    uint32_t hash_field = StringHasher::HashSequentialString<uint8_t>(     \
+        literal.begin(), literal.length(), hash_seed_);                    \
+    name##_string_ = new (&zone_) AstRawString(true, literal, hash_field); \
+    /* The Handle returned by the factory is located on the roots */       \
+    /* array, not on the temporary HandleScope, so this is safe.  */       \
+    name##_string_->set_string(                                            \
+        OffThreadHandle<String>(roots.name##_string()));                   \
+    base::HashMap::Entry* entry =                                          \
+        string_table_.InsertNew(name##_string_, name##_string_->Hash());   \
+    DCHECK_NULL(entry->value);                                             \
+    entry->value = reinterpret_cast<void*>(1);                             \
+  }
+  AST_STRING_CONSTANTS(F)
+#undef F
+}
+
 AstRawString* AstValueFactory::GetOneByteStringInternal(
     Vector<const uint8_t> literal) {
   if (literal.length() == 1 && literal[0] < kMaxOneCharStringValue) {

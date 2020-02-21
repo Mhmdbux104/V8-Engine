@@ -510,7 +510,8 @@ class FeedbackMetadata : public HeapObject {
   V8_EXPORT_PRIVATE FeedbackSlotKind GetKind(FeedbackSlot slot) const;
 
   // If {spec} is null, then it is considered empty.
-  V8_EXPORT_PRIVATE static Handle<FeedbackMetadata> New(
+  template <typename Isolate>
+  V8_EXPORT_PRIVATE static HandleFor<Isolate, FeedbackMetadata> New(
       Isolate* isolate, const FeedbackVectorSpec* spec = nullptr);
 
   DECL_PRINTER(FeedbackMetadata)
