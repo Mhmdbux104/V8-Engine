@@ -11,12 +11,14 @@
 #include "src/asmjs/asm-js.h"
 #include "src/ast/prettyprinter.h"
 #include "src/ast/scopes.h"
+#include "src/base/logging.h"
 #include "src/base/optional.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/compilation-cache.h"
 #include "src/codegen/optimized-compilation-info.h"
 #include "src/codegen/pending-optimization-table.h"
 #include "src/codegen/unoptimized-compilation-info.h"
+#include "src/common/assert-scope.h"
 #include "src/common/globals.h"
 #include "src/common/message-template.h"
 #include "src/compiler-dispatcher/compiler-dispatcher.h"
@@ -29,6 +31,7 @@
 #include "src/execution/runtime-profiler.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/heap/heap-inl.h"
+#include "src/heap/off-thread-factory-inl.h"
 #include "src/init/bootstrapper.h"
 #include "src/interpreter/interpreter.h"
 #include "src/logging/log-inl.h"
@@ -154,6 +157,17 @@ CompilationJob::Status UnoptimizedCompilationJob::FinalizeJob(
   DCHECK_EQ(ThreadId::Current(), isolate->thread_id());
   DisallowCodeDependencyChange no_dependency_change;
   DisallowJavascriptExecution no_js(isolate);
+
+  // Delegate to the underlying implementation.
+  DCHECK_EQ(state(), State::kReadyToFinalize);
+  ScopedTimer t(&time_taken_to_finalize_);
+  return UpdateState(FinalizeJobImpl(shared_info, isolate), State::kSucceeded);
+}
+
+CompilationJob::Status UnoptimizedCompilationJob::FinalizeJob(
+    OffThreadHandle<SharedFunctionInfo> shared_info,
+    OffThreadIsolate* isolate) {
+  DisallowHeapAccess no_heap_access;
 
   // Delegate to the underlying implementation.
   DCHECK_EQ(state(), State::kReadyToFinalize);
@@ -443,7 +457,40 @@ void InstallUnoptimizedCode(UnoptimizedCompilationInfo* compilation_info,
   }
 }
 
-void EnsureSharedFunctionInfosArrayOnScript(Handle<Script> script,
+void InstallUnoptimizedCode(UnoptimizedCompilationInfo* compilation_info,
+                            OffThreadHandle<SharedFunctionInfo> shared_info,
+                            ParseInfo* parse_info, OffThreadIsolate* isolate) {
+  DCHECK_EQ(shared_info->language_mode(),
+            compilation_info->literal()->language_mode());
+
+  // Update the shared function info with the scope info.
+  OffThreadHandle<ScopeInfo> scope_info =
+      compilation_info->scope()->scope_info();
+  shared_info->set_scope_info(*scope_info);
+
+  DCHECK(compilation_info->has_bytecode_array());
+  DCHECK(!shared_info->HasBytecodeArray());  // Only compiled once.
+  DCHECK(!compilation_info->has_asm_wasm_data());
+  DCHECK(!shared_info->HasFeedbackMetadata());
+
+  // If the function failed asm-wasm compilation, mark asm_wasm as broken
+  // to ensure we don't try to compile as asm-wasm.
+  if (compilation_info->literal()->scope()->IsAsmModule()) {
+    shared_info->set_is_asm_wasm_broken(true);
+  }
+
+  shared_info->set_bytecode_array(
+      *compilation_info->bytecode_array<OffThreadIsolate>());
+
+  OffThreadHandle<FeedbackMetadata> feedback_metadata =
+      FeedbackMetadata::New(isolate, compilation_info->feedback_vector_spec());
+  shared_info->set_feedback_metadata(*feedback_metadata);
+
+  DCHECK(!compilation_info->has_coverage_info());
+}
+
+template <typename Isolate>
+void EnsureSharedFunctionInfosArrayOnScript(HandleFor<Isolate, Script> script,
                                             ParseInfo* parse_info,
                                             Isolate* isolate) {
   DCHECK(parse_info->is_toplevel());
@@ -452,21 +499,21 @@ void EnsureSharedFunctionInfosArrayOnScript(Handle<Script> script,
               parse_info->max_function_literal_id() + 1);
     return;
   }
-  Handle<WeakFixedArray> infos(isolate->factory()->NewWeakFixedArray(
-      parse_info->max_function_literal_id() + 1));
+  HandleFor<Isolate, WeakFixedArray> infos(
+      isolate->factory()->NewWeakFixedArray(
+          parse_info->max_function_literal_id() + 1, AllocationType::kOld));
   script->set_shared_function_infos(*infos);
 }
 
 void SetSharedFunctionFlagsFromLiteral(FunctionLiteral* literal,
-                                       Handle<SharedFunctionInfo> shared_info) {
-  shared_info->set_has_duplicate_parameters(
-      literal->has_duplicate_parameters());
-  shared_info->set_is_oneshot_iife(literal->is_oneshot_iife());
-  shared_info->UpdateAndFinalizeExpectedNofPropertiesFromEstimate(literal);
+                                       SharedFunctionInfo shared_info) {
+  shared_info.set_has_duplicate_parameters(literal->has_duplicate_parameters());
+  shared_info.set_is_oneshot_iife(literal->is_oneshot_iife());
+  shared_info.UpdateAndFinalizeExpectedNofPropertiesFromEstimate(literal);
   if (literal->dont_optimize_reason() != BailoutReason::kNoReason) {
-    shared_info->DisableOptimization(literal->dont_optimize_reason());
+    shared_info.DisableOptimization(literal->dont_optimize_reason());
   }
-  shared_info->set_is_safe_to_skip_arguments_adaptor(
+  shared_info.set_is_safe_to_skip_arguments_adaptor(
       literal->SafeToSkipArgumentsAdaptor());
 }
 
@@ -476,7 +523,7 @@ CompilationJob::Status FinalizeUnoptimizedCompilationJob(
   UnoptimizedCompilationInfo* compilation_info = job->compilation_info();
   ParseInfo* parse_info = job->parse_info();
 
-  SetSharedFunctionFlagsFromLiteral(compilation_info->literal(), shared_info);
+  SetSharedFunctionFlagsFromLiteral(compilation_info->literal(), *shared_info);
 
   CompilationJob::Status status = job->FinalizeJob(shared_info, isolate);
   if (status == CompilationJob::SUCCEEDED) {
@@ -500,6 +547,22 @@ CompilationJob::Status FinalizeUnoptimizedCompilationJob(
     }
     job->RecordFunctionCompilation(log_tag, shared_info, isolate);
     job->RecordCompilationStats(isolate);
+  }
+  return status;
+}
+
+CompilationJob::Status FinalizeUnoptimizedCompilationJob(
+    UnoptimizedCompilationJob* job,
+    OffThreadHandle<SharedFunctionInfo> shared_info,
+    OffThreadIsolate* isolate) {
+  UnoptimizedCompilationInfo* compilation_info = job->compilation_info();
+  ParseInfo* parse_info = job->parse_info();
+
+  SetSharedFunctionFlagsFromLiteral(compilation_info->literal(), *shared_info);
+
+  CompilationJob::Status status = job->FinalizeJob(shared_info, isolate);
+  if (status == CompilationJob::SUCCEEDED) {
+    InstallUnoptimizedCode(compilation_info, shared_info, parse_info, isolate);
   }
   return status;
 }
@@ -630,12 +693,14 @@ MaybeHandle<SharedFunctionInfo> GenerateUnoptimizedCodeForToplevel(
   return top_level;
 }
 
+template <typename Isolate>
 bool FinalizeUnoptimizedCode(
     ParseInfo* parse_info, Isolate* isolate,
-    Handle<SharedFunctionInfo> shared_info,
+    HandleFor<Isolate, SharedFunctionInfo> shared_info,
     UnoptimizedCompilationJob* outer_function_job,
     UnoptimizedCompilationJobList* inner_function_jobs) {
-  DCHECK(AllowCompilation::IsAllowed(isolate));
+  // TODO(leszeks): Re-enable.
+  // DCHECK(AllowCompilation::IsAllowed(isolate));
 
   // TODO(rmcilroy): Clear native context in debug once AsmJS generates doesn't
   // rely on accessing native context during finalization.
@@ -649,11 +714,12 @@ bool FinalizeUnoptimizedCode(
     return false;
   }
 
-  Handle<Script> script(Script::cast(shared_info->script()), isolate);
+  HandleFor<Isolate, Script> script(Script::cast(shared_info->script()),
+                                    isolate);
 
   // Finalize the inner functions' compilation jobs.
   for (auto&& inner_job : *inner_function_jobs) {
-    Handle<SharedFunctionInfo> inner_shared_info =
+    HandleFor<Isolate, SharedFunctionInfo> inner_shared_info =
         Compiler::GetSharedFunctionInfo(
             inner_job->compilation_info()->literal(), script, isolate);
     // The inner function might be compiled already if compiling for debug.
@@ -955,8 +1021,16 @@ void FinalizeScriptCompilation(Isolate* isolate, Handle<Script> script,
   }
 }
 
-MaybeHandle<SharedFunctionInfo> FinalizeTopLevel(
-    ParseInfo* parse_info, Handle<Script> script, Isolate* isolate,
+void FinalizeScriptCompilation(OffThreadIsolate* isolate,
+                               OffThreadHandle<Script> script,
+                               ParseInfo* parse_info) {
+  script->set_compilation_state(Script::COMPILATION_STATE_COMPILED);
+  DCHECK(!parse_info->parallel_tasks());
+}
+
+template <typename Isolate>
+MaybeHandleFor<Isolate, SharedFunctionInfo> FinalizeTopLevel(
+    ParseInfo* parse_info, HandleFor<Isolate, Script> script, Isolate* isolate,
     UnoptimizedCompilationJob* outer_function_job,
     UnoptimizedCompilationJobList* inner_function_jobs) {
   // Internalize ast values onto the heap.
@@ -967,16 +1041,14 @@ MaybeHandle<SharedFunctionInfo> FinalizeTopLevel(
   EnsureSharedFunctionInfosArrayOnScript(script, parse_info, isolate);
   DCHECK_EQ(kNoSourcePosition,
             parse_info->literal()->function_token_position());
-  Handle<SharedFunctionInfo> shared_info =
+  HandleFor<Isolate, SharedFunctionInfo> shared_info =
       isolate->factory()->NewSharedFunctionInfoForLiteral(parse_info->literal(),
                                                           script, true);
 
   // Finalize compilation of the unoptimized bytecode or asm-js data.
   if (!FinalizeUnoptimizedCode(parse_info, isolate, shared_info,
                                outer_function_job, inner_function_jobs)) {
-    FailWithPendingException(isolate, script, parse_info,
-                             Compiler::ClearExceptionFlag::KEEP_EXCEPTION);
-    return MaybeHandle<SharedFunctionInfo>();
+    return MaybeHandleFor<Isolate, SharedFunctionInfo>();
   }
 
   FinalizeScriptCompilation(isolate, script, parse_info);
@@ -1049,7 +1121,10 @@ std::unique_ptr<UnoptimizedCompilationJob> CompileOnBackgroundThread(
 
 BackgroundCompileTask::BackgroundCompileTask(ScriptStreamingData* streamed_data,
                                              Isolate* isolate)
-    : info_(new ParseInfo(isolate)),
+    : info_(new ParseInfo(isolate, FLAG_finalize_streaming_on_background)),
+      off_thread_isolate_(FLAG_finalize_streaming_on_background
+                              ? new OffThreadIsolate(isolate)
+                              : nullptr),
       stack_size_(i::FLAG_stack_size),
       worker_thread_runtime_call_stats_(
           isolate->counters()->worker_thread_runtime_call_stats()),
@@ -1069,6 +1144,7 @@ BackgroundCompileTask::BackgroundCompileTask(ScriptStreamingData* streamed_data,
   LanguageMode language_mode = construct_language_mode(FLAG_use_strict);
   info_->set_language_mode(
       stricter_language_mode(info_->language_mode(), language_mode));
+  language_mode_ = info_->language_mode();
 
   std::unique_ptr<Utf16CharacterStream> stream(ScannerStream::For(
       streamed_data->source_stream.get(), streamed_data->encoding));
@@ -1085,7 +1161,8 @@ BackgroundCompileTask::BackgroundCompileTask(
       stack_size_(max_stack_size),
       worker_thread_runtime_call_stats_(worker_thread_runtime_stats),
       allocator_(allocator),
-      timer_(timer) {
+      timer_(timer),
+      language_mode_(info_->language_mode()) {
   DCHECK(outer_parse_info->is_toplevel());
   DCHECK(!function_literal->is_toplevel());
 
@@ -1166,8 +1243,44 @@ void BackgroundCompileTask::Run() {
   parser_->ParseOnBackground(info_.get());
   if (info_->literal() != nullptr) {
     // Parsing has succeeded, compile.
+
+    if (FLAG_finalize_streaming_on_background) {
+      TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+                   "V8.InternalizeAstBackground");
+      info_->ast_value_factory()->Internalize(off_thread_isolate_.get());
+    }
+
     outer_function_job_ = CompileOnBackgroundThread(info_.get(), allocator_,
                                                     &inner_function_jobs_);
+    // Save the language mode.
+    language_mode_ = info_->language_mode();
+
+    if (FLAG_finalize_streaming_on_background) {
+      TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+                   "V8.FinalizeCodeBackground");
+      OffThreadHandle<Script> script = info_->CreateScript(
+          off_thread_isolate_.get(),
+          off_thread_isolate_->factory()->empty_string(), ScriptOriginOptions(),
+          REPLMode::kNo, NOT_NATIVES_CODE);
+
+      outer_function_sfi_ =
+          FinalizeTopLevel(info_.get(), script, off_thread_isolate_.get(),
+                           outer_function_job_.get(), &inner_function_jobs_);
+
+      parser_->HandleSourceURLComments(off_thread_isolate_.get(), script);
+
+      TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+                   "V8.FinalizeCodeBackground.Finish");
+      off_thread_isolate_->factory()->FinishOffThread();
+
+      TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+                   "V8.FinalizeCodeBackground.ReleaseParser");
+      DCHECK_EQ(language_mode_, info_->language_mode());
+      parser_.reset();
+      info_.reset();
+      outer_function_job_.reset();
+      inner_function_jobs_.clear();
+    }
   }
 }
 
@@ -1983,6 +2096,26 @@ struct ScriptCompileTimerScope {
   }
 };
 
+void SetScriptFieldsFromDetails(Script script,
+                                Compiler::ScriptDetails script_details,
+                                ScriptOriginOptions origin_options,
+                                NativesFlag natives) {
+  Handle<Object> script_name;
+  if (script_details.name_obj.ToHandle(&script_name)) {
+    script.set_name(*script_name);
+    script.set_line_offset(script_details.line_offset);
+    script.set_column_offset(script_details.column_offset);
+  }
+  Handle<Object> source_map_url;
+  if (script_details.source_map_url.ToHandle(&source_map_url)) {
+    script.set_source_mapping_url(*source_map_url);
+  }
+  Handle<FixedArray> host_defined_options;
+  if (script_details.host_defined_options.ToHandle(&host_defined_options)) {
+    script.set_host_defined_options(*host_defined_options);
+  }
+}
+
 Handle<Script> NewScript(Isolate* isolate, ParseInfo* parse_info,
                          Handle<String> source,
                          Compiler::ScriptDetails script_details,
@@ -1991,22 +2124,23 @@ Handle<Script> NewScript(Isolate* isolate, ParseInfo* parse_info,
   // Create a script object describing the script to be compiled.
   Handle<Script> script = parse_info->CreateScript(
       isolate, source, origin_options, script_details.repl_mode, natives);
-  Handle<Object> script_name;
-  if (script_details.name_obj.ToHandle(&script_name)) {
-    script->set_name(*script_name);
-    script->set_line_offset(script_details.line_offset);
-    script->set_column_offset(script_details.column_offset);
-  }
-  Handle<Object> source_map_url;
-  if (script_details.source_map_url.ToHandle(&source_map_url)) {
-    script->set_source_mapping_url(*source_map_url);
-  }
-  Handle<FixedArray> host_defined_options;
-  if (script_details.host_defined_options.ToHandle(&host_defined_options)) {
-    script->set_host_defined_options(*host_defined_options);
-  }
+  SetScriptFieldsFromDetails(*script, script_details, origin_options, natives);
   LOG(isolate, ScriptDetails(*script));
   return script;
+}
+
+void FixUpOffThreadAllocatedScript(Isolate* isolate, Script script,
+                                   Handle<String> source,
+                                   Compiler::ScriptDetails script_details,
+                                   ScriptOriginOptions origin_options,
+                                   NativesFlag natives) {
+  DisallowHeapAllocation no_gc;
+  DCHECK_EQ(natives, NOT_NATIVES_CODE);
+  DCHECK_EQ(script_details.repl_mode, REPLMode::kNo);
+  script.set_origin_options(origin_options);
+  script.set_source(*source);
+  SetScriptFieldsFromDetails(script, script_details, origin_options, natives);
+  LOG(isolate, ScriptDetails(script));
 }
 
 }  // namespace
@@ -2210,53 +2344,81 @@ Compiler::GetSharedFunctionInfoForStreamedScript(
   isolate->counters()->total_compile_size()->Increment(source_length);
 
   BackgroundCompileTask* task = streaming_data->task.get();
-  ParseInfo* parse_info = task->info();
-  DCHECK(parse_info->is_toplevel());
+
+  MaybeHandle<SharedFunctionInfo> maybe_result;
   // Check if compile cache already holds the SFI, if so no need to finalize
   // the code compiled on the background thread.
   CompilationCache* compilation_cache = isolate->compilation_cache();
-  MaybeHandle<SharedFunctionInfo> maybe_result =
-      compilation_cache->LookupScript(
-          source, script_details.name_obj, script_details.line_offset,
-          script_details.column_offset, origin_options,
-          isolate->native_context(), parse_info->language_mode());
-  if (!maybe_result.is_null()) {
-    compile_timer.set_hit_isolate_cache();
+  {
+    TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+                 "V8.StreamingFinalization.CheckCache");
+    maybe_result = compilation_cache->LookupScript(
+        source, script_details.name_obj, script_details.line_offset,
+        script_details.column_offset, origin_options, isolate->native_context(),
+        task->language_mode());
+    if (!maybe_result.is_null()) {
+      compile_timer.set_hit_isolate_cache();
+    }
   }
 
   if (maybe_result.is_null()) {
-    // No cache entry found, finalize compilation of the script and add it to
-    // the isolate cache.
-    Handle<Script> script =
-        NewScript(isolate, parse_info, source, script_details, origin_options,
-                  NOT_NATIVES_CODE);
-    task->parser()->UpdateStatistics(isolate, script);
-    task->parser()->HandleSourceURLComments(isolate, script);
+    if (FLAG_finalize_streaming_on_background) {
+      RuntimeCallTimerScope runtimeTimerScope(
+          isolate, RuntimeCallCounterId::kOffThreadIsolatePublish);
+      TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+                   "V8.OffThreadFinalization.Publish");
 
-    if (parse_info->literal() == nullptr || !task->outer_function_job()) {
-      // Parsing has failed - report error messages.
-      FailWithPendingException(isolate, script, parse_info,
-                               Compiler::ClearExceptionFlag::KEEP_EXCEPTION);
+      Handle<SharedFunctionInfo> sfi =
+          handle(*task->outer_function_sfi(), isolate);
+      Handle<Script> script = handle(Script::cast(sfi->script()), isolate);
+      task->off_thread_isolate()->factory()->Publish(isolate);
+
+      FixUpOffThreadAllocatedScript(isolate, *script, source, script_details,
+                                    origin_options, NOT_NATIVES_CODE);
+
+      maybe_result = sfi;
     } else {
-      // Parsing has succeeded - finalize compilation.
-      maybe_result = FinalizeTopLevel(parse_info, script, isolate,
-                                      task->outer_function_job(),
-                                      task->inner_function_jobs());
-      if (maybe_result.is_null()) {
-        // Finalization failed - throw an exception.
+      ParseInfo* parse_info = task->info();
+      DCHECK(parse_info->is_toplevel());
+
+      // No cache entry found, finalize compilation of the script and add it to
+      // the isolate cache.
+      Handle<Script> script =
+          NewScript(isolate, parse_info, source, script_details, origin_options,
+                    NOT_NATIVES_CODE);
+      task->parser()->UpdateStatistics(isolate, script);
+      task->parser()->HandleSourceURLComments(isolate, script);
+
+      if (parse_info->literal() == nullptr || !task->outer_function_job()) {
+        // Parsing has failed - report error messages.
         FailWithPendingException(isolate, script, parse_info,
                                  Compiler::ClearExceptionFlag::KEEP_EXCEPTION);
+      } else {
+        // Parsing has succeeded - finalize compilation.
+        maybe_result = FinalizeTopLevel(parse_info, script, isolate,
+                                        task->outer_function_job(),
+                                        task->inner_function_jobs());
+        if (maybe_result.is_null()) {
+          // Finalization failed - throw an exception.
+          FailWithPendingException(
+              isolate, script, parse_info,
+              Compiler::ClearExceptionFlag::KEEP_EXCEPTION);
+        }
       }
     }
 
     // Add compiled code to the isolate cache.
     Handle<SharedFunctionInfo> result;
     if (maybe_result.ToHandle(&result)) {
+      TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+                   "V8.StreamingFinalization.AddToCache");
       compilation_cache->PutScript(source, isolate->native_context(),
-                                   parse_info->language_mode(), result);
+                                   task->language_mode(), result);
     }
   }
 
+  TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+               "V8.StreamingFinalization.Release");
   streaming_data->Release();
   return maybe_result;
 }

@@ -155,7 +155,9 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
 
   // Move statistics to Isolate
   void UpdateStatistics(Isolate* isolate, Handle<Script> script);
-  void HandleSourceURLComments(Isolate* isolate, Handle<Script> script);
+  template <typename Isolate>
+  void HandleSourceURLComments(Isolate* isolate,
+                               HandleFor<Isolate, Script> script);
 
  private:
   friend class ParserBase<Parser>;
