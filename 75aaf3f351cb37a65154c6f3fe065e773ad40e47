@@ -22,6 +22,30 @@
       "revId": "75aaf3f351cb37a65154c6f3fe065e773ad40e47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "605ff1de_a81dc766",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1696,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-02-21T00:59:20Z",
+      "side": 1,
+      "message": "Thanks, great points. I started looking at option 1 but ran into a problem: when InstructionSelector is performing the \u003d\u003d0 optimization, it requires information from the schedule (InstructionSelector::CanCover), which is not yet available at the time we run MachineOperatorReducer. In light of that limitation, I think option 2 sounds reasonable since this logic could be moved into the platform-agnostic part of InstructionSelector. I\u0027d also like to mention a fourth option:\n\n(4.) In MachineOperatorReducer, do this same replacement for Branch, DeoptimizeIf, TrapIf, etc., and also for \u003d\u003d0 operations. Then by the time the InstructionSelector negates the branch condition and removes the \u003d\u003d0, the left-hand side of the \u003d\u003d0 operation has already been reduced appropriately.\n\nHowever, I\u0027m hesitant to move ahead with any of these options until I understand how I caused a performance regression in https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1052756 . I am concerned that anything I do here is somewhat likely to cause the same regression.",
+      "parentUuid": "c07043db_1ef8a823",
+      "range": {
+        "startLine": 1696,
+        "startChar": 26,
+        "endLine": 1696,
+        "endChar": 58
+      },
+      "revId": "75aaf3f351cb37a65154c6f3fe065e773ad40e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
