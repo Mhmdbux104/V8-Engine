@@ -248,6 +248,10 @@ class Typer::Visitor : public Reducer {
     return weakened_nodes_.find(node_id) != weakened_nodes_.end();
   }
 
+  void ValidateInductionVariablePhiType(Node* node,
+                                        InductionVariable* induction_var,
+                                        Type result);
+
   using UnaryTyperFun = Type (*)(Type, Typer* t);
   using BinaryTyperFun = Type (*)(Type, Type, Typer* t);
 
@@ -935,9 +939,12 @@ Type Typer::Visitor::TypeInductionVariablePhi(Node* node) {
     min = std::min(min, initial_type.Min());
   } else {
     // If the increment can be both positive and negative, the variable can go
-    // arbitrarily far.
-    return typer_->cache_->kInteger;
+    // arbitrarily far. Use the maximal range in that case. Note that this may
+    // be less precise than what ordinary typing would produce.
+    min = -V8_INFINITY;
+    max = +V8_INFINITY;
   }
+
   if (FLAG_trace_turbo_loop) {
     StdoutStream{} << std::setprecision(10) << "Loop ("
                    << NodeProperties::GetControlInput(node)->id()
@@ -949,7 +956,83 @@ Type Typer::Visitor::TypeInductionVariablePhi(Node* node) {
                    << " for phi " << node->id() << ": (" << min << ", " << max
                    << ")\n";
   }
-  return Type::Range(min, max, typer_->zone());
+
+  Type const result = Type::Range(min, max, typer_->zone());
+  ValidateInductionVariablePhiType(node, induction_var, result);
+  return result;
+}
+
+void Typer::Visitor::ValidateInductionVariablePhiType(
+    Node* node, InductionVariable* induction_var, Type result) {
+  // This function asserts that {result} is a prefixed point of ordinarily
+  // typing the increment operation.
+
+  DCHECK_EQ(induction_vars_->induction_variables().find(node->id())->second,
+            induction_var);
+  Type initial_type = Operand(node, 0);
+  Node* arith = node->InputAt(1);
+  Type increment_type = Operand(node, 2);
+  Type current = result;
+
+  // Intersect {current} with all bounds.
+  for (auto bound : induction_var->upper_bounds()) {
+    Type bound_type = TypeOrNone(bound.bound);
+    if (bound.kind == InductionVariable::kStrict && !bound_type.IsNone() &&
+        bound_type.Is(typer_->cache_->kInteger)) {
+      bound_type =
+          Type::Range(-V8_INFINITY, bound_type.Max() - 1, typer_->zone());
+    }
+    current = Type::Intersect(current, bound_type, zone());
+  }
+  for (auto bound : induction_var->lower_bounds()) {
+    Type bound_type = TypeOrNone(bound.bound);
+    if (bound.kind == InductionVariable::kStrict && !bound_type.IsNone() &&
+        bound_type.Is(typer_->cache_->kInteger)) {
+      bound_type =
+          Type::Range(bound_type.Min() + 1, +V8_INFINITY, typer_->zone());
+    }
+    current = Type::Intersect(current, bound_type, zone());
+  }
+
+  // Apply ordinary typing to the "increment" operation.
+  switch (arith->opcode()) {
+    case IrOpcode::kJSAdd:
+      current = JSAddTyper(current, increment_type, typer_);
+      break;
+    case IrOpcode::kJSSubtract:
+      current = JSSubtractTyper(current, increment_type, typer_);
+      break;
+    case IrOpcode::kNumberAdd:
+      current = typer_->operation_typer()->NumberAdd(current, increment_type);
+      break;
+    case IrOpcode::kNumberSubtract:
+      current =
+          typer_->operation_typer()->NumberSubtract(current, increment_type);
+      break;
+    case IrOpcode::kSpeculativeNumberAdd:
+      current = typer_->operation_typer()->SpeculativeNumberAdd(current,
+                                                                increment_type);
+      break;
+    case IrOpcode::kSpeculativeNumberSubtract:
+      current = typer_->operation_typer()->SpeculativeNumberSubtract(
+          current, increment_type);
+      break;
+    case IrOpcode::kSpeculativeSafeIntegerAdd:
+      current = typer_->operation_typer()->SpeculativeSafeIntegerAdd(
+          current, increment_type);
+      break;
+    case IrOpcode::kSpeculativeSafeIntegerSubtract:
+      current = typer_->operation_typer()->SpeculativeSafeIntegerSubtract(
+          current, increment_type);
+      break;
+    default:
+      UNREACHABLE();
+  }
+
+  current = Type::Union(initial_type, current, zone());
+
+  // The actual assertion.
+  CHECK(current.Is(result));
 }
 
 Type Typer::Visitor::TypeEffectPhi(Node* node) { UNREACHABLE(); }

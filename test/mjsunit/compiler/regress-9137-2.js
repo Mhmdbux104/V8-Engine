@@ -14,7 +14,7 @@ function reducer(acc, val, i, obj) {
 }
 
 function foo(obj) {
-  return obj.reduce(reducer);
+  return obj.reduce(reducer, 42);
 }
 
 %NeverOptimizeFunction(reducer);
