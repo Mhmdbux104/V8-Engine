@@ -23,11 +23,21 @@ Handle<Object> BuiltinArguments::atOrUndefined(Isolate* isolate,
 Handle<Object> BuiltinArguments::receiver() const { return at<Object>(0); }
 
 Handle<JSFunction> BuiltinArguments::target() const {
-  return Arguments::at<JSFunction>(Arguments::length() - 1 - kTargetOffset);
+#ifdef V8_REVERSE_JSARGS
+  return Handle<JSFunction>(address_of_arg_at(kTargetOffset));
+#else
+  int length = Arguments<ArgumentsType::kJS>::length();
+  return Handle<JSFunction>(address_of_arg_at(length - 1 - kTargetOffset));
+#endif
 }
 
 Handle<HeapObject> BuiltinArguments::new_target() const {
-  return Arguments::at<HeapObject>(Arguments::length() - 1 - kNewTargetOffset);
+#ifdef V8_REVERSE_JSARGS
+  return Handle<JSFunction>(address_of_arg_at(kNewTargetOffset));
+#else
+  int length = Arguments<ArgumentsType::kJS>::length();
+  return Handle<JSFunction>(address_of_arg_at(length - 1 - kNewTargetOffset));
+#endif
 }
 
 }  // namespace internal
