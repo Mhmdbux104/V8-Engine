@@ -97,9 +97,12 @@ class V8_EXPORT_PRIVATE BlockBuilder final
 class V8_EXPORT_PRIVATE LoopBuilder final : public BreakableControlFlowBuilder {
  public:
   LoopBuilder(BytecodeArrayBuilder* builder,
-              BlockCoverageBuilder* block_coverage_builder, AstNode* node)
+              BlockCoverageBuilder* block_coverage_builder, AstNode* node,
+              LoopBuilder* parent_loop)
       : BreakableControlFlowBuilder(builder, block_coverage_builder, node),
-        continue_labels_(builder->zone()) {
+        continue_labels_(builder->zone()),
+        jump_labels_(builder->zone()),
+        parent_loop_(parent_loop) {
     if (block_coverage_builder_ != nullptr) {
       block_coverage_body_slot_ =
           block_coverage_builder_->AllocateBlockCoverageSlot(
@@ -109,9 +112,11 @@ class V8_EXPORT_PRIVATE LoopBuilder final : public BreakableControlFlowBuilder {
   ~LoopBuilder() override;
 
   void LoopHeader();
+  size_t HeaderOffset() { return loop_header_.offset(); }
   void LoopBody();
   void JumpToHeader(int loop_depth);
   void BindContinueTarget();
+  void BindJumpTarget();
 
   // This method is called when visiting continue statements in the AST.
   // Inserts a jump to an unbound label that is patched when BindContinueTarget
@@ -120,14 +125,22 @@ class V8_EXPORT_PRIVATE LoopBuilder final : public BreakableControlFlowBuilder {
   void ContinueIfUndefined() { EmitJumpIfUndefined(&continue_labels_); }
   void ContinueIfNull() { EmitJumpIfNull(&continue_labels_); }
 
+  // This method is called when visiting nested loops with the same header
+  // offset.
+  void JumpTarget() { EmitJump(&jump_labels_); }
+
  private:
   BytecodeLoopHeader loop_header_;
 
   // Unbound labels that identify jumps for continue statements in the code and
   // jumps from checking the loop condition to the header for do-while loops.
   BytecodeLabels continue_labels_;
+  BytecodeLabels jump_labels_;
+
+  LoopBuilder* parent_loop_;
 
   int block_coverage_body_slot_;
+  bool nested_loop_ = false;
 };
 
 
