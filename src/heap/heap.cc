@@ -2800,6 +2800,8 @@ int Heap::GetMaximumFillToAlign(AllocationAlignment alignment) {
   switch (alignment) {
     case kWordAligned:
       return 0;
+    case kSystemPointerAligned:
+      return kSystemPointerSize - kTaggedSize;
     case kDoubleAligned:
     case kDoubleUnaligned:
       return kDoubleSize - kTaggedSize;
@@ -2812,6 +2814,9 @@ int Heap::GetMaximumFillToAlign(AllocationAlignment alignment) {
 
 int Heap::GetFillToAlign(Address address, AllocationAlignment alignment) {
   if (alignment == kDoubleAligned && (address & kDoubleAlignmentMask) != 0)
+    return kTaggedSize;
+  if (alignment == kSystemPointerAligned &&
+      (address & kPointerAlignmentMask) != 0)
     return kTaggedSize;
   if (alignment == kDoubleUnaligned && (address & kDoubleAlignmentMask) == 0)
     return kDoubleSize - kTaggedSize;  // No fill if double is always aligned.

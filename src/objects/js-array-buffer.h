@@ -123,18 +123,25 @@ class JSArrayBuffer : public JSObject {
   DECL_PRINTER(JSArrayBuffer)
   DECL_VERIFIER(JSArrayBuffer)
 
+#if V8_TARGET_ARCH_64_BIT && !defined(V8_TARGET_ARCH_X64)
+  static constexpr bool kAlignExtension = true;
+#else
+  static constexpr bool kAlignExtension = false;
+#endif
+
 // Layout description.
-#define JS_ARRAY_BUFFER_FIELDS(V)                                           \
-  V(kEndOfTaggedFieldsOffset, 0)                                            \
-  /* Raw data fields. */                                                    \
-  V(kByteLengthOffset, kUIntptrSize)                                        \
-  V(kBackingStoreOffset, kSystemPointerSize)                                \
-  V(kExtensionOffset,                                                       \
-    (V8_ARRAY_BUFFER_EXTENSION_BOOL ? kSystemPointerSize : 0))              \
-  V(kBitFieldOffset, kInt32Size)                                            \
-  /* Pads header size to be a multiple of kTaggedSize. */                   \
-  V(kOptionalPaddingOffset, OBJECT_POINTER_PADDING(kOptionalPaddingOffset)) \
-  /* Header size. */                                                        \
+#define JS_ARRAY_BUFFER_FIELDS(V)                                       \
+  V(kEndOfTaggedFieldsOffset, 0)                                        \
+  /* Raw data fields. */                                                \
+  V(kByteLengthOffset, kUIntptrSize)                                    \
+  V(kBackingStoreOffset, kSystemPointerSize)                            \
+  V(kBitFieldOffset, kInt32Size)                                        \
+  V(kOptionalPaddingOffset,                                             \
+    (kAlignExtension ? POINTER_SIZE_PADDING(kOptionalPaddingOffset)     \
+                     : OBJECT_POINTER_PADDING(kOptionalPaddingOffset))) \
+  V(kExtensionOffset,                                                   \
+    (V8_ARRAY_BUFFER_EXTENSION_BOOL ? kSystemPointerSize : 0))          \
+  /* Header size. */                                                    \
   V(kHeaderSize, 0)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(JSObject::kHeaderSize, JS_ARRAY_BUFFER_FIELDS)
@@ -143,6 +150,13 @@ class JSArrayBuffer : public JSObject {
   static const int kSizeWithEmbedderFields =
       kHeaderSize +
       v8::ArrayBuffer::kEmbedderFieldCount * kEmbedderDataSlotSize;
+
+  // We perform atomic operations on extension. The architecture may require
+  // that pointer to be aligned.
+  STATIC_ASSERT(!kAlignExtension ||
+                IsAligned(kExtensionOffset, kSystemPointerSize));
+
+  STATIC_ASSERT(kHeaderSize == OBJECT_POINTER_ALIGN(kHeaderSize));
 
   class BodyDescriptor;
 

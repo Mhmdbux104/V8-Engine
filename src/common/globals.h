@@ -765,6 +765,7 @@ inline std::ostream& operator<<(std::ostream& os, AllocationType kind) {
 // TODO(ishell): review and rename kWordAligned to kTaggedAligned.
 enum AllocationAlignment {
   kWordAligned,
+  kSystemPointerAligned,
   kDoubleAligned,
   kDoubleUnaligned,
   kCodeAligned
