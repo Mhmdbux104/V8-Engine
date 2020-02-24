@@ -55,6 +55,9 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void VisitDeclarations(Declaration::List* declarations);
   void VisitStatements(const ZonePtrList<Statement>* statments);
 
+  LoopBuilder* GetCurrentLoop() const { return current_loop_; }
+  void SetCurrentLoop(LoopBuilder* loop) { current_loop_ = loop; }
+
  private:
   class ContextScope;
   class ControlScope;
@@ -522,6 +525,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   BytecodeJumpTable* generator_jump_table_;
   int suspend_count_;
   int loop_depth_;
+
+  LoopBuilder* current_loop_ = nullptr;
 
   HandlerTable::CatchPrediction catch_prediction_;
 };
