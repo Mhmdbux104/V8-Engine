@@ -260,7 +260,10 @@ class TestModuleBuilder {
     mod.maximum_pages = 100;
   }
 
-  void InitializeTable() { mod.tables.emplace_back(); }
+  void InitializeTable(wasm::ValueType type = wasm::kWasmStmt) {
+    mod.tables.emplace_back();
+    mod.tables.back().type = type;
+  }
 
   byte AddPassiveElementSegment() {
     mod.elem_segments.emplace_back(false);
@@ -3210,7 +3213,7 @@ TEST_F(FunctionBodyDecoderTest, BulkMemoryOpsWithoutMemory) {
 
 TEST_F(FunctionBodyDecoderTest, TableInit) {
   TestModuleBuilder builder;
-  builder.InitializeTable();
+  builder.InitializeTable(wasm::kWasmFuncRef);
   builder.AddPassiveElementSegment();
   module = builder.module();
 
@@ -3225,7 +3228,7 @@ TEST_F(FunctionBodyDecoderTest, TableInit) {
 
 TEST_F(FunctionBodyDecoderTest, TableInitInvalid) {
   TestModuleBuilder builder;
-  builder.InitializeTable();
+  builder.InitializeTable(wasm::kWasmFuncRef);
   builder.AddPassiveElementSegment();
   module = builder.module();
 
@@ -3239,7 +3242,7 @@ TEST_F(FunctionBodyDecoderTest, TableInitInvalid) {
 
 TEST_F(FunctionBodyDecoderTest, ElemDrop) {
   TestModuleBuilder builder;
-  builder.InitializeTable();
+  builder.InitializeTable(wasm::kWasmFuncRef);
   builder.AddPassiveElementSegment();
   module = builder.module();
 
@@ -3251,7 +3254,7 @@ TEST_F(FunctionBodyDecoderTest, ElemDrop) {
 
 TEST_F(FunctionBodyDecoderTest, TableInitDeclarativeElem) {
   TestModuleBuilder builder;
-  builder.InitializeTable();
+  builder.InitializeTable(wasm::kWasmFuncRef);
   builder.AddDeclarativeElementSegment();
   module = builder.module();
 
@@ -3266,7 +3269,7 @@ TEST_F(FunctionBodyDecoderTest, TableInitDeclarativeElem) {
 
 TEST_F(FunctionBodyDecoderTest, DeclarativeElemDrop) {
   TestModuleBuilder builder;
-  builder.InitializeTable();
+  builder.InitializeTable(wasm::kWasmFuncRef);
   builder.AddDeclarativeElementSegment();
   module = builder.module();
 
@@ -3302,7 +3305,7 @@ TEST_F(FunctionBodyDecoderTest, RefFuncUndeclared) {
 
 TEST_F(FunctionBodyDecoderTest, ElemSegmentIndexUnsigned) {
   TestModuleBuilder builder;
-  builder.InitializeTable();
+  builder.InitializeTable(wasm::kWasmFuncRef);
   for (int i = 0; i < 65; ++i) {
     builder.AddPassiveElementSegment();
   }
