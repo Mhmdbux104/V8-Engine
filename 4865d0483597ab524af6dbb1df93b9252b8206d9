@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "350b5480_4323c8bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-24T06:35:15Z",
+      "side": 1,
+      "message": "Note FlagList::Hash is also used in wasm serialization.",
+      "revId": "4865d0483597ab524af6dbb1df93b9252b8206d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ef78679_c5cf3d84",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-24T06:35:15Z",
+      "side": 1,
+      "message": "Nit: ptr-compr? \u0027pc\u0027 could mean anything :)",
+      "revId": "4865d0483597ab524af6dbb1df93b9252b8206d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
