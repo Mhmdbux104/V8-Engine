@@ -2,15 +2,17 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/init/v8.h"
-
 #include "src/compiler/bytecode-analysis.h"
+#include "src/codegen/unoptimized-compilation-info.h"
+#include "src/init/v8.h"
 #include "src/interpreter/bytecode-array-builder.h"
 #include "src/interpreter/bytecode-array-iterator.h"
 #include "src/interpreter/bytecode-decoder.h"
+#include "src/interpreter/bytecode-generator.h"
 #include "src/interpreter/bytecode-label.h"
 #include "src/interpreter/control-flow-builders.h"
 #include "src/objects/objects-inl.h"
+#include "src/parsing/parse-info.h"
 #include "test/unittests/interpreter/bytecode-utils.h"
 #include "test/unittests/test-utils.h"
 
@@ -226,6 +228,7 @@ TEST_F(BytecodeAnalysisTest, DiamondLookupsAndBinds) {
 
 TEST_F(BytecodeAnalysisTest, SimpleLoop) {
   interpreter::BytecodeArrayBuilder builder(zone(), 3, 3);
+  // It needs to be anything, different to nullptr.
   std::vector<std::pair<std::string, std::string>> expected_liveness;
 
   interpreter::Register reg_0(0);
@@ -237,7 +240,7 @@ TEST_F(BytecodeAnalysisTest, SimpleLoop) {
   expected_liveness.emplace_back("..LL", "L.L.");
 
   {
-    interpreter::LoopBuilder loop_builder(&builder, nullptr, nullptr);
+    interpreter::LoopBuilder loop_builder(&builder, nullptr, nullptr, nullptr);
     loop_builder.LoopHeader();
 
     builder.LoadUndefined();
@@ -332,7 +335,7 @@ TEST_F(BytecodeAnalysisTest, DiamondInLoop) {
   interpreter::Register reg_0(0);
 
   {
-    interpreter::LoopBuilder loop_builder(&builder, nullptr, nullptr);
+    interpreter::LoopBuilder loop_builder(&builder, nullptr, nullptr, nullptr);
     loop_builder.LoopHeader();
 
     builder.LoadUndefined();
@@ -403,7 +406,7 @@ TEST_F(BytecodeAnalysisTest, KillingLoopInsideLoop) {
   interpreter::Register reg_1(1);
 
   {
-    interpreter::LoopBuilder loop_builder(&builder, nullptr, nullptr);
+    interpreter::LoopBuilder loop_builder(&builder, nullptr, nullptr, nullptr);
     loop_builder.LoopHeader();
 
     // Gen r0.
@@ -419,7 +422,8 @@ TEST_F(BytecodeAnalysisTest, KillingLoopInsideLoop) {
     expected_liveness.emplace_back(".L.L", ".L..");
 
     {
-      interpreter::LoopBuilder inner_loop_builder(&builder, nullptr, nullptr);
+      interpreter::LoopBuilder inner_loop_builder(&builder, nullptr, nullptr,
+                                                  nullptr);
       inner_loop_builder.LoopHeader();
 
       // Kill r0.
