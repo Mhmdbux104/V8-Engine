@@ -2231,6 +2231,12 @@ class LiftoffCompiler {
               __ emit_i16x8_splat(dst, src);
             });
         break;
+      case wasm::kExprI32x4Add:
+        EmitBinOp<kWasmS128, kWasmS128>(
+            [=](LiftoffRegister dst, LiftoffRegister lhs, LiftoffRegister rhs) {
+              __ emit_i32x4_add(dst, lhs, rhs);
+            });
+        break;
       default:
         unsupported(decoder, kSimd, "simd");
     }
