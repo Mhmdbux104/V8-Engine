@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "b70f9c57_1cb507ba",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-24T18:25:36Z",
+      "side": 1,
+      "message": "let\u0027s make this private (see below for comment on how to do this), and use underscore_naming since it\u0027s setter / getter.",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c89e7ae5_8206a4e1",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-24T18:25:36Z",
+      "side": 1,
+      "message": "let\u0027s make this private (see below for comment on how to do this), and use underscore_naming since it\u0027s setter / getter.",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68d9dbef_1b3b7d91",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-24T18:25:36Z",
+      "side": 1,
+      "message": "init in constructor.",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "766a7df0_49fdd133",
         "filename": "src/interpreter/control-flow-builders.cc",
         "patchSetId": 12
@@ -22,6 +73,64 @@
       "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "963e195a_d7c6a58f",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-24T18:25:36Z",
+      "side": 1,
+      "message": "this should be fixed by moving the setting into the constructor (see below)",
+      "parentUuid": "766a7df0_49fdd133",
+      "range": {
+        "startLine": 52,
+        "startChar": 28,
+        "endLine": 52,
+        "endChar": 64
+      },
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d26dc918_fa3da468",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-24T18:25:36Z",
+      "side": 1,
+      "message": "not needed since you dereference immediately below.",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f04275f1_0c788f72",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-24T18:25:36Z",
+      "side": 1,
+      "message": "this should be moved to the LoopBuilder constructor (to match the destructor)",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -48,6 +157,47 @@
     },
     {
       "key": {
+        "uuid": "774b22c4_ab7f07f4",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-24T18:25:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d5cdc5e6_ccb6ff41",
+      "range": {
+        "startLine": 98,
+        "startChar": 14,
+        "endLine": 98,
+        "endChar": 43
+      },
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c27caf06_596b549a",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-24T18:25:36Z",
+      "side": 1,
+      "message": "Rather than passing a generator here directly, how about the following:\n\n - add a LoopBuilderScope inner helper in BytecodeGenerator, that is responsible for setting / updating the generators current loop on construction / destruction).\n - this constructor now only takes the previous LoopBuilder directly (which can be null), it doesn\u0027t need to take the generator at all\n\nthis should solve the unittest issue too.",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "081b0032_523455ae",
         "filename": "src/interpreter/control-flow-builders.h",
         "patchSetId": 12
@@ -68,6 +218,91 @@
       "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f998db8_b7f7afb0",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-24T18:25:36Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary, just inline the code.",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95e42726_4ec916b7",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-24T18:25:36Z",
+      "side": 1,
+      "message": "private. Also I\u0027d call this BindLoopEnd.",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a86363e3_3065f0c9",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-24T18:25:36Z",
+      "side": 1,
+      "message": "private and also JumpToLoopEnd and place it next to BindLoopEnd for clarity.",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f79ae3d8_b0fcebeb",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-24T18:25:36Z",
+      "side": 1,
+      "message": "This needs to be a BytecodeLabels because there could be multiple inner loops that all jump to the end of an outer loop, and each jump will need its own BytecodeLabel (only one jump point per label even if they all bind to the same position). Also let\u0027s call this end_labels_.",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9517ead4_4ccdffb6",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-24T18:25:36Z",
+      "side": 1,
+      "message": "I don\u0027t think this should be needed (see below).",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
