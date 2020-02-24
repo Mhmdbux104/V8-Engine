@@ -374,11 +374,7 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void LoadMap(Register destination, Register object);
 
   void Move(Register dst, Smi source);
-
-  void Move(Operand dst, Smi source) {
-    Register constant = GetSmiConstant(source);
-    movq(dst, constant);
-  }
+  void Move(Operand dst, Smi source);
 
   void Move(Register dst, ExternalReference ext);
 
