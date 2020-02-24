@@ -1879,6 +1879,16 @@ void LiftoffAssembler::emit_i32x4_splat(LiftoffRegister dst,
   Pshufd(dst.fp(), dst.fp(), static_cast<uint8_t>(0));
 }
 
+void LiftoffAssembler::emit_i32x4_add(LiftoffRegister dst, LiftoffRegister lhs,
+                                      LiftoffRegister rhs) {
+  if (dst.fp() == rhs.fp()) {
+    Paddd(dst.fp(), lhs.fp());
+  } else {
+    if (dst.fp() != lhs.fp()) Movapd(dst.fp(), lhs.fp());
+    Paddd(dst.fp(), rhs.fp());
+  }
+}
+
 void LiftoffAssembler::emit_i16x8_splat(LiftoffRegister dst,
                                         LiftoffRegister src) {
   Movd(dst.fp(), src.gp());
