@@ -260,11 +260,15 @@ class TestModuleBuilder {
     mod.maximum_pages = 100;
   }
 
-  void InitializeTable() { mod.tables.emplace_back(); }
+  void InitializeTable(wasm::ValueType type = wasm::kWasmStmt) {
+    mod.tables.emplace_back();
+    mod.tables.back().type = type;
+  }
 
-  byte AddPassiveElementSegment() {
+  byte AddPassiveElementSegment(wasm::ValueType type = wasm::kWasmFuncRef) {
     mod.elem_segments.emplace_back(false);
     auto& init = mod.elem_segments.back();
+    init.type = type;
     // Add 5 empty elements.
     for (uint32_t j = 0; j < 5; j++) {
       init.entries.push_back(WasmElemSegment::kNullIndex);
@@ -3210,7 +3214,7 @@ TEST_F(FunctionBodyDecoderTest, BulkMemoryOpsWithoutMemory) {
 
 TEST_F(FunctionBodyDecoderTest, TableInit) {
   TestModuleBuilder builder;
-  builder.InitializeTable();
+  builder.InitializeTable(wasm::kWasmFuncRef);
   builder.AddPassiveElementSegment();
   module = builder.module();
 
@@ -3223,9 +3227,21 @@ TEST_F(FunctionBodyDecoderTest, TableInit) {
                 {WASM_TABLE_INIT(0, 1, WASM_ZERO, WASM_ZERO, WASM_ZERO)});
 }
 
+TEST_F(FunctionBodyDecoderTest, TableInitWrongType) {
+  TestModuleBuilder builder;
+  builder.InitializeTable(wasm::kWasmFuncRef);
+  builder.AddPassiveElementSegment(wasm::kWasmAnyRef);
+  module = builder.module();
+
+  WASM_FEATURE_SCOPE(bulk_memory);
+  WASM_FEATURE_SCOPE(anyref);
+  ExpectFailure(sigs.v_v(),
+                {WASM_TABLE_INIT(0, 0, WASM_ZERO, WASM_ZERO, WASM_ZERO)});
+}
+
 TEST_F(FunctionBodyDecoderTest, TableInitInvalid) {
   TestModuleBuilder builder;
-  builder.InitializeTable();
+  builder.InitializeTable(wasm::kWasmFuncRef);
   builder.AddPassiveElementSegment();
   module = builder.module();
 
@@ -3239,7 +3255,7 @@ TEST_F(FunctionBodyDecoderTest, TableInitInvalid) {
 
 TEST_F(FunctionBodyDecoderTest, ElemDrop) {
   TestModuleBuilder builder;
-  builder.InitializeTable();
+  builder.InitializeTable(wasm::kWasmFuncRef);
   builder.AddPassiveElementSegment();
   module = builder.module();
 
@@ -3251,7 +3267,7 @@ TEST_F(FunctionBodyDecoderTest, ElemDrop) {
 
 TEST_F(FunctionBodyDecoderTest, TableInitDeclarativeElem) {
   TestModuleBuilder builder;
-  builder.InitializeTable();
+  builder.InitializeTable(wasm::kWasmFuncRef);
   builder.AddDeclarativeElementSegment();
   module = builder.module();
 
@@ -3266,7 +3282,7 @@ TEST_F(FunctionBodyDecoderTest, TableInitDeclarativeElem) {
 
 TEST_F(FunctionBodyDecoderTest, DeclarativeElemDrop) {
   TestModuleBuilder builder;
-  builder.InitializeTable();
+  builder.InitializeTable(wasm::kWasmFuncRef);
   builder.AddDeclarativeElementSegment();
   module = builder.module();
 
@@ -3302,7 +3318,7 @@ TEST_F(FunctionBodyDecoderTest, RefFuncUndeclared) {
 
 TEST_F(FunctionBodyDecoderTest, ElemSegmentIndexUnsigned) {
   TestModuleBuilder builder;
-  builder.InitializeTable();
+  builder.InitializeTable(wasm::kWasmFuncRef);
   for (int i = 0; i < 65; ++i) {
     builder.AddPassiveElementSegment();
   }
@@ -3326,6 +3342,18 @@ TEST_F(FunctionBodyDecoderTest, TableCopy) {
   WASM_FEATURE_SCOPE(bulk_memory);
   ExpectValidates(sigs.v_v(),
                   {WASM_TABLE_COPY(0, 0, WASM_ZERO, WASM_ZERO, WASM_ZERO)});
+}
+
+TEST_F(FunctionBodyDecoderTest, TableCopyWrongType) {
+  TestModuleBuilder builder;
+  builder.InitializeTable(wasm::kWasmFuncRef);
+  builder.InitializeTable(wasm::kWasmAnyRef);
+  module = builder.module();
+
+  WASM_FEATURE_SCOPE(bulk_memory);
+  WASM_FEATURE_SCOPE(anyref);
+  ExpectFailure(sigs.v_v(),
+                {WASM_TABLE_COPY(0, 1, WASM_ZERO, WASM_ZERO, WASM_ZERO)});
 }
 
 TEST_F(FunctionBodyDecoderTest, TableGrow) {
