@@ -1215,6 +1215,9 @@ class StateValueList {
   void PushOptimizedOut() {
     fields_.push_back(StateValueDescriptor::OptimizedOut());
   }
+  void PushOptimizedOut(size_t num) {
+    fields_.insert(fields_.end(), num, StateValueDescriptor::OptimizedOut());
+  }
 
   iterator begin() { return iterator(fields_.begin(), nested_.begin()); }
   iterator end() { return iterator(fields_.end(), nested_.end()); }
