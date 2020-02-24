@@ -30,8 +30,6 @@ struct NodeCache<Key, Hash, Pred>::Entry {
 
 template <typename Key, typename Hash, typename Pred>
 bool NodeCache<Key, Hash, Pred>::Resize(Zone* zone) {
-  if (size_ >= max_) return false;  // Don't grow past the maximum size.
-
   // Allocate a new block of entries 4x the size.
   Entry* old_entries = entries_;
   size_t old_size = size_ + kLinearProbe;

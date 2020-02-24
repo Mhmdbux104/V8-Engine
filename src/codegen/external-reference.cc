@@ -910,6 +910,10 @@ bool operator!=(ExternalReference lhs, ExternalReference rhs) {
 }
 
 size_t hash_value(ExternalReference reference) {
+  if (FLAG_predictable) {
+    // Avoid ASLR non-determinism in predictable mode.
+    return base::hash<Address>()(reference.address() & 0xffff);
+  }
   return base::hash<Address>()(reference.address());
 }
 
