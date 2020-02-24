@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "105b0b35_5e1467a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-02-24T13:01:52Z",
+      "side": 1,
+      "message": "This doesn\u0027t look quite right.\n\nI think you do support it mostly, you just don\u0027t support turning it on in between compilation starting and compilation ending (see my comment below).\n\nThis is the test for that: https://cs.chromium.org/chromium/src/v8/test/cctest/test-compiler.cc?type\u003dcs\u0026q\u003dProfilerEnabledDuringBackgroundCompile\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d1097\n\nIs it already failing with your code or does the test need adapting to handle this?",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 72
+      },
+      "revId": "fbee438804ace6315be031c80f546a5333cf112a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cd7d172_da968f57",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-02-24T13:01:52Z",
+      "side": 1,
+      "message": "Presumably you would need to create a safe alternative to SharedFunctionInfo::EnsureSourcePositionsAvailable(...) and put that here.\n\nPlease add a TODO for this.",
+      "range": {
+        "startLine": 564,
+        "startChar": 2,
+        "endLine": 566,
+        "endChar": 3
+      },
+      "revId": "fbee438804ace6315be031c80f546a5333cf112a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
