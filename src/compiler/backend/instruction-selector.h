@@ -594,6 +594,12 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
                                           StateObjectDeduplicator* deduplicator,
                                           Node* input, MachineType type,
                                           FrameStateInputKind kind, Zone* zone);
+  size_t AddInputsToFrameStateDescriptor(StateValueList* values_descriptor,
+                                         InstructionOperandVector* inputs,
+                                         OperandGenerator* g,
+                                         StateObjectDeduplicator* deduplicator,
+                                         Node* node, FrameStateInputKind kind,
+                                         Zone* zone);
 
   // ===========================================================================
   // ============= Architecture-specific graph covering methods. ===============
