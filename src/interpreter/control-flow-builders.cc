@@ -47,6 +47,10 @@ void BreakableControlFlowBuilder::EmitJumpIfNull(BytecodeLabels* sites) {
 
 LoopBuilder::~LoopBuilder() {
   DCHECK(continue_labels_.empty() || continue_labels_.is_bound());
+  // Only update generator's current loop if we created a header for this loop.
+  if (!created_for_test_ && generator_->GetCurrentLoop() != nullptr) {
+    generator_->SetCurrentLoop(nullptr);
+  }
 }
 
 void LoopBuilder::LoopHeader() {
@@ -54,8 +58,18 @@ void LoopBuilder::LoopHeader() {
   // requirements of bytecode basic blocks. The only entry into a loop
   // must be the loop header. Surely breaks is okay? Not if nested
   // and misplaced between the headers.
-  DCHECK(break_labels_.empty() && continue_labels_.empty());
+  DCHECK(break_labels_.empty() && continue_labels_.empty() &&
+         jump_labels_.empty());
   builder()->Bind(&loop_header_);
+
+  if (!created_for_test_) {
+    DCHECK_EQ(parent_loop_, nullptr);
+    parent_loop_ = generator_->GetCurrentLoop();
+    generator_->SetCurrentLoop(this);
+    if (parent_loop_) {
+      nested_loop_ = loop_header_.offset() == parent_loop_->HeaderOffset();
+    }
+  }
 }
 
 void LoopBuilder::LoopBody() {
@@ -65,15 +79,22 @@ void LoopBuilder::LoopBody() {
 }
 
 void LoopBuilder::JumpToHeader(int loop_depth) {
-  // Pass the proper loop nesting level to the backwards branch, to trigger
-  // on-stack replacement when armed for the given loop nesting depth.
-  int level = Min(loop_depth, AbstractCode::kMaxLoopNestingMarker - 1);
-  // Loop must have closed form, i.e. all loop elements are within the loop,
-  // the loop header precedes the body and next elements in the loop.
-  builder()->JumpLoop(&loop_header_, level);
+  BindJumpTarget();
+  if (nested_loop_) {
+    DCHECK_NE(parent_loop_, nullptr);
+    parent_loop_->JumpTarget();
+  } else {
+    // Pass the proper loop nesting level to the backwards branch, to trigger
+    // on-stack replacement when armed for the given loop nesting depth.
+    int level = Min(loop_depth, AbstractCode::kMaxLoopNestingMarker - 1);
+    // Loop must have closed form, i.e. all loop elements are within the loop,
+    // the loop header precedes the body and next elements in the loop.
+    builder()->JumpLoop(&loop_header_, level);
+  }
 }
 
 void LoopBuilder::BindContinueTarget() { continue_labels_.Bind(builder()); }
+void LoopBuilder::BindJumpTarget() { jump_labels_.Bind(builder()); }
 
 SwitchBuilder::~SwitchBuilder() {
 #ifdef DEBUG
