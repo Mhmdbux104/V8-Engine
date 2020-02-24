@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a14e927e_95d411e9",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1767,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-02-24T18:51:07Z",
+      "side": 1,
+      "message": "Hello,\n\nThere is an endianness issue with this implantation.\nI\u0027m not sure why array data is being fetched out of bound (-1 in this case), nevertheless, \neach array is 64 bits and only contains a \"payload_\" on the stack as the rest of its data is static. When checking the index \"-1\" it\u0027s actually getting the 32 bit \"arg_count_\" value set under \"CFunctionInfoImpl()\", which is on the stack, bit casting it to 64 bits and returning it as the \"payload_\". \n \nThe \"arg_count_\" value is 2, however, when bit casted to 64 bits, it\u0027s \"0x2\" on LE and \"0x200000000\" on BE. I was wondering if you have any suggestions to resolve this endianness issue?",
+      "revId": "4f28e6d9a162429cee5ea730fbff449a5df0287f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
