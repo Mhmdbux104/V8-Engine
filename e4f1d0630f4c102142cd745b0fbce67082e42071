@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ea4fcb3_e4bfad19",
+        "filename": "test/cctest/interpreter/bytecode_expectations/ArrayLiterals.golden",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-24T16:37:39Z",
+      "side": 1,
+      "message": "Some of the bytecodes actually increase since we were not having StackChecks before for BuildFillArrayWithIterator and VisitYieldStar.\nThis number will shrink once we make the StackChecks implicit within JumpLoops",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 25
+      },
+      "revId": "e4f1d0630f4c102142cd745b0fbce67082e42071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

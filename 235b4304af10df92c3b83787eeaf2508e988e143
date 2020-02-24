@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f519f843_29eacd31",
+        "filename": "test/cctest/interpreter/bytecode_expectations/BasicLoops.golden",
+        "patchSetId": 6
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-24T16:37:39Z",
+      "side": 0,
+      "message": "We are also removing StackChecks for do while loops that had guard that always evaluated to false.",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 30
+      },
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
