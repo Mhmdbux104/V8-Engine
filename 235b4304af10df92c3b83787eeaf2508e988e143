@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "766a7df0_49fdd133",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-24T16:31:06Z",
+      "side": 1,
+      "message": "There are a couple of cases where we create a LoopBuilder but then we do not generate a loop, i.e LoopBuilder::LoopHeader() never gets called. They are:\n  1) Do while with a ToBooleanIsFalse condition\n  2) While or For with a ToBooleanIsFalse condition\nIf that\u0027s the case, then we do not clear the current loop. It is needed for border cases like:\n  while (true) {\n    while (false) { } // dead code\n    while (...) { ... } // nested loop with the while (true) as its parent.\n  }",
+      "range": {
+        "startLine": 52,
+        "startChar": 28,
+        "endLine": 52,
+        "endChar": 64
+      },
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5cdc5e6_ccb6ff41",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-24T16:31:06Z",
+      "side": 1,
+      "message": "We are passing the Builder as well as the BytecodeGenerator. We could only pass the BytecodeGenerator and get the builder.\nHowever, this does not work for the unittests where we do not have a generator.",
+      "range": {
+        "startLine": 98,
+        "startChar": 14,
+        "endLine": 98,
+        "endChar": 43
+      },
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "081b0032_523455ae",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-24T16:31:06Z",
+      "side": 1,
+      "message": "Creating a BytecodeGenerator* in the unittest is not an easy task. This is the only case where generator is allowed to be nullptr.\ncreated_for_test_ can be omitted and just ask if generator is null, but this is a more explicit way.",
+      "range": {
+        "startLine": 104,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 25
+      },
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
