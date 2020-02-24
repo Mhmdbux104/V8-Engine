@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f6e4a37_50390b04",
+        "filename": "src/compiler/state-values-utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-02-24T14:16:17Z",
+      "side": 1,
+      "message": "this interface is quite clunky:(\n\nThere are basically two use cases for iterators over StateValuesAccess:\nones that want TypedNode and those that only want the Node.\n\noperator*() gives the TypedNode but that may involve unnecessary checks in order to calculate type().\n\nSo maybe we should have two iterators: TypedNodeIterator and Iterator. They can share a lot of the code, but would have different operator* methods. (no need for virtual functions as the type is known at compile time and that method is only used by the calling code).",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 0
+      },
+      "revId": "ece2d5b9c20001addf98fbab740f45ae333202f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
