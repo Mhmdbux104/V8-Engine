@@ -22,6 +22,30 @@
       "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1f681db_80adf6cc",
+        "filename": "test/cctest/interpreter/bytecode_expectations/BasicLoops.golden",
+        "patchSetId": 6
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-24T18:28:18Z",
+      "side": 0,
+      "message": "Not sure what you mean by evaluated to false here? Where does the stack check for do/while loops move to?",
+      "parentUuid": "f519f843_29eacd31",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 30
+      },
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
