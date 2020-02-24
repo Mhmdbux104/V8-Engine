@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56923fff_2b31a82b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5211,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-02-24T11:50:09Z",
+      "side": 1,
+      "message": "How about scavenge_task_observer_?",
+      "range": {
+        "startLine": 5211,
+        "startChar": 2,
+        "endLine": 5211,
+        "endChar": 25
+      },
+      "revId": "1edca3769be4c0e6ed08c72436e9993e23164022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
