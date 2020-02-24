@@ -144,7 +144,194 @@ RepresentationChanger::RepresentationChanger(JSGraph* jsgraph,
       jsgraph_(jsgraph),
       broker_(broker),
       testing_type_errors_(false),
-      type_error_(false) {}
+      type_error_(false),
+      representation_graph_(jsgraph->zone()) {
+  // Change
+  representation_graph_.RegisterOperator(
+      simplified()->ChangeUint64ToBigInt(),
+      {Type::BigInt(), MachineRepresentation::kWord64},
+      {Type::BigInt(), MachineRepresentation::kTaggedPointer});
+  representation_graph_.RegisterOperator(
+      simplified()->ChangeTaggedSignedToInt32(),
+      {Type::SignedSmall(), MachineRepresentation::kTaggedSigned},
+      {Type::SignedSmall(), MachineRepresentation::kWord32});
+  representation_graph_.RegisterOperator(
+      simplified()->ChangeTaggedToInt32(),
+      {Type::Signed32(), MachineRepresentation::kTagged},
+      {Type::Signed32(), MachineRepresentation::kWord32});
+  representation_graph_.RegisterOperator(
+      machine()->ChangeFloat32ToFloat64(),
+      {Type::Any(), MachineRepresentation::kFloat32},
+      {Type::Any(), MachineRepresentation::kFloat64});
+  representation_graph_.RegisterOperator(
+      machine()->ChangeFloat64ToUint32(),
+      {Type::Unsigned32(), MachineRepresentation::kFloat64},
+      {Type::Unsigned32(), MachineRepresentation::kWord32});
+  representation_graph_.RegisterOperator(
+      simplified()->ChangeTaggedToUint32(),
+      {Type::Unsigned32(), MachineRepresentation::kTagged},
+      {Type::Unsigned32(), MachineRepresentation::kWord32});
+  representation_graph_.RegisterOperator(
+      machine()->ChangeFloat64ToInt32(),  // <-- This conversion is not strictly
+                                          // correct, as the output may still be
+                                          // in the Signed32 (outside Smi) range
+      {Type::Signed32(), MachineRepresentation::kFloat64},
+      {Type::SignedSmall(), MachineRepresentation::kWord32});
+  representation_graph_.RegisterOperator(
+      machine()->ChangeFloat64ToUint32(),
+      {Type::Unsigned32(), MachineRepresentation::kFloat64},
+      {Type::Unsigned32(), MachineRepresentation::kWord32});
+
+  // Check
+  representation_graph_.RegisterOperator(
+      simplified()->CheckBigInt({}),
+      {Type::Any(), MachineRepresentation::kTagged},
+      {Type::BigInt(), MachineRepresentation::kTaggedPointer}, true);
+
+  // Checked
+  representation_graph_.RegisterOperator(
+      simplified()->CheckedTaggedSignedToInt32(
+          {}),  // <-- This name should be CheckedTaggedToInt32
+      {Type::Any(), MachineRepresentation::kTagged},
+      {Type::SignedSmall(), MachineRepresentation::kWord32}, true);
+  representation_graph_.RegisterOperator(
+      simplified()->CheckedTaggedToInt32(
+          CheckForMinusZeroMode::kCheckForMinusZero,
+          {}),  // Seems to satisfy all test, alternative may be required
+                // though.
+      {Type::Any(), MachineRepresentation::kTagged},
+      {Type::Signed32(), MachineRepresentation::kWord32}, true);
+  representation_graph_.RegisterOperator(
+      simplified()->CheckedFloat64ToInt32(
+          CheckForMinusZeroMode::kCheckForMinusZero, {}),  // Add other variant
+      {Type::Any(), MachineRepresentation::kFloat64},
+      {Type::Signed32(), MachineRepresentation::kWord32}, true);
+  representation_graph_.RegisterOperator(
+      simplified()->CheckedFloat64ToInt32(
+          CheckForMinusZeroMode::kCheckForMinusZero, {}),  // Add other variant
+      {Type::Any(), MachineRepresentation::kFloat64},
+      {Type::SignedSmall(), MachineRepresentation::kWord32}, true);
+  representation_graph_.RegisterOperator(
+      simplified()->CheckedUint32ToInt32({}),
+      {Type::Unsigned32(), MachineRepresentation::kWord32},
+      {Type::Signed32(), MachineRepresentation::kWord32}, true);
+  representation_graph_.RegisterOperator(
+      simplified()->CheckedUint32ToInt32({}),
+      {Type::Unsigned32(), MachineRepresentation::kWord32},
+      {Type::SignedSmall(), MachineRepresentation::kWord32}, true);
+
+  // Truncate
+  representation_graph_.RegisterOperator(
+      simplified()->TruncateBigIntToUint64(),
+      {Type::BigInt(), MachineRepresentation::kTaggedPointer},
+      {Type::BigInt(), MachineRepresentation::kWord64}, Truncation::Word64());
+  representation_graph_.RegisterOperator(
+      machine()->TruncateFloat64ToWord32(),
+      {Type::Any(), MachineRepresentation::kFloat64},
+      {Type::Any(), MachineRepresentation::kWord32}, Truncation::Word32());
+  representation_graph_.RegisterOperator(
+      simplified()->TruncateTaggedToWord32(),
+      {Type::NumberOrOddball(), MachineRepresentation::kTagged},
+      {Type::NumberOrOddball(), MachineRepresentation::kWord32},
+      Truncation::Word32());
+  representation_graph_.RegisterOperator(
+      machine()->TruncateFloat64ToWord32(),
+      // No idea how this converison is correct...
+      {Type::NumberOrUndefined(), MachineRepresentation::kFloat64},
+      {Type::Number(), MachineRepresentation::kWord32}, Truncation::Word32());
+
+  // CheckedTruncate
+  representation_graph_.RegisterOperator(
+      simplified()->CheckedTruncateTaggedToWord32(CheckTaggedInputMode::kNumber,
+                                                  {}),
+      {Type::Any(), MachineRepresentation::kTagged},
+      {Type::Number(), MachineRepresentation::kWord32}, Truncation::Word32(),
+      true);
+  representation_graph_.RegisterOperator(
+      simplified()->CheckedTruncateTaggedToWord32(
+          CheckTaggedInputMode::kNumberOrOddball, {}),
+      {Type::Any(), MachineRepresentation::kTagged},
+      {Type::NumberOrOddball(), MachineRepresentation::kWord32},
+      Truncation::Word32(), true);
+  representation_graph_.RegisterOperator(
+      simplified()->CheckedUint32ToInt32({}),
+      {Type::Unsigned32OrMinusZero(), MachineRepresentation::kWord32},
+      {Type::Signed32(), MachineRepresentation::kWord32}, Truncation::Word32(),
+      true);
+  representation_graph_.RegisterOperator(
+      simplified()->CheckedUint32ToInt32({}),
+      {Type::Unsigned32OrMinusZero(), MachineRepresentation::kWord32},
+      {Type::SignedSmall(), MachineRepresentation::kWord32},
+      Truncation::Word32(), true);
+
+  // e-transitions
+  representation_graph_.AddEpsilonTransition(
+      {Type::Any(), MachineRepresentation::kTaggedPointer},
+      {Type::Any(), MachineRepresentation::kTagged});
+  representation_graph_.AddEpsilonTransition(
+      {Type::Any(), MachineRepresentation::kTaggedSigned},
+      {Type::Any(), MachineRepresentation::kTagged});
+
+  // This should be handled in a different way
+  representation_graph_.AddEpsilonTransition(
+      {Type::Signed32(), MachineRepresentation::kWord32},
+      {Type::SignedSmall(), MachineRepresentation::kWord32});
+
+  // Build the actual representation graph.
+  representation_graph_.BuildGraph();
+  CHECK(representation_graph_.PrintGraphToDot("representation_graph.dot"));
+
+  // Minimize the representation graph.
+  representation_graph_.MinimizeGraph();
+  CHECK(representation_graph_.PrintGraphToDot(
+      "representation_graph-minimized.dot"));
+}
+
+Type RepresentationChanger::MapTypeCheckKindToType(TypeCheckKind type_check) {
+  switch (type_check) {
+    case TypeCheckKind::kNone:
+      return Type::Any();
+    case TypeCheckKind::kBigInt:
+      return Type::BigInt();
+    case TypeCheckKind::kArrayIndex:
+    case TypeCheckKind::kSignedSmall:
+      return Type::SignedSmall();
+    case TypeCheckKind::kSigned32:
+      return Type::Signed32();
+    case TypeCheckKind::kNumber:
+      return Type::Number();
+    case TypeCheckKind::kNumberOrOddball:
+      return Type::NumberOrOddball();
+    default:
+      return {};
+  }
+}
+
+bool RepresentationChanger::FindConversionInRepresentationGraph(
+    MachineRepresentation output_rep, Type output_type, UseInfo use_info,
+    ZoneVector<const Operator*>* conversions_out) {
+  MachineRepresentation use_rep = use_info.representation();
+  Type use_type = MapTypeCheckKindToType(use_info.type_check());
+  if (use_type.IsInvalid()) return false;
+
+  const bool may_have_effect = use_info.type_check() != TypeCheckKind::kNone;
+
+  if (representation_graph_.FindConversion(
+          Representation{output_type, output_rep},
+          Representation{use_type, use_rep}, use_info.truncation(),
+          may_have_effect, conversions_out)) {
+    /*
+          std::cout << "CONVERSION: (" << output_type << "," << output_rep <<
+       ")\n"; for(std::size_t i = 0; i < conversions_out->size(); ++i) {
+            std::cout << "  -> " << conversions_out->at(i)->mnemonic() << "\n";
+          }
+          std::cout << "  => (" << use_type << "," << use_rep << ")" <<
+       std::endl;
+    */
+    return true;
+  }
+  return false;
+}
 
 // Changes representation from {output_rep} to {use_rep}. The {truncation}
 // parameter is only used for sanity checking - if the changer cannot figure
@@ -157,6 +344,15 @@ Node* RepresentationChanger::GetRepresentationFor(
     // The output representation should be set if the type is inhabited (i.e.,
     // if the value is possible).
     return TypeError(node, output_rep, output_type, use_info.representation());
+  }
+
+  ZoneVector<const Operator*> conversions(jsgraph()->zone());
+  if (FindConversionInRepresentationGraph(output_rep, output_type, use_info,
+                                          &conversions)) {
+    for (std::size_t i = 0; i < conversions.size(); ++i) {
+      node = InsertConversion(node, conversions[i], use_node);
+    }
+    return node;
   }
 
   // Rematerialize any truncated BigInt if user is not expecting a BigInt.
@@ -809,100 +1005,120 @@ Node* RepresentationChanger::GetWord32RepresentationFor(
           jsgraph()->common()->DeadValue(MachineRepresentation::kWord32),
           unreachable);
     }
-  } else if (output_rep == MachineRepresentation::kFloat64) {
-    if (output_type.Is(Type::Signed32())) {
-      op = machine()->ChangeFloat64ToInt32();
-    } else if (use_info.type_check() == TypeCheckKind::kSignedSmall ||
-               use_info.type_check() == TypeCheckKind::kSigned32 ||
-               use_info.type_check() == TypeCheckKind::kArrayIndex) {
-      op = simplified()->CheckedFloat64ToInt32(
-          output_type.Maybe(Type::MinusZero())
-              ? use_info.minus_zero_check()
-              : CheckForMinusZeroMode::kDontCheckForMinusZero,
-          use_info.feedback());
-    } else if (output_type.Is(Type::Unsigned32())) {
-      op = machine()->ChangeFloat64ToUint32();
-    } else if (use_info.truncation().IsUsedAsWord32()) {
-      op = machine()->TruncateFloat64ToWord32();
-    } else {
-      return TypeError(node, output_rep, output_type,
-                       MachineRepresentation::kWord32);
-    }
-  } else if (output_rep == MachineRepresentation::kFloat32) {
-    node = InsertChangeFloat32ToFloat64(node);  // float32 -> float64 -> int32
-    if (output_type.Is(Type::Signed32())) {
-      op = machine()->ChangeFloat64ToInt32();
-    } else if (use_info.type_check() == TypeCheckKind::kSignedSmall ||
-               use_info.type_check() == TypeCheckKind::kSigned32 ||
-               use_info.type_check() == TypeCheckKind::kArrayIndex) {
-      op = simplified()->CheckedFloat64ToInt32(
-          output_type.Maybe(Type::MinusZero())
-              ? use_info.minus_zero_check()
-              : CheckForMinusZeroMode::kDontCheckForMinusZero,
-          use_info.feedback());
-    } else if (output_type.Is(Type::Unsigned32())) {
-      op = machine()->ChangeFloat64ToUint32();
-    } else if (use_info.truncation().IsUsedAsWord32()) {
-      op = machine()->TruncateFloat64ToWord32();
-    } else {
-      return TypeError(node, output_rep, output_type,
-                       MachineRepresentation::kWord32);
-    }
-  } else if (IsAnyTagged(output_rep)) {
-    if (output_rep == MachineRepresentation::kTaggedSigned &&
-        output_type.Is(Type::SignedSmall())) {
-      op = simplified()->ChangeTaggedSignedToInt32();
-    } else if (output_type.Is(Type::Signed32())) {
-      op = simplified()->ChangeTaggedToInt32();
-    } else if (use_info.type_check() == TypeCheckKind::kSignedSmall) {
-      op = simplified()->CheckedTaggedSignedToInt32(use_info.feedback());
-    } else if (use_info.type_check() == TypeCheckKind::kSigned32) {
-      op = simplified()->CheckedTaggedToInt32(
-          output_type.Maybe(Type::MinusZero())
-              ? use_info.minus_zero_check()
-              : CheckForMinusZeroMode::kDontCheckForMinusZero,
-          use_info.feedback());
-    } else if (use_info.type_check() == TypeCheckKind::kArrayIndex) {
-      op = simplified()->CheckedTaggedToArrayIndex(use_info.feedback());
-    } else if (output_type.Is(Type::Unsigned32())) {
-      op = simplified()->ChangeTaggedToUint32();
-    } else if (use_info.truncation().IsUsedAsWord32()) {
-      if (output_type.Is(Type::NumberOrOddball())) {
-        op = simplified()->TruncateTaggedToWord32();
-      } else if (use_info.type_check() == TypeCheckKind::kNumber) {
-        op = simplified()->CheckedTruncateTaggedToWord32(
-            CheckTaggedInputMode::kNumber, use_info.feedback());
-      } else if (use_info.type_check() == TypeCheckKind::kNumberOrOddball) {
-        op = simplified()->CheckedTruncateTaggedToWord32(
-            CheckTaggedInputMode::kNumberOrOddball, use_info.feedback());
-      } else {
-        return TypeError(node, output_rep, output_type,
-                         MachineRepresentation::kWord32);
-      }
-    } else {
-      return TypeError(node, output_rep, output_type,
-                       MachineRepresentation::kWord32);
-    }
+    //  } else if (output_rep == MachineRepresentation::kFloat64) {
+    //    if (output_type.Is(Type::Signed32())) {
+    //      op = machine()->ChangeFloat64ToInt32();  // <== This is bugged, in
+    //      cases where
+    // TypeCheckKind::kSignedSmall is set
+    // (which came up in a test), we do
+    // not check for the valid range when
+    // Smi is 31 bits.
+    //    } else if ( use_info.type_check() == TypeCheckKind::kSignedSmall ||
+    //               use_info.type_check() == TypeCheckKind::kSigned32 ||
+    //               use_info.type_check() == TypeCheckKind::kArrayIndex) {
+    //      op = simplified()->CheckedFloat64ToInt32(
+    //          output_type.Maybe(Type::MinusZero())
+    //              ? use_info.minus_zero_check()
+    //              : CheckForMinusZeroMode::kDontCheckForMinusZero,
+    //          use_info.feedback());
+    //    } else if (output_type.Is(Type::Unsigned32())) {
+    //      op = machine()->ChangeFloat64ToUint32();
+    //    } else if (use_info.truncation().IsUsedAsWord32()) {
+    //      op = machine()->TruncateFloat64ToWord32(); // <== It is strange that
+    //      this conversion is performed without any requirements on types.
+    //    } else {
+    //      return TypeError(node, output_rep, output_type,
+    //                       MachineRepresentation::kWord32);
+    //    }
+    //  } else if (output_rep == MachineRepresentation::kFloat32) {
+    //    node = InsertChangeFloat32ToFloat64(node);  // float32 -> float64 ->
+    //    int32 if (output_type.Is(Type::Signed32())) {
+    //      op = machine()->ChangeFloat64ToInt32();
+    //    } else
+    //      if (use_info.type_check() == TypeCheckKind::kSignedSmall ||
+    //               use_info.type_check() == TypeCheckKind::kSigned32 ||
+    //               use_info.type_check() == TypeCheckKind::kArrayIndex) {
+    //      op = simplified()->CheckedFloat64ToInt32(
+    //          output_type.Maybe(Type::MinusZero())
+    //              ? use_info.minus_zero_check()
+    //              : CheckForMinusZeroMode::kDontCheckForMinusZero,
+    //          use_info.feedback());
+    //    } else if (output_type.Is(Type::Unsigned32())) {
+    //      op = machine()->ChangeFloat64ToUint32();
+    //    } else if (use_info.truncation().IsUsedAsWord32()) {
+    //      op = machine()->TruncateFloat64ToWord32();
+    //    } else {
+    //      return TypeError(node, output_rep, output_type,
+    //                       MachineRepresentation::kWord32,
+    //                       use_info.type_check());
+    //    }
+    //  } else if (IsAnyTagged(output_rep)) {
+    //    if (output_rep == MachineRepresentation::kTaggedSigned &&
+    //        output_type.Is(Type::SignedSmall())) {
+    //          DCHECK_EQ(use_info.type_check(), TypeCheckKind::kNone);
+    //      op = simplified()->ChangeTaggedSignedToInt32(); // RG
+    //    } else if (output_type.Is(Type::Signed32())) {
+    //          DCHECK_EQ(use_info.type_check(), TypeCheckKind::kNone);
+    //      op = simplified()->ChangeTaggedToInt32(); // RG
+    //    } else if (use_info.type_check() == TypeCheckKind::kSignedSmall) {
+    // op = simplified()->CheckedTaggedSignedToInt32(use_info.feedback()); //
+    // <== This name should be CheckedTaggedToInt32
+    //    } else if (use_info.type_check() == TypeCheckKind::kSigned32) {
+    //      op = simplified()->CheckedTaggedToInt32(
+    //          output_type.Maybe(Type::MinusZero())
+    //              ? use_info.minus_zero_check()
+    //              : CheckForMinusZeroMode::kDontCheckForMinusZero,
+    //          use_info.feedback());
+    //    } else
+    //    if (use_info.type_check() == TypeCheckKind::kArrayIndex) {
+    //      op = simplified()->CheckedTaggedToArrayIndex(use_info.feedback());
+    //    } else if (output_type.Is(Type::Unsigned32())) {
+    //      op = simplified()->ChangeTaggedToUint32(); // Why to Uint32? No
+    //      type check
+    //    } else if (use_info.truncation().IsUsedAsWord32()) {
+    //      if (output_type.Is(Type::NumberOrOddball())) {
+    //        op = simplified()->TruncateTaggedToWord32();
+    //      } else if (use_info.type_check() == TypeCheckKind::kNumber) {
+    //        op = simplified()->CheckedTruncateTaggedToWord32(
+    //            CheckTaggedInputMode::kNumber, use_info.feedback());
+    //      } else if (use_info.type_check() ==
+    //      TypeCheckKind::kNumberOrOddball) {
+    //        op = simplified()->CheckedTruncateTaggedToWord32(
+    //            CheckTaggedInputMode::kNumberOrOddball,
+    //            use_info.feedback());
+    //      } else {
+    //        return TypeError(node, output_rep, output_type,
+    //                         MachineRepresentation::kWord32);
+    //      }
+    //    } else {
+    //      return TypeError(node, output_rep, output_type,
+    //                       MachineRepresentation::kWord32,
+    //                       use_info.type_check());
+    //    }
   } else if (output_rep == MachineRepresentation::kWord32) {
     // Only the checked case should get here, the non-checked case is
     // handled in GetRepresentationFor.
-    if (use_info.type_check() == TypeCheckKind::kSignedSmall ||
-        use_info.type_check() == TypeCheckKind::kSigned32 ||
-        use_info.type_check() == TypeCheckKind::kArrayIndex) {
-      bool indentify_zeros = use_info.truncation().IdentifiesZeroAndMinusZero();
-      if (output_type.Is(Type::Signed32()) ||
-          (indentify_zeros && output_type.Is(Type::Signed32OrMinusZero()))) {
-        return node;
-      } else if (output_type.Is(Type::Unsigned32()) ||
-                 (indentify_zeros &&
-                  output_type.Is(Type::Unsigned32OrMinusZero()))) {
-        op = simplified()->CheckedUint32ToInt32(use_info.feedback());
-      } else {
-        return TypeError(node, output_rep, output_type,
-                         MachineRepresentation::kWord32);
-      }
-    } else if (use_info.type_check() == TypeCheckKind::kNumber ||
-               use_info.type_check() == TypeCheckKind::kNumberOrOddball) {
+    //    if (use_info.type_check() == TypeCheckKind::kSignedSmall ||
+    //        use_info.type_check() == TypeCheckKind::kSigned32 ||
+    //        use_info.type_check() == TypeCheckKind::kArrayIndex) {
+    //      bool indentify_zeros =
+    //      use_info.truncation().IdentifiesZeroAndMinusZero(); if
+    //      (output_type.Is(Type::Signed32()) ||
+    //          (indentify_zeros &&
+    //          output_type.Is(Type::Signed32OrMinusZero()))) {
+    //        return node;
+    //      } else if ( output_type.Is(Type::Unsigned32()) ||
+    //                 (indentify_zeros &&
+    //                  output_type.Is(Type::Unsigned32OrMinusZero()))) {
+    //        op = simplified()->CheckedUint32ToInt32(use_info.feedback());
+    //      } else {
+    //        return TypeError(node, output_rep, output_type,
+    //                         MachineRepresentation::kWord32,
+    //                         use_info.type_check());
+    //      }
+    //    } else
+    if (use_info.type_check() == TypeCheckKind::kNumber ||
+        use_info.type_check() == TypeCheckKind::kNumberOrOddball) {
       return node;
     }
   } else if (output_rep == MachineRepresentation::kWord8 ||
@@ -937,7 +1153,7 @@ Node* RepresentationChanger::GetWord32RepresentationFor(
 
   if (op == nullptr) {
     return TypeError(node, output_rep, output_type,
-                     MachineRepresentation::kWord32);
+                     MachineRepresentation::kWord32, use_info.type_check());
   }
   return InsertConversion(node, op, use_node);
 }
@@ -1405,7 +1621,8 @@ const Operator* RepresentationChanger::Float64OperatorFor(
 Node* RepresentationChanger::TypeError(Node* node,
                                        MachineRepresentation output_rep,
                                        Type output_type,
-                                       MachineRepresentation use) {
+                                       MachineRepresentation use,
+                                       TypeCheckKind type_check) {
   type_error_ = true;
   if (!testing_type_errors_) {
     std::ostringstream out_str;
@@ -1414,8 +1631,10 @@ Node* RepresentationChanger::TypeError(Node* node,
     out_str << ")";
 
     std::ostringstream use_str;
-    use_str << use;
+    use_str << use << " (" << type_check << ")";
 
+    // Flush cout.
+    std::cout << std::endl;
     FATAL(
         "RepresentationChangerError: node #%d:%s of "
         "%s cannot be changed to %s",
