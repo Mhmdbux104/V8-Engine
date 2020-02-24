@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c8b3d8ff_3fb3f0a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-24T13:29:24Z",
+      "side": 1,
+      "message": "Yes, support for delayed setting the flag is what I meant. I haven\u0027t looked too hard into what tests fail or pass with the flag yet (since it\u0027s already know to be incomplete).",
+      "parentUuid": "105b0b35_5e1467a8",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 72
+      },
+      "revId": "fbee438804ace6315be031c80f546a5333cf112a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6cd7d172_da968f57",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-24T13:01:52Z",
       "side": 1,
       "message": "Presumably you would need to create a safe alternative to SharedFunctionInfo::EnsureSourcePositionsAvailable(...) and put that here.\n\nPlease add a TODO for this.",
+      "range": {
+        "startLine": 564,
+        "startChar": 2,
+        "endLine": 566,
+        "endChar": 3
+      },
+      "revId": "fbee438804ace6315be031c80f546a5333cf112a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4528b172_a17df262",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-24T13:29:24Z",
+      "side": 1,
+      "message": "Yes, a safe and, more importantly, recursive alternative to it.",
+      "parentUuid": "6cd7d172_da968f57",
       "range": {
         "startLine": 564,
         "startChar": 2,
