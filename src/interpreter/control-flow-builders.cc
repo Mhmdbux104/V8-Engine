@@ -83,6 +83,7 @@ void LoopBuilder::JumpToHeader(int loop_depth) {
     // We are in a nested loop, with the same offset as our parent loop.
     parent_loop_->JumpTarget();
   } else {
+    builder()->StackCheck(kNoSourcePosition);
     // Pass the proper loop nesting level to the backwards branch, to trigger
     // on-stack replacement when armed for the given loop nesting depth.
     int level = Min(loop_depth, AbstractCode::kMaxLoopNestingMarker - 1);
