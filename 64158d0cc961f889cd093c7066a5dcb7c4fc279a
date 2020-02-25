@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e301e7d5_a31ceb58",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2551,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-02-25T18:44:21Z",
+      "side": 1,
+      "message": "Just to note: we need to check both reached tier field and code table here because we don\u0027t hold background thread token. If we hold the token, we only need to check one.\n\nBut overall, I don\u0027t see which way is better than another.",
+      "revId": "64158d0cc961f889cd093c7066a5dcb7c4fc279a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
