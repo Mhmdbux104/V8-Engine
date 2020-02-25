@@ -34,6 +34,24 @@
       "revId": "f5dd848859315c90c09b0feb459024b1f7d1c31f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c44a963_1f262d04",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-25T17:48:39Z",
+      "side": 1,
+      "message": "Oh, I see. Sorry, didn\u0027t look closely enough before.\n\nThen two follow-up questions:\n1. Why is this change not required in the new path below?\n2. Wouldn\u0027t it be better to include this in GetLocalNameString, so we only create one string object which is the full string from the start (instead of constructing the cons string)?",
+      "parentUuid": "98c008db_d1b0cc86",
+      "revId": "f5dd848859315c90c09b0feb459024b1f7d1c31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

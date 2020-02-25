@@ -34,6 +34,24 @@
       "revId": "b5e882a7f0183bbd507e86b64565db81b3884000",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf570dfa_a79a2a2c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-25T17:48:39Z",
+      "side": 1,
+      "message": "The description reads a bit contradictory now. I suggest reformulating to avoid the impression that WAT wants us to use these names.\n\nOTOH it\u0027s just a CL description, so feel free to ignore this comment if you are unsure how to formulate this.",
+      "parentUuid": "dc43b1d2_43d41021",
+      "revId": "b5e882a7f0183bbd507e86b64565db81b3884000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
