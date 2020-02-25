@@ -109,7 +109,7 @@ class FunctionBodyDecoderTest : public TestWithZone {
   // Prepends local variable declarations and renders nice error messages for
   // verification failures.
   template <typename Code = std::initializer_list<const byte>>
-  void Validate(bool expected_success, FunctionSig* sig, Code&& raw_code,
+  void Validate(bool expected_success, const FunctionSig* sig, Code&& raw_code,
                 AppendEnd append_end = kAppendEnd,
                 const char* message = nullptr) {
     Vector<const byte> code =
@@ -136,20 +136,20 @@ class FunctionBodyDecoderTest : public TestWithZone {
   }
 
   template <typename Code = std::initializer_list<const byte>>
-  void ExpectValidates(FunctionSig* sig, Code&& raw_code,
+  void ExpectValidates(const FunctionSig* sig, Code&& raw_code,
                        AppendEnd append_end = kAppendEnd,
                        const char* message = nullptr) {
     Validate(true, sig, std::forward<Code>(raw_code), append_end, message);
   }
 
   template <typename Code = std::initializer_list<const byte>>
-  void ExpectFailure(FunctionSig* sig, Code&& raw_code,
+  void ExpectFailure(const FunctionSig* sig, Code&& raw_code,
                      AppendEnd append_end = kAppendEnd,
                      const char* message = nullptr) {
     Validate(false, sig, std::forward<Code>(raw_code), append_end, message);
   }
 
-  void TestBinop(WasmOpcode opcode, FunctionSig* success) {
+  void TestBinop(WasmOpcode opcode, const FunctionSig* success) {
     // op(local[0], local[1])
     byte code[] = {WASM_BINOP(opcode, WASM_GET_LOCAL(0), WASM_GET_LOCAL(1))};
     ExpectValidates(success, code);
@@ -171,7 +171,7 @@ class FunctionBodyDecoderTest : public TestWithZone {
     }
   }
 
-  void TestUnop(WasmOpcode opcode, FunctionSig* success) {
+  void TestUnop(WasmOpcode opcode, const FunctionSig* success) {
     TestUnop(opcode, success->GetReturn(), success->GetParam(0));
   }
 
@@ -215,12 +215,12 @@ class TestModuleBuilder {
     CHECK_LE(mod.globals.size(), kMaxByteSizedLeb128);
     return static_cast<byte>(mod.globals.size() - 1);
   }
-  byte AddSignature(FunctionSig* sig) {
+  byte AddSignature(const FunctionSig* sig) {
     mod.signatures.push_back(sig);
     CHECK_LE(mod.signatures.size(), kMaxByteSizedLeb128);
     return static_cast<byte>(mod.signatures.size() - 1);
   }
-  byte AddFunction(FunctionSig* sig, bool declared = true) {
+  byte AddFunction(const FunctionSig* sig, bool declared = true) {
     mod.functions.push_back({sig,         // sig
                              0,           // func_index
                              0,           // sig_index
@@ -231,7 +231,7 @@ class TestModuleBuilder {
     CHECK_LE(mod.functions.size(), kMaxByteSizedLeb128);
     return static_cast<byte>(mod.functions.size() - 1);
   }
-  byte AddImport(FunctionSig* sig) {
+  byte AddImport(const FunctionSig* sig) {
     byte result = AddFunction(sig);
     mod.functions[result].imported = true;
     return result;
@@ -394,10 +394,8 @@ TEST_F(FunctionBodyDecoderTest, TooManyLocals) {
 }
 
 TEST_F(FunctionBodyDecoderTest, GetLocal0_param_n) {
-  FunctionSig* array[] = {sigs.i_i(), sigs.i_ii(), sigs.i_iii()};
-
-  for (size_t i = 0; i < arraysize(array); i++) {
-    ExpectValidates(array[i], kCodeGetLocal0);
+  for (const FunctionSig* sig : {sigs.i_i(), sigs.i_ii(), sigs.i_iii()}) {
+    ExpectValidates(sig, kCodeGetLocal0);
   }
 }
 
@@ -1357,14 +1355,14 @@ TEST_F(FunctionBodyDecoderTest, MacrosInt64) {
 TEST_F(FunctionBodyDecoderTest, AllSimpleExpressions) {
   WASM_FEATURE_SCOPE(anyref);
 // Test all simple expressions which are described by a signature.
-#define DECODE_TEST(name, opcode, sig)                      \
-  {                                                         \
-    FunctionSig* sig = WasmOpcodes::Signature(kExpr##name); \
-    if (sig->parameter_count() == 1) {                      \
-      TestUnop(kExpr##name, sig);                           \
-    } else {                                                \
-      TestBinop(kExpr##name, sig);                          \
-    }                                                       \
+#define DECODE_TEST(name, opcode, sig)                            \
+  {                                                               \
+    const FunctionSig* sig = WasmOpcodes::Signature(kExpr##name); \
+    if (sig->parameter_count() == 1) {                            \
+      TestUnop(kExpr##name, sig);                                 \
+    } else {                                                      \
+      TestBinop(kExpr##name, sig);                                \
+    }                                                             \
   }
 
   FOREACH_SIMPLE_OPCODE(DECODE_TEST);
@@ -1503,7 +1501,7 @@ TEST_F(FunctionBodyDecoderTest, AllStoreMemCombinations) {
 }
 
 TEST_F(FunctionBodyDecoderTest, SimpleCalls) {
-  FunctionSig* sig = sigs.i_i();
+  const FunctionSig* sig = sigs.i_i();
   TestModuleBuilder builder;
   module = builder.module();
 
@@ -1518,7 +1516,7 @@ TEST_F(FunctionBodyDecoderTest, SimpleCalls) {
 }
 
 TEST_F(FunctionBodyDecoderTest, CallsWithTooFewArguments) {
-  FunctionSig* sig = sigs.i_i();
+  const FunctionSig* sig = sigs.i_i();
   TestModuleBuilder builder;
   module = builder.module();
 
@@ -1532,7 +1530,7 @@ TEST_F(FunctionBodyDecoderTest, CallsWithTooFewArguments) {
 }
 
 TEST_F(FunctionBodyDecoderTest, CallsWithMismatchedSigs2) {
-  FunctionSig* sig = sigs.i_i();
+  const FunctionSig* sig = sigs.i_i();
   TestModuleBuilder builder;
   module = builder.module();
 
@@ -1544,7 +1542,7 @@ TEST_F(FunctionBodyDecoderTest, CallsWithMismatchedSigs2) {
 }
 
 TEST_F(FunctionBodyDecoderTest, CallsWithMismatchedSigs3) {
-  FunctionSig* sig = sigs.i_i();
+  const FunctionSig* sig = sigs.i_i();
   TestModuleBuilder builder;
   module = builder.module();
 
@@ -1564,7 +1562,7 @@ TEST_F(FunctionBodyDecoderTest, CallsWithMismatchedSigs3) {
 TEST_F(FunctionBodyDecoderTest, SimpleReturnCalls) {
   WASM_FEATURE_SCOPE(return_call);
 
-  FunctionSig* sig = sigs.i_i();
+  const FunctionSig* sig = sigs.i_i();
   TestModuleBuilder builder;
   module = builder.module();
 
@@ -1581,7 +1579,7 @@ TEST_F(FunctionBodyDecoderTest, SimpleReturnCalls) {
 TEST_F(FunctionBodyDecoderTest, ReturnCallsWithTooFewArguments) {
   WASM_FEATURE_SCOPE(return_call);
 
-  FunctionSig* sig = sigs.i_i();
+  const FunctionSig* sig = sigs.i_i();
   TestModuleBuilder builder;
   module = builder.module();
 
@@ -1597,7 +1595,7 @@ TEST_F(FunctionBodyDecoderTest, ReturnCallsWithTooFewArguments) {
 TEST_F(FunctionBodyDecoderTest, ReturnCallsWithMismatchedSigs) {
   WASM_FEATURE_SCOPE(return_call);
 
-  FunctionSig* sig = sigs.i_i();
+  const FunctionSig* sig = sigs.i_i();
   TestModuleBuilder builder;
   module = builder.module();
 
@@ -1616,7 +1614,7 @@ TEST_F(FunctionBodyDecoderTest, ReturnCallsWithMismatchedSigs) {
 TEST_F(FunctionBodyDecoderTest, SimpleIndirectReturnCalls) {
   WASM_FEATURE_SCOPE(return_call);
 
-  FunctionSig* sig = sigs.i_i();
+  const FunctionSig* sig = sigs.i_i();
   TestModuleBuilder builder;
   builder.AddTable(kWasmFuncRef, 20, true, 30);
   module = builder.module();
@@ -1635,7 +1633,7 @@ TEST_F(FunctionBodyDecoderTest, SimpleIndirectReturnCalls) {
 TEST_F(FunctionBodyDecoderTest, IndirectReturnCallsOutOfBounds) {
   WASM_FEATURE_SCOPE(return_call);
 
-  FunctionSig* sig = sigs.i_i();
+  const FunctionSig* sig = sigs.i_i();
   TestModuleBuilder builder;
   builder.AddTable(kWasmFuncRef, 20, false, 20);
   module = builder.module();
@@ -1657,7 +1655,7 @@ TEST_F(FunctionBodyDecoderTest, IndirectReturnCallsOutOfBounds) {
 TEST_F(FunctionBodyDecoderTest, IndirectReturnCallsWithMismatchedSigs3) {
   WASM_FEATURE_SCOPE(return_call);
 
-  FunctionSig* sig = sigs.i_i();
+  const FunctionSig* sig = sigs.i_i();
   TestModuleBuilder builder;
   builder.InitializeTable();
   module = builder.module();
@@ -1688,7 +1686,7 @@ TEST_F(FunctionBodyDecoderTest, IndirectReturnCallsWithMismatchedSigs3) {
 TEST_F(FunctionBodyDecoderTest, IndirectReturnCallsWithoutTableCrash) {
   WASM_FEATURE_SCOPE(return_call);
 
-  FunctionSig* sig = sigs.i_i();
+  const FunctionSig* sig = sigs.i_i();
   TestModuleBuilder builder;
   module = builder.module();
 
@@ -1704,7 +1702,7 @@ TEST_F(FunctionBodyDecoderTest, IndirectReturnCallsWithoutTableCrash) {
 }
 
 TEST_F(FunctionBodyDecoderTest, IncompleteIndirectReturnCall) {
-  FunctionSig* sig = sigs.i_i();
+  const FunctionSig* sig = sigs.i_i();
   TestModuleBuilder builder;
   builder.InitializeTable();
   module = builder.module();
@@ -1759,7 +1757,7 @@ TEST_F(FunctionBodyDecoderTest, MultiReturnType) {
 }
 
 TEST_F(FunctionBodyDecoderTest, SimpleIndirectCalls) {
-  FunctionSig* sig = sigs.i_i();
+  const FunctionSig* sig = sigs.i_i();
   TestModuleBuilder builder;
   builder.AddTable(kWasmFuncRef, 20, false, 20);
   module = builder.module();
@@ -1775,7 +1773,7 @@ TEST_F(FunctionBodyDecoderTest, SimpleIndirectCalls) {
 }
 
 TEST_F(FunctionBodyDecoderTest, IndirectCallsOutOfBounds) {
-  FunctionSig* sig = sigs.i_i();
+  const FunctionSig* sig = sigs.i_i();
   TestModuleBuilder builder;
   builder.AddTable(kWasmFuncRef, 20, false, 20);
   module = builder.module();
@@ -1792,7 +1790,7 @@ TEST_F(FunctionBodyDecoderTest, IndirectCallsOutOfBounds) {
 }
 
 TEST_F(FunctionBodyDecoderTest, IndirectCallsWithMismatchedSigs3) {
-  FunctionSig* sig = sigs.i_i();
+  const FunctionSig* sig = sigs.i_i();
   TestModuleBuilder builder;
   builder.InitializeTable();
   module = builder.module();
@@ -1815,7 +1813,7 @@ TEST_F(FunctionBodyDecoderTest, IndirectCallsWithMismatchedSigs3) {
 }
 
 TEST_F(FunctionBodyDecoderTest, IndirectCallsWithoutTableCrash) {
-  FunctionSig* sig = sigs.i_i();
+  const FunctionSig* sig = sigs.i_i();
   TestModuleBuilder builder;
   module = builder.module();
 
@@ -1830,7 +1828,7 @@ TEST_F(FunctionBodyDecoderTest, IndirectCallsWithoutTableCrash) {
 }
 
 TEST_F(FunctionBodyDecoderTest, IncompleteIndirectCall) {
-  FunctionSig* sig = sigs.i_i();
+  const FunctionSig* sig = sigs.i_i();
   TestModuleBuilder builder;
   builder.InitializeTable();
   module = builder.module();
@@ -1840,7 +1838,7 @@ TEST_F(FunctionBodyDecoderTest, IncompleteIndirectCall) {
 }
 
 TEST_F(FunctionBodyDecoderTest, IncompleteStore) {
-  FunctionSig* sig = sigs.i_i();
+  const FunctionSig* sig = sigs.i_i();
   TestModuleBuilder builder;
   builder.InitializeMemory();
   builder.InitializeTable();
@@ -1852,7 +1850,7 @@ TEST_F(FunctionBodyDecoderTest, IncompleteStore) {
 
 TEST_F(FunctionBodyDecoderTest, IncompleteS8x16Shuffle) {
   WASM_FEATURE_SCOPE(simd);
-  FunctionSig* sig = sigs.i_i();
+  const FunctionSig* sig = sigs.i_i();
   TestModuleBuilder builder;
   builder.InitializeMemory();
   builder.InitializeTable();
@@ -1864,7 +1862,7 @@ TEST_F(FunctionBodyDecoderTest, IncompleteS8x16Shuffle) {
 }
 
 TEST_F(FunctionBodyDecoderTest, SimpleImportCalls) {
-  FunctionSig* sig = sigs.i_i();
+  const FunctionSig* sig = sigs.i_i();
   TestModuleBuilder builder;
   module = builder.module();
 
@@ -1879,7 +1877,7 @@ TEST_F(FunctionBodyDecoderTest, SimpleImportCalls) {
 }
 
 TEST_F(FunctionBodyDecoderTest, ImportCallsWithMismatchedSigs3) {
-  FunctionSig* sig = sigs.i_i();
+  const FunctionSig* sig = sigs.i_i();
   TestModuleBuilder builder;
   module = builder.module();
 
@@ -1899,7 +1897,7 @@ TEST_F(FunctionBodyDecoderTest, ImportCallsWithMismatchedSigs3) {
 }
 
 TEST_F(FunctionBodyDecoderTest, Int32Globals) {
-  FunctionSig* sig = sigs.i_i();
+  const FunctionSig* sig = sigs.i_i();
   TestModuleBuilder builder;
   module = builder.module();
 
@@ -1911,7 +1909,7 @@ TEST_F(FunctionBodyDecoderTest, Int32Globals) {
 }
 
 TEST_F(FunctionBodyDecoderTest, ImmutableGlobal) {
-  FunctionSig* sig = sigs.v_v();
+  const FunctionSig* sig = sigs.v_v();
   TestModuleBuilder builder;
   module = builder.module();
 
@@ -1923,7 +1921,7 @@ TEST_F(FunctionBodyDecoderTest, ImmutableGlobal) {
 }
 
 TEST_F(FunctionBodyDecoderTest, Int32Globals_fail) {
-  FunctionSig* sig = sigs.i_i();
+  const FunctionSig* sig = sigs.i_i();
   TestModuleBuilder builder;
   module = builder.module();
 
@@ -1944,7 +1942,7 @@ TEST_F(FunctionBodyDecoderTest, Int32Globals_fail) {
 }
 
 TEST_F(FunctionBodyDecoderTest, Int64Globals) {
-  FunctionSig* sig = sigs.l_l();
+  const FunctionSig* sig = sigs.l_l();
   TestModuleBuilder builder;
   module = builder.module();
 
@@ -1961,7 +1959,7 @@ TEST_F(FunctionBodyDecoderTest, Int64Globals) {
 }
 
 TEST_F(FunctionBodyDecoderTest, Float32Globals) {
-  FunctionSig* sig = sigs.f_ff();
+  const FunctionSig* sig = sigs.f_ff();
   TestModuleBuilder builder;
   module = builder.module();
 
@@ -1973,7 +1971,7 @@ TEST_F(FunctionBodyDecoderTest, Float32Globals) {
 }
 
 TEST_F(FunctionBodyDecoderTest, Float64Globals) {
-  FunctionSig* sig = sigs.d_dd();
+  const FunctionSig* sig = sigs.d_dd();
   TestModuleBuilder builder;
   module = builder.module();
 
@@ -2188,7 +2186,7 @@ TEST_F(FunctionBodyDecoderTest, AsmJsBinOpsCheckOrigin) {
   FunctionSig sig_d_id(1, 2, float64int32float64);
   struct {
     WasmOpcode op;
-    FunctionSig* sig;
+    const FunctionSig* sig;
   } AsmJsBinOps[] = {
       {kExprF64Atan2, sigs.d_dd()},
       {kExprF64Pow, sigs.d_dd()},
@@ -2232,7 +2230,7 @@ TEST_F(FunctionBodyDecoderTest, AsmJsUnOpsCheckOrigin) {
   FunctionSig sig_d_i(1, 1, float64int32);
   struct {
     WasmOpcode op;
-    FunctionSig* sig;
+    const FunctionSig* sig;
   } AsmJsUnOps[] = {{kExprF64Acos, sigs.d_d()},
                     {kExprF64Asin, sigs.d_d()},
                     {kExprF64Atan, sigs.d_d()},
@@ -2374,9 +2372,8 @@ TEST_F(FunctionBodyDecoderTest, BreakNesting_6_levels) {
 }
 
 TEST_F(FunctionBodyDecoderTest, Break_TypeCheck) {
-  FunctionSig* sigarray[] = {sigs.i_i(), sigs.l_l(), sigs.f_ff(), sigs.d_dd()};
-  for (size_t i = 0; i < arraysize(sigarray); i++) {
-    FunctionSig* sig = sigarray[i];
+  for (const FunctionSig* sig :
+       {sigs.i_i(), sigs.l_l(), sigs.f_ff(), sigs.d_dd()}) {
     // unify X and X => OK
     byte code[] = {WASM_BLOCK_T(
         sig->GetReturn(), WASM_IF(WASM_ZERO, WASM_BRV(0, WASM_GET_LOCAL(0))),
