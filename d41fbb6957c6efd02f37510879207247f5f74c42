@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7f2d0091_b813e0ac",
+        "filename": "src/ast/ast-value-factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T15:13:24Z",
+      "side": 1,
+      "message": "\u003e Regardless, based on initial performance measurements I\u0027m likely going to  get rid of OffThreadHandles, which means I can delete this overload entirely.\n\nTo be replaced with what? Should we wait for this refactor before landing this?",
+      "parentUuid": "cfd2e7e8_ac1922bf",
+      "revId": "d41fbb6957c6efd02f37510879207247f5f74c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5cf6048_46eb0d90",
         "filename": "src/codegen/compiler.h",
         "patchSetId": 5
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "abe1a02f_a079a8fa",
+        "filename": "src/codegen/compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T15:13:24Z",
+      "side": 1,
+      "message": "SGTM, thanks",
+      "parentUuid": "786b9e0a_0fa59fba",
+      "revId": "d41fbb6957c6efd02f37510879207247f5f74c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2e0b611_d6a621de",
         "filename": "src/interpreter/interpreter.cc",
         "patchSetId": 5
@@ -101,6 +137,24 @@
       "side": 1,
       "message": "I can template the common code, yeah -- templating FinalizeJobImpl isn\u0027t possible because you can\u0027t template virtual methods (which makes sense, what would the vtable look like?).",
       "parentUuid": "b2e0b611_d6a621de",
+      "revId": "d41fbb6957c6efd02f37510879207247f5f74c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55d62d38_5bf3f6a8",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T15:13:24Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "24b7cbf5_86cf7b91",
       "revId": "d41fbb6957c6efd02f37510879207247f5f74c42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -170,6 +224,24 @@
       "side": 1,
       "message": "The OffThreadIsolate doesn\u0027t exist yet (it is created on the background thread), and the ParseInfo outlives it anyway so it feels wrong to pass it by raw pointer.\n\nLonger term, I do want to create the ParseInfo on the background thread, so likely I should have something else that collects the flags we need from the isolate and passes them through to the background thread. I think this might call for a ParseFlags (or similar) class, created based on the Isolate, which is passed to ParseInfo.",
       "parentUuid": "c90c3d0e_d35aa13a",
+      "revId": "d41fbb6957c6efd02f37510879207247f5f74c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "565e7668_c3ef903c",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T15:13:24Z",
+      "side": 1,
+      "message": "Given the comment about moving the ParseInfo, maybe now this would be possible?",
+      "parentUuid": "5feb44ef_eaa595c8",
       "revId": "d41fbb6957c6efd02f37510879207247f5f74c42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
