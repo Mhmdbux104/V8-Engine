@@ -16,6 +16,24 @@
       "revId": "4f28e6d9a162429cee5ea730fbff449a5df0287f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "687b4fb7_2bead04c",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1767,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-02-25T10:35:14Z",
+      "side": 1,
+      "message": "Hi Milad, thanks very much for drawing this to our attention. We have a fix (https://chromium-review.googlesource.com/c/v8/v8/+/2071259) as well as follow-up work to eliminate the possibility of out-of-range array/pointer access.",
+      "parentUuid": "a14e927e_95d411e9",
+      "revId": "4f28e6d9a162429cee5ea730fbff449a5df0287f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
