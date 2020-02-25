@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cfd2e7e8_ac1922bf",
+        "filename": "src/ast/ast-value-factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-25T14:24:23Z",
+      "side": 1,
+      "message": "The reason I did it this way was because there\u0027s no canonical OffThreadIsolate to pass in -- I could have created one just for Isolate initialization, but it felt dirty.\n\nRegardless, based on initial performance measurements I\u0027m likely going to  get rid of OffThreadHandles, which means I can delete this overload entirely.",
+      "parentUuid": "186f0c37_e0b0deca",
+      "revId": "d41fbb6957c6efd02f37510879207247f5f74c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5cf6048_46eb0d90",
         "filename": "src/codegen/compiler.h",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "786b9e0a_0fa59fba",
+        "filename": "src/codegen/compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-25T14:24:23Z",
+      "side": 1,
+      "message": "I agree that creating the ParseInfo on the background thread would be preferable. Resetting (all the?) members of ParseInfo seems a bit more intrusive though, especially if it\u0027s an intermediate step -- once the ParseInfo lives on the background thread, we\u0027d need this language_mode_ field again.\n\nWhat if I allocated the ParseInfo on the background thread already, and made exposing it to the main-thread finalization the confusing abstraction leak? I could then even read off \u0026 store the fields necessary for finalization and still drop the ParseInfo on the background thread?",
+      "parentUuid": "d5cf6048_46eb0d90",
+      "revId": "d41fbb6957c6efd02f37510879207247f5f74c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2e0b611_d6a621de",
         "filename": "src/interpreter/interpreter.cc",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2020-02-25T13:59:21Z",
       "side": 1,
       "message": "Can we template this with FinalizeJobImpl above, or at least template all the common code?",
+      "revId": "d41fbb6957c6efd02f37510879207247f5f74c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24b7cbf5_86cf7b91",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-25T14:24:23Z",
+      "side": 1,
+      "message": "I can template the common code, yeah -- templating FinalizeJobImpl isn\u0027t possible because you can\u0027t template virtual methods (which makes sense, what would the vtable look like?).",
+      "parentUuid": "b2e0b611_d6a621de",
       "revId": "d41fbb6957c6efd02f37510879207247f5f74c42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -98,6 +152,24 @@
       "writtenOn": "2020-02-25T13:59:21Z",
       "side": 1,
       "message": "Should we instead have a OffThreadIsolate passed to ParseInfo for background compilation, and extend it with the flags (and off_thread_ast_string_constants) that we need?",
+      "revId": "d41fbb6957c6efd02f37510879207247f5f74c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5feb44ef_eaa595c8",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-25T14:24:23Z",
+      "side": 1,
+      "message": "The OffThreadIsolate doesn\u0027t exist yet (it is created on the background thread), and the ParseInfo outlives it anyway so it feels wrong to pass it by raw pointer.\n\nLonger term, I do want to create the ParseInfo on the background thread, so likely I should have something else that collects the flags we need from the isolate and passes them through to the background thread. I think this might call for a ParseFlags (or similar) class, created based on the Isolate, which is passed to ParseInfo.",
+      "parentUuid": "c90c3d0e_d35aa13a",
       "revId": "d41fbb6957c6efd02f37510879207247f5f74c42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
