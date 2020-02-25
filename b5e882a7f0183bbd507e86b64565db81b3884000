@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82dd0918_ab080187",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-25T17:35:06Z",
+      "side": 1,
+      "message": "Note that WAT does not mandate any default names (AFAIK), it\u0027s the disassembler you use that assigns a name if none was given in the module.\nWhich disassembler does the frontend use again?\n\nMaybe it should be mentioned that we try to be consistent with that one.",
+      "revId": "b5e882a7f0183bbd507e86b64565db81b3884000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

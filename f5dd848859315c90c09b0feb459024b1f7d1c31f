@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12c5ad31_c1aebe6c",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-25T17:35:06Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this conversion happen implicitly if you just use |name| below?\n(|String| is a subtype of |Name|.)\n\nIf not, then why did you change the |Handle\u003cName\u003e| above to a |Handle\u003cString\u003e|?",
+      "revId": "f5dd848859315c90c09b0feb459024b1f7d1c31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
