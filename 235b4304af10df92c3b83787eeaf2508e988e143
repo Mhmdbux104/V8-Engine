@@ -46,6 +46,30 @@
       "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1bdfd2f5_8ab67ee9",
+        "filename": "test/cctest/interpreter/bytecode_expectations/BasicLoops.golden",
+        "patchSetId": 6
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-25T15:02:05Z",
+      "side": 0,
+      "message": "We used to generate StackChecks in VisitIterationBody (https://cs.chromium.org/chromium/src/v8/src/interpreter/bytecode-generator.cc?l\u003d1836\u0026rcl\u003d156331aba1a4cf85b73fede1ec8973b53052d9cd).\nIn a do {...} while(false) we VisitIterationBody even though we don\u0027t create the loop (https://cs.chromium.org/chromium/src/v8/src/interpreter/bytecode-generator.cc?l\u003d1844\u0026rcl\u003d156331aba1a4cf85b73fede1ec8973b53052d9cd).\nSince we do not have a loop, we don\u0027t have to have a StackCheck.",
+      "parentUuid": "c1f681db_80adf6cc",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 30
+      },
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

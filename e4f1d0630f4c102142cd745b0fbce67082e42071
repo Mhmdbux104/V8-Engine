@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b33d7204_4cc0b471",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-25T15:02:05Z",
+      "side": 1,
+      "message": "Ack.\nWe can separate this into a follow-up change. A straight up revert might not be what we need since by then we should have implicit StackChecks.",
+      "parentUuid": "99fe5874_6260aca8",
+      "revId": "e4f1d0630f4c102142cd745b0fbce67082e42071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ea4fcb3_e4bfad19",
         "filename": "test/cctest/interpreter/bytecode_expectations/ArrayLiterals.golden",
         "patchSetId": 6
