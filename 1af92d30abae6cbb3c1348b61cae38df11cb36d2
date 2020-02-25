@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecac05e4_8663d04b",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-02-25T16:14:48Z",
+      "side": 1,
+      "message": "Please add a comment that we need this acquire load to synchronize with the release store of non-null extension.",
+      "range": {
+        "startLine": 56,
+        "startChar": 36,
+        "endLine": 56,
+        "endChar": 48
+      },
+      "revId": "1af92d30abae6cbb3c1348b61cae38df11cb36d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a725162_0e3362c7",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-02-25T16:14:48Z",
+      "side": 1,
+      "message": "Let\u0027s give this constant e.g kInitializedTagMask?",
+      "range": {
+        "startLine": 57,
+        "startChar": 15,
+        "endLine": 57,
+        "endChar": 16
+      },
+      "revId": "1af92d30abae6cbb3c1348b61cae38df11cb36d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa230780_c83d0231",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-02-25T16:14:48Z",
+      "side": 1,
+      "message": "We need this acquire load to synchronize with the release store of null extension (called by Detached).",
+      "range": {
+        "startLine": 58,
+        "startChar": 36,
+        "endLine": 58,
+        "endChar": 48
+      },
+      "revId": "1af92d30abae6cbb3c1348b61cae38df11cb36d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21786014_0fb90422",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-02-25T16:14:48Z",
+      "side": 1,
+      "message": "Feel free to ignore: we could also switch the meaning of this bit to avoid this operation.",
+      "range": {
+        "startLine": 61,
+        "startChar": 53,
+        "endLine": 61,
+        "endChar": 54
+      },
+      "revId": "1af92d30abae6cbb3c1348b61cae38df11cb36d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
