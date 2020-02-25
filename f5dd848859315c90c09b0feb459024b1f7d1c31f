@@ -52,6 +52,24 @@
       "revId": "f5dd848859315c90c09b0feb459024b1f7d1c31f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa26bf7d_0992c5cd",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-02-25T18:04:32Z",
+      "side": 1,
+      "message": "1. Yes, somehow I missed that. Thanks for pointing out!\n2. I am having trouble to deal with \"String\" in the code. Could you educate me? \nIn GetLocalNameString, we have a Vector\u003cconst char\u003e name and we need to add $ to the front. How can I do that?",
+      "parentUuid": "9c44a963_1f262d04",
+      "revId": "f5dd848859315c90c09b0feb459024b1f7d1c31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
