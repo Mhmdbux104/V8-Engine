@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "deb9bb98_b5e05154",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-25T09:58:51Z",
+      "side": 1,
+      "message": "The related comment inside StackCheck comes from https://codereview.chromium.org/1925063002, so I doubt we need the expression position here. If so we could revert most of the changes in this CL and only keep the StackCheck move.",
+      "revId": "e4f1d0630f4c102142cd745b0fbce67082e42071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ea4fcb3_e4bfad19",
         "filename": "test/cctest/interpreter/bytecode_expectations/ArrayLiterals.golden",
         "patchSetId": 6
