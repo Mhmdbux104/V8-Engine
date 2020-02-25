@@ -410,6 +410,96 @@ TEST_F(MicrotaskQueueTest, DetachGlobal_PromiseResolveThenableJobTask) {
   EXPECT_EQ(0, microtask_queue()->size());
 }
 
+TEST_F(MicrotaskQueueTest, DetachGlobal_ResolveThenableForeignThen) {
+  Handle<JSArray> result = RunJS<JSArray>(
+      "let result = [false];"
+      "result");
+  Handle<JSFunction> then = RunJS<JSFunction>("() => { result[0] = true; }");
+
+  Handle<JSPromise> stale_promise;
+
+  Local<v8::Context> sub_context = v8::Context::New(v8_isolate());
+  std::unique_ptr<MicrotaskQueue> sub_microtask_queue =
+      MicrotaskQueue::New(isolate());
+  Utils::OpenHandle(*sub_context)
+      ->native_context()
+      .set_microtask_queue(microtask_queue());
+  {
+    v8::Context::Scope scope(sub_context);
+    CHECK(sub_context->Global()
+              ->Set(sub_context, NewString("then"),
+                    Utils::ToLocal(Handle<JSReceiver>::cast(then)))
+              .FromJust());
+
+    EXPECT_EQ(0, microtask_queue()->size());
+    EXPECT_EQ(0, sub_microtask_queue->size());
+    EXPECT_TRUE(
+        Object::GetElement(isolate(), result, 0).ToHandleChecked()->IsFalse());
+
+    stale_promise = RunJS<JSPromise>("Promise.resolve({ then })");
+
+    EXPECT_EQ(1, microtask_queue()->size());
+    EXPECT_EQ(0, sub_microtask_queue->size());
+    EXPECT_TRUE(
+        Object::GetElement(isolate(), result, 0).ToHandleChecked()->IsFalse());
+  }
+  sub_context->DetachGlobal();
+  sub_context.Clear();
+  sub_microtask_queue.reset();
+
+  EXPECT_EQ(1, microtask_queue()->RunMicrotasks(isolate()));
+  EXPECT_EQ(0, microtask_queue()->size());
+  EXPECT_TRUE(
+      Object::GetElement(isolate(), result, 0).ToHandleChecked()->IsTrue());
+}
+
+TEST_F(MicrotaskQueueTest, DetachGlobal_ResolveThenableForeignThenRuntime) {
+  // Use a PromiseHook to switch the implementation to ResolvePromise runtime,
+  // instead of ResolvePromise builtin.
+  v8_isolate()->SetPromiseHook(&DummyPromiseHook);
+
+  Handle<JSArray> result = RunJS<JSArray>(
+      "let result = [false];"
+      "result");
+  Handle<JSFunction> then = RunJS<JSFunction>("() => { result[0] = true; }");
+
+  Handle<JSPromise> stale_promise;
+
+  Local<v8::Context> sub_context = v8::Context::New(v8_isolate());
+  std::unique_ptr<MicrotaskQueue> sub_microtask_queue =
+      MicrotaskQueue::New(isolate());
+  Utils::OpenHandle(*sub_context)
+      ->native_context()
+      .set_microtask_queue(microtask_queue());
+  {
+    v8::Context::Scope scope(sub_context);
+    CHECK(sub_context->Global()
+              ->Set(sub_context, NewString("then"),
+                    Utils::ToLocal(Handle<JSReceiver>::cast(then)))
+              .FromJust());
+
+    EXPECT_EQ(0, microtask_queue()->size());
+    EXPECT_EQ(0, sub_microtask_queue->size());
+    EXPECT_TRUE(
+        Object::GetElement(isolate(), result, 0).ToHandleChecked()->IsFalse());
+
+    stale_promise = RunJS<JSPromise>("Promise.resolve({ then })");
+
+    EXPECT_EQ(1, microtask_queue()->size());
+    EXPECT_EQ(0, sub_microtask_queue->size());
+    EXPECT_TRUE(
+        Object::GetElement(isolate(), result, 0).ToHandleChecked()->IsFalse());
+  }
+  sub_context->DetachGlobal();
+  sub_context.Clear();
+  sub_microtask_queue.reset();
+
+  EXPECT_EQ(1, microtask_queue()->RunMicrotasks(isolate()));
+  EXPECT_EQ(0, microtask_queue()->size());
+  EXPECT_TRUE(
+      Object::GetElement(isolate(), result, 0).ToHandleChecked()->IsTrue());
+}
+
 TEST_F(MicrotaskQueueTest, DetachGlobal_HandlerContext) {
   // EnqueueMicrotask should use the context associated to the handler instead
   // of the current context. E.g.
