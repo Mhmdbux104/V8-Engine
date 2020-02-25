@@ -21,35 +21,43 @@ namespace internal {
 namespace {
 
 constexpr JsonToken GetOneCharJsonToken(uint8_t c) {
-  // clang-format off
-  return
-     c == '"' ? JsonToken::STRING :
-     IsDecimalDigit(c) ?  JsonToken::NUMBER :
-     c == '-' ? JsonToken::NUMBER :
-     c == '[' ? JsonToken::LBRACK :
-     c == '{' ? JsonToken::LBRACE :
-     c == ']' ? JsonToken::RBRACK :
-     c == '}' ? JsonToken::RBRACE :
-     c == 't' ? JsonToken::TRUE_LITERAL :
-     c == 'f' ? JsonToken::FALSE_LITERAL :
-     c == 'n' ? JsonToken::NULL_LITERAL :
-     c == ' ' ? JsonToken::WHITESPACE :
-     c == '\t' ? JsonToken::WHITESPACE :
-     c == '\r' ? JsonToken::WHITESPACE :
-     c == '\n' ? JsonToken::WHITESPACE :
-     c == ':' ? JsonToken::COLON :
-     c == ',' ? JsonToken::COMMA :
-     JsonToken::ILLEGAL;
-  // clang-format on
+  switch (c) {
+    case '"':
+      return JsonToken::STRING;
+    case '-':
+      return JsonToken::NUMBER;
+    case '[':
+      return JsonToken::LBRACK;
+    case '{':
+      return JsonToken::LBRACE;
+    case ']':
+      return JsonToken::RBRACK;
+    case '}':
+      return JsonToken::RBRACE;
+    case 't':
+      return JsonToken::TRUE_LITERAL;
+    case 'f':
+      return JsonToken::FALSE_LITERAL;
+    case 'n':
+      return JsonToken::NULL_LITERAL;
+    case ' ':
+    case '\t':
+    case '\r':
+    case '\n':
+      return JsonToken::WHITESPACE;
+    case ':':
+      return JsonToken::COLON;
+    case ',':
+      return JsonToken::COMMA;
+  }
+  if (IsDecimalDigit(c)) return JsonToken::NUMBER;
+  return JsonToken::ILLEGAL;
 }
 
-// Table of one-character tokens, by character (0x00..0xFF only).
-static const constexpr JsonToken one_char_json_tokens[256] = {
+// Table of one-character tokens, by character (0x00..0x7F only).
+static const constexpr JsonToken one_char_json_tokens[128] = {
 #define CALL_GET_SCAN_FLAGS(N) GetOneCharJsonToken(N),
     INT_0_TO_127_LIST(CALL_GET_SCAN_FLAGS)
-#undef CALL_GET_SCAN_FLAGS
-#define CALL_GET_SCAN_FLAGS(N) GetOneCharJsonToken(128 + N),
-        INT_0_TO_127_LIST(CALL_GET_SCAN_FLAGS)
 #undef CALL_GET_SCAN_FLAGS
 };
 
@@ -64,55 +72,60 @@ enum class EscapeKind : uint8_t {
   kUnicode
 };
 
-using EscapeKindField = base::BitField8<EscapeKind, 0, 3>;
-using MayTerminateStringField = EscapeKindField::Next<bool, 1>;
-using NumberPartField = MayTerminateStringField::Next<bool, 1>;
-
-constexpr bool MayTerminateJsonString(uint8_t flags) {
-  return MayTerminateStringField::decode(flags);
+constexpr EscapeKind GetJsonEscapeKindFlag(uint8_t c) {
+  switch (c) {
+    case 'b':
+      return EscapeKind::kBackspace;
+    case 't':
+      return EscapeKind::kTab;
+    case 'n':
+      return EscapeKind::kNewLine;
+    case 'f':
+      return EscapeKind::kFormFeed;
+    case 'r':
+      return EscapeKind::kCarriageReturn;
+    case 'u':
+      return EscapeKind::kUnicode;
+    case '"':
+    case '\\':
+    case '/':
+      return EscapeKind::kSelf;
+    default:
+      return EscapeKind::kIllegal;
+  }
 }
-
-constexpr EscapeKind GetEscapeKind(uint8_t flags) {
-  return EscapeKindField::decode(flags);
-}
-
-constexpr bool IsNumberPart(uint8_t flags) {
-  return NumberPartField::decode(flags);
-}
-
-constexpr uint8_t GetJsonScanFlags(uint8_t c) {
-  // clang-format off
-  return (c == 'b' ? EscapeKindField::encode(EscapeKind::kBackspace)
-          : c == 't' ? EscapeKindField::encode(EscapeKind::kTab)
-          : c == 'n' ? EscapeKindField::encode(EscapeKind::kNewLine)
-          : c == 'f' ? EscapeKindField::encode(EscapeKind::kFormFeed)
-          : c == 'r' ? EscapeKindField::encode(EscapeKind::kCarriageReturn)
-          : c == 'u' ? EscapeKindField::encode(EscapeKind::kUnicode)
-          : c == '"' ? EscapeKindField::encode(EscapeKind::kSelf)
-          : c == '\\' ? EscapeKindField::encode(EscapeKind::kSelf)
-          : c == '/' ? EscapeKindField::encode(EscapeKind::kSelf)
-          : EscapeKindField::encode(EscapeKind::kIllegal)) |
-         (c < 0x20 ? MayTerminateStringField::encode(true)
-          : c == '"' ? MayTerminateStringField::encode(true)
-          : c == '\\' ? MayTerminateStringField::encode(true)
-          : MayTerminateStringField::encode(false)) |
-         NumberPartField::encode(c == '.' ||
-                                 c == 'e' ||
-                                 c == 'E' ||
-                                 IsDecimalDigit(c) ||
-                                 c == '-' ||
-                                 c == '+');
-  // clang-format on
-}
-
 // Table of one-character scan flags, by character (0x00..0xFF only).
-static const constexpr uint8_t character_json_scan_flags[256] = {
-#define CALL_GET_SCAN_FLAGS(N) GetJsonScanFlags(N),
-    INT_0_TO_127_LIST(CALL_GET_SCAN_FLAGS)
-#undef CALL_GET_SCAN_FLAGS
-#define CALL_GET_SCAN_FLAGS(N) GetJsonScanFlags(128 + N),
-        INT_0_TO_127_LIST(CALL_GET_SCAN_FLAGS)
-#undef CALL_GET_SCAN_FLAGS
+static const constexpr EscapeKind character_json_escape_kind[256] = {
+#define CALL_GET_ESCAPE_KIND_FLAG(N) GetJsonEscapeKindFlag(N),
+    INT_0_TO_127_LIST(CALL_GET_ESCAPE_KIND_FLAG)
+#undef CALL_GET_ESCAPE_KIND_FLAG
+#define CALL_GET_ESCAPE_KIND_FLAG(N) EscapeKind::kIllegal,
+        INT_0_TO_127_LIST(CALL_GET_ESCAPE_KIND_FLAG)
+#undef CALL_GET_ESCAPE_KIND_FLAG
+};
+
+constexpr bool GetJsonTerminateFlag(uint8_t c) {
+  return (c < 0x20 || c == '"' || c == '\\');
+}
+// Table of one-character scan flags, by character (0x00..0xFF only).
+static const constexpr bool character_json_terminate[256] = {
+#define CALL_GET_TERMINATE_FLAG(N) GetJsonTerminateFlag(N),
+    INT_0_TO_127_LIST(CALL_GET_TERMINATE_FLAG)
+#undef CALL_GET_TERMINATE_FLAG
+#define CALL_GET_TERMINATE_FLAG(N) false,
+        INT_0_TO_127_LIST(CALL_GET_TERMINATE_FLAG)
+#undef CALL_GET_TERMINATE_FLAG
+};
+
+constexpr bool GetJsonNumberScanFlag(uint8_t c) {
+  return (IsDecimalDigit(c) || c == '.' || c == 'e' || c == 'E' || c == '-' ||
+          c == '+');
+}
+// Table of one-character scan flags, by character (0x00..0x7F only).
+static const constexpr bool character_json_is_number_part[128] = {
+#define CALL_GET_NUMBER_SCAN_FLAG(N) GetJsonNumberScanFlag(N),
+    INT_0_TO_127_LIST(CALL_GET_NUMBER_SCAN_FLAG)
+#undef CALL_GET_NUMBER_SCAN_FLAG
 };
 
 }  // namespace
@@ -282,11 +295,13 @@ void JsonParser<Char>::ReportUnexpectedToken(JsonToken token) {
 
 template <typename Char>
 void JsonParser<Char>::ReportUnexpectedCharacter(uc32 c) {
-  JsonToken token = JsonToken::ILLEGAL;
+  JsonToken token;
   if (c == kEndOfString) {
     token = JsonToken::EOS;
-  } else if (c <= unibrow::Latin1::kMaxChar) {
+  } else if (c <= kMaxAscii) {
     token = one_char_json_tokens[c];
+  } else {
+    token = JsonToken::ILLEGAL;
   }
   return ReportUnexpectedToken(token);
 }
@@ -321,9 +336,8 @@ void JsonParser<Char>::SkipWhitespace() {
   next_ = JsonToken::EOS;
 
   cursor_ = std::find_if(cursor_, end_, [this](Char c) {
-    JsonToken current = V8_LIKELY(c <= unibrow::Latin1::kMaxChar)
-                            ? one_char_json_tokens[c]
-                            : JsonToken::ILLEGAL;
+    JsonToken current = V8_LIKELY(c <= kMaxAscii) ? one_char_json_tokens[c]
+                                                  : JsonToken::ILLEGAL;
     bool result = current != JsonToken::WHITESPACE;
     if (result) next_ = current;
     return result;
@@ -909,9 +923,8 @@ Handle<Object> JsonParser<Char>::ParseJsonNumber() {
       // Prefix zero is only allowed if it's the only digit before
       // a decimal point or exponent.
       c = NextCharacter();
-      if (base::IsInRange(c, 0,
-                          static_cast<int32_t>(unibrow::Latin1::kMaxChar)) &&
-          IsNumberPart(character_json_scan_flags[c])) {
+      if (base::IsInRange(c, 0, static_cast<int32_t>(kMaxAscii)) &&
+          character_json_is_number_part[c]) {
         if (V8_UNLIKELY(IsDecimalDigit(c))) {
           AllowHeapAllocation allow_before_exception;
           ReportUnexpectedToken(JsonToken::NUMBER);
@@ -933,9 +946,8 @@ Handle<Object> JsonParser<Char>::ParseJsonNumber() {
       STATIC_ASSERT(Smi::IsValid(999999999));
       const int kMaxSmiLength = 9;
       if ((cursor_ - smi_start) <= kMaxSmiLength &&
-          (!base::IsInRange(c, 0,
-                            static_cast<int32_t>(unibrow::Latin1::kMaxChar)) ||
-           !IsNumberPart(character_json_scan_flags[c]))) {
+          (!base::IsInRange(c, 0, static_cast<int32_t>(kMaxAscii)) ||
+           !character_json_is_number_part[c])) {
         // Smi.
         int32_t i = 0;
         for (; smi_start != cursor_; smi_start++) {
@@ -1071,7 +1083,7 @@ void JsonParser<Char>::DecodeString(SinkChar* sink, int start, int length) {
 
     cursor++;
 
-    switch (GetEscapeKind(character_json_scan_flags[*cursor])) {
+    switch (character_json_escape_kind[*cursor]) {
       case EscapeKind::kSelf:
         *sink++ = *cursor;
         break;
@@ -1132,7 +1144,7 @@ JsonString JsonParser<Char>::ScanJsonString(bool needs_internalization) {
         bits |= c;
         return false;
       }
-      return MayTerminateJsonString(character_json_scan_flags[c]);
+      return character_json_terminate[c];
     });
 
     if (V8_UNLIKELY(is_at_end())) {
@@ -1161,7 +1173,7 @@ JsonString JsonParser<Char>::ScanJsonString(bool needs_internalization) {
         break;
       }
 
-      switch (GetEscapeKind(character_json_scan_flags[c])) {
+      switch (character_json_escape_kind[c]) {
         case EscapeKind::kSelf:
         case EscapeKind::kBackspace:
         case EscapeKind::kTab:

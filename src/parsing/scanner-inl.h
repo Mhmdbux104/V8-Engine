@@ -125,49 +125,79 @@ STATIC_ASSERT(sizeof(Token::Value) == 1);
 // Get the shortest token that this character starts, the token may change
 // depending on subsequent characters.
 constexpr Token::Value GetOneCharToken(char c) {
-  // clang-format off
-  return
-      c == '(' ? Token::LPAREN :
-      c == ')' ? Token::RPAREN :
-      c == '{' ? Token::LBRACE :
-      c == '}' ? Token::RBRACE :
-      c == '[' ? Token::LBRACK :
-      c == ']' ? Token::RBRACK :
-      c == '?' ? Token::CONDITIONAL :
-      c == ':' ? Token::COLON :
-      c == ';' ? Token::SEMICOLON :
-      c == ',' ? Token::COMMA :
-      c == '.' ? Token::PERIOD :
-      c == '|' ? Token::BIT_OR :
-      c == '&' ? Token::BIT_AND :
-      c == '^' ? Token::BIT_XOR :
-      c == '~' ? Token::BIT_NOT :
-      c == '!' ? Token::NOT :
-      c == '<' ? Token::LT :
-      c == '>' ? Token::GT :
-      c == '%' ? Token::MOD :
-      c == '=' ? Token::ASSIGN :
-      c == '+' ? Token::ADD :
-      c == '-' ? Token::SUB :
-      c == '*' ? Token::MUL :
-      c == '/' ? Token::DIV :
-      c == '#' ? Token::PRIVATE_NAME :
-      c == '"' ? Token::STRING :
-      c == '\'' ? Token::STRING :
-      c == '`' ? Token::TEMPLATE_SPAN :
-      c == '\\' ? Token::IDENTIFIER :
-      // Whitespace or line terminator
-      c == ' ' ? Token::WHITESPACE :
-      c == '\t' ? Token::WHITESPACE :
-      c == '\v' ? Token::WHITESPACE :
-      c == '\f' ? Token::WHITESPACE :
-      c == '\r' ? Token::WHITESPACE :
-      c == '\n' ? Token::WHITESPACE :
-      // IsDecimalDigit must be tested before IsAsciiIdentifier
-      IsDecimalDigit(c) ? Token::NUMBER :
-      IsAsciiIdentifier(c) ? Token::IDENTIFIER :
-      Token::ILLEGAL;
-  // clang-format on
+  switch (c) {
+    case '(':
+      return Token::LPAREN;
+    case ')':
+      return Token::RPAREN;
+    case '{':
+      return Token::LBRACE;
+    case '}':
+      return Token::RBRACE;
+    case '[':
+      return Token::LBRACK;
+    case ']':
+      return Token::RBRACK;
+    case '?':
+      return Token::CONDITIONAL;
+    case ':':
+      return Token::COLON;
+    case ';':
+      return Token::SEMICOLON;
+    case ',':
+      return Token::COMMA;
+    case '.':
+      return Token::PERIOD;
+    case '|':
+      return Token::BIT_OR;
+    case '&':
+      return Token::BIT_AND;
+    case '^':
+      return Token::BIT_XOR;
+    case '~':
+      return Token::BIT_NOT;
+    case '!':
+      return Token::NOT;
+    case '<':
+      return Token::LT;
+    case '>':
+      return Token::GT;
+    case '%':
+      return Token::MOD;
+    case '=':
+      return Token::ASSIGN;
+    case '+':
+      return Token::ADD;
+    case '-':
+      return Token::SUB;
+    case '*':
+      return Token::MUL;
+    case '/':
+      return Token::DIV;
+    case '#':
+      return Token::PRIVATE_NAME;
+    case '"':
+    case '\'':
+      return Token::STRING;
+    case '`':
+      return Token::TEMPLATE_SPAN;
+    case '\\':
+      return Token::IDENTIFIER;
+    // Whitespace or line terminator
+    case ' ':
+    case '\t':
+    case '\v':
+    case '\f':
+    case '\r':
+    case '\n':
+      return Token::WHITESPACE;
+  }
+
+  // IsDecimalDigit must be tested before IsAsciiIdentifier
+  if (IsDecimalDigit(c)) return Token::NUMBER;
+  if (IsAsciiIdentifier(c)) return Token::IDENTIFIER;
+
+  return Token::ILLEGAL;
 }
 
 // Table of one-character tokens, by character (0x00..0x7F only).
@@ -184,108 +214,107 @@ V8_INLINE Token::Value Scanner::ScanIdentifierOrKeyword() {
   return ScanIdentifierOrKeywordInner();
 }
 
-// Character flags for the fast path of scanning a keyword or identifier token.
-enum class ScanFlags : uint8_t {
-  kTerminatesLiteral = 1 << 0,
-  // "Cannot" rather than "can" so that this flag can be ORed together across
-  // multiple characters.
-  kCannotBeKeyword = 1 << 1,
-  kCannotBeKeywordStart = 1 << 2,
-  kStringTerminator = 1 << 3,
-  kIdentifierNeedsSlowPath = 1 << 4,
-  kMultilineCommentCharacterNeedsSlowPath = 1 << 5,
-};
-constexpr uint8_t GetScanFlags(char c) {
-  return
-      // Keywords are all lowercase and only contain letters.
-      // Note that non-identifier characters do not set this flag, so
-      // that it plays well with kTerminatesLiteral.
-      (IsAsciiIdentifier(c) && !CanBeKeywordCharacter(c)
-           ? static_cast<uint8_t>(ScanFlags::kCannotBeKeyword)
-           : 0) |
-      (IsKeywordStart(c)
-           ? 0
-           : static_cast<uint8_t>(ScanFlags::kCannotBeKeywordStart)) |
-      // Anything that isn't an identifier character will terminate the
-      // literal, or at least terminates the literal fast path processing
-      // (like an escape).
-      (!IsAsciiIdentifier(c)
-           ? static_cast<uint8_t>(ScanFlags::kTerminatesLiteral)
-           : 0) |
-      // Possible string termination characters.
-      ((c == '\'' || c == '"' || c == '\n' || c == '\r' || c == '\\')
-           ? static_cast<uint8_t>(ScanFlags::kStringTerminator)
-           : 0) |
-      // Escapes are processed on the slow path.
-      (c == '\\' ? static_cast<uint8_t>(ScanFlags::kIdentifierNeedsSlowPath)
-                 : 0) |
-      // Newlines and * are interesting characters for multiline comment
-      // scanning.
-      (c == '\n' || c == '\r' || c == '*'
-           ? static_cast<uint8_t>(
-                 ScanFlags::kMultilineCommentCharacterNeedsSlowPath)
-           : 0);
+constexpr bool GetCanBeKeyword(char c) {
+  // Keywords are all lowercase and only contain letters.
+  // Note that non-identifier characters do not set this flag, so
+  // that it plays well with kTerminatesLiteral.
+  return IsAsciiIdentifier(c) && CanBeKeywordCharacter(c);
 }
-inline bool TerminatesLiteral(uint8_t scan_flags) {
-  return (scan_flags & static_cast<uint8_t>(ScanFlags::kTerminatesLiteral));
+constexpr bool GetCanBeKeywordStart(char c) {
+  // Keywords are all lowercase and only contain letters.
+  // Note that non-identifier characters do not set this flag, so
+  // that it plays well with kTerminatesLiteral.
+  return IsKeywordStart(c);
 }
-inline bool CanBeKeyword(uint8_t scan_flags) {
-  return !(scan_flags & static_cast<uint8_t>(ScanFlags::kCannotBeKeyword));
+constexpr bool GetTerminatesLiteral(char c) {
+  // Anything that isn't an identifier character will terminate the
+  // literal, or at least terminates the literal fast path processing
+  // (like an escape).
+  return !IsAsciiIdentifier(c);
 }
-inline bool IdentifierNeedsSlowPath(uint8_t scan_flags) {
-  return (scan_flags &
-          static_cast<uint8_t>(ScanFlags::kIdentifierNeedsSlowPath));
+constexpr bool GetStringTerminator(char c) {
+  // Possible string termination characters.
+  return (c == '\'' || c == '"' || c == '\n' || c == '\r' || c == '\\');
 }
-inline bool MultilineCommentCharacterNeedsSlowPath(uint8_t scan_flags) {
-  return (scan_flags & static_cast<uint8_t>(
-                           ScanFlags::kMultilineCommentCharacterNeedsSlowPath));
+constexpr bool GetIdentifierNeedsSlowPath(char c) {
+  // Escapes are processed on the slow path.
+  return (c == '\\');
 }
-inline bool MayTerminateString(uint8_t scan_flags) {
-  return (scan_flags & static_cast<uint8_t>(ScanFlags::kStringTerminator));
+constexpr bool GetMultilineCommentCharacterNeedsSlowPath(char c) {
+  // Newlines and * are interesting characters for multiline comment
+  // scanning.
+  return (c == '\n' || c == '\r' || c == '*');
 }
+
 // Table of precomputed scan flags for the 128 ASCII characters, for branchless
 // flag calculation during the scan.
-static constexpr const uint8_t character_scan_flags[128] = {
-#define CALL_GET_SCAN_FLAGS(N) GetScanFlags(N),
+static constexpr const bool can_be_keyword[128] = {
+#define CALL_GET_SCAN_FLAGS(N) GetCanBeKeyword(N),
+    INT_0_TO_127_LIST(CALL_GET_SCAN_FLAGS)
+#undef CALL_GET_SCAN_FLAGS
+};
+static constexpr const bool can_be_keyword_start[128] = {
+#define CALL_GET_SCAN_FLAGS(N) GetCanBeKeywordStart(N),
+    INT_0_TO_127_LIST(CALL_GET_SCAN_FLAGS)
+#undef CALL_GET_SCAN_FLAGS
+};
+static constexpr const bool terminates_literal[128] = {
+#define CALL_GET_SCAN_FLAGS(N) GetTerminatesLiteral(N),
+    INT_0_TO_127_LIST(CALL_GET_SCAN_FLAGS)
+#undef CALL_GET_SCAN_FLAGS
+};
+static constexpr const bool string_terminator[128] = {
+#define CALL_GET_SCAN_FLAGS(N) GetStringTerminator(N),
+    INT_0_TO_127_LIST(CALL_GET_SCAN_FLAGS)
+#undef CALL_GET_SCAN_FLAGS
+};
+static constexpr const bool identifier_needs_slow_path[128] = {
+#define CALL_GET_SCAN_FLAGS(N) GetIdentifierNeedsSlowPath(N),
+    INT_0_TO_127_LIST(CALL_GET_SCAN_FLAGS)
+#undef CALL_GET_SCAN_FLAGS
+};
+static constexpr const bool multiline_comment_character_needs_slow_path[128] = {
+#define CALL_GET_SCAN_FLAGS(N) GetMultilineCommentCharacterNeedsSlowPath(N),
     INT_0_TO_127_LIST(CALL_GET_SCAN_FLAGS)
 #undef CALL_GET_SCAN_FLAGS
 };
 
 inline bool CharCanBeKeyword(uc32 c) {
-  return static_cast<uint32_t>(c) < arraysize(character_scan_flags) &&
-         CanBeKeyword(character_scan_flags[c]);
+  return static_cast<uint32_t>(c) < arraysize(can_be_keyword) &&
+         can_be_keyword[c];
 }
 
 V8_INLINE Token::Value Scanner::ScanIdentifierOrKeywordInner() {
   DCHECK(IsIdentifierStart(c0_));
   bool escaped = false;
-  bool can_be_keyword = true;
+  bool single_can_be_keyword = true;
 
-  STATIC_ASSERT(arraysize(character_scan_flags) == kMaxAscii + 1);
+  STATIC_ASSERT(arraysize(terminates_literal) == kMaxAscii + 1);
+  STATIC_ASSERT(arraysize(identifier_needs_slow_path) == kMaxAscii + 1);
+  STATIC_ASSERT(arraysize(can_be_keyword) == kMaxAscii + 1);
+
   if (V8_LIKELY(static_cast<uint32_t>(c0_) <= kMaxAscii)) {
     if (V8_LIKELY(c0_ != '\\')) {
-      uint8_t scan_flags = character_scan_flags[c0_];
-      DCHECK(!TerminatesLiteral(scan_flags));
-      STATIC_ASSERT(static_cast<uint8_t>(ScanFlags::kCannotBeKeywordStart) ==
-                    static_cast<uint8_t>(ScanFlags::kCannotBeKeyword) << 1);
-      scan_flags >>= 1;
-      // Make sure the shifting above doesn't set IdentifierNeedsSlowPath.
-      // Otherwise we'll fall into the slow path after scanning the identifier.
-      DCHECK(!IdentifierNeedsSlowPath(scan_flags));
+      DCHECK(!terminates_literal[c0_]);
+
+      bool needs_slow_path = identifier_needs_slow_path[c0_];
+      DCHECK(!needs_slow_path);
+
+      single_can_be_keyword = can_be_keyword_start[c0_];
+
       AddLiteralChar(static_cast<char>(c0_));
-      AdvanceUntil([this, &scan_flags](uc32 c0) {
+      AdvanceUntil([this, &needs_slow_path, &single_can_be_keyword](uc32 c0) {
         if (V8_UNLIKELY(static_cast<uint32_t>(c0) > kMaxAscii)) {
           // A non-ascii character means we need to drop through to the slow
           // path.
           // TODO(leszeks): This would be most efficient as a goto to the slow
           // path, check codegen and maybe use a bool instead.
-          scan_flags |=
-              static_cast<uint8_t>(ScanFlags::kIdentifierNeedsSlowPath);
+          needs_slow_path = true;
           return true;
         }
-        uint8_t char_flags = character_scan_flags[c0];
-        scan_flags |= char_flags;
-        if (TerminatesLiteral(char_flags)) {
+        single_can_be_keyword |= can_be_keyword[c0];
+        needs_slow_path |= identifier_needs_slow_path[c0];
+        if (terminates_literal[c0]) {
           return true;
         } else {
           AddLiteralChar(static_cast<char>(c0));
@@ -293,14 +322,13 @@ V8_INLINE Token::Value Scanner::ScanIdentifierOrKeywordInner() {
         }
       });
 
-      if (V8_LIKELY(!IdentifierNeedsSlowPath(scan_flags))) {
-        if (!CanBeKeyword(scan_flags)) return Token::IDENTIFIER;
+      if (V8_LIKELY(!needs_slow_path)) {
+        if (!single_can_be_keyword) return Token::IDENTIFIER;
+
         // Could be a keyword or identifier.
         Vector<const uint8_t> chars = next().literal_chars.one_byte_literal();
         return KeywordOrIdentifierToken(chars.begin(), chars.length());
       }
-
-      can_be_keyword = CanBeKeyword(scan_flags);
     } else {
       // Special case for escapes at the start of an identifier.
       escaped = true;
@@ -310,11 +338,11 @@ V8_INLINE Token::Value Scanner::ScanIdentifierOrKeywordInner() {
         return Token::ILLEGAL;
       }
       AddLiteralChar(c);
-      can_be_keyword = CharCanBeKeyword(c);
+      single_can_be_keyword = can_be_keyword[c];
     }
   }
 
-  return ScanIdentifierOrKeywordInnerSlow(escaped, can_be_keyword);
+  return ScanIdentifierOrKeywordInnerSlow(escaped, single_can_be_keyword);
 }
 
 V8_INLINE Token::Value Scanner::SkipWhiteSpace() {

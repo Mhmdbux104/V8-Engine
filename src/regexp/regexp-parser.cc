@@ -134,9 +134,8 @@ bool RegExpParser::IsSyntaxCharacterOrSlash(uc32 c) {
     case '/':
       return true;
     default:
-      break;
+      return false;
   }
-  return false;
 }
 
 
