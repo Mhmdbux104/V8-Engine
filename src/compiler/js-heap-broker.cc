@@ -830,7 +830,18 @@ StringData::StringData(JSHeapBroker* broker, ObjectData** storage,
       chars_as_strings_(broker->zone()) {
   int flags = ALLOW_HEX | ALLOW_OCTAL | ALLOW_BINARY;
   if (length_ <= kMaxLengthForDoubleConversion) {
-    to_number_ = StringToDouble(broker->isolate(), object, flags);
+    if (StringShape(*object).encoding_tag() == kOneByteStringTag) {
+      uint8_t buffer[kMaxLengthForDoubleConversion];
+      String::WriteToFlat(*object, buffer, 0, length_);
+      Vector<const uint8_t> v(buffer, length_);
+      to_number_ = StringToDouble(v, flags);
+    } else {
+      DCHECK_EQ(StringShape(*object).encoding_tag(), kTwoByteStringTag);
+      uc16 buffer[kMaxLengthForDoubleConversion];
+      String::WriteToFlat(*object, buffer, 0, length_);
+      Vector<const uc16> v(buffer, length_);
+      to_number_ = StringToDouble(v, flags);
+    }
   }
 }
 
