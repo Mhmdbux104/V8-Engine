@@ -52,6 +52,47 @@
       "revId": "c74b79f678eb38245a8225f19d1c635458800ee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "511b1f01_270fdaa2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-25T09:52:13Z",
+      "side": 1,
+      "message": "I think this is fine, we can add some checks for sanity.",
+      "parentUuid": "2b1d049a_81a5ddb2",
+      "revId": "c74b79f678eb38245a8225f19d1c635458800ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8041f909_87a88ba1",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5439,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-25T09:52:13Z",
+      "side": 1,
+      "message": "Not your code, but since you\u0027re tightening the requirements: please add the STATIC_ASSERT and std::min from the below function to here.",
+      "range": {
+        "startLine": 5439,
+        "startChar": 1,
+        "endLine": 5439,
+        "endChar": 75
+      },
+      "revId": "c74b79f678eb38245a8225f19d1c635458800ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
