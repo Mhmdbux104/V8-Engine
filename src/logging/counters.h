@@ -984,6 +984,7 @@ class RuntimeCallTimer final {
   V(CompileFinishNowOnDispatcher)              \
   V(CompileGetFromOptimizedCodeMap)            \
   V(CompileIgnitionFinalization)               \
+  V(CompileIgnitionBackgroundFinalization)     \
   V(CompileSerialize)                          \
   V(CompileWaitForDispatcher)                  \
   V(DeoptimizeCode)                            \
@@ -1025,6 +1026,7 @@ class RuntimeCallTimer final {
   V(NamedSetterCallback)                       \
   V(Object_DeleteProperty)                     \
   V(ObjectVerify)                              \
+  V(OffThreadIsolatePublish)                   \
   V(OptimizeBackgroundDispatcherJob)           \
   V(OptimizeCode)                              \
   V(OptimizeConcurrentPrepare)                 \
