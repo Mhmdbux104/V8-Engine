@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "186f0c37_e0b0deca",
+        "filename": "src/ast/ast-value-factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T13:59:21Z",
+      "side": 1,
+      "message": "Could this be templated on Isolate/OffThreadIsolate?",
+      "revId": "d41fbb6957c6efd02f37510879207247f5f74c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5cf6048_46eb0d90",
+        "filename": "src/codegen/compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T13:59:21Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand why we need this here specifically, it seems like we have ParseInfo available whenever we access this, but maybe I\u0027m missing something.\n\nLooking at this further, I guess this is because you are resetting the ParseInfo in the background compile job. Personally I think it\u0027s a bit unfortunate to create the ParseInfo on the main thread and destroy it on the background thread, it seems like it could get confusing.  I\u0027d prefer that we instead reset the members of the ParseInfo that we no longer need, would that work instead? Once background finalization is the only way we do streaming we could just create the ParseInfo on the BackgroundCompileTask::Run function locally and then we wouldn\u0027t need to do any resetting.",
+      "revId": "d41fbb6957c6efd02f37510879207247f5f74c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2e0b611_d6a621de",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T13:59:21Z",
+      "side": 1,
+      "message": "Can we template this with FinalizeJobImpl above, or at least template all the common code?",
+      "revId": "d41fbb6957c6efd02f37510879207247f5f74c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "641e15cf_82bbaedd",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T13:59:21Z",
+      "side": 1,
+      "message": "This won\u0027t properly group in the Background bucket (it needs to be CompileBackground...). Could you just move CompileIgnitionFinalization to the thread specific counters above.",
+      "revId": "d41fbb6957c6efd02f37510879207247f5f74c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85847d46_c5591e33",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T13:59:21Z",
+      "side": 1,
+      "message": "This should be part of the Compile group, shouldn\u0027t it? Maybe CompilePublishBackgroundFinalization or similar?",
+      "revId": "d41fbb6957c6efd02f37510879207247f5f74c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c90c3d0e_d35aa13a",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T13:59:21Z",
+      "side": 1,
+      "message": "Should we instead have a OffThreadIsolate passed to ParseInfo for background compilation, and extend it with the flags (and off_thread_ast_string_constants) that we need?",
+      "revId": "d41fbb6957c6efd02f37510879207247f5f74c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
