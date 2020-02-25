@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff0c5832_00a72863",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-02-25T09:12:56Z",
+      "side": 1,
+      "message": "What about non-strict bounds?",
+      "range": {
+        "startLine": 1004,
+        "startChar": 8,
+        "endLine": 1004,
+        "endChar": 48
+      },
+      "revId": "20f823f475281603f341bb597fa695e462b3f12e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
