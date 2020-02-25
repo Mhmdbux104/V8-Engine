@@ -183,14 +183,13 @@ enum class Sign { kNegative, kPositive, kNone };
 template <typename Isolate>
 class StringToIntHelper {
  public:
-  StringToIntHelper(Isolate* isolate, HandleFor<Isolate, String> subject,
-                    int radix)
+  StringToIntHelper(Isolate* isolate, Handle<String> subject, int radix)
       : isolate_(isolate), subject_(subject), radix_(radix) {
     DCHECK(subject->IsFlat());
   }
 
   // Used for the StringToBigInt operation.
-  StringToIntHelper(Isolate* isolate, HandleFor<Isolate, String> subject)
+  StringToIntHelper(Isolate* isolate, Handle<String> subject)
       : isolate_(isolate), subject_(subject) {
     DCHECK(subject->IsFlat());
   }
@@ -253,7 +252,7 @@ class StringToIntHelper {
   void ParseInternal(Char start);
 
   Isolate* isolate_;
-  HandleFor<Isolate, String> subject_;
+  Handle<String> subject_;
   const uint8_t* raw_one_byte_subject_ = nullptr;
   int radix_ = 0;
   int cursor_ = 0;
@@ -841,7 +840,7 @@ class StringToBigIntHelper : public StringToIntHelper<Isolate> {
   enum class Behavior { kStringToBigInt, kLiteral };
 
   // Used for StringToBigInt operation (BigInt constructor and == operator).
-  StringToBigIntHelper(Isolate* isolate, HandleFor<Isolate, String> string)
+  StringToBigIntHelper(Isolate* isolate, Handle<String> string)
       : StringToIntHelper<Isolate>(isolate, string),
         behavior_(Behavior::kStringToBigInt) {
     this->set_allow_binary_and_octal_prefixes();
@@ -856,11 +855,11 @@ class StringToBigIntHelper : public StringToIntHelper<Isolate> {
     this->set_allow_binary_and_octal_prefixes();
   }
 
-  MaybeHandleFor<Isolate, BigInt> GetResult() {
+  MaybeHandle<BigInt> GetResult() {
     this->ParseInt();
     if (behavior_ == Behavior::kStringToBigInt && this->sign() != Sign::kNone &&
         this->radix() != 10) {
-      return MaybeHandleFor<Isolate, BigInt>();
+      return MaybeHandle<BigInt>();
     }
     if (this->state() == State::kEmpty) {
       if (behavior_ == Behavior::kStringToBigInt) {
@@ -872,7 +871,7 @@ class StringToBigIntHelper : public StringToIntHelper<Isolate> {
     switch (this->state()) {
       case State::kJunk:
       case State::kError:
-        return MaybeHandleFor<Isolate, BigInt>();
+        return MaybeHandle<BigInt>();
       case State::kZero:
         return BigInt::Zero(this->isolate());
       case State::kDone:
@@ -896,7 +895,7 @@ class StringToBigIntHelper : public StringToIntHelper<Isolate> {
     AllocationType allocation = behavior_ == Behavior::kLiteral
                                     ? AllocationType::kOld
                                     : AllocationType::kYoung;
-    MaybeHandleFor<Isolate, FreshlyAllocatedBigInt> maybe = BigInt::AllocateFor(
+    MaybeHandle<FreshlyAllocatedBigInt> maybe = BigInt::AllocateFor(
         this->isolate(), this->radix(), charcount, kDontThrow, allocation);
     if (!maybe.ToHandle(&result_)) {
       this->set_state(State::kError);
@@ -909,7 +908,7 @@ class StringToBigIntHelper : public StringToIntHelper<Isolate> {
   }
 
  private:
-  HandleFor<Isolate, FreshlyAllocatedBigInt> result_;
+  Handle<FreshlyAllocatedBigInt> result_;
   Behavior behavior_;
 };
 
@@ -920,8 +919,7 @@ MaybeHandle<BigInt> StringToBigInt(Isolate* isolate, Handle<String> string) {
 }
 
 template <typename Isolate>
-MaybeHandleFor<Isolate, BigInt> BigIntLiteral(Isolate* isolate,
-                                              const char* string) {
+MaybeHandle<BigInt> BigIntLiteral(Isolate* isolate, const char* string) {
   StringToBigIntHelper<Isolate> helper(isolate,
                                        reinterpret_cast<const uint8_t*>(string),
                                        static_cast<int>(strlen(string)));
@@ -930,8 +928,8 @@ MaybeHandleFor<Isolate, BigInt> BigIntLiteral(Isolate* isolate,
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
     MaybeHandle<BigInt> BigIntLiteral(Isolate* isolate, const char* string);
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
-    OffThreadHandle<BigInt> BigIntLiteral(OffThreadIsolate* isolate,
-                                          const char* string);
+    MaybeHandle<BigInt> BigIntLiteral(OffThreadIsolate* isolate,
+                                      const char* string);
 
 const char* DoubleToCString(double v, Vector<char> buffer) {
   switch (FPCLASSIFY_NAMESPACE::fpclassify(v)) {

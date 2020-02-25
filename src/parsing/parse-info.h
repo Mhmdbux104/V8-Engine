@@ -42,9 +42,8 @@ class Zone;
 class V8_EXPORT_PRIVATE ParseInfo {
  public:
   explicit ParseInfo(AccountingAllocator* zone_allocator);
-  explicit ParseInfo(Isolate*, bool off_thread_constants = false);
-  ParseInfo(Isolate*, AccountingAllocator* zone_allocator,
-            bool off_thread_constants = false);
+  explicit ParseInfo(Isolate*);
+  ParseInfo(Isolate*, AccountingAllocator* zone_allocator);
   ParseInfo(Isolate* isolate, Script script);
   ParseInfo(Isolate* isolate, SharedFunctionInfo shared);
 
@@ -58,10 +57,10 @@ class V8_EXPORT_PRIVATE ParseInfo {
 
   template <typename Isolate>
   EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
-  HandleFor<Isolate, Script> CreateScript(
-      Isolate* isolate, HandleFor<Isolate, String> source,
-      ScriptOriginOptions origin_options, REPLMode repl_mode = REPLMode::kNo,
-      NativesFlag natives = NOT_NATIVES_CODE);
+  Handle<Script> CreateScript(Isolate* isolate, Handle<String> source,
+                              ScriptOriginOptions origin_options,
+                              REPLMode repl_mode = REPLMode::kNo,
+                              NativesFlag natives = NOT_NATIVES_CODE);
 
   // Either returns the ast-value-factory associcated with this ParseInfo, or
   // creates and returns a new factory if none exists.

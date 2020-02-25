@@ -968,7 +968,7 @@ class Literal final : public Expression {
   // Returns an appropriate Object representing this Literal, allocating
   // a heap object if needed.
   template <typename Isolate>
-  HandleFor<Isolate, Object> BuildValue(Isolate* isolate) const;
+  Handle<Object> BuildValue(Isolate* isolate) const;
 
   // Support for using Literal as a HashMap key. NOTE: Currently, this works
   // only for string and number literals!
@@ -1053,14 +1053,13 @@ class MaterializedLiteral : public Expression {
   // Otherwise, return undefined literal as the placeholder
   // in the object literal boilerplate.
   template <typename Isolate>
-  HandleFor<Isolate, Object> GetBoilerplateValue(Expression* expression,
-                                                 Isolate* isolate);
+  Handle<Object> GetBoilerplateValue(Expression* expression, Isolate* isolate);
 };
 
 // Node for capturing a regexp literal.
 class RegExpLiteral final : public MaterializedLiteral {
  public:
-  HandleOrOffThreadHandle<String> pattern() const { return pattern_->string(); }
+  Handle<String> pattern() const { return pattern_->string(); }
   const AstRawString* raw_pattern() const { return pattern_; }
   int flags() const { return flags_; }
 
@@ -1218,9 +1217,7 @@ class ObjectLiteral final : public AggregateLiteral {
  public:
   using Property = ObjectLiteralProperty;
 
-  HandleOrOffThreadHandle<ObjectBoilerplateDescription>
-  boilerplate_description() const {
-    DCHECK(boilerplate_description_.is_initialized());
+  Handle<ObjectBoilerplateDescription> boilerplate_description() const {
     return boilerplate_description_;
   }
   int properties_count() const { return boilerplate_properties_; }
@@ -1249,8 +1246,8 @@ class ObjectLiteral final : public AggregateLiteral {
 
   // Get the boilerplate description, populating it if necessary.
   template <typename Isolate>
-  HandleFor<Isolate, ObjectBoilerplateDescription>
-  GetOrBuildBoilerplateDescription(Isolate* isolate) {
+  Handle<ObjectBoilerplateDescription> GetOrBuildBoilerplateDescription(
+      Isolate* isolate) {
     if (boilerplate_description_.is_null()) {
       BuildBoilerplateDescription(isolate);
     }
@@ -1320,8 +1317,7 @@ class ObjectLiteral final : public AggregateLiteral {
     bit_field_ = HasNullPrototypeField::update(bit_field_, has_null_prototype);
   }
   uint32_t boilerplate_properties_;
-  HandleOrOffThreadHandle<ObjectBoilerplateDescription>
-      boilerplate_description_;
+  Handle<ObjectBoilerplateDescription> boilerplate_description_;
   ZoneList<Property*> properties_;
 
   using HasElementsField = AggregateLiteral::NextBitField<bool, 1>;
@@ -1334,8 +1330,7 @@ class ObjectLiteral final : public AggregateLiteral {
 // for minimizing the work when constructing it at runtime.
 class ArrayLiteral final : public AggregateLiteral {
  public:
-  HandleOrOffThreadHandle<ArrayBoilerplateDescription> boilerplate_description()
-      const {
+  Handle<ArrayBoilerplateDescription> boilerplate_description() const {
     return boilerplate_description_;
   }
 
@@ -1348,12 +1343,12 @@ class ArrayLiteral final : public AggregateLiteral {
 
   // Get the boilerplate description, populating it if necessary.
   template <typename Isolate>
-  HandleFor<Isolate, ArrayBoilerplateDescription>
-  GetOrBuildBoilerplateDescription(Isolate* isolate) {
+  Handle<ArrayBoilerplateDescription> GetOrBuildBoilerplateDescription(
+      Isolate* isolate) {
     if (boilerplate_description_.is_null()) {
       BuildBoilerplateDescription(isolate);
     }
-    return boilerplate_description_.get<Isolate>();
+    return boilerplate_description_;
   }
 
   // Populate the boilerplate description.
@@ -1380,7 +1375,7 @@ class ArrayLiteral final : public AggregateLiteral {
   }
 
   int first_spread_index_;
-  HandleOrOffThreadHandle<ArrayBoilerplateDescription> boilerplate_description_;
+  Handle<ArrayBoilerplateDescription> boilerplate_description_;
   ZonePtrList<Expression> values_;
 };
 
@@ -2084,9 +2079,8 @@ class FunctionLiteral final : public Expression {
   // Empty handle means that the function does not have a shared name (i.e.
   // the name will be set dynamically after creation of the function closure).
   template <typename Isolate>
-  MaybeHandleFor<Isolate, String> GetName(Isolate* isolate) const {
-    return raw_name_ ? raw_name_->AllocateFlat(isolate)
-                     : MaybeHandleFor<Isolate, String>();
+  MaybeHandle<String> GetName(Isolate* isolate) const {
+    return raw_name_ ? raw_name_->AllocateFlat(isolate) : MaybeHandle<String>();
   }
   bool has_shared_name() const { return raw_name_ != nullptr; }
   const AstConsString* raw_name() const { return raw_name_; }
@@ -2154,7 +2148,7 @@ class FunctionLiteral final : public Expression {
     }
     UNREACHABLE();
   }
-  OffThreadHandle<String> GetInferredName(OffThreadIsolate* isolate) const {
+  Handle<String> GetInferredName(OffThreadIsolate* isolate) const {
     DCHECK(inferred_name_.is_null());
     DCHECK_NOT_NULL(raw_inferred_name_);
     return raw_inferred_name_->GetString(isolate);
@@ -2535,8 +2529,7 @@ class GetTemplateObject final : public Expression {
   }
 
   template <typename Isolate>
-  HandleFor<Isolate, TemplateObjectDescription> GetOrBuildDescription(
-      Isolate* isolate);
+  Handle<TemplateObjectDescription> GetOrBuildDescription(Isolate* isolate);
 
  private:
   friend class AstNodeFactory;

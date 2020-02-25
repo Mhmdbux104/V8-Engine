@@ -15,8 +15,19 @@ OffThreadIsolate::OffThreadIsolate(Isolate* isolate)
     : HiddenOffThreadFactory(isolate),
       isolate_(isolate),
       logger_(new OffThreadLogger()),
-      thread_id_(ThreadId::Current()) {}
+      thread_id_(ThreadId::Current()),
+      handle_zone_(std::make_unique<Zone>(isolate->allocator(), ZONE_NAME)) {}
 OffThreadIsolate::~OffThreadIsolate() { delete logger_; }
+
+std::unique_ptr<Zone> OffThreadIsolate::NewHandleZone() {
+  std::unique_ptr<Zone> old_zone = std::move(handle_zone_);
+  handle_zone_ = std::make_unique<Zone>(isolate_->allocator(), ZONE_NAME);
+  return old_zone;
+}
+// Drops the current Handle Zone, setting it to a different zone.
+void OffThreadIsolate::ResetHandleZone(std::unique_ptr<Zone> zone) {
+  handle_zone_ = std::move(zone);
+}
 
 int OffThreadIsolate::GetNextScriptId() { return isolate_->GetNextScriptId(); }
 

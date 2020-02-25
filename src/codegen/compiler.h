@@ -178,9 +178,9 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
   // Create a shared function info object for the given function literal
   // node (the code may be lazily compiled).
   template <typename Isolate>
-  static HandleFor<Isolate, SharedFunctionInfo> GetSharedFunctionInfo(
-      FunctionLiteral* node, HandleFor<Isolate, Script> script,
-      Isolate* isolate);
+  static Handle<SharedFunctionInfo> GetSharedFunctionInfo(FunctionLiteral* node,
+                                                          Handle<Script> script,
+                                                          Isolate* isolate);
 
   // ===========================================================================
   // The following family of methods provides support for OSR. Code generated
@@ -261,9 +261,8 @@ class UnoptimizedCompilationJob : public CompilationJob {
   FinalizeJob(Handle<SharedFunctionInfo> shared_info, Isolate* isolate);
 
   // Finalizes the compile job. Can be called on a background thread.
-  V8_WARN_UNUSED_RESULT Status
-  FinalizeJob(OffThreadHandle<SharedFunctionInfo> shared_info,
-              OffThreadIsolate* isolate);
+  V8_WARN_UNUSED_RESULT Status FinalizeJob(
+      Handle<SharedFunctionInfo> shared_info, OffThreadIsolate* isolate);
 
   void RecordCompilationStats(Isolate* isolate) const;
   void RecordFunctionCompilation(CodeEventListener::LogEventsAndTags tag,
@@ -282,9 +281,8 @@ class UnoptimizedCompilationJob : public CompilationJob {
   virtual Status ExecuteJobImpl() = 0;
   virtual Status FinalizeJobImpl(Handle<SharedFunctionInfo> shared_info,
                                  Isolate* isolate) = 0;
-  virtual Status FinalizeJobImpl(
-      OffThreadHandle<SharedFunctionInfo> shared_info,
-      OffThreadIsolate* isolate) {
+  virtual Status FinalizeJobImpl(Handle<SharedFunctionInfo> shared_info,
+                                 OffThreadIsolate* isolate) {
     UNREACHABLE();
   }
 
@@ -389,7 +387,10 @@ class V8_EXPORT_PRIVATE BackgroundCompileTask {
   }
   LanguageMode language_mode() { return language_mode_; }
   OffThreadIsolate* off_thread_isolate() { return off_thread_isolate_.get(); }
-  OffThreadHandle<SharedFunctionInfo> outer_function_sfi() {
+  SharedFunctionInfo outer_function_sfi() {
+    // Make sure that this is an off-thread object, so that it won't have been
+    // moved by the GC.
+    DCHECK(Heap::InOffThreadSpace(outer_function_sfi_));
     return outer_function_sfi_;
   }
 
@@ -409,7 +410,8 @@ class V8_EXPORT_PRIVATE BackgroundCompileTask {
   // should add some stricter type-safety or DCHECKs to ensure that the user of
   // the task knows this.
   std::unique_ptr<OffThreadIsolate> off_thread_isolate_;
-  OffThreadHandle<SharedFunctionInfo> outer_function_sfi_;
+  // This is a raw pointer to the off-thread allocated SharedFunctionInfo.
+  SharedFunctionInfo outer_function_sfi_;
 
   int stack_size_;
   WorkerThreadRuntimeCallStats* worker_thread_runtime_call_stats_;

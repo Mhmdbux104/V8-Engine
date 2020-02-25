@@ -577,8 +577,8 @@ Token::Value Scanner::ScanTemplateSpan() {
 }
 
 template <typename Isolate>
-HandleFor<Isolate, String> Scanner::SourceUrl(Isolate* isolate) const {
-  HandleFor<Isolate, String> tmp;
+Handle<String> Scanner::SourceUrl(Isolate* isolate) const {
+  Handle<String> tmp;
   if (source_url_.length() > 0) {
     tmp = source_url_.Internalize(isolate);
   }
@@ -586,12 +586,11 @@ HandleFor<Isolate, String> Scanner::SourceUrl(Isolate* isolate) const {
 }
 
 template Handle<String> Scanner::SourceUrl(Isolate* isolate) const;
-template OffThreadHandle<String> Scanner::SourceUrl(
-    OffThreadIsolate* isolate) const;
+template Handle<String> Scanner::SourceUrl(OffThreadIsolate* isolate) const;
 
 template <typename Isolate>
-HandleFor<Isolate, String> Scanner::SourceMappingUrl(Isolate* isolate) const {
-  HandleFor<Isolate, String> tmp;
+Handle<String> Scanner::SourceMappingUrl(Isolate* isolate) const {
+  Handle<String> tmp;
   if (source_mapping_url_.length() > 0) {
     tmp = source_mapping_url_.Internalize(isolate);
   }
@@ -599,7 +598,7 @@ HandleFor<Isolate, String> Scanner::SourceMappingUrl(Isolate* isolate) const {
 }
 
 template Handle<String> Scanner::SourceMappingUrl(Isolate* isolate) const;
-template OffThreadHandle<String> Scanner::SourceMappingUrl(
+template Handle<String> Scanner::SourceMappingUrl(
     OffThreadIsolate* isolate) const;
 
 bool Scanner::ScanDigitsWithNumericSeparators(bool (*predicate)(uc32 ch),

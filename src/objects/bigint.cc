@@ -46,14 +46,13 @@ class MutableBigInt : public FreshlyAllocatedBigInt {
   // Bottleneck for converting MutableBigInts to BigInts.
   static MaybeHandle<BigInt> MakeImmutable(MaybeHandle<MutableBigInt> maybe);
   template <typename Isolate = v8::internal::Isolate>
-  static HandleFor<Isolate, BigInt> MakeImmutable(
-      HandleFor<Isolate, MutableBigInt> result);
+  static Handle<BigInt> MakeImmutable(Handle<MutableBigInt> result);
 
   static void Canonicalize(MutableBigInt result);
 
   // Allocation helpers.
   template <typename Isolate>
-  static MaybeHandleFor<Isolate, MutableBigInt> New(
+  static MaybeHandle<MutableBigInt> New(
       Isolate* isolate, int length,
       AllocationType allocation = AllocationType::kYoung);
   static Handle<BigInt> NewFromInt(Isolate* isolate, int value);
@@ -62,7 +61,7 @@ class MutableBigInt : public FreshlyAllocatedBigInt {
   static Handle<MutableBigInt> Copy(Isolate* isolate,
                                     Handle<BigIntBase> source);
   template <typename Isolate>
-  static HandleFor<Isolate, BigInt> Zero(Isolate* isolate) {
+  static Handle<BigInt> Zero(Isolate* isolate) {
     // TODO(jkummerow): Consider caching a canonical zero-BigInt.
     return MakeImmutable<Isolate>(New(isolate, 0).ToHandleChecked());
   }
@@ -70,11 +69,6 @@ class MutableBigInt : public FreshlyAllocatedBigInt {
   static Handle<MutableBigInt> Cast(Handle<FreshlyAllocatedBigInt> bigint) {
     SLOW_DCHECK(bigint->IsBigInt());
     return Handle<MutableBigInt>::cast(bigint);
-  }
-  static OffThreadHandle<MutableBigInt> Cast(
-      OffThreadHandle<FreshlyAllocatedBigInt> bigint) {
-    SLOW_DCHECK(bigint->IsBigInt());
-    return OffThreadHandle<MutableBigInt>::cast(bigint);
   }
   static MutableBigInt cast(Object o) {
     SLOW_DCHECK(o.IsBigInt());
@@ -247,7 +241,7 @@ NEVER_READ_ONLY_SPACE_IMPL(MutableBigInt)
 #include "src/objects/object-macros-undef.h"
 
 template <typename T, typename Isolate>
-MaybeHandleFor<Isolate, T> ThrowBigIntTooBig(Isolate* isolate) {
+MaybeHandle<T> ThrowBigIntTooBig(Isolate* isolate) {
   // If the result of a BigInt computation is truncated to 64 bit, Turbofan
   // can sometimes truncate intermediate results already, which can prevent
   // those from exceeding the maximum length, effectively preventing a
@@ -261,12 +255,12 @@ MaybeHandleFor<Isolate, T> ThrowBigIntTooBig(Isolate* isolate) {
 }
 
 template <typename Isolate>
-MaybeHandleFor<Isolate, MutableBigInt> MutableBigInt::New(
-    Isolate* isolate, int length, AllocationType allocation) {
+MaybeHandle<MutableBigInt> MutableBigInt::New(Isolate* isolate, int length,
+                                              AllocationType allocation) {
   if (length > BigInt::kMaxLength) {
     return ThrowBigIntTooBig<MutableBigInt>(isolate);
   }
-  HandleFor<Isolate, MutableBigInt> result =
+  Handle<MutableBigInt> result =
       Cast(isolate->factory()->NewBigInt(length, allocation));
   result->initialize_bitfield(false, length);
 #if DEBUG
@@ -378,16 +372,15 @@ void MutableBigInt::InitializeDigits(int length, byte value) {
 
 MaybeHandle<BigInt> MutableBigInt::MakeImmutable(
     MaybeHandle<MutableBigInt> maybe) {
-  HandleFor<Isolate, MutableBigInt> result;
-  if (!maybe.ToHandle(&result)) return MaybeHandleFor<Isolate, BigInt>();
+  Handle<MutableBigInt> result;
+  if (!maybe.ToHandle(&result)) return MaybeHandle<BigInt>();
   return MakeImmutable(result);
 }
 
 template <typename Isolate>
-HandleFor<Isolate, BigInt> MutableBigInt::MakeImmutable(
-    HandleFor<Isolate, MutableBigInt> result) {
+Handle<BigInt> MutableBigInt::MakeImmutable(Handle<MutableBigInt> result) {
   MutableBigInt::Canonicalize(*result);
-  return HandleFor<Isolate, BigInt>::cast(result);
+  return Handle<BigInt>::cast(result);
 }
 
 void MutableBigInt::Canonicalize(MutableBigInt result) {
@@ -419,11 +412,11 @@ void MutableBigInt::Canonicalize(MutableBigInt result) {
 }
 
 template <typename Isolate>
-HandleFor<Isolate, BigInt> BigInt::Zero(Isolate* isolate) {
+Handle<BigInt> BigInt::Zero(Isolate* isolate) {
   return MutableBigInt::Zero(isolate);
 }
 template Handle<BigInt> BigInt::Zero<Isolate>(Isolate* isolate);
-template OffThreadHandle<BigInt> BigInt::Zero<OffThreadIsolate>(
+template Handle<BigInt> BigInt::Zero<OffThreadIsolate>(
     OffThreadIsolate* isolate);
 
 Handle<BigInt> BigInt::UnaryMinus(Isolate* isolate, Handle<BigInt> x) {
@@ -1925,7 +1918,7 @@ static const int kBitsPerCharTableShift = 5;
 static const size_t kBitsPerCharTableMultiplier = 1u << kBitsPerCharTableShift;
 
 template <typename Isolate>
-MaybeHandleFor<Isolate, FreshlyAllocatedBigInt> BigInt::AllocateFor(
+MaybeHandle<FreshlyAllocatedBigInt> BigInt::AllocateFor(
     Isolate* isolate, int radix, int charcount, ShouldThrow should_throw,
     AllocationType allocation) {
   DCHECK(2 <= radix && radix <= 36);
@@ -1941,7 +1934,7 @@ MaybeHandleFor<Isolate, FreshlyAllocatedBigInt> BigInt::AllocateFor(
       // Divide by kDigitsBits, rounding up.
       int length = static_cast<int>((bits_min + kDigitBits - 1) / kDigitBits);
       if (length <= kMaxLength) {
-        HandleFor<Isolate, MutableBigInt> result =
+        Handle<MutableBigInt> result =
             MutableBigInt::New(isolate, length, allocation).ToHandleChecked();
         result->InitializeDigits(length);
         return result;
@@ -1952,30 +1945,28 @@ MaybeHandleFor<Isolate, FreshlyAllocatedBigInt> BigInt::AllocateFor(
   if (should_throw == kThrowOnError) {
     return ThrowBigIntTooBig<FreshlyAllocatedBigInt>(isolate);
   } else {
-    return MaybeHandleFor<Isolate, FreshlyAllocatedBigInt>();
+    return MaybeHandle<FreshlyAllocatedBigInt>();
   }
 }
 template MaybeHandle<FreshlyAllocatedBigInt> BigInt::AllocateFor<Isolate>(
     Isolate* isolate, int radix, int charcount, ShouldThrow should_throw,
     AllocationType allocation);
-template OffThreadHandle<FreshlyAllocatedBigInt>
+template MaybeHandle<FreshlyAllocatedBigInt>
 BigInt::AllocateFor<OffThreadIsolate>(OffThreadIsolate* isolate, int radix,
                                       int charcount, ShouldThrow should_throw,
                                       AllocationType allocation);
 
 template <typename Isolate>
-HandleFor<Isolate, BigInt> BigInt::Finalize(
-    HandleFor<Isolate, FreshlyAllocatedBigInt> x, bool sign) {
-  HandleFor<Isolate, MutableBigInt> bigint =
-      HandleFor<Isolate, MutableBigInt>::cast(x);
+Handle<BigInt> BigInt::Finalize(Handle<FreshlyAllocatedBigInt> x, bool sign) {
+  Handle<MutableBigInt> bigint = Handle<MutableBigInt>::cast(x);
   bigint->set_sign(sign);
   return MutableBigInt::MakeImmutable<Isolate>(bigint);
 }
 
 template Handle<BigInt> BigInt::Finalize<Isolate>(
     Handle<FreshlyAllocatedBigInt>, bool);
-template OffThreadHandle<BigInt> BigInt::Finalize<OffThreadIsolate>(
-    OffThreadHandle<FreshlyAllocatedBigInt>, bool);
+template Handle<BigInt> BigInt::Finalize<OffThreadIsolate>(
+    Handle<FreshlyAllocatedBigInt>, bool);
 
 // The serialization format MUST NOT CHANGE without updating the format
 // version in value-serializer.cc!

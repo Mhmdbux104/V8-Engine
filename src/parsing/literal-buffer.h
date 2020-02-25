@@ -5,7 +5,6 @@
 #ifndef V8_PARSING_LITERAL_BUFFER_H_
 #define V8_PARSING_LITERAL_BUFFER_H_
 
-#include "src/handles/handle-for.h"
 #include "src/strings/unicode-decoder.h"
 #include "src/utils/vector.h"
 
@@ -65,7 +64,7 @@ class LiteralBuffer final {
   }
 
   template <typename Isolate>
-  HandleFor<Isolate, String> Internalize(Isolate* isolate) const;
+  Handle<String> Internalize(Isolate* isolate) const;
 
  private:
   static const int kInitialCapacity = 16;

@@ -38,10 +38,10 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
 
   void GenerateBytecode(uintptr_t stack_limit);
   template <typename Isolate>
-  HandleFor<Isolate, BytecodeArray> FinalizeBytecode(
-      Isolate* isolate, HandleFor<Isolate, Script> script);
+  Handle<BytecodeArray> FinalizeBytecode(Isolate* isolate,
+                                         Handle<Script> script);
   template <typename Isolate>
-  HandleFor<Isolate, ByteArray> FinalizeSourcePositionTable(Isolate* isolate);
+  Handle<ByteArray> FinalizeSourcePositionTable(Isolate* isolate);
 
 #ifdef DEBUG
   int CheckBytecodeMatches(BytecodeArray bytecode);
@@ -164,8 +164,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
 
   void GenerateBytecodeBody();
   template <typename Isolate>
-  void AllocateDeferredConstants(Isolate* isolate,
-                                 HandleFor<Isolate, Script> script);
+  void AllocateDeferredConstants(Isolate* isolate, Handle<Script> script);
 
   DEFINE_AST_VISITOR_SUBCLASS_MEMBERS();
 
