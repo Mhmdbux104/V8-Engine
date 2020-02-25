@@ -1,0 +1,301 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b375d61_daf99695",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T15:35:50Z",
+      "side": 1,
+      "message": "You can get this from the bytecode_generator",
+      "range": {
+        "startLine": 958,
+        "startChar": 28,
+        "endLine": 958,
+        "endChar": 71
+      },
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5e59451_bfbb3319",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T15:35:50Z",
+      "side": 1,
+      "message": "Let\u0027s just make this a nullable pointer and pass parent_loop_ directly",
+      "range": {
+        "startLine": 964,
+        "startChar": 22,
+        "endLine": 965,
+        "endChar": 50
+      },
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1fb1ef3_2ea04807",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T15:35:50Z",
+      "side": 1,
+      "message": "nit - just get()",
+      "range": {
+        "startLine": 971,
+        "startChar": 14,
+        "endLine": 971,
+        "endChar": 32
+      },
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e96ce9c_671d69c7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T15:35:50Z",
+      "side": 1,
+      "message": "Just inline this please",
+      "range": {
+        "startLine": 975,
+        "startChar": 7,
+        "endLine": 975,
+        "endChar": 26
+      },
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f327f79b_6eb763a4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1874,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T15:35:50Z",
+      "side": 1,
+      "message": "Let\u0027s just use loop_builder_scope.get() here and below, so that this reference doesn\u0027t get used after becoming stale in the false case below.",
+      "range": {
+        "startLine": 1874,
+        "startChar": 15,
+        "endLine": 1874,
+        "endChar": 28
+      },
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9401bd06_e2ace4c8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T15:35:50Z",
+      "side": 1,
+      "message": "Please just make the loop_builder_scope a base::Optional\u003cloop_builder_scope\u003e ...  and do loop_builder_scope.reset() here",
+      "range": {
+        "startLine": 1878,
+        "startChar": 4,
+        "endLine": 1878,
+        "endChar": 42
+      },
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e5ab4a7_8d5accf3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T15:35:50Z",
+      "side": 1,
+      "message": "Again, I would avoid the extra variable if we can make it succinct to just get it from the scope",
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecd16863_7eb9a2eb",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T15:35:50Z",
+      "side": 1,
+      "message": "alphabetical (and fix OptionalChainNullLabelScope too please)",
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fff7e07c_9b236d7c",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T15:35:50Z",
+      "side": 1,
+      "message": "Could we move this into LoopBuilderScope and use that to pass the loop_depth to the LoopBuilder\u0027s constructor (rather than the JumpToHeader function)? This can be a followup. Could you move loop_depth_ below current_loop_ for now though.",
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "522bbc17_13e8847f",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T15:35:50Z",
+      "side": 1,
+      "message": "Can you briefly explain why here",
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40c52178_401bde2c",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T15:35:50Z",
+      "side": 1,
+      "message": "newline above",
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca4031d0_59296476",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T15:35:50Z",
+      "side": 1,
+      "message": "Update comment to specify why this is necessary, not how it is used in the implementation.",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 12
+      },
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89ce90a5_3c5553d7",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T15:35:50Z",
+      "side": 1,
+      "message": "JumpToLoopEnd",
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "006c1708_5ec06b36",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T15:35:50Z",
+      "side": 1,
+      "message": "newline",
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e35ff602_118331ed",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T15:35:50Z",
+      "side": 1,
+      "message": "As discussed lets make this BytecodeLabels. Also please add a comment for this field to specify what it represents.",
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
