@@ -34,6 +34,24 @@
       "revId": "c74b79f678eb38245a8225f19d1c635458800ee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b1d049a_81a5ddb2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2020-02-25T08:58:23Z",
+      "side": 1,
+      "message": "Ping, should I change this still? From the code referenced above, the value would not take up more than 8 bits (unless JSObject::kMaxInObjectProperties changes)",
+      "parentUuid": "4e584f44_9e2f6046",
+      "revId": "c74b79f678eb38245a8225f19d1c635458800ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
