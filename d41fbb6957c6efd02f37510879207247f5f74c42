@@ -281,6 +281,24 @@
       "revId": "d41fbb6957c6efd02f37510879207247f5f74c42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f042756_a48ade55",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T15:36:46Z",
+      "side": 1,
+      "message": "SGTM for now",
+      "parentUuid": "76a23e1b_26be7d85",
+      "revId": "d41fbb6957c6efd02f37510879207247f5f74c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
