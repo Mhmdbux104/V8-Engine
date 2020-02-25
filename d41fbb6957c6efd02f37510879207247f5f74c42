@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "42443199_e315fd72",
+        "filename": "src/ast/ast-value-factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-25T15:32:55Z",
+      "side": 1,
+      "message": "Right now the refactor is based on this CL (https://crrev.com/c/2071865) since I was racing towards making this implementation ready for initial benchmarking. If the latter is ok\u0027ed by the major stakeholders (yourself included) then I can reorder them.",
+      "parentUuid": "7f2d0091_b813e0ac",
+      "revId": "d41fbb6957c6efd02f37510879207247f5f74c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5cf6048_46eb0d90",
         "filename": "src/codegen/compiler.h",
         "patchSetId": 5
@@ -242,6 +260,24 @@
       "side": 1,
       "message": "Given the comment about moving the ParseInfo, maybe now this would be possible?",
       "parentUuid": "5feb44ef_eaa595c8",
+      "revId": "d41fbb6957c6efd02f37510879207247f5f74c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76a23e1b_26be7d85",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-25T15:32:55Z",
+      "side": 1,
+      "message": "Taking a closer look at this, it\u0027s a bit tricky since parts of the ParseInfo are used off-thread, some on the main thread, and some on both. Looks like we have an OffThreadParseInfoScope to deal with some of these issues, but that\u0027s no longer quite enough if we start off initializing on a background thread.\n\nWhat I could do for now is replace this bool with setting set_ast_string_constants to off_thread_ast_string_constants in OffThreadParseInfoScope?",
+      "parentUuid": "565e7668_c3ef903c",
       "revId": "d41fbb6957c6efd02f37510879207247f5f74c42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
