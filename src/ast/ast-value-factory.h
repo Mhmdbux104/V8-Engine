@@ -254,6 +254,8 @@ class AstBigInt {
 class AstStringConstants final {
  public:
   AstStringConstants(Isolate* isolate, uint64_t hash_seed);
+  AstStringConstants(ReadOnlyRoots roots, AccountingAllocator* allocator,
+                     uint64_t hash_seed);
 
 #define F(name, str) \
   const AstRawString* name##_string() const { return name##_string_; }

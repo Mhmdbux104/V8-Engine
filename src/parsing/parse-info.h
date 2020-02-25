@@ -42,8 +42,9 @@ class Zone;
 class V8_EXPORT_PRIVATE ParseInfo {
  public:
   explicit ParseInfo(AccountingAllocator* zone_allocator);
-  explicit ParseInfo(Isolate*);
-  ParseInfo(Isolate*, AccountingAllocator* zone_allocator);
+  explicit ParseInfo(Isolate*, bool off_thread_constants = false);
+  ParseInfo(Isolate*, AccountingAllocator* zone_allocator,
+            bool off_thread_constants = false);
   ParseInfo(Isolate* isolate, Script script);
   ParseInfo(Isolate* isolate, SharedFunctionInfo shared);
 

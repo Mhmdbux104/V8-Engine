@@ -1398,6 +1398,16 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return ast_string_constants_;
   }
 
+  // This is an ugly hack caused by OffThreadHandles. Because the
+  // AstStringConstants contain already internalized AstRawStrings, those
+  // strings hold real Handles to the string roots. However, when off-thread, we
+  // assume that internalized AstRawStrings hold OffThreadHandles, not Handles.
+  // So, we need a second AstStringConstants structure with OffThreadHandles
+  // for the off-thread finalization.
+  const AstStringConstants* off_thread_ast_string_constants() const {
+    return off_thread_ast_string_constants_;
+  }
+
   interpreter::Interpreter* interpreter() const { return interpreter_; }
 
   compiler::PerIsolateCompilerCache* compiler_cache() const {
@@ -1739,6 +1749,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   std::unique_ptr<CodeEventDispatcher> code_event_dispatcher_;
 
   const AstStringConstants* ast_string_constants_ = nullptr;
+  const AstStringConstants* off_thread_ast_string_constants_ = nullptr;
 
   interpreter::Interpreter* interpreter_ = nullptr;
 

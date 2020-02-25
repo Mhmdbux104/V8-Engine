@@ -3024,16 +3024,24 @@ void Parser::InsertSloppyBlockFunctionVarBindings(DeclarationScope* scope) {
 // ----------------------------------------------------------------------------
 // Parser support
 
-void Parser::HandleSourceURLComments(Isolate* isolate, Handle<Script> script) {
-  Handle<String> source_url = scanner_.SourceUrl(isolate);
+template <typename Isolate>
+void Parser::HandleSourceURLComments(Isolate* isolate,
+                                     HandleFor<Isolate, Script> script) {
+  HandleFor<Isolate, String> source_url = scanner_.SourceUrl(isolate);
   if (!source_url.is_null()) {
     script->set_source_url(*source_url);
   }
-  Handle<String> source_mapping_url = scanner_.SourceMappingUrl(isolate);
+  HandleFor<Isolate, String> source_mapping_url =
+      scanner_.SourceMappingUrl(isolate);
   if (!source_mapping_url.is_null()) {
     script->set_source_mapping_url(*source_mapping_url);
   }
 }
+
+template void Parser::HandleSourceURLComments(Isolate* isolate,
+                                              Handle<Script> script);
+template void Parser::HandleSourceURLComments(OffThreadIsolate* isolate,
+                                              OffThreadHandle<Script> script);
 
 void Parser::UpdateStatistics(Isolate* isolate, Handle<Script> script) {
   // Move statistics to Isolate.
