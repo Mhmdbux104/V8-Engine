@@ -69,6 +69,24 @@
       "revId": "e2c058e0762b4aab3e0c658d9b28a299f23634f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ab7dab1_f79d5631",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T15:46:34Z",
+      "side": 1,
+      "message": "Hmm, I\u0027m a bit worried that this is a bit of a brittle performance improvement if it disappears when we refactor it like this. Do you have any idea what is the main thing that improved performance? I would have thought it was the multi-pushing of optimized_out which should still be happening with the lambda appraoch.",
+      "parentUuid": "8fa85551_6e48938a",
+      "revId": "e2c058e0762b4aab3e0c658d9b28a299f23634f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
