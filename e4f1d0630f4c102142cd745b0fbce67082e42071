@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "99fe5874_6260aca8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T10:09:46Z",
+      "side": 1,
+      "message": "I would like to separate this out into a followup change, the reason being that nothing will use the loop\u0027s stmt-\u003eposition() after this is removed, and I\u0027m not sure if this will cause some test failures in the Blink side LayoutTests, so I\u0027d like to make that a seperate change so it can be easily reverted if there are problems found on the roll.",
+      "parentUuid": "deb9bb98_b5e05154",
+      "revId": "e4f1d0630f4c102142cd745b0fbce67082e42071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ea4fcb3_e4bfad19",
         "filename": "test/cctest/interpreter/bytecode_expectations/ArrayLiterals.golden",
         "patchSetId": 6
