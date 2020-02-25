@@ -1762,10 +1762,10 @@ class RepresentationSelector {
         value_input_count);
     arg_use_info[0] = UseInfo::Word();
     // Propagate representation information from TypeInfo.
-    for (int i = 0; i < value_input_count; i++) {
-      arg_use_info[i] = UseInfoForFastApiCallArgument(
-          c_signature->ArgumentInfo()[i - 1].GetType(), params.feedback());
-      ProcessInput(node, i, arg_use_info[i]);
+    for (int i = 0; i < c_arg_count; i++) {
+      arg_use_info[i + 1] = UseInfoForFastApiCallArgument(
+          c_signature->ArgumentInfo()[i].GetType(), params.feedback());
+      ProcessInput(node, i + 1, arg_use_info[i + 1]);
     }
 
     MachineType return_type =
