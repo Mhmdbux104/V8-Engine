@@ -279,8 +279,8 @@ Token::Value Scanner::SkipMultiLineComment() {
         if (V8_UNLIKELY(static_cast<uint32_t>(c0) > kMaxAscii)) {
           return unibrow::IsLineTerminator(c0);
         }
-        uint8_t char_flags = character_scan_flags[c0];
-        return MultilineCommentCharacterNeedsSlowPath(char_flags);
+        //        uint8_t char_flags = character_scan_flags[c0];
+        return multiline_comment_character_needs_slow_path[c0];
       });
 
       while (c0_ == '*') {
@@ -453,8 +453,8 @@ Token::Value Scanner::ScanString() {
         AddLiteralChar(c0);
         return false;
       }
-      uint8_t char_flags = character_scan_flags[c0];
-      if (MayTerminateString(char_flags)) return true;
+      //      uint8_t char_flags = character_scan_flags[c0];
+      if (string_terminator[c0]) return true;
       AddLiteralChar(c0);
       return false;
     });
