@@ -152,6 +152,29 @@
     },
     {
       "key": {
+        "uuid": "d3221ba8_7ce7ad7b",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-25T10:10:07Z",
+      "side": 1,
+      "message": "we have DCHECK_NULL and DCHECK_NOT_NULL for these cases.",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 13
+      },
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d26dc918_fa3da468",
         "filename": "src/interpreter/control-flow-builders.cc",
         "patchSetId": 12
@@ -197,6 +220,24 @@
       "writtenOn": "2020-02-25T09:44:06Z",
       "side": 1,
       "message": "It feels like the explanatory part of the comment is missing here (right now this only repeats the condition in the line just above). Please explain briefly why \u0027JumpToHeader\u0027 now actually jumps to the parent loop end. \n\nSince this no longer jumps to the header, should the function be renamed?",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e84d5e3f_af9e1e81",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-25T10:10:07Z",
+      "side": 1,
+      "message": "+1 to a better comment, but I think we should keep the naming as-is -- this is still an indirect jump to the loop header.",
+      "parentUuid": "386ee3e8_a8220e07",
       "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
