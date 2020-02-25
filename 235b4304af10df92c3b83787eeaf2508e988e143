@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "818f27c9_0b64b769",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-25T14:50:22Z",
+      "side": 1,
+      "message": "Rephrased it.\nI purposefully didn\u0027t include bytecodes since StackChecks are explicit and at the beginning of loops (i.e no nested loops) until follow-up CLs land.",
+      "parentUuid": "05e4ede8_57979821",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b70f9c57_1cb507ba",
         "filename": "src/interpreter/bytecode-generator.h",
         "patchSetId": 12
@@ -50,6 +68,42 @@
       "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebe85d74_fee6fefb",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-25T14:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b70f9c57_1cb507ba",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb9a157f_2a0906a0",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-25T14:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c89e7ae5_8206a4e1",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -103,6 +157,24 @@
       "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3139b1a0_44c851c2",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-25T14:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd94f4d4_45dbfb0a",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -170,6 +242,24 @@
     },
     {
       "key": {
+        "uuid": "ec62daef_7bbdf582",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-25T14:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b109dac_975bbe41",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3221ba8_7ce7ad7b",
         "filename": "src/interpreter/control-flow-builders.cc",
         "patchSetId": 12
@@ -193,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "272789b8_ce8c736e",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-25T14:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3221ba8_7ce7ad7b",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 13
+      },
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d26dc918_fa3da468",
         "filename": "src/interpreter/control-flow-builders.cc",
         "patchSetId": 12
@@ -210,6 +324,24 @@
     },
     {
       "key": {
+        "uuid": "04f76c1e_c3e3ac80",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-25T14:50:22Z",
+      "side": 1,
+      "message": "I thought that was the point of DCHECKing that it wasn\u0027t null: to catch it before we dereference. In any case, this got removed once I created the LoopBuilderScope.",
+      "parentUuid": "d26dc918_fa3da468",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f04275f1_0c788f72",
         "filename": "src/interpreter/control-flow-builders.cc",
         "patchSetId": 12
@@ -224,6 +356,24 @@
       "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff7f3e84_8bd49c60",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-25T14:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f04275f1_0c788f72",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -256,6 +406,24 @@
       "side": 1,
       "message": "+1 to a better comment, but I think we should keep the naming as-is -- this is still an indirect jump to the loop header.",
       "parentUuid": "386ee3e8_a8220e07",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3946ccd0_ac632583",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-25T14:50:22Z",
+      "side": 1,
+      "message": "Re-wrote. WDYT?",
+      "parentUuid": "e84d5e3f_af9e1e81",
       "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -326,6 +494,24 @@
     },
     {
       "key": {
+        "uuid": "165d0634_86387f9d",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-25T14:50:22Z",
+      "side": 1,
+      "message": "Sounds good, looks cleaner this way.",
+      "parentUuid": "c27caf06_596b549a",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "081b0032_523455ae",
         "filename": "src/interpreter/control-flow-builders.h",
         "patchSetId": 12
@@ -366,6 +552,24 @@
     },
     {
       "key": {
+        "uuid": "862f8e3b_4c478cc9",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-25T14:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f998db8_b7f7afb0",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95e42726_4ec916b7",
         "filename": "src/interpreter/control-flow-builders.h",
         "patchSetId": 12
@@ -380,6 +584,24 @@
       "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c779921_19ffe529",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-25T14:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95e42726_4ec916b7",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -400,6 +622,24 @@
     },
     {
       "key": {
+        "uuid": "b2760ce8_ec0bcdfd",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-25T14:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a86363e3_3065f0c9",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f79ae3d8_b0fcebeb",
         "filename": "src/interpreter/control-flow-builders.h",
         "patchSetId": 12
@@ -417,6 +657,24 @@
     },
     {
       "key": {
+        "uuid": "a6497b60_3a043212",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-25T14:50:22Z",
+      "side": 1,
+      "message": "There will be only one BytecodeLabel. Multiple inner loops would either have a different outer loop or a different header offset.\nRenamed.",
+      "parentUuid": "f79ae3d8_b0fcebeb",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9517ead4_4ccdffb6",
         "filename": "src/interpreter/control-flow-builders.h",
         "patchSetId": 12
@@ -431,6 +689,24 @@
       "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb213dbd_ca8164c3",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-25T14:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9517ead4_4ccdffb6",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
