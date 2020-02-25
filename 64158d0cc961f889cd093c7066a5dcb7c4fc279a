@@ -16,6 +16,24 @@
       "revId": "64158d0cc961f889cd093c7066a5dcb7c4fc279a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddadf923_18b3c29d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2551,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-25T18:52:56Z",
+      "side": 1,
+      "message": "Thanks for commenting on this. I was actually wondering why we check both.\nI think for now this is acceptable.",
+      "parentUuid": "e301e7d5_a31ceb58",
+      "revId": "64158d0cc961f889cd093c7066a5dcb7c4fc279a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
