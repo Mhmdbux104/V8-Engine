@@ -165,8 +165,7 @@ CompilationJob::Status UnoptimizedCompilationJob::FinalizeJob(
 }
 
 CompilationJob::Status UnoptimizedCompilationJob::FinalizeJob(
-    OffThreadHandle<SharedFunctionInfo> shared_info,
-    OffThreadIsolate* isolate) {
+    Handle<SharedFunctionInfo> shared_info, OffThreadIsolate* isolate) {
   DisallowHeapAccess no_heap_access;
 
   // Delegate to the underlying implementation.
@@ -178,8 +177,7 @@ CompilationJob::Status UnoptimizedCompilationJob::FinalizeJob(
 void UnoptimizedCompilationJob::RecordCompilationStats(Isolate* isolate) const {
   int code_size;
   if (compilation_info()->has_bytecode_array()) {
-    code_size =
-        compilation_info()->bytecode_array<Isolate>()->SizeIncludingMetadata();
+    code_size = compilation_info()->bytecode_array()->SizeIncludingMetadata();
   } else {
     DCHECK(compilation_info()->has_asm_wasm_data());
     code_size = compilation_info()->asm_wasm_data()->Size();
@@ -199,8 +197,8 @@ void UnoptimizedCompilationJob::RecordFunctionCompilation(
     Isolate* isolate) const {
   Handle<AbstractCode> abstract_code;
   if (compilation_info()->has_bytecode_array()) {
-    abstract_code = Handle<AbstractCode>::cast(
-        compilation_info()->bytecode_array<Isolate>());
+    abstract_code =
+        Handle<AbstractCode>::cast(compilation_info()->bytecode_array());
   } else {
     DCHECK(compilation_info()->has_asm_wasm_data());
     abstract_code =
@@ -435,8 +433,8 @@ void InstallUnoptimizedCode(UnoptimizedCompilationInfo* compilation_info,
       shared_info->set_is_asm_wasm_broken(true);
     }
 
-    InstallBytecodeArray(compilation_info->bytecode_array<Isolate>(),
-                         shared_info, parse_info, isolate);
+    InstallBytecodeArray(compilation_info->bytecode_array(), shared_info,
+                         parse_info, isolate);
 
     Handle<FeedbackMetadata> feedback_metadata = FeedbackMetadata::New(
         isolate, compilation_info->feedback_vector_spec());
@@ -452,20 +450,19 @@ void InstallUnoptimizedCode(UnoptimizedCompilationInfo* compilation_info,
   if (compilation_info->has_coverage_info() &&
       !shared_info->HasCoverageInfo()) {
     DCHECK(isolate->is_block_code_coverage());
-    isolate->debug()->InstallCoverageInfo(
-        shared_info, compilation_info->coverage_info<Isolate>());
+    isolate->debug()->InstallCoverageInfo(shared_info,
+                                          compilation_info->coverage_info());
   }
 }
 
 void InstallUnoptimizedCode(UnoptimizedCompilationInfo* compilation_info,
-                            OffThreadHandle<SharedFunctionInfo> shared_info,
+                            Handle<SharedFunctionInfo> shared_info,
                             ParseInfo* parse_info, OffThreadIsolate* isolate) {
   DCHECK_EQ(shared_info->language_mode(),
             compilation_info->literal()->language_mode());
 
   // Update the shared function info with the scope info.
-  OffThreadHandle<ScopeInfo> scope_info =
-      compilation_info->scope()->scope_info();
+  Handle<ScopeInfo> scope_info = compilation_info->scope()->scope_info();
   shared_info->set_scope_info(*scope_info);
 
   DCHECK(compilation_info->has_bytecode_array());
@@ -479,29 +476,27 @@ void InstallUnoptimizedCode(UnoptimizedCompilationInfo* compilation_info,
     shared_info->set_is_asm_wasm_broken(true);
   }
 
-  shared_info->set_bytecode_array(
-      *compilation_info->bytecode_array<OffThreadIsolate>());
+  shared_info->set_bytecode_array(*compilation_info->bytecode_array());
 
-  OffThreadHandle<FeedbackMetadata> feedback_metadata =
+  Handle<FeedbackMetadata> feedback_metadata =
       FeedbackMetadata::New(isolate, compilation_info->feedback_vector_spec());
   shared_info->set_feedback_metadata(*feedback_metadata);
 
   DCHECK(!compilation_info->has_coverage_info());
 }
 
-template <typename Isolate>
-void EnsureSharedFunctionInfosArrayOnScript(HandleFor<Isolate, Script> script,
+template <typename LocalIsolate>
+void EnsureSharedFunctionInfosArrayOnScript(Handle<Script> script,
                                             ParseInfo* parse_info,
-                                            Isolate* isolate) {
+                                            LocalIsolate* isolate) {
   DCHECK(parse_info->is_toplevel());
   if (script->shared_function_infos().length() > 0) {
     DCHECK_EQ(script->shared_function_infos().length(),
               parse_info->max_function_literal_id() + 1);
     return;
   }
-  HandleFor<Isolate, WeakFixedArray> infos(
-      isolate->factory()->NewWeakFixedArray(
-          parse_info->max_function_literal_id() + 1, AllocationType::kOld));
+  Handle<WeakFixedArray> infos(isolate->factory()->NewWeakFixedArray(
+      parse_info->max_function_literal_id() + 1, AllocationType::kOld));
   script->set_shared_function_infos(*infos);
 }
 
@@ -552,8 +547,7 @@ CompilationJob::Status FinalizeUnoptimizedCompilationJob(
 }
 
 CompilationJob::Status FinalizeUnoptimizedCompilationJob(
-    UnoptimizedCompilationJob* job,
-    OffThreadHandle<SharedFunctionInfo> shared_info,
+    UnoptimizedCompilationJob* job, Handle<SharedFunctionInfo> shared_info,
     OffThreadIsolate* isolate) {
   UnoptimizedCompilationInfo* compilation_info = job->compilation_info();
   ParseInfo* parse_info = job->parse_info();
@@ -696,10 +690,10 @@ MaybeHandle<SharedFunctionInfo> GenerateUnoptimizedCodeForToplevel(
   return top_level;
 }
 
-template <typename Isolate>
+template <typename LocalIsolate>
 bool FinalizeUnoptimizedCode(
-    ParseInfo* parse_info, Isolate* isolate,
-    HandleFor<Isolate, SharedFunctionInfo> shared_info,
+    ParseInfo* parse_info, LocalIsolate* isolate,
+    Handle<SharedFunctionInfo> shared_info,
     UnoptimizedCompilationJob* outer_function_job,
     UnoptimizedCompilationJobList* inner_function_jobs) {
   // TODO(leszeks): Re-enable.
@@ -717,12 +711,11 @@ bool FinalizeUnoptimizedCode(
     return false;
   }
 
-  HandleFor<Isolate, Script> script(Script::cast(shared_info->script()),
-                                    isolate);
+  Handle<Script> script(Script::cast(shared_info->script()), isolate);
 
   // Finalize the inner functions' compilation jobs.
   for (auto&& inner_job : *inner_function_jobs) {
-    HandleFor<Isolate, SharedFunctionInfo> inner_shared_info =
+    Handle<SharedFunctionInfo> inner_shared_info =
         Compiler::GetSharedFunctionInfo(
             inner_job->compilation_info()->literal(), script, isolate);
     // The inner function might be compiled already if compiling for debug.
@@ -1024,16 +1017,15 @@ void FinalizeScriptCompilation(Isolate* isolate, Handle<Script> script,
   }
 }
 
-void FinalizeScriptCompilation(OffThreadIsolate* isolate,
-                               OffThreadHandle<Script> script,
+void FinalizeScriptCompilation(OffThreadIsolate* isolate, Handle<Script> script,
                                ParseInfo* parse_info) {
   script->set_compilation_state(Script::COMPILATION_STATE_COMPILED);
   DCHECK(!parse_info->parallel_tasks());
 }
 
-template <typename Isolate>
-MaybeHandleFor<Isolate, SharedFunctionInfo> FinalizeTopLevel(
-    ParseInfo* parse_info, HandleFor<Isolate, Script> script, Isolate* isolate,
+template <typename LocalIsolate>
+MaybeHandle<SharedFunctionInfo> FinalizeTopLevel(
+    ParseInfo* parse_info, Handle<Script> script, LocalIsolate* isolate,
     UnoptimizedCompilationJob* outer_function_job,
     UnoptimizedCompilationJobList* inner_function_jobs) {
   // Internalize ast values onto the heap.
@@ -1044,14 +1036,14 @@ MaybeHandleFor<Isolate, SharedFunctionInfo> FinalizeTopLevel(
   EnsureSharedFunctionInfosArrayOnScript(script, parse_info, isolate);
   DCHECK_EQ(kNoSourcePosition,
             parse_info->literal()->function_token_position());
-  HandleFor<Isolate, SharedFunctionInfo> shared_info =
+  Handle<SharedFunctionInfo> shared_info =
       isolate->factory()->NewSharedFunctionInfoForLiteral(parse_info->literal(),
                                                           script, true);
 
   // Finalize compilation of the unoptimized bytecode or asm-js data.
   if (!FinalizeUnoptimizedCode(parse_info, isolate, shared_info,
                                outer_function_job, inner_function_jobs)) {
-    return MaybeHandleFor<Isolate, SharedFunctionInfo>();
+    return MaybeHandle<SharedFunctionInfo>();
   }
 
   FinalizeScriptCompilation(isolate, script, parse_info);
@@ -1124,7 +1116,7 @@ std::unique_ptr<UnoptimizedCompilationJob> CompileOnBackgroundThread(
 
 BackgroundCompileTask::BackgroundCompileTask(ScriptStreamingData* streamed_data,
                                              Isolate* isolate)
-    : info_(new ParseInfo(isolate, FLAG_finalize_streaming_on_background)),
+    : info_(new ParseInfo(isolate)),
       off_thread_isolate_(FLAG_finalize_streaming_on_background
                               ? new OffThreadIsolate(isolate)
                               : nullptr),
@@ -1254,23 +1246,31 @@ void BackgroundCompileTask::Run() {
     if (FLAG_finalize_streaming_on_background) {
       TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                    "V8.FinalizeCodeBackground");
+
+      OffThreadHandleScope handle_scope(off_thread_isolate_.get());
+
       // We don't have the script source or the script origin yet, so use a few
       // default values for them. These will be fixed up during the main-thread
       // merge.
-      OffThreadHandle<Script> script = info_->CreateScript(
+      Handle<Script> script = info_->CreateScript(
           off_thread_isolate_.get(),
           off_thread_isolate_->factory()->empty_string(), ScriptOriginOptions(),
           REPLMode::kNo, NOT_NATIVES_CODE);
 
-      outer_function_sfi_ =
+      Handle<SharedFunctionInfo> outer_function_sfi =
           FinalizeTopLevel(info_.get(), script, off_thread_isolate_.get(),
-                           outer_function_job_.get(), &inner_function_jobs_);
+                           outer_function_job_.get(), &inner_function_jobs_)
+              .ToHandleChecked();
 
       parser_->HandleSourceURLComments(off_thread_isolate_.get(), script);
 
       TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                    "V8.FinalizeCodeBackground.Finish");
-      off_thread_isolate_->factory()->FinishOffThread();
+      off_thread_isolate_->FinishOffThread();
+
+      // Off-thread handles will become invalid after the handle scope closes,
+      // so save the raw object here.
+      outer_function_sfi_ = *outer_function_sfi;
 
       TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                    "V8.FinalizeCodeBackground.ReleaseParser");
@@ -1395,9 +1395,8 @@ bool Compiler::CollectSourcePositions(Isolate* isolate,
   // table set on it as well.
   if (shared_info->HasDebugInfo() &&
       shared_info->GetDebugInfo().HasInstrumentedBytecodeArray()) {
-    ByteArray source_position_table = job->compilation_info()
-                                          ->bytecode_array<Isolate>()
-                                          ->SourcePositionTable();
+    ByteArray source_position_table =
+        job->compilation_info()->bytecode_array()->SourcePositionTable();
     shared_info->GetDebugBytecodeArray().set_source_position_table(
         source_position_table);
   }
@@ -2366,7 +2365,7 @@ Compiler::GetSharedFunctionInfoForStreamedScript(
                    "V8.OffThreadFinalization.Publish");
 
       Handle<SharedFunctionInfo> sfi =
-          handle(*task->outer_function_sfi(), isolate);
+          handle(task->outer_function_sfi(), isolate);
       Handle<Script> script = handle(Script::cast(sfi->script()), isolate);
       task->off_thread_isolate()->factory()->Publish(isolate);
 
@@ -2420,25 +2419,24 @@ Compiler::GetSharedFunctionInfoForStreamedScript(
   return maybe_result;
 }
 
-template <typename Isolate>
-HandleFor<Isolate, SharedFunctionInfo> Compiler::GetSharedFunctionInfo(
-    FunctionLiteral* literal, HandleFor<Isolate, Script> script,
-    Isolate* isolate) {
+template <typename LocalIsolate>
+Handle<SharedFunctionInfo> Compiler::GetSharedFunctionInfo(
+    FunctionLiteral* literal, Handle<Script> script, LocalIsolate* isolate) {
   // Precondition: code has been parsed and scopes have been analyzed.
-  MaybeHandleFor<Isolate, SharedFunctionInfo> maybe_existing;
+  MaybeHandle<SharedFunctionInfo> maybe_existing;
 
   // Find any previously allocated shared function info for the given literal.
   maybe_existing = script->FindSharedFunctionInfo(isolate, literal);
 
   // If we found an existing shared function info, return it.
-  HandleFor<Isolate, SharedFunctionInfo> existing;
+  Handle<SharedFunctionInfo> existing;
   if (maybe_existing.ToHandle(&existing)) {
     // If the function has been uncompiled (bytecode flushed) it will have lost
     // any preparsed data. If we produced preparsed data during this compile for
     // this function, replace the uncompiled data with one that includes it.
     if (literal->produced_preparse_data() != nullptr &&
         existing->HasUncompiledDataWithoutPreparseData()) {
-      HandleFor<Isolate, UncompiledData> existing_uncompiled_data =
+      Handle<UncompiledData> existing_uncompiled_data =
           handle(existing->uncompiled_data(), isolate);
       DCHECK_EQ(literal->start_position(),
                 existing_uncompiled_data->start_position());
@@ -2446,11 +2444,11 @@ HandleFor<Isolate, SharedFunctionInfo> Compiler::GetSharedFunctionInfo(
                 existing_uncompiled_data->end_position());
       // Use existing uncompiled data's inferred name as it may be more
       // accurate than the literal we preparsed.
-      HandleFor<Isolate, String> inferred_name =
+      Handle<String> inferred_name =
           handle(existing_uncompiled_data->inferred_name(), isolate);
-      HandleFor<Isolate, PreparseData> preparse_data =
+      Handle<PreparseData> preparse_data =
           literal->produced_preparse_data()->Serialize(isolate);
-      HandleFor<Isolate, UncompiledData> new_uncompiled_data =
+      Handle<UncompiledData> new_uncompiled_data =
           isolate->factory()->NewUncompiledDataWithPreparseData(
               inferred_name, existing_uncompiled_data->start_position(),
               existing_uncompiled_data->end_position(), preparse_data);
@@ -2460,7 +2458,7 @@ HandleFor<Isolate, SharedFunctionInfo> Compiler::GetSharedFunctionInfo(
   }
 
   // Allocate a shared function info object which will be compiled lazily.
-  HandleFor<Isolate, SharedFunctionInfo> result =
+  Handle<SharedFunctionInfo> result =
       isolate->factory()->NewSharedFunctionInfoForLiteral(literal, script,
                                                           false);
   return result;
@@ -2468,9 +2466,8 @@ HandleFor<Isolate, SharedFunctionInfo> Compiler::GetSharedFunctionInfo(
 
 template Handle<SharedFunctionInfo> Compiler::GetSharedFunctionInfo(
     FunctionLiteral* literal, Handle<Script> script, Isolate* isolate);
-template OffThreadHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfo(
-    FunctionLiteral* literal, OffThreadHandle<Script> script,
-    OffThreadIsolate* isolate);
+template Handle<SharedFunctionInfo> Compiler::GetSharedFunctionInfo(
+    FunctionLiteral* literal, Handle<Script> script, OffThreadIsolate* isolate);
 
 MaybeHandle<Code> Compiler::GetOptimizedCodeForOSR(Handle<JSFunction> function,
                                                    BailoutId osr_offset,

@@ -12,8 +12,8 @@
 namespace v8 {
 namespace internal {
 
-template <typename Isolate>
-HandleFor<Isolate, String> LiteralBuffer::Internalize(Isolate* isolate) const {
+template <typename LocalIsolate>
+Handle<String> LiteralBuffer::Internalize(LocalIsolate* isolate) const {
   if (is_one_byte()) {
     return isolate->factory()->InternalizeString(one_byte_literal());
   }
@@ -21,7 +21,7 @@ HandleFor<Isolate, String> LiteralBuffer::Internalize(Isolate* isolate) const {
 }
 
 template Handle<String> LiteralBuffer::Internalize(Isolate* isolate) const;
-template OffThreadHandle<String> LiteralBuffer::Internalize(
+template Handle<String> LiteralBuffer::Internalize(
     OffThreadIsolate* isolate) const;
 
 int LiteralBuffer::NewCapacity(int min_capacity) {

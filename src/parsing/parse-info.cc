@@ -42,16 +42,13 @@ ParseInfo::ParseInfo(AccountingAllocator* zone_allocator)
       source_range_map_(nullptr),
       literal_(nullptr) {}
 
-ParseInfo::ParseInfo(Isolate* isolate, AccountingAllocator* zone_allocator,
-                     bool off_thread_constants)
+ParseInfo::ParseInfo(Isolate* isolate, AccountingAllocator* zone_allocator)
     : ParseInfo(zone_allocator) {
   set_hash_seed(HashSeed(isolate));
   set_stack_limit(isolate->stack_guard()->real_climit());
   set_runtime_call_stats(isolate->counters()->runtime_call_stats());
   set_logger(isolate->logger());
-  set_ast_string_constants(off_thread_constants
-                               ? isolate->off_thread_ast_string_constants()
-                               : isolate->ast_string_constants());
+  set_ast_string_constants(isolate->ast_string_constants());
   set_collect_source_positions(!FLAG_enable_lazy_source_positions ||
                                isolate->NeedsDetailedOptimizedCodeLineInfo());
   if (!isolate->is_best_effort_code_coverage()) set_coverage_enabled();
@@ -71,8 +68,8 @@ ParseInfo::ParseInfo(Isolate* isolate, AccountingAllocator* zone_allocator,
   set_allow_harmony_top_level_await(FLAG_harmony_top_level_await);
 }
 
-ParseInfo::ParseInfo(Isolate* isolate, bool off_thread_constants)
-    : ParseInfo(isolate, isolate->allocator(), off_thread_constants) {
+ParseInfo::ParseInfo(Isolate* isolate)
+    : ParseInfo(isolate, isolate->allocator()) {
   script_id_ = isolate->GetNextScriptId();
   LOG(isolate, ScriptEvent(Logger::ScriptEventType::kReserveId, script_id_));
 }
@@ -167,13 +164,14 @@ ParseInfo::~ParseInfo() = default;
 
 DeclarationScope* ParseInfo::scope() const { return literal()->scope(); }
 
-template <typename Isolate>
-HandleFor<Isolate, Script> ParseInfo::CreateScript(
-    Isolate* isolate, HandleFor<Isolate, String> source,
-    ScriptOriginOptions origin_options, REPLMode repl_mode,
-    NativesFlag natives) {
+template <typename LocalIsolate>
+Handle<Script> ParseInfo::CreateScript(LocalIsolate* isolate,
+                                       Handle<String> source,
+                                       ScriptOriginOptions origin_options,
+                                       REPLMode repl_mode,
+                                       NativesFlag natives) {
   // Create a script object describing the script to be compiled.
-  HandleFor<Isolate, Script> script;
+  Handle<Script> script;
   if (script_id_ == -1) {
     script = isolate->factory()->NewScript(source);
   } else {
@@ -207,10 +205,11 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
                                            REPLMode repl_mode,
                                            NativesFlag natives);
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
-    OffThreadHandle<Script> ParseInfo::CreateScript(
-        OffThreadIsolate* isolate, OffThreadHandle<String> source,
-        ScriptOriginOptions origin_options, REPLMode repl_mode,
-        NativesFlag natives);
+    Handle<Script> ParseInfo::CreateScript(OffThreadIsolate* isolate,
+                                           Handle<String> source,
+                                           ScriptOriginOptions origin_options,
+                                           REPLMode repl_mode,
+                                           NativesFlag natives);
 
 AstValueFactory* ParseInfo::GetOrCreateAstValueFactory() {
   if (!ast_value_factory_.get()) {
@@ -233,9 +232,9 @@ void ParseInfo::set_character_stream(
   character_stream_.swap(character_stream);
 }
 
-template <typename Isolate>
+template <typename LocalIsolate>
 void ParseInfo::SetFlagsForToplevelCompileFromScript(
-    Isolate* isolate, Script script, bool is_collecting_type_profile) {
+    LocalIsolate* isolate, Script script, bool is_collecting_type_profile) {
   SetFlagsFromScript(isolate, script);
   set_allow_lazy_parsing();
   set_toplevel();
@@ -247,8 +246,8 @@ void ParseInfo::SetFlagsForToplevelCompileFromScript(
   }
 }
 
-template <typename Isolate>
-void ParseInfo::SetFlagsFromScript(Isolate* isolate, Script script) {
+template <typename LocalIsolate>
+void ParseInfo::SetFlagsFromScript(LocalIsolate* isolate, Script script) {
   DCHECK(script_id_ == -1 || script_id_ == script.id());
   script_id_ = script.id();
 
@@ -262,10 +261,10 @@ void ParseInfo::SetFlagsFromScript(Isolate* isolate, Script script) {
 
   if (script.is_wrapped()) {
     // This should only ever happen on the main thread. Convert this templated
-    // handle into a real Handle via HandleOrOffThreadHandle to avoid having to
+    // handle into a real Handle via Handle to avoid having to
     // use template specialization for this.
     DCHECK((std::is_same<Isolate, v8::internal::Isolate>::value));
-    HandleOrOffThreadHandle<FixedArray> wrapped_arguments_handle =
+    Handle<FixedArray> wrapped_arguments_handle =
         handle(script.wrapped_arguments(), isolate);
     set_wrapped_arguments(wrapped_arguments_handle);
   }

@@ -74,9 +74,9 @@ void FeedbackMetadata::SetKind(FeedbackSlot slot, FeedbackSlotKind kind) {
 }
 
 // static
-template <typename Isolate>
-HandleFor<Isolate, FeedbackMetadata> FeedbackMetadata::New(
-    Isolate* isolate, const FeedbackVectorSpec* spec) {
+template <typename LocalIsolate>
+Handle<FeedbackMetadata> FeedbackMetadata::New(LocalIsolate* isolate,
+                                               const FeedbackVectorSpec* spec) {
   auto* factory = isolate->factory();
 
   const int slot_count = spec == nullptr ? 0 : spec->slots();
@@ -98,7 +98,7 @@ HandleFor<Isolate, FeedbackMetadata> FeedbackMetadata::New(
   }
 #endif
 
-  HandleFor<Isolate, FeedbackMetadata> metadata =
+  Handle<FeedbackMetadata> metadata =
       factory->NewFeedbackMetadata(slot_count, closure_feedback_cell_count);
 
   // Initialize the slots. The raw data section has already been pre-zeroed in
@@ -115,7 +115,7 @@ HandleFor<Isolate, FeedbackMetadata> FeedbackMetadata::New(
 
 template Handle<FeedbackMetadata> FeedbackMetadata::New(
     Isolate* isolate, const FeedbackVectorSpec* spec);
-template OffThreadHandle<FeedbackMetadata> FeedbackMetadata::New(
+template Handle<FeedbackMetadata> FeedbackMetadata::New(
     OffThreadIsolate* isolate, const FeedbackVectorSpec* spec);
 
 bool FeedbackMetadata::SpecDiffersFrom(
