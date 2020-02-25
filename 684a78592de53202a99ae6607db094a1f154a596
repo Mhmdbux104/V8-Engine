@@ -22,6 +22,30 @@
       "revId": "684a78592de53202a99ae6607db094a1f154a596",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22883fce_41cfb971",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T15:00:56Z",
+      "side": 1,
+      "message": "Just inline I think, it seems more confusing having it than not, since it sounds like set_current_loop on the LoopBuilderScope, but actually it\u0027s setting it on the bytecode generator.",
+      "parentUuid": "8738564f_b57c3875",
+      "range": {
+        "startLine": 978,
+        "startChar": 2,
+        "endLine": 982,
+        "endChar": 0
+      },
+      "revId": "684a78592de53202a99ae6607db094a1f154a596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
