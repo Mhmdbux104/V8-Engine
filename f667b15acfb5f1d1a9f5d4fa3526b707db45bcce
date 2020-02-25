@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a839f3b4_61399f86",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-02-25T09:01:32Z",
+      "side": 1,
+      "message": "This doesn\u0027t need ReinterpretCast, UncheckedCast should do it. Also below.",
+      "range": {
+        "startLine": 602,
+        "startChar": 11,
+        "endLine": 602,
+        "endChar": 26
+      },
+      "revId": "f667b15acfb5f1d1a9f5d4fa3526b707db45bcce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
