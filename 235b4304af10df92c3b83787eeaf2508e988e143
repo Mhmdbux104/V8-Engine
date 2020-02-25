@@ -88,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "fd94f4d4_45dbfb0a",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-25T12:42:39Z",
+      "side": 1,
+      "message": "Consistency - all the other variables are initialized in the constructor, so we should continue that for this class. I prefer to have all initialization in the same place, so either all in the declarations if they are trivial, or all in the constructor.",
+      "parentUuid": "9e5353a1_abfffc84",
+      "revId": "235b4304af10df92c3b83787eeaf2508e988e143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "766a7df0_49fdd133",
         "filename": "src/interpreter/control-flow-builders.cc",
         "patchSetId": 12
