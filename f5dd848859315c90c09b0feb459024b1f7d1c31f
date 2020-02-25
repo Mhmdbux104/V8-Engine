@@ -70,6 +70,24 @@
       "revId": "f5dd848859315c90c09b0feb459024b1f7d1c31f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a819d31a_df2d10af",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-25T18:16:58Z",
+      "side": 1,
+      "message": "A Vector\u003cconst char\u003e just points to memory it does not own, in this case into the wire bytes. This is similar to a std::span or std::string_view.\n\nIn order to prepend something, you need to copy it into a temporary string. This is one additional copy on the C++ side, but we save the creation of the cons string, which lives on the JS heap for much longer.\n\nIn C++, creating the copy would be something like this:\nstd::string full_name(\"$\");\nfull_name.append(name.begin(), name.end());\n...NewStringFromUtf8(VectorOf(full_name));",
+      "parentUuid": "fa26bf7d_0992c5cd",
+      "revId": "f5dd848859315c90c09b0feb459024b1f7d1c31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
