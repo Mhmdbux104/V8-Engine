@@ -27,11 +27,8 @@ struct NodeCache<Key, Hash, Pred>::Entry {
   Node* value_;
 };
 
-
 template <typename Key, typename Hash, typename Pred>
-bool NodeCache<Key, Hash, Pred>::Resize(Zone* zone) {
-  if (size_ >= max_) return false;  // Don't grow past the maximum size.
-
+void NodeCache<Key, Hash, Pred>::Resize(Zone* zone) {
   // Allocate a new block of entries 4x the size.
   Entry* old_entries = entries_;
   size_t old_size = size_ + kLinearProbe;
@@ -57,9 +54,7 @@ bool NodeCache<Key, Hash, Pred>::Resize(Zone* zone) {
       }
     }
   }
-  return true;
 }
-
 
 template <typename Key, typename Hash, typename Pred>
 Node** NodeCache<Key, Hash, Pred>::Find(Zone* zone, Key key) {
@@ -88,14 +83,8 @@ Node** NodeCache<Key, Hash, Pred>::Find(Zone* zone, Key key) {
       }
     }
 
-    if (!Resize(zone)) break;  // Don't grow past the maximum size.
+    Resize(zone);
   }
-
-  // If resized to maximum and still didn't find space, overwrite an entry.
-  Entry* entry = &entries_[hash & (size_ - 1)];
-  entry->key_ = key;
-  entry->value_ = nullptr;
-  return &entry->value_;
 }
 
 

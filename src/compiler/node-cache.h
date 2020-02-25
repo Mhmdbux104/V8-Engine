@@ -30,8 +30,7 @@ template <typename Key, typename Hash = base::hash<Key>,
           typename Pred = std::equal_to<Key> >
 class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) NodeCache final {
  public:
-  explicit NodeCache(unsigned max = 256)
-      : entries_(nullptr), size_(0), max_(max) {}
+  explicit NodeCache() : entries_(nullptr), size_(0) {}
   ~NodeCache() = default;
 
   // Search for node associated with {key} and return a pointer to a memory
@@ -40,8 +39,6 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) NodeCache final {
   // that
   // node. Otherwise it is the responsibility of the caller to fill the entry
   // with a new node.
-  // Note that a previous cache entry may be overwritten if the cache becomes
-  // too full or encounters too many hash collisions.
   Node** Find(Zone* zone, Key key);
 
   // Appends all nodes from this cache to {nodes}.
@@ -52,11 +49,10 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) NodeCache final {
 
   Entry* entries_;  // lazily-allocated hash entries.
   size_t size_;
-  size_t max_;
   Hash hash_;
   Pred pred_;
 
-  bool Resize(Zone* zone);
+  void Resize(Zone* zone);
 
   DISALLOW_COPY_AND_ASSIGN(NodeCache);
 };
