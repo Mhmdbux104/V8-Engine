@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50263051_5cfcb4ad",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-25T09:42:46Z",
+      "side": 1,
+      "message": "DCHECK_NE(type, kWasmBottom);\n\nThe specific DCHECKs produce better error messages.",
+      "range": {
+        "startLine": 823,
+        "startChar": 6,
+        "endLine": 823,
+        "endChar": 34
+      },
+      "revId": "8c0406136f4396de5a5df2aa03ad56f397294895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aab7603b_15e47c68",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-25T09:42:46Z",
+      "side": 1,
+      "message": "I think in principle, default parameters are bad. The most value I see is when there are just too many call sites that it takes too long to change them all. Is this the case here? If not, I would prefer to just pass the default value everywhere.",
+      "range": {
+        "startLine": 263,
+        "startChar": 23,
+        "endLine": 263,
+        "endChar": 61
+      },
+      "revId": "8c0406136f4396de5a5df2aa03ad56f397294895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7d9379d_e5dcb864",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3232,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-25T09:42:46Z",
+      "side": 1,
+      "message": "You could let InitializeTable return the table index. Then below in line 3238 you can pass in the table index, instead of the constant 0.\nThe same for the segment index.",
+      "range": {
+        "startLine": 3232,
+        "startChar": 10,
+        "endLine": 3232,
+        "endChar": 25
+      },
+      "revId": "8c0406136f4396de5a5df2aa03ad56f397294895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "712d8e0e_296075aa",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3349,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-25T09:42:46Z",
+      "side": 1,
+      "message": "Here using the table indices, as mentioned above, would be very helpful. If you write about source index and target index, the whole test is much easier to understand.",
+      "range": {
+        "startLine": 3349,
+        "startChar": 10,
+        "endLine": 3349,
+        "endChar": 25
+      },
+      "revId": "8c0406136f4396de5a5df2aa03ad56f397294895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
