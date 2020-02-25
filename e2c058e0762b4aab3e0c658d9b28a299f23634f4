@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bbe71433_e2913cf8",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-02-25T11:51:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b7dd0b9_bc380812",
+      "revId": "e2c058e0762b4aab3e0c658d9b28a299f23634f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a93f5442_4360570d",
         "filename": "src/compiler/backend/instruction-selector.cc",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2020-02-24T18:02:45Z",
       "side": 1,
       "message": "I\u0027m not sure about this. What would it look like if you were to create an iterateAll(std::function\u003c...\u003e visitRealFunc, std::function\u003c...\u003e skipEmptyFunc) that encapsulates this and avoids having to expose AdvaceTillNotEmpty?  (one change would be to pass entries as a ref parameter to be updated).",
+      "revId": "e2c058e0762b4aab3e0c658d9b28a299f23634f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fa85551_6e48938a",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-02-25T11:51:57Z",
+      "side": 1,
+      "message": "It does look nicer. Unfortunately it puts performance back where we started.\n\nI\u0027m actually a little surprised. The Iterate method is in the header so it should be inlinable which should make it possible to inline the real and empty handlers making it equivalent to my previous code, but the results are pretty disappointing.",
+      "parentUuid": "a93f5442_4360570d",
       "revId": "e2c058e0762b4aab3e0c658d9b28a299f23634f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
