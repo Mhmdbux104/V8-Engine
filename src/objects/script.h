@@ -157,7 +157,7 @@ class Script : public Struct {
   // Init line_ends array with source code positions of line ends.
   template <typename Isolate>
   EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
-  static void InitLineEnds(Isolate* isolate, HandleFor<Isolate, Script> script);
+  static void InitLineEnds(Isolate* isolate, Handle<Script> script);
 
   // Carries information about a source position.
   struct PositionInfo {
@@ -196,7 +196,7 @@ class Script : public Struct {
   // Look through the list of existing shared function infos to find one
   // that matches the function literal.  Return empty handle if not found.
   template <typename Isolate>
-  MaybeHandleFor<Isolate, SharedFunctionInfo> FindSharedFunctionInfo(
+  MaybeHandle<SharedFunctionInfo> FindSharedFunctionInfo(
       Isolate* isolate, const FunctionLiteral* fun);
 
   // Iterate over all script objects on the heap.

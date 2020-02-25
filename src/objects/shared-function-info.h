@@ -9,7 +9,6 @@
 
 #include "src/base/bit-field.h"
 #include "src/codegen/bailout-reason.h"
-#include "src/handles/handle-for.h"
 #include "src/objects/compressed-slots.h"
 #include "src/objects/function-kind.h"
 #include "src/objects/function-syntax-kind.h"
@@ -555,9 +554,9 @@ class SharedFunctionInfo : public HeapObject {
 
   // Initialize a SharedFunctionInfo from a parsed function literal.
   template <typename Isolate>
-  static void InitFromFunctionLiteral(
-      Isolate* isolate, HandleFor<Isolate, SharedFunctionInfo> shared_info,
-      FunctionLiteral* lit, bool is_toplevel);
+  static void InitFromFunctionLiteral(Isolate* isolate,
+                                      Handle<SharedFunctionInfo> shared_info,
+                                      FunctionLiteral* lit, bool is_toplevel);
 
   // Updates the expected number of properties based on estimate from parser.
   void UpdateExpectedNofPropertiesFromEstimate(FunctionLiteral* literal);

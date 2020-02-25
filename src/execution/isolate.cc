@@ -3015,9 +3015,6 @@ void Isolate::Deinit() {
   delete ast_string_constants_;
   ast_string_constants_ = nullptr;
 
-  delete off_thread_ast_string_constants_;
-  off_thread_ast_string_constants_ = nullptr;
-
   code_event_dispatcher_.reset();
 
   delete root_index_map_;
@@ -3540,8 +3537,6 @@ bool Isolate::Init(ReadOnlyDeserializer* read_only_deserializer,
   {
     HandleScope scope(this);
     ast_string_constants_ = new AstStringConstants(this, HashSeed(this));
-    off_thread_ast_string_constants_ = new AstStringConstants(
-        ReadOnlyRoots(this), allocator(), HashSeed(this));
   }
 
   initialized_from_snapshot_ = !create_heap_objects;

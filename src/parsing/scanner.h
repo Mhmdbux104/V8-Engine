@@ -14,7 +14,6 @@
 #include "src/base/logging.h"
 #include "src/common/globals.h"
 #include "src/common/message-template.h"
-#include "src/handles/handle-for.h"
 #include "src/parsing/literal-buffer.h"
 #include "src/parsing/token.h"
 #include "src/strings/char-predicates.h"
@@ -405,9 +404,9 @@ class V8_EXPORT_PRIVATE Scanner {
   }
 
   template <typename Isolate>
-  HandleFor<Isolate, String> SourceUrl(Isolate* isolate) const;
+  Handle<String> SourceUrl(Isolate* isolate) const;
   template <typename Isolate>
-  HandleFor<Isolate, String> SourceMappingUrl(Isolate* isolate) const;
+  Handle<String> SourceMappingUrl(Isolate* isolate) const;
 
   bool FoundHtmlComment() const { return found_html_comment_; }
 

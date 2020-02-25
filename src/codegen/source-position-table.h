@@ -56,7 +56,7 @@ class V8_EXPORT_PRIVATE SourcePositionTableBuilder {
 
   template <typename Isolate>
   EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
-  HandleFor<Isolate, ByteArray> ToSourcePositionTable(Isolate* isolate);
+  Handle<ByteArray> ToSourcePositionTable(Isolate* isolate);
   OwnedVector<byte> ToSourcePositionTableVector();
 
   inline bool Omit() const { return mode_ != RECORD_SOURCE_POSITIONS; }

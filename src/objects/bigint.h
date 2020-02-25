@@ -6,7 +6,6 @@
 #define V8_OBJECTS_BIGINT_H_
 
 #include "src/common/globals.h"
-#include "src/handles/handle-for.h"
 #include "src/objects/objects.h"
 #include "src/objects/primitive-heap-object.h"
 #include "src/utils/utils.h"
@@ -246,16 +245,15 @@ class BigInt : public BigIntBase {
 
   // Special functions for StringToBigIntHelper:
   template <typename Isolate>
-  static HandleFor<Isolate, BigInt> Zero(Isolate* isolate);
+  static Handle<BigInt> Zero(Isolate* isolate);
   template <typename Isolate>
-  static MaybeHandleFor<Isolate, FreshlyAllocatedBigInt> AllocateFor(
+  static MaybeHandle<FreshlyAllocatedBigInt> AllocateFor(
       Isolate* isolate, int radix, int charcount, ShouldThrow should_throw,
       AllocationType allocation);
   static void InplaceMultiplyAdd(FreshlyAllocatedBigInt x, uintptr_t factor,
                                  uintptr_t summand);
   template <typename Isolate>
-  static HandleFor<Isolate, BigInt> Finalize(
-      HandleFor<Isolate, FreshlyAllocatedBigInt> x, bool sign);
+  static Handle<BigInt> Finalize(Handle<FreshlyAllocatedBigInt> x, bool sign);
 
   // Special functions for ValueSerializer/ValueDeserializer:
   uint32_t GetBitfieldForSerialization() const;

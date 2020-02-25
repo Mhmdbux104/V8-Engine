@@ -511,7 +511,7 @@ class FeedbackMetadata : public HeapObject {
 
   // If {spec} is null, then it is considered empty.
   template <typename Isolate>
-  V8_EXPORT_PRIVATE static HandleFor<Isolate, FeedbackMetadata> New(
+  V8_EXPORT_PRIVATE static Handle<FeedbackMetadata> New(
       Isolate* isolate, const FeedbackVectorSpec* spec = nullptr);
 
   DECL_PRINTER(FeedbackMetadata)

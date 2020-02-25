@@ -4707,7 +4707,7 @@ int Script::GetEvalPosition(Isolate* isolate, Handle<Script> script) {
 
 template <typename Isolate>
 // static
-void Script::InitLineEnds(Isolate* isolate, HandleFor<Isolate, Script> script) {
+void Script::InitLineEnds(Isolate* isolate, Handle<Script> script) {
   if (!script->line_ends().IsUndefined(isolate)) return;
   DCHECK(script->type() != Script::TYPE_WASM ||
          script->source_mapping_url().IsString());
@@ -4718,9 +4718,8 @@ void Script::InitLineEnds(Isolate* isolate, HandleFor<Isolate, Script> script) {
     script->set_line_ends(ReadOnlyRoots(isolate).empty_fixed_array());
   } else {
     DCHECK(src_obj.IsString());
-    HandleFor<Isolate, String> src(String::cast(src_obj), isolate);
-    HandleFor<Isolate, FixedArray> array =
-        String::CalculateLineEnds(isolate, src, true);
+    Handle<String> src(String::cast(src_obj), isolate);
+    Handle<FixedArray> array = String::CalculateLineEnds(isolate, src, true);
     script->set_line_ends(*array);
   }
 
@@ -4730,7 +4729,7 @@ void Script::InitLineEnds(Isolate* isolate, HandleFor<Isolate, Script> script) {
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void Script::InitLineEnds(
     Isolate* isolate, Handle<Script> script);
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void Script::InitLineEnds(
-    OffThreadIsolate* isolate, OffThreadHandle<Script> script);
+    OffThreadIsolate* isolate, Handle<Script> script);
 
 bool Script::GetPositionInfo(Handle<Script> script, int position,
                              PositionInfo* info, OffsetFlag offset_flag) {
@@ -4896,7 +4895,7 @@ Object Script::GetNameOrSourceURL() {
 }
 
 template <typename Isolate>
-MaybeHandleFor<Isolate, SharedFunctionInfo> Script::FindSharedFunctionInfo(
+MaybeHandle<SharedFunctionInfo> Script::FindSharedFunctionInfo(
     Isolate* isolate, const FunctionLiteral* fun) {
   CHECK_NE(fun->function_literal_id(), kFunctionLiteralIdInvalid);
   // If this check fails, the problem is most probably the function id
@@ -4908,13 +4907,13 @@ MaybeHandleFor<Isolate, SharedFunctionInfo> Script::FindSharedFunctionInfo(
   HeapObject heap_object;
   if (!shared->GetHeapObject(&heap_object) ||
       heap_object.IsUndefined(isolate)) {
-    return MaybeHandleFor<Isolate, SharedFunctionInfo>();
+    return MaybeHandle<SharedFunctionInfo>();
   }
   return handle(SharedFunctionInfo::cast(heap_object), isolate);
 }
 template MaybeHandle<SharedFunctionInfo> Script::FindSharedFunctionInfo(
     Isolate* isolate, const FunctionLiteral* fun);
-template OffThreadHandle<SharedFunctionInfo> Script::FindSharedFunctionInfo(
+template MaybeHandle<SharedFunctionInfo> Script::FindSharedFunctionInfo(
     OffThreadIsolate* isolate, const FunctionLiteral* fun);
 
 Script::Iterator::Iterator(Isolate* isolate)
@@ -5343,7 +5342,7 @@ void SharedFunctionInfo::DisableOptimization(BailoutReason reason) {
 // static
 template <typename Isolate>
 void SharedFunctionInfo::InitFromFunctionLiteral(
-    Isolate* isolate, HandleFor<Isolate, SharedFunctionInfo> shared_info,
+    Isolate* isolate, Handle<SharedFunctionInfo> shared_info,
     FunctionLiteral* lit, bool is_toplevel) {
   DCHECK(!shared_info->name_or_scope_info().IsScopeInfo());
 
@@ -5369,8 +5368,7 @@ void SharedFunctionInfo::InitFromFunctionLiteral(
   if (!is_toplevel) {
     Scope* outer_scope = lit->scope()->GetOuterScopeWithContext();
     if (outer_scope) {
-      shared_info->set_outer_scope_info(
-          *outer_scope->scope_info().get<Isolate>());
+      shared_info->set_outer_scope_info(*outer_scope->scope_info());
       shared_info->set_private_name_lookup_skips_outer_class(
           lit->scope()->private_name_lookup_skips_outer_class());
     }
@@ -5397,12 +5395,11 @@ void SharedFunctionInfo::InitFromFunctionLiteral(
   shared_info->set_is_safe_to_skip_arguments_adaptor(false);
   shared_info->UpdateExpectedNofPropertiesFromEstimate(lit);
 
-  HandleFor<Isolate, UncompiledData> data;
+  Handle<UncompiledData> data;
 
   ProducedPreparseData* scope_data = lit->produced_preparse_data();
   if (scope_data != nullptr) {
-    HandleFor<Isolate, PreparseData> preparse_data =
-        scope_data->Serialize(isolate);
+    Handle<PreparseData> preparse_data = scope_data->Serialize(isolate);
 
     data = isolate->factory()->NewUncompiledDataWithPreparseData(
         lit->GetInferredName(isolate), lit->start_position(),
@@ -5422,9 +5419,8 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void SharedFunctionInfo::
                                      FunctionLiteral* lit, bool is_toplevel);
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void SharedFunctionInfo::
     InitFromFunctionLiteral<OffThreadIsolate>(
-        OffThreadIsolate* isolate,
-        OffThreadHandle<SharedFunctionInfo> shared_info, FunctionLiteral* lit,
-        bool is_toplevel);
+        OffThreadIsolate* isolate, Handle<SharedFunctionInfo> shared_info,
+        FunctionLiteral* lit, bool is_toplevel);
 
 uint16_t SharedFunctionInfo::get_property_estimate_from_literal(
     FunctionLiteral* literal) {
