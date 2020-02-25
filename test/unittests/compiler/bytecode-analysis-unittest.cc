@@ -237,7 +237,8 @@ TEST_F(BytecodeAnalysisTest, SimpleLoop) {
   expected_liveness.emplace_back("..LL", "L.L.");
 
   {
-    interpreter::LoopBuilder loop_builder(&builder, nullptr, nullptr);
+    interpreter::LoopBuilder loop_builder(&builder, nullptr, nullptr,
+                                          base::nullopt);
     loop_builder.LoopHeader();
 
     builder.LoadUndefined();
@@ -332,7 +333,8 @@ TEST_F(BytecodeAnalysisTest, DiamondInLoop) {
   interpreter::Register reg_0(0);
 
   {
-    interpreter::LoopBuilder loop_builder(&builder, nullptr, nullptr);
+    interpreter::LoopBuilder loop_builder(&builder, nullptr, nullptr,
+                                          base::nullopt);
     loop_builder.LoopHeader();
 
     builder.LoadUndefined();
@@ -403,7 +405,8 @@ TEST_F(BytecodeAnalysisTest, KillingLoopInsideLoop) {
   interpreter::Register reg_1(1);
 
   {
-    interpreter::LoopBuilder loop_builder(&builder, nullptr, nullptr);
+    interpreter::LoopBuilder loop_builder(&builder, nullptr, nullptr,
+                                          base::nullopt);
     loop_builder.LoopHeader();
 
     // Gen r0.
@@ -419,7 +422,8 @@ TEST_F(BytecodeAnalysisTest, KillingLoopInsideLoop) {
     expected_liveness.emplace_back(".L.L", ".L..");
 
     {
-      interpreter::LoopBuilder inner_loop_builder(&builder, nullptr, nullptr);
+      interpreter::LoopBuilder inner_loop_builder(&builder, nullptr, nullptr,
+                                                  &loop_builder);
       inner_loop_builder.LoopHeader();
 
       // Kill r0.
