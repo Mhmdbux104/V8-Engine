@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63e971e7_51c5e0ed",
+        "filename": "src/builtins/builtins-utils-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-02-26T16:48:44Z",
+      "side": 1,
+      "message": "Are you sure?",
+      "revId": "2c0c7ddf8e12e159d854247d3c28ae0a5132093f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
