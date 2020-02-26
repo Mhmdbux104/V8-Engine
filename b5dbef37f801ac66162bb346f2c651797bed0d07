@@ -2,6 +2,63 @@
   "comments": [
     {
       "key": {
+        "uuid": "5b63b8c9_9d2b50bc",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-26T15:57:49Z",
+      "side": 1,
+      "message": "Let\u0027s just call this LoopScope now (since it\u0027s not involved in constructing the LoopBuilder). Also please add some comments to make it clear that the scope of this object defines where the header and the JumpToHeader of the loop will be generated.",
+      "revId": "b5dbef37f801ac66162bb346f2c651797bed0d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9973ef9_a9985d83",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-26T15:57:49Z",
+      "side": 1,
+      "message": "nit - could you move this down one line so the constructor / destructor do things in opposite orders.",
+      "range": {
+        "startLine": 968,
+        "startChar": 4,
+        "endLine": 968,
+        "endChar": 79
+      },
+      "revId": "b5dbef37f801ac66162bb346f2c651797bed0d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de846c66_cc96a0c1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-26T15:57:49Z",
+      "side": 1,
+      "message": "nit - loop_builder_ (and have parent_loop being a LoopScope* as above).",
+      "revId": "b5dbef37f801ac66162bb346f2c651797bed0d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bb8d3395_5ab79d6b",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 18
@@ -22,6 +79,127 @@
       "revId": "b5dbef37f801ac66162bb346f2c651797bed0d07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe4c5e5f_57b3d9a8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-26T15:57:49Z",
+      "side": 1,
+      "message": "Could you add a comment above this to explain why we don\u0027t introduce a LoopScope",
+      "parentUuid": "bb8d3395_5ab79d6b",
+      "range": {
+        "startLine": 1870,
+        "startChar": 30,
+        "endLine": 1870,
+        "endChar": 42
+      },
+      "revId": "b5dbef37f801ac66162bb346f2c651797bed0d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95cdb82c_7ee24fcf",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1873,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-26T15:57:49Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s necessary to indirect through loop_scope for this now, we can remove the get() function and just use loop_builder directly now",
+      "range": {
+        "startLine": 1873,
+        "startChar": 29,
+        "endLine": 1873,
+        "endChar": 45
+      },
+      "revId": "b5dbef37f801ac66162bb346f2c651797bed0d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f410bc8e_decb9e83",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-26T15:57:49Z",
+      "side": 1,
+      "message": "Let\u0027s make this a LoopBuilderScope (which will help if we include the loop_depth in here I think).",
+      "revId": "b5dbef37f801ac66162bb346f2c651797bed0d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7783583f_cb9f0e69",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-26T15:57:49Z",
+      "side": 1,
+      "message": "Explain why (TurboFan can\u0027t cope with multiple loops that have the same loop header bytecode offset)",
+      "revId": "b5dbef37f801ac66162bb346f2c651797bed0d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5f40412_8a38b3e5",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-26T15:57:49Z",
+      "side": 1,
+      "message": "nit - move below JumpToLoopEnd so the comment refers to both of them.",
+      "revId": "b5dbef37f801ac66162bb346f2c651797bed0d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e117b56_95da5e67",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-26T15:57:49Z",
+      "side": 1,
+      "message": "/s/too/with the same loop header bytecode offset as their parent\u0027s/",
+      "range": {
+        "startLine": 126,
+        "startChar": 37,
+        "endLine": 126,
+        "endChar": 41
+      },
+      "revId": "b5dbef37f801ac66162bb346f2c651797bed0d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
