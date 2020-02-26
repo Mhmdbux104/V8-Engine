@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75cf751b_36dbd45a",
+        "filename": "src/builtins/builtins-utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-26T14:46:47Z",
+      "side": 1,
+      "message": "These additions might not be necessary for constructor and instance method calls.",
+      "range": {
+        "startLine": 21,
+        "startChar": 17,
+        "endLine": 21,
+        "endChar": 37
+      },
+      "revId": "ba5cc65a5da7430bd7f6399375c2ffad16360a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfc0e610_a24d08b9",
+        "filename": "src/builtins/builtins-utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-26T14:46:47Z",
+      "side": 1,
+      "message": "Suggestion for a follow-up CL: I have a feeling that in the end the code will be cleaner if we had a completely separate implementations of BuiltingArguments and RuntimeArguments. There\u0027s not much in common apart from the method names.",
+      "revId": "ba5cc65a5da7430bd7f6399375c2ffad16360a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ca4d564_209407c9",
+        "filename": "src/execution/arguments.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-26T14:46:47Z",
+      "side": 1,
+      "message": "It looks like it\u0027s always \n  return reinterpret_cast\u003cAddress*\u003e(\n        reinterpret_cast\u003cAddress\u003e(arguments_) - (length() - 1) * kSystemPointerSize);",
+      "revId": "ba5cc65a5da7430bd7f6399375c2ffad16360a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce8c2090_097495cc",
+        "filename": "src/execution/arguments.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-26T14:46:47Z",
+      "side": 1,
+      "message": "... and this one is always\n  return arguments_;\n\nirregardless of the order. These functions are used only for exposing a range of stack slots for iterating by GC and the actual order does not matter.",
+      "revId": "ba5cc65a5da7430bd7f6399375c2ffad16360a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d45174a4_c17f30b2",
+        "filename": "src/execution/arguments.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-26T14:46:47Z",
+      "side": 1,
+      "message": "I think having \n  using RuntimeArguments \u003d Arguments\u003cArgumentsType::kRuntime\u003e;\nsomewhere might simplify things.",
+      "revId": "ba5cc65a5da7430bd7f6399375c2ffad16360a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb24416b_6209399b",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-26T14:46:47Z",
+      "side": 1,
+      "message": "Isn\u0027t this always expect BuiltinsArguments?",
+      "range": {
+        "startLine": 648,
+        "startChar": 42,
+        "endLine": 648,
+        "endChar": 71
+      },
+      "revId": "ba5cc65a5da7430bd7f6399375c2ffad16360a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8afd910_ade5fc70",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-26T14:46:47Z",
+      "side": 1,
+      "message": "It looks like with your arguments order changes this \"Arguments nonsense\" is inevitable. So you can drop this comment.",
+      "revId": "ba5cc65a5da7430bd7f6399375c2ffad16360a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73bdad24_df1d5e5c",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-26T14:46:47Z",
+      "side": 1,
+      "message": "BuiltinsArguments",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 31
+      },
+      "revId": "ba5cc65a5da7430bd7f6399375c2ffad16360a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
