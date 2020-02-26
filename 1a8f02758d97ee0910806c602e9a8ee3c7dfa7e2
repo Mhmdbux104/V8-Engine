@@ -510,6 +510,30 @@
     },
     {
       "key": {
+        "uuid": "2d02613d_a2e98eff",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-26T13:29:04Z",
+      "side": 1,
+      "message": "For 1) I that sounds something we need. For 2), since we aren\u0027t actually iterating the body, I think we could just use Visit(stmt-\u003ebody()) here instead of VisitIterationBody - we don\u0027t need to increment the loop depth or do any logic relating to loops since we aren\u0027t actually generating a loop.",
+      "parentUuid": "57464aef_fcd213f2",
+      "range": {
+        "startLine": 1878,
+        "startChar": 4,
+        "endLine": 1878,
+        "endChar": 42
+      },
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e5ab4a7_8d5accf3",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 16
