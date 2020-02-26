@@ -16,6 +16,24 @@
       "revId": "bf7946f7f109a234118246ceed7a4a7022483733",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c1f2742_73f7b048",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-26T13:56:56Z",
+      "side": 0,
+      "message": "Yes, this was a HandleOrOffThreadHandle-only member. I should probable switch it to is_null, good catch",
+      "parentUuid": "cabf1cf7_b909c37a",
+      "revId": "bf7946f7f109a234118246ceed7a4a7022483733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
