@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74a727fc_f27ec076",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2020-02-26T16:20:20Z",
+      "side": 1,
+      "message": "It\u0027s hard to tell that this code is only a slightly modified expansion of `DEFINE_RESULT_AND_PARAMETER_TYPES`. You might want to create a new macro above so this looks less irregular.",
+      "revId": "7ed477fc24de63ebaf4534e0fddd4b96d35b728c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5c627c2_299efc51",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2020-02-26T16:20:20Z",
+      "side": 1,
+      "message": "Seems strange to convert from ms -\u003e ns -\u003e ms for the JS case. Maybe add a comment why this is done.",
+      "revId": "7ed477fc24de63ebaf4534e0fddd4b96d35b728c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
