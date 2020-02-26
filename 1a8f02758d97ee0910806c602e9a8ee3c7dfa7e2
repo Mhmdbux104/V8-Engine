@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c4f571d9_70404df5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-26T13:53:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d402ebd6_a92ad153",
+      "range": {
+        "startLine": 958,
+        "startChar": 28,
+        "endLine": 958,
+        "endChar": 71
+      },
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5e59451_bfbb3319",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 16
@@ -546,6 +570,30 @@
       "side": 1,
       "message": "For 2 you do need to increment the loop body block counter, which is done in LoopBuilder::LoopBody, called by VisitIterationBody.",
       "parentUuid": "2d02613d_a2e98eff",
+      "range": {
+        "startLine": 1878,
+        "startChar": 4,
+        "endLine": 1878,
+        "endChar": 42
+      },
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb5003f0_3d9433e6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-26T13:53:35Z",
+      "side": 1,
+      "message": "Ok, this is getting complicated. Personally I would just remove this special casing for ToBooleanFalse conditions in this case, I really think it\u0027s a micro-optimization that shouldn\u0027t impact any real-world code.",
+      "parentUuid": "b2b20116_118954ba",
       "range": {
         "startLine": 1878,
         "startChar": 4,
