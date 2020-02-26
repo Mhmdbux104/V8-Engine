@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb8d3395_5ab79d6b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T15:45:58Z",
+      "side": 1,
+      "message": "This is the only place where the \"special casing\" exists. Since we don\u0027t want to create a header and a JumpToHeader, we don\u0027t create a LoopBuilderScope and then we pass the \u0026loop_builder directly.",
+      "range": {
+        "startLine": 1870,
+        "startChar": 30,
+        "endLine": 1870,
+        "endChar": 42
+      },
+      "revId": "b5dbef37f801ac66162bb346f2c651797bed0d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

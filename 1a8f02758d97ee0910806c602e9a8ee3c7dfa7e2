@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "41116c71_756d06d5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T15:45:58Z",
+      "side": 1,
+      "message": "No need for this method anymore.",
+      "parentUuid": "23d62c1b_45ce7dee",
+      "range": {
+        "startLine": 975,
+        "startChar": 7,
+        "endLine": 975,
+        "endChar": 26
+      },
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "697d44b1_e3868d48",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 16
@@ -618,6 +642,30 @@
       "side": 1,
       "message": "I have no strong feelings regarding the special casing for ToBooleanFalse conditions.\nIf we end up removing it though, I\u0027d do it in a separate CL to assess if we have any regressions.",
       "parentUuid": "fb5003f0_3d9433e6",
+      "range": {
+        "startLine": 1878,
+        "startChar": 4,
+        "endLine": 1878,
+        "endChar": 42
+      },
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a50be5e_e819c316",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T15:45:58Z",
+      "side": 1,
+      "message": "After offline talk with Ross, we can change what the LoopBuilderScope means. It is now a scope that delimits the start of the loop (i.e LoopHeader()) and the end of the loop (i.e JumpToHeader()).\nIt is also responsible to update bytecode generator\u0027s loop_depth (before it was ControlScopeForIteration).\n\nThis change also means that we can keep the do {...} while(false) with minimal special casing. See the comment on that line for more information.",
+      "parentUuid": "0a6ccf9f_165577e6",
       "range": {
         "startLine": 1878,
         "startChar": 4,
