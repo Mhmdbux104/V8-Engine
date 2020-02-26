@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b5850b23_cb60e0be",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1615,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-26T12:08:46Z",
+      "side": 1,
+      "message": "In that case, is there much point in having this be a separate getter (rather than just args.GetArgumentOperand(0))? We\u0027re very explicit that the 0th argument is the receiver anyway.",
+      "range": {
+        "startLine": 1615,
+        "startChar": 23,
+        "endLine": 1615,
+        "endChar": 41
+      },
+      "revId": "c3d3912660997c205123e8a09de95b1b782c7d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab8f4c85_6c2244bd",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 1
