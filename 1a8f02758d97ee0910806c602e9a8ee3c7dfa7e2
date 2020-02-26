@@ -331,6 +331,24 @@
     },
     {
       "key": {
+        "uuid": "502f69e2_6de4fbdb",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-26T12:42:47Z",
+      "side": 1,
+      "message": "Assuming this mistake is made somewhere else in the future, would a DCHECK somewhere fail explicitly? Otherwise it could mean a few hours debugging since it\u0027s not at all an obvious mistake to make :) Or could we make the builder recognize and handle this case correctly?",
+      "parentUuid": "888fdb6a_8253640f",
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9401bd06_e2ace4c8",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 16
