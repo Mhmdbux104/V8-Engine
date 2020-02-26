@@ -69,6 +69,29 @@
       "revId": "c3d3912660997c205123e8a09de95b1b782c7d32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f358b226_6e01aacf",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-26T12:10:04Z",
+      "side": 1,
+      "message": "small suggestion, can be in a seperate CL (or not done at all) -- this could be an operand[] overload, so that you could simply do args[1] instead of args.GetArgumentOperand(1).",
+      "range": {
+        "startLine": 52,
+        "startChar": 10,
+        "endLine": 52,
+        "endChar": 28
+      },
+      "revId": "c3d3912660997c205123e8a09de95b1b782c7d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
