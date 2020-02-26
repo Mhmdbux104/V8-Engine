@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c319d33_a891a4cc",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-26T15:26:34Z",
+      "side": 1,
+      "message": "Can\u0027t we make this DCHECK pass by adding/subtracting 1 depending on {setup_instance}?",
+      "revId": "2161dc1e79e0c8bbe6f3c1459df42f29178249e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d4d0d28_204fa64c",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-26T15:26:34Z",
+      "side": 1,
+      "message": "nit: This can be combined into one if statement.",
+      "range": {
+        "startLine": 725,
+        "startChar": 1,
+        "endLine": 727,
+        "endChar": 27
+      },
+      "revId": "2161dc1e79e0c8bbe6f3c1459df42f29178249e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f762094_efe0332f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-26T15:26:34Z",
+      "side": 1,
+      "message": "It looks like this condition is false on all platforms.\nCan we replace it by a \"STATIC_ASSERT(kReturnRegister0 \u003d\u003d kGpReturnRegisters[0]);\"?",
+      "revId": "2161dc1e79e0c8bbe6f3c1459df42f29178249e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dbe20bb_ddc765fa",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-26T15:26:34Z",
+      "side": 1,
+      "message": "If the static assert above works, then just replace this variable by \"LiftoffRegister(kReturnRegister0)\".",
+      "range": {
+        "startLine": 2010,
+        "startChar": 30,
+        "endLine": 2010,
+        "endChar": 36
+      },
+      "revId": "2161dc1e79e0c8bbe6f3c1459df42f29178249e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
