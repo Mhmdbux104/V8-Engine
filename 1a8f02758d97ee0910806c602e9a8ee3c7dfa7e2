@@ -349,6 +349,24 @@
     },
     {
       "key": {
+        "uuid": "da133f26_fe52006d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T12:49:03Z",
+      "side": 1,
+      "message": "It does trigger a DCHECK (\"Debug check failed: offset_ !\u003d kInvalidOffset\") if we don\u0027t ResetCurrentLoop() when we go to ask if our parent\u0027s header offset is the same as ours in JumpToHeader().",
+      "parentUuid": "502f69e2_6de4fbdb",
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9401bd06_e2ace4c8",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 16
