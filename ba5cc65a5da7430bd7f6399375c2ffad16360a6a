@@ -315,6 +315,30 @@
       "revId": "ba5cc65a5da7430bd7f6399375c2ffad16360a6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "048be1f0_7e39105f",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-02-26T15:11:38Z",
+      "side": 1,
+      "message": "Ah! It is indeed non-trivial what we are doing here.\nThen you might consider adding\n  using JavaScriptArguments \u003d Arguments\u003cArgumentsType::kJS\u003e;",
+      "parentUuid": "e0011215_0ae657df",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 31
+      },
+      "revId": "ba5cc65a5da7430bd7f6399375c2ffad16360a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
