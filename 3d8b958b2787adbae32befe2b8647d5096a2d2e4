@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1d57582e_c38fb5c1",
+        "filename": "src/regexp/gen-regexp-special-case.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-02-26T17:29:40Z",
+      "side": 1,
+      "message": "Oops, forgot to update this.\n\nI\u0027m not sure how valuable the linked doc will be moving forward, since it\u0027s describing the transition from version n-2 to version n-1 while the current code is version n. In the long run I think it\u0027s best to have the documentation in-tree. If there\u0027s anything important in the linked doc that I don\u0027t cover in the special-case.h comment, let me know and I can add it there.",
+      "parentUuid": "79a0907b_c8a1a6a3",
+      "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "236d4fbb_7d86d804",
         "filename": "src/regexp/gen-regexp-special-case.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61e6da58_ddf79732",
+        "filename": "src/regexp/gen-regexp-special-case.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-02-26T17:29:40Z",
+      "side": 1,
+      "message": "Good point. In practice it\u0027s irrelevant, because no such range exists, but it\u0027s nicer not to rely on it.",
+      "parentUuid": "236d4fbb_7d86d804",
+      "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8b04c4df_edc4558c",
+        "filename": "src/regexp/gen-regexp-special-case.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-02-26T17:29:40Z",
+      "side": 1,
+      "message": "Good point on the date. \n\nThe generated file won\u0027t change without importing a new version of ICU, and even then is quite unlikely to change (there are only 64 unassigned codepoints left in the BMP), so I\u0027m checking the generated file into the SM codebase instead of regenerating it every build. It\u0027s convenient to have the license header already included, so if it it\u0027s all the same to you, I\u0027ll leave it in.",
+      "parentUuid": "92ec7d5d_fe341e64",
+      "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18085d85_0f4b16c5",
         "filename": "src/regexp/regexp-compiler-tonode.cc",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c47fa8b9_cf6fe26e",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-02-26T17:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18085d85_0f4b16c5",
+      "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "0c353be2_68237817",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-02-26T17:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3be69a40_4277a9b1",
+      "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbb081d7_0b8d1d9f",
         "filename": "src/regexp/regexp-compiler.cc",
         "patchSetId": 2
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "356fe44d_c09e2e5c",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-02-26T17:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbb081d7_0b8d1d9f",
+      "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a253e72a_c2bff0a7",
         "filename": "src/regexp/regexp-compiler.cc",
         "patchSetId": 2
@@ -118,6 +226,24 @@
       "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa7c7641_fe6df545",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-02-26T17:29:40Z",
+      "side": 1,
+      "message": "Good catch! Again, it\u0027s probably irrelevant, because case-folded sets are never contiguous in practice, but definitely good to fix.",
+      "parentUuid": "a253e72a_c2bff0a7",
+      "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -144,6 +270,30 @@
     },
     {
       "key": {
+        "uuid": "0c7ce69b_7b9df389",
+        "filename": "src/regexp/special-case.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-02-26T17:29:40Z",
+      "side": 1,
+      "message": "Yes!",
+      "parentUuid": "985e32f1_b13d5215",
+      "range": {
+        "startLine": 21,
+        "startChar": 19,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db5995a6_f93d2055",
         "filename": "src/regexp/special-case.h",
         "patchSetId": 2
@@ -158,6 +308,24 @@
       "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f80a36e_43344c58",
+        "filename": "src/regexp/special-case.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-02-26T17:29:40Z",
+      "side": 1,
+      "message": "Good idea. I\u0027ll steal the examples from the commit message.",
+      "parentUuid": "db5995a6_f93d2055",
+      "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -178,6 +346,24 @@
     },
     {
       "key": {
+        "uuid": "2837b844_d209149b",
+        "filename": "src/regexp/special-case.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-02-26T17:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7947429_9062cb9c",
+      "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ef1d373_e81cb42e",
         "filename": "src/regexp/special-case.h",
         "patchSetId": 2
@@ -192,6 +378,24 @@
       "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f98eb99b_abd40c5f",
+        "filename": "src/regexp/special-case.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-02-26T17:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ef1d373_e81cb42e",
+      "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

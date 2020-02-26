@@ -16,6 +16,24 @@
       "revId": "ffaa1fe55578feb3167d357c24c7bd39ca5c36c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b347e783_f292aecb",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-02-26T17:29:40Z",
+      "side": 0,
+      "message": "This was an ad-hoc way of enforcing step 3.g. Now step 3.g is implemented in Canonicalize, so the characters for which this was previously necessary should be handled automatically.\n\nFor example, \u0027ſ\u0027 (U+017F LATIN SMALL LETTER LONG S) upper-cases to \u0027S\u0027, so the equivalence class is \"sSſ\". The new approach puts \u0027s\u0027 and \u0027S\u0027 into SpecialAddSet and \u0027ſ\u0027 into IgnoreSet, so everything works out properly without needing to add special handling for ASCII characters.",
+      "parentUuid": "9027012a_f06a20c4",
+      "revId": "ffaa1fe55578feb3167d357c24c7bd39ca5c36c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
