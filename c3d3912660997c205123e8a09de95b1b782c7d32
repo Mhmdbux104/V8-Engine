@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab8f4c85_6c2244bd",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-26T11:50:55Z",
+      "side": 1,
+      "message": "I\u0027m confused by this a bit -- you seem to use args.GetArgumentOperand(1) for accessing the first non-receiver argument, rather than args.GetArgumentOperand(0)? What\u0027s the point of the has_receiver flag in this case?",
+      "range": {
+        "startLine": 1622,
+        "startChar": 18,
+        "endLine": 1622,
+        "endChar": 44
+      },
+      "revId": "c3d3912660997c205123e8a09de95b1b782c7d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
