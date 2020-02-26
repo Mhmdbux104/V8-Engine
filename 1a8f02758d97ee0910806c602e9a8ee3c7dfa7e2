@@ -403,6 +403,24 @@
     },
     {
       "key": {
+        "uuid": "aca407cd_54a23eb1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T12:58:09Z",
+      "side": 1,
+      "message": "Maybe as a follow-up, but what about creating a LoopHeader method in LoopBuilderScope and calling it as:\n  loop_scope.LoopHeader();\nwhich would:\n  1) set the current loop here instead of the generator\n  2) call loop_scope.get()-\u003eLoopHeader();\n\nThen, if we set the generator\u0027s current loop when creating the header, we wouldn\u0027t need to reset it at all.",
+      "parentUuid": "7dd5e638_405076d0",
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9401bd06_e2ace4c8",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 16
