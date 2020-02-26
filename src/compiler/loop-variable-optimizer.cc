@@ -314,24 +314,24 @@ void LoopVariableOptimizer::ChangeToInductionVariablePhis() {
 void LoopVariableOptimizer::ChangeToPhisAndInsertGuards() {
   for (auto entry : induction_vars_) {
     InductionVariable* induction_var = entry.second;
-    if (induction_var->phi()->opcode() == IrOpcode::kInductionVariablePhi) {
+    Node* phi = induction_var->phi();
+    if (phi->opcode() == IrOpcode::kInductionVariablePhi) {
       // Turn the induction variable phi back to normal phi.
       int value_count = 2;
-      Node* control = NodeProperties::GetControlInput(induction_var->phi());
+      Node* control = NodeProperties::GetControlInput(phi);
       DCHECK_EQ(value_count, control->op()->ControlInputCount());
-      induction_var->phi()->TrimInputCount(value_count + 1);
-      induction_var->phi()->ReplaceInput(value_count, control);
+      phi->TrimInputCount(value_count + 1);
+      phi->ReplaceInput(value_count, control);
       NodeProperties::ChangeOp(
-          induction_var->phi(),
-          common()->Phi(MachineRepresentation::kTagged, value_count));
+          phi, common()->Phi(MachineRepresentation::kTagged, value_count));
 
       // If the backedge is not a subtype of the phi's type, we insert a sigma
       // to get the typing right.
-      Node* backedge_value = induction_var->phi()->InputAt(1);
+      Node* backedge_value = phi->InputAt(1);
       Type backedge_type = NodeProperties::GetType(backedge_value);
-      Type phi_type = NodeProperties::GetType(induction_var->phi());
+      Type phi_type = NodeProperties::GetType(phi);
       if (!backedge_type.Is(phi_type)) {
-        Node* loop = NodeProperties::GetControlInput(induction_var->phi());
+        Node* loop = NodeProperties::GetControlInput(phi);
         Node* backedge_control = loop->InputAt(1);
         Node* backedge_effect =
             NodeProperties::GetEffectInput(induction_var->effect_phi(), 1);
@@ -339,7 +339,7 @@ void LoopVariableOptimizer::ChangeToPhisAndInsertGuards() {
             graph()->NewNode(common()->TypeGuard(phi_type), backedge_value,
                              backedge_effect, backedge_control);
         induction_var->effect_phi()->ReplaceInput(1, rename);
-        induction_var->phi()->ReplaceInput(1, rename);
+        phi->ReplaceInput(1, rename);
       }
     }
   }

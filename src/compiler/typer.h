@@ -16,7 +16,6 @@ class TickCounter;
 
 namespace compiler {
 
-// Forward declarations.
 class LoopVariableOptimizer;
 
 class V8_EXPORT_PRIVATE Typer {
