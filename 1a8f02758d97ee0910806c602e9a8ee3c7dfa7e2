@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d402ebd6_a92ad153",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T12:27:12Z",
+      "side": 1,
+      "message": "Yes, but in BuildFillArrayWithIterator and VisitYieldStar we want this to be null on purpose.",
+      "parentUuid": "4b375d61_daf99695",
+      "range": {
+        "startLine": 958,
+        "startChar": 28,
+        "endLine": 958,
+        "endChar": 71
+      },
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5e59451_bfbb3319",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 16
@@ -45,6 +69,30 @@
       "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e6f8011_cc65cd86",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T12:27:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5e59451_bfbb3319",
+      "range": {
+        "startLine": 964,
+        "startChar": 22,
+        "endLine": 965,
+        "endChar": 50
+      },
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2fc6c1a0_5653dca7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T12:27:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1fb1ef3_2ea04807",
+      "range": {
+        "startLine": 971,
+        "startChar": 14,
+        "endLine": 971,
+        "endChar": 32
+      },
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e96ce9c_671d69c7",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 16
@@ -82,6 +154,30 @@
       "writtenOn": "2020-02-25T15:35:50Z",
       "side": 1,
       "message": "Just inline this please",
+      "range": {
+        "startLine": 975,
+        "startChar": 7,
+        "endLine": 975,
+        "endChar": 26
+      },
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23d62c1b_45ce7dee",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T12:27:12Z",
+      "side": 1,
+      "message": "If we do that, we have to inline in line 1878 too. However, by then we are missing which one is the parent_loop so we can\u0027t do it there.",
+      "parentUuid": "3e96ce9c_671d69c7",
       "range": {
         "startLine": 975,
         "startChar": 7,
@@ -108,6 +204,24 @@
       "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6ee7a8b_d936afa8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T12:27:12Z",
+      "side": 1,
+      "message": "Done.\nAlso added const to pointers inside of LoopBuilder.",
+      "parentUuid": "697d44b1_e3868d48",
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -158,6 +272,30 @@
     },
     {
       "key": {
+        "uuid": "3097b896_1125c8e0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1874,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T12:27:12Z",
+      "side": 1,
+      "message": "\u003e Using loop_builder_scope.get()\n\nIt doesn\u0027t really get stale though, since the LoopBuilder* is still valid and still points to the do {...} while(false). What we reset in ResetCurrentLoop is the current loop in the generator. Updated the comment below to reflect this.\nIt could be that the naming is confusing (see below).\n\n\u003e Also was `current_loop` a conscious decision over the previous `loop_builder` name?\n\nNo, it was an oversight on my part (all the other cases are named loop_builder).\nIn any case, I renamed loop_builder_scope to loop_scope and now I am directly calling loop_scope.get() instead of creating the pointer.",
+      "parentUuid": "935f2d01_e2259824",
+      "range": {
+        "startLine": 1874,
+        "startChar": 15,
+        "endLine": 1874,
+        "endChar": 28
+      },
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "197b3e80_d3b53f21",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 16
@@ -169,6 +307,24 @@
       "writtenOn": "2020-02-26T06:56:13Z",
       "side": 1,
       "message": "Why is this needed? What happens if you don\u0027t reset the loop? Is it that nested loops could attempt to jump to the (unbound) end_label_ of the current loop? If so, it\u0027s quite subtle that the inner JumpToHeader may be incorrect depending on whether the outer loop calls JumpToHeader.",
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "888fdb6a_8253640f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T12:27:12Z",
+      "side": 1,
+      "message": "\u003e Is it that nested loops could attempt to jump to the (unbound) end_label_ of the current loop?\n\nYes. Since a loop is never created,JumpToHeader is never called and the inner loop has nowhere to Jump to.\n\n\u003e If so, it\u0027s quite subtle that the inner JumpToHeader may be incorrect depending on whether the outer loop calls JumpToHeader.\n\nIt is subtle but this is the only case where it happens. For all other scenarios, we either have a loop or we don\u0027t. In a do { ... } while(false) we have one iteration of the loop, but not a proper loop.",
+      "parentUuid": "197b3e80_d3b53f21",
       "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -222,6 +378,30 @@
     },
     {
       "key": {
+        "uuid": "57464aef_fcd213f2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T12:27:12Z",
+      "side": 1,
+      "message": "\u003e Please just make the loop_builder_scope a base::Optional\u003cloop_builder_scope\u003e ...  and do loop_builder_scope.reset() here\n\nI don\u0027t think we can do that. We still need the current_loop to VisitIterationBody. We can have a base::Optional\u003cLoopBuilder*\u003e for the parent, if that\u0027s what you meant.\n\n\u003e Thinking about this again, could we just move the cases that don\u0027t build a real loop up to the top before allocating a loop builder, and early return, like the while case below. I think this would be clearer.\n\nThere are two cases where we don\u0027t generate a loop:\n1) The case where we don\u0027t generate a loop at all\n2) The special do { ... } while (false) case where we do not generate a loop, but we visit the body once.\n\nFor 1) we still want to generate a block for the block_coverage_builder_.\nFor 2) we have to generate a block since we will be visiting the iteration body once. Here the block_coverage_builder_ again plays a role, as well as other components such as the ControlScopeForIteration which updates the loop_depth_.",
+      "parentUuid": "31754d30_985d6a63",
+      "range": {
+        "startLine": 1878,
+        "startChar": 4,
+        "endLine": 1878,
+        "endChar": 42
+      },
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e5ab4a7_8d5accf3",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 16
@@ -236,6 +416,24 @@
       "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3abb292d_4bf85602",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T12:27:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e5ab4a7_8d5accf3",
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -256,6 +454,24 @@
     },
     {
       "key": {
+        "uuid": "89a67a34_051e1787",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T12:27:12Z",
+      "side": 1,
+      "message": "Done. Also fixed a couple that weren\u0027t in alphabetical order.",
+      "parentUuid": "ecd16863_7eb9a2eb",
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1271ad85_413a87f0",
         "filename": "src/interpreter/bytecode-generator.h",
         "patchSetId": 16
@@ -270,6 +486,24 @@
       "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5226fe8_4f596096",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T12:27:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1271ad85_413a87f0",
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -290,6 +524,24 @@
     },
     {
       "key": {
+        "uuid": "e28ef3e3_29a7fc7c",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T12:27:12Z",
+      "side": 1,
+      "message": "It is not trivial since loop_depth is also used in ShouldOptimizeAsOneShot and ControlScopeForIteration.\nAdded a TODO and I will assess in a future CL.",
+      "parentUuid": "fff7e07c_9b236d7c",
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "522bbc17_13e8847f",
         "filename": "src/interpreter/control-flow-builders.cc",
         "patchSetId": 16
@@ -307,6 +559,24 @@
     },
     {
       "key": {
+        "uuid": "abde52d9_d1fea191",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T12:27:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "522bbc17_13e8847f",
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40c52178_401bde2c",
         "filename": "src/interpreter/control-flow-builders.cc",
         "patchSetId": 16
@@ -321,6 +591,24 @@
       "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2723ef09_8e18ad44",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T12:27:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40c52178_401bde2c",
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -347,6 +635,30 @@
     },
     {
       "key": {
+        "uuid": "6445d72b_86613840",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T12:27:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca4031d0_59296476",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 12
+      },
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89ce90a5_3c5553d7",
         "filename": "src/interpreter/control-flow-builders.h",
         "patchSetId": 16
@@ -361,6 +673,24 @@
       "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10cc6911_e71147d3",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T12:27:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89ce90a5_3c5553d7",
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -381,6 +711,24 @@
     },
     {
       "key": {
+        "uuid": "e1386515_8c4a101b",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T12:27:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "006c1708_5ec06b36",
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e35ff602_118331ed",
         "filename": "src/interpreter/control-flow-builders.h",
         "patchSetId": 16
@@ -395,6 +743,24 @@
       "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f09c7ac_46666af9",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T12:27:12Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e35ff602_118331ed",
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
