@@ -2349,9 +2349,9 @@ void NewSpace::Grow() {
   DCHECK_SEMISPACE_ALLOCATION_INFO(allocation_info_, to_space_);
 }
 
-
-void NewSpace::Shrink() {
-  size_t new_capacity = Max(InitialTotalCapacity(), 2 * Size());
+void NewSpace::Shrink(size_t target_capacity) {
+  size_t new_capacity =
+      Max(InitialTotalCapacity(), Max(2 * Size(), target_capacity));
   size_t rounded_new_capacity = ::RoundUp(new_capacity, Page::kPageSize);
   if (rounded_new_capacity < TotalCapacity() &&
       to_space_.ShrinkTo(rounded_new_capacity)) {
@@ -2884,8 +2884,6 @@ void SemiSpace::FixPagesFlags(intptr_t flags, intptr_t mask) {
 
 
 void SemiSpace::Reset() {
-  DCHECK(first_page());
-  DCHECK(last_page());
   current_page_ = first_page();
   pages_used_ = 0;
 }
