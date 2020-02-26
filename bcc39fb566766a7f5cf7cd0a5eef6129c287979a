@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3b5341b5_c021be99",
+        "filename": "src/builtins/promise-resolve.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1292474
+      },
+      "writtenOn": "2020-02-26T21:38:29Z",
+      "side": 1,
+      "message": "Yes, this CL only changes the \"entry realm\" in HTML spec. Processing of the \"incumbent\" concept is not changed.",
+      "parentUuid": "882e4976_e4b781c9",
+      "revId": "bcc39fb566766a7f5cf7cd0a5eef6129c287979a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e10946ef_d9c02c2c",
         "filename": "test/unittests/execution/microtask-queue-unittest.cc",
         "patchSetId": 3
