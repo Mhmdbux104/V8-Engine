@@ -207,6 +207,7 @@ void LiveObjectRange<mode>::iterator::AdvanceToNextValidObject() {
         HeapObject black_object = HeapObject::FromAddress(addr);
         map = Map::cast(ObjectSlot(addr).Acquire_Load());
         size = black_object.SizeFromMap(map);
+        CHECK_LE(addr + size, chunk_->area_end());
         Address end = addr + size - kTaggedSize;
         // One word filler objects do not borrow the second mark bit. We have
         // to jump over the advancing and clearing part.
@@ -235,6 +236,7 @@ void LiveObjectRange<mode>::iterator::AdvanceToNextValidObject() {
         map = Map::cast(ObjectSlot(addr).Acquire_Load());
         object = HeapObject::FromAddress(addr);
         size = object.SizeFromMap(map);
+        CHECK_LE(addr + size, chunk_->area_end());
       }
 
       // We found a live object.
