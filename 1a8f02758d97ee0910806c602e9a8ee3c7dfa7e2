@@ -94,6 +94,23 @@
     },
     {
       "key": {
+        "uuid": "697d44b1_e3868d48",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-26T06:56:13Z",
+      "side": 1,
+      "message": "Could be `LoopBuilder* const`.",
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f327f79b_6eb763a4",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 16
@@ -111,6 +128,47 @@
         "endLine": 1874,
         "endChar": 28
       },
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "935f2d01_e2259824",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1874,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-26T06:56:13Z",
+      "side": 1,
+      "message": "Also was `current_loop` a conscious decision over the previous `loop_builder` name? Mentioning \u0027current\u0027 makes me look for a second loop, which does not exist here.",
+      "parentUuid": "f327f79b_6eb763a4",
+      "range": {
+        "startLine": 1874,
+        "startChar": 15,
+        "endLine": 1874,
+        "endChar": 28
+      },
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "197b3e80_d3b53f21",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-26T06:56:13Z",
+      "side": 1,
+      "message": "Why is this needed? What happens if you don\u0027t reset the loop? Is it that nested loops could attempt to jump to the (unbound) end_label_ of the current loop? If so, it\u0027s quite subtle that the inner JumpToHeader may be incorrect depending on whether the outer loop calls JumpToHeader.",
       "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -168,6 +226,23 @@
       "writtenOn": "2020-02-25T15:35:50Z",
       "side": 1,
       "message": "alphabetical (and fix OptionalChainNullLabelScope too please)",
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1271ad85_413a87f0",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-26T06:56:13Z",
+      "side": 1,
+      "message": "nit: the convention is \u0027current_loop()\u0027 for the getter :)",
       "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
