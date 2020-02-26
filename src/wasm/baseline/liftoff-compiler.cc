@@ -1948,28 +1948,32 @@ class LiftoffCompiler {
     __ PushRegister(kWasmI32, LiftoffRegister(mem_size));
   }
 
+  template <typename BuiltinDescriptor>
+  compiler::CallDescriptor* GetBuiltinCallDescriptor() {
+    BuiltinDescriptor interface_descriptor;
+    return compiler::Linkage::GetStubCallDescriptor(
+        compilation_zone_,                              // zone
+        interface_descriptor,                           // descriptor
+        interface_descriptor.GetStackParameterCount(),  // stack parameter count
+        compiler::CallDescriptor::kNoFlags,             // flags
+        compiler::Operator::kNoProperties,              // properties
+        StubCallMode::kCallWasmRuntimeStub);            // stub call mode
+  }
+
   void MemoryGrow(FullDecoder* decoder, const Value& value, Value* result_val) {
-    // Pop the input, then spill all cache registers to make the runtime call.
-    LiftoffRegList pinned;
-    LiftoffRegister input = pinned.set(__ PopToRegister());
-    __ SpillAllRegisters();
+    ValueType sig_types[] = {kWasmI32, kWasmI32};
+    FunctionSig sig(1, 1, sig_types);
+    WasmMemoryGrowDescriptor interface_descriptor;
 
-    constexpr Register kGpReturnReg = kGpReturnRegisters[0];
-    static_assert(kLiftoffAssemblerGpCacheRegs & kGpReturnReg.bit(),
-                  "first return register is a cache register (needs more "
-                  "complex code here otherwise)");
-    LiftoffRegister result = pinned.set(LiftoffRegister(kGpReturnReg));
+    auto* call_descriptor =
+        GetBuiltinCallDescriptor<WasmMemoryGrowDescriptor>();
 
-    WasmMemoryGrowDescriptor descriptor;
-    DCHECK_EQ(0, descriptor.GetStackParameterCount());
-    DCHECK_EQ(1, descriptor.GetRegisterParameterCount());
-    DCHECK_EQ(ValueTypes::MachineTypeFor(kWasmI32),
-              descriptor.GetParameterType(0));
-
-    Register param_reg = descriptor.GetRegisterParameter(0);
-    if (input.gp() != param_reg) __ Move(param_reg, input.gp(), kWasmI32);
+    __ PrepareCall(&sig, call_descriptor, nullptr, false);
+    source_position_table_builder_.AddPosition(
+        __ pc_offset(), SourcePosition(decoder->position()), false);
 
     __ CallRuntimeStub(WasmCode::kWasmMemoryGrow);
+    LiftoffRegister result = LiftoffRegister(kGpReturnRegisters[0]);
     RegisterDebugSideTableEntry();
     safepoint_table_builder_.DefineSafepoint(&asm_, Safepoint::kNoLazyDeopt);
 
@@ -2026,7 +2030,8 @@ class LiftoffCompiler {
           ObjectAccess::ElementOffsetInTaggedFixedArray(imm.index), pinned);
 
       Register* explicit_instance = &imported_function_ref;
-      __ PrepareCall(imm.sig, call_descriptor, &target, explicit_instance);
+      __ PrepareCall(imm.sig, call_descriptor, &target, true,
+                     explicit_instance);
       source_position_table_builder_.AddPosition(
           __ pc_offset(), SourcePosition(decoder->position()), false);
 
@@ -2180,7 +2185,7 @@ class LiftoffCompiler {
         GetLoweredCallDescriptor(compilation_zone_, call_descriptor);
 
     Register target = scratch;
-    __ PrepareCall(imm.sig, call_descriptor, &target, explicit_instance);
+    __ PrepareCall(imm.sig, call_descriptor, &target, true, explicit_instance);
     __ CallIndirect(imm.sig, call_descriptor, target);
 
     if (env_->debug) {

@@ -592,7 +592,7 @@ void LiftoffAssembler::SpillAllRegisters() {
 
 void LiftoffAssembler::PrepareCall(FunctionSig* sig,
                                    compiler::CallDescriptor* call_descriptor,
-                                   Register* target,
+                                   Register* target, bool setup_instance,
                                    Register* target_instance) {
   uint32_t num_params = static_cast<uint32_t>(sig->parameter_count());
   // Input 0 is the call target.
@@ -611,17 +611,20 @@ void LiftoffAssembler::PrepareCall(FunctionSig* sig,
   LiftoffStackSlots stack_slots(this);
   StackTransferRecipe stack_transfers(this);
   LiftoffRegList param_regs;
-
-  // Move the target instance (if supplied) into the correct instance register.
-  compiler::LinkageLocation instance_loc =
-      call_descriptor->GetInputLocation(kInputShift);
-  DCHECK(instance_loc.IsRegister() && !instance_loc.IsAnyRegister());
-  Register instance_reg = Register::from_code(instance_loc.AsRegister());
-  param_regs.set(instance_reg);
-  if (target_instance && *target_instance != instance_reg) {
-    stack_transfers.MoveRegister(LiftoffRegister(instance_reg),
-                                 LiftoffRegister(*target_instance),
-                                 kWasmIntPtr);
+  Register instance_reg = no_reg;
+  if (setup_instance) {
+    // Move the target instance (if supplied) into the correct instance
+    // register.
+    compiler::LinkageLocation instance_loc =
+        call_descriptor->GetInputLocation(kInputShift);
+    DCHECK(instance_loc.IsRegister() && !instance_loc.IsAnyRegister());
+    instance_reg = Register::from_code(instance_loc.AsRegister());
+    param_regs.set(instance_reg);
+    if (target_instance && *target_instance != instance_reg) {
+      stack_transfers.MoveRegister(LiftoffRegister(instance_reg),
+                                   LiftoffRegister(*target_instance),
+                                   kWasmIntPtr);
+    }
   }
 
   // Now move all parameter values into the right slot for the call.
@@ -684,8 +687,10 @@ void LiftoffAssembler::PrepareCall(FunctionSig* sig,
       }
     }
   }
-  // {call_desc_input_idx} should point after the instance parameter now.
-  DCHECK_EQ(call_desc_input_idx, kInputShift + 1);
+  if (setup_instance) {
+    // {call_desc_input_idx} should point after the instance parameter now.
+    DCHECK_EQ(call_desc_input_idx, kInputShift + 1);
+  }
 
   // If the target register overlaps with a parameter register, then move the
   // target to another free register, or spill to the stack.
@@ -715,9 +720,11 @@ void LiftoffAssembler::PrepareCall(FunctionSig* sig,
   // Reset register use counters.
   cache_state_.reset_used_registers();
 
-  // Reload the instance from the stack.
-  if (!target_instance) {
-    FillInstanceInto(instance_reg);
+  if (setup_instance) {
+    // Reload the instance from the stack.
+    if (!target_instance) {
+      FillInstanceInto(instance_reg);
+    }
   }
 }
 

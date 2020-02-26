@@ -377,7 +377,7 @@ class LiftoffAssembler : public TurboAssembler {
   // Move {*target} into another register if needed and update {*target} to that
   // register, or {no_reg} if target was spilled to the stack.
   void PrepareCall(FunctionSig*, compiler::CallDescriptor*,
-                   Register* target = nullptr,
+                   Register* target = nullptr, bool setup_instance = true,
                    Register* target_instance = nullptr);
   // Process return values of the call.
   void FinishCall(FunctionSig*, compiler::CallDescriptor*);
