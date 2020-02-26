@@ -198,6 +198,30 @@
     },
     {
       "key": {
+        "uuid": "31754d30_985d6a63",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-26T10:13:05Z",
+      "side": 1,
+      "message": "Thinking about this again, could we just move the cases that don\u0027t build a real loop up to the top before allocating a loop builder, and early return, like the while case below. I think this would be clearer.",
+      "parentUuid": "9401bd06_e2ace4c8",
+      "range": {
+        "startLine": 1878,
+        "startChar": 4,
+        "endLine": 1878,
+        "endChar": 42
+      },
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e5ab4a7_8d5accf3",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 16
