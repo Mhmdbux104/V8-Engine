@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "36452248_543745d5",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1615,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-02-26T12:19:56Z",
+      "side": 1,
+      "message": "It is just a helper function. It doesn\u0027t harm I think.",
+      "parentUuid": "b5850b23_cb60e0be",
+      "range": {
+        "startLine": 1615,
+        "startChar": 23,
+        "endLine": 1615,
+        "endChar": 41
+      },
+      "revId": "c3d3912660997c205123e8a09de95b1b782c7d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab8f4c85_6c2244bd",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 1
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "f00febbc_ed85005d",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-02-26T12:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1edb25db_106cbf55",
+      "range": {
+        "startLine": 1622,
+        "startChar": 18,
+        "endLine": 1622,
+        "endChar": 44
+      },
+      "revId": "c3d3912660997c205123e8a09de95b1b782c7d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f358b226_6e01aacf",
         "filename": "src/codegen/x64/macro-assembler-x64.h",
         "patchSetId": 1
@@ -83,6 +131,30 @@
       "writtenOn": "2020-02-26T12:10:04Z",
       "side": 1,
       "message": "small suggestion, can be in a seperate CL (or not done at all) -- this could be an operand[] overload, so that you could simply do args[1] instead of args.GetArgumentOperand(1).",
+      "range": {
+        "startLine": 52,
+        "startChar": 10,
+        "endLine": 52,
+        "endChar": 28
+      },
+      "revId": "c3d3912660997c205123e8a09de95b1b782c7d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d28ab974_73a5b978",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-02-26T12:19:56Z",
+      "side": 1,
+      "message": "Good suggestion!! I will do in this one!",
+      "parentUuid": "f358b226_6e01aacf",
       "range": {
         "startLine": 52,
         "startChar": 10,
