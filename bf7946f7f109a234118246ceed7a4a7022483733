@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cabf1cf7_b909c37a",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-02-26T13:50:35Z",
+      "side": 0,
+      "message": "Any reason this needed to be removed?",
+      "revId": "bf7946f7f109a234118246ceed7a4a7022483733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
