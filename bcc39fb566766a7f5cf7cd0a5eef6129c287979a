@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "882e4976_e4b781c9",
+        "filename": "src/builtins/promise-resolve.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-02-26T01:16:17Z",
+      "side": 1,
+      "message": "To clarify: this CL is only for the jobs settings object changes, not the incumbent settings stuff as well? Specifically, it\u0027s not intended to fix the tests where you bind a built-in function like postMessage, right?",
+      "revId": "bcc39fb566766a7f5cf7cd0a5eef6129c287979a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e10946ef_d9c02c2c",
         "filename": "test/unittests/execution/microtask-queue-unittest.cc",
         "patchSetId": 3
@@ -13,6 +30,24 @@
       "writtenOn": "2020-02-25T06:17:14Z",
       "side": 1,
       "message": "This test is identical to the previous one, but uses the runtime version rather than the builtin. Suggestions to parameterize the test would be very welcome – TEST_P seems to be a bit too heavyweight here.",
+      "revId": "bcc39fb566766a7f5cf7cd0a5eef6129c287979a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6417b248_5f192258",
+        "filename": "test/unittests/execution/microtask-queue-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-02-26T01:16:17Z",
+      "side": 1,
+      "message": "Hm... maybe a new fixture that refactors the phases, but that seems even more heavyweight than TEST_P. Why do you think TEST_P is too heavyweight here? I\u0027m no googletest guru -- is it the manual instantiation?",
+      "parentUuid": "e10946ef_d9c02c2c",
       "revId": "bcc39fb566766a7f5cf7cd0a5eef6129c287979a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
