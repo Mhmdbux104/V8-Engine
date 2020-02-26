@@ -31,6 +31,24 @@
 namespace v8 {
 namespace internal {
 
+Operand StackArgumentsAccessor::GetArgumentOperand(int index) const {
+  DCHECK_GE(index, 0);
+#ifdef V8_REVERSE_JSARGS
+  int displacement_to_first_argument =
+      base_reg_ == esp ? kPCOnStackSize : kFPOnStackSize + kPCOnStackSize;
+  return Operand(base_reg_,
+                 displacement_to_first_argument + index * kSystemPointerSize);
+#else
+  int displacement_to_last_argument =
+      base_reg_ == esp ? kPCOnStackSize : kFPOnStackSize + kPCOnStackSize;
+  // argument[0] is at base_reg_ + displacement_to_last_argument +
+  // argument_count_reg_ * times_system_pointer_size + (receiver - 1) *
+  // kSystemPointerSize.
+  return Operand(base_reg_, argument_count_reg_, times_system_pointer_size,
+                 displacement_to_last_argument - index * kSystemPointerSize);
+#endif
+}
+
 // -------------------------------------------------------------------------
 // MacroAssembler implementation.
 
