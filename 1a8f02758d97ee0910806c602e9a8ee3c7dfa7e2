@@ -534,6 +534,30 @@
     },
     {
       "key": {
+        "uuid": "b2b20116_118954ba",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-26T13:32:34Z",
+      "side": 1,
+      "message": "For 2 you do need to increment the loop body block counter, which is done in LoopBuilder::LoopBody, called by VisitIterationBody.",
+      "parentUuid": "2d02613d_a2e98eff",
+      "range": {
+        "startLine": 1878,
+        "startChar": 4,
+        "endLine": 1878,
+        "endChar": 42
+      },
+      "revId": "1a8f02758d97ee0910806c602e9a8ee3c7dfa7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e5ab4a7_8d5accf3",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 16
