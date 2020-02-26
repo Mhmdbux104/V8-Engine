@@ -1,0 +1,197 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79a0907b_c8a1a6a3",
+        "filename": "src/regexp/gen-regexp-special-case.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-26T11:45:30Z",
+      "side": 1,
+      "message": "Let\u0027s either update the comment with the things you added, or not mention specific functions at all.\n\nSadly the linked doc will now start to diverge from the implementation..",
+      "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "236d4fbb_7d86d804",
+        "filename": "src/regexp/gen-regexp-special-case.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-26T11:45:30Z",
+      "side": 1,
+      "message": "Is this sufficient / what if there\u0027s a single range containing multiple characters?",
+      "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92ec7d5d_fe341e64",
+        "filename": "src/regexp/gen-regexp-special-case.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-26T11:45:30Z",
+      "side": 1,
+      "message": "2020. I don\u0027t think the license header is necessary, we don\u0027t add it in (most) other generated files either.",
+      "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18085d85_0f4b16c5",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-26T11:45:30Z",
+      "side": 1,
+      "message": "nit: Seems redundant with the previous line, let\u0027s remove one of the two?",
+      "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3be69a40_4277a9b1",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-26T11:45:30Z",
+      "side": 1,
+      "message": "equivalent",
+      "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbb081d7_0b8d1d9f",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-26T11:45:30Z",
+      "side": 1,
+      "message": "nit: slightly prefer something more verbose like `is_in_special_add_set`.",
+      "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a253e72a_c2bff0a7",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-26T11:45:30Z",
+      "side": 1,
+      "message": "q: Should this continue instead of break? It doesn\u0027t seem like the above where it\u0027s guaranteed that if we see `cu \u003e String::kMaxOneByteCharCode` once, all future iterations will run into the same case.",
+      "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "985e32f1_b13d5215",
+        "filename": "src/regexp/special-case.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-26T11:45:30Z",
+      "side": 1,
+      "message": "missing a space?",
+      "range": {
+        "startLine": 21,
+        "startChar": 19,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db5995a6_f93d2055",
+        "filename": "src/regexp/special-case.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-26T11:45:30Z",
+      "side": 1,
+      "message": "Thanks for updating. Could you please preserve one real example for each case?",
+      "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7947429_9062cb9c",
+        "filename": "src/regexp/special-case.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-26T11:45:30Z",
+      "side": 1,
+      "message": "... in which IgnoreCase is true and Unicode is false.\n\nPerhaps useful to mention this here.",
+      "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ef1d373_e81cb42e",
+        "filename": "src/regexp/special-case.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-26T11:45:30Z",
+      "side": 1,
+      "message": "super-nit, since you\u0027re touch this file anyways please add the missing period here.",
+      "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

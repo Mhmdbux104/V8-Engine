@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9027012a_f06a20c4",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-26T11:45:30Z",
+      "side": 0,
+      "message": "q: Why is this no longer necessary?",
+      "revId": "ffaa1fe55578feb3167d357c24c7bd39ca5c36c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
