@@ -411,10 +411,8 @@ class BytecodeGenerator::ControlScopeForIteration final
                            LoopBuilder* loop_builder)
       : ControlScope(generator),
         statement_(statement),
-        loop_builder_(loop_builder) {
-    generator->loop_depth_++;
-  }
-  ~ControlScopeForIteration() override { generator()->loop_depth_--; }
+        loop_builder_(loop_builder) {}
+  ~ControlScopeForIteration() override {}
 
  protected:
   bool Execute(Command command, Statement* statement,
@@ -952,6 +950,33 @@ class BytecodeGenerator::OptionalChainNullLabelScope final {
   BytecodeLabels* prev_;
 };
 
+class BytecodeGenerator::LoopBuilderScope final {
+ public:
+  explicit LoopBuilderScope(BytecodeGenerator* bytecode_generator,
+                            LoopBuilder* loop)
+      : bytecode_generator_(bytecode_generator),
+        parent_loop_(bytecode_generator_->current_loop()),
+        current_loop_(loop) {
+    current_loop_->LoopHeader();
+    bytecode_generator_->set_current_loop(current_loop_);
+    bytecode_generator_->loop_depth_++;
+  }
+
+  ~LoopBuilderScope() {
+    bytecode_generator_->loop_depth_--;
+    DCHECK_GE(bytecode_generator_->loop_depth_, 0);
+    current_loop_->JumpToHeader(bytecode_generator_->loop_depth_, parent_loop_);
+    bytecode_generator_->set_current_loop(parent_loop_);
+  }
+
+  LoopBuilder* get() { return current_loop_; }
+
+ private:
+  BytecodeGenerator* const bytecode_generator_;
+  LoopBuilder* const parent_loop_;
+  LoopBuilder* const current_loop_;
+};
+
 namespace {
 
 template <typename PropertyT>
@@ -1042,6 +1067,7 @@ BytecodeGenerator::BytecodeGenerator(
       generator_jump_table_(nullptr),
       suspend_count_(0),
       loop_depth_(0),
+      current_loop_(nullptr),
       catch_prediction_(HandlerTable::UNCAUGHT) {
   DCHECK_EQ(closure_scope(), closure_scope()->GetClosureScope());
   if (info->has_source_range_map()) {
@@ -1843,18 +1869,16 @@ void BytecodeGenerator::VisitDoWhileStatement(DoWhileStatement* stmt) {
   if (stmt->cond()->ToBooleanIsFalse()) {
     VisitIterationBody(stmt, &loop_builder);
   } else if (stmt->cond()->ToBooleanIsTrue()) {
-    loop_builder.LoopHeader();
-    VisitIterationBody(stmt, &loop_builder);
-    loop_builder.JumpToHeader(loop_depth_);
+    LoopBuilderScope loop_scope(this, &loop_builder);
+    VisitIterationBody(stmt, loop_scope.get());
   } else {
-    loop_builder.LoopHeader();
-    VisitIterationBody(stmt, &loop_builder);
+    LoopBuilderScope loop_scope(this, &loop_builder);
+    VisitIterationBody(stmt, loop_scope.get());
     builder()->SetExpressionAsStatementPosition(stmt->cond());
     BytecodeLabels loop_backbranch(zone());
-    VisitForTest(stmt->cond(), &loop_backbranch, loop_builder.break_labels(),
-                 TestFallthrough::kThen);
+    VisitForTest(stmt->cond(), &loop_backbranch,
+                 loop_scope.get()->break_labels(), TestFallthrough::kThen);
     loop_backbranch.Bind(builder());
-    loop_builder.JumpToHeader(loop_depth_);
   }
 }
 
@@ -1866,44 +1890,42 @@ void BytecodeGenerator::VisitWhileStatement(WhileStatement* stmt) {
     return;
   }
 
-  loop_builder.LoopHeader();
+  LoopBuilderScope loop_scope(this, &loop_builder);
   if (!stmt->cond()->ToBooleanIsTrue()) {
     builder()->SetExpressionAsStatementPosition(stmt->cond());
     BytecodeLabels loop_body(zone());
-    VisitForTest(stmt->cond(), &loop_body, loop_builder.break_labels(),
+    VisitForTest(stmt->cond(), &loop_body, loop_scope.get()->break_labels(),
                  TestFallthrough::kThen);
     loop_body.Bind(builder());
   }
-  VisitIterationBody(stmt, &loop_builder);
-  loop_builder.JumpToHeader(loop_depth_);
+  VisitIterationBody(stmt, loop_scope.get());
 }
 
 void BytecodeGenerator::VisitForStatement(ForStatement* stmt) {
-  LoopBuilder loop_builder(builder(), block_coverage_builder_, stmt);
-
   if (stmt->init() != nullptr) {
     Visit(stmt->init());
   }
+
+  LoopBuilder loop_builder(builder(), block_coverage_builder_, stmt);
   if (stmt->cond() && stmt->cond()->ToBooleanIsFalse()) {
     // If the condition is known to be false there is no need to generate
     // body, next or condition blocks. Init block should be generated.
     return;
   }
 
-  loop_builder.LoopHeader();
+  LoopBuilderScope loop_scope(this, &loop_builder);
   if (stmt->cond() && !stmt->cond()->ToBooleanIsTrue()) {
     builder()->SetExpressionAsStatementPosition(stmt->cond());
     BytecodeLabels loop_body(zone());
-    VisitForTest(stmt->cond(), &loop_body, loop_builder.break_labels(),
+    VisitForTest(stmt->cond(), &loop_body, loop_scope.get()->break_labels(),
                  TestFallthrough::kThen);
     loop_body.Bind(builder());
   }
-  VisitIterationBody(stmt, &loop_builder);
+  VisitIterationBody(stmt, loop_scope.get());
   if (stmt->next() != nullptr) {
     builder()->SetStatementPosition(stmt->next());
     Visit(stmt->next());
   }
-  loop_builder.JumpToHeader(loop_depth_);
 }
 
 void BytecodeGenerator::VisitForInStatement(ForInStatement* stmt) {
@@ -1937,13 +1959,13 @@ void BytecodeGenerator::VisitForInStatement(ForInStatement* stmt) {
   // The loop
   {
     LoopBuilder loop_builder(builder(), block_coverage_builder_, stmt);
-    loop_builder.LoopHeader();
+    LoopBuilderScope loop_scope(this, &loop_builder);
     builder()->SetExpressionAsStatementPosition(stmt->each());
     builder()->ForInContinue(index, cache_length);
-    loop_builder.BreakIfFalse(ToBooleanMode::kAlreadyBoolean);
+    loop_scope.get()->BreakIfFalse(ToBooleanMode::kAlreadyBoolean);
     builder()->ForInNext(receiver, index, triple.Truncate(2),
                          feedback_index(slot));
-    loop_builder.ContinueIfUndefined();
+    loop_scope.get()->ContinueIfUndefined();
 
     // Assign accumulator value to the 'each' target.
     {
@@ -1956,10 +1978,9 @@ void BytecodeGenerator::VisitForInStatement(ForInStatement* stmt) {
       BuildAssignment(lhs_data, Token::ASSIGN, LookupHoistingMode::kNormal);
     }
 
-    VisitIterationBody(stmt, &loop_builder);
+    VisitIterationBody(stmt, loop_scope.get());
     builder()->ForInStep(index);
     builder()->StoreAccumulatorInRegister(index);
-    loop_builder.JumpToHeader(loop_depth_);
   }
   builder()->Bind(&subject_undefined_label);
 }
@@ -2011,7 +2032,7 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
         Register next_result = register_allocator()->NewRegister();
 
         LoopBuilder loop_builder(builder(), block_coverage_builder_, stmt);
-        loop_builder.LoopHeader();
+        LoopBuilderScope loop_scope(this, &loop_builder);
 
         builder()->LoadTrue().StoreAccumulatorInRegister(done);
 
@@ -2023,7 +2044,7 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
         builder()->LoadNamedProperty(
             next_result, ast_string_constants()->done_string(),
             feedback_index(feedback_spec()->AddLoadICSlot()));
-        loop_builder.BreakIfTrue(ToBooleanMode::kConvertToBoolean);
+        loop_scope.get()->BreakIfTrue(ToBooleanMode::kConvertToBoolean);
 
         builder()
             // value = value.value
@@ -2042,9 +2063,7 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
         builder()->LoadAccumulatorWithRegister(next_result);
         BuildAssignment(lhs_data, Token::ASSIGN, LookupHoistingMode::kNormal);
 
-        VisitIterationBody(stmt, &loop_builder);
-
-        loop_builder.JumpToHeader(loop_depth_);
+        VisitIterationBody(stmt, loop_scope.get());
       },
       // Finally block.
       [&](Register iteration_continuation_token) {
@@ -2858,7 +2877,7 @@ void BytecodeGenerator::BuildFillArrayWithIterator(
   DCHECK(value.is_valid());
 
   LoopBuilder loop_builder(builder(), nullptr, nullptr);
-  loop_builder.LoopHeader();
+  LoopBuilderScope loop_scope(this, &loop_builder);
 
   // Call the iterator's .next() method. Break from the loop if the `done`
   // property is truthy, otherwise load the value from the iterator result and
@@ -2867,9 +2886,9 @@ void BytecodeGenerator::BuildFillArrayWithIterator(
   builder()->LoadNamedProperty(
       value, ast_string_constants()->done_string(),
       feedback_index(feedback_spec()->AddLoadICSlot()));
-  loop_builder.BreakIfTrue(ToBooleanMode::kConvertToBoolean);
+  loop_scope.get()->BreakIfTrue(ToBooleanMode::kConvertToBoolean);
 
-  loop_builder.LoopBody();
+  loop_scope.get()->LoopBody();
   builder()
       // value = value.value
       ->LoadNamedProperty(value, ast_string_constants()->value_string(),
@@ -2880,8 +2899,7 @@ void BytecodeGenerator::BuildFillArrayWithIterator(
       .LoadAccumulatorWithRegister(index)
       .UnaryOperation(Token::INC, feedback_index(index_slot))
       .StoreAccumulatorInRegister(index);
-  loop_builder.BindContinueTarget();
-  loop_builder.JumpToHeader(loop_depth_);
+  loop_scope.get()->BindContinueTarget();
 }
 
 void BytecodeGenerator::BuildCreateArrayLiteral(
@@ -4345,8 +4363,8 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
       //   - One for awaiting the iterator result yielded by the delegated
       //     iterator
 
-      LoopBuilder loop(builder(), nullptr, nullptr);
-      loop.LoopHeader();
+      LoopBuilder loop_builder(builder(), nullptr, nullptr);
+      LoopBuilderScope loop_scope(this, &loop_builder);
 
       {
         BytecodeLabels after_switch(zone());
@@ -4427,7 +4445,7 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
           output, ast_string_constants()->done_string(),
           feedback_index(feedback_spec()->AddLoadICSlot()));
 
-      loop.BreakIfTrue(ToBooleanMode::kConvertToBoolean);
+      loop_scope.get()->BreakIfTrue(ToBooleanMode::kConvertToBoolean);
 
       // Suspend the current generator.
       if (iterator_type == IteratorType::kNormal) {
@@ -4458,8 +4476,7 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
                         generator_object())
           .StoreAccumulatorInRegister(resume_mode);
 
-      loop.BindContinueTarget();
-      loop.JumpToHeader(loop_depth_);
+      loop_scope.get()->BindContinueTarget();
     }
   }
 
