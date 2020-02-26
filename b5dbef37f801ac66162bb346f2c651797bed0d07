@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "844a891b_3ee01516",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T16:37:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b63b8c9_9d2b50bc",
+      "revId": "b5dbef37f801ac66162bb346f2c651797bed0d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9973ef9_a9985d83",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 18
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "d4027482_a009f9ad",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T16:37:14Z",
+      "side": 1,
+      "message": "Sure.\nI wrote them in this order since we are not in our parent loop after we call JumpToHeader(...). Before that, we are not in parent_loop_.",
+      "parentUuid": "d9973ef9_a9985d83",
+      "range": {
+        "startLine": 968,
+        "startChar": 4,
+        "endLine": 968,
+        "endChar": 79
+      },
+      "revId": "b5dbef37f801ac66162bb346f2c651797bed0d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de846c66_cc96a0c1",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 18
@@ -56,6 +98,24 @@
       "revId": "b5dbef37f801ac66162bb346f2c651797bed0d07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e6a54be_ece5930b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T16:37:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de846c66_cc96a0c1",
+      "revId": "b5dbef37f801ac66162bb346f2c651797bed0d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -106,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "ffb2aeb8_880bc3b2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T16:37:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe4c5e5f_57b3d9a8",
+      "range": {
+        "startLine": 1870,
+        "startChar": 30,
+        "endLine": 1870,
+        "endChar": 42
+      },
+      "revId": "b5dbef37f801ac66162bb346f2c651797bed0d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95cdb82c_7ee24fcf",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 18
@@ -129,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "853fd572_4cdb1ec4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1873,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T16:37:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95cdb82c_7ee24fcf",
+      "range": {
+        "startLine": 1873,
+        "startChar": 29,
+        "endLine": 1873,
+        "endChar": 45
+      },
+      "revId": "b5dbef37f801ac66162bb346f2c651797bed0d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f410bc8e_decb9e83",
         "filename": "src/interpreter/bytecode-generator.h",
         "patchSetId": 18
@@ -143,6 +251,24 @@
       "revId": "b5dbef37f801ac66162bb346f2c651797bed0d07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fa8f9d7_33611e22",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T16:37:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f410bc8e_decb9e83",
+      "revId": "b5dbef37f801ac66162bb346f2c651797bed0d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +289,24 @@
     },
     {
       "key": {
+        "uuid": "1e618d73_52d8e9d6",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T16:37:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7783583f_cb9f0e69",
+      "revId": "b5dbef37f801ac66162bb346f2c651797bed0d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5f40412_8a38b3e5",
         "filename": "src/interpreter/control-flow-builders.h",
         "patchSetId": 18
@@ -177,6 +321,24 @@
       "revId": "b5dbef37f801ac66162bb346f2c651797bed0d07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77511144_dbdf95f0",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T16:37:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5f40412_8a38b3e5",
+      "revId": "b5dbef37f801ac66162bb346f2c651797bed0d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -200,6 +362,30 @@
       "revId": "b5dbef37f801ac66162bb346f2c651797bed0d07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df24ec05_2757336a",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-02-26T16:37:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e117b56_95da5e67",
+      "range": {
+        "startLine": 126,
+        "startChar": 37,
+        "endLine": 126,
+        "endChar": 41
+      },
+      "revId": "b5dbef37f801ac66162bb346f2c651797bed0d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
