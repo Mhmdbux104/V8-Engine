@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1858375d_1dbc0f1e",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1671,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-02-27T10:07:27Z",
+      "side": 1,
+      "message": "I will do in a different CL. This builtin is not reversible-ready yet. The step 3 is a bit more complicated. I wanted to just add this StackArgumentAcccessor in this CL.",
+      "parentUuid": "df06fb06_41cbb1bb",
+      "range": {
+        "startLine": 1671,
+        "startChar": 5,
+        "endLine": 1671,
+        "endChar": 8
+      },
+      "revId": "22f70a77acbd7671d954cc48dbecf7fee4267fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96abbace_405c4977",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d2e53c29_de8fd119",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1693,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-02-27T10:07:27Z",
+      "side": 1,
+      "message": "No, just be crystal clear that I am using the the accessor only to retrieve the receiver.",
+      "parentUuid": "96abbace_405c4977",
+      "range": {
+        "startLine": 1693,
+        "startChar": 2,
+        "endLine": 1693,
+        "endChar": 3
+      },
+      "revId": "22f70a77acbd7671d954cc48dbecf7fee4267fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "028043bb_e83cd9eb",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "22f70a77acbd7671d954cc48dbecf7fee4267fee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e41dec2e_d4389186",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2273,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-02-27T10:07:27Z",
+      "side": 1,
+      "message": "Yes, it is always the case. We usually have the number of argument without the receiver in the eax. Maybe I should be more clear in the StackArgumentAccessor. I will add a comment.",
+      "parentUuid": "028043bb_e83cd9eb",
+      "range": {
+        "startLine": 2273,
+        "startChar": 40,
+        "endLine": 2273,
+        "endChar": 66
+      },
+      "revId": "22f70a77acbd7671d954cc48dbecf7fee4267fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
