@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1b7585e5_fe157d98",
+        "filename": "src/regexp/gen-regexp-special-case.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-02-27T20:03:21Z",
+      "side": 1,
+      "message": "Including regexp.h leads to unrelated link errors, presumably because this file is being built in a special step. I compromised by defining the constants at the top of this file (and fixing a bug where we were only skipping the lead surrogates, not the trail surrogates).",
+      "parentUuid": "84c707a1_8acf70df",
+      "revId": "38bbc10148194be2e347060c5e77599890ffe8a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88639574_1b6c13ea",
         "filename": "src/regexp/gen-regexp-special-case.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "38bbc10148194be2e347060c5e77599890ffe8a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cebc064e_d44d970f",
+        "filename": "src/regexp/gen-regexp-special-case.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-02-27T20:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88639574_1b6c13ea",
+      "revId": "38bbc10148194be2e347060c5e77599890ffe8a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "26f636b9_88f2ca08",
+        "filename": "src/regexp/gen-regexp-special-case.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-02-27T20:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffe629f8_11857837",
+      "revId": "38bbc10148194be2e347060c5e77599890ffe8a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24d834d9_19600581",
         "filename": "src/regexp/regexp-compiler.cc",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "38bbc10148194be2e347060c5e77599890ffe8a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d5705a1_8ddbeb7b",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-02-27T20:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24d834d9_19600581",
+      "revId": "38bbc10148194be2e347060c5e77599890ffe8a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

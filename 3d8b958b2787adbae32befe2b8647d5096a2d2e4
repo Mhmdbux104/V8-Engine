@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "7fffe1e7_2ddd5040",
+        "filename": "src/regexp/gen-regexp-special-case.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-02-27T20:03:21Z",
+      "side": 1,
+      "message": "The information in those two sections is slightly incorrect. (The problem wasn\u0027t that the implementation didn\u0027t match the documentation; it was that they both missed a couple of details in the spec.)\n\nTo be specific, because I realize I might not have previously explained this in depth: the previous implementation does not properly account for step 3e. If the result of .toUpperCase() on a character is a multi-character string, then that character should only canonicalize to itself, not to any other character. The old approach didn\u0027t have a mechanism for handling that. The new approach handles it straightforwardly, because step 3e is implemented in RegExpCaseFolding::Canonicalize, which is used everywhere we need this information.\n\nI\u0027m expanding the comment in special-case.h to give a) a little bit more background, and b) a little bit more detail about how the sets are computed.",
+      "parentUuid": "62632d87_c6da79c4",
+      "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "236d4fbb_7d86d804",
         "filename": "src/regexp/gen-regexp-special-case.cc",
         "patchSetId": 2
