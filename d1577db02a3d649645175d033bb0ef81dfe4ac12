@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7d09eca_5e2f6ce1",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-27T10:52:53Z",
+      "side": 1,
+      "message": "naming nit: elsewhere, the naming scheme is to have a pair \"FooI64\"+\"FooI32Pair\", the former for platforms that can handle 64-bit values and the latter for platforms that cannot (and hence represent the I64 as a pair of I32s).\nSince that interpretation doesn\u0027t fit with \"I32Pair\" and \"I64Pair\" as they\u0027re used here, I would suggest a different naming scheme. How about:\nWasmI32AtomicWait_32 + WasmI32AtomicWait_64\nWasmI64AtomicWait_32 + WasmI64AtomicWait_64?",
+      "range": {
+        "startLine": 856,
+        "startChar": 6,
+        "endLine": 856,
+        "endChar": 27
+      },
+      "revId": "d1577db02a3d649645175d033bb0ef81dfe4ac12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "367ca50c_b0872195",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-27T10:52:53Z",
+      "side": 1,
+      "message": "As discussed offline, it would be a nice follow-up cleanup to unify the builtin and interface-descriptor definitions (with the help of #ifdef / Is64()) so that the resulting single implementation just does the right thing on each platform. A prerequisite would be to teach the TF graph verifier \"we\u0027re in an early stage, it\u0027s okay if i64 nodes results/parameters are matched against a pair of i32 registers\". Let\u0027s add a TODO(cleanup) for now (either here, or in builtins-definitions.h?).",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "d1577db02a3d649645175d033bb0ef81dfe4ac12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eca0543_61d62342",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1422,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-27T10:52:53Z",
+      "side": 1,
+      "message": "what vector?",
+      "range": {
+        "startLine": 1422,
+        "startChar": 10,
+        "endLine": 1422,
+        "endChar": 16
+      },
+      "revId": "d1577db02a3d649645175d033bb0ef81dfe4ac12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
