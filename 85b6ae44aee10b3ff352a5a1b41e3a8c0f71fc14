@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "743ba1f8_b953ad70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-02-27T11:27:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dabb363c_41317d98",
+      "revId": "85b6ae44aee10b3ff352a5a1b41e3a8c0f71fc14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c2842c4_697cd7a7",
         "filename": "src/codegen/arm/macro-assembler-arm.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "4e90a303_bca11689",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2376,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-02-27T11:27:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c2842c4_697cd7a7",
+      "revId": "85b6ae44aee10b3ff352a5a1b41e3a8c0f71fc14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "553d7ff0_c7ac00c0",
         "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "85b6ae44aee10b3ff352a5a1b41e3a8c0f71fc14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97f47a5c_ef64a671",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-02-27T11:27:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "553d7ff0_c7ac00c0",
+      "revId": "85b6ae44aee10b3ff352a5a1b41e3a8c0f71fc14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "8495701c_32394480",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2669,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-02-27T11:27:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f170c200_95d34040",
+      "revId": "85b6ae44aee10b3ff352a5a1b41e3a8c0f71fc14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dd36e6f_e0a859f9",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 2
@@ -102,6 +174,24 @@
       "revId": "85b6ae44aee10b3ff352a5a1b41e3a8c0f71fc14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6d63690_82e9e5a5",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2678,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-02-27T11:27:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dd36e6f_e0a859f9",
+      "revId": "85b6ae44aee10b3ff352a5a1b41e3a8c0f71fc14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "2df1bd30_3129f20a",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2702,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-02-27T11:27:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51e05a96_a1c84d2c",
+      "revId": "85b6ae44aee10b3ff352a5a1b41e3a8c0f71fc14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "413c625e_0e02c31c",
         "filename": "test/unittests/assembler/turbo-assembler-arm-unittest.cc",
         "patchSetId": 2
@@ -136,6 +244,24 @@
       "revId": "85b6ae44aee10b3ff352a5a1b41e3a8c0f71fc14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1145b165_72808c85",
+        "filename": "test/unittests/assembler/turbo-assembler-arm-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-02-27T11:27:17Z",
+      "side": 1,
+      "message": "For now yes, unless we allow `!root_array_available() \u0026\u0026 isolate() \u003d\u003d nullptr` as a valid use case. This would break the profiler though so it would only be valid for test code and not production code which is hard to enforce.",
+      "parentUuid": "413c625e_0e02c31c",
+      "revId": "85b6ae44aee10b3ff352a5a1b41e3a8c0f71fc14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
