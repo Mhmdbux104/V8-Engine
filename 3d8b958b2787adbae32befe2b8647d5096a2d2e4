@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "62632d87_c6da79c4",
+        "filename": "src/regexp/gen-regexp-special-case.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-27T07:37:52Z",
+      "side": 1,
+      "message": "I agree regarding in-tree docs, perhaps we should move more detail from the doc into comments here, particularly from the \n\n The contract of the CharacterRange::AddCaseEquivalents\n Differences Between ECMA262 and closeOver\n\nsections.",
+      "parentUuid": "1d57582e_c38fb5c1",
+      "revId": "3d8b958b2787adbae32befe2b8647d5096a2d2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "236d4fbb_7d86d804",
         "filename": "src/regexp/gen-regexp-special-case.cc",
         "patchSetId": 2
