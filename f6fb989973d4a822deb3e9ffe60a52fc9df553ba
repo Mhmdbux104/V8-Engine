@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a01d5628_ad305a45",
+        "filename": "src/execution/off-thread-isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-02-27T13:24:07Z",
+      "side": 1,
+      "message": "The function creates a new zone and sets it as the current zone and returns the old zone. However, from the comment and the function signature/name it looks like the function simply returns a new zone.\n\nIn general it would be cleaner if OffThreadHandleScope owned its zone internally and if OffThreadIsolate would have a pointer to the current handle scope and would forward NewHandle to it. Was that too slow due to additional pointer indirection?",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 53
+      },
+      "revId": "f6fb989973d4a822deb3e9ffe60a52fc9df553ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
