@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e2c6325_ef98de94",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-02-27T10:02:34Z",
+      "side": 1,
+      "message": "For many of these cases, I don\u0027t have a good way of handling this besides checking for the opcode size outside these macros. \nThese WASM_SIMD_UNOP macros expand to multiple expressions, which end up appearing in an array initializer list in BUILD. I don\u0027t know how I can check for opcode side inside of the macro definition and still expand correct, hence this workaround...",
+      "range": {
+        "startLine": 705,
+        "startChar": 2,
+        "endLine": 715,
+        "endChar": 3
+      },
+      "revId": "2b1c22d1873b311e3bac3197c78a538e26f0c850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
