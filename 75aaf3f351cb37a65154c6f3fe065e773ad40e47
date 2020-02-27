@@ -46,6 +46,30 @@
       "revId": "75aaf3f351cb37a65154c6f3fe065e773ad40e47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83eaecd0_366b07c0",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1696,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-02-27T18:37:44Z",
+      "side": 1,
+      "message": "In patchset 5, I added the other conditional trap and deoptimize nodes. Moving the `\u003d\u003d 0` optimization out of the instruction selector seems to me like a pretty big change that stands well on its own, so I\u0027ve created a separate CL for that: https://chromium-review.googlesource.com/c/v8/v8/+/2076498 . I think I\u0027d prefer to land this CL as-is and then we can continue pursuing option 1 in that follow-up CL.\n\nI should also mention that an equivalent optimization is already applied to the left-hand side of an `\u003d\u003d 0` comparison due to https://chromium-review.googlesource.com/c/v8/v8/+/2070635 , so this optimization wouldn\u0027t be blocked by a branch condition using `\u003d\u003d 0`.",
+      "parentUuid": "605ff1de_a81dc766",
+      "range": {
+        "startLine": 1696,
+        "startChar": 26,
+        "endLine": 1696,
+        "endChar": 58
+      },
+      "revId": "75aaf3f351cb37a65154c6f3fe065e773ad40e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
