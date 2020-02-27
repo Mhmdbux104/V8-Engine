@@ -56,6 +56,29 @@
       "revId": "5975c38d9107ace2b31efdac00fd6f41d8a3b3db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8452784f_5e0c33cd",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-27T10:17:09Z",
+      "side": 1,
+      "message": "Would it make sense to move loop_header_ + end_labels_ into LoopScope? It seems that the only valid reason to use LoopBuilder without a LoopScope is for continues, which makes this less a LoopBuilder and more a ContinuableControlFlowBuilder",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 34
+      },
+      "revId": "5975c38d9107ace2b31efdac00fd6f41d8a3b3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
