@@ -140,6 +140,30 @@
       "revId": "59f74928172bd2d1a19d8e5a065951cce44b9efd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "314fb1b6_70f75a8e",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-27T15:00:00Z",
+      "side": 1,
+      "message": "I think this is fine for now, given the complexity of mutability.",
+      "parentUuid": "c67c11b7_ea31471d",
+      "range": {
+        "startLine": 66,
+        "startChar": 48,
+        "endLine": 66,
+        "endChar": 58
+      },
+      "revId": "59f74928172bd2d1a19d8e5a065951cce44b9efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
