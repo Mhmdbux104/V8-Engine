@@ -35,7 +35,6 @@ namespace wasm {
 #define CASE_S32x4_OP(name, str) CASE_OP(S32x4##name, "s32x4." str)
 #define CASE_S16x8_OP(name, str) CASE_OP(S16x8##name, "s16x8." str)
 #define CASE_S8x16_OP(name, str) CASE_OP(S8x16##name, "s8x16." str)
-#define CASE_S1x2_OP(name, str) CASE_OP(S1x2##name, "s1x2." str)
 #define CASE_S1x4_OP(name, str) CASE_OP(S1x4##name, "s1x4." str)
 #define CASE_S1x8_OP(name, str) CASE_OP(S1x8##name, "s1x8." str)
 #define CASE_S1x16_OP(name, str) CASE_OP(S1x16##name, "s1x16." str)
@@ -310,8 +309,6 @@ const char* WasmOpcodes::OpcodeName(WasmOpcode opcode) {
     CASE_S128_OP(AndNot, "andnot")
     CASE_S8x16_OP(Swizzle, "swizzle")
     CASE_S8x16_OP(Shuffle, "shuffle")
-    CASE_S1x2_OP(AnyTrue, "any_true")
-    CASE_S1x2_OP(AllTrue, "all_true")
     CASE_S1x4_OP(AnyTrue, "any_true")
     CASE_S1x4_OP(AllTrue, "all_true")
     CASE_S1x8_OP(AnyTrue, "any_true")
@@ -377,7 +374,6 @@ const char* WasmOpcodes::OpcodeName(WasmOpcode opcode) {
 #undef CASE_S32x4_OP
 #undef CASE_S16x8_OP
 #undef CASE_S8x16_OP
-#undef CASE_S1x2_OP
 #undef CASE_S1x4_OP
 #undef CASE_S1x8_OP
 #undef CASE_S1x16_OP
@@ -523,6 +519,13 @@ constexpr WasmOpcodeSig GetSimdOpcodeSigIndex(byte opcode) {
 #undef CASE
 }
 
+constexpr WasmOpcodeSig GetSimdOpcodeSigIndex2(byte opcode) {
+#define CASE(name, opc, sig) opcode == ((opc & 0xFF00) >> 8) ? kSigEnum_##sig:
+  return FOREACH_SIMD_0_OPERAND_OPCODE(CASE) FOREACH_SIMD_MEM_OPCODE(CASE)
+      kSigEnum_None;
+#undef CASE
+}
+
 constexpr WasmOpcodeSig GetAtomicOpcodeSigIndex(byte opcode) {
 #define CASE(name, opc, sig) opcode == (opc & 0xFF) ? kSigEnum_##sig:
     return FOREACH_ATOMIC_OPCODE(CASE) FOREACH_ATOMIC_0_OPERAND_OPCODE(CASE)
@@ -542,6 +545,8 @@ constexpr std::array<WasmOpcodeSig, 256> kSimpleAsmjsExprSigTable =
     base::make_array<256>(GetAsmJsOpcodeSigIndex);
 constexpr std::array<WasmOpcodeSig, 256> kSimdExprSigTable =
     base::make_array<256>(GetSimdOpcodeSigIndex);
+constexpr std::array<WasmOpcodeSig, 256> kSimdExprSigTable2 =
+    base::make_array<256>(GetSimdOpcodeSigIndex2);
 constexpr std::array<WasmOpcodeSig, 256> kAtomicExprSigTable =
     base::make_array<256>(GetAtomicOpcodeSigIndex);
 constexpr std::array<WasmOpcodeSig, 256> kNumericExprSigTable =
@@ -550,12 +555,26 @@ constexpr std::array<WasmOpcodeSig, 256> kNumericExprSigTable =
 }  // namespace
 
 FunctionSig* WasmOpcodes::Signature(WasmOpcode opcode) {
-  switch (opcode >> 8) {
+  // need to handle 3 bytes
+  int shift = 8;
+  if (opcode & 0xff0000) {
+    shift += 8;
+    // for now, only SIMD can have 3 byte prefixes
+    DCHECK_EQ(opcode >> shift, 0xfd);
+  }
+  switch (opcode >> shift) {
     case 0:
       return const_cast<FunctionSig*>(kCachedSigs[kShortSigTable[opcode]]);
     case kSimdPrefix:
-      return const_cast<FunctionSig*>(
-          kCachedSigs[kSimdExprSigTable[opcode & 0xFF]]);
+      if (shift == 8) {
+        return const_cast<FunctionSig*>(
+            kCachedSigs[kSimdExprSigTable[opcode & 0xFF]]);
+      } else {
+        DCHECK_EQ(shift, 16);
+        return const_cast<FunctionSig*>(
+            // ignore 3rd byte, all 0x01 for now
+            kCachedSigs[kSimdExprSigTable2[(opcode & 0xFF00) >> 8]]);
+      }
     case kAtomicPrefix:
       return const_cast<FunctionSig*>(
           kCachedSigs[kAtomicExprSigTable[opcode & 0xFF]]);

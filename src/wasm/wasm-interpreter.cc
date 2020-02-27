@@ -2648,7 +2648,6 @@ class ThreadImpl {
         Push(WasmValue(Simd128(res)));
         return true;
       }
-      case kExprS1x2AnyTrue:
       case kExprS1x4AnyTrue:
       case kExprS1x8AnyTrue:
       case kExprS1x16AnyTrue: {
@@ -2667,7 +2666,6 @@ class ThreadImpl {
     Push(WasmValue(res));                                 \
     return true;                                          \
   }
-        REDUCTION_CASE(S1x2AllTrue, i64x2, int2, 2, &)
         REDUCTION_CASE(S1x4AllTrue, i32x4, int4, 4, &)
         REDUCTION_CASE(S1x8AllTrue, i16x8, int8, 8, &)
         REDUCTION_CASE(S1x16AllTrue, i8x16, int16, 16, &)
@@ -3014,7 +3012,22 @@ class ThreadImpl {
       byte orig = code->start[pc];
       WasmOpcode opcode = static_cast<WasmOpcode>(orig);
       if (WasmOpcodes::IsPrefixOpcode(opcode)) {
-        opcode = static_cast<WasmOpcode>(opcode << 8 | code->start[pc + 1]);
+        if (orig == kSimdPrefix) {
+          /* opcode =
+           * WasmDecoder<Decoder::kValidate>::DecodeSimdMultiByte(&decoder,
+           * &code->start[pc]); */
+          byte t = code->start[pc + 1];
+          if ((t >= 0x80 && t <= 0xff)) {
+            len++;
+            opcode = static_cast<WasmOpcode>(opcode << (16) |
+                                             code->start[pc + 1] << 8 |
+                                             code->start[pc + 2]);
+          } else {
+            opcode = static_cast<WasmOpcode>(opcode << 8 | code->start[pc + 1]);
+          }
+        } else {
+          opcode = static_cast<WasmOpcode>(opcode << 8 | code->start[pc + 1]);
+        }
       }
       if (V8_UNLIKELY(orig == kInternalBreakpoint)) {
         orig = code->orig_start[pc];

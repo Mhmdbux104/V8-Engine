@@ -797,6 +797,23 @@ class WasmDecoder : public Decoder {
 
   ZoneVector<ValueType>* local_types_;
 
+  static WasmOpcode DecodeSimdMultiByte(Decoder* decoder, const byte* pc) {
+    /* DCHECK_EQ(kSimdPrefix, decoder->read_u8<validate>(pc, "kSimdPrefix")); */
+    uint32_t simd_index_length = 1;
+    uint32_t simd_index = decoder->read_u32v<validate>(
+        decoder->pc() + 1, &simd_index_length, "simd index");
+    USE(simd_index);
+    if (simd_index_length == 1) {
+      return static_cast<WasmOpcode>(
+          0xfd00 | decoder->read_u8<validate>(decoder->pc() + 1, "simd 1"));
+    }
+    DCHECK_EQ(2, simd_index_length);
+    return static_cast<WasmOpcode>(
+        kSimdPrefix << (16) |
+        decoder->read_u8<validate>(decoder->pc() + 1, "simd 1") << 8 |
+        decoder->read_u8<validate>(decoder->pc() + 2, "simd 2"));
+  }
+
   uint32_t total_locals() const {
     return local_types_ == nullptr
                ? 0
@@ -1379,9 +1396,7 @@ class WasmDecoder : public Decoder {
         }
       }
       case kSimdPrefix: {
-        byte simd_index = decoder->read_u8<validate>(pc + 1, "simd_index");
-        WasmOpcode opcode =
-            static_cast<WasmOpcode>(kSimdPrefix << 8 | simd_index);
+        opcode = DecodeSimdMultiByte(decoder, pc);
         switch (opcode) {
 #define DECLARE_OPCODE_CASE(name, opcode, sig) case kExpr##name:
           FOREACH_SIMD_0_OPERAND_OPCODE(DECLARE_OPCODE_CASE)
@@ -1508,13 +1523,16 @@ class WasmDecoder : public Decoder {
       case kNumericPrefix:
       case kAtomicPrefix:
       case kSimdPrefix: {
-        opcode = static_cast<WasmOpcode>(opcode << 8 | *(pc + 1));
+        opcode = this->DecodeSimdMultiByte(this, this->pc_);
         switch (opcode) {
           FOREACH_SIMD_1_OPERAND_1_PARAM_OPCODE(DECLARE_OPCODE_CASE)
             return {1, 1};
           FOREACH_SIMD_1_OPERAND_2_PARAM_OPCODE(DECLARE_OPCODE_CASE)
           FOREACH_SIMD_MASK_OPERAND_OPCODE(DECLARE_OPCODE_CASE)
             return {2, 1};
+          case kExprS128StoreMem: { return
+            {2, 0};
+          }
           default: {
             sig = WasmOpcodes::Signature(opcode);
             if (sig) {
@@ -2355,13 +2373,12 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         }
         case kSimdPrefix: {
           CHECK_PROTOTYPE_OPCODE(simd);
-          len++;
-          byte simd_index =
-              this->template read_u8<validate>(this->pc_ + 1, "simd index");
-          opcode = static_cast<WasmOpcode>(opcode << 8 | simd_index);
+          opcode = this->DecodeSimdMultiByte(this, this->pc_);
+          uint32_t simd_index_length = opcode & 0xfd0000 ? 2 : 1;
           TRACE_PART(TRACE_INST_FORMAT, startrel(this->pc_),
                      WasmOpcodes::OpcodeName(opcode));
-          len += DecodeSimdOpcode(opcode);
+          len += simd_index_length;
+          len += DecodeSimdOpcode(opcode, simd_index_length);
           break;
         }
         case kAtomicPrefix: {
@@ -2546,9 +2563,12 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     return imm.length;
   }
 
-  int DecodeLoadTransformMem(LoadType type, LoadTransformationKind transform) {
+  int DecodeLoadTransformMem(LoadType type, LoadTransformationKind transform,
+                             uint32_t simd_index_length) {
     if (!CheckHasMemory()) return 0;
-    MemoryAccessImmediate<validate> imm(this, this->pc_ + 1, type.size_log_2());
+    // cannot just +1 for the simd index
+    MemoryAccessImmediate<validate> imm(this, this->pc_ + simd_index_length,
+                                        type.size_log_2());
     auto index = Pop(0, kWasmI32);
     auto* result = Push(ValueType::kWasmS128);
     CALL_INTERFACE_IF_REACHABLE(LoadTransform, type, transform, imm, index,
@@ -2687,9 +2707,12 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     return 16;
   }
 
-  uint32_t DecodeSimdOpcode(WasmOpcode opcode) {
+  uint32_t DecodeSimdOpcode(WasmOpcode opcode, uint32_t simd_index_length) {
+    // really we should be passing simd_index_length into all the callers, but
+    // lower opcodes don't need to care since simd_index_length is always 1
     uint32_t len = 0;
     switch (opcode) {
+      // SimdExtractLane (SimdLaneImmediate) implicity uses pc_ + 2
       case kExprF64x2ExtractLane: {
         len = SimdExtractLane(opcode, kWasmF64);
         break;
@@ -2710,6 +2733,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         len = SimdExtractLane(opcode, kWasmI32);
         break;
       }
+      // SimdReplaceLane (SimdLaneImmediate)implicity uses pc_ + 2
       case kExprF64x2ReplaceLane: {
         len = SimdReplaceLane(opcode, kWasmF64);
         break;
@@ -2738,47 +2762,59 @@ class WasmFullDecoder : public WasmDecoder<validate> {
       case kExprS128StoreMem:
         len = DecodeStoreMem(StoreType::kS128Store, 1);
         break;
+        // load splats and load extends needs simd_index_length
       case kExprS8x16LoadSplat:
         len = DecodeLoadTransformMem(LoadType::kI32Load8S,
-                                     LoadTransformationKind::kSplat);
+                                     LoadTransformationKind::kSplat,
+                                     simd_index_length);
         break;
       case kExprS16x8LoadSplat:
         len = DecodeLoadTransformMem(LoadType::kI32Load16S,
-                                     LoadTransformationKind::kSplat);
+                                     LoadTransformationKind::kSplat,
+                                     simd_index_length);
         break;
       case kExprS32x4LoadSplat:
         len = DecodeLoadTransformMem(LoadType::kI32Load,
-                                     LoadTransformationKind::kSplat);
+                                     LoadTransformationKind::kSplat,
+                                     simd_index_length);
         break;
       case kExprS64x2LoadSplat:
         len = DecodeLoadTransformMem(LoadType::kI64Load,
-                                     LoadTransformationKind::kSplat);
+                                     LoadTransformationKind::kSplat,
+                                     simd_index_length);
         break;
       case kExprI16x8Load8x8S:
         len = DecodeLoadTransformMem(LoadType::kI32Load8S,
-                                     LoadTransformationKind::kExtend);
+                                     LoadTransformationKind::kExtend,
+                                     simd_index_length);
         break;
       case kExprI16x8Load8x8U:
         len = DecodeLoadTransformMem(LoadType::kI32Load8U,
-                                     LoadTransformationKind::kExtend);
+                                     LoadTransformationKind::kExtend,
+                                     simd_index_length);
         break;
       case kExprI32x4Load16x4S:
         len = DecodeLoadTransformMem(LoadType::kI32Load16S,
-                                     LoadTransformationKind::kExtend);
+                                     LoadTransformationKind::kExtend,
+                                     simd_index_length);
         break;
       case kExprI32x4Load16x4U:
         len = DecodeLoadTransformMem(LoadType::kI32Load16U,
-                                     LoadTransformationKind::kExtend);
+                                     LoadTransformationKind::kExtend,
+                                     simd_index_length);
         break;
       case kExprI64x2Load32x2S:
         len = DecodeLoadTransformMem(LoadType::kI64Load32S,
-                                     LoadTransformationKind::kExtend);
+                                     LoadTransformationKind::kExtend,
+                                     simd_index_length);
         break;
       case kExprI64x2Load32x2U:
         len = DecodeLoadTransformMem(LoadType::kI64Load32U,
-                                     LoadTransformationKind::kExtend);
+                                     LoadTransformationKind::kExtend,
+                                     simd_index_length);
         break;
       default: {
+        // by default? idk, probably not
         FunctionSig* sig = WasmOpcodes::Signature(opcode);
         if (!VALIDATE(sig != nullptr)) {
           this->error("invalid simd opcode");

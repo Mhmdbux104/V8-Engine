@@ -410,10 +410,14 @@ bool ExpectFused(ExecutionTier tier) {
 
 #define TO_BYTE(val) static_cast<byte>(val)
 #define WASM_SIMD_OP(op) kSimdPrefix, TO_BYTE(op)
+#define WASM_SIMD_OP2(op) kSimdPrefix, TO_BYTE(op >> 8), TO_BYTE(op)
 #define WASM_SIMD_SPLAT(Type, ...) __VA_ARGS__, WASM_SIMD_OP(kExpr##Type##Splat)
 #define WASM_SIMD_UNOP(op, x) x, WASM_SIMD_OP(op)
+#define WASM_SIMD_UNOP2(op, x) x, WASM_SIMD_OP2(op)
 #define WASM_SIMD_BINOP(op, x, y) x, y, WASM_SIMD_OP(op)
+#define WASM_SIMD_BINOP2(op, x, y) x, y, WASM_SIMD_OP2(op)
 #define WASM_SIMD_SHIFT_OP(op, x, y) x, y, WASM_SIMD_OP(op)
+#define WASM_SIMD_SHIFT_OP2(op, x, y) x, y, WASM_SIMD_OP2(op)
 #define WASM_SIMD_CONCAT_OP(op, bytes, x, y) \
   x, y, WASM_SIMD_OP(op), TO_BYTE(bytes)
 #define WASM_SIMD_SELECT(format, x, y, z) x, y, z, WASM_SIMD_OP(kExprS128Select)
@@ -474,15 +478,15 @@ bool ExpectFused(ExecutionTier tier) {
 #define WASM_SIMD_STORE_MEM_OFFSET(offset, index, val) \
   index, val, WASM_SIMD_OP(kExprS128StoreMem), ZERO_ALIGNMENT, offset
 
-#define WASM_SIMD_F64x2_QFMA(a, b, c) a, b, c, WASM_SIMD_OP(kExprF64x2Qfma)
-#define WASM_SIMD_F64x2_QFMS(a, b, c) a, b, c, WASM_SIMD_OP(kExprF64x2Qfms)
-#define WASM_SIMD_F32x4_QFMA(a, b, c) a, b, c, WASM_SIMD_OP(kExprF32x4Qfma)
-#define WASM_SIMD_F32x4_QFMS(a, b, c) a, b, c, WASM_SIMD_OP(kExprF32x4Qfms)
+#define WASM_SIMD_F64x2_QFMA(a, b, c) a, b, c, WASM_SIMD_OP2(kExprF64x2Qfma)
+#define WASM_SIMD_F64x2_QFMS(a, b, c) a, b, c, WASM_SIMD_OP2(kExprF64x2Qfms)
+#define WASM_SIMD_F32x4_QFMA(a, b, c) a, b, c, WASM_SIMD_OP2(kExprF32x4Qfma)
+#define WASM_SIMD_F32x4_QFMS(a, b, c) a, b, c, WASM_SIMD_OP2(kExprF32x4Qfms)
 
 #define WASM_SIMD_LOAD_SPLAT(opcode, index) \
-  index, WASM_SIMD_OP(opcode), ZERO_ALIGNMENT, ZERO_OFFSET
+  index, WASM_SIMD_OP(opcode >> 8), TO_BYTE(0x1), ZERO_ALIGNMENT, ZERO_OFFSET
 #define WASM_SIMD_LOAD_EXTEND(opcode, index) \
-  index, WASM_SIMD_OP(opcode), ZERO_ALIGNMENT, ZERO_OFFSET
+  index, WASM_SIMD_OP(opcode >> 8), TO_BYTE(0x1), ZERO_ALIGNMENT, ZERO_OFFSET
 
 // Runs tests of compiled code, using the interpreter as a reference.
 #define WASM_SIMD_COMPILED_TEST(name)                              \
@@ -612,9 +616,9 @@ WASM_SIMD_COMPILED_TEST(F32x4ConvertI32x4) {
   byte temp1 = r.AllocateLocal(kWasmS128);
   BUILD(r, WASM_SET_LOCAL(temp1, WASM_SIMD_I32x4_SPLAT(WASM_GET_LOCAL(value))),
         WASM_SET_GLOBAL(
-            0, WASM_SIMD_UNOP(kExprF32x4SConvertI32x4, WASM_GET_LOCAL(temp1))),
+            0, WASM_SIMD_UNOP2(kExprF32x4SConvertI32x4, WASM_GET_LOCAL(temp1))),
         WASM_SET_GLOBAL(
-            1, WASM_SIMD_UNOP(kExprF32x4UConvertI32x4, WASM_GET_LOCAL(temp1))),
+            1, WASM_SIMD_UNOP2(kExprF32x4UConvertI32x4, WASM_GET_LOCAL(temp1))),
         WASM_ONE);
 
   FOR_INT32_INPUTS(x) {
@@ -698,9 +702,17 @@ void RunF32x4UnOpTest(ExecutionTier execution_tier, LowerSimd lower_simd,
   // Build fn to splat test value, perform unop, and write the result.
   byte value = 0;
   byte temp1 = r.AllocateLocal(kWasmS128);
-  BUILD(r, WASM_SET_LOCAL(temp1, WASM_SIMD_F32x4_SPLAT(WASM_GET_LOCAL(value))),
-        WASM_SET_GLOBAL(0, WASM_SIMD_UNOP(opcode, WASM_GET_LOCAL(temp1))),
-        WASM_ONE);
+  if (opcode & 0xff0000) {
+    BUILD(r,
+          WASM_SET_LOCAL(temp1, WASM_SIMD_F32x4_SPLAT(WASM_GET_LOCAL(value))),
+          WASM_SET_GLOBAL(0, WASM_SIMD_UNOP2(opcode, WASM_GET_LOCAL(temp1))),
+          WASM_ONE);
+  } else {
+    BUILD(r,
+          WASM_SET_LOCAL(temp1, WASM_SIMD_F32x4_SPLAT(WASM_GET_LOCAL(value))),
+          WASM_SET_GLOBAL(0, WASM_SIMD_UNOP(opcode, WASM_GET_LOCAL(temp1))),
+          WASM_ONE);
+  }
 
   FOR_FLOAT32_INPUTS(x) {
     if (!PlatformCanRepresent(x)) continue;
@@ -763,8 +775,8 @@ void RunF32x4BinOpTest(ExecutionTier execution_tier, LowerSimd lower_simd,
   byte temp2 = r.AllocateLocal(kWasmS128);
   BUILD(r, WASM_SET_LOCAL(temp1, WASM_SIMD_F32x4_SPLAT(WASM_GET_LOCAL(value1))),
         WASM_SET_LOCAL(temp2, WASM_SIMD_F32x4_SPLAT(WASM_GET_LOCAL(value2))),
-        WASM_SET_GLOBAL(0, WASM_SIMD_BINOP(opcode, WASM_GET_LOCAL(temp1),
-                                           WASM_GET_LOCAL(temp2))),
+        WASM_SET_GLOBAL(0, WASM_SIMD_BINOP2(opcode, WASM_GET_LOCAL(temp1),
+                                            WASM_GET_LOCAL(temp2))),
         WASM_ONE);
 
   FOR_FLOAT32_INPUTS(x) {
@@ -982,7 +994,7 @@ void RunI64x2UnOpTest(ExecutionTier execution_tier, LowerSimd lower_simd,
   byte value = 0;
   byte temp1 = r.AllocateLocal(kWasmS128);
   BUILD(r, WASM_SET_LOCAL(temp1, WASM_SIMD_I64x2_SPLAT(WASM_GET_LOCAL(value))),
-        WASM_SET_GLOBAL(0, WASM_SIMD_UNOP(opcode, WASM_GET_LOCAL(temp1))),
+        WASM_SET_GLOBAL(0, WASM_SIMD_UNOP2(opcode, WASM_GET_LOCAL(temp1))),
         WASM_ONE);
 
   FOR_INT64_INPUTS(x) {
@@ -1012,9 +1024,9 @@ void RunI64x2ShiftOpTest(ExecutionTier execution_tier, LowerSimd lower_simd,
     // Shift using an immediate, and shift using a value loaded from memory.
     BUILD(
         r, WASM_SET_LOCAL(simd, WASM_SIMD_I64x2_SPLAT(WASM_GET_LOCAL(value))),
-        WASM_SET_GLOBAL(0, WASM_SIMD_SHIFT_OP(opcode, WASM_GET_LOCAL(simd),
-                                              WASM_I32V(shift))),
-        WASM_SET_GLOBAL(1, WASM_SIMD_SHIFT_OP(
+        WASM_SET_GLOBAL(0, WASM_SIMD_SHIFT_OP2(opcode, WASM_GET_LOCAL(simd),
+                                               WASM_I32V(shift))),
+        WASM_SET_GLOBAL(1, WASM_SIMD_SHIFT_OP2(
                                opcode, WASM_GET_LOCAL(simd),
                                WASM_LOAD_MEM(MachineType::Int32(), WASM_ZERO))),
         WASM_ONE);
@@ -1055,11 +1067,22 @@ void RunI64x2BinOpTest(ExecutionTier execution_tier, LowerSimd lower_simd,
   byte value1 = 0, value2 = 1;
   byte temp1 = r.AllocateLocal(kWasmS128);
   byte temp2 = r.AllocateLocal(kWasmS128);
-  BUILD(r, WASM_SET_LOCAL(temp1, WASM_SIMD_I64x2_SPLAT(WASM_GET_LOCAL(value1))),
-        WASM_SET_LOCAL(temp2, WASM_SIMD_I64x2_SPLAT(WASM_GET_LOCAL(value2))),
-        WASM_SET_GLOBAL(0, WASM_SIMD_BINOP(opcode, WASM_GET_LOCAL(temp1),
-                                           WASM_GET_LOCAL(temp2))),
-        WASM_ONE);
+
+  if (opcode & 0xff0000) {
+    BUILD(r,
+          WASM_SET_LOCAL(temp1, WASM_SIMD_I64x2_SPLAT(WASM_GET_LOCAL(value1))),
+          WASM_SET_LOCAL(temp2, WASM_SIMD_I64x2_SPLAT(WASM_GET_LOCAL(value2))),
+          WASM_SET_GLOBAL(0, WASM_SIMD_BINOP2(opcode, WASM_GET_LOCAL(temp1),
+                                              WASM_GET_LOCAL(temp2))),
+          WASM_ONE);
+  } else {
+    BUILD(r,
+          WASM_SET_LOCAL(temp1, WASM_SIMD_I64x2_SPLAT(WASM_GET_LOCAL(value1))),
+          WASM_SET_LOCAL(temp2, WASM_SIMD_I64x2_SPLAT(WASM_GET_LOCAL(value2))),
+          WASM_SET_GLOBAL(0, WASM_SIMD_BINOP(opcode, WASM_GET_LOCAL(temp1),
+                                             WASM_GET_LOCAL(temp2))),
+          WASM_ONE);
+  }
 
   FOR_INT64_INPUTS(x) {
     FOR_INT64_INPUTS(y) {
@@ -1298,7 +1321,7 @@ void RunF64x2UnOpTest(ExecutionTier execution_tier, LowerSimd lower_simd,
   byte value = 0;
   byte temp1 = r.AllocateLocal(kWasmS128);
   BUILD(r, WASM_SET_LOCAL(temp1, WASM_SIMD_F64x2_SPLAT(WASM_GET_LOCAL(value))),
-        WASM_SET_GLOBAL(0, WASM_SIMD_UNOP(opcode, WASM_GET_LOCAL(temp1))),
+        WASM_SET_GLOBAL(0, WASM_SIMD_UNOP2(opcode, WASM_GET_LOCAL(temp1))),
         WASM_ONE);
 
   FOR_FLOAT64_INPUTS(x) {
@@ -1352,8 +1375,8 @@ void RunF64x2BinOpTest(ExecutionTier execution_tier, LowerSimd lower_simd,
   byte temp2 = r.AllocateLocal(kWasmS128);
   BUILD(r, WASM_SET_LOCAL(temp1, WASM_SIMD_F64x2_SPLAT(WASM_GET_LOCAL(value1))),
         WASM_SET_LOCAL(temp2, WASM_SIMD_F64x2_SPLAT(WASM_GET_LOCAL(value2))),
-        WASM_SET_GLOBAL(0, WASM_SIMD_BINOP(opcode, WASM_GET_LOCAL(temp1),
-                                           WASM_GET_LOCAL(temp2))),
+        WASM_SET_GLOBAL(0, WASM_SIMD_BINOP2(opcode, WASM_GET_LOCAL(temp1),
+                                            WASM_GET_LOCAL(temp2))),
         WASM_ONE);
 
   FOR_FLOAT64_INPUTS(x) {
@@ -1746,9 +1769,9 @@ WASM_SIMD_TEST(I32x4ConvertF32x4) {
   byte temp1 = r.AllocateLocal(kWasmS128);
   BUILD(r, WASM_SET_LOCAL(temp1, WASM_SIMD_F32x4_SPLAT(WASM_GET_LOCAL(value))),
         WASM_SET_GLOBAL(
-            0, WASM_SIMD_UNOP(kExprI32x4SConvertF32x4, WASM_GET_LOCAL(temp1))),
+            0, WASM_SIMD_UNOP2(kExprI32x4SConvertF32x4, WASM_GET_LOCAL(temp1))),
         WASM_SET_GLOBAL(
-            1, WASM_SIMD_UNOP(kExprI32x4UConvertF32x4, WASM_GET_LOCAL(temp1))),
+            1, WASM_SIMD_UNOP2(kExprI32x4UConvertF32x4, WASM_GET_LOCAL(temp1))),
         WASM_ONE);
 
   FOR_FLOAT32_INPUTS(x) {
@@ -1775,14 +1798,14 @@ WASM_SIMD_TEST(I32x4ConvertI16x8) {
   byte value = 0;
   byte temp1 = r.AllocateLocal(kWasmS128);
   BUILD(r, WASM_SET_LOCAL(temp1, WASM_SIMD_I16x8_SPLAT(WASM_GET_LOCAL(value))),
-        WASM_SET_GLOBAL(0, WASM_SIMD_UNOP(kExprI32x4SConvertI16x8High,
-                                          WASM_GET_LOCAL(temp1))),
-        WASM_SET_GLOBAL(1, WASM_SIMD_UNOP(kExprI32x4SConvertI16x8Low,
-                                          WASM_GET_LOCAL(temp1))),
-        WASM_SET_GLOBAL(2, WASM_SIMD_UNOP(kExprI32x4UConvertI16x8High,
-                                          WASM_GET_LOCAL(temp1))),
-        WASM_SET_GLOBAL(3, WASM_SIMD_UNOP(kExprI32x4UConvertI16x8Low,
-                                          WASM_GET_LOCAL(temp1))),
+        WASM_SET_GLOBAL(0, WASM_SIMD_UNOP2(kExprI32x4SConvertI16x8High,
+                                           WASM_GET_LOCAL(temp1))),
+        WASM_SET_GLOBAL(1, WASM_SIMD_UNOP2(kExprI32x4SConvertI16x8Low,
+                                           WASM_GET_LOCAL(temp1))),
+        WASM_SET_GLOBAL(2, WASM_SIMD_UNOP2(kExprI32x4UConvertI16x8High,
+                                           WASM_GET_LOCAL(temp1))),
+        WASM_SET_GLOBAL(3, WASM_SIMD_UNOP2(kExprI32x4UConvertI16x8Low,
+                                           WASM_GET_LOCAL(temp1))),
         WASM_ONE);
 
   FOR_INT16_INPUTS(x) {
@@ -1806,9 +1829,17 @@ void RunI32x4UnOpTest(ExecutionTier execution_tier, LowerSimd lower_simd,
   // Build fn to splat test value, perform unop, and write the result.
   byte value = 0;
   byte temp1 = r.AllocateLocal(kWasmS128);
-  BUILD(r, WASM_SET_LOCAL(temp1, WASM_SIMD_I32x4_SPLAT(WASM_GET_LOCAL(value))),
-        WASM_SET_GLOBAL(0, WASM_SIMD_UNOP(opcode, WASM_GET_LOCAL(temp1))),
-        WASM_ONE);
+  if (opcode & 0xff0000) {
+    BUILD(r,
+          WASM_SET_LOCAL(temp1, WASM_SIMD_I32x4_SPLAT(WASM_GET_LOCAL(value))),
+          WASM_SET_GLOBAL(0, WASM_SIMD_UNOP2(opcode, WASM_GET_LOCAL(temp1))),
+          WASM_ONE);
+  } else {
+    BUILD(r,
+          WASM_SET_LOCAL(temp1, WASM_SIMD_I32x4_SPLAT(WASM_GET_LOCAL(value))),
+          WASM_SET_GLOBAL(0, WASM_SIMD_UNOP(opcode, WASM_GET_LOCAL(temp1))),
+          WASM_ONE);
+  }
 
   FOR_INT32_INPUTS(x) {
     r.Call(x);
@@ -1843,11 +1874,22 @@ void RunI32x4BinOpTest(ExecutionTier execution_tier, LowerSimd lower_simd,
   byte value1 = 0, value2 = 1;
   byte temp1 = r.AllocateLocal(kWasmS128);
   byte temp2 = r.AllocateLocal(kWasmS128);
-  BUILD(r, WASM_SET_LOCAL(temp1, WASM_SIMD_I32x4_SPLAT(WASM_GET_LOCAL(value1))),
-        WASM_SET_LOCAL(temp2, WASM_SIMD_I32x4_SPLAT(WASM_GET_LOCAL(value2))),
-        WASM_SET_GLOBAL(0, WASM_SIMD_BINOP(opcode, WASM_GET_LOCAL(temp1),
-                                           WASM_GET_LOCAL(temp2))),
-        WASM_ONE);
+  // 3 byte opcode
+  if (opcode & 0xff0000) {
+    BUILD(r,
+          WASM_SET_LOCAL(temp1, WASM_SIMD_I32x4_SPLAT(WASM_GET_LOCAL(value1))),
+          WASM_SET_LOCAL(temp2, WASM_SIMD_I32x4_SPLAT(WASM_GET_LOCAL(value2))),
+          WASM_SET_GLOBAL(0, WASM_SIMD_BINOP2(opcode, WASM_GET_LOCAL(temp1),
+                                              WASM_GET_LOCAL(temp2))),
+          WASM_ONE);
+  } else {
+    BUILD(r,
+          WASM_SET_LOCAL(temp1, WASM_SIMD_I32x4_SPLAT(WASM_GET_LOCAL(value1))),
+          WASM_SET_LOCAL(temp2, WASM_SIMD_I32x4_SPLAT(WASM_GET_LOCAL(value2))),
+          WASM_SET_GLOBAL(0, WASM_SIMD_BINOP(opcode, WASM_GET_LOCAL(temp1),
+                                             WASM_GET_LOCAL(temp2))),
+          WASM_ONE);
+  }
 
   FOR_INT32_INPUTS(x) {
     FOR_INT32_INPUTS(y) {
@@ -2011,14 +2053,14 @@ WASM_SIMD_TEST(I16x8ConvertI8x16) {
   byte value = 0;
   byte temp1 = r.AllocateLocal(kWasmS128);
   BUILD(r, WASM_SET_LOCAL(temp1, WASM_SIMD_I8x16_SPLAT(WASM_GET_LOCAL(value))),
-        WASM_SET_GLOBAL(0, WASM_SIMD_UNOP(kExprI16x8SConvertI8x16High,
-                                          WASM_GET_LOCAL(temp1))),
-        WASM_SET_GLOBAL(1, WASM_SIMD_UNOP(kExprI16x8SConvertI8x16Low,
-                                          WASM_GET_LOCAL(temp1))),
-        WASM_SET_GLOBAL(2, WASM_SIMD_UNOP(kExprI16x8UConvertI8x16High,
-                                          WASM_GET_LOCAL(temp1))),
-        WASM_SET_GLOBAL(3, WASM_SIMD_UNOP(kExprI16x8UConvertI8x16Low,
-                                          WASM_GET_LOCAL(temp1))),
+        WASM_SET_GLOBAL(0, WASM_SIMD_UNOP2(kExprI16x8SConvertI8x16High,
+                                           WASM_GET_LOCAL(temp1))),
+        WASM_SET_GLOBAL(1, WASM_SIMD_UNOP2(kExprI16x8SConvertI8x16Low,
+                                           WASM_GET_LOCAL(temp1))),
+        WASM_SET_GLOBAL(2, WASM_SIMD_UNOP2(kExprI16x8UConvertI8x16High,
+                                           WASM_GET_LOCAL(temp1))),
+        WASM_SET_GLOBAL(3, WASM_SIMD_UNOP2(kExprI16x8UConvertI8x16Low,
+                                           WASM_GET_LOCAL(temp1))),
         WASM_ONE);
 
   FOR_INT8_INPUTS(x) {
@@ -2045,11 +2087,11 @@ WASM_SIMD_TEST(I16x8ConvertI32x4) {
   byte temp1 = r.AllocateLocal(kWasmS128);
   BUILD(r, WASM_SET_LOCAL(temp1, WASM_SIMD_I32x4_SPLAT(WASM_GET_LOCAL(value))),
         WASM_SET_GLOBAL(
-            0, WASM_SIMD_BINOP(kExprI16x8SConvertI32x4, WASM_GET_LOCAL(temp1),
-                               WASM_GET_LOCAL(temp1))),
+            0, WASM_SIMD_BINOP2(kExprI16x8SConvertI32x4, WASM_GET_LOCAL(temp1),
+                                WASM_GET_LOCAL(temp1))),
         WASM_SET_GLOBAL(
-            1, WASM_SIMD_BINOP(kExprI16x8UConvertI32x4, WASM_GET_LOCAL(temp1),
-                               WASM_GET_LOCAL(temp1))),
+            1, WASM_SIMD_BINOP2(kExprI16x8UConvertI32x4, WASM_GET_LOCAL(temp1),
+                                WASM_GET_LOCAL(temp1))),
         WASM_ONE);
 
   FOR_INT32_INPUTS(x) {
@@ -2071,9 +2113,17 @@ void RunI16x8UnOpTest(ExecutionTier execution_tier, LowerSimd lower_simd,
   // Build fn to splat test value, perform unop, and write the result.
   byte value = 0;
   byte temp1 = r.AllocateLocal(kWasmS128);
-  BUILD(r, WASM_SET_LOCAL(temp1, WASM_SIMD_I16x8_SPLAT(WASM_GET_LOCAL(value))),
-        WASM_SET_GLOBAL(0, WASM_SIMD_UNOP(opcode, WASM_GET_LOCAL(temp1))),
-        WASM_ONE);
+  if (opcode & 0xff0000) {
+    BUILD(r,
+          WASM_SET_LOCAL(temp1, WASM_SIMD_I16x8_SPLAT(WASM_GET_LOCAL(value))),
+          WASM_SET_GLOBAL(0, WASM_SIMD_UNOP2(opcode, WASM_GET_LOCAL(temp1))),
+          WASM_ONE);
+  } else {
+    BUILD(r,
+          WASM_SET_LOCAL(temp1, WASM_SIMD_I16x8_SPLAT(WASM_GET_LOCAL(value))),
+          WASM_SET_GLOBAL(0, WASM_SIMD_UNOP(opcode, WASM_GET_LOCAL(temp1))),
+          WASM_ONE);
+  }
 
   FOR_INT16_INPUTS(x) {
     r.Call(x);
@@ -2105,11 +2155,21 @@ void RunI16x8BinOpTest(ExecutionTier execution_tier, LowerSimd lower_simd,
   byte value1 = 0, value2 = 1;
   byte temp1 = r.AllocateLocal(kWasmS128);
   byte temp2 = r.AllocateLocal(kWasmS128);
-  BUILD(r, WASM_SET_LOCAL(temp1, WASM_SIMD_I16x8_SPLAT(WASM_GET_LOCAL(value1))),
-        WASM_SET_LOCAL(temp2, WASM_SIMD_I16x8_SPLAT(WASM_GET_LOCAL(value2))),
-        WASM_SET_GLOBAL(0, WASM_SIMD_BINOP(opcode, WASM_GET_LOCAL(temp1),
-                                           WASM_GET_LOCAL(temp2))),
-        WASM_ONE);
+  if (opcode & 0xff0000) {
+    BUILD(r,
+          WASM_SET_LOCAL(temp1, WASM_SIMD_I16x8_SPLAT(WASM_GET_LOCAL(value1))),
+          WASM_SET_LOCAL(temp2, WASM_SIMD_I16x8_SPLAT(WASM_GET_LOCAL(value2))),
+          WASM_SET_GLOBAL(0, WASM_SIMD_BINOP2(opcode, WASM_GET_LOCAL(temp1),
+                                              WASM_GET_LOCAL(temp2))),
+          WASM_ONE);
+  } else {
+    BUILD(r,
+          WASM_SET_LOCAL(temp1, WASM_SIMD_I16x8_SPLAT(WASM_GET_LOCAL(value1))),
+          WASM_SET_LOCAL(temp2, WASM_SIMD_I16x8_SPLAT(WASM_GET_LOCAL(value2))),
+          WASM_SET_GLOBAL(0, WASM_SIMD_BINOP(opcode, WASM_GET_LOCAL(temp1),
+                                             WASM_GET_LOCAL(temp2))),
+          WASM_ONE);
+  }
 
   for (T x : compiler::ValueHelper::GetVector<T>()) {
     for (T y : compiler::ValueHelper::GetVector<T>()) {
@@ -2278,9 +2338,17 @@ void RunI8x16UnOpTest(ExecutionTier execution_tier, LowerSimd lower_simd,
   // Build fn to splat test value, perform unop, and write the result.
   byte value = 0;
   byte temp1 = r.AllocateLocal(kWasmS128);
-  BUILD(r, WASM_SET_LOCAL(temp1, WASM_SIMD_I8x16_SPLAT(WASM_GET_LOCAL(value))),
-        WASM_SET_GLOBAL(0, WASM_SIMD_UNOP(opcode, WASM_GET_LOCAL(temp1))),
-        WASM_ONE);
+  if (opcode & 0xff0000) {
+    BUILD(r,
+          WASM_SET_LOCAL(temp1, WASM_SIMD_I8x16_SPLAT(WASM_GET_LOCAL(value))),
+          WASM_SET_GLOBAL(0, WASM_SIMD_UNOP2(opcode, WASM_GET_LOCAL(temp1))),
+          WASM_ONE);
+  } else {
+    BUILD(r,
+          WASM_SET_LOCAL(temp1, WASM_SIMD_I8x16_SPLAT(WASM_GET_LOCAL(value))),
+          WASM_SET_GLOBAL(0, WASM_SIMD_UNOP(opcode, WASM_GET_LOCAL(temp1))),
+          WASM_ONE);
+  }
 
   FOR_INT8_INPUTS(x) {
     r.Call(x);
@@ -2313,11 +2381,11 @@ WASM_SIMD_TEST(I8x16ConvertI16x8) {
   byte temp1 = r.AllocateLocal(kWasmS128);
   BUILD(r, WASM_SET_LOCAL(temp1, WASM_SIMD_I16x8_SPLAT(WASM_GET_LOCAL(value))),
         WASM_SET_GLOBAL(
-            0, WASM_SIMD_BINOP(kExprI8x16SConvertI16x8, WASM_GET_LOCAL(temp1),
-                               WASM_GET_LOCAL(temp1))),
+            0, WASM_SIMD_BINOP2(kExprI8x16SConvertI16x8, WASM_GET_LOCAL(temp1),
+                                WASM_GET_LOCAL(temp1))),
         WASM_SET_GLOBAL(
-            1, WASM_SIMD_BINOP(kExprI8x16UConvertI16x8, WASM_GET_LOCAL(temp1),
-                               WASM_GET_LOCAL(temp1))),
+            1, WASM_SIMD_BINOP2(kExprI8x16UConvertI16x8, WASM_GET_LOCAL(temp1),
+                                WASM_GET_LOCAL(temp1))),
         WASM_ONE);
 
   FOR_INT16_INPUTS(x) {
@@ -2341,11 +2409,21 @@ void RunI8x16BinOpTest(ExecutionTier execution_tier, LowerSimd lower_simd,
   byte value1 = 0, value2 = 1;
   byte temp1 = r.AllocateLocal(kWasmS128);
   byte temp2 = r.AllocateLocal(kWasmS128);
-  BUILD(r, WASM_SET_LOCAL(temp1, WASM_SIMD_I8x16_SPLAT(WASM_GET_LOCAL(value1))),
-        WASM_SET_LOCAL(temp2, WASM_SIMD_I8x16_SPLAT(WASM_GET_LOCAL(value2))),
-        WASM_SET_GLOBAL(0, WASM_SIMD_BINOP(opcode, WASM_GET_LOCAL(temp1),
-                                           WASM_GET_LOCAL(temp2))),
-        WASM_ONE);
+  if (opcode & 0xff0000) {
+    BUILD(r,
+          WASM_SET_LOCAL(temp1, WASM_SIMD_I8x16_SPLAT(WASM_GET_LOCAL(value1))),
+          WASM_SET_LOCAL(temp2, WASM_SIMD_I8x16_SPLAT(WASM_GET_LOCAL(value2))),
+          WASM_SET_GLOBAL(0, WASM_SIMD_BINOP2(opcode, WASM_GET_LOCAL(temp1),
+                                              WASM_GET_LOCAL(temp2))),
+          WASM_ONE);
+  } else {
+    BUILD(r,
+          WASM_SET_LOCAL(temp1, WASM_SIMD_I8x16_SPLAT(WASM_GET_LOCAL(value1))),
+          WASM_SET_LOCAL(temp2, WASM_SIMD_I8x16_SPLAT(WASM_GET_LOCAL(value2))),
+          WASM_SET_GLOBAL(0, WASM_SIMD_BINOP(opcode, WASM_GET_LOCAL(temp1),
+                                             WASM_GET_LOCAL(temp2))),
+          WASM_ONE);
+  }
 
   for (T x : compiler::ValueHelper::GetVector<T>()) {
     for (T y : compiler::ValueHelper::GetVector<T>()) {
@@ -2605,10 +2683,17 @@ void RunBinaryLaneOpTest(
                                                         WASM_GET_GLOBAL(1))),
           WASM_ONE);
   } else {
-    BUILD(r,
-          WASM_SET_GLOBAL(0, WASM_SIMD_BINOP(simd_op, WASM_GET_GLOBAL(0),
-                                             WASM_GET_GLOBAL(1))),
-          WASM_ONE);
+    if (simd_op & 0xff0000) {
+      BUILD(r,
+            WASM_SET_GLOBAL(0, WASM_SIMD_BINOP2(simd_op, WASM_GET_GLOBAL(0),
+                                                WASM_GET_GLOBAL(1))),
+            WASM_ONE);
+    } else {
+      BUILD(r,
+            WASM_SET_GLOBAL(0, WASM_SIMD_BINOP(simd_op, WASM_GET_GLOBAL(0),
+                                               WASM_GET_GLOBAL(1))),
+            WASM_ONE);
+    }
   }
 
   CHECK_EQ(1, r.Call());
@@ -2840,8 +2925,8 @@ WASM_SIMD_TEST(S8x16Swizzle) {
   uint8_t* src1 = r.builder().AddGlobal<uint8_t>(kWasmS128);
   BUILD(
       r,
-      WASM_SET_GLOBAL(0, WASM_SIMD_BINOP(kExprS8x16Swizzle, WASM_GET_GLOBAL(1),
-                                         WASM_GET_GLOBAL(2))),
+      WASM_SET_GLOBAL(0, WASM_SIMD_BINOP2(kExprS8x16Swizzle, WASM_GET_GLOBAL(1),
+                                          WASM_GET_GLOBAL(2))),
       WASM_ONE);
 
   for (SwizzleTestArgs si : swizzle_test_vector) {
@@ -3034,9 +3119,6 @@ WASM_SIMD_COMPILED_TEST(S8x16MultiShuffleFuzz) {
     CHECK_EQ(1, r.Call());                                                     \
   }
 
-#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
-WASM_SIMD_BOOL_REDUCTION_TEST(64x2, 2, WASM_I64V)
-#endif  // V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
 WASM_SIMD_BOOL_REDUCTION_TEST(32x4, 4, WASM_I32V)
 WASM_SIMD_BOOL_REDUCTION_TEST(16x8, 8, WASM_I32V)
 WASM_SIMD_BOOL_REDUCTION_TEST(8x16, 16, WASM_I32V)
@@ -3079,16 +3161,17 @@ WASM_SIMD_TEST(SimdF32x4AddWithI32x4) {
   const int kOne = 0x3F800000;
   const int kTwo = 0x40000000;
   WasmRunner<int32_t> r(execution_tier, lower_simd);
-  BUILD(r,
-        WASM_IF_ELSE_I(
-            WASM_F32_EQ(
-                WASM_SIMD_F32x4_EXTRACT_LANE(
-                    0, WASM_SIMD_BINOP(kExprF32x4Add,
-                                       WASM_SIMD_I32x4_SPLAT(WASM_I32V(kOne)),
-                                       WASM_SIMD_I32x4_SPLAT(WASM_I32V(kTwo)))),
-                WASM_F32_ADD(WASM_F32_REINTERPRET_I32(WASM_I32V(kOne)),
-                             WASM_F32_REINTERPRET_I32(WASM_I32V(kTwo)))),
-            WASM_I32V(1), WASM_I32V(0)));
+  BUILD(
+      r,
+      WASM_IF_ELSE_I(
+          WASM_F32_EQ(
+              WASM_SIMD_F32x4_EXTRACT_LANE(
+                  0, WASM_SIMD_BINOP2(kExprF32x4Add,
+                                      WASM_SIMD_I32x4_SPLAT(WASM_I32V(kOne)),
+                                      WASM_SIMD_I32x4_SPLAT(WASM_I32V(kTwo)))),
+              WASM_F32_ADD(WASM_F32_REINTERPRET_I32(WASM_I32V(kOne)),
+                           WASM_F32_REINTERPRET_I32(WASM_I32V(kTwo)))),
+          WASM_I32V(1), WASM_I32V(0)));
   CHECK_EQ(1, r.Call());
 }
 
@@ -3171,8 +3254,8 @@ WASM_SIMD_TEST(SimdF32x4For) {
         WASM_SET_LOCAL(0, WASM_I32V(0)),
         WASM_LOOP(
             WASM_SET_LOCAL(
-                1, WASM_SIMD_BINOP(kExprF32x4Add, WASM_GET_LOCAL(1),
-                                   WASM_SIMD_F32x4_SPLAT(WASM_F32(2.0)))),
+                1, WASM_SIMD_BINOP2(kExprF32x4Add, WASM_GET_LOCAL(1),
+                                    WASM_SIMD_F32x4_SPLAT(WASM_F32(2.0)))),
             WASM_IF(WASM_I32_NE(WASM_INC_LOCAL(0), WASM_I32V(3)), WASM_BR(1))),
         WASM_SET_LOCAL(0, WASM_I32V(1)),
         WASM_IF(WASM_F32_NE(WASM_SIMD_F32x4_EXTRACT_LANE(0, WASM_GET_LOCAL(1)),
@@ -3437,9 +3520,6 @@ WASM_SIMD_TEST_NO_LOWERING(I64x2Load32x2S) {
     DCHECK_EQ(1, r.Call(5));                                                  \
     DCHECK_EQ(0, r.Call(0));                                                  \
   }
-#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
-WASM_SIMD_ANYTRUE_TEST(64x2, 2, 0xffffffffffffffff, int64_t)
-#endif  // V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
 WASM_SIMD_ANYTRUE_TEST(32x4, 4, 0xffffffff, int32_t)
 WASM_SIMD_ANYTRUE_TEST(16x8, 8, 0xffff, int32_t)
 WASM_SIMD_ANYTRUE_TEST(8x16, 16, 0xff, int32_t)
@@ -3457,9 +3537,6 @@ WASM_SIMD_ANYTRUE_TEST(8x16, 16, 0xff, int32_t)
     DCHECK_EQ(1, r.Call(0x1));                                                \
     DCHECK_EQ(0, r.Call(0));                                                  \
   }
-#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
-WASM_SIMD_ALLTRUE_TEST(64x2, 2, 0xffffffffffffffff, int64_t)
-#endif  // V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
 WASM_SIMD_ALLTRUE_TEST(32x4, 4, 0xffffffff, int32_t)
 WASM_SIMD_ALLTRUE_TEST(16x8, 8, 0xffff, int32_t)
 WASM_SIMD_ALLTRUE_TEST(8x16, 16, 0xff, int32_t)
