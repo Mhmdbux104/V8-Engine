@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "f170c200_95d34040",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2669,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-02-27T09:50:14Z",
+      "side": 1,
+      "message": "Documenting offline discussion: you\u0027ll need to add NoRootArrayScope to arch-specific RegExpMacroAssembler classes. That they don\u0027t have the scope currently should be considered a bug.",
+      "parentUuid": "7a2a600f_fdd92b27",
+      "revId": "85b6ae44aee10b3ff352a5a1b41e3a8c0f71fc14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3dd36e6f_e0a859f9",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 2
