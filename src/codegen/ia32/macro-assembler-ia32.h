@@ -24,6 +24,26 @@ using MemOperand = Operand;
 enum RememberedSetAction { EMIT_REMEMBERED_SET, OMIT_REMEMBERED_SET };
 enum SmiCheck { INLINE_SMI_CHECK, OMIT_SMI_CHECK };
 
+class StackArgumentsAccessor {
+ public:
+  // argument_count_reg = the number of arguments not including the receiver.
+  StackArgumentsAccessor(Register base_reg, Register argument_count_reg)
+      : base_reg_(base_reg), argument_count_reg_(argument_count_reg) {
+    DCHECK_NE(argument_count_reg_, no_reg);
+  }
+
+  Operand operator[](int index) const { return GetArgumentOperand(index); }
+
+  Operand GetArgumentOperand(int index) const;
+  Operand GetReceiverOperand() const { return GetArgumentOperand(0); }
+
+ private:
+  const Register base_reg_;
+  const Register argument_count_reg_;
+
+  DISALLOW_IMPLICIT_CONSTRUCTORS(StackArgumentsAccessor);
+};
+
 class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
  public:
   using TurboAssemblerBase::TurboAssemblerBase;
