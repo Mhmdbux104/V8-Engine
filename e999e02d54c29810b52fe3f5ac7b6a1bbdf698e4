@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bde6e774_35fe1bf9",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-27T10:26:05Z",
+      "side": 1,
+      "message": "This could be clearer, e.g.\n\narg[i] \u003d base + displacement_to_first_argument + (argc - i) * kSystemPointerSize\n\nand you should have an analogous comment in the other ifdef branch",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 24
+      },
+      "revId": "e999e02d54c29810b52fe3f5ac7b6a1bbdf698e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "804d3333_9f4c42d6",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-27T10:26:05Z",
+      "side": 1,
+      "message": "Expand this documentation a bit, e.g. mentioning what the base_reg is, and mentioning that argument 0 is the receiver (despite argc not including the receiver)",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 77
+      },
+      "revId": "e999e02d54c29810b52fe3f5ac7b6a1bbdf698e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
