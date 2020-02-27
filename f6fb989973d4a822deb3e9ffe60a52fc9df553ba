@@ -22,6 +22,30 @@
       "revId": "f6fb989973d4a822deb3e9ffe60a52fc9df553ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e09d6246_51ce9385",
+        "filename": "src/execution/off-thread-isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-27T14:47:10Z",
+      "side": 1,
+      "message": "Good question -- I didn\u0027t try the other way around simply because this felt like the \"obvious\" way to do it. I\u0027m not that keen on OffThreadIsolate pointing to OffThreadHandleScope because it\u0027s a weird entangled mutual dependency between them, but I could make the comments here clearer?",
+      "parentUuid": "a01d5628_ad305a45",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 53
+      },
+      "revId": "f6fb989973d4a822deb3e9ffe60a52fc9df553ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
