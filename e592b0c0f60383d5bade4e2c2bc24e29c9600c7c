@@ -34,6 +34,24 @@
       "revId": "e592b0c0f60383d5bade4e2c2bc24e29c9600c7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae9dc734_d079675c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4927,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-27T17:24:32Z",
+      "side": 1,
+      "message": "This is one of the little cleanups we should just do on the way. Cleanup Fridays are not frequent enough to catch up with the little code regressions we introduce in-between.\n\nI think it\u0027s a good idea to always try to leave the code a little bit nicer than you found it - which means cleaning up little thing here and there while you work on it. In particular, it means not knowingly regressing code quality and postponing cleanups for later.\n\nIf you don\u0027t want to mix the cleanup with this change, then I would propose to do it the other way around: First clean up, then add your new code.",
+      "parentUuid": "808fac3d_b879328d",
+      "revId": "e592b0c0f60383d5bade4e2c2bc24e29c9600c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
