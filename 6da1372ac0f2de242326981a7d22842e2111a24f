@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "412ae50b_84fdc294",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-28T11:14:40Z",
+      "side": 1,
+      "message": "Oh, too bad.",
+      "parentUuid": "eca9dc74_7f89d6ee",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 15
+      },
+      "revId": "6da1372ac0f2de242326981a7d22842e2111a24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa2557e7_b7dd1670",
         "filename": "src/builtins/builtins-wasm-gen.cc",
         "patchSetId": 7
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "Does this even have any effect here?",
       "parentUuid": "7175d2cf_a55ee0b9",
+      "range": {
+        "startLine": 1421,
+        "startChar": 9,
+        "endLine": 1421,
+        "endChar": 14
+      },
+      "revId": "6da1372ac0f2de242326981a7d22842e2111a24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b865520c_5ec7fd7b",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-02-28T11:14:40Z",
+      "side": 1,
+      "message": "Currently it\u0027s identical and will produce the same code.\nconstexpr will allow this constant to be used in more places though, and the style guide wants us to use it: https://google.github.io/styleguide/cppguide.html#Use_of_constexpr",
+      "parentUuid": "81c0b7d1_5730e6e1",
       "range": {
         "startLine": 1421,
         "startChar": 9,
