@@ -22,6 +22,30 @@
       "revId": "83cae311f0712c8f111c1987fe9ae7702a235985",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "322e4e30_6ecde3d3",
+        "filename": "test/mjsunit/wasm/grow-memory.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-02-28T10:58:41Z",
+      "side": 1,
+      "message": "Dropped entirely (as discussed offline).",
+      "parentUuid": "e5b99e22_df5f9011",
+      "range": {
+        "startLine": 492,
+        "startChar": 2,
+        "endLine": 492,
+        "endChar": 29
+      },
+      "revId": "83cae311f0712c8f111c1987fe9ae7702a235985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
