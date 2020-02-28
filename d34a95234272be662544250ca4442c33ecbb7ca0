@@ -16,6 +16,24 @@
       "revId": "d34a95234272be662544250ca4442c33ecbb7ca0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2d3edf0_e031abfd",
+        "filename": "src/builtins/promise-resolve.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1292474
+      },
+      "writtenOn": "2020-02-28T04:54:55Z",
+      "side": 1,
+      "message": "\u003e even though the API lets you do something like temporarily set a context\u0027s microtask_queue to nullptr, then restore it.\n\nI\u0027m not sure which API you are specifically referring to, The internal NativeContext API does allow this, but I don\u0027t see this being a possibility for v8::Context.\n\nBut in any case, I\u0027m not sure if I see why this specifically bakes in HTML semantics. Even if a non-HTML user were to detach the microtask queue and subsequently recovers it, I think it is reasonable to assume that microtasks enqueued while the queue was detached, were not actually enqueued.\n\n----\n\nThe following is a bit tangential…\n\n\u003e Namely, this bakes in the \"can run script\" check being monotonic (once null, never non-null again)\n\nI just talked to domenic@ about this, and it turns out that from the perspective of HTML, \"can run script\" may be not monotonic: a document that is not fully active currently may become fully active again in the future, through e.g., a history traversal.\n\nIn particular, per spec the microtask queue should be persisted even if the page were to be unloaded. Quoting from domenic@:\n\n\u003e I think you should be able to end up in a scenario like: enqueue microtask 1, enqueue microtask 2, microtask 1 runs and makes doc no longer fully active, microtask 2 stays in queue, when something else happens that makes doc fully active again, microtask 2 should run per spec.\n\nThis sounds a bit different from what we are doing, which is to free the microtask queue before navigation. On the other hand, I haven\u0027t been able to reproduce this scenario that he described on either Chrome or Firefox, so maybe it\u0027s fine.",
+      "parentUuid": "f1379ab9_6220c36b",
+      "revId": "d34a95234272be662544250ca4442c33ecbb7ca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
