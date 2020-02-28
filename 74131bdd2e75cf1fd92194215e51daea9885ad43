@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00366ecc_eaa330cc",
+        "filename": "src/builtins/promise-resolve.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-02-28T02:54:36Z",
+      "side": 0,
+      "message": "Could you also update the parameter name for the context in NewPromiseResolveThenableJobTask? It\u0027s currently thenableContext which would be wrong with this patch.",
+      "revId": "74131bdd2e75cf1fd92194215e51daea9885ad43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

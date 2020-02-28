@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1379ab9_6220c36b",
+        "filename": "src/builtins/promise-resolve.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-02-28T02:54:36Z",
+      "side": 1,
+      "message": "I think calling EnqueueMicrotask on nativeContext warrants a comment since it\u0027s a bit subtle and bakes in HTML semantics.\n\nV8 has a per-NativeContext MicrotaskQueue that gets cleared on detachment, so enqueuing a microtask on the context of the then function is observably the same as what the spec does: enqueuing a microtask that checks at the point it\u0027s run if it\u0027s allowed to run script. Namely, this bakes in the \"can run script\" check being monotonic (once null, never non-null again), even though the API lets you do something like temporarily set a context\u0027s microtask_queue to nullptr, then restore it.",
+      "revId": "d34a95234272be662544250ca4442c33ecbb7ca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
