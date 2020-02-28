@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "bc8aacaa_0d71fff1",
+        "filename": "src/execution/off-thread-isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-28T11:49:45Z",
+      "side": 1,
+      "message": "The handle zone should be owned by an OffThreadHandleScope, I should actually be initializing this to null I think",
+      "parentUuid": "2c68c7fa_4d371d5d",
+      "revId": "f6fb989973d4a822deb3e9ffe60a52fc9df553ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a01d5628_ad305a45",
         "filename": "src/execution/off-thread-isolate.h",
         "patchSetId": 4
