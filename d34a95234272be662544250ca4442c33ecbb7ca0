@@ -34,6 +34,24 @@
       "revId": "d34a95234272be662544250ca4442c33ecbb7ca0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a88946cf_87b1f64b",
+        "filename": "src/builtins/promise-resolve.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-02-28T19:10:06Z",
+      "side": 1,
+      "message": "TIL. If it\u0027s not monotonic, then... yeah it\u0027s a preexisting issue and should be punted on to the work we\u0027re going to do around context detachment.",
+      "parentUuid": "d2d3edf0_e031abfd",
+      "revId": "d34a95234272be662544250ca4442c33ecbb7ca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
