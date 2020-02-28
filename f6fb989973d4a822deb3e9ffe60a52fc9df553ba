@@ -134,6 +134,30 @@
       "revId": "f6fb989973d4a822deb3e9ffe60a52fc9df553ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a339dde5_6445e1c7",
+        "filename": "src/execution/off-thread-isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-02-28T12:18:36Z",
+      "side": 1,
+      "message": "I am okay with either option as long as the comment and the name are fixed.\n\nWe can take the design discussion of entanglement and mutual dependency offline. I am curious to learn your thought process here. :)\n\nI think the dependency is already there whether we like it or not. A handle scope has to change something on the isolate to signal that it is the current handle scope and similarly isolate has to create a handle for the current handle scope.\nIn my view it is better to make such dependencies explicit rather than try to hide them by distributing the implementation of handles between the two classes.",
+      "parentUuid": "e09d6246_51ce9385",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 53
+      },
+      "revId": "f6fb989973d4a822deb3e9ffe60a52fc9df553ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
