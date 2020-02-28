@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f36950ae_0b5f3e62",
+        "filename": "src/compiler/backend/mips64/instruction-selector-mips64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2173,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-02-28T12:38:01Z",
+      "side": 1,
+      "message": "We actually must not include the 64bit case in CommonOperatorReducer, it would be unsound on platforms with pointer compression, since we got sloppy there about truncating 64 to 32 bit implicitly. That\u0027s an issue related to the general problem that it\u0027s unclear if the semantics of a Branch node is a 32 or 64 bit non-zero check. On most platforms, it seems to be a 32bit check while on Mips64 it\u0027s a 64bit check.\nI don\u0027t think we can really do anything about this in this CL, but it might become a problem later.",
+      "range": {
+        "startLine": 2172,
+        "startChar": 0,
+        "endLine": 2173,
+        "endChar": 32
+      },
+      "revId": "c3029d6a2cd6f8e4948aaddca7d9ab689cd40147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95643058_d8802e0e",
+        "filename": "src/compiler/common-operator-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-02-28T12:38:01Z",
+      "side": 1,
+      "message": "I think we should rather have a loop that folds away as many \u003d\u003d0 as possible, similar to what we did in the InstructionSelector. Otherwise, we might not get revisited for the same node.",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 55
+      },
+      "revId": "c3029d6a2cd6f8e4948aaddca7d9ab689cd40147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
