@@ -13,12 +13,20 @@
 namespace v8 {
 namespace internal {
 
-#define ROOT_ACCESSOR(Type, name, CamelName)                \
-  Handle<Type> OffThreadFactory::name() {                   \
-    return Handle<Type>(read_only_roots().name##_handle()); \
+#define ROOT_ACCESSOR(Type, name, CamelName)  \
+  Handle<Type> OffThreadFactory::name() {     \
+    return read_only_roots().name##_handle(); \
   }
 READ_ONLY_ROOT_LIST(ROOT_ACCESSOR)
 #undef ROOT_ACCESSOR
+
+#define ACCESSOR_INFO_ACCESSOR(Type, name, CamelName)               \
+  Handle<Type> OffThreadFactory::name() {                           \
+    return Handle<Type>::cast(                                      \
+        isolate()->isolate_->root_handle(RootIndex::k##CamelName)); \
+  }
+ACCESSOR_INFO_ROOT_LIST(ACCESSOR_INFO_ACCESSOR)
+#undef ACCESSOR_INFO_ACCESSOR
 
 #endif  // V8_HEAP_OFF_THREAD_FACTORY_INL_H_
 
