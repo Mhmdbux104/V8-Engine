@@ -27,6 +27,7 @@
 #include <sys/types.h>  // mmap & munmap
 #include <unistd.h>     // sysconf
 
+#include <iostream>
 #include <cmath>
 
 #undef MAP_TYPE
@@ -142,7 +143,19 @@ void OS::SignalCodeMovingGC() {
   fclose(f);
 }
 
-void OS::AdjustSchedulingParams() {}
+// The PR_SET_CORE_SCHED would go into UAPI once patches are upstream.
+#define PR_SET_CORE_SCHED 57
+
+void OS::AdjustSchedulingParams()
+{
+	// Set prctl, tasks should be migrated away.
+	if (prctl(PR_SET_CORE_SCHED, 1) == -1) {
+           OS::Print("Core-scheduling kernel support is not available or needed.\n");
+          // Clean up errno since this syscall may fail on devices without
+          // core-scheduling kernel support or with support disabled.
+          errno = 0;
+	}
+}
 
 }  // namespace base
 }  // namespace v8
