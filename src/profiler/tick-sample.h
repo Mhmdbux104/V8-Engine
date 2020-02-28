@@ -80,7 +80,7 @@ struct V8_EXPORT TickSample {
     void* tos;  // Top stack value (*sp).
     void* external_callback_entry;
   };
-  static const unsigned kMaxFramesCountLog2 = 8;
+  static const unsigned kMaxFramesCountLog2 = 10;
   static const unsigned kMaxFramesCount = (1 << kMaxFramesCountLog2) - 1;
   void* stack[kMaxFramesCount];     // Call stack.
   void* contexts[kMaxFramesCount];  // Stack of associated native contexts.
