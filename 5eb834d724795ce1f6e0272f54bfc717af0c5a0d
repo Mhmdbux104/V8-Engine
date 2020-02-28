@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cab13f3_17750ebf",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-02-28T04:15:36Z",
+      "side": 1,
+      "message": "I think similar to _turbofan above, we need to add a line that does:\n`if (!CpuFeatures::SupportsWasmSimd128()) return;`\n\nBecause if SIMD is not support when we try to compile using Liftoff, it falls back to Turbofan, which will then try to lower it, which is what we don\u0027t want to do in this macro.",
+      "range": {
+        "startLine": 507,
+        "startChar": 2,
+        "endLine": 510,
+        "endChar": 4
+      },
+      "revId": "5eb834d724795ce1f6e0272f54bfc717af0c5a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
