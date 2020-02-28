@@ -70,6 +70,30 @@
       "revId": "75aaf3f351cb37a65154c6f3fe065e773ad40e47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbfe166e_d353e0e9",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1696,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-02-28T12:24:45Z",
+      "side": 1,
+      "message": "I agree, we can land it like this. Thanks for your efforts!",
+      "parentUuid": "83eaecd0_366b07c0",
+      "range": {
+        "startLine": 1696,
+        "startChar": 26,
+        "endLine": 1696,
+        "endChar": 58
+      },
+      "revId": "75aaf3f351cb37a65154c6f3fe065e773ad40e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
