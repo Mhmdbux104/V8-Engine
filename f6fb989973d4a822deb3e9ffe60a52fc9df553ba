@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3ab901d8_7efa1c7c",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-28T12:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "390d5b17_c8e0ccd9",
+      "revId": "f6fb989973d4a822deb3e9ffe60a52fc9df553ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c68c7fa_4d371d5d",
         "filename": "src/execution/off-thread-isolate.cc",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "side": 1,
       "message": "The handle zone should be owned by an OffThreadHandleScope, I should actually be initializing this to null I think",
       "parentUuid": "2c68c7fa_4d371d5d",
+      "revId": "f6fb989973d4a822deb3e9ffe60a52fc9df553ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9a81689_f8308730",
+        "filename": "src/execution/off-thread-isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-28T12:06:58Z",
+      "side": 1,
+      "message": "As discussed offline, the overhead of not dropping Handles might actually be small enough that we don\u0027t need to do \"real\" scoping of Handles at all. I\u0027ll drop this and we can reintroduce in the future if this turns out to leak (during compilation) too hard.",
+      "parentUuid": "bc8aacaa_0d71fff1",
       "revId": "f6fb989973d4a822deb3e9ffe60a52fc9df553ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
