@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "595f4e80_e31ea303",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2377,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-02-28T14:27:59Z",
+      "side": 1,
+      "message": "same as below",
+      "revId": "12af6d8dde2b70647e58a88a61a76ecee25cfa2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffecf534_0d1ab9df",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2378,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-02-28T14:27:59Z",
+      "side": 1,
+      "message": "Handle\u003cScript\u003e script(Script::cast(...), isolate);",
+      "revId": "12af6d8dde2b70647e58a88a61a76ecee25cfa2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
