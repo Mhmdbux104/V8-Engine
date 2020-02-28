@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eca9dc74_7f89d6ee",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-28T11:09:12Z",
+      "side": 1,
+      "message": "This is not possible at the moment, because BigIntFromInt64 requires an IntPtrT. We can change that, but that\u0027s beyond the scope of this CL.",
+      "parentUuid": "b1cdfab5_fbbb498f",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 15
+      },
+      "revId": "6da1372ac0f2de242326981a7d22842e2111a24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa2557e7_b7dd1670",
         "filename": "src/builtins/builtins-wasm-gen.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "6da1372ac0f2de242326981a7d22842e2111a24f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc474a18_0d616472",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-28T11:09:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fa2557e7_b7dd1670",
+      "range": {
+        "startLine": 123,
+        "startChar": 8,
+        "endLine": 123,
+        "endChar": 15
+      },
+      "revId": "6da1372ac0f2de242326981a7d22842e2111a24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "39139c39_e41416a6",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-28T11:09:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fef7dd48_376f77d7",
+      "range": {
+        "startLine": 152,
+        "startChar": 8,
+        "endLine": 152,
+        "endChar": 15
+      },
+      "revId": "6da1372ac0f2de242326981a7d22842e2111a24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46758bb2_849e0ba0",
         "filename": "src/builtins/builtins-wasm-gen.cc",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "6da1372ac0f2de242326981a7d22842e2111a24f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be41936c_c6e86aad",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-28T11:09:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "46758bb2_849e0ba0",
+      "range": {
+        "startLine": 175,
+        "startChar": 8,
+        "endLine": 175,
+        "endChar": 15
+      },
+      "revId": "6da1372ac0f2de242326981a7d22842e2111a24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "81c0b7d1_5730e6e1",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-28T11:09:12Z",
+      "side": 1,
+      "message": "Does this even have any effect here?",
+      "parentUuid": "7175d2cf_a55ee0b9",
+      "range": {
+        "startLine": 1421,
+        "startChar": 9,
+        "endLine": 1421,
+        "endChar": 14
+      },
+      "revId": "6da1372ac0f2de242326981a7d22842e2111a24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb607af9_85430c13",
         "filename": "src/codegen/interface-descriptors.h",
         "patchSetId": 7
@@ -137,6 +257,30 @@
       "revId": "6da1372ac0f2de242326981a7d22842e2111a24f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34ce4bc0_7cc0d668",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1423,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-28T11:09:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb607af9_85430c13",
+      "range": {
+        "startLine": 1423,
+        "startChar": 20,
+        "endLine": 1423,
+        "endChar": 40
+      },
+      "revId": "6da1372ac0f2de242326981a7d22842e2111a24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "297f98fb_7a1c2e29",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-28T11:09:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef900f00_17f51561",
+      "range": {
+        "startLine": 1426,
+        "startChar": 10,
+        "endLine": 1426,
+        "endChar": 16
+      },
+      "revId": "6da1372ac0f2de242326981a7d22842e2111a24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "383db3bd_43b28b2c",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 7
@@ -177,6 +345,24 @@
       "revId": "6da1372ac0f2de242326981a7d22842e2111a24f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aee40a0f_60bb1302",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4860,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-28T11:09:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "383db3bd_43b28b2c",
+      "revId": "6da1372ac0f2de242326981a7d22842e2111a24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -197,6 +383,24 @@
     },
     {
       "key": {
+        "uuid": "24307888_458940b6",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4883,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-28T11:09:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cba424d6_3f1952e6",
+      "revId": "6da1372ac0f2de242326981a7d22842e2111a24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff2874bf_a5804e1f",
         "filename": "src/compiler/wasm-compiler.h",
         "patchSetId": 7
@@ -211,6 +415,24 @@
       "revId": "6da1372ac0f2de242326981a7d22842e2111a24f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7b5ba48_036bc71f",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-28T11:09:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff2874bf_a5804e1f",
+      "revId": "6da1372ac0f2de242326981a7d22842e2111a24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
