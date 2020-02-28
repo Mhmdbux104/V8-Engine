@@ -27,6 +27,7 @@
 #include <sys/types.h>  // mmap & munmap
 #include <unistd.h>     // sysconf
 
+#include <iostream>
 #include <cmath>
 
 #undef MAP_TYPE
@@ -142,7 +143,14 @@ void OS::SignalCodeMovingGC() {
   fclose(f);
 }
 
-void OS::AdjustSchedulingParams() {}
+#define PR_SET_CORE_SCHED              57
+void OS::AdjustSchedulingParams()
+{
+	// Set prctl, tasks should be migrated away.
+	if (prctl(PR_SET_CORE_SCHED, 1)) {
+	} else {
+	}
+}
 
 }  // namespace base
 }  // namespace v8
