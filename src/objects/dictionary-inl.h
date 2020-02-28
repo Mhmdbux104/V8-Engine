@@ -181,6 +181,10 @@ RootIndex GlobalDictionaryShape::GetMapRootIndex() {
   return RootIndex::kGlobalDictionaryMap;
 }
 
+Map GlobalDictionaryShape::GetMap(ReadOnlyRoots roots) {
+  return roots.global_dictionary_map();
+}
+
 Name NameDictionary::NameAt(InternalIndex entry) {
   const Isolate* isolate = GetIsolateForPtrCompr(*this);
   return NameAt(isolate, entry);
@@ -192,6 +196,10 @@ Name NameDictionary::NameAt(const Isolate* isolate, InternalIndex entry) {
 
 RootIndex NameDictionaryShape::GetMapRootIndex() {
   return RootIndex::kNameDictionaryMap;
+}
+
+Map NameDictionaryShape::GetMap(ReadOnlyRoots roots) {
+  return roots.name_dictionary_map();
 }
 
 PropertyCell GlobalDictionary::CellAt(InternalIndex entry) {
@@ -264,12 +272,25 @@ Handle<Object> NumberDictionaryBaseShape::AsHandle(Isolate* isolate,
   return isolate->factory()->NewNumberFromUint(key);
 }
 
+Handle<Object> NumberDictionaryBaseShape::AsHandle(OffThreadIsolate* isolate,
+                                                   uint32_t key) {
+  return isolate->factory()->NewNumberFromUint<AllocationType::kOld>(key);
+}
+
 RootIndex NumberDictionaryShape::GetMapRootIndex() {
   return RootIndex::kNumberDictionaryMap;
 }
 
+Map NumberDictionaryShape::GetMap(ReadOnlyRoots roots) {
+  return roots.number_dictionary_map();
+}
+
 RootIndex SimpleNumberDictionaryShape::GetMapRootIndex() {
   return RootIndex::kSimpleNumberDictionaryMap;
+}
+
+Map SimpleNumberDictionaryShape::GetMap(ReadOnlyRoots roots) {
+  return roots.simple_number_dictionary_map();
 }
 
 bool NameDictionaryShape::IsMatch(Handle<Name> key, Object other) {
@@ -297,6 +318,12 @@ uint32_t GlobalDictionaryShape::HashForObject(ReadOnlyRoots roots,
 }
 
 Handle<Object> NameDictionaryShape::AsHandle(Isolate* isolate,
+                                             Handle<Name> key) {
+  DCHECK(key->IsUniqueName());
+  return key;
+}
+
+Handle<Object> NameDictionaryShape::AsHandle(OffThreadIsolate* isolate,
                                              Handle<Name> key) {
   DCHECK(key->IsUniqueName());
   return key;

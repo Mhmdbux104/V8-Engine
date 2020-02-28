@@ -72,8 +72,9 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) Dictionary
   // Garbage collection support.
   inline ObjectSlot RawFieldOfValueAt(InternalIndex entry);
 
+  template <typename LocalIsolate>
   V8_WARN_UNUSED_RESULT static Handle<Derived> Add(
-      Isolate* isolate, Handle<Derived> dictionary, Key key,
+      LocalIsolate* isolate, Handle<Derived> dictionary, Key key,
       Handle<Object> value, PropertyDetails details,
       InternalIndex* entry_out = nullptr);
 
@@ -106,7 +107,10 @@ class NameDictionaryShape : public BaseDictionaryShape<Handle<Name>> {
   static inline uint32_t Hash(ReadOnlyRoots roots, Handle<Name> key);
   static inline uint32_t HashForObject(ReadOnlyRoots roots, Object object);
   static inline Handle<Object> AsHandle(Isolate* isolate, Handle<Name> key);
+  static inline Handle<Object> AsHandle(OffThreadIsolate* isolate,
+                                        Handle<Name> key);
   static inline RootIndex GetMapRootIndex();
+  static inline Map GetMap(ReadOnlyRoots roots);
   static const int kPrefixSize = 2;
   static const int kEntrySize = 3;
   static const int kEntryValueIndex = 1;
@@ -128,8 +132,9 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) BaseNameDictionary
   inline int Hash() const;
 
   // Creates a new dictionary.
+  template <typename LocalIsolate>
   V8_WARN_UNUSED_RESULT static Handle<Derived> New(
-      Isolate* isolate, int at_least_space_for,
+      LocalIsolate* isolate, int at_least_space_for,
       AllocationType allocation = AllocationType::kYoung,
       MinimumCapacity capacity_option = USE_DEFAULT_MINIMUM_CAPACITY);
 
@@ -156,8 +161,9 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) BaseNameDictionary
                              Handle<FixedArray> storage, KeyCollectionMode mode,
                              KeyAccumulator* accumulator);
 
+  template <typename LocalIsolate>
   V8_WARN_UNUSED_RESULT static Handle<Derived> AddNoUpdateNextEnumerationIndex(
-      Isolate* isolate, Handle<Derived> dictionary, Key key,
+      LocalIsolate* isolate, Handle<Derived> dictionary, Key key,
       Handle<Object> value, PropertyDetails details,
       InternalIndex* entry_out = nullptr);
 
@@ -173,6 +179,30 @@ class NameDictionary;
 
 extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
     BaseNameDictionary<NameDictionary, NameDictionaryShape>;
+
+extern template V8_EXPORT_PRIVATE Handle<NameDictionary>
+BaseNameDictionary<NameDictionary, NameDictionaryShape>::New(
+    Isolate* isolate, int at_least_space_for, AllocationType allocation,
+    MinimumCapacity capacity_option);
+extern template V8_EXPORT_PRIVATE Handle<NameDictionary>
+BaseNameDictionary<NameDictionary, NameDictionaryShape>::New(
+    OffThreadIsolate* isolate, int at_least_space_for,
+    AllocationType allocation, MinimumCapacity capacity_option);
+
+extern template V8_EXPORT_PRIVATE Handle<NameDictionary>
+BaseNameDictionary<NameDictionary, NameDictionaryShape>::
+    AddNoUpdateNextEnumerationIndex(Isolate* isolate,
+                                    Handle<NameDictionary> dictionary, Key key,
+                                    Handle<Object> value,
+                                    PropertyDetails details,
+                                    InternalIndex* entry_out);
+extern template V8_EXPORT_PRIVATE Handle<NameDictionary>
+BaseNameDictionary<NameDictionary, NameDictionaryShape>::
+    AddNoUpdateNextEnumerationIndex(OffThreadIsolate* isolate,
+                                    Handle<NameDictionary> dictionary, Key key,
+                                    Handle<Object> value,
+                                    PropertyDetails details,
+                                    InternalIndex* entry_out);
 
 class V8_EXPORT_PRIVATE NameDictionary
     : public BaseNameDictionary<NameDictionary, NameDictionaryShape> {
@@ -211,12 +241,22 @@ class V8_EXPORT_PRIVATE GlobalDictionaryShape : public NameDictionaryShape {
   static inline bool IsKey(ReadOnlyRoots roots, Object k);
   static inline bool IsLive(ReadOnlyRoots roots, Object key);
   static inline RootIndex GetMapRootIndex();
+  static inline Map GetMap(ReadOnlyRoots roots);
 };
 
 class GlobalDictionary;
 
 extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
     BaseNameDictionary<GlobalDictionary, GlobalDictionaryShape>;
+
+extern template V8_EXPORT_PRIVATE Handle<GlobalDictionary>
+BaseNameDictionary<GlobalDictionary, GlobalDictionaryShape>::New(
+    Isolate* isolate, int at_least_space_for, AllocationType allocation,
+    MinimumCapacity capacity_option);
+extern template V8_EXPORT_PRIVATE Handle<GlobalDictionary>
+BaseNameDictionary<GlobalDictionary, GlobalDictionaryShape>::New(
+    OffThreadIsolate* isolate, int at_least_space_for,
+    AllocationType allocation, MinimumCapacity capacity_option);
 
 class V8_EXPORT_PRIVATE GlobalDictionary
     : public BaseNameDictionary<GlobalDictionary, GlobalDictionaryShape> {
@@ -242,6 +282,8 @@ class NumberDictionaryBaseShape : public BaseDictionaryShape<uint32_t> {
  public:
   static inline bool IsMatch(uint32_t key, Object other);
   static inline Handle<Object> AsHandle(Isolate* isolate, uint32_t key);
+  static inline Handle<Object> AsHandle(OffThreadIsolate* isolate,
+                                        uint32_t key);
 
   static inline uint32_t Hash(ReadOnlyRoots roots, uint32_t key);
   static inline uint32_t HashForObject(ReadOnlyRoots roots, Object object);
@@ -253,6 +295,7 @@ class NumberDictionaryShape : public NumberDictionaryBaseShape {
   static const int kEntrySize = 3;
 
   static inline RootIndex GetMapRootIndex();
+  static inline Map GetMap(ReadOnlyRoots roots);
 };
 
 class SimpleNumberDictionaryShape : public NumberDictionaryBaseShape {
@@ -274,6 +317,7 @@ class SimpleNumberDictionaryShape : public NumberDictionaryBaseShape {
   }
 
   static inline RootIndex GetMapRootIndex();
+  static inline Map GetMap(ReadOnlyRoots roots);
 };
 
 extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
@@ -304,6 +348,15 @@ extern template class EXPORT_TEMPLATE_DECLARE(
 
 extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
     Dictionary<NumberDictionary, NumberDictionaryShape>;
+
+extern template V8_EXPORT_PRIVATE Handle<NumberDictionary>
+Dictionary<NumberDictionary, NumberDictionaryShape>::Add(
+    Isolate* isolate, Handle<NumberDictionary> dictionary, Key key,
+    Handle<Object> value, PropertyDetails details, InternalIndex* entry_out);
+extern template V8_EXPORT_PRIVATE Handle<NumberDictionary>
+Dictionary<NumberDictionary, NumberDictionaryShape>::Add(
+    OffThreadIsolate* isolate, Handle<NumberDictionary> dictionary, Key key,
+    Handle<Object> value, PropertyDetails details, InternalIndex* entry_out);
 
 // NumberDictionary is used as elements backing store and provides a bitfield
 // and stores property details for every entry.

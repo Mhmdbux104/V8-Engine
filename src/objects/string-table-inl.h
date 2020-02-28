@@ -76,6 +76,10 @@ RootIndex StringTableShape::GetMapRootIndex() {
   return RootIndex::kStringTableMap;
 }
 
+Map StringTableShape::GetMap(ReadOnlyRoots roots) {
+  return roots.string_table_map();
+}
+
 }  // namespace internal
 }  // namespace v8
 

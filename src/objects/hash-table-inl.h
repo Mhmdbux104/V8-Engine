@@ -127,8 +127,17 @@ RootIndex BaseShape<Key>::GetMapRootIndex() {
   return RootIndex::kHashTableMap;
 }
 
+template <typename Key>
+Map BaseShape<Key>::GetMap(ReadOnlyRoots roots) {
+  return roots.hash_table_map();
+}
+
 RootIndex EphemeronHashTableShape::GetMapRootIndex() {
   return RootIndex::kEphemeronHashTableMap;
+}
+
+Map EphemeronHashTableShape::GetMap(ReadOnlyRoots roots) {
+  return roots.ephemeron_hash_table_map();
 }
 
 template <typename Derived, typename Shape>
