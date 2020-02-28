@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "140005d5_f27e9bf0",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-28T12:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c1f2742_73f7b048",
+      "revId": "0314f20d99976504c67020ed8060b4f665598e16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "644a2480_d0f8a149",
+        "filename": "src/execution/off-thread-isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-28T12:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9a81689_f8308730",
+      "revId": "f6fb989973d4a822deb3e9ffe60a52fc9df553ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a01d5628_ad305a45",
         "filename": "src/execution/off-thread-isolate.h",
         "patchSetId": 4
@@ -158,6 +176,30 @@
       "revId": "f6fb989973d4a822deb3e9ffe60a52fc9df553ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "678a9b41_928e974e",
+        "filename": "src/execution/off-thread-isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-02-28T12:26:27Z",
+      "side": 1,
+      "message": "Removed these functions entirely, after discussing with Toon that Handle-destroying handle scopes are probably unnecessary for this use-case anyway. Once we have a more complete LocalHeap/LocalIsolate idea, we can re-evaluate.",
+      "parentUuid": "e09d6246_51ce9385",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 53
+      },
+      "revId": "f6fb989973d4a822deb3e9ffe60a52fc9df553ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
