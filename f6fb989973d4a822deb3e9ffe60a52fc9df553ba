@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "390d5b17_c8e0ccd9",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-02-28T11:44:51Z",
+      "side": 1,
+      "message": "typename LocalIsolate::HandleScope",
+      "revId": "f6fb989973d4a822deb3e9ffe60a52fc9df553ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c68c7fa_4d371d5d",
+        "filename": "src/execution/off-thread-isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-02-28T11:44:51Z",
+      "side": 1,
+      "message": "Don\u0027t we want to share the zone between the offthread isolate and the bytecode compiler? Is that what the TODO below alludes to?",
+      "revId": "f6fb989973d4a822deb3e9ffe60a52fc9df553ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a01d5628_ad305a45",
         "filename": "src/execution/off-thread-isolate.h",
         "patchSetId": 4
