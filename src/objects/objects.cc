@@ -37,6 +37,7 @@
 #include "src/execution/protectors-inl.h"
 #include "src/heap/factory-inl.h"
 #include "src/heap/heap-inl.h"
+#include "src/heap/off-thread-factory-inl.h"
 #include "src/heap/read-only-heap.h"
 #include "src/ic/ic.h"
 #include "src/init/bootstrapper.h"
@@ -3848,7 +3849,8 @@ Handle<FixedArray> FixedArray::SetAndGrow(Isolate* isolate,
   return new_array;
 }
 
-Handle<FixedArray> FixedArray::ShrinkOrEmpty(Isolate* isolate,
+template <typename LocalIsolate>
+Handle<FixedArray> FixedArray::ShrinkOrEmpty(LocalIsolate* isolate,
                                              Handle<FixedArray> array,
                                              int new_length) {
   if (new_length == 0) {
@@ -3858,11 +3860,49 @@ Handle<FixedArray> FixedArray::ShrinkOrEmpty(Isolate* isolate,
     return array;
   }
 }
+template Handle<FixedArray> FixedArray::ShrinkOrEmpty(Isolate* isolate,
+                                                      Handle<FixedArray> array,
+                                                      int new_length);
+template Handle<FixedArray> FixedArray::ShrinkOrEmpty(OffThreadIsolate* isolate,
+                                                      Handle<FixedArray> array,
+                                                      int new_length);
 
 void FixedArray::Shrink(Isolate* isolate, int new_length) {
   DCHECK(0 < new_length && new_length <= length());
   if (new_length < length()) {
     isolate->heap()->RightTrimFixedArray(*this, length() - new_length);
+  }
+}
+
+void FixedArray::Shrink(OffThreadIsolate* isolate, int new_length) {
+  DCHECK(0 < new_length && new_length <= length());
+  if (new_length < length()) {
+    // TODO(leszeks): This implementation assumes some stuff about heap
+    // internals, and doesn't work with allocation observers. Figure out a
+    // reasonable way to move it into Heap.
+    int old_length = length();
+    int len_diff = old_length - new_length;
+    DCHECK_EQ(len_diff * kTaggedSize,
+              SizeFor(old_length) - SizeFor(new_length));
+
+    Address new_end = OffsetOfElementAt(new_length);
+
+    HeapObject filler = HeapObject::FromAddress(new_end);
+
+    if (len_diff == 1) {
+      filler.set_map_after_allocation(
+          ReadOnlyRoots(isolate).one_pointer_filler_map(), SKIP_WRITE_BARRIER);
+    } else if (len_diff == 2) {
+      filler.set_map_after_allocation(
+          ReadOnlyRoots(isolate).two_pointer_filler_map(), SKIP_WRITE_BARRIER);
+    } else {
+      DCHECK_GT(len_diff, 2);
+      filler.set_map_after_allocation(ReadOnlyRoots(isolate).free_space_map(),
+                                      SKIP_WRITE_BARRIER);
+      FreeSpace::cast(filler).relaxed_write_size(len_diff * kTaggedSize);
+    }
+
+    synchronized_set_length(new_length);
   }
 }
 

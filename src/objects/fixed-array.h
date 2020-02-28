@@ -155,9 +155,11 @@ class FixedArray : public FixedArrayBase {
 
   // Shrink the array and insert filler objects. {new_length} must be > 0.
   V8_EXPORT_PRIVATE void Shrink(Isolate* isolate, int new_length);
+  V8_EXPORT_PRIVATE void Shrink(OffThreadIsolate* isolate, int new_length);
   // If {new_length} is 0, return the canonical empty FixedArray. Otherwise
   // like above.
-  static Handle<FixedArray> ShrinkOrEmpty(Isolate* isolate,
+  template <typename LocalIsolate>
+  static Handle<FixedArray> ShrinkOrEmpty(LocalIsolate* isolate,
                                           Handle<FixedArray> array,
                                           int new_length);
 
