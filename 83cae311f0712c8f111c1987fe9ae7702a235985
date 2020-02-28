@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5b99e22_df5f9011",
+        "filename": "test/mjsunit/wasm/grow-memory.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-02-28T10:06:16Z",
+      "side": 1,
+      "message": "nit: you could use print(arguments.callee.name); instead.",
+      "range": {
+        "startLine": 492,
+        "startChar": 2,
+        "endLine": 492,
+        "endChar": 29
+      },
+      "revId": "83cae311f0712c8f111c1987fe9ae7702a235985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
