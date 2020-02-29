@@ -24,6 +24,7 @@ namespace internal {
   V(Abort)                            \
   V(Allocate)                         \
   V(AllocateHeapNumber)               \
+  V(AllocateCString)                  \
   V(ApiCallback)                      \
   V(ApiGetter)                        \
   V(ArgumentsAdaptor)                 \
@@ -998,6 +999,14 @@ class AllocateHeapNumberDescriptor : public CallInterfaceDescriptor {
   DEFINE_PARAMETERS_NO_CONTEXT()
   DEFINE_PARAMETER_TYPES()
   DECLARE_DESCRIPTOR(AllocateHeapNumberDescriptor, CallInterfaceDescriptor)
+};
+
+class AllocateCStringDescriptor : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS_NO_CONTEXT(kPointer, kLength)
+  DEFINE_PARAMETER_TYPES(MachineType::IntPtr(),  // kPointer,
+                         MachineType::Int32())   // kLength
+  DECLARE_DESCRIPTOR(AllocateCStringDescriptor, CallInterfaceDescriptor)
 };
 
 class ArrayConstructorDescriptor : public CallInterfaceDescriptor {

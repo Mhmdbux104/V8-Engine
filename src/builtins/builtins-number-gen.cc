@@ -79,6 +79,27 @@ TF_BUILTIN(AllocateHeapNumber, CodeStubAssembler) {
   Return(result);
 }
 
+TF_BUILTIN(AllocateCString, CodeStubAssembler) {
+  TNode<IntPtrT> src_data =
+      UncheckedCast<IntPtrT>(Parameter(Descriptor::kPointer));
+  TNode<Int32T> length = UncheckedCast<Int32T>(Parameter(Descriptor::kLength));
+  TNode<String> result = AllocateSeqOneByteString(Unsigned(length));
+  TNode<IntPtrT> dst_data =
+      IntPtrAdd(BitcastTaggedToWord(result),
+                IntPtrConstant(SeqOneByteString::kHeaderSize - kHeapObjectTag));
+
+  BuildFastLoop<IntPtrT>(
+      IntPtrConstant(0), ChangeInt32ToIntPtr(length),
+      [=](TNode<IntPtrT> offset) {
+        UnsafeStoreNoWriteBarrier(MachineRepresentation::kWord8, dst_data,
+                                  offset,
+                                  Load(MachineType::Uint8(), src_data, offset));
+      },
+      kUInt8Size, IndexAdvanceMode::kPost);
+
+  Return(result);
+}
+
 // ES6 #sec-number.isinteger
 TF_BUILTIN(NumberIsInteger, CodeStubAssembler) {
   TNode<Object> number = CAST(Parameter(Descriptor::kNumber));

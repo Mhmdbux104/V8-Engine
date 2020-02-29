@@ -84,6 +84,7 @@ void CallDescriptors::InitializeOncePerProcess() {
   DCHECK(!NoContextDescriptor{}.HasContextParameter());
   DCHECK(!AllocateDescriptor{}.HasContextParameter());
   DCHECK(!AllocateHeapNumberDescriptor{}.HasContextParameter());
+  DCHECK(!AllocateCStringDescriptor{}.HasContextParameter());
   DCHECK(!AbortDescriptor{}.HasContextParameter());
 }
 

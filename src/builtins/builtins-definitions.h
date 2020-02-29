@@ -610,6 +610,7 @@ namespace internal {
                                                                                \
   /* Number */                                                                 \
   TFC(AllocateHeapNumber, AllocateHeapNumber)                                  \
+  TFC(AllocateCString, AllocateCString)                                        \
   /* ES #sec-number-constructor */                                             \
   TFJ(NumberConstructor, kDontAdaptArgumentsSentinel)                          \
   /* ES6 #sec-number.isfinite */                                               \
