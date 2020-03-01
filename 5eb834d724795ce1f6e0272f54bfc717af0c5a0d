@@ -22,6 +22,30 @@
       "revId": "5eb834d724795ce1f6e0272f54bfc717af0c5a0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "828b9f32_4340f6f3",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2020-03-01T04:02:40Z",
+      "side": 1,
+      "message": "Thanks for your insight! Indeed, the compilation may fall back to Turbofan with SIMD ops lowered to scalar operations when SIMD is not supported, even if kNoLowerSimd is specified. Revised accordingly.",
+      "parentUuid": "3cab13f3_17750ebf",
+      "range": {
+        "startLine": 507,
+        "startChar": 2,
+        "endLine": 510,
+        "endChar": 4
+      },
+      "revId": "5eb834d724795ce1f6e0272f54bfc717af0c5a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
