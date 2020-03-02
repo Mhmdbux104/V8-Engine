@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3345cfe_f00deaf5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-02T11:51:54Z",
+      "side": 1,
+      "message": "Please remove the default argument, always pass the tier explicitly.",
+      "revId": "997147b6d4493b9c43f2eecab1142b79a37b5b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6e6b882_b8887a91",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-02T11:51:54Z",
+      "side": 1,
+      "message": "For simplicity, can we just say\nDCHECK(tier \u003d\u003d ExecutionTier::kTurbofan || tier \u003d\u003d ExecutionTier::kLiftoff);",
+      "revId": "997147b6d4493b9c43f2eecab1142b79a37b5b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88a150d6_f9e0d79a",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-02T11:51:54Z",
+      "side": 1,
+      "message": "nit: \"up\"",
+      "range": {
+        "startLine": 1839,
+        "startChar": 17,
+        "endLine": 1839,
+        "endChar": 21
+      },
+      "revId": "997147b6d4493b9c43f2eecab1142b79a37b5b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
