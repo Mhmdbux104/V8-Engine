@@ -16,6 +16,24 @@
       "revId": "68beaeb9fdfdcf99df2eb1e9f5b684b887b52056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03fc6fb1_c61c192f",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-02T14:06:24Z",
+      "side": 1,
+      "message": "So the removed line:\n\n  \u0027harmony/regexp-property-invalid\u0027: [PASS],\n\nwas not useless :-)\nFine with me either way.",
+      "parentUuid": "1aa962a7_f4824bb1",
+      "revId": "68beaeb9fdfdcf99df2eb1e9f5b684b887b52056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
