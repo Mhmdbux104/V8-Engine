@@ -67,7 +67,7 @@ Handle<FixedArray> FactoryBase<Impl>::NewFixedArray(int length,
 
 template <typename Impl>
 Handle<FixedArray> FactoryBase<Impl>::NewFixedArrayWithMap(
-    Map map, int length, AllocationType allocation) {
+    Handle<Map> map, int length, AllocationType allocation) {
   // Zero-length case must be handled outside, where the knowledge about
   // the map is.
   DCHECK_LT(0, length);
@@ -352,7 +352,7 @@ FactoryBase<Impl>::NewObjectBoilerplateDescription(int boilerplate,
 
   Handle<ObjectBoilerplateDescription> description =
       Handle<ObjectBoilerplateDescription>::cast(NewFixedArrayWithMap(
-          read_only_roots().object_boilerplate_description_map(), size,
+          read_only_roots().object_boilerplate_description_map_handle(), size,
           AllocationType::kOld));
 
   if (has_different_size_backing_store) {
@@ -585,14 +585,14 @@ template <typename Impl>
 Handle<ScopeInfo> FactoryBase<Impl>::NewScopeInfo(int length,
                                                   AllocationType type) {
   DCHECK(type == AllocationType::kOld || type == AllocationType::kReadOnly);
-  return Handle<ScopeInfo>::cast(
-      NewFixedArrayWithMap(read_only_roots().scope_info_map(), length, type));
+  return Handle<ScopeInfo>::cast(NewFixedArrayWithMap(
+      read_only_roots().scope_info_map_handle(), length, type));
 }
 
 template <typename Impl>
 Handle<SourceTextModuleInfo> FactoryBase<Impl>::NewSourceTextModuleInfo() {
   return Handle<SourceTextModuleInfo>::cast(NewFixedArrayWithMap(
-      read_only_roots().module_info_map(), SourceTextModuleInfo::kLength,
+      read_only_roots().module_info_map_handle(), SourceTextModuleInfo::kLength,
       AllocationType::kOld));
 }
 
