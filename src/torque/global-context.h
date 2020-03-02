@@ -42,7 +42,7 @@ class GlobalContext : public ContextualClass<GlobalContext> {
 
   using GlobalClassList = std::vector<const TypeAlias*>;
 
-  static const GlobalClassList& GetClasses() { return Get().classes_; }
+  static const GlobalClassList& GetClassDeclarables() { return Get().classes_; }
 
   static void AddCppInclude(std::string include_path) {
     Get().cpp_includes_.insert(std::move(include_path));
