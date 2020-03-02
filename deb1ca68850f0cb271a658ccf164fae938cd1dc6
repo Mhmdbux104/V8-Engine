@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a18a7231_3f467742",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-02T14:07:11Z",
+      "side": 1,
+      "message": "Can we have a CHECK here for now that ensures this isn\u0027t necessary (i.e., flags didn\u0027t change)?",
+      "revId": "deb1ca68850f0cb271a658ccf164fae938cd1dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "328c3b31_655852ab",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-02T14:07:11Z",
+      "side": 1,
+      "message": "Please add a TODO regarding job-\u003eRecordFunctionCompilation/RecordCompilationStats. We\u0027d need to solve this before we could ship this.",
+      "revId": "deb1ca68850f0cb271a658ccf164fae938cd1dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec48f184_5d67cc39",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-02T14:07:11Z",
+      "side": 1,
+      "message": "Can this be fixed by moveing AllowCompilation from a per-isolate to a per-thread assert? Fine with fixing this in a followup.",
+      "range": {
+        "startLine": 700,
+        "startChar": 12,
+        "endLine": 700,
+        "endChar": 28
+      },
+      "revId": "deb1ca68850f0cb271a658ccf164fae938cd1dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b2636ae_45e790c2",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-02T14:07:11Z",
+      "side": 1,
+      "message": "Rather than this check (where we could possibly later forget to remove the is_toplevel check), how about adding a flag for background_finalization to parse_info that is set by  by FLAG_finalize_streaming_on_background in the normal BackgroundCompileTask constructor, but set to false for when the compiler dispatcher creates a BackgroundCompileTask",
+      "range": {
+        "startLine": 1255,
+        "startChar": 8,
+        "endLine": 1255,
+        "endChar": 69
+      },
+      "revId": "deb1ca68850f0cb271a658ccf164fae938cd1dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c1c82b6_b133a408",
+        "filename": "src/codegen/compiler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-02T14:07:11Z",
+      "side": 1,
+      "message": "Can we make this pure virtual like the other functions",
+      "revId": "deb1ca68850f0cb271a658ccf164fae938cd1dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3b18d5f_2c3d32f6",
+        "filename": "src/parsing/pending-compilation-error-handler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-02T14:07:11Z",
+      "side": 1,
+      "message": "You aren\u0027t actually re-reporting on the main thread AFAICS, could you add a TODO please, and maybe an UNREACHABLE here for now (since this should only happen for asmjs stuff which you don\u0027t support either).",
+      "revId": "deb1ca68850f0cb271a658ccf164fae938cd1dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
