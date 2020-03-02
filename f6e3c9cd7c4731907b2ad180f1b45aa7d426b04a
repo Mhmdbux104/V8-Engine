@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52d2f40f_f21c4484",
+        "filename": "src/objects/keys.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-03-02T11:28:42Z",
+      "side": 1,
+      "message": "We should generally assume that heap allocation is allowed. Can this function and the callers be handlified?",
+      "range": {
+        "startLine": 106,
+        "startChar": 35,
+        "endLine": 106,
+        "endChar": 64
+      },
+      "revId": "f6e3c9cd7c4731907b2ad180f1b45aa7d426b04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
