@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96a1dec3_62a147ad",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3612,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-03-02T13:22:43Z",
+      "side": 1,
+      "message": "FYI, this is my repro with x86 release:\n__v_3 \u003d \"a\";\nfor (var __v_0 \u003d 0; __v_0 \u003c 4500; __v_0++) {\n  __v_3 \u003d \"(\" + __v_3 + \")a\";\n}\n\"test\".match(__v_3);\n\nInterestingly, when I add the code above, the binary seems to change in a way that allows for more stack and the code path isn\u0027t even executed anymore. But when bumping the loop to 5000 it is.",
+      "range": {
+        "startLine": 3610,
+        "startChar": 6,
+        "endLine": 3612,
+        "endChar": 7
+      },
+      "revId": "70a824c23be33985c83f11c32003ceb7ad807466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
