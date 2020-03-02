@@ -22,6 +22,30 @@
       "revId": "f6e3c9cd7c4731907b2ad180f1b45aa7d426b04a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ca08233_6a7f8551",
+        "filename": "src/objects/keys.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-03-02T11:38:38Z",
+      "side": 1,
+      "message": "I would have to remeasure what the performance impact was.\nBack in the day I could squeeze out a few percent by making this unhandlified.\nThe few important callers are tight loops where handles have quite some impact.",
+      "parentUuid": "52d2f40f_f21c4484",
+      "range": {
+        "startLine": 106,
+        "startChar": 35,
+        "endLine": 106,
+        "endChar": 64
+      },
+      "revId": "f6e3c9cd7c4731907b2ad180f1b45aa7d426b04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
