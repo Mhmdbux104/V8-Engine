@@ -63,6 +63,13 @@ TF_BUILTIN(WasmTraceMemory, WasmBuiltinsAssembler) {
   TailCallRuntime(Runtime::kWasmTraceMemory, context, info);
 }
 
+TF_BUILTIN(WasmFloat64ToTagged, WasmBuiltinsAssembler) {
+  TNode<Float64T> value =
+      UncheckedCast<Float64T>(Parameter(Descriptor::kValue));
+  TNode<Number> result = ChangeFloat64ToTagged(value);
+  Return(result);
+}
+
 TF_BUILTIN(WasmAtomicNotify, WasmBuiltinsAssembler) {
   TNode<Uint32T> address =
       UncheckedCast<Uint32T>(Parameter(Descriptor::kAddress));
