@@ -144,6 +144,24 @@
     },
     {
       "key": {
+        "uuid": "32adc164_e5de7a7e",
+        "filename": "src/codegen/compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-02T12:44:31Z",
+      "side": 1,
+      "message": "Ah, right now this refactoring is a bit tricky because of the compiler-dispatcher overloads of BackgroundCompileTask (which also create a ParseInfo on a possibly different thread). I think this clean-up would have to be part of a larger cleanup which may be out-of-scope for this CL. Are you ok with me punting on this for now?",
+      "parentUuid": "abe1a02f_a079a8fa",
+      "revId": "d41fbb6957c6efd02f37510879207247f5f74c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2e0b611_d6a621de",
         "filename": "src/interpreter/interpreter.cc",
         "patchSetId": 5
