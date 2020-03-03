@@ -2820,8 +2820,6 @@ void MarkCompactCollector::EvacuateEpilogue() {
   aborted_evacuation_candidates_.clear();
   // New space.
   heap()->new_space()->set_age_mark(heap()->new_space()->top());
-  DCHECK_IMPLIES(FLAG_always_promote_young_mc,
-                 heap()->new_space()->Size() == 0);
   // Deallocate unmarked large objects.
   heap()->lo_space()->FreeUnmarkedObjects();
   heap()->code_lo_space()->FreeUnmarkedObjects();
@@ -2839,6 +2837,10 @@ void MarkCompactCollector::EvacuateEpilogue() {
     DCHECK_NULL(p->invalidated_slots<OLD_TO_NEW>());
   }
 #endif
+  if (FLAG_always_promote_young_mc) {
+    DCHECK_EQ(heap()->new_space()->Size(), 0);
+    DCHECK(heap()->new_lo_space()->IsEmpty());
+  }
 }
 
 class Evacuator : public Malloced {
