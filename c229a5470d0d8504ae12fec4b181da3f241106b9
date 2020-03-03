@@ -88,6 +88,24 @@
       "revId": "c229a5470d0d8504ae12fec4b181da3f241106b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c062d9e4_00473fc9",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9317,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T17:13:24Z",
+      "side": 1,
+      "message": "It seems that we should at least keep 32-bit smis around for such refactorings ))",
+      "parentUuid": "0a089b43_2c5544ae",
+      "revId": "c229a5470d0d8504ae12fec4b181da3f241106b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -16,6 +16,24 @@
       "revId": "10951f710af4e37b299a303448d7caf73393fa30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a03b4d7c_3938e5f1",
+        "filename": "src/objects/tagged-index.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T17:13:24Z",
+      "side": 1,
+      "message": "Yeah. Jakob pointed out that with -O3 compilers are able to generate the same code from more readable code (https://chromium-review.googlesource.com/c/v8/v8/+/1960292/6/src/objects/tagged-index.h)",
+      "parentUuid": "24ad8017_a3e4af63",
+      "revId": "10951f710af4e37b299a303448d7caf73393fa30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
