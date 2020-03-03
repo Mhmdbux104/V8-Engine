@@ -1096,6 +1096,15 @@ void V8::CopyTracedGlobalReference(const internal::Address* const* from,
   i::GlobalHandles::CopyTracedGlobal(from, to);
 }
 
+void V8::MoveTracedReference(internal::Address** from, internal::Address** to) {
+  i::GlobalHandles::MoveTracedReference(from, to);
+}
+
+void V8::CopyTracedReference(const internal::Address* const* from,
+                             internal::Address** to) {
+  i::GlobalHandles::CopyTracedReference(from, to);
+}
+
 void V8::MakeWeak(i::Address* location, void* parameter,
                   WeakCallbackInfo<void>::Callback weak_callback,
                   WeakCallbackType type) {
