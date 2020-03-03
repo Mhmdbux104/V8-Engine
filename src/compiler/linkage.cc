@@ -20,6 +20,10 @@ namespace {
 inline LinkageLocation regloc(Register reg, MachineType type) {
   return LinkageLocation::ForRegister(reg.code(), type);
 }
+inline LinkageLocation fp_regloc(int fp_reg, MachineType type) {
+  DCHECK(IsFloatingPoint(type.representation()));
+  return LinkageLocation::ForRegister(fp_reg, type);
+}
 
 }  // namespace
 
@@ -391,12 +395,18 @@ CallDescriptor* Linkage::GetStubCallDescriptor(
   }
 
   // Add parameters in registers and on the stack.
+  int fp_reg = 0;
   for (int i = 0; i < js_parameter_count; i++) {
     if (i < register_parameter_count) {
       // The first parameters go in registers.
       Register reg = descriptor.GetRegisterParameter(i);
       MachineType type = descriptor.GetParameterType(i);
-      locations.AddParam(regloc(reg, type));
+      if (IsFloatingPoint(type.representation())) {
+        locations.AddParam(fp_regloc(fp_reg++, type));
+        DCHECK_GT(8, fp_reg);
+      } else {
+        locations.AddParam(regloc(reg, type));
+      }
     } else {
       // The rest of the parameters go on the stack.
       int stack_slot = i - register_parameter_count - stack_parameter_count;
