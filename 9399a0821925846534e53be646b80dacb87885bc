@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d78bc6c3_d4e90797",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2358,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-03T14:52:09Z",
+      "side": 1,
+      "message": "I would rather we retain a list of inner SFIs that we compiled (i.e., from the inner_function_jobs) and iterate through them ensuring source positions.",
+      "revId": "9399a0821925846534e53be646b80dacb87885bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
