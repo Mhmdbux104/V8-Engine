@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24ad8017_a3e4af63",
+        "filename": "src/objects/tagged-index.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-03-03T16:59:42Z",
+      "side": 1,
+      "message": "nice cleanup :)",
+      "revId": "10951f710af4e37b299a303448d7caf73393fa30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
