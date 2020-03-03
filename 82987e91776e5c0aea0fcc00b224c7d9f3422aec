@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebfe9689_7aff5499",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-03T08:11:17Z",
+      "side": 1,
+      "message": "Just seeing that we always put the units in {baseline_units_}. I think this is ok, but we should add a single-line comment like:\n// For recompilation, just treat all units like baseline units.",
+      "revId": "82987e91776e5c0aea0fcc00b224c7d9f3422aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
