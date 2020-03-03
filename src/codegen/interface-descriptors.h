@@ -90,6 +90,7 @@ namespace internal {
   V(TypeConversionStackParameter)     \
   V(Typeof)                           \
   V(Void)                             \
+  V(WasmCStringToString)              \
   V(WasmAtomicNotify)                 \
   V(WasmI32AtomicWait)                \
   V(WasmI64AtomicWait)                \

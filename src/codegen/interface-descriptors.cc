@@ -84,6 +84,7 @@ void CallDescriptors::InitializeOncePerProcess() {
   DCHECK(!NoContextDescriptor{}.HasContextParameter());
   DCHECK(!AllocateDescriptor{}.HasContextParameter());
   DCHECK(!AllocateHeapNumberDescriptor{}.HasContextParameter());
+  DCHECK(!AllocateCStringDescriptor{}.HasContextParameter());
   DCHECK(!AbortDescriptor{}.HasContextParameter());
 }
 
@@ -373,6 +374,11 @@ void ArrayNArgumentsConstructorDescriptor::InitializePlatformSpecific(
                           kJavaScriptCallExtraArg1Register,
                           kJavaScriptCallArgCountRegister};
   data->InitializePlatformSpecific(arraysize(registers), registers);
+}
+
+void WasmCStringToStringDescriptor::InitializePlatformSpecific(
+    CallInterfaceDescriptorData* data) {
+  DefaultInitializePlatformSpecific(data, kParameterCount);
 }
 
 void WasmMemoryGrowDescriptor::InitializePlatformSpecific(
