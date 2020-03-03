@@ -21,8 +21,15 @@ def current_frame(debugger):
   return current_thread(debugger).GetSelectedFrame()
 
 def no_arg_cmd(debugger, cmd):
-  current_frame(debugger).EvaluateExpression(cmd)
-  print("")
+  error = current_frame(debugger).EvaluateExpression(cmd).error
+  # When a void function is called the return value type is 0x1001 which
+  # is specified in http://tiny.cc/bigskz. This does not indicate
+  # an error so we check for that value below.
+  if error.fail and error.value != 0x1001:
+      print("Failed to evaluate command {} :".format(cmd))
+      print(error.description)
+  else:
+    print("")
 
 def ptr_arg_cmd(debugger, name, param, cmd):
   if not param:
