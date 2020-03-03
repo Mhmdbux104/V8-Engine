@@ -13,8 +13,8 @@ var last_func_index = builder.addFunction("exec_unreachable", kSig_v_v)
 
 var illegal_func_name = [0xff];
 var func_names = [ "☠", illegal_func_name, "some math: (½)² = ¼", "" ];
-var expected_names = ["exec_unreachable", "☠", null,
-                      "some math: (½)² = ¼", "", "main"];
+var expected_names = ["$exec_unreachable", "$☠", null,
+                      "$some math: (½)² = ¼", "$", "$main"];
 
 for (var func_name of func_names) {
   last_func_index = builder.addFunction(func_name, kSig_v_v)
