@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f4192a3_c4dbe618",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-03-03T08:28:38Z",
+      "side": 1,
+      "message": "Nit: You might be able to shorten the lines above by using WasmModuleObject::GetRawFunctionName.",
+      "revId": "c174ae198470feb960b3ea9c252fc8ce1a12447d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
