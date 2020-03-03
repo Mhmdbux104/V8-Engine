@@ -2729,6 +2729,7 @@ V8_EXPORT_PRIVATE extern void _v8_internal_Print_LayoutDescriptor(
 }
 
 V8_EXPORT_PRIVATE extern void _v8_internal_Print_StackTrace() {
+  i::AllowHeapAllocation yes_gc;
   i::Isolate* isolate = i::Isolate::Current();
   isolate->PrintStack(stdout);
 }
