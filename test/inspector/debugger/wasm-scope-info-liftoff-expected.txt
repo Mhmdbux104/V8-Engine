@@ -12,19 +12,19 @@ Setting breakpoint on line 2 (first instruction) of third function
 Paused:
 Script wasm://wasm/c4eb034a byte offset 85: Wasm opcode 0x20
 Scope:
-at C (interpreted) (0:85):
+at $C (interpreted) (0:85):
  - scope (global):
    globals: "$global0": 0 (number)
  - scope (local):
    locals: "$i32_arg": 42 (number), "$i32_local": 0 (number)
    stack: 
-at B (liftoff) (0:76):
+at $B (liftoff) (0:76):
  - scope (global):
    globals: "$global0": 0 (number)
  - scope (local):
    locals: "$i32_arg": 42 (number), "$i32_local": 0 (number), "$f32_local": 7.199999809265137 (number), "$0": 0 (number), "$var5": 0 (number)
    stack: "0": 42 (number), "1": 3 (number)
-at A (liftoff) (0:54):
+at $A (liftoff) (0:54):
  - scope (global):
    globals: "$global0": 0 (number)
  - scope (local):
@@ -37,19 +37,19 @@ at (anonymous) (0:17):
 Paused:
 Script wasm://wasm/c4eb034a byte offset 87: Wasm opcode 0x24
 Scope:
-at C (interpreted) (0:87):
+at $C (interpreted) (0:87):
  - scope (global):
    globals: "$global0": 0 (number)
  - scope (local):
    locals: "$i32_arg": 42 (number), "$i32_local": 0 (number)
    stack: "0": 42 (number)
-at B (liftoff) (0:76):
+at $B (liftoff) (0:76):
  - scope (global):
    globals: "$global0": 0 (number)
  - scope (local):
    locals: "$i32_arg": 42 (number), "$i32_local": 0 (number), "$f32_local": 7.199999809265137 (number), "$0": 0 (number), "$var5": 0 (number)
    stack: "0": 42 (number), "1": 3 (number)
-at A (liftoff) (0:54):
+at $A (liftoff) (0:54):
  - scope (global):
    globals: "$global0": 0 (number)
  - scope (local):
@@ -62,19 +62,19 @@ at (anonymous) (0:17):
 Paused:
 Script wasm://wasm/c4eb034a byte offset 89: Wasm opcode 0x41
 Scope:
-at C (interpreted) (0:89):
+at $C (interpreted) (0:89):
  - scope (global):
    globals: "$global0": 42 (number)
  - scope (local):
    locals: "$i32_arg": 42 (number), "$i32_local": 0 (number)
    stack: 
-at B (liftoff) (0:76):
+at $B (liftoff) (0:76):
  - scope (global):
    globals: "$global0": 42 (number)
  - scope (local):
    locals: "$i32_arg": 42 (number), "$i32_local": 0 (number), "$f32_local": 7.199999809265137 (number), "$0": 0 (number), "$var5": 0 (number)
    stack: "0": 42 (number), "1": 3 (number)
-at A (liftoff) (0:54):
+at $A (liftoff) (0:54):
  - scope (global):
    globals: "$global0": 42 (number)
  - scope (local):
@@ -87,19 +87,19 @@ at (anonymous) (0:17):
 Paused:
 Script wasm://wasm/c4eb034a byte offset 91: Wasm opcode 0x21
 Scope:
-at C (interpreted) (0:91):
+at $C (interpreted) (0:91):
  - scope (global):
    globals: "$global0": 42 (number)
  - scope (local):
    locals: "$i32_arg": 42 (number), "$i32_local": 0 (number)
    stack: "0": 47 (number)
-at B (liftoff) (0:76):
+at $B (liftoff) (0:76):
  - scope (global):
    globals: "$global0": 42 (number)
  - scope (local):
    locals: "$i32_arg": 42 (number), "$i32_local": 0 (number), "$f32_local": 7.199999809265137 (number), "$0": 0 (number), "$var5": 0 (number)
    stack: "0": 42 (number), "1": 3 (number)
-at A (liftoff) (0:54):
+at $A (liftoff) (0:54):
  - scope (global):
    globals: "$global0": 42 (number)
  - scope (local):
@@ -112,19 +112,19 @@ at (anonymous) (0:17):
 Paused:
 Script wasm://wasm/c4eb034a byte offset 93: Wasm opcode 0xb
 Scope:
-at C (interpreted) (0:93):
+at $C (interpreted) (0:93):
  - scope (global):
    globals: "$global0": 42 (number)
  - scope (local):
    locals: "$i32_arg": 42 (number), "$i32_local": 47 (number)
    stack: 
-at B (liftoff) (0:76):
+at $B (liftoff) (0:76):
  - scope (global):
    globals: "$global0": 42 (number)
  - scope (local):
    locals: "$i32_arg": 42 (number), "$i32_local": 0 (number), "$f32_local": 7.199999809265137 (number), "$0": 0 (number), "$var5": 0 (number)
    stack: "0": 42 (number), "1": 3 (number)
-at A (liftoff) (0:54):
+at $A (liftoff) (0:54):
  - scope (global):
    globals: "$global0": 42 (number)
  - scope (local):

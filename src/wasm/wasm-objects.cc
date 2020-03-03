@@ -241,12 +241,15 @@ MaybeHandle<String> WasmModuleObject::GetFunctionNameOrNull(
     Isolate* isolate, Handle<WasmModuleObject> module_object,
     uint32_t func_index) {
   DCHECK_LT(func_index, module_object->module()->functions.size());
-  wasm::WireBytesRef name = module_object->module()->function_names.Lookup(
-      wasm::ModuleWireBytes(module_object->native_module()->wire_bytes()),
-      func_index);
-  if (!name.is_set()) return {};
-  return ExtractUtf8StringFromModuleBytes(isolate, module_object, name,
-                                          kNoInternalize);
+  wasm::ModuleWireBytes wire_bytes{
+      module_object->native_module()->wire_bytes()};
+  wasm::WireBytesRef name_ref =
+      module_object->module()->function_names.Lookup(wire_bytes, func_index);
+  Vector<const char> name_vector = wire_bytes.GetNameOrNull(name_ref);
+  if (name_vector.begin() == nullptr) return {};
+  std::string full_name("$");
+  full_name.append(name_vector.begin(), name_vector.end());
+  return isolate->factory()->NewStringFromUtf8(VectorOf(full_name));
 }
 
 Handle<String> WasmModuleObject::GetFunctionName(
@@ -256,7 +259,9 @@ Handle<String> WasmModuleObject::GetFunctionName(
       GetFunctionNameOrNull(isolate, module_object, func_index);
   if (!name.is_null()) return name.ToHandleChecked();
   EmbeddedVector<char, 32> buffer;
-  int length = SNPrintF(buffer, "wasm-function[%u]", func_index);
+  int length = func_index < module_object->module()->num_imported_functions
+                   ? SNPrintF(buffer, "$func%u", func_index)
+                   : SNPrintF(buffer, "$import%u", func_index);
   return isolate->factory()
       ->NewStringFromOneByte(Vector<uint8_t>::cast(buffer.SubVector(0, length)))
       .ToHandleChecked();
