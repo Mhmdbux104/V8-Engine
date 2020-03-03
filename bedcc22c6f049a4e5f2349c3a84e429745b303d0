@@ -16,6 +16,24 @@
       "revId": "bedcc22c6f049a4e5f2349c3a84e429745b303d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45dfcf97_00d13355",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2020-03-03T18:24:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01635099_7d8bcb18",
+      "revId": "bedcc22c6f049a4e5f2349c3a84e429745b303d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
