@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7c76f857_c9d5bcd2",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-03T13:10:26Z",
+      "side": 1,
+      "message": "I just went ahead and implemented it, it wasn\u0027t complicated.",
+      "parentUuid": "a18a7231_3f467742",
+      "revId": "deb1ca68850f0cb271a658ccf164fae938cd1dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "328c3b31_655852ab",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 11
@@ -33,6 +51,24 @@
       "revId": "deb1ca68850f0cb271a658ccf164fae938cd1dc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2323737_dbbe06e1",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-03T13:10:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "328c3b31_655852ab",
+      "revId": "deb1ca68850f0cb271a658ccf164fae938cd1dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "ea77e70f_c0f7645a",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-03T13:10:26Z",
+      "side": 1,
+      "message": "It could also be per-isolate, as long as I can add overloads for OffThreadIsolate. Per-thread is roughly equivalent I guess.",
+      "parentUuid": "ec48f184_5d67cc39",
+      "range": {
+        "startLine": 700,
+        "startChar": 12,
+        "endLine": 700,
+        "endChar": 28
+      },
+      "revId": "deb1ca68850f0cb271a658ccf164fae938cd1dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b2636ae_45e790c2",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 11
@@ -79,6 +139,30 @@
       "revId": "deb1ca68850f0cb271a658ccf164fae938cd1dc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6351c4fe_e963bca8",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-03T13:10:26Z",
+      "side": 1,
+      "message": "Added it to the task instead (since I free the ParseInfo here).",
+      "parentUuid": "3b2636ae_45e790c2",
+      "range": {
+        "startLine": 1255,
+        "startChar": 8,
+        "endLine": 1255,
+        "endChar": 69
+      },
+      "revId": "deb1ca68850f0cb271a658ccf164fae938cd1dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
