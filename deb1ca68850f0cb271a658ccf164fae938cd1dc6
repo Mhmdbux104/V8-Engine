@@ -183,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "4778fdb0_ce6d8784",
+        "filename": "src/codegen/compiler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-03T14:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c1c82b6_b133a408",
+      "revId": "deb1ca68850f0cb271a658ccf164fae938cd1dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3b18d5f_2c3d32f6",
         "filename": "src/parsing/pending-compilation-error-handler.cc",
         "patchSetId": 11
@@ -197,6 +215,24 @@
       "revId": "deb1ca68850f0cb271a658ccf164fae938cd1dc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b42c7a9_f8cd2116",
+        "filename": "src/parsing/pending-compilation-error-handler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-03T14:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3b18d5f_2c3d32f6",
+      "revId": "deb1ca68850f0cb271a658ccf164fae938cd1dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

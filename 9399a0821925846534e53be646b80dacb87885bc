@@ -16,6 +16,24 @@
       "revId": "9399a0821925846534e53be646b80dacb87885bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54bb6a76_644d03eb",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2358,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-03T14:53:17Z",
+      "side": 1,
+      "message": "Ack, I\u0027ll do so in a followup.",
+      "parentUuid": "d78bc6c3_d4e90797",
+      "revId": "9399a0821925846534e53be646b80dacb87885bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
