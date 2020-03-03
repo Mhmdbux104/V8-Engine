@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96744fa6_c13b0ec7",
+        "filename": "tools/lldb_commands.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-03T13:19:30Z",
+      "side": 1,
+      "message": "I think it would be best to extract this to a variable, e.g. evaluate_result",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 57
+      },
+      "revId": "62548a5de77a21d68a10ef630bb29bfef0987bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5127b559_494acf83",
+        "filename": "tools/lldb_commands.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-03T13:19:30Z",
+      "side": 1,
+      "message": "should this be GetError()?",
+      "range": {
+        "startLine": 24,
+        "startChar": 58,
+        "endLine": 24,
+        "endChar": 63
+      },
+      "revId": "62548a5de77a21d68a10ef630bb29bfef0987bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0de35308_342ac013",
+        "filename": "tools/lldb_commands.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-03T13:19:30Z",
+      "side": 1,
+      "message": "can you extract this to kNoResult?",
+      "range": {
+        "startLine": 28,
+        "startChar": 35,
+        "endLine": 28,
+        "endChar": 41
+      },
+      "revId": "62548a5de77a21d68a10ef630bb29bfef0987bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
