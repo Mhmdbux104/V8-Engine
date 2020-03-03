@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "74c8dbbb_e8bdc0ba",
+        "filename": "src/debug/wasm/gdb-server/wasm-module-debug.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-03-03T11:30:17Z",
+      "side": 1,
+      "message": "No need to move, just return by value instead. Since the return value of this function is always false, and the contents for `frames` are fully defined in this function, returning the vector seems cleaner.",
+      "parentUuid": "c66f93f5_bb147ff0",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 36
+      },
+      "revId": "09695f8d8d9d1de9d5557db526a67d090e1b8338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "33c68bf0_5ca81ff1",
         "filename": "test/debugging/testcfg.py",
         "patchSetId": 22
