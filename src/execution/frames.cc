@@ -2073,7 +2073,6 @@ void JavaScriptFrame::Print(StringStream* accumulator, PrintMode mode,
                             int index) const {
   Handle<SharedFunctionInfo> shared = handle(function().shared(), isolate());
   SharedFunctionInfo::EnsureSourcePositionsAvailable(isolate(), shared);
-
   DisallowHeapAllocation no_gc;
   Object receiver = this->receiver();
   JSFunction function = this->function();
