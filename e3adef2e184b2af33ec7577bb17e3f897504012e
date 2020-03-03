@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7132381d_9f8128d3",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2274,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-03-03T06:18:50Z",
+      "side": 1,
+      "message": "should be kWasmS128?",
+      "range": {
+        "startLine": 2274,
+        "startChar": 18,
+        "endLine": 2274,
+        "endChar": 26
+      },
+      "revId": "e3adef2e184b2af33ec7577bb17e3f897504012e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e91e4fb6_5ea5e0f4",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-03-03T06:18:50Z",
+      "side": 1,
+      "message": "Do we need this check here? If they were equal, it would be in the \"else if\" case already. Same for all other instructions.",
+      "range": {
+        "startLine": 1830,
+        "startChar": 8,
+        "endLine": 1830,
+        "endChar": 28
+      },
+      "revId": "e3adef2e184b2af33ec7577bb17e3f897504012e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
