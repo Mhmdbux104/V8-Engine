@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64ea657b_f30e7daa",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2454,
+      "author": {
+        "id": 1335543
+      },
+      "writtenOn": "2020-03-03T15:15:23Z",
+      "side": 1,
+      "message": "Mmm... Maybe GlobalObject in the first case??",
+      "revId": "bddc6aa5562b1d67b7df6c1baeb181f6e1a0fa8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
