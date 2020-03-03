@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c66f93f5_bb147ff0",
+        "filename": "src/debug/wasm/gdb-server/wasm-module-debug.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2020-03-03T08:53:49Z",
+      "side": 1,
+      "message": "Did you try using std::move to return a FrameSummary?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 36
+      },
+      "revId": "09695f8d8d9d1de9d5557db526a67d090e1b8338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33c68bf0_5ca81ff1",
+        "filename": "test/debugging/testcfg.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2020-03-03T08:53:49Z",
+      "side": 1,
+      "message": "Might be better to move these files to the test_files folder to make it clearer that they are named this because they correspond with the .js files, not because they are tests?",
+      "range": {
+        "startLine": 82,
+        "startChar": 54,
+        "endLine": 82,
+        "endChar": 105
+      },
+      "revId": "09695f8d8d9d1de9d5557db526a67d090e1b8338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
