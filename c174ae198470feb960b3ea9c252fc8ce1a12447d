@@ -16,6 +16,24 @@
       "revId": "c174ae198470feb960b3ea9c252fc8ce1a12447d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ccc125a_aeb5a5ca",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-03T22:44:46Z",
+      "side": 1,
+      "message": "Right. I should do that!",
+      "parentUuid": "6f4192a3_c4dbe618",
+      "revId": "c174ae198470feb960b3ea9c252fc8ce1a12447d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
