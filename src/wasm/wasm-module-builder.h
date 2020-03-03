@@ -232,6 +232,7 @@ class V8_EXPORT_PRIVATE WasmModuleBuilder : public ZoneObject {
 
   // Building methods.
   uint32_t AddImport(Vector<const char> name, FunctionSig* sig);
+  uint32_t AddMemoryImport(Vector<const char> name, uint32_t min, uint32_t max);
   WasmFunctionBuilder* AddFunction(FunctionSig* sig = nullptr);
   uint32_t AddGlobal(ValueType type, bool mutability = true,
                      const WasmInitExpr& init = WasmInitExpr());
@@ -274,6 +275,11 @@ class V8_EXPORT_PRIVATE WasmModuleBuilder : public ZoneObject {
     uint32_t sig_index;
   };
 
+  struct WasmMemoryImport {
+    Vector<const char> name;
+    uint32_t min, max;
+  };
+
   struct WasmGlobalImport {
     Vector<const char> name;
     ValueTypeCode type_code;
@@ -309,6 +315,7 @@ class V8_EXPORT_PRIVATE WasmModuleBuilder : public ZoneObject {
   ZoneVector<FunctionSig*> signatures_;
   ZoneVector<WasmFunctionImport> function_imports_;
   ZoneVector<WasmGlobalImport> global_imports_;
+  ZoneVector<WasmMemoryImport> memory_imports_;
   ZoneVector<WasmExport> exports_;
   ZoneVector<WasmFunctionBuilder*> functions_;
   ZoneVector<WasmTable> tables_;
