@@ -1,0 +1,442 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e760b66_be0c9acc",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T15:51:59Z",
+      "side": 1,
+      "message": "... to the ...",
+      "revId": "f9910ad26cabc845ca1a188f0ffd9facc7502ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "150a3ec9_05ff1c0e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T15:51:59Z",
+      "side": 1,
+      "message": "Another option would be to\n  __ Push(Operand(rbx, rax, times_system_pointer_size, 0));\ninstead of using r8.",
+      "revId": "f9910ad26cabc845ca1a188f0ffd9facc7502ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07e22282_788a143a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T15:51:59Z",
+      "side": 1,
+      "message": "// Save receiver to the same register as in V8_TARGET_OS_WIN case.\n__ movq(r9, arg_reg_4);",
+      "revId": "f9910ad26cabc845ca1a188f0ffd9facc7502ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9e07ec3_89e91c59",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T15:51:59Z",
+      "side": 1,
+      "message": "Previous comment with [rsp + XXX] or sp[XXX] was more readable. Could you please keep the style?",
+      "revId": "f9910ad26cabc845ca1a188f0ffd9facc7502ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "987773b2_37e01bce",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T15:51:59Z",
+      "side": 1,
+      "message": "// r9: receiver [V8_REVERSE_JSARGS only]\n\nto avoid confusion below.",
+      "revId": "f9910ad26cabc845ca1a188f0ffd9facc7502ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d007dbf_e5db8ba0",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1329,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T15:51:59Z",
+      "side": 1,
+      "message": "Corner case: I guess we always need this for stack overflow check since we are going to push receiver anyway.\n\nProbabaly it would be nicer if you hoist the the check out of this #ifdef as in Generate_InterpreterPushArgsThenConstructImpl() below.",
+      "revId": "f9910ad26cabc845ca1a188f0ffd9facc7502ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c7330ed_e22d207f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T15:51:59Z",
+      "side": 1,
+      "message": "...\n  if (receiver_mode \u003d\u003d ConvertReceiverMode::kNullOrUndefined) {\n    // Don\u0027t copy receiver.\n    __ decq(rcx);\n  }",
+      "revId": "f9910ad26cabc845ca1a188f0ffd9facc7502ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "350a30ff_bf8ca134",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1338,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T15:51:59Z",
+      "side": 1,
+      "message": "rbx and rdx",
+      "revId": "f9910ad26cabc845ca1a188f0ffd9facc7502ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1293af94_3541c467",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T15:51:59Z",
+      "side": 1,
+      "message": "As far as I understand the old code the rbx should contain the value of the spread parameter but not its address. Please add a regression test with spread that checks this case.",
+      "revId": "f9910ad26cabc845ca1a188f0ffd9facc7502ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb1617f9_2c9bdc07",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T15:51:59Z",
+      "side": 1,
+      "message": "Same here, I guess rbx should be the value of the spread parameter but not the address (and please regression test too).",
+      "revId": "f9910ad26cabc845ca1a188f0ffd9facc7502ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c92cbad1_3b3564eb",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1751,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T15:51:59Z",
+      "side": 1,
+      "message": "Since we are manually manipulating stack here, please keep the shape of the comment for readability:\n  #ifdef V8_REVERSE_JSARGS\n    // rsp[1*kSystemPointerSize]: blah\n    // ...\n  #else\n    // ... old comment but s/8/kSystemPointerSize/g\n  #endif",
+      "revId": "f9910ad26cabc845ca1a188f0ffd9facc7502ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "503e8e02_c1c28006",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T15:51:59Z",
+      "side": 1,
+      "message": "Suggestion for further cleanup: it looks like for the V8_REVERSE_JSARGS case the code could be simplified if we merged step 1, 2 and 3. Maybe add a TODO.",
+      "revId": "f9910ad26cabc845ca1a188f0ffd9facc7502ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c3aa0a2_5de3d1c0",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T15:51:59Z",
+      "side": 1,
+      "message": "__ PushArray()?",
+      "revId": "f9910ad26cabc845ca1a188f0ffd9facc7502ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c0d73b7_96f0c639",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2039,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T15:51:59Z",
+      "side": 1,
+      "message": "__ PushArray()?",
+      "revId": "f9910ad26cabc845ca1a188f0ffd9facc7502ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13eb10c1_73803398",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2041,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T15:51:59Z",
+      "side": 1,
+      "message": "actual?",
+      "range": {
+        "startLine": 2041,
+        "startChar": 16,
+        "endLine": 2041,
+        "endChar": 24
+      },
+      "revId": "f9910ad26cabc845ca1a188f0ffd9facc7502ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f4d1e13_6b8113c7",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2181,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T15:51:59Z",
+      "side": 1,
+      "message": "Nit: I\u0027d suggest to rather define current to r11 and instead of defining tmp just use kScratchRegister (which is r10).",
+      "range": {
+        "startLine": 2181,
+        "startChar": 45,
+        "endLine": 2181,
+        "endChar": 69
+      },
+      "revId": "f9910ad26cabc845ca1a188f0ffd9facc7502ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "247e259f_5378f080",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2187,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T15:51:59Z",
+      "side": 1,
+      "message": "// +2 for implicit receiver and return address?",
+      "range": {
+        "startLine": 2187,
+        "startChar": 39,
+        "endLine": 2187,
+        "endChar": 63
+      },
+      "revId": "f9910ad26cabc845ca1a188f0ffd9facc7502ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c27a076c_595c1503",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2202,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T15:51:59Z",
+      "side": 1,
+      "message": "While you are here, you could also define register aliases: src, dst, num (or count) as in the block above.",
+      "revId": "f9910ad26cabc845ca1a188f0ffd9facc7502ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "213141dc_359c97ac",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2216,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T15:51:59Z",
+      "side": 1,
+      "message": "The last two instructions could also be just \n  __ movq(Operand(r8, r9, times_system_pointer_size, 0), value);",
+      "revId": "f9910ad26cabc845ca1a188f0ffd9facc7502ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6049ce53_12fcd40a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2476,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T15:51:59Z",
+      "side": 1,
+      "message": "Idea for a follow-up cleanup: consider using Generate_StackOverflowCheck() here as in the code above and moving the runtime call to the end of the stubs using this macro.",
+      "revId": "f9910ad26cabc845ca1a188f0ffd9facc7502ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b5085e7_3c45f1fa",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2510,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T15:51:59Z",
+      "side": 1,
+      "message": "in order to be able",
+      "range": {
+        "startLine": 2510,
+        "startChar": 19,
+        "endLine": 2510,
+        "endChar": 40
+      },
+      "revId": "f9910ad26cabc845ca1a188f0ffd9facc7502ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46109ced_caba20fb",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2555,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T15:51:59Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 2555,
+        "startChar": 28,
+        "endLine": 2555,
+        "endChar": 32
+      },
+      "revId": "f9910ad26cabc845ca1a188f0ffd9facc7502ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6a3f169_52198c84",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3297,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T15:51:59Z",
+      "side": 1,
+      "message": "Same here, please keep the shape of the comment for readability:\n  #ifdef V8_REVERSE_JSARGS\n    // rsp[1*kSystemPointerSize]: blah\n    // ...\n  #else\n    // ... old comment but s/8/kSystemPointerSize/g\n  #endif",
+      "revId": "f9910ad26cabc845ca1a188f0ffd9facc7502ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f969725b_c7bb87b8",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1408,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-03T15:51:59Z",
+      "side": 1,
+      "message": "Just\n  DCHECK(!AreAliased(array, size, scratch));",
+      "revId": "f9910ad26cabc845ca1a188f0ffd9facc7502ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
