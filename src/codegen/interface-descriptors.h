@@ -90,6 +90,7 @@ namespace internal {
   V(TypeConversionStackParameter)     \
   V(Typeof)                           \
   V(Void)                             \
+  V(WasmCStringToString)              \
   V(WasmAtomicNotify)                 \
   V(WasmI32AtomicWait)                \
   V(WasmI64AtomicWait)                \
@@ -1279,6 +1280,14 @@ class RunMicrotasksDescriptor final : public CallInterfaceDescriptor {
   DECLARE_DESCRIPTOR(RunMicrotasksDescriptor, CallInterfaceDescriptor)
 
   static Register MicrotaskQueueRegister();
+};
+
+class WasmCStringToStringDescriptor : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS_NO_CONTEXT(kPointer, kLength)
+  DEFINE_PARAMETER_TYPES(MachineType::IntPtr(),  // kPointer,
+                         MachineType::Int32())   // kLength
+  DECLARE_DESCRIPTOR(WasmCStringToStringDescriptor, CallInterfaceDescriptor)
 };
 
 class WasmMemoryGrowDescriptor final : public CallInterfaceDescriptor {
