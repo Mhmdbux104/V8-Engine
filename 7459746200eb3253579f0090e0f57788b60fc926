@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9f622c4_cb4824d9",
+        "filename": "src/codegen/mips/interface-descriptors-mips.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2020-03-04T10:26:35Z",
+      "side": 1,
+      "message": "be careful use this since this not a argument pass register",
+      "range": {
+        "startLine": 52,
+        "startChar": 61,
+        "endLine": 52,
+        "endChar": 63
+      },
+      "revId": "7459746200eb3253579f0090e0f57788b60fc926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
