@@ -135,9 +135,9 @@ struct WasmException;
 // Helpers for decoding different kinds of immediates which follow bytecodes.
 template <Decoder::ValidateFlag validate>
 struct LocalIndexImmediate {
-  uint32_t index;
+  uint32_t index = 0;
+  uint32_t length = 0;
   ValueType type = kWasmStmt;
-  uint32_t length;
 
   inline LocalIndexImmediate(Decoder* decoder, const byte* pc) {
     index = decoder->read_u32v<validate>(pc + 1, &length, "local index");
@@ -829,7 +829,7 @@ class WasmDecoder : public Decoder {
       byte code = decoder->consume_u8("local type");
       if (decoder->failed()) return false;
 
-      ValueType type;
+      V8_STACK_UNINITIALIZED ValueType type;
       switch (code) {
         case kLocalI32:
           type = kWasmI32;
@@ -1238,17 +1238,17 @@ class WasmDecoder : public Decoder {
       FOREACH_STORE_MEM_OPCODE(DECLARE_OPCODE_CASE)
 #undef DECLARE_OPCODE_CASE
       {
-        MemoryAccessImmediate<validate> imm(decoder, pc, UINT32_MAX);
+        V8_STACK_UNINITIALIZED MemoryAccessImmediate<validate> imm(decoder, pc, UINT32_MAX);
         return 1 + imm.length;
       }
       case kExprBr:
       case kExprBrIf: {
-        BranchDepthImmediate<validate> imm(decoder, pc);
+        V8_STACK_UNINITIALIZED BranchDepthImmediate<validate> imm(decoder, pc);
         return 1 + imm.length;
       }
       case kExprGlobalGet:
       case kExprGlobalSet: {
-        GlobalIndexImmediate<validate> imm(decoder, pc);
+        V8_STACK_UNINITIALIZED GlobalIndexImmediate<validate> imm(decoder, pc);
         return 1 + imm.length;
       }
       case kExprTableGet:
@@ -1258,12 +1258,12 @@ class WasmDecoder : public Decoder {
       }
       case kExprCallFunction:
       case kExprReturnCall: {
-        CallFunctionImmediate<validate> imm(decoder, pc);
+        V8_STACK_UNINITIALIZED CallFunctionImmediate<validate> imm(decoder, pc);
         return 1 + imm.length;
       }
       case kExprCallIndirect:
       case kExprReturnCallIndirect: {
-        CallIndirectImmediate<validate> imm(WasmFeatures::All(), decoder, pc);
+        V8_STACK_UNINITIALIZED CallIndirectImmediate<validate> imm(WasmFeatures::All(), decoder, pc);
         return 1 + imm.length;
       }
 
@@ -1271,17 +1271,17 @@ class WasmDecoder : public Decoder {
       case kExprIf:  // fall through
       case kExprLoop:
       case kExprBlock: {
-        BlockTypeImmediate<validate> imm(WasmFeatures::All(), decoder, pc);
+        V8_STACK_UNINITIALIZED BlockTypeImmediate<validate> imm(WasmFeatures::All(), decoder, pc);
         return 1 + imm.length;
       }
 
       case kExprThrow: {
-        ExceptionIndexImmediate<validate> imm(decoder, pc);
+        V8_STACK_UNINITIALIZED ExceptionIndexImmediate<validate> imm(decoder, pc);
         return 1 + imm.length;
       }
 
       case kExprBrOnExn: {
-        BranchOnExceptionImmediate<validate> imm(decoder, pc);
+        V8_STACK_UNINITIALIZED BranchOnExceptionImmediate<validate> imm(decoder, pc);
         return 1 + imm.length;
       }
 
@@ -1292,32 +1292,32 @@ class WasmDecoder : public Decoder {
         return 1 + imm.length;
       }
       case kExprSelectWithType: {
-        SelectTypeImmediate<validate> imm(decoder, pc);
+        V8_STACK_UNINITIALIZED SelectTypeImmediate<validate> imm(decoder, pc);
         return 1 + imm.length;
       }
       case kExprBrTable: {
-        BranchTableImmediate<validate> imm(decoder, pc);
-        BranchTableIterator<validate> iterator(decoder, imm);
+        V8_STACK_UNINITIALIZED BranchTableImmediate<validate> imm(decoder, pc);
+        V8_STACK_UNINITIALIZED BranchTableIterator<validate> iterator(decoder, imm);
         return 1 + iterator.length();
       }
       case kExprI32Const: {
-        ImmI32Immediate<validate> imm(decoder, pc);
+        V8_STACK_UNINITIALIZED ImmI32Immediate<validate> imm(decoder, pc);
         return 1 + imm.length;
       }
       case kExprI64Const: {
-        ImmI64Immediate<validate> imm(decoder, pc);
+        V8_STACK_UNINITIALIZED ImmI64Immediate<validate> imm(decoder, pc);
         return 1 + imm.length;
       }
       case kExprRefNull: {
         return 1;
       }
       case kExprRefFunc: {
-        FunctionIndexImmediate<validate> imm(decoder, pc);
+        V8_STACK_UNINITIALIZED FunctionIndexImmediate<validate> imm(decoder, pc);
         return 1 + imm.length;
       }
       case kExprMemoryGrow:
       case kExprMemorySize: {
-        MemoryIndexImmediate<validate> imm(decoder, pc);
+        V8_STACK_UNINITIALIZED MemoryIndexImmediate<validate> imm(decoder, pc);
         return 1 + imm.length;
       }
       case kExprF32Const:
@@ -1340,37 +1340,37 @@ class WasmDecoder : public Decoder {
           case kExprI64UConvertSatF64:
             return 2;
           case kExprMemoryInit: {
-            MemoryInitImmediate<validate> imm(decoder, pc);
+            V8_STACK_UNINITIALIZED MemoryInitImmediate<validate> imm(decoder, pc);
             return 2 + imm.length;
           }
           case kExprDataDrop: {
-            DataDropImmediate<validate> imm(decoder, pc);
+            V8_STACK_UNINITIALIZED DataDropImmediate<validate> imm(decoder, pc);
             return 2 + imm.length;
           }
           case kExprMemoryCopy: {
-            MemoryCopyImmediate<validate> imm(decoder, pc);
+            V8_STACK_UNINITIALIZED MemoryCopyImmediate<validate> imm(decoder, pc);
             return 2 + imm.length;
           }
           case kExprMemoryFill: {
-            MemoryIndexImmediate<validate> imm(decoder, pc + 1);
+            V8_STACK_UNINITIALIZED MemoryIndexImmediate<validate> imm(decoder, pc + 1);
             return 2 + imm.length;
           }
           case kExprTableInit: {
-            TableInitImmediate<validate> imm(decoder, pc);
+            V8_STACK_UNINITIALIZED TableInitImmediate<validate> imm(decoder, pc);
             return 2 + imm.length;
           }
           case kExprElemDrop: {
-            ElemDropImmediate<validate> imm(decoder, pc);
+            V8_STACK_UNINITIALIZED ElemDropImmediate<validate> imm(decoder, pc);
             return 2 + imm.length;
           }
           case kExprTableCopy: {
-            TableCopyImmediate<validate> imm(decoder, pc);
+            V8_STACK_UNINITIALIZED TableCopyImmediate<validate> imm(decoder, pc);
             return 2 + imm.length;
           }
           case kExprTableGrow:
           case kExprTableSize:
           case kExprTableFill: {
-            TableIndexImmediate<validate> imm(decoder, pc);
+            V8_STACK_UNINITIALIZED TableIndexImmediate<validate> imm(decoder, pc);
             return 2 + imm.length;
           }
           default:
@@ -1395,7 +1395,8 @@ class WasmDecoder : public Decoder {
           FOREACH_SIMD_MEM_OPCODE(DECLARE_OPCODE_CASE)
 #undef DECLARE_OPCODE_CASE
           {
-            MemoryAccessImmediate<validate> imm(decoder, pc + 1, UINT32_MAX);
+            V8_STACK_UNINITIALIZED MemoryAccessImmediate<validate> imm(
+                decoder, pc + 1, UINT32_MAX);
             return 2 + imm.length;
           }
           // Shuffles require a byte per lane, or 16 immediate bytes.
@@ -1415,7 +1416,7 @@ class WasmDecoder : public Decoder {
           FOREACH_ATOMIC_OPCODE(DECLARE_OPCODE_CASE)
 #undef DECLARE_OPCODE_CASE
           {
-            MemoryAccessImmediate<validate> imm(decoder, pc + 1, UINT32_MAX);
+            V8_STACK_UNINITIALIZED MemoryAccessImmediate<validate> imm(decoder, pc + 1, UINT32_MAX);
             return 2 + imm.length;
           }
 #define DECLARE_OPCODE_CASE(name, opcode, sig) case kExpr##name:
@@ -1474,19 +1475,19 @@ class WasmDecoder : public Decoder {
       case kExprMemorySize:
         return {0, 1};
       case kExprCallFunction: {
-        CallFunctionImmediate<validate> imm(this, pc);
+        V8_STACK_UNINITIALIZED CallFunctionImmediate<validate> imm(this, pc);
         CHECK(Complete(pc, imm));
         return {imm.sig->parameter_count(), imm.sig->return_count()};
       }
       case kExprCallIndirect: {
-        CallIndirectImmediate<validate> imm(this->enabled_, this, pc);
+        V8_STACK_UNINITIALIZED CallIndirectImmediate<validate> imm(this->enabled_, this, pc);
         CHECK(Complete(pc, imm));
         // Indirect calls pop an additional argument for the table index.
         return {imm.sig->parameter_count() + 1,
                 imm.sig->return_count()};
       }
       case kExprThrow: {
-        ExceptionIndexImmediate<validate> imm(this, pc);
+        V8_STACK_UNINITIALIZED ExceptionIndexImmediate<validate> imm(this, pc);
         CHECK(Complete(pc, imm));
         DCHECK_EQ(0, imm.exception->sig->return_count());
         return {imm.exception->sig->parameter_count(), 0};
@@ -1767,9 +1768,9 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         case kExprNop:
           break;
         case kExprBlock: {
-          BlockTypeImmediate<validate> imm(this->enabled_, this, this->pc_);
+          V8_STACK_UNINITIALIZED BlockTypeImmediate<validate> imm(this->enabled_, this, this->pc_);
           if (!this->Validate(imm)) break;
-          auto args = PopArgs(imm.sig);
+          V8_STACK_UNINITIALIZED auto args = PopArgs(imm.sig);
           auto* block = PushControl(kControlBlock);
           SetBlockType(block, imm, args.begin());
           CALL_INTERFACE_IF_REACHABLE(Block, block);
@@ -1786,19 +1787,19 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         }
         case kExprThrow: {
           CHECK_PROTOTYPE_OPCODE(eh);
-          ExceptionIndexImmediate<validate> imm(this, this->pc_);
+          V8_STACK_UNINITIALIZED ExceptionIndexImmediate<validate> imm(this, this->pc_);
           len = 1 + imm.length;
           if (!this->Validate(this->pc_, imm)) break;
-          auto args = PopArgs(imm.exception->ToFunctionSig());
+          V8_STACK_UNINITIALIZED auto args = PopArgs(imm.exception->ToFunctionSig());
           CALL_INTERFACE_IF_REACHABLE(Throw, imm, VectorOf(args));
           EndControl();
           break;
         }
         case kExprTry: {
           CHECK_PROTOTYPE_OPCODE(eh);
-          BlockTypeImmediate<validate> imm(this->enabled_, this, this->pc_);
+          V8_STACK_UNINITIALIZED BlockTypeImmediate<validate> imm(this->enabled_, this, this->pc_);
           if (!this->Validate(imm)) break;
-          auto args = PopArgs(imm.sig);
+          V8_STACK_UNINITIALIZED auto args = PopArgs(imm.sig);
           auto* try_block = PushControl(kControlTry);
           SetBlockType(try_block, imm, args.begin());
           len = 1 + imm.length;
@@ -1831,7 +1832,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         }
         case kExprBrOnExn: {
           CHECK_PROTOTYPE_OPCODE(eh);
-          BranchOnExceptionImmediate<validate> imm(this, this->pc_);
+          V8_STACK_UNINITIALIZED BranchOnExceptionImmediate<validate> imm(this, this->pc_);
           if (!this->Validate(this->pc_, imm.depth, control_.size())) break;
           if (!this->Validate(this->pc_ + imm.depth.length, imm.index)) break;
           Control* c = control_at(imm.depth.depth);
@@ -1859,9 +1860,10 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           break;
         }
         case kExprLoop: {
-          BlockTypeImmediate<validate> imm(this->enabled_, this, this->pc_);
+          V8_STACK_UNINITIALIZED BlockTypeImmediate<validate> imm(
+              this->enabled_, this, this->pc_);
           if (!this->Validate(imm)) break;
-          auto args = PopArgs(imm.sig);
+          V8_STACK_UNINITIALIZED auto args = PopArgs(imm.sig);
           auto* block = PushControl(kControlLoop);
           SetBlockType(&control_.back(), imm, args.begin());
           len = 1 + imm.length;
@@ -1870,10 +1872,11 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           break;
         }
         case kExprIf: {
-          BlockTypeImmediate<validate> imm(this->enabled_, this, this->pc_);
+          V8_STACK_UNINITIALIZED BlockTypeImmediate<validate> imm(
+              this->enabled_, this, this->pc_);
           if (!this->Validate(imm)) break;
           auto cond = Pop(0, kWasmI32);
-          auto args = PopArgs(imm.sig);
+          V8_STACK_UNINITIALIZED auto args = PopArgs(imm.sig);
           if (!VALIDATE(this->ok())) break;
           auto* if_block = PushControl(kControlIf);
           SetBlockType(if_block, imm, args.begin());
@@ -1956,8 +1959,17 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           break;
         }
         case kExprSelectWithType: {
-          CHECK_PROTOTYPE_OPCODE(anyref);
-          SelectTypeImmediate<validate> imm(this, this->pc_);
+          ((void)0);
+          if (!this->enabled_.has_anyref()) {
+            this->error(
+                "Invalid opcode (enable with --experimental-wasm-"
+                "anyref"
+                ")");
+            break;
+          } else {
+            this->detected_->Add(kFeature_anyref);
+          };
+          V8_STACK_UNINITIALIZED SelectTypeImmediate<validate> imm(this, this->pc_);
           if (this->failed()) break;
           auto cond = Pop(2, kWasmI32);
           auto fval = Pop(1, imm.type);
@@ -1968,7 +1980,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           break;
         }
         case kExprBr: {
-          BranchDepthImmediate<validate> imm(this, this->pc_);
+          V8_STACK_UNINITIALIZED BranchDepthImmediate<validate> imm(this, this->pc_);
           if (!this->Validate(this->pc_, imm, control_.size())) break;
           Control* c = control_at(imm.depth);
           TypeCheckBranchResult check_result = TypeCheckBranch(c, false);
@@ -1987,7 +1999,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           break;
         }
         case kExprBrIf: {
-          BranchDepthImmediate<validate> imm(this, this->pc_);
+          V8_STACK_UNINITIALIZED BranchDepthImmediate<validate> imm(this, this->pc_);
           auto cond = Pop(0, kWasmI32);
           if (this->failed()) break;
           if (!this->Validate(this->pc_, imm, control_.size())) break;
@@ -2003,7 +2015,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           break;
         }
         case kExprBrTable: {
-          BranchTableImmediate<validate> imm(this, this->pc_);
+          V8_STACK_UNINITIALIZED BranchTableImmediate<validate> imm(this, this->pc_);
           BranchTableIterator<validate> iterator(this, imm);
           auto key = Pop(0, kWasmI32);
           if (this->failed()) break;
@@ -2077,28 +2089,28 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           break;
         }
         case kExprI32Const: {
-          ImmI32Immediate<validate> imm(this, this->pc_);
+          V8_STACK_UNINITIALIZED ImmI32Immediate<validate> imm(this, this->pc_);
           auto* value = Push(kWasmI32);
           CALL_INTERFACE_IF_REACHABLE(I32Const, value, imm.value);
           len = 1 + imm.length;
           break;
         }
         case kExprI64Const: {
-          ImmI64Immediate<validate> imm(this, this->pc_);
+          V8_STACK_UNINITIALIZED ImmI64Immediate<validate> imm(this, this->pc_);
           auto* value = Push(kWasmI64);
           CALL_INTERFACE_IF_REACHABLE(I64Const, value, imm.value);
           len = 1 + imm.length;
           break;
         }
         case kExprF32Const: {
-          ImmF32Immediate<validate> imm(this, this->pc_);
+          V8_STACK_UNINITIALIZED ImmF32Immediate<validate> imm(this, this->pc_);
           auto* value = Push(kWasmF32);
           CALL_INTERFACE_IF_REACHABLE(F32Const, value, imm.value);
           len = 1 + imm.length;
           break;
         }
         case kExprF64Const: {
-          ImmF64Immediate<validate> imm(this, this->pc_);
+          V8_STACK_UNINITIALIZED ImmF64Immediate<validate> imm(this, this->pc_);
           auto* value = Push(kWasmF64);
           CALL_INTERFACE_IF_REACHABLE(F64Const, value, imm.value);
           len = 1 + imm.length;
@@ -2151,7 +2163,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           break;
         }
         case kExprGlobalGet: {
-          GlobalIndexImmediate<validate> imm(this, this->pc_);
+          V8_STACK_UNINITIALIZED GlobalIndexImmediate<validate> imm(this, this->pc_);
           len = 1 + imm.length;
           if (!this->Validate(this->pc_, imm)) break;
           auto* result = Push(imm.type);
@@ -2159,7 +2171,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           break;
         }
         case kExprGlobalSet: {
-          GlobalIndexImmediate<validate> imm(this, this->pc_);
+          V8_STACK_UNINITIALIZED GlobalIndexImmediate<validate> imm(this, this->pc_);
           len = 1 + imm.length;
           if (!this->Validate(this->pc_, imm)) break;
           if (!VALIDATE(imm.global->mutability)) {
@@ -2264,7 +2276,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           break;
         case kExprMemoryGrow: {
           if (!CheckHasMemory()) break;
-          MemoryIndexImmediate<validate> imm(this, this->pc_);
+          V8_STACK_UNINITIALIZED MemoryIndexImmediate<validate> imm(this, this->pc_);
           len = 1 + imm.length;
           DCHECK_NOT_NULL(this->module_);
           if (!VALIDATE(this->module_->origin == kWasmOrigin)) {
@@ -2278,27 +2290,27 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         }
         case kExprMemorySize: {
           if (!CheckHasMemory()) break;
-          MemoryIndexImmediate<validate> imm(this, this->pc_);
+          V8_STACK_UNINITIALIZED MemoryIndexImmediate<validate> imm(this, this->pc_);
           auto* result = Push(kWasmI32);
           len = 1 + imm.length;
           CALL_INTERFACE_IF_REACHABLE(CurrentMemoryPages, result);
           break;
         }
         case kExprCallFunction: {
-          CallFunctionImmediate<validate> imm(this, this->pc_);
+          V8_STACK_UNINITIALIZED CallFunctionImmediate<validate> imm(this, this->pc_);
           len = 1 + imm.length;
           if (!this->Validate(this->pc_, imm)) break;
-          auto args = PopArgs(imm.sig);
+          V8_STACK_UNINITIALIZED auto args = PopArgs(imm.sig);
           auto* returns = PushReturns(imm.sig);
           CALL_INTERFACE_IF_REACHABLE(CallDirect, imm, args.begin(), returns);
           break;
         }
         case kExprCallIndirect: {
-          CallIndirectImmediate<validate> imm(this->enabled_, this, this->pc_);
+          V8_STACK_UNINITIALIZED CallIndirectImmediate<validate> imm(this->enabled_, this, this->pc_);
           len = 1 + imm.length;
           if (!this->Validate(this->pc_, imm)) break;
           auto index = Pop(0, kWasmI32);
-          auto args = PopArgs(imm.sig);
+          V8_STACK_UNINITIALIZED auto args = PopArgs(imm.sig);
           auto* returns = PushReturns(imm.sig);
           CALL_INTERFACE_IF_REACHABLE(CallIndirect, index, imm, args.begin(),
                                       returns);
@@ -2307,7 +2319,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         case kExprReturnCall: {
           CHECK_PROTOTYPE_OPCODE(return_call);
 
-          CallFunctionImmediate<validate> imm(this, this->pc_);
+          V8_STACK_UNINITIALIZED CallFunctionImmediate<validate> imm(this, this->pc_);
           len = 1 + imm.length;
           if (!this->Validate(this->pc_, imm)) break;
           if (!this->CanReturnCall(imm.sig)) {
@@ -2315,7 +2327,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             break;
           }
 
-          auto args = PopArgs(imm.sig);
+          V8_STACK_UNINITIALIZED auto args = PopArgs(imm.sig);
 
           CALL_INTERFACE_IF_REACHABLE(ReturnCall, imm, args.begin());
           EndControl();
@@ -2323,7 +2335,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         }
         case kExprReturnCallIndirect: {
           CHECK_PROTOTYPE_OPCODE(return_call);
-          CallIndirectImmediate<validate> imm(this->enabled_, this, this->pc_);
+          V8_STACK_UNINITIALIZED CallIndirectImmediate<validate> imm(this->enabled_, this, this->pc_);
           len = 1 + imm.length;
           if (!this->Validate(this->pc_, imm)) break;
           if (!this->CanReturnCall(imm.sig)) {
@@ -2331,7 +2343,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             break;
           }
           auto index = Pop(0, kWasmI32);
-          auto args = PopArgs(imm.sig);
+          V8_STACK_UNINITIALIZED auto args = PopArgs(imm.sig);
           CALL_INTERFACE_IF_REACHABLE(ReturnCallIndirect, index, imm,
                                       args.begin());
           EndControl();
@@ -2500,7 +2512,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
   // Pops arguments as required by signature.
   V8_INLINE ArgVector PopArgs(const FunctionSig* sig) {
     int count = sig ? static_cast<int>(sig->parameter_count()) : 0;
-    ArgVector args(count);
+    V8_STACK_UNINITIALIZED ArgVector args(count);
     for (int i = count - 1; i >= 0; --i) {
       args[i] = Pop(i, sig->GetParam(i));
     }
@@ -2538,7 +2550,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
 
   int DecodeLoadMem(LoadType type, int prefix_len = 0) {
     if (!CheckHasMemory()) return 0;
-    MemoryAccessImmediate<validate> imm(this, this->pc_ + prefix_len,
+    V8_STACK_UNINITIALIZED MemoryAccessImmediate<validate> imm(this, this->pc_ + prefix_len,
                                         type.size_log_2());
     auto index = Pop(0, kWasmI32);
     auto* result = Push(type.value_type());
@@ -2548,7 +2560,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
 
   int DecodeLoadTransformMem(LoadType type, LoadTransformationKind transform) {
     if (!CheckHasMemory()) return 0;
-    MemoryAccessImmediate<validate> imm(this, this->pc_ + 1, type.size_log_2());
+    V8_STACK_UNINITIALIZED MemoryAccessImmediate<validate> imm(this, this->pc_ + 1, type.size_log_2());
     auto index = Pop(0, kWasmI32);
     auto* result = Push(ValueType::kWasmS128);
     CALL_INTERFACE_IF_REACHABLE(LoadTransform, type, transform, imm, index,
@@ -2558,7 +2570,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
 
   int DecodeStoreMem(StoreType store, int prefix_len = 0) {
     if (!CheckHasMemory()) return 0;
-    MemoryAccessImmediate<validate> imm(this, this->pc_ + prefix_len,
+    V8_STACK_UNINITIALIZED MemoryAccessImmediate<validate> imm(this, this->pc_ + prefix_len,
                                         store.size_log_2());
     auto value = Pop(1, store.value_type());
     auto index = Pop(0, kWasmI32);
@@ -2662,7 +2674,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
   }
 
   uint32_t SimdReplaceLane(WasmOpcode opcode, ValueType type) {
-    SimdLaneImmediate<validate> imm(this, this->pc_);
+    V8_STACK_UNINITIALIZED SimdLaneImmediate<validate> imm(this, this->pc_);
     if (this->Validate(this->pc_, opcode, imm)) {
       Value inputs[2] = {UnreachableValue(this->pc_),
                          UnreachableValue(this->pc_)};
@@ -2676,7 +2688,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
   }
 
   uint32_t Simd8x16ShuffleOp() {
-    Simd8x16ShuffleImmediate<validate> imm(this, this->pc_);
+    V8_STACK_UNINITIALIZED Simd8x16ShuffleImmediate<validate> imm(this, this->pc_);
     if (this->Validate(this->pc_, imm)) {
       auto input1 = Pop(1, kWasmS128);
       auto input0 = Pop(0, kWasmS128);
@@ -2784,7 +2796,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           this->error("invalid simd opcode");
           break;
         }
-        auto args = PopArgs(sig);
+        V8_STACK_UNINITIALIZED auto args = PopArgs(sig);
         auto* results =
             sig->return_count() == 0 ? nullptr : Push(GetReturnType(sig));
         CALL_INTERFACE_IF_REACHABLE(SimdOp, opcode, VectorOf(args), results);
@@ -2833,10 +2845,10 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         return 0;
     }
     if (!CheckHasMemoryForAtomics()) return 0;
-    MemoryAccessImmediate<validate> imm(
+    V8_STACK_UNINITIALIZED MemoryAccessImmediate<validate> imm(
         this, this->pc_ + 1, ElementSizeLog2Of(memtype.representation()));
     len += imm.length;
-    auto args = PopArgs(sig);
+    V8_STACK_UNINITIALIZED auto args = PopArgs(sig);
     auto result = ret_type == kWasmStmt ? nullptr : Push(GetReturnType(sig));
     CALL_INTERFACE_IF_REACHABLE(AtomicOp, opcode, VectorOf(args), imm, result);
     return len;
@@ -2858,7 +2870,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           BuildSimpleOperator(opcode, sig);
           break;
         case kExprMemoryInit: {
-          MemoryInitImmediate<validate> imm(this, this->pc_);
+          V8_STACK_UNINITIALIZED MemoryInitImmediate<validate> imm(this, this->pc_);
           if (!this->Validate(imm)) break;
           len += imm.length;
           auto size = Pop(2, sig->GetParam(2));
@@ -2868,14 +2880,14 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           break;
         }
         case kExprDataDrop: {
-          DataDropImmediate<validate> imm(this, this->pc_);
+          V8_STACK_UNINITIALIZED DataDropImmediate<validate> imm(this, this->pc_);
           if (!this->Validate(imm)) break;
           len += imm.length;
           CALL_INTERFACE_IF_REACHABLE(DataDrop, imm);
           break;
         }
         case kExprMemoryCopy: {
-          MemoryCopyImmediate<validate> imm(this, this->pc_);
+          V8_STACK_UNINITIALIZED MemoryCopyImmediate<validate> imm(this, this->pc_);
           if (!this->Validate(imm)) break;
           len += imm.length;
           auto size = Pop(2, sig->GetParam(2));
@@ -2885,7 +2897,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           break;
         }
         case kExprMemoryFill: {
-          MemoryIndexImmediate<validate> imm(this, this->pc_ + 1);
+          V8_STACK_UNINITIALIZED MemoryIndexImmediate<validate> imm(this, this->pc_ + 1);
           if (!this->Validate(this->pc_ + 1, imm)) break;
           len += imm.length;
           auto size = Pop(2, sig->GetParam(2));
@@ -2895,30 +2907,30 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           break;
         }
         case kExprTableInit: {
-          TableInitImmediate<validate> imm(this, this->pc_);
+          V8_STACK_UNINITIALIZED TableInitImmediate<validate> imm(this, this->pc_);
           if (!this->Validate(imm)) break;
           len += imm.length;
-          auto args = PopArgs(sig);
+          V8_STACK_UNINITIALIZED auto args = PopArgs(sig);
           CALL_INTERFACE_IF_REACHABLE(TableInit, imm, VectorOf(args));
           break;
         }
         case kExprElemDrop: {
-          ElemDropImmediate<validate> imm(this, this->pc_);
+          V8_STACK_UNINITIALIZED ElemDropImmediate<validate> imm(this, this->pc_);
           if (!this->Validate(imm)) break;
           len += imm.length;
           CALL_INTERFACE_IF_REACHABLE(ElemDrop, imm);
           break;
         }
         case kExprTableCopy: {
-          TableCopyImmediate<validate> imm(this, this->pc_);
+          V8_STACK_UNINITIALIZED TableCopyImmediate<validate> imm(this, this->pc_);
           if (!this->Validate(imm)) break;
           len += imm.length;
-          auto args = PopArgs(sig);
+          V8_STACK_UNINITIALIZED auto args = PopArgs(sig);
           CALL_INTERFACE_IF_REACHABLE(TableCopy, imm, VectorOf(args));
           break;
         }
         case kExprTableGrow: {
-          TableIndexImmediate<validate> imm(this, this->pc_ + 1);
+          V8_STACK_UNINITIALIZED TableIndexImmediate<validate> imm(this, this->pc_ + 1);
           if (!this->Validate(this->pc_, imm)) break;
           len += imm.length;
           auto delta = Pop(1, sig->GetParam(1));
@@ -2928,7 +2940,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           break;
         }
         case kExprTableSize: {
-          TableIndexImmediate<validate> imm(this, this->pc_ + 1);
+          V8_STACK_UNINITIALIZED TableIndexImmediate<validate> imm(this, this->pc_ + 1);
           if (!this->Validate(this->pc_, imm)) break;
           len += imm.length;
           auto* result = Push(kWasmI32);
@@ -2936,7 +2948,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           break;
         }
         case kExprTableFill: {
-          TableIndexImmediate<validate> imm(this, this->pc_ + 1);
+          V8_STACK_UNINITIALIZED TableIndexImmediate<validate> imm(this, this->pc_ + 1);
           if (!this->Validate(this->pc_, imm)) break;
           len += imm.length;
           auto count = Pop(2, sig->GetParam(2));
@@ -2998,8 +3010,12 @@ class WasmFullDecoder : public WasmDecoder<validate> {
 
   V8_INLINE Value Pop(int index, ValueType expected) {
     auto val = Pop();
-    if (!VALIDATE(ValueTypes::IsSubType(val.type, expected) ||
-                  val.type == kWasmBottom || expected == kWasmBottom)) {
+    if (!(validate ? (ValueTypes ::IsSubType(val.type, expected) ||
+                      val.type == kWasmBottom || expected == kWasmBottom)
+                   : [] {
+                       ((void)0);
+                       return true;
+                     }())) {
       this->errorf(val.pc, "%s[%d] expected type %s, found %s of type %s",
                    SafeOpcodeNameAt(this->pc_), index,
                    ValueTypes::TypeName(expected), SafeOpcodeNameAt(val.pc),
@@ -3284,3 +3300,4 @@ class EmptyInterface {
 }  // namespace v8
 
 #endif  // V8_WASM_FUNCTION_BODY_DECODER_IMPL_H_
+

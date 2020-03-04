@@ -175,31 +175,11 @@ class Decoder {
     return true;
   }
 
-  // Do not inline error methods. This has measurable impact on validation time,
-  // see https://crbug.com/910432.
-  void V8_NOINLINE error(const char* msg) { errorf(pc_offset(), "%s", msg); }
-  void V8_NOINLINE error(const uint8_t* pc, const char* msg) {
-    errorf(pc_offset(pc), "%s", msg);
-  }
-  void V8_NOINLINE error(uint32_t offset, const char* msg) {
-    errorf(offset, "%s", msg);
-  }
-
-  void V8_NOINLINE PRINTF_FORMAT(3, 4)
-      errorf(uint32_t offset, const char* format, ...) {
-    va_list args;
-    va_start(args, format);
-    verrorf(offset, format, args);
-    va_end(args);
-  }
-
-  void V8_NOINLINE PRINTF_FORMAT(3, 4)
-      errorf(const uint8_t* pc, const char* format, ...) {
-    va_list args;
-    va_start(args, format);
-    verrorf(pc_offset(pc), format, args);
-    va_end(args);
-  }
+  void  error(const char* msg);
+  void  error(const uint8_t* pc, const char* msg);
+  void  error(uint32_t offset, const char* msg);
+  void PRINTF_FORMAT(3, 4) errorf(uint32_t offset, const char* format, ...);
+  void PRINTF_FORMAT(3, 4) errorf(const uint8_t* pc, const char* format, ...);
 
   // Behavior triggered on first error, overridden in subclasses.
   virtual void onFirstError() {}
@@ -283,16 +263,7 @@ class Decoder {
   WasmError error_;
 
  private:
-  void verrorf(uint32_t offset, const char* format, va_list args) {
-    // Only report the first error.
-    if (!ok()) return;
-    constexpr int kMaxErrorMsg = 256;
-    EmbeddedVector<char, kMaxErrorMsg> buffer;
-    int len = VSNPrintF(buffer, format, args);
-    CHECK_LT(0, len);
-    error_ = {offset, {buffer.begin(), static_cast<size_t>(len)}};
-    onFirstError();
-  }
+  void verrorf(uint32_t offset, const char* format, va_list args);
 
   template <typename IntType, bool validate>
   inline IntType read_little_endian(const byte* pc, const char* msg) {
