@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "abdbdf6c_ac04ed6d",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 3487,
+      "author": {
+        "id": 1306855
+      },
+      "writtenOn": "2020-03-04T23:52:49Z",
+      "side": 1,
+      "message": "Done. I see no reason to keep base_without_compiler in the name.",
+      "parentUuid": "14f63165_ba398b3e",
+      "range": {
+        "startLine": 3487,
+        "startChar": 15,
+        "endLine": 3487,
+        "endChar": 46
+      },
+      "revId": "d70799e7a99fe23747cde3836432c4fc086334b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c89ba864_e6a46c4a",
         "filename": "BUILD.gn",
         "patchSetId": 3
@@ -87,6 +111,24 @@
       "revId": "d70799e7a99fe23747cde3836432c4fc086334b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "352b274a_c4a977fe",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 3492,
+      "author": {
+        "id": 1306855
+      },
+      "writtenOn": "2020-03-04T23:52:49Z",
+      "side": 1,
+      "message": "I assume it\u0027s about \"validation time\" with --liftoff flag?\nI don\u0027t patch as-is has no regression, and I don\u0027t see a difference if I move compiler.cc.",
+      "parentUuid": "c89ba864_e6a46c4a",
+      "revId": "d70799e7a99fe23747cde3836432c4fc086334b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
