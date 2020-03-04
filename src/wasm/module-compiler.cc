@@ -1432,12 +1432,12 @@ void RecompileNativeModule(Isolate* isolate, NativeModule* native_module,
 
   // The main thread contributes to the compilation, except if we need
   // deterministic compilation; in that case, the single background task will
-  // execute all compilation.
-  if (!NeedsDeterministicCompile()) {
+  // execute all compilation. Don't do this in tier up since it block main
+  // thread.
+  if (!NeedsDeterministicCompile() && tier == ExecutionTier::kLiftoff) {
     while (ExecuteCompilationUnits(
         compilation_state->background_compile_token(), isolate->counters(),
-        kMainThreadTaskId,
-        tier == ExecutionTier::kLiftoff ? kBaselineOnly : kBaselineOrTopTier)) {
+        kMainThreadTaskId, kBaselineOnly)) {
       // Continue executing compilation units.
     }
   }
@@ -2522,9 +2522,8 @@ void CompilationStateImpl::InitializeRecompilation(
   {
     base::MutexGuard guard(&callbacks_mutex_);
 
-    // Ensure that we don't trigger recompilation if another recompilation is
-    // already happening.
-    DCHECK_EQ(0, outstanding_recompilation_functions_);
+    // Restart recompilcation if another recompilation is already happening.
+    outstanding_recompilation_functions_ = 0;
     // If compilation hasn't started yet then code would be keep as tiered-down
     // and don't need to recompile.
     if (compilation_progress_.size() > 0) {
@@ -2550,8 +2549,10 @@ void CompilationStateImpl::InitializeRecompilation(
     }
 
     // Trigger callback if module needs no recompilation. Add to the list of
-    // callbacks (to be called later) otherwise.
-    if (outstanding_recompilation_functions_ == 0) {
+    // callbacks (to be called later) otherwise. Also do this in tier up to
+    // unblock main thread.
+    if (outstanding_recompilation_functions_ == 0 ||
+        tier == ExecutionTier::kTurbofan) {
       recompilation_finished_callback(CompilationEvent::kFinishedRecompilation);
     } else {
       callbacks_.emplace_back(std::move(recompilation_finished_callback));

@@ -17,9 +17,14 @@ function create_builder(delta = 0) {
   return builder;
 }
 
-function check(instance) {
+function check(instance, isDebugEnabled = true) {
   for (let i = 0; i < num_functions; ++i) {
-    assertTrue(%IsLiftoffFunction(instance.exports['f' + i]));
+    if (isDebugEnabled) {
+      assertTrue(%IsLiftoffFunction(instance.exports['f' + i]));
+    } else {
+      %WasmTierUpFunction(instance, i);
+      assertFalse(%IsLiftoffFunction(instance.exports['f' + i]));
+    }
   }
 }
 
@@ -29,15 +34,20 @@ Debug.enable();
 check(instance);
 const newInstance = create_builder(num_functions*2).instantiate();
 check(newInstance);
+Debug.disable();
+check(instance, false);
+check(newInstance, false);
 
 // Async.
 async function testTierDownToLiftoffAsync() {
-  Debug.disable();
   const asyncInstance = await create_builder(num_functions).asyncInstantiate();
   Debug.enable();
   check(asyncInstance);
   const newAsyncInstance = await create_builder(num_functions*3).asyncInstantiate();
   check(newAsyncInstance);
+  Debug.disable();
+  check(asyncInstance, false);
+  check(newAsyncInstance, false);
 }
 
 assertPromiseResult(testTierDownToLiftoffAsync());

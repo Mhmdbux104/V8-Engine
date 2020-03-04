@@ -31,6 +31,7 @@ function check(instance) {
 
   %WasmTierUpModule(instance);
   for (let i = 0; i < num_functions; ++i) {
+    %WasmTierUpFunction(instance, i);
     assertFalse(%IsLiftoffFunction(instance.exports['f' + i]));
   }
 }
