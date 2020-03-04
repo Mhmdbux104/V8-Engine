@@ -2974,6 +2974,8 @@ v8_source_set("v8_base_without_compiler") {
     "src/wasm/baseline/liftoff-compiler.cc",
     "src/wasm/baseline/liftoff-compiler.h",
     "src/wasm/baseline/liftoff-register.h",
+    "src/wasm/c-api.cc",
+    "src/wasm/c-api.h",
     "src/wasm/compilation-environment.h",
     "src/wasm/decoder.h",
     "src/wasm/function-body-decoder-impl.h",
@@ -3006,6 +3008,7 @@ v8_source_set("v8_base_without_compiler") {
     "src/wasm/wasm-code-manager.cc",
     "src/wasm/wasm-code-manager.h",
     "src/wasm/wasm-constants.h",
+    "src/wasm/wasm-debug-eval.cc",
     "src/wasm/wasm-debug.cc",
     "src/wasm/wasm-engine.cc",
     "src/wasm/wasm-engine.h",
@@ -3050,6 +3053,8 @@ v8_source_set("v8_base_without_compiler") {
     "src/zone/zone-segment.h",
     "src/zone/zone.cc",
     "src/zone/zone.h",
+    "third_party/wasm-api/wasm.h",
+    "third_party/wasm-api/wasm.hh",
   ]
 
   if (!v8_control_flow_integrity) {
@@ -3391,6 +3396,7 @@ v8_source_set("v8_base_without_compiler") {
     ":torque_generated_definitions",
     ":v8_headers",
     ":v8_libbase",
+    ":v8_libplatform",
     ":v8_libsampler",
     ":v8_shared_internal_headers",
     ":v8_version",
