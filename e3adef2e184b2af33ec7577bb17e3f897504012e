@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9b658923_8afff6bb",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2274,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2020-03-04T03:36:18Z",
+      "side": 1,
+      "message": "Sorry for the miss. Fixed in Patchset 12",
+      "parentUuid": "7132381d_9f8128d3",
+      "range": {
+        "startLine": 2274,
+        "startChar": 18,
+        "endLine": 2274,
+        "endChar": 26
+      },
+      "revId": "e3adef2e184b2af33ec7577bb17e3f897504012e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e91e4fb6_5ea5e0f4",
         "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2020-03-03T06:18:50Z",
       "side": 1,
       "message": "Do we need this check here? If they were equal, it would be in the \"else if\" case already. Same for all other instructions.",
+      "range": {
+        "startLine": 1830,
+        "startChar": 8,
+        "endLine": 1830,
+        "endChar": 28
+      },
+      "revId": "e3adef2e184b2af33ec7577bb17e3f897504012e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a699cb1a_cfd15dd3",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2020-03-04T03:36:18Z",
+      "side": 1,
+      "message": "We may need this check here. According to EmitBinOp, dst tend to use the same register of lhs or rhs if anyone of them is of last use, or choose another register if neither lhs or rhs can be covered. So there may be three possibilities here: a) dst.fp() \u003d\u003d lhs.fp(), b) dst.fp() \u003d\u003d rhs.fp(), c) dst is someone else.",
+      "parentUuid": "e91e4fb6_5ea5e0f4",
       "range": {
         "startLine": 1830,
         "startChar": 8,
