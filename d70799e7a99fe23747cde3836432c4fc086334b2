@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "1fb576f0_0b267388",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 3487,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-03-04T14:19:25Z",
+      "side": 1,
+      "message": "nit: I don\u0027t fully understand this name. Is there a double negation in there? \"without\" and \"no\"? Or does noinit mean something else?",
+      "range": {
+        "startLine": 3487,
+        "startChar": 15,
+        "endLine": 3487,
+        "endChar": 46
+      },
+      "revId": "d70799e7a99fe23747cde3836432c4fc086334b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c89ba864_e6a46c4a",
         "filename": "BUILD.gn",
         "patchSetId": 3
