@@ -2977,7 +2977,6 @@ v8_source_set("v8_base_without_compiler") {
     "src/wasm/compilation-environment.h",
     "src/wasm/decoder.h",
     "src/wasm/function-body-decoder-impl.h",
-    "src/wasm/function-body-decoder.cc",
     "src/wasm/function-body-decoder.h",
     "src/wasm/function-compiler.cc",
     "src/wasm/function-compiler.h",
@@ -3389,6 +3388,7 @@ v8_source_set("v8_base_without_compiler") {
   defines = []
   deps = [
     ":torque_generated_definitions",
+    ":v8_uninitialized",
     ":v8_headers",
     ":v8_libbase",
     ":v8_libsampler",
@@ -3484,6 +3484,22 @@ v8_source_set("v8_base_without_compiler") {
     ]
     deps += [ "src/third_party/vtune:v8_vtune_trace_mark" ]
   }
+}
+
+
+# Disable -ftrivial-auto-var-init=pattern for this sources. Initialization
+# can increase v8/Wasm validation time. See crbug.com/1055312.
+v8_source_set("v8_uninitialized") {
+  visibility = [ ":*" ]
+
+  sources = [
+    "src/wasm/function-body-decoder.cc",
+  ]
+
+  public_deps = [ ":v8_maybe_icu" ]
+
+  remove_configs = [ "//build/config/compiler:default_init_stack_vars" ]
+  configs = [ ":internal_config" ]
 }
 
 group("v8_base") {
