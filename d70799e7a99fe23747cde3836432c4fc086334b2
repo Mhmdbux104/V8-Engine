@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c89ba864_e6a46c4a",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 3492,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-04T12:28:57Z",
+      "side": 1,
+      "message": "Just to clarify: This will only compile one object file (function-body-decoder.o) without the stack variable initialization flag, right?\n\nIn that case, I think we should not list the header files here, because that would be misleading.\n\nAnother interesting file to include here would be \"src/wasm/baseline/liftoff-compiler.cc\", which also showed 3-4% regressions.\nThis file also includes function-body-decoder-impl.h.",
+      "revId": "d70799e7a99fe23747cde3836432c4fc086334b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
