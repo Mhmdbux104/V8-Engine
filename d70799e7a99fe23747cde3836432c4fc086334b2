@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1ee64d2d_b89f75d3",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 3487,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-04T14:20:55Z",
+      "side": 1,
+      "message": "It\u0027s a split from the \"v8_base_without_compiler\" set, but without initializing stack variables.\nI agree that this could use some documentation here.",
+      "parentUuid": "1fb576f0_0b267388",
+      "range": {
+        "startLine": 3487,
+        "startChar": 15,
+        "endLine": 3487,
+        "endChar": 46
+      },
+      "revId": "d70799e7a99fe23747cde3836432c4fc086334b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c89ba864_e6a46c4a",
         "filename": "BUILD.gn",
         "patchSetId": 3
