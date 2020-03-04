@@ -117,6 +117,30 @@
       "revId": "e3adef2e184b2af33ec7577bb17e3f897504012e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa137940_a1aa4262",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-03-04T17:22:25Z",
+      "side": 1,
+      "message": "I\u0027m looking more at this. In EmitBinOp, src_type \u003d\u003d result_type \u003d\u003d kSimd128.\nrhs and lhs and dst looks like they will always be different registers. Since when we are getting lhs, we pin rhs; when getting dst, we pin lhs and rhs. So these 3 registers end up being different, and we don\u0027t need this if else logic here. Clemens, do you think this analysis sounds correct?\nEither way I think it might be a good idea to leave these checks here in case we change the way things are done in the future.",
+      "parentUuid": "f091e98d_732078d2",
+      "range": {
+        "startLine": 1830,
+        "startChar": 8,
+        "endLine": 1830,
+        "endChar": 28
+      },
+      "revId": "e3adef2e184b2af33ec7577bb17e3f897504012e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
