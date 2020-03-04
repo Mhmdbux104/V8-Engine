@@ -28,7 +28,7 @@ class V8_EXPORT_PRIVATE WasmError {
   WasmError() = default;
 
   WasmError(uint32_t offset, std::string message)
-      : offset_(offset), message_(std::move(message)) {
+      : message_(std::move(message)), offset_(offset) {
     // The error message must not be empty, otherwise {empty()} would be true.
     DCHECK(!message_.empty());
   }
@@ -54,8 +54,8 @@ class V8_EXPORT_PRIVATE WasmError {
   static std::string FormatError(const char* format, va_list args);
 
  private:
-  uint32_t offset_ = 0;
   std::string message_;
+  uint32_t offset_ = 0;
 };
 
 // Either a result of type T, or a WasmError.

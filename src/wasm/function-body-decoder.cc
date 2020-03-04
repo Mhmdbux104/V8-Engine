@@ -4,6 +4,7 @@
 
 #include "src/wasm/function-body-decoder.h"
 
+#include "src/base/compiler-specific.h"
 #include "src/flags/flags.h"
 #include "src/handles/handles.h"
 #include "src/objects/objects-inl.h"
@@ -21,7 +22,7 @@ namespace wasm {
 
 bool DecodeLocalDecls(const WasmFeatures& enabled, BodyLocalDecls* decls,
                       const byte* start, const byte* end) {
-  Decoder decoder(start, end);
+  V8_STACK_UNINITIALIZED Decoder decoder(start, end);
   if (WasmDecoder<Decoder::kValidate>::DecodeLocals(enabled, &decoder, nullptr,
                                                     &decls->type_list)) {
     DCHECK(decoder.ok());
@@ -46,15 +47,15 @@ DecodeResult VerifyWasmCode(AccountingAllocator* allocator,
                             const WasmFeatures& enabled,
                             const WasmModule* module, WasmFeatures* detected,
                             const FunctionBody& body) {
-  Zone zone(allocator, ZONE_NAME);
-  WasmFullDecoder<Decoder::kValidate, EmptyInterface> decoder(
-      &zone, module, enabled, detected, body);
+  V8_STACK_UNINITIALIZED Zone zone(allocator, ZONE_NAME);
+  V8_STACK_UNINITIALIZED WasmFullDecoder<Decoder::kValidate, EmptyInterface>
+      decoder(&zone, module, enabled, detected, body);
   decoder.Decode();
   return decoder.toResult(nullptr);
 }
 
 unsigned OpcodeLength(const byte* pc, const byte* end) {
-  Decoder decoder(pc, end);
+  V8_STACK_UNINITIALIZED Decoder decoder(pc, end);
   return WasmDecoder<Decoder::kNoValidate>::OpcodeLength(&decoder, pc);
 }
 
@@ -62,7 +63,7 @@ std::pair<uint32_t, uint32_t> StackEffect(const WasmModule* module,
                                           const FunctionSig* sig,
                                           const byte* pc, const byte* end) {
   WasmFeatures unused_detected_features = WasmFeatures::None();
-  WasmDecoder<Decoder::kNoValidate> decoder(
+  V8_STACK_UNINITIALIZED WasmDecoder<Decoder::kNoValidate> decoder(
       module, WasmFeatures::All(), &unused_detected_features, sig, pc, end);
   return decoder.StackEffect(pc);
 }
@@ -101,18 +102,19 @@ const char* PrefixName(WasmOpcode prefix_opcode) {
 
 bool PrintRawWasmCode(AccountingAllocator* allocator, const FunctionBody& body,
                       const WasmModule* module, PrintLocals print_locals) {
-  StdoutStream os;
+  V8_STACK_UNINITIALIZED StdoutStream os;
   return PrintRawWasmCode(allocator, body, module, print_locals, os);
 }
 
 bool PrintRawWasmCode(AccountingAllocator* allocator, const FunctionBody& body,
                       const WasmModule* module, PrintLocals print_locals,
                       std::ostream& os, std::vector<int>* line_numbers) {
-  Zone zone(allocator, ZONE_NAME);
-  WasmFeatures unused_detected_features = WasmFeatures::None();
-  WasmDecoder<Decoder::kNoValidate> decoder(module, WasmFeatures::All(),
-                                            &unused_detected_features, body.sig,
-                                            body.start, body.end);
+  V8_STACK_UNINITIALIZED Zone zone(allocator, ZONE_NAME);
+  V8_STACK_UNINITIALIZED WasmFeatures unused_detected_features =
+      WasmFeatures::None();
+  V8_STACK_UNINITIALIZED WasmDecoder<Decoder::kNoValidate> decoder(
+      module, WasmFeatures::All(), &unused_detected_features, body.sig,
+      body.start, body.end);
   int line_nr = 0;
   constexpr int kNoByteCode = -1;
 
@@ -124,8 +126,8 @@ bool PrintRawWasmCode(AccountingAllocator* allocator, const FunctionBody& body,
   }
 
   // Print the local declarations.
-  BodyLocalDecls decls(&zone);
-  BytecodeIterator i(body.start, body.end, &decls);
+  V8_STACK_UNINITIALIZED BodyLocalDecls decls(&zone);
+  V8_STACK_UNINITIALIZED BytecodeIterator i(body.start, body.end, &decls);
   if (body.start != i.pc() && print_locals == kPrintLocals) {
     os << "// locals:";
     if (!decls.type_list.empty()) {
@@ -282,7 +284,7 @@ bool PrintRawWasmCode(AccountingAllocator* allocator, const FunctionBody& body,
 
 BitVector* AnalyzeLoopAssignmentForTesting(Zone* zone, size_t num_locals,
                                            const byte* start, const byte* end) {
-  Decoder decoder(start, end);
+  V8_STACK_UNINITIALIZED Decoder decoder(start, end);
   return WasmDecoder<Decoder::kValidate>::AnalyzeLoopAssignment(
       &decoder, start, static_cast<uint32_t>(num_locals), zone);
 }
