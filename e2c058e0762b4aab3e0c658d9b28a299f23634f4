@@ -105,6 +105,24 @@
       "revId": "e2c058e0762b4aab3e0c658d9b28a299f23634f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67542868_50dc3b81",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-03-04T14:15:27Z",
+      "side": 1,
+      "message": "I tried a bunch of things but couldn\u0027t get this or a way where the iterator returned an integer as well to work as nicely or without massively complicating the code, so I\u0027ve reverted back to my original.",
+      "parentUuid": "4b5c2cb4_5efd777c",
+      "revId": "e2c058e0762b4aab3e0c658d9b28a299f23634f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
