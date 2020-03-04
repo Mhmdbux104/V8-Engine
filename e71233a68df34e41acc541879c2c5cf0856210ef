@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "486a3dc3_3f1a8848",
+        "filename": "src/compiler/backend/instruction-selector.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-04T18:22:58Z",
+      "side": 1,
+      "message": "Nit: make the two functions use the same name",
+      "range": {
+        "startLine": 595,
+        "startChar": 41,
+        "endLine": 595,
+        "endChar": 74
+      },
+      "revId": "e71233a68df34e41acc541879c2c5cf0856210ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ba47411_f381acba",
+        "filename": "src/compiler/backend/instruction.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-04T18:22:58Z",
+      "side": 1,
+      "message": "How about making num\u003d1 by default and removing the other function?",
+      "revId": "e71233a68df34e41acc541879c2c5cf0856210ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "960b0dc9_640c37ee",
+        "filename": "src/compiler/common-operator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-04T18:22:58Z",
+      "side": 1,
+      "message": "Nit: DCHECK(!IsDense())",
+      "revId": "e71233a68df34e41acc541879c2c5cf0856210ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f4a6c75_868460c0",
+        "filename": "src/compiler/common-operator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-04T18:22:58Z",
+      "side": 1,
+      "message": "Can you add a DCHECK(IsReal() || IsEnd()) here?",
+      "revId": "e71233a68df34e41acc541879c2c5cf0856210ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd5256ff_690941e3",
+        "filename": "src/compiler/state-values-utils.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-04T18:22:58Z",
+      "side": 1,
+      "message": "I guess you can remove that comment now.",
+      "revId": "e71233a68df34e41acc541879c2c5cf0856210ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90f193de_957c3bc9",
+        "filename": "src/compiler/state-values-utils.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-04T18:22:58Z",
+      "side": 1,
+      "message": "A comment on the return value would be helpful.",
+      "revId": "e71233a68df34e41acc541879c2c5cf0856210ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
