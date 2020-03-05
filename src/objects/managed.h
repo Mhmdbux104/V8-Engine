@@ -6,6 +6,7 @@
 #define V8_OBJECTS_MANAGED_H_
 
 #include <memory>
+
 #include "src/execution/isolate.h"
 #include "src/handles/global-handles.h"
 #include "src/handles/handles.h"
