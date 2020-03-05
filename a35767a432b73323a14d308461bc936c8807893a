@@ -16,6 +16,24 @@
       "revId": "a35767a432b73323a14d308461bc936c8807893a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b66639f6_14fb30fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2020-03-05T21:04:15Z",
+      "side": 1,
+      "message": "Thanks, done! FWIW, I think editing someone else\u0027s commit messages actually works (and doesn\u0027t change ownership).",
+      "parentUuid": "4708cfe7_2d2dea61",
+      "revId": "a35767a432b73323a14d308461bc936c8807893a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
