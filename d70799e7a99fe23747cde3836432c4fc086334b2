@@ -129,6 +129,24 @@
       "revId": "d70799e7a99fe23747cde3836432c4fc086334b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8774b7e_0d75aed5",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 3492,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-05T08:47:50Z",
+      "side": 1,
+      "message": "No, this is about the actual compile time. We also had regressions there. Let me update the bug, because the links are not publicly accessible anyway.",
+      "parentUuid": "352b274a_c4a977fe",
+      "revId": "d70799e7a99fe23747cde3836432c4fc086334b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
