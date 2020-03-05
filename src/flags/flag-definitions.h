@@ -157,7 +157,7 @@ struct MaybeBoolFlag {
 #ifdef V8_OS_WIN
 #define ENABLE_LOG_COLOUR false
 #else
-#define ENABLE_LOG_COLOUR true
+#define ENABLE_LOG_COLOUR false
 #endif
 
 #define DEFINE_BOOL(nam, def, cmt) FLAG(BOOL, bool, nam, def, cmt)

@@ -1509,6 +1509,9 @@ void CodeStubAssembler::BranchIfToBooleanIsTrue(SloppyTNode<Object> value,
 
 TNode<Object> CodeStubAssembler::LoadFromParentFrame(int offset) {
   TNode<RawPtrT> frame_pointer = LoadParentFramePointer();
+#if defined(V8_TARGET_BIG_ENDIAN)
+  offset += COMPRESS_POINTERS_BOOL ? kTaggedSize : 0;
+#endif
   return CAST(
       Load(MachineType::AnyTagged(), frame_pointer, IntPtrConstant(offset)));
 }
@@ -12591,11 +12594,17 @@ void CodeStubArguments::ForEach(
   if (last == nullptr) {
     last = argc_;
   }
+
+  TNode<RawPtrT> base = base_;
+#if defined(V8_TARGET_BIG_ENDIAN)
+  if (COMPRESS_POINTERS_BOOL) {
+    base = assembler_->RawPtrAdd(base, assembler_->IntPtrConstant(4));
+  }
+#endif
   TNode<RawPtrT> start = assembler_->RawPtrSub(
-      base_,
-      assembler_->ElementOffsetFromIndex(first, SYSTEM_POINTER_ELEMENTS));
+      base, assembler_->ElementOffsetFromIndex(first, SYSTEM_POINTER_ELEMENTS));
   TNode<RawPtrT> end = assembler_->RawPtrSub(
-      base_, assembler_->ElementOffsetFromIndex(last, SYSTEM_POINTER_ELEMENTS));
+      base, assembler_->ElementOffsetFromIndex(last, SYSTEM_POINTER_ELEMENTS));
   assembler_->BuildFastLoop<RawPtrT>(
       vars, start, end,
       [&](TNode<RawPtrT> current) {

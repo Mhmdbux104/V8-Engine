@@ -1042,6 +1042,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // Load an object pointer from a buffer that isn't in the heap.
   template <typename T = Object>
   TNode<T> LoadBufferObject(TNode<RawPtrT> buffer, int offset) {
+#if defined(V8_TARGET_BIG_ENDIAN)
+    offset += COMPRESS_POINTERS_BOOL ? kTaggedSize : 0;
+#endif
     return CAST(Load(MachineTypeOf<T>::value, buffer, IntPtrConstant(offset)));
   }
   template <typename T>
