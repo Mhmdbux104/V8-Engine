@@ -52,6 +52,24 @@
       "revId": "e592b0c0f60383d5bade4e2c2bc24e29c9600c7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72d28c14_2d884157",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4927,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-03-05T10:06:09Z",
+      "side": 1,
+      "message": "I tried to do this cleanup now, but it\u0027s not as obvious as it seems at first. My goal was to introduce a new function\nNode* WasmGraphBuilder::StoreArgsInStackSlot(wasm::FunctionSig* sig, std::initializer_list\u003cNode*\u003e values, int alignment);\nwhich allocates a stack slot of the right size, and then store the values in the stack slot. However, such a function cannot be used easily:\nThe CapiCallWrapper could use it, but there we have a generic number of parameters, so constructing {values} is not obvious. Additionally, {values} will be {Param(1), Param(2)}, and so on. Copying these nodes into an initializer_list or similar would be weird.\nThe same is true for the WasmInterpreterEntry.\nThe other users of StackSlot already have an abstraction layer around the creation of stackslot. Sometimes only a MachineRepresentation is available (BuildBitCountingCall), Sometimes one of the nodes can be nullptr (BuildCFuncInstruction), sometimes the actual node types are only determined from the opcode, e.g. by IntConvertType.\nIt could be slightly better if I didn\u0027t use FunctionSig but MachineSig, but then the creation of the signature would still be ugly. Overall I don\u0027t think this cleanup is worth the effort, or that it would bring that much in terms of code quality.",
+      "parentUuid": "ae9dc734_d079675c",
+      "revId": "e592b0c0f60383d5bade4e2c2bc24e29c9600c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
