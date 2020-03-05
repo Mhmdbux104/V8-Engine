@@ -22,6 +22,30 @@
       "revId": "7459746200eb3253579f0090e0f57788b60fc926",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61405dfb_ff7adf8c",
+        "filename": "src/codegen/mips/interface-descriptors-mips.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-03-05T08:23:30Z",
+      "side": 1,
+      "message": "\u003e be careful use this since this not a argument pass register\n\nI\u0027m not sure if t0 is right here, I use it because the DefaultInitializePlatformSpecific on mips uses {a0, a1, a2, a3, t0} as argument registers:\nhttps://cs.chromium.org/chromium/src/v8/src/codegen/mips/interface-descriptors-mips.cc?sq\u003dpackage:chromium\u0026dr\u0026l\u003d18.\n\nAnd https://crrev.com/c/1400415 this patch separate mips from other archs because floating point register allocation problem. It seems to be no floating point parameters now, could I\njust use the DefaultInitializePlatformSpecific like other platforms?",
+      "parentUuid": "c9f622c4_cb4824d9",
+      "range": {
+        "startLine": 52,
+        "startChar": 61,
+        "endLine": 52,
+        "endChar": 63
+      },
+      "revId": "7459746200eb3253579f0090e0f57788b60fc926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
