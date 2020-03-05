@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bef5d2f_b110e346",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3436,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-05T13:01:34Z",
+      "side": 1,
+      "message": "Please update the comment here and in other spots to something generic like \u0027these architecture\u0027 instead of \u0027arm\u0027.",
+      "revId": "c4e7706cc88dc70f8ee3433f4283a4ccee706904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
