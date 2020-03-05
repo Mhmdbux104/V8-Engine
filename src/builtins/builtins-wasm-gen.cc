@@ -63,6 +63,13 @@ TF_BUILTIN(WasmTraceMemory, WasmBuiltinsAssembler) {
   TailCallRuntime(Runtime::kWasmTraceMemory, context, info);
 }
 
+TF_BUILTIN(WasmFloat64ToTagged, WasmBuiltinsAssembler) {
+  TNode<Float64T> value =
+      UncheckedCast<Float64T>(Parameter(Descriptor::kValue));
+  TNode<Number> result = ChangeFloat64ToTagged(value);
+  Return(result);
+}
+
 TF_BUILTIN(WasmAtomicNotify, WasmBuiltinsAssembler) {
   TNode<Uint32T> address =
       UncheckedCast<Uint32T>(Parameter(Descriptor::kAddress));
@@ -122,6 +129,27 @@ TF_BUILTIN(WasmI64AtomicWait, WasmBuiltinsAssembler) {
       Runtime::kWasmI64AtomicWait, context, instance, address_number,
       expected_value_high_number, expected_value_low_number, timeout_number));
   Return(Unsigned(SmiToInt32(result_smi)));
+}
+
+TF_BUILTIN(WasmCStringToString, WasmBuiltinsAssembler) {
+  TNode<IntPtrT> src_data =
+      UncheckedCast<IntPtrT>(Parameter(Descriptor::kPointer));
+  TNode<Int32T> length = UncheckedCast<Int32T>(Parameter(Descriptor::kLength));
+  TNode<String> result = AllocateSeqOneByteString(Unsigned(length));
+  TNode<IntPtrT> dst_data =
+      IntPtrAdd(BitcastTaggedToWord(result),
+                IntPtrConstant(SeqOneByteString::kHeaderSize - kHeapObjectTag));
+
+  BuildFastLoop<IntPtrT>(
+      IntPtrConstant(0), ChangeInt32ToIntPtr(length),
+      [=](TNode<IntPtrT> offset) {
+        UnsafeStoreNoWriteBarrier(MachineRepresentation::kWord8, dst_data,
+                                  offset,
+                                  Load(MachineType::Uint8(), src_data, offset));
+      },
+      kUInt8Size, IndexAdvanceMode::kPost);
+
+  Return(result);
 }
 
 TF_BUILTIN(WasmMemoryGrow, WasmBuiltinsAssembler) {
