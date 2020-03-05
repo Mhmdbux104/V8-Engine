@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bc91a6a_efeeeea7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1436,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-05T14:01:19Z",
+      "side": 1,
+      "message": "typo: \"blocks the main thread.\"",
+      "range": {
+        "startLine": 1435,
+        "startChar": 64,
+        "endLine": 1436,
+        "endChar": 12
+      },
+      "revId": "77a6be1421cd7f0eb5b2b73a401338deb7fc1a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "634ed4e7_abb87999",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2525,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-05T14:01:19Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 2525,
+        "startChar": 15,
+        "endLine": 2525,
+        "endChar": 29
+      },
+      "revId": "77a6be1421cd7f0eb5b2b73a401338deb7fc1a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d156caa_38d77c54",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2555,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-05T14:01:19Z",
+      "side": 1,
+      "message": "This logic is surprising. If the caller does not want to be blocked, he just shouldn\u0027t wait. Triggering the \"finished recompilation\" event even though that\u0027s not true is unexpected and hence error prone.",
+      "revId": "77a6be1421cd7f0eb5b2b73a401338deb7fc1a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e86d11f_ece6e16b",
+        "filename": "test/debugger/debug/wasm/debug-enabled-tier-down-wasm.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-05T14:01:19Z",
+      "side": 1,
+      "message": "As this function does totally different things depending on the \"isDebugEnabled\" flag, I propose to split it in two: \"checkTieredUp\" and \"checkTieredDown\" or something.",
+      "revId": "77a6be1421cd7f0eb5b2b73a401338deb7fc1a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95587e34_fa7f1fcd",
+        "filename": "test/debugger/debug/wasm/debug-enabled-tier-down-wasm.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-05T14:01:19Z",
+      "side": 1,
+      "message": "This is only needed because on Debugger.disable we don\u0027t wait for tier-up to finish, right?\nIn that case, I would propose just waiting until everything is tiered up (by repeatedly checking).",
+      "revId": "77a6be1421cd7f0eb5b2b73a401338deb7fc1a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "903fb97e_ea169d61",
+        "filename": "test/mjsunit/wasm/tier-down-to-liftoff.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-05T14:01:19Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "77a6be1421cd7f0eb5b2b73a401338deb7fc1a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
