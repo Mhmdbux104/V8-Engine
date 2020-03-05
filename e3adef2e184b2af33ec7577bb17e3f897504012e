@@ -141,6 +141,30 @@
       "revId": "e3adef2e184b2af33ec7577bb17e3f897504012e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2301ad2f_35430dbb",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-05T09:49:00Z",
+      "side": 1,
+      "message": "I think you misread the code, Zhi. Especially this:\n    LiftoffRegister dst \u003d src_rc \u003d\u003d result_rc                                    \n                              ? __ GetUnusedRegister(result_rc, {lhs, rhs})      \n                              : __ GetUnusedRegister(result_rc);                 \n\nThe \"{lhs, rhs}\" is not the pinned set, but the \"try_first\" set. So we will explicitly try to reuse either lhs or rhs, if they are not used anywhere else on the stack. This often results in smaller code, not only because of optimizations like implemented here, but also because on a merge point the cache state is more likely to be identical (or similar at least).\nEven without this explicit hint, there would be a chance to get either lhs or rhs, since they are in fact not pinned when getting the dst register.",
+      "parentUuid": "aa137940_a1aa4262",
+      "range": {
+        "startLine": 1830,
+        "startChar": 8,
+        "endLine": 1830,
+        "endChar": 28
+      },
+      "revId": "e3adef2e184b2af33ec7577bb17e3f897504012e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
