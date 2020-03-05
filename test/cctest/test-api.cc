@@ -3381,9 +3381,7 @@ THREADED_TEST(PrivatePropertiesOnProxies) {
 
   CHECK(priv2->Name()
             ->Equals(env.local(),
-                     v8::String::NewFromUtf8(isolate, "my-private",
-                                             v8::NewStringType::kNormal)
-                         .ToLocalChecked())
+                     v8::String::NewFromLiteral(isolate, "my-private"))
             .FromJust());
 
   // Make sure delete of a non-existent private symbol property works.
