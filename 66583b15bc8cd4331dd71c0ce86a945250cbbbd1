@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "164794a2_1cefb900",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-03-06T13:06:50Z",
+      "side": 1,
+      "message": "I think mostly just what are relevant at the moment. Most of --trace-deopt was already redirected to a file with --redirect-code-traces, so I fixed rest of them to be consistent. It seemed logical that --trace-opt and --trace-osr should behave similar to --trace-deopt. There are others like --trace-opt-verbose --trace-opt-stats etc., which could (should) behave like --trace-opt too. I can fix those too in a later cl.\n\n--trace-ic, --trace-maps etc., use a different mechanism and they use the logger and get logged to a different file.",
+      "parentUuid": "81bc486e_4b0136ad",
+      "revId": "66583b15bc8cd4331dd71c0ce86a945250cbbbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2847c20d_289a4315",
         "filename": "src/diagnostics/code-tracer.h",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "8324f754_06167517",
+        "filename": "src/diagnostics/code-tracer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-03-06T13:06:50Z",
+      "side": 1,
+      "message": "Currently, if --redirect-code-traces-to is specified I don\u0027t change it at all. I only add /sdcard/Download/ if --redirect-code-traces is specified but --redirect-code-traces-to isn\u0027t. Should I change it and also add /sdcard/Download/ if --redirect-code-traces-to specified just a file name without a directory?",
+      "parentUuid": "2847c20d_289a4315",
+      "revId": "66583b15bc8cd4331dd71c0ce86a945250cbbbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4577c8cd_e250b26d",
         "filename": "src/diagnostics/code-tracer.h",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2020-03-06T12:30:41Z",
       "side": 1,
       "message": "I\u0027d prefer to not reinterpret the filename but instead mention in the help output that on Android many locations other than /sdcard/Download are non-writable.",
+      "revId": "66583b15bc8cd4331dd71c0ce86a945250cbbbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b42c30df_42852145",
+        "filename": "src/diagnostics/code-tracer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-03-06T13:06:50Z",
+      "side": 1,
+      "message": "Currently, if --redirect-code-traces is specified but --redirect-code-traces-to isn\u0027t specified we pick a code.asm file name and store it in the current directory. On Android, it crashes because we don\u0027t have permissions to write to most directories. That gets a bit confusing.\nSo this cl only adds /sdcard/Download if --redirect-code-traces-to isn\u0027t specified. If it is specified we leave it as is. \n\nIs your suggestion that it\u0027s better we don\u0027t add /sdcard/Download at all and show it in the help summary for both --redirect-code-traces and --redirect-code-traces-to? Or do you think it is fine as is (adding /sdcard/Download when --redirect-code-traces-to isn\u0027t specified) and adding a help message to --redirect-code-traces-to.",
+      "parentUuid": "4577c8cd_e250b26d",
       "revId": "66583b15bc8cd4331dd71c0ce86a945250cbbbd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
