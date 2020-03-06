@@ -3447,6 +3447,13 @@ Node* EffectControlLinearizer::LowerArgumentsLength(Node* node) {
   bool is_rest_length = IsRestLengthOf(node->op());
   DCHECK_LE(0, formal_parameter_count);
 
+#if defined(V8_TARGET_BIG_ENDIAN)
+  constexpr int offset = ArgumentsAdaptorFrameConstants::kLengthOffset +
+                         (COMPRESS_POINTERS_BOOL ? 4 : 0);
+#else
+  constexpr int offset = ArgumentsAdaptorFrameConstants::kLengthOffset;
+#endif
+
   if (is_rest_length) {
     // The ArgumentsLength node is computing the number of rest parameters,
     // which is max(0, actual_parameter_count - formal_parameter_count).
@@ -3460,9 +3467,9 @@ Node* EffectControlLinearizer::LowerArgumentsLength(Node* node) {
     __ Goto(&if_adaptor_frame);
 
     __ Bind(&if_adaptor_frame);
-    Node* arguments_length = __ Load(
-        MachineType::TaggedSigned(), arguments_frame,
-        __ IntPtrConstant(ArgumentsAdaptorFrameConstants::kLengthOffset));
+    Node* arguments_length =
+        __ Load(MachineType::TaggedSigned(), arguments_frame,
+                __ IntPtrConstant(offset));
 
     Node* rest_length =
         __ SmiSub(arguments_length, __ SmiConstant(formal_parameter_count));
@@ -3485,9 +3492,9 @@ Node* EffectControlLinearizer::LowerArgumentsLength(Node* node) {
     __ Goto(&if_adaptor_frame);
 
     __ Bind(&if_adaptor_frame);
-    Node* arguments_length = __ Load(
-        MachineType::TaggedSigned(), arguments_frame,
-        __ IntPtrConstant(ArgumentsAdaptorFrameConstants::kLengthOffset));
+    Node* arguments_length =
+        __ Load(MachineType::TaggedSigned(), arguments_frame,
+                __ IntPtrConstant(offset));
     __ Goto(&done, arguments_length);
 
     __ Bind(&done);
