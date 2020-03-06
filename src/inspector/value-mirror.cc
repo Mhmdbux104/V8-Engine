@@ -397,6 +397,71 @@ class PrimitiveValueMirror final : public ValueMirror {
   String16 m_subtype;
 };
 
+class WasmValueObjectMirror final : public ValueMirror {
+ public:
+  explicit WasmValueObjectMirror(v8::Local<v8::debug::WasmValueObject> value)
+      : m_value(value) {}
+  v8::Local<v8::Value> v8Value() const override { return m_value; }
+
+  Response buildRemoteObject(
+      v8::Local<v8::Context> context, WrapMode mode,
+      std::unique_ptr<RemoteObject>* result) const override {
+    bool unserializable = false;
+    String16 descriptionValue = description(&unserializable);
+    *result = RemoteObject::create()
+                  .setType(RemoteObject::TypeEnum::Number)
+                  .setDescription(descriptionValue)
+                  .build();
+    if (unserializable) {
+      (*result)->setUnserializableValue(descriptionValue);
+    } else {
+      /* (*result)->setValue(protocol::FundamentalValue::create(m_value->Value()));
+       */
+      /* (*result)->setValue(protocol::FundamentalValue::create(m_value->Type()));
+       */
+    }
+    return Response::OK();
+  }
+  void buildPropertyPreview(
+      v8::Local<v8::Context> context, const String16& name,
+      std::unique_ptr<PropertyPreview>* result) const override {
+    bool unserializable = false;
+    *result = PropertyPreview::create()
+                  .setName(name)
+                  .setType(RemoteObject::TypeEnum::Number)
+                  .setValue(description(&unserializable))
+                  .build();
+  }
+  void buildEntryPreview(
+      v8::Local<v8::Context> context, int* nameLimit, int* indexLimit,
+      std::unique_ptr<ObjectPreview>* preview) const override {
+    bool unserializable = false;
+    *preview =
+        ObjectPreview::create()
+            .setType(RemoteObject::TypeEnum::Number)
+            .setDescription(description(&unserializable))
+            .setOverflow(false)
+            .setProperties(std::make_unique<protocol::Array<PropertyPreview>>())
+            .build();
+  }
+
+ private:
+  String16 description(bool* unserializable) const {
+    *unserializable = true;
+    /* double rawValue = m_value->Value(); */
+    double rawValue = 987123;
+    if (std::isnan(rawValue)) return "NaN";
+    if (rawValue == 0.0 && std::signbit(rawValue)) return "-0";
+    if (std::isinf(rawValue)) {
+      return std::signbit(rawValue) ? "-Infinity" : "Infinity";
+    }
+    *unserializable = false;
+    return String16::fromDouble(rawValue);
+  }
+
+  v8::Local<v8::debug::WasmValueObject> m_value;
+};
+
 class NumberMirror final : public ValueMirror {
  public:
   explicit NumberMirror(v8::Local<v8::Number> value) : m_value(value) {}
@@ -1600,6 +1665,11 @@ std::unique_ptr<ValueMirror> ValueMirror::create(v8::Local<v8::Context> context,
   }
   if (value->IsSymbol()) {
     return std::make_unique<SymbolMirror>(value.As<v8::Symbol>());
+  }
+  if (v8::debug::WasmValueObject::IsWasmValueObject(value)) {
+    /* FATAL("IS wasm valiue object"); */
+    return std::make_unique<WasmValueObjectMirror>(
+        value.As<v8::debug::WasmValueObject>());
   }
   auto clientSubtype = (value->IsUndefined() || value->IsObject())
                            ? clientFor(context)->valueSubtype(value)

@@ -549,6 +549,16 @@ class V8_EXPORT_PRIVATE AccessorPair : public v8::Value {
   static void CheckCast(v8::Value* obj);
 };
 
+class V8_EXPORT_PRIVATE WasmValueObject : public v8::Value {
+ public:
+  static bool IsWasmValueObject(v8::Local<v8::Value> obj);
+  V8_INLINE static WasmValueObject* Cast(v8::Value* obj);
+
+ private:
+  WasmValueObject();
+  static void CheckCast(v8::Value* obj);
+};
+
 struct PropertyDescriptor {
   bool enumerable : 1;
   bool has_enumerable : 1;
@@ -587,6 +597,13 @@ AccessorPair* AccessorPair::Cast(v8::Value* value) {
   CheckCast(value);
 #endif
   return static_cast<AccessorPair*>(value);
+}
+
+WasmValueObject* WasmValueObject::Cast(v8::Value* value) {
+#ifdef V8_ENABLE_CHECKS
+  CheckCast(value);
+#endif
+  return static_cast<WasmValueObject*>(value);
 }
 
 MaybeLocal<Message> GetMessageFromPromise(Local<Promise> promise);

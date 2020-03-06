@@ -174,6 +174,32 @@ class BreakPointInfo
   TQ_OBJECT_CONSTRUCTORS(BreakPointInfo)
 };
 
+class WasmValueObject
+    : public TorqueGeneratedWasmValueObject<WasmValueObject, Struct> {
+ public:
+  DECL_ACCESSORS(bytes, ByteArray)
+  /* DECL_INT_ACCESSORS(Type) */
+  DECL_UINT8_ACCESSORS(Type)
+
+  DECL_PRINTER(WasmValueObject)
+  /* DECL_VERIFIER(WasmValueObject) */
+  DECL_CAST(WasmValueObject)
+
+  /* // Computes the size for a CoverageInfo instance of a given length. */
+  /* static int SizeFor(int slot_count) { */
+  /*   return OBJECT_POINTER_ALIGN(kHeaderSize + slot_count * Slot::kSize); */
+  /* } */
+
+  /* // Description of layout within each slot. */
+  /* using Slot = TorqueGeneratedCoverageInfoSlotOffsets; */
+  using BodyDescriptor =
+      FixedBodyDescriptor<kBytesOffset, kTypeOffset, kTaggedSize>;
+
+  TQ_OBJECT_CONSTRUCTORS(WasmValueObject)
+
+  /* class BodyDescriptor;  // GC visitor. */
+};
+
 // Holds information related to block code coverage.
 class CoverageInfo
     : public TorqueGeneratedCoverageInfo<CoverageInfo, HeapObject> {

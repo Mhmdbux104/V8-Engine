@@ -82,7 +82,8 @@ enum InstanceType : uint16_t;
   V(WasmIndirectFunctionTable)         \
   V(WasmInstanceObject)                \
   V(WeakArray)                         \
-  V(WeakCell)
+  V(WeakCell)                          \
+  V(WasmValueObject)
 
 // Objects with the same visitor id are processed in the same way by
 // the heap visitors. The visitor ids for data only objects must precede

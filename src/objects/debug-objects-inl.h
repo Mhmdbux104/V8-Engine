@@ -23,6 +23,11 @@ TQ_OBJECT_CONSTRUCTORS_IMPL(BreakPointInfo)
 TQ_OBJECT_CONSTRUCTORS_IMPL(CoverageInfo)
 TQ_OBJECT_CONSTRUCTORS_IMPL(DebugInfo)
 
+TQ_OBJECT_CONSTRUCTORS_IMPL(WasmValueObject)
+CAST_ACCESSOR(WasmValueObject)
+ACCESSORS(WasmValueObject, bytes, ByteArray, kBytesOffset)
+UINT8_ACCESSORS(WasmValueObject, Type, kTypeOffset)
+
 NEVER_READ_ONLY_SPACE_IMPL(DebugInfo)
 
 TQ_SMI_ACCESSORS(DebugInfo, flags)

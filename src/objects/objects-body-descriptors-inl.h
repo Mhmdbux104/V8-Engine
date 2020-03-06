@@ -635,6 +635,21 @@ class CoverageInfo::BodyDescriptor final : public BodyDescriptorBase {
   }
 };
 
+/* class WasmValueObject::BodyDescriptor final : public BodyDescriptorBase { */
+/*  public: */
+/*   static bool IsValidSlot(Map map, HeapObject obj, int offset) { return
+ * false; } */
+
+/*   template <typename ObjectVisitor> */
+/*   static inline void IterateBody(Map map, HeapObject obj, int object_size, */
+/*                                  ObjectVisitor* v) {} */
+
+/*   static inline int SizeOf(Map map, HeapObject object) { */
+/*     WasmValueObject info = WasmValueObject::cast(object); */
+/*     return WasmValueObject::SizeFor(info.slot_count()); */
+/*   } */
+/* }; */
+
 class Code::BodyDescriptor final : public BodyDescriptorBase {
  public:
   STATIC_ASSERT(kRelocationInfoOffset + kTaggedSize ==
