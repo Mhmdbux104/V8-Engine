@@ -37,9 +37,7 @@ int main(int argc, char* argv[]) {
     {
       // Create a string containing the JavaScript source code.
       v8::Local<v8::String> source =
-          v8::String::NewFromUtf8(isolate, "'Hello' + ', World!'",
-                                  v8::NewStringType::kNormal)
-              .ToLocalChecked();
+          v8::String::NewFromLiteral(isolate, "'Hello' + ', World!'");
 
       // Compile the source code.
       v8::Local<v8::Script> script =
@@ -77,8 +75,7 @@ int main(int argc, char* argv[]) {
 
       // Create a string containing the JavaScript source code.
       v8::Local<v8::String> source =
-          v8::String::NewFromUtf8(isolate, csource, v8::NewStringType::kNormal)
-              .ToLocalChecked();
+          v8::String::NewFromUtf8(isolate, csource).ToLocalChecked();
 
       // Compile the source code.
       v8::Local<v8::Script> script =
