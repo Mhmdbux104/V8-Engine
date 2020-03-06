@@ -22,13 +22,20 @@ class CodeTracer final : public Malloced {
       return;
     }
 
+    const char* default_dir = "";
+#ifdef ANDROID
+    // On Android we cannot write files onto many locations. On Android we set
+    // the default directory to /sdcard/Download/.
+    default_dir = "/sdcard/Download/";
+#endif
     if (FLAG_redirect_code_traces_to != nullptr) {
       StrNCpy(filename_, FLAG_redirect_code_traces_to, filename_.length());
     } else if (isolate_id >= 0) {
-      SNPrintF(filename_, "code-%d-%d.asm", base::OS::GetCurrentProcessId(),
-               isolate_id);
+      SNPrintF(filename_, "%scode-%d-%d.asm", default_dir,
+               base::OS::GetCurrentProcessId(), isolate_id);
     } else {
-      SNPrintF(filename_, "code-%d.asm", base::OS::GetCurrentProcessId());
+      SNPrintF(filename_, "%scode-%d.asm", default_dir,
+               base::OS::GetCurrentProcessId());
     }
 
     WriteChars(filename_.begin(), "", 0, false);
@@ -63,8 +70,10 @@ class CodeTracer final : public Malloced {
     }
 
     if (--scope_depth_ == 0) {
-      fclose(file_);
-      file_ = nullptr;
+      if (file_ != nullptr) {
+        fclose(file_);
+        file_ = nullptr;
+      }
     }
   }
 
