@@ -325,6 +325,7 @@ TNode<Float64T> Float64Add(TNode<Float64T> a, TNode<Float64T> b);
   V(TruncateFloat64ToWord32, Uint32T, Float64T)                \
   V(TruncateInt64ToInt32, Int32T, Int64T)                      \
   V(ChangeFloat32ToFloat64, Float64T, Float32T)                \
+  V(ChangeFloat64ToInt32, Int32T, Float64T)                    \
   V(ChangeFloat64ToUint32, Uint32T, Float64T)                  \
   V(ChangeFloat64ToUint64, Uint64T, Float64T)                  \
   V(ChangeInt32ToFloat64, Float64T, Int32T)                    \
@@ -576,6 +577,7 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   void Return(TNode<Object> value1, TNode<Object> value2, TNode<Object> value3);
   void Return(TNode<Int32T> value);
   void Return(TNode<Uint32T> value);
+  void Return(TNode<Float64T> value);
   void Return(TNode<WordT> value);
   void Return(TNode<WordT> value1, TNode<WordT> value2);
   void PopAndReturn(Node* pop, Node* value);
