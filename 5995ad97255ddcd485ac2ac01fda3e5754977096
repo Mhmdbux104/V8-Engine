@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48137542_129ab6d0",
+        "filename": "src/codegen/s390/macro-assembler-s390.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2020-03-06T18:40:35Z",
+      "side": 1,
+      "message": "Instead of `agr`, it\u0027ll likely be more efficient to use `la destination, (destination,kRootRegister)` from a pipeline forwarding perspective, as all computation will be handled within the LSU.",
+      "revId": "5995ad97255ddcd485ac2ac01fda3e5754977096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

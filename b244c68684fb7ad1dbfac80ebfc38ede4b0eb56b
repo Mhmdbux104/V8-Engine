@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a73a1430_ad2cd1e6",
+        "filename": "src/codegen/s390/assembler-s390-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2020-03-06T18:40:35Z",
+      "side": 1,
+      "message": "Can you elaborate a bit more on this TODO beyond \"fix this\"?",
+      "revId": "b244c68684fb7ad1dbfac80ebfc38ede4b0eb56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed7e56ab_9789ab8a",
+        "filename": "src/codegen/s390/macro-assembler-s390.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2020-03-06T18:40:35Z",
+      "side": 1,
+      "message": "kSmiValueSize is 32-bits.  Using a ShiftRightArith (32-bit shift right)... won\u0027t you potentially lost the top most bits?",
+      "revId": "b244c68684fb7ad1dbfac80ebfc38ede4b0eb56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9665232f_7f13c9cf",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2020-03-06T18:40:35Z",
+      "side": 1,
+      "message": "IS this an expected change?",
+      "revId": "b244c68684fb7ad1dbfac80ebfc38ede4b0eb56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
