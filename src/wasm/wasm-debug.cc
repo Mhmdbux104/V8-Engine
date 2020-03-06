@@ -21,6 +21,7 @@
 #include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-interpreter.h"
 #include "src/wasm/wasm-limits.h"
+#include "src/wasm/wasm-linkage.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects-inl.h"
 #include "src/zone/accounting-allocator.h"
@@ -538,8 +539,8 @@ class DebugInfoImpl {
   explicit DebugInfoImpl(NativeModule* native_module)
       : native_module_(native_module) {}
 
-  Handle<JSObject> GetLocalScopeObject(Isolate* isolate, Address pc,
-                                       Address fp) {
+  Handle<JSObject> GetLocalScopeObject(Isolate* isolate, Address pc, Address fp,
+                                       Address debug_break_fp) {
     Handle<JSObject> local_scope_object =
         isolate->factory()->NewJSObjectWithNullProto();
 
@@ -573,7 +574,8 @@ class DebugInfoImpl {
                  .ToHandle(&name)) {
           name = PrintFToOneByteString<true>(isolate, "$var%d", i);
         }
-        WasmValue value = GetValue(debug_side_table_entry, i, fp);
+        WasmValue value =
+            GetValue(debug_side_table_entry, i, fp, debug_break_fp);
         Handle<Object> value_obj = WasmValueToValueObject(isolate, value);
         // {name} can be a string representation of an element index.
         LookupIterator::Key lookup_key{isolate, name};
@@ -598,7 +600,7 @@ class DebugInfoImpl {
                           NONE);
     int value_count = debug_side_table_entry->num_values();
     for (int i = num_locals; i < value_count; ++i) {
-      WasmValue value = GetValue(debug_side_table_entry, i, fp);
+      WasmValue value = GetValue(debug_side_table_entry, i, fp, debug_break_fp);
       Handle<Object> value_obj = WasmValueToValueObject(isolate, value);
       JSObject::AddDataElement(stack_obj, static_cast<uint32_t>(i - num_locals),
                                value_obj, NONE);
@@ -691,7 +693,8 @@ class DebugInfoImpl {
   // Get the value of a local (including parameters) or stack value. Stack
   // values follow the locals in the same index space.
   WasmValue GetValue(const DebugSideTable::Entry* debug_side_table_entry,
-                     int index, Address stack_frame_base) const {
+                     int index, Address stack_frame_base,
+                     Address debug_break_fp) const {
     ValueType type = debug_side_table_entry->value_type(index);
     if (debug_side_table_entry->is_constant(index)) {
       DCHECK(type == kWasmI32 || type == kWasmI64);
@@ -702,19 +705,22 @@ class DebugInfoImpl {
     }
 
     if (debug_side_table_entry->is_register(index)) {
-      // TODO(clemensb): Implement by loading from the frame of the
-      // WasmDebugBreak builtin. The current values are just placeholders.
-      switch (type) {
-        case kWasmI32:
-          return WasmValue(int32_t{-11});
-        case kWasmI64:
-          return WasmValue(int64_t{-11});
-        case kWasmF32:
-          return WasmValue(float{-11});
-        case kWasmF64:
-          return WasmValue(double{-11});
-        default:
-          UNIMPLEMENTED();
+      if (type == kWasmI32 || type == kWasmI64) {
+        Address spilled_addr =
+            debug_break_fp +
+            WasmDebugBreakFrameConstants::GetPushedGpRegisterOffset(
+                debug_side_table_entry->register_code(index));
+        return type == kWasmI32
+                   ? WasmValue(ReadUnalignedValue<uint32_t>(spilled_addr))
+                   : WasmValue(ReadUnalignedValue<uint64_t>(spilled_addr));
+      } else {
+        Address spilled_addr =
+            debug_break_fp +
+            WasmDebugBreakFrameConstants::GetPushedFpRegisterOffset(
+                debug_side_table_entry->register_code(index));
+        return type == kWasmF32
+                   ? WasmValue(ReadUnalignedValue<float>(spilled_addr))
+                   : WasmValue(ReadUnalignedValue<double>(spilled_addr));
       }
     }
 
@@ -760,8 +766,9 @@ DebugInfo::DebugInfo(NativeModule* native_module)
 DebugInfo::~DebugInfo() = default;
 
 Handle<JSObject> DebugInfo::GetLocalScopeObject(Isolate* isolate, Address pc,
-                                                Address fp) {
-  return impl_->GetLocalScopeObject(isolate, pc, fp);
+                                                Address fp,
+                                                Address debug_break_fp) {
+  return impl_->GetLocalScopeObject(isolate, pc, fp, debug_break_fp);
 }
 
 WireBytesRef DebugInfo::GetLocalName(int func_index, int local_index) {

@@ -2674,9 +2674,15 @@ void Builtins::Generate_WasmDebugBreak(MacroAssembler* masm) {
   {
     FrameScope scope(masm, StackFrame::WASM_DEBUG_BREAK);
 
+    // Sanity checks. {wasm::kGpParamRegisters} and
+    // {WasmDebugBreakFrameConstants} need to be in sync.
+    STATIC_ASSERT(WasmDebugBreakFrameConstants::kNumPushedGpRegisters ==
+                  arraysize(wasm::kGpParamRegisters));
+    STATIC_ASSERT(WasmDebugBreakFrameConstants::kNumPushedFpRegisters ==
+                  arraysize(wasm::kFpParamRegisters));
+
     // Save all parameter registers. They might hold live values, we restore
     // them after the runtime call.
-    // TODO(clemensb): Make these registers available for inspection.
     for (Register reg : wasm::kGpParamRegisters) {
       __ Push(reg);
     }

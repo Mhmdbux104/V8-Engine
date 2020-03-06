@@ -199,8 +199,19 @@ V8_INLINE Dest bit_cast(Source const& source) {
 // new static_assert(condition) overload.
 #define STATIC_ASSERT(test) static_assert(test, #test)
 
+// STATIC_ASSERT_EQUALS(lhs, rhs) is semantically equivalent to
+// STATIC_ASSERT(lhs == rhs), but will show both values in the error message on
+// failure.
+#define STATIC_ASSERT_EQUALS(lhs, rhs)                                       \
+  static_assert(::v8::base::StaticAssertEquals<decltype(lhs), decltype(rhs), \
+                                               lhs, rhs>::value,             \
+                #lhs " == " #rhs)
+
 namespace v8 {
 namespace base {
+
+template <typename Lhs, typename Rhs, Lhs lhs, Rhs rhs>
+struct StaticAssertEquals : public std::integral_constant<bool, lhs == rhs> {};
 
 // Note that some implementations of std::is_trivially_copyable mandate that at
 // least one of the copy constructor, move constructor, copy assignment or move

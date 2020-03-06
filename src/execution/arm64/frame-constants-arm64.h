@@ -5,6 +5,7 @@
 #ifndef V8_EXECUTION_ARM64_FRAME_CONSTANTS_ARM64_H_
 #define V8_EXECUTION_ARM64_FRAME_CONSTANTS_ARM64_H_
 
+#include "src/base/bits.h"
 #include "src/base/macros.h"
 #include "src/common/globals.h"
 #include "src/execution/frame-constants.h"
@@ -85,6 +86,41 @@ class WasmCompileLazyFrameConstants : public TypedFrameConstants {
       RoundUp<16>(TypedFrameConstants::kFixedFrameSizeFromFp) +
       kNumberOfSavedGpParamRegs * kSystemPointerSize +
       kNumberOfSavedFpParamRegs * kDoubleSize;
+};
+
+// Frame constructed by the {WasmDebugBreak} builtin.
+// After pushing the frame type marker, the builtin pushes all gp and fp
+// parameter registers (see wasm-linkage.h).
+class WasmDebugBreakFrameConstants : public TypedFrameConstants {
+ public:
+  // {x0, x2, x3, x4, x5, x6, x7} + {x1} for alignment reasons.
+  static constexpr uint32_t kPushedGpRegs = 0b11111111;
+  // {d0, d1, d2, d3, d4, d5, d6, d7}
+  static constexpr uint32_t kPushedFpRegs = 0b11111111;
+
+  static constexpr int kFirstPushedGpRegisterOffset =
+      TypedFrameConstants::kFirstPushedFrameValueOffset -
+      kSystemPointerSize * (base::bits::CountPopulation(kPushedGpRegs) - 1);
+  static constexpr int kFirstPushedFpRegisterOffset =
+      kFirstPushedGpRegisterOffset - kSystemPointerSize -
+      kDoubleSize * base::bits::CountPopulation(kPushedFpRegs);
+
+  static int GetOffsetInList(uint32_t list, int reg_code) {
+    DCHECK_NE(0, list & (1 << reg_code));
+    uint32_t lower_mask = (uint32_t{1} << reg_code) - 1;
+    return base::bits::CountPopulation(list & lower_mask);
+  }
+
+  // Offsets are fp-relative.
+  static int GetPushedGpRegisterOffset(int reg_code) {
+    int offset = GetOffsetInList(kPushedGpRegs, reg_code);
+    return kFirstPushedGpRegisterOffset + offset * kSystemPointerSize;
+  }
+
+  static int GetPushedFpRegisterOffset(int reg_code) {
+    int offset = GetOffsetInList(kPushedFpRegs, reg_code);
+    return kFirstPushedFpRegisterOffset + offset * kDoubleSize;
+  }
 };
 
 }  // namespace internal

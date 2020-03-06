@@ -54,6 +54,47 @@ class WasmCompileLazyFrameConstants : public TypedFrameConstants {
       kNumberOfSavedFpParamRegs * kSimd128Size;
 };
 
+// Frame constructed by the {WasmDebugBreak} builtin.
+// After pushing the frame type marker, the builtin pushes all gp and fp
+// parameter registers (see wasm-linkage.h).
+class WasmDebugBreakFrameConstants : public TypedFrameConstants {
+ public:
+  static constexpr int kNumPushedGpRegisters = 6;
+  static constexpr int kNumPushedFpRegisters = 6;
+
+  static constexpr int kFirstPushedGpRegisterOffset =
+      TypedFrameConstants::kFirstPushedFrameValueOffset;
+  static constexpr int kFirstPushedFpRegisterOffset =
+      kFirstPushedGpRegisterOffset - kSystemPointerSize * kNumPushedGpRegisters;
+
+  template <int N>
+  static int GetOffsetInList(const int (&list)[N], int value) {
+    for (int idx = 0; idx < N; ++idx) {
+      if (list[idx] == value) return idx;
+    }
+    UNREACHABLE();
+  }
+
+  // Offsets are fp-relative.
+  static int GetPushedGpRegisterOffset(int reg_code) {
+    // {rsi, rax, rdx, rcx, rbx, r9}
+    static constexpr int kPushedGpRegisterCodes[] = {6, 0, 2, 1, 3, 9};
+    STATIC_ASSERT(arraysize(kPushedGpRegisterCodes) == kNumPushedGpRegisters);
+
+    int offset = GetOffsetInList(kPushedGpRegisterCodes, reg_code);
+    return kFirstPushedGpRegisterOffset - offset * kSystemPointerSize;
+  }
+
+  static int GetPushedFpRegisterOffset(int reg_code) {
+    // {xmm1, xmm2, xmm3, xmm4, xmm5, xmm6}
+    static constexpr int kPushedFpRegisterCodes[] = {1, 2, 3, 4, 5, 6};
+    STATIC_ASSERT(arraysize(kPushedFpRegisterCodes) == kNumPushedFpRegisters);
+
+    int offset = GetOffsetInList(kPushedFpRegisterCodes, reg_code);
+    return kFirstPushedFpRegisterOffset - offset * kSimd128Size;
+  }
+};
+
 }  // namespace internal
 }  // namespace v8
 
