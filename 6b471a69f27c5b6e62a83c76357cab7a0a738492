@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c4b5540_8c9640e1",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6361,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-03-06T14:26:09Z",
+      "side": 1,
+      "message": "NewFromLiteral",
+      "range": {
+        "startLine": 6361,
+        "startChar": 29,
+        "endLine": 6361,
+        "endChar": 40
+      },
+      "revId": "6b471a69f27c5b6e62a83c76357cab7a0a738492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
