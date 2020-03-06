@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba170c90_1f2fb286",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2628,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-03-06T14:13:54Z",
+      "side": 1,
+      "message": "How do we actually detect negative numbers here?",
+      "range": {
+        "startLine": 2628,
+        "startChar": 45,
+        "endLine": 2628,
+        "endChar": 59
+      },
+      "revId": "79ac8237b583edfab192958f70943a2b0b9e0021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "261ae8ab_9e1a66b7",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2641,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-03-06T14:13:54Z",
+      "side": 1,
+      "message": "Does this always lower to a crashing CheckBounds?",
+      "range": {
+        "startLine": 2640,
+        "startChar": 44,
+        "endLine": 2641,
+        "endChar": 21
+      },
+      "revId": "79ac8237b583edfab192958f70943a2b0b9e0021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
