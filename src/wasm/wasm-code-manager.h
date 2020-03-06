@@ -49,6 +49,11 @@ struct WasmModule;
   FOREACH_WASM_TRAPREASON(VTRAP)         \
   V(WasmCompileLazy)                     \
   V(WasmDebugBreak)                      \
+  V(WasmInt32ToNumber)                   \
+  V(WasmNumberToInt32)                   \
+  V(WasmFloat64ToNumber)                 \
+  V(WasmNumberToFloat64)                 \
+  V(WasmCStringToString)                 \
   V(WasmAtomicNotify)                    \
   V(WasmI32AtomicWait)                   \
   V(WasmI64AtomicWait)                   \

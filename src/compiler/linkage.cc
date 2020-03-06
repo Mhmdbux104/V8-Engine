@@ -396,7 +396,16 @@ CallDescriptor* Linkage::GetStubCallDescriptor(
       // The first parameters go in registers.
       Register reg = descriptor.GetRegisterParameter(i);
       MachineType type = descriptor.GetParameterType(i);
+#if V8_TARGET_ARCH_IA32
+      if (IsFloatingPoint(type.representation())) {
+        // Skip xmm0.
+        locations.AddParam(LinkageLocation::ForRegister(reg.code() + 1, type));
+      } else {
+        locations.AddParam(regloc(reg, type));
+      }
+#else
       locations.AddParam(regloc(reg, type));
+#endif
     } else {
       // The rest of the parameters go on the stack.
       int stack_slot = i - register_parameter_count - stack_parameter_count;
