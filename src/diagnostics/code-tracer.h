@@ -28,7 +28,7 @@ class CodeTracer final : public Malloced {
       SNPrintF(filename_, "code-%d-%d.asm", base::OS::GetCurrentProcessId(),
                isolate_id);
     } else {
-      SNPrintF(filename_, "code-%d.asm", base::OS::GetCurrentProcessId());
+      SNPrintF(filename_, "scode-%d.asm", base::OS::GetCurrentProcessId());
     }
 
     WriteChars(filename_.begin(), "", 0, false);
@@ -52,6 +52,9 @@ class CodeTracer final : public Malloced {
 
     if (file_ == nullptr) {
       file_ = base::OS::FOpen(filename_.begin(), "ab");
+      CHECK_WITH_MSG(file_ != nullptr,
+                     "could not open file. If on Android, try passing "
+                     "--redirect-code-trces-to=/sdcard/Download/<file-name>");
     }
 
     scope_depth_++;
@@ -63,6 +66,7 @@ class CodeTracer final : public Malloced {
     }
 
     if (--scope_depth_ == 0) {
+      DCHECK(file_ != nullptr);
       fclose(file_);
       file_ = nullptr;
     }
