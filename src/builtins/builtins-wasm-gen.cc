@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/builtins/builtins-wasm-gen.h"
+
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/codegen/code-stub-assembler.h"
 #include "src/codegen/interface-descriptors.h"
@@ -12,23 +14,17 @@
 namespace v8 {
 namespace internal {
 
-class WasmBuiltinsAssembler : public CodeStubAssembler {
- public:
-  explicit WasmBuiltinsAssembler(compiler::CodeAssemblerState* state)
-      : CodeStubAssembler(state) {}
+TNode<WasmInstanceObject> WasmBuiltinsAssembler::LoadInstanceFromFrame() {
+  return CAST(
+      LoadFromParentFrame(WasmCompiledFrameConstants::kWasmInstanceOffset));
+}
 
- protected:
-  TNode<WasmInstanceObject> LoadInstanceFromFrame() {
-    return CAST(
-        LoadFromParentFrame(WasmCompiledFrameConstants::kWasmInstanceOffset));
-  }
-
-  TNode<Context> LoadContextFromInstance(TNode<WasmInstanceObject> instance) {
-    return CAST(Load(MachineType::AnyTagged(), instance,
-                     IntPtrConstant(WasmInstanceObject::kNativeContextOffset -
-                                    kHeapObjectTag)));
-  }
-};
+TNode<Context> WasmBuiltinsAssembler::LoadContextFromInstance(
+    TNode<WasmInstanceObject> instance) {
+  return CAST(Load(MachineType::AnyTagged(), instance,
+                   IntPtrConstant(WasmInstanceObject::kNativeContextOffset -
+                                  kHeapObjectTag)));
+}
 
 TF_BUILTIN(WasmStackGuard, WasmBuiltinsAssembler) {
   TNode<WasmInstanceObject> instance = LoadInstanceFromFrame();
@@ -61,6 +57,31 @@ TF_BUILTIN(WasmTraceMemory, WasmBuiltinsAssembler) {
   TNode<WasmInstanceObject> instance = LoadInstanceFromFrame();
   TNode<Context> context = LoadContextFromInstance(instance);
   TailCallRuntime(Runtime::kWasmTraceMemory, context, info);
+}
+
+TF_BUILTIN(WasmInt32ToNumber, WasmBuiltinsAssembler) {
+  TNode<Int32T> value = UncheckedCast<Int32T>(Parameter(Descriptor::kValue));
+  TNode<Number> result = ChangeInt32ToTagged(value);
+  Return(result);
+}
+
+TF_BUILTIN(WasmNumberToInt32, WasmBuiltinsAssembler) {
+  TNode<Number> value = UncheckedCast<Number>(Parameter(Descriptor::kValue));
+  TNode<Int32T> result = TruncateNumberToWord32(value);
+  Return(result);
+}
+
+TF_BUILTIN(WasmFloat64ToNumber, WasmBuiltinsAssembler) {
+  TNode<Float64T> value =
+      UncheckedCast<Float64T>(Parameter(Descriptor::kValue));
+  TNode<Number> result = ChangeFloat64ToTagged(value);
+  Return(result);
+}
+
+TF_BUILTIN(WasmNumberToFloat64, WasmBuiltinsAssembler) {
+  TNode<Number> value = UncheckedCast<Number>(Parameter(Descriptor::kValue));
+  TNode<Float64T> result = ChangeNumberToFloat64(value);
+  Return(result);
 }
 
 TF_BUILTIN(WasmAtomicNotify, WasmBuiltinsAssembler) {
@@ -122,6 +143,27 @@ TF_BUILTIN(WasmI64AtomicWait, WasmBuiltinsAssembler) {
       Runtime::kWasmI64AtomicWait, context, instance, address_number,
       expected_value_high_number, expected_value_low_number, timeout_number));
   Return(Unsigned(SmiToInt32(result_smi)));
+}
+
+TF_BUILTIN(WasmCStringToString, WasmBuiltinsAssembler) {
+  TNode<IntPtrT> src_data =
+      UncheckedCast<IntPtrT>(Parameter(Descriptor::kPointer));
+  TNode<Int32T> length = UncheckedCast<Int32T>(Parameter(Descriptor::kLength));
+  TNode<String> result = AllocateSeqOneByteString(Unsigned(length));
+  TNode<IntPtrT> dst_data =
+      IntPtrAdd(BitcastTaggedToWord(result),
+                IntPtrConstant(SeqOneByteString::kHeaderSize - kHeapObjectTag));
+
+  BuildFastLoop<IntPtrT>(
+      IntPtrConstant(0), ChangeInt32ToIntPtr(length),
+      [=](TNode<IntPtrT> offset) {
+        UnsafeStoreNoWriteBarrier(MachineRepresentation::kWord8, dst_data,
+                                  offset,
+                                  Load(MachineType::Uint8(), src_data, offset));
+      },
+      kUInt8Size, IndexAdvanceMode::kPost);
+
+  Return(result);
 }
 
 TF_BUILTIN(WasmMemoryGrow, WasmBuiltinsAssembler) {
