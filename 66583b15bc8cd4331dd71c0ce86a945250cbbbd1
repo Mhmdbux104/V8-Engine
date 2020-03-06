@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "81bc486e_4b0136ad",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-06T12:30:41Z",
+      "side": 1,
+      "message": "How did you choose the places/flags that you modified? Just those that were relevant to you at the moment and/or that do Object::Print/ShortPrint?",
+      "revId": "66583b15bc8cd4331dd71c0ce86a945250cbbbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2847c20d_289a4315",
         "filename": "src/diagnostics/code-tracer.h",
         "patchSetId": 5
@@ -13,6 +30,23 @@
       "writtenOn": "2020-03-06T11:30:48Z",
       "side": 1,
       "message": "Can we document this in the help output of the --redirect-code-traces-to. Also, I think it would be best to allow this to be overridden if the user specifies a directory. Could you only add this if the flag doesn\u0027t already contain a leading \u0027/\u0027",
+      "revId": "66583b15bc8cd4331dd71c0ce86a945250cbbbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4577c8cd_e250b26d",
+        "filename": "src/diagnostics/code-tracer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-06T12:30:41Z",
+      "side": 1,
+      "message": "I\u0027d prefer to not reinterpret the filename but instead mention in the help output that on Android many locations other than /sdcard/Download are non-writable.",
       "revId": "66583b15bc8cd4331dd71c0ce86a945250cbbbd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
