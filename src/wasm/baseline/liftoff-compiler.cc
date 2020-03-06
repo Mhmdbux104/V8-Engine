@@ -81,6 +81,9 @@ struct assert_field_size {
 constexpr LoadType::LoadTypeValue kPointerLoadType =
     kSystemPointerSize == 8 ? LoadType::kI64Load : LoadType::kI32Load;
 
+constexpr ValueType kPointerValueType =
+    kSystemPointerSize == 8 ? kWasmI64 : kWasmI32;
+
 #if V8_TARGET_ARCH_ARM64
 // On ARM64, the Assembler keeps track of pointers to Labels to resolve
 // branches to distant targets. Moving labels would confuse the Assembler,
@@ -1723,12 +1726,14 @@ class LiftoffCompiler {
   }
 
   Label* AddOutOfLineTrap(WasmCodePosition position,
-                          WasmCode::RuntimeStubId stub, uint32_t pc = 0) {
+                          WasmCode::RuntimeStubId stub,
+                          UseTrapHandler use_trap_handler = kNoTrapHandler,
+                          uint32_t pc = 0) {
     DCHECK(FLAG_wasm_bounds_checks);
     // The pc is needed for memory OOB trap with trap handler enabled. Other
     // callers should not even compute it.
     DCHECK_EQ(pc != 0, stub == WasmCode::kThrowWasmTrapMemOutOfBounds &&
-                           env_->use_trap_handler);
+                           use_trap_handler);
 
     out_of_line_code_.push_back(OutOfLineCode::Trap(
         stub, position, pc,
@@ -1756,7 +1761,7 @@ class LiftoffCompiler {
     // protected instruction info when the pc is 0.
     Label* trap_label = AddOutOfLineTrap(
         decoder->position(), WasmCode::kThrowWasmTrapMemOutOfBounds,
-        env_->use_trap_handler ? __ pc_offset() : 0);
+        env_->use_trap_handler, env_->use_trap_handler ? __ pc_offset() : 0);
 
     if (statically_oob) {
       __ emit_jump(trap_label);
@@ -1806,7 +1811,7 @@ class LiftoffCompiler {
                          uint32_t offset, Register index,
                          LiftoffRegList pinned) {
     Label* trap_label = AddOutOfLineTrap(
-        decoder->position(), WasmCode::kThrowWasmTrapUnalignedAccess, 0);
+        decoder->position(), WasmCode::kThrowWasmTrapUnalignedAccess);
     Register address = __ GetUnusedRegister(kGpReg, pinned).gp();
 
     const uint32_t align_mask = access_size - 1;
@@ -1916,7 +1921,7 @@ class LiftoffCompiler {
     if (env_->use_trap_handler) {
       AddOutOfLineTrap(decoder->position(),
                        WasmCode::kThrowWasmTrapMemOutOfBounds,
-                       protected_load_pc);
+                       env_->use_trap_handler, protected_load_pc);
     }
     __ PushRegister(value_type, value);
 
@@ -1958,7 +1963,7 @@ class LiftoffCompiler {
     if (env_->use_trap_handler) {
       AddOutOfLineTrap(decoder->position(),
                        WasmCode::kThrowWasmTrapMemOutOfBounds,
-                       protected_store_pc);
+                       env_->use_trap_handler, protected_store_pc);
     }
     if (FLAG_trace_wasm_memory) {
       TraceMemoryOperation(true, type.mem_rep(), index, offset,
@@ -2659,10 +2664,95 @@ class LiftoffCompiler {
 
   void AtomicFence(FullDecoder* decoder) { __ AtomicFence(); }
   void MemoryInit(FullDecoder* decoder,
-                  const MemoryInitImmediate<validate>& imm, const Value& dst,
-                  const Value& src, const Value& size) {
-    unsupported(decoder, kBulkMemory, "memory.init");
+                  const MemoryInitImmediate<validate>& imm, const Value&,
+                  const Value&, const Value&) {
+    LiftoffRegList pinned;
+    LiftoffRegister size = pinned.set(__ PopToRegister());
+    LiftoffRegister src = pinned.set(__ PopToRegister(pinned));
+    LiftoffRegister dst = pinned.set(__ PopToRegister(pinned));
+
+    Label* trap_label = AddOutOfLineTrap(
+        decoder->position(), WasmCode::kThrowWasmTrapMemOutOfBounds);
+
+    // Bounds checking the destination.
+    Register mem_size = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
+    LOAD_INSTANCE_FIELD(mem_size, MemorySize, kSystemPointerSize);
+    // Trap if dst > mem_size.
+    __ emit_cond_jump(kUnsignedGreaterThan, trap_label,
+                      LiftoffAssembler::kWasmIntPtr, dst.gp(), mem_size);
+    // We continue using the mem_size register to store {mem_size - dst}.
+    __ emit_i32_sub(mem_size, mem_size, dst.gp());
+    Register diff = mem_size;
+    mem_size = no_reg;
+    // Trap if (mem_size - dst) > size.
+    __ emit_cond_jump(kUnsignedGreaterThan, trap_label,
+                      LiftoffAssembler::kWasmIntPtr, size.gp(), diff);
+
+    // Load the size of the segment to do a bounds check.
+    Register seg_index = __ GetUnusedRegister(kGpReg, pinned).gp();
+    // Scale the seg_index for the array access.
+    __ LoadConstant(LiftoffRegister(seg_index),
+                    WasmValue(imm.data_segment_index));
+    __ emit_i32_shl(seg_index, seg_index,
+                    ValueTypes::ElementSizeLog2Of(kWasmI32));
+
+    // We continue using the diff register for the seg_size_array.
+    Register seg_size_array = diff;
+    diff = no_reg;
+    LOAD_INSTANCE_FIELD(seg_size_array, DataSegmentSizes, kSystemPointerSize);
+
+    __ Load(LiftoffRegister(seg_size_array), seg_size_array, seg_index, 0,
+            LoadType::kI32Load, pinned);
+    // We loaded the segment size into the same register as the original
+    // seg_size_array.
+    Register seg_size = seg_size_array;
+    seg_size_array = no_reg;
+
+    // Trap if src > seg_size.
+    __ emit_cond_jump(kUnsignedGreaterThan, trap_label,
+                      LiftoffAssembler::kWasmIntPtr, src.gp(), seg_size);
+    // We continue using the mem_size register to store {seg_size - dst}.
+    __ emit_i32_sub(seg_size, seg_size, src.gp());
+    diff = seg_size;
+    seg_size = no_reg;
+    // Trap if (seg_size - src) > size.
+    __ emit_cond_jump(kUnsignedGreaterThan, trap_label,
+                      LiftoffAssembler::kWasmIntPtr, size.gp(), diff);
+
+    // Load the start of the segment.
+    // We already loaded and shifted the index before. Check if we have to shift
+    // it further.
+    if (kSystemPointerSizeLog2 > 2) {
+      __ emit_i32_shl(
+          seg_index, seg_index,
+          kSystemPointerSizeLog2 - ValueTypes::ElementSizeLog2Of(kWasmI32));
+    }
+
+    // We continue using the diff register for the seg_size_array.
+    Register seg_array = diff;
+    diff = no_reg;
+    LOAD_INSTANCE_FIELD(seg_array, DataSegmentStarts, kSystemPointerSize);
+    __ Load(LiftoffRegister(seg_array), seg_array, seg_index, 0,
+            kPointerLoadType, pinned);
+    // Load the effective source address into {src_reg}.
+    Register src_reg = seg_array;
+    seg_array = no_reg;
+    __ emit_ptrsize_add(src_reg, src_reg, src.gp());
+
+    // Load the effective destination address into {dst_reg}.
+    Register dst_reg = seg_index;
+    seg_index = no_reg;
+    LOAD_INSTANCE_FIELD(dst_reg, MemoryStart, kSystemPointerSize);
+    __ emit_ptrsize_add(dst_reg, dst_reg, dst.gp());
+
+    ExternalReference ext_ref = ExternalReference::wasm_memory_copy();
+    ValueType sig_reps[] = {kPointerValueType, kPointerValueType, kWasmI32};
+    FunctionSig sig(0, 3, sig_reps);
+    LiftoffRegister args[] = {LiftoffRegister(dst_reg),
+                              LiftoffRegister(src_reg), size};
+    GenerateCCall(&dst, &sig, kWasmStmt, args, ext_ref);
   }
+
   void DataDrop(FullDecoder* decoder, const DataDropImmediate<validate>& imm) {
     unsupported(decoder, kBulkMemory, "data.drop");
   }
