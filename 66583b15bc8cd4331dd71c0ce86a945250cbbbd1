@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2847c20d_289a4315",
+        "filename": "src/diagnostics/code-tracer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-06T11:30:48Z",
+      "side": 1,
+      "message": "Can we document this in the help output of the --redirect-code-traces-to. Also, I think it would be best to allow this to be overridden if the user specifies a directory. Could you only add this if the flag doesn\u0027t already contain a leading \u0027/\u0027",
+      "revId": "66583b15bc8cd4331dd71c0ce86a945250cbbbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42176aa6_6ac03500",
+        "filename": "src/diagnostics/code-tracer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-06T11:30:48Z",
+      "side": 1,
+      "message": "Does this happen? Should it be a DCHECK instead?",
+      "revId": "66583b15bc8cd4331dd71c0ce86a945250cbbbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
