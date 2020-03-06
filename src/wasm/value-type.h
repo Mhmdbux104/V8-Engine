@@ -46,22 +46,174 @@ class Simd128;
     'e', "exn")                                                                \
   V(Bottom, -1, -1, Void, None, '*', "<bot>")
 
-enum ValueType : uint8_t {
-#define DEF_ENUM(type, ...) kWasm##type,
-  FOREACH_VALUE_TYPE(DEF_ENUM)
+class ValueType {
+ public:
+  enum Type : uint8_t {
+#define DEF_ENUM(type, ...) k##type,
+    FOREACH_VALUE_TYPE(DEF_ENUM)
 #undef DEF_ENUM
+  };
+
+  constexpr ValueType() : type_(kStmt) {}
+  explicit inline constexpr ValueType(Type type) : type_(type) {}
+
+  Type type() const { return type_; }
+
+  constexpr int ElementSizeLog2() const {
+    DCHECK_NE(kStmt, type_);
+    DCHECK_NE(kBottom, type_);
+
+    constexpr int kElementSizeLog2[] = {
+#define ELEM_SIZE_LOG2(type, size, log2Size, ...) log2Size,
+        FOREACH_VALUE_TYPE(ELEM_SIZE_LOG2)
+#undef ELEM_SIZE_LOG2
+    };
+
+    return kElementSizeLog2[type_];
+  }
+
+  constexpr int ElementSizeInBytes() const { return 1 << ElementSizeLog2(); }
+
+  constexpr bool operator==(const ValueType& other) const {
+    return type_ == other.type_;
+  }
+  constexpr bool operator!=(const ValueType& other) const {
+    return type_ != other.type_;
+  }
+
+  bool IsSubTypeOf(const ValueType& other) const {
+    return (*this == other) || (type_ == kNullRef && other.type_ == kAnyRef) ||
+           (type_ == kFuncRef && other.type_ == kAnyRef) ||
+           (type_ == kExnRef && other.type_ == kAnyRef) ||
+           (type_ == kNullRef && other.type_ == kFuncRef) ||
+           (type_ == kNullRef && other.type_ == kExnRef);
+  }
+
+  inline bool IsReferenceType() const {
+    return type_ == kAnyRef || type_ == kFuncRef || type_ == kNullRef ||
+           type_ == kExnRef;
+  }
+
+  static inline ValueType CommonSubType(ValueType a, ValueType b) {
+    if (a.type() == b.type()) return a;
+    // The only sub type of any value type is {bot}.
+    if (!a.IsReferenceType() || !b.IsReferenceType()) {
+      return ValueType(kBottom);
+    }
+    if (a.IsSubTypeOf(b)) return a;
+    if (b.IsSubTypeOf(a)) return b;
+    // {a} and {b} are not each other's subtype. The biggest sub-type of all
+    // reference types is {kWasmNullRef}.
+    return ValueType(kNullRef);
+  }
+
+  static byte MemSize(MachineType type) {
+    return 1 << i::ElementSizeLog2Of(type.representation());
+  }
+
+  ValueTypeCode GetValueTypeCode() const {
+    DCHECK_NE(kBottom, type_);
+
+    constexpr ValueTypeCode kValueTypeCode[] = {
+#define TYPE_CODE(type, size, log2Size, code, ...) kLocal##code,
+        FOREACH_VALUE_TYPE(TYPE_CODE)
+#undef TYPE_CODE
+    };
+
+    return kValueTypeCode[type_];
+  }
+
+  MachineType GetMachineType() const {
+    DCHECK_NE(kBottom, type_);
+
+    constexpr MachineType kMachineType[] = {
+#define MACH_TYPE(type, size, log2Size, code, machineType, ...) \
+  MachineType::machineType(),
+        FOREACH_VALUE_TYPE(MACH_TYPE)
+#undef MACH_TYPE
+    };
+
+    return kMachineType[type_];
+  }
+
+  MachineRepresentation GetMachineRepresentation() {
+    return GetMachineType().representation();
+  }
+
+  static ValueType For(MachineType type) {
+    switch (type.representation()) {
+      case MachineRepresentation::kWord8:
+      case MachineRepresentation::kWord16:
+      case MachineRepresentation::kWord32:
+        return ValueType(kI32);
+      case MachineRepresentation::kWord64:
+        return ValueType(kI64);
+      case MachineRepresentation::kFloat32:
+        return ValueType(kF32);
+      case MachineRepresentation::kFloat64:
+        return ValueType(kF64);
+      case MachineRepresentation::kTaggedPointer:
+        return ValueType(kAnyRef);
+      case MachineRepresentation::kSimd128:
+        return ValueType(kS128);
+      default:
+        UNREACHABLE();
+    }
+  }
+
+  constexpr char ShortName() const {
+    constexpr char kShortName[] = {
+#define SHORT_NAME(type, size, log2Size, code, machineType, shortName, ...) \
+  shortName,
+        FOREACH_VALUE_TYPE(SHORT_NAME)
+#undef SHORT_NAME
+    };
+
+    return kShortName[type_];
+  }
+
+  constexpr const char* TypeName() const {
+    constexpr const char* kTypeName[] = {
+#define TYPE_NAME(type, size, log2Size, code, machineType, shortName, \
+                  typeName, ...)                                      \
+  typeName,
+        FOREACH_VALUE_TYPE(TYPE_NAME)
+#undef TYPE_NAME
+    };
+
+    return kTypeName[type_];
+  }
+
+ private:
+  Type type_ : 8;
+  // TODO(jkummerow): Add and use the following for reference types:
+  // uint32_t ref_index_ : 24;
 };
 
+inline size_t hash_value(ValueType type) {
+  return static_cast<size_t>(type.type());
+}
+
+constexpr ValueType kWasmI32 = ValueType(ValueType::kI32);
+constexpr ValueType kWasmI64 = ValueType(ValueType::kI64);
+constexpr ValueType kWasmF32 = ValueType(ValueType::kF32);
+constexpr ValueType kWasmF64 = ValueType(ValueType::kF64);
+constexpr ValueType kWasmAnyRef = ValueType(ValueType::kAnyRef);
+constexpr ValueType kWasmExnRef = ValueType(ValueType::kExnRef);
+constexpr ValueType kWasmFuncRef = ValueType(ValueType::kFuncRef);
+constexpr ValueType kWasmNullRef = ValueType(ValueType::kNullRef);
+constexpr ValueType kWasmS128 = ValueType(ValueType::kS128);
+constexpr ValueType kWasmStmt = ValueType(ValueType::kStmt);
+constexpr ValueType kWasmBottom = ValueType(ValueType::kBottom);
+
 #define FOREACH_WASMVALUE_CTYPES(V) \
-  V(kWasmI32, int32_t)              \
-  V(kWasmI64, int64_t)              \
-  V(kWasmF32, float)                \
-  V(kWasmF64, double)               \
-  V(kWasmS128, Simd128)
+  V(kI32, int32_t)                  \
+  V(kI64, int64_t)                  \
+  V(kF32, float)                    \
+  V(kF64, double)                   \
+  V(kS128, Simd128)
 
 using FunctionSig = Signature<ValueType>;
-
-inline size_t hash_value(ValueType type) { return static_cast<size_t>(type); }
 
 #define FOREACH_LOAD_TYPE(V) \
   V(I32, , Int32)            \
@@ -88,7 +240,7 @@ class LoadType {
 #undef DEF_ENUM
   };
 
-  // Allow implicit convertion of the enum value to this wrapper.
+  // Allow implicit conversion of the enum value to this wrapper.
   constexpr LoadType(LoadTypeValue val)  // NOLINT(runtime/explicit)
       : val_(val) {}
 
@@ -99,16 +251,16 @@ class LoadType {
   constexpr MachineType mem_type() const { return kMemType[val_]; }
 
   static LoadType ForValueType(ValueType type) {
-    switch (type) {
-      case kWasmI32:
+    switch (type.type()) {
+      case ValueType::kI32:
         return kI32Load;
-      case kWasmI64:
+      case ValueType::kI64:
         return kI64Load;
-      case kWasmF32:
+      case ValueType::kF32:
         return kF32Load;
-      case kWasmF64:
+      case ValueType::kF64:
         return kF64Load;
-      case kWasmS128:
+      case ValueType::kS128:
         return kS128Load;
       default:
         UNREACHABLE();
@@ -128,7 +280,7 @@ class LoadType {
   };
 
   static constexpr ValueType kValueType[] = {
-#define VALUE_TYPE(type, ...) kWasm##type,
+#define VALUE_TYPE(type, ...) ValueType(ValueType::k##type),
       FOREACH_LOAD_TYPE(VALUE_TYPE)
 #undef VALUE_TYPE
   };
@@ -171,16 +323,16 @@ class StoreType {
   constexpr MachineRepresentation mem_rep() const { return kMemRep[val_]; }
 
   static StoreType ForValueType(ValueType type) {
-    switch (type) {
-      case kWasmI32:
+    switch (type.type()) {
+      case ValueType::kI32:
         return kI32Store;
-      case kWasmI64:
+      case ValueType::kI64:
         return kI64Store;
-      case kWasmF32:
+      case ValueType::kF32:
         return kF32Store;
-      case kWasmF64:
+      case ValueType::kF64:
         return kF64Store;
-      case kWasmS128:
+      case ValueType::kS128:
         return kS128Store;
       default:
         UNREACHABLE();
@@ -199,7 +351,7 @@ class StoreType {
   };
 
   static constexpr ValueType kValueType[] = {
-#define VALUE_TYPE(type, ...) kWasm##type,
+#define VALUE_TYPE(type, ...) ValueType(ValueType::k##type),
       FOREACH_STORE_TYPE(VALUE_TYPE)
 #undef VALUE_TYPE
   };
@@ -209,143 +361,6 @@ class StoreType {
       FOREACH_STORE_TYPE(MEMREP)
 #undef MEMREP
   };
-};
-
-// A collection of ValueType-related static methods.
-class V8_EXPORT_PRIVATE ValueTypes {
- public:
-  static inline bool IsSubType(ValueType actual, ValueType expected) {
-    return (expected == actual) ||
-           (expected == kWasmAnyRef && actual == kWasmNullRef) ||
-           (expected == kWasmAnyRef && actual == kWasmFuncRef) ||
-           (expected == kWasmAnyRef && actual == kWasmExnRef) ||
-           (expected == kWasmFuncRef && actual == kWasmNullRef) ||
-           (expected == kWasmExnRef && actual == kWasmNullRef);
-  }
-
-  static inline bool IsReferenceType(ValueType type) {
-    return type == kWasmAnyRef || type == kWasmFuncRef ||
-           type == kWasmNullRef || type == kWasmExnRef;
-  }
-
-  static inline ValueType CommonSubType(ValueType a, ValueType b) {
-    if (a == b) return a;
-    // The only sub type of any value type is {bot}.
-    if (!IsReferenceType(a) || !IsReferenceType(b)) return kWasmBottom;
-    if (IsSubType(a, b)) return a;
-    if (IsSubType(b, a)) return b;
-    // {a} and {b} are not each other's subtype. The biggest sub-type of all
-    // reference types is {kWasmNullRef}.
-    return kWasmNullRef;
-  }
-
-  static byte MemSize(MachineType type) {
-    return 1 << i::ElementSizeLog2Of(type.representation());
-  }
-
-  static int ElementSizeInBytes(ValueType type) {
-    DCHECK_NE(kWasmStmt, type);
-    DCHECK_NE(kWasmBottom, type);
-
-    constexpr int kElementSizeInBytes[] = {
-#define ELEM_SIZE(type, size, ...) size,
-        FOREACH_VALUE_TYPE(ELEM_SIZE)
-#undef ELEM_SIZE
-    };
-
-    return kElementSizeInBytes[type];
-  }
-
-  static int ElementSizeLog2Of(ValueType type) {
-    DCHECK_NE(kWasmStmt, type);
-    DCHECK_NE(kWasmBottom, type);
-
-    constexpr int kElementSizeLog2[] = {
-#define ELEM_SIZE_LOG2(type, size, log2Size, ...) log2Size,
-        FOREACH_VALUE_TYPE(ELEM_SIZE_LOG2)
-#undef ELEM_SIZE_LOG2
-    };
-
-    return kElementSizeLog2[type];
-  }
-
-  static byte MemSize(ValueType type) { return 1 << ElementSizeLog2Of(type); }
-
-  static ValueTypeCode ValueTypeCodeFor(ValueType type) {
-    DCHECK_NE(kWasmBottom, type);
-
-    constexpr ValueTypeCode kValueTypeCode[] = {
-#define TYPE_CODE(type, size, log2Size, code, ...) kLocal##code,
-        FOREACH_VALUE_TYPE(TYPE_CODE)
-#undef TYPE_CODE
-    };
-
-    return kValueTypeCode[type];
-  }
-
-  static MachineType MachineTypeFor(ValueType type) {
-    DCHECK_NE(kWasmBottom, type);
-
-    constexpr MachineType kMachineType[] = {
-#define MACH_TYPE(type, size, log2Size, code, machineType, ...) \
-  MachineType::machineType(),
-        FOREACH_VALUE_TYPE(MACH_TYPE)
-#undef MACH_TYPE
-    };
-
-    return kMachineType[type];
-  }
-
-  static MachineRepresentation MachineRepresentationFor(ValueType type) {
-    return MachineTypeFor(type).representation();
-  }
-
-  static ValueType ValueTypeFor(MachineType type) {
-    switch (type.representation()) {
-      case MachineRepresentation::kWord8:
-      case MachineRepresentation::kWord16:
-      case MachineRepresentation::kWord32:
-        return kWasmI32;
-      case MachineRepresentation::kWord64:
-        return kWasmI64;
-      case MachineRepresentation::kFloat32:
-        return kWasmF32;
-      case MachineRepresentation::kFloat64:
-        return kWasmF64;
-      case MachineRepresentation::kTaggedPointer:
-        return kWasmAnyRef;
-      case MachineRepresentation::kSimd128:
-        return kWasmS128;
-      default:
-        UNREACHABLE();
-    }
-  }
-
-  static constexpr char ShortNameOf(ValueType type) {
-    constexpr char kShortName[] = {
-#define SHORT_NAME(type, size, log2Size, code, machineType, shortName, ...) \
-  shortName,
-        FOREACH_VALUE_TYPE(SHORT_NAME)
-#undef SHORT_NAME
-    };
-
-    return kShortName[type];
-  }
-
-  static constexpr const char* TypeName(ValueType type) {
-    constexpr const char* kTypeName[] = {
-#define TYPE_NAME(type, size, log2Size, code, machineType, shortName, \
-                  typeName, ...)                                      \
-  typeName,
-        FOREACH_VALUE_TYPE(TYPE_NAME)
-#undef TYPE_NAME
-    };
-
-    return kTypeName[type];
-  }
-
- private:
-  DISALLOW_IMPLICIT_CONSTRUCTORS(ValueTypes);
 };
 
 }  // namespace wasm

@@ -249,8 +249,7 @@ Node* WasmGraphBuilder::Phi(wasm::ValueType type, unsigned count,
                             Node** vals_and_control) {
   DCHECK(IrOpcode::IsMergeOpcode(vals_and_control[count]->opcode()));
   return graph()->NewNode(
-      mcgraph()->common()->Phi(wasm::ValueTypes::MachineRepresentationFor(type),
-                               count),
+      mcgraph()->common()->Phi(type.GetMachineRepresentation(), count),
       count + 1, vals_and_control);
 }
 
@@ -1135,26 +1134,26 @@ Node* WasmGraphBuilder::BuildChangeEndiannessStore(
   Node* result;
   Node* value = node;
   MachineOperatorBuilder* m = mcgraph()->machine();
-  int valueSizeInBytes = wasm::ValueTypes::ElementSizeInBytes(wasmtype);
+  int valueSizeInBytes = wasmtype.ElementSizeInBytes();
   int valueSizeInBits = 8 * valueSizeInBytes;
   bool isFloat = false;
 
-  switch (wasmtype) {
-    case wasm::kWasmF64:
+  switch (wasmtype.type()) {
+    case wasm::ValueType::kF64:
       value = graph()->NewNode(m->BitcastFloat64ToInt64(), node);
       isFloat = true;
       V8_FALLTHROUGH;
-    case wasm::kWasmI64:
+    case wasm::ValueType::kI64:
       result = mcgraph()->Int64Constant(0);
       break;
-    case wasm::kWasmF32:
+    case wasm::ValueType::kF32:
       value = graph()->NewNode(m->BitcastFloat32ToInt32(), node);
       isFloat = true;
       V8_FALLTHROUGH;
-    case wasm::kWasmI32:
+    case wasm::ValueType::kI32:
       result = mcgraph()->Int32Constant(0);
       break;
-    case wasm::kWasmS128:
+    case wasm::ValueType::kS128:
       DCHECK(ReverseBytesSupported(m, valueSizeInBytes));
       break;
     default:
@@ -1169,7 +1168,7 @@ Node* WasmGraphBuilder::BuildChangeEndiannessStore(
     // In case we store lower part of WasmI64 expression, we can truncate
     // upper 32bits
     value = graph()->NewNode(m->TruncateInt64ToInt32(), value);
-    valueSizeInBytes = wasm::ValueTypes::ElementSizeInBytes(wasm::kWasmI32);
+    valueSizeInBytes = wasm::kWasmI32.ElementSizeInBytes();
     valueSizeInBits = 8 * valueSizeInBytes;
     if (mem_rep == MachineRepresentation::kWord16) {
       value =
@@ -1243,11 +1242,11 @@ Node* WasmGraphBuilder::BuildChangeEndiannessStore(
   }
 
   if (isFloat) {
-    switch (wasmtype) {
-      case wasm::kWasmF64:
+    switch (wasmtype.type()) {
+      case wasm::ValueType::kF64:
         result = graph()->NewNode(m->BitcastInt64ToFloat64(), result);
         break;
-      case wasm::kWasmF32:
+      case wasm::ValueType::kF32:
         result = graph()->NewNode(m->BitcastInt32ToFloat32(), result);
         break;
       default:
@@ -2053,17 +2052,17 @@ Node* WasmGraphBuilder::Throw(uint32_t exception_index,
   MachineOperatorBuilder* m = mcgraph()->machine();
   for (size_t i = 0; i < sig->parameter_count(); ++i) {
     Node* value = values[i];
-    switch (sig->GetParam(i)) {
-      case wasm::kWasmF32:
+    switch (sig->GetParam(i).type()) {
+      case wasm::ValueType::kF32:
         value = graph()->NewNode(m->BitcastFloat32ToInt32(), value);
         V8_FALLTHROUGH;
-      case wasm::kWasmI32:
+      case wasm::ValueType::kI32:
         BuildEncodeException32BitValue(values_array, &index, value);
         break;
-      case wasm::kWasmF64:
+      case wasm::ValueType::kF64:
         value = graph()->NewNode(m->BitcastFloat64ToInt64(), value);
         V8_FALLTHROUGH;
-      case wasm::kWasmI64: {
+      case wasm::ValueType::kI64: {
         Node* upper32 = graph()->NewNode(
             m->TruncateInt64ToInt32(),
             Binop(wasm::kExprI64ShrU, value, Int64Constant(32)));
@@ -2072,7 +2071,7 @@ Node* WasmGraphBuilder::Throw(uint32_t exception_index,
         BuildEncodeException32BitValue(values_array, &index, lower32);
         break;
       }
-      case wasm::kWasmS128:
+      case wasm::ValueType::kS128:
         BuildEncodeException32BitValue(
             values_array, &index,
             graph()->NewNode(m->I32x4ExtractLane(0), value));
@@ -2086,14 +2085,15 @@ Node* WasmGraphBuilder::Throw(uint32_t exception_index,
             values_array, &index,
             graph()->NewNode(m->I32x4ExtractLane(3), value));
         break;
-      case wasm::kWasmAnyRef:
-      case wasm::kWasmFuncRef:
-      case wasm::kWasmNullRef:
-      case wasm::kWasmExnRef:
+      case wasm::ValueType::kAnyRef:
+      case wasm::ValueType::kFuncRef:
+      case wasm::ValueType::kNullRef:
+      case wasm::ValueType::kExnRef:
         STORE_FIXED_ARRAY_SLOT_ANY(values_array, index, value);
         ++index;
         break;
-      default:
+      case wasm::ValueType::kStmt:
+      case wasm::ValueType::kBottom:
         UNREACHABLE();
     }
   }
@@ -2196,24 +2196,24 @@ Node* WasmGraphBuilder::GetExceptionValues(Node* except_obj,
   DCHECK_EQ(sig->parameter_count(), values.size());
   for (size_t i = 0; i < sig->parameter_count(); ++i) {
     Node* value;
-    switch (sig->GetParam(i)) {
-      case wasm::kWasmI32:
+    switch (sig->GetParam(i).type()) {
+      case wasm::ValueType::kI32:
         value = BuildDecodeException32BitValue(values_array, &index);
         break;
-      case wasm::kWasmI64:
+      case wasm::ValueType::kI64:
         value = BuildDecodeException64BitValue(values_array, &index);
         break;
-      case wasm::kWasmF32: {
+      case wasm::ValueType::kF32: {
         value = Unop(wasm::kExprF32ReinterpretI32,
                      BuildDecodeException32BitValue(values_array, &index));
         break;
       }
-      case wasm::kWasmF64: {
+      case wasm::ValueType::kF64: {
         value = Unop(wasm::kExprF64ReinterpretI64,
                      BuildDecodeException64BitValue(values_array, &index));
         break;
       }
-      case wasm::kWasmS128:
+      case wasm::ValueType::kS128:
         value = graph()->NewNode(
             mcgraph()->machine()->I32x4Splat(),
             BuildDecodeException32BitValue(values_array, &index));
@@ -2227,14 +2227,15 @@ Node* WasmGraphBuilder::GetExceptionValues(Node* except_obj,
             mcgraph()->machine()->I32x4ReplaceLane(3), value,
             BuildDecodeException32BitValue(values_array, &index));
         break;
-      case wasm::kWasmAnyRef:
-      case wasm::kWasmFuncRef:
-      case wasm::kWasmNullRef:
-      case wasm::kWasmExnRef:
+      case wasm::ValueType::kAnyRef:
+      case wasm::ValueType::kFuncRef:
+      case wasm::ValueType::kNullRef:
+      case wasm::ValueType::kExnRef:
         value = LOAD_FIXED_ARRAY_SLOT_ANY(values_array, index);
         ++index;
         break;
-      default:
+      case wasm::ValueType::kStmt:
+      case wasm::ValueType::kBottom:
         UNREACHABLE();
     }
     values[i] = value;
@@ -3318,7 +3319,7 @@ Node* WasmGraphBuilder::BuildCallToRuntime(Runtime::FunctionId f,
 
 Node* WasmGraphBuilder::GlobalGet(uint32_t index) {
   const wasm::WasmGlobal& global = env_->module->globals[index];
-  if (wasm::ValueTypes::IsReferenceType(global.type)) {
+  if (global.type.IsReferenceType()) {
     if (global.mutability && global.imported) {
       Node* base = nullptr;
       Node* offset = nullptr;
@@ -3330,27 +3331,24 @@ Node* WasmGraphBuilder::GlobalGet(uint32_t index) {
     return LOAD_FIXED_ARRAY_SLOT_ANY(globals_buffer, global.offset);
   }
 
-  MachineType mem_type =
-      wasm::ValueTypes::MachineTypeFor(env_->module->globals[index].type);
+  MachineType mem_type = global.type.GetMachineType();
   if (mem_type.representation() == MachineRepresentation::kSimd128) {
     has_simd_ = true;
   }
   Node* base = nullptr;
   Node* offset = nullptr;
-  GetGlobalBaseAndOffset(mem_type, env_->module->globals[index], &base,
-                         &offset);
+  GetGlobalBaseAndOffset(mem_type, global, &base, &offset);
   Node* result = SetEffect(graph()->NewNode(
       mcgraph()->machine()->Load(mem_type), base, offset, effect(), control()));
 #if defined(V8_TARGET_BIG_ENDIAN)
-  result = BuildChangeEndiannessLoad(result, mem_type,
-                                     env_->module->globals[index].type);
+  result = BuildChangeEndiannessLoad(result, mem_type, global.type);
 #endif
   return result;
 }
 
 Node* WasmGraphBuilder::GlobalSet(uint32_t index, Node* val) {
   const wasm::WasmGlobal& global = env_->module->globals[index];
-  if (wasm::ValueTypes::IsReferenceType(global.type)) {
+  if (global.type.IsReferenceType()) {
     if (global.mutability && global.imported) {
       Node* base = nullptr;
       Node* offset = nullptr;
@@ -3361,24 +3359,20 @@ Node* WasmGraphBuilder::GlobalSet(uint32_t index, Node* val) {
     }
     Node* globals_buffer =
         LOAD_INSTANCE_FIELD(TaggedGlobalsBuffer, MachineType::TaggedPointer());
-    return STORE_FIXED_ARRAY_SLOT_ANY(globals_buffer,
-                                      env_->module->globals[index].offset, val);
+    return STORE_FIXED_ARRAY_SLOT_ANY(globals_buffer, global.offset, val);
   }
 
-  MachineType mem_type =
-      wasm::ValueTypes::MachineTypeFor(env_->module->globals[index].type);
+  MachineType mem_type = global.type.GetMachineType();
   if (mem_type.representation() == MachineRepresentation::kSimd128) {
     has_simd_ = true;
   }
   Node* base = nullptr;
   Node* offset = nullptr;
-  GetGlobalBaseAndOffset(mem_type, env_->module->globals[index], &base,
-                         &offset);
+  GetGlobalBaseAndOffset(mem_type, global, &base, &offset);
   const Operator* op = mcgraph()->machine()->Store(
       StoreRepresentation(mem_type.representation(), kNoWriteBarrier));
 #if defined(V8_TARGET_BIG_ENDIAN)
-  val = BuildChangeEndiannessStore(val, mem_type.representation(),
-                                   env_->module->globals[index].type);
+  val = BuildChangeEndiannessStore(val, mem_type.representation(), global.type);
 #endif
   return SetEffect(
       graph()->NewNode(op, base, offset, val, effect(), control()));
@@ -3631,15 +3625,15 @@ Node* WasmGraphBuilder::BoundsCheckMemRange(Node** start, Node** size,
 
 const Operator* WasmGraphBuilder::GetSafeLoadOperator(int offset,
                                                       wasm::ValueType type) {
-  int alignment = offset % (wasm::ValueTypes::ElementSizeInBytes(type));
-  MachineType mach_type = wasm::ValueTypes::MachineTypeFor(type);
+  int alignment = offset % type.ElementSizeInBytes();
+  MachineType mach_type = type.GetMachineType();
   if (COMPRESS_POINTERS_BOOL && mach_type.IsTagged()) {
     // We are loading tagged value from off-heap location, so we need to load
     // it as a full word otherwise we will not be able to decompress it.
     mach_type = MachineType::Pointer();
   }
   if (alignment == 0 || mcgraph()->machine()->UnalignedLoadSupported(
-                            wasm::ValueTypes::MachineRepresentationFor(type))) {
+                            type.GetMachineRepresentation())) {
     return mcgraph()->machine()->Load(mach_type);
   }
   return mcgraph()->machine()->UnalignedLoad(mach_type);
@@ -3647,8 +3641,8 @@ const Operator* WasmGraphBuilder::GetSafeLoadOperator(int offset,
 
 const Operator* WasmGraphBuilder::GetSafeStoreOperator(int offset,
                                                        wasm::ValueType type) {
-  int alignment = offset % (wasm::ValueTypes::ElementSizeInBytes(type));
-  MachineRepresentation rep = wasm::ValueTypes::MachineRepresentationFor(type);
+  int alignment = offset % type.ElementSizeInBytes();
+  MachineRepresentation rep = type.GetMachineRepresentation();
   if (COMPRESS_POINTERS_BOOL && IsAnyTagged(rep)) {
     // We are storing tagged value to off-heap location, so we need to store
     // it as a full word otherwise we will not be able to decompress it.
@@ -3801,7 +3795,7 @@ Node* WasmGraphBuilder::LoadTransform(wasm::ValueType type, MachineType memtype,
 #else
   // Wasm semantics throw on OOB. Introduce explicit bounds check and
   // conditioning when not using the trap handler.
-  index = BoundsCheckMem(wasm::ValueTypes::MemSize(memtype), index, offset,
+  index = BoundsCheckMem(wasm::ValueType::MemSize(memtype), index, offset,
                          position, kCanOmitBoundsCheck);
 
   LoadTransformation transformation = GetLoadTransformation(memtype, transform);
@@ -3835,7 +3829,7 @@ Node* WasmGraphBuilder::LoadMem(wasm::ValueType type, MachineType memtype,
 
   // Wasm semantics throw on OOB. Introduce explicit bounds check and
   // conditioning when not using the trap handler.
-  index = BoundsCheckMem(wasm::ValueTypes::MemSize(memtype), index, offset,
+  index = BoundsCheckMem(wasm::ValueType::MemSize(memtype), index, offset,
                          position, kCanOmitBoundsCheck);
 
   if (memtype.representation() == MachineRepresentation::kWord8 ||
@@ -4045,7 +4039,7 @@ Signature<MachineRepresentation>* CreateMachineSignature(
     if (origin == WasmGraphBuilder::kCalledFromJS) {
       builder.AddReturn(MachineRepresentation::kTagged);
     } else {
-      builder.AddReturn(wasm::ValueTypes::MachineRepresentationFor(ret));
+      builder.AddReturn(ret.GetMachineRepresentation());
     }
   }
 
@@ -4056,7 +4050,7 @@ Signature<MachineRepresentation>* CreateMachineSignature(
       // provided by JavaScript, and not two 32-bit parameters.
       builder.AddParam(MachineRepresentation::kTagged);
     } else {
-      builder.AddParam(wasm::ValueTypes::MachineRepresentationFor(param));
+      builder.AddParam(param.GetMachineRepresentation());
     }
   }
   return builder.Build();
@@ -4776,51 +4770,51 @@ Node* WasmGraphBuilder::AtomicOp(wasm::WasmOpcode opcode, Node* const* inputs,
                                  wasm::WasmCodePosition position) {
   Node* node;
   switch (opcode) {
-#define BUILD_ATOMIC_BINOP(Name, Operation, Type, Prefix)                     \
-  case wasm::kExpr##Name: {                                                   \
-    Node* index = CheckBoundsAndAlignment(                                    \
-        wasm::ValueTypes::MemSize(MachineType::Type()), inputs[0], offset,    \
-        position);                                                            \
-    node = graph()->NewNode(                                                  \
-        mcgraph()->machine()->Prefix##Atomic##Operation(MachineType::Type()), \
-        MemBuffer(offset), index, inputs[1], effect(), control());            \
-    break;                                                                    \
+#define BUILD_ATOMIC_BINOP(Name, Operation, Type, Prefix)                      \
+  case wasm::kExpr##Name: {                                                    \
+    Node* index =                                                              \
+        CheckBoundsAndAlignment(wasm::ValueType::MemSize(MachineType::Type()), \
+                                inputs[0], offset, position);                  \
+    node = graph()->NewNode(                                                   \
+        mcgraph()->machine()->Prefix##Atomic##Operation(MachineType::Type()),  \
+        MemBuffer(offset), index, inputs[1], effect(), control());             \
+    break;                                                                     \
   }
     ATOMIC_BINOP_LIST(BUILD_ATOMIC_BINOP)
 #undef BUILD_ATOMIC_BINOP
 
-#define BUILD_ATOMIC_CMP_EXCHG(Name, Type, Prefix)                            \
-  case wasm::kExpr##Name: {                                                   \
-    Node* index = CheckBoundsAndAlignment(                                    \
-        wasm::ValueTypes::MemSize(MachineType::Type()), inputs[0], offset,    \
-        position);                                                            \
-    node = graph()->NewNode(                                                  \
-        mcgraph()->machine()->Prefix##AtomicCompareExchange(                  \
-            MachineType::Type()),                                             \
-        MemBuffer(offset), index, inputs[1], inputs[2], effect(), control()); \
-    break;                                                                    \
+#define BUILD_ATOMIC_CMP_EXCHG(Name, Type, Prefix)                             \
+  case wasm::kExpr##Name: {                                                    \
+    Node* index =                                                              \
+        CheckBoundsAndAlignment(wasm::ValueType::MemSize(MachineType::Type()), \
+                                inputs[0], offset, position);                  \
+    node = graph()->NewNode(                                                   \
+        mcgraph()->machine()->Prefix##AtomicCompareExchange(                   \
+            MachineType::Type()),                                              \
+        MemBuffer(offset), index, inputs[1], inputs[2], effect(), control());  \
+    break;                                                                     \
   }
     ATOMIC_CMP_EXCHG_LIST(BUILD_ATOMIC_CMP_EXCHG)
 #undef BUILD_ATOMIC_CMP_EXCHG
 
-#define BUILD_ATOMIC_LOAD_OP(Name, Type, Prefix)                           \
-  case wasm::kExpr##Name: {                                                \
-    Node* index = CheckBoundsAndAlignment(                                 \
-        wasm::ValueTypes::MemSize(MachineType::Type()), inputs[0], offset, \
-        position);                                                         \
-    node = graph()->NewNode(                                               \
-        mcgraph()->machine()->Prefix##AtomicLoad(MachineType::Type()),     \
-        MemBuffer(offset), index, effect(), control());                    \
-    break;                                                                 \
+#define BUILD_ATOMIC_LOAD_OP(Name, Type, Prefix)                               \
+  case wasm::kExpr##Name: {                                                    \
+    Node* index =                                                              \
+        CheckBoundsAndAlignment(wasm::ValueType::MemSize(MachineType::Type()), \
+                                inputs[0], offset, position);                  \
+    node = graph()->NewNode(                                                   \
+        mcgraph()->machine()->Prefix##AtomicLoad(MachineType::Type()),         \
+        MemBuffer(offset), index, effect(), control());                        \
+    break;                                                                     \
   }
     ATOMIC_LOAD_LIST(BUILD_ATOMIC_LOAD_OP)
 #undef BUILD_ATOMIC_LOAD_OP
 
 #define BUILD_ATOMIC_STORE_OP(Name, Type, Rep, Prefix)                         \
   case wasm::kExpr##Name: {                                                    \
-    Node* index = CheckBoundsAndAlignment(                                     \
-        wasm::ValueTypes::MemSize(MachineType::Type()), inputs[0], offset,     \
-        position);                                                             \
+    Node* index =                                                              \
+        CheckBoundsAndAlignment(wasm::ValueType::MemSize(MachineType::Type()), \
+                                inputs[0], offset, position);                  \
     node = graph()->NewNode(                                                   \
         mcgraph()->machine()->Prefix##AtomicStore(MachineRepresentation::Rep), \
         MemBuffer(offset), index, inputs[1], effect(), control());             \
@@ -4830,7 +4824,7 @@ Node* WasmGraphBuilder::AtomicOp(wasm::WasmOpcode opcode, Node* const* inputs,
 #undef BUILD_ATOMIC_STORE_OP
     case wasm::kExprAtomicNotify: {
       Node* index = CheckBoundsAndAlignment(
-          wasm::ValueTypes::MemSize(MachineType::Uint32()), inputs[0], offset,
+          wasm::ValueType::MemSize(MachineType::Uint32()), inputs[0], offset,
           position);
       // Now that we've bounds-checked, compute the effective address.
       Node* address = graph()->NewNode(mcgraph()->machine()->Int32Add(),
@@ -4851,7 +4845,7 @@ Node* WasmGraphBuilder::AtomicOp(wasm::WasmOpcode opcode, Node* const* inputs,
 
     case wasm::kExprI32AtomicWait: {
       Node* index = CheckBoundsAndAlignment(
-          wasm::ValueTypes::MemSize(MachineType::Uint32()), inputs[0], offset,
+          wasm::ValueType::MemSize(MachineType::Uint32()), inputs[0], offset,
           position);
       // Now that we've bounds-checked, compute the effective address.
       Node* address = graph()->NewNode(mcgraph()->machine()->Int32Add(),
@@ -4873,7 +4867,7 @@ Node* WasmGraphBuilder::AtomicOp(wasm::WasmOpcode opcode, Node* const* inputs,
 
     case wasm::kExprI64AtomicWait: {
       Node* index = CheckBoundsAndAlignment(
-          wasm::ValueTypes::MemSize(MachineType::Uint64()), inputs[0], offset,
+          wasm::ValueType::MemSize(MachineType::Uint64()), inputs[0], offset,
           position);
       // Now that we've bounds-checked, compute the effective address.
       Node* address = graph()->NewNode(mcgraph()->machine()->Int32Add(),
@@ -5397,27 +5391,28 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
   }
 
   Node* ToJS(Node* node, wasm::ValueType type) {
-    switch (type) {
-      case wasm::kWasmI32:
+    switch (type.type()) {
+      case wasm::ValueType::kI32:
         return BuildChangeInt32ToTagged(node);
-      case wasm::kWasmS128:
+      case wasm::ValueType::kS128:
         UNREACHABLE();
-      case wasm::kWasmI64: {
+      case wasm::ValueType::kI64: {
         DCHECK(enabled_features_.has_bigint());
         return BuildChangeInt64ToBigInt(node);
       }
-      case wasm::kWasmF32:
+      case wasm::ValueType::kF32:
         node = graph()->NewNode(mcgraph()->machine()->ChangeFloat32ToFloat64(),
                                 node);
         return BuildChangeFloat64ToTagged(node);
-      case wasm::kWasmF64:
+      case wasm::ValueType::kF64:
         return BuildChangeFloat64ToTagged(node);
-      case wasm::kWasmAnyRef:
-      case wasm::kWasmFuncRef:
-      case wasm::kWasmNullRef:
-      case wasm::kWasmExnRef:
+      case wasm::ValueType::kAnyRef:
+      case wasm::ValueType::kFuncRef:
+      case wasm::ValueType::kNullRef:
+      case wasm::ValueType::kExnRef:
         return node;
-      default:
+      case wasm::ValueType::kStmt:
+      case wasm::ValueType::kBottom:
         UNREACHABLE();
     }
   }
@@ -5472,14 +5467,14 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
   }
 
   Node* BuildFloat64ToWasm(Node* value, wasm::ValueType type) {
-    switch (type) {
-      case wasm::kWasmI32:
+    switch (type.type()) {
+      case wasm::ValueType::kI32:
         return graph()->NewNode(mcgraph()->machine()->TruncateFloat64ToWord32(),
                                 value);
-      case wasm::kWasmF32:
+      case wasm::ValueType::kF32:
         return graph()->NewNode(
             mcgraph()->machine()->TruncateFloat64ToFloat32(), value);
-      case wasm::kWasmF64:
+      case wasm::ValueType::kF64:
         return value;
       default:
         UNREACHABLE();
@@ -5487,12 +5482,12 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
   }
 
   Node* BuildSmiToWasm(Node* smi, wasm::ValueType type) {
-    switch (type) {
-      case wasm::kWasmI32:
+    switch (type.type()) {
+      case wasm::ValueType::kI32:
         return BuildChangeSmiToInt32(smi);
-      case wasm::kWasmF32:
+      case wasm::ValueType::kF32:
         return BuildChangeSmiToFloat32(smi);
-      case wasm::kWasmF64:
+      case wasm::ValueType::kF64:
         return BuildChangeSmiToFloat64(smi);
       default:
         UNREACHABLE();
@@ -5500,12 +5495,12 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
   }
 
   Node* FromJS(Node* input, Node* js_context, wasm::ValueType type) {
-    switch (type) {
-      case wasm::kWasmAnyRef:
-      case wasm::kWasmExnRef:
+    switch (type.type()) {
+      case wasm::ValueType::kAnyRef:
+      case wasm::ValueType::kExnRef:
         return input;
 
-      case wasm::kWasmNullRef: {
+      case wasm::ValueType::kNullRef: {
         Node* check = graph()->NewNode(mcgraph()->machine()->WordEqual(), input,
                                        RefNull());
 
@@ -5524,7 +5519,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         return input;
       }
 
-      case wasm::kWasmFuncRef: {
+      case wasm::ValueType::kFuncRef: {
         Node* check =
             BuildChangeSmiToInt32(SetEffect(BuildCallToRuntimeWithContext(
                 Runtime::kWasmIsValidFuncRefValue, js_context, &input, 1)));
@@ -5544,7 +5539,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         return input;
       }
 
-      case wasm::kWasmI64:
+      case wasm::ValueType::kI64:
         // i64 values can only come from BigInt.
         DCHECK(enabled_features_.has_bigint());
         return BuildChangeBigIntToInt64(input, js_context);
@@ -5569,8 +5564,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     auto smi_to_wasm = gasm_->MakeLabel(MachineRepresentation::kTaggedSigned);
     auto call_to_number =
         gasm_->MakeDeferredLabel(MachineRepresentation::kTaggedPointer);
-    auto done =
-        gasm_->MakeLabel(wasm::ValueTypes::MachineRepresentationFor(type));
+    auto done = gasm_->MakeLabel(type.GetMachineRepresentation());
 
     // Branch to smi conversion or the ToNumber call.
     gasm_->Branch(BuildTestSmi(input), &smi_to_wasm, &call_to_number, input);
@@ -5999,11 +5993,11 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     // Store arguments on our stack, then align the stack for calling to C.
     int param_bytes = 0;
     for (wasm::ValueType type : sig_->parameters()) {
-      param_bytes += wasm::ValueTypes::MemSize(type);
+      param_bytes += type.ElementSizeInBytes();
     }
     int return_bytes = 0;
     for (wasm::ValueType type : sig_->returns()) {
-      return_bytes += wasm::ValueTypes::MemSize(type);
+      return_bytes += type.ElementSizeInBytes();
     }
 
     int stack_slot_bytes = std::max(param_bytes, return_bytes);
@@ -6022,7 +6016,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
       SetEffect(graph()->NewNode(GetSafeStoreOperator(offset, type), values,
                                  Int32Constant(offset), Param(i + 1), effect(),
                                  control()));
-      offset += wasm::ValueTypes::ElementSizeInBytes(type);
+      offset += type.ElementSizeInBytes();
     }
     // The function is passed as the last parameter, after WASM arguments.
     Node* function_node = Param(param_count + 1);
@@ -6091,7 +6085,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
             graph()->NewNode(GetSafeLoadOperator(offset, type), values,
                              Int32Constant(offset), effect(), control()));
         returns[i] = val;
-        offset += wasm::ValueTypes::ElementSizeInBytes(type);
+        offset += type.ElementSizeInBytes();
       }
       Return(VectorOf(returns));
     }
@@ -6111,13 +6105,13 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     // Compute size for the argument buffer.
     int args_size_bytes = 0;
     for (wasm::ValueType type : sig_->parameters()) {
-      args_size_bytes += wasm::ValueTypes::ElementSizeInBytes(type);
+      args_size_bytes += type.ElementSizeInBytes();
     }
 
     // The return value is also passed via this buffer:
     int return_size_bytes = 0;
     for (wasm::ValueType type : sig_->returns()) {
-      return_size_bytes += wasm::ValueTypes::ElementSizeInBytes(type);
+      return_size_bytes += type.ElementSizeInBytes();
     }
 
     // Get a stack slot for the arguments.
@@ -6136,7 +6130,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
       SetEffect(graph()->NewNode(GetSafeStoreOperator(offset, type), arg_buffer,
                                  Int32Constant(offset), Param(i + 1), effect(),
                                  control()));
-      offset += wasm::ValueTypes::ElementSizeInBytes(type);
+      offset += type.ElementSizeInBytes();
     }
     DCHECK_EQ(args_size_bytes, offset);
 
@@ -6163,7 +6157,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
             graph()->NewNode(GetSafeLoadOperator(offset, type), arg_buffer,
                              Int32Constant(offset), effect(), control()));
         returns[i] = val;
-        offset += wasm::ValueTypes::ElementSizeInBytes(type);
+        offset += type.ElementSizeInBytes();
       }
       Return(VectorOf(returns));
     }
@@ -6287,7 +6281,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
           graph()->NewNode(GetSafeLoadOperator(offset, type), arg_buffer,
                            Int32Constant(offset), effect(), control()));
       args[pos++] = arg_load;
-      offset += wasm::ValueTypes::ElementSizeInBytes(type);
+      offset += type.ElementSizeInBytes();
     }
 
     args[pos++] = effect();
@@ -6320,7 +6314,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
       SetEffect(graph()->NewNode(GetSafeStoreOperator(offset, type), arg_buffer,
                                  Int32Constant(offset), value, effect(),
                                  control()));
-      offset += wasm::ValueTypes::ElementSizeInBytes(type);
+      offset += type.ElementSizeInBytes();
       pos++;
     }
 
@@ -7057,16 +7051,14 @@ CallDescriptor* GetWasmCallDescriptor(
   // during frame iteration.
   const size_t parameter_count = fsig->parameter_count();
   for (size_t i = 0; i < parameter_count; i++) {
-    MachineRepresentation param =
-        wasm::ValueTypes::MachineRepresentationFor(fsig->GetParam(i));
+    MachineRepresentation param = fsig->GetParam(i).GetMachineRepresentation();
     // Skip tagged parameters (e.g. any-ref).
     if (IsAnyTagged(param)) continue;
     auto l = params.Next(param);
     locations.AddParamAt(i + param_offset, l);
   }
   for (size_t i = 0; i < parameter_count; i++) {
-    MachineRepresentation param =
-        wasm::ValueTypes::MachineRepresentationFor(fsig->GetParam(i));
+    MachineRepresentation param = fsig->GetParam(i).GetMachineRepresentation();
     // Skip untagged parameters.
     if (!IsAnyTagged(param)) continue;
     auto l = params.Next(param);
@@ -7091,8 +7083,7 @@ CallDescriptor* GetWasmCallDescriptor(
 
   const int return_count = static_cast<int>(locations.return_count_);
   for (int i = 0; i < return_count; i++) {
-    MachineRepresentation ret =
-        wasm::ValueTypes::MachineRepresentationFor(fsig->GetReturn(i));
+    MachineRepresentation ret = fsig->GetReturn(i).GetMachineRepresentation();
     auto l = rets.Next(ret);
     locations.AddReturn(l);
   }
