@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "d31730f4_b8adf1ca",
+        "filename": "src/diagnostics/code-tracer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-03-06T16:51:40Z",
+      "side": 1,
+      "message": "Thanks! I fixed it so we print a message if we are using the wrong path. Though on Android I don\u0027t see this message neither on logcat nor on the stdout. It just prints that: \nsignal 4 (SIGILL), code 1 (ILL_ILLOPC), fault addr 0xc2fff61a without the actual message. I guess it is OK for now.",
+      "parentUuid": "8bf8172b_c43250a5",
+      "revId": "66583b15bc8cd4331dd71c0ce86a945250cbbbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4577c8cd_e250b26d",
         "filename": "src/diagnostics/code-tracer.h",
         "patchSetId": 5
@@ -140,6 +158,24 @@
       "revId": "66583b15bc8cd4331dd71c0ce86a945250cbbbd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2be09d4_5c3d974d",
+        "filename": "src/diagnostics/code-tracer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-03-06T16:51:40Z",
+      "side": 1,
+      "message": "Done. Removed the default directory and added a CHECK.",
+      "parentUuid": "b42c30df_42852145",
+      "revId": "66583b15bc8cd4331dd71c0ce86a945250cbbbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
