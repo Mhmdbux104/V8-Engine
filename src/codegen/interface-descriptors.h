@@ -90,6 +90,11 @@ namespace internal {
   V(TypeConversionStackParameter)     \
   V(Typeof)                           \
   V(Void)                             \
+  V(WasmInt32ToNumber)                \
+  V(WasmNumberToInt32)                \
+  V(WasmFloat64ToNumber)              \
+  V(WasmNumberToFloat64)              \
+  V(WasmCStringToString)              \
   V(WasmAtomicNotify)                 \
   V(WasmI32AtomicWait)                \
   V(WasmI64AtomicWait)                \
@@ -1279,6 +1284,46 @@ class RunMicrotasksDescriptor final : public CallInterfaceDescriptor {
   DECLARE_DESCRIPTOR(RunMicrotasksDescriptor, CallInterfaceDescriptor)
 
   static Register MicrotaskQueueRegister();
+};
+
+class WasmInt32ToNumberDescriptor final : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS_NO_CONTEXT(kValue)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::AnyTagged(),  // result 1
+                                    MachineType::Int32())      // value
+  DECLARE_DESCRIPTOR(WasmInt32ToNumberDescriptor, CallInterfaceDescriptor)
+};
+
+class WasmNumberToInt32Descriptor final : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS_NO_CONTEXT(kValue)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::Int32(),      // result 1
+                                    MachineType::AnyTagged())  // value
+  DECLARE_DESCRIPTOR(WasmNumberToInt32Descriptor, CallInterfaceDescriptor)
+};
+
+class WasmFloat64ToNumberDescriptor final : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS_NO_CONTEXT(kValue)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::AnyTagged(),  // result 1
+                                    MachineType::Float64())    // value
+  DECLARE_DESCRIPTOR(WasmFloat64ToNumberDescriptor, CallInterfaceDescriptor)
+};
+
+class WasmNumberToFloat64Descriptor final : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS_NO_CONTEXT(kValue)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::Float64(),    // result 1
+                                    MachineType::AnyTagged())  // value
+  DECLARE_DESCRIPTOR(WasmNumberToFloat64Descriptor, CallInterfaceDescriptor)
+};
+
+class WasmCStringToStringDescriptor : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS_NO_CONTEXT(kPointer, kLength)
+  DEFINE_PARAMETER_TYPES(MachineType::IntPtr(),  // kPointer,
+                         MachineType::Int32())   // kLength
+  DECLARE_DESCRIPTOR(WasmCStringToStringDescriptor, CallInterfaceDescriptor)
 };
 
 class WasmMemoryGrowDescriptor final : public CallInterfaceDescriptor {
