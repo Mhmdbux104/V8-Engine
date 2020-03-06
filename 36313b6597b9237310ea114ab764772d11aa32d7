@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bd7a6fa_629746d8",
+        "filename": "test/debugger/debug/wasm/debug-enabled-tier-down-wasm.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-06T09:10:20Z",
+      "side": 1,
+      "message": "Please rename this (\"num_liftoff_functions\" or similar), and move the declaration inside the loop.\nAlso, please add a comment saying why we need to loop.",
+      "revId": "36313b6597b9237310ea114ab764772d11aa32d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3fcda0e_11ff68e6",
+        "filename": "test/debugger/debug/wasm/debug-enabled-tier-down-wasm.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-06T09:10:20Z",
+      "side": 1,
+      "message": "This statement is unreachable.",
+      "revId": "36313b6597b9237310ea114ab764772d11aa32d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9285c280_acafcf90",
+        "filename": "test/mjsunit/wasm/tier-down-to-liftoff.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-06T09:10:20Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "36313b6597b9237310ea114ab764772d11aa32d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
