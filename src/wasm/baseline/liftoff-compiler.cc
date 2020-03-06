@@ -2757,9 +2757,54 @@ class LiftoffCompiler {
     unsupported(decoder, kBulkMemory, "data.drop");
   }
   void MemoryCopy(FullDecoder* decoder,
-                  const MemoryCopyImmediate<validate>& imm, const Value& dst,
-                  const Value& src, const Value& size) {
-    unsupported(decoder, kBulkMemory, "memory.copy");
+                  const MemoryCopyImmediate<validate>& imm, const Value&,
+                  const Value&, const Value&) {
+    LiftoffRegList pinned;
+    LiftoffRegister size = pinned.set(__ PopToRegister());
+    LiftoffRegister src = pinned.set(__ PopToRegister(pinned));
+    LiftoffRegister dst = pinned.set(__ PopToRegister(pinned));
+
+    Label* trap_label = AddOutOfLineTrap(
+        decoder->position(), WasmCode::kThrowWasmTrapMemOutOfBounds);
+
+    // Bounds checks.
+    Register mem_size = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
+    LOAD_INSTANCE_FIELD(mem_size, MemorySize, kSystemPointerSize);
+    // Trap if src > mem_size.
+    __ emit_cond_jump(kUnsignedGreaterThan, trap_label,
+                      LiftoffAssembler::kWasmIntPtr, src.gp(), mem_size);
+    // Trap if dst > mem_size.
+    __ emit_cond_jump(kUnsignedGreaterThan, trap_label,
+                      LiftoffAssembler::kWasmIntPtr, dst.gp(), mem_size);
+    // Trap if (mem_size - src) > size.
+    Register diff_src = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
+    __ emit_i32_sub(diff_src, mem_size, src.gp());
+    __ emit_cond_jump(kUnsignedGreaterThan, trap_label,
+                      LiftoffAssembler::kWasmIntPtr, size.gp(), diff_src);
+
+    // For dst we can reuse the mem_size register store {mem_size - dst}.
+    __ emit_i32_sub(mem_size, mem_size, dst.gp());
+    Register diff_dst = mem_size;
+    mem_size = no_reg;
+    // Trap if (mem_size - dst) > size.
+    __ emit_cond_jump(kUnsignedGreaterThan, trap_label,
+                      LiftoffAssembler::kWasmIntPtr, size.gp(), diff_dst);
+
+    // Load the effective source and destination into {dst_reg} and {src_reg}.
+    Register dst_reg = diff_dst;
+    diff_dst = no_reg;
+    Register src_reg = diff_src;
+    diff_src = no_reg;
+    LOAD_INSTANCE_FIELD(dst_reg, MemoryStart, kSystemPointerSize);
+    __ emit_ptrsize_add(src_reg, dst_reg, src.gp());
+    __ emit_ptrsize_add(dst_reg, dst_reg, dst.gp());
+
+    ExternalReference ext_ref = ExternalReference::wasm_memory_copy();
+    ValueType sig_reps[] = {kPointerValueType, kPointerValueType, kWasmI32};
+    FunctionSig sig(0, 3, sig_reps);
+    LiftoffRegister args[] = {LiftoffRegister(dst_reg),
+                              LiftoffRegister(src_reg), size};
+    GenerateCCall(&dst, &sig, kWasmStmt, args, ext_ref);
   }
   void MemoryFill(FullDecoder* decoder,
                   const MemoryIndexImmediate<validate>& imm, const Value& dst,
