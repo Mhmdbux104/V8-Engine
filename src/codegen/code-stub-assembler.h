@@ -2396,11 +2396,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Int32T> TruncateHeapNumberValueToWord32(TNode<HeapNumber> object);
 
   // Conversions.
-  void TryHeapNumberToSmi(TNode<HeapNumber> number, TVariable<Smi>* output,
-                          Label* if_smi);
-  void TryFloat64ToSmi(TNode<Float64T> number, TVariable<Smi>* output,
-                       Label* if_smi);
-  TNode<Number> ChangeFloat64ToTagged(SloppyTNode<Float64T> value);
+  void TryHeapNumberToSmi(TNode<HeapNumber> number, Float64ZeroMode zero_mode,
+                          TVariable<Smi>* output, Label* if_smi);
+  TNode<Smi> TryInt32ToSmi(TNode<Int32T> value, Label* if_overflow);
   TNode<Number> ChangeInt32ToTagged(SloppyTNode<Int32T> value);
   TNode<Number> ChangeUint32ToTagged(SloppyTNode<Uint32T> value);
   TNode<Number> ChangeUintPtrToTagged(TNode<UintPtrT> value);

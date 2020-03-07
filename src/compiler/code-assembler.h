@@ -371,6 +371,8 @@ TNode<Float64T> Float64Add(TNode<Float64T> a, TNode<Float64T> b);
 // a CodeAssemblerState instance.
 class V8_EXPORT_PRIVATE CodeAssembler {
  public:
+  enum Float64ZeroMode { kPreserveMinusZero, kTruncateMinusZero };
+
   explicit CodeAssembler(CodeAssemblerState* state) : state_(state) {}
   ~CodeAssembler();
 

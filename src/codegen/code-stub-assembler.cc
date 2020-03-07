@@ -5242,61 +5242,26 @@ TNode<Int32T> CodeStubAssembler::TruncateHeapNumberValueToWord32(
 }
 
 void CodeStubAssembler::TryHeapNumberToSmi(TNode<HeapNumber> number,
+                                           Float64ZeroMode zero_mode,
                                            TVariable<Smi>* var_result_smi,
                                            Label* if_smi) {
   TNode<Float64T> value = LoadHeapNumberValue(number);
-  TryFloat64ToSmi(value, var_result_smi, if_smi);
-}
-
-void CodeStubAssembler::TryFloat64ToSmi(TNode<Float64T> value,
-                                        TVariable<Smi>* var_result_smi,
-                                        Label* if_smi) {
-  TNode<Int32T> value32 = RoundFloat64ToInt32(value);
-  TNode<Float64T> value64 = ChangeInt32ToFloat64(value32);
-
-  Label if_int32(this), if_heap_number(this, Label::kDeferred);
-
-  GotoIfNot(Float64Equal(value, value64), &if_heap_number);
-  GotoIfNot(Word32Equal(value32, Int32Constant(0)), &if_int32);
-  Branch(Int32LessThan(UncheckedCast<Int32T>(Float64ExtractHighWord32(value)),
-                       Int32Constant(0)),
-         &if_heap_number, &if_int32);
-
-  TVARIABLE(Number, var_result);
-  BIND(&if_int32);
-  {
-    if (SmiValuesAre32Bits()) {
-      *var_result_smi = SmiTag(ChangeInt32ToIntPtr(value32));
-    } else {
-      DCHECK(SmiValuesAre31Bits());
-      TNode<PairT<Int32T, BoolT>> pair = Int32AddWithOverflow(value32, value32);
-      TNode<BoolT> overflow = Projection<1>(pair);
-      GotoIf(overflow, &if_heap_number);
-      *var_result_smi =
-          BitcastWordToTaggedSigned(ChangeInt32ToIntPtr(Projection<0>(pair)));
-    }
-    Goto(if_smi);
-  }
+  Label if_heap_number(this, Label::kDeferred);
+  *var_result_smi = TryFloat64ToSmi(value, zero_mode, &if_heap_number);
+  Goto(if_smi);
   BIND(&if_heap_number);
 }
 
-TNode<Number> CodeStubAssembler::ChangeFloat64ToTagged(
-    SloppyTNode<Float64T> value) {
-  Label if_smi(this), done(this);
-  TVARIABLE(Smi, var_smi_result);
-  TVARIABLE(Number, var_result);
-  TryFloat64ToSmi(value, &var_smi_result, &if_smi);
-
-  var_result = AllocateHeapNumberWithValue(value);
-  Goto(&done);
-
-  BIND(&if_smi);
-  {
-    var_result = var_smi_result.value();
-    Goto(&done);
+TNode<Smi> CodeStubAssembler::TryInt32ToSmi(TNode<Int32T> value,
+                                            Label* if_overflow) {
+  if (SmiValuesAre32Bits()) {
+    return SmiTag(ChangeInt32ToIntPtr(value));
   }
-  BIND(&done);
-  return var_result.value();
+  DCHECK(SmiValuesAre31Bits());
+  TNode<PairT<Int32T, BoolT>> pair = Int32AddWithOverflow(value, value);
+  TNode<BoolT> overflow = Projection<1>(pair);
+  GotoIf(overflow, if_overflow);
+  return BitcastWordToTaggedSigned(ChangeInt32ToIntPtr(Projection<0>(pair)));
 }
 
 TNode<Number> CodeStubAssembler::ChangeInt32ToTagged(
@@ -6826,8 +6791,11 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input,
   {
     Comment("NumberToString - HeapNumber");
     TNode<HeapNumber> heap_number_input = CAST(input);
-    // Try normalizing the HeapNumber.
-    TryHeapNumberToSmi(heap_number_input, &smi_input, &if_smi);
+    // Try normalizing the HeapNumber. Even though toString semantics does not
+    // need to preserve -0, truncating it would result in diverging from the
+    // runtime version of NumberToString's handling of the number string cache.
+    TryHeapNumberToSmi(heap_number_input, Float64ZeroMode::kPreserveMinusZero,
+                       &smi_input, &if_smi);
 
     // Make a hash from the two 32-bit values of the double.
     TNode<Int32T> low =
@@ -7247,7 +7215,8 @@ TNode<Number> CodeStubAssembler::ToUint32(SloppyTNode<Context> context,
       x = Float64Add(x, float_two_32);
       x = Float64Mod(x, float_two_32);
 
-      const TNode<Number> result = ChangeFloat64ToTagged(x);
+      const TNode<Number> result =
+          ChangeFloat64ToTagged(x, Float64ZeroMode::kTruncateMinusZero);
       var_result.Bind(result);
       Goto(&out);
     }
@@ -12311,7 +12280,8 @@ TNode<Number> CodeStubAssembler::NumberAdd(SloppyTNode<Number> a,
   BIND(&float_add);
   {
     var_result = ChangeFloat64ToTagged(
-        Float64Add(ChangeNumberToFloat64(a), ChangeNumberToFloat64(b)));
+        Float64Add(ChangeNumberToFloat64(a), ChangeNumberToFloat64(b)),
+        Float64ZeroMode::kPreserveMinusZero);
     Goto(&end);
   }
 
@@ -12333,7 +12303,8 @@ TNode<Number> CodeStubAssembler::NumberSub(SloppyTNode<Number> a,
   BIND(&float_sub);
   {
     var_result = ChangeFloat64ToTagged(
-        Float64Sub(ChangeNumberToFloat64(a), ChangeNumberToFloat64(b)));
+        Float64Sub(ChangeNumberToFloat64(a), ChangeNumberToFloat64(b)),
+        Float64ZeroMode::kPreserveMinusZero);
     Goto(&end);
   }
 

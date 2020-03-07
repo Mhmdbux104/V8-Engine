@@ -354,7 +354,10 @@ TF_BUILTIN(ToLength, CodeStubAssembler) {
 
       // Round the {len} towards -Infinity.
       TNode<Float64T> value = Float64Floor(len_value);
-      TNode<Number> result = ChangeFloat64ToTagged(value);
+
+      // Skip the extra branch required to preserve -0.
+      TNode<Number> result =
+          ChangeFloat64ToTagged(value, Float64ZeroMode::kTruncateMinusZero);
       Return(result);
     }
 
