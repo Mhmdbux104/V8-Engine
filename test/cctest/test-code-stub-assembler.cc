@@ -9,6 +9,7 @@
 #include "src/builtins/builtins-promise-gen.h"
 #include "src/builtins/builtins-promise.h"
 #include "src/builtins/builtins-string-gen.h"
+#include "src/builtins/builtins-wasm-gen.h"
 #include "src/codegen/code-factory.h"
 #include "src/codegen/code-stub-assembler.h"
 #include "src/compiler/node.h"
@@ -3708,6 +3709,110 @@ TEST(InstructionSchedulingCallerSavedRegisters) {
   CHECK_EQ(result.ToHandleChecked()->Number(), 13);
 
   FLAG_turbo_instruction_scheduling = old_turbo_instruction_scheduling;
+}
+
+TEST(WasmInt32ToNumber) {
+  Isolate* isolate(CcTest::InitIsolateOnce());
+
+  int32_t test_values[] = {
+    // Smi values.
+    1,
+    0,
+    -1,
+    kSmiMaxValue,
+    kSmiMinValue,
+  // Test integers that can't be Smis (only possible if Smis are 31 bits).
+#if defined(V8_HOST_ARCH_32_BIT) || defined(V8_31BIT_SMIS_ON_64BIT_ARCH)
+    kSmiMaxValue + 1,
+    kSmiMinValue - 1,
+#endif
+  };
+
+  const int kNumParams = 1;
+  for (size_t i = 0; i < arraysize(test_values); ++i) {
+    int32_t test_value = test_values[i];
+    CodeAssemblerTester asm_tester(isolate, kNumParams);
+    WasmBuiltinsAssembler m(asm_tester.state());
+    Node* context = m.Parameter(kNumParams + 1);
+    const TNode<Int32T> arg = m.Int32Constant(test_value);
+    const TNode<Object> call_result =
+        m.CallBuiltin(Builtins::kWasmInt32ToNumber, context, arg);
+    m.Return(call_result);
+
+    FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
+    Handle<Object> result = ft.Call().ToHandleChecked();
+    CHECK(result->IsNumber());
+    Handle<Object> expected(isolate->factory()->NewNumber(test_value));
+    CHECK(result->StrictEquals(*expected));
+    CHECK_EQ(result->IsSmi(), expected->IsSmi());
+  }
+}
+
+TEST(WasmFloat64ToNumber) {
+  Isolate* isolate(CcTest::InitIsolateOnce());
+
+  double test_values[] = {
+      // Smi values.
+      1,
+      0,
+      -1,
+      kSmiMaxValue,
+      kSmiMinValue,
+      // Non-Smi values.
+      -0.0,
+      1.5,
+      std::numeric_limits<double>::quiet_NaN(),
+      std::numeric_limits<double>::infinity(),
+  };
+
+  const int kNumParams = 1;
+  for (size_t i = 0; i < arraysize(test_values); ++i) {
+    double test_value = test_values[i];
+    CodeAssemblerTester asm_tester(isolate, kNumParams);
+    WasmBuiltinsAssembler m(asm_tester.state());
+    Node* context = m.Parameter(kNumParams + 1);
+    const TNode<Float64T> arg = m.Float64Constant(test_value);
+    const TNode<Object> call_result =
+        m.CallBuiltin(Builtins::kWasmFloat64ToNumber, context, arg);
+    m.Return(call_result);
+
+    FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
+    Handle<Object> result = ft.Call().ToHandleChecked();
+    CHECK(result->IsNumber());
+    Handle<Object> expected(isolate->factory()->NewNumber(test_value));
+    CHECK(result->StrictEquals(*expected) ||
+          (std::isnan(test_value) && std::isnan(result->Number())));
+    CHECK_EQ(result->IsSmi(), expected->IsSmi());
+  }
+}
+
+TEST(WasmCStringToString) {
+  Isolate* isolate(CcTest::InitIsolateOnce());
+
+  const char* test_values[] = {"",  // empty string
+                               "Hello World!"};
+
+  const int kNumParams = 2;
+  for (size_t i = 0; i < arraysize(test_values); ++i) {
+    const char* test_value = test_values[i];
+    CodeAssemblerTester asm_tester(isolate, kNumParams);
+    WasmBuiltinsAssembler m(asm_tester.state());
+    Node* context = m.Parameter(kNumParams + 1);
+    const TNode<IntPtrT> arg0 =
+        m.IntPtrConstant(reinterpret_cast<intptr_t>(test_value));
+    const TNode<Int32T> arg1 =
+        m.Int32Constant(static_cast<int32_t>(strlen(test_value)));
+    const TNode<Object> call_result =
+        m.CallBuiltin(Builtins::kWasmCStringToString, context, arg0, arg1);
+    m.Return(call_result);
+
+    FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
+    Handle<Object> result = ft.Call().ToHandleChecked();
+    CHECK(result->IsString());
+    Handle<String> expected =
+        isolate->factory()->NewStringFromAsciiChecked(test_value);
+    CHECK(String::Equals(isolate, Handle<String>::cast(result), expected));
+  }
 }
 
 }  // namespace compiler

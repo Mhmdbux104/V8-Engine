@@ -2374,6 +2374,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                           TVariable<BigInt>* var_maybe_bigint,
                                           TVariable<Smi>* var_feedback);
 
+  // Truncate a Number to an Int32.
+  TNode<Int32T> TruncateNumberToWord32(TNode<Number> value);
   // Truncate the floating point value of a HeapNumber to an Int32.
   TNode<Int32T> TruncateHeapNumberValueToWord32(TNode<HeapNumber> object);
 
@@ -3141,11 +3143,16 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                   TNode<HeapObject> heap_obj,
                                   Label* if_iteratorundefined);
 
+  template <class T, class... TArgs>
+  TNode<T> CallBuiltin(Builtins::Name id, SloppyTNode<Object> context,
+                       TArgs... args) {
+    return CallStub<T>(Builtins::CallableFor(isolate(), id), context, args...);
+  }
+
   template <class... TArgs>
   TNode<Object> CallBuiltin(Builtins::Name id, SloppyTNode<Object> context,
                             TArgs... args) {
-    return CallStub<Object>(Builtins::CallableFor(isolate(), id), context,
-                            args...);
+    return CallBuiltin<Object>(id, context, args...);
   }
 
   template <class... TArgs>

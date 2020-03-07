@@ -18,7 +18,12 @@ namespace compiler {
 namespace {
 
 inline LinkageLocation regloc(Register reg, MachineType type) {
-  return LinkageLocation::ForRegister(reg.code(), type);
+  int reg_code = reg.code();
+#if V8_TARGET_ARCH_IA32
+  // Skip xmm0, which is not allocatable on x86.
+  if (IsFloatingPoint(type.representation())) reg_code += 1;
+#endif
+  return LinkageLocation::ForRegister(reg_code, type);
 }
 
 }  // namespace
