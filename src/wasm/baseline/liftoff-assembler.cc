@@ -22,6 +22,11 @@ namespace wasm {
 
 using VarState = LiftoffAssembler::VarState;
 
+#if V8_CC_GNU && !defined(__clang__)
+// GCC wants this.
+constexpr ValueType LiftoffAssembler::kWasmIntPtr;
+#endif
+
 namespace {
 
 class StackTransferRecipe {
@@ -922,7 +927,7 @@ void LiftoffAssembler::set_num_locals(uint32_t num_locals) {
 }
 
 std::ostream& operator<<(std::ostream& os, VarState slot) {
-  os << ValueTypes::TypeName(slot.type()) << ":";
+  os << slot.type().TypeName() << ":";
   switch (slot.loc()) {
     case VarState::kStack:
       return os << "s";
