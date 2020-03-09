@@ -93,6 +93,30 @@
       "revId": "79ac8237b583edfab192958f70943a2b0b9e0021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8173105c_31cda53b",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2641,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-03-09T09:45:56Z",
+      "side": 1,
+      "message": "Yes, it would be good for performance if we didn\u0027t insert a deopt point here, and also better for correctness so we notice if the CheckBounds fires. Perhaps we could have a flag on CheckBounds to force it being lowered to a crash...",
+      "parentUuid": "8ac0c1b5_92aaf765",
+      "range": {
+        "startLine": 2640,
+        "startChar": 44,
+        "endLine": 2641,
+        "endChar": 21
+      },
+      "revId": "79ac8237b583edfab192958f70943a2b0b9e0021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
