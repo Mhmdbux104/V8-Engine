@@ -3972,6 +3972,10 @@ void ImplementationVisitor::GenerateClassDefinitions(
                            << ", SKIP_WRITE_BARRIER";
             } else {
               factory_impl << f.name_and_type.name;
+              if (f.aggregate == TypeOracle::GetFixedArrayBaseType() &&
+                  f.name_and_type.name == "length") {
+                factory_impl << ".value()";
+              }
             }
             factory_impl << ");\n";
           }
