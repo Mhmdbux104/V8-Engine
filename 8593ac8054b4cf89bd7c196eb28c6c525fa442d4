@@ -22,6 +22,30 @@
       "revId": "8593ac8054b4cf89bd7c196eb28c6c525fa442d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cddf22c_a7d27328",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-03-09T08:33:57Z",
+      "side": 1,
+      "message": "I changed the order to trigger the bug that the generated C++ definitions were order-dependant. In other words, with this order, the old CL put the subclass before the baseclass in the C++ header, leading to compile errors.",
+      "parentUuid": "97355974_b3d38c06",
+      "range": {
+        "startLine": 1136,
+        "startChar": 0,
+        "endLine": 1136,
+        "endChar": 0
+      },
+      "revId": "8593ac8054b4cf89bd7c196eb28c6c525fa442d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
