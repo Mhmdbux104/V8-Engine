@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97355974_b3d38c06",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2020-03-09T07:53:24Z",
+      "side": 1,
+      "message": "Just curious, why did  you change the order of the classes here?",
+      "range": {
+        "startLine": 1136,
+        "startChar": 0,
+        "endLine": 1136,
+        "endChar": 0
+      },
+      "revId": "8593ac8054b4cf89bd7c196eb28c6c525fa442d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
