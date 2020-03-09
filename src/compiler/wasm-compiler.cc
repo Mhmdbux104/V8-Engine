@@ -5012,10 +5012,15 @@ Node* WasmGraphBuilder::MemoryFill(Node* dst, Node* value, Node* size,
 
   Node* function = graph()->NewNode(mcgraph()->common()->ExternalConstant(
       ExternalReference::wasm_memory_fill()));
-  MachineType sig_types[] = {MachineType::Pointer(), MachineType::Uint32(),
-                             MachineType::Uint32()};
-  MachineSignature sig(0, 3, sig_types);
-  return SetEffect(BuildCCall(&sig, function, dst, value, size));
+
+  Node* stack_slot = StoreArgsInStackSlot(
+      {MachineType::PointerRepresentation(), MachineRepresentation::kWord32,
+       MachineRepresentation::kWord32},
+      {dst, value, size});
+
+  MachineType sig_types[] = {MachineType::Pointer()};
+  MachineSignature sig(0, 1, sig_types);
+  return SetEffect(BuildCCall(&sig, function, stack_slot));
 }
 
 Node* WasmGraphBuilder::TableInit(uint32_t table_index,

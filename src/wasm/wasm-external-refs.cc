@@ -363,7 +363,7 @@ void memory_copy_wrapper(Address data) {
 // Asan on Windows triggers exceptions in this function that confuse the
 // WebAssembly trap handler, so Asan is disabled. See the comment on
 // memory_copy_wrapper above for more info.
-void memory_fill_wrapper(Address dst, uint32_t value, uint32_t size) {
+void memory_fill(Address dst, uint32_t value, uint32_t size) {
 #if defined(RESET_THREAD_IN_WASM_FLAG_FOR_ASAN_ON_WINDOWS)
   bool thread_was_in_wasm = trap_handler::IsThreadInWasm();
   if (thread_was_in_wasm) {
@@ -385,6 +385,14 @@ void memory_fill_wrapper(Address dst, uint32_t value, uint32_t size) {
     trap_handler::SetThreadInWasm();
   }
 #endif
+}
+
+void memory_fill_wrapper(Address data) {
+  Address dst = ReadUnalignedValue<Address>(data);
+  uint32_t value = ReadUnalignedValue<uint32_t>(data + sizeof(dst));
+  uint32_t size =
+      ReadUnalignedValue<uint32_t>(data + sizeof(dst) + sizeof(value));
+  memory_fill(dst, value, size);
 }
 
 static WasmTrapCallbackForTesting wasm_trap_callback_for_testing = nullptr;
