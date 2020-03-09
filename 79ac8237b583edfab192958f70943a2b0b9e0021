@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8f922b5b_e9cb129a",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2628,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-09T08:46:04Z",
+      "side": 1,
+      "message": "A few lines above we either do a CheckBounds or NumberToUint32 and use the result as index, assuming in the latter case that a negative index becomes out of bounds. I\u0027m not sure if that is correct (typed arrays can apparently have 2^32-1 elements), but it seems to be safe. We can followup on that.",
+      "parentUuid": "ba170c90_1f2fb286",
+      "range": {
+        "startLine": 2628,
+        "startChar": 45,
+        "endLine": 2628,
+        "endChar": 59
+      },
+      "revId": "79ac8237b583edfab192958f70943a2b0b9e0021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "261ae8ab_9e1a66b7",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-03-06T14:13:54Z",
       "side": 1,
       "message": "Does this always lower to a crashing CheckBounds?",
+      "range": {
+        "startLine": 2640,
+        "startChar": 44,
+        "endLine": 2641,
+        "endChar": 21
+      },
+      "revId": "79ac8237b583edfab192958f70943a2b0b9e0021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ac0c1b5_92aaf765",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2641,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-09T08:46:04Z",
+      "side": 1,
+      "message": "Case 1) NumberLessThan gets constant-folded to false.\nThen the CheckBounds disappears.\n\nCase 2) NumberLessThan gets constant-folded to true. Then either index.Max() \u003c length.Min(), or index or length are empty. Hence the CheckBounds gets lowered to an aborting CheckedUint32Bounds.\n\nCase 3) NumberLessThan does not get constant-folded.\nThen the CheckBounds will succeed.\n\nPerhaps you are suggesting to enforce the aborting semantics so that we avoid generating a deopt point in case (3)?",
+      "parentUuid": "261ae8ab_9e1a66b7",
       "range": {
         "startLine": 2640,
         "startChar": 44,
