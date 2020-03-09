@@ -2987,6 +2987,77 @@ LifetimePosition RegisterAllocator::FindOptimalSplitPos(LifetimePosition start,
       block->first_instruction_index());
 }
 
+LifetimePosition RegisterAllocator::FindOptimalSpillingPosEarly(
+    LiveRange* range, LifetimePosition pos, SpillMode spill_mode,
+    LiveRange** begin_spill_out) {
+  *begin_spill_out = range;
+  // TODO(herhut): Be more clever here as long as we do not move pos out of
+  // deferred code.
+  if (spill_mode == SpillMode::kSpillDeferred) return pos;
+  const InstructionBlock* block = GetInstructionBlock(code(), pos.Start());
+  const InstructionBlock* loop_header =
+      block->IsLoopHeader() ? block : GetContainingLoop(code(), block);
+  if (loop_header == nullptr) return pos;
+
+  if (data()->is_turbo_control_flow_aware_allocation()) {
+    while (loop_header != nullptr) {
+      // We are going to spill live range inside the loop.
+      // If possible try to move spilling position backwards to loop header.
+      // This will reduce number of memory moves on the back edge.
+      LifetimePosition loop_start = LifetimePosition::GapFromInstructionIndex(
+          loop_header->first_instruction_index());
+
+      for (LiveRange* header = range->TopLevel();
+           header != nullptr && header->Start() <= loop_start;
+           header = header->next()) {
+        if (!header->Covers(loop_start) || header->spilled()) {
+          continue;
+        }
+
+        LiveRange* check_use = header;
+        for (; check_use != nullptr && check_use->Start() < pos;
+             check_use = check_use->next()) {
+          UsePosition* next_use = check_use->NextRegisterPosition(loop_start);
+          // Must be <= since use pos can be in previous use interval
+          if (next_use != nullptr && next_use->pos() <= pos) {
+            return pos;
+          }
+        }
+        // No register beneficial use inside the loop before the pos.
+        *begin_spill_out = header;
+        pos = loop_start;
+        break;
+      }
+
+      // Try hoisting out to an outer loop.
+      loop_header = GetContainingLoop(code(), loop_header);
+    }
+  } else {
+    const UsePosition* prev_use =
+        range->PreviousUsePositionRegisterIsBeneficial(pos);
+
+    while (loop_header != nullptr) {
+      // We are going to spill live range inside the loop.
+      // If possible try to move spilling position backwards to loop header
+      // inside the current range. This will reduce number of memory moves on
+      // the back edge.
+      LifetimePosition loop_start = LifetimePosition::GapFromInstructionIndex(
+          loop_header->first_instruction_index());
+
+      if (range->Covers(loop_start)) {
+        if (prev_use == nullptr || prev_use->pos() < loop_start) {
+          // No register beneficial use inside the loop before the pos.
+          pos = loop_start;
+        }
+      }
+
+      // Try hoisting out to an outer loop.
+      loop_header = GetContainingLoop(code(), loop_header);
+    }
+  }
+  return pos;
+}
+
 LifetimePosition RegisterAllocator::FindOptimalSpillingPos(
     LiveRange* range, LifetimePosition pos, SpillMode spill_mode,
     LiveRange** begin_spill_out) {
@@ -4323,6 +4394,13 @@ void LinearScanAllocator::AllocateBlockedReg(LiveRange* current,
   if (register_use == nullptr) {
     // There is no use in the current live range that requires a register.
     // We can just spill it.
+    TRACE("No reg use, spill to end\n");
+    LiveRange* begin_spill = nullptr;
+    LifetimePosition spill_pos = FindOptimalSpillingPosEarly(
+        current, current->Start(), spill_mode, &begin_spill);
+    TRACE("Find previous spill_pos: %d\n", spill_pos.value());
+    MaybeSpillPreviousRanges(begin_spill, spill_pos, current);
+
     Spill(current, spill_mode);
     return;
   }

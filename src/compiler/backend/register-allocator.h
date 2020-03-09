@@ -1249,6 +1249,10 @@ class RegisterAllocator : public ZoneObject {
                                           LifetimePosition pos,
                                           SpillMode spill_mode,
                                           LiveRange** begin_spill_out);
+  LifetimePosition FindOptimalSpillingPosEarly(LiveRange* range,
+                                               LifetimePosition pos,
+                                               SpillMode spill_mode,
+                                               LiveRange** begin_spill_out);
 
   const ZoneVector<TopLevelLiveRange*>& GetFixedRegisters() const;
   const char* RegisterName(int allocation_index) const;
