@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fd55c1b6_4387bd0a",
+        "filename": "gni/v8.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-09T10:02:14Z",
+      "side": 1,
+      "message": "Sounds good, but gives:\n\nERROR at //gni/v8.gni:118:6: Undefined identifier\nif (!v8_enable_test_features) {\n     ^----------------------\n\nSo leaving as-is.",
+      "parentUuid": "1ce4f51b_9498d0bb",
+      "range": {
+        "startLine": 118,
+        "startChar": 5,
+        "endLine": 118,
+        "endChar": 13
+      },
+      "revId": "cd1b1c4767fc584c71f6f5958a81b533db139e5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d151635_c818a575",
         "filename": "src/numbers/conversions.cc",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "cd1b1c4767fc584c71f6f5958a81b533db139e5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "337faab1_d0512ece",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-09T10:02:14Z",
+      "side": 1,
+      "message": "This particular variable had the V8_STACK_UNINITIALIZED annotation, so there is effectively no change here. This particular variable is also not relevant for security; if there *were* an initialization bug here then you\u0027d get an incorrect string-to-number conversion, but not a security issue.",
+      "parentUuid": "4d151635_c818a575",
+      "revId": "cd1b1c4767fc584c71f6f5958a81b533db139e5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
