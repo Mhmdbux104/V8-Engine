@@ -75,7 +75,9 @@ void memory_copy_wrapper(Address data);
 
 void memory_copy(Address dst, Address src, uint32_t size);
 
-void memory_fill_wrapper(Address dst, uint32_t value, uint32_t size);
+void memory_fill_wrapper(Address data);
+
+void memory_fill(Address dst, uint32_t value, uint32_t size);
 
 using WasmTrapCallbackForTesting = void (*)();
 

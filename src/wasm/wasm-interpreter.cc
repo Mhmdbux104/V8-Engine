@@ -1866,7 +1866,7 @@ class ThreadImpl {
           DoTrap(kTrapMemOutOfBounds, pc);
           return false;
         }
-        memory_fill_wrapper(dst_addr, value, size);
+        memory_fill(dst_addr, value, size);
         return true;
       }
       case kExprTableInit: {
