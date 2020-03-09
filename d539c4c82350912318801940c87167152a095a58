@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aabe989_69f10b97",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-09T08:03:49Z",
+      "side": 1,
+      "message": "Please update before landing.",
+      "revId": "d539c4c82350912318801940c87167152a095a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4074e8d_9c2b733d",
+        "filename": "src/diagnostics/code-tracer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-09T08:03:49Z",
+      "side": 1,
+      "message": "code",
+      "range": {
+        "startLine": 31,
+        "startChar": 27,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "d539c4c82350912318801940c87167152a095a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf5e05cb_00133836",
+        "filename": "src/diagnostics/code-tracer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-09T08:03:49Z",
+      "side": 1,
+      "message": "traces",
+      "range": {
+        "startLine": 57,
+        "startChar": 38,
+        "endLine": 57,
+        "endChar": 43
+      },
+      "revId": "d539c4c82350912318801940c87167152a095a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c573c3c_fbe3d0eb",
+        "filename": "src/diagnostics/code-tracer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-09T08:03:49Z",
+      "side": 1,
+      "message": "Nit: DCHECK_NOT_NULL",
+      "range": {
+        "startLine": 69,
+        "startChar": 6,
+        "endLine": 69,
+        "endChar": 12
+      },
+      "revId": "d539c4c82350912318801940c87167152a095a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
