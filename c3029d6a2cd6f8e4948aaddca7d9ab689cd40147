@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "320e7e12_a3c619fc",
+        "filename": "src/compiler/backend/mips64/instruction-selector-mips64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2173,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-03-09T22:50:05Z",
+      "side": 1,
+      "message": "Thanks for the explanation. Would you like me to add all of that to this comment?",
+      "parentUuid": "f36950ae_0b5f3e62",
+      "range": {
+        "startLine": 2172,
+        "startChar": 0,
+        "endLine": 2173,
+        "endChar": 32
+      },
+      "revId": "c3029d6a2cd6f8e4948aaddca7d9ab689cd40147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "95643058_d8802e0e",
         "filename": "src/compiler/common-operator-reducer.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "c3029d6a2cd6f8e4948aaddca7d9ab689cd40147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9ea5518_47517ce3",
+        "filename": "src/compiler/common-operator-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-03-09T22:50:05Z",
+      "side": 1,
+      "message": "Good idea, thanks. Adding the loop here didn\u0027t seem to change the output as far as I could tell, so I think the reducer was revisiting these nodes already, but I think this is clearer and might be a little faster.",
+      "parentUuid": "95643058_d8802e0e",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 55
+      },
+      "revId": "c3029d6a2cd6f8e4948aaddca7d9ab689cd40147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
