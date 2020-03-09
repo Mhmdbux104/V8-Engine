@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "811ea0b3_11c202cd",
+        "filename": "test/inspector/debugger/wasm-name.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-09T18:47:12Z",
+      "side": 1,
+      "message": "I don\u0027t know how to test name for import function. Any suggestion?",
+      "revId": "1bebf8e76f2cdf435a9646837d7002be84eeec30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
