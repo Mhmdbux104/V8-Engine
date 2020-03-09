@@ -3644,7 +3644,12 @@ void ImplementationVisitor::GenerateClassDefinitions(
       header << "class " << type->GetGeneratedTNodeTypeName() << ";\n";
     }
 
-    std::unordered_set<const StructType*> structs_used_in_classes;
+    struct name_compare {
+      bool operator()(const StructType* lhs, const StructType* rhs) const {
+        return lhs->name() < rhs->name();
+      }
+    };
+    std::set<const StructType*, name_compare> structs_used_in_classes;
 
     for (const TypeAlias* alias : GlobalContext::GetClasses()) {
       const ClassType* type = ClassType::DynamicCast(alias->type());
