@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "add3b3c8_2be4f069",
+        "filename": "test/debugger/debug/wasm/debug-enabled-tier-down-wasm.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-03-09T06:52:11Z",
+      "side": 1,
+      "message": "super nit: I was confused, since checkTieredDown has an actual assert while checkTierdUp just busy waits until all functions are optimized again. Maybe \"waitForTieredUp\" or \"waitForAllFunctionsTieredUp\" would be better names? Wdyt?",
+      "range": {
+        "startLine": 26,
+        "startChar": 9,
+        "endLine": 26,
+        "endChar": 22
+      },
+      "revId": "9c2aa97ee5b2c442f818ef4d9e72201d09efd68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
