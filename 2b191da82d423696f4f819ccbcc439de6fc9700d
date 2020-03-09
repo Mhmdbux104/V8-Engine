@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f70b9d9_6da124ac",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-09T18:05:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a52520a_f65346ed",
+      "range": {
+        "startLine": 58,
+        "startChar": 11,
+        "endLine": 58,
+        "endChar": 17
+      },
+      "revId": "2b191da82d423696f4f819ccbcc439de6fc9700d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bd495d2_0b12b41a",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "b209397b_ac4d507a",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-09T18:05:34Z",
+      "side": 1,
+      "message": "As discussed offline: renamed to kind().",
+      "parentUuid": "8bd495d2_0b12b41a",
+      "revId": "2b191da82d423696f4f819ccbcc439de6fc9700d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90633e7e_ee600ab6",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 1
@@ -56,6 +98,24 @@
       "revId": "2b191da82d423696f4f819ccbcc439de6fc9700d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8eeaf86_321a0578",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-09T18:05:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90633e7e_ee600ab6",
+      "revId": "2b191da82d423696f4f819ccbcc439de6fc9700d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "811531e1_da6b9d58",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-09T18:05:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7288b8a_4cb212c8",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 8
+      },
+      "revId": "2b191da82d423696f4f819ccbcc439de6fc9700d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49304e80_23bee0e0",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 1
@@ -102,6 +186,30 @@
       "revId": "2b191da82d423696f4f819ccbcc439de6fc9700d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ee6ce4a_a101eefc",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-09T18:05:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49304e80_23bee0e0",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 15
+      },
+      "revId": "2b191da82d423696f4f819ccbcc439de6fc9700d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "c5a7252e_50db754f",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-09T18:05:34Z",
+      "side": 1,
+      "message": "Done (moved it to MachineType).",
+      "parentUuid": "561d925b_4d372d89",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 0
+      },
+      "revId": "2b191da82d423696f4f819ccbcc439de6fc9700d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bb01ec1_770606c1",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 1
@@ -142,6 +274,24 @@
       "revId": "2b191da82d423696f4f819ccbcc439de6fc9700d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9175670_d6f5d961",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-09T18:05:34Z",
+      "side": 1,
+      "message": "Yes, has no effect for now, but also doesn\u0027t hurt ({Type} is defined to be a uint8_t). Added the static_assert to document intention.",
+      "parentUuid": "6bb01ec1_770606c1",
+      "revId": "2b191da82d423696f4f819ccbcc439de6fc9700d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
