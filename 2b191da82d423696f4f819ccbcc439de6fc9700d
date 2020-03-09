@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a52520a_f65346ed",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-09T11:52:52Z",
+      "side": 1,
+      "message": "nit: \"inline\" is redundant here. All methods defined within the declaraion of a class are implicitly inline.",
+      "range": {
+        "startLine": 58,
+        "startChar": 11,
+        "endLine": 58,
+        "endChar": 17
+      },
+      "revId": "2b191da82d423696f4f819ccbcc439de6fc9700d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bd495d2_0b12b41a",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-09T11:52:52Z",
+      "side": 1,
+      "message": "As discussed, \"ValueType::type()\" is confusing. \"ValueType::value()\" is not that much better, but still somewhat better IMO. WDYT?",
+      "revId": "2b191da82d423696f4f819ccbcc439de6fc9700d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90633e7e_ee600ab6",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-09T11:52:52Z",
+      "side": 1,
+      "message": "Let\u0027s generally pass ValueType by value. I would assume that this method gets inlined in all cases, but we should showcase how we want ValueType to be used.",
+      "revId": "2b191da82d423696f4f819ccbcc439de6fc9700d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7288b8a_4cb212c8",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-09T11:52:52Z",
+      "side": 1,
+      "message": "Same as above: redundant \"inline\"",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 8
+      },
+      "revId": "2b191da82d423696f4f819ccbcc439de6fc9700d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49304e80_23bee0e0",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-09T11:52:52Z",
+      "side": 1,
+      "message": "Same as above: redundant \"inline\"",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 15
+      },
+      "revId": "2b191da82d423696f4f819ccbcc439de6fc9700d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "561d925b_4d372d89",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-09T11:52:52Z",
+      "side": 1,
+      "message": "Probably unrelated, but it seems like this does not belong here. Maybe leave a TODO to remove it?",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 0
+      },
+      "revId": "2b191da82d423696f4f819ccbcc439de6fc9700d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bb01ec1_770606c1",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-09T11:52:52Z",
+      "side": 1,
+      "message": "For now, the \": 8\" probably has no effect, right?\n\nWhat about adding instead:\nSTATIC_ASSERT(sizeof(ValueType) \u003c\u003d kUint32Size, \"ValueType is small and can be passed by value\");",
+      "revId": "2b191da82d423696f4f819ccbcc439de6fc9700d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
