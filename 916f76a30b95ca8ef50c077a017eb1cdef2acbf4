@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "546fe638_2681cfb7",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-09T13:31:35Z",
+      "side": 1,
+      "message": "If this is only needed for the DCHECK, I would rather drop it instead.",
+      "revId": "916f76a30b95ca8ef50c077a017eb1cdef2acbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c90ea42_c23fa742",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2725,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-09T13:31:35Z",
+      "side": 1,
+      "message": "The \"2\" is a magic constant here.\n\nWhat about:\nif (int missing_shift \u003d kSystemPointerSizeLog2 - ValueTypes::ElementSizeLog2Of(kWasmI32)) {\n  __ emit_i32_shl(seg_index, seg_index, missing_shift);\n}\n\nI admit that this style is not used much in v8, but it\u0027s explicitly recommended by the style guide.",
+      "revId": "916f76a30b95ca8ef50c077a017eb1cdef2acbf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
