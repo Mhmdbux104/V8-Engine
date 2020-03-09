@@ -80,6 +80,24 @@
       "revId": "c3029d6a2cd6f8e4948aaddca7d9ab689cd40147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7961bbd5_48d5b80d",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-09T14:09:18Z",
+      "side": 1,
+      "message": "LGTM, this wouldn\u0027t even compile without this fix.\nThe bug was introduced in https://crrev.com/c/1998082.\n\nWouldn\u0027t mind landing this as a separate CL, but I also don\u0027t mind if it\u0027s included in here.",
+      "parentUuid": "bb0698d9_74979c5a",
+      "revId": "c3029d6a2cd6f8e4948aaddca7d9ab689cd40147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
