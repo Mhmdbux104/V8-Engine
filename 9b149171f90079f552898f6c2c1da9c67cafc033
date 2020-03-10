@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78add6be_1f694c78",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1591,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-10T13:24:33Z",
+      "side": 1,
+      "message": "Update / remove TODO",
+      "revId": "9b149171f90079f552898f6c2c1da9c67cafc033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16724ab1_dbc55899",
+        "filename": "src/common/globals.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-10T13:24:33Z",
+      "side": 1,
+      "message": "What about just having Script::is_repl_mode return REPLMode directly (in a followup)?",
+      "revId": "9b149171f90079f552898f6c2c1da9c67cafc033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "326a9c4e_385ab313",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-10T13:24:33Z",
+      "side": 1,
+      "message": "Should we call this from FinalizeUnoptimizedCode() as well?",
+      "revId": "9b149171f90079f552898f6c2c1da9c67cafc033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "028d480f_c7184d96",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-10T13:24:33Z",
+      "side": 1,
+      "message": "Can you DCHECK that we don\u0027t see both eval and wrapped too.",
+      "revId": "9b149171f90079f552898f6c2c1da9c67cafc033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
