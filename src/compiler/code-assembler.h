@@ -576,6 +576,7 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   void Return(TNode<Object> value1, TNode<Object> value2, TNode<Object> value3);
   void Return(TNode<Int32T> value);
   void Return(TNode<Uint32T> value);
+  void Return(TNode<Float64T> value);
   void Return(TNode<WordT> value);
   void Return(TNode<WordT> value1, TNode<WordT> value2);
   void PopAndReturn(Node* pop, Node* value);
@@ -706,6 +707,7 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   // Store value to raw memory location.
   Node* Store(Node* base, Node* value);
   Node* Store(Node* base, Node* offset, Node* value);
+  Node* Store(Node* base, Node* value, MachineType type);
   Node* StoreEphemeronKey(Node* base, Node* offset, Node* value);
   Node* StoreNoWriteBarrier(MachineRepresentation rep, Node* base, Node* value);
   Node* StoreNoWriteBarrier(MachineRepresentation rep, Node* base, Node* offset,
