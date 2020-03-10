@@ -89,8 +89,13 @@ void SafepointTable::PrintBits(std::ostream& os,  // NOLINT
 
 Safepoint SafepointTableBuilder::DefineSafepoint(
     Assembler* assembler, Safepoint::DeoptMode deopt_mode) {
+#if defined(V8_TARGET_ARCH_MIPS) || defined(V8_TARGET_ARCH_MIPS64)
+  deoptimization_info_.push_back(
+      DeoptimizationInfo(zone_, assembler->last_call_pc_offset()));
+#else
   deoptimization_info_.push_back(
       DeoptimizationInfo(zone_, assembler->pc_offset()));
+#endif
   DeoptimizationInfo& new_info = deoptimization_info_.back();
   return Safepoint(new_info.indexes);
 }
