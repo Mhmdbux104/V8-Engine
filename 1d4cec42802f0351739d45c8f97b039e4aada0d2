@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40366481_a698105a",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-10T09:49:36Z",
+      "side": 1,
+      "message": "For consistency please formulate as `!\u003d kArm64`.",
+      "revId": "1d4cec42802f0351739d45c8f97b039e4aada0d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "375cf245_cd3848a7",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-10T09:49:36Z",
+      "side": 1,
+      "message": "nit: It\u0027s not clear this terminates the MSVC section, please clarify or remove.",
+      "revId": "1d4cec42802f0351739d45c8f97b039e4aada0d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
