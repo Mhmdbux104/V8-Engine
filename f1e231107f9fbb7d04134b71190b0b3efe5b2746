@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2abe2f5_e398fc9b",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2626,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-03-10T07:29:48Z",
+      "side": 1,
+      "message": "If you want you can add a separate category, not sure it makes sense?",
+      "revId": "f1e231107f9fbb7d04134b71190b0b3efe5b2746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8823495_f2340fd2",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2679,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-03-10T07:29:48Z",
+      "side": 1,
+      "message": "Is this always on the main thread?",
+      "revId": "f1e231107f9fbb7d04134b71190b0b3efe5b2746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
