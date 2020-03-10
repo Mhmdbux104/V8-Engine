@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "012c6fa4_0969d528",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-10T11:32:17Z",
+      "side": 1,
+      "message": "Please update the comment for this function in wasm-objects.h. It still mentions \"wasm-function[func_index]\".",
+      "revId": "5b1cb284bd3316be3b77b8bc83949826f314982d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20078af4_34cab313",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-10T11:32:17Z",
+      "side": 1,
+      "message": "I think the import case is unreachable here. I don\u0027t know of a place where names for imports would be needed in v8.\nPlease just add a DCHECK and remove the import case.",
+      "revId": "5b1cb284bd3316be3b77b8bc83949826f314982d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9580dfd_dbe48b41",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-10T11:32:17Z",
+      "side": 1,
+      "message": "Sorry, I see now that my comment was misleading  (I meant to denote the integer number as \"$d\").\nPlease omit the $ here, it\u0027s just \"func%u\".",
+      "revId": "5b1cb284bd3316be3b77b8bc83949826f314982d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50c508db_e033ef8e",
+        "filename": "test/inspector/debugger/wasm-name.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-10T11:32:17Z",
+      "side": 1,
+      "message": "Please give this test a more specific name. Maybe \"wasm-unnamed-function-names.js\"?",
+      "revId": "5b1cb284bd3316be3b77b8bc83949826f314982d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cf91693_bc1b62ac",
+        "filename": "test/inspector/debugger/wasm-name.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-10T11:32:17Z",
+      "side": 1,
+      "message": "This line is longer than 80 characters (and also others in this file).\nThere is also inconsistency with single quotes and double quotes.\nCan you try running clang-format over this file? That should clean up these things.",
+      "revId": "5b1cb284bd3316be3b77b8bc83949826f314982d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c3000ad_11db4bb2",
+        "filename": "test/inspector/debugger/wasm-name.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-10T11:32:17Z",
+      "side": 1,
+      "message": "This seems to be copied from somewhere else. Can you reduce this test to only the needed functionality for testing the names generated for unnamed functions?",
+      "revId": "5b1cb284bd3316be3b77b8bc83949826f314982d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
