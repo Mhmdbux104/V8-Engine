@@ -173,7 +173,6 @@ template <typename LocalIsolate>
 Handle<Script> ParseInfo::CreateScript(LocalIsolate* isolate,
                                        Handle<String> source,
                                        ScriptOriginOptions origin_options,
-                                       REPLMode repl_mode,
                                        NativesFlag natives) {
   // Create a script object describing the script to be compiled.
   Handle<Script> script;
@@ -196,10 +195,15 @@ Handle<Script> ParseInfo::CreateScript(LocalIsolate* isolate,
       break;
   }
   script->set_origin_options(origin_options);
-  script->set_is_repl_mode(repl_mode == REPLMode::kYes);
+  script->set_is_repl_mode(is_repl_mode());
+  if (is_wrapped_as_function()) {
+    script->set_wrapped_arguments(*wrapped_arguments());
+  } else if (is_eval()) {
+    script->set_compilation_type(Script::COMPILATION_TYPE_EVAL);
+  }
 
-  SetFlagsForToplevelCompileFromScript(isolate, *script,
-                                       isolate->is_collecting_type_profile());
+  CheckFlagsForToplevelCompileFromScript(*script,
+                                         isolate->is_collecting_type_profile());
   return script;
 }
 
@@ -207,13 +211,11 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
     Handle<Script> ParseInfo::CreateScript(Isolate* isolate,
                                            Handle<String> source,
                                            ScriptOriginOptions origin_options,
-                                           REPLMode repl_mode,
                                            NativesFlag natives);
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
     Handle<Script> ParseInfo::CreateScript(OffThreadIsolate* isolate,
                                            Handle<String> source,
                                            ScriptOriginOptions origin_options,
-                                           REPLMode repl_mode,
                                            NativesFlag natives);
 
 AstValueFactory* ParseInfo::GetOrCreateAstValueFactory() {
@@ -226,6 +228,7 @@ AstValueFactory* ParseInfo::GetOrCreateAstValueFactory() {
 
 void ParseInfo::AllocateSourceRangeMap() {
   DCHECK(block_coverage_enabled());
+  DCHECK_NULL(source_range_map());
   set_source_range_map(new (zone()) SourceRangeMap(zone()));
 }
 
@@ -253,6 +256,21 @@ void ParseInfo::SetFlagsForToplevelCompileFromScript(
   }
 }
 
+void ParseInfo::CheckFlagsForToplevelCompileFromScript(
+    Script script, bool is_collecting_type_profile) {
+  CheckFlagsForFunctionInScript(script);
+  DCHECK(allow_lazy_parsing());
+  DCHECK(is_toplevel());
+  DCHECK_EQ(collect_type_profile(),
+            is_collecting_type_profile && script.IsUserJavaScript());
+  DCHECK_EQ(is_repl_mode(), script.is_repl_mode());
+
+  if (script.is_wrapped()) {
+    DCHECK_EQ(function_syntax_kind(), FunctionSyntaxKind::kWrapped);
+    DCHECK_EQ(*wrapped_arguments(), script.wrapped_arguments());
+  }
+}
+
 void ParseInfo::SetFlagsForFunctionInScript(Script script) {
   DCHECK(script_id_ == -1 || script_id_ == script.id());
   script_id_ = script.id();
@@ -264,6 +282,17 @@ void ParseInfo::SetFlagsForFunctionInScript(Script script) {
   if (block_coverage_enabled() && script.IsUserJavaScript()) {
     AllocateSourceRangeMap();
   }
+}
+
+void ParseInfo::CheckFlagsForFunctionInScript(Script script) {
+  DCHECK_EQ(script_id_, script.id());
+  // We set "is_eval" for wrapped functions to get an outer declaration scope.
+  // This is a bit hacky, but ok since we can't be both eval and wrapped.
+  DCHECK_EQ(is_eval() && !is_wrapped_as_function(),
+            script.compilation_type() == Script::COMPILATION_TYPE_EVAL);
+  DCHECK_EQ(is_module(), script.origin_options().IsModule());
+  DCHECK_IMPLIES(block_coverage_enabled() && script.IsUserJavaScript(),
+                 source_range_map() != nullptr);
 }
 
 void ParseInfo::ParallelTasks::Enqueue(ParseInfo* outer_parse_info,
