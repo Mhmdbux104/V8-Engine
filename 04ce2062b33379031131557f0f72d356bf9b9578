@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "402c8c05_74b729f8",
+        "filename": "BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-10T15:38:12Z",
+      "side": 1,
+      "message": "Consider landing this change as a separate CL, thus you will be able to ensure that this CL didn\u0027t break full-pointer mode.\n\nAnd while you are here (or in a follow-up CL), could you please update the comment to\n// Enable pointer compression on ...",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "853fc814_52897016",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 9
@@ -19,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "66274f12_d13b8ea5",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-10T15:38:12Z",
+      "side": 1,
+      "message": "This should rather be \n  LoadFullTagged(frame_pointer, ...);\nto avoid decompression when loading from stack (and the offset modification will not be needed). Arguments are always decompressed.",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c90afc4d_5eb27f87",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 9
@@ -30,6 +64,108 @@
       "writtenOn": "2020-03-10T12:06:20Z",
       "side": 1,
       "message": "Same comment here as later on, this and below are non-s390-specific bug fixes, correct?",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb04afda_0b70eb61",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 12641,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-10T15:38:12Z",
+      "side": 1,
+      "message": "This cast doesn\u0027t seem necessary.",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46f89331_de18f864",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-10T15:38:12Z",
+      "side": 1,
+      "message": "This should rather be \n  LoadFullTagged(buffer, ...);\n(and the offset modification will not be needed) as all off-heap stuff is supposed to be uncompressed.",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8a559ae_0091b966",
+        "filename": "src/codegen/s390/assembler-s390-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-10T15:38:12Z",
+      "side": 1,
+      "message": "Leftover?",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6d85508_2079b5fe",
+        "filename": "src/codegen/s390/macro-assembler-s390.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-10T15:38:12Z",
+      "side": 1,
+      "message": "This could probably be hoisted out of #ifdef.",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5afb198_7a0a6e23",
+        "filename": "src/codegen/s390/macro-assembler-s390.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4430,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-10T15:38:12Z",
+      "side": 1,
+      "message": "It looks like this Load instruction is the same for both cases and can be moved down.",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5e9c5a3_4f2c1f45",
+        "filename": "src/codegen/s390/macro-assembler-s390.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4434,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-10T15:38:12Z",
+      "side": 1,
+      "message": "Please move these asserts up and keep the comment:\n// The builtin_index register contains the builtin index as a Smi.",
       "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -65,6 +201,24 @@
       "side": 1,
       "message": "This is to follow what x64 does to SMIs. I think LGFR could also work but I didn\u0027t test it. Either way we have to clear the upper 32-bit to avoid corruption.",
       "parentUuid": "30e7294a_d6f7ad6e",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec0731c7_3e3601d3",
+        "filename": "src/codegen/s390/macro-assembler-s390.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-10T15:38:12Z",
+      "side": 1,
+      "message": "Currently, SmiUntag() implies sign-extension.",
+      "parentUuid": "6a3b42ec_04bbd3a1",
       "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -255,6 +409,23 @@
       "writtenOn": "2020-03-10T12:06:20Z",
       "side": 1,
       "message": "Please remove this.",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48e339ac_23701e33",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-10T15:38:12Z",
+      "side": 1,
+      "message": "I\u0027m not sure I follow. AFAICT this \"if\" will never be taken because kTaggedSize \u003d\u003d current.slot_data_size() as we are deserializing to V8 heap.\n\nBTW, the latter is not defined.",
       "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
