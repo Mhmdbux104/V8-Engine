@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9301b4a_404a90f0",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3716,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-10T11:37:19Z",
+      "side": 1,
+      "message": "Please DCHECK(code-\u003eIsCode() || code-\u003eIsByteArray()) or replace this with two overrides with specific types.\n\nAlso let\u0027s at least keep the \u0027Total\u0027 in the function name. I\u0027d be okay with keeping the original name.",
+      "revId": "7f200808793e78a2da7ca7dba9f4a141bcbd931c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bdd698b_8c56af29",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1682,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-10T11:37:19Z",
+      "side": 1,
+      "message": "Suggest UNREACHABLE() here.",
+      "revId": "7f200808793e78a2da7ca7dba9f4a141bcbd931c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efa30d4a_f87fd557",
+        "filename": "src/regexp/regexp-stack.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-10T11:37:19Z",
+      "side": 1,
+      "message": "Let\u0027s move this to after L40 now that it\u0027s public.",
+      "revId": "7f200808793e78a2da7ca7dba9f4a141bcbd931c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
