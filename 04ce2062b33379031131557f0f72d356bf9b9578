@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "853fc814_52897016",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-10T12:06:20Z",
+      "side": 1,
+      "message": "Why not use LoadBufferObject?",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c90afc4d_5eb27f87",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 12641,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-10T12:06:20Z",
+      "side": 1,
+      "message": "Same comment here as later on, this and below are non-s390-specific bug fixes, correct?",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30e7294a_d6f7ad6e",
         "filename": "src/codegen/s390/macro-assembler-s390.h",
         "patchSetId": 9
@@ -48,6 +82,74 @@
       "writtenOn": "2020-03-10T11:11:20Z",
       "side": 1,
       "message": "Can we do a similar thing as LowerLoadMessage here (i.e., use AccessBuilder::ForExternalIntPtr and then bitcast to tagged?",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "744b22df_e5594427",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-10T12:06:20Z",
+      "side": 1,
+      "message": "Same comment here as later on, this and below are non-s390-specific bug fixes, correct?",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa259a71_8a401c02",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-10T12:06:20Z",
+      "side": 1,
+      "message": "A few questions for my understanding since I\u0027m not familiar with this code.\n\nShould we explicitly store 0 as above in line 119? I like how zero_offset/payload_offset is handled there using std::swap, could we unify the two code paths? (The second difference being the use of \u00274\u0027 above and \u0027kTaggedSize\u0027 here.)\n\nSimilar questions below.",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f73f4d1a_6eb0093b",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2861,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-10T12:06:20Z",
+      "side": 1,
+      "message": "To be clear, this was a bug on all 64-bit architectures? If so please mention it in the CL message as a Drive-by.",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84062df5_458e66ae",
+        "filename": "src/objects/code.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-10T12:06:20Z",
+      "side": 1,
+      "message": "Please remove this.",
       "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
