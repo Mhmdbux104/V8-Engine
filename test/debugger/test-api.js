@@ -619,6 +619,7 @@ class DebugWrapper {
              restart : () => this.execStateFrameRestart(frame),
              returnValue : () => this.frameReturnValue(frame),
              scopeCount : () => frame.scopeChain.length,
+             scopeChain : frame.scopeChain,
              scope : (index) => this.execStateScope(frame, index),
              allScopes : allScopes.bind(this)
            };
@@ -727,6 +728,7 @@ class DebugWrapper {
 
     // TODO(jgruber): Arguments as needed.
     let execState = { frames : params.callFrames,
+                      getLocals: this.getLocalScopeDetails.bind(this),
                       prepareStep : this.execStatePrepareStep.bind(this),
                       evaluateGlobal :
                         (expr) => this.evaluateGlobal(expr),

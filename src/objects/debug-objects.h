@@ -174,6 +174,19 @@ class BreakPointInfo
   TQ_OBJECT_CONSTRUCTORS(BreakPointInfo)
 };
 
+class WasmValueObject
+    : public TorqueGeneratedWasmValueObject<WasmValueObject, Struct> {
+ public:
+  NEVER_READ_ONLY_SPACE
+
+  DECL_INT_ACCESSORS(wasm_type)
+
+  DECL_PRINTER(WasmValueObject)
+  DECL_CAST(WasmValueObject)
+
+  TQ_OBJECT_CONSTRUCTORS(WasmValueObject)
+};
+
 // Holds information related to block code coverage.
 class CoverageInfo
     : public TorqueGeneratedCoverageInfo<CoverageInfo, HeapObject> {

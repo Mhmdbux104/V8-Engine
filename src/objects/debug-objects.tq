@@ -67,3 +67,9 @@ extern class CoverageInfo extends HeapObject {
   slot_count: int32;
   slots[slot_count]: CoverageInfoSlot;
 }
+
+@generateCppClass
+extern class WasmValueObject extends Struct {
+  wasm_type: Smi;
+  bytes: ByteArray;
+}
