@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c51fccc3_cfa11d26",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-10T14:08:05Z",
+      "side": 1,
+      "message": "I don\u0027t think you need `i::` anywhere.",
+      "range": {
+        "startLine": 16,
+        "startChar": 7,
+        "endLine": 16,
+        "endChar": 10
+      },
+      "revId": "312be35c92b5d44cd70b1ff0ba27c23f65512353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "119a7d37_2fb219f2",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-10T14:08:05Z",
+      "side": 1,
+      "message": "Can you think of a better name? Maybe DebugEvaluatorProxy?",
+      "range": {
+        "startLine": 23,
+        "startChar": 7,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "312be35c92b5d44cd70b1ff0ba27c23f65512353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f80343dc_10619087",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-10T14:08:05Z",
+      "side": 1,
+      "message": "Given that you\u0027re producing an error in the helper function, check for it properly here (ToChecked would just crash if the Maybe is empty).",
+      "range": {
+        "startLine": 31,
+        "startChar": 52,
+        "endLine": 31,
+        "endChar": 64
+      },
+      "revId": "312be35c92b5d44cd70b1ff0ba27c23f65512353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8593e98a_ca923a32",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-10T14:08:05Z",
+      "side": 1,
+      "message": "Names in C++ must not start with a double underscore (those are reserved).",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 18
+      },
+      "revId": "312be35c92b5d44cd70b1ff0ba27c23f65512353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "389e39ad_887766af",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-10T14:08:05Z",
+      "side": 1,
+      "message": "Half as many operations, same protection level:\n\n  size \u003e std::numeric_limits\u003cuint32_t\u003e::max() - offset\n\nAgain in the next line.",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 54
+      },
+      "revId": "312be35c92b5d44cd70b1ff0ba27c23f65512353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50908b0c_c622d87f",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-10T14:08:05Z",
+      "side": 1,
+      "message": "memcpy?",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 5
+      },
+      "revId": "312be35c92b5d44cd70b1ff0ba27c23f65512353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74b706c2_8884d47c",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-10T14:08:05Z",
+      "side": 1,
+      "message": "This should be GetArgAsUint32, and perform proper double-\u003euint32 conversion (either silently truncating or with error throwing, depending on what you want to specify).",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 30
+      },
+      "revId": "312be35c92b5d44cd70b1ff0ba27c23f65512353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2306eb46_9df7f56d",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-10T14:08:05Z",
+      "side": 1,
+      "message": "nit: {} around multi-line if",
+      "range": {
+        "startLine": 97,
+        "startChar": 27,
+        "endLine": 97,
+        "endChar": 28
+      },
+      "revId": "312be35c92b5d44cd70b1ff0ba27c23f65512353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3328409e_9bf1fed4",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-10T14:08:05Z",
+      "side": 1,
+      "message": "One member declaration per line please.",
+      "range": {
+        "startLine": 111,
+        "startChar": 41,
+        "endLine": 111,
+        "endChar": 51
+      },
+      "revId": "312be35c92b5d44cd70b1ff0ba27c23f65512353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7909c5a6_70bcb25b",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-10T14:08:05Z",
+      "side": 1,
+      "message": "The preferred pattern is:\n\nHandle\u003cFoo\u003e foo;\nif (!FunctionThatReturnsMaybeFoo(...).To(\u0026foo)) {\n  // throw exception and return\n}\n// use `foo` normally\n\nIt\u0027s okay but not required to have a `DCHECK(thrower-\u003eerror())` inside the if-block. The invariant that \"the Maybe(Handle) is empty iff there is a pending error message\" should always hold.",
+      "range": {
+        "startLine": 137,
+        "startChar": 59,
+        "endLine": 137,
+        "endChar": 74
+      },
+      "revId": "312be35c92b5d44cd70b1ff0ba27c23f65512353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a83cfa1_b124ba9b",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-10T14:08:05Z",
+      "side": 1,
+      "message": "Let\u0027s be a bit more specific: `evaluator_instance`",
+      "range": {
+        "startLine": 148,
+        "startChar": 35,
+        "endLine": 148,
+        "endChar": 47
+      },
+      "revId": "312be35c92b5d44cd70b1ff0ba27c23f65512353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1456f9f_5ac2c316",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-10T14:08:05Z",
+      "side": 1,
+      "message": "This should use the correct buffer size (maximum of parameters size and results size, so in this case 4 for the uint32_t that\u0027s returned).\n(We should apparently add DCHECKs to the CWasmArgumentsPacker to enforce this.)",
+      "range": {
+        "startLine": 169,
+        "startChar": 30,
+        "endLine": 169,
+        "endChar": 31
+      },
+      "revId": "312be35c92b5d44cd70b1ff0ba27c23f65512353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bafa9328_edd7280d",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-10T14:08:05Z",
+      "side": 1,
+      "message": "signedness aside, let\u0027s guard against OOB accesses below, where it says `memory_start() + offset`",
+      "range": {
+        "startLine": 173,
+        "startChar": 46,
+        "endLine": 173,
+        "endChar": 75
+      },
+      "revId": "312be35c92b5d44cd70b1ff0ba27c23f65512353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "662169e3_915ba561",
+        "filename": "src/wasm/wasm-debug-evaluate.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-10T14:08:05Z",
+      "side": 1,
+      "message": "nit: empty line after this",
+      "range": {
+        "startLine": 15,
+        "startChar": 15,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "revId": "312be35c92b5d44cd70b1ff0ba27c23f65512353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e8690fd_1f23ec88",
+        "filename": "src/wasm/wasm-debug-evaluate.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-10T14:08:05Z",
+      "side": 1,
+      "message": "If this is optional, then there should be a comment saying so (and/or a nullptr default value); otherwise you can drop all the \"if (error_message)\" checks in the implementation.",
+      "range": {
+        "startLine": 18,
+        "startChar": 37,
+        "endLine": 18,
+        "endChar": 70
+      },
+      "revId": "312be35c92b5d44cd70b1ff0ba27c23f65512353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
