@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "1561dfd2_13189c68",
+        "filename": "src/codegen/mips/assembler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3657,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-10T10:22:15Z",
+      "side": 1,
+      "message": "operation",
+      "revId": "56372715b8cc3a13f4dd4064db15d33d2d9beed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f61ee47b_304c27c1",
+        "filename": "src/codegen/mips/assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-10T10:22:15Z",
+      "side": 1,
+      "message": "nit: please fix all the typos.\n\ns/mips/Mips/\ns/use/uses/\ns/generate/generating/\ns/instrutions/instructions/\ns/destrutor/destructor/\n\netc.. Also in -mips64.",
+      "revId": "56372715b8cc3a13f4dd4064db15d33d2d9beed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a693d95_6b953a7a",
+        "filename": "src/codegen/mips/assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-10T10:22:15Z",
+      "side": 1,
+      "message": "Please add a comment.",
+      "revId": "56372715b8cc3a13f4dd4064db15d33d2d9beed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a756f9d2_e2869145",
+        "filename": "src/codegen/mips/macro-assembler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3918,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-10T10:22:15Z",
+      "side": 1,
+      "message": "This case doesn\u0027t need it? Same q above.",
+      "revId": "56372715b8cc3a13f4dd4064db15d33d2d9beed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5419c981_f6e09a06",
         "filename": "src/codegen/mips64/assembler-mips64.h",
         "patchSetId": 1
@@ -19,6 +87,23 @@
         "endLine": 182,
         "endChar": 72
       },
+      "revId": "56372715b8cc3a13f4dd4064db15d33d2d9beed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c9cc8b4_a01bf708",
+        "filename": "src/codegen/safepoint-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-10T10:22:15Z",
+      "side": 1,
+      "message": "Please hide this ifdef behind a platform specific helper function on assembler?",
       "revId": "56372715b8cc3a13f4dd4064db15d33d2d9beed4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
