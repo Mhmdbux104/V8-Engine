@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5419c981_f6e09a06",
+        "filename": "src/codegen/mips64/assembler-mips64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2020-03-10T03:48:00Z",
+      "side": 1,
+      "message": "with protect delayslot mode, here should be kInstrSize * 1.\nsee Call(Register reg...)",
+      "range": {
+        "startLine": 182,
+        "startChar": 57,
+        "endLine": 182,
+        "endChar": 72
+      },
+      "revId": "56372715b8cc3a13f4dd4064db15d33d2d9beed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
