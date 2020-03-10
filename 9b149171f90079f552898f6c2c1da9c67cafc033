@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ac0accf8_b6475ae8",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1591,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-10T14:22:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78add6be_1f694c78",
+      "revId": "9b149171f90079f552898f6c2c1da9c67cafc033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16724ab1_dbc55899",
         "filename": "src/common/globals.h",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "9b149171f90079f552898f6c2c1da9c67cafc033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "129ca846_d4390bac",
+        "filename": "src/common/globals.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-10T14:22:25Z",
+      "side": 1,
+      "message": "Ack, I like it.",
+      "parentUuid": "16724ab1_dbc55899",
+      "revId": "9b149171f90079f552898f6c2c1da9c67cafc033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ae82d14b_fb8c5580",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-10T14:22:25Z",
+      "side": 1,
+      "message": "Nice idea, done.",
+      "parentUuid": "326a9c4e_385ab313",
+      "revId": "9b149171f90079f552898f6c2c1da9c67cafc033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "028d480f_c7184d96",
         "filename": "src/parsing/parse-info.cc",
         "patchSetId": 7
@@ -64,6 +118,24 @@
       "writtenOn": "2020-03-10T13:24:33Z",
       "side": 1,
       "message": "Can you DCHECK that we don\u0027t see both eval and wrapped too.",
+      "revId": "9b149171f90079f552898f6c2c1da9c67cafc033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6229064_521893c1",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-10T14:22:25Z",
+      "side": 1,
+      "message": "In fact, we do see exactly that, in fact all wrapped functions are marked as is_eval. I could add a DCHECK that is_wrapped_as_function() implies is_eval()? I\u0027ll leave as is for now.",
+      "parentUuid": "028d480f_c7184d96",
       "revId": "9b149171f90079f552898f6c2c1da9c67cafc033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
