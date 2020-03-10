@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "98a5799f_f0c24d57",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2626,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-03-10T11:02:12Z",
+      "side": 1,
+      "message": "Since this is just at v8 build time, I don\u0027t think it\u0027s necessary to add a new category and increase the size of the table. This one is useful to catch the things that don\u0027t fall into the Phase buckets which is largely what the other OptimizeCode bucket does.",
+      "parentUuid": "d2abe2f5_e398fc9b",
+      "revId": "f1e231107f9fbb7d04134b71190b0b3efe5b2746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8823495_f2340fd2",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "f1e231107f9fbb7d04134b71190b0b3efe5b2746",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "610c6086_606a39b7",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2679,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-03-10T11:02:12Z",
+      "side": 1,
+      "message": "Yes this only happens in mksnapshot which builds all the builtins on the main thread. (The reason I was looking at this was because I wondering about the possibility of making it run on worker threads, which could really speed up builtin generation).",
+      "parentUuid": "f8823495_f2340fd2",
+      "revId": "f1e231107f9fbb7d04134b71190b0b3efe5b2746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
