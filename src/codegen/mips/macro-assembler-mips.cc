@@ -3905,6 +3905,7 @@ void TurboAssembler::Call(Register target, int16_t offset, Condition cond,
     }
     // Emit a nop in the branch delay slot if required.
     if (bd == PROTECT) nop();
+    set_last_call_pc_(pc_);
   }
 }
 
@@ -3937,6 +3938,7 @@ void TurboAssembler::Call(Register target, Register base, int16_t offset,
     }
     // Emit a nop in the branch delay slot if required.
     if (bd == PROTECT) nop();
+    set_last_call_pc_(pc_);
   }
 }
 

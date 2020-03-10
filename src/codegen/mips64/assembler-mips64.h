@@ -168,6 +168,30 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // Unused on this architecture.
   void MaybeEmitOutOfLineConstantPool() {}
 
+  // mips use BlockTrampolinePool to prevent generate trampoline inside a
+  // continuous instructions. for Call instrutions, it prevent generate
+  // trampoline between jalr and delayslot instruntion. In the destrutor of
+  // BlockTrampolinePool, it must check if it need generate trampoline
+  // immediately, if it does not do this, the branch range will go beyond the
+  // max branch offset, that means the pc_offset after call CheckTrampolinePool
+  // may be not the call instruction location. so we use last_call_pc here for
+  // safepoint record.
+  int last_call_pc_offset() {
+#ifdef DEBUG
+    Instr instr1 =
+        instr_at(static_cast<int>(last_call_pc_ - buffer_start_ - kInstrSize));
+    DCHECK(GetOpcodeField(instr1) == SPECIAL);
+    if (GetFunctionField(instr1) != JALR) {
+      DCHECK(GetFunctionField(instr1) == SLL);  // instr1 == nop.
+      Instr instr2 = instr_at(
+          static_cast<int>(last_call_pc_ - buffer_start_ - kInstrSize * 2));
+      DCHECK(GetOpcodeField(instr2) == SPECIAL &&
+             GetFunctionField(instr2) == JALR);
+    }
+#endif
+    return static_cast<int>(last_call_pc_ - buffer_start_);
+  }
+
   // Label operations & relative jumps (PPUM Appendix D).
   //
   // Takes a branch opcode (cc) and a label (L) and generates
@@ -1629,6 +1653,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
     }
   }
 
+  void set_last_call_pc_(byte* pc) { last_call_pc_ = pc; }
+
  private:
   // Avoid overflows for displacements etc.
   static const int kMaximalBufferSize = 512 * MB;
@@ -1881,6 +1907,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   Trampoline trampoline_;
   bool internal_trampoline_exception_;
+
+  byte* last_call_pc_;
 
   RegList scratch_register_list_;
 
