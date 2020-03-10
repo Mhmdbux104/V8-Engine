@@ -427,6 +427,13 @@ void CodeAssembler::Return(TNode<Uint32T> value) {
   return raw_assembler()->Return(value);
 }
 
+void CodeAssembler::Return(TNode<Float64T> value) {
+  DCHECK_EQ(1, raw_assembler()->call_descriptor()->ReturnCount());
+  DCHECK_EQ(MachineType::Float64(),
+            raw_assembler()->call_descriptor()->GetReturnType(0));
+  return raw_assembler()->Return(value);
+}
+
 void CodeAssembler::Return(TNode<WordT> value) {
   DCHECK_EQ(1, raw_assembler()->call_descriptor()->ReturnCount());
   DCHECK_EQ(
@@ -662,6 +669,12 @@ TNode<Object> CodeAssembler::LoadRoot(RootIndex root_index) {
 Node* CodeAssembler::Store(Node* base, Node* value) {
   return raw_assembler()->Store(MachineRepresentation::kTagged, base, value,
                                 kFullWriteBarrier);
+}
+
+Node* CodeAssembler::Store(Node* base, Node* value, MachineType type) {
+  DCHECK(!CanBeTaggedOrCompressedPointer(type.representation()));
+  return raw_assembler()->Store(type.representation(), base, value,
+                                kNoWriteBarrier);
 }
 
 void CodeAssembler::StoreToObject(MachineRepresentation rep,
