@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ecb26d9d_cf37e08e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-10T11:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0655fae6_5f8d49f1",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 8
+      },
+      "revId": "201cbef2673221c2821714942bc8643e718fb158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35f1e6e5_92c80dca",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2020-03-10T10:50:17Z",
       "side": 1,
       "message": "I\u0027m not super keen on duplicating this flag setting.  Rather than having this here, could we pass is_collecting_type_profile() as a bool (so we don\u0027t need to pass isolate) and have this replace ParseInfo::SetFlagsForToplevelCompileFromScript? We could still have a convenience SetFlagsForToplevelCompileFromScript function that takes the Script argument and calls this new one. WDYT?",
+      "range": {
+        "startLine": 367,
+        "startChar": 5,
+        "endLine": 367,
+        "endChar": 40
+      },
+      "revId": "201cbef2673221c2821714942bc8643e718fb158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0430b37_50f1b5cf",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-10T11:02:09Z",
+      "side": 1,
+      "message": "I like it. Changed, WDYT?",
+      "parentUuid": "35f1e6e5_92c80dca",
       "range": {
         "startLine": 367,
         "startChar": 5,
