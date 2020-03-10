@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e119a8f_03c2a8e7",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-10T13:54:04Z",
+      "side": 1,
+      "message": "nit: the \"ValueType::\" could be part of the macro.",
+      "revId": "61921d953344e81b255b16eb0b9f1ec342e673e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "760b6636_f744d363",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-10T13:54:04Z",
+      "side": 1,
+      "message": "Why not putting this here unconditionally? Defining the constant field never hurts.",
+      "revId": "61921d953344e81b255b16eb0b9f1ec342e673e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42c81c50_0933dc52",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-10T13:54:04Z",
+      "side": 1,
+      "message": "Now that these are methods, I wonder whether they should be snake_case\u0027ed (value_type_code(), machine_type(), machine_representation(), short_name(), type_name() (or just name())).\n\nSince you are already touching all this code anyway (and you seem to have a refactoring tool to help you there), I think we should include this in this CL, to avoid another big refactoring afterwards.\nWDYT?",
+      "revId": "61921d953344e81b255b16eb0b9f1ec342e673e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
