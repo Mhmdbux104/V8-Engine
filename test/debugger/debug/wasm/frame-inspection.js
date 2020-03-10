@@ -14,8 +14,8 @@ var break_count = 0;
 const expected_frames = [
   // func-name; wasm?; pos; line; col
   ['call_debugger', false],        // --
-  ['wasm_2', true, 56, 1, 60],     // --
-  ['wasm_1', true, 52, 1, 55],     // --
+  ['wasm_2', true, 56, 1, 66],     // --
+  ['wasm_1', true, 52, 1, 61],     // --
   ['testFrameInspection', false],  // --
   ['', false]
 ];
@@ -29,8 +29,18 @@ function listener(event, exec_state, event_data, data) {
 
     for (var i = 0; i < frame_count; ++i) {
       var frame = exec_state.frame(i);
+
       assertEquals(expected_frames[i][0], frame.func().name(), 'name at ' + i);
       if (expected_frames[i][1]) {  // wasm frame?
+
+        var locals = exec_state.getLocals(frame);
+        for (let k = 0; k < locals.length; k++) {
+          if (locals[k].name === "locals") {
+            var p = Debug.getProperties(locals[k].value.objectId);
+            print(JSON.stringify(p));
+          }
+        }
+
         assertEquals(expected_frames[i][3], frame.sourceLine(), 'line at ' + i);
         assertEquals(expected_frames[i][4], frame.sourceColumn(),
             'column at ' + i);
@@ -49,7 +59,8 @@ var builder = new WasmModuleBuilder();
 builder.addImport("mod", 'func', kSig_v_v);
 
 builder.addFunction('wasm_1', kSig_v_v)
-    .addBody([kExprNop, kExprCallFunction, 2])
+    .addLocals({i32_count: 1})
+    .addBody([kExprI32Const, 0x3, kExprLocalSet, 0x0, kExprNop, kExprCallFunction, 2])
     .exportAs('main');
 
 builder.addFunction('wasm_2', kSig_v_v).addBody([kExprCallFunction, 0]);

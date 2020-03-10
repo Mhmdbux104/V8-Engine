@@ -103,6 +103,7 @@ class WasmValue {
 
   template <typename T>
   inline T to_unchecked() const;
+  uint8_t* get_bits_address() { return bit_pattern_; }
 
  private:
   ValueType type_;

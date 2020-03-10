@@ -3019,6 +3019,15 @@ Handle<DebugInfo> Factory::NewDebugInfo(Handle<SharedFunctionInfo> shared) {
   return debug_info;
 }
 
+Handle<WasmValueObject> Factory::NewWasmValueObject(int wasm_type,
+                                                    Handle<ByteArray> bytes) {
+  Handle<WasmValueObject> wasm_value_object = Handle<WasmValueObject>::cast(
+      NewStruct(WASM_VALUE_OBJECT_TYPE, AllocationType::kOld));
+  wasm_value_object->set_wasm_type(wasm_type);
+  wasm_value_object->set_bytes(*bytes);
+  return wasm_value_object;
+}
+
 Handle<BreakPointInfo> Factory::NewBreakPointInfo(int source_position) {
   Handle<BreakPointInfo> new_break_point_info = Handle<BreakPointInfo>::cast(
       NewStruct(BREAK_POINT_INFO_TYPE, AllocationType::kOld));
