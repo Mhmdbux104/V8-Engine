@@ -953,7 +953,7 @@ void CodeGenerator::RecordCallPosition(Instruction* instr) {
     size_t frame_state_offset = 2;
     FrameStateDescriptor* descriptor =
         GetDeoptimizationEntry(instr, frame_state_offset).descriptor();
-    int pc_offset = tasm()->pc_offset();
+    int pc_offset = tasm()->last_call_pc_offset();
     BuildTranslation(instr, pc_offset, frame_state_offset,
                      descriptor->state_combine());
   }
