@@ -1056,9 +1056,10 @@ TEST(ScopeUsesArgumentsSuperThis) {
           factory->NewStringFromUtf8(i::CStrVector(program.begin()))
               .ToHandleChecked();
       i::Handle<i::Script> script = factory->NewScript(source);
-      i::ParseInfo info(isolate, *script);
+      i::UnoptimizedCompileFlags flags(isolate, *script);
       // The information we're checking is only produced when eager parsing.
-      info.set_allow_lazy_parsing(false);
+      flags.set_allow_lazy_parsing(false);
+      i::ParseInfo info(isolate, *script, flags);
       CHECK(i::parsing::ParseProgram(&info, script, isolate));
       CHECK(i::Rewriter::Rewrite(&info));
       info.ast_value_factory()->Internalize(isolate);
@@ -1121,9 +1122,10 @@ static void CheckParsesToNumber(const char* source) {
 
   i::Handle<i::Script> script = factory->NewScript(source_code);
 
-  i::ParseInfo info(isolate, *script);
-  info.set_allow_lazy_parsing(false);
-  info.set_toplevel(true);
+  i::UnoptimizedCompileFlags flags(isolate, *script);
+  flags.set_allow_lazy_parsing(false);
+  flags.set_toplevel(true);
+  i::ParseInfo info(isolate, *script, flags);
 
   CHECK(i::parsing::ParseProgram(&info, script, isolate));
 
@@ -1431,8 +1433,10 @@ TEST(ScopePositions) {
             .ToHandleChecked();
     CHECK_EQ(source->length(), kProgramSize);
     i::Handle<i::Script> script = factory->NewScript(source);
-    i::ParseInfo info(isolate, *script);
-    info.set_language_mode(source_data[i].language_mode);
+
+    UnoptimizedCompileFlags flags(isolate, *script);
+    flags.set_outer_language_mode(source_data[i].language_mode);
+    i::ParseInfo info(isolate, *script, flags);
     i::parsing::ParseProgram(&info, script, isolate);
     CHECK_NOT_NULL(info.literal());
 
@@ -1601,9 +1605,10 @@ void TestParserSyncWithFlags(i::Handle<i::String> source,
   {
     SetGlobalFlags(flags);
     i::Handle<i::Script> script = factory->NewScript(source);
-    i::ParseInfo info(isolate, *script);
-    info.set_allow_lazy_parsing(flags.contains(kAllowLazy));
-    if (is_module) info.set_module();
+    i::UnoptimizedCompileFlags compile_flags(isolate, *script);
+    compile_flags.set_allow_lazy_parsing(flags.contains(kAllowLazy));
+    if (is_module) compile_flags.set_module(true);
+    i::ParseInfo info(isolate, *script, compile_flags);
     i::parsing::ParseProgram(&info, script, isolate);
     function = info.literal();
   }
@@ -3491,8 +3496,7 @@ TEST(InnerAssignment) {
           i::Handle<i::JSFunction> f = i::Handle<i::JSFunction>::cast(o);
           i::Handle<i::SharedFunctionInfo> shared =
               i::handle(f->shared(), isolate);
-          info =
-              std::unique_ptr<i::ParseInfo>(new i::ParseInfo(isolate, *shared));
+          info = std::make_unique<i::ParseInfo>(isolate, *shared);
           CHECK(i::parsing::ParseFunction(info.get(), shared, isolate));
         } else {
           i::Handle<i::String> source =
@@ -3500,9 +3504,9 @@ TEST(InnerAssignment) {
           source->PrintOn(stdout);
           printf("\n");
           i::Handle<i::Script> script = factory->NewScript(source);
-          info =
-              std::unique_ptr<i::ParseInfo>(new i::ParseInfo(isolate, *script));
-          info->set_allow_lazy_parsing(false);
+          i::UnoptimizedCompileFlags flags(isolate, *script);
+          flags.set_allow_lazy_parsing(false);
+          info = std::make_unique<i::ParseInfo>(isolate, *script, flags);
           CHECK(i::parsing::ParseProgram(info.get(), script, isolate));
         }
         CHECK(i::Compiler::Analyze(info.get()));
@@ -3609,8 +3613,9 @@ TEST(MaybeAssignedParameters) {
       i::Handle<i::Object> o = v8::Utils::OpenHandle(*v);
       i::Handle<i::JSFunction> f = i::Handle<i::JSFunction>::cast(o);
       i::Handle<i::SharedFunctionInfo> shared = i::handle(f->shared(), isolate);
-      info = std::unique_ptr<i::ParseInfo>(new i::ParseInfo(isolate, *shared));
-      info->set_allow_lazy_parsing(allow_lazy);
+      i::UnoptimizedCompileFlags flags(isolate, *shared);
+      flags.set_allow_lazy_parsing(allow_lazy);
+      info = std::make_unique<i::ParseInfo>(isolate, *shared, flags);
       CHECK(i::parsing::ParseFunction(info.get(), shared, isolate));
       CHECK(i::Compiler::Analyze(info.get()));
       CHECK_NOT_NULL(info->literal());
@@ -3645,10 +3650,11 @@ static void TestMaybeAssigned(Input input, const char* variable, bool module,
   printf("\n");
   i::Handle<i::Script> script = factory->NewScript(string);
 
-  std::unique_ptr<i::ParseInfo> info;
-  info = std::unique_ptr<i::ParseInfo>(new i::ParseInfo(isolate, *script));
-  info->set_module(module);
-  info->set_allow_lazy_parsing(allow_lazy_parsing);
+  i::UnoptimizedCompileFlags flags(isolate, *script);
+  flags.set_module(module);
+  flags.set_allow_lazy_parsing(allow_lazy_parsing);
+  std::unique_ptr<i::ParseInfo> info =
+      std::make_unique<i::ParseInfo>(isolate, *script, flags);
 
   CHECK(i::parsing::ParseProgram(info.get(), script, isolate));
   CHECK(i::Compiler::Analyze(info.get()));
@@ -7401,8 +7407,9 @@ TEST(BasicImportExportParsing) {
     // Show that parsing as a module works
     {
       i::Handle<i::Script> script = factory->NewScript(source);
-      i::ParseInfo info(isolate, *script);
-      info.set_module();
+      i::UnoptimizedCompileFlags flags(isolate, *script);
+      flags.set_module(true);
+      i::ParseInfo info(isolate, *script, flags);
       if (!i::parsing::ParseProgram(&info, script, isolate)) {
         i::Handle<i::JSObject> exception_handle(
             i::JSObject::cast(isolate->pending_exception()), isolate);
@@ -7461,8 +7468,9 @@ TEST(NamespaceExportParsing) {
     i::Handle<i::String> source =
         factory->NewStringFromAsciiChecked(kSources[i]);
     i::Handle<i::Script> script = factory->NewScript(source);
-    i::ParseInfo info(isolate, *script);
-    info.set_module();
+    i::UnoptimizedCompileFlags flags(isolate, *script);
+    flags.set_module(true);
+    i::ParseInfo info(isolate, *script, flags);
     CHECK(i::parsing::ParseProgram(&info, script, isolate));
   }
 }
@@ -7556,8 +7564,9 @@ TEST(ImportExportParsingErrors) {
         factory->NewStringFromAsciiChecked(kErrorSources[i]);
 
     i::Handle<i::Script> script = factory->NewScript(source);
-    i::ParseInfo info(isolate, *script);
-    info.set_module();
+    i::UnoptimizedCompileFlags flags(isolate, *script);
+    flags.set_module(true);
+    i::ParseInfo info(isolate, *script, flags);
     CHECK(!i::parsing::ParseProgram(&info, script, isolate));
     isolate->clear_pending_exception();
   }
@@ -7592,8 +7601,9 @@ TEST(ModuleTopLevelFunctionDecl) {
         factory->NewStringFromAsciiChecked(kErrorSources[i]);
 
     i::Handle<i::Script> script = factory->NewScript(source);
-    i::ParseInfo info(isolate, *script);
-    info.set_module();
+    i::UnoptimizedCompileFlags flags(isolate, *script);
+    flags.set_module(true);
+    i::ParseInfo info(isolate, *script, flags);
     CHECK(!i::parsing::ParseProgram(&info, script, isolate));
     isolate->clear_pending_exception();
   }
@@ -7789,8 +7799,9 @@ TEST(ModuleParsingInternals) {
       "export {foob};";
   i::Handle<i::String> source = factory->NewStringFromAsciiChecked(kSource);
   i::Handle<i::Script> script = factory->NewScript(source);
-  i::ParseInfo info(isolate, *script);
-  info.set_module();
+  i::UnoptimizedCompileFlags flags(isolate, *script);
+  flags.set_module(true);
+  i::ParseInfo info(isolate, *script, flags);
   CHECK(i::parsing::ParseProgram(&info, script, isolate));
   CHECK(i::Compiler::Analyze(&info));
   i::FunctionLiteral* func = info.literal();
@@ -11373,9 +11384,9 @@ TEST(LexicalLoopVariable) {
     i::Handle<i::String> source =
         factory->NewStringFromUtf8(i::CStrVector(program)).ToHandleChecked();
     i::Handle<i::Script> script = factory->NewScript(source);
-    i::ParseInfo info(isolate, *script);
-
-    info.set_allow_lazy_parsing(false);
+    UnoptimizedCompileFlags flags(isolate, *script);
+    flags.set_allow_lazy_parsing(false);
+    i::ParseInfo info(isolate, *script, flags);
     CHECK(i::parsing::ParseProgram(&info, script, isolate));
     CHECK(i::Rewriter::Rewrite(&info));
     CHECK(i::DeclarationScope::Analyze(&info));
