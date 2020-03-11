@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e6a3774_4596405c",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-11T09:38:31Z",
+      "side": 1,
+      "message": "Why is this a memmove here, but a memcpy 10 lines below?\nCan we unify this, and use the same coding style in both cases?",
+      "revId": "cffd288497c368ce8c4a7e20a285434d817acbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b9c3433_b9a50fc0",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-11T09:38:31Z",
+      "side": 1,
+      "message": "Similar question here: Why memmove?\nmemory.init always copies from the data section to memory, right?",
+      "revId": "cffd288497c368ce8c4a7e20a285434d817acbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5971903e_32da960e",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-11T09:38:31Z",
+      "side": 1,
+      "message": "The static_cast is not needed (uint32_t can be implicitly converted to size_t).",
+      "revId": "cffd288497c368ce8c4a7e20a285434d817acbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d49976ad_e82b564c",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-11T09:38:31Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "cffd288497c368ce8c4a7e20a285434d817acbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0271c25_89ca35e1",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-11T09:38:31Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "cffd288497c368ce8c4a7e20a285434d817acbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff30d26e_50c615f3",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-11T09:38:31Z",
+      "side": 1,
+      "message": "For readability, should we use \"base::IsInBounds(dst, size, mem_size)\"?",
+      "revId": "cffd288497c368ce8c4a7e20a285434d817acbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
