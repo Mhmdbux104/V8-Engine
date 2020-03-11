@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e17a2aaf_20bb6216",
+        "filename": "src/compiler/types.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-11T16:46:36Z",
+      "side": 1,
+      "message": "This line is the key change.",
+      "revId": "e86f271fe4cae3fe8ef361f66c619186abebd29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
