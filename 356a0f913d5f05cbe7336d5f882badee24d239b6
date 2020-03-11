@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce95ef14_d1010b98",
+        "filename": "src/interpreter/bytecode-register-optimizer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-11T15:00:55Z",
+      "side": 1,
+      "message": "Temporary, until StackCheck is implicit within JumpLoop",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 41
+      },
+      "revId": "356a0f913d5f05cbe7336d5f882badee24d239b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
