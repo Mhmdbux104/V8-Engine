@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "057f585e_3e658cef",
+        "filename": "src/compiler/common-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-03-11T08:33:39Z",
+      "side": 1,
+      "message": "I consider this a bit hard to follow, how about this:\n\nNode* new_cond \u003d cond;\nbool is_inverted \u003d false;\nwhile (true) {\n  if (Node* next \u003d GetInvertedConditionOrNull(new_cond)) {\n    new_cond \u003d next;\n    is_inverted \u003d !is_inverted;\n  } else {\n    if (cond \u003d\u003d new_cond) return {};\n    return CommonOperatorReducer::SimplifiedCondition{\n                                     new_cond, is_inverted};\n  }\n}",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 71
+      },
+      "revId": "f7f3daf999ab39679a9f1c3d3efe2cd70cdb51ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

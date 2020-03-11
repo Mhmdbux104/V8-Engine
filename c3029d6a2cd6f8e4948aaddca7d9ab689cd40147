@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "fbce0af0_df410727",
+        "filename": "src/compiler/backend/mips64/instruction-selector-mips64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2173,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-03-11T08:33:39Z",
+      "side": 1,
+      "message": "Some words of warning would be good I guess, thank you!",
+      "parentUuid": "320e7e12_a3c619fc",
+      "range": {
+        "startLine": 2172,
+        "startChar": 0,
+        "endLine": 2173,
+        "endChar": 32
+      },
+      "revId": "c3029d6a2cd6f8e4948aaddca7d9ab689cd40147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95643058_d8802e0e",
         "filename": "src/compiler/common-operator-reducer.cc",
         "patchSetId": 3
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Good idea, thanks. Adding the loop here didn\u0027t seem to change the output as far as I could tell, so I think the reducer was revisiting these nodes already, but I think this is clearer and might be a little faster.",
       "parentUuid": "95643058_d8802e0e",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 55
+      },
+      "revId": "c3029d6a2cd6f8e4948aaddca7d9ab689cd40147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ecc7064f_934526fd",
+        "filename": "src/compiler/common-operator-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-03-11T08:33:39Z",
+      "side": 1,
+      "message": "It can easily happen that the reducer gets called several times because of other reducers that said they changed the node, or because some input of the node was reduced as changed again. My point is: There is no guarantee this happens, the reducers have to make sure they completely reduce the node the time they are called.",
+      "parentUuid": "d9ea5518_47517ce3",
       "range": {
         "startLine": 86,
         "startChar": 6,
