@@ -346,6 +346,24 @@
     },
     {
       "key": {
+        "uuid": "d6066d6d_3501ff90",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-11T08:14:37Z",
+      "side": 1,
+      "message": "Thanks for including me.\nI trust the pointer compression experts here, since the exact difference between the tagged, compressed, and \"pointer\" machine representation is not clear to me.\nWe just need to ensure that we load a full pointer here. Intuitively, I would have expected \"kTaggedPointer\" to do that (the comment sais \"(uncompressed) Object\"), but I think I remember that this will only load 4 bytes anyway.\n\nSo yeah, as I don\u0027t know the details, I am relying on you guys here.",
+      "parentUuid": "3daa75a2_507af3c5",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa259a71_8a401c02",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 9
