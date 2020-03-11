@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "02391f6f_c5c3560b",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-03-11T10:08:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e6a3774_4596405c",
+      "revId": "cffd288497c368ce8c4a7e20a285434d817acbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b9c3433_b9a50fc0",
         "filename": "src/wasm/wasm-external-refs.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "cffd288497c368ce8c4a7e20a285434d817acbeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3fddcbe_373bbbbb",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-03-11T10:08:31Z",
+      "side": 1,
+      "message": "I have another CL in flight for memory.init already. I will use memcpy there.",
+      "parentUuid": "9b9c3433_b9a50fc0",
+      "revId": "cffd288497c368ce8c4a7e20a285434d817acbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "74b6e616_7077ea1f",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-03-11T10:08:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5971903e_32da960e",
+      "revId": "cffd288497c368ce8c4a7e20a285434d817acbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d49976ad_e82b564c",
         "filename": "src/wasm/wasm-external-refs.cc",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "cffd288497c368ce8c4a7e20a285434d817acbeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5603e452_82116b1d",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-03-11T10:08:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d49976ad_e82b564c",
+      "revId": "cffd288497c368ce8c4a7e20a285434d817acbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "9a2e43cf_49609a5a",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-03-11T10:08:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0271c25_89ca35e1",
+      "revId": "cffd288497c368ce8c4a7e20a285434d817acbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff30d26e_50c615f3",
         "filename": "src/wasm/wasm-external-refs.cc",
         "patchSetId": 1
@@ -101,6 +191,24 @@
       "revId": "cffd288497c368ce8c4a7e20a285434d817acbeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6d78da8_ff73f47c",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-03-11T10:08:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff30d26e_50c615f3",
+      "revId": "cffd288497c368ce8c4a7e20a285434d817acbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
