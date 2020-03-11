@@ -709,11 +709,25 @@ std::string NormalizePath(const std::string& path,
   } else {
     result = dir_name + '/' + path;
   }
-  std::replace(result.begin(), result.end(), '\\', '/');
-  size_t i;
-  while ((i = result.find("/./")) != std::string::npos) {
-    result.erase(i, 2);
+  // Poor-man's path library:
+  std::vector<std::string> segments;
+  std::string segment;
+  std::istringstream segmentStream(result);
+  while (std::getline(segmentStream, segment, '/')) {
+    if (segment == "..") {
+      segments.pop_back();
+    } else if (segment != ".") {
+      segments.push_back(segment);
+    }
   }
+  // Join path segments.
+  std::ostringstream os;
+  std::copy(segments.begin(), segments.end() - 1,
+            std::ostream_iterator<std::string>(os, "/"));
+  os << *segments.rbegin();
+  result = os.str();
+  // Unescape.
+  std::replace(result.begin(), result.end(), '\\', '/');
   return result;
 }
 
@@ -783,9 +797,14 @@ MaybeLocal<Module> Shell::FetchModuleTree(Local<Context> context,
   Isolate* isolate = context->GetIsolate();
   Local<String> source_text = ReadFile(isolate, file_name.c_str());
   if (source_text.IsEmpty()) {
-    std::string msg = "Error reading: " + file_name;
-    Throw(isolate, msg.c_str());
-    return MaybeLocal<Module>();
+    // Try .js fallback
+    std::string js_file_name = file_name + ".js";
+    source_text = ReadFile(isolate, js_file_name.c_str());
+    if (source_text.IsEmpty()) {
+      std::string msg = "Error reading: " + file_name;
+      Throw(isolate, msg.c_str());
+      return MaybeLocal<Module>();
+    }
   }
   ScriptOrigin origin(
       String::NewFromUtf8(isolate, file_name.c_str()).ToLocalChecked(),
@@ -811,10 +830,9 @@ MaybeLocal<Module> Shell::FetchModuleTree(Local<Context> context,
     Local<String> name = module->GetModuleRequest(i);
     std::string absolute_path =
         NormalizePath(ToSTLString(isolate, name), dir_name);
-    if (!d->specifier_to_module_map.count(absolute_path)) {
-      if (FetchModuleTree(context, absolute_path).IsEmpty()) {
-        return MaybeLocal<Module>();
-      }
+    if (d->specifier_to_module_map.count(absolute_path)) continue;
+    if (FetchModuleTree(context, absolute_path).IsEmpty()) {
+      return MaybeLocal<Module>();
     }
   }
 
