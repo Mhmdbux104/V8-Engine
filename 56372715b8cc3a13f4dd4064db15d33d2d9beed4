@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "99cea6e8_aee853f7",
+        "filename": "src/codegen/mips/assembler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3657,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-03-11T10:37:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1561dfd2_13189c68",
+      "revId": "56372715b8cc3a13f4dd4064db15d33d2d9beed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f61ee47b_304c27c1",
         "filename": "src/codegen/mips/assembler-mips.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "56372715b8cc3a13f4dd4064db15d33d2d9beed4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7db4694_f552a311",
+        "filename": "src/codegen/mips/assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-03-11T10:37:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f61ee47b_304c27c1",
+      "revId": "56372715b8cc3a13f4dd4064db15d33d2d9beed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "b2e107b9_971c9025",
+        "filename": "src/codegen/mips/assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-03-11T10:37:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a693d95_6b953a7a",
+      "revId": "56372715b8cc3a13f4dd4064db15d33d2d9beed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a756f9d2_e2869145",
         "filename": "src/codegen/mips/macro-assembler-mips.cc",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2020-03-10T10:22:15Z",
       "side": 1,
       "message": "This case doesn\u0027t need it? Same q above.",
+      "revId": "56372715b8cc3a13f4dd4064db15d33d2d9beed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e547316_cb69b7c5",
+        "filename": "src/codegen/mips/macro-assembler-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3918,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-03-11T10:37:05Z",
+      "side": 1,
+      "message": "It does need it, sorry for my carelessness.",
+      "parentUuid": "a756f9d2_e2869145",
       "revId": "56372715b8cc3a13f4dd4064db15d33d2d9beed4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -93,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "c7e3d33e_9e0e0c31",
+        "filename": "src/codegen/mips64/assembler-mips64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-03-11T10:37:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5419c981_f6e09a06",
+      "range": {
+        "startLine": 182,
+        "startChar": 57,
+        "endLine": 182,
+        "endChar": 72
+      },
+      "revId": "56372715b8cc3a13f4dd4064db15d33d2d9beed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c9cc8b4_a01bf708",
         "filename": "src/codegen/safepoint-table.cc",
         "patchSetId": 1
@@ -104,6 +200,24 @@
       "writtenOn": "2020-03-10T10:22:15Z",
       "side": 1,
       "message": "Please hide this ifdef behind a platform specific helper function on assembler?",
+      "revId": "56372715b8cc3a13f4dd4064db15d33d2d9beed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb41e7b0_c88ded85",
+        "filename": "src/codegen/safepoint-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-03-11T10:37:05Z",
+      "side": 1,
+      "message": "Thanks for your comments.\nI declared last_call_pc_offset() on assembler, which calls pc_offset() on other platforms, while mips uses it\u0027s own implementation, is this the right way?",
+      "parentUuid": "2c9cc8b4_a01bf708",
       "revId": "56372715b8cc3a13f4dd4064db15d33d2d9beed4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
