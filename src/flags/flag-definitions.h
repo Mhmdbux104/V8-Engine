@@ -1724,6 +1724,13 @@ DEFINE_NEG_IMPLICATION(single_threaded_gc, minor_mc_parallel_marking)
 DEFINE_NEG_IMPLICATION(single_threaded_gc, concurrent_array_buffer_freeing)
 DEFINE_NEG_IMPLICATION(single_threaded_gc, concurrent_array_buffer_sweeping)
 
+//
+// Custom test flags
+//
+DEFINE_BOOL(test_crash_dw_nav, false, "crash on function calls in windows detached by navigation")
+DEFINE_BOOL(test_crash_dw_rm, false, "crash on function calls in windows detached by removal")
+DEFINE_BOOL(test_crash_dw_other, false, "crash on function calls in windows detached by other reason")
+
 #undef FLAG
 
 #ifdef VERIFY_PREDICTABLE

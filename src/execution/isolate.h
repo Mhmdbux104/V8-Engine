@@ -224,6 +224,13 @@ class BuiltinUnwindInfo;
     return __isolate__->Throw(*__isolate__->factory()->call); \
   } while (false)
 
+#define THROW_NEW_ERROR_AND_DW_CRASH(isolate, call, dw_reason, ret_value)         \
+  do {                                                        \
+    Isolate* __isolate__ = (isolate);                         \
+    __isolate__->Throw(*__isolate__->factory()->call, nullptr, dw_reason); \
+    return ret_value; \
+  } while (false)
+
 #define THROW_NEW_ERROR_RETURN_VALUE(isolate, call, value) \
   do {                                                     \
     auto* __isolate__ = (isolate);                         \
@@ -765,7 +772,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   // Exception throwing support. The caller should use the result
   // of Throw() as its return value.
-  Object Throw(Object exception, MessageLocation* location = nullptr);
+  Object Throw(Object exception, MessageLocation* location = nullptr, int dw_reason = 0);
   Object ThrowIllegalOperation();
 
   template <typename T>

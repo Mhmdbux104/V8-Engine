@@ -13,6 +13,9 @@ namespace internal {
 #define MESSAGE_TEMPLATES(T)                                                   \
   /* Error */                                                                  \
   T(None, "")                                                                  \
+  T(CalledFunctionFromDetachedContextByNavigation, "Called function from context detached by NAVIGATION") \
+  T(CalledFunctionFromDetachedContextByClosing, "Called function from context detached by CLOSING") \
+  T(CalledFunctionFromDetachedContextByOtherReason, "Called function from context detached by OTHER REASON") \
   T(CyclicProto, "Cyclic __proto__ value")                                     \
   T(Debugger, "Debugger: %")                                                   \
   T(DebuggerLoading, "Error loading debugger")                                 \
