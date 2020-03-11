@@ -18,7 +18,12 @@ namespace compiler {
 namespace {
 
 inline LinkageLocation regloc(Register reg, MachineType type) {
-  return LinkageLocation::ForRegister(reg.code(), type);
+  int reg_code = reg.code();
+#if V8_TARGET_ARCH_IA32
+  // Skip xmm0, which is not allocatable on x86.
+  if (IsFloatingPoint(type.representation())) reg_code += 1;
+#endif
+  return LinkageLocation::ForRegister(reg_code, type);
 }
 
 }  // namespace
@@ -401,9 +406,7 @@ CallDescriptor* Linkage::GetStubCallDescriptor(
       // The rest of the parameters go on the stack.
       int stack_slot = i - register_parameter_count - stack_parameter_count;
       locations.AddParam(LinkageLocation::ForCallerFrameSlot(
-          stack_slot, i < descriptor.GetParameterCount()
-                          ? descriptor.GetParameterType(i)
-                          : MachineType::AnyTagged()));
+          stack_slot, MachineType::AnyTagged()));
     }
   }
   // Add context.
