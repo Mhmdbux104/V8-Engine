@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3d46898_a3006c5e",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-11T19:33:50Z",
+      "side": 1,
+      "message": "StoreNoWriteBarrier() should be used for non-tagged types.",
+      "revId": "d9d2e8a7eab24261bb558252d23504988bc9dcd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
