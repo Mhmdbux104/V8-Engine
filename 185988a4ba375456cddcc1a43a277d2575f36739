@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0de7c369_903e37f2",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-11T17:23:15Z",
+      "side": 1,
+      "message": "(optional) WDYT of just making this a field too so that we can still initialize info_ and off_thread_isolate_ in the initialization list?",
+      "revId": "185988a4ba375456cddcc1a43a277d2575f36739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f42f28a_edcc8920",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-11T17:23:15Z",
+      "side": 1,
+      "message": "I\u0027d prefer this to just be an if/else and move set_eager into the if/else",
+      "revId": "185988a4ba375456cddcc1a43a277d2575f36739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8297fe20_586fe9d1",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-11T17:23:15Z",
+      "side": 1,
+      "message": "I am not keen on all this macro magic. Could we just do something simple, either like the old case (and keeping FunctionKind and FunctionSyntaxKind as seperate fields) or avoiding macro magic at all and writing out the flags explicitly. Another thought - could we just use C++ bitfields rather than v8\u0027s BitField?",
+      "revId": "185988a4ba375456cddcc1a43a277d2575f36739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
