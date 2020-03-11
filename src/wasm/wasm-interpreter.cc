@@ -26,6 +26,7 @@
 #include "src/wasm/wasm-limits.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects-inl.h"
+#include "src/wasm/wasm-opcodes.h"
 #include "src/zone/accounting-allocator.h"
 #include "src/zone/zone-containers.h"
 
@@ -2375,6 +2376,45 @@ class ThreadImpl {
       UNOP_CASE(I16x8Abs, i16x8, int8, 8, std::abs(a))
       UNOP_CASE(I8x16Neg, i8x16, int16, 16, base::NegateWithWraparound(a))
       UNOP_CASE(I8x16Abs, i8x16, int16, 16, std::abs(a))
+
+      case kExprI8x16BitMask: {
+        WasmValue v = Pop();
+        int16 s = v.to_s128().to_i8x16();
+        int32_t res = 0;
+        for (size_t i = 0; i < 16; ++i) {
+          bool sign = std::signbit(s.val[i]);
+          res |= (sign << i);
+        }
+        Push(WasmValue(res));
+        return true;
+      }
+
+      case kExprI16x8BitMask: {
+        WasmValue v = Pop();
+        int8 s = v.to_s128().to_i16x8();
+        int32_t res = 0;
+        for (size_t i = 0; i < 8; ++i) {
+          bool sign = std::signbit(s.val[i]);
+          res |= (sign << i);
+        }
+        Push(WasmValue(res));
+        return true;
+      }
+
+      case kExprI32x4BitMask: {
+        WasmValue v = Pop();
+        int4 s = v.to_s128().to_i32x4();
+        int32_t res = 0;
+        for (size_t i = 0; i < 4; ++i) {
+          bool sign = std::signbit(s.val[i]);
+          res |= (sign << i);
+        }
+        Push(WasmValue(res));
+        return true;
+      }
+
+      /* UNOP_CASE(I8x16BitMask, i8x16, int16, 16, std::signbit(a) ? 0x0000FFFF
+       * : 0 ) */
 #undef UNOP_CASE
 #define CMPOP_CASE(op, name, stype, out_stype, count, expr) \
   case kExpr##op: {                                         \
