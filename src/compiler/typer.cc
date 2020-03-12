@@ -4,6 +4,7 @@
 
 #include "src/compiler/typer.h"
 
+#include <signal.h>
 #include <iomanip>
 
 #include "src/base/flags.h"
@@ -1055,6 +1056,11 @@ Type Typer::Visitor::TypeMapGuard(Node* node) { UNREACHABLE(); }
 Type Typer::Visitor::TypeTypeGuard(Node* node) {
   Type const type = Operand(node, 0);
   return typer_->operation_typer()->TypeTypeGuard(node->op(), type);
+}
+
+Type Typer::Visitor::TypeFoldConstant(Node* node) {
+  Type const type = Operand(node, 0);
+  return typer_->operation_typer()->TypeFoldConstant(type);
 }
 
 Type Typer::Visitor::TypeDead(Node* node) { return Type::None(); }

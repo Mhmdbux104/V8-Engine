@@ -70,6 +70,8 @@ class V8_EXPORT_PRIVATE OperationTyper {
 
   Type TypeTypeGuard(const Operator* sigma_op, Type input);
 
+  Type TypeFoldConstant(Type input);
+
   enum ComparisonOutcomeFlags {
     kComparisonTrue = 1,
     kComparisonFalse = 2,
