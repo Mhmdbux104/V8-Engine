@@ -1153,4 +1153,12 @@
   'wasm/many-modules': [SKIP],
 }],  # variant == stress_js_bg_compile_wasm_code_gc
 
+##############################################################################
+['variant == assert_types', {
+  # Delayed constant folding interferes with static assert.
+  'compiler/serializer-dead-after-jump': [FAIL],
+  'compiler/serializer-dead-after-return': [FAIL],
+  'compiler/serializer-transition-propagation': [FAIL],
+}],  # variant == assert_types
+
 ]

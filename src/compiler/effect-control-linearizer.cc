@@ -199,6 +199,7 @@ class EffectControlLinearizer {
   void LowerTransitionAndStoreNonNumberElement(Node* node);
   void LowerRuntimeAbort(Node* node);
   Node* LowerAssertType(Node* node);
+  Node* LowerFoldConstant(Node* node);
   Node* LowerConvertReceiver(Node* node);
   Node* LowerDateNow(Node* node);
 
@@ -1302,6 +1303,9 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
       break;
     case IrOpcode::kDateNow:
       result = LowerDateNow(node);
+      break;
+    case IrOpcode::kFoldConstant:
+      result = LowerFoldConstant(node);
       break;
     default:
       return false;
@@ -5469,8 +5473,29 @@ Node* EffectControlLinearizer::LowerAssertType(Node* node) {
         callable.descriptor().GetStackParameterCount(), flags, properties);
     __ Call(call_descriptor, __ HeapConstant(callable.code()), input, min, max,
             __ NoContextConstant());
-    return input;
   }
+
+  return input;
+}
+
+Node* EffectControlLinearizer::LowerFoldConstant(Node* node) {
+  DCHECK_EQ(node->opcode(), IrOpcode::kFoldConstant);
+  Node* original = node->InputAt(0);
+  Node* constant = node->InputAt(1);
+
+  {
+    Callable const callable =
+        Builtins::CallableFor(isolate(), Builtins::kCheckSameObject);
+    Operator::Properties const properties = node->op()->properties();
+    CallDescriptor::Flags const flags = CallDescriptor::kNoFlags;
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        graph()->zone(), callable.descriptor(),
+        callable.descriptor().GetStackParameterCount(), flags, properties);
+    __ Call(call_descriptor, __ HeapConstant(callable.code()), original,
+            constant, __ NoContextConstant());
+  }
+
+  return constant;
 }
 
 Node* EffectControlLinearizer::LowerConvertReceiver(Node* node) {
