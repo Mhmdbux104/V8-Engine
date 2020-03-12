@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d243e472_33736a85",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-12T12:43:32Z",
+      "side": 1,
+      "message": "Why was this change needed?",
+      "revId": "b4214fba257d2d5fbd7bbaf20ed465130ad64e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f6b187b_d78fa3a5",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-12T12:43:32Z",
+      "side": 1,
+      "message": "I just see that there is (and was) a mistake in this comment. It should be \"at or after\".",
+      "range": {
+        "startLine": 538,
+        "startChar": 14,
+        "endLine": 538,
+        "endChar": 60
+      },
+      "revId": "b4214fba257d2d5fbd7bbaf20ed465130ad64e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0abcf139_5ad642ed",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-12T12:43:32Z",
+      "side": 1,
+      "message": "According to the documentation, the \"breakpoints_per_function_\" field is also protected by the mutex. So I guess we have to take the mutex earlier.",
+      "revId": "b4214fba257d2d5fbd7bbaf20ed465130ad64e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acfae9f0_de19ffac",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-12T12:43:32Z",
+      "side": 1,
+      "message": "I think we should implement this without modifying the set of breakpoints. Otherwise it will be hard to un-do this flooding.\nWe could either have another flag passed to wasm compilation which tells it to set breakpoints everywhere, or we pass a special vector containing only \"{0}\", as a sentinel (0 is never a valid breakable position).",
+      "revId": "b4214fba257d2d5fbd7bbaf20ed465130ad64e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfa0586e_2665ee44",
+        "filename": "src/wasm/wasm-debug.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-12T12:43:32Z",
+      "side": 1,
+      "message": "Please keep this list alpha-sorted (i.e. move WasmCompiledFrame up by one).",
+      "revId": "b4214fba257d2d5fbd7bbaf20ed465130ad64e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "983d22ca_2cd47b1d",
+        "filename": "src/wasm/wasm-debug.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-12T12:43:32Z",
+      "side": 1,
+      "message": "You could skip the parameter names, since they do not add anything here.",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 44
+      },
+      "revId": "b4214fba257d2d5fbd7bbaf20ed465130ad64e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7563669c_18ac1b74",
+        "filename": "test/inspector/debugger/wasm-stepping-liftoff.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-12T12:43:32Z",
+      "side": 1,
+      "message": "Don\u0027t we need to set the --debug-in-liftoff flag? Otherwise we would step in the interpreter I think.",
+      "revId": "b4214fba257d2d5fbd7bbaf20ed465130ad64e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
