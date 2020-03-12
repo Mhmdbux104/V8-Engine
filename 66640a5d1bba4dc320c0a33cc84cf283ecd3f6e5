@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f1153d1_b92a1b52",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-12T16:00:06Z",
+      "side": 1,
+      "message": "Can you leave a TODO to change this back? I would prefer to fix this differently, probably by skipping unreachable breakpoints.",
+      "revId": "66640a5d1bba4dc320c0a33cc84cf283ecd3f6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f233e50_1c25e225",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-12T16:00:06Z",
+      "side": 1,
+      "message": "I think it would be cleaner to split this:\n- SetBreakpoint cannot be called with offset\u003d0 (DCHECK)\n- both SetBreakpoint and FloodWithBreakpoints call a common method RecompileLiftoffWithBreakpoints (or similar), which receives the Vector\u003cint\u003e",
+      "revId": "66640a5d1bba4dc320c0a33cc84cf283ecd3f6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
