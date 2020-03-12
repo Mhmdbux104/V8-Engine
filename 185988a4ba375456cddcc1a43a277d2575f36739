@@ -176,6 +176,24 @@
       "revId": "185988a4ba375456cddcc1a43a277d2575f36739",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1a05a5d_d97a2746",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-12T10:54:45Z",
+      "side": 1,
+      "message": "The builder would be the only place with setters, and the UncompiledFlags could have private fields and only getters. I\u0027d actually prefer if we didn\u0027t add extra getters on ParseInput/ParseOutput and just directly called through parse_input/output.flags().\u003cflag\u003e WDYT?",
+      "parentUuid": "5d51effe_4b9eccbe",
+      "revId": "185988a4ba375456cddcc1a43a277d2575f36739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
