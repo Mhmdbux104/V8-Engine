@@ -22,6 +22,30 @@
       "revId": "f7f3daf999ab39679a9f1c3d3efe2cd70cdb51ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88ae3e69_a6cdee2e",
+        "filename": "src/compiler/common-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-03-12T17:05:57Z",
+      "side": 1,
+      "message": "Okay, that looks good.",
+      "parentUuid": "057f585e_3e658cef",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 71
+      },
+      "revId": "f7f3daf999ab39679a9f1c3d3efe2cd70cdb51ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
