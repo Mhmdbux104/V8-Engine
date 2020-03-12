@@ -122,6 +122,24 @@
       "revId": "185988a4ba375456cddcc1a43a277d2575f36739",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a728a6b7_860f0283",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-12T10:24:42Z",
+      "side": 1,
+      "message": "I quite liked the property that the flags become immutable once passed to ParseInfo -- plus, if we want to create ParseInput on the background thread, flag creation has to be separate because it needs the isolate.",
+      "parentUuid": "f8178efa_dd95e814",
+      "revId": "185988a4ba375456cddcc1a43a277d2575f36739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
