@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "13f91348_f393b426",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-12T14:17:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e119a8f_03c2a8e7",
+      "revId": "61921d953344e81b255b16eb0b9f1ec342e673e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "760b6636_f744d363",
         "filename": "src/wasm/baseline/liftoff-assembler.cc",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "e48ede62_7ebcc9db",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-12T14:17:26Z",
+      "side": 1,
+      "message": "Done. I figured we\u0027d want to ensure that we\u0027re not taking any references to ValueTypes (Clang required the same explicit definition until I changed operator\u003d\u003d to pass-by-value instead of by `const ValueType\u0026`), but I\u0027m happy to drop the #if.",
+      "parentUuid": "760b6636_f744d363",
+      "revId": "61921d953344e81b255b16eb0b9f1ec342e673e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42c81c50_0933dc52",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 4
@@ -50,6 +86,24 @@
       "revId": "61921d953344e81b255b16eb0b9f1ec342e673e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1ca214b_ac51449e",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-12T14:17:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42c81c50_0933dc52",
+      "revId": "61921d953344e81b255b16eb0b9f1ec342e673e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
