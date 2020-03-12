@@ -104,6 +104,24 @@
       "revId": "185988a4ba375456cddcc1a43a277d2575f36739",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8178efa_dd95e814",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-12T10:22:39Z",
+      "side": 1,
+      "message": "Having this as just a struct with flags (are you meaning using C++ bitfields?) sounds reasonable. If we do this, I\u0027d quite like to keep this struct a bit more internal though. Could we just create it when creating the ParseInput object, and pass it directly to the ParseOutput object rather than having to create this seperately and pass it to the ParseInput (currently ParseInfo) object?",
+      "parentUuid": "a1570a3c_28732f85",
+      "revId": "185988a4ba375456cddcc1a43a277d2575f36739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
