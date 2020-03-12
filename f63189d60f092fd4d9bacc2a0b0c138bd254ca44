@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fda1daab_de7e3767",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-12T08:47:42Z",
+      "side": 0,
+      "message": "Note: we already count finalizations here.",
+      "range": {
+        "startLine": 220,
+        "startChar": 28,
+        "endLine": 220,
+        "endChar": 56
+      },
+      "revId": "f63189d60f092fd4d9bacc2a0b0c138bd254ca44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
