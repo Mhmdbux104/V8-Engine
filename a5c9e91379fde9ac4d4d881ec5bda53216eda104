@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1320af44_1f44a9f7",
+        "filename": "src/regexp/regexp-error.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-12T07:25:25Z",
+      "side": 1,
+      "message": "2020",
+      "revId": "a5c9e91379fde9ac4d4d881ec5bda53216eda104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac5dbef4_4fb082df",
+        "filename": "src/regexp/regexp-error.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-12T07:25:25Z",
+      "side": 1,
+      "message": "Indexing into a static array will generate less code. For a similar case in builtins.cc this made a big difference. Not that important here since the list is fairly small, but we could still do it :)",
+      "revId": "a5c9e91379fde9ac4d4d881ec5bda53216eda104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fffc6002_944ec6a4",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-12T07:25:25Z",
+      "side": 1,
+      "message": "Very nice :)",
+      "revId": "a5c9e91379fde9ac4d4d881ec5bda53216eda104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
