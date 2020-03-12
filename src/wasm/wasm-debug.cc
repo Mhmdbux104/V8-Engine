@@ -623,13 +623,16 @@ class DebugInfoImpl {
     base::MutexGuard guard(&mutex_);
 
     std::vector<int>& breakpoints = breakpoints_per_function_[func_index];
-    auto insertion_point =
-        std::lower_bound(breakpoints.begin(), breakpoints.end(), offset);
-    if (insertion_point != breakpoints.end() && *insertion_point == offset) {
-      // The breakpoint is already set.
-      return;
+    // offset == 0 indicates flooding and is handled by the compiler.
+    if (offset != 0) {
+      auto insertion_point =
+          std::lower_bound(breakpoints.begin(), breakpoints.end(), offset);
+      if (insertion_point != breakpoints.end() && *insertion_point == offset) {
+        // The breakpoint is already set.
+        return;
+      }
+      breakpoints.insert(insertion_point, offset);
     }
-    breakpoints.insert(insertion_point, offset);
 
     // Recompile the function with Liftoff, setting the new breakpoints.
     CompilationEnv env = native_module_->CreateCompilationEnv();
@@ -639,21 +642,48 @@ class DebugInfoImpl {
                       wire_bytes.begin() + function->code.offset(),
                       wire_bytes.begin() + function->code.end_offset()};
     std::unique_ptr<DebugSideTable> debug_sidetable;
-    WasmCompilationResult result = ExecuteLiftoffCompilation(
-        native_module_->engine()->allocator(), &env, body, func_index, nullptr,
-        nullptr, VectorOf(breakpoints), &debug_sidetable);
+
+    WasmCompilationResult result;
+    Vector<int> breakpoints_vec = VectorOf(breakpoints);
+    if (offset == 0) {
+      breakpoints_vec = Vector<int>(&offset, 1);
+    }
+    result = ExecuteLiftoffCompilation(native_module_->engine()->allocator(),
+                                       &env, body, func_index, nullptr, nullptr,
+                                       breakpoints_vec, &debug_sidetable);
     DCHECK(result.succeeded());
     DCHECK_NOT_NULL(debug_sidetable);
 
     WasmCodeRefScope wasm_code_ref_scope;
     WasmCode* new_code = native_module_->AddCompiledCode(std::move(result));
-
     bool added =
         debug_side_tables_.emplace(new_code, std::move(debug_sidetable)).second;
     DCHECK(added);
     USE(added);
 
     UpdateReturnAddresses(current_isolate, new_code);
+  }
+
+  void FloodWithBreakpoints(NativeModule* native_module, int func_index,
+                            Isolate* current_isolate) {
+    // 0 is an invalid offset used to indicate flooding.
+    SetBreakpoint(func_index, 0, current_isolate);
+  }
+
+  void PrepareStep(Isolate* isolate) {
+    StackTraceFrameIterator it(isolate);
+    DCHECK(!it.done());
+    DCHECK(it.frame()->is_wasm_compiled());
+    WasmCompiledFrame* frame = WasmCompiledFrame::cast(it.frame());
+    if (frame->id() != stepping_frame_) {
+      FloodWithBreakpoints(frame->native_module(), frame->function_index(),
+                           isolate);
+      stepping_frame_ = frame->id();
+    }
+  }
+
+  bool IsStepping(WasmCompiledFrame* frame) {
+    return frame->id() == stepping_frame_;
   }
 
   void RemoveDebugSideTables(Vector<WasmCode* const> codes) {
@@ -751,6 +781,10 @@ class DebugInfoImpl {
   // function).
   std::unordered_map<int, std::vector<int>> breakpoints_per_function_;
 
+  // Store the frame ID when stepping, to avoid breaking in recursive calls of
+  // the same function.
+  StackFrameId stepping_frame_ = NO_ID;
+
   DISALLOW_COPY_AND_ASSIGN(DebugInfoImpl);
 };
 
@@ -771,6 +805,12 @@ WireBytesRef DebugInfo::GetLocalName(int func_index, int local_index) {
 void DebugInfo::SetBreakpoint(int func_index, int offset,
                               Isolate* current_isolate) {
   impl_->SetBreakpoint(func_index, offset, current_isolate);
+}
+
+void DebugInfo::PrepareStep(Isolate* isolate) { impl_->PrepareStep(isolate); }
+
+bool DebugInfo::IsStepping(WasmCompiledFrame* frame) {
+  return impl_->IsStepping(frame);
 }
 
 void DebugInfo::RemoveDebugSideTables(Vector<WasmCode* const> code) {
@@ -987,7 +1027,7 @@ Handle<Code> WasmDebugInfo::GetCWasmEntry(Handle<WasmDebugInfo> debug_info,
 
 namespace {
 
-// Return the next breakable position after {offset_in_func} in function
+// Return the next breakable position at or after {offset_in_func} in function
 // {func_index}, or 0 if there is none.
 // Note that 0 is never a breakable position in wasm, since the first byte
 // contains the locals count for the function.
