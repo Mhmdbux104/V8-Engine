@@ -284,6 +284,32 @@ void RunMicrotasksEntryDescriptor::InitializePlatformSpecific(
   data->InitializePlatformSpecific(0, nullptr);
 }
 
+void WasmFloat64ToNumberDescriptor::InitializePlatformSpecific(
+    CallInterfaceDescriptorData* data) {
+  // Restrict GP registers to avoid allocating xmm0.
+  static const Register allocatable_registers[] = {ecx, edx, esi, edi};
+
+  data->RestrictAllocatableRegisters(allocatable_registers,
+                                     arraysize(allocatable_registers));
+
+  CHECK_LE(static_cast<size_t>(kParameterCount),
+           arraysize(allocatable_registers));
+  data->InitializePlatformSpecific(kParameterCount, allocatable_registers);
+}
+
+void WasmTaggedToFloat64Descriptor::InitializePlatformSpecific(
+    CallInterfaceDescriptorData* data) {
+  // Restrict GP registers to avoid allocating xmm0.
+  static const Register allocatable_registers[] = {ecx, edx, esi, edi};
+
+  data->RestrictAllocatableRegisters(allocatable_registers,
+                                     arraysize(allocatable_registers));
+
+  CHECK_LE(static_cast<size_t>(kParameterCount),
+           arraysize(allocatable_registers));
+  data->InitializePlatformSpecific(kParameterCount, allocatable_registers);
+}
+
 }  // namespace internal
 }  // namespace v8
 
