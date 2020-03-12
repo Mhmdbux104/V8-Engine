@@ -258,7 +258,7 @@ class SequentialStringKey final : public StringTableKey {
         chars_(chars),
         convert_(convert) {}
 
-  bool IsMatch(String s) override {
+  bool IsMatch(String s) final {
     DisallowHeapAllocation no_gc;
     if (s.IsOneByteRepresentation()) {
       const uint8_t* chars = s.GetChars<uint8_t>(no_gc);
@@ -268,7 +268,7 @@ class SequentialStringKey final : public StringTableKey {
     return CompareChars(chars, chars_.begin(), chars_.length()) == 0;
   }
 
-  Handle<String> AsHandle(Isolate* isolate) override {
+  Handle<String> AsHandle(Isolate* isolate) final {
     if (sizeof(Char) == 1) {
       return isolate->factory()->NewOneByteInternalizedString(
           Vector<const uint8_t>::cast(chars_), hash_field());
@@ -318,7 +318,7 @@ class SeqSubStringKey final : public StringTableKey {
 #pragma warning(pop)
 #endif
 
-  bool IsMatch(String string) override {
+  bool IsMatch(String string) final {
     DisallowHeapAllocation no_gc;
     if (string.IsOneByteRepresentation()) {
       const uint8_t* data = string.GetChars<uint8_t>(no_gc);
@@ -329,7 +329,7 @@ class SeqSubStringKey final : public StringTableKey {
     return CompareChars(string_->GetChars(no_gc) + from_, data, length()) == 0;
   }
 
-  Handle<String> AsHandle(Isolate* isolate) override {
+  Handle<String> AsHandle(Isolate* isolate) final {
     if (sizeof(Char) == 1 || (sizeof(Char) == 2 && convert_)) {
       Handle<SeqOneByteString> result =
           isolate->factory()->AllocateRawOneByteInternalizedString(
