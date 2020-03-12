@@ -72,6 +72,7 @@
 #include "src/compiler/simplified-operator-reducer.h"
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/store-store-elimination.h"
+#include "src/compiler/timeline-trace.h"
 #include "src/compiler/type-narrowing-reducer.h"
 #include "src/compiler/typed-optimization.h"
 #include "src/compiler/typer.h"
@@ -998,6 +999,7 @@ class PipelineCompilationJob final : public OptimizedCompilationJob {
   PipelineData data_;
   PipelineImpl pipeline_;
   Linkage* linkage_;
+  std::unique_ptr<TimelineTrace> timeline_trace_;
 
   DISALLOW_COPY_AND_ASSIGN(PipelineCompilationJob);
 };
@@ -1023,6 +1025,9 @@ PipelineCompilationJob::PipelineCompilationJob(
       pipeline_(&data_),
       linkage_(nullptr) {
   compilation_info_.SetOptimizingForOsr(osr_offset, osr_frame);
+
+  timeline_trace_ =
+      TimelineTrace::Start(shared_info->DebugName().ToCString().get());
 }
 
 PipelineCompilationJob::~PipelineCompilationJob() {}
@@ -1047,6 +1052,7 @@ class PipelineJobScope {
 
 PipelineCompilationJob::Status PipelineCompilationJob::PrepareJobImpl(
     Isolate* isolate) {
+  TimelineTraceScope tlt_scope(timeline_trace_.get(), "Prepare");
   // Ensure that the RuntimeCallStats table of main thread is available for
   // phases happening during PrepareJob.
   PipelineJobScope scope(&data_, isolate->counters()->runtime_call_stats());
@@ -1111,10 +1117,18 @@ PipelineCompilationJob::Status PipelineCompilationJob::PrepareJobImpl(
   // assembly.
   Deoptimizer::EnsureCodeForDeoptimizationEntries(isolate);
 
-  pipeline_.Serialize();
+  {
+    TimelineTraceScope tlt_scope(timeline_trace_.get(), "Serialize");
+    pipeline_.Serialize();
+  }
 
   if (!data_.broker()->is_concurrent_inlining()) {
-    if (!pipeline_.CreateGraph()) {
+    bool result;
+    {
+      TimelineTraceScope tlt_scope(timeline_trace_.get(), "CreateGraph");
+      result = pipeline_.CreateGraph();
+    }
+    if (!result) {
       CHECK(!isolate->has_pending_exception());
       return AbortOptimization(BailoutReason::kGraphBuildingFailed);
     }
@@ -1125,36 +1139,54 @@ PipelineCompilationJob::Status PipelineCompilationJob::PrepareJobImpl(
 
 PipelineCompilationJob::Status PipelineCompilationJob::ExecuteJobImpl(
     RuntimeCallStats* stats) {
+  TimelineTraceScope tlt_scope(timeline_trace_.get(), "Execute");
   // Ensure that the RuntimeCallStats table is only available during execution
   // and not during finalization as that might be on a different thread.
   PipelineJobScope scope(&data_, stats);
   if (data_.broker()->is_concurrent_inlining()) {
-    if (!pipeline_.CreateGraph()) {
+    bool result;
+    {
+      TimelineTraceScope tlt_scope(timeline_trace_.get(), "CreateGraph");
+      result = pipeline_.CreateGraph();
+    }
+    if (!result) {
       return AbortOptimization(BailoutReason::kGraphBuildingFailed);
     }
   }
 
   bool success;
   if (FLAG_turboprop) {
+    TimelineTraceScope tlt_scope(timeline_trace_.get(),
+                                 "OptimizeGraphForMidTier");
     success = pipeline_.OptimizeGraphForMidTier(linkage_);
   } else {
+    TimelineTraceScope tlt_scope(timeline_trace_.get(), "OptimizeGraph");
     success = pipeline_.OptimizeGraph(linkage_);
   }
   if (!success) return FAILED;
 
-  pipeline_.AssembleCode(linkage_);
+  {
+    TimelineTraceScope tlt_scope(timeline_trace_.get(), "AssembleCode");
+    pipeline_.AssembleCode(linkage_);
+  }
 
   return SUCCEEDED;
 }
 
 PipelineCompilationJob::Status PipelineCompilationJob::FinalizeJobImpl(
     Isolate* isolate) {
+  TimelineTraceScope tlt_scope(timeline_trace_.get(), "Finalize");
+
   // Ensure that the RuntimeCallStats table of main thread is available for
   // phases happening during PrepareJob.
   PipelineJobScope scope(&data_, isolate->counters()->runtime_call_stats());
   RuntimeCallTimerScope runtimeTimer(
       isolate, RuntimeCallCounterId::kOptimizeFinalizePipelineJob);
-  MaybeHandle<Code> maybe_code = pipeline_.FinalizeCode();
+  MaybeHandle<Code> maybe_code;
+  {
+    TimelineTraceScope tlt_scope(timeline_trace_.get(), "FinalizeCode");
+    maybe_code = pipeline_.FinalizeCode();
+  }
   Handle<Code> code;
   if (!maybe_code.ToHandle(&code)) {
     if (compilation_info()->bailout_reason() == BailoutReason::kNoReason) {
