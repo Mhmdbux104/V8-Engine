@@ -179,6 +179,9 @@ class WasmGenerator {
   // TODO(eholk): make this function constexpr once gcc supports it
   static uint8_t max_alignment(WasmOpcode memop) {
     switch (memop) {
+      case kExprS128LoadMem:
+      case kExprS128StoreMem:
+        return 4;
       case kExprI64LoadMem:
       case kExprF64LoadMem:
       case kExprI64StoreMem:
@@ -610,6 +613,7 @@ void WasmGenerator::Generate<kWasmStmt>(DataRange* data) {
       &WasmGenerator::memop<kExprI64AtomicStore8U, kWasmI64>,
       &WasmGenerator::memop<kExprI64AtomicStore16U, kWasmI64>,
       &WasmGenerator::memop<kExprI64AtomicStore32U, kWasmI64>,
+      &WasmGenerator::memop<kExprS128StoreMem, kWasmS128>,
 
       &WasmGenerator::drop,
 
@@ -988,8 +992,7 @@ void WasmGenerator::Generate<kWasmS128>(DataRange* data) {
       &WasmGenerator::simd_op<kExprF32x4Add, kWasmS128, kWasmS128>,
       &WasmGenerator::simd_op<kExprF64x2Add, kWasmS128, kWasmS128>,
 
-      &WasmGenerator::memop<kExprS128LoadMem>,
-      &WasmGenerator::memop<kExprS128StoreMem, kWasmS128>};
+      &WasmGenerator::memop<kExprS128LoadMem>};
 
   GenerateOneOf(alternatives, data);
 }
