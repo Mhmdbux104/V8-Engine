@@ -194,7 +194,7 @@ bool SourcePositionMatcher::ExpressionPositionIsNeeded(
   AdvanceBytecodeIterator(&iterator, start_offset);
 
   while (iterator.current_offset() != end_offset) {
-    if (Bytecodes::IsWithoutExternalSideEffects(iterator.current_bytecode())) {
+    if (!Bytecodes::ShouldHaveSourcePosition(iterator.current_bytecode())) {
       iterator.Advance();
     } else {
       // Bytecode could throw so need an expression position.

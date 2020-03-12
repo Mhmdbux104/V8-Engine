@@ -665,6 +665,12 @@ class V8_EXPORT_PRIVATE Bytecodes final : public AllStatic {
             IsJumpWithoutEffects(bytecode) || IsSwitch(bytecode));
   }
 
+  // Returns true if |bytecode| should have a source position.
+  static constexpr bool ShouldHaveSourcePosition(Bytecode bytecode) {
+    return !IsWithoutExternalSideEffects(bytecode) ||
+           bytecode == Bytecode::kJumpLoop;
+  }
+
   // Returns true if the bytecode is Ldar or Star.
   static constexpr bool IsLdarOrStar(Bytecode bytecode) {
     return bytecode == Bytecode::kLdar || bytecode == Bytecode::kStar;
