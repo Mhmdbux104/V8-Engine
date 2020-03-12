@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b808e34c_1510e489",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-12T17:28:54Z",
+      "side": 1,
+      "message": "No Macro \\o/, but maybe remove the comment :).",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "191c84b8487cab9e74a2138d5d3aa30cfbaa37b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
