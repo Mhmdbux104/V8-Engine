@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8bd24610_cc8fce81",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-12T09:23:49Z",
+      "side": 1,
+      "message": "That\u0027s what I had initially, but it didn\u0027t make sense with the other constuctor (the one that uses ParseInfo::FromParent). What I could do is make an UnoptimizedCompiledFlags::FromParent, and use that in the other constructor -- it\u0027s what I\u0027ll need to do in the future probably anyway. WDYT?",
+      "parentUuid": "0de7c369_903e37f2",
+      "revId": "185988a4ba375456cddcc1a43a277d2575f36739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f42f28a_edcc8920",
         "filename": "src/debug/debug-scopes.cc",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "dace71d8_dbdc766a",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-12T09:23:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f42f28a_edcc8920",
+      "revId": "185988a4ba375456cddcc1a43a277d2575f36739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8297fe20_586fe9d1",
         "filename": "src/parsing/parse-info.h",
         "patchSetId": 4
@@ -47,6 +83,24 @@
       "writtenOn": "2020-03-11T17:23:15Z",
       "side": 1,
       "message": "I am not keen on all this macro magic. Could we just do something simple, either like the old case (and keeping FunctionKind and FunctionSyntaxKind as seperate fields) or avoiding macro magic at all and writing out the flags explicitly. Another thought - could we just use C++ bitfields rather than v8\u0027s BitField?",
+      "revId": "185988a4ba375456cddcc1a43a277d2575f36739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1570a3c_28732f85",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-12T09:23:49Z",
+      "side": 1,
+      "message": "Half the reason for the macro magic is, honestly, having the same getters on both UCFlags and ParseInfo. The other is removing the duplication between getters/setters and the Flags enum (in this CL, I also cleaned out the kNative flag, for example, which didn\u0027t have corresponding accessors).\n\nThat said: This is just a struct with flags. We could plausibly make all the fields public and do away with the accessors entirely. WDYT about that option?",
+      "parentUuid": "8297fe20_586fe9d1",
       "revId": "185988a4ba375456cddcc1a43a277d2575f36739",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
