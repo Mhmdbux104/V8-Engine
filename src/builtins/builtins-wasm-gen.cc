@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/builtins/builtins-wasm-gen.h"
+
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/codegen/code-stub-assembler.h"
 #include "src/codegen/interface-descriptors.h"
@@ -12,23 +14,42 @@
 namespace v8 {
 namespace internal {
 
-class WasmBuiltinsAssembler : public CodeStubAssembler {
- public:
-  explicit WasmBuiltinsAssembler(compiler::CodeAssemblerState* state)
-      : CodeStubAssembler(state) {}
+TNode<WasmInstanceObject> WasmBuiltinsAssembler::LoadInstanceFromFrame() {
+  return CAST(
+      LoadFromParentFrame(WasmCompiledFrameConstants::kWasmInstanceOffset));
+}
 
- protected:
-  TNode<WasmInstanceObject> LoadInstanceFromFrame() {
-    return CAST(
-        LoadFromParentFrame(WasmCompiledFrameConstants::kWasmInstanceOffset));
-  }
+TNode<Context> WasmBuiltinsAssembler::LoadContextFromInstance(
+    TNode<WasmInstanceObject> instance) {
+  return CAST(Load(MachineType::AnyTagged(), instance,
+                   IntPtrConstant(WasmInstanceObject::kNativeContextOffset -
+                                  kHeapObjectTag)));
+}
 
-  TNode<Context> LoadContextFromInstance(TNode<WasmInstanceObject> instance) {
-    return CAST(Load(MachineType::AnyTagged(), instance,
-                     IntPtrConstant(WasmInstanceObject::kNativeContextOffset -
-                                    kHeapObjectTag)));
-  }
-};
+TF_BUILTIN(WasmInt32ToNumber, WasmBuiltinsAssembler) {
+  TNode<Int32T> value = UncheckedCast<Int32T>(Parameter(Descriptor::kValue));
+  TNode<Number> result = ChangeInt32ToTagged(value);
+  Return(result);
+}
+
+TF_BUILTIN(WasmNumberToInt32, WasmBuiltinsAssembler) {
+  TNode<Number> value = UncheckedCast<Number>(Parameter(Descriptor::kValue));
+  TNode<Int32T> result = TruncateNumberToWord32(value);
+  Return(result);
+}
+
+TF_BUILTIN(WasmFloat64ToNumber, WasmBuiltinsAssembler) {
+  TNode<Float64T> value =
+      UncheckedCast<Float64T>(Parameter(Descriptor::kValue));
+  TNode<Number> result = ChangeFloat64ToTagged(value);
+  Return(result);
+}
+
+TF_BUILTIN(WasmNumberToFloat64, WasmBuiltinsAssembler) {
+  TNode<Number> value = UncheckedCast<Number>(Parameter(Descriptor::kValue));
+  TNode<Float64T> result = ChangeNumberToFloat64(value);
+  Return(result);
+}
 
 TF_BUILTIN(WasmStackGuard, WasmBuiltinsAssembler) {
   TNode<WasmInstanceObject> instance = LoadInstanceFromFrame();
