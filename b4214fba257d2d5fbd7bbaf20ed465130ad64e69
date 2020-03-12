@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0460f82d_ccdb70f5",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-03-12T14:22:18Z",
+      "side": 1,
+      "message": "This is to ensure that {next_breakpoint_ptr_} is incremented, even for unreachable breakpoints. Otherwise it never gets incremented again, since we only do so when the position matches exactly in {NextInstruction}.\nI guess this also means that we generate unnecessary breakpoints. Maybe a better solution would be to just forward the pointer to match the current position in {NextInstruction}.",
+      "parentUuid": "d243e472_33736a85",
+      "revId": "b4214fba257d2d5fbd7bbaf20ed465130ad64e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1f6b187b_d78fa3a5",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 3
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "1f0c879f_4d74da26",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-03-12T14:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f6b187b_d78fa3a5",
+      "range": {
+        "startLine": 538,
+        "startChar": 14,
+        "endLine": 538,
+        "endChar": 60
+      },
+      "revId": "b4214fba257d2d5fbd7bbaf20ed465130ad64e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0abcf139_5ad642ed",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 3
@@ -56,6 +98,24 @@
       "revId": "b4214fba257d2d5fbd7bbaf20ed465130ad64e69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb82a3da_2f6cf8c4",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-03-12T14:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0abcf139_5ad642ed",
+      "revId": "b4214fba257d2d5fbd7bbaf20ed465130ad64e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "9a19801e_8f991d0b",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-03-12T14:22:18Z",
+      "side": 1,
+      "message": "Makes sense. I will let you know when this is ready for review.",
+      "parentUuid": "acfae9f0_de19ffac",
+      "revId": "b4214fba257d2d5fbd7bbaf20ed465130ad64e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfa0586e_2665ee44",
         "filename": "src/wasm/wasm-debug.h",
         "patchSetId": 3
@@ -90,6 +168,24 @@
       "revId": "b4214fba257d2d5fbd7bbaf20ed465130ad64e69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98e97224_257655f8",
+        "filename": "src/wasm/wasm-debug.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-03-12T14:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfa0586e_2665ee44",
+      "revId": "b4214fba257d2d5fbd7bbaf20ed465130ad64e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "b4045422_1004c21b",
+        "filename": "src/wasm/wasm-debug.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-03-12T14:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "983d22ca_2cd47b1d",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 44
+      },
+      "revId": "b4214fba257d2d5fbd7bbaf20ed465130ad64e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7563669c_18ac1b74",
         "filename": "test/inspector/debugger/wasm-stepping-liftoff.js",
         "patchSetId": 3
@@ -130,6 +250,24 @@
       "revId": "b4214fba257d2d5fbd7bbaf20ed465130ad64e69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b3d8cfc_d9162e71",
+        "filename": "test/inspector/debugger/wasm-stepping-liftoff.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-03-12T14:22:18Z",
+      "side": 1,
+      "message": "Indeed, thanks.",
+      "parentUuid": "7563669c_18ac1b74",
+      "revId": "b4214fba257d2d5fbd7bbaf20ed465130ad64e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
