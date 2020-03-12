@@ -194,6 +194,24 @@
       "revId": "185988a4ba375456cddcc1a43a277d2575f36739",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a61affe_37432c17",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-12T11:22:57Z",
+      "side": 1,
+      "message": "Still means at least 3 copies of every field name, but I guess that\u0027s no worse than \"normal\" C++. It also simplifies any issues with default initialization that I may encounter with bitfields.\n\nNot accessing flags directly was an intentional choice, to avoid churn. But, I could do it, I\u0027ll have to eventually anyway.",
+      "parentUuid": "d1a05a5d_d97a2746",
+      "revId": "185988a4ba375456cddcc1a43a277d2575f36739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
