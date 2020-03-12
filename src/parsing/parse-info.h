@@ -38,12 +38,143 @@ class SourceRangeMap;
 class Utf16CharacterStream;
 class Zone;
 
+// Macro defining the flags passed to an parse + unoptimized compile task.
+//
+// Slightly funky syntax as this macro is used for defining both bitfields and
+// accessor methods.
+//
+// Format:
+//   V(Name, type, bit-size, getter, setter, __VA_ARGS__)
+#define UNOPTIMIZED_COMPILE_FLAG_LIST(V, ...)                                  \
+  V(Toplevel, bool, 1, is_toplevel, set_toplevel, __VA_ARGS__)                 \
+  V(Eager, bool, 1, is_eager, set_eager, __VA_ARGS__)                          \
+  V(Eval, bool, 1, is_eval, set_eval, __VA_ARGS__)                             \
+  V(OuterLanguageMode, LanguageMode, 1, outer_language_mode,                   \
+    set_outer_language_mode, __VA_ARGS__)                                      \
+  V(ParseRestriction, ParseRestriction, 1, parse_restriction,                  \
+    set_parse_restriction, __VA_ARGS__)                                        \
+  V(Module, bool, 1, is_module, set_module, __VA_ARGS__)                       \
+  V(AllowLazyParsing, bool, 1, allow_lazy_parsing, set_allow_lazy_parsing,     \
+    __VA_ARGS__)                                                               \
+  V(LazyCompile, bool, 1, lazy_compile, set_lazy_compile, __VA_ARGS__)         \
+  V(CollectTypeProfile, bool, 1, collect_type_profile,                         \
+    set_collect_type_profile, __VA_ARGS__)                                     \
+  V(CoverageEnabled, bool, 1, coverage_enabled, set_coverage_enabled,          \
+    __VA_ARGS__)                                                               \
+  V(BlockCoverageEnabled, bool, 1, block_coverage_enabled,                     \
+    set_block_coverage_enabled, __VA_ARGS__)                                   \
+  V(IsAsmWasmBroken, bool, 1, is_asm_wasm_broken, set_asm_wasm_broken,         \
+    __VA_ARGS__)                                                               \
+  V(ClassScopeHasPrivateBrand, bool, 1, class_scope_has_private_brand,         \
+    set_class_scope_has_private_brand, __VA_ARGS__)                            \
+  V(kRequiresInstanceMembersInitializer, bool, 1,                              \
+    requires_instance_members_initializer,                                     \
+    set_requires_instance_members_initializer, __VA_ARGS__)                    \
+  V(kHasStaticPrivateMethodsOrAccessors, bool, 1,                              \
+    has_static_private_methods_or_accessors,                                   \
+    set_has_static_private_methods_or_accessors, __VA_ARGS__)                  \
+  V(MightAlwaysOpt, bool, 1, might_always_opt, set_might_always_opt,           \
+    __VA_ARGS__)                                                               \
+  V(AllowNativesSyntax, bool, 1, allow_natives_syntax,                         \
+    set_allow_natives_syntax, __VA_ARGS__)                                     \
+  V(AllowLazyCompile, bool, 1, allow_lazy_compile, set_allow_lazy_compile,     \
+    __VA_ARGS__)                                                               \
+  V(AllowHarmonyDynamicImport, bool, 1, allow_harmony_dynamic_import,          \
+    set_allow_harmony_dynamic_import, __VA_ARGS__)                             \
+  V(AllowHarmonyImportMeta, bool, 1, allow_harmony_import_meta,                \
+    set_allow_harmony_import_meta, __VA_ARGS__)                                \
+  V(AllowHarmonyOptionalChaining, bool, 1, allow_harmony_optional_chaining,    \
+    set_allow_harmony_optional_chaining, __VA_ARGS__)                          \
+  V(AllowHarmonyPrivateMethods, bool, 1, allow_harmony_private_methods,        \
+    set_allow_harmony_private_methods, __VA_ARGS__)                            \
+  V(IsOneshotIIFE, bool, 1, is_oneshot_iife, set_is_oneshot_iife, __VA_ARGS__) \
+  V(CollectSourcePositions, bool, 1, collect_source_positions,                 \
+    set_collect_source_positions, __VA_ARGS__)                                 \
+  V(AllowHarmonyNullish, bool, 1, allow_harmony_nullish,                       \
+    set_allow_harmony_nullish, __VA_ARGS__)                                    \
+  V(AllowHarmonyToplevelAwait, bool, 1, allow_harmony_top_level_await,         \
+    set_allow_harmony_top_level_await, __VA_ARGS__)                            \
+  V(REPLMode, bool, 1, is_repl_mode, set_repl_mode, __VA_ARGS__)               \
+  V(FunctionKind, FunctionKind, 5, function_kind, set_function_kind,           \
+    __VA_ARGS__)                                                               \
+  V(FunctionSyntaxKind, FunctionSyntaxKind, 3, function_syntax_kind,           \
+    set_function_syntax_kind, __VA_ARGS__)
+
+// Macro defining the flags returned by a parse operation.
+//
+// Format (as above):
+//   V(Name, type, bit-size, getter, setter, __VA_ARGS__)
+#define PARSE_OUTPUT_FLAG_LIST(V, ...)                                        \
+  V(AllowEvalCache, bool, 1, allow_eval_cache, set_allow_eval_cache,          \
+    __VA_ARGS__)                                                              \
+  V(ContainsAsmModule, bool, 1, contains_asm_module, set_contains_asm_module, \
+    __VA_ARGS__)                                                              \
+  V(LanguageMode, LanguageMode, 1, language_mode, set_language_mode,          \
+    __VA_ARGS__)
+
+// The flags for a parse + unoptimized compile operation.
+class V8_EXPORT_PRIVATE UnoptimizedCompileFlags {
+ public:
+  UnoptimizedCompileFlags(Isolate* isolate, SharedFunctionInfo shared);
+  UnoptimizedCompileFlags(Isolate* isolate, Script script);
+
+  static UnoptimizedCompileFlags ForToplevelCompile(Isolate* isolate,
+                                                    bool is_user_javascript,
+                                                    LanguageMode language_mode,
+                                                    REPLMode repl_mode);
+
+  // Set function info flags based on those in either FunctionLiteral or
+  // SharedFunctionInfo |function|
+  template <typename T>
+  void SetFlagsFromFunction(T function);
+
+// Accessor methods for flags.
+#define DEFINE_FLAG_ACCESSORS(flag, type, bits, getter, setter, _) \
+  type getter() const { return flag##Field::decode(flags_); }      \
+  void setter(type val) { flags_ = flag##Field::update(flags_, val); }
+
+  UNOPTIMIZED_COMPILE_FLAG_LIST(DEFINE_FLAG_ACCESSORS)
+#undef DEFINE_FLAG_ACCESSORS
+
+  int script_id() const { return script_id_; }
+
+ private:
+  UnoptimizedCompileFlags(Isolate* isolate, int script_id);
+
+  void SetFlagsForToplevelCompile(bool is_collecting_type_profile,
+                                  bool is_user_javascript,
+                                  LanguageMode language_mode,
+                                  REPLMode repl_mode);
+  void SetFlagsForFunctionFromScript(Script script);
+
+#define DEFINE_BIT_FIELDS_FLAG_LIST_ADAPTER_EXPANDED(flag, type, bits, getter, \
+                                                     setter, V, _)             \
+  V(flag##Field, type, bits, _)
+  // MSVC __VA_ARGS__ expansion hack.
+#define DEFINE_BIT_FIELDS_FLAG_LIST_ADAPTER(...) \
+  EXPAND(DEFINE_BIT_FIELDS_FLAG_LIST_ADAPTER_EXPANDED(__VA_ARGS__))
+#define DEFINE_BIT_FIELDS_FLAG_LIST(V, _) \
+  UNOPTIMIZED_COMPILE_FLAG_LIST(DEFINE_BIT_FIELDS_FLAG_LIST_ADAPTER, V, _)
+
+  DEFINE_BIT_FIELDS_64(DEFINE_BIT_FIELDS_FLAG_LIST)
+
+#undef DEFINE_BIT_FIELDS_FLAG_LIST
+#undef DEFINE_BIT_FIELDS_FLAG_LIST_ADAPTER
+#undef DEFINE_BIT_FIELDS_FLAG_LIST_ADAPTER_EXPANDED
+
+  uint64_t flags_;
+  int script_id_;
+};
+
 // A container for the inputs, configuration options, and outputs of parsing.
 class V8_EXPORT_PRIVATE ParseInfo {
  public:
-  explicit ParseInfo(Isolate*);
+  explicit ParseInfo(Isolate*, UnoptimizedCompileFlags flags);
   ParseInfo(Isolate* isolate, Script script);
+  ParseInfo(Isolate* isolate, Script script, UnoptimizedCompileFlags flags);
   ParseInfo(Isolate* isolate, SharedFunctionInfo shared);
+  ParseInfo(Isolate* isolate, SharedFunctionInfo shared,
+            UnoptimizedCompileFlags flags);
 
   // Creates a new parse info based on parent top-level |outer_parse_info| for
   // function |literal|.
@@ -65,69 +196,22 @@ class V8_EXPORT_PRIVATE ParseInfo {
 
   Zone* zone() const { return zone_.get(); }
 
-// Convenience accessor methods for flags.
-#define FLAG_ACCESSOR(flag, getter, setter)     \
-  bool getter() const { return GetFlag(flag); } \
-  void setter() { SetFlag(flag); }              \
-  void setter(bool val) { SetFlag(flag, val); }
+// Getters for flags.
+#define DEFINE_FLAG_GETTER(flag, type, bits, getter, setter, _) \
+  type getter() const { return flags_.getter(); }
 
-  FLAG_ACCESSOR(kToplevel, is_toplevel, set_toplevel)
-  FLAG_ACCESSOR(kEager, is_eager, set_eager)
-  FLAG_ACCESSOR(kEval, is_eval, set_eval)
-  FLAG_ACCESSOR(kStrictMode, is_strict_mode, set_strict_mode)
-  FLAG_ACCESSOR(kModule, is_module, set_module)
-  FLAG_ACCESSOR(kAllowLazyParsing, allow_lazy_parsing, set_allow_lazy_parsing)
-  FLAG_ACCESSOR(kLazyCompile, lazy_compile, set_lazy_compile)
-  FLAG_ACCESSOR(kCollectTypeProfile, collect_type_profile,
-                set_collect_type_profile)
-  FLAG_ACCESSOR(kIsAsmWasmBroken, is_asm_wasm_broken, set_asm_wasm_broken)
-  FLAG_ACCESSOR(kContainsAsmModule, contains_asm_module,
-                set_contains_asm_module)
-  FLAG_ACCESSOR(kCoverageEnabled, coverage_enabled, set_coverage_enabled)
-  FLAG_ACCESSOR(kBlockCoverageEnabled, block_coverage_enabled,
-                set_block_coverage_enabled)
-  FLAG_ACCESSOR(kAllowEvalCache, allow_eval_cache, set_allow_eval_cache)
-  FLAG_ACCESSOR(kRequiresInstanceMembersInitializer,
-                requires_instance_members_initializer,
-                set_requires_instance_members_initializer)
-  FLAG_ACCESSOR(kClassScopeHasPrivateBrand, class_scope_has_private_brand,
-                set_class_scope_has_private_brand)
-  FLAG_ACCESSOR(kHasStaticPrivateMethodsOrAccessors,
-                has_static_private_methods_or_accessors,
-                set_has_static_private_methods_or_accessors)
-  FLAG_ACCESSOR(kMightAlwaysOpt, might_always_opt, set_might_always_opt)
-  FLAG_ACCESSOR(kAllowNativeSyntax, allow_natives_syntax,
-                set_allow_natives_syntax)
-  FLAG_ACCESSOR(kAllowLazyCompile, allow_lazy_compile, set_allow_lazy_compile)
-  FLAG_ACCESSOR(kAllowNativeSyntax, allow_native_syntax,
-                set_allow_native_syntax)
-  FLAG_ACCESSOR(kAllowHarmonyDynamicImport, allow_harmony_dynamic_import,
-                set_allow_harmony_dynamic_import)
-  FLAG_ACCESSOR(kAllowHarmonyImportMeta, allow_harmony_import_meta,
-                set_allow_harmony_import_meta)
-  FLAG_ACCESSOR(kAllowHarmonyOptionalChaining, allow_harmony_optional_chaining,
-                set_allow_harmony_optional_chaining)
-  FLAG_ACCESSOR(kAllowHarmonyPrivateMethods, allow_harmony_private_methods,
-                set_allow_harmony_private_methods)
-  FLAG_ACCESSOR(kIsOneshotIIFE, is_oneshot_iife, set_is_oneshot_iife)
-  FLAG_ACCESSOR(kCollectSourcePositions, collect_source_positions,
-                set_collect_source_positions)
-  FLAG_ACCESSOR(kAllowHarmonyNullish, allow_harmony_nullish,
-                set_allow_harmony_nullish)
-  FLAG_ACCESSOR(kAllowHarmonyTopLevelAwait, allow_harmony_top_level_await,
-                set_allow_harmony_top_level_await)
-  FLAG_ACCESSOR(kREPLMode, is_repl_mode, set_repl_mode)
+  UNOPTIMIZED_COMPILE_FLAG_LIST(DEFINE_FLAG_GETTER)
+#undef DEFINE_FLAG_GETTER
 
-#undef FLAG_ACCESSOR
-
-  void set_parse_restriction(ParseRestriction restriction) {
-    SetFlag(kParseRestriction, restriction != NO_PARSE_RESTRICTION);
+// Accessor methods for output flags.
+#define DEFINE_FLAG_ACCESSORS(flag, type, bits, getter, setter, _)   \
+  type getter() const { return flag##Field::decode(output_flags_); } \
+  void setter(type val) {                                            \
+    output_flags_ = flag##Field::update(output_flags_, val);         \
   }
 
-  ParseRestriction parse_restriction() const {
-    return GetFlag(kParseRestriction) ? ONLY_SINGLE_FUNCTION_LITERAL
-                                      : NO_PARSE_RESTRICTION;
-  }
+  PARSE_OUTPUT_FLAG_LIST(DEFINE_FLAG_ACCESSORS)
+#undef DEFINE_FLAG_ACCESSORS
 
   Utf16CharacterStream* character_stream() const {
     return character_stream_.get();
@@ -190,18 +274,6 @@ class V8_EXPORT_PRIVATE ParseInfo {
     function_literal_id_ = function_literal_id;
   }
 
-  FunctionKind function_kind() const { return function_kind_; }
-  void set_function_kind(FunctionKind function_kind) {
-    function_kind_ = function_kind;
-  }
-
-  FunctionSyntaxKind function_syntax_kind() const {
-    return function_syntax_kind_;
-  }
-  void set_function_syntax_kind(FunctionSyntaxKind function_syntax_kind) {
-    function_syntax_kind_ = function_syntax_kind;
-  }
-
   bool is_wrapped_as_function() const {
     return function_syntax_kind() == FunctionSyntaxKind::kWrapped;
   }
@@ -261,11 +333,6 @@ class V8_EXPORT_PRIVATE ParseInfo {
 
   ParallelTasks* parallel_tasks() { return parallel_tasks_.get(); }
 
-  void SetFlagsForToplevelCompile(bool is_collecting_type_profile,
-                                  bool is_user_javascript,
-                                  LanguageMode language_mode,
-                                  REPLMode repl_mode);
-
   void CheckFlagsForFunctionFromScript(Script script);
 
   //--------------------------------------------------------------------------
@@ -283,82 +350,37 @@ class V8_EXPORT_PRIVATE ParseInfo {
     maybe_outer_scope_info_ = outer_scope_info;
   }
 
-  int script_id() const { return script_id_; }
+  int script_id() const { return flags_.script_id(); }
   //--------------------------------------------------------------------------
 
-  LanguageMode language_mode() const {
-    return construct_language_mode(is_strict_mode());
-  }
-  void set_language_mode(LanguageMode language_mode) {
-    STATIC_ASSERT(LanguageModeSize == 2);
-    set_strict_mode(is_strict(language_mode));
-  }
-
  private:
-  ParseInfo(AccountingAllocator* zone_allocator, int script_id);
-  ParseInfo(Isolate*, AccountingAllocator* zone_allocator, int script_id);
+  ParseInfo(AccountingAllocator* zone_allocator, UnoptimizedCompileFlags flags);
 
-  void SetFlagsForFunctionFromScript(Script script);
-
-  template <typename LocalIsolate>
-  void SetFlagsForToplevelCompileFromScript(LocalIsolate* isolate,
-                                            Script script,
-                                            bool is_collecting_type_profile);
   void CheckFlagsForToplevelCompileFromScript(Script script,
                                               bool is_collecting_type_profile);
 
-  // Set function info flags based on those in either FunctionLiteral or
-  // SharedFunctionInfo |function|
-  template <typename T>
-  void SetFunctionInfo(T function);
+#define DEFINE_BIT_FIELDS_FLAG_LIST_ADAPTER_EXPANDED(flag, type, bits, getter, \
+                                                     setter, V, _)             \
+  V(flag##Field, type, bits, _)
+  // MSVC __VA_ARGS__ expansion hack.
+#define DEFINE_BIT_FIELDS_FLAG_LIST_ADAPTER(...) \
+  EXPAND(DEFINE_BIT_FIELDS_FLAG_LIST_ADAPTER_EXPANDED(__VA_ARGS__))
+#define DEFINE_BIT_FIELDS_FLAG_LIST(V, _) \
+  PARSE_OUTPUT_FLAG_LIST(DEFINE_BIT_FIELDS_FLAG_LIST_ADAPTER, V, _)
 
-  // Various configuration flags for parsing.
-  enum Flag : uint32_t {
-    // ---------- Input flags ---------------------------
-    kToplevel = 1u << 0,
-    kEager = 1u << 1,
-    kEval = 1u << 2,
-    kStrictMode = 1u << 3,
-    kNative = 1u << 4,
-    kParseRestriction = 1u << 5,
-    kModule = 1u << 6,
-    kAllowLazyParsing = 1u << 7,
-    kLazyCompile = 1u << 8,
-    kCollectTypeProfile = 1u << 9,
-    kCoverageEnabled = 1u << 10,
-    kBlockCoverageEnabled = 1u << 11,
-    kIsAsmWasmBroken = 1u << 12,
-    kAllowEvalCache = 1u << 13,
-    kRequiresInstanceMembersInitializer = 1u << 14,
-    kContainsAsmModule = 1u << 15,
-    kMightAlwaysOpt = 1u << 16,
-    kAllowLazyCompile = 1u << 17,
-    kAllowNativeSyntax = 1u << 18,
-    kAllowHarmonyPublicFields = 1u << 19,
-    kAllowHarmonyStaticFields = 1u << 20,
-    kAllowHarmonyDynamicImport = 1u << 21,
-    kAllowHarmonyImportMeta = 1u << 22,
-    kAllowHarmonyOptionalChaining = 1u << 23,
-    kHasStaticPrivateMethodsOrAccessors = 1u << 24,
-    kAllowHarmonyPrivateMethods = 1u << 25,
-    kIsOneshotIIFE = 1u << 26,
-    kCollectSourcePositions = 1u << 27,
-    kAllowHarmonyNullish = 1u << 28,
-    kAllowHarmonyTopLevelAwait = 1u << 29,
-    kREPLMode = 1u << 30,
-    kClassScopeHasPrivateBrand = 1u << 31,
-  };
+  DEFINE_BIT_FIELDS(DEFINE_BIT_FIELDS_FLAG_LIST)
+
+#undef DEFINE_BIT_FIELDS_FLAG_LIST
+#undef DEFINE_BIT_FIELDS_FLAG_LIST_ADAPTER
+#undef DEFINE_BIT_FIELDS_FLAG_LIST_ADAPTER_EXPANDED
 
   //------------- Inputs to parsing and scope analysis -----------------------
+  UnoptimizedCompileFlags flags_;
   std::unique_ptr<Zone> zone_;
-  uint32_t flags_;
   v8::Extension* extension_;
   DeclarationScope* script_scope_;
   uintptr_t stack_limit_;
   uint64_t hash_seed_;
-  FunctionKind function_kind_;
-  FunctionSyntaxKind function_syntax_kind_;
-  int script_id_;
   int start_position_;
   int end_position_;
   int parameters_end_pos_;
@@ -383,10 +405,7 @@ class V8_EXPORT_PRIVATE ParseInfo {
   //----------- Output of parsing and scope analysis ------------------------
   FunctionLiteral* literal_;
   PendingCompilationErrorHandler pending_error_handler_;
-
-  void SetFlag(Flag f) { flags_ |= f; }
-  void SetFlag(Flag f, bool v) { flags_ = v ? flags_ | f : flags_ & ~f; }
-  bool GetFlag(Flag f) const { return (flags_ & f) != 0; }
+  uint32_t output_flags_;
 };
 
 }  // namespace internal
