@@ -1282,6 +1282,8 @@ Type OperationTyper::TypeTypeGuard(const Operator* sigma_op, Type input) {
   return Type::Intersect(input, TypeGuardTypeOf(sigma_op), zone());
 }
 
+Type OperationTyper::TypeFoldConstant(Type input) { return input; }
+
 Type OperationTyper::ConvertTaggedHoleToUndefined(Type input) {
   if (input.Maybe(Type::Hole())) {
     // Turn "the hole" into undefined.

@@ -1613,6 +1613,33 @@ builtin CheckNumberInRange(implicit context: Context)(
   }
 }
 
+// Assert that the objects satisfy SameValue or are both the hole.
+builtin CheckSameObject(implicit context: Context)(
+    lhs: Object, rhs: Object): Undefined {
+  typeswitch (lhs) {
+    case (TheHole): {
+      if (IsTheHole(rhs)) return Undefined;
+    }
+    case (a: JSAny): {
+      typeswitch (rhs) {
+        case (b: JSAny): {
+          if (SameValue(a, b)) return Undefined;
+        }
+        case (Object): {
+          Print('Unexpected lhs in CheckSameObject');
+          unreachable;
+        }
+      }
+    }
+    case (Object): {
+      Print('Unexpected rhs in CheckSameObject');
+      unreachable;
+    }
+  }
+  Print('Distinct values in CheckSameObject');
+  unreachable;
+}
+
 macro ReplaceTheHoleWithUndefined(o: JSAny|TheHole): JSAny {
   typeswitch (o) {
     case (TheHole): {
