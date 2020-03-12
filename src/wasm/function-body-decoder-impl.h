@@ -1744,7 +1744,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
       uint32_t len = 1;
       WasmOpcode opcode = static_cast<WasmOpcode>(*this->pc_);
 
-      CALL_INTERFACE_IF_REACHABLE(NextInstruction, opcode);
+      CALL_INTERFACE(NextInstruction, opcode);
 
 #if DEBUG
       TraceLine trace_msg;
