@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "3cdab821_f89c99a3",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-03-12T15:36:38Z",
+      "side": 1,
+      "message": "Right. I know which stepping breakpoint triggered this in the existing test, I can add an explicit breakpoint there in a separate CL.",
+      "parentUuid": "b0514abf_4c2e9fb3",
+      "revId": "b4214fba257d2d5fbd7bbaf20ed465130ad64e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1f6b187b_d78fa3a5",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 3
@@ -166,6 +184,24 @@
       "side": 1,
       "message": "Makes sense. I will let you know when this is ready for review.",
       "parentUuid": "acfae9f0_de19ffac",
+      "revId": "b4214fba257d2d5fbd7bbaf20ed465130ad64e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ac0eec2_abd8a274",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-03-12T15:36:38Z",
+      "side": 1,
+      "message": "Done. I used the sentinel approach and left a few comments to make sure this is clearly documented. PTAL.",
+      "parentUuid": "9a19801e_8f991d0b",
       "revId": "b4214fba257d2d5fbd7bbaf20ed465130ad64e69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
