@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83f44c5c_776289b4",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-12T11:07:28Z",
+      "side": 1,
+      "message": "This is a little confusing because on non-mips it will only return the last call pc offset if it gets called at the right time. Perhaps we should always have the last_call_pc_ variable? Or rename this function to something like pc_offset_for_safepoint().",
+      "revId": "efaccb7d23e334931ef8ea85b1e94a931c791384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "024f7846_ac9e2092",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-12T11:07:28Z",
+      "side": 1,
+      "message": "I think this should become last_call_pc_offset() as well.",
+      "range": {
+        "startLine": 946,
+        "startChar": 48,
+        "endLine": 946,
+        "endChar": 67
+      },
+      "revId": "efaccb7d23e334931ef8ea85b1e94a931c791384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
