@@ -158,6 +158,24 @@
       "revId": "185988a4ba375456cddcc1a43a277d2575f36739",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d51effe_4b9eccbe",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-12T10:51:02Z",
+      "side": 1,
+      "message": "Wouldn\u0027t a builder have the same accessor duplication issues as the current version?\n\nI was planning on passing flags around by value, and having ParseInput hold a const version of them, so they wouldn\u0027t be able to be mutated under it (though, this would also mean that mutations to the flags externally would be silently ignored, which is also not a nice property).",
+      "parentUuid": "0e5e349d_45e42423",
+      "revId": "185988a4ba375456cddcc1a43a277d2575f36739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
