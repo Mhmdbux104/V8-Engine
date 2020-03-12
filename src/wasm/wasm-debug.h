@@ -24,6 +24,7 @@ class JSObject;
 template <typename T>
 class Vector;
 class WasmInstanceObject;
+class WasmCompiledFrame;
 
 namespace wasm {
 
@@ -145,6 +146,10 @@ class DebugInfo {
   WireBytesRef GetLocalName(int func_index, int local_index);
 
   void SetBreakpoint(int func_index, int offset, Isolate* current_isolate);
+
+  void PrepareStep(Isolate* isolate);
+
+  bool IsStepping(WasmCompiledFrame* frame);
 
   void RemoveDebugSideTables(Vector<WasmCode* const>);
 
