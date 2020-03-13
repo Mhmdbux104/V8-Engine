@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a88a7b5_9b595719",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-13T10:57:05Z",
+      "side": 1,
+      "message": "You also have to check against the end pointer here, otherwise we would read after the end of the breakpoints list.",
+      "revId": "e95f15c6dec6af0dbc2bf8c496227208ddf76c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5b0d461_05b677b3",
+        "filename": "test/inspector/debugger/wasm-set-breakpoint-liftoff.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-13T10:57:05Z",
+      "side": 1,
+      "message": "Can you add a comment to say which of these offsets are in unreachable code?",
+      "revId": "e95f15c6dec6af0dbc2bf8c496227208ddf76c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
