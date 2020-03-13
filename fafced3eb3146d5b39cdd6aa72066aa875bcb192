@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ff42f4f_0beaca15",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-13T09:56:04Z",
+      "side": 1,
+      "message": "drive-by fix: Use the arguments for the array and offset instead of the global variables.",
+      "range": {
+        "startLine": 891,
+        "startChar": 30,
+        "endLine": 891,
+        "endChar": 62
+      },
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea18d429_c8ad444a",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3293,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-13T09:56:04Z",
+      "side": 1,
+      "message": "Will be removed in a follow-up CL.",
+      "range": {
+        "startLine": 3293,
+        "startChar": 0,
+        "endLine": 3293,
+        "endChar": 61
+      },
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

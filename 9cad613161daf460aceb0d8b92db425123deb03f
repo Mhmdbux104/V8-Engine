@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b2c204d_7e3c5fba",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-13T09:56:04Z",
+      "side": 0,
+      "message": "Unfortunately, this optimization no longer works due to the extra jumps being in the middle.",
+      "range": {
+        "startLine": 966,
+        "startChar": 0,
+        "endLine": 966,
+        "endChar": 77
+      },
+      "revId": "9cad613161daf460aceb0d8b92db425123deb03f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "862781d3_abe3ae16",
+        "filename": "src/interpreter/bytecode-register-optimizer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-13T09:56:04Z",
+      "side": 0,
+      "message": "Removing the temporary fix (https://chromium-review.googlesource.com/c/v8/v8/+/2062391/11/src/interpreter/bytecode-register-optimizer.h#72)",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 44
+      },
+      "revId": "9cad613161daf460aceb0d8b92db425123deb03f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
