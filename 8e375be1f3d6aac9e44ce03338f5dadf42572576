@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fba32c0f_b9b3cae4",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4963,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-13T10:39:48Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be Int32 (also for MemoryCopy and MemoryInit)?",
+      "range": {
+        "startLine": 4963,
+        "startChar": 42,
+        "endLine": 4963,
+        "endChar": 46
+      },
+      "revId": "8e375be1f3d6aac9e44ce03338f5dadf42572576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f453fa31_44b73633",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-13T10:39:48Z",
+      "side": 1,
+      "message": "We should probably introduce a helper eventually for this \"read inputs from address\" pattern. Do you want to do this, or should I?\n(not as part of this CL)",
+      "revId": "8e375be1f3d6aac9e44ce03338f5dadf42572576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
