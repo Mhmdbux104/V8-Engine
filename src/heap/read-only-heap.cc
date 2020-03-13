@@ -126,7 +126,7 @@ const ReadOnlyHeap* ReadOnlyHeap::Instance() { return shared_ro_heap_; }
 #endif
 
 // static
-void ReadOnlyHeap::ClearSharedHeapForTest() {
+void ReadOnlyHeap::ClearSharedHeap() {
 #ifdef V8_SHARED_RO_HEAP
   DCHECK_NOT_NULL(shared_ro_heap_);
   // TODO(v8:7464): Just leak read-only space for now. The paged-space heap

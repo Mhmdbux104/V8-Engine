@@ -12,6 +12,7 @@
 #include "src/codegen/assembler-arch.h"
 #include "src/codegen/source-position-table.h"
 #include "src/flags/flags.h"
+#include "src/heap/read-only-heap.h"
 #include "src/sanitizer/msan.h"
 #include "src/snapshot/embedded/embedded-file-writer.h"
 #include "src/snapshot/partial-serializer.h"
@@ -163,6 +164,9 @@ v8::StartupData CreateSnapshotDataBlob(v8::Isolate* isolate,
 
 v8::StartupData WarmUpSnapshotDataBlob(v8::StartupData cold_snapshot_blob,
                                        const char* warmup_source) {
+  // Clear any shared read-only heap and allow it re-deserialized.
+  i::ReadOnlyHeap::ClearSharedHeap();
+
   v8::base::ElapsedTimer timer;
   timer.Start();
 

@@ -56,9 +56,11 @@ class ReadOnlyHeap final {
   V8_EXPORT_PRIVATE inline static ReadOnlyRoots GetReadOnlyRoots(
       HeapObject object);
 
-  // Clears any shared read-only heap artifacts for testing, forcing read-only
-  // heap to be re-created on next set up.
-  V8_EXPORT_PRIVATE static void ClearSharedHeapForTest();
+  // Clears any shared read-only heap artifacts for testing or when creating
+  // warm up snapshots in mksnapshot. This forces the read-only heap to be
+  // re-created on next set up.
+  // NOTE THIS SHOULD BE USED CAREFULLY AS IT LEAKS THE SPACE!
+  V8_EXPORT_PRIVATE static void ClearSharedHeap();
 
   // Extends the read-only object cache with new zero smi and returns a
   // reference to it.
