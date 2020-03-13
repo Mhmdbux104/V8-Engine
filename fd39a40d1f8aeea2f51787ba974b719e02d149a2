@@ -82,6 +82,52 @@
     },
     {
       "key": {
+        "uuid": "facb30b9_8d51c366",
+        "filename": "test/cctest/interpreter/interpreter-tester.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-13T13:58:19Z",
+      "side": 1,
+      "message": "Just\n  Handle\u003cObject\u003e receiver\nI don\u0027t think the R template argument is actually needed.",
+      "range": {
+        "startLine": 27,
+        "startChar": 72,
+        "endLine": 27,
+        "endChar": 77
+      },
+      "revId": "fd39a40d1f8aeea2f51787ba974b719e02d149a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3410c0b_34a5357b",
+        "filename": "test/cctest/interpreter/interpreter-tester.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-13T13:58:19Z",
+      "side": 1,
+      "message": "The receiver is already not included into these arguments. It looks like this -1 is not needed.",
+      "range": {
+        "startLine": 113,
+        "startChar": 47,
+        "endLine": 113,
+        "endChar": 78
+      },
+      "revId": "fd39a40d1f8aeea2f51787ba974b719e02d149a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a112ae5_d59a0c58",
         "filename": "test/cctest/interpreter/test-interpreter.cc",
         "patchSetId": 1
@@ -115,6 +161,29 @@
         "startChar": 51,
         "endLine": 564,
         "endChar": 67
+      },
+      "revId": "fd39a40d1f8aeea2f51787ba974b719e02d149a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7000333b_58697895",
+        "filename": "test/cctest/interpreter/test-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-13T13:58:19Z",
+      "side": 1,
+      "message": "I think it\u0027s not necessary to mention always existing mandatory receiver argument here, right?",
+      "range": {
+        "startLine": 564,
+        "startChar": 37,
+        "endLine": 564,
+        "endChar": 51
       },
       "revId": "fd39a40d1f8aeea2f51787ba974b719e02d149a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

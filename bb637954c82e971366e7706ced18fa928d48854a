@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b53d6805_8c352059",
+        "filename": "test/cctest/interpreter/test-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-13T13:58:19Z",
+      "side": 0,
+      "message": "It may be worth adding a InterpreterParameter0 to test this case. Instead of passing the true value which will be wrapped to JSPrimitiveValue we could pass some JSObject as a receiver which will not be modified by the calling machinery.",
+      "range": {
+        "startLine": 559,
+        "startChar": 38,
+        "endLine": 559,
+        "endChar": 56
+      },
+      "revId": "bb637954c82e971366e7706ced18fa928d48854a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
