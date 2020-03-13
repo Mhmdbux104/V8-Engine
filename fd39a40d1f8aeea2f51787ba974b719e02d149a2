@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "108a618c_d9ac7738",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T13:58:04Z",
+      "side": 1,
+      "message": "interpreter",
+      "range": {
+        "startLine": 9,
+        "startChar": 13,
+        "endLine": 9,
+        "endChar": 23
+      },
+      "revId": "fd39a40d1f8aeea2f51787ba974b719e02d149a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f47add1d_65914b32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T13:58:04Z",
+      "side": 1,
+      "message": "receiver",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 14
+      },
+      "revId": "fd39a40d1f8aeea2f51787ba974b719e02d149a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dddb914_e6ca8280",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T13:58:04Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to list this in the commit message - it sounds like the tests fail after your change",
+      "revId": "fd39a40d1f8aeea2f51787ba974b719e02d149a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34b9af67_84ecc17c",
+        "filename": "test/cctest/interpreter/interpreter-tester.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T13:58:04Z",
+      "side": 1,
+      "message": "I was hoping we could keep the arguments passed to the callable just the parameters and treat the receiver separately, i.e., pass it to the GetCallable function, and store it on the InterpreterCallable (like the feedback vector) and pass it implicitly on the call. WDYT?",
+      "revId": "fd39a40d1f8aeea2f51787ba974b719e02d149a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a112ae5_d59a0c58",
+        "filename": "test/cctest/interpreter/test-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T13:58:04Z",
+      "side": 1,
+      "message": "Please keep this as Reciever (or add a different test with reciever).",
+      "revId": "fd39a40d1f8aeea2f51787ba974b719e02d149a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97e7b314_e96236e0",
+        "filename": "test/cctest/interpreter/test-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T13:58:04Z",
+      "side": 1,
+      "message": "Let\u0027s not include the receiver in the template arguments (which shouldn\u0027t be necessary if you are passing the receiver here directly anyway).",
+      "range": {
+        "startLine": 564,
+        "startChar": 51,
+        "endLine": 564,
+        "endChar": 67
+      },
+      "revId": "fd39a40d1f8aeea2f51787ba974b719e02d149a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "babeff96_a0b4bd45",
+        "filename": "test/cctest/interpreter/test-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T13:58:04Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "fd39a40d1f8aeea2f51787ba974b719e02d149a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
