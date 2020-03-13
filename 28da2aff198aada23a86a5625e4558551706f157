@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec5c5ad7_2092fd7f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4679,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T12:33:04Z",
+      "side": 1,
+      "message": "This whole comment isn\u0027t really a TODO. Could you describe the situation where this happens first, then a TODO if there is something you plan to change in the future, e.g.:\n\n// If the static private method has not been used used in source\n// code (either explicitly or through the presence of eval), but is\n// accessed by the debugger at runtime, reference to the class variable \n// is not available since it was not be context-allocated. Therefore we\n// can\u0027t build a branch check, and throw an ReferenceError as if the \n// method was optimized away.\n// TODO(joyee): \u003cAnything you plan to change here...\u003e",
+      "range": {
+        "startLine": 4679,
+        "startChar": 4,
+        "endLine": 4679,
+        "endChar": 19
+      },
+      "revId": "28da2aff198aada23a86a5625e4558551706f157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddd39bf6_92743086",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4688,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T12:33:04Z",
+      "side": 1,
+      "message": "nit - could you move this into the if branch.",
+      "revId": "28da2aff198aada23a86a5625e4558551706f157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31e0df87_6b312af1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4695,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T12:33:04Z",
+      "side": 1,
+      "message": "This would probably be clearer as InvalidUnusedPrivateStaticMethodAccessedByDebugger ?",
+      "range": {
+        "startLine": 4695,
+        "startChar": 19,
+        "endLine": 4695,
+        "endChar": 68
+      },
+      "revId": "28da2aff198aada23a86a5625e4558551706f157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
