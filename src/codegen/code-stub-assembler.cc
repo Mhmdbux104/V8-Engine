@@ -5236,6 +5236,25 @@ void CodeStubAssembler::TaggedToWord32OrBigIntImpl(
   }
 }
 
+TNode<Int32T> CodeStubAssembler::TruncateNumberToWord32(TNode<Number> number) {
+  TVARIABLE(Int32T, var_result);
+  Label if_smi(this), if_heapnumber(this, Label::kDeferred), done(this);
+  Branch(TaggedIsSmi(number), &if_smi, &if_heapnumber);
+  BIND(&if_smi);
+  {
+    var_result = SmiToInt32(CAST(number));
+    Goto(&done);
+  }
+  BIND(&if_heapnumber);
+  {
+    TNode<Float64T> value = LoadHeapNumberValue(CAST(number));
+    var_result = Signed(TruncateFloat64ToWord32(value));
+    Goto(&done);
+  }
+  BIND(&done);
+  return var_result.value();
+}
+
 TNode<Int32T> CodeStubAssembler::TruncateHeapNumberValueToWord32(
     TNode<HeapNumber> object) {
   TNode<Float64T> value = LoadHeapNumberValue(object);

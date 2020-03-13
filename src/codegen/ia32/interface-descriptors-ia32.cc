@@ -284,6 +284,29 @@ void RunMicrotasksEntryDescriptor::InitializePlatformSpecific(
   data->InitializePlatformSpecific(0, nullptr);
 }
 
+void WasmFloat64ToNumberDescriptor::InitializePlatformSpecific(
+    CallInterfaceDescriptorData* data) {
+  Register allocatable_registers[] = {
+      ecx,  // Use GP registers with reg code != 0 so we don't use xmm0,
+      edx,  // which makes the register allocator verifier assert.
+      esi,
+  };
+  CHECK_LE(static_cast<size_t>(kParameterCount),
+           arraysize(allocatable_registers));
+  data->InitializePlatformSpecific(kParameterCount, registers);
+}
+
+void WasmNumberToFloat64Descriptor::InitializePlatformSpecific(
+    CallInterfaceDescriptorData* data) {
+  Register allocatable_registers[] = {
+      ecx,  // Use GP registers with reg code != 0 so we don't use xmm0,
+      edx,  // which makes the register allocator verifier assert.
+      esi,
+  };
+  CHECK_LE(static_cast<size_t>(kParameterCount),
+           arraysize(allocatable_registers));
+  data->InitializePlatformSpecific(kParameterCount, registers);
+}
 }  // namespace internal
 }  // namespace v8
 
