@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6e4eb5f5_4652dd73",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-03-13T11:32:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a88a7b5_9b595719",
+      "revId": "e95f15c6dec6af0dbc2bf8c496227208ddf76c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5b0d461_05b677b3",
         "filename": "test/inspector/debugger/wasm-set-breakpoint-liftoff.js",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "e95f15c6dec6af0dbc2bf8c496227208ddf76c4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e563283_629dd4b6",
+        "filename": "test/inspector/debugger/wasm-set-breakpoint-liftoff.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-03-13T11:32:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5b0d461_05b677b3",
+      "revId": "e95f15c6dec6af0dbc2bf8c496227208ddf76c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
