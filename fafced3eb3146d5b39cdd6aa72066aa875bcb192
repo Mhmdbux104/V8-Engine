@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "23d9e24e_39e2c86c",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-13T17:55:36Z",
+      "side": 1,
+      "message": "Not needed since we are re-executing JumpLoop and simplifying this method.",
+      "parentUuid": "aa84fece_0226cc11",
+      "range": {
+        "startLine": 951,
+        "startChar": 44,
+        "endLine": 951,
+        "endChar": 56
+      },
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a1267f5_520ed749",
         "filename": "src/builtins/arm/builtins-arm.cc",
         "patchSetId": 13
@@ -39,6 +63,24 @@
       "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c163494c_551bfd15",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-13T17:55:36Z",
+      "side": 1,
+      "message": "Not needed since we are re-executing JumpLoop and simplifying this method.",
+      "parentUuid": "1a1267f5_520ed749",
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "6d177055_b5859b40",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-13T17:55:36Z",
+      "side": 1,
+      "message": "Not needed since we are re-executing JumpLoop and simplifying this method.",
+      "parentUuid": "8002ec54_0f4a409b",
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f76a749_e244798e",
         "filename": "src/builtins/arm/builtins-arm.cc",
         "patchSetId": 13
@@ -73,6 +133,24 @@
       "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "330e3606_bf53a649",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-13T17:55:36Z",
+      "side": 1,
+      "message": "Not needed since we are re-executing JumpLoop and simplifying this method.",
+      "parentUuid": "7f76a749_e244798e",
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "0d03d252_8fd6156e",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-13T17:55:36Z",
+      "side": 1,
+      "message": "Not needed since we are re-executing JumpLoop and simplifying this method.",
+      "parentUuid": "1f0f70a1_8b2b2443",
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10b29117_4313b9bd",
         "filename": "src/builtins/arm/builtins-arm.cc",
         "patchSetId": 13
@@ -107,6 +203,24 @@
       "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3abc2e5f_e5e8838b",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-13T17:55:36Z",
+      "side": 1,
+      "message": "Not needed since we are re-executing JumpLoop and simplifying this method.",
+      "parentUuid": "10b29117_4313b9bd",
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "2d51155e_dd1a2129",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-13T17:55:36Z",
+      "side": 1,
+      "message": "Not needed since we are re-executing JumpLoop and simplifying this method.",
+      "parentUuid": "30aac15a_d6805adc",
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4176716d_8393a688",
         "filename": "src/builtins/arm/builtins-arm.cc",
         "patchSetId": 13
@@ -144,6 +276,24 @@
     },
     {
       "key": {
+        "uuid": "b2bf2a17_5971acb5",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-13T17:55:36Z",
+      "side": 1,
+      "message": "Not needed since we are re-executing JumpLoop and simplifying this method.",
+      "parentUuid": "4176716d_8393a688",
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa0a8ad2_26c7674e",
         "filename": "src/builtins/arm/builtins-arm.cc",
         "patchSetId": 13
@@ -158,6 +308,24 @@
       "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "728a576c_9b3345c2",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-13T17:55:36Z",
+      "side": 1,
+      "message": "Sounds reasonable. It would only be re-executing JumpLoop (as in one bytecode) when returning from the deoptimizer.\nIt simplifies quite a bit, and in the case of arm it means we can keep the optimization that I mentioned we had to remove.",
+      "parentUuid": "fa0a8ad2_26c7674e",
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -253,6 +421,78 @@
     },
     {
       "key": {
+        "uuid": "9ab4e6ed_4b3f2eb8",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-13T17:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "976f014f_8c649ffb",
+      "range": {
+        "startLine": 355,
+        "startChar": 69,
+        "endLine": 355,
+        "endChar": 78
+      },
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "630eb63e_b076e304",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-13T17:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "029e2331_315bed74",
+      "range": {
+        "startLine": 355,
+        "startChar": 46,
+        "endLine": 355,
+        "endChar": 52
+      },
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6b0bf74_ab6a6cf1",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-13T17:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "574776a8_e7852738",
+      "range": {
+        "startLine": 355,
+        "startChar": 56,
+        "endLine": 355,
+        "endChar": 57
+      },
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49fd5d4d_84da89a6",
         "filename": "src/compiler/bytecode-analysis.cc",
         "patchSetId": 13
@@ -273,6 +513,30 @@
       "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0c2986f_cdc84819",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-13T17:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49fd5d4d_84da89a6",
+      "range": {
+        "startLine": 356,
+        "startChar": 11,
+        "endLine": 356,
+        "endChar": 13
+      },
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -299,6 +563,30 @@
     },
     {
       "key": {
+        "uuid": "359e4d2f_904c4615",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-13T17:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8496bf6_70302c80",
+      "range": {
+        "startLine": 357,
+        "startChar": 9,
+        "endLine": 357,
+        "endChar": 23
+      },
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb3783f7_e27f8c07",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 13
@@ -319,6 +607,30 @@
       "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f051660c_f5ae8105",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-13T17:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb3783f7_e27f8c07",
+      "range": {
+        "startLine": 268,
+        "startChar": 2,
+        "endLine": 268,
+        "endChar": 63
+      },
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -368,6 +680,30 @@
     },
     {
       "key": {
+        "uuid": "7f626088_b21a5f42",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3295,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-13T17:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4158036b_5798402a",
+      "range": {
+        "startLine": 3295,
+        "startChar": 2,
+        "endLine": 3295,
+        "endChar": 17
+      },
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e6268cb_e535467d",
         "filename": "src/interpreter/bytecode-array-builder.cc",
         "patchSetId": 13
@@ -391,6 +727,30 @@
     },
     {
       "key": {
+        "uuid": "4be979c9_19c1221f",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-13T17:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e6268cb_e535467d",
+      "range": {
+        "startLine": 1261,
+        "startChar": 60,
+        "endLine": 1261,
+        "endChar": 61
+      },
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5ac4757_34b7621d",
         "filename": "src/interpreter/bytecodes.h",
         "patchSetId": 13
@@ -405,6 +765,24 @@
       "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f977efa3_00ab8509",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-13T17:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5ac4757_34b7621d",
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

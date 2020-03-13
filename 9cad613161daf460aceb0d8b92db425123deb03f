@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "1b131cb4_d18c9951",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-13T17:55:36Z",
+      "side": 0,
+      "message": "I changed it because we would be processing the bytecodes, except for JumpLoop. Changed it back",
+      "parentUuid": "5013226c_4cc98a70",
+      "revId": "9cad613161daf460aceb0d8b92db425123deb03f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "862781d3_abe3ae16",
         "filename": "src/interpreter/bytecode-register-optimizer.h",
         "patchSetId": 13
