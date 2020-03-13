@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c892da0a_dfe65471",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-03-13T17:34:07Z",
+      "side": 1,
+      "message": "V8_UNLIKELY for good measure?",
+      "revId": "ae32a93cd09d450a760d27012957d49138a3ba52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8066b815_5216b683",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-03-13T17:34:07Z",
+      "side": 1,
+      "message": "Nit: no else after return/throw",
+      "revId": "ae32a93cd09d450a760d27012957d49138a3ba52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
