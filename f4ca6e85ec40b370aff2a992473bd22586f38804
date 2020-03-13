@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15ae8f45_7e8f2fd8",
+        "filename": "src/base/bits-iterator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-13T15:20:40Z",
+      "side": 1,
+      "message": "Just curious: any reason to prefer this over std::enable_if?",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 44
+      },
+      "revId": "f4ca6e85ec40b370aff2a992473bd22586f38804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
