@@ -554,21 +554,24 @@ TEST(InterpreterParameter1) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
-  BytecodeArrayBuilder builder(zone, 1, 0);
+  Factory* factory = isolate->factory();
+  BytecodeArrayBuilder builder(zone, 2, 0);
 
-  builder.LoadAccumulatorWithRegister(builder.Receiver()).Return();
+  builder.LoadAccumulatorWithRegister(builder.Parameter(0)).Return();
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
   InterpreterTester tester(isolate, bytecode_array);
-  auto callable = tester.GetCallable<Handle<Object>>();
+  auto callable = tester.GetCallable<Handle<Object>, Handle<Object>>();
 
   // Check for heap objects.
-  Handle<Object> true_value = isolate->factory()->true_value();
-  Handle<Object> return_val = callable(true_value).ToHandleChecked();
+  Handle<Object> true_value = factory->true_value();
+  Handle<Object> return_val =
+      callable(factory->undefined_value(), true_value).ToHandleChecked();
   CHECK(return_val.is_identical_to(true_value));
 
   // Check for Smis.
-  return_val = callable(Handle<Smi>(Smi::FromInt(3), handles.main_isolate()))
+  return_val = callable(factory->undefined_value(),
+                        Handle<Smi>(Smi::FromInt(3), handles.main_isolate()))
                    .ToHandleChecked();
   CHECK_EQ(Smi::cast(*return_val), Smi::FromInt(3));
 }
@@ -890,7 +893,7 @@ TEST(InterpreterUnaryOpFeedback) {
       {Token::Value::DEC, smi_one, smi_min, number, bigint, str}};
   for (TestCase const& test_case : kTestCases) {
     i::FeedbackVectorSpec feedback_spec(zone);
-    BytecodeArrayBuilder builder(zone, 5, 0, &feedback_spec);
+    BytecodeArrayBuilder builder(zone, 6, 0, &feedback_spec);
 
     i::FeedbackSlot slot0 = feedback_spec.AddBinaryOpICSlot();
     i::FeedbackSlot slot1 = feedback_spec.AddBinaryOpICSlot();
@@ -901,15 +904,15 @@ TEST(InterpreterUnaryOpFeedback) {
     Handle<i::FeedbackMetadata> metadata =
         i::NewFeedbackMetadata(isolate, &feedback_spec);
 
-    builder.LoadAccumulatorWithRegister(builder.Receiver())
+    builder.LoadAccumulatorWithRegister(builder.Parameter(0))
         .UnaryOperation(test_case.op, GetIndex(slot0))
-        .LoadAccumulatorWithRegister(builder.Parameter(0))
-        .UnaryOperation(test_case.op, GetIndex(slot1))
         .LoadAccumulatorWithRegister(builder.Parameter(1))
-        .UnaryOperation(test_case.op, GetIndex(slot2))
+        .UnaryOperation(test_case.op, GetIndex(slot1))
         .LoadAccumulatorWithRegister(builder.Parameter(2))
-        .UnaryOperation(test_case.op, GetIndex(slot3))
+        .UnaryOperation(test_case.op, GetIndex(slot2))
         .LoadAccumulatorWithRegister(builder.Parameter(3))
+        .UnaryOperation(test_case.op, GetIndex(slot3))
+        .LoadAccumulatorWithRegister(builder.Parameter(4))
         .UnaryOperation(test_case.op, GetIndex(slot4))
         .Return();
 
@@ -917,10 +920,11 @@ TEST(InterpreterUnaryOpFeedback) {
 
     InterpreterTester tester(isolate, bytecode_array, metadata);
     using H = Handle<Object>;
-    auto callable = tester.GetCallable<H, H, H, H, H>();
+    auto callable = tester.GetCallable<H, H, H, H, H, H>();
 
     Handle<Object> return_val =
-        callable(test_case.smi_feedback_value,
+        callable(isolate->factory()->undefined_value(),
+                 test_case.smi_feedback_value,
                  test_case.smi_to_number_feedback_value,
                  test_case.number_feedback_value,
                  test_case.bigint_feedback_value, test_case.any_feedback_value)
@@ -951,6 +955,7 @@ TEST(InterpreterUnaryOpFeedback) {
 TEST(InterpreterBitwiseTypeFeedback) {
   HandleAndZoneScope handles;
   i::Isolate* isolate = handles.main_isolate();
+  Factory* factory = isolate->factory();
   Zone* zone = handles.main_zone();
   const Token::Value kBitwiseBinaryOperators[] = {
       Token::Value::BIT_OR, Token::Value::BIT_XOR, Token::Value::BIT_AND,
@@ -977,15 +982,16 @@ TEST(InterpreterBitwiseTypeFeedback) {
 
     InterpreterTester tester(isolate, bytecode_array, metadata);
     using H = Handle<Object>;
-    auto callable = tester.GetCallable<H, H, H, H>();
+    auto callable = tester.GetCallable<H, H, H, H, H>();
 
     Handle<Smi> arg1 = Handle<Smi>(Smi::FromInt(2), isolate);
     Handle<Smi> arg2 = Handle<Smi>(Smi::FromInt(2), isolate);
-    Handle<HeapNumber> arg3 = isolate->factory()->NewHeapNumber(2.2);
-    Handle<String> arg4 = isolate->factory()->NewStringFromAsciiChecked("2");
+    Handle<HeapNumber> arg3 = factory->NewHeapNumber(2.2);
+    Handle<String> arg4 = factory->NewStringFromAsciiChecked("2");
 
     Handle<Object> return_val =
-        callable(arg1, arg2, arg3, arg4).ToHandleChecked();
+        callable(factory->undefined_value(), arg1, arg2, arg3, arg4)
+            .ToHandleChecked();
     USE(return_val);
     MaybeObject feedback0 = callable.vector().Get(slot0);
     CHECK(feedback0->IsSmi());
@@ -2112,7 +2118,8 @@ TEST(InterpreterStrictNotEqual) {
       "}\n"
       "f(0, 0);\n";
   InterpreterTester tester(isolate, code_snippet);
-  auto callable = tester.GetCallable<Handle<Object>, Handle<Object>>();
+  auto callable =
+      tester.GetCallable<Handle<Object>, Handle<Object>, Handle<Object>>();
 
   // Test passing different types.
   const char* inputs[] = {"-1.77", "-40.333", "0.01", "55.77e5", "2.01"};
@@ -2124,7 +2131,8 @@ TEST(InterpreterStrictNotEqual) {
       Handle<Object> rhs_obj = factory->NewStringFromAsciiChecked(inputs[j]);
 
       Handle<Object> return_value =
-          callable(lhs_obj, rhs_obj).ToHandleChecked();
+          callable(factory->undefined_value(), lhs_obj, rhs_obj)
+              .ToHandleChecked();
       CHECK(return_value->IsBoolean());
       CHECK_EQ(return_value->BooleanValue(isolate),
                CompareC(Token::Value::NE_STRICT, lhs, rhs, true));
@@ -2141,7 +2149,8 @@ TEST(InterpreterStrictNotEqual) {
           factory->NewStringFromAsciiChecked(inputs_str[j]);
 
       Handle<Object> return_value =
-          callable(lhs_obj, rhs_obj).ToHandleChecked();
+          callable(factory->undefined_value(), lhs_obj, rhs_obj)
+              .ToHandleChecked();
       CHECK(return_value->IsBoolean());
       CHECK_EQ(return_value->BooleanValue(isolate),
                CompareC(Token::Value::NE_STRICT, inputs_str[i], inputs_str[j]));
@@ -2162,7 +2171,8 @@ TEST(InterpreterStrictNotEqual) {
       Handle<Object> rhs_obj = factory->NewNumber(inputs_number[j]);
 
       Handle<Object> return_value =
-          callable(lhs_obj, rhs_obj).ToHandleChecked();
+          callable(factory->undefined_value(), lhs_obj, rhs_obj)
+              .ToHandleChecked();
       CHECK(return_value->IsBoolean());
       CHECK_EQ(return_value->BooleanValue(isolate),
                CompareC(Token::Value::NE_STRICT, inputs_number[i],
@@ -2213,10 +2223,12 @@ TEST(InterpreterCompareTypeOf) {
         .Return();
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
     InterpreterTester tester(isolate, bytecode_array);
-    auto callable = tester.GetCallable<Handle<Object>>();
+    auto callable = tester.GetCallable<Handle<Object>, Handle<Object>>();
 
     for (size_t i = 0; i < arraysize(inputs); i++) {
-      Handle<Object> return_value = callable(inputs[i].first).ToHandleChecked();
+      Handle<Object> return_value =
+          callable(factory->undefined_value(), inputs[i].first)
+              .ToHandleChecked();
       CHECK(return_value->IsBoolean());
       CHECK_EQ(return_value->BooleanValue(isolate),
                inputs[i].second == literal_flag);
@@ -2443,10 +2455,11 @@ TEST(InterpreterFunctionLiteral) {
                      "  return (function(x){ return x + 2; })(a);\n"
                      "}");
   InterpreterTester tester(isolate, source.c_str());
-  auto callable = tester.GetCallable<Handle<Object>>();
+  auto callable = tester.GetCallable<Handle<Object>, Handle<Object>>();
 
   Handle<i::Object> return_val =
-      callable(Handle<Smi>(Smi::FromInt(3), handles.main_isolate()))
+      callable(isolate->factory()->undefined_value(),
+               Handle<Smi>(Smi::FromInt(3), handles.main_isolate()))
           .ToHandleChecked();
   CHECK_EQ(Smi::cast(*return_val), Smi::FromInt(5));
 }
@@ -2672,13 +2685,15 @@ TEST(InterpreterContextParameters) {
     std::string source = "function " + InterpreterTester::function_name() +
                          "(arg1, arg2, arg3) {" + context_params[i].first + "}";
     InterpreterTester tester(isolate, source.c_str());
-    auto callable =
-        tester.GetCallable<Handle<Object>, Handle<Object>, Handle<Object>>();
+    auto callable = tester.GetCallable<Handle<Object>, Handle<Object>,
+                                       Handle<Object>, Handle<Object>>();
 
     Handle<Object> a1 = handle(Smi::FromInt(1), isolate);
     Handle<Object> a2 = handle(Smi::FromInt(2), isolate);
     Handle<Object> a3 = handle(Smi::FromInt(3), isolate);
-    Handle<i::Object> return_value = callable(a1, a2, a3).ToHandleChecked();
+    Handle<i::Object> return_value =
+        callable(isolate->factory()->undefined_value(), a1, a2, a3)
+            .ToHandleChecked();
     CHECK(return_value->SameValue(*context_params[i].second));
   }
 }
@@ -3100,9 +3115,10 @@ TEST(InterpreterCreateArguments) {
   // Test passing one argument.
   for (size_t i = 0; i < arraysize(create_args); i++) {
     InterpreterTester tester(isolate, create_args[i].first);
-    auto callable = tester.GetCallable<Handle<Object>>();
+    auto callable = tester.GetCallable<Handle<Object>, Handle<Object>>();
     Handle<Object> return_val =
-        callable(handle(Smi::FromInt(40), isolate)).ToHandleChecked();
+        callable(factory->undefined_value(), handle(Smi::FromInt(40), isolate))
+            .ToHandleChecked();
     if (create_args[i].second == 0) {
       CHECK_EQ(Smi::cast(*return_val), Smi::FromInt(40));
     } else {
@@ -3119,10 +3135,11 @@ TEST(InterpreterCreateArguments) {
     };
 
     InterpreterTester tester(isolate, create_args[i].first);
-    auto callable =
-        tester.GetCallable<Handle<Object>, Handle<Object>, Handle<Object>>();
+    auto callable = tester.GetCallable<Handle<Object>, Handle<Object>,
+                                       Handle<Object>, Handle<Object>>();
     Handle<Object> return_val =
-        callable(args[0], args[1], args[2]).ToHandleChecked();
+        callable(factory->undefined_value(), args[0], args[1], args[2])
+            .ToHandleChecked();
     CHECK(return_val->SameValue(*args[create_args[i].second]));
   }
 }
@@ -3984,9 +4001,10 @@ TEST(InterpreterAssignmentInExpressions) {
   const int arg_value = 40;
   for (size_t i = 0; i < arraysize(samples); i++) {
     InterpreterTester tester(isolate, samples[i].first);
-    auto callable = tester.GetCallable<Handle<Object>>();
+    auto callable = tester.GetCallable<Handle<Object>, Handle<Object>>();
     Handle<Object> return_val =
-        callable(handle(Smi::FromInt(arg_value), handles.main_isolate()))
+        callable(isolate->factory()->undefined_value(),
+                 handle(Smi::FromInt(arg_value), handles.main_isolate()))
             .ToHandleChecked();
     CHECK_EQ(Handle<Smi>::cast(return_val)->value(), samples[i].second);
   }
@@ -4324,9 +4342,10 @@ TEST(JumpWithConstantsAndWideConstants) {
     std::string script(script_os.str());
     for (int a = 0; a < 3; a++) {
       InterpreterTester tester(isolate, script.c_str());
-      auto callable = tester.GetCallable<Handle<Object>>();
+      auto callable = tester.GetCallable<Handle<Object>, Handle<Object>>();
       Handle<Object> argument = factory->NewNumberFromInt(a);
-      Handle<Object> return_val = callable(argument).ToHandleChecked();
+      Handle<Object> return_val =
+          callable(factory->undefined_value(), argument).ToHandleChecked();
       static const int results[] = {11, 12, 2};
       CHECK_EQ(Handle<Smi>::cast(return_val)->value(), results[a]);
     }
@@ -4400,10 +4419,12 @@ TEST(InterpreterEvalParams) {
     std::string source = "function " + InterpreterTester::function_name() +
                          "(p1) {" + eval_params[i].first + "}";
     InterpreterTester tester(isolate, source.c_str());
-    auto callable = tester.GetCallable<Handle<Object>>();
+    auto callable = tester.GetCallable<Handle<Object>, Handle<Object>>();
 
     Handle<i::Object> return_value =
-        callable(handle(Smi::FromInt(20), isolate)).ToHandleChecked();
+        callable(isolate->factory()->undefined_value(),
+                 handle(Smi::FromInt(20), isolate))
+            .ToHandleChecked();
     CHECK(return_value->SameValue(*eval_params[i].second));
   }
 }
@@ -4539,10 +4560,11 @@ TEST(InterpreterWideRegisterArithmetic) {
 
   std::string source = os.str();
   InterpreterTester tester(isolate, source.c_str());
-  auto callable = tester.GetCallable<Handle<Object>>();
+  auto callable = tester.GetCallable<Handle<Object>, Handle<Object>>();
   for (size_t i = 0; i < kMaxRegisterForTest; i++) {
     Handle<Object> arg = handle(Smi::FromInt(static_cast<int>(i)), isolate);
-    Handle<Object> return_value = callable(arg).ToHandleChecked();
+    Handle<Object> return_value =
+        callable(isolate->factory()->undefined_value(), arg).ToHandleChecked();
     CHECK(return_value->SameValue(*arg));
   }
 }
@@ -4641,10 +4663,11 @@ TEST(InterpreterWideParametersSummation) {
 
   std::string source = os.str();
   InterpreterTester tester(isolate, source.c_str(), "*");
-  auto callable = tester.GetCallable<Handle<Object>>();
+  auto callable = tester.GetCallable<Handle<Object>, Handle<Object>>();
   for (int i = 0; i < kParameterCount; i++) {
     Handle<Object> arg = handle(Smi::FromInt(i), isolate);
-    Handle<Object> return_value = callable(arg).ToHandleChecked();
+    Handle<Object> return_value =
+        callable(isolate->factory()->undefined_value(), arg).ToHandleChecked();
     int expected = kBaseValue + i * (i + 1) / 2;
     Handle<Smi> actual = Handle<Smi>::cast(return_value);
     CHECK_EQ(actual->value(), expected);

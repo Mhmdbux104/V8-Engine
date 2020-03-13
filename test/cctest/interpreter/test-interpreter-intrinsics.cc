@@ -33,8 +33,8 @@ class InvokeIntrinsicHelper {
         builder.Receiver().index(), sizeof...(args));
     builder.CallRuntime(function_id_, reg_list).Return();
     InterpreterTester tester(isolate_, builder.ToBytecodeArray(isolate_));
-    auto callable = tester.GetCallable<A...>();
-    return callable(args...).ToHandleChecked();
+    auto callable = tester.GetCallable<Handle<Object>, A...>();
+    return callable(Undefined(), args...).ToHandleChecked();
   }
 
   Handle<Object> NewObject(const char* script) {

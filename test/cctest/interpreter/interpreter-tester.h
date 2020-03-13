@@ -22,14 +22,13 @@ namespace interpreter {
 
 MaybeHandle<Object> CallInterpreter(Isolate* isolate,
                                     Handle<JSFunction> function);
-template <class... A>
+template <class R, class... A>
 static MaybeHandle<Object> CallInterpreter(Isolate* isolate,
-                                           Handle<JSFunction> function,
+                                           Handle<JSFunction> function, R rcv,
                                            A... args) {
+  Handle<Object> receiver = rcv;
   Handle<Object> argv[] = {args...};
-  return Execution::Call(isolate, function,
-                         isolate->factory()->undefined_value(), sizeof...(args),
-                         argv);
+  return Execution::Call(isolate, function, receiver, sizeof...(args), argv);
 }
 
 template <class... A>
@@ -110,7 +109,8 @@ class InterpreterTester {
                                     .ToLocalChecked());
       function = Handle<JSFunction>::cast(v8::Utils::OpenHandle(*api_function));
     } else {
-      int arg_count = sizeof...(A);
+      int arg_count =
+          static_cast<int>(sizeof...(A)) - 1;  // Do not include the receiver.
       std::string source("(function " + function_name() + "(");
       for (int i = 0; i < arg_count; i++) {
         source += i == 0 ? "a" : ", a";
