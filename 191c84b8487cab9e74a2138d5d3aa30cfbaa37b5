@@ -2,6 +2,97 @@
   "comments": [
     {
       "key": {
+        "uuid": "dbbba89f_cd0b3aea",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:55:05Z",
+      "side": 1,
+      "message": "const",
+      "revId": "191c84b8487cab9e74a2138d5d3aa30cfbaa37b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a045bba5_33aa955e",
+        "filename": "src/codegen/compiler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:55:05Z",
+      "side": 1,
+      "message": "Do we need this, or just a forward-declaration (if that)?",
+      "revId": "191c84b8487cab9e74a2138d5d3aa30cfbaa37b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc0b9043_3980932f",
+        "filename": "src/debug/debug-scopes.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:55:05Z",
+      "side": 1,
+      "message": "I was meaning: \n\nUnoptimizedCompileFlags flags\nif (reparse_single_function) {\n  flags \u003d UnoptimizedCompileFlags(isolate_, *shared_info);\n} else {\n  flags \u003d UnoptimizedCompileFlags(isolate_, *script);\n  flags.is_eager \u003d true;\n}",
+      "revId": "191c84b8487cab9e74a2138d5d3aa30cfbaa37b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "078e6930_0ed4ac30",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:55:05Z",
+      "side": 1,
+      "message": "Is this a change in behaviour?",
+      "range": {
+        "startLine": 1061,
+        "startChar": 2,
+        "endLine": 1061,
+        "endChar": 24
+      },
+      "revId": "191c84b8487cab9e74a2138d5d3aa30cfbaa37b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0be1714_bdda787e",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:55:05Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "191c84b8487cab9e74a2138d5d3aa30cfbaa37b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b808e34c_1510e489",
         "filename": "src/parsing/parse-info.h",
         "patchSetId": 6
@@ -19,6 +110,57 @@
         "endLine": 48,
         "endChar": 0
       },
+      "revId": "191c84b8487cab9e74a2138d5d3aa30cfbaa37b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de890bf9_29ef75ba",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:55:05Z",
+      "side": 1,
+      "message": "How about making these all static functions like ForToplevelCompile to clarify when they should be used?",
+      "revId": "191c84b8487cab9e74a2138d5d3aa30cfbaa37b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54219f00_f47b5348",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:55:05Z",
+      "side": 1,
+      "message": "I guess this can be private if the ParseInfo::FromParent goes away?",
+      "revId": "191c84b8487cab9e74a2138d5d3aa30cfbaa37b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f97d26e_53b424dd",
+        "filename": "test/unittests/test-helpers.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:55:05Z",
+      "side": 1,
+      "message": "needed?",
       "revId": "191c84b8487cab9e74a2138d5d3aa30cfbaa37b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
