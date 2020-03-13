@@ -16,6 +16,24 @@
       "revId": "9e2f38803483788f7fe5c0a6760e8f44d4d7a9e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed5b2448_6c04d493",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2743,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-03-13T17:22:03Z",
+      "side": 1,
+      "message": "Done. I agree, it\u0027s better with newlines.",
+      "parentUuid": "ad4c2d43_47f4ad7c",
+      "revId": "9e2f38803483788f7fe5c0a6760e8f44d4d7a9e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
