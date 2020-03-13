@@ -2,6 +2,165 @@
   "comments": [
     {
       "key": {
+        "uuid": "aa84fece_0226cc11",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:08:30Z",
+      "side": 1,
+      "message": "This can be defined down in the jump_loop block",
+      "range": {
+        "startLine": 951,
+        "startChar": 44,
+        "endLine": 951,
+        "endChar": 56
+      },
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a1267f5_520ed749",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:08:30Z",
+      "side": 1,
+      "message": "newline",
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8002ec54_0f4a409b",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:08:30Z",
+      "side": 1,
+      "message": "Please add a comment describing that this is branching based on the tst above",
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f76a749_e244798e",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:08:30Z",
+      "side": 1,
+      "message": "Add a short comment above here.",
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f0f70a1_8b2b2443",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:08:30Z",
+      "side": 1,
+      "message": "newline",
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10b29117_4313b9bd",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:08:30Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30aac15a_d6805adc",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:08:30Z",
+      "side": 1,
+      "message": "newline",
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4176716d_8393a688",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:08:30Z",
+      "side": 1,
+      "message": "newline before this (and rename back to process_bytecode I think, like it was before",
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa0a8ad2_26c7674e",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:08:30Z",
+      "side": 1,
+      "message": "To simplify this, I\u0027m wondering could we just re-execute the JumpLoop in the interpreter (i.e., not bother simulating it here?) It should be idempotent so shouldn\u0027t be an issues. To do that, all we would need to do would be check for JumpLoop here, and skip the advancing if so, WDYT?",
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1ff42f4f_0beaca15",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 13
@@ -25,6 +184,144 @@
     },
     {
       "key": {
+        "uuid": "574776a8_e7852738",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:08:30Z",
+      "side": 1,
+      "message": "(i.e., an empty loop)",
+      "range": {
+        "startLine": 355,
+        "startChar": 56,
+        "endLine": 355,
+        "endChar": 57
+      },
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "976f014f_8c649ffb",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:08:30Z",
+      "side": 1,
+      "message": "Drop from here to \"now.\" since you already stated that before the list.",
+      "range": {
+        "startLine": 355,
+        "startChar": 69,
+        "endLine": 355,
+        "endChar": 78
+      },
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "029e2331_315bed74",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:08:30Z",
+      "side": 1,
+      "message": "itself",
+      "range": {
+        "startLine": 355,
+        "startChar": 46,
+        "endLine": 355,
+        "endChar": 52
+      },
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49fd5d4d_84da89a6",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:08:30Z",
+      "side": 1,
+      "message": "it",
+      "range": {
+        "startLine": 356,
+        "startChar": 11,
+        "endLine": 356,
+        "endChar": 13
+      },
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8496bf6_70302c80",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:08:30Z",
+      "side": 1,
+      "message": "This isn\u0027t a very descriptive name. I\u0027d call it pop_current_loop and include the \"loop_stack_.size() \u003e 1\" in the expression.",
+      "range": {
+        "startLine": 357,
+        "startChar": 9,
+        "endLine": 357,
+        "endChar": 23
+      },
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb3783f7_e27f8c07",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:08:30Z",
+      "side": 1,
+      "message": "nit - I think you could just add FunctionEntry / IterationBody to the comment above.",
+      "range": {
+        "startLine": 268,
+        "startChar": 2,
+        "endLine": 268,
+        "endChar": 63
+      },
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea18d429_c8ad444a",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 13
@@ -45,6 +342,69 @@
       "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4158036b_5798402a",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3295,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:08:30Z",
+      "side": 1,
+      "message": "No need for this comment",
+      "range": {
+        "startLine": 3295,
+        "startChar": 2,
+        "endLine": 3295,
+        "endChar": 17
+      },
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e6268cb_e535467d",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:08:30Z",
+      "side": 1,
+      "message": "JumpLoop for its implicit stack check,",
+      "range": {
+        "startLine": 1261,
+        "startChar": 60,
+        "endLine": 1261,
+        "endChar": 61
+      },
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5ac4757_34b7621d",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-13T17:08:30Z",
+      "side": 1,
+      "message": "Could you add a comment here explaining why these both need source positions.",
+      "revId": "fafced3eb3146d5b39cdd6aa72066aa875bcb192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
