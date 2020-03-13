@@ -7141,6 +7141,50 @@ Maybe<bool> Promise::Resolver::Reject(Local<Context> context,
   return Just(true);
 }
 
+MaybeLocal<Object> Promise::Catch(Local<Function> handler) {
+  Local<Context> context = Isolate::GetCurrent()->GetCurrentContext();
+  PREPARE_FOR_EXECUTION(context, Promise, Catch, Object);
+  auto self = Utils::OpenHandle(this);
+  i::Handle<i::Object> argv[] = {Utils::OpenHandle(*handler)};
+  i::Handle<i::Object> result;
+  has_pending_exception =
+      !i::Execution::CallBuiltin(isolate, isolate->promise_catch(), self,
+                                 arraysize(argv), argv)
+           .ToHandle(&result);
+  RETURN_ON_FAILED_EXECUTION(Object);
+  RETURN_ESCAPED(Local<Promise>::Cast(Utils::ToLocal(result)));
+}
+
+MaybeLocal<Object> Promise::Then(Local<Function> handler) {
+  Local<Context> context = Isolate::GetCurrent()->GetCurrentContext();
+  PREPARE_FOR_EXECUTION(context, Promise, Then, Object);
+  auto self = Utils::OpenHandle(this);
+  i::Handle<i::Object> argv[] = {Utils::OpenHandle(*handler)};
+  i::Handle<i::Object> result;
+  has_pending_exception =
+      !i::Execution::CallBuiltin(isolate, isolate->promise_then(), self,
+                                 arraysize(argv), argv)
+           .ToHandle(&result);
+  RETURN_ON_FAILED_EXECUTION(Object);
+  RETURN_ESCAPED(Local<Object>::Cast(Utils::ToLocal(result)));
+}
+
+MaybeLocal<Object> Promise::Then(Local<Function> on_fulfilled,
+                                 Local<Function> on_rejected) {
+  Local<Context> context = Isolate::GetCurrent()->GetCurrentContext();
+  PREPARE_FOR_EXECUTION(context, Promise, Then, Object);
+  auto self = Utils::OpenHandle(this);
+  i::Handle<i::Object> argv[] = {Utils::OpenHandle(*on_fulfilled),
+                                 Utils::OpenHandle(*on_rejected)};
+  i::Handle<i::Object> result;
+  has_pending_exception =
+      !i::Execution::CallBuiltin(isolate, isolate->promise_then(), self,
+                                 arraysize(argv), argv)
+           .ToHandle(&result);
+  RETURN_ON_FAILED_EXECUTION(Object);
+  RETURN_ESCAPED(Local<Object>::Cast(Utils::ToLocal(result)));
+}
+
 MaybeLocal<Promise> Promise::Catch(Local<Context> context,
                                    Local<Function> handler) {
   PREPARE_FOR_EXECUTION(context, Promise, Catch, Promise);

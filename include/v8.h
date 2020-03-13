@@ -4577,12 +4577,28 @@ class V8_EXPORT Promise : public Object {
    * an argument. If the promise is already resolved/rejected, the handler is
    * invoked at the end of turn.
    */
+  V8_WARN_UNUSED_RESULT MaybeLocal<Object> Catch(Local<Function> handler);
+
+  V8_WARN_UNUSED_RESULT MaybeLocal<Object> Then(Local<Function> handler);
+
+  V8_WARN_UNUSED_RESULT MaybeLocal<Object> Then(Local<Function> on_fulfilled,
+                                                Local<Function> on_rejected);
+
+  V8_DEPRECATE_SOON(
+      "Use Catch without context parameter instead. The context has to be set "
+      "explicitly before the call to Catch, e.g. by using v8::Context::Scope.")
   V8_WARN_UNUSED_RESULT MaybeLocal<Promise> Catch(Local<Context> context,
                                                   Local<Function> handler);
 
+  V8_DEPRECATE_SOON(
+      "Use Then without context parameter instead. The context has to be set "
+      "explicitly before the call to Then, e.g. by using v8::Context::Scope.")
   V8_WARN_UNUSED_RESULT MaybeLocal<Promise> Then(Local<Context> context,
                                                  Local<Function> handler);
 
+  V8_DEPRECATE_SOON(
+      "Use Then without context parameter instead. The context has to be set "
+      "explicitly before the call to Then, e.g. by using v8::Context::Scope.")
   V8_WARN_UNUSED_RESULT MaybeLocal<Promise> Then(Local<Context> context,
                                                  Local<Function> on_fulfilled,
                                                  Local<Function> on_rejected);

@@ -998,8 +998,7 @@ void Shell::DoHostImportModuleDynamically(void* import_data) {
     Local<Function> callback_failure;
     CHECK(Function::New(realm, ModuleResolutionFailureCallback, edata)
               .ToLocal(&callback_failure));
-    result_promise->Then(realm, callback_success, callback_failure)
-        .ToLocalChecked();
+    result_promise->Then(callback_success, callback_failure).ToLocalChecked();
   } else {
     // TODO(cbruni): Clean up exception handling after introducing new
     // API for evaluating async modules.
