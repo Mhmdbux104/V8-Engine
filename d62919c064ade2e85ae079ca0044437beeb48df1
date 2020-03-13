@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a5431b9e_3523b715",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4680,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2020-03-13T01:04:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f429ee6_f2e0993c",
+      "revId": "d62919c064ade2e85ae079ca0044437beeb48df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87a79730_28bd0556",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "d62919c064ade2e85ae079ca0044437beeb48df1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de351ea3_4290597a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4684,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2020-03-13T01:04:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87a79730_28bd0556",
+      "revId": "d62919c064ade2e85ae079ca0044437beeb48df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1fef632d_37a49998",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4699,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2020-03-13T01:04:24Z",
+      "side": 1,
+      "message": "Sounds like a good idea to me, done!",
+      "parentUuid": "bd62c87b_811edb00",
+      "revId": "d62919c064ade2e85ae079ca0044437beeb48df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adeab046_c714c888",
         "filename": "test/inspector/debugger/class-private-methods-unused.js",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2020-03-10T21:22:24Z",
       "side": 1,
       "message": "I\u0027m surprised that the syntactic presence of `debugger;` isn\u0027t treated the same as presence of direct eval, in terms of deoptimization and forcing context allocation.",
+      "revId": "d62919c064ade2e85ae079ca0044437beeb48df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d828acc5_76825b87",
+        "filename": "test/inspector/debugger/class-private-methods-unused.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2020-03-13T01:04:24Z",
+      "side": 1,
+      "message": "I recall there was a twitter conversation about this and the reason is that debugger statements can appear in code run in production as no-ops, and they are only significant when the debugger is attached while the code is executed, so it would not be desirable to always generate code with additional context slots unconditionally.",
+      "parentUuid": "adeab046_c714c888",
       "revId": "d62919c064ade2e85ae079ca0044437beeb48df1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
