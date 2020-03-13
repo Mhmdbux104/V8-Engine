@@ -25,29 +25,49 @@ MaybeHandle<Object> CallInterpreter(Isolate* isolate,
 template <class... A>
 static MaybeHandle<Object> CallInterpreter(Isolate* isolate,
                                            Handle<JSFunction> function,
-                                           A... args) {
+                                           Handle<Object> receiver, A... args) {
   Handle<Object> argv[] = {args...};
-  return Execution::Call(isolate, function,
-                         isolate->factory()->undefined_value(), sizeof...(args),
-                         argv);
+  return Execution::Call(isolate, function, receiver, sizeof...(args), argv);
 }
 
 template <class... A>
 class InterpreterCallable {
  public:
-  InterpreterCallable(Isolate* isolate, Handle<JSFunction> function)
-      : isolate_(isolate), function_(function) {}
   virtual ~InterpreterCallable() = default;
-
-  MaybeHandle<Object> operator()(A... args) {
-    return CallInterpreter(isolate_, function_, args...);
-  }
 
   FeedbackVector vector() const { return function_->feedback_vector(); }
 
- private:
+ protected:
+  InterpreterCallable(Isolate* isolate, Handle<JSFunction> function)
+      : isolate_(isolate), function_(function) {}
+
   Isolate* isolate_;
   Handle<JSFunction> function_;
+};
+
+template <class... A>
+class InterpreterCallableUndefinedReceiver : public InterpreterCallable<A...> {
+ public:
+  InterpreterCallableUndefinedReceiver(Isolate* isolate,
+                                       Handle<JSFunction> function)
+      : InterpreterCallable<A...>(isolate, function) {}
+
+  MaybeHandle<Object> operator()(A... args) {
+    return CallInterpreter(this->isolate_, this->function_,
+                           this->isolate_->factory()->undefined_value(),
+                           args...);
+  }
+};
+
+template <class... A>
+class InterpreterCallableWithReceiver : public InterpreterCallable<A...> {
+ public:
+  InterpreterCallableWithReceiver(Isolate* isolate, Handle<JSFunction> function)
+      : InterpreterCallable<A...>(isolate, function) {}
+
+  MaybeHandle<Object> operator()(Handle<Object> receiver, A... args) {
+    return CallInterpreter(this->isolate_, this->function_, receiver, args...);
+  }
 };
 
 class InterpreterTester {
@@ -68,8 +88,15 @@ class InterpreterTester {
   virtual ~InterpreterTester();
 
   template <class... A>
-  InterpreterCallable<A...> GetCallable() {
-    return InterpreterCallable<A...>(isolate_, GetBytecodeFunction<A...>());
+  InterpreterCallableUndefinedReceiver<A...> GetCallable() {
+    return InterpreterCallableUndefinedReceiver<A...>(
+        isolate_, GetBytecodeFunction<A...>());
+  }
+
+  template <class... A>
+  InterpreterCallableWithReceiver<A...> GetCallableWithReceiver() {
+    return InterpreterCallableWithReceiver<A...>(isolate_,
+                                                 GetBytecodeFunction<A...>());
   }
 
   Local<Message> CheckThrowsReturnMessage();
