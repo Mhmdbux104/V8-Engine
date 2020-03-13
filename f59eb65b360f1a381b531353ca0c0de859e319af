@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf42e88a_d115cb33",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-03-13T15:33:36Z",
+      "side": 1,
+      "message": "IsTheHole is declared in base.tq, but actually never used in Torque. You can just write rhs \u003d\u003d TheHole, it\u0027s the same anyway. Perhaps also remove IsTheHole from base.tq...",
+      "range": {
+        "startLine": 1621,
+        "startChar": 10,
+        "endLine": 1621,
+        "endChar": 24
+      },
+      "revId": "f59eb65b360f1a381b531353ca0c0de859e319af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cc44ba5_3654fcca",
+        "filename": "src/compiler/constant-folding-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-03-13T15:33:36Z",
+      "side": 1,
+      "message": "Instead of this, why not just put the call to IsAlreadyBeingFolded into the else-branch below (line 81). It\u0027s probably slower than checking the type anyway.",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 53
+      },
+      "revId": "f59eb65b360f1a381b531353ca0c0de859e319af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0c6370f_d2c2616f",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5481,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-03-13T15:33:36Z",
+      "side": 1,
+      "message": "Can you re-use the lowering for AssertType here?",
+      "range": {
+        "startLine": 5481,
+        "startChar": 31,
+        "endLine": 5481,
+        "endChar": 48
+      },
+      "revId": "f59eb65b360f1a381b531353ca0c0de859e319af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eb9031c_3ba9c476",
+        "filename": "src/compiler/node-matchers.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-03-13T15:33:36Z",
+      "side": 1,
+      "message": "Why not put this code-path into the normal ValueMatcher constructor?\nAlso, I don\u0027t think this works because it doesn\u0027t set has_value_ and value_.",
+      "range": {
+        "startLine": 119,
+        "startChar": 9,
+        "endLine": 122,
+        "endChar": 3
+      },
+      "revId": "f59eb65b360f1a381b531353ca0c0de859e319af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "001be20f_bbb67342",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3639,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-03-13T15:33:36Z",
+      "side": 1,
+      "message": "To not block representation selection, could you make this behave like a sigma (i.e., like TypeGuard) for the second input while requesting tagged representation for the first input? Then you can still pass it to a builtin call as long as you remember the type here, for example by using the machinery of AssertType.",
+      "range": {
+        "startLine": 3639,
+        "startChar": 21,
+        "endLine": 3639,
+        "endChar": 34
+      },
+      "revId": "f59eb65b360f1a381b531353ca0c0de859e319af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
