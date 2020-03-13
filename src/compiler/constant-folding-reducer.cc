@@ -36,8 +36,25 @@ Node* TryGetConstant(JSGraph* jsgraph, Node* node) {
   }
   DCHECK_EQ(result != nullptr, type.IsSingleton());
   DCHECK_IMPLIES(result != nullptr,
-                 NodeProperties::GetType(result).Equals(type));
+                 type.Equals(NodeProperties::GetType(result)));
   return result;
+}
+
+bool IsAlreadyBeingFolded(Node* node) {
+  if (!FLAG_assert_types) return false;  // Shortcut.
+  if (node->opcode() == IrOpcode::kFoldConstant) return true;
+  bool found = false;
+  for (Edge edge : node->use_edges()) {
+    if (!NodeProperties::IsValueEdge(edge)) continue;
+    DCHECK(!found);
+    if (edge.from()->opcode() == IrOpcode::kFoldConstant) {
+      found = true;
+#ifndef ENABLE_SLOW_DCHECKS
+      break;
+#endif
+    }
+  }
+  return found;
 }
 }  // namespace
 
@@ -50,13 +67,27 @@ ConstantFoldingReducer::~ConstantFoldingReducer() = default;
 Reduction ConstantFoldingReducer::Reduce(Node* node) {
   DisallowHeapAccess no_heap_access;
   if (!NodeProperties::IsConstant(node) && NodeProperties::IsTyped(node) &&
-      node->opcode() != IrOpcode::kFinishRegion) {
+      node->opcode() != IrOpcode::kFinishRegion &&
+      !IsAlreadyBeingFolded(node)) {
     Node* constant = TryGetConstant(jsgraph(), node);
     if (constant != nullptr) {
-      if (node->op()->HasProperty(Operator::kEliminatable)) {
-        RelaxEffectsAndControls(node);
+      DCHECK(NodeProperties::IsTyped(constant));
+      if (!FLAG_assert_types) {
+        if (node->op()->HasProperty(Operator::kEliminatable)) {
+          RelaxEffectsAndControls(node);
+        }
+        ReplaceWithValue(node, constant, node, node);
+      } else {
+        // Delay the constant folding (by inserting a FoldConstant operation
+        // instead) in order to keep type assertions meaningful.
+        Node* fold_constant = jsgraph()->graph()->NewNode(
+            jsgraph()->common()->FoldConstant(), node, constant);
+        DCHECK(NodeProperties::IsTyped(fold_constant));
+        ReplaceWithValue(node, fold_constant, node, node);
+        fold_constant->ReplaceInput(0, node);
+        DCHECK(IsAlreadyBeingFolded(node));
+        DCHECK(IsAlreadyBeingFolded(fold_constant));
       }
-      ReplaceWithValue(node, constant, node, node);
       return Changed(node);
     }
   }
