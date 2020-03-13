@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad4c2d43_47f4ad7c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2743,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-13T11:40:07Z",
+      "side": 1,
+      "message": "Just seeing this now: I think we should put spaces around these methods. With all the unsupported methods it was OK IMO to keep them without spaces, but now that they have actual implementation, they should be formatted properly.",
+      "revId": "9e2f38803483788f7fe5c0a6760e8f44d4d7a9e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
