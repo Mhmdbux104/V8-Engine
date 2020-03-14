@@ -23,6 +23,16 @@ namespace internal {
 namespace compiler {
 
 // static
+FieldAccess AccessBuilder::ForArgumentsAdaptorLength() {
+  FieldAccess access = {
+      kUntaggedBase,       ArgumentsAdaptorFrameConstants::kLengthOffset,
+      MaybeHandle<Name>(), MaybeHandle<Map>(),
+      Type::Any(),         MachineType::IntPtr(),
+      kNoWriteBarrier};
+  return access;
+}
+
+// static
 FieldAccess AccessBuilder::ForExternalIntPtr() {
   FieldAccess access = {kUntaggedBase,      0,           MaybeHandle<Name>(),
                         MaybeHandle<Map>(), Type::Any(), MachineType::IntPtr(),
