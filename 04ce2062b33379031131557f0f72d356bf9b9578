@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "aa108ade_c052b40e",
+        "filename": "BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-14T00:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "402c8c05_74b729f8",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "853fc814_52897016",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 9
@@ -50,6 +68,42 @@
       "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dbcd906_a450bf4f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-14T00:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66274f12_d13b8ea5",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f562fd5e_156554e4",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-14T00:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "853fc814_52897016",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +141,42 @@
     },
     {
       "key": {
+        "uuid": "c16f74c8_f44c8fc0",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 12641,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-14T00:50:18Z",
+      "side": 1,
+      "message": "Yes, removed.",
+      "parentUuid": "fb04afda_0b70eb61",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1846b460_0ef9b41a",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 12641,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-14T00:50:18Z",
+      "side": 1,
+      "message": "These are BE fix but only apply when ptr-compr is enabled.",
+      "parentUuid": "c90afc4d_5eb27f87",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46f89331_de18f864",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 9
@@ -101,6 +191,24 @@
       "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98e88ecb_8956a1c2",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-14T00:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46f89331_de18f864",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "e9ada443_9b2772ea",
+        "filename": "src/codegen/s390/assembler-s390-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-14T00:50:18Z",
+      "side": 1,
+      "message": "Yes, thanks for catching that.",
+      "parentUuid": "d8a559ae_0091b966",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6d85508_2079b5fe",
         "filename": "src/codegen/s390/macro-assembler-s390.cc",
         "patchSetId": 9
@@ -135,6 +261,24 @@
       "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba8ddd26_bb254389",
+        "filename": "src/codegen/s390/macro-assembler-s390.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-14T00:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6d85508_2079b5fe",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "3e062649_03a85e87",
+        "filename": "src/codegen/s390/macro-assembler-s390.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4430,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-14T00:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5afb198_7a0a6e23",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5e9c5a3_4f2c1f45",
         "filename": "src/codegen/s390/macro-assembler-s390.cc",
         "patchSetId": 9
@@ -169,6 +331,24 @@
       "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8834d622_d4414fcd",
+        "filename": "src/codegen/s390/macro-assembler-s390.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4434,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-14T00:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5e9c5a3_4f2c1f45",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -225,6 +405,24 @@
     },
     {
       "key": {
+        "uuid": "ebde480f_9970c739",
+        "filename": "src/codegen/s390/macro-assembler-s390.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-14T00:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec0731c7_3e3601d3",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7c1caed_d063b5ef",
         "filename": "src/compiler/backend/s390/code-generator-s390.cc",
         "patchSetId": 9
@@ -245,6 +443,30 @@
       "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c5a7223_c44be844",
+        "filename": "src/compiler/backend/s390/code-generator-s390.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3897,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-14T00:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7c1caed_d063b5ef",
+      "range": {
+        "startLine": 3897,
+        "startChar": 0,
+        "endLine": 3897,
+        "endChar": 2
+      },
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -271,6 +493,30 @@
     },
     {
       "key": {
+        "uuid": "2355a9e9_7c88f7f8",
+        "filename": "src/compiler/backend/s390/instruction-selector-s390.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-14T00:50:18Z",
+      "side": 1,
+      "message": "Thanks for catching this. This is some optimization we can do to the code path.",
+      "parentUuid": "2d6f867f_b982ea08",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 63
+      },
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d11b749e_8404fa9b",
         "filename": "src/compiler/backend/s390/instruction-selector-s390.cc",
         "patchSetId": 9
@@ -294,6 +540,30 @@
     },
     {
       "key": {
+        "uuid": "41e0e99a_28b711c2",
+        "filename": "src/compiler/backend/s390/instruction-selector-s390.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-14T00:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d11b749e_8404fa9b",
+      "range": {
+        "startLine": 785,
+        "startChar": 51,
+        "endLine": 785,
+        "endChar": 67
+      },
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a1f0518_e6504aad",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 9
@@ -305,6 +575,24 @@
       "writtenOn": "2020-03-10T11:11:20Z",
       "side": 1,
       "message": "Can we do a similar thing as LowerLoadMessage here (i.e., use AccessBuilder::ForExternalIntPtr and then bitcast to tagged?",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9cc613e_635610ba",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3472,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-14T00:50:18Z",
+      "side": 1,
+      "message": "Created AccessBuilder::ForArgumentsAdaptorLength for this. pls take a look.",
+      "parentUuid": "9a1f0518_e6504aad",
       "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -400,6 +688,24 @@
     },
     {
       "key": {
+        "uuid": "6292edcc_36994be6",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-14T00:50:18Z",
+      "side": 1,
+      "message": "Hello Jakob, these are big endian fixes as these bugs won\u0027t appear on LE. Do you think we need a separate CL?",
+      "parentUuid": "3daa75a2_507af3c5",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa259a71_8a401c02",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 9
@@ -435,6 +741,24 @@
     },
     {
       "key": {
+        "uuid": "3dded14e_dd7e1caa",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-14T00:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d31b121b_b559e08e",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f73f4d1a_6eb0093b",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 9
@@ -449,6 +773,24 @@
       "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86c12e6e_6e36b671",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2861,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-14T00:50:18Z",
+      "side": 1,
+      "message": "Same as the above comment. Values in the root array is 8 bytes. Load\u003cHeapObject\u003e with ptr-compr will load 4 bytes and add the offset. On LE, this is OK but on BE, this is not OK. But Load the full pointer will always work on both case. Will add to the CL message.",
+      "parentUuid": "f73f4d1a_6eb0093b",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -469,6 +811,24 @@
     },
     {
       "key": {
+        "uuid": "949ec388_be191447",
+        "filename": "src/objects/code.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-14T00:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84062df5_458e66ae",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48e339ac_23701e33",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 9
@@ -480,6 +840,24 @@
       "writtenOn": "2020-03-10T15:38:12Z",
       "side": 1,
       "message": "I\u0027m not sure I follow. AFAICT this \"if\" will never be taken because kTaggedSize \u003d\u003d current.slot_data_size() as we are deserializing to V8 heap.\n\nBTW, the latter is not defined.",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c0a57e8_01d7233d",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-14T00:50:18Z",
+      "side": 1,
+      "message": "I defined it in src/objects/slots.h. This is taken when source data is an SMI value, which in ptr-compr mode is 4 bytes, but slot is 8 bytes. Without this \"if\", Little Endian will work OK, as it will write to the lower 4 bytes of the 8 byte slot, but BE will fall apart.",
+      "parentUuid": "48e339ac_23701e33",
       "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -506,6 +884,30 @@
       "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0cfbb38_48968ae0",
+        "filename": "test/cctest/compiler/test-run-load-store.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-14T00:50:18Z",
+      "side": 1,
+      "message": "When V8_COMPRESS_POINTERS is defined, LSB(base_pointer, ...) will expend to \"reinterpret_cast\u003cbyte*\u003e(base_pointer + 1) - (bytes)\" on BE. \"base_pointer + 1\" will be undefined if base_pointer is void*.",
+      "parentUuid": "577f353f_5fc09dfe",
+      "range": {
+        "startLine": 267,
+        "startChar": 6,
+        "endLine": 267,
+        "endChar": 12
+      },
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -544,6 +946,30 @@
       "side": 1,
       "message": "This change seems to be big-endian related.",
       "parentUuid": "79002117_ba33b5cc",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 306,
+        "endChar": 73
+      },
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03524a0b_3da4cadf",
+        "filename": "test/cctest/compiler/test-run-load-store.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-14T00:50:18Z",
+      "side": 1,
+      "message": "Yes, this is ptr-compr on BE fix. Without ptr-compr, this works fine.",
+      "parentUuid": "17f5def6_1d901e99",
       "range": {
         "startLine": 306,
         "startChar": 0,
