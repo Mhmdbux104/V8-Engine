@@ -5236,6 +5236,25 @@ void CodeStubAssembler::TaggedToWord32OrBigIntImpl(
   }
 }
 
+TNode<Int32T> CodeStubAssembler::TruncateNumberToWord32(TNode<Number> number) {
+  TVARIABLE(Int32T, var_result);
+  Label if_smi(this), if_heapnumber(this, Label::kDeferred), done(this);
+  Branch(TaggedIsSmi(number), &if_smi, &if_heapnumber);
+  BIND(&if_smi);
+  {
+    var_result = SmiToInt32(CAST(number));
+    Goto(&done);
+  }
+  BIND(&if_heapnumber);
+  {
+    TNode<Float64T> value = LoadHeapNumberValue(CAST(number));
+    var_result = Signed(TruncateFloat64ToWord32(value));
+    Goto(&done);
+  }
+  BIND(&done);
+  return var_result.value();
+}
+
 TNode<Int32T> CodeStubAssembler::TruncateHeapNumberValueToWord32(
     TNode<HeapNumber> object) {
   TNode<Float64T> value = LoadHeapNumberValue(object);
@@ -5464,6 +5483,97 @@ TNode<Float64T> CodeStubAssembler::ChangeNumberToFloat64(TNode<Number> value) {
   BIND(&done);
   return result.value();
 }
+
+void CodeStubAssembler::TryChangeTaggedToInt32(SloppyTNode<Object> input,
+                                               TVariable<Int32T>* output,
+                                               Label* if_number) {
+  Label end(this, Label::kDeferred), not_smi(this);
+
+  GotoIfNot(TaggedIsSmi(input), &not_smi);
+  *output = SmiToInt32(CAST(input));
+  Goto(if_number);
+
+  BIND(&not_smi);
+  {
+    GotoIfNot(IsHeapNumber(CAST(input)), &end);
+    TNode<Float64T> value = LoadHeapNumberValue(CAST(input));
+    *output = Signed(TruncateFloat64ToWord32(value));
+    Goto(if_number);
+  }
+
+  BIND(&end);
+}
+
+void CodeStubAssembler::TryChangeTaggedToFloat64(SloppyTNode<Object> input,
+                                                 TVariable<Float64T>* output,
+                                                 Label* if_number) {
+  Label end(this, Label::kDeferred), not_smi(this);
+
+  GotoIfNot(TaggedIsSmi(input), &not_smi);
+  *output = SmiToFloat64(CAST(input));
+  Goto(if_number);
+
+  BIND(&not_smi);
+  {
+    GotoIfNot(IsHeapNumber(CAST(input)), &end);
+    *output = LoadHeapNumberValue(CAST(input));
+    Goto(if_number);
+  }
+
+  BIND(&end);
+}
+
+// TNode<Int32T> CodeStubAssembler::ChangeTaggedToInt32(
+//     SloppyTNode<Object> input) {
+//   TVARIABLE(Int32T, var_result);
+//   Label end(this), not_smi(this, Label::kDeferred);
+
+//   GotoIfNot(TaggedIsSmi(input), &not_smi);
+//   var_result = SmiToInt32(CAST(input));
+//   Goto(&end);
+
+//   BIND(&not_smi);
+//   {
+//     var_result = Select<Int32T>(
+//         IsHeapNumber(CAST(input)),
+//         [=] { return TruncateNumberToWord32(CAST(input)); },
+//         [=] {
+//           return TruncateNumberToWord32(
+//               CAST(CallBuiltin(Builtins::kNonNumberToNumber, context,
+//               input)));
+//         });
+//     Goto(&end);
+//   }
+
+//   BIND(&end);
+//   return var_result.value();
+// }
+
+// TNode<Float64T> CodeStubAssembler::ChangeTaggedToFloat64(
+//     SloppyTNode<Object> input) {
+//   TVARIABLE(Float64T, var_result);
+//   Label end(this), not_smi(this, Label::kDeferred);
+
+//   GotoIfNot(TaggedIsSmi(input), &not_smi);
+//   var_result = SmiToFloat64(CAST(input));
+//   Goto(&end);
+
+//   BIND(&not_smi);
+//   {
+//     var_result = Select<Float64T>(
+//         IsHeapNumber(CAST(input)),
+//         [=] { return ChangeNumberToFloat64(CAST(input)); },
+//         [=] {
+//           return ChangeNumberToFloat64(
+//               CAST(CallBuiltin(Builtins::kNonNumberToNumber, context,
+//               input)));
+//         });
+//     Goto(&end);
+//   }
+
+//   BIND(&end);
+//   return var_result.value();
+// }
 
 TNode<WordT> CodeStubAssembler::TimesSystemPointerSize(
     SloppyTNode<WordT> value) {

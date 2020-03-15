@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/builtins/builtins-wasm-gen.h"
+
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/codegen/code-stub-assembler.h"
 #include "src/codegen/interface-descriptors.h"
@@ -12,23 +14,57 @@
 namespace v8 {
 namespace internal {
 
-class WasmBuiltinsAssembler : public CodeStubAssembler {
- public:
-  explicit WasmBuiltinsAssembler(compiler::CodeAssemblerState* state)
-      : CodeStubAssembler(state) {}
+TNode<WasmInstanceObject> WasmBuiltinsAssembler::LoadInstanceFromFrame() {
+  return CAST(
+      LoadFromParentFrame(WasmCompiledFrameConstants::kWasmInstanceOffset));
+}
 
- protected:
-  TNode<WasmInstanceObject> LoadInstanceFromFrame() {
-    return CAST(
-        LoadFromParentFrame(WasmCompiledFrameConstants::kWasmInstanceOffset));
-  }
+TNode<Context> WasmBuiltinsAssembler::LoadContextFromInstance(
+    TNode<WasmInstanceObject> instance) {
+  return CAST(Load(MachineType::AnyTagged(), instance,
+                   IntPtrConstant(WasmInstanceObject::kNativeContextOffset -
+                                  kHeapObjectTag)));
+}
 
-  TNode<Context> LoadContextFromInstance(TNode<WasmInstanceObject> instance) {
-    return CAST(Load(MachineType::AnyTagged(), instance,
-                     IntPtrConstant(WasmInstanceObject::kNativeContextOffset -
-                                    kHeapObjectTag)));
-  }
-};
+TF_BUILTIN(WasmInt32ToNumber, WasmBuiltinsAssembler) {
+  TNode<Int32T> val = UncheckedCast<Int32T>(Parameter(Descriptor::kValue));
+  Return(ChangeInt32ToTagged(val));
+}
+
+TF_BUILTIN(WasmTaggedToInt32, WasmBuiltinsAssembler) {
+  Label end(this);
+  TNode<Object> value = CAST(Parameter(Descriptor::kValue));
+  TVARIABLE(Int32T, var_result);
+  TryChangeTaggedToInt32(value, &var_result, &end);
+  // Slow ToNumber path.
+  TNode<WasmInstanceObject> instance = LoadInstanceFromFrame();
+  TNode<Context> context = LoadContextFromInstance(instance);
+  var_result = TruncateNumberToWord32(
+      CAST(CallBuiltin(Builtins::kNonNumberToNumber, context, value)));
+  Goto(&end);
+  BIND(&end);
+  Return(var_result.value());
+}
+
+TF_BUILTIN(WasmFloat64ToNumber, WasmBuiltinsAssembler) {
+  TNode<Float64T> val = UncheckedCast<Float64T>(Parameter(Descriptor::kValue));
+  Return(ChangeFloat64ToTagged(val));
+}
+
+TF_BUILTIN(WasmTaggedToFloat64, WasmBuiltinsAssembler) {
+  Label end(this);
+  TNode<Object> value = CAST(Parameter(Descriptor::kValue));
+  TVARIABLE(Float64T, var_result);
+  TryChangeTaggedToFloat64(value, &var_result, &end);
+  // Slow ToNumber path.
+  TNode<WasmInstanceObject> instance = LoadInstanceFromFrame();
+  TNode<Context> context = LoadContextFromInstance(instance);
+  var_result = ChangeNumberToFloat64(
+      CAST(CallBuiltin(Builtins::kNonNumberToNumber, context, value)));
+  Goto(&end);
+  BIND(&end);
+  Return(var_result.value());
+}
 
 TF_BUILTIN(WasmStackGuard, WasmBuiltinsAssembler) {
   TNode<WasmInstanceObject> instance = LoadInstanceFromFrame();
