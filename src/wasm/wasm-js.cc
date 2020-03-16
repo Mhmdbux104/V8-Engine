@@ -619,8 +619,7 @@ void WebAssemblyCompileStreaming(
   // We do not have any use of the result here. The {compile_callback} will
   // start streaming compilation, which will eventually resolve the promise we
   // set as result value.
-  USE(input_resolver->GetPromise()->Then(context, compile_callback,
-                                         reject_callback));
+  USE(input_resolver->GetPromise()->Then(compile_callback, reject_callback));
 }
 
 // WebAssembly.validate(bytes) -> bool
@@ -901,8 +900,7 @@ void WebAssemblyInstantiateStreaming(
   // We do not have any use of the result here. The {compile_callback} will
   // start streaming compilation, which will eventually resolve the promise we
   // set as result value.
-  USE(input_resolver->GetPromise()->Then(context, compile_callback,
-                                         reject_callback));
+  USE(input_resolver->GetPromise()->Then(compile_callback, reject_callback));
 }
 
 // WebAssembly.instantiate(module, imports) -> WebAssembly.Instance

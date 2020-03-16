@@ -98,8 +98,7 @@ class InjectedScript::ProtocolPromiseHandler {
                           v8::ConstructorBehavior::kThrow)
             .ToLocalChecked();
     v8::Local<v8::Promise> promise = resolver->GetPromise();
-    if (promise->Then(context, thenCallbackFunction, catchCallbackFunction)
-            .IsEmpty()) {
+    if (promise->Then(thenCallbackFunction, catchCallbackFunction).IsEmpty()) {
       callback->sendFailure(Response::InternalError());
       return false;
     }
