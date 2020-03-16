@@ -88,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "f3c413e8_f07d83bb",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1235,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-16T09:57:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fa1a6be6_2d033e3c",
+      "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "669da176_2c4c154b",
         "filename": "src/interpreter/bytecodes.h",
         "patchSetId": 14
@@ -117,6 +135,24 @@
       "side": 1,
       "message": "JumpLoop still can\u0027t throw. The StackCheck will only throw if it just the real stack limit (not the interrupt limit), and it can\u0027t do that here as the stack hasn\u0027t moved since function entry so it would have thrown then. this should really be called an interrupt check for the loop case.",
       "parentUuid": "669da176_2c4c154b",
+      "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97a2cb67_cbae2f93",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-16T09:57:59Z",
+      "side": 1,
+      "message": "Ack (then the comment in L669 needs to be updated). And I\u0027m confused what the need for this function is at all, if the original reasoning was \u0027can throw -\u003e needs source position\u0027.",
+      "parentUuid": "7b67bdb7_12c7e248",
       "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
