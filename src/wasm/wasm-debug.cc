@@ -49,28 +49,31 @@ Handle<String> PrintFToOneByteString(Isolate* isolate, const char* format,
 }
 
 Handle<Object> WasmValueToValueObject(Isolate* isolate, WasmValue value) {
+  Handle<ByteArray> fa = isolate->factory()->NewByteArray(16);
+  auto wvo = isolate->factory()->NewWasmValueObject(
+      static_cast<int32_t>(value.type().kind()), fa);
   switch (value.type().kind()) {
     case ValueType::kI32:
-      if (Smi::IsValid(value.to<int32_t>()))
-        return handle(Smi::FromInt(value.to<int32_t>()), isolate);
-      return PrintFToOneByteString<false>(isolate, "%d", value.to<int32_t>());
-    case ValueType::kI64: {
-      int64_t i64 = value.to<int64_t>();
-      int32_t i32 = static_cast<int32_t>(i64);
-      if (i32 == i64 && Smi::IsValid(i32))
-        return handle(Smi::FromIntptr(i32), isolate);
-      return PrintFToOneByteString<false>(isolate, "%" PRId64, i64);
-    }
+      fa->copy_in(0, reinterpret_cast<byte*>(value.get_bits_address()), 4);
+      break;
+    case ValueType::kI64:
+      fa->copy_in(0, reinterpret_cast<byte*>(value.get_bits_address()), 8);
+      break;
     case ValueType::kF32:
-      return isolate->factory()->NewNumber(value.to<float>());
+      fa->copy_in(0, reinterpret_cast<byte*>(value.get_bits_address()), 4);
+      break;
     case ValueType::kF64:
-      return isolate->factory()->NewNumber(value.to<double>());
+      fa->copy_in(0, reinterpret_cast<byte*>(value.get_bits_address()), 8);
+      break;
     case ValueType::kAnyRef:
-      return value.to_anyref();
+      wvo->set_ref(*value.to_anyref());
+      break;
+      /* return value.to_anyref(); */
     default:
       UNIMPLEMENTED();
       return isolate->factory()->undefined_value();
   }
+  return wvo;
 }
 
 MaybeHandle<String> GetLocalNameString(Isolate* isolate,
