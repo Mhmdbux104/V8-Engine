@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb9f1629_53a5a9dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-03-16T13:02:22Z",
+      "side": 1,
+      "message": "in",
+      "range": {
+        "startLine": 11,
+        "startChar": 57,
+        "endLine": 11,
+        "endChar": 60
+      },
+      "revId": "e2d8af6178266d989a4f9b64d8bb8f10087816b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56f2dd91_d01dc8ae",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-03-16T13:02:22Z",
+      "side": 1,
+      "message": "no",
+      "range": {
+        "startLine": 1281,
+        "startChar": 13,
+        "endLine": 1281,
+        "endChar": 17
+      },
+      "revId": "e2d8af6178266d989a4f9b64d8bb8f10087816b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
