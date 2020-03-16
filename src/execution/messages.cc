@@ -1237,9 +1237,12 @@ Handle<String> RenderCallSite(Isolate* isolate, Handle<Object> object,
                               MessageLocation* location,
                               CallPrinter::ErrorHint* hint) {
   if (ComputeLocation(isolate, location)) {
-    ParseInfo info(isolate, *location->shared(),
-                   i::UnoptimizedCompileFlags::ForFunctionCompile(
-                       isolate, *location->shared()));
+    UnoptimizedCompileFlags flags = UnoptimizedCompileFlags::ForFunctionCompile(
+        isolate, *location->shared());
+    UnoptimizedCompileState compile_state(isolate);
+    UnoptimizedCompilePerThreadState compile_per_thread_state(isolate);
+    ParseInfo info(isolate, *location->shared(), flags, &compile_state,
+                   compile_per_thread_state);
     if (parsing::ParseAny(&info, location->shared(), isolate)) {
       info.ast_value_factory()->Internalize(isolate);
       CallPrinter printer(isolate, location->shared()->IsUserJavaScript());
@@ -1297,9 +1300,12 @@ Object ErrorUtils::ThrowSpreadArgIsNullOrUndefinedError(Isolate* isolate,
   MessageLocation location;
   Handle<String> callsite;
   if (ComputeLocation(isolate, &location)) {
-    ParseInfo info(isolate, *location.shared(),
-                   i::UnoptimizedCompileFlags::ForFunctionCompile(
-                       isolate, *location.shared()));
+    UnoptimizedCompileFlags flags = UnoptimizedCompileFlags::ForFunctionCompile(
+        isolate, *location.shared());
+    UnoptimizedCompileState compile_state(isolate);
+    UnoptimizedCompilePerThreadState compile_per_thread_state(isolate);
+    ParseInfo info(isolate, *location.shared(), flags, &compile_state,
+                   compile_per_thread_state);
     if (parsing::ParseAny(&info, location.shared(), isolate)) {
       info.ast_value_factory()->Internalize(isolate);
       CallPrinter printer(isolate, location.shared()->IsUserJavaScript(),
@@ -1374,9 +1380,12 @@ Object ErrorUtils::ThrowLoadFromNullOrUndefined(Isolate* isolate,
   if (ComputeLocation(isolate, &location)) {
     location_computed = true;
 
-    ParseInfo info(isolate, *location.shared(),
-                   i::UnoptimizedCompileFlags::ForFunctionCompile(
-                       isolate, *location.shared()));
+    UnoptimizedCompileFlags flags = UnoptimizedCompileFlags::ForFunctionCompile(
+        isolate, *location.shared());
+    UnoptimizedCompileState compile_state(isolate);
+    UnoptimizedCompilePerThreadState compile_per_thread_state(isolate);
+    ParseInfo info(isolate, *location.shared(), flags, &compile_state,
+                   compile_per_thread_state);
     if (parsing::ParseAny(&info, location.shared(), isolate)) {
       info.ast_value_factory()->Internalize(isolate);
       CallPrinter printer(isolate, location.shared()->IsUserJavaScript());

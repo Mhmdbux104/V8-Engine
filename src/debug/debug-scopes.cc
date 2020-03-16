@@ -259,10 +259,15 @@ void ScopeIterator::TryParseAndRetrieveScopes(ReparseStrategy strategy) {
            scope_info->scope_type() == FUNCTION_SCOPE);
   }
 
+  UnoptimizedCompileState compile_state(isolate_);
+  UnoptimizedCompilePerThreadState compile_per_thread_state(isolate_);
+
   if (reparse_single_function) {
-    info_ = new ParseInfo(isolate_, *shared_info, flags);
+    info_ = new ParseInfo(isolate_, *shared_info, flags, &compile_state,
+                          compile_per_thread_state);
   } else {
-    info_ = new ParseInfo(isolate_, *script, flags);
+    info_ = new ParseInfo(isolate_, *script, flags, &compile_state,
+                          compile_per_thread_state);
   }
   if (flags.is_eval && !context_->IsNativeContext()) {
     info_->set_outer_scope_info(handle(context_->scope_info(), isolate_));
