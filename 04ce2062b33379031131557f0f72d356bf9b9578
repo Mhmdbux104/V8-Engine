@@ -617,6 +617,24 @@
     },
     {
       "key": {
+        "uuid": "d4bf9a58_398df195",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3472,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-16T16:28:15Z",
+      "side": 1,
+      "message": "Got it. Thanks!",
+      "parentUuid": "6b513355_f4cd8e9c",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "744b22df_e5594427",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 9
@@ -789,6 +807,24 @@
       "side": 1,
       "message": "Is the \n\n\u003e and do the same for the load\n\npart also done?",
       "parentUuid": "3dded14e_dd7e1caa",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "852f782b_122a0619",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-16T16:28:15Z",
+      "side": 1,
+      "message": "From what I understand, the \"load\" part is spread in a few locations:\n1. in builtins-xxx.cc: Already loading pointer size.\n2. in interpreter-assembler.cc: using LoadAndUntagRegister \u003c-- fix in latest patch.",
+      "parentUuid": "5f703900_48e9245b",
       "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
