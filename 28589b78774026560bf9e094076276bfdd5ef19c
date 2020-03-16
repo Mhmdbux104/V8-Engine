@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8a69598c_57ae9bb6",
+        "filename": "src/execution/x64/frame-constants-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-16T12:24:50Z",
+      "side": 1,
+      "message": "Yes, the idea was to\na) be robust again future changes of the bitset, and\nb) be consistent with other platforms as much as possible.\n\nWe could have a DCHECK here that checks that the popcount of {lower_regs} equals {reg_code}, and then just use {reg_code}, but since this is not performance critical, I thought that\u0027s not worth it.",
+      "parentUuid": "89c712b3_0b6c157d",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 66
+      },
+      "revId": "28589b78774026560bf9e094076276bfdd5ef19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "542356ee_846d29fa",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "28589b78774026560bf9e094076276bfdd5ef19c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38687b4a_985552f8",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-16T12:24:50Z",
+      "side": 1,
+      "message": "No, I think it\u0027s always 32-bit aligned here. {ReadUnalignedValue} is just my standard way to read a value from a memory address. I was not even aware of the existance of the Memory\u003cT\u003e helper.\n\nLet me fix this in a follow-up CL. There are also more loads below which can be fixed.",
+      "parentUuid": "542356ee_846d29fa",
+      "range": {
+        "startLine": 751,
+        "startChar": 32,
+        "endLine": 751,
+        "endChar": 41
+      },
+      "revId": "28589b78774026560bf9e094076276bfdd5ef19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
