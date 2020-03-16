@@ -236,27 +236,36 @@ void ScopeIterator::TryParseAndRetrieveScopes(ReparseStrategy strategy) {
   // Depending on the choosen strategy, the whole script or just
   // the closure is re-parsed for function scopes.
   Handle<Script> script(Script::cast(shared_info->script()), isolate_);
-  if (scope_info->scope_type() == FUNCTION_SCOPE &&
-      strategy == ReparseStrategy::kFunctionLiteral) {
-    info_ = new ParseInfo(isolate_, *shared_info);
+  bool reparse_single_function = scope_info->scope_type() == FUNCTION_SCOPE &&
+                                 strategy == ReparseStrategy::kFunctionLiteral;
+
+  UnoptimizedCompileFlags flags;
+  if (reparse_single_function) {
+    flags = UnoptimizedCompileFlags::ForFunctionCompile(isolate_, *shared_info);
   } else {
-    info_ = new ParseInfo(isolate_, *script);
-    info_->set_eager();
+    flags = UnoptimizedCompileFlags::ForScriptCompile(isolate_, *script);
+    flags.is_eager = true;
   }
 
   if (scope_info->scope_type() == EVAL_SCOPE || script->is_wrapped()) {
-    info_->set_eval();
-    if (!context_->IsNativeContext()) {
-      info_->set_outer_scope_info(handle(context_->scope_info(), isolate_));
-    }
+    flags.is_eval = true;
     // Language mode may be inherited from the eval caller.
     // Retrieve it from shared function info.
-    info_->set_language_mode(shared_info->language_mode());
+    flags.outer_language_mode = shared_info->language_mode();
   } else if (scope_info->scope_type() == MODULE_SCOPE) {
-    DCHECK(info_->is_module());
+    DCHECK(flags.is_module);
   } else {
     DCHECK(scope_info->scope_type() == SCRIPT_SCOPE ||
            scope_info->scope_type() == FUNCTION_SCOPE);
+  }
+
+  if (reparse_single_function) {
+    info_ = new ParseInfo(isolate_, *shared_info, flags);
+  } else {
+    info_ = new ParseInfo(isolate_, *script, flags);
+  }
+  if (flags.is_eval && !context_->IsNativeContext()) {
+    info_->set_outer_scope_info(handle(context_->scope_info(), isolate_));
   }
 
   if (parsing::ParseAny(info_, shared_info, isolate_) &&
