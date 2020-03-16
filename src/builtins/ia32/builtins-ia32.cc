@@ -874,7 +874,8 @@ static void MaybeOptimizeCode(MacroAssembler* masm,
 
 // Advance the current bytecode offset. This simulates what all bytecode
 // handlers do upon completion of the underlying operation. Will bail out to a
-// label if the bytecode (without prefix) is a return bytecode.
+// label if the bytecode (without prefix) is a return bytecode. Will not advance
+// the bytecode offset if the current bytecode is a JumpLoop.
 static void AdvanceBytecodeOffsetOrReturn(MacroAssembler* masm,
                                           Register bytecode_array,
                                           Register bytecode_offset,
@@ -888,18 +889,26 @@ static void AdvanceBytecodeOffsetOrReturn(MacroAssembler* masm,
           Immediate(ExternalReference::bytecode_size_table_address()));
 
   // Load the current bytecode.
-  __ movzx_b(bytecode, Operand(kInterpreterBytecodeArrayRegister,
-                               kInterpreterBytecodeOffsetRegister, times_1, 0));
+  __ movzx_b(bytecode, Operand(bytecode_array, bytecode_offset, times_1, 0));
 
   // Check if the bytecode is a Wide or ExtraWide prefix bytecode.
-  Label process_bytecode, extra_wide;
+  Label process_bytecode, extra_wide, wide_or_extra_wide, end,
+      decrease_bytecode_offset;
   STATIC_ASSERT(0 == static_cast<int>(interpreter::Bytecode::kWide));
   STATIC_ASSERT(1 == static_cast<int>(interpreter::Bytecode::kExtraWide));
   STATIC_ASSERT(2 == static_cast<int>(interpreter::Bytecode::kDebugBreakWide));
   STATIC_ASSERT(3 ==
                 static_cast<int>(interpreter::Bytecode::kDebugBreakExtraWide));
   __ cmp(bytecode, Immediate(0x3));
-  __ j(above, &process_bytecode, Label::kNear);
+  __ j(below_equal, &wide_or_extra_wide, Label::kNear);
+  // If this is a JumpLoop, re-execute it to perform the jump to the beginning
+  // of the loop.
+  __ cmp(bytecode,
+         Immediate(static_cast<int>(interpreter::Bytecode::kJumpLoop)));
+  __ j(equal, &end, Label::kNear);
+  __ jmp(&process_bytecode);
+
+  __ bind(&wide_or_extra_wide);
   // The code to load the next bytecode is common to both wide and extra wide.
   // We can hoist them up here. inc has to happen before test since it
   // modifies the ZF flag.
@@ -908,12 +917,18 @@ static void AdvanceBytecodeOffsetOrReturn(MacroAssembler* masm,
   __ movzx_b(bytecode, Operand(bytecode_array, bytecode_offset, times_1, 0));
   __ j(not_equal, &extra_wide, Label::kNear);
 
-  // Load the next bytecode and update table to the wide scaled table.
+  __ cmp(bytecode,
+         Immediate(static_cast<int>(interpreter::Bytecode::kJumpLoop)));
+  __ j(equal, &decrease_bytecode_offset);
+  // Update table to the wide scaled table.
   __ add(bytecode_size_table,
          Immediate(kIntSize * interpreter::Bytecodes::kBytecodeCount));
   __ jmp(&process_bytecode, Label::kNear);
 
   __ bind(&extra_wide);
+  __ cmp(bytecode,
+         Immediate(static_cast<int>(interpreter::Bytecode::kJumpLoop)));
+  __ j(equal, &decrease_bytecode_offset);
   // Update table to the extra wide scaled table.
   __ add(bytecode_size_table,
          Immediate(2 * kIntSize * interpreter::Bytecodes::kBytecodeCount));
@@ -931,6 +946,14 @@ static void AdvanceBytecodeOffsetOrReturn(MacroAssembler* masm,
   // Otherwise, load the size of the current bytecode and advance the offset.
   __ add(bytecode_offset,
          Operand(bytecode_size_table, bytecode, times_int_size, 0));
+  __ jmp(&end, Label::kNear);
+
+  // If this is a wide or extra wide JumpLoop, we need to decrease
+  // bytecode_offset by one since we increased it to load the bytecode.
+  __ bind(&decrease_bytecode_offset);
+  __ dec(bytecode_offset);
+
+  __ bind(&end);
 }
 
 // Generate code for entering a JS function with the interpreter.
@@ -1078,7 +1101,7 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   // TODO(solanes): Merge with the real stack limit check above.
   Label stack_check_interrupt, after_stack_check_interrupt;
   CompareStackLimit(masm, esp, StackLimitKind::kInterruptStackLimit);
-  __ j(below, &stack_check_interrupt, Label::kNear);
+  __ j(below, &stack_check_interrupt);
   __ bind(&after_stack_check_interrupt);
 
   // The accumulator is already loaded with undefined.

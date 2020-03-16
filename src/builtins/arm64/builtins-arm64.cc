@@ -1056,7 +1056,8 @@ static void MaybeOptimizeCode(MacroAssembler* masm, Register feedback_vector,
 
 // Advance the current bytecode offset. This simulates what all bytecode
 // handlers do upon completion of the underlying operation. Will bail out to a
-// label if the bytecode (without prefix) is a return bytecode.
+// label if the bytecode (without prefix) is a return bytecode. Will not advance
+// the bytecode offset if the current bytecode is a JumpLoop.
 static void AdvanceBytecodeOffsetOrReturn(MacroAssembler* masm,
                                           Register bytecode_array,
                                           Register bytecode_offset,
@@ -1069,14 +1070,22 @@ static void AdvanceBytecodeOffsetOrReturn(MacroAssembler* masm,
   __ Mov(bytecode_size_table, ExternalReference::bytecode_size_table_address());
 
   // Check if the bytecode is a Wide or ExtraWide prefix bytecode.
-  Label process_bytecode, extra_wide;
+  Label process_bytecode, extra_wide, wide_or_extra_wide, end,
+      decrease_bytecode_offset;
   STATIC_ASSERT(0 == static_cast<int>(interpreter::Bytecode::kWide));
   STATIC_ASSERT(1 == static_cast<int>(interpreter::Bytecode::kExtraWide));
   STATIC_ASSERT(2 == static_cast<int>(interpreter::Bytecode::kDebugBreakWide));
   STATIC_ASSERT(3 ==
                 static_cast<int>(interpreter::Bytecode::kDebugBreakExtraWide));
   __ Cmp(bytecode, Operand(0x3));
-  __ B(hi, &process_bytecode);
+  __ B(le, &wide_or_extra_wide);
+  // If this is a JumpLoop, re-execute it to perform the jump to the beginning
+  // of the loop.
+  __ Cmp(bytecode, Operand(static_cast<int>(interpreter::Bytecode::kJumpLoop)));
+  __ B(eq, &end);
+  __ jmp(&process_bytecode);
+
+  __ Bind(&wide_or_extra_wide);
   __ Tst(bytecode, Operand(0x1));
   // The code to load the next bytecode is common to both wide and extra wide.
   // We can hoist them up here since they do not modify the flags after Tst.
@@ -1084,12 +1093,18 @@ static void AdvanceBytecodeOffsetOrReturn(MacroAssembler* masm,
   __ Ldrb(bytecode, MemOperand(bytecode_array, bytecode_offset));
   __ B(ne, &extra_wide);
 
+  __ Cmp(bytecode,
+         Immediate(static_cast<int>(interpreter::Bytecode::kJumpLoop)));
+  __ B(eq, &decrease_bytecode_offset);
   // Update table to the wide scaled table.
   __ Add(bytecode_size_table, bytecode_size_table,
          Operand(kIntSize * interpreter::Bytecodes::kBytecodeCount));
-  __ B(&process_bytecode);
+  __ jmp(&process_bytecode);
 
   __ Bind(&extra_wide);
+  __ Cmp(bytecode,
+         Immediate(static_cast<int>(interpreter::Bytecode::kJumpLoop)));
+  __ B(eq, &decrease_bytecode_offset);
   // Update table to the extra wide scaled table.
   __ Add(bytecode_size_table, bytecode_size_table,
          Operand(2 * kIntSize * interpreter::Bytecodes::kBytecodeCount));
@@ -1106,6 +1121,14 @@ static void AdvanceBytecodeOffsetOrReturn(MacroAssembler* masm,
   // Otherwise, load the size of the current bytecode and advance the offset.
   __ Ldr(scratch1.W(), MemOperand(bytecode_size_table, bytecode, LSL, 2));
   __ Add(bytecode_offset, bytecode_offset, scratch1);
+  __ jmp(&end);
+
+  // If this is a wide or extra wide JumpLoop, we need to decrease
+  // bytecode_offset by one since we increased it to load the bytecode.
+  __ bind(&decrease_bytecode_offset);
+  __ Sub(bytecode_offset, bytecode_offset, Operand(1));
+
+  __ Bind(&end);
 }
 
 // Generate code for entering a JS function with the interpreter.
