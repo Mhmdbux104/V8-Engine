@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "58a5539c_acb5ddde",
+        "filename": "tools/lldb_commands.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1333583
+      },
+      "writtenOn": "2020-03-16T00:55:08Z",
+      "side": 1,
+      "message": "semicolon looks redundant here.",
+      "revId": "b216a72d419781680e4d76e7811a195ea5d25faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "43b84c84_871af1cb",
         "filename": "tools/lldb_commands.py",
         "patchSetId": 3
