@@ -851,6 +851,12 @@ namespace internal {
   /* Wasm */                                                                   \
   ASM(WasmCompileLazy, Dummy)                                                  \
   ASM(WasmDebugBreak, Dummy)                                                   \
+  TFC(WasmInt32ToNumber, WasmInt32ToNumber)                                    \
+  TFC(WasmTaggedToInt32, WasmTaggedToInt32)                                    \
+  TFC(WasmFloat64ToNumber, WasmFloat64ToNumber)                                \
+  TFC(WasmTaggedToFloat64, WasmTaggedToFloat64)                                \
+  TFC(WasmCStringToString, WasmCStringToString)                                \
+  TFC(WasmStringToCString, WasmStringToCString)                                \
   TFC(WasmAtomicNotify, WasmAtomicNotify)                                      \
   TFC(WasmI32AtomicWait32, WasmI32AtomicWait32)                                \
   TFC(WasmI32AtomicWait64, WasmI32AtomicWait64)                                \
