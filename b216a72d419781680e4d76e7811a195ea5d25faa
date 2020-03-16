@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43b84c84_871af1cb",
+        "filename": "tools/lldb_commands.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1333583
+      },
+      "writtenOn": "2020-03-16T00:49:55Z",
+      "side": 1,
+      "message": "This place maybe just print the `error` variable. On lldb9, it goes this branch when evaluating `jlh` command.",
+      "revId": "b216a72d419781680e4d76e7811a195ea5d25faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
