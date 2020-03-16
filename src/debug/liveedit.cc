@@ -68,9 +68,7 @@ class Differencer {
       : input_(input), len1_(input->GetLength1()), len2_(input->GetLength2()) {
     buffer_ = NewArray<int>(len1_ * len2_);
   }
-  ~Differencer() {
-    DeleteArray(buffer_);
-  }
+  ~Differencer() { DeleteArray(buffer_); }
 
   void Initialize() {
     int array_size = len1_ * len2_;
@@ -81,9 +79,7 @@ class Differencer {
 
   // Makes sure that result for the full problem is calculated and stored
   // in the table together with flags showing a path through subproblems.
-  void FillTable() {
-    CompareUpToTail(0, 0);
-  }
+  void FillTable() { CompareUpToTail(0, 0); }
 
   void SaveResult(Comparator::Output* chunk_writer) {
     ResultWriter writer(chunk_writer);
@@ -154,10 +150,10 @@ class Differencer {
             res = CompareUpToTail(pos1 + 1, pos2 + 1);
             dir = EQ;
           } else {
-            int res1 = CompareUpToTail(pos1 + 1, pos2) +
-                (1 << kDirectionSizeBits);
-            int res2 = CompareUpToTail(pos1, pos2 + 1) +
-                (1 << kDirectionSizeBits);
+            int res1 =
+                CompareUpToTail(pos1 + 1, pos2) + (1 << kDirectionSizeBits);
+            int res2 =
+                CompareUpToTail(pos1, pos2 + 1) + (1 << kDirectionSizeBits);
             if (res1 == res2) {
               res = res1;
               dir = SKIP_ANY;
@@ -181,9 +177,7 @@ class Differencer {
     }
   }
 
-  inline int& get_cell(int i1, int i2) {
-    return buffer_[i1 + i2 * len1_];
-  }
+  inline int& get_cell(int i1, int i2) { return buffer_[i1 + i2 * len1_]; }
 
   // Each cell keeps a value plus direction. Value is multiplied by 4.
   void set_value4_and_dir(int i1, int i2, int value4, Direction dir) {
@@ -211,9 +205,12 @@ class Differencer {
   class ResultWriter {
    public:
     explicit ResultWriter(Comparator::Output* chunk_writer)
-        : chunk_writer_(chunk_writer), pos1_(0), pos2_(0),
-          pos1_begin_(-1), pos2_begin_(-1), has_open_chunk_(false) {
-    }
+        : chunk_writer_(chunk_writer),
+          pos1_(0),
+          pos2_(0),
+          pos1_begin_(-1),
+          pos2_begin_(-1),
+          has_open_chunk_(false) {}
     void eq() {
       FlushChunk();
       pos1_++;
@@ -227,9 +224,7 @@ class Differencer {
       StartChunk();
       pos2_ += len2;
     }
-    void close() {
-      FlushChunk();
-    }
+    void close() { FlushChunk(); }
 
    private:
     Comparator::Output* chunk_writer_;
@@ -249,8 +244,8 @@ class Differencer {
 
     void FlushChunk() {
       if (has_open_chunk_) {
-        chunk_writer_->AddChunk(pos1_begin_, pos2_begin_,
-                                pos1_ - pos1_begin_, pos2_ - pos2_begin_);
+        chunk_writer_->AddChunk(pos1_begin_, pos2_begin_, pos1_ - pos1_begin_,
+                                pos2_ - pos2_begin_);
         has_open_chunk_ = false;
       }
     }
@@ -283,7 +278,6 @@ class SubrangableInput : public Comparator::Input {
   virtual void SetSubrange2(int offset, int len) = 0;
 };
 
-
 class SubrangableOutput : public Comparator::Output {
  public:
   virtual void SetSubrange1(int offset, int len) = 0;
@@ -303,7 +297,7 @@ void NarrowDownInput(SubrangableInput* input, SubrangableOutput* output) {
     common_prefix_len = 0;
     int prefix_limit = std::min(len1, len2);
     while (common_prefix_len < prefix_limit &&
-        input->Equals(common_prefix_len, common_prefix_len)) {
+           input->Equals(common_prefix_len, common_prefix_len)) {
       common_prefix_len++;
     }
 
@@ -312,8 +306,8 @@ void NarrowDownInput(SubrangableInput* input, SubrangableOutput* output) {
         std::min(len1 - common_prefix_len, len2 - common_prefix_len);
 
     while (common_suffix_len < suffix_limit &&
-        input->Equals(len1 - common_suffix_len - 1,
-        len2 - common_suffix_len - 1)) {
+           input->Equals(len1 - common_suffix_len - 1,
+                         len2 - common_suffix_len - 1)) {
       common_suffix_len++;
     }
   }
@@ -336,10 +330,13 @@ void NarrowDownInput(SubrangableInput* input, SubrangableOutput* output) {
 class TokensCompareInput : public Comparator::Input {
  public:
   TokensCompareInput(Handle<String> s1, int offset1, int len1,
-                       Handle<String> s2, int offset2, int len2)
-      : s1_(s1), offset1_(offset1), len1_(len1),
-        s2_(s2), offset2_(offset2), len2_(len2) {
-  }
+                     Handle<String> s2, int offset2, int len2)
+      : s1_(s1),
+        offset1_(offset1),
+        len1_(len1),
+        s2_(s2),
+        offset2_(offset2),
+        len2_(len2) {}
   int GetLength1() override { return len1_; }
   int GetLength2() override { return len2_; }
   bool Equals(int index1, int index2) override {
@@ -382,9 +379,7 @@ class LineEndsWrapper {
   explicit LineEndsWrapper(Isolate* isolate, Handle<String> string)
       : ends_array_(String::CalculateLineEnds(isolate, string, false)),
         string_len_(string->length()) {}
-  int length() {
-    return ends_array_->length() + 1;
-  }
+  int length() { return ends_array_->length() + 1; }
   // Returns start for any line including start of the imaginary line after
   // the last line.
   int GetLineStart(int index) { return index == 0 ? 0 : GetLineEnd(index - 1); }
@@ -413,12 +408,14 @@ class LineArrayCompareInput : public SubrangableInput {
  public:
   LineArrayCompareInput(Handle<String> s1, Handle<String> s2,
                         LineEndsWrapper line_ends1, LineEndsWrapper line_ends2)
-      : s1_(s1), s2_(s2), line_ends1_(line_ends1),
+      : s1_(s1),
+        s2_(s2),
+        line_ends1_(line_ends1),
         line_ends2_(line_ends2),
-        subrange_offset1_(0), subrange_offset2_(0),
+        subrange_offset1_(0),
+        subrange_offset2_(0),
         subrange_len1_(line_ends1_.length()),
-        subrange_len2_(line_ends2_.length()) {
-  }
+        subrange_len2_(line_ends2_.length()) {}
   int GetLength1() override { return subrange_len1_; }
   int GetLength2() override { return subrange_len2_; }
   bool Equals(int index1, int index2) override {
@@ -434,8 +431,7 @@ class LineArrayCompareInput : public SubrangableInput {
     if (len1 != len2) {
       return false;
     }
-    return CompareSubstrings(s1_, line_start1, s2_, line_start2,
-                             len1);
+    return CompareSubstrings(s1_, line_start1, s2_, line_start2, len1);
   }
   void SetSubrange1(int offset, int len) override {
     subrange_offset1_ = offset;
@@ -488,8 +484,8 @@ class TokenizingLineArrayCompareOutput : public SubrangableOutput {
       // Chunk is small enough to conduct a nested token-level diff.
       HandleScope subTaskScope(isolate_);
 
-      TokensCompareInput tokens_input(s1_, char_pos1, char_len1,
-                                      s2_, char_pos2, char_len2);
+      TokensCompareInput tokens_input(s1_, char_pos1, char_len1, s2_, char_pos2,
+                                      char_len2);
       TokensCompareOutput tokens_output(char_pos1, char_pos2, output_);
 
       Comparator::CalculateDifference(&tokens_input, &tokens_output);
@@ -750,7 +746,6 @@ class CollectFunctionLiterals final
 bool ParseScript(Isolate* isolate, Handle<Script> script, ParseInfo* parse_info,
                  bool compile_as_well, std::vector<FunctionLiteral*>* literals,
                  debug::LiveEditResult* result) {
-  parse_info->set_eager();
   v8::TryCatch try_catch(reinterpret_cast<v8::Isolate*>(isolate));
   Handle<SharedFunctionInfo> shared;
   bool success = false;
@@ -1058,15 +1053,21 @@ void LiveEdit::PatchScript(Isolate* isolate, Handle<Script> script,
     return;
   }
 
-  ParseInfo parse_info(isolate, *script);
+  UnoptimizedCompileFlags flags =
+      UnoptimizedCompileFlags::ForScriptCompile(isolate, *script);
+  flags.is_eager = true;
+  ParseInfo parse_info(isolate, *script, flags);
   std::vector<FunctionLiteral*> literals;
   if (!ParseScript(isolate, script, &parse_info, false, &literals, result))
     return;
 
   Handle<Script> new_script = isolate->factory()->CloneScript(script);
   new_script->set_source(*new_source);
+  UnoptimizedCompileFlags new_flags =
+      UnoptimizedCompileFlags::ForScriptCompile(isolate, *new_script);
+  new_flags.is_eager = true;
+  ParseInfo new_parse_info(isolate, *new_script, new_flags);
   std::vector<FunctionLiteral*> new_literals;
-  ParseInfo new_parse_info(isolate, *new_script);
   if (!ParseScript(isolate, new_script, &new_parse_info, true, &new_literals,
                    result)) {
     return;
