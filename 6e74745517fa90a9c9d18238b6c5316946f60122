@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b0edfb0_464f2255",
+        "filename": "src/regexp/regexp-error.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-16T06:41:24Z",
+      "side": 1,
+      "message": "Please STATIC_ASSERT(RegExpError::kNone \u003d\u003d 0) as sanity check.",
+      "revId": "6e74745517fa90a9c9d18238b6c5316946f60122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e973d7e6_a7d19e18",
+        "filename": "src/regexp/regexp-error.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-16T06:41:24Z",
+      "side": 1,
+      "message": "Last nit: let\u0027s not expose this, instead define completely in the .cc file (as kRegExpErrorStrings or so). Likewise the RegExpErrorString method, it\u0027s okay for it not to be inline. Thanks!",
+      "revId": "6e74745517fa90a9c9d18238b6c5316946f60122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
