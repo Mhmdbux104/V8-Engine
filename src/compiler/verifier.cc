@@ -2130,6 +2130,10 @@ void Verifier::VerifyNode(Node* node) {
     DCHECK(input->op()->ControlOutputCount() > 0 ||
            input->opcode() == IrOpcode::kDead);
   }
+
+  DCHECK_IMPLIES(node->op()->EffectOutputCount() == 0 &&
+                     node->op()->ControlOutputCount() == 0,
+                 node->op()->HasProperty(Operator::kEliminatable));
 }
 
 
