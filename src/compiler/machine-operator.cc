@@ -587,9 +587,8 @@ MachineType AtomicOpType(Operator const* op) {
 struct StackSlotOperator : public Operator1<StackSlotRepresentation> {
   explicit StackSlotOperator(int size, int alignment)
       : Operator1<StackSlotRepresentation>(
-            IrOpcode::kStackSlot, Operator::kNoDeopt | Operator::kNoThrow,
-            "StackSlot", 0, 0, 0, 1, 0, 0,
-            StackSlotRepresentation(size, alignment)) {}
+            IrOpcode::kStackSlot, Operator::kEliminatable, "StackSlot", 0, 0, 0,
+            1, 0, 0, StackSlotRepresentation(size, alignment)) {}
 };
 
 struct MachineOperatorGlobalCache {
