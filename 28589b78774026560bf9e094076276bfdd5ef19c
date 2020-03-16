@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89c712b3_0b6c157d",
+        "filename": "src/execution/x64/frame-constants-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T11:26:23Z",
+      "side": 1,
+      "message": "Given the current definition of kPushedFpRegs, this is equivalent to:\n\n  return kLastPushedFpRegisterOffset + reg_code * kSimd128Size;\n\nbut I\u0027m also fine with keeping it robust towards possible future updates to kPushedFpRegs.",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 66
+      },
+      "revId": "28589b78774026560bf9e094076276bfdd5ef19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "542356ee_846d29fa",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T11:26:23Z",
+      "side": 1,
+      "message": "Any particular reason why the values wouldn\u0027t be 32-bit aligned? (I\u0027m fine with keeping as is, should compile to the same instructions as e.g. `Memory\u003cuint32_t\u003e(...)` anyway.)",
+      "range": {
+        "startLine": 751,
+        "startChar": 32,
+        "endLine": 751,
+        "endChar": 41
+      },
+      "revId": "28589b78774026560bf9e094076276bfdd5ef19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60e1a129_c21899a3",
+        "filename": "test/inspector/debugger/wasm-set-breakpoint-liftoff-expected.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T11:26:23Z",
+      "side": 1,
+      "message": "Nice to see this come together! :-)",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 16
+      },
+      "revId": "28589b78774026560bf9e094076276bfdd5ef19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
