@@ -60,6 +60,29 @@
     },
     {
       "key": {
+        "uuid": "82b80f55_dbe8179e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-16T17:23:40Z",
+      "side": 0,
+      "message": "Did you need to change this? Is it no longer a near jump?",
+      "range": {
+        "startLine": 1203,
+        "startChar": 36,
+        "endLine": 1203,
+        "endChar": 50
+      },
+      "revId": "9cad613161daf460aceb0d8b92db425123deb03f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "862781d3_abe3ae16",
         "filename": "src/interpreter/bytecode-register-optimizer.h",
         "patchSetId": 13

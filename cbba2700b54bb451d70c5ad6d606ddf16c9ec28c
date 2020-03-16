@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2f43179_c8afe7e3",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-16T17:23:40Z",
+      "side": 1,
+      "message": "Do this (and the movq) below the AreAliased DCHECK and add a newline between it and the other code.",
+      "revId": "cbba2700b54bb451d70c5ad6d606ddf16c9ec28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9267bec4_144612a9",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-16T17:23:40Z",
+      "side": 1,
+      "message": "movq is fine (we don\u0027t need to zero extend since we already did that when loading from memory, we just want to move the whole value in the register.",
+      "revId": "cbba2700b54bb451d70c5ad6d606ddf16c9ec28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50395595_e21942de",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-16T17:23:40Z",
+      "side": 1,
+      "message": "please add scratch1 and scratch2 here",
+      "revId": "cbba2700b54bb451d70c5ad6d606ddf16c9ec28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f00e22a_c888fe3a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-16T17:23:40Z",
+      "side": 1,
+      "message": "let\u0027s not use kScratchRegister since it might be used by the macro-assembler for some operations in the AdvanceBytecodeOffsetOrReturn. rax should be free here.",
+      "range": {
+        "startLine": 1258,
+        "startChar": 32,
+        "endLine": 1258,
+        "endChar": 48
+      },
+      "revId": "cbba2700b54bb451d70c5ad6d606ddf16c9ec28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
