@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4033dbeb_947776dd",
+        "filename": "tools/lldb_commands.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1227502
+      },
+      "writtenOn": "2020-03-16T05:47:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58a5539c_acb5ddde",
+      "revId": "b216a72d419781680e4d76e7811a195ea5d25faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43b84c84_871af1cb",
         "filename": "tools/lldb_commands.py",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "b216a72d419781680e4d76e7811a195ea5d25faa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c29a5a41_2b6e471d",
+        "filename": "tools/lldb_commands.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1227502
+      },
+      "writtenOn": "2020-03-16T05:47:29Z",
+      "side": 1,
+      "message": "This is actually intentional to not print the error. I turns out that a function that returns void will contain the string \"unknown error\" which is the reason for not printing it here.",
+      "parentUuid": "43b84c84_871af1cb",
+      "revId": "b216a72d419781680e4d76e7811a195ea5d25faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
