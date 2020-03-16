@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e9d39a94_85d28a48",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 3
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-03-16T16:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2455de6e_5b522763",
+      "revId": "47072e41748705b74e21447001995e7888890a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbf594ce_595cb729",
         "filename": "include/js_protocol.pdl",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "47072e41748705b74e21447001995e7888890a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88e91b0a_d9bd5639",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 3
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-03-16T16:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbf594ce_595cb729",
+      "revId": "47072e41748705b74e21447001995e7888890a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "b179c381_70087082",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 3
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-03-16T16:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99651637_5d64c655",
+      "revId": "47072e41748705b74e21447001995e7888890a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9127545_8d53630b",
         "filename": "include/js_protocol.pdl",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "47072e41748705b74e21447001995e7888890a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "167279c9_be68c810",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 3
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-03-16T16:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9127545_8d53630b",
+      "revId": "47072e41748705b74e21447001995e7888890a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "70084860_3c8eb1e0",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 3
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-03-16T16:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c43c0113_5bcc6df2",
+      "revId": "47072e41748705b74e21447001995e7888890a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bd673b4_9626b5d1",
         "filename": "include/js_protocol.pdl",
         "patchSetId": 3
@@ -98,6 +188,24 @@
       "writtenOn": "2020-03-16T15:18:42Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "47072e41748705b74e21447001995e7888890a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bcc5cf4_3757df04",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-03-16T16:42:00Z",
+      "side": 1,
+      "message": "I\u0027m agreeing with the argument above, but I disagree here. The scriptLanguage field should be optional for backwards-compatibility, but we should provide it if we can.",
+      "parentUuid": "8bd673b4_9626b5d1",
       "revId": "47072e41748705b74e21447001995e7888890a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "5a4db0da_88c01093",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9846,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-03-16T16:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76afb584_9da8f22b",
+      "revId": "47072e41748705b74e21447001995e7888890a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c75bf9cd_fc550736",
         "filename": "src/inspector/v8-debugger-script.cc",
         "patchSetId": 3
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "f21b1e7d_9191f76f",
+        "filename": "src/inspector/v8-debugger-script.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-03-16T16:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c75bf9cd_fc550736",
+      "revId": "47072e41748705b74e21447001995e7888890a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fbbbe56_ee7539a0",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 3
@@ -152,6 +296,24 @@
       "revId": "47072e41748705b74e21447001995e7888890a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdda6e49_3bbd7cf0",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2193,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-03-16T16:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fbbbe56_ee7539a0",
+      "revId": "47072e41748705b74e21447001995e7888890a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -178,6 +340,30 @@
     },
     {
       "key": {
+        "uuid": "76ae355f_19ca9aee",
+        "filename": "test/cctest/wasm/test-streaming-compilation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-03-16T16:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5cad368_e5952294",
+      "range": {
+        "startLine": 1238,
+        "startChar": 32,
+        "endLine": 1238,
+        "endChar": 36
+      },
+      "revId": "47072e41748705b74e21447001995e7888890a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "424fecb1_9a8d0976",
         "filename": "test/cctest/wasm/test-streaming-compilation.cc",
         "patchSetId": 3
@@ -192,6 +378,24 @@
       "revId": "47072e41748705b74e21447001995e7888890a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f61a94ee_3a7216ec",
+        "filename": "test/cctest/wasm/test-streaming-compilation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-03-16T16:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "424fecb1_9a8d0976",
+      "revId": "47072e41748705b74e21447001995e7888890a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
