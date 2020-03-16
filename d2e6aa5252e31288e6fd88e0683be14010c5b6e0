@@ -16,6 +16,24 @@
       "revId": "d2e6aa5252e31288e6fd88e0683be14010c5b6e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "276d89f4_5566cafe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-03-16T11:09:12Z",
+      "side": 1,
+      "message": "It would be nice but it would be hard to do. \n\nAt the point that it attempts to initialize the last checksum value (currently using the checksum from the snapshot), there is no snapshot because only the read-only heap has been created. So there\u0027s nothing to get a checksum from without significantly rewriting how this is done. Considering the amount of work required, I don\u0027t think it\u0027s worth the effort.",
+      "parentUuid": "bf2e9580_c675e3da",
+      "revId": "d2e6aa5252e31288e6fd88e0683be14010c5b6e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
