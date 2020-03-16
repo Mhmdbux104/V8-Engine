@@ -1,0 +1,214 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2455de6e_5b522763",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 3
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-16T15:18:42Z",
+      "side": 1,
+      "message": "Comments above have a period at the end of the sentence. We should do the same here.",
+      "revId": "47072e41748705b74e21447001995e7888890a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbf594ce_595cb729",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 3
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-16T15:18:42Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "47072e41748705b74e21447001995e7888890a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99651637_5d64c655",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 3
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-16T15:18:42Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "47072e41748705b74e21447001995e7888890a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9127545_8d53630b",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 3
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-16T15:18:42Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "47072e41748705b74e21447001995e7888890a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c43c0113_5bcc6df2",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 3
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-16T15:18:42Z",
+      "side": 1,
+      "message": "Since this field is optional, can we somehow *not* report it for JavaScript scripts? That would remove some of the differences in test output (and also be nicer, since codeOffset does not have a meaning for JS).",
+      "revId": "47072e41748705b74e21447001995e7888890a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bd673b4_9626b5d1",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-16T15:18:42Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "47072e41748705b74e21447001995e7888890a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76afb584_9da8f22b",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9846,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-16T15:18:42Z",
+      "side": 1,
+      "message": "The code looks allocation-safe. Why do we need this scope?",
+      "revId": "47072e41748705b74e21447001995e7888890a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c75bf9cd_fc550736",
+        "filename": "src/inspector/v8-debugger-script.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-16T15:18:42Z",
+      "side": 1,
+      "message": "I don\u0027t see where we allocate a handle in this method. Looks like the HandleScope is not needed.",
+      "revId": "47072e41748705b74e21447001995e7888890a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fbbbe56_ee7539a0",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2193,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-16T15:18:42Z",
+      "side": 1,
+      "message": "Please turn this around, and put the constant first:\nDCHECK_LE(0, code_section_length);\n\n(we have a loose convention, at least in wasm, to put the constant first, so this reads similar to DCHECK_NULL)",
+      "revId": "47072e41748705b74e21447001995e7888890a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5cad368_e5952294",
+        "filename": "test/cctest/wasm/test-streaming-compilation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-16T15:18:42Z",
+      "side": 1,
+      "message": "huh? why \"*1\"?",
+      "range": {
+        "startLine": 1238,
+        "startChar": 32,
+        "endLine": 1238,
+        "endChar": 36
+      },
+      "revId": "47072e41748705b74e21447001995e7888890a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "424fecb1_9a8d0976",
+        "filename": "test/cctest/wasm/test-streaming-compilation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-16T15:18:42Z",
+      "side": 1,
+      "message": "Isn\u0027t this part of the code section? If we move this to the \"code\" array, we could get rid of some \"+ 1\" and \"- 1\" I think.",
+      "revId": "47072e41748705b74e21447001995e7888890a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c849b4ee_1260c7dd",
+        "filename": "test/inspector/debugger/wasm-scripts.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-16T15:18:42Z",
+      "side": 1,
+      "message": "The formatting looks weird. Did clang-format generate this?",
+      "revId": "47072e41748705b74e21447001995e7888890a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
