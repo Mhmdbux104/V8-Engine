@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f22f7da7_f2fd0c0a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2779,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-16T12:38:06Z",
+      "side": 1,
+      "message": "We should just scale the constant (imm.index) instead of emitting code for that.",
+      "range": {
+        "startLine": 2777,
+        "startChar": 4,
+        "endLine": 2779,
+        "endChar": 50
+      },
+      "revId": "ef1f3127280b93a1d42f9fbfcaae9c89f608ff38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
