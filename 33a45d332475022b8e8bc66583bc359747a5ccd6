@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc8a7521_28af7d36",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-16T17:28:12Z",
+      "side": 1,
+      "message": "You can keep \"template \u003ctypename T \u003d Object\u003e\" here if you add static_assert(std::is_base_of\u003cObject, T\u003e::value, \"T must be a tagged type\");",
+      "revId": "33a45d332475022b8e8bc66583bc359747a5ccd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2960335_6cfabdb2",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-16T17:28:12Z",
+      "side": 1,
+      "message": "CAST\nor resurrect LoadBufferObject\u003cSmi\u003e.",
+      "range": {
+        "startLine": 1060,
+        "startChar": 11,
+        "endLine": 1060,
+        "endChar": 29
+      },
+      "revId": "33a45d332475022b8e8bc66583bc359747a5ccd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b445f77a_c5095052",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-16T17:28:12Z",
+      "side": 1,
+      "message": "CAST",
+      "range": {
+        "startLine": 271,
+        "startChar": 8,
+        "endLine": 271,
+        "endChar": 26
+      },
+      "revId": "33a45d332475022b8e8bc66583bc359747a5ccd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

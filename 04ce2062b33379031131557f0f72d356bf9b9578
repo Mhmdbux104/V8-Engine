@@ -936,6 +936,24 @@
     },
     {
       "key": {
+        "uuid": "2a876c3e_199dd505",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-16T17:28:12Z",
+      "side": 1,
+      "message": "It looks like the same issue could happen with any number of requested slots if the TSlot::kSlotDataSize !\u003d kTaggedSize (and for kVariableRawData case too).\nHow about adding another version of CopyRaw() accepting target slot as an address argument that would deal with endian-dependent cases when TSlot::kSlotDataSize !\u003d kTaggedSize and when memcpy is not applicable?",
+      "parentUuid": "0c0a57e8_01d7233d",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "577f353f_5fc09dfe",
         "filename": "test/cctest/compiler/test-run-load-store.cc",
         "patchSetId": 9
