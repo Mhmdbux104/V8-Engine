@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a2dab69_b74d6d60",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-16T07:59:53Z",
+      "side": 1,
+      "message": "Funky how arm/arm64 allows b() args in any order.. I feel like we should make this consistent sometime in the future.",
+      "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a5fe982_4d09b065",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-16T07:59:53Z",
+      "side": 1,
+      "message": "Worth mentioning the new special case here?",
+      "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb552cda_eb0e837c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-16T07:59:53Z",
+      "side": 1,
+      "message": "This is a nice solution, but I feel it\u0027s subtle enough to warrant a bit of extra explanation. To verify my understanding:\n\n- we only reach this when deopting inside the back-edge stack check?\n- JumpLoop is special-cased to avoid repeating the more complex next-offset calculation here.\n- JumpLoop can be repeated because it is non-observable to the user. It does repeat the implicit stack check, which could throw or run arbitrary code through interrupts, but that\u0027s fine.",
+      "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f657c3e0_6312241f",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1235,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-16T07:59:53Z",
+      "side": 1,
+      "message": "q: Why is PrepareEagerCheckpoint no longer needed?",
+      "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "669da176_2c4c154b",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-16T07:59:53Z",
+      "side": 1,
+      "message": "q: Should IsWithoutExternalSideEffects(JumpLoop) still return true? At least the comment in L660 no longer applies since JumpLoop can throw.",
+      "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7724ff0_43ad3285",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2370,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-16T07:59:53Z",
+      "side": 1,
+      "message": "and a stack check",
+      "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
