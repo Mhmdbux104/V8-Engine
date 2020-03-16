@@ -1,0 +1,579 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0f49790_795d1ee5",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "If the `static_cast` below is okay, then this can\u0027t ever happen, and you could just write:\n\n  double number \u003d Utils::OpenHandle(args[index])-\u003eNumber();\n\n(dropping `api_isolate`, `source`, and the check). Or, if you can\u0027t trust the arguments to be numbers, then the cast below can\u0027t trust them to be in uint32_t range either.",
+      "range": {
+        "startLine": 152,
+        "startChar": 6,
+        "endLine": 152,
+        "endChar": 65
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a37e1e6_8ea7a1fa",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "nit: {} around multi-line \"if\"",
+      "range": {
+        "startLine": 278,
+        "startChar": 4,
+        "endLine": 278,
+        "endChar": 76
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ac06bb8_486b0c5e",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "This could be private.",
+      "range": {
+        "startLine": 48,
+        "startChar": 11,
+        "endLine": 48,
+        "endChar": 21
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2682dcf_e5bcc2d4",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "Let\u0027s try to find more descriptive names. How about \"return_offset_in_function\" here...",
+      "range": {
+        "startLine": 59,
+        "startChar": 13,
+        "endLine": 59,
+        "endChar": 24
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12922f10_db3a5d4c",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "\"function_offset\". Avoid abbreviations in names. https://google.github.io/styleguide/cppguide.html#General_Naming_Rules",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 19
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "156a8896_3c157ea5",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "...and \"return_offset_in_module\" here?",
+      "range": {
+        "startLine": 64,
+        "startChar": 8,
+        "endLine": 64,
+        "endChar": 19
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92e8799b_035b6e98",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "Isn\u0027t this the same as \"return_offset_in_function\" above?",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 23
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05ae6520_b9090805",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "nit: \"set up\"",
+      "range": {
+        "startLine": 76,
+        "startChar": 33,
+        "endLine": 76,
+        "endChar": 38
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "472f633a_7e1e7c7d",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "I\u0027d inline this into its only call site (line 89).",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 20
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e722c47_33730c0f",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "get_memory_function_index?",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 14
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75818de6_da4e510e",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "wasm_format_function",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 13
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5d1d37a_e3737436",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "CStrVector(\"wasm_format\")\n\nAgain below.",
+      "range": {
+        "startLine": 109,
+        "startChar": 23,
+        "endLine": 109,
+        "endChar": 42
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93e8d326_b80e19c2",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "\"AddImport\".\nPlease drop the `N` template argument and use `Vector\u003cconst char\u003e` as the type of `name`, call it as `AddImport(CStrVector(\"__getMemory\"))` -- no character counting required :-)",
+      "range": {
+        "startLine": 116,
+        "startChar": 11,
+        "endLine": 116,
+        "endChar": 40
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74f38c1f_51550995",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "call_get_memory",
+      "range": {
+        "startLine": 125,
+        "startChar": 7,
+        "endLine": 125,
+        "endChar": 16
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29833eb9_ccd4386b",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "type please",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 6
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd892ac1_87f01c88",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "Why is this a Maybe?",
+      "range": {
+        "startLine": 168,
+        "startChar": 2,
+        "endLine": 168,
+        "endChar": 7
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bd84b19_7b402f21",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "Please spell out the type, and please avoid abbreviations in names.",
+      "range": {
+        "startLine": 175,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 13
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "785f638d_3d6965e9",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "type please",
+      "range": {
+        "startLine": 177,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 8
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2db3e89b_7555839a",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "debugging leftover?",
+      "range": {
+        "startLine": 186,
+        "startChar": 6,
+        "endLine": 186,
+        "endChar": 53
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da2e9e6b_e830f06b",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "type",
+      "range": {
+        "startLine": 192,
+        "startChar": 4,
+        "endLine": 192,
+        "endChar": 8
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0fe9cf1_b0af99b0",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "What\u0027s this needed for?",
+      "range": {
+        "startLine": 204,
+        "startChar": 2,
+        "endLine": 204,
+        "endChar": 47
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c797d6b_6ef75d96",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "nit: putting this into line 207 (right after the creation of `code`) would improve the flow of reading the test. Again below.",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 30
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cbd9a06_582728d2",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "if not even a non-compiling module causes `Run()` to return an empty MaybeHandle, then what does?",
+      "range": {
+        "startLine": 216,
+        "startChar": 2,
+        "endLine": 216,
+        "endChar": 38
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8256384_04e79c10",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "This is implied by .ToChecked() on the next line.",
+      "range": {
+        "startLine": 220,
+        "startChar": 2,
+        "endLine": 220,
+        "endChar": 35
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39b67cb4_90106df4",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-16T13:55:01Z",
+      "side": 1,
+      "message": "implied by ToChecked(). Again below.",
+      "range": {
+        "startLine": 244,
+        "startChar": 2,
+        "endLine": 244,
+        "endChar": 35
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
