@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9f8168c_a4eb3178",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-16T16:48:30Z",
+      "side": 1,
+      "message": "off-thread?",
+      "range": {
+        "startLine": 1012,
+        "startChar": 55,
+        "endLine": 1012,
+        "endChar": 64
+      },
+      "revId": "9f20fa4673c6058a694bc733396555c715e6d075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8d10c29_6f0d8ef1",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1297,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-16T16:48:30Z",
+      "side": 1,
+      "message": "How about early return here to avoid indenting below?",
+      "revId": "9f20fa4673c6058a694bc733396555c715e6d075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5823996b_bda1b567",
+        "filename": "src/parsing/pending-compilation-error-handler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-16T16:48:30Z",
+      "side": 1,
+      "message": "Could we just make ReportErrors(Isolate*...) work for this, and have some logic that keeps track of whether the ast values were internalized yet?",
+      "revId": "9f20fa4673c6058a694bc733396555c715e6d075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
