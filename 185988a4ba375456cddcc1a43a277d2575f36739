@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "0e45826d_a46a227c",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-16T13:17:10Z",
+      "side": 1,
+      "message": "Well, I couldn\u0027t remove ParseInfo::FromParent without affecting tests after all, but I did change it to take flags as a parameter (with a new static constructor).",
+      "parentUuid": "595987b0_eb5c213b",
+      "revId": "185988a4ba375456cddcc1a43a277d2575f36739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f42f28a_edcc8920",
         "filename": "src/debug/debug-scopes.cc",
         "patchSetId": 4
@@ -230,6 +248,24 @@
       "revId": "185988a4ba375456cddcc1a43a277d2575f36739",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c23ebea5_fc37b5b3",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-16T13:17:10Z",
+      "side": 1,
+      "message": "Macros removed :)",
+      "parentUuid": "2a61affe_37432c17",
+      "revId": "185988a4ba375456cddcc1a43a277d2575f36739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
