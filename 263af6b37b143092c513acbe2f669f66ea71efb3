@@ -159,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "c7e1ebb4_cac53af6",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-16T10:24:37Z",
+      "side": 1,
+      "message": "The reason a JumpLoop needs a source position isn\u0027t due to throwing, but because if we don\u0027t return true here then the JumpLoop\u0027s source position will be deferred until a later bytecode (one that might throw). This causes problems if the debugger breakpoints on the StackCheck in the JumpLoop (because it thinks it still at the previous source position, which might be a catch handler context and will cause the debugger to try to get the catch context, which doesn\u0027t exist any longer).",
+      "parentUuid": "97a2cb67_cbae2f93",
+      "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7724ff0_43ad3285",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 14
