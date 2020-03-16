@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8644076f_6314838f",
+        "filename": "test/cctest/interpreter/test-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-16T11:05:02Z",
+      "side": 1,
+      "message": "ReceiverParameter",
+      "range": {
+        "startLine": 553,
+        "startChar": 16,
+        "endLine": 553,
+        "endChar": 26
+      },
+      "revId": "3c2198213b8cbe11beed74e997330769bdab99ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaf9239f_965fb2a7",
+        "filename": "test/cctest/interpreter/test-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-16T11:05:02Z",
+      "side": 1,
+      "message": "Parameter0",
+      "range": {
+        "startLine": 571,
+        "startChar": 16,
+        "endLine": 571,
+        "endChar": 26
+      },
+      "revId": "3c2198213b8cbe11beed74e997330769bdab99ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
