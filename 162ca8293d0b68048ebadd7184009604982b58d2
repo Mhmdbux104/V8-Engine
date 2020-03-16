@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf7c60a8_d706e6b5",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-16T08:28:03Z",
+      "side": 1,
+      "message": "Please move next to ForStackArgument.",
+      "revId": "162ca8293d0b68048ebadd7184009604982b58d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b48461c_cf91c3b8",
+        "filename": "src/compiler/access-builder.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-16T08:28:03Z",
+      "side": 1,
+      "message": "This is not the right section, please move next to ForStackArgument in a new section\n\n  // \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n  // Access to stack values.",
+      "revId": "162ca8293d0b68048ebadd7184009604982b58d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bcb2809_8eaa9bfe",
+        "filename": "src/compiler/access-builder.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-16T08:28:03Z",
+      "side": 1,
+      "message": "\u0027Provides access to the length field in arguments adaptor stack frames.\u0027",
+      "revId": "162ca8293d0b68048ebadd7184009604982b58d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "520ed072_10c74d39",
+        "filename": "src/compiler/access-builder.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-16T08:28:03Z",
+      "side": 1,
+      "message": "\u0027ForArgumentsAdaptorFrameLength\u0027",
+      "revId": "162ca8293d0b68048ebadd7184009604982b58d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
