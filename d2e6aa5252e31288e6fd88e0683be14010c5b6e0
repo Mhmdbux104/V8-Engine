@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf2e9580_c675e3da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-16T07:14:16Z",
+      "side": 1,
+      "message": "q: Would it be an option / would it help to set the checksum after the initial creation?",
+      "revId": "d2e6aa5252e31288e6fd88e0683be14010c5b6e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
