@@ -984,9 +984,16 @@ static void AdvanceBytecodeOffsetOrReturn(MacroAssembler* masm,
 
   __ b(if_return, eq);
 
+  Label end;
+  // If this is a JumpLoop, re-execute it to perform the jump to the beginning
+  // of the loop.
+  __ cmp(bytecode, Operand(static_cast<int>(interpreter::Bytecode::kJumpLoop)));
+  __ b(eq, &end);
+
   // Otherwise, load the size of the current bytecode and advance the offset.
   __ ldr(scratch1, MemOperand(bytecode_size_table, bytecode, LSL, 2));
   __ add(bytecode_offset, bytecode_offset, scratch1);
+  __ bind(&end);
 }
 
 // Generate code for entering a JS function with the interpreter.

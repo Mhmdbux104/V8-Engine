@@ -1008,8 +1008,13 @@ static void AdvanceBytecodeOffsetOrReturn(MacroAssembler* masm,
                                           Register bytecode_array,
                                           Register bytecode_offset,
                                           Register bytecode, Register scratch1,
-                                          Label* if_return) {
+                                          Register scratch2, Label* if_return) {
   Register bytecode_size_table = scratch1;
+  // The bytecode value will be overwritten in wide and extra wide cases. We
+  // want to keep it to be able to check if it is wide or extra wide in the case
+  // of having a JumpLoop bytecode.
+  Register original_bytecode = scratch2;
+  __ movzxbq(original_bytecode, bytecode);
   DCHECK(!AreAliased(bytecode_array, bytecode_offset, bytecode_size_table,
                      bytecode));
 
@@ -1053,9 +1058,24 @@ static void AdvanceBytecodeOffsetOrReturn(MacroAssembler* masm,
   RETURN_BYTECODE_LIST(JUMP_IF_EQUAL)
 #undef JUMP_IF_EQUAL
 
+  Label end, not_jump_loop;
+  // If this is a JumpLoop, re-execute it to perform the jump to the beginning
+  // of the loop.
+  __ cmpb(bytecode,
+          Immediate(static_cast<int>(interpreter::Bytecode::kJumpLoop)));
+  __ j(not_equal, &not_jump_loop, Label::kNear);
+  // If this is a wide or extra wide JumpLoop, we need to decrease
+  // bytecode_offset by one since we increased it to load the bytecode.
+  __ cmpb(original_bytecode, Immediate(0x3));
+  __ j(above, &end, Label::kNear);
+  __ decl(bytecode_offset);
+  __ jmp(&end);
+
+  __ bind(&not_jump_loop);
   // Otherwise, load the size of the current bytecode and advance the offset.
   __ addl(bytecode_offset,
           Operand(bytecode_size_table, bytecode, times_int_size, 0));
+  __ bind(&end);
 }
 
 // Generate code for entering a JS function with the interpreter.
@@ -1200,7 +1220,7 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   // TODO(solanes): Merge with the real stack limit check above.
   Label stack_check_interrupt, after_stack_check_interrupt;
   __ cmpq(rsp, StackLimitAsOperand(masm, StackLimitKind::kInterruptStackLimit));
-  __ j(below, &stack_check_interrupt, Label::kNear);
+  __ j(below, &stack_check_interrupt);
   __ bind(&after_stack_check_interrupt);
 
   // The accumulator is already loaded with undefined.
@@ -1235,7 +1255,7 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
                           kInterpreterBytecodeOffsetRegister, times_1, 0));
   AdvanceBytecodeOffsetOrReturn(masm, kInterpreterBytecodeArrayRegister,
                                 kInterpreterBytecodeOffsetRegister, rbx, rcx,
-                                &do_return);
+                                kScratchRegister, &do_return);
   __ jmp(&do_dispatch);
 
   __ bind(&do_return);
@@ -1574,7 +1594,7 @@ void Builtins::Generate_InterpreterEnterBytecodeAdvance(MacroAssembler* masm) {
   Label if_return;
   AdvanceBytecodeOffsetOrReturn(masm, kInterpreterBytecodeArrayRegister,
                                 kInterpreterBytecodeOffsetRegister, rbx, rcx,
-                                &if_return);
+                                kScratchRegister, &if_return);
 
   __ bind(&enter_bytecode);
   // Convert new bytecode offset to a Smi and save in the stackframe.
