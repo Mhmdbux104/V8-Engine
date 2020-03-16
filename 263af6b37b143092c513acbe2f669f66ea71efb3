@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "423b4b23_0442bd61",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-16T16:19:10Z",
+      "side": 1,
+      "message": "Huh, never paid attention to it before. Most of the branches are\n  __ b(flag, \u0026label);\nIt surprises me that we allow the other one as well since the other architectures use the label as the second argument.",
+      "parentUuid": "8a2dab69_b74d6d60",
+      "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a5fe982_4d09b065",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 14
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "af052a03_92533ab0",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-16T16:19:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a5fe982_4d09b065",
+      "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb552cda_eb0e837c",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 14
@@ -47,6 +83,24 @@
       "writtenOn": "2020-03-16T07:59:53Z",
       "side": 1,
       "message": "This is a nice solution, but I feel it\u0027s subtle enough to warrant a bit of extra explanation. To verify my understanding:\n\n- we only reach this when deopting inside the back-edge stack check?\n- JumpLoop is special-cased to avoid repeating the more complex next-offset calculation here.\n- JumpLoop can be repeated because it is non-observable to the user. It does repeat the implicit stack check, which could throw or run arbitrary code through interrupts, but that\u0027s fine.",
+      "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7b34023_1e29f4fd",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-16T16:19:10Z",
+      "side": 1,
+      "message": "\u003e we only reach this when deopting inside the back-edge stack check?\n\nyes\n\n\u003e JumpLoop is special-cased to avoid repeating the more complex next-offset calculation here.\n\nIt is special cased in the sense that we re-run the bytecode instead of advancing to the next one. In the case that we don\u0027t special case in this way, we would need to special case it by emulating the JumpLoop (see patchset 13 for an implementation of this).\n\n\u003e JumpLoop can be repeated because it is non-observable to the user. It does repeat the implicit stack check, which could throw or run arbitrary code through interrupts, but that\u0027s fine.\n\nYes. We are running one bytecode again and we could be avoiding this, but it is also the case of a deopt so the extra computational time by rerunning the JumpLoop is minimal.",
+      "parentUuid": "eb552cda_eb0e837c",
       "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -177,6 +231,24 @@
     },
     {
       "key": {
+        "uuid": "642443d8_f98fccf9",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-16T16:19:10Z",
+      "side": 1,
+      "message": "If we do modify IsWithoutExternalSideEffects, then some tests fail (e.g https://cs.chromium.org/chromium/src/v8/test/debugger/debug/side-effect/debug-evaluate-no-side-effect-control.js?q\u003ddebug-evaluate-no-side-effect-control.js\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d1) since they are not expecting bytecodes with side-effects.",
+      "parentUuid": "c7e1ebb4_cac53af6",
+      "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7724ff0_43ad3285",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 14
@@ -191,6 +263,24 @@
       "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36ba6055_c9e1d535",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2370,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-16T16:19:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7724ff0_43ad3285",
+      "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
