@@ -22,6 +22,30 @@
       "revId": "f481caa94203a037cd2fb1e7da2f7bfd52bb6952",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82e541c1_a39d2f9e",
+        "filename": "src/compiler/constant-folding-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-17T07:57:00Z",
+      "side": 1,
+      "message": "I haven\u0027t yet investigated why, but that resulted in DCHECK failures related to effect outputs in (unchanged) parts of the verifier.",
+      "parentUuid": "d8471923_e0221b67",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "f481caa94203a037cd2fb1e7da2f7bfd52bb6952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
