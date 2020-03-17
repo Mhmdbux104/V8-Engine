@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3beea0a7_27257630",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-17T17:46:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc8a7521_28af7d36",
+      "revId": "33a45d332475022b8e8bc66583bc359747a5ccd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2960335_6cfabdb2",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 14
@@ -66,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "197465f1_e110f834",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-17T17:46:03Z",
+      "side": 1,
+      "message": "Hello, I put \"template \u003ctypename T \u003d Object\u003e\" and the static_cast back to LoadBufferObject but LoadBufferObject\u003cSmi\u003e will get compilation error like this:\n\nFAILED: obj/torque_generated_initializers/array-foreach-tq-csa.o\ng++ -MMD -MF obj/torque_generated_initializers/array-foreach-tq-csa.o.d -DUSE_UDEV -DUSE_AURA\u003d1 -DUSE_GLIB\u003d1 -DUSE_NSS_CERTS\u003d1 -DUSE_X11\u003d1 -D_FILE_OFFSET_BITS\u003d64 -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D_LIBCPP_ABI_UNSTABLE -D_LIBCPP_DISABLE_VISIBILITY_ANNOTATIONS -D_LIBCXXABI_DISABLE_VISIBILITY_ANNOTATIONS -D_LIBCPP_ENABLE_NODISCARD -DCR_LIBCXX_REVISION\u003d375504 -DNDEBUG -DNVALGRIND -DDYNAMIC_ANNOTATIONS_ENABLED\u003d0 -DENABLE_DISASSEMBLER -DV8_TYPED_ARRAY_MAX_SIZE_IN_HEAP\u003d64 -DENABLE_MINOR_MC -DOBJECT_PRINT -DVERIFY_HEAP -DV8_INTL_SUPPORT -DENABLE_HANDLE_ZAPPING -DV8_USE_EXTERNAL_STARTUP_DATA -DV8_CONCURRENT_MARKING -DV8_ARRAY_BUFFER_EXTENSION -DV8_ENABLE_LAZY_SOURCE_POSITIONS -DV8_EMBEDDED_BUILTINS -DV8_WIN64_UNWINDING_INFO -DV8_ENABLE_REGEXP_INTERPRETER_THREADED_DISPATCH -DV8_SNAPSHOT_COMPRESSION -DV8_COMPRESS_POINTERS -DV8_31BIT_SMIS_ON_64BIT_ARCH -DV8_DEPRECATION_WARNINGS -DV8_IMMINENT_DEPRECATION_WARNINGS -DV8_TARGET_ARCH_S390 -DV8_TARGET_ARCH_S390X -DV8_HAVE_TARGET_OS -DV8_TARGET_OS_LINUX -DDISABLE_UNTRUSTED_CODE_MITIGATIONS -DV8_COMPRESS_POINTERS -DV8_31BIT_SMIS_ON_64BIT_ARCH -DV8_DEPRECATION_WARNINGS -DV8_IMMINENT_DEPRECATION_WARNINGS -DU_USING_ICU_NAMESPACE\u003d0 -DU_ENABLE_DYLOAD\u003d0 -DUSE_CHROMIUM_ICU\u003d1 -DU_STATIC_IMPLEMENTATION -DICU_UTIL_DATA_IMPL\u003dICU_UTIL_DATA_FILE -DUCHAR_TYPE\u003duint16_t -I../.. -Igen -I../.. -Igen -I../../third_party/icu/source/common -I../../third_party/icu/source/i18n -fno-strict-aliasing --param\u003dssp-buffer-size\u003d4 -fstack-protector -funwind-tables -fPIC -pipe -pthread -m64 -Wno-builtin-macro-redefined -D__DATE__\u003d -D__TIME__\u003d -D__TIMESTAMP__\u003d -Wall -Werror -Wno-unused-local-typedefs -Wno-maybe-uninitialized -Wno-deprecated-declarations -Wno-comments -Wno-packed-not-aligned -Wno-missing-field-initializers -Wno-unused-parameter -fno-omit-frame-pointer -g0 -fno-builtin-abs -march\u003dz196 -Wno-strict-overflow -Wno-return-type -O3 -fno-ident -fdata-sections -ffunction-sections -fvisibility\u003ddefault -std\u003dgnu++14 -Wno-narrowing -Wno-class-memaccess -fno-exceptions -fno-rtti -nostdinc++ -isystem../../buildtools/third_party/libc++/trunk/include -isystem../../buildtools/third_party/libc++abi/trunk/include -c gen/torque-generated/src/builtins/array-foreach-tq-csa.cc -o obj/torque_generated_initializers/array-foreach-tq-csa.o\nIn file included from ../../src/builtins/builtins-array-gen.h:8:0,\n                 from gen/torque-generated/src/builtins/array-foreach-tq-csa.cc:1:\n../../src/codegen/code-stub-assembler.h: In instantiation of \u0027v8::internal::TNode\u003cT\u003e v8::internal::CodeStubAssembler::LoadBufferObject(v8::internal::TNode\u003cv8::internal::RawPtrT\u003e, int) [with T \u003d v8::internal::Smi]\u0027:\n../../src/codegen/code-stub-assembler.h:1062:48:   required from here\n../../src/codegen/code-stub-assembler.h:1051:26: error: could not convert \u0027((v8::internal::CodeStubAssembler*)this)-\u003ev8::internal::CodeStubAssembler::\u003canonymous\u003e.v8::internal::compiler::CodeAssembler::LoadFullTagged(buffer.v8::internal::TNode\u003cT\u003e::operator v8::internal::compiler::Node*\u003cv8::internal::RawPtrT\u003e(), ((v8::internal::CodeStubAssembler*)this)-\u003ev8::internal::CodeStubAssembler::\u003canonymous\u003e.v8::internal::compiler::CodeAssembler::IntPtrConstant(((intptr_t)offset)).v8::internal::TNode\u003cT\u003e::operator v8::internal::compiler::Node*\u003cv8::internal::IntPtrT\u003e(), (v8::internal::LoadSensitivity)2)\u0027 from \u0027v8::internal::TNode\u003cv8::internal::Object\u003e\u0027 to \u0027v8::internal::TNode\u003cv8::internal::Smi\u003e\u0027\n     return LoadFullTagged(buffer, IntPtrConstant(offset));\n            ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+      "parentUuid": "a3a38470_f8aaad56",
+      "range": {
+        "startLine": 1060,
+        "startChar": 11,
+        "endLine": 1060,
+        "endChar": 29
+      },
+      "revId": "33a45d332475022b8e8bc66583bc359747a5ccd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1ec5345_4fbc7934",
         "filename": "src/compiler/access-builder.h",
         "patchSetId": 14
@@ -80,6 +122,24 @@
       "revId": "33a45d332475022b8e8bc66583bc359747a5ccd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20743666_b393b866",
+        "filename": "src/compiler/access-builder.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-17T17:46:03Z",
+      "side": 1,
+      "message": "Done. Thanks for catching.",
+      "parentUuid": "f1ec5345_4fbc7934",
+      "revId": "33a45d332475022b8e8bc66583bc359747a5ccd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -103,6 +163,30 @@
       "revId": "33a45d332475022b8e8bc66583bc359747a5ccd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f7b40a0_9789d606",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-17T17:46:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b445f77a_c5095052",
+      "range": {
+        "startLine": 271,
+        "startChar": 8,
+        "endLine": 271,
+        "endChar": 26
+      },
+      "revId": "33a45d332475022b8e8bc66583bc359747a5ccd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
