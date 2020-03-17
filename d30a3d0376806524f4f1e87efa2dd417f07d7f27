@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d6fdc38_79ba7191",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1436,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-03-17T10:19:50Z",
+      "side": 1,
+      "message": "Could  script-\u003egetLanguage() return an enum, and can we check that here, and also translate the enum to a protocol string within a helper function?\n\nIIRC then the enum you define in the protocol should result in a string enum being defined, can we use the string constants from there?",
+      "range": {
+        "startLine": 1436,
+        "startChar": 6,
+        "endLine": 1436,
+        "endChar": 36
+      },
+      "revId": "d30a3d0376806524f4f1e87efa2dd417f07d7f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c7f93fb_e70f7afa",
+        "filename": "src/inspector/v8-debugger-script.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-03-17T10:19:50Z",
+      "side": 1,
+      "message": "Let\u0027s introduce a separate enum for the scriptLanguage that we use internally, and define a local helper translating it to protocol::Debugger::ScriptLanguageEnum in the implementation.",
+      "range": {
+        "startLine": 284,
+        "startChar": 4,
+        "endLine": 288,
+        "endChar": 5
+      },
+      "revId": "d30a3d0376806524f4f1e87efa2dd417f07d7f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59f319f6_d2ad4c7f",
+        "filename": "src/inspector/v8-debugger-script.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-03-17T10:19:50Z",
+      "side": 1,
+      "message": "see my comment above about this getter",
+      "range": {
+        "startLine": 62,
+        "startChar": 26,
+        "endLine": 62,
+        "endChar": 37
+      },
+      "revId": "d30a3d0376806524f4f1e87efa2dd417f07d7f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
