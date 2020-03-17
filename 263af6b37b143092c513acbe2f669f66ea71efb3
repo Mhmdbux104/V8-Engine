@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "dea967bf_044089b9",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-17T06:05:20Z",
+      "side": 1,
+      "message": "Where? :)",
+      "parentUuid": "af052a03_92533ab0",
+      "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb552cda_eb0e837c",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 14
@@ -104,6 +122,24 @@
       "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99428a7c_4711b192",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-17T06:05:20Z",
+      "side": 1,
+      "message": "Ack. Wdyt about adding some of these details in comments?",
+      "parentUuid": "e7b34023_1e29f4fd",
+      "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -249,6 +285,24 @@
     },
     {
       "key": {
+        "uuid": "621320a0_647a84aa",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-17T06:05:20Z",
+      "side": 1,
+      "message": "debug-evaluate already has a custom whitelist for bytecodes here:\n\nhttps://cs.chromium.org/chromium/src/v8/src/debug/debug-evaluate.cc?l\u003d392\u0026rcl\u003dae2152e98f0d8cdb0a5876dbddb5be7f38a1d4e4\n\nIf that\u0027s the only reason you could just update that instead. Whatever happens, please don\u0027t forget to update the comment in L669.",
+      "parentUuid": "642443d8_f98fccf9",
+      "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7724ff0_43ad3285",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 14
@@ -278,6 +332,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "a7724ff0_43ad3285",
+      "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49a688ca_8b7e9408",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2370,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-17T06:05:20Z",
+      "side": 1,
+      "message": "Looks like this change got lost somewhere?",
+      "parentUuid": "36ba6055_c9e1d535",
       "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
