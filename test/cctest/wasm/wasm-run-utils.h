@@ -75,6 +75,40 @@ using compiler::Node;
     r.Build(code, code + arraysize(code)); \
   } while (false)
 
+// Like BUILD but pushes code bytes into a std::vector instead of in an array
+// initializer. This is useful for opcodes (like SIMD), that are leb128
+// (variable-sized). The key here is that macros that used to be defined as
+// bytes are now calls to lambdas. We use these lambdas for the side-effect of
+// pushing bytes into the vector, and they return 0, so they can be used inside
+// of an array initializer - the array ends up being unused. This allows the the
+// callers to not change too much, and enables this varargs macro to continue
+// working. Also see https://crbug.com/v8/10258.
+#define BUILD_V(r, ...)                                     \
+  do {                                                      \
+    std::vector<byte> code;                                 \
+    auto push = [&](byte b) {                               \
+      code.push_back(b);                                    \
+      return 0;                                             \
+    };                                                      \
+    auto push_simd_op = [&](WasmOpcode op) {                \
+      int opcode = static_cast<int>(op);                    \
+      std::vector<byte> v;                                  \
+      while (opcode != 0) {                                 \
+        v.push_back(opcode & 0xff);                         \
+        opcode = opcode >> 8;                               \
+      }                                                     \
+      for (auto rit = v.rbegin(); rit != v.rend(); ++rit) { \
+        code.push_back(*rit);                               \
+      }                                                     \
+      return 0;                                             \
+    };                                                      \
+    USE(push);                                              \
+    USE(push_simd_op);                                      \
+    int _unused[] = {__VA_ARGS__};                          \
+    USE(_unused);                                           \
+    r.Build(&code.front(), code.data() + code.size());      \
+  } while (false)
+
 // For tests that must manually import a JSFunction with source code.
 struct ManuallyImportedJSFunction {
   const FunctionSig* sig;

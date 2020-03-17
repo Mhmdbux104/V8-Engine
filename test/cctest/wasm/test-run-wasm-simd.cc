@@ -484,6 +484,25 @@ bool ExpectFused(ExecutionTier tier) {
 #define WASM_SIMD_LOAD_EXTEND(opcode, index) \
   index, WASM_SIMD_OP(opcode), ZERO_ALIGNMENT, ZERO_OFFSET
 
+// A different definition of macros in wasm-run-utils.h to work with a
+// std::vector<byte> of code, rather than an byte[].
+#define WASM_SET_GLOBAL_V(index, val) \
+  val, push(kExprGlobalSet), push(static_cast<byte>(index))
+
+#define WASM_GET_GLOBAL_V(index) \
+  push(kExprGlobalGet), push(static_cast<byte>(index))
+
+#define WASM_GET_LOCAL_V(index) \
+  push(kExprLocalGet), push(static_cast<byte>(index))
+
+#define WASM_ONE_V push(kExprI32Const), push(1)
+
+#define WASM_SIMD_OP_V(op) push_simd_op(op)
+
+#define WASM_SIMD_SPLAT_V(Type, ...) \
+  __VA_ARGS__, WASM_SIMD_OP_V(kExpr##Type##Splat)
+#define WASM_SIMD_I64x2_SPLAT_V(x) WASM_SIMD_SPLAT_V(I64x2, x)
+
 // Runs tests of compiled code, using the interpreter as a reference.
 #define WASM_SIMD_COMPILED_TEST(name)                              \
   void RunWasm_##name##_Impl(LowerSimd lower_simd,                 \
@@ -545,7 +564,7 @@ WASM_SIMD_TEST(S128Globals) {
   // Set up a global to hold input and output vectors.
   int32_t* g0 = r.builder().AddGlobal<int32_t>(kWasmS128);
   int32_t* g1 = r.builder().AddGlobal<int32_t>(kWasmS128);
-  BUILD(r, WASM_SET_GLOBAL(1, WASM_GET_GLOBAL(0)), WASM_ONE);
+  BUILD_V(r, WASM_SET_GLOBAL_V(1, WASM_GET_GLOBAL_V(0)), WASM_ONE_V);
 
   FOR_INT32_INPUTS(x) {
     for (int i = 0; i < 4; i++) {
@@ -937,8 +956,10 @@ WASM_SIMD_TEST_NO_LOWERING(I64x2Splat) {
   // Set up a global to hold output vector.
   int64_t* g = r.builder().AddGlobal<int64_t>(kWasmS128);
   byte param1 = 0;
-  BUILD(r, WASM_SET_GLOBAL(0, WASM_SIMD_I64x2_SPLAT(WASM_GET_LOCAL(param1))),
-        WASM_ONE);
+  BUILD_V(
+      r,
+      WASM_SET_GLOBAL_V(0, WASM_SIMD_I64x2_SPLAT_V(WASM_GET_LOCAL_V(param1))),
+      WASM_ONE_V);
 
   FOR_INT64_INPUTS(x) {
     r.Call(x);
