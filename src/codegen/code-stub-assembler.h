@@ -1047,7 +1047,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // Load an object pointer from a buffer that isn't in the heap.
   template <typename T = Object>
   TNode<T> LoadBufferObject(TNode<RawPtrT> buffer, int offset) {
-    return CAST(Load(MachineTypeOf<T>::value, buffer, IntPtrConstant(offset)));
+    static_assert(std::is_base_of<Object, T>::value, "T must be a tagged type");
+    return LoadFullTagged(buffer, IntPtrConstant(offset));
   }
   template <typename T>
   TNode<T> LoadBufferData(TNode<RawPtrT> buffer, int offset) {
@@ -1058,7 +1059,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     return LoadBufferData<RawPtrT>(buffer, offset);
   }
   TNode<Smi> LoadBufferSmi(TNode<RawPtrT> buffer, int offset) {
-    return LoadBufferObject<Smi>(buffer, offset);
+    return CAST(LoadBufferObject(buffer, offset));
   }
   // Load a field from an object on the heap.
   template <class T, typename std::enable_if<

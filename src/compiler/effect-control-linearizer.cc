@@ -3460,9 +3460,8 @@ Node* EffectControlLinearizer::LowerArgumentsLength(Node* node) {
     __ Goto(&if_adaptor_frame);
 
     __ Bind(&if_adaptor_frame);
-    Node* arguments_length = __ Load(
-        MachineType::TaggedSigned(), arguments_frame,
-        __ IntPtrConstant(ArgumentsAdaptorFrameConstants::kLengthOffset));
+    Node* arguments_length = __ BitcastWordToTagged(__ LoadField(
+        AccessBuilder::ForArgumentsAdaptorFrameLength(), arguments_frame));
 
     Node* rest_length =
         __ SmiSub(arguments_length, __ SmiConstant(formal_parameter_count));
@@ -3485,9 +3484,8 @@ Node* EffectControlLinearizer::LowerArgumentsLength(Node* node) {
     __ Goto(&if_adaptor_frame);
 
     __ Bind(&if_adaptor_frame);
-    Node* arguments_length = __ Load(
-        MachineType::TaggedSigned(), arguments_frame,
-        __ IntPtrConstant(ArgumentsAdaptorFrameConstants::kLengthOffset));
+    Node* arguments_length = __ BitcastWordToTagged(__ LoadField(
+        AccessBuilder::ForArgumentsAdaptorFrameLength(), arguments_frame));
     __ Goto(&done, arguments_length);
 
     __ Bind(&done);
