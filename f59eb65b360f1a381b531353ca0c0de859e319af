@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "425a066d_1defced3",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-17T06:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf42e88a_d115cb33",
+      "range": {
+        "startLine": 1621,
+        "startChar": 10,
+        "endLine": 1621,
+        "endChar": 24
+      },
+      "revId": "f59eb65b360f1a381b531353ca0c0de859e319af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cc44ba5_3654fcca",
         "filename": "src/compiler/constant-folding-reducer.cc",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3fe001ef_97a5d8a7",
+        "filename": "src/compiler/constant-folding-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-17T06:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cc44ba5_3654fcca",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 53
+      },
+      "revId": "f59eb65b360f1a381b531353ca0c0de859e319af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0c6370f_d2c2616f",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 6
@@ -59,6 +107,30 @@
       "writtenOn": "2020-03-13T15:33:36Z",
       "side": 1,
       "message": "Can you re-use the lowering for AssertType here?",
+      "range": {
+        "startLine": 5481,
+        "startChar": 31,
+        "endLine": 5481,
+        "endChar": 48
+      },
+      "revId": "f59eb65b360f1a381b531353ca0c0de859e319af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7131625_92afdde5",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5481,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-17T06:29:59Z",
+      "side": 1,
+      "message": "I made them share code.",
+      "parentUuid": "b0c6370f_d2c2616f",
       "range": {
         "startLine": 5481,
         "startChar": 31,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "ae8a0ffe_09b994c8",
+        "filename": "src/compiler/node-matchers.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-17T06:29:59Z",
+      "side": 1,
+      "message": "Oops, I had the FoldConstant case at the front as an independent conditional but then moved it and created nonsense.\n\nBut you\u0027re right that it makes more sense to move it to the normal constructor. Done.",
+      "parentUuid": "6eb9031c_3ba9c476",
+      "range": {
+        "startLine": 119,
+        "startChar": 9,
+        "endLine": 122,
+        "endChar": 3
+      },
+      "revId": "f59eb65b360f1a381b531353ca0c0de859e319af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "001be20f_bbb67342",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 6
@@ -105,6 +201,30 @@
       "writtenOn": "2020-03-13T15:33:36Z",
       "side": 1,
       "message": "To not block representation selection, could you make this behave like a sigma (i.e., like TypeGuard) for the second input while requesting tagged representation for the first input? Then you can still pass it to a builtin call as long as you remember the type here, for example by using the machinery of AssertType.",
+      "range": {
+        "startLine": 3639,
+        "startChar": 21,
+        "endLine": 3639,
+        "endChar": 34
+      },
+      "revId": "f59eb65b360f1a381b531353ca0c0de859e319af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4db80821_0afd5a27",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3639,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-17T06:29:59Z",
+      "side": 1,
+      "message": "As discussed, I\u0027m leaving this as is for now. We don\u0027t yet have a mechanism for reifying an arbitrary type.",
+      "parentUuid": "001be20f_bbb67342",
       "range": {
         "startLine": 3639,
         "startChar": 21,
