@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea1b5f49_86bbb06f",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1706,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-03-17T17:57:03Z",
+      "side": 1,
+      "message": "Can you add some tests where the parameter being passed in isn\u0027t all splats? To make sure that the codegen works for resulting values that are not all 1\u0027s or 0\u0027s? Codegen looks fine to me, but a couple more tests with sequences might be good to have for coverage.",
+      "revId": "27891643be9b9c9adc7a6b4c6d7d0e481c3ea602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
