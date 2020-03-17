@@ -1757,6 +1757,12 @@ void Assembler::fmsub(const DoubleRegister frt, const DoubleRegister fra,
        frc.code() * B6 | rc);
 }
 
+void Assembler::lvx(const DoubleRegister vrt, const MemOperand& src){
+  Register ra = src.ra();
+  Register rb = src.rb();
+  DCHECK(ra != r0);
+  x_form(LVX, vrt, ra, rb, LeaveRC);
+}
 // Pseudo instructions.
 void Assembler::nop(int type) {
   Register reg = r0;
