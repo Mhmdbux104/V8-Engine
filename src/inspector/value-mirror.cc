@@ -397,6 +397,108 @@ class PrimitiveValueMirror final : public ValueMirror {
   String16 m_subtype;
 };
 
+class WasmValueObjectMirror final : public ValueMirror {
+ public:
+  explicit WasmValueObjectMirror(v8::Local<v8::debug::WasmValueObject> value)
+      : m_value(value) {}
+  v8::Local<v8::Value> v8Value() const override { return m_value; }
+
+  String16 subtype() const {
+    switch (m_value->wasm_type()) {
+      case 1:
+        return "i32";
+      case 2:
+        return "i64";
+      case 3:
+        return "f32";
+      case 4:
+        return "f64";
+      case 5:
+        return "s128";
+      default:
+        UNREACHABLE();
+    }
+  }
+
+  Response buildRemoteObject(
+      v8::Local<v8::Context> context, WrapMode mode,
+      std::unique_ptr<RemoteObject>* result) const override {
+    bool unserializable = false;
+    String16 descriptionValue = description(&unserializable, context);
+    *result = RemoteObject::create()
+                  .setType(RemoteObject::TypeEnum::Wasm)
+                  .setSubtype(subtype())
+                  .setDescription(descriptionValue)
+                  .build();
+    if (unserializable) {
+      (*result)->setUnserializableValue(descriptionValue);
+    } else {
+      /* (*result)->setValue(protocol::FundamentalValue::create(m_value->Value()));
+       */
+      /* (*result)->setValue(protocol::FundamentalValue::create(m_value->Type()));
+       */
+    }
+    return Response::OK();
+  }
+  void buildPropertyPreview(
+      v8::Local<v8::Context> context, const String16& name,
+      std::unique_ptr<PropertyPreview>* result) const override {
+    bool unserializable = false;
+    *result = PropertyPreview::create()
+                  .setName(name)
+                  .setType(RemoteObject::TypeEnum::Number)
+                  .setValue(description(&unserializable, context))
+                  .build();
+  }
+  void buildEntryPreview(
+      v8::Local<v8::Context> context, int* nameLimit, int* indexLimit,
+      std::unique_ptr<ObjectPreview>* preview) const override {
+    bool unserializable = false;
+    *preview =
+        ObjectPreview::create()
+            .setType(RemoteObject::TypeEnum::Number)
+            .setDescription(description(&unserializable, context))
+            .setOverflow(false)
+            .setProperties(std::make_unique<protocol::Array<PropertyPreview>>())
+            .build();
+  }
+
+ private:
+  String16 description(bool* unserializable,
+                       v8::Local<v8::Context> context) const {
+    *unserializable = true;
+
+    v8::Local<v8::Value> v = m_value->bytes();
+    DCHECK(v->IsArray());
+    v8::Local<v8::Array> array = v.As<v8::Array>();
+    uint8_t b[16];
+    v8::Local<v8::Value> bV;
+    for (int i = 0; i < 16; i++) {
+      if (!array->Get(context, i).ToLocal(&bV)) return "";
+      v8::Local<v8::Int32> i32 = bV.As<v8::Int32>();
+      b[i] = static_cast<uint8_t>(i32->Value());
+    }
+    switch (m_value->wasm_type()) {
+      case 1:
+        // int32
+        return String16::fromInteger(*reinterpret_cast<int32_t*>(b));
+      case 2:
+        // int64
+        return String16::fromInteger64(*reinterpret_cast<int64_t*>(b));
+      case 3:
+        // f32
+        return String16::fromDouble(*reinterpret_cast<float*>(b));
+      case 4:
+        // f64
+        return String16::fromDouble(*reinterpret_cast<float*>(b));
+      default:
+        UNREACHABLE();
+    }
+  }
+
+  v8::Local<v8::debug::WasmValueObject> m_value;
+};
+
 class NumberMirror final : public ValueMirror {
  public:
   explicit NumberMirror(v8::Local<v8::Number> value) : m_value(value) {}
@@ -1600,6 +1702,10 @@ std::unique_ptr<ValueMirror> ValueMirror::create(v8::Local<v8::Context> context,
   }
   if (value->IsSymbol()) {
     return std::make_unique<SymbolMirror>(value.As<v8::Symbol>());
+  }
+  if (v8::debug::WasmValueObject::IsWasmValueObject(value)) {
+    return std::make_unique<WasmValueObjectMirror>(
+        value.As<v8::debug::WasmValueObject>());
   }
   auto clientSubtype = (value->IsUndefined() || value->IsObject())
                            ? clientFor(context)->valueSubtype(value)

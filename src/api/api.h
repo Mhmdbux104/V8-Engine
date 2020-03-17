@@ -31,6 +31,7 @@ class JSFinalizationRegistry;
 
 namespace debug {
 class AccessorPair;
+class WasmValueObject;
 class GeneratorObject;
 class Script;
 class WeakMap;
@@ -129,6 +130,7 @@ class RegisteredExtension {
   V(debug::Script, Script)                     \
   V(debug::WeakMap, JSWeakMap)                 \
   V(debug::AccessorPair, AccessorPair)         \
+  V(debug::WasmValueObject, WasmValueObject)   \
   V(Promise, JSPromise)                        \
   V(Primitive, Object)                         \
   V(PrimitiveArray, FixedArray)                \
