@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "48b5dbb2_2c8e9082",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-17T11:24:51Z",
+      "side": 1,
+      "message": "This change and the interpreter-generator one were on Patchset 15, but not in the alternative version (patchset 17). Re-added them.",
+      "parentUuid": "dea967bf_044089b9",
+      "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb552cda_eb0e837c",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 14
@@ -303,6 +321,24 @@
     },
     {
       "key": {
+        "uuid": "9b6137d9_a987981a",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-17T11:24:51Z",
+      "side": 1,
+      "message": "Added JumpLoop to the whitelist. Removed ShouldHaveSourcePosition method.",
+      "parentUuid": "621320a0_647a84aa",
+      "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7724ff0_43ad3285",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 14
@@ -350,6 +386,24 @@
       "side": 1,
       "message": "Looks like this change got lost somewhere?",
       "parentUuid": "36ba6055_c9e1d535",
+      "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9721b40b_77c8e187",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2370,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-17T11:24:51Z",
+      "side": 1,
+      "message": "Same as the one in builtins. Was there on one version and not the other.",
+      "parentUuid": "49a688ca_8b7e9408",
       "revId": "263af6b37b143092c513acbe2f669f66ea71efb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

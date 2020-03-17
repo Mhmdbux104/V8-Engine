@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d5f69351_eb47f8c1",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-17T11:24:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2f43179_c8afe7e3",
+      "revId": "cbba2700b54bb451d70c5ad6d606ddf16c9ec28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9267bec4_144612a9",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 17
@@ -33,6 +51,24 @@
       "revId": "cbba2700b54bb451d70c5ad6d606ddf16c9ec28c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f00abe9f_e96e40f5",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-17T11:24:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9267bec4_144612a9",
+      "revId": "cbba2700b54bb451d70c5ad6d606ddf16c9ec28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "41a5d202_6f91db1a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-17T11:24:51Z",
+      "side": 1,
+      "message": "Done.\nscratch1 was already there (see bytecode_size_table). Moved it to the end to keep the same order as the arguments.",
+      "parentUuid": "50395595_e21942de",
+      "revId": "cbba2700b54bb451d70c5ad6d606ddf16c9ec28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cfea953_0bca0dc9",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 17
@@ -67,6 +121,24 @@
       "revId": "cbba2700b54bb451d70c5ad6d606ddf16c9ec28c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "316153e5_b40179fe",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-17T11:24:51Z",
+      "side": 1,
+      "message": "Sounds good. Simplifies a bit the code.",
+      "parentUuid": "9cfea953_0bca0dc9",
+      "revId": "cbba2700b54bb451d70c5ad6d606ddf16c9ec28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -90,6 +162,30 @@
       "revId": "cbba2700b54bb451d70c5ad6d606ddf16c9ec28c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "666c8385_1d59e86e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-17T11:24:51Z",
+      "side": 1,
+      "message": "rax wasn\u0027t free, but I changed it to r11 that was free.\nChanged it on the other call site as well for consistency.",
+      "parentUuid": "9f00e22a_c888fe3a",
+      "range": {
+        "startLine": 1258,
+        "startChar": 32,
+        "endLine": 1258,
+        "endChar": 48
+      },
+      "revId": "cbba2700b54bb451d70c5ad6d606ddf16c9ec28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -83,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "bfe397ef_cb7e8bd2",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-17T11:24:51Z",
+      "side": 0,
+      "message": "It is no longer a near jump sadly. We must\u0027ve been near the edge between near and not near.\nWhen compiling in debug mode, it will fail when we have a kNear flag and we are further than that (and also the other way around, if we need the flag but don\u0027t have it).",
+      "parentUuid": "82b80f55_dbe8179e",
+      "range": {
+        "startLine": 1203,
+        "startChar": 36,
+        "endLine": 1203,
+        "endChar": 50
+      },
+      "revId": "9cad613161daf460aceb0d8b92db425123deb03f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "862781d3_abe3ae16",
         "filename": "src/interpreter/bytecode-register-optimizer.h",
         "patchSetId": 13
