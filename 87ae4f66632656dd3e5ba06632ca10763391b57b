@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3b6a981_aa248b01",
+        "filename": "src/heap/safepoint.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-03-17T08:19:16Z",
+      "side": 1,
+      "message": "Not sure about this: Made them public to allow the tests to use that functions.",
+      "revId": "87ae4f66632656dd3e5ba06632ca10763391b57b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
