@@ -1909,6 +1909,8 @@ v8_compiler_sources = [
   "src/compiler/refs-map.h",
   "src/compiler/representation-change.cc",
   "src/compiler/representation-change.h",
+  "src/compiler/representation-graph.cc",
+  "src/compiler/representation-graph.h",
   "src/compiler/schedule.cc",
   "src/compiler/schedule.h",
   "src/compiler/scheduled-machine-lowering.cc",

@@ -7,6 +7,7 @@
 
 #include "src/compiler/feedback-source.h"
 #include "src/compiler/js-graph.h"
+#include "src/compiler/representation-graph.h"
 #include "src/compiler/simplified-operator.h"
 
 namespace v8 {
@@ -15,103 +16,6 @@ namespace compiler {
 
 // Foward declarations.
 class TypeCache;
-
-enum IdentifyZeros { kIdentifyZeros, kDistinguishZeros };
-
-class Truncation final {
- public:
-  // Constructors.
-  static Truncation None() {
-    return Truncation(TruncationKind::kNone, kIdentifyZeros);
-  }
-  static Truncation Bool() {
-    return Truncation(TruncationKind::kBool, kIdentifyZeros);
-  }
-  static Truncation Word32() {
-    return Truncation(TruncationKind::kWord32, kIdentifyZeros);
-  }
-  static Truncation Word64() {
-    return Truncation(TruncationKind::kWord64, kIdentifyZeros);
-  }
-  static Truncation OddballAndBigIntToNumber(
-      IdentifyZeros identify_zeros = kDistinguishZeros) {
-    return Truncation(TruncationKind::kOddballAndBigIntToNumber,
-                      identify_zeros);
-  }
-  static Truncation Any(IdentifyZeros identify_zeros = kDistinguishZeros) {
-    return Truncation(TruncationKind::kAny, identify_zeros);
-  }
-
-  static Truncation Generalize(Truncation t1, Truncation t2) {
-    return Truncation(
-        Generalize(t1.kind(), t2.kind()),
-        GeneralizeIdentifyZeros(t1.identify_zeros(), t2.identify_zeros()));
-  }
-
-  // Queries.
-  bool IsUnused() const { return kind_ == TruncationKind::kNone; }
-  bool IsUsedAsBool() const {
-    return LessGeneral(kind_, TruncationKind::kBool);
-  }
-  bool IsUsedAsWord32() const {
-    return LessGeneral(kind_, TruncationKind::kWord32);
-  }
-  bool IsUsedAsWord64() const {
-    return LessGeneral(kind_, TruncationKind::kWord64);
-  }
-  bool TruncatesOddballAndBigIntToNumber() const {
-    return LessGeneral(kind_, TruncationKind::kOddballAndBigIntToNumber);
-  }
-  bool IdentifiesUndefinedAndZero() {
-    return LessGeneral(kind_, TruncationKind::kWord32) ||
-           LessGeneral(kind_, TruncationKind::kBool);
-  }
-  bool IdentifiesZeroAndMinusZero() const {
-    return identify_zeros() == kIdentifyZeros;
-  }
-
-  // Operators.
-  bool operator==(Truncation other) const {
-    return kind() == other.kind() && identify_zeros() == other.identify_zeros();
-  }
-  bool operator!=(Truncation other) const { return !(*this == other); }
-
-  // Debug utilities.
-  const char* description() const;
-  bool IsLessGeneralThan(Truncation other) {
-    return LessGeneral(kind(), other.kind()) &&
-           LessGeneralIdentifyZeros(identify_zeros(), other.identify_zeros());
-  }
-
-  IdentifyZeros identify_zeros() const { return identify_zeros_; }
-
- private:
-  enum class TruncationKind : uint8_t {
-    kNone,
-    kBool,
-    kWord32,
-    kWord64,
-    kOddballAndBigIntToNumber,
-    kAny
-  };
-
-  explicit Truncation(TruncationKind kind, IdentifyZeros identify_zeros)
-      : kind_(kind), identify_zeros_(identify_zeros) {
-    DCHECK(kind == TruncationKind::kAny ||
-           kind == TruncationKind::kOddballAndBigIntToNumber ||
-           identify_zeros == kIdentifyZeros);
-  }
-  TruncationKind kind() const { return kind_; }
-
-  TruncationKind kind_;
-  IdentifyZeros identify_zeros_;
-
-  static TruncationKind Generalize(TruncationKind rep1, TruncationKind rep2);
-  static IdentifyZeros GeneralizeIdentifyZeros(IdentifyZeros i1,
-                                               IdentifyZeros i2);
-  static bool LessGeneral(TruncationKind rep1, TruncationKind rep2);
-  static bool LessGeneralIdentifyZeros(IdentifyZeros u1, IdentifyZeros u2);
-};
 
 enum class TypeCheckKind : uint8_t {
   kNone,
@@ -194,7 +98,8 @@ class UseInfo {
     return UseInfo(MachineRepresentation::kBit, Truncation::Bool());
   }
   static UseInfo Float32() {
-    return UseInfo(MachineRepresentation::kFloat32, Truncation::Any());
+    return UseInfo(MachineRepresentation::kFloat32,
+                   /*Truncation::Any()*/ Truncation::Float32());
   }
   static UseInfo TruncatingFloat64(
       IdentifyZeros identify_zeros = kDistinguishZeros) {
@@ -347,33 +252,41 @@ class V8_EXPORT_PRIVATE RepresentationChanger final {
   bool testing_type_errors_;  // If {true}, don't abort on a type error.
   bool type_error_;           // Set when a type error is detected.
 
-  Node* GetTaggedSignedRepresentationFor(Node* node,
-                                         MachineRepresentation output_rep,
-                                         Type output_type, Node* use_node,
-                                         UseInfo use_info);
-  Node* GetTaggedPointerRepresentationFor(Node* node,
-                                          MachineRepresentation output_rep,
-                                          Type output_type, Node* use_node,
-                                          UseInfo use_info);
-  Node* GetTaggedRepresentationFor(Node* node, MachineRepresentation output_rep,
-                                   Type output_type, Truncation truncation);
-  Node* GetFloat32RepresentationFor(Node* node,
-                                    MachineRepresentation output_rep,
-                                    Type output_type, Truncation truncation);
-  Node* GetFloat64RepresentationFor(Node* node,
-                                    MachineRepresentation output_rep,
-                                    Type output_type, Node* use_node,
-                                    UseInfo use_info);
-  Node* GetWord32RepresentationFor(Node* node, MachineRepresentation output_rep,
-                                   Type output_type, Node* use_node,
-                                   UseInfo use_info);
+  Node* TryGetConstantFor(Node* node, MachineRepresentation output_rep,
+                          Type output_type, UseInfo use_info);
+
+  //  Node* GetTaggedSignedRepresentationFor(Node* node,
+  //                                         MachineRepresentation output_rep,
+  //                                         Type output_type, Node* use_node,
+  //                                         UseInfo use_info);
+  //  Node* GetTaggedPointerRepresentationFor(Node* node,
+  //                                          MachineRepresentation output_rep,
+  //                                          Type output_type, Node* use_node,
+  //                                          UseInfo use_info);
+  //  Node* GetTaggedRepresentationFor(Node* node, MachineRepresentation
+  //  output_rep,
+  //                                   Type output_type, Truncation truncation,
+  //                                   UseInfo use_info);
+  //  Node* GetFloat32RepresentationFor(Node* node,
+  //                                    MachineRepresentation output_rep,
+  //                                    Type output_type, Truncation
+  //                                    truncation);
+  //  Node* GetFloat64RepresentationFor(Node* node,
+  //                                    MachineRepresentation output_rep,
+  //                                    Type output_type, Node* use_node,
+  //                                    UseInfo use_info);
+  //  Node* GetWord32RepresentationFor(Node* node, MachineRepresentation
+  //  output_rep,
+  //                                   Type output_type, Node* use_node,
+  //                                   UseInfo use_info);
   Node* GetBitRepresentationFor(Node* node, MachineRepresentation output_rep,
                                 Type output_type);
   Node* GetWord64RepresentationFor(Node* node, MachineRepresentation output_rep,
                                    Type output_type, Node* use_node,
                                    UseInfo use_info);
   Node* TypeError(Node* node, MachineRepresentation output_rep,
-                  Type output_type, MachineRepresentation use);
+                  Type output_type, MachineRepresentation use,
+                  TypeCheckKind type_check = TypeCheckKind::kNone);
   Node* MakeTruncatedInt32Constant(double value);
   Node* InsertChangeBitToTagged(Node* node);
   Node* InsertChangeFloat32ToFloat64(Node* node);
@@ -395,6 +308,13 @@ class V8_EXPORT_PRIVATE RepresentationChanger final {
   Factory* factory() const { return isolate()->factory(); }
   SimplifiedOperatorBuilder* simplified() { return jsgraph()->simplified(); }
   MachineOperatorBuilder* machine() { return jsgraph()->machine(); }
+
+  bool FindConversionInRepresentationGraph(
+      MachineRepresentation output_rep, Type output_type, UseInfo use_info,
+      ZoneVector<const Operator*>* conversions_out);
+  Type MapTypeCheckKindToType(TypeCheckKind type_check);
+
+  RepresentationGraph representation_graph_;
 };
 
 }  // namespace compiler
