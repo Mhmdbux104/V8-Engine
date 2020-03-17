@@ -212,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "339e50b6_80bea860",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-17T08:22:40Z",
+      "side": 1,
+      "message": "Sorry, this was about the missing dot. Which is done.",
+      "parentUuid": "2bcc5cf4_3757df04",
+      "revId": "47072e41748705b74e21447001995e7888890a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76afb584_9da8f22b",
         "filename": "src/api/api.cc",
         "patchSetId": 3
