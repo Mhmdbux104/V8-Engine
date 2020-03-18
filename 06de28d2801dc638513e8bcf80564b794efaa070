@@ -16,6 +16,24 @@
       "revId": "06de28d2801dc638513e8bcf80564b794efaa070",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce039bfa_24210486",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3452,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-03-18T15:46:12Z",
+      "side": 1,
+      "message": "Oh yes. Scalar lowering is not implemented for 64x2 operations, due to the way lowering is handled right now (we always lower 64-bit ops, then scalar lower.) Is S390X 32-bit? We can probably skip these tests on V8_TARGET_ARCH_S390X for now.",
+      "parentUuid": "2c6c18ed_3d5a3652",
+      "revId": "06de28d2801dc638513e8bcf80564b794efaa070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
