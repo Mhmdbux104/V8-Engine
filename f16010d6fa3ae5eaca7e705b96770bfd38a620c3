@@ -81,6 +81,24 @@
       "revId": "f16010d6fa3ae5eaca7e705b96770bfd38a620c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebf99e66_3c76bc82",
+        "filename": "src/compiler/linkage.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-03-18T17:25:43Z",
+      "side": 1,
+      "message": "Andreas, there is still a problem because kReturnRegister0 is used (eax). That would also have to be changed for ia32. I worry that this fix will regress performance because eax is \"special.\"",
+      "parentUuid": "c342c80c_83527cdc",
+      "revId": "f16010d6fa3ae5eaca7e705b96770bfd38a620c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
