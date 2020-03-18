@@ -126,6 +126,7 @@ DEFINE_REGISTER_NAMES(XMMRegister, DOUBLE_REGISTERS)
 constexpr Register kReturnRegister0 = eax;
 constexpr Register kReturnRegister1 = edx;
 constexpr Register kReturnRegister2 = edi;
+constexpr DoubleRegister kReturnFPRegister = xmm1;
 constexpr Register kJSFunctionRegister = edi;
 constexpr Register kContextRegister = esi;
 constexpr Register kAllocateSizeRegister = edx;

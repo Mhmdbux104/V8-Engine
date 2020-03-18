@@ -90,6 +90,10 @@ namespace internal {
   V(TypeConversionStackParameter)     \
   V(Typeof)                           \
   V(Void)                             \
+  V(WasmInt32ToHeapNumber)            \
+  V(WasmTaggedNonSmiToInt32)          \
+  V(WasmFloat64ToNumber)              \
+  V(WasmTaggedToFloat64)              \
   V(WasmAtomicNotify)                 \
   V(WasmI32AtomicWait32)              \
   V(WasmI32AtomicWait64)              \
@@ -126,6 +130,10 @@ class V8_EXPORT_PRIVATE CallInterfaceDescriptorData {
   void InitializePlatformSpecific(int register_parameter_count,
                                   const Register* registers);
 
+  void InitializePlatformSpecificWithFPRegs(int register_parameter_count,
+                                            const Register* registers,
+                                            const DoubleRegister* fp_registers);
+
   // if machine_types is null, then an array of size
   // (return_count + parameter_count) will be created with
   // MachineType::AnyTagged() for each member.
@@ -151,6 +159,9 @@ class V8_EXPORT_PRIVATE CallInterfaceDescriptorData {
   int param_count() const { return param_count_; }
   int register_param_count() const { return register_param_count_; }
   Register register_param(int index) const { return register_params_[index]; }
+  DoubleRegister fp_register_param(int index) const {
+    return fp_register_params_[index];
+  }
   Register* register_params() const { return register_params_; }
   MachineType return_type(int index) const {
     DCHECK_LT(index, return_count_);
@@ -206,6 +217,7 @@ class V8_EXPORT_PRIVATE CallInterfaceDescriptorData {
   // freed on destruction. This is because static arrays cause creation of
   // runtime static initializers which we don't want.
   Register* register_params_ = nullptr;
+  DoubleRegister* fp_register_params_ = nullptr;
   MachineType* machine_types_ = nullptr;
 
   DISALLOW_COPY_AND_ASSIGN(CallInterfaceDescriptorData);
@@ -281,6 +293,10 @@ class V8_EXPORT_PRIVATE CallInterfaceDescriptor {
     return data()->register_param(index);
   }
 
+  DoubleRegister GetFPRegisterParameter(int index) const {
+    return data()->fp_register_param(index);
+  }
+
   MachineType GetParameterType(int index) const {
     DCHECK_LT(index, data()->param_count());
     return data()->param_type(index);
@@ -318,6 +334,9 @@ class V8_EXPORT_PRIVATE CallInterfaceDescriptor {
   // It is intended to be used for TurboFan stubs when particular set of
   // registers does not matter.
   static void DefaultInitializePlatformSpecific(
+      CallInterfaceDescriptorData* data, int register_parameter_count);
+
+  static void DefaultInitializePlatformSpecificWithFPRegs(
       CallInterfaceDescriptorData* data, int register_parameter_count);
 
   // Initializes |data| using the platform dependent default set of registers
@@ -1285,6 +1304,38 @@ class RunMicrotasksDescriptor final : public CallInterfaceDescriptor {
   DECLARE_DESCRIPTOR(RunMicrotasksDescriptor, CallInterfaceDescriptor)
 
   static Register MicrotaskQueueRegister();
+};
+
+class WasmInt32ToHeapNumberDescriptor final : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS_NO_CONTEXT(kValue)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::AnyTagged(),  // result
+                                    MachineType::Int32())      // value
+  DECLARE_DESCRIPTOR(WasmInt32ToHeapNumberDescriptor, CallInterfaceDescriptor)
+};
+
+class WasmTaggedNonSmiToInt32Descriptor final : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS(kValue)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::Int32(),      // result
+                                    MachineType::AnyTagged())  // value
+  DECLARE_DESCRIPTOR(WasmTaggedNonSmiToInt32Descriptor, CallInterfaceDescriptor)
+};
+
+class WasmFloat64ToNumberDescriptor final : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS_NO_CONTEXT(kValue)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::AnyTagged(),  // result
+                                    MachineType::Float64())    // value
+  DECLARE_DESCRIPTOR(WasmFloat64ToNumberDescriptor, CallInterfaceDescriptor)
+};
+
+class WasmTaggedToFloat64Descriptor final : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS(kValue)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::Float64(),    // result
+                                    MachineType::AnyTagged())  // value
+  DECLARE_DESCRIPTOR(WasmTaggedToFloat64Descriptor, CallInterfaceDescriptor)
 };
 
 class WasmMemoryGrowDescriptor final : public CallInterfaceDescriptor {
