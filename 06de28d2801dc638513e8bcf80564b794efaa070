@@ -34,6 +34,24 @@
       "revId": "06de28d2801dc638513e8bcf80564b794efaa070",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddef3644_d006654c",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3452,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-03-18T16:03:30Z",
+      "side": 1,
+      "message": "S390X is also 64 bit. Above also happens on x64 if you set SupportsWasmSimd128() to false under  assembler-x64-inl.h. \n\nWe still need to support machines without vector instructions, so we manually set SupportsWasmSimd128 to false in some of our test bots, thats how the failures happened with \nthe newly added tests.\n\n\nWe can definitely skip them for now if thats the case, or remove V8_TARGET_ARCH_S390X from the ifdefs. Will there be no changes to x64?",
+      "parentUuid": "ce039bfa_24210486",
+      "revId": "06de28d2801dc638513e8bcf80564b794efaa070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
