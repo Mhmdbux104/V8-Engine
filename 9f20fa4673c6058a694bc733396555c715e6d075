@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "25e29c59_2d2492a5",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-18T15:11:35Z",
+      "side": 1,
+      "message": "Clarified",
+      "parentUuid": "b9f8168c_a4eb3178",
+      "range": {
+        "startLine": 1012,
+        "startChar": 55,
+        "endLine": 1012,
+        "endChar": 64
+      },
+      "revId": "9f20fa4673c6058a694bc733396555c715e6d075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8d10c29_6f0d8ef1",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "17b6e898_9dd0e36a",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1297,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-18T15:11:35Z",
+      "side": 1,
+      "message": "Nice idea.",
+      "parentUuid": "a8d10c29_6f0d8ef1",
+      "revId": "9f20fa4673c6058a694bc733396555c715e6d075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5823996b_bda1b567",
         "filename": "src/parsing/pending-compilation-error-handler.cc",
         "patchSetId": 2
@@ -53,6 +95,24 @@
       "writtenOn": "2020-03-16T16:48:30Z",
       "side": 1,
       "message": "Could we just make ReportErrors(Isolate*...) work for this, and have some logic that keeps track of whether the ast values were internalized yet?",
+      "revId": "9f20fa4673c6058a694bc733396555c715e6d075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de603df0_db310d4c",
+        "filename": "src/parsing/pending-compilation-error-handler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-18T15:11:35Z",
+      "side": 1,
+      "message": "The issue is the signature, we don\u0027t have the ast_value_factory to pass into here anymore. I could allow nullptr but the separate method feels cleaner (and the explicit naming makes it clear when it can actually be used).",
+      "parentUuid": "5823996b_bda1b567",
       "revId": "9f20fa4673c6058a694bc733396555c715e6d075",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
