@@ -7,7 +7,10 @@ extern class FixedArrayBase extends HeapObject {
   const length: Smi;
 }
 
-extern class FixedArray extends FixedArrayBase { objects[length]: Object; }
+@generateBodyDescriptor
+extern class FixedArray extends FixedArrayBase {
+  objects[length]: Object;
+}
 
 type EmptyFixedArray extends FixedArray;
 
@@ -15,7 +18,11 @@ extern class FixedDoubleArray extends FixedArrayBase {
   floats[length]: float64_or_hole;
 }
 
-extern class WeakFixedArray extends HeapObject { length: Smi; }
+@generateBodyDescriptor
+extern class WeakFixedArray extends HeapObject {
+  const length: Smi;
+  objects[length]: MaybeObject;
+}
 
 extern class ByteArray extends FixedArrayBase {}
 
@@ -28,6 +35,7 @@ extern class ArrayList extends FixedArray {
 extern class TemplateList extends FixedArray {
 }
 
+@generateBodyDescriptor
 extern class WeakArrayList extends HeapObject {
   const capacity: Smi;
   length: Smi;
