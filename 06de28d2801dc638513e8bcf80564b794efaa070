@@ -52,6 +52,24 @@
       "revId": "06de28d2801dc638513e8bcf80564b794efaa070",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81026442_8cb8a610",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3452,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-03-18T18:00:48Z",
+      "side": 1,
+      "message": "Ah yes, I see what you mean. We don\u0027t really have ci for x64 builds that checks variants with SupportsWasmSimd128 \u003d false. So we end up not hitting this path. I can add lowering for these 3 operations, but it would only work for 64-bit backends, we still need to figure out what to do for 32-bit.\nI think the quickest way now is to remove the ifdefs.",
+      "parentUuid": "ddef3644_d006654c",
+      "revId": "06de28d2801dc638513e8bcf80564b794efaa070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
