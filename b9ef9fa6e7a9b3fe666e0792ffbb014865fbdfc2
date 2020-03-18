@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "16459a85_a7586abe",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-18T13:16:30Z",
+      "side": 1,
+      "message": "mostly just to be dependent on finalize_on_background_thread_, which is initialized after it. Possibly the existence (or not) of the OffThreadIsolate could be a sufficient signal, but for now I like the explicit flag and the clean dependency on it.",
+      "parentUuid": "a64daf62_a87c1004",
+      "revId": "b9ef9fa6e7a9b3fe666e0792ffbb014865fbdfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84f47e59_01495335",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 18
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "6b3d39e1_39c0c99b",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-18T13:16:30Z",
+      "side": 1,
+      "message": "I can just do it here, reduce churn.",
+      "parentUuid": "84f47e59_01495335",
+      "range": {
+        "startLine": 1397,
+        "startChar": 8,
+        "endLine": 1397,
+        "endChar": 20
+      },
+      "revId": "b9ef9fa6e7a9b3fe666e0792ffbb014865fbdfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97023cd1_4d5ad084",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 18
@@ -56,6 +98,24 @@
       "revId": "b9ef9fa6e7a9b3fe666e0792ffbb014865fbdfc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b05a5c9_115353a2",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2179,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-18T13:16:30Z",
+      "side": 1,
+      "message": "yeah, it\u0027s for the DCHECKs after creating the script, checking whether the function syntax kind being \"wrapped\" implies that there is a wrapped arguments array.",
+      "parentUuid": "97023cd1_4d5ad084",
+      "revId": "b9ef9fa6e7a9b3fe666e0792ffbb014865fbdfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "b798f338_19a78ae2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3196,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-18T13:16:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b05af7a_b7bc62d3",
+      "range": {
+        "startLine": 3196,
+        "startChar": 42,
+        "endLine": 3196,
+        "endChar": 44
+      },
+      "revId": "b9ef9fa6e7a9b3fe666e0792ffbb014865fbdfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9156b2d_257444d2",
         "filename": "src/parsing/parse-info.h",
         "patchSetId": 18
@@ -102,6 +186,30 @@
       "revId": "b9ef9fa6e7a9b3fe666e0792ffbb014865fbdfc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "922c854a_eb55b7f0",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-18T13:16:30Z",
+      "side": 1,
+      "message": "I was needed for tests, but I replaced it with another static factory",
+      "parentUuid": "a9156b2d_257444d2",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 59
+      },
+      "revId": "b9ef9fa6e7a9b3fe666e0792ffbb014865fbdfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
