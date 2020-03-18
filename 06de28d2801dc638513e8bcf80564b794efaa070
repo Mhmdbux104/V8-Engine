@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c6c18ed_3d5a3652",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3452,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-03-18T14:17:31Z",
+      "side": 1,
+      "message": "Hi Zhi,\n\nI have come across a DCHECK failure, which also happens on x64, when \"SupportsWasmSimd128()\" is set to false. Running the following will cause failures during the lowering phase:\n\nRunWasm_ReductionTest2_turbofan\nRunWasm_S64x2AnyTrue_turbofan\nRunWasm_S64x2AllTrue_turbofan\n\nIt seems like \"I64x2Eq\", \"S1x2AnyTrue\" and \"S1x2AllTrue\" are not implemented in simd-scalar-lowering.cc.",
+      "revId": "06de28d2801dc638513e8bcf80564b794efaa070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
