@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a64daf62_a87c1004",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-18T12:31:19Z",
+      "side": 1,
+      "message": "Any reason not to move this up to the initializer list (fine if so)?",
+      "revId": "b9ef9fa6e7a9b3fe666e0792ffbb014865fbdfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84f47e59_01495335",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-18T12:31:19Z",
+      "side": 1,
+      "message": "nit (can be followup CL) - could we rename this is_lazy_compile (I constantly get confused thinking this is allowing lazy compile, but it actually means this is a lazy compile).",
+      "range": {
+        "startLine": 1397,
+        "startChar": 8,
+        "endLine": 1397,
+        "endChar": 20
+      },
+      "revId": "b9ef9fa6e7a9b3fe666e0792ffbb014865fbdfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97023cd1_4d5ad084",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2179,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-18T12:31:19Z",
+      "side": 1,
+      "message": "out of interest, any reason you moved this back here (previously you\u0027d move it to be done after NewScript in the one case it applies).",
+      "revId": "b9ef9fa6e7a9b3fe666e0792ffbb014865fbdfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b05af7a_b7bc62d3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3196,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-18T12:31:19Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 3196,
+        "startChar": 42,
+        "endLine": 3196,
+        "endChar": 44
+      },
+      "revId": "b9ef9fa6e7a9b3fe666e0792ffbb014865fbdfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9156b2d_257444d2",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-18T12:31:19Z",
+      "side": 1,
+      "message": "Should this be private?",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 59
+      },
+      "revId": "b9ef9fa6e7a9b3fe666e0792ffbb014865fbdfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
