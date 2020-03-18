@@ -23,6 +23,7 @@ class Handle;
 class JSObject;
 template <typename T>
 class Vector;
+enum StepAction : int8_t;
 class WasmCompiledFrame;
 class WasmInstanceObject;
 
@@ -150,7 +151,7 @@ class DebugInfo {
 
   void SetBreakpoint(int func_index, int offset, Isolate* current_isolate);
 
-  void PrepareStep(Isolate*);
+  void PrepareStep(Isolate*, StepAction);
 
   void ClearStepping();
 

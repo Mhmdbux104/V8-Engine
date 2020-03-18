@@ -681,7 +681,7 @@ class DebugInfoImpl {
                                     current_isolate);
   }
 
-  void PrepareStep(Isolate* isolate) {
+  void PrepareStep(Isolate* isolate, StepAction action) {
     StackTraceFrameIterator it(isolate);
     DCHECK(!it.done());
     DCHECK(it.frame()->is_wasm_compiled());
@@ -698,7 +698,9 @@ class DebugInfoImpl {
 
   bool IsStepping(WasmCompiledFrame* frame) {
     DCHECK_IMPLIES(stepping_frame_ != NO_ID, flooded_function_index_ != -1);
-    return stepping_frame_ == frame->id();
+    Isolate* isolate = frame->wasm_instance().GetIsolate();
+    StepAction last_step_action = isolate->debug()->last_step_action();
+    return last_step_action != StepNext || stepping_frame_ == frame->id();
   }
 
   void RemoveDebugSideTables(Vector<WasmCode* const> codes) {
@@ -840,7 +842,9 @@ void DebugInfo::SetBreakpoint(int func_index, int offset,
   impl_->SetBreakpoint(func_index, offset, current_isolate);
 }
 
-void DebugInfo::PrepareStep(Isolate* isolate) { impl_->PrepareStep(isolate); }
+void DebugInfo::PrepareStep(Isolate* isolate, StepAction action) {
+  impl_->PrepareStep(isolate, action);
+}
 
 void DebugInfo::ClearStepping() { impl_->ClearStepping(); }
 
