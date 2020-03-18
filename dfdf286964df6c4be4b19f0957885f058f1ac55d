@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d835afe_f0322b49",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-18T10:57:38Z",
+      "side": 1,
+      "message": ", instead just re-executing the JumpLoop to jump to the correct bytecode.",
+      "range": {
+        "startLine": 1007,
+        "startChar": 60,
+        "endLine": 1007,
+        "endChar": 61
+      },
+      "revId": "dfdf286964df6c4be4b19f0957885f058f1ac55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f4f1f4a_ce246f42",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-18T10:57:38Z",
+      "side": 1,
+      "message": "delete \"by one\"",
+      "range": {
+        "startLine": 1072,
+        "startChar": 21,
+        "endLine": 1072,
+        "endChar": 28
+      },
+      "revId": "dfdf286964df6c4be4b19f0957885f058f1ac55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c66f059_9a68b369",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-18T10:57:38Z",
+      "side": 1,
+      "message": "to skip the wide / extra-wide prefix bytecode.",
+      "range": {
+        "startLine": 1072,
+        "startChar": 58,
+        "endLine": 1072,
+        "endChar": 79
+      },
+      "revId": "dfdf286964df6c4be4b19f0957885f058f1ac55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
