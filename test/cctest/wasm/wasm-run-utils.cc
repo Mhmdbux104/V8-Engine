@@ -16,6 +16,21 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
+template <>
+void AppendSingle(std::vector<byte>* code, WasmOpcode op) {
+  // Specialization AppendSingle to WasmOpcode to handle multiple bytes. With
+  // this, we do not need to separately append the prefix byte.
+  int opcode = static_cast<int>(op);
+  std::vector<byte> v;
+  while (opcode != 0) {
+    v.push_back(opcode & 0xff);
+    opcode = opcode >> 8;
+  }
+  for (auto rit = v.rbegin(); rit != v.rend(); ++rit) {
+    code->push_back(*rit);
+  }
+}
+
 TestingModuleBuilder::TestingModuleBuilder(
     Zone* zone, ManuallyImportedJSFunction* maybe_import, ExecutionTier tier,
     RuntimeExceptionSupport exception_support, LowerSimd lower_simd)
