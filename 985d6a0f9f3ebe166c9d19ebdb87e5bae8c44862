@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c2d8381_0ec61411",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-18T19:50:17Z",
+      "side": 1,
+      "message": "Now that this never returns Nothing, the return type can be a plain uint32_t.\nAlso, let\u0027s add a comment explaining why it\u0027s safe not to have checks, roughly: \"We need no type/range checks because this is only called for {args} where we have performed a signature check via {VerifyEvaluatorInterface}.\"",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 17
+      },
+      "revId": "985d6a0f9f3ebe166c9d19ebdb87e5bae8c44862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74b3d29c_4297fa5d",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-18T19:50:17Z",
+      "side": 1,
+      "message": "Let\u0027s make this `!entry_point_obj-\u003eIsWasmExportedFunction()` to make the following cast safe. (Evaluator modules could theoretically export a non-function under this name, right?)",
+      "range": {
+        "startLine": 228,
+        "startChar": 31,
+        "endLine": 228,
+        "endChar": 61
+      },
+      "revId": "985d6a0f9f3ebe166c9d19ebdb87e5bae8c44862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09b8aa37_32dd2991",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-18T19:50:17Z",
+      "side": 1,
+      "message": "More like an invalid result, no? We get here if we found a bunch of non-zero bytes but no terminating zero-byte, indicating a string length overflow or some random output that wasn\u0027t a string at all.",
+      "range": {
+        "startLine": 258,
+        "startChar": 48,
+        "endLine": 258,
+        "endChar": 50
+      },
+      "revId": "985d6a0f9f3ebe166c9d19ebdb87e5bae8c44862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03f3517e_e918edc4",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-18T19:50:17Z",
+      "side": 1,
+      "message": "nit: \"AddImport\"",
+      "range": {
+        "startLine": 119,
+        "startChar": 11,
+        "endLine": 119,
+        "endChar": 20
+      },
+      "revId": "985d6a0f9f3ebe166c9d19ebdb87e5bae8c44862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "945b2d9b_37fe5870",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-18T19:50:17Z",
+      "side": 1,
+      "message": "nit: \"result\", and \"error\" below.",
+      "range": {
+        "startLine": 151,
+        "startChar": 23,
+        "endLine": 151,
+        "endChar": 29
+      },
+      "revId": "985d6a0f9f3ebe166c9d19ebdb87e5bae8c44862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f4a63cd_e0f87a62",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-18T19:50:17Z",
+      "side": 1,
+      "message": "nit: \"break_handler\". Again several times below.",
+      "range": {
+        "startLine": 247,
+        "startChar": 19,
+        "endLine": 247,
+        "endChar": 31
+      },
+      "revId": "985d6a0f9f3ebe166c9d19ebdb87e5bae8c44862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

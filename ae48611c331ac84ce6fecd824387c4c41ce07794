@@ -754,6 +754,30 @@
     },
     {
       "key": {
+        "uuid": "4800f24d_e24caf9f",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-18T19:50:17Z",
+      "side": 1,
+      "message": "My point is that all existing tests are calling .ToChecked() on it, and also EvaluationResult contains two fields which again are both Maybes. I don\u0027t think the \"maybe of maybes\" duplication is necessary. Right now you have the invariant \"if result() is not Nothing, then exactly one of its fields is not Nothing\"; and you could just as well have \"at most one of the fields of result() is non-Nothing; both are Nothing if the breakpoint wasn\u0027t hit\".",
+      "parentUuid": "6a6fecc9_f3ec5b32",
+      "range": {
+        "startLine": 168,
+        "startChar": 2,
+        "endLine": 168,
+        "endChar": 7
+      },
+      "revId": "ae48611c331ac84ce6fecd824387c4c41ce07794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5bd84b19_7b402f21",
         "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
         "patchSetId": 10
