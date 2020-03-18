@@ -3856,7 +3856,7 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
   DCHECK_EQ(IrOpcode::kJSCall, node->opcode());
   CallParameters const& p = CallParametersOf(node->op());
   Node* target = NodeProperties::GetValueInput(node, 0);
-  Node* control = NodeProperties::GetControlInput(node);
+  // Node* control = NodeProperties::GetControlInput(node);
   Node* effect = NodeProperties::GetEffectInput(node);
   size_t arity = p.arity();
   DCHECK_LE(2u, arity);
@@ -3978,10 +3978,10 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
   ProcessedFeedback const& feedback =
       broker()->GetFeedbackForCall(p.feedback());
   if (feedback.IsInsufficient()) {
-    return ReduceSoftDeoptimize(
-        node, DeoptimizeReason::kInsufficientTypeFeedbackForCall);
+    return NoChange();
   }
 
+#if 0
   base::Optional<HeapObjectRef> feedback_target = feedback.AsCall().target();
   if (feedback_target.has_value() && feedback_target->map().is_callable()) {
     Node* target_function = jsgraph()->Constant(*feedback_target);
@@ -4026,6 +4026,7 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
       return reduction.Changed() ? reduction : Changed(node);
     }
   }
+#endif
   return NoChange();
 }
 
@@ -4417,8 +4418,7 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
     ProcessedFeedback const& feedback =
         broker()->GetFeedbackForCall(p.feedback());
     if (feedback.IsInsufficient()) {
-      return ReduceSoftDeoptimize(
-          node, DeoptimizeReason::kInsufficientTypeFeedbackForConstruct);
+      return NoChange();
     }
 
     base::Optional<HeapObjectRef> feedback_target = feedback.AsCall().target();
