@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9c92da7_4b745695",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2138,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-03-18T19:54:12Z",
+      "side": 1,
+      "message": "The convention is usually to add comments when choosing masks, could you add comments here and below?",
+      "revId": "5ae56b8b007e658c4b2a9871f575926d0f34c300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
