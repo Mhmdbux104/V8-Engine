@@ -22,6 +22,76 @@
       "revId": "5e28110fdb8c36f2dc3871ca5a35d5b2d6e5de18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17fdee51_09f51cde",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-03-19T11:26:53Z",
+      "side": 1,
+      "message": "I don\u0027t have a preference here. Either way sgtm.",
+      "parentUuid": "44a03f49_cf939dca",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 12
+      },
+      "revId": "5e28110fdb8c36f2dc3871ca5a35d5b2d6e5de18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3903104_b122b400",
+        "filename": "include/cppgc/cppgc.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-03-19T11:26:53Z",
+      "side": 1,
+      "message": "v8/include is for header files only.\nCan this file be move in src/api?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 62
+      },
+      "revId": "5e28110fdb8c36f2dc3871ca5a35d5b2d6e5de18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44877e03_e6291d06",
+        "filename": "include/cppgc/finalizer-trait.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-03-19T11:26:53Z",
+      "side": 1,
+      "message": "How about adding a comment with a warning that this header file is unstable and should not be used?\nOr maybe add README.md for the whole folder.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 40
+      },
+      "revId": "5e28110fdb8c36f2dc3871ca5a35d5b2d6e5de18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
