@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "5bb16903_a3f39907",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-03-19T16:20:55Z",
+      "side": 1,
+      "message": "My original thought would be to have the WasmOpcode already be LEB-encoded bytes. Not sure if that is a good idea or not.\nMy original \"fix\" chose LEB-encoded bytes (https://crrev.com/c/2077953), but I can see it working for the other way too.\n\nA funny thing will happen when we need opcode bigger than 0xff (ignore prefix byte). What will the opcode will look like, 0xfd100? That will make the check here a bit more involved: you need to figure out if the top 2 *set* bytes are prefix. And this while loop wouldn\u0027t work, since you might not shift by 8 all the time (e.g. for 0xfd100), unless we stipulate that opcode ints must be 0xfd0100.",
+      "parentUuid": "9e1b5cb5_a3689898",
+      "revId": "61d8d680d7ebc2eb874e1b598664d96cad0129b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28e39946_47d07db3",
         "filename": "test/cctest/wasm/wasm-run-utils.cc",
         "patchSetId": 2
