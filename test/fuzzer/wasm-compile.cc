@@ -312,6 +312,30 @@ class WasmGenerator {
     builder_->EmitWithPrefix(Op);
   }
 
+  template <WasmOpcode Op, ValueType::Kind... Args>
+  void simd_shuffle(DataRange* data) {
+    Generate<Args...>(data);
+    builder_->EmitWithPrefix(Op);
+
+    // If data is completely empty, we will emit an unhelpful series of 16 0s,
+    // but that shouldn't be the case, since we would have already bottomed out
+    // in the Generate<ValueType::kS128> case.
+    byte last_byte = 0;
+    int required = kSimd128Size;
+    while (data->size()) {
+      last_byte = data->get<byte>();
+      // Immediates are in range 0 to 31 (inclusive), so EmitI32V will emit a
+      // single byte.
+      builder_->EmitI32V(static_cast<uint32_t>(last_byte % 32));
+      required--;
+    }
+
+    while (required--) {
+      // Ran out of data ,but need more immediates, emit last_byte.
+      builder_->EmitI32V(static_cast<uint32_t>(last_byte % 32));
+    }
+  }
+
   void drop(DataRange* data) {
     Generate(GetValueType(data), data);
     builder_->Emit(kExprDrop);
@@ -1164,6 +1188,9 @@ void WasmGenerator::Generate<ValueType::kS128>(DataRange* data) {
                               ValueType::kS128>,
       &WasmGenerator::simd_op<kExprF64x2Add, ValueType::kS128,
                               ValueType::kS128>,
+
+      &WasmGenerator::simd_shuffle<kExprS8x16Shuffle, ValueType::kS128,
+                                   ValueType::kS128>,
 
       &WasmGenerator::memop<kExprS128LoadMem>};
 
