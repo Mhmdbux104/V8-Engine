@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52f34535_c63b503a",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-03-19T05:25:15Z",
+      "side": 1,
+      "message": "I am not sure 100% I understand why we removed the return here. Could you please elaborate a bit (just for my understanding) :)\n\nWhat I think I got: We do a step in the wasm module, but if that step \"steps\" out of wasm we don\u0027t just wanna keep running but break in the next thing we step into (wasm or js)?",
+      "range": {
+        "startLine": 1057,
+        "startChar": 4,
+        "endLine": 1057,
+        "endChar": 5
+      },
+      "revId": "7da0c56866caec51a261f2274550ebaae92c6f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
