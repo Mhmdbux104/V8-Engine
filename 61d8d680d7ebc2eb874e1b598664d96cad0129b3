@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "c38b3c39_4fbf6a5b",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-03-19T17:29:00Z",
+      "side": 1,
+      "message": "Also agree that the WasmOpcode should hold the decoded opcode, and I would expect that these would be decoded using a decoder helper function the way we do for other LEB encoded values like immediates.",
+      "parentUuid": "fc4e89db_6193bf0e",
+      "revId": "61d8d680d7ebc2eb874e1b598664d96cad0129b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28e39946_47d07db3",
         "filename": "test/cctest/wasm/wasm-run-utils.cc",
         "patchSetId": 2
