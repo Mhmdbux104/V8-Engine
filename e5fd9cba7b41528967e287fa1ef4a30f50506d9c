@@ -16,6 +16,24 @@
       "revId": "e5fd9cba7b41528967e287fa1ef4a30f50506d9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0db3b4a_22305325",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-03-19T14:10:22Z",
+      "side": 1,
+      "message": "Looks like the last three lines of the commit message had their order reversed? I have no idea how I managed that. Still getting the hang of gerrit.",
+      "parentUuid": "f7028ff6_7a413609",
+      "revId": "e5fd9cba7b41528967e287fa1ef4a30f50506d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
