@@ -554,8 +554,11 @@ DebugInfo::SideEffectState BuiltinGetSideEffectState(Builtins::Name id) {
     case Builtins::kTypedArrayPrototypeByteOffset:
     case Builtins::kTypedArrayPrototypeLength:
     case Builtins::kTypedArrayPrototypeEntries:
+    case Builtins::kTorqueTypedArrayPrototypeEntries:
     case Builtins::kTypedArrayPrototypeKeys:
+    case Builtins::kTorqueTypedArrayPrototypeKeys:
     case Builtins::kTypedArrayPrototypeValues:
+    case Builtins::kTorqueTypedArrayPrototypeValues:
     case Builtins::kTypedArrayPrototypeFind:
     case Builtins::kTypedArrayPrototypeFindIndex:
     case Builtins::kTypedArrayPrototypeIncludes:

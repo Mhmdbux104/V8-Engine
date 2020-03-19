@@ -3297,16 +3297,23 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                         Builtins::kTypedArrayPrototypeToStringTag, true);
 
     // Install "keys", "values" and "entries" methods on the {prototype}.
-    InstallFunctionWithBuiltinId(isolate_, prototype, "entries",
-                                 Builtins::kTypedArrayPrototypeEntries, 0,
-                                 true);
+    InstallFunctionWithBuiltinId(
+        isolate_, prototype, "entries",
+        FLAG_new_torque_builtins ? Builtins::kTorqueTypedArrayPrototypeEntries
+                                 : Builtins::kTypedArrayPrototypeEntries,
+        0, true);
 
     InstallFunctionWithBuiltinId(isolate_, prototype, "keys",
-                                 Builtins::kTypedArrayPrototypeKeys, 0, true);
+                                 FLAG_new_torque_builtins
+                                     ? Builtins::kTorqueTypedArrayPrototypeKeys
+                                     : Builtins::kTypedArrayPrototypeKeys,
+                                 0, true);
 
     Handle<JSFunction> values = InstallFunctionWithBuiltinId(
-        isolate_, prototype, "values", Builtins::kTypedArrayPrototypeValues, 0,
-        true);
+        isolate_, prototype, "values",
+        FLAG_new_torque_builtins ? Builtins::kTorqueTypedArrayPrototypeValues
+                                 : Builtins::kTypedArrayPrototypeValues,
+        0, true);
     JSObject::AddProperty(isolate_, prototype, factory->iterator_symbol(),
                           values, DONT_ENUM);
 

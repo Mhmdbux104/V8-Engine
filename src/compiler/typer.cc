@@ -1692,8 +1692,11 @@ Type Typer::Visitor::JSCallTyper(Type fun, Typer* t) {
     case Builtins::kArrayPrototypeKeys:
     case Builtins::kArrayPrototypeValues:
     case Builtins::kTypedArrayPrototypeEntries:
+    case Builtins::kTorqueTypedArrayPrototypeEntries:
     case Builtins::kTypedArrayPrototypeKeys:
+    case Builtins::kTorqueTypedArrayPrototypeKeys:
     case Builtins::kTypedArrayPrototypeValues:
+    case Builtins::kTorqueTypedArrayPrototypeValues:
     case Builtins::kArrayIteratorPrototypeNext:
     case Builtins::kMapIteratorPrototypeNext:
     case Builtins::kSetIteratorPrototypeNext:

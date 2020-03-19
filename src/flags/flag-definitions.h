@@ -397,6 +397,7 @@ DEFINE_BOOL(feedback_normalization, false,
 // TODO(jkummerow): This currently adds too much load on the stub cache.
 DEFINE_BOOL_READONLY(internalize_on_the_fly, true,
                      "internalize string keys for generic keyed ICs on the fly")
+DEFINE_BOOL(new_torque_builtins, true, "Use new Torque builtin implementations")
 
 // Flag for one shot optimiztions.
 DEFINE_BOOL(enable_one_shot_optimization, false,
