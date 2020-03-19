@@ -310,6 +310,7 @@ Handle<Context> Bootstrapper::CreateEnvironment(
     v8::ExtensionConfiguration* extensions, size_t context_snapshot_index,
     v8::DeserializeEmbedderFieldsCallback embedder_fields_deserializer,
     v8::MicrotaskQueue* microtask_queue) {
+  // printf("Bootstrapper::CreateEnvironment\n");
   HandleScope scope(isolate_);
   Handle<Context> env;
   {

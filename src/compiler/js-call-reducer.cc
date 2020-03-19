@@ -833,7 +833,7 @@ class PromiseBuiltinReducerAssembler : public JSCallReducerAssembler {
     return AddNode<JSFunction>(graph()->NewNode(
         javascript()->CreateClosure(shared.object(),
                                     isolate()->factory()->many_closures_cell(),
-                                    callable.code()),
+                                    callable.code(), kManyClosuresCellIndex),
         context, effect(), control()));
   }
 
@@ -3873,6 +3873,11 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
     return NoChange();
   }
 
+  // In native-context-independent mode it doesn't make sense to deopt on
+  // insufficient feedback. We will collect feedback ourselves.
+  // TODO(v8:8888): If possible, reenable call reductions.
+  if (broker()->is_native_context_independent()) return NoChange();
+
   ProcessedFeedback const& feedback =
       broker()->GetFeedbackForCall(p.feedback());
   if (feedback.IsInsufficient()) {
@@ -4287,7 +4292,10 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
   Node* effect = NodeProperties::GetEffectInput(node);
   Node* control = NodeProperties::GetControlInput(node);
 
-  if (p.feedback().IsValid()) {
+  // In native-context-independent mode it doesn't make sense to deopt on
+  // insufficient feedback. We will collect feedback ourselves.
+  // TODO(v8:8888): If possible, reenable call reductions.
+  if (p.feedback().IsValid() && !broker()->is_native_context_independent()) {
     ProcessedFeedback const& feedback =
         broker()->GetFeedbackForCall(p.feedback());
     if (feedback.IsInsufficient()) {
@@ -6094,10 +6102,10 @@ Node* JSCallReducer::CreateClosureFromBuiltinSharedFunctionInfo(
   DCHECK(shared.HasBuiltinId());
   Callable const callable = Builtins::CallableFor(
       isolate(), static_cast<Builtins::Name>(shared.builtin_id()));
-  return graph()->NewNode(
-      javascript()->CreateClosure(
-          shared.object(), factory()->many_closures_cell(), callable.code()),
-      context, effect, control);
+  return graph()->NewNode(javascript()->CreateClosure(
+                              shared.object(), factory()->many_closures_cell(),
+                              callable.code(), kManyClosuresCellIndex),
+                          context, effect, control);
 }
 
 // ES section #sec-promise.prototype.finally

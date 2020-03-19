@@ -853,6 +853,7 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       break;
 
     case IrOpcode::kJSStackCheck:
+    case IrOpcode::kMaybeTriggerReoptimization:
     case IrOpcode::kJSDebugger:
       CheckNotTyped(node);
       break;

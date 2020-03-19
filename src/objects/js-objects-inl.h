@@ -584,8 +584,8 @@ void JSFunction::ClearOptimizedCodeSlot(const char* reason) {
 
 void JSFunction::SetOptimizationMarker(OptimizationMarker marker) {
   DCHECK(has_feedback_vector());
-  DCHECK(ChecksOptimizationMarker());
-  DCHECK(!HasOptimizedCode());
+  // DCHECK(ChecksOptimizationMarker());
+  // DCHECK(!HasOptimizedCode());
 
   feedback_vector().SetOptimizationMarker(marker);
 }

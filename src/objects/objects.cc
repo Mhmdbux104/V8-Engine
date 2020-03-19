@@ -4961,6 +4961,7 @@ void SharedFunctionInfo::Init(ReadOnlyRoots ro_roots, int unique_id) {
   // All flags default to false or 0, except ConstructAsBuiltinBit just because
   // we're using the kIllegal builtin.
   set_flags(ConstructAsBuiltinBit::encode(true));
+  set_baseline_code(ro_roots.undefined_value());
 
   UpdateFunctionMapIndex();
 

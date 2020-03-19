@@ -404,11 +404,12 @@ Handle<FeedbackVector> Factory::NewFeedbackVector(
   vector->set_length(length);
   vector->set_invocation_count(0);
   vector->set_profiler_ticks(0);
-  vector->clear_padding();
+  vector->set_reoptimization_countdown(0);
   vector->set_closure_feedback_cell_array(*closure_feedback_cell_array);
 
   // TODO(leszeks): Initialize based on the feedback metadata.
   MemsetTagged(ObjectSlot(vector->slots_start()), *undefined_value(), length);
+
   return vector;
 }
 
@@ -1883,6 +1884,15 @@ Handle<JSFunction> Factory::NewFunction(Handle<Map> map,
   function->initialize_elements();
   function->set_shared(*info);
   function->set_code(info->GetCode());
+  bool have_baseline_code =
+      function->code().is_interpreter_trampoline_builtin() &&
+      info->baseline_code().IsCode();
+  if (have_baseline_code) {
+    if (FLAG_trace_turbo_nci) printf("SFI %p NewFunction have_baseline: '%s'\n", reinterpret_cast<void*>(info->ptr()), info->DebugName().ToCString().get());
+    function->set_code(Code::cast(info->baseline_code()));
+  } else {
+    if (FLAG_trace_turbo_nci) printf("SFI %p NewFunction no_baseline: '%s'\n", reinterpret_cast<void*>(info->ptr()), info->DebugName().ToCString().get());
+  }
   function->set_context(*context);
   function->set_raw_feedback_cell(*many_closures_cell());
   int header_size;
@@ -1893,6 +1903,9 @@ Handle<JSFunction> Factory::NewFunction(Handle<Map> map,
     header_size = JSFunction::kSizeWithoutPrototype;
   }
   InitializeJSObjectBody(function, map, header_size);
+  if (have_baseline_code) {
+    JSFunction::EnsureFeedbackVector(function);
+  }
   return function;
 }
 
@@ -2087,6 +2100,16 @@ Handle<JSFunction> Factory::NewFunctionFromSharedFunctionInfo(
     FeedbackVector::cast(feedback_cell->value())
         .EvictOptimizedCodeMarkedForDeoptimization(
             *info, "new function from shared function info");
+
+    if (FeedbackVector::cast(feedback_cell->value()).has_optimized_code()) {
+      // TODO: Fix this.
+      // Set the optimized code immediately to ensure we properly go there.
+      // Baseline code doesn't yet have a mechanism to tier up early if
+      // optimized code exists.
+      if (FLAG_trace_turbo_nci) printf("Trigger immediate tier-up\n");
+      result->set_code(
+          FeedbackVector::cast(feedback_cell->value()).optimized_code());
+    }
   }
   result->set_raw_feedback_cell(*feedback_cell);
 

@@ -88,6 +88,25 @@ Node* JSGraph::NumberConstant(double value) {
 }
 
 Node* JSGraph::HeapConstant(Handle<HeapObject> value) {
+#ifdef DEBUG
+#if false  // Disabled now that the flag no longer means all code is NCI.
+  if (FLAG_turbo_nci) {
+    // Code::IsNativeContextIndependent.
+    AllowHandleDereference deref;
+    HeapObject o = *value;
+    RootIndex index0;
+    int index1;
+    bool is_allowed = isolate()->roots_table().IsRootHandle(value, &index0) ||
+                      isolate()->builtins()->IsBuiltinHandle(value, &index1) ||
+                      o.IsString() || o.IsScopeInfo() || o.IsHeapNumber() ||
+                      o.IsSharedFunctionInfo() ||
+                      o.IsArrayBoilerplateDescription();
+    if (!is_allowed) value->Print();
+    CHECK(is_allowed);
+  }
+#endif
+#endif  // DEBUG
+
   Node** loc = cache_.FindHeapConstant(value);
   if (*loc == nullptr) {
     *loc = graph()->NewNode(common()->HeapConstant(value));

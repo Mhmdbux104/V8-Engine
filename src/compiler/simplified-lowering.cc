@@ -3605,6 +3605,7 @@ class RepresentationSelector {
       case IrOpcode::kStaticAssert:
         return VisitUnop(node, UseInfo::Any(), MachineRepresentation::kTagged);
       case IrOpcode::kAssertType:
+      case IrOpcode::kMaybeTriggerReoptimization:
         return VisitUnop(node, UseInfo::AnyTagged(),
                          MachineRepresentation::kTagged);
       default:

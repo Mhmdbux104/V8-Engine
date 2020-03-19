@@ -94,6 +94,37 @@ RUNTIME_FUNCTION(Runtime_CompileOptimized_NotConcurrent) {
   return function->code();
 }
 
+RUNTIME_FUNCTION(Runtime_ReoptimizeFunctionOnNextCall) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(JSFunction, function, 0);
+  CONVERT_ARG_HANDLE_CHECKED(FeedbackVector, vector, 1);
+
+  if (vector->has_optimized_code()) {
+    // TODO: Fix this.
+    // Set the optimized code immediately to ensure we properly go there.
+    // Baseline code doesn't yet have a mechanism to tier up early if
+    // optimized code exists.
+    printf("Reoptimize with available opt code\n");
+    function->set_code(vector->optimized_code());
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
+
+  StackLimitCheck check(isolate);
+  if (check.JsHasOverflowed(kStackSpaceRequiredForCompilation * KB)) {
+    return isolate->StackOverflow();
+  }
+
+  if (FLAG_trace_opt) {
+    PrintF("[marking ");
+    function->ShortPrint();
+    PrintF(" for reoptimization]\n");
+  }
+
+  CHECK(Compiler::CompileReoptimized(function));
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
 RUNTIME_FUNCTION(Runtime_EvictOptimizedCodeSlot) {
   SealHandleScope scope(isolate);
   DCHECK_EQ(1, args.length());

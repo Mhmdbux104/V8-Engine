@@ -194,11 +194,11 @@ class RegisterAllocationData final : public ZoneObject {
   // regular code (kSpillAtDefinition).
   enum SpillMode { kSpillAtDefinition, kSpillDeferred };
 
-  bool is_turbo_control_flow_aware_allocation() const {
+  bool turbo_control_flow_aware_allocation() const {
     return flags_ & RegisterAllocationFlag::kTurboControlFlowAwareAllocation;
   }
 
-  bool is_turbo_preprocess_ranges() const {
+  bool turbo_preprocess_ranges() const {
     return flags_ & RegisterAllocationFlag::kTurboPreprocessRanges;
   }
 
@@ -941,7 +941,7 @@ class V8_EXPORT_PRIVATE TopLevelLiveRange final : public LiveRange {
   int GetMaxChildCount() const { return last_child_id_ + 1; }
 
   bool IsSpilledOnlyInDeferredBlocks(const RegisterAllocationData* data) const {
-    if (data->is_turbo_control_flow_aware_allocation()) {
+    if (data->turbo_control_flow_aware_allocation()) {
       return spill_type() == SpillType::kDeferredSpillRange;
     }
     return spilled_in_deferred_blocks_;
@@ -1166,7 +1166,7 @@ class LiveRangeBuilder final : public ZoneObject {
         spill_mode);
   }
   SpillMode SpillModeForBlock(const InstructionBlock* block) const {
-    if (data()->is_turbo_control_flow_aware_allocation()) {
+    if (data()->turbo_control_flow_aware_allocation()) {
       return block->IsDeferred() ? SpillMode::kSpillDeferred
                                  : SpillMode::kSpillAtDefinition;
     }

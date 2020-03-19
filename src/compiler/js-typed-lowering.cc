@@ -35,6 +35,16 @@ class JSBinopReduction final {
   JSBinopReduction(JSTypedLowering* lowering, Node* node)
       : lowering_(lowering), node_(node) {}
 
+  CompareOperationHint CompareOperationHintOf(const Operator* op) {
+    const FeedbackParameter& p = FeedbackParameterOf(op);
+    return lowering_->broker()->GetFeedbackForCompareOperation(p.feedback());
+  }
+
+  BinaryOperationHint BinaryOperationHintOf(const Operator* op) {
+    const FeedbackParameter& p = FeedbackParameterOf(op);
+    return lowering_->broker()->GetFeedbackForBinaryOperation(p.feedback());
+  }
+
   bool GetCompareNumberOperationHint(NumberOperationHint* hint) {
     DCHECK_EQ(1, node_->op()->EffectOutputCount());
     switch (CompareOperationHintOf(node_->op())) {
@@ -443,7 +453,7 @@ Reduction JSTypedLowering::ReduceJSBitwiseNot(Node* node) {
   if (input_type.Is(Type::PlainPrimitive())) {
     // JSBitwiseNot(x) => NumberBitwiseXor(ToInt32(x), -1)
     node->InsertInput(graph()->zone(), 1, jsgraph()->SmiConstant(-1));
-    NodeProperties::ChangeOp(node, javascript()->BitwiseXor());
+    NodeProperties::ChangeOp(node, javascript()->BitwiseXor(FeedbackSource()));
     JSBinopReduction r(this, node);
     r.ConvertInputsToNumber();
     r.ConvertInputsToUI32(kSigned, kSigned);
@@ -458,7 +468,7 @@ Reduction JSTypedLowering::ReduceJSDecrement(Node* node) {
   if (input_type.Is(Type::PlainPrimitive())) {
     // JSDecrement(x) => NumberSubtract(ToNumber(x), 1)
     node->InsertInput(graph()->zone(), 1, jsgraph()->OneConstant());
-    NodeProperties::ChangeOp(node, javascript()->Subtract());
+    NodeProperties::ChangeOp(node, javascript()->Subtract(FeedbackSource()));
     JSBinopReduction r(this, node);
     r.ConvertInputsToNumber();
     DCHECK_EQ(simplified()->NumberSubtract(), r.NumberOp());
@@ -473,8 +483,7 @@ Reduction JSTypedLowering::ReduceJSIncrement(Node* node) {
   if (input_type.Is(Type::PlainPrimitive())) {
     // JSIncrement(x) => NumberAdd(ToNumber(x), 1)
     node->InsertInput(graph()->zone(), 1, jsgraph()->OneConstant());
-    BinaryOperationHint hint = BinaryOperationHint::kAny;  // Dummy.
-    NodeProperties::ChangeOp(node, javascript()->Add(hint));
+    NodeProperties::ChangeOp(node, javascript()->Add(FeedbackSource()));
     JSBinopReduction r(this, node);
     r.ConvertInputsToNumber();
     DCHECK_EQ(simplified()->NumberAdd(), r.NumberOp());
@@ -489,7 +498,7 @@ Reduction JSTypedLowering::ReduceJSNegate(Node* node) {
   if (input_type.Is(Type::PlainPrimitive())) {
     // JSNegate(x) => NumberMultiply(ToNumber(x), -1)
     node->InsertInput(graph()->zone(), 1, jsgraph()->SmiConstant(-1));
-    NodeProperties::ChangeOp(node, javascript()->Multiply());
+    NodeProperties::ChangeOp(node, javascript()->Multiply(FeedbackSource()));
     JSBinopReduction r(this, node);
     r.ConvertInputsToNumber();
     return r.ChangeToPureOperator(r.NumberOp(), Type::Number());
@@ -498,6 +507,10 @@ Reduction JSTypedLowering::ReduceJSNegate(Node* node) {
 }
 
 Reduction JSTypedLowering::ReduceJSAdd(Node* node) {
+  // TODO: Do the lowering, but collect feedback. Same for other compare and
+  // binary ops.
+  if (broker()->is_native_context_independent()) return NoChange();
+
   JSBinopReduction r(this, node);
   if (r.BothInputsAre(Type::Number())) {
     // JSAdd(x:number, y:number) => NumberAdd(x, y)
@@ -526,8 +539,12 @@ Reduction JSTypedLowering::ReduceJSAdd(Node* node) {
   }
 
   // Always bake in String feedback into the graph.
-  if (BinaryOperationHintOf(node->op()) == BinaryOperationHint::kString) {
-    r.CheckInputsToString();
+  {
+    const FeedbackParameter& p = FeedbackParameterOf(node->op());
+    if (broker()->GetFeedbackForBinaryOperation(p.feedback()) ==
+        BinaryOperationHint::kString) {
+      r.CheckInputsToString();
+    }
   }
 
   // Strength-reduce concatenation of empty strings if both sides are
@@ -631,7 +648,13 @@ Reduction JSTypedLowering::ReduceJSAdd(Node* node) {
   }
 
   // We never get here when we had String feedback.
-  DCHECK_NE(BinaryOperationHint::kString, BinaryOperationHintOf(node->op()));
+#ifdef DEBUG
+  {
+    const FeedbackParameter& p = FeedbackParameterOf(node->op());
+    DCHECK_NE(BinaryOperationHint::kString,
+              broker()->GetFeedbackForBinaryOperation(p.feedback()));
+  }
+#endif
   if (r.OneInputIs(Type::String())) {
     StringAddFlags flags = STRING_ADD_CHECK_NONE;
     if (!r.LeftInputIs(Type::String())) {
@@ -664,6 +687,10 @@ Reduction JSTypedLowering::ReduceJSAdd(Node* node) {
 }
 
 Reduction JSTypedLowering::ReduceNumberBinop(Node* node) {
+  // TODO: Do the lowering, but collect feedback. Same for other compare and
+  // binary ops.
+  if (broker()->is_native_context_independent()) return NoChange();
+
   JSBinopReduction r(this, node);
   if (r.BothInputsAre(Type::PlainPrimitive())) {
     r.ConvertInputsToNumber();
@@ -673,6 +700,10 @@ Reduction JSTypedLowering::ReduceNumberBinop(Node* node) {
 }
 
 Reduction JSTypedLowering::ReduceInt32Binop(Node* node) {
+  // TODO: Do the lowering, but collect feedback. Same for other compare and
+  // binary ops.
+  if (broker()->is_native_context_independent()) return NoChange();
+
   JSBinopReduction r(this, node);
   if (r.BothInputsAre(Type::PlainPrimitive())) {
     r.ConvertInputsToNumber();
@@ -683,6 +714,10 @@ Reduction JSTypedLowering::ReduceInt32Binop(Node* node) {
 }
 
 Reduction JSTypedLowering::ReduceUI32Shift(Node* node, Signedness signedness) {
+  // TODO: Do the lowering, but collect feedback. Same for other compare and
+  // binary ops.
+  if (broker()->is_native_context_independent()) return NoChange();
+
   JSBinopReduction r(this, node);
   if (r.BothInputsAre(Type::PlainPrimitive())) {
     r.ConvertInputsToNumber();
@@ -695,6 +730,10 @@ Reduction JSTypedLowering::ReduceUI32Shift(Node* node, Signedness signedness) {
 }
 
 Reduction JSTypedLowering::ReduceJSComparison(Node* node) {
+  // TODO: Do the lowering, but collect feedback. Same for other compare and
+  // binary ops.
+  if (broker()->is_native_context_independent()) return NoChange();
+
   JSBinopReduction r(this, node);
   if (r.BothInputsAre(Type::String())) {
     // If both inputs are definitely strings, perform a string comparison.

@@ -379,6 +379,8 @@ class SharedFunctionInfo : public HeapObject {
   inline HeapObject script() const;
   inline void set_script(HeapObject script);
 
+  DECL_ACCESSORS(baseline_code, HeapObject)
+
   // True if the underlying script was parsed and compiled in REPL mode.
   inline bool is_repl_mode() const;
 

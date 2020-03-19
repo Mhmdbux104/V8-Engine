@@ -638,12 +638,23 @@ DEFINE_BOOL(turbo_rewrite_far_jumps, true,
 DEFINE_BOOL(
     stress_gc_during_compilation, false,
     "simulate GC/compiler thread race related to https://crbug.com/v8/8520")
+DEFINE_INT(turbo_reoptimization_delay, 30000,
+           "invocations and loop iterations until reoptimization")
 
 // Favor memory over execution speed.
 DEFINE_BOOL(optimize_for_size, false,
             "Enables optimizations which favor memory size over execution "
             "speed")
 DEFINE_VALUE_IMPLICATION(optimize_for_size, max_semi_space_size, 1)
+
+// Native-context-independent code.
+DEFINE_BOOL(turbo_nci, false,
+            "enable experimental native-context-independent compiler.")
+DEFINE_BOOL(turbo_nci_no_tierup, false,
+            "always generate NCI code instead of caching + tiering.")
+DEFINE_BOOL(print_nci_code, false, "print native context independent code.")
+DEFINE_BOOL(trace_turbo_nci, false, "tracing for native context independent code.")
+DEFINE_NEG_IMPLICATION(turbo_nci, turbo_inlining)
 
 #ifdef DISABLE_UNTRUSTED_CODE_MITIGATIONS
 #define V8_DEFAULT_UNTRUSTED_CODE_MITIGATIONS false

@@ -175,6 +175,16 @@ void SharedFunctionInfo::set_function_data(Object data, WriteBarrierMode mode) {
   CONDITIONAL_WRITE_BARRIER(*this, kFunctionDataOffset, data, mode);
 }
 
+HeapObject SharedFunctionInfo::baseline_code() const {
+  return HeapObject::cast(ACQUIRE_READ_FIELD(*this, kBaselineCodeOffset));
+}
+
+void SharedFunctionInfo::set_baseline_code(HeapObject v,
+                                           WriteBarrierMode mode) {
+  RELEASE_WRITE_FIELD(*this, kBaselineCodeOffset, v);
+  CONDITIONAL_WRITE_BARRIER(*this, kBaselineCodeOffset, v, mode);
+}
+
 int SharedFunctionInfo::function_token_position() const {
   int offset = raw_function_token_offset();
   if (offset == kFunctionTokenOutOfRange) {

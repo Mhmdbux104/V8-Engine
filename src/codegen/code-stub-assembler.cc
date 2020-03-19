@@ -261,6 +261,163 @@ void CodeStubAssembler::CollectCallFeedback(
   BIND(&feedback_done);
 }
 
+void CodeStubAssembler::CollectConstructFeedback(
+    TNode<Object> target, TNode<Context> context, TNode<Object> new_target,
+    TNode<HeapObject> maybe_feedback_vector, TNode<UintPtrT> slot_id,
+    compiler::CodeAssemblerParameterizedLabel<AllocationSite>*
+        if_construct_array,
+    Label* if_construct_generic) {
+  Label extra_checks(this, Label::kDeferred);
+
+  // If feedback_vector is not valid, then nothing to do.
+  GotoIf(IsUndefined(maybe_feedback_vector), if_construct_generic);
+
+  // Increment the call count.
+  TNode<FeedbackVector> feedback_vector = CAST(maybe_feedback_vector);
+  IncrementCallCount(feedback_vector, slot_id);
+
+  // TODO: This is very similar to CollectCallableFeedback, consider merging
+  // the two. Differences are allocation site / array construction handling,
+  // perhaps more.
+  // TODO: Merge with InterpreterAssembler::Construct
+
+  // Check if we have monomorphic {new_target} feedback already.
+  TNode<MaybeObject> feedback =
+      LoadFeedbackVectorSlot(feedback_vector, slot_id);
+  Branch(IsWeakReferenceToObject(feedback, new_target), if_construct_generic,
+         &extra_checks);
+
+  BIND(&extra_checks);
+  {
+    Label check_allocation_site(this), check_initialized(this),
+        initialize(this), mark_megamorphic(this);
+
+    // Check if it is a megamorphic {new_target}..
+    Comment("check if megamorphic");
+    TNode<BoolT> is_megamorphic = TaggedEqual(
+        feedback, HeapConstant(FeedbackVector::MegamorphicSentinel(isolate())));
+    GotoIf(is_megamorphic, if_construct_generic);
+
+    Comment("check if weak reference");
+    GotoIfNot(IsWeakOrCleared(feedback), &check_allocation_site);
+
+    // If the weak reference is cleared, we have a new chance to become
+    // monomorphic.
+    Comment("check if weak reference is cleared");
+    Branch(IsCleared(feedback), &initialize, &mark_megamorphic);
+
+    BIND(&check_allocation_site);
+    {
+      // Check if it is an AllocationSite.
+      Comment("check if allocation site");
+      TNode<HeapObject> strong_feedback = CAST(feedback);
+      GotoIfNot(IsAllocationSite(strong_feedback), &check_initialized);
+
+      // Make sure that {target} and {new_target} are the Array constructor.
+      TNode<Object> array_function = LoadContextElement(
+          LoadNativeContext(context), Context::ARRAY_FUNCTION_INDEX);
+      GotoIfNot(TaggedEqual(target, array_function), &mark_megamorphic);
+      GotoIfNot(TaggedEqual(new_target, array_function), &mark_megamorphic);
+      TNode<AllocationSite> allocation_site = CAST(strong_feedback);
+      Goto(if_construct_array, allocation_site);
+    }
+
+    BIND(&check_initialized);
+    {
+      // Check if it is uninitialized.
+      Comment("check if uninitialized");
+      TNode<BoolT> is_uninitialized =
+          TaggedEqual(feedback, UninitializedSymbolConstant());
+      Branch(is_uninitialized, &initialize, &mark_megamorphic);
+    }
+
+    BIND(&initialize);
+    {
+      Comment("check if function in same native context");
+      GotoIf(TaggedIsSmi(new_target), &mark_megamorphic);
+      // Check if the {new_target} is a JSFunction or JSBoundFunction
+      // in the current native context.
+      TVARIABLE(HeapObject, var_current, CAST(new_target));
+      Label loop(this, &var_current), done_loop(this);
+      Goto(&loop);
+      BIND(&loop);
+      {
+        Label if_boundfunction(this), if_function(this);
+        TNode<HeapObject> current = var_current.value();
+        TNode<Uint16T> current_instance_type = LoadInstanceType(current);
+        GotoIf(InstanceTypeEqual(current_instance_type, JS_BOUND_FUNCTION_TYPE),
+               &if_boundfunction);
+        Branch(InstanceTypeEqual(current_instance_type, JS_FUNCTION_TYPE),
+               &if_function, &mark_megamorphic);
+
+        BIND(&if_function);
+        {
+          // Check that the JSFunction {current} is in the current native
+          // context.
+          TNode<Context> current_context =
+              CAST(LoadObjectField(current, JSFunction::kContextOffset));
+          TNode<NativeContext> current_native_context =
+              LoadNativeContext(current_context);
+          Branch(
+              TaggedEqual(LoadNativeContext(context), current_native_context),
+              &done_loop, &mark_megamorphic);
+        }
+
+        BIND(&if_boundfunction);
+        {
+          // Continue with the [[BoundTargetFunction]] of {current}.
+          var_current = LoadObjectField<HeapObject>(
+              current, JSBoundFunction::kBoundTargetFunctionOffset);
+          Goto(&loop);
+        }
+      }
+      BIND(&done_loop);
+
+      // Create an AllocationSite if {target} and {new_target} refer
+      // to the current native context's Array constructor.
+      Label create_allocation_site(this), store_weak_reference(this);
+      GotoIfNot(TaggedEqual(target, new_target), &store_weak_reference);
+      TNode<Object> array_function = LoadContextElement(
+          LoadNativeContext(context), Context::ARRAY_FUNCTION_INDEX);
+      Branch(TaggedEqual(target, array_function), &create_allocation_site,
+             &store_weak_reference);
+
+      BIND(&create_allocation_site);
+      {
+        TNode<AllocationSite> allocation_site =
+            CreateAllocationSiteInFeedbackVector(feedback_vector, slot_id);
+        ReportFeedbackUpdate(feedback_vector, slot_id,
+                             "Construct:CreateAllocationSite");
+        Goto(if_construct_array, allocation_site);
+      }
+
+      BIND(&store_weak_reference);
+      {
+        StoreWeakReferenceInFeedbackVector(feedback_vector, slot_id,
+                                           CAST(new_target));
+        ReportFeedbackUpdate(feedback_vector, slot_id,
+                             "Construct:StoreWeakReference");
+        Goto(if_construct_generic);
+      }
+    }
+
+    BIND(&mark_megamorphic);
+    {
+      // MegamorphicSentinel is an immortal immovable object so
+      // write-barrier is not needed.
+      Comment("transition to megamorphic");
+      DCHECK(RootsTable::IsImmortalImmovable(RootIndex::kmegamorphic_symbol));
+      StoreFeedbackVectorSlot(
+          feedback_vector, slot_id,
+          HeapConstant(FeedbackVector::MegamorphicSentinel(isolate())),
+          SKIP_WRITE_BARRIER);
+      ReportFeedbackUpdate(feedback_vector, slot_id,
+                           "Construct:TransitionMegamorphic");
+      Goto(if_construct_generic);
+    }
+  }
+}
+
 void CodeStubAssembler::IncrementCallCount(
     TNode<FeedbackVector> feedback_vector, TNode<UintPtrT> slot_id) {
   Comment("increment call count");
@@ -9435,6 +9592,9 @@ void CodeStubAssembler::ReportFeedbackUpdate(
   // Reset profiler ticks.
   StoreObjectFieldNoWriteBarrier(
       feedback_vector, FeedbackVector::kProfilerTicksOffset, Int32Constant(0));
+  StoreObjectFieldNoWriteBarrier(feedback_vector,
+                                 FeedbackVector::kReoptimizationCountdownOffset,
+                                 Int32Constant(0));
 
 #ifdef V8_TRACE_FEEDBACK_UPDATES
   // Trace the update.

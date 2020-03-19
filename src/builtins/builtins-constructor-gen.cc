@@ -44,6 +44,33 @@ TF_BUILTIN(ConstructWithArrayLike, CallOrConstructBuiltinsAssembler) {
   CallOrConstructWithArrayLike(target, new_target, arguments_list, context);
 }
 
+TF_BUILTIN(Construct_WithFeedback, CallOrConstructBuiltinsAssembler) {
+  TNode<Object> target = CAST(Parameter(Descriptor::kTarget));
+  TNode<Object> new_target = CAST(Parameter(Descriptor::kNewTarget));
+  TNode<Int32T> argc =
+      UncheckedCast<Int32T>(Parameter(Descriptor::kActualArgumentsCount));
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<HeapObject> maybe_feedback_vector =
+      CAST(Parameter(Descriptor::kMaybeFeedbackVector));
+  TNode<Int32T> slot = UncheckedCast<Int32T>(Parameter(Descriptor::kSlot));
+
+  compiler::CodeAssemblerParameterizedLabel<AllocationSite> if_construct_array(
+      this, Label::kNonDeferred);
+  Label if_construct_generic(this);
+  CollectConstructFeedback(target, context, new_target, maybe_feedback_vector,
+                           Unsigned(ChangeInt32ToIntPtr(slot)),
+                           &if_construct_array, &if_construct_generic);
+
+  TNode<AllocationSite> dummy;
+  Bind(&if_construct_array, &dummy);
+  // TODO: We could construct the array directly here.
+  Goto(&if_construct_generic);
+
+  BIND(&if_construct_generic);
+  Callable callable = CodeFactory::Construct(isolate());
+  TailCallStub(callable, context, target, new_target, argc);
+}
+
 TF_BUILTIN(ConstructWithSpread, CallOrConstructBuiltinsAssembler) {
   TNode<Object> target = CAST(Parameter(Descriptor::kTarget));
   TNode<Object> new_target = CAST(Parameter(Descriptor::kNewTarget));
@@ -137,10 +164,31 @@ TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
   StoreObjectFieldNoWriteBarrier(result, JSFunction::kSharedFunctionInfoOffset,
                                  shared_function_info);
   StoreObjectFieldNoWriteBarrier(result, JSFunction::kContextOffset, context);
-  Handle<Code> lazy_builtin_handle =
-      isolate()->builtins()->builtin_handle(Builtins::kCompileLazy);
-  TNode<Code> lazy_builtin = HeapConstant(lazy_builtin_handle);
-  StoreObjectFieldNoWriteBarrier(result, JSFunction::kCodeOffset, lazy_builtin);
+
+  Label if_compile_lazy(this), if_have_baseline_code(this, Label::kDeferred),
+      out(this);
+  TNode<HeapObject> maybe_baseline_code = CAST(LoadObjectField(
+      shared_function_info, SharedFunctionInfo::kBaselineCodeOffset));
+  Branch(IsUndefined(maybe_baseline_code), &if_compile_lazy,
+         &if_have_baseline_code);
+
+  BIND(&if_have_baseline_code);
+  {
+    StoreObjectField(result, JSFunction::kCodeOffset, maybe_baseline_code);
+    Goto(&out);
+  }
+
+  BIND(&if_compile_lazy);
+  {
+    Handle<Code> lazy_builtin_handle =
+        isolate()->builtins()->builtin_handle(Builtins::kCompileLazy);
+    TNode<Code> lazy_builtin = HeapConstant(lazy_builtin_handle);
+    StoreObjectFieldNoWriteBarrier(result, JSFunction::kCodeOffset,
+                                   lazy_builtin);
+    Goto(&out);
+  }
+
+  BIND(&out);
   Return(result);
 }
 
@@ -689,6 +737,11 @@ TF_BUILTIN(ObjectConstructor, ConstructorBuiltinsAssembler) {
 
   BIND(&return_result);
   args.PopAndReturn(var_result.value());
+}
+
+TF_BUILTIN(CreateEmptyLiteralObject, ConstructorBuiltinsAssembler) {
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  Return(EmitCreateEmptyObjectLiteral(context));
 }
 
 // ES #sec-number-constructor

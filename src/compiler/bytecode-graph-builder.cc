@@ -167,6 +167,12 @@ class BytecodeGraphBuilder {
   void PrepareFrameState(Node* node, OutputFrameStateCombine combine,
                          BailoutId bailout_id);
 
+  // Returns the native context as a heap constant (this is the default
+  // behavior) or loads the native context from the current context (used when
+  // generating native-context-independent code).
+  Node* GetOrLoadNativeContext();
+  Node* BuildLoadNativeContextFromContext();
+
   void BuildCreateArguments(CreateArgumentsType type);
   Node* BuildLoadGlobal(NameRef name, uint32_t feedback_slot_index,
                         TypeofMode typeof_mode);
@@ -230,6 +236,8 @@ class BytecodeGraphBuilder {
       const Operator* op, Node* receiver, Node* key, Node* value,
       FeedbackSlot slot);
 
+  void BuildMaybeTriggerReoptimization();
+
   // Applies the given early reduction onto the current environment.
   void ApplyEarlyReduction(JSTypeHintLowering::LoweringResult reduction);
 
@@ -249,7 +257,9 @@ class BytecodeGraphBuilder {
 
   // Helper function to create compare operation hint from the recorded
   // type feedback.
-  CompareOperationHint GetCompareOperationHint();
+  FeedbackSource GetFeedbackSourceForCompareOp();
+  FeedbackSource GetFeedbackSourceForBinaryOp();
+  FeedbackSource GetFeedbackSourceForUnaryOp();
 
   // Helper function to create for-in mode from the recorded type feedback.
   ForInMode GetForInMode(int operand_index);
@@ -362,6 +372,9 @@ class BytecodeGraphBuilder {
   bool skip_first_stack_check() const { return skip_first_stack_check_; }
   bool visited_first_stack_check() const { return visited_first_stack_check_; }
   void set_visited_first_stack_check() { visited_first_stack_check_ = true; }
+  bool native_context_independent() const {
+    return native_context_independent_;
+  }
   int current_exception_handler() const { return current_exception_handler_; }
   void set_current_exception_handler(int index) {
     current_exception_handler_ = index;
@@ -401,6 +414,7 @@ class BytecodeGraphBuilder {
 
   const bool skip_first_stack_check_;
   bool visited_first_stack_check_ = false;
+  const bool native_context_independent_;
 
   // Merge environments are snapshots of the environment at points where the
   // control flow merges. This models a forward data flow propagation of all
@@ -979,6 +993,8 @@ BytecodeGraphBuilder::BytecodeGraphBuilder(
       currently_peeled_loop_offset_(-1),
       skip_first_stack_check_(flags &
                               BytecodeGraphBuilderFlag::kSkipFirstStackCheck),
+      native_context_independent_(
+          flags & BytecodeGraphBuilderFlag::kNativeContextIndependent),
       merge_environments_(local_zone),
       generator_merge_environments_(local_zone),
       exception_handlers_(local_zone),
@@ -1015,10 +1031,35 @@ Node* BytecodeGraphBuilder::GetFunctionClosure() {
   return function_closure_.get();
 }
 
+Node* BytecodeGraphBuilder::GetOrLoadNativeContext() {
+  if (native_context_independent()) {
+    return BuildLoadNativeContextFromContext();
+  } else {
+    return jsgraph()->Constant(native_context());
+  }
+}
+
+Node* BytecodeGraphBuilder::BuildLoadNativeContextFromContext() {
+  DCHECK(native_context_independent());
+  Environment* env = environment();
+  Node* control = env->GetControlDependency();
+  Node* effect = env->GetEffectDependency();
+  Node* context = env->Context();
+
+  Node* context_map = effect =
+      graph()->NewNode(simplified()->LoadField(AccessBuilder::ForMap()),
+                       context, effect, control);
+  Node* native_context = effect = graph()->NewNode(
+      simplified()->LoadField(AccessBuilder::ForMapNativeContext()),
+      context_map, effect, control);
+
+  env->UpdateEffectDependency(effect);
+  return native_context;
+}
+
 Node* BytecodeGraphBuilder::BuildLoadNativeContextField(int index) {
   Node* result = NewNode(javascript()->LoadContext(0, index, true));
-  NodeProperties::ReplaceContextInput(result,
-                                      jsgraph()->Constant(native_context()));
+  NodeProperties::ReplaceContextInput(result, GetOrLoadNativeContext());
   return result;
 }
 
@@ -1338,6 +1379,9 @@ void BytecodeGraphBuilder::VisitBytecodes() {
     // bytecode iteration below.
     AdvanceToOsrEntryAndPeelLoops();
   } else {
+    if (native_context_independent()) {
+      BuildMaybeTriggerReoptimization();
+    }
     BuildFunctionEntryStackCheck();
   }
 
@@ -2031,14 +2075,13 @@ void BytecodeGraphBuilder::VisitCreateClosure() {
           bytecode_iterator().GetFlagOperand(2))
           ? AllocationType::kOld
           : AllocationType::kYoung;
+  int feedback_cell_slot = bytecode_iterator().GetIndexOperand(1);
 
   const Operator* op = javascript()->CreateClosure(
       shared_info.object(),
-      feedback_vector()
-          .GetClosureFeedbackCell(bytecode_iterator().GetIndexOperand(1))
-          .object(),
+      feedback_vector().GetClosureFeedbackCell(feedback_cell_slot).object(),
       jsgraph()->isolate()->builtins()->builtin_handle(Builtins::kCompileLazy),
-      allocation);
+      feedback_cell_slot, allocation);
   Node* closure = NewNode(op);
   environment()->BindAccumulator(closure);
 }
@@ -2711,18 +2754,22 @@ void BytecodeGraphBuilder::BuildUnaryOp(const Operator* op) {
   PrepareEagerCheckpoint();
   Node* operand = environment()->LookupAccumulator();
 
-  FeedbackSlot slot =
-      bytecode_iterator().GetSlotOperand(kUnaryOperationHintIndex);
-  JSTypeHintLowering::LoweringResult lowering =
-      TryBuildSimplifiedUnaryOp(op, operand, slot);
-  if (lowering.IsExit()) return;
-
-  Node* node = nullptr;
-  if (lowering.IsSideEffectFree()) {
-    node = lowering.value();
-  } else {
-    DCHECK(!lowering.Changed());
+  Node* node;
+  if (native_context_independent()) {
     node = NewNode(op, operand);
+  } else {
+    FeedbackSlot slot =
+        bytecode_iterator().GetSlotOperand(kUnaryOperationHintIndex);
+    JSTypeHintLowering::LoweringResult lowering =
+        TryBuildSimplifiedUnaryOp(op, operand, slot);
+    if (lowering.IsExit()) return;
+
+    if (lowering.IsSideEffectFree()) {
+      node = lowering.value();
+    } else {
+      DCHECK(!lowering.Changed());
+      node = NewNode(op, operand);
+    }
   }
 
   environment()->BindAccumulator(node, Environment::kAttachFrameState);
@@ -2762,10 +2809,26 @@ BinaryOperationHint BytecodeGraphBuilder::GetBinaryOperationHint(
 
 // Helper function to create compare operation hint from the recorded type
 // feedback.
-CompareOperationHint BytecodeGraphBuilder::GetCompareOperationHint() {
+FeedbackSource BytecodeGraphBuilder::GetFeedbackSourceForCompareOp() {
   FeedbackSlot slot = bytecode_iterator().GetSlotOperand(1);
   FeedbackSource source(feedback_vector(), slot);
-  return broker()->GetFeedbackForCompareOperation(source);
+  broker()->GetFeedbackForCompareOperation(source);  // TODO: Just to cache.
+  return source;
+}
+
+FeedbackSource BytecodeGraphBuilder::GetFeedbackSourceForBinaryOp() {
+  STATIC_ASSERT(kBinaryOperationHintIndex == kBinaryOperationSmiHintIndex);
+  FeedbackSlot slot =
+      bytecode_iterator().GetSlotOperand(kBinaryOperationHintIndex);
+  FeedbackSource source(feedback_vector(), slot);
+  return source;
+}
+
+FeedbackSource BytecodeGraphBuilder::GetFeedbackSourceForUnaryOp() {
+  FeedbackSlot slot =
+      bytecode_iterator().GetSlotOperand(kUnaryOperationHintIndex);
+  FeedbackSource source(feedback_vector(), slot);
+  return source;
 }
 
 // Helper function to create for-in mode from the recorded type feedback.
@@ -2807,66 +2870,68 @@ SpeculationMode BytecodeGraphBuilder::GetSpeculationMode(int slot_id) const {
 }
 
 void BytecodeGraphBuilder::VisitBitwiseNot() {
-  BuildUnaryOp(javascript()->BitwiseNot());
+  BuildUnaryOp(javascript()->BitwiseNot(GetFeedbackSourceForUnaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitDec() {
-  BuildUnaryOp(javascript()->Decrement());
+  BuildUnaryOp(javascript()->Decrement(GetFeedbackSourceForUnaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitInc() {
-  BuildUnaryOp(javascript()->Increment());
+  BuildUnaryOp(javascript()->Increment(GetFeedbackSourceForUnaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitNegate() {
-  BuildUnaryOp(javascript()->Negate());
+  BuildUnaryOp(javascript()->Negate(GetFeedbackSourceForUnaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitAdd() {
-  BuildBinaryOp(
-      javascript()->Add(GetBinaryOperationHint(kBinaryOperationHintIndex)));
+  BuildBinaryOp(javascript()->Add(GetFeedbackSourceForBinaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitSub() {
-  BuildBinaryOp(javascript()->Subtract());
+  BuildBinaryOp(javascript()->Subtract(GetFeedbackSourceForBinaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitMul() {
-  BuildBinaryOp(javascript()->Multiply());
+  BuildBinaryOp(javascript()->Multiply(GetFeedbackSourceForBinaryOp()));
 }
 
-void BytecodeGraphBuilder::VisitDiv() { BuildBinaryOp(javascript()->Divide()); }
+void BytecodeGraphBuilder::VisitDiv() {
+  BuildBinaryOp(javascript()->Divide(GetFeedbackSourceForBinaryOp()));
+}
 
 void BytecodeGraphBuilder::VisitMod() {
-  BuildBinaryOp(javascript()->Modulus());
+  BuildBinaryOp(javascript()->Modulus(GetFeedbackSourceForBinaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitExp() {
-  BuildBinaryOp(javascript()->Exponentiate());
+  BuildBinaryOp(javascript()->Exponentiate(GetFeedbackSourceForBinaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitBitwiseOr() {
-  BuildBinaryOp(javascript()->BitwiseOr());
+  BuildBinaryOp(javascript()->BitwiseOr(GetFeedbackSourceForBinaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitBitwiseXor() {
-  BuildBinaryOp(javascript()->BitwiseXor());
+  BuildBinaryOp(javascript()->BitwiseXor(GetFeedbackSourceForBinaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitBitwiseAnd() {
-  BuildBinaryOp(javascript()->BitwiseAnd());
+  BuildBinaryOp(javascript()->BitwiseAnd(GetFeedbackSourceForBinaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitShiftLeft() {
-  BuildBinaryOp(javascript()->ShiftLeft());
+  BuildBinaryOp(javascript()->ShiftLeft(GetFeedbackSourceForBinaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitShiftRight() {
-  BuildBinaryOp(javascript()->ShiftRight());
+  BuildBinaryOp(javascript()->ShiftRight(GetFeedbackSourceForBinaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitShiftRightLogical() {
-  BuildBinaryOp(javascript()->ShiftRightLogical());
+  BuildBinaryOp(
+      javascript()->ShiftRightLogical(GetFeedbackSourceForBinaryOp()));
 }
 
 void BytecodeGraphBuilder::BuildBinaryOpWithImmediate(const Operator* op) {
@@ -2891,52 +2956,62 @@ void BytecodeGraphBuilder::BuildBinaryOpWithImmediate(const Operator* op) {
 }
 
 void BytecodeGraphBuilder::VisitAddSmi() {
-  BuildBinaryOpWithImmediate(
-      javascript()->Add(GetBinaryOperationHint(kBinaryOperationSmiHintIndex)));
+  BuildBinaryOpWithImmediate(javascript()->Add(GetFeedbackSourceForBinaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitSubSmi() {
-  BuildBinaryOpWithImmediate(javascript()->Subtract());
+  BuildBinaryOpWithImmediate(
+      javascript()->Subtract(GetFeedbackSourceForBinaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitMulSmi() {
-  BuildBinaryOpWithImmediate(javascript()->Multiply());
+  BuildBinaryOpWithImmediate(
+      javascript()->Multiply(GetFeedbackSourceForBinaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitDivSmi() {
-  BuildBinaryOpWithImmediate(javascript()->Divide());
+  BuildBinaryOpWithImmediate(
+      javascript()->Divide(GetFeedbackSourceForBinaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitModSmi() {
-  BuildBinaryOpWithImmediate(javascript()->Modulus());
+  BuildBinaryOpWithImmediate(
+      javascript()->Modulus(GetFeedbackSourceForBinaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitExpSmi() {
-  BuildBinaryOpWithImmediate(javascript()->Exponentiate());
+  BuildBinaryOpWithImmediate(
+      javascript()->Exponentiate(GetFeedbackSourceForBinaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitBitwiseOrSmi() {
-  BuildBinaryOpWithImmediate(javascript()->BitwiseOr());
+  BuildBinaryOpWithImmediate(
+      javascript()->BitwiseOr(GetFeedbackSourceForBinaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitBitwiseXorSmi() {
-  BuildBinaryOpWithImmediate(javascript()->BitwiseXor());
+  BuildBinaryOpWithImmediate(
+      javascript()->BitwiseXor(GetFeedbackSourceForBinaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitBitwiseAndSmi() {
-  BuildBinaryOpWithImmediate(javascript()->BitwiseAnd());
+  BuildBinaryOpWithImmediate(
+      javascript()->BitwiseAnd(GetFeedbackSourceForBinaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitShiftLeftSmi() {
-  BuildBinaryOpWithImmediate(javascript()->ShiftLeft());
+  BuildBinaryOpWithImmediate(
+      javascript()->ShiftLeft(GetFeedbackSourceForBinaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitShiftRightSmi() {
-  BuildBinaryOpWithImmediate(javascript()->ShiftRight());
+  BuildBinaryOpWithImmediate(
+      javascript()->ShiftRight(GetFeedbackSourceForBinaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitShiftRightLogicalSmi() {
-  BuildBinaryOpWithImmediate(javascript()->ShiftRightLogical());
+  BuildBinaryOpWithImmediate(
+      javascript()->ShiftRightLogical(GetFeedbackSourceForBinaryOp()));
 }
 
 void BytecodeGraphBuilder::VisitLogicalNot() {
@@ -3005,27 +3080,29 @@ void BytecodeGraphBuilder::BuildCompareOp(const Operator* op) {
 }
 
 void BytecodeGraphBuilder::VisitTestEqual() {
-  BuildCompareOp(javascript()->Equal(GetCompareOperationHint()));
+  BuildCompareOp(javascript()->Equal(GetFeedbackSourceForCompareOp()));
 }
 
 void BytecodeGraphBuilder::VisitTestEqualStrict() {
-  BuildCompareOp(javascript()->StrictEqual(GetCompareOperationHint()));
+  BuildCompareOp(javascript()->StrictEqual(GetFeedbackSourceForCompareOp()));
 }
 
 void BytecodeGraphBuilder::VisitTestLessThan() {
-  BuildCompareOp(javascript()->LessThan(GetCompareOperationHint()));
+  BuildCompareOp(javascript()->LessThan(GetFeedbackSourceForCompareOp()));
 }
 
 void BytecodeGraphBuilder::VisitTestGreaterThan() {
-  BuildCompareOp(javascript()->GreaterThan(GetCompareOperationHint()));
+  BuildCompareOp(javascript()->GreaterThan(GetFeedbackSourceForCompareOp()));
 }
 
 void BytecodeGraphBuilder::VisitTestLessThanOrEqual() {
-  BuildCompareOp(javascript()->LessThanOrEqual(GetCompareOperationHint()));
+  BuildCompareOp(
+      javascript()->LessThanOrEqual(GetFeedbackSourceForCompareOp()));
 }
 
 void BytecodeGraphBuilder::VisitTestGreaterThanOrEqual() {
-  BuildCompareOp(javascript()->GreaterThanOrEqual(GetCompareOperationHint()));
+  BuildCompareOp(
+      javascript()->GreaterThanOrEqual(GetFeedbackSourceForCompareOp()));
 }
 
 void BytecodeGraphBuilder::VisitTestReferenceEqual() {
@@ -3261,7 +3338,12 @@ void BytecodeGraphBuilder::VisitJumpIfUndefinedOrNullConstant() {
   BuildJumpIfEqual(jsgraph()->NullConstant());
 }
 
-void BytecodeGraphBuilder::VisitJumpLoop() { BuildJump(); }
+void BytecodeGraphBuilder::VisitJumpLoop() {
+  if (native_context_independent()) {
+    BuildMaybeTriggerReoptimization();
+  }
+  BuildJump();
+}
 
 void BytecodeGraphBuilder::BuildSwitchOnSmi(Node* condition) {
   interpreter::JumpTableTargetOffsets offsets =
@@ -3961,6 +4043,15 @@ BytecodeGraphBuilder::TryBuildSimplifiedStoreKeyed(const Operator* op,
   return result;
 }
 
+void BytecodeGraphBuilder::BuildMaybeTriggerReoptimization() {
+  if (!FLAG_turbo_nci_no_tierup) {
+    PrepareEagerCheckpoint();
+    Node* node = NewNode(simplified()->MaybeTriggerReoptimization(),
+                         GetFunctionClosure());
+    environment()->RecordAfterState(node, Environment::kAttachFrameState);
+  }
+}
+
 void BytecodeGraphBuilder::ApplyEarlyReduction(
     JSTypeHintLowering::LoweringResult reduction) {
   if (reduction.IsExit()) {
@@ -4043,7 +4134,7 @@ Node* BytecodeGraphBuilder::MakeNode(const Operator* op, int value_input_count,
     if (has_context) {
       *current_input++ = OperatorProperties::NeedsExactContext(op)
                              ? environment()->Context()
-                             : jsgraph()->Constant(native_context());
+                             : GetOrLoadNativeContext();
     }
     if (has_frame_state) {
       // The frame state will be inserted later. Here we misuse the {Dead} node

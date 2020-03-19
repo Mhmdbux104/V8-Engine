@@ -6910,12 +6910,12 @@ wasm::WasmCompilationResult ExecuteTurbofanWasmCompilation(
     info.SetWasmRuntimeExceptionSupport();
   }
 
-  if (info.trace_turbo_json_enabled()) {
+  if (info.trace_turbo_json()) {
     TurboCfgFile tcf;
     tcf << AsC1VCompilation(&info);
   }
 
-  NodeOriginTable* node_origins = info.trace_turbo_json_enabled()
+  NodeOriginTable* node_origins = info.trace_turbo_json()
                                       ? new (&zone)
                                             NodeOriginTable(mcgraph->graph())
                                       : nullptr;

@@ -19,7 +19,7 @@ namespace internal {
 
 OptimizedCompilationInfo::OptimizedCompilationInfo(
     Zone* zone, Isolate* isolate, Handle<SharedFunctionInfo> shared,
-    Handle<JSFunction> closure)
+    Handle<JSFunction> closure, bool is_native_context_independent)
     : OptimizedCompilationInfo(Code::OPTIMIZED_FUNCTION, zone) {
   DCHECK_EQ(*shared, closure->shared());
   DCHECK(shared->is_compiled());
@@ -32,7 +32,11 @@ OptimizedCompilationInfo::OptimizedCompilationInfo(
   // is active, to be able to get more precise source positions at the price of
   // more memory consumption.
   if (isolate->NeedsDetailedOptimizedCodeLineInfo()) {
-    MarkAsSourcePositionsEnabled();
+    SetFlag(kSourcePositionsEnabled);
+  }
+
+  if (code_kind_ == Code::OPTIMIZED_FUNCTION && is_native_context_independent) {
+    SetFlag(kNativeContextIndependent);
   }
 
   SetTracingFlags(shared->PassesFilter(FLAG_trace_turbo_filter));
@@ -61,32 +65,32 @@ void OptimizedCompilationInfo::ConfigureFlags() {
       SetFlag(kCalledWithCodeStartRegister);
       SetFlag(kSwitchJumpTableEnabled);
       if (FLAG_function_context_specialization) {
-        MarkAsFunctionContextSpecializing();
+        SetFlag(kFunctionContextSpecializing);
       }
       if (FLAG_turbo_splitting) {
-        MarkAsSplittingEnabled();
+        SetFlag(kSplittingEnabled);
       }
       if (FLAG_untrusted_code_mitigations) {
-        MarkAsPoisoningRegisterArguments();
+        SetFlag(kPoisonRegisterArguments);
       }
       if (FLAG_analyze_environment_liveness) {
         // TODO(yangguo): Disable this in case of debugging for crbug.com/826613
-        MarkAsAnalyzeEnvironmentLiveness();
+        SetFlag(kAnalyzeEnvironmentLiveness);
       }
       break;
     case Code::BYTECODE_HANDLER:
       SetFlag(kCalledWithCodeStartRegister);
       if (FLAG_turbo_splitting) {
-        MarkAsSplittingEnabled();
+        SetFlag(kSplittingEnabled);
       }
       break;
     case Code::BUILTIN:
     case Code::STUB:
       if (FLAG_turbo_splitting) {
-        MarkAsSplittingEnabled();
+        SetFlag(kSplittingEnabled);
       }
 #if ENABLE_GDB_JIT_INTERFACE && DEBUG
-      MarkAsSourcePositionsEnabled();
+      SetFlag(kSourcePositionsEnabled);
 #endif  // ENABLE_GDB_JIT_INTERFACE && DEBUG
       break;
     case Code::WASM_FUNCTION:
@@ -98,14 +102,26 @@ void OptimizedCompilationInfo::ConfigureFlags() {
   }
 
   if (FLAG_turbo_control_flow_aware_allocation) {
-    MarkAsTurboControlFlowAwareAllocation();
+    SetFlag(kTurboControlFlowAwareAllocation);
   } else {
-    MarkAsTurboPreprocessRanges();
+    SetFlag(kTurboPreprocessRanges);
   }
 }
 
+bool OptimizedCompilationInfo::FlagsAreValid() const {
+  if (poison_register_arguments()) {
+    if (!untrusted_code_mitigations()) return false;
+    if (!called_with_code_start_register()) return false;
+  }
+  if (native_context_independent()) {
+    // For now inlining is not supported for NCI code.
+    if (inlining_enabled()) return false;
+  }
+  return true;
+}
+
 OptimizedCompilationInfo::~OptimizedCompilationInfo() {
-  if (GetFlag(kDisableFutureOptimization) && has_shared_info()) {
+  if (disable_future_optimization() && has_shared_info()) {
     shared_info()->DisableOptimization(bailout_reason());
   }
 }
@@ -134,12 +150,12 @@ void OptimizedCompilationInfo::AbortOptimization(BailoutReason reason) {
   if (bailout_reason_ == BailoutReason::kNoReason) {
     bailout_reason_ = reason;
   }
-  SetFlag(kDisableFutureOptimization);
+  SetDisableFutureOptimization();
 }
 
 void OptimizedCompilationInfo::RetryOptimization(BailoutReason reason) {
   DCHECK_NE(reason, BailoutReason::kNoReason);
-  if (GetFlag(kDisableFutureOptimization)) return;
+  if (disable_future_optimization()) return;
   bailout_reason_ = reason;
 }
 

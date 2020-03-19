@@ -712,12 +712,13 @@ void ClearOptimizedCodeCache(OptimizedCompilationInfo* compilation_info) {
 
 void InsertCodeIntoOptimizedCodeCache(
     OptimizedCompilationInfo* compilation_info) {
+  DCHECK(!compilation_info->native_context_independent());
   Handle<Code> code = compilation_info->code();
   if (code->kind() != Code::OPTIMIZED_FUNCTION) return;  // Nothing to do.
 
   // Function context specialization folds-in the function context,
   // so no sharing can occur.
-  if (compilation_info->is_function_context_specializing()) {
+  if (compilation_info->function_context_specializing()) {
     // Native context specialized code is not shared, so make sure the optimized
     // code cache is clear.
     ClearOptimizedCodeCache(compilation_info);
@@ -763,8 +764,11 @@ bool GetOptimizedCodeNow(OptimizedCompilationJob* job, Isolate* isolate) {
   // Success!
   job->RecordCompilationStats(OptimizedCompilationJob::kSynchronous, isolate);
   DCHECK(!isolate->has_pending_exception());
-  InsertCodeIntoOptimizedCodeCache(compilation_info);
-  job->RecordFunctionCompilation(CodeEventListener::LAZY_COMPILE_TAG, isolate);
+  if (!compilation_info->native_context_independent()) {
+    InsertCodeIntoOptimizedCodeCache(compilation_info);
+    job->RecordFunctionCompilation(CodeEventListener::LAZY_COMPILE_TAG,
+                                   isolate);
+  }
   return true;
 }
 
@@ -808,7 +812,8 @@ bool GetOptimizedCodeLater(OptimizedCompilationJob* job, Isolate* isolate) {
 MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
                                    ConcurrencyMode mode,
                                    BailoutId osr_offset = BailoutId::None(),
-                                   JavaScriptFrame* osr_frame = nullptr) {
+                                   JavaScriptFrame* osr_frame = nullptr,
+                                   bool is_reoptimization = false) {
   Isolate* isolate = function->GetIsolate();
   Handle<SharedFunctionInfo> shared(function->shared(), isolate);
 
@@ -864,9 +869,37 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
   // BUG(5946): This DCHECK is necessary to make certain that we won't
   // tolerate the lack of a script without bytecode.
   DCHECK_IMPLIES(!has_script, shared->HasBytecodeArray());
+
+  // Native-context-independent.
+  bool kEnableExperiment = FLAG_turbo_nci;
+  if (kEnableExperiment && !is_reoptimization &&
+      osr_offset.ToInt() == BailoutId::None().ToInt() &&
+      shared->baseline_code().IsUndefined(isolate) &&
+      mode == ConcurrencyMode::kConcurrent && !FLAG_turbo_nci_no_tierup) {
+    const bool kIsNativeContextIndependent = true;
+    std::unique_ptr<OptimizedCompilationJob> job(
+        compiler::Pipeline::NewCompilationJob(isolate, function, has_script,
+                                              osr_offset, osr_frame,
+                                              kIsNativeContextIndependent));
+    OptimizedCompilationInfo* compilation_info = job->compilation_info();
+    CompilationHandleScope compilation(isolate, compilation_info);
+    CanonicalHandleScope canonical(isolate);
+
+    // Reopen handles in the new CompilationHandleScope.
+    compilation_info->ReopenHandlesInNewHandleScope(isolate);
+
+    CHECK(GetOptimizedCodeLater(job.get(), isolate));
+    CHECK(!isolate->has_pending_exception());
+    job.release();  // The background recompile job owns this now.
+  }
+  if (FLAG_trace_turbo_nci) printf("SFI %p GetOptimizedCode '%s'\n", reinterpret_cast<void*>(shared->ptr()), shared->DebugName().ToCString().get());
+
+  const bool is_native_context_independent =
+      FLAG_turbo_nci && FLAG_turbo_nci_no_tierup;
   std::unique_ptr<OptimizedCompilationJob> job(
       compiler::Pipeline::NewCompilationJob(isolate, function, has_script,
-                                            osr_offset, osr_frame));
+                                            osr_offset, osr_frame,
+                                            is_native_context_independent));
   OptimizedCompilationInfo* compilation_info = job->compilation_info();
 
   // Do not use TurboFan if we need to be able to set break points.
@@ -901,9 +934,15 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
       job.release();  // The background recompile job owns this now.
 
       // Set the optimization marker and return a code object which checks it.
-      function->SetOptimizationMarker(OptimizationMarker::kInOptimizationQueue);
-      DCHECK(function->IsInterpreted() ||
-             (!function->is_compiled() && function->shared().IsInterpreted()));
+      // TODO: Handle properly.
+      if (!compilation_info->native_context_independent()) {
+        function->SetOptimizationMarker(
+            OptimizationMarker::kInOptimizationQueue);
+        DCHECK(
+            function->IsInterpreted() ||
+            (!function->is_compiled() && function->shared().IsInterpreted()) ||
+            function->shared().baseline_code().IsCode());
+      }
       DCHECK(function->shared().HasBytecodeArray());
       return BUILTIN_CODE(isolate, InterpreterEntryTrampoline);
     }
@@ -1515,6 +1554,22 @@ bool Compiler::CompileOptimized(Handle<JSFunction> function,
   return true;
 }
 
+bool Compiler::CompileReoptimized(Handle<JSFunction> function) {
+  Isolate* isolate = function->GetIsolate();
+  ConcurrencyMode mode = (isolate->concurrent_recompilation_enabled() &&
+                          !isolate->bootstrapper()->IsActive())
+                             ? ConcurrencyMode::kConcurrent
+                             : ConcurrencyMode::kNotConcurrent;
+  JSFunction::EnsureFeedbackVector(function);
+  MaybeHandle<Code> maybe_code =
+      GetOptimizedCode(function, mode, BailoutId::None(), nullptr, true);
+  Handle<Code> code;
+  if (mode == ConcurrencyMode::kNotConcurrent && maybe_code.ToHandle(&code)) {
+    function->shared().set_baseline_code(*code);
+  }
+  return !maybe_code.is_null();
+}
+
 MaybeHandle<SharedFunctionInfo> Compiler::CompileForLiveEdit(
     ParseInfo* parse_info, Handle<Script> script, Isolate* isolate) {
   IsCompiledScope is_compiled_scope;
@@ -2048,6 +2103,7 @@ MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
         script_details.column_offset, origin_options, isolate->native_context(),
         language_mode);
     if (!maybe_result.is_null()) {
+      // printf("GetSharedFunctionInfoForScript cache hit\n");
       compile_timer.set_hit_isolate_cache();
     } else if (can_consume_code_cache) {
       compile_timer.set_consuming_code_cache();
@@ -2220,6 +2276,7 @@ Compiler::GetSharedFunctionInfoForStreamedScript(
           isolate->native_context(), parse_info->language_mode());
   if (!maybe_result.is_null()) {
     compile_timer.set_hit_isolate_cache();
+    // printf("GetSharedFunctionInfoForStreamedScript cache hit\n");
   }
 
   if (maybe_result.is_null()) {
@@ -2318,6 +2375,17 @@ bool Compiler::FinalizeOptimizedCompilationJob(OptimizedCompilationJob* job,
   // Take ownership of compilation job.  Deleting job also tears down the zone.
   std::unique_ptr<OptimizedCompilationJob> job_scope(job);
   OptimizedCompilationInfo* compilation_info = job->compilation_info();
+
+  if (compilation_info->native_context_independent() &&
+      !FLAG_turbo_nci_no_tierup) {
+    CHECK(job->state() == CompilationJob::State::kReadyToFinalize);
+    CHECK(job->FinalizeJob(isolate) == CompilationJob::SUCCEEDED);
+    Handle<SharedFunctionInfo> shared = compilation_info->shared_info();
+    if (FLAG_print_nci_code) compilation_info->code()->Print();
+    if (FLAG_trace_turbo_nci) printf("SFI %p FinalizeOptimizedCompilationJob installing '%s'\n", reinterpret_cast<void*>(shared->ptr()), shared->DebugName().ToCString().get());
+    shared->set_baseline_code(*compilation_info->code());
+    return CompilationJob::SUCCEEDED;
+  }
 
   TimerEventScope<TimerEventRecompileSynchronous> timer(isolate);
   RuntimeCallTimerScope runtimeTimer(

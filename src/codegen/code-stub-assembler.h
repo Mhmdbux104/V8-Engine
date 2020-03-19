@@ -2038,6 +2038,16 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                            TNode<HeapObject> maybe_feedback_vector,
                            TNode<UintPtrT> slot_id);
 
+  // TODO: Can this be merged with CollectCallFeedback?
+  // Collect CALL_IC feedback for |maybe_target| function in the
+  // |feedback_vector| at |slot_id|.
+  void CollectConstructFeedback(
+      TNode<Object> target, TNode<Context> context, TNode<Object> new_target,
+      TNode<HeapObject> maybe_feedback_vector, TNode<UintPtrT> slot_id,
+      compiler::CodeAssemblerParameterizedLabel<AllocationSite>*
+          if_construct_array,
+      Label* if_construct_generic);
+
   // Increment the call count for a CALL_IC or construct call.
   // The call count is located at feedback_vector[slot_id + 1].
   void IncrementCallCount(TNode<FeedbackVector> feedback_vector,

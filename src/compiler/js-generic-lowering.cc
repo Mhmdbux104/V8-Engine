@@ -61,28 +61,7 @@ Reduction JSGenericLowering::Reduce(Node* node) {
     Callable callable = Builtins::CallableFor(isolate(), Builtins::k##Name); \
     ReplaceWithStubCall(node, callable, flags);                              \
   }
-REPLACE_STUB_CALL(Add)
-REPLACE_STUB_CALL(Subtract)
-REPLACE_STUB_CALL(Multiply)
-REPLACE_STUB_CALL(Divide)
-REPLACE_STUB_CALL(Modulus)
-REPLACE_STUB_CALL(Exponentiate)
-REPLACE_STUB_CALL(BitwiseAnd)
-REPLACE_STUB_CALL(BitwiseOr)
-REPLACE_STUB_CALL(BitwiseXor)
-REPLACE_STUB_CALL(ShiftLeft)
-REPLACE_STUB_CALL(ShiftRight)
-REPLACE_STUB_CALL(ShiftRightLogical)
-REPLACE_STUB_CALL(LessThan)
-REPLACE_STUB_CALL(LessThanOrEqual)
-REPLACE_STUB_CALL(GreaterThan)
-REPLACE_STUB_CALL(GreaterThanOrEqual)
-REPLACE_STUB_CALL(BitwiseNot)
-REPLACE_STUB_CALL(Decrement)
-REPLACE_STUB_CALL(Increment)
-REPLACE_STUB_CALL(Negate)
 REPLACE_STUB_CALL(HasProperty)
-REPLACE_STUB_CALL(Equal)
 REPLACE_STUB_CALL(ToLength)
 REPLACE_STUB_CALL(ToNumber)
 REPLACE_STUB_CALL(ToNumberConvertBigInt)
@@ -138,14 +117,255 @@ void JSGenericLowering::ReplaceWithRuntimeCall(Node* node,
   NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
 }
 
-void JSGenericLowering::LowerJSStrictEqual(Node* node) {
-  // The === operator doesn't need the current context.
-  NodeProperties::ReplaceContextInput(node, jsgraph()->NoContextConstant());
-  Callable callable = Builtins::CallableFor(isolate(), Builtins::kStrictEqual);
-  node->RemoveInput(4);  // control
-  ReplaceWithStubCall(node, callable, CallDescriptor::kNoFlags,
-                      Operator::kEliminatable);
+void JSGenericLowering::LowerJSEqual(Node* node) {
+  if (broker()->is_native_context_independent()) {
+    CallDescriptor::Flags flags = FrameStateFlagForCall(node);
+    Callable callable =
+        Builtins::CallableFor(isolate(), Builtins::kEqual_WithFeedback);
+
+    const FeedbackParameter& p = FeedbackParameterOf(node->op());
+    Node* maybe_feedback_vector =
+        LoadFeedbackVectorAndUpdateEffectControl(node);
+    Node* slot = jsgraph()->Int32Constant(p.feedback().slot.ToInt());
+
+    const CallInterfaceDescriptor& descriptor = callable.descriptor();
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        zone(), descriptor, descriptor.GetStackParameterCount(), flags,
+        node->op()->properties());
+    Node* stub_code = jsgraph()->HeapConstant(callable.code());
+    node->InsertInput(zone(), 0, stub_code);
+
+    node->InsertInput(zone(), 3, slot);
+    node->InsertInput(zone(), 4, maybe_feedback_vector);
+    NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
+  } else {
+    CallDescriptor::Flags flags = FrameStateFlagForCall(node);
+    Callable callable = Builtins::CallableFor(isolate(), Builtins::kEqual);
+    ReplaceWithStubCall(node, callable, flags);
+  }
 }
+
+void JSGenericLowering::LowerJSLessThan(Node* node) {
+  if (broker()->is_native_context_independent()) {
+    CallDescriptor::Flags flags = FrameStateFlagForCall(node);
+    Callable callable =
+        Builtins::CallableFor(isolate(), Builtins::kLessThan_WithFeedback);
+
+    const FeedbackParameter& p = FeedbackParameterOf(node->op());
+    Node* maybe_feedback_vector =
+        LoadFeedbackVectorAndUpdateEffectControl(node);
+    Node* slot = jsgraph()->Int32Constant(p.feedback().slot.ToInt());
+
+    const CallInterfaceDescriptor& descriptor = callable.descriptor();
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        zone(), descriptor, descriptor.GetStackParameterCount(), flags,
+        node->op()->properties());
+    Node* stub_code = jsgraph()->HeapConstant(callable.code());
+    node->InsertInput(zone(), 0, stub_code);
+
+    node->InsertInput(zone(), 3, slot);
+    node->InsertInput(zone(), 4, maybe_feedback_vector);
+    NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
+  } else {
+    CallDescriptor::Flags flags = FrameStateFlagForCall(node);
+    Callable callable = Builtins::CallableFor(isolate(), Builtins::kLessThan);
+    ReplaceWithStubCall(node, callable, flags);
+  }
+}
+
+void JSGenericLowering::LowerJSLessThanOrEqual(Node* node) {
+  if (broker()->is_native_context_independent()) {
+    CallDescriptor::Flags flags = FrameStateFlagForCall(node);
+    Callable callable = Builtins::CallableFor(
+        isolate(), Builtins::kLessThanOrEqual_WithFeedback);
+
+    const FeedbackParameter& p = FeedbackParameterOf(node->op());
+    Node* maybe_feedback_vector =
+        LoadFeedbackVectorAndUpdateEffectControl(node);
+    Node* slot = jsgraph()->Int32Constant(p.feedback().slot.ToInt());
+
+    const CallInterfaceDescriptor& descriptor = callable.descriptor();
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        zone(), descriptor, descriptor.GetStackParameterCount(), flags,
+        node->op()->properties());
+    Node* stub_code = jsgraph()->HeapConstant(callable.code());
+    node->InsertInput(zone(), 0, stub_code);
+
+    node->InsertInput(zone(), 3, slot);
+    node->InsertInput(zone(), 4, maybe_feedback_vector);
+    NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
+  } else {
+    CallDescriptor::Flags flags = FrameStateFlagForCall(node);
+    Callable callable =
+        Builtins::CallableFor(isolate(), Builtins::kLessThanOrEqual);
+    ReplaceWithStubCall(node, callable, flags);
+  }
+}
+
+void JSGenericLowering::LowerJSGreaterThan(Node* node) {
+  if (broker()->is_native_context_independent()) {
+    CallDescriptor::Flags flags = FrameStateFlagForCall(node);
+    Callable callable =
+        Builtins::CallableFor(isolate(), Builtins::kGreaterThan_WithFeedback);
+
+    const FeedbackParameter& p = FeedbackParameterOf(node->op());
+    Node* maybe_feedback_vector =
+        LoadFeedbackVectorAndUpdateEffectControl(node);
+    Node* slot = jsgraph()->Int32Constant(p.feedback().slot.ToInt());
+
+    const CallInterfaceDescriptor& descriptor = callable.descriptor();
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        zone(), descriptor, descriptor.GetStackParameterCount(), flags,
+        node->op()->properties());
+    Node* stub_code = jsgraph()->HeapConstant(callable.code());
+    node->InsertInput(zone(), 0, stub_code);
+
+    node->InsertInput(zone(), 3, slot);
+    node->InsertInput(zone(), 4, maybe_feedback_vector);
+    NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
+  } else {
+    CallDescriptor::Flags flags = FrameStateFlagForCall(node);
+    Callable callable =
+        Builtins::CallableFor(isolate(), Builtins::kGreaterThan);
+    ReplaceWithStubCall(node, callable, flags);
+  }
+}
+
+void JSGenericLowering::LowerJSGreaterThanOrEqual(Node* node) {
+  if (broker()->is_native_context_independent()) {
+    CallDescriptor::Flags flags = FrameStateFlagForCall(node);
+    Callable callable = Builtins::CallableFor(
+        isolate(), Builtins::kGreaterThanOrEqual_WithFeedback);
+
+    const FeedbackParameter& p = FeedbackParameterOf(node->op());
+    Node* maybe_feedback_vector =
+        LoadFeedbackVectorAndUpdateEffectControl(node);
+    Node* slot = jsgraph()->Int32Constant(p.feedback().slot.ToInt());
+
+    const CallInterfaceDescriptor& descriptor = callable.descriptor();
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        zone(), descriptor, descriptor.GetStackParameterCount(), flags,
+        node->op()->properties());
+    Node* stub_code = jsgraph()->HeapConstant(callable.code());
+    node->InsertInput(zone(), 0, stub_code);
+
+    node->InsertInput(zone(), 3, slot);
+    node->InsertInput(zone(), 4, maybe_feedback_vector);
+    NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
+  } else {
+    CallDescriptor::Flags flags = FrameStateFlagForCall(node);
+    Callable callable =
+        Builtins::CallableFor(isolate(), Builtins::kGreaterThanOrEqual);
+    ReplaceWithStubCall(node, callable, flags);
+  }
+}
+
+void JSGenericLowering::LowerJSStrictEqual(Node* node) {
+  if (broker()->is_native_context_independent()) {
+    CallDescriptor::Flags flags = FrameStateFlagForCall(node);
+    Callable callable =
+        Builtins::CallableFor(isolate(), Builtins::kStrictEqual_WithFeedback);
+
+    const FeedbackParameter& p = FeedbackParameterOf(node->op());
+    Node* maybe_feedback_vector =
+        LoadFeedbackVectorAndUpdateEffectControl(node);
+    Node* slot = jsgraph()->Int32Constant(p.feedback().slot.ToInt());
+
+    const CallInterfaceDescriptor& descriptor = callable.descriptor();
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        zone(), descriptor, descriptor.GetStackParameterCount(), flags,
+        node->op()->properties());
+    Node* stub_code = jsgraph()->HeapConstant(callable.code());
+    node->InsertInput(zone(), 0, stub_code);
+
+    node->InsertInput(zone(), 3, slot);
+    node->InsertInput(zone(), 4, maybe_feedback_vector);
+    NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
+  } else {
+    // The === operator doesn't need the current context.
+    NodeProperties::ReplaceContextInput(node, jsgraph()->NoContextConstant());
+    CallDescriptor::Flags flags = FrameStateFlagForCall(node);
+    Callable callable =
+        Builtins::CallableFor(isolate(), Builtins::kStrictEqual);
+    ReplaceWithStubCall(node, callable, flags);
+  }
+}
+
+#define DEF_BINARY_LOWERING(Name)                                              \
+  void JSGenericLowering::LowerJS##Name(Node* node) {                          \
+    if (broker()->is_native_context_independent()) {                           \
+      CallDescriptor::Flags flags = FrameStateFlagForCall(node);               \
+      Callable callable =                                                      \
+          Builtins::CallableFor(isolate(), Builtins::k##Name##_WithFeedback);  \
+                                                                               \
+      const FeedbackParameter& p = FeedbackParameterOf(node->op());            \
+      Node* maybe_feedback_vector =                                            \
+          LoadFeedbackVectorAndUpdateEffectControl(node);                      \
+      Node* slot = jsgraph()->Int32Constant(p.feedback().slot.ToInt());        \
+                                                                               \
+      const CallInterfaceDescriptor& descriptor = callable.descriptor();       \
+      auto call_descriptor = Linkage::GetStubCallDescriptor(                   \
+          zone(), descriptor, descriptor.GetStackParameterCount(), flags,      \
+          node->op()->properties());                                           \
+      Node* stub_code = jsgraph()->HeapConstant(callable.code());              \
+      node->InsertInput(zone(), 0, stub_code);                                 \
+                                                                               \
+      node->InsertInput(zone(), 3, slot);                                      \
+      node->InsertInput(zone(), 4, maybe_feedback_vector);                     \
+      NodeProperties::ChangeOp(node, common()->Call(call_descriptor));         \
+    } else {                                                                   \
+      CallDescriptor::Flags flags = FrameStateFlagForCall(node);               \
+      Callable callable = Builtins::CallableFor(isolate(), Builtins::k##Name); \
+      ReplaceWithStubCall(node, callable, flags);                              \
+    }                                                                          \
+  }
+DEF_BINARY_LOWERING(Add)
+DEF_BINARY_LOWERING(Subtract)
+DEF_BINARY_LOWERING(Multiply)
+DEF_BINARY_LOWERING(Divide)
+DEF_BINARY_LOWERING(Modulus)
+DEF_BINARY_LOWERING(Exponentiate)
+DEF_BINARY_LOWERING(BitwiseAnd)
+DEF_BINARY_LOWERING(BitwiseOr)
+DEF_BINARY_LOWERING(BitwiseXor)
+DEF_BINARY_LOWERING(ShiftLeft)
+DEF_BINARY_LOWERING(ShiftRight)
+DEF_BINARY_LOWERING(ShiftRightLogical)
+#undef DEF_BINARY_LOWERING
+
+#define DEF_UNARY_LOWERING(Name)                                               \
+  void JSGenericLowering::LowerJS##Name(Node* node) {                          \
+    if (broker()->is_native_context_independent()) {                           \
+      CallDescriptor::Flags flags = FrameStateFlagForCall(node);               \
+      Callable callable =                                                      \
+          Builtins::CallableFor(isolate(), Builtins::k##Name##_WithFeedback);  \
+                                                                               \
+      const FeedbackParameter& p = FeedbackParameterOf(node->op());            \
+      Node* maybe_feedback_vector =                                            \
+          LoadFeedbackVectorAndUpdateEffectControl(node);                      \
+      Node* slot = jsgraph()->Int32Constant(p.feedback().slot.ToInt());        \
+                                                                               \
+      const CallInterfaceDescriptor& descriptor = callable.descriptor();       \
+      auto call_descriptor = Linkage::GetStubCallDescriptor(                   \
+          zone(), descriptor, descriptor.GetStackParameterCount(), flags,      \
+          node->op()->properties());                                           \
+      Node* stub_code = jsgraph()->HeapConstant(callable.code());              \
+      node->InsertInput(zone(), 0, stub_code);                                 \
+                                                                               \
+      node->InsertInput(zone(), 2, slot);                                      \
+      node->InsertInput(zone(), 3, maybe_feedback_vector);                     \
+      NodeProperties::ChangeOp(node, common()->Call(call_descriptor));         \
+    } else {                                                                   \
+      CallDescriptor::Flags flags = FrameStateFlagForCall(node);               \
+      Callable callable = Builtins::CallableFor(isolate(), Builtins::k##Name); \
+      ReplaceWithStubCall(node, callable, flags);                              \
+    }                                                                          \
+  }
+DEF_UNARY_LOWERING(BitwiseNot)
+DEF_UNARY_LOWERING(Decrement)
+DEF_UNARY_LOWERING(Increment)
+DEF_UNARY_LOWERING(Negate)
+#undef DEF_UNARY_LOWERING
 
 namespace {
 bool ShouldUseMegamorphicLoadBuiltin(FeedbackSource const& source,
@@ -180,7 +400,7 @@ void JSGenericLowering::LowerJSLoadProperty(Node* node) {
         isolate(), ShouldUseMegamorphicLoadBuiltin(p.feedback(), broker())
                        ? Builtins::kKeyedLoadIC_Megamorphic
                        : Builtins::kKeyedLoadIC);
-    Node* vector = jsgraph()->HeapConstant(p.feedback().vector);
+    Node* vector = GetFeedbackVector(node, p);
     node->InsertInput(zone(), 3, vector);
     ReplaceWithStubCall(node, callable, flags);
   }
@@ -210,7 +430,7 @@ void JSGenericLowering::LowerJSLoadNamed(Node* node) {
         isolate(), ShouldUseMegamorphicLoadBuiltin(p.feedback(), broker())
                        ? Builtins::kLoadIC_Megamorphic
                        : Builtins::kLoadIC);
-    Node* vector = jsgraph()->HeapConstant(p.feedback().vector);
+    Node* vector = GetFeedbackVector(node, p);
     node->InsertInput(zone(), 3, vector);
     ReplaceWithStubCall(node, callable, flags);
   }
@@ -229,7 +449,7 @@ void JSGenericLowering::LowerJSLoadGlobal(Node* node) {
   } else {
     Callable callable =
         CodeFactory::LoadGlobalICInOptimizedCode(isolate(), p.typeof_mode());
-    Node* vector = jsgraph()->HeapConstant(p.feedback().vector);
+    Node* vector = GetFeedbackVector(node, p);
     node->InsertInput(zone(), 2, vector);
     ReplaceWithStubCall(node, callable, flags);
   }
@@ -260,7 +480,7 @@ void JSGenericLowering::LowerJSStoreProperty(Node* node) {
   } else {
     Callable callable =
         Builtins::CallableFor(isolate(), Builtins::kKeyedStoreIC);
-    Node* vector = jsgraph()->HeapConstant(p.feedback().vector);
+    Node* vector = GetFeedbackVector(node, p);
     node->InsertInput(zone(), 4, vector);
     ReplaceWithStubCall(node, callable, flags);
   }
@@ -283,7 +503,7 @@ void JSGenericLowering::LowerJSStoreNamed(Node* node) {
     ReplaceWithStubCall(node, callable, flags);
   } else {
     Callable callable = Builtins::CallableFor(isolate(), Builtins::kStoreIC);
-    Node* vector = jsgraph()->HeapConstant(p.feedback().vector);
+    Node* vector = GetFeedbackVector(node, p);
     node->InsertInput(zone(), 4, vector);
     ReplaceWithStubCall(node, callable, flags);
   }
@@ -301,7 +521,7 @@ void JSGenericLowering::LowerJSStoreNamedOwn(Node* node) {
     ReplaceWithStubCall(node, callable, flags);
   } else {
     Callable callable = CodeFactory::StoreOwnICInOptimizedCode(isolate());
-    Node* vector = jsgraph()->HeapConstant(p.feedback().vector);
+    Node* vector = GetFeedbackVector(node, p);
     node->InsertInput(zone(), 4, vector);
     ReplaceWithStubCall(node, callable, flags);
   }
@@ -321,7 +541,7 @@ void JSGenericLowering::LowerJSStoreGlobal(Node* node) {
   } else {
     Callable callable =
         Builtins::CallableFor(isolate(), Builtins::kStoreGlobalIC);
-    Node* vector = jsgraph()->HeapConstant(p.feedback().vector);
+    Node* vector = GetFeedbackVector(node, p);
     node->InsertInput(zone(), 3, vector);
     ReplaceWithStubCall(node, callable, flags);
   }
@@ -331,7 +551,7 @@ void JSGenericLowering::LowerJSStoreDataPropertyInLiteral(Node* node) {
   FeedbackParameter const& p = FeedbackParameterOf(node->op());
   RelaxControls(node);
   node->InsertInputs(zone(), 4, 2);
-  node->ReplaceInput(4, jsgraph()->HeapConstant(p.feedback().vector));
+  node->ReplaceInput(4, GetFeedbackVector(node, p));
   node->ReplaceInput(5, jsgraph()->SmiConstant(p.feedback().index()));
   ReplaceWithRuntimeCall(node, Runtime::kDefineDataPropertyInLiteral);
 }
@@ -341,9 +561,10 @@ void JSGenericLowering::LowerJSStoreInArrayLiteral(Node* node) {
       Builtins::CallableFor(isolate(), Builtins::kStoreInArrayLiteralIC);
   CallDescriptor::Flags flags = FrameStateFlagForCall(node);
   FeedbackParameter const& p = FeedbackParameterOf(node->op());
+  Node* v = GetFeedbackVector(node, p);
   RelaxControls(node);
   node->InsertInput(zone(), 3, jsgraph()->SmiConstant(p.feedback().index()));
-  node->InsertInput(zone(), 4, jsgraph()->HeapConstant(p.feedback().vector));
+  node->InsertInput(zone(), 4, v);
   ReplaceWithStubCall(node, callable, flags);
 }
 
@@ -426,8 +647,10 @@ void JSGenericLowering::LowerJSCreateArray(Node* node) {
   Node* stub_arity = jsgraph()->Int32Constant(arity);
   MaybeHandle<AllocationSite> const maybe_site = p.site();
   Handle<AllocationSite> site;
-  Node* type_info = maybe_site.ToHandle(&site) ? jsgraph()->HeapConstant(site)
-                                               : jsgraph()->UndefinedConstant();
+  Node* type_info =
+      (maybe_site.ToHandle(&site) && !broker()->is_native_context_independent())
+          ? jsgraph()->HeapConstant(site)
+          : jsgraph()->UndefinedConstant();
   Node* receiver = jsgraph()->UndefinedConstant();
   node->InsertInput(zone(), 0, stub_code);
   node->InsertInput(zone(), 3, stub_arity);
@@ -476,11 +699,85 @@ void JSGenericLowering::LowerJSRegExpTest(Node* node) {
   ReplaceWithStubCall(node, callable, flags);
 }
 
+template <class NodeParameters>
+Node* JSGenericLowering::GetFeedbackVector(Node* node, const NodeParameters& p) {
+  if (broker()->is_native_context_independent()) {
+    return LoadFeedbackVectorAndUpdateEffectControl(node);
+  }
+  return jsgraph()->HeapConstant(p.feedback().vector);
+}
+
+Node* JSGenericLowering::LoadFeedbackVectorAndUpdateEffectControl(Node* node) {
+  // TODO(jgruber): Once generated code can be tiered-up to directly, we must
+  // handle the case in which the feedback cell does not yet contain the
+  // feedback vector.
+  Node* closure = graph()->NewNode(
+      common()->Parameter(Linkage::kJSCallClosureParamIndex), graph()->start());
+
+  // See CodeStubAssembler::LoadClosureFeedbackArray.
+
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+
+  Node* feedback_cell = effect =
+      graph()->NewNode(machine()->Load(MachineType::TaggedPointer()), closure,
+                       jsgraph()->IntPtrConstant(
+                           JSFunction::kFeedbackCellOffset - kHeapObjectTag),
+                       effect, control);
+
+  Node* feedback_vector = effect = graph()->NewNode(
+      machine()->Load(MachineType::TaggedPointer()), feedback_cell,
+      jsgraph()->IntPtrConstant(FeedbackCell::kValueOffset - kHeapObjectTag),
+      effect, control);
+
+  NodeProperties::ReplaceControlInput(node, control);
+  NodeProperties::ReplaceEffectInput(node, effect);
+
+  return feedback_vector;
+}
+
+Node* JSGenericLowering::LoadClosureFeedbackCellAndUpdateEffectControl(
+    int index, Node* node) {
+  Node* feedback_vector = LoadFeedbackVectorAndUpdateEffectControl(node);
+
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+
+  Node* closure_feedback_cell_array = effect = graph()->NewNode(
+      machine()->Load(MachineType::TaggedPointer()), feedback_vector,
+      jsgraph()->IntPtrConstant(
+          FeedbackVector::kClosureFeedbackCellArrayOffset - kHeapObjectTag),
+      effect, control);
+
+  Node* feedback_cell = effect = graph()->NewNode(
+      machine()->Load(MachineType::TaggedPointer()),
+      closure_feedback_cell_array,
+      jsgraph()->IntPtrConstant(FixedArray::OffsetOfElementAt(index) -
+                                kHeapObjectTag),
+      effect, control);
+
+  NodeProperties::ReplaceControlInput(node, control);
+  NodeProperties::ReplaceEffectInput(node, effect);
+
+  return feedback_cell;
+}
+
 void JSGenericLowering::LowerJSCreateClosure(Node* node) {
   CreateClosureParameters const& p = CreateClosureParametersOf(node->op());
+
+  Node* feedback_cell;
+  if (p.feedback_cell_slot() == kManyClosuresCellIndex) {
+    feedback_cell = jsgraph()->HeapConstant(p.feedback_cell());
+  } else if (broker()->is_native_context_independent()) {
+    feedback_cell = LoadClosureFeedbackCellAndUpdateEffectControl(
+        p.feedback_cell_slot(), node);
+  } else {
+    feedback_cell = jsgraph()->HeapConstant(p.feedback_cell());
+  }
+
   Handle<SharedFunctionInfo> const shared_info = p.shared_info();
   node->InsertInput(zone(), 0, jsgraph()->HeapConstant(shared_info));
-  node->InsertInput(zone(), 1, jsgraph()->HeapConstant(p.feedback_cell()));
+  node->InsertInput(zone(), 1, feedback_cell);
   node->RemoveInput(4);  // control
 
   // Use the FastNewClosure builtin only for functions allocated in new space.
@@ -549,11 +846,11 @@ void JSGenericLowering::LowerJSCreateTypedArray(Node* node) {
 void JSGenericLowering::LowerJSCreateLiteralArray(Node* node) {
   CreateLiteralParameters const& p = CreateLiteralParametersOf(node->op());
   CallDescriptor::Flags flags = FrameStateFlagForCall(node);
-  node->InsertInput(zone(), 0, jsgraph()->HeapConstant(p.feedback().vector));
+  node->InsertInput(zone(), 0, GetFeedbackVector(node, p));
   node->InsertInput(zone(), 1, jsgraph()->SmiConstant(p.feedback().index()));
   node->InsertInput(zone(), 2, jsgraph()->HeapConstant(p.constant()));
 
-  // Use the CreateShallowArrayLiteratlr builtin only for shallow boilerplates
+  // Use the CreateShallowArrayLiteral builtin only for shallow boilerplates
   // without properties up to the number of elements that the stubs can handle.
   if ((p.flags() & AggregateLiteral::kIsShallow) != 0 &&
       p.length() < ConstructorBuiltins::kMaximumClonedShallowArrayElements) {
@@ -573,7 +870,7 @@ void JSGenericLowering::LowerJSGetTemplateObject(Node* node) {
 void JSGenericLowering::LowerJSCreateEmptyLiteralArray(Node* node) {
   CallDescriptor::Flags flags = FrameStateFlagForCall(node);
   FeedbackParameter const& p = FeedbackParameterOf(node->op());
-  node->InsertInput(zone(), 0, jsgraph()->HeapConstant(p.feedback().vector));
+  node->InsertInput(zone(), 0, GetFeedbackVector(node, p));
   node->InsertInput(zone(), 1, jsgraph()->SmiConstant(p.feedback().index()));
   node->RemoveInput(4);  // control
   Callable callable =
@@ -591,7 +888,7 @@ void JSGenericLowering::LowerJSCreateArrayFromIterable(Node* node) {
 void JSGenericLowering::LowerJSCreateLiteralObject(Node* node) {
   CreateLiteralParameters const& p = CreateLiteralParametersOf(node->op());
   CallDescriptor::Flags flags = FrameStateFlagForCall(node);
-  node->InsertInput(zone(), 0, jsgraph()->HeapConstant(p.feedback().vector));
+  node->InsertInput(zone(), 0, GetFeedbackVector(node, p));
   node->InsertInput(zone(), 1, jsgraph()->SmiConstant(p.feedback().index()));
   node->InsertInput(zone(), 2, jsgraph()->HeapConstant(p.constant()));
   node->InsertInput(zone(), 3, jsgraph()->SmiConstant(p.flags()));
@@ -616,12 +913,16 @@ void JSGenericLowering::LowerJSCloneObject(Node* node) {
       Builtins::CallableFor(isolate(), Builtins::kCloneObjectIC);
   node->InsertInput(zone(), 1, jsgraph()->SmiConstant(p.flags()));
   node->InsertInput(zone(), 2, jsgraph()->SmiConstant(p.feedback().index()));
-  node->InsertInput(zone(), 3, jsgraph()->HeapConstant(p.feedback().vector));
+  node->InsertInput(zone(), 3, GetFeedbackVector(node, p));
   ReplaceWithStubCall(node, callable, flags);
 }
 
 void JSGenericLowering::LowerJSCreateEmptyLiteralObject(Node* node) {
-  UNREACHABLE();  // Eliminated in typed lowering.
+  CallDescriptor::Flags flags = FrameStateFlagForCall(node);
+  Callable callable =
+      Builtins::CallableFor(isolate(), Builtins::kCreateEmptyLiteralObject);
+  node->RemoveInput(0);  // The closure.
+  ReplaceWithStubCall(node, callable, flags);
 }
 
 void JSGenericLowering::LowerJSCreateLiteralRegExp(Node* node) {
@@ -629,7 +930,7 @@ void JSGenericLowering::LowerJSCreateLiteralRegExp(Node* node) {
   CallDescriptor::Flags flags = FrameStateFlagForCall(node);
   Callable callable =
       Builtins::CallableFor(isolate(), Builtins::kCreateRegExpLiteral);
-  node->InsertInput(zone(), 0, jsgraph()->HeapConstant(p.feedback().vector));
+  node->InsertInput(zone(), 0, GetFeedbackVector(node, p));
   node->InsertInput(zone(), 1, jsgraph()->SmiConstant(p.feedback().index()));
   node->InsertInput(zone(), 2, jsgraph()->HeapConstant(p.constant()));
   node->InsertInput(zone(), 3, jsgraph()->SmiConstant(p.flags()));
@@ -638,7 +939,9 @@ void JSGenericLowering::LowerJSCreateLiteralRegExp(Node* node) {
 
 
 void JSGenericLowering::LowerJSCreateCatchContext(Node* node) {
-  UNREACHABLE();  // Eliminated in typed lowering.
+  Handle<ScopeInfo> scope_info = ScopeInfoOf(node->op());
+  node->InsertInput(zone(), 1, jsgraph()->HeapConstant(scope_info));
+  ReplaceWithRuntimeCall(node, Runtime::kPushCatchContext);
 }
 
 void JSGenericLowering::LowerJSCreateWithContext(Node* node) {
@@ -677,19 +980,50 @@ void JSGenericLowering::LowerJSConstruct(Node* node) {
   ConstructParameters const& p = ConstructParametersOf(node->op());
   int const arg_count = static_cast<int>(p.arity() - 2);
   CallDescriptor::Flags flags = FrameStateFlagForCall(node);
-  Callable callable = CodeFactory::Construct(isolate());
-  auto call_descriptor = Linkage::GetStubCallDescriptor(
-      zone(), callable.descriptor(), arg_count + 1, flags);
-  Node* stub_code = jsgraph()->HeapConstant(callable.code());
-  Node* stub_arity = jsgraph()->Int32Constant(arg_count);
-  Node* new_target = node->InputAt(arg_count + 1);
-  Node* receiver = jsgraph()->UndefinedConstant();
-  node->RemoveInput(arg_count + 1);  // Drop new target.
-  node->InsertInput(zone(), 0, stub_code);
-  node->InsertInput(zone(), 2, new_target);
-  node->InsertInput(zone(), 3, stub_arity);
-  node->InsertInput(zone(), 4, receiver);
-  NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
+  static constexpr int kReceiver = 1;
+  static constexpr int kMaybeFeedbackVector = 1;
+
+  // TODO: Merge the two paths.
+  if (broker()->is_native_context_independent()) {
+    const int stack_argument_count =
+        arg_count + kReceiver + kMaybeFeedbackVector;
+    Callable callable =
+        Builtins::CallableFor(isolate(), Builtins::kConstruct_WithFeedback);
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        zone(), callable.descriptor(), stack_argument_count, flags);
+    Node* stub_code = jsgraph()->HeapConstant(callable.code());
+    Node* stub_arity = jsgraph()->Int32Constant(arg_count);
+    Node* new_target = node->InputAt(arg_count + 1);
+    Node* receiver = jsgraph()->UndefinedConstant();
+    Node* maybe_feedback_vector = GetFeedbackVector(node, p);
+    Node* slot = jsgraph()->Int32Constant(p.feedback().index());
+    node->RemoveInput(arg_count + 1);  // Drop new target.
+    // The stack argument (maybe_feedback_vector) declared in the interface
+    // descriptor is appended past the existing args. The register argument
+    // (slot) is inserted before the receiver. No, this is not weird at all.
+    node->InsertInput(zone(), arg_count + 1, maybe_feedback_vector);
+    node->InsertInput(zone(), 0, stub_code);
+    node->InsertInput(zone(), 2, new_target);
+    node->InsertInput(zone(), 3, stub_arity);
+    node->InsertInput(zone(), 4, slot);
+    node->InsertInput(zone(), 5, receiver);
+    NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
+  } else {
+    const int stack_argument_count = arg_count + kReceiver;
+    Callable callable = Builtins::CallableFor(isolate(), Builtins::kConstruct);
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        zone(), callable.descriptor(), stack_argument_count, flags);
+    Node* stub_code = jsgraph()->HeapConstant(callable.code());
+    Node* stub_arity = jsgraph()->Int32Constant(arg_count);
+    Node* new_target = node->InputAt(arg_count + 1);
+    Node* receiver = jsgraph()->UndefinedConstant();
+    node->RemoveInput(arg_count + 1);  // Drop new target.
+    node->InsertInput(zone(), 0, stub_code);
+    node->InsertInput(zone(), 2, new_target);
+    node->InsertInput(zone(), 3, stub_arity);
+    node->InsertInput(zone(), 4, receiver);
+    NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
+  }
 }
 
 void JSGenericLowering::LowerJSConstructWithArrayLike(Node* node) {
@@ -755,15 +1089,34 @@ void JSGenericLowering::LowerJSCall(Node* node) {
   CallParameters const& p = CallParametersOf(node->op());
   int const arg_count = static_cast<int>(p.arity() - 2);
   ConvertReceiverMode const mode = p.convert_mode();
-  Callable callable = CodeFactory::Call(isolate(), mode);
-  CallDescriptor::Flags flags = FrameStateFlagForCall(node);
-  auto call_descriptor = Linkage::GetStubCallDescriptor(
-      zone(), callable.descriptor(), arg_count + 1, flags);
-  Node* stub_code = jsgraph()->HeapConstant(callable.code());
-  Node* stub_arity = jsgraph()->Int32Constant(arg_count);
-  node->InsertInput(zone(), 0, stub_code);
-  node->InsertInput(zone(), 2, stub_arity);
-  NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
+
+  // TODO: Merge the two paths.
+  if (broker()->is_native_context_independent()) {
+    Callable callable = Builtins::CallableFor(
+        isolate(), Builtins::kCall_ReceiverIsAny_WithFeedback);
+    CallDescriptor::Flags flags = FrameStateFlagForCall(node);
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        zone(), callable.descriptor(), arg_count + 1, flags);
+    Node* stub_code = jsgraph()->HeapConstant(callable.code());
+    Node* stub_arity = jsgraph()->Int32Constant(arg_count);
+    Node* maybe_feedback_vector = GetFeedbackVector(node, p);
+    Node* slot = jsgraph()->Int32Constant(p.feedback().index());
+    node->InsertInput(zone(), 0, stub_code);
+    node->InsertInput(zone(), 2, stub_arity);
+    node->InsertInput(zone(), 3, slot);
+    node->InsertInput(zone(), 4, maybe_feedback_vector);
+    NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
+  } else {
+    Callable callable = CodeFactory::Call(isolate(), mode);
+    CallDescriptor::Flags flags = FrameStateFlagForCall(node);
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        zone(), callable.descriptor(), arg_count + 1, flags);
+    Node* stub_code = jsgraph()->HeapConstant(callable.code());
+    Node* stub_arity = jsgraph()->Int32Constant(arg_count);
+    node->InsertInput(zone(), 0, stub_code);
+    node->InsertInput(zone(), 2, stub_arity);
+    NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
+  }
 }
 
 void JSGenericLowering::LowerJSCallWithArrayLike(Node* node) {

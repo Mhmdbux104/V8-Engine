@@ -126,11 +126,11 @@ void CodeSerializer::SerializeObject(HeapObject obj) {
 
   if (SerializeReadOnlyObject(obj)) return;
 
-  CHECK(!obj.IsCode());
-
+  // TODO. These code objects are baseline_code.
   ReadOnlyRoots roots(isolate());
-  if (ElideObject(obj)) {
-    return SerializeObject(roots.undefined_value());
+  if (obj.IsCode()) {
+    CHECK(SerializeRoot(roots.undefined_value()));
+    return;
   }
 
   if (obj.IsScript()) {

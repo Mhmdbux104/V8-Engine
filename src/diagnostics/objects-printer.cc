@@ -929,6 +929,7 @@ void FeedbackVector::FeedbackVectorPrint(std::ostream& os) {  // NOLINT
   }
   os << "\n - invocation count: " << invocation_count();
   os << "\n - profiler ticks: " << profiler_ticks();
+  os << "\n - reoptimization_countdown: " << reoptimization_countdown();
 
   FeedbackMetadataIterator iter(metadata());
   while (iter.HasNext()) {

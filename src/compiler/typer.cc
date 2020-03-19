@@ -1925,6 +1925,10 @@ Type Typer::Visitor::TypeJSGeneratorRestoreInputOrDebugPos(Node* node) {
 
 Type Typer::Visitor::TypeJSStackCheck(Node* node) { return Type::Any(); }
 
+Type Typer::Visitor::TypeMaybeTriggerReoptimization(Node* node) {
+  return Type::Any();
+}
+
 Type Typer::Visitor::TypeJSDebugger(Node* node) { return Type::Any(); }
 
 Type Typer::Visitor::TypeJSAsyncFunctionEnter(Node* node) {

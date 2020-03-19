@@ -42,6 +42,11 @@ class JSGenericLowering final : public AdvancedReducer {
                            Operator::Properties properties);
   void ReplaceWithRuntimeCall(Node* node, Runtime::FunctionId f, int args = -1);
 
+  template <class NodeParameters>
+  Node* GetFeedbackVector(Node* node, const NodeParameters& p);
+  Node* LoadFeedbackVectorAndUpdateEffectControl(Node* node);
+  Node* LoadClosureFeedbackCellAndUpdateEffectControl(int index, Node* node);
+
   Zone* zone() const;
   Isolate* isolate() const;
   JSGraph* jsgraph() const { return jsgraph_; }

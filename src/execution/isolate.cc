@@ -3325,6 +3325,7 @@ void Isolate::InitializeCodeRanges() {
 
 bool Isolate::Init(ReadOnlyDeserializer* read_only_deserializer,
                    StartupDeserializer* startup_deserializer) {
+  if (FLAG_trace_turbo_nci) printf("Isolate::Init %p\n", this);
   TRACE_ISOLATE(init);
   const bool create_heap_objects = (read_only_deserializer == nullptr);
   // We either have both or neither.

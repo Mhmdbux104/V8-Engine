@@ -1656,7 +1656,7 @@ SpillRange* RegisterAllocationData::AssignSpillRangeToLiveRange(
   }
   if (spill_mode == SpillMode::kSpillDeferred &&
       (range->spill_type() != SpillType::kSpillRange)) {
-    DCHECK(is_turbo_control_flow_aware_allocation());
+    DCHECK(turbo_control_flow_aware_allocation());
     range->set_spill_type(SpillType::kDeferredSpillRange);
   } else {
     range->set_spill_type(SpillType::kSpillRange);
@@ -1672,7 +1672,7 @@ SpillRange* RegisterAllocationData::AssignSpillRangeToLiveRange(
 
 SpillRange* RegisterAllocationData::CreateSpillRangeForLiveRange(
     TopLevelLiveRange* range) {
-  DCHECK(is_turbo_preprocess_ranges());
+  DCHECK(turbo_preprocess_ranges());
   DCHECK(!range->HasSpillOperand());
   DCHECK(!range->IsSplinter());
   SpillRange* spill_range =
@@ -2338,7 +2338,7 @@ void LiveRangeBuilder::ProcessInstructions(const InstructionBlock* block,
         int vreg = unalloc->virtual_register();
         live->Add(vreg);
         if (unalloc->HasSlotPolicy()) {
-          if (data()->is_turbo_control_flow_aware_allocation()) {
+          if (data()->turbo_control_flow_aware_allocation()) {
             data()->GetOrCreateLiveRangeFor(vreg)->register_slot_use(
                 block->IsDeferred()
                     ? TopLevelLiveRange::SlotUseKind::kDeferredSlotUse
@@ -2999,7 +2999,7 @@ LifetimePosition RegisterAllocator::FindOptimalSpillingPos(
       block->IsLoopHeader() ? block : GetContainingLoop(code(), block);
   if (loop_header == nullptr) return pos;
 
-  if (data()->is_turbo_control_flow_aware_allocation()) {
+  if (data()->turbo_control_flow_aware_allocation()) {
     while (loop_header != nullptr) {
       // We are going to spill live range inside the loop.
       // If possible try to move spilling position backwards to loop header.
@@ -3728,7 +3728,7 @@ void LinearScanAllocator::AllocateRegisters() {
   // breaks with the invariant that we undo spills that happen in deferred code
   // when crossing a deferred/non-deferred boundary.
   while (!unhandled_live_ranges().empty() ||
-         (data()->is_turbo_control_flow_aware_allocation() &&
+         (data()->turbo_control_flow_aware_allocation() &&
           last_block < max_blocks)) {
     data()->tick_counter()->DoTick();
     LiveRange* current = unhandled_live_ranges().empty()
@@ -3739,9 +3739,9 @@ void LinearScanAllocator::AllocateRegisters() {
 #ifdef DEBUG
     allocation_finger_ = position;
 #endif
-    if (data()->is_turbo_control_flow_aware_allocation()) {
+    if (data()->turbo_control_flow_aware_allocation()) {
       // Splintering is not supported.
-      CHECK(!data()->is_turbo_preprocess_ranges());
+      CHECK(!data()->turbo_preprocess_ranges());
       // Check whether we just moved across a block boundary. This will trigger
       // for the first range that is past the current boundary.
       if (position >= next_block_boundary) {
@@ -3915,7 +3915,7 @@ void LinearScanAllocator::AllocateRegisters() {
 }
 
 bool LinearScanAllocator::TrySplitAndSpillSplinter(LiveRange* range) {
-  DCHECK(!data()->is_turbo_control_flow_aware_allocation());
+  DCHECK(!data()->turbo_control_flow_aware_allocation());
   DCHECK(range->TopLevel()->IsSplinter());
   // If we can spill the whole range, great. Otherwise, split above the
   // first use needing a register and spill the top part.
@@ -4200,7 +4200,7 @@ void LinearScanAllocator::ProcessCurrentRange(LiveRange* current,
   FindFreeRegistersForRange(current, free_until_pos);
   if (!TryAllocatePreferredReg(current, free_until_pos)) {
     if (current->TopLevel()->IsSplinter()) {
-      DCHECK(!data()->is_turbo_control_flow_aware_allocation());
+      DCHECK(!data()->turbo_control_flow_aware_allocation());
       if (TrySplitAndSpillSplinter(current)) return;
     }
     if (!TryAllocateFreeReg(current, free_until_pos)) {
@@ -4706,7 +4706,7 @@ void SpillSlotLocator::LocateSpillSlots() {
 OperandAssigner::OperandAssigner(RegisterAllocationData* data) : data_(data) {}
 
 void OperandAssigner::DecideSpillingMode() {
-  if (data()->is_turbo_control_flow_aware_allocation()) {
+  if (data()->turbo_control_flow_aware_allocation()) {
     for (auto range : data()->live_ranges()) {
       data()->tick_counter()->DoTick();
       int max_blocks = data()->code()->InstructionBlockCount();
@@ -4726,7 +4726,7 @@ void OperandAssigner::DecideSpillingMode() {
           TRACE(
               "Live range %d is spilled deferred code only but alive outside\n",
               range->vreg());
-          DCHECK(data()->is_turbo_control_flow_aware_allocation());
+          DCHECK(data()->turbo_control_flow_aware_allocation());
           range->TransitionRangeToDeferredSpill(data()->allocation_zone(),
                                                 max_blocks);
         }

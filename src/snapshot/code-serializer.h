@@ -60,7 +60,6 @@ class CodeSerializer : public Serializer {
   CodeSerializer(Isolate* isolate, uint32_t source_hash);
   ~CodeSerializer() override { OutputStatistics("CodeSerializer"); }
 
-  virtual bool ElideObject(Object obj) { return false; }
   void SerializeGeneric(HeapObject heap_object);
 
  private:
