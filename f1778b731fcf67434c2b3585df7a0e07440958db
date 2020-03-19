@@ -45,6 +45,30 @@
       "revId": "f1778b731fcf67434c2b3585df7a0e07440958db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0e478f9_c9b11100",
+        "filename": "include/cppgc/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-19T12:35:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "451332d4_5ea36fcd",
+      "range": {
+        "startLine": 5,
+        "startChar": 139,
+        "endLine": 5,
+        "endChar": 140
+      },
+      "revId": "f1778b731fcf67434c2b3585df7a0e07440958db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
