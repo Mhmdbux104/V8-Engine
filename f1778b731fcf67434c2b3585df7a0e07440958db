@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a753bc7_b56c318d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-03-19T12:34:01Z",
+      "side": 1,
+      "message": "🔥",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "f1778b731fcf67434c2b3585df7a0e07440958db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "451332d4_5ea36fcd",
+        "filename": "include/cppgc/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-03-19T12:34:01Z",
+      "side": 1,
+      "message": "Trailing space?",
+      "range": {
+        "startLine": 5,
+        "startChar": 139,
+        "endLine": 5,
+        "endChar": 140
+      },
+      "revId": "f1778b731fcf67434c2b3585df7a0e07440958db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
