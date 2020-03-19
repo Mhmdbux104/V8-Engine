@@ -907,6 +907,16 @@ ElementAccess AccessBuilder::ForStackArgument() {
 }
 
 // static
+FieldAccess AccessBuilder::ForArgumentsAdaptorFrameLength() {
+  FieldAccess access = {
+      kUntaggedBase,       ArgumentsAdaptorFrameConstants::kLengthOffset,
+      MaybeHandle<Name>(), MaybeHandle<Map>(),
+      Type::Any(),         MachineType::IntPtr(),
+      kNoWriteBarrier};
+  return access;
+}
+
+// static
 ElementAccess AccessBuilder::ForFixedDoubleArrayElement() {
   ElementAccess access = {kTaggedBase, FixedDoubleArray::kHeaderSize,
                           TypeCache::Get()->kFloat64, MachineType::Float64(),

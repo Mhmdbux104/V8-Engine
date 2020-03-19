@@ -283,9 +283,6 @@ class V8_EXPORT_PRIVATE AccessBuilder final
       ElementsKind kind,
       LoadSensitivity load_sensitivity = LoadSensitivity::kUnsafe);
 
-  // Provides access to stack arguments
-  static ElementAccess ForStackArgument();
-
   // Provides access to FixedDoubleArray elements.
   static ElementAccess ForFixedDoubleArrayElement();
 
@@ -317,6 +314,15 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   // Provides access to Dictionary fields.
   static FieldAccess ForDictionaryNextEnumerationIndex();
   static FieldAccess ForDictionaryObjectHashIndex();
+
+  // ===========================================================================
+  // Access to stack values.
+
+  // Provides access to stack arguments
+  static ElementAccess ForStackArgument();
+
+  // Provides access to the length field in arguments adaptor stack frames.
+  static FieldAccess ForArgumentsAdaptorFrameLength();
 
  private:
   DISALLOW_IMPLICIT_CONSTRUCTORS(AccessBuilder);

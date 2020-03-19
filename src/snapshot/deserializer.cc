@@ -756,7 +756,14 @@ bool Deserializer::ReadData(TSlot current, TSlot limit,
       SIXTEEN_CASES(kFixedRawData)
       SIXTEEN_CASES(kFixedRawData + 16) {
         int size_in_tagged = data - kFixedRawDataStart;
-        source_.CopyRaw(current.ToVoidPtr(), size_in_tagged * kTaggedSize);
+        int size = size_in_tagged * kTaggedSize;
+        Address addr = current.address();
+#ifdef V8_TARGET_BIG_ENDIAN
+        if (size < static_cast<int>(current.slot_data_size())) {
+          addr += current.slot_data_size() - size;
+        }
+#endif
+        source_.CopyRaw(reinterpret_cast<void*>(addr), size);
         current += size_in_tagged;
         break;
       }
