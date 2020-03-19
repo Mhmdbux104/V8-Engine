@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "fc4e89db_6193bf0e",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-03-19T16:49:25Z",
+      "side": 1,
+      "message": "That makes sense. In that case in the future (when we correctly support LEB128 encoded opcodes) we won\u0027t need to change wasm-opcodes.h. I\u0027ll make the change, thanks!",
+      "parentUuid": "15542026_7d34f8c3",
+      "revId": "61d8d680d7ebc2eb874e1b598664d96cad0129b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28e39946_47d07db3",
         "filename": "test/cctest/wasm/wasm-run-utils.cc",
         "patchSetId": 2
