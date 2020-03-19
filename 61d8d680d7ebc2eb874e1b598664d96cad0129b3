@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "15542026_7d34f8c3",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-19T16:38:08Z",
+      "side": 1,
+      "message": "Regarding the first question, I would actually have expected the WasmOpcode to hold the decoded integer. I.e. 0xfdff (as WasmOpcode) would be LEB-encoded as 0xfdff01. Otherwise, we would have holes in the WasmOpcode space (integers that do not represent a valid LEB encoding, e.g. 0xfd80..0xfdff).\n\nBut the question is indeed what the next bigger opcode would be. I would think 0xfd0100, encoded as 0xfd8002 (IIANM)?\nI think 0xfd100 would not make sense, since that does not add a full byte.",
+      "parentUuid": "5bb16903_a3f39907",
+      "revId": "61d8d680d7ebc2eb874e1b598664d96cad0129b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28e39946_47d07db3",
         "filename": "test/cctest/wasm/wasm-run-utils.cc",
         "patchSetId": 2
