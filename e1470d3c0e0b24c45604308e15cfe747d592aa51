@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "104ccb47_fc5997d2",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5244,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-03-19T19:01:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "094553b5_c5693ab1",
+      "revId": "e1470d3c0e0b24c45604308e15cfe747d592aa51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31e8186e_5892cdb3",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 28
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "3220a84f_d27ddf3e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5511,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-03-19T19:01:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31e8186e_5892cdb3",
+      "revId": "e1470d3c0e0b24c45604308e15cfe747d592aa51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7e3516c_7b1dd3de",
         "filename": "src/compiler/linkage.cc",
         "patchSetId": 28
@@ -47,6 +83,24 @@
       "writtenOn": "2020-03-19T11:55:05Z",
       "side": 1,
       "message": "I thought with the change in the interface descriptor above, this is not needed any more?",
+      "revId": "e1470d3c0e0b24c45604308e15cfe747d592aa51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62ece82e_a7780e9a",
+        "filename": "src/compiler/linkage.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-03-19T19:01:15Z",
+      "side": 1,
+      "message": "I\u0027m going to split the fix for ia32 into its own CL, and rebase this when that lands.",
+      "parentUuid": "c7e3516c_7b1dd3de",
       "revId": "e1470d3c0e0b24c45604308e15cfe747d592aa51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "69748f16_3208239c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5233,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-03-19T19:01:15Z",
+      "side": 1,
+      "message": "I was wondering why I had to SetEffect here, when it wasn\u0027t needed anywhere else. Thanks for the tip. Done.",
+      "parentUuid": "4bc10716_7160018d",
+      "revId": "e1470d3c0e0b24c45604308e15cfe747d592aa51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1193e67b_ad97c34b",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 28
@@ -84,6 +156,24 @@
       "revId": "e1470d3c0e0b24c45604308e15cfe747d592aa51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdddb168_74c66de7",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5247,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-03-19T19:01:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1193e67b_ad97c34b",
+      "revId": "e1470d3c0e0b24c45604308e15cfe747d592aa51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
