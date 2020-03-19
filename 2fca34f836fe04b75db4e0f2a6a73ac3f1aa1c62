@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d64f88f1_a3012e12",
+        "filename": "src/debug/debug-scopes.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-03-19T05:11:41Z",
+      "side": 1,
+      "message": "DBC: Thanks for this cleanup. I totally forgot about this one :)",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 35
+      },
+      "revId": "2fca34f836fe04b75db4e0f2a6a73ac3f1aa1c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
