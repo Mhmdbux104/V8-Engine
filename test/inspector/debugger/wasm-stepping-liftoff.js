@@ -101,11 +101,11 @@ function instantiate(bytes) {
   await waitForPauseAndStep('stepInto');  // into wasm_A
   // Step out of wasm_A, back to wasm_B.
   // TODO(clemensb/thibaudm): Replace by an actual 'stepOut'.
-  for (let i = 0; i < 3; ++i) await waitForPauseAndStep('stepOver');
+  for (let i = 0; i < 2; ++i) await waitForPauseAndStep('stepOver');
   // Step over 10 times.
-  // TODO(clemensb/thibaudm): Reenable once stepping over return works.
+  // TODO(clemensb/thibaudm): Reenable once OSR after calls is fixed.
   //for (let i = 0; i < 10; ++i) await waitForPauseAndStep('stepOver');
-  // Resume three more times to continue over other breakpoints.
+  // Resume three times to continue over other breakpoints.
   for (let i = 0; i < 3; ++i) await waitForPauseAndStep('resume');
   InspectorTest.log('exports.main returned!');
 
