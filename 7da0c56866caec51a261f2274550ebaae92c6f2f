@@ -46,6 +46,23 @@
       "revId": "7da0c56866caec51a261f2274550ebaae92c6f2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e95518f_27dd484d",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-03-19T10:25:51Z",
+      "side": 1,
+      "message": "This should be \"... \u003d\u003d StepIn\" so that we don\u0027t unexpectedly stop on inactive breakpoints after resume. We can change it to \"... \u003d\u003d StepIn || ... \u003d\u003d StepOut\" when we implement StepOut.",
+      "revId": "7da0c56866caec51a261f2274550ebaae92c6f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
