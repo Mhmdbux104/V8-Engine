@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "094553b5_c5693ab1",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5244,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-19T11:55:05Z",
+      "side": 1,
+      "message": "nit: Why this scope? I see that some surrounding code also does this, but I don\u0027t get why. Below, where there is a TNode declared inside of the scope, I see at least some value, but I personally would also drop it there.",
+      "revId": "e1470d3c0e0b24c45604308e15cfe747d592aa51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31e8186e_5892cdb3",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5511,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-19T11:55:05Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "e1470d3c0e0b24c45604308e15cfe747d592aa51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7e3516c_7b1dd3de",
+        "filename": "src/compiler/linkage.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-19T11:55:05Z",
+      "side": 1,
+      "message": "I thought with the change in the interface descriptor above, this is not needed any more?",
+      "revId": "e1470d3c0e0b24c45604308e15cfe747d592aa51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bc10716_7160018d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5233,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-19T11:55:05Z",
+      "side": 1,
+      "message": "Can\u0027t we use the GraphAssembler to construct this node? There is a \"Call\" method taking an Operator*, which seems to do exactly what we do manually here.\nUsing the GraphAssembler would avoid the manual effect and control mangling.",
+      "revId": "e1470d3c0e0b24c45604308e15cfe747d592aa51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1193e67b_ad97c34b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5247,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-19T11:55:05Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "e1470d3c0e0b24c45604308e15cfe747d592aa51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
