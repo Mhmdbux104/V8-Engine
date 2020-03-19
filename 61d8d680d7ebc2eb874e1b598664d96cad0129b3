@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e14a2ab7_64ca3b53",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-19T08:11:19Z",
+      "side": 1,
+      "message": "It would be nice if we could avoid this temporary allocation. Can\u0027t we just append to the code vector directly? If not, then at least we know that this vector has a small maximum size (4 or 5, depending on the question below). Can we use a base::SmallVector, or even just a byte[5] on the stack?",
+      "revId": "61d8d680d7ebc2eb874e1b598664d96cad0129b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e1b5cb5_a3689898",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-19T08:11:19Z",
+      "side": 1,
+      "message": "This does not look like proper LEB encoding, it\u0027s really just copying the individual bytes from the WasmOpcode. So does WasmOpcode already hold the LEB-encoded bytes?\n\n(see here for proper LEB encoding: https://source.chromium.org/chromium/_/chromium/v8/v8.git/+/d3ac36c81a08ec16adca1734830fe5d319a13dcb:src/wasm/leb-helper.h;l\u003d23)",
+      "revId": "61d8d680d7ebc2eb874e1b598664d96cad0129b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28e39946_47d07db3",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-19T08:11:19Z",
+      "side": 1,
+      "message": "Since opcode has type int, this can theoretically lead to an endless loop (if the MSB is set, which is never the case for the current opcodes). But maybe it\u0027s better to switch to uint32_t right away?",
+      "revId": "61d8d680d7ebc2eb874e1b598664d96cad0129b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
