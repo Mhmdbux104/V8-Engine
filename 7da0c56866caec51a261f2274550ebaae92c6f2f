@@ -22,6 +22,30 @@
       "revId": "7da0c56866caec51a261f2274550ebaae92c6f2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d456047_0e67a998",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-19T07:38:50Z",
+      "side": 1,
+      "message": "Yes, that\u0027s exactly the reasoning. This is all still quite in flux, and we don\u0027t have tests for that yet. Also, StepOut and StepOver at return statements is not working yet (within wasm).\nBut once all stepping works within wasm, we still have to implement the wasm-js boundary correctly. And as you wrote, the idea is that if wasm returns, we will have flooded the caller JS function with oneshot breakpoints.",
+      "parentUuid": "52f34535_c63b503a",
+      "range": {
+        "startLine": 1057,
+        "startChar": 4,
+        "endLine": 1057,
+        "endChar": 5
+      },
+      "revId": "7da0c56866caec51a261f2274550ebaae92c6f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
