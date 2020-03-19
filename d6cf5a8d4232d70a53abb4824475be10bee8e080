@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3a88ebc_096cfeaa",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-03-19T17:08:12Z",
+      "side": 1,
+      "message": "nit: indentation",
+      "range": {
+        "startLine": 784,
+        "startChar": 0,
+        "endLine": 784,
+        "endChar": 20
+      },
+      "revId": "d6cf5a8d4232d70a53abb4824475be10bee8e080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
