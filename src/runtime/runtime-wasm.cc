@@ -612,7 +612,6 @@ RUNTIME_FUNCTION(Runtime_WasmDebugBreak) {
 
   // Enter the debugger.
   DebugScope debug_scope(isolate->debug());
-
   const auto undefined = ReadOnlyRoots(isolate).undefined_value();
   auto* debug_info = frame_finder.frame()->native_module()->GetDebugInfo();
   if (debug_info->IsStepping(frame_finder.frame())) {
