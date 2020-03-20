@@ -3978,8 +3978,7 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
   ProcessedFeedback const& feedback =
       broker()->GetFeedbackForCall(p.feedback());
   if (feedback.IsInsufficient()) {
-    return ReduceSoftDeoptimize(
-        node, DeoptimizeReason::kInsufficientTypeFeedbackForCall);
+    return NoChange();
   }
 
   base::Optional<HeapObjectRef> feedback_target = feedback.AsCall().target();
@@ -4417,8 +4416,7 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
     ProcessedFeedback const& feedback =
         broker()->GetFeedbackForCall(p.feedback());
     if (feedback.IsInsufficient()) {
-      return ReduceSoftDeoptimize(
-          node, DeoptimizeReason::kInsufficientTypeFeedbackForConstruct);
+      return NoChange();
     }
 
     base::Optional<HeapObjectRef> feedback_target = feedback.AsCall().target();
