@@ -43,13 +43,10 @@ constexpr JsonToken GetOneCharJsonToken(uint8_t c) {
   // clang-format on
 }
 
-// Table of one-character tokens, by character (0x00..0xFF only).
-static const constexpr JsonToken one_char_json_tokens[256] = {
+// Table of one-character tokens, by character (0x00..0x7F only).
+static const constexpr JsonToken one_char_json_tokens[128] = {
 #define CALL_GET_SCAN_FLAGS(N) GetOneCharJsonToken(N),
     INT_0_TO_127_LIST(CALL_GET_SCAN_FLAGS)
-#undef CALL_GET_SCAN_FLAGS
-#define CALL_GET_SCAN_FLAGS(N) GetOneCharJsonToken(128 + N),
-        INT_0_TO_127_LIST(CALL_GET_SCAN_FLAGS)
 #undef CALL_GET_SCAN_FLAGS
 };
 
@@ -285,7 +282,7 @@ void JsonParser<Char>::ReportUnexpectedCharacter(uc32 c) {
   JsonToken token = JsonToken::ILLEGAL;
   if (c == kEndOfString) {
     token = JsonToken::EOS;
-  } else if (c <= unibrow::Latin1::kMaxChar) {
+  } else if (c <= kMaxAscii) {
     token = one_char_json_tokens[c];
   }
   return ReportUnexpectedToken(token);
@@ -321,9 +318,8 @@ void JsonParser<Char>::SkipWhitespace() {
   next_ = JsonToken::EOS;
 
   cursor_ = std::find_if(cursor_, end_, [this](Char c) {
-    JsonToken current = V8_LIKELY(c <= unibrow::Latin1::kMaxChar)
-                            ? one_char_json_tokens[c]
-                            : JsonToken::ILLEGAL;
+    JsonToken current = V8_LIKELY(c <= kMaxAscii) ? one_char_json_tokens[c]
+                                                  : JsonToken::ILLEGAL;
     bool result = current != JsonToken::WHITESPACE;
     if (result) next_ = current;
     return result;
