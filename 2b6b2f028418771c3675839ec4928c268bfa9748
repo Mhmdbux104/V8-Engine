@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1da127fa_195375c2",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-20T07:28:37Z",
+      "side": 1,
+      "message": "mini-nit: I like the convention to put constants first. In my head, it reads like \"check that this is zero: op \u003e\u003e 16\" then. Similarly to DCHECK_NULL.",
+      "revId": "2b6b2f028418771c3675839ec4928c268bfa9748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae233e45_5a44a3e7",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-20T07:28:37Z",
+      "side": 1,
+      "message": "nit: can we put parentheses around \"op \u003e\u003e 8\"? Especially with these bit operations, I am never sure about the precedence.",
+      "revId": "2b6b2f028418771c3675839ec4928c268bfa9748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53367e05_02bc3db8",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-20T07:28:37Z",
+      "side": 1,
+      "message": "nit: I think an early exit would increase readability here, but reducing nesting, and also reducing the distance between condition and code:\n\nif (!prefix) {\n  code-\u003epush_back(opcode);\n  return;\n}\n\n[...handle multi-byte opcodes...]",
+      "revId": "2b6b2f028418771c3675839ec4928c268bfa9748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
