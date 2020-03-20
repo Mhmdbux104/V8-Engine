@@ -10,7 +10,10 @@
 #include "src/debug/debug.h"
 #include "src/debug/liveedit.h"
 #include "src/execution/frames-inl.h"
+#include "src/execution/frames.h"
 #include "src/execution/isolate.h"
+#include "src/wasm/wasm-debug-evaluate.h"
+#include "src/wasm/wasm-debug.h"
 
 namespace v8 {
 
@@ -185,6 +188,28 @@ v8::MaybeLocal<v8::Value> DebugStackTraceIterator::Evaluate(
     return v8::MaybeLocal<v8::Value>();
   }
   return Utils::ToLocal(value);
+}
+
+v8::MaybeLocal<v8::String> DebugStackTraceIterator::EvaluateWasm(
+    internal::Vector<const internal::byte> source, int frame_index) {
+  DCHECK(!Done());
+
+  Handle<Object> value;
+  i::SafeForInterruptsScope safe_for_interrupt_scope(isolate_);
+
+  CHECK(iterator_.is_wasm());
+  FrameSummary summary = FrameSummary::Get(iterator_.frame(), 0);
+  const FrameSummary::WasmFrameSummary& wasmSummary = summary.AsWasm();
+  Handle<WasmInstanceObject> instance = wasmSummary.wasm_instance();
+  i::wasm::WasmInterpreter::FramePtr framePtr =
+      instance->debug_info().GetInterpretedFrame(iterator_.frame()->fp(), 0);
+
+  MaybeHandle<String> maybe_result =
+      v8::internal::wasm::DebugEvaluate(source, instance, std::move(framePtr));
+
+  Handle<String> result;
+  if (!maybe_result.ToHandle(&result)) return {};
+  return Utils::ToLocal(result);
 }
 }  // namespace internal
 }  // namespace v8

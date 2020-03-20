@@ -96,6 +96,8 @@ v8_source_set("inspector") {
     ":inspector_string_conversions",
     "../..:v8_version",
     "../../third_party/inspector_protocol:crdtp",
+    "../../third_party/modp_b64",
+    "../../third_party/icu",
   ]
 
   public_deps = [

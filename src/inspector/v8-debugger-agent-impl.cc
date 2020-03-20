@@ -7,8 +7,11 @@
 #include <algorithm>
 
 #include "../../third_party/inspector_protocol/crdtp/json.h"
+#include "src/api/api-inl.h"
 #include "src/base/safe_conversions.h"
 #include "src/debug/debug-interface.h"
+#include "src/execution/isolate-inl.h"
+#include "src/handles/handles.h"
 #include "src/inspector/injected-script.h"
 #include "src/inspector/inspected-context.h"
 #include "src/inspector/protocol/Debugger.h"
@@ -1138,6 +1141,50 @@ Response V8DebuggerAgentImpl::evaluateOnCallFrame(
   return scope.injectedScript()->wrapEvaluateResult(
       maybeResultValue, scope.tryCatch(), objectGroup.fromMaybe(""), mode,
       result, exceptionDetails);
+}
+
+Response V8DebuggerAgentImpl::executeWasmEvaluator(
+    const String16& callFrameId, const protocol::Binary& evaluator,
+    std::unique_ptr<protocol::Runtime::RemoteObject>* result,
+    Maybe<protocol::Runtime::ExceptionDetails>* exceptionDetails) {
+  if (!isPaused()) return Response::Error(kDebuggerNotPaused);
+  InjectedScript::CallFrameScope scope(m_session, callFrameId);
+  Response response = scope.initialize();
+  if (!response.isSuccess()) return response;
+
+  int frameOrdinal = static_cast<int>(scope.frameOrdinal());
+  std::unique_ptr<v8::debug::StackTraceIterator> it =
+      v8::debug::StackTraceIterator::Create(m_isolate, frameOrdinal);
+  if (it->Done()) {
+    return Response::Error("Could not find call frame with given id");
+  }
+
+  v8::MaybeLocal<v8::Value> maybeResultValue;
+  {
+    V8InspectorImpl::EvaluateScope evaluateScope(scope);
+    v8::MaybeLocal<v8::String> eval_result =
+        it->EvaluateWasm({evaluator.data(), evaluator.size()}, frameOrdinal);
+    if (!eval_result.IsEmpty()) maybeResultValue = eval_result.ToLocalChecked();
+  }
+
+  i::Isolate* internal_isolate = reinterpret_cast<i::Isolate*>(m_isolate);
+  String16 object_group = "";
+  InjectedScript* injected_script = scope.injectedScript();
+  if (internal_isolate->has_pending_exception()) {
+    auto exception = v8::Utils::ToLocal(v8::internal::Handle<i::Object>(
+        internal_isolate->pending_exception(), internal_isolate));
+    Response response = injected_script->wrapObject(
+        exception, object_group,
+        exception->IsNativeError() ? WrapMode::kNoPreview
+                                   : WrapMode::kWithPreview,
+        result);
+    if (!response.isSuccess()) return response;
+    return injected_script->createExceptionDetails({}, exception, object_group,
+                                                   exceptionDetails);
+  }
+  return injected_script->wrapEvaluateResult(maybeResultValue, scope.tryCatch(),
+                                             object_group, WrapMode::kNoPreview,
+                                             result, exceptionDetails);
 }
 
 Response V8DebuggerAgentImpl::setVariableValue(
