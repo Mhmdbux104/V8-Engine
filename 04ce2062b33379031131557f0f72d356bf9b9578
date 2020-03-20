@@ -689,6 +689,24 @@
     },
     {
       "key": {
+        "uuid": "0e661aa2_2868036b",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3472,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-20T14:59:30Z",
+      "side": 1,
+      "message": "Is it safe to delete the DCHECK? I didn\u0027t see any failures after deleting the dcheck but I don\u0027t know what assumptions has been made. If not, can we revert to original solution using regular \"__ Load(MachineType::Pointer(), arguments_frame, __ IntPtrConstant(ArgumentsAdaptorFrameConstants::kLengthOffset));\"",
+      "parentUuid": "261c9eb4_efe789d3",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "744b22df_e5594427",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 9
