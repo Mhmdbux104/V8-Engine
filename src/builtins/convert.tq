@@ -91,6 +91,10 @@ FromConstexpr<LanguageModeSmi, constexpr LanguageMode>(
   return %RawDownCast<LanguageModeSmi>(SmiConstant(c));
 }
 
+FromConstexpr<Smi, constexpr IterationKind>(c: constexpr IterationKind): Smi {
+  return %RawDownCast<Smi>(SmiConstant(c));
+}
+
 macro Convert<To: type, From: type>(i: From): To {
   return i;
 }
