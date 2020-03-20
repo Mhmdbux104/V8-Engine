@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3367e194_6cde7d95",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-20T12:11:44Z",
+      "side": 1,
+      "message": "Rather than creating a new one of these for every compile, could we instead just have the values associated with an Isolate or OffThreadIsolate, then have a \n\ntemplate \u003cIsolate...\u003e\nParseInfo::InitForIsolate(Isolate* ...) {...}\n\nthat initializes it with these values, and later (when we separate out ParseInput from ParseInfo) we can instead just pass the Isolate/OffThreadIsolate to the ParseInfo\u0027s constructor to do the same thing?",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 32
+      },
+      "revId": "22362295d75930a46f58c6b569465d02b5ca690b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
