@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55bee2e3_df5f56c2",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-20T11:32:17Z",
+      "side": 1,
+      "message": "Since both users of {LoadToRegister} decrement the use count anyway (either before or after the call, which should not make a different), can\u0027t we just leave this decrement in the {LoadToRegister} helper?",
+      "revId": "660843c5aa9f9c9242e9ca3ae58636ddb01e0efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2072a65d_556ff985",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-20T11:32:17Z",
+      "side": 1,
+      "message": "This would just be (after the change proposed above):\nif (!slot.is_reg()) slot.MakeRegister(reg);",
+      "revId": "660843c5aa9f9c9242e9ca3ae58636ddb01e0efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a1179e1_a1db6b8c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2664,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-20T11:32:17Z",
+      "side": 1,
+      "message": "Since the number of arguments should always be fixed, you could just use a std::initializer_list instead of base::SmallVector. That has even less overhead (and is smaller, since SmallVector always has space for 8 values currently).",
+      "revId": "660843c5aa9f9c9242e9ca3ae58636ddb01e0efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
