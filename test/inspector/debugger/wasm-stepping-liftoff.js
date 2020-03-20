@@ -105,8 +105,8 @@ function instantiate(bytes) {
   // Step over 10 times.
   // TODO(clemensb/thibaudm): Reenable once stepping over return works.
   //for (let i = 0; i < 10; ++i) await waitForPauseAndStep('stepOver');
-  // Resume three more times to continue over other breakpoints.
-  for (let i = 0; i < 3; ++i) await waitForPauseAndStep('resume');
+  // Resume two more times to continue over other breakpoints.
+  for (let i = 0; i < 2; ++i) await waitForPauseAndStep('resume');
   InspectorTest.log('exports.main returned!');
 
   InspectorTest.log('Test stepping over a recursive call');

@@ -680,19 +680,37 @@ class DebugInfoImpl {
                                     current_isolate);
   }
 
+  void UnfloodFunction(int func_index, Isolate* current_isolate) {
+    // TODO(clemensb/thibaudm): Fix/implement.
+
+    // base::MutexGuard guard(&mutex_);
+    //
+    // RecompileLiftoffWithBreakpoints(
+    //    func_index, VectorOf(breakpoints_per_function_[func_index]),
+    //    current_isolate);
+  }
+
   void PrepareStep(Isolate* isolate) {
     StackTraceFrameIterator it(isolate);
     DCHECK(!it.done());
     DCHECK(it.frame()->is_wasm_compiled());
     WasmCompiledFrame* frame = WasmCompiledFrame::cast(it.frame());
-    if (static_cast<int>(frame->function_index()) != flooded_function_index_) {
-      FloodWithBreakpoints(frame->function_index(), isolate);
-      flooded_function_index_ = frame->function_index();
-    }
+    // When we enter here, no frame is currently flooded.
+    DCHECK_EQ(-1, flooded_function_index_);
+    DCHECK_EQ(NO_ID, stepping_frame_);
+
+    FloodWithBreakpoints(frame->function_index(), isolate);
+    flooded_function_index_ = frame->function_index();
     stepping_frame_ = frame->id();
   }
 
-  void ClearStepping() { stepping_frame_ = NO_ID; }
+  void ClearStepping(Isolate* current_isolate) {
+    stepping_frame_ = NO_ID;
+    if (flooded_function_index_ != -1) {
+      UnfloodFunction(flooded_function_index_, current_isolate);
+      flooded_function_index_ = -1;
+    }
+  }
 
   bool IsStepping(WasmCompiledFrame* frame) {
     DCHECK_IMPLIES(stepping_frame_ != NO_ID, flooded_function_index_ != -1);
@@ -842,7 +860,9 @@ void DebugInfo::SetBreakpoint(int func_index, int offset,
 
 void DebugInfo::PrepareStep(Isolate* isolate) { impl_->PrepareStep(isolate); }
 
-void DebugInfo::ClearStepping() { impl_->ClearStepping(); }
+void DebugInfo::ClearStepping(Isolate* current_isolate) {
+  impl_->ClearStepping(current_isolate);
+}
 
 bool DebugInfo::IsStepping(WasmCompiledFrame* frame) {
   return impl_->IsStepping(frame);

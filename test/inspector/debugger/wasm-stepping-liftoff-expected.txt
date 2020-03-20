@@ -27,8 +27,6 @@ Paused at wasm://wasm/42af3c82:0:54
 Debugger.stepOver called
 Paused at wasm://wasm/42af3c82:0:73
 Debugger.resume called
-Paused at wasm://wasm/42af3c82:0:52
-Debugger.resume called
 Paused at :0:24
 Debugger.resume called
 exports.main returned!
@@ -42,6 +40,6 @@ Setting breakpoint on the recursive call instruction @+93, url wasm://wasm/42af3
 Paused at wasm://wasm/42af3c82:0:93
 Removing breakpoint
 Debugger.stepOver called
-Paused at wasm://wasm/42af3c82:0:95
+Paused at :0:24
 Debugger.resume called
 Finished!

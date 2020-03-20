@@ -152,7 +152,7 @@ class DebugInfo {
 
   void PrepareStep(Isolate*);
 
-  void ClearStepping();
+  void ClearStepping(Isolate*);
 
   bool IsStepping(WasmCompiledFrame*);
 
