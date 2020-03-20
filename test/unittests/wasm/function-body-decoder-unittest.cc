@@ -221,13 +221,14 @@ class TestModuleBuilder {
     return static_cast<byte>(mod.signatures.size() - 1);
   }
   byte AddFunction(const FunctionSig* sig, bool declared = true) {
-    mod.functions.push_back({sig,         // sig
-                             0,           // func_index
-                             0,           // sig_index
-                             {0, 0},      // code
-                             false,       // import
-                             false,       // export
-                             declared});  // declared
+    mod.functions.push_back({sig,       // sig
+                             0,         // func_index
+                             0,         // sig_index
+                             {0, 0},    // code
+                             false,     // import
+                             false,     // export
+                             declared,  // declared
+                             {0, 0}});  // exported_name
     CHECK_LE(mod.functions.size(), kMaxByteSizedLeb128);
     return static_cast<byte>(mod.functions.size() - 1);
   }
