@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4063a14e_a1eb4a2c",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-20T11:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6a824a8_71c1741f",
+      "revId": "c96e23906db50c568378de2d21b980c65ad5ca92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4d7f5de_1353e71f",
         "filename": "src/builtins/arm/builtins-arm.cc",
         "patchSetId": 19
@@ -39,6 +57,30 @@
       "revId": "c96e23906db50c568378de2d21b980c65ad5ca92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21af61df_0a3dfb88",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-20T11:13:24Z",
+      "side": 1,
+      "message": "I had that before but I changed it to jump_loop to try to keep hot code together.\nAfter offline talk, I changed it back to not_jump_loop.",
+      "parentUuid": "c4d7f5de_1353e71f",
+      "range": {
+        "startLine": 1000,
+        "startChar": 12,
+        "endLine": 1000,
+        "endChar": 21
+      },
+      "revId": "c96e23906db50c568378de2d21b980c65ad5ca92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -89,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "73e510a0_984e1927",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1139,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-20T11:13:24Z",
+      "side": 1,
+      "message": "kInterpreterDispatchTableRegister is not being used as-is, but it is used in the function as scratch2, I can\u0027t reuse it.",
+      "parentUuid": "bcfef827_15bab4d9",
+      "range": {
+        "startLine": 1139,
+        "startChar": 0,
+        "endLine": 1139,
+        "endChar": 15
+      },
+      "revId": "c96e23906db50c568378de2d21b980c65ad5ca92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e5a7293_2bc750eb",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 19
@@ -103,6 +169,24 @@
       "revId": "c96e23906db50c568378de2d21b980c65ad5ca92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aad8609_e191b9b9",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1522,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-03-20T11:13:24Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "8e5a7293_2bc750eb",
+      "revId": "c96e23906db50c568378de2d21b980c65ad5ca92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
