@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac0d9088_d75f3d12",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2111,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-03-20T17:02:22Z",
+      "side": 1,
+      "message": "hm weird, why do we need this static_cast here? I don\u0027t see it for pinsrd above.",
+      "range": {
+        "startLine": 2111,
+        "startChar": 32,
+        "endLine": 2111,
+        "endChar": 51
+      },
+      "revId": "675bc541038e385b55559ac0a8b6cd0d2f070d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17254f76_99ae5f7f",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2157,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-03-20T17:02:22Z",
+      "side": 1,
+      "message": "same question here. I think it will be cleaner if we don\u0027t need a static_cast, and if all our assembler functions take uint8_t as the argument.",
+      "range": {
+        "startLine": 2157,
+        "startChar": 32,
+        "endLine": 2157,
+        "endChar": 51
+      },
+      "revId": "675bc541038e385b55559ac0a8b6cd0d2f070d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
