@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "a6a824a8_71c1741f",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-20T10:18:32Z",
+      "side": 1,
+      "message": "nit - move the comments above the labels.",
+      "revId": "c96e23906db50c568378de2d21b980c65ad5ca92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4d7f5de_1353e71f",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-20T10:18:32Z",
+      "side": 1,
+      "message": "why not just move the jump code here and have a b(ne, \u0026not_jump_loop); to avoid splitting the logic for jump loop (and avoid the need for the end label)?",
+      "range": {
+        "startLine": 1000,
+        "startChar": 12,
+        "endLine": 1000,
+        "endChar": 21
+      },
+      "revId": "c96e23906db50c568378de2d21b980c65ad5ca92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ba68907_a4282db5",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 19
@@ -22,6 +62,47 @@
       "revId": "c96e23906db50c568378de2d21b980c65ad5ca92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcfef827_15bab4d9",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1139,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-20T10:18:32Z",
+      "side": 1,
+      "message": "How about using esi (kInterpreterDispatchTableRegister), it\u0027s unused by your function I think, and is immediately reloaded with kInterpreterDispatchTableRegister in the do_dispatch case (and is not needed in the do_return case).",
+      "parentUuid": "7ba68907_a4282db5",
+      "range": {
+        "startLine": 1139,
+        "startChar": 0,
+        "endLine": 1139,
+        "endChar": 15
+      },
+      "revId": "c96e23906db50c568378de2d21b980c65ad5ca92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e5a7293_2bc750eb",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1522,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-20T10:18:32Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "c96e23906db50c568378de2d21b980c65ad5ca92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
