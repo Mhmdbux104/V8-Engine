@@ -96,6 +96,7 @@ function instantiate(bytes) {
   await waitForPauseAndStep('stepOver');  // over call to wasm_A
   await waitForPauseAndStep('resume');    // stop on breakpoint
   await waitForPauseAndStep('stepOver');  // over call
+  // TODO(clemensb/thibaudm): Replace by stepInto once we unflood correctly.
   await waitForPauseAndStep('stepOver');  // over br
   await waitForPauseAndStep('resume');    // to next breakpoint (3rd iteration)
   await waitForPauseAndStep('stepInto');  // into wasm_A
@@ -103,7 +104,7 @@ function instantiate(bytes) {
   // TODO(clemensb/thibaudm): Replace by an actual 'stepOut'.
   for (let i = 0; i < 3; ++i) await waitForPauseAndStep('stepOver');
   // Step over 10 times.
-  // TODO(clemensb/thibaudm): Reenable once stepping over return works.
+  // TODO(clemensb/thibaudm): Reenable once OSR after calls is fixed.
   //for (let i = 0; i < 10; ++i) await waitForPauseAndStep('stepOver');
   // Resume two more times to continue over other breakpoints.
   for (let i = 0; i < 2; ++i) await waitForPauseAndStep('resume');

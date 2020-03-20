@@ -814,6 +814,19 @@ class DebugInfoImpl {
     }
   }
 
+  bool IsAtReturn(WasmCompiledFrame* frame) {
+    DisallowHeapAllocation no_gc;
+    int position = frame->position();
+    NativeModule* native_module =
+        frame->wasm_instance().module_object().native_module();
+    uint8_t opcode = native_module->wire_bytes()[position];
+    if (opcode == kExprReturn) return true;
+    // Another implicit return is at the last kExprEnd in the function body.
+    int func_index = frame->function_index();
+    WireBytesRef code = native_module->module()->functions[func_index].code;
+    return static_cast<size_t>(position) == code.end_offset() - 1;
+  }
+
   NativeModule* const native_module_;
 
   // {mutex_} protects all fields below.
