@@ -4,9 +4,12 @@
 
 'use strict';
 
+import {Isolate} from '/model.js';
+
+(async function() {
+
 const trace_file_reader_template =
-    document.currentScript.ownerDocument.querySelector(
-        '#trace-file-reader-template');
+    await createElementFromHTML('trace-file-reader.html');
 
 class TraceFileReader extends HTMLElement {
   constructor() {
@@ -51,7 +54,12 @@ class TraceFileReader extends HTMLElement {
     event.preventDefault();
   }
 
+  //async
   connectedCallback() {
+//await Promise.resolve(console.log('boom'));
+//    let res = await fetch('trace-file-reader.html');
+//    this.innerHTML = await res.text()
+
     this.$('#fileReader').focus();
   }
 
@@ -317,3 +325,5 @@ class TraceFileReader extends HTMLElement {
 }
 
 customElements.define('trace-file-reader', TraceFileReader);
+
+}());  // top-level async function

@@ -4,9 +4,12 @@
 
 'use strict';
 
+import {CATEGORIES, CATEGORY_NAMES} from '/categories.js';
+
+(async function() {
+
 const details_selection_template =
-    document.currentScript.ownerDocument.querySelector(
-        '#details-selection-template');
+    await createElementFromHTML('details-selection.html');
 
 const VIEW_BY_INSTANCE_TYPE = 'by-instance-type';
 const VIEW_BY_INSTANCE_CATEGORY = 'by-instance-category';
@@ -406,3 +409,5 @@ class DetailsSelection extends HTMLElement {
 }
 
 customElements.define('details-selection', DetailsSelection);
+
+}());  // top-level async function

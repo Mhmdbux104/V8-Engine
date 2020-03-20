@@ -4,9 +4,10 @@
 
 'use strict';
 
+(async function() {
+
 const global_timeline_template =
-    document.currentScript.ownerDocument.querySelector(
-        '#global-timeline-template');
+    await createElementFromHTML('global-timeline.html');
 
 class GlobalTimeline extends HTMLElement {
   constructor() {
@@ -220,3 +221,5 @@ class GlobalTimeline extends HTMLElement {
 }
 
 customElements.define('global-timeline', GlobalTimeline);
+
+}());  // top-level async function

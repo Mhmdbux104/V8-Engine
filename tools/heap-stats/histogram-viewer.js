@@ -4,9 +4,10 @@
 
 'use strict';
 
+(async function() {
+
 const histogram_viewer_template =
-    document.currentScript.ownerDocument.querySelector(
-        '#histogram-viewer-template');
+    await createElementFromHTML('histogram-viewer.html');
 
 class HistogramViewer extends HTMLElement {
   constructor() {
@@ -188,3 +189,5 @@ class HistogramViewer extends HTMLElement {
 }
 
 customElements.define('histogram-viewer', HistogramViewer);
+
+}());  // top-level async function
