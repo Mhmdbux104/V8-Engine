@@ -475,7 +475,6 @@ class V8_EXPORT_PRIVATE Scanner {
   }
 
   static const int kCharacterLookaheadBufferSize = 1;
-  static const int kMaxAscii = 127;
 
   // Scans octal escape sequence. Also accepts "\0" decimal escape sequence.
   template <bool capture_raw>

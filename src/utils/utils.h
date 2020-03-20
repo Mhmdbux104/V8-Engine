@@ -488,6 +488,8 @@ V(110) V(111) V(112) V(113) V(114) V(115) V(116) V(117) V(118) V(119) \
 V(120) V(121) V(122) V(123) V(124) V(125) V(126) V(127)
 // clang-format on
 
+static const int kMaxAscii = 127;
+
 class FeedbackSlot {
  public:
   FeedbackSlot() : id_(kInvalidSlot) {}
