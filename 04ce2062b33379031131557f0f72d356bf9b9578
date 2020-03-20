@@ -653,6 +653,24 @@
     },
     {
       "key": {
+        "uuid": "13d43489_23955798",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3472,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-20T10:28:54Z",
+      "side": 1,
+      "message": "Sorry I can\u0027t see anything obvious. How does it fail? Are you able to debug what value it\u0027s trying to load on x64? (Maybe insterting a DebugBreak node just before this load and running in gdb would help)?",
+      "parentUuid": "1da34d2a_1aa2045e",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "744b22df_e5594427",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 9
