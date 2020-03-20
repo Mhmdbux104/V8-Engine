@@ -58,6 +58,7 @@ struct WasmFunction {
   bool imported;
   bool exported;
   bool declared;
+  WireBytesRef exported_name;  // exported name of this function.
 };
 
 // Static representation of a wasm global variable.

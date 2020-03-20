@@ -4351,13 +4351,14 @@ ControlTransferMap WasmInterpreter::ComputeControlTransfersForTesting(
   // Create some dummy structures, to avoid special-casing the implementation
   // just for testing.
   FunctionSig sig(0, 0, nullptr);
-  WasmFunction function{&sig,    // sig
-                        0,       // func_index
-                        0,       // sig_index
-                        {0, 0},  // code
-                        false,   // imported
-                        false,   // exported
-                        false};  // declared
+  WasmFunction function{&sig,     // sig
+                        0,        // func_index
+                        0,        // sig_index
+                        {0, 0},   // code
+                        false,    // imported
+                        false,    // exported
+                        false,    // declared
+                        {0, 0}};  // exported_name
   InterpreterCode code{
       &function, BodyLocalDecls(zone), start, end, nullptr, nullptr, nullptr};
 
