@@ -22,6 +22,30 @@
       "revId": "22362295d75930a46f58c6b569465d02b5ca690b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62d6e7b8_a6504680",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-20T13:58:26Z",
+      "side": 1,
+      "message": "I think, looking at it again, you\u0027re right -- this was overzealous and the separation will happen naturally once there\u0027s a ParseInput which dies at the end of parse (whether main-thread or off-thread finalizing after).",
+      "parentUuid": "3367e194_6cde7d95",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 32
+      },
+      "revId": "22362295d75930a46f58c6b569465d02b5ca690b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
