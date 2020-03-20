@@ -671,6 +671,24 @@
     },
     {
       "key": {
+        "uuid": "261c9eb4_efe789d3",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3472,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-20T11:26:50Z",
+      "side": 1,
+      "message": "My guess from the DCHECK failures I\u0027ve seen is that negative field offsets may confuse load/store elimination in TF.",
+      "parentUuid": "13d43489_23955798",
+      "revId": "04ce2062b33379031131557f0f72d356bf9b9578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "744b22df_e5594427",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 9
