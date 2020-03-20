@@ -4,9 +4,16 @@
 
 'use strict';
 
+import {
+  VIEW_BY_INSTANCE_TYPE,
+  VIEW_BY_INSTANCE_CATEGORY,
+  VIEW_BY_FIELD_TYPE
+} from '/details-selection.js';
+
+(async function() {
+
 const histogram_viewer_template =
-    document.currentScript.ownerDocument.querySelector(
-        '#histogram-viewer-template');
+    await createElementFromHTML('histogram-viewer.html');
 
 class HistogramViewer extends HTMLElement {
   constructor() {
@@ -188,3 +195,5 @@ class HistogramViewer extends HTMLElement {
 }
 
 customElements.define('histogram-viewer', HistogramViewer);
+
+}());  // top-level async function

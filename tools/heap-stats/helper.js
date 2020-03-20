@@ -21,3 +21,11 @@ function formatBytes(bytes) {
 function formatSeconds(millis) {
   return (millis * kMillis2Seconds).toFixed(2) + 's';
 }
+
+async function createElementFromHTML(htmlFile) {
+  let res = await fetch(htmlFile);
+  let html = await res.text();
+  var template = document.createElement('template');
+  template.innerHTML = html.trim();
+  return template.content.querySelector("template");
+}
