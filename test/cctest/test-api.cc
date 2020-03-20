@@ -22435,6 +22435,52 @@ TEST(Promises) {
   CHECK(r->IsPromise());
 }
 
+TEST(PromiseThenWithSpecies) {
+  LocalContext context;
+  v8::Isolate* isolate = context->GetIsolate();
+  isolate->SetMicrotasksPolicy(v8::MicrotasksPolicy::kExplicit);
+  v8::HandleScope scope(isolate);
+  Local<Object> global = context->Global();
+
+  CompileRun(
+      "function onFulfilled() {};"
+      "function onRejected() {};"
+      "var x = Promise.resolve(1);"
+      "var resolved = false;"
+      "var rejected = false;"
+      "Object.defineProperty(Promise, Symbol.species, {"
+      "  value: function f(e) {  "
+      "   function resolve(x) { resolved = true; };"
+      "   function reject(x) { rejected = true; };"
+      "   e(resolve, reject);"
+      "}});");
+
+  auto on_fulfilled = global->Get(context.local(), v8_str("onFulfilled"))
+                          .ToLocalChecked()
+                          .As<v8::Function>();
+
+  auto on_rejected = global->Get(context.local(), v8_str("onRejected"))
+                         .ToLocalChecked()
+                         .As<v8::Function>();
+
+  auto res = global->Get(context.local(), v8_str("x"))
+                 .ToLocalChecked()
+                 .As<v8::Promise>()
+                 ->Then(on_fulfilled, on_rejected)
+                 .ToLocalChecked();
+
+  CHECK(!res->IsPromise());
+
+  isolate->PerformMicrotaskCheckpoint();
+
+  CHECK(global->Get(context.local(), v8_str("resolved"))
+            .ToLocalChecked()
+            ->IsTrue());
+  CHECK(global->Get(context.local(), v8_str("rejected"))
+            .ToLocalChecked()
+            ->IsFalse());
+}
+
 // Promise.Then(on_fulfilled)
 TEST(PromiseThen) {
   LocalContext context;
@@ -22470,7 +22516,7 @@ TEST(PromiseThen) {
 
   // Then
   CompileRun("x1 = x2 = 0;");
-  q->Then(context.local(), f1).ToLocalChecked();
+  q->Then(f1).ToLocalChecked();
   CHECK_EQ(0, global->Get(context.local(), v8_str("x1"))
                   .ToLocalChecked()
                   ->Int32Value(context.local())
@@ -22488,9 +22534,10 @@ TEST(PromiseThen) {
 
   qr->Resolve(context.local(), pr).FromJust();
   qr->GetPromise()
-      ->Then(context.local(), f1)
+      ->Then(f1)
       .ToLocalChecked()
-      ->Then(context.local(), f2)
+      .As<v8::Promise>()
+      ->Then(f2)
       .ToLocalChecked();
 
   CHECK_EQ(0, global->Get(context.local(), v8_str("x1"))
@@ -22565,7 +22612,7 @@ TEST(PromiseThen2) {
 
   // Then
   CompileRun("x1 = x2 = 0;");
-  Local<v8::Promise> a = p->Then(context.local(), f1, f2).ToLocalChecked();
+  Local<v8::Promise> a = p->Then(f1, f2).ToLocalChecked().As<v8::Promise>();
   CHECK_EQ(0, global->Get(context.local(), v8_str("x1"))
                   .ToLocalChecked()
                   ->Int32Value(context.local())
@@ -22580,7 +22627,7 @@ TEST(PromiseThen2) {
                   ->Int32Value(context.local())
                   .FromJust());
 
-  Local<v8::Promise> b = a->Then(context.local(), f3, f2).ToLocalChecked();
+  Local<v8::Promise> b = a->Then(f3, f2).ToLocalChecked().As<v8::Promise>();
   isolate->PerformMicrotaskCheckpoint();
   CHECK_EQ(1, global->Get(context.local(), v8_str("x1"))
                   .ToLocalChecked()
@@ -22591,7 +22638,7 @@ TEST(PromiseThen2) {
                   ->Int32Value(context.local())
                   .FromJust());
 
-  Local<v8::Promise> c = b->Then(context.local(), f1, f2).ToLocalChecked();
+  Local<v8::Promise> c = b->Then(f1, f2).ToLocalChecked().As<v8::Promise>();
   isolate->PerformMicrotaskCheckpoint();
   CHECK_EQ(1, global->Get(context.local(), v8_str("x1"))
                   .ToLocalChecked()
@@ -22602,7 +22649,7 @@ TEST(PromiseThen2) {
                     ->Int32Value(context.local())
                     .FromJust());
 
-  v8::Local<v8::Promise> d = c->Then(context.local(), f1, f2).ToLocalChecked();
+  v8::Local<v8::Promise> d = c->Then(f1, f2).ToLocalChecked().As<v8::Promise>();
   isolate->PerformMicrotaskCheckpoint();
   CHECK_EQ(103, global->Get(context.local(), v8_str("x1"))
                     .ToLocalChecked()
@@ -22613,7 +22660,7 @@ TEST(PromiseThen2) {
                     ->Int32Value(context.local())
                     .FromJust());
 
-  v8::Local<v8::Promise> e = d->Then(context.local(), f3, f2).ToLocalChecked();
+  v8::Local<v8::Promise> e = d->Then(f3, f2).ToLocalChecked().As<v8::Promise>();
   isolate->PerformMicrotaskCheckpoint();
   CHECK_EQ(103, global->Get(context.local(), v8_str("x1"))
                     .ToLocalChecked()
@@ -22624,7 +22671,7 @@ TEST(PromiseThen2) {
                     ->Int32Value(context.local())
                     .FromJust());
 
-  v8::Local<v8::Promise> f = e->Then(context.local(), f1, f3).ToLocalChecked();
+  v8::Local<v8::Promise> f = e->Then(f1, f3).ToLocalChecked().As<v8::Promise>();
   isolate->PerformMicrotaskCheckpoint();
   CHECK_EQ(103, global->Get(context.local(), v8_str("x1"))
                     .ToLocalChecked()
@@ -22635,7 +22682,7 @@ TEST(PromiseThen2) {
                     ->Int32Value(context.local())
                     .FromJust());
 
-  f->Then(context.local(), f1, f2).ToLocalChecked();
+  f->Then(f1, f2).ToLocalChecked();
   isolate->PerformMicrotaskCheckpoint();
   CHECK_EQ(103, global->Get(context.local(), v8_str("x1"))
                     .ToLocalChecked()

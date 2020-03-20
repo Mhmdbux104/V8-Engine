@@ -4568,13 +4568,34 @@ class V8_EXPORT Promise : public Object {
    * The handler is given the respective resolution/rejection value as
    * an argument. If the promise is already resolved/rejected, the handler is
    * invoked at the end of turn.
+   * The context has to be set explicitly before calling Catch or the, e.g. by
+   * using v8::Context::Scope.
+   * The result of Catch and Then is a MaybeLocal<Object> and not a
+   * MaybeLocal<Promise>. This is because JavaScript's Symbol.species allows to
+   * overwrite the return type of Promise.resolve and Promise.reject.
    */
+  V8_WARN_UNUSED_RESULT MaybeLocal<Object> Catch(Local<Function> handler);
+
+  V8_WARN_UNUSED_RESULT MaybeLocal<Object> Then(Local<Function> handler);
+
+  V8_WARN_UNUSED_RESULT MaybeLocal<Object> Then(Local<Function> on_fulfilled,
+                                                Local<Function> on_rejected);
+
+  V8_DEPRECATE_SOON(
+      "Use Catch without context parameter instead. The context has to be set "
+      "explicitly before the call to Catch, e.g. by using v8::Context::Scope.")
   V8_WARN_UNUSED_RESULT MaybeLocal<Promise> Catch(Local<Context> context,
                                                   Local<Function> handler);
 
+  V8_DEPRECATE_SOON(
+      "Use Then without context parameter instead. The context has to be set "
+      "explicitly before the call to Then, e.g. by using v8::Context::Scope.")
   V8_WARN_UNUSED_RESULT MaybeLocal<Promise> Then(Local<Context> context,
                                                  Local<Function> handler);
 
+  V8_DEPRECATE_SOON(
+      "Use Then without context parameter instead. The context has to be set "
+      "explicitly before the call to Then, e.g. by using v8::Context::Scope.")
   V8_WARN_UNUSED_RESULT MaybeLocal<Promise> Then(Local<Context> context,
                                                  Local<Function> on_fulfilled,
                                                  Local<Function> on_rejected);
