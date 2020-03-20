@@ -255,8 +255,17 @@ Handle<String> WasmModuleObject::GetFunctionName(
   MaybeHandle<String> name =
       GetFunctionNameOrNull(isolate, module_object, func_index);
   if (!name.is_null()) return name.ToHandleChecked();
-  EmbeddedVector<char, 32> buffer;
   DCHECK_GE(func_index, module_object->module()->num_imported_functions);
+  if (module_object->module()->functions[func_index].exported) {
+    // Get exported name.
+    Vector<const uint8_t> wire_bytes =
+        module_object->native_module()->wire_bytes();
+    wasm::WireBytesRef ref =
+        module_object->module()->functions[func_index].exported_name;
+    return ExtractUtf8StringFromModuleBytes(isolate, wire_bytes, ref,
+                                            kInternalize);
+  }
+  EmbeddedVector<char, 32> buffer;
   int length = SNPrintF(buffer, "func%u", func_index);
   return isolate->factory()
       ->NewStringFromOneByte(Vector<uint8_t>::cast(buffer.SubVector(0, length)))

@@ -591,7 +591,8 @@ class ModuleDecoderImpl : public Decoder {
                                         {0, 0},         // code
                                         true,           // imported
                                         false,          // exported
-                                        false});        // declared
+                                        false,          // declared
+                                        {0, 0}});       // exported_name
           WasmFunction* function = &module_->functions.back();
           function->sig_index =
               consume_sig_index(module_.get(), &function->sig);
@@ -682,7 +683,8 @@ class ModuleDecoderImpl : public Decoder {
                                     {0, 0},      // code
                                     false,       // imported
                                     false,       // exported
-                                    false});     // declared
+                                    false,       // declared
+                                    {0, 0}});    // exported_name
       WasmFunction* function = &module_->functions.back();
       function->sig_index = consume_sig_index(module_.get(), &function->sig);
       if (!ok()) return;
@@ -763,7 +765,11 @@ class ModuleDecoderImpl : public Decoder {
           exp->index =
               consume_func_index(module_.get(), &func, "export function index");
           module_->num_exported_functions++;
-          if (func) func->exported = true;
+          // Keep only first exported name.
+          if (func && !func->exported) {
+            func->exported = true;
+            func->exported_name = exp->name;
+          }
           break;
         }
         case kExternalTable: {
