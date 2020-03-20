@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "169a5238_3d3d7394",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-20T08:21:43Z",
+      "side": 1,
+      "message": "Simpler:\nVarState\u0026 slot \u003d cache_state_.stack_state.end()[-1 - index];",
+      "range": {
+        "startLine": 546,
+        "startChar": 0,
+        "endLine": 547,
+        "endChar": 51
+      },
+      "revId": "8ee7a3b689837184132c48b9e0a41f7b2f73ee75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a085d61_19dca461",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-20T08:21:43Z",
+      "side": 1,
+      "message": "This variable looks dead.",
+      "revId": "8ee7a3b689837184132c48b9e0a41f7b2f73ee75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edcc0007_8a2731b0",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-20T08:21:43Z",
+      "side": 1,
+      "message": "This comment does not apply here.",
+      "revId": "8ee7a3b689837184132c48b9e0a41f7b2f73ee75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d16093d_c6ec7b8c",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-20T08:21:43Z",
+      "side": 1,
+      "message": "This whole big loop seems to be a 1:1 copy from PrepareCall. Can you extract it to a helper method?\nIt looks like the only difference is that this copy uses {params}, where in PrepareCall we use {cache_state_.stack_state}. Both hold VarState though, so we could just pass a {VarState*} to the helper.",
+      "revId": "8ee7a3b689837184132c48b9e0a41f7b2f73ee75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bdc80fd_fb7fb7d3",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-20T08:21:43Z",
+      "side": 1,
+      "message": "missing opening \"{\".",
+      "range": {
+        "startLine": 295,
+        "startChar": 5,
+        "endLine": 295,
+        "endChar": 20
+      },
+      "revId": "8ee7a3b689837184132c48b9e0a41f7b2f73ee75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0a7fa0b_1a4a4a9c",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-20T08:21:43Z",
+      "side": 1,
+      "message": "I assume this is \"PopValueStack\" below?\nI would propose to not even introduce a method for that. Let\u0027s just say that the respective stack slot must be discarded later. And instead of the PopValueStack method, let\u0027s just do a direct \"stack_state.pop_back(count)\". That\u0027s what we also do in PrepareCall.",
+      "range": {
+        "startLine": 297,
+        "startChar": 13,
+        "endLine": 297,
+        "endChar": 16
+      },
+      "revId": "8ee7a3b689837184132c48b9e0a41f7b2f73ee75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6781903e_7d740a06",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2582,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-20T08:21:43Z",
+      "side": 1,
+      "message": "At other locations, we also just access from the back:\n__ cache_state()-\u003estack_state.end()[-1] (and -2 and -3 below).",
+      "revId": "8ee7a3b689837184132c48b9e0a41f7b2f73ee75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
