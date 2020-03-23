@@ -34,6 +34,24 @@
       "revId": "6fea85fd2cd5f3ce477636cb530710e4d2bf4fa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1fba8ac_28bc6d8d",
+        "filename": "src/execution/isolate-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-23T12:59:10Z",
+      "side": 1,
+      "message": "Thanks, I simplified it according to your suggestion.\nThis is totally not about performance. My goal is to use the cheapest possible lookup, mostly to ensure that this really does not allocate (and also to make this obvious from the code). I thought about using \"JSReceiver::HasOwnProperty(receiver, name)\", but there it is a little bit less obvious that this cannot allocate. Ideally, I would like to have a solution that does not require any handlification. But this seems impossible with our current APIs.\n\nDo you think it would be better to create a \"fake handle\" that is not part of any handle scope (via Address* constructor)? Again, not really for performance, but to make clear that we *really* don\u0027t need a handle scope here, as we don\u0027t allocate.",
+      "parentUuid": "ae009eb5_8b748644",
+      "revId": "6fea85fd2cd5f3ce477636cb530710e4d2bf4fa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
