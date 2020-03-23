@@ -78,6 +78,30 @@
     },
     {
       "key": {
+        "uuid": "ca8683b1_8e344316",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-23T17:03:37Z",
+      "side": 1,
+      "message": "Yup base::Optional\u003cOffThreadParseInfoScope\u003e SGTM, thanks.",
+      "parentUuid": "fd94a2e2_0e1c1efc",
+      "range": {
+        "startLine": 1258,
+        "startChar": 2,
+        "endLine": 1258,
+        "endChar": 25
+      },
+      "revId": "a355bae38cea55dfa9995a9ec357c3eae242d2bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "050e066a_a7e9f7a3",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 1
@@ -110,6 +134,24 @@
       "revId": "a355bae38cea55dfa9995a9ec357c3eae242d2bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c5c5c80_bb3b20c5",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1290,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-23T17:03:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "15d8e974_3b29d906",
+      "revId": "a355bae38cea55dfa9995a9ec357c3eae242d2bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
