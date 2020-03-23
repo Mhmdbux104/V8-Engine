@@ -16,6 +16,24 @@
       "revId": "cdb5fc40a0626f10f1aa43f27febf8a21225dada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07846b33_731004fb",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2206,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-23T21:46:29Z",
+      "side": 1,
+      "message": "good idea",
+      "parentUuid": "beca510a_c890abcf",
+      "revId": "cdb5fc40a0626f10f1aa43f27febf8a21225dada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
