@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa5d5b5b_4843af44",
+        "filename": "src/execution/isolate-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-23T10:27:33Z",
+      "side": 1,
+      "message": "Jakob, is there another way to check for the property (on the same object only, no proxies, no prototype chains, ...)?",
+      "revId": "6fea85fd2cd5f3ce477636cb530710e4d2bf4fa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
