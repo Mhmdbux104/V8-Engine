@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f63a83b7_598a2358",
+        "filename": "src/debug/wasm/gdb-server/wasm-module-debug.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2020-03-23T10:47:12Z",
+      "side": 1,
+      "message": "You always want to return here, as you were before. Either count on the callee to check is_wasm() or add an else return {}.",
+      "range": {
+        "startLine": 139,
+        "startChar": 10,
+        "endLine": 139,
+        "endChar": 49
+      },
+      "revId": "c7bd77a65330ef40a96f1a493508e741abb23a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
