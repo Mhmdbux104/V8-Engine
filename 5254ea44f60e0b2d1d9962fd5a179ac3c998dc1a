@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "115fe1e1_b131e918",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-23T11:43:43Z",
+      "side": 1,
+      "message": "callable",
+      "range": {
+        "startLine": 1790,
+        "startChar": 45,
+        "endLine": 1790,
+        "endChar": 53
+      },
+      "revId": "5254ea44f60e0b2d1d9962fd5a179ac3c998dc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "072b540c_758a9008",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1805,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-23T11:43:43Z",
+      "side": 1,
+      "message": "callable",
+      "range": {
+        "startLine": 1805,
+        "startChar": 5,
+        "endLine": 1805,
+        "endChar": 22
+      },
+      "revId": "5254ea44f60e0b2d1d9962fd5a179ac3c998dc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
