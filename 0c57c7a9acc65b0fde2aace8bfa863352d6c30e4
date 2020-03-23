@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bd125a4_84ef18d5",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-23T13:30:43Z",
+      "side": 1,
+      "message": "Looking at where we actually need the WasmCodeRefScope, it\u0027s inside ReadCode (for AddDeserializedCode, which returns a pointer to the new code). ReadCode is only called from within Read. So I would suggest to just move the WasmCodeRefScope in there.",
+      "revId": "0c57c7a9acc65b0fde2aace8bfa863352d6c30e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
