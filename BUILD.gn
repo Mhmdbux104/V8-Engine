@@ -3931,6 +3931,8 @@ v8_source_set("cppgc_base") {
     "src/heap/cppgc/api.cc",
     "src/heap/cppgc/gc-info-table.cc",
     "src/heap/cppgc/gc-info-table.h",
+    "src/heap/cppgc/heap-object-header-inl.h",
+    "src/heap/cppgc/heap-object-header.h",
   ]
 
   configs = [ ":internal_config" ]
