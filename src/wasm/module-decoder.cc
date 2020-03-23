@@ -2203,6 +2203,23 @@ bool FindNameSection(Decoder* decoder) {
   return true;
 }
 
+bool FindExportSection(Decoder* decoder) {
+  static constexpr int kModuleHeaderSize = 8;
+  decoder->consume_bytes(kModuleHeaderSize, "module header");
+
+  WasmSectionIterator section_iter(decoder);
+
+  while (decoder->ok() && section_iter.more() &&
+         section_iter.section_code() != kExportSectionCode) {
+    section_iter.advance(true);
+  }
+  if (!section_iter.more()) return false;
+
+  // Reset the decoder to not read beyond the export section end.
+  decoder->Reset(section_iter.payload(), decoder->pc_offset());
+  return true;
+}
+
 }  // namespace
 
 void DecodeFunctionNames(const byte* module_start, const byte* module_end,
@@ -2211,30 +2228,78 @@ void DecodeFunctionNames(const byte* module_start, const byte* module_end,
   DCHECK(names->empty());
 
   Decoder decoder(module_start, module_end);
-  if (!FindNameSection(&decoder)) return;
+  if (FindNameSection(&decoder)) {
+    while (decoder.ok() && decoder.more()) {
+      uint8_t name_type = decoder.consume_u8("name type");
+      if (name_type & 0x80) break;  // no varuint7
+
+      uint32_t name_payload_len = decoder.consume_u32v("name payload length");
+      if (!decoder.checkAvailable(name_payload_len)) break;
+
+      if (name_type != NameSectionKindCode::kFunction) {
+        decoder.consume_bytes(name_payload_len, "name subsection payload");
+        continue;
+      }
+      uint32_t functions_count = decoder.consume_u32v("functions count");
+
+      for (; decoder.ok() && functions_count > 0; --functions_count) {
+        uint32_t function_index = decoder.consume_u32v("function index");
+        WireBytesRef name = consume_string(&decoder, false, "function name");
+
+        // Be lenient with errors in the name section: Ignore non-UTF8 names.
+        // You can even assign to the same function multiple times (last valid
+        // one wins).
+        if (decoder.ok() && validate_utf8(&decoder, name)) {
+          names->insert(std::make_pair(function_index, name));
+        }
+      }
+    }
+  }
+
+  // Decode export section.
+  decoder.Reset(module_start, module_end);
+  if (!FindExportSection(&decoder)) return;
 
   while (decoder.ok() && decoder.more()) {
-    uint8_t name_type = decoder.consume_u8("name type");
-    if (name_type & 0x80) break;  // no varuint7
+    uint32_t export_table_count = decoder.consume_u32v("exports count");
 
-    uint32_t name_payload_len = decoder.consume_u32v("name payload length");
-    if (!decoder.checkAvailable(name_payload_len)) break;
+    for (; decoder.ok() && export_table_count > 0; --export_table_count) {
+      WireBytesRef name = consume_string(&decoder, true, "field name");
+      ImportExportKindCode kind =
+          static_cast<ImportExportKindCode>(decoder.consume_u8("export kind"));
+      switch (kind) {
+        case kExternalFunction: {
+          uint32_t function_index =
+              decoder.consume_u32v("export function index");
+          // Keep only first exported name.
+          if (decoder.ok()) {
+            auto it = names->find(function_index);
+            if (it == names->end()) {
+              names->insert(std::make_pair(function_index, name));
+            }
+          }
+          break;
+        }
 
-    if (name_type != NameSectionKindCode::kFunction) {
-      decoder.consume_bytes(name_payload_len, "name subsection payload");
-      continue;
-    }
-    uint32_t functions_count = decoder.consume_u32v("functions count");
-
-    for (; decoder.ok() && functions_count > 0; --functions_count) {
-      uint32_t function_index = decoder.consume_u32v("function index");
-      WireBytesRef name = consume_string(&decoder, false, "function name");
-
-      // Be lenient with errors in the name section: Ignore non-UTF8 names. You
-      // can even assign to the same function multiple times (last valid one
-      // wins).
-      if (decoder.ok() && validate_utf8(&decoder, name)) {
-        names->insert(std::make_pair(function_index, name));
+        // Skip for other cases.
+        case kExternalTable: {
+          decoder.consume_u32v("table index");
+          break;
+        }
+        case kExternalMemory: {
+          decoder.consume_u32v("memory index");
+          break;
+        }
+        case kExternalGlobal: {
+          decoder.consume_i32v("global index");
+          break;
+        }
+        case kExternalException: {
+          decoder.consume_i32v("exception index");
+          break;
+        }
+        default:
+          break;
       }
     }
   }
