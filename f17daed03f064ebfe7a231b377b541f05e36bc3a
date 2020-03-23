@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b2558c6_6d0b4f00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-03-23T21:24:20Z",
+      "side": 1,
+      "message": "Please fix the sentence (e.g. For exported functions that do not..)",
+      "revId": "f17daed03f064ebfe7a231b377b541f05e36bc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f8d0731_918b8f31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-03-23T21:24:20Z",
+      "side": 1,
+      "message": "I think you can leave this out",
+      "revId": "f17daed03f064ebfe7a231b377b541f05e36bc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
