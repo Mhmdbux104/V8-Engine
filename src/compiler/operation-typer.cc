@@ -1266,7 +1266,7 @@ Type OperationTyper::CheckBounds(Type index, Type length) {
   return Type::Intersect(index, mask, zone());
 }
 
-Type OperationTyper::CheckFloat64Hole(Type type) {
+Type OperationTyper::ChangeFloat64OrHoleToTaggedPointer(Type type) {
   if (type.Maybe(Type::Hole())) {
     // Turn "the hole" into undefined.
     type = Type::Intersect(type, Type::Number(), zone());

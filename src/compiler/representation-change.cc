@@ -718,8 +718,9 @@ Node* RepresentationChanger::GetFloat64RepresentationFor(
       // to when either the user explicitly requested a float (and thus wants
       // +0 if null is the input) or we know from the types that the input can
       // only be Number | Hole. The latter is necessary to handle the operator
-      // CheckFloat64Hole. We did not put in the type (Number | Oddball \ Null)
-      // to discover more bugs related to this conversion via crashes.
+      // ChangeFloat64OrHoleToTaggedPointer. We did not put in the type (Number
+      // | Oddball \ Null) to discover more bugs related to this conversion via
+      // crashes.
       op = simplified()->TruncateTaggedToFloat64();
     } else if (use_info.type_check() == TypeCheckKind::kNumber ||
                (use_info.type_check() == TypeCheckKind::kNumberOrOddball &&

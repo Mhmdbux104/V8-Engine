@@ -198,46 +198,6 @@ ConvertReceiverMode ConvertReceiverModeOf(Operator const* op) {
   return OpParameter<ConvertReceiverMode>(op);
 }
 
-size_t hash_value(CheckFloat64HoleMode mode) {
-  return static_cast<size_t>(mode);
-}
-
-std::ostream& operator<<(std::ostream& os, CheckFloat64HoleMode mode) {
-  switch (mode) {
-    case CheckFloat64HoleMode::kAllowReturnHole:
-      return os << "allow-return-hole";
-    case CheckFloat64HoleMode::kNeverReturnHole:
-      return os << "never-return-hole";
-  }
-  UNREACHABLE();
-}
-
-CheckFloat64HoleParameters const& CheckFloat64HoleParametersOf(
-    Operator const* op) {
-  DCHECK_EQ(IrOpcode::kCheckFloat64Hole, op->opcode());
-  return OpParameter<CheckFloat64HoleParameters>(op);
-}
-
-std::ostream& operator<<(std::ostream& os,
-                         CheckFloat64HoleParameters const& params) {
-  return os << params.mode() << ", " << params.feedback();
-}
-
-size_t hash_value(const CheckFloat64HoleParameters& params) {
-  FeedbackSource::Hash feedback_hash;
-  return base::hash_combine(params.mode(), feedback_hash(params.feedback()));
-}
-
-bool operator==(CheckFloat64HoleParameters const& lhs,
-                CheckFloat64HoleParameters const& rhs) {
-  return lhs.mode() == rhs.mode() && lhs.feedback() == rhs.feedback();
-}
-
-bool operator!=(CheckFloat64HoleParameters const& lhs,
-                CheckFloat64HoleParameters const& rhs) {
-  return !(lhs == rhs);
-}
-
 CheckForMinusZeroMode CheckMinusZeroModeOf(const Operator* op) {
   DCHECK(op->opcode() == IrOpcode::kChangeFloat64ToTagged ||
          op->opcode() == IrOpcode::kCheckedInt32Mul);
@@ -666,128 +626,129 @@ bool operator==(CheckMinusZeroParameters const& lhs,
   return lhs.mode() == rhs.mode() && lhs.feedback() == rhs.feedback();
 }
 
-#define PURE_OP_LIST(V)                                            \
-  V(BooleanNot, Operator::kNoProperties, 1, 0)                     \
-  V(NumberEqual, Operator::kCommutative, 2, 0)                     \
-  V(NumberLessThan, Operator::kNoProperties, 2, 0)                 \
-  V(NumberLessThanOrEqual, Operator::kNoProperties, 2, 0)          \
-  V(NumberAdd, Operator::kCommutative, 2, 0)                       \
-  V(NumberSubtract, Operator::kNoProperties, 2, 0)                 \
-  V(NumberMultiply, Operator::kCommutative, 2, 0)                  \
-  V(NumberDivide, Operator::kNoProperties, 2, 0)                   \
-  V(NumberModulus, Operator::kNoProperties, 2, 0)                  \
-  V(NumberBitwiseOr, Operator::kCommutative, 2, 0)                 \
-  V(NumberBitwiseXor, Operator::kCommutative, 2, 0)                \
-  V(NumberBitwiseAnd, Operator::kCommutative, 2, 0)                \
-  V(NumberShiftLeft, Operator::kNoProperties, 2, 0)                \
-  V(NumberShiftRight, Operator::kNoProperties, 2, 0)               \
-  V(NumberShiftRightLogical, Operator::kNoProperties, 2, 0)        \
-  V(NumberImul, Operator::kCommutative, 2, 0)                      \
-  V(NumberAbs, Operator::kNoProperties, 1, 0)                      \
-  V(NumberClz32, Operator::kNoProperties, 1, 0)                    \
-  V(NumberCeil, Operator::kNoProperties, 1, 0)                     \
-  V(NumberFloor, Operator::kNoProperties, 1, 0)                    \
-  V(NumberFround, Operator::kNoProperties, 1, 0)                   \
-  V(NumberAcos, Operator::kNoProperties, 1, 0)                     \
-  V(NumberAcosh, Operator::kNoProperties, 1, 0)                    \
-  V(NumberAsin, Operator::kNoProperties, 1, 0)                     \
-  V(NumberAsinh, Operator::kNoProperties, 1, 0)                    \
-  V(NumberAtan, Operator::kNoProperties, 1, 0)                     \
-  V(NumberAtan2, Operator::kNoProperties, 2, 0)                    \
-  V(NumberAtanh, Operator::kNoProperties, 1, 0)                    \
-  V(NumberCbrt, Operator::kNoProperties, 1, 0)                     \
-  V(NumberCos, Operator::kNoProperties, 1, 0)                      \
-  V(NumberCosh, Operator::kNoProperties, 1, 0)                     \
-  V(NumberExp, Operator::kNoProperties, 1, 0)                      \
-  V(NumberExpm1, Operator::kNoProperties, 1, 0)                    \
-  V(NumberLog, Operator::kNoProperties, 1, 0)                      \
-  V(NumberLog1p, Operator::kNoProperties, 1, 0)                    \
-  V(NumberLog10, Operator::kNoProperties, 1, 0)                    \
-  V(NumberLog2, Operator::kNoProperties, 1, 0)                     \
-  V(NumberMax, Operator::kNoProperties, 2, 0)                      \
-  V(NumberMin, Operator::kNoProperties, 2, 0)                      \
-  V(NumberPow, Operator::kNoProperties, 2, 0)                      \
-  V(NumberRound, Operator::kNoProperties, 1, 0)                    \
-  V(NumberSign, Operator::kNoProperties, 1, 0)                     \
-  V(NumberSin, Operator::kNoProperties, 1, 0)                      \
-  V(NumberSinh, Operator::kNoProperties, 1, 0)                     \
-  V(NumberSqrt, Operator::kNoProperties, 1, 0)                     \
-  V(NumberTan, Operator::kNoProperties, 1, 0)                      \
-  V(NumberTanh, Operator::kNoProperties, 1, 0)                     \
-  V(NumberTrunc, Operator::kNoProperties, 1, 0)                    \
-  V(NumberToBoolean, Operator::kNoProperties, 1, 0)                \
-  V(NumberToInt32, Operator::kNoProperties, 1, 0)                  \
-  V(NumberToString, Operator::kNoProperties, 1, 0)                 \
-  V(NumberToUint32, Operator::kNoProperties, 1, 0)                 \
-  V(NumberToUint8Clamped, Operator::kNoProperties, 1, 0)           \
-  V(NumberSilenceNaN, Operator::kNoProperties, 1, 0)               \
-  V(BigIntNegate, Operator::kNoProperties, 1, 0)                   \
-  V(StringConcat, Operator::kNoProperties, 3, 0)                   \
-  V(StringToNumber, Operator::kNoProperties, 1, 0)                 \
-  V(StringFromSingleCharCode, Operator::kNoProperties, 1, 0)       \
-  V(StringFromSingleCodePoint, Operator::kNoProperties, 1, 0)      \
-  V(StringIndexOf, Operator::kNoProperties, 3, 0)                  \
-  V(StringLength, Operator::kNoProperties, 1, 0)                   \
-  V(StringToLowerCaseIntl, Operator::kNoProperties, 1, 0)          \
-  V(StringToUpperCaseIntl, Operator::kNoProperties, 1, 0)          \
-  V(TypeOf, Operator::kNoProperties, 1, 1)                         \
-  V(PlainPrimitiveToNumber, Operator::kNoProperties, 1, 0)         \
-  V(PlainPrimitiveToWord32, Operator::kNoProperties, 1, 0)         \
-  V(PlainPrimitiveToFloat64, Operator::kNoProperties, 1, 0)        \
-  V(ChangeTaggedSignedToInt32, Operator::kNoProperties, 1, 0)      \
-  V(ChangeTaggedSignedToInt64, Operator::kNoProperties, 1, 0)      \
-  V(ChangeTaggedToInt32, Operator::kNoProperties, 1, 0)            \
-  V(ChangeTaggedToInt64, Operator::kNoProperties, 1, 0)            \
-  V(ChangeTaggedToUint32, Operator::kNoProperties, 1, 0)           \
-  V(ChangeTaggedToFloat64, Operator::kNoProperties, 1, 0)          \
-  V(ChangeTaggedToTaggedSigned, Operator::kNoProperties, 1, 0)     \
-  V(ChangeFloat64ToTaggedPointer, Operator::kNoProperties, 1, 0)   \
-  V(ChangeInt31ToTaggedSigned, Operator::kNoProperties, 1, 0)      \
-  V(ChangeInt32ToTagged, Operator::kNoProperties, 1, 0)            \
-  V(ChangeInt64ToTagged, Operator::kNoProperties, 1, 0)            \
-  V(ChangeUint32ToTagged, Operator::kNoProperties, 1, 0)           \
-  V(ChangeUint64ToTagged, Operator::kNoProperties, 1, 0)           \
-  V(ChangeTaggedToBit, Operator::kNoProperties, 1, 0)              \
-  V(ChangeBitToTagged, Operator::kNoProperties, 1, 0)              \
-  V(TruncateBigIntToUint64, Operator::kNoProperties, 1, 0)         \
-  V(ChangeUint64ToBigInt, Operator::kNoProperties, 1, 0)           \
-  V(TruncateTaggedToBit, Operator::kNoProperties, 1, 0)            \
-  V(TruncateTaggedPointerToBit, Operator::kNoProperties, 1, 0)     \
-  V(TruncateTaggedToWord32, Operator::kNoProperties, 1, 0)         \
-  V(TruncateTaggedToFloat64, Operator::kNoProperties, 1, 0)        \
-  V(ObjectIsArrayBufferView, Operator::kNoProperties, 1, 0)        \
-  V(ObjectIsBigInt, Operator::kNoProperties, 1, 0)                 \
-  V(ObjectIsCallable, Operator::kNoProperties, 1, 0)               \
-  V(ObjectIsConstructor, Operator::kNoProperties, 1, 0)            \
-  V(ObjectIsDetectableCallable, Operator::kNoProperties, 1, 0)     \
-  V(ObjectIsMinusZero, Operator::kNoProperties, 1, 0)              \
-  V(NumberIsMinusZero, Operator::kNoProperties, 1, 0)              \
-  V(ObjectIsNaN, Operator::kNoProperties, 1, 0)                    \
-  V(NumberIsNaN, Operator::kNoProperties, 1, 0)                    \
-  V(ObjectIsNonCallable, Operator::kNoProperties, 1, 0)            \
-  V(ObjectIsNumber, Operator::kNoProperties, 1, 0)                 \
-  V(ObjectIsReceiver, Operator::kNoProperties, 1, 0)               \
-  V(ObjectIsSmi, Operator::kNoProperties, 1, 0)                    \
-  V(ObjectIsString, Operator::kNoProperties, 1, 0)                 \
-  V(ObjectIsSymbol, Operator::kNoProperties, 1, 0)                 \
-  V(ObjectIsUndetectable, Operator::kNoProperties, 1, 0)           \
-  V(NumberIsFloat64Hole, Operator::kNoProperties, 1, 0)            \
-  V(NumberIsFinite, Operator::kNoProperties, 1, 0)                 \
-  V(ObjectIsFiniteNumber, Operator::kNoProperties, 1, 0)           \
-  V(NumberIsInteger, Operator::kNoProperties, 1, 0)                \
-  V(ObjectIsSafeInteger, Operator::kNoProperties, 1, 0)            \
-  V(NumberIsSafeInteger, Operator::kNoProperties, 1, 0)            \
-  V(ObjectIsInteger, Operator::kNoProperties, 1, 0)                \
-  V(ConvertTaggedHoleToUndefined, Operator::kNoProperties, 1, 0)   \
-  V(SameValue, Operator::kCommutative, 2, 0)                       \
-  V(SameValueNumbersOnly, Operator::kCommutative, 2, 0)            \
-  V(NumberSameValue, Operator::kCommutative, 2, 0)                 \
-  V(ReferenceEqual, Operator::kCommutative, 2, 0)                  \
-  V(StringEqual, Operator::kCommutative, 2, 0)                     \
-  V(StringLessThan, Operator::kNoProperties, 2, 0)                 \
-  V(StringLessThanOrEqual, Operator::kNoProperties, 2, 0)          \
-  V(ToBoolean, Operator::kNoProperties, 1, 0)                      \
-  V(NewConsString, Operator::kNoProperties, 3, 0)                  \
+#define PURE_OP_LIST(V)                                                \
+  V(BooleanNot, Operator::kNoProperties, 1, 0)                         \
+  V(NumberEqual, Operator::kCommutative, 2, 0)                         \
+  V(NumberLessThan, Operator::kNoProperties, 2, 0)                     \
+  V(NumberLessThanOrEqual, Operator::kNoProperties, 2, 0)              \
+  V(NumberAdd, Operator::kCommutative, 2, 0)                           \
+  V(NumberSubtract, Operator::kNoProperties, 2, 0)                     \
+  V(NumberMultiply, Operator::kCommutative, 2, 0)                      \
+  V(NumberDivide, Operator::kNoProperties, 2, 0)                       \
+  V(NumberModulus, Operator::kNoProperties, 2, 0)                      \
+  V(NumberBitwiseOr, Operator::kCommutative, 2, 0)                     \
+  V(NumberBitwiseXor, Operator::kCommutative, 2, 0)                    \
+  V(NumberBitwiseAnd, Operator::kCommutative, 2, 0)                    \
+  V(NumberShiftLeft, Operator::kNoProperties, 2, 0)                    \
+  V(NumberShiftRight, Operator::kNoProperties, 2, 0)                   \
+  V(NumberShiftRightLogical, Operator::kNoProperties, 2, 0)            \
+  V(NumberImul, Operator::kCommutative, 2, 0)                          \
+  V(NumberAbs, Operator::kNoProperties, 1, 0)                          \
+  V(NumberClz32, Operator::kNoProperties, 1, 0)                        \
+  V(NumberCeil, Operator::kNoProperties, 1, 0)                         \
+  V(NumberFloor, Operator::kNoProperties, 1, 0)                        \
+  V(NumberFround, Operator::kNoProperties, 1, 0)                       \
+  V(NumberAcos, Operator::kNoProperties, 1, 0)                         \
+  V(NumberAcosh, Operator::kNoProperties, 1, 0)                        \
+  V(NumberAsin, Operator::kNoProperties, 1, 0)                         \
+  V(NumberAsinh, Operator::kNoProperties, 1, 0)                        \
+  V(NumberAtan, Operator::kNoProperties, 1, 0)                         \
+  V(NumberAtan2, Operator::kNoProperties, 2, 0)                        \
+  V(NumberAtanh, Operator::kNoProperties, 1, 0)                        \
+  V(NumberCbrt, Operator::kNoProperties, 1, 0)                         \
+  V(NumberCos, Operator::kNoProperties, 1, 0)                          \
+  V(NumberCosh, Operator::kNoProperties, 1, 0)                         \
+  V(NumberExp, Operator::kNoProperties, 1, 0)                          \
+  V(NumberExpm1, Operator::kNoProperties, 1, 0)                        \
+  V(NumberLog, Operator::kNoProperties, 1, 0)                          \
+  V(NumberLog1p, Operator::kNoProperties, 1, 0)                        \
+  V(NumberLog10, Operator::kNoProperties, 1, 0)                        \
+  V(NumberLog2, Operator::kNoProperties, 1, 0)                         \
+  V(NumberMax, Operator::kNoProperties, 2, 0)                          \
+  V(NumberMin, Operator::kNoProperties, 2, 0)                          \
+  V(NumberPow, Operator::kNoProperties, 2, 0)                          \
+  V(NumberRound, Operator::kNoProperties, 1, 0)                        \
+  V(NumberSign, Operator::kNoProperties, 1, 0)                         \
+  V(NumberSin, Operator::kNoProperties, 1, 0)                          \
+  V(NumberSinh, Operator::kNoProperties, 1, 0)                         \
+  V(NumberSqrt, Operator::kNoProperties, 1, 0)                         \
+  V(NumberTan, Operator::kNoProperties, 1, 0)                          \
+  V(NumberTanh, Operator::kNoProperties, 1, 0)                         \
+  V(NumberTrunc, Operator::kNoProperties, 1, 0)                        \
+  V(NumberToBoolean, Operator::kNoProperties, 1, 0)                    \
+  V(NumberToInt32, Operator::kNoProperties, 1, 0)                      \
+  V(NumberToString, Operator::kNoProperties, 1, 0)                     \
+  V(NumberToUint32, Operator::kNoProperties, 1, 0)                     \
+  V(NumberToUint8Clamped, Operator::kNoProperties, 1, 0)               \
+  V(NumberSilenceNaN, Operator::kNoProperties, 1, 0)                   \
+  V(BigIntNegate, Operator::kNoProperties, 1, 0)                       \
+  V(StringConcat, Operator::kNoProperties, 3, 0)                       \
+  V(StringToNumber, Operator::kNoProperties, 1, 0)                     \
+  V(StringFromSingleCharCode, Operator::kNoProperties, 1, 0)           \
+  V(StringFromSingleCodePoint, Operator::kNoProperties, 1, 0)          \
+  V(StringIndexOf, Operator::kNoProperties, 3, 0)                      \
+  V(StringLength, Operator::kNoProperties, 1, 0)                       \
+  V(StringToLowerCaseIntl, Operator::kNoProperties, 1, 0)              \
+  V(StringToUpperCaseIntl, Operator::kNoProperties, 1, 0)              \
+  V(TypeOf, Operator::kNoProperties, 1, 1)                             \
+  V(PlainPrimitiveToNumber, Operator::kNoProperties, 1, 0)             \
+  V(PlainPrimitiveToWord32, Operator::kNoProperties, 1, 0)             \
+  V(PlainPrimitiveToFloat64, Operator::kNoProperties, 1, 0)            \
+  V(ChangeTaggedSignedToInt32, Operator::kNoProperties, 1, 0)          \
+  V(ChangeTaggedSignedToInt64, Operator::kNoProperties, 1, 0)          \
+  V(ChangeTaggedToInt32, Operator::kNoProperties, 1, 0)                \
+  V(ChangeTaggedToInt64, Operator::kNoProperties, 1, 0)                \
+  V(ChangeTaggedToUint32, Operator::kNoProperties, 1, 0)               \
+  V(ChangeTaggedToFloat64, Operator::kNoProperties, 1, 0)              \
+  V(ChangeTaggedToTaggedSigned, Operator::kNoProperties, 1, 0)         \
+  V(ChangeFloat64OrHoleToTaggedPointer, Operator::kNoProperties, 1, 0) \
+  V(ChangeFloat64ToTaggedPointer, Operator::kNoProperties, 1, 0)       \
+  V(ChangeInt31ToTaggedSigned, Operator::kNoProperties, 1, 0)          \
+  V(ChangeInt32ToTagged, Operator::kNoProperties, 1, 0)                \
+  V(ChangeInt64ToTagged, Operator::kNoProperties, 1, 0)                \
+  V(ChangeUint32ToTagged, Operator::kNoProperties, 1, 0)               \
+  V(ChangeUint64ToTagged, Operator::kNoProperties, 1, 0)               \
+  V(ChangeTaggedToBit, Operator::kNoProperties, 1, 0)                  \
+  V(ChangeBitToTagged, Operator::kNoProperties, 1, 0)                  \
+  V(TruncateBigIntToUint64, Operator::kNoProperties, 1, 0)             \
+  V(ChangeUint64ToBigInt, Operator::kNoProperties, 1, 0)               \
+  V(TruncateTaggedToBit, Operator::kNoProperties, 1, 0)                \
+  V(TruncateTaggedPointerToBit, Operator::kNoProperties, 1, 0)         \
+  V(TruncateTaggedToWord32, Operator::kNoProperties, 1, 0)             \
+  V(TruncateTaggedToFloat64, Operator::kNoProperties, 1, 0)            \
+  V(ObjectIsArrayBufferView, Operator::kNoProperties, 1, 0)            \
+  V(ObjectIsBigInt, Operator::kNoProperties, 1, 0)                     \
+  V(ObjectIsCallable, Operator::kNoProperties, 1, 0)                   \
+  V(ObjectIsConstructor, Operator::kNoProperties, 1, 0)                \
+  V(ObjectIsDetectableCallable, Operator::kNoProperties, 1, 0)         \
+  V(ObjectIsMinusZero, Operator::kNoProperties, 1, 0)                  \
+  V(NumberIsMinusZero, Operator::kNoProperties, 1, 0)                  \
+  V(ObjectIsNaN, Operator::kNoProperties, 1, 0)                        \
+  V(NumberIsNaN, Operator::kNoProperties, 1, 0)                        \
+  V(ObjectIsNonCallable, Operator::kNoProperties, 1, 0)                \
+  V(ObjectIsNumber, Operator::kNoProperties, 1, 0)                     \
+  V(ObjectIsReceiver, Operator::kNoProperties, 1, 0)                   \
+  V(ObjectIsSmi, Operator::kNoProperties, 1, 0)                        \
+  V(ObjectIsString, Operator::kNoProperties, 1, 0)                     \
+  V(ObjectIsSymbol, Operator::kNoProperties, 1, 0)                     \
+  V(ObjectIsUndetectable, Operator::kNoProperties, 1, 0)               \
+  V(NumberIsFloat64Hole, Operator::kNoProperties, 1, 0)                \
+  V(NumberIsFinite, Operator::kNoProperties, 1, 0)                     \
+  V(ObjectIsFiniteNumber, Operator::kNoProperties, 1, 0)               \
+  V(NumberIsInteger, Operator::kNoProperties, 1, 0)                    \
+  V(ObjectIsSafeInteger, Operator::kNoProperties, 1, 0)                \
+  V(NumberIsSafeInteger, Operator::kNoProperties, 1, 0)                \
+  V(ObjectIsInteger, Operator::kNoProperties, 1, 0)                    \
+  V(ConvertTaggedHoleToUndefined, Operator::kNoProperties, 1, 0)       \
+  V(SameValue, Operator::kCommutative, 2, 0)                           \
+  V(SameValueNumbersOnly, Operator::kCommutative, 2, 0)                \
+  V(NumberSameValue, Operator::kCommutative, 2, 0)                     \
+  V(ReferenceEqual, Operator::kCommutative, 2, 0)                      \
+  V(StringEqual, Operator::kCommutative, 2, 0)                         \
+  V(StringLessThan, Operator::kNoProperties, 2, 0)                     \
+  V(StringLessThanOrEqual, Operator::kNoProperties, 2, 0)              \
+  V(ToBoolean, Operator::kNoProperties, 1, 0)                          \
+  V(NewConsString, Operator::kNoProperties, 3, 0)                      \
   V(PoisonIndex, Operator::kNoProperties, 1, 0)
 
 #define EFFECT_DEPENDENT_OP_LIST(V)                       \
@@ -810,6 +771,7 @@ bool operator==(CheckMinusZeroParameters const& lhs,
   V(CheckEqualsSymbol, 2, 0)              \
   V(CheckHeapObject, 1, 1)                \
   V(CheckInternalizedString, 1, 1)        \
+  V(CheckNotFloat64Hole, 1, 1)            \
   V(CheckNotTaggedHole, 1, 1)             \
   V(CheckReceiver, 1, 1)                  \
   V(CheckReceiverOrNullOrUndefined, 1, 1) \
@@ -1073,21 +1035,6 @@ struct SimplifiedOperatorGlobalCache final {
       kConvertReceiverNullOrUndefinedOperator;
   ConvertReceiverOperator<ConvertReceiverMode::kNotNullOrUndefined>
       kConvertReceiverNotNullOrUndefinedOperator;
-
-  template <CheckFloat64HoleMode kMode>
-  struct CheckFloat64HoleNaNOperator final
-      : public Operator1<CheckFloat64HoleParameters> {
-    CheckFloat64HoleNaNOperator()
-        : Operator1<CheckFloat64HoleParameters>(
-              IrOpcode::kCheckFloat64Hole,
-              Operator::kFoldable | Operator::kNoThrow, "CheckFloat64Hole", 1,
-              1, 1, 1, 1, 0,
-              CheckFloat64HoleParameters(kMode, FeedbackSource())) {}
-  };
-  CheckFloat64HoleNaNOperator<CheckFloat64HoleMode::kAllowReturnHole>
-      kCheckFloat64HoleAllowReturnHoleOperator;
-  CheckFloat64HoleNaNOperator<CheckFloat64HoleMode::kNeverReturnHole>
-      kCheckFloat64HoleNeverReturnHoleOperator;
 
   struct EnsureWritableFastElementsOperator final : public Operator {
     EnsureWritableFastElementsOperator()
@@ -1444,23 +1391,6 @@ const Operator* SimplifiedOperatorBuilder::ConvertReceiver(
   }
   UNREACHABLE();
   return nullptr;
-}
-
-const Operator* SimplifiedOperatorBuilder::CheckFloat64Hole(
-    CheckFloat64HoleMode mode, FeedbackSource const& feedback) {
-  if (!feedback.IsValid()) {
-    switch (mode) {
-      case CheckFloat64HoleMode::kAllowReturnHole:
-        return &cache_.kCheckFloat64HoleAllowReturnHoleOperator;
-      case CheckFloat64HoleMode::kNeverReturnHole:
-        return &cache_.kCheckFloat64HoleNeverReturnHoleOperator;
-    }
-    UNREACHABLE();
-  }
-  return new (zone()) Operator1<CheckFloat64HoleParameters>(
-      IrOpcode::kCheckFloat64Hole, Operator::kFoldable | Operator::kNoThrow,
-      "CheckFloat64Hole", 1, 1, 1, 1, 1, 0,
-      CheckFloat64HoleParameters(mode, feedback));
 }
 
 const Operator* SimplifiedOperatorBuilder::SpeculativeBigIntAdd(

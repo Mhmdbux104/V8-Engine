@@ -758,11 +758,9 @@ class IteratingArrayBuiltinReducerAssembler : public JSCallReducerAssembler {
                : IsTheHole(v);
   }
 
-  TNode<Number> CheckFloat64Hole(TNode<Number> value,
-                                 CheckFloat64HoleMode mode) {
-    return AddNode<Number>(
-        graph()->NewNode(simplified()->CheckFloat64Hole(mode, feedback()),
-                         value, effect(), control()));
+  TNode<Number> ChangeFloat64OrHoleToTaggedPointer(TNode<Number> value) {
+    return AddNode<Number>(graph()->NewNode(
+        simplified()->ChangeFloat64OrHoleToTaggedPointer(), value));
   }
 
   // May deopt for holey double elements.
@@ -770,9 +768,8 @@ class IteratingArrayBuiltinReducerAssembler : public JSCallReducerAssembler {
                                           ElementsKind kind) {
     DCHECK(IsHoleyElementsKind(kind));
     if (kind == HOLEY_DOUBLE_ELEMENTS) {
-      // TODO(7409): avoid deopt if not all uses of value are truncated.
       TNode<Number> number = TNode<Number>::UncheckedCast(value);
-      return CheckFloat64Hole(number, CheckFloat64HoleMode::kAllowReturnHole);
+      return ChangeFloat64OrHoleToTaggedPointer(number);
     }
 
     return ConvertTaggedHoleToUndefined(value);
@@ -5694,11 +5691,8 @@ Reduction JSCallReducer::ReduceArrayIteratorPrototypeNext(Node* node) {
           value_true = graph()->NewNode(
               simplified()->ConvertTaggedHoleToUndefined(), value_true);
         } else if (elements_kind == HOLEY_DOUBLE_ELEMENTS) {
-          // TODO(6587): avoid deopt if not all uses of value are truncated.
-          CheckFloat64HoleMode mode = CheckFloat64HoleMode::kAllowReturnHole;
-          value_true = etrue = graph()->NewNode(
-              simplified()->CheckFloat64Hole(mode, p.feedback()), value_true,
-              etrue, if_true);
+          value_true = graph()->NewNode(
+              simplified()->ChangeFloat64OrHoleToTaggedPointer(), value_true);
         }
       }
 

@@ -64,7 +64,7 @@ class V8_EXPORT_PRIVATE OperationTyper {
 
   // Check operators.
   Type CheckBounds(Type index, Type length);
-  Type CheckFloat64Hole(Type type);
+  Type ChangeFloat64OrHoleToTaggedPointer(Type type);
   Type CheckNumber(Type type);
   Type ConvertTaggedHoleToUndefined(Type type);
 

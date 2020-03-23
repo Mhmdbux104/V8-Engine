@@ -2168,8 +2168,15 @@ Type Typer::Visitor::TypeCheckSymbol(Node* node) {
   return Type::Intersect(arg, Type::Symbol(), zone());
 }
 
-Type Typer::Visitor::TypeCheckFloat64Hole(Node* node) {
-  return typer_->operation_typer_.CheckFloat64Hole(Operand(node, 0));
+Type Typer::Visitor::TypeChangeFloat64OrHoleToTaggedPointer(Node* node) {
+  return typer_->operation_typer_.ChangeFloat64OrHoleToTaggedPointer(
+      Operand(node, 0));
+}
+
+Type Typer::Visitor::TypeCheckNotFloat64Hole(Node* node) {
+  Type type = Operand(node, 0);
+  type = Type::Intersect(type, Type::NonInternal(), zone());
+  return type;
 }
 
 Type Typer::Visitor::TypeCheckNotTaggedHole(Node* node) {

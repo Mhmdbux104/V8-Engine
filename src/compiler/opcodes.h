@@ -408,9 +408,10 @@
   V(CheckSymbol)                        \
   V(CheckSmi)                           \
   V(CheckHeapObject)                    \
-  V(CheckFloat64Hole)                   \
-  V(CheckClosure)                       \
+  V(ChangeFloat64OrHoleToTaggedPointer) \
+  V(CheckNotFloat64Hole)                \
   V(CheckNotTaggedHole)                 \
+  V(CheckClosure)                       \
   V(CheckEqualsInternalizedString)      \
   V(CheckEqualsSymbol)                  \
   V(CompareMaps)                        \
