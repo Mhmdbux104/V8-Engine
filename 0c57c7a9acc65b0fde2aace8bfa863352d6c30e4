@@ -52,6 +52,24 @@
       "revId": "0c57c7a9acc65b0fde2aace8bfa863352d6c30e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0c117c5_dc50d8fb",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-03-23T15:15:33Z",
+      "side": 1,
+      "message": "My bad for misunderstanding, fixed.",
+      "parentUuid": "d50bbe6f_136db3ac",
+      "revId": "0c57c7a9acc65b0fde2aace8bfa863352d6c30e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
