@@ -522,6 +522,7 @@ bool NativeModuleDeserializer::ReadCode(int fn_index, Reader* reader) {
   auto protected_instructions =
       reader->ReadVector<byte>(protected_instructions_size);
 
+  WasmCodeRefScope wasm_code_ref_scope;
   WasmCode* code = native_module_->AddDeserializedCode(
       fn_index, code_buffer, stack_slot_count, tagged_parameter_slots,
       safepoint_table_offset, handler_table_offset, constant_pool_offset,
@@ -627,8 +628,6 @@ MaybeHandle<WasmModuleObject> DeserializeNativeModule(
         OwnedVector<uint8_t>::Of(wire_bytes_vec));
 
     NativeModuleDeserializer deserializer(shared_native_module.get());
-    WasmCodeRefScope wasm_code_ref_scope;
-
     Reader reader(data + WasmSerializer::kHeaderSize);
     bool error = !deserializer.Read(&reader);
     wasm_engine->UpdateNativeModuleCache(error, &shared_native_module, isolate);
