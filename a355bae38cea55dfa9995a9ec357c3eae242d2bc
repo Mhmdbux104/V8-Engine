@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df1bb99c_9f1f3fa8",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1235,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-23T16:26:37Z",
+      "side": 1,
+      "message": "How do these get reset in the off-thread-finalization case?",
+      "revId": "a355bae38cea55dfa9995a9ec357c3eae242d2bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
