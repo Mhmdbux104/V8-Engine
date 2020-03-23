@@ -22,6 +22,7 @@ class SlotBase {
   static constexpr size_t kSlotDataSize = sizeof(Data);
   static constexpr size_t kSlotDataAlignment = SlotDataAlignment;
 
+  constexpr size_t slot_data_size() const { return kSlotDataSize; }
   Subclass& operator++() {  // Prefix increment.
     ptr_ += kSlotDataSize;
     return *static_cast<Subclass*>(this);
