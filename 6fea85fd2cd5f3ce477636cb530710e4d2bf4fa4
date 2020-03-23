@@ -16,6 +16,24 @@
       "revId": "6fea85fd2cd5f3ce477636cb530710e4d2bf4fa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae009eb5_8b748644",
+        "filename": "src/execution/isolate-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-23T11:12:07Z",
+      "side": 1,
+      "message": "The LookupIterator is the canonical way to do it.\n\nYou can definitely simplify a bit: you don\u0027t need the separate {key}, you can directly instantiate the LookupIterator as\n\n  it(this, handle(JSObject::cast(exception)),\n     factory()-\u003ewasm_uncatchable_symbol(), \n     LookupIterator::OWN_SKIP_INTERCEPTOR);\n\nI would prefer to do it that way.\n\nIf you absolutely must improve performance here, then you can extract the relevant parts of the LI functionality (from LookupInRegularHolder in lookup.cc), that would be:\n\n  Name name \u003d *factory()-\u003ewasm_uncatchable_symbol();\n  Map map \u003d exception.map();\n  if (map.IsJSGlobalObjectMap()) {\n    return true;  // I guess?\n  } else if (map.is_dictionary_map()) {\n    NameDictionary dict \u003d holder.property_dictionary(this);\n    InternalIndex entry \u003d dict.FindEntry(this, name);\n    return entry.is_not_found();\n  } else {\n    DescriptorArray descriptors \u003d map.instance_descriptors(this);\n    InternalIndex entry \u003d descriptors.SearchWithCache(this, name, map);\n    return entry.is_not_found();\n  }\n\nbut creating partial copies of object lookup code quickly becomes an unmaintainable mess, so it would be better if we didn\u0027t have to do this.",
+      "parentUuid": "fa5d5b5b_4843af44",
+      "revId": "6fea85fd2cd5f3ce477636cb530710e4d2bf4fa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
