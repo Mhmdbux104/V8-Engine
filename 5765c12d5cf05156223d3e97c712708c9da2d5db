@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2da1f35d_f659af69",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2051,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-23T16:37:55Z",
+      "side": 1,
+      "message": "nit: can we have parentheses here, for those having problems memorizing precedence rules?\n(same below)",
+      "range": {
+        "startLine": 2051,
+        "startChar": 46,
+        "endLine": 2051,
+        "endChar": 70
+      },
+      "revId": "5765c12d5cf05156223d3e97c712708c9da2d5db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5c0625b_64215d6b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2448,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-23T16:37:55Z",
+      "side": 1,
+      "message": "this is \"kWasmK128\".",
+      "range": {
+        "startLine": 2448,
+        "startChar": 20,
+        "endLine": 2448,
+        "endChar": 47
+      },
+      "revId": "5765c12d5cf05156223d3e97c712708c9da2d5db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b1d4cbb_1c368d68",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-23T16:37:55Z",
+      "side": 1,
+      "message": "nit: parentheses\n(same below)",
+      "revId": "5765c12d5cf05156223d3e97c712708c9da2d5db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
