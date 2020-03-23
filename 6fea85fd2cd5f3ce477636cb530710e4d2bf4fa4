@@ -52,6 +52,24 @@
       "revId": "6fea85fd2cd5f3ce477636cb530710e4d2bf4fa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "610042af_8b022b77",
+        "filename": "src/execution/isolate-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-03-23T13:34:30Z",
+      "side": 1,
+      "message": "I think if performance is not a concern, then the code you have in ps4 is just right: it\u0027s the standard way to test own-property existence. \nDisallowHeapAllocation is a good way to express that we don\u0027t intend to allocate. Handlification does not imply that allocation is about to happen.",
+      "parentUuid": "b1fba8ac_28bc6d8d",
+      "revId": "6fea85fd2cd5f3ce477636cb530710e4d2bf4fa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
