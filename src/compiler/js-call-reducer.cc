@@ -3852,6 +3852,29 @@ bool ShouldUseCallICFeedback(Node* node) {
 
 }  // namespace
 
+bool JSCallReducer::CheckIfCallingBuiltin(Node* target) {
+  HeapObjectMatcher m(target);
+  if (m.HasValue()) {
+    ObjectRef target_ref = m.Ref(broker());
+    if (target_ref.IsJSFunction()) {
+      JSFunctionRef function = target_ref.AsJSFunction();
+      if (should_disallow_heap_access() && !function.serialized()) {
+        return false;
+      }
+
+      // Don't inline cross native context.
+      if (!function.native_context().equals(native_context())) {
+        return false;
+      }
+
+      return function.shared().HasBuiltinId();
+    } else if (target_ref.IsJSBoundFunction()) {
+      return false;
+    }
+  }
+  return false;
+}
+
 Reduction JSCallReducer::ReduceJSCall(Node* node) {
   DCHECK_EQ(IrOpcode::kJSCall, node->opcode());
   CallParameters const& p = CallParametersOf(node->op());
@@ -3978,13 +4001,15 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
   ProcessedFeedback const& feedback =
       broker()->GetFeedbackForCall(p.feedback());
   if (feedback.IsInsufficient()) {
-    return ReduceSoftDeoptimize(
-        node, DeoptimizeReason::kInsufficientTypeFeedbackForCall);
+    return NoChange();
   }
 
+#if 1
   base::Optional<HeapObjectRef> feedback_target = feedback.AsCall().target();
   if (feedback_target.has_value() && feedback_target->map().is_callable()) {
     Node* target_function = jsgraph()->Constant(*feedback_target);
+
+    if (!CheckIfCallingBuiltin(node)) return NoChange();
 
     // Check that the {target} is still the {target_function}.
     Node* check = graph()->NewNode(simplified()->ReferenceEqual(), target,
@@ -4013,6 +4038,13 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
             broker(), "feedback vector, not serialized: " << feedback_vector);
         return NoChange();
       }
+
+      if (!feedback_cell.value()
+               .AsFeedbackVector()
+               .shared_function_info()
+               .HasBuiltinId())
+        return NoChange();
+
       Node* target_closure = effect =
           graph()->NewNode(simplified()->CheckClosure(feedback_cell.object()),
                            target, effect, control);
@@ -4026,6 +4058,7 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
       return reduction.Changed() ? reduction : Changed(node);
     }
   }
+#endif
   return NoChange();
 }
 
@@ -4417,8 +4450,7 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
     ProcessedFeedback const& feedback =
         broker()->GetFeedbackForCall(p.feedback());
     if (feedback.IsInsufficient()) {
-      return ReduceSoftDeoptimize(
-          node, DeoptimizeReason::kInsufficientTypeFeedbackForConstruct);
+      return NoChange();
     }
 
     base::Optional<HeapObjectRef> feedback_target = feedback.AsCall().target();
