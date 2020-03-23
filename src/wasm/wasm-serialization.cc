@@ -626,11 +626,13 @@ MaybeHandle<WasmModuleObject> DeserializeNativeModule(
     shared_native_module->SetWireBytes(
         OwnedVector<uint8_t>::Of(wire_bytes_vec));
 
+    bool error;
     NativeModuleDeserializer deserializer(shared_native_module.get());
-    WasmCodeRefScope wasm_code_ref_scope;
-
-    Reader reader(data + WasmSerializer::kHeaderSize);
-    bool error = !deserializer.Read(&reader);
+    {
+      WasmCodeRefScope wasm_code_ref_scope;
+      Reader reader(data + WasmSerializer::kHeaderSize);
+      error = !deserializer.Read(&reader);
+    }
     wasm_engine->UpdateNativeModuleCache(error, &shared_native_module, isolate);
     if (error) return {};
   }
