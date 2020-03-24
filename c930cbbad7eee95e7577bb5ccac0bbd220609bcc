@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba68e548_972bbfba",
+        "filename": "src/heap/cppgc/atomic-utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2020-03-24T12:43:30Z",
+      "side": 1,
+      "message": "Can we use base/atomic-utils.h and add these helpers there?",
+      "range": {
+        "startLine": 18,
+        "startChar": 24,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "239fe9bf_a6d83e54",
+        "filename": "src/heap/cppgc/globals.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2020-03-24T12:43:30Z",
+      "side": 1,
+      "message": "Instead of adding another globals.h, can we use common/globals.h?",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 14
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
