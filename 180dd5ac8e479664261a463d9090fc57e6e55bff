@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad03ec02_2d644e72",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-03-24T18:58:02Z",
+      "side": 1,
+      "message": "Orthogonal to this CL, but it would be nice to generate index checks like these too.",
+      "range": {
+        "startLine": 377,
+        "startChar": 2,
+        "endLine": 378,
+        "endChar": 29
+      },
+      "revId": "180dd5ac8e479664261a463d9090fc57e6e55bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e757c89f_3e984700",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-03-24T18:58:02Z",
+      "side": 1,
+      "message": "Might it be confusing to have an extra constructor available on most classes that we\u0027re not supposed to use? Maybe we could have a separate macro like TQ_OBJECT_CONSTRUCTORS_WITH_SMI_STORAGE_OPTION or something to get this constructor, since very few classes need it. I don\u0027t feel strongly one way or another, just bringing up the topic for discussion.",
+      "revId": "180dd5ac8e479664261a463d9090fc57e6e55bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a02a578_7dd62b17",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3715,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-03-24T18:58:02Z",
+      "side": 1,
+      "message": "Rather than skipping this check entirely for weak fields, perhaps we could reuse the logic from https://chromium.googlesource.com/v8/v8/+/4400755a83b77f6e5846ce7cfa359cc5c4a8084c/src/torque/implementation-visitor.cc#4256 to generate an appropriate DCHECK string. For example, if a field\u0027s type is `A | weak B`, then we would want to check something like:\n\n  value.IsCleared()\n  || (!value.IsWeak() \u0026\u0026 value.GetHeapObjectOrSmi().IsA())\n  || (value.IsWeak() \u0026\u0026 value.GetHeapObjectOrSmi().IsB())",
+      "revId": "180dd5ac8e479664261a463d9090fc57e6e55bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cae04fe_1da8ebff",
+        "filename": "src/torque/types.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-03-24T18:58:02Z",
+      "side": 1,
+      "message": "I worry a little that the name of this method sounds more general-purpose than it actually is. It works great for class-ish types, but for types that don\u0027t inherit from Tagged, runtime C++ code generation usually needs the constepxr type name instead. For example, on int32 this would provide the tnode name \"Int32T\" rather than the constexpr name \"int32_t\".",
+      "revId": "180dd5ac8e479664261a463d9090fc57e6e55bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
