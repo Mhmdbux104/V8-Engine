@@ -46,6 +46,30 @@
       "revId": "a988c7355f9e102f94da7468fca257851b910a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3292eb54_43e5e610",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-03-24T14:58:15Z",
+      "side": 1,
+      "message": "Then what about Math.min(b ? 0 : -0, b ? 0 : -0)",
+      "parentUuid": "377eaa2e_b158a339",
+      "range": {
+        "startLine": 1060,
+        "startChar": 47,
+        "endLine": 1060,
+        "endChar": 48
+      },
+      "revId": "a988c7355f9e102f94da7468fca257851b910a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
