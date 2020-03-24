@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5978a075_a33d627a",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 2811,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-03-24T14:20:14Z",
+      "side": 1,
+      "message": "nit: buckets",
+      "range": {
+        "startLine": 2811,
+        "startChar": 14,
+        "endLine": 2811,
+        "endChar": 22
+      },
+      "revId": "6d09e9976ecb05241c4512e6df12458c96974ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91e4e10a_4fa6cc19",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 2816,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-03-24T14:20:14Z",
+      "side": 1,
+      "message": "Can we call this br for branch? Then it would be generic. We\u0027d only call the branches anything specific. Bleeding-edge, feature-X, stable, beta, whatever...",
+      "range": {
+        "startLine": 2816,
+        "startChar": 20,
+        "endLine": 2816,
+        "endChar": 22
+      },
+      "revId": "6d09e9976ecb05241c4512e6df12458c96974ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0206803d_99c3748f",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 2839,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-03-24T14:20:14Z",
+      "side": 1,
+      "message": "Seems like you also covered FYI? But there\u0027s no comment where the console starts. Also ports console is not there yet.",
+      "range": {
+        "startLine": 2839,
+        "startChar": 4,
+        "endLine": 2839,
+        "endChar": 22
+      },
+      "revId": "6d09e9976ecb05241c4512e6df12458c96974ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "539f40f0_3bea1952",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 3338,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-03-24T14:20:14Z",
+      "side": 1,
+      "message": "also br here and in other buckets.",
+      "range": {
+        "startLine": 3338,
+        "startChar": 21,
+        "endLine": 3338,
+        "endChar": 23
+      },
+      "revId": "6d09e9976ecb05241c4512e6df12458c96974ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a67b6b02_5a25bf16",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 4026,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-03-24T14:20:14Z",
+      "side": 1,
+      "message": "Lets make an exception with these two. I think they should only exist once... It\u0027s actually a question if flake bisect continues to work as expected...",
+      "range": {
+        "startLine": 4009,
+        "startChar": 4,
+        "endLine": 4026,
+        "endChar": 5
+      },
+      "revId": "6d09e9976ecb05241c4512e6df12458c96974ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db53e1a7_8b869804",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-03-24T14:20:14Z",
+      "side": 1,
+      "message": "Wondering: Maybe we should not add this here, but make a separate header for the branch? Then add that other header at each branch console.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 5
+      },
+      "revId": "6d09e9976ecb05241c4512e6df12458c96974ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca160719_b18829e2",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-03-24T14:20:14Z",
+      "side": 1,
+      "message": "Lets call it \"Main Branches\"",
+      "range": {
+        "startLine": 1263,
+        "startChar": 9,
+        "endLine": 1263,
+        "endChar": 11
+      },
+      "revId": "6d09e9976ecb05241c4512e6df12458c96974ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beee7273_95b0e3ad",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-03-24T14:20:14Z",
+      "side": 1,
+      "message": "Lets call it refs/heads/tbd for now. Maybe I will actually create a branch tbd for testing :)",
+      "range": {
+        "startLine": 1265,
+        "startChar": 9,
+        "endLine": 1265,
+        "endChar": 30
+      },
+      "revId": "6d09e9976ecb05241c4512e6df12458c96974ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf2bd706_92f55fd9",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 1519,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-03-24T14:20:14Z",
+      "side": 1,
+      "message": "Lets call this Tryserver Branches",
+      "range": {
+        "startLine": 1519,
+        "startChar": 9,
+        "endLine": 1519,
+        "endChar": 21
+      },
+      "revId": "6d09e9976ecb05241c4512e6df12458c96974ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3355edfe_c46aa20d",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-03-24T14:20:14Z",
+      "side": 1,
+      "message": "heads",
+      "range": {
+        "startLine": 1521,
+        "startChar": 14,
+        "endLine": 1521,
+        "endChar": 26
+      },
+      "revId": "6d09e9976ecb05241c4512e6df12458c96974ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91d5bf03_91bab1b2",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 2482,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-03-24T14:20:14Z",
+      "side": 1,
+      "message": "heads",
+      "range": {
+        "startLine": 2482,
+        "startChar": 16,
+        "endLine": 2482,
+        "endChar": 28
+      },
+      "revId": "6d09e9976ecb05241c4512e6df12458c96974ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d85d428_135f86ae",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 2486,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-03-24T14:20:14Z",
+      "side": 1,
+      "message": "These prefixes need to go away.",
+      "range": {
+        "startLine": 2486,
+        "startChar": 13,
+        "endLine": 2486,
+        "endChar": 16
+      },
+      "revId": "6d09e9976ecb05241c4512e6df12458c96974ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
