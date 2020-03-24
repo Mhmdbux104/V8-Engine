@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8d29f76a_4678c35b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-24T15:12:01Z",
+      "side": 1,
+      "message": "3.,4.",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 6
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba68e548_972bbfba",
         "filename": "src/heap/cppgc/atomic-utils.h",
         "patchSetId": 8
@@ -40,6 +63,282 @@
         "startLine": 19,
         "startChar": 13,
         "endLine": 19,
+        "endChar": 14
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64c60058_ebe28c24",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-24T15:12:01Z",
+      "side": 1,
+      "message": "Please add a comment that this assumes that the mark bits is not set.",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 14
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1db9e4b_63140748",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-24T15:12:01Z",
+      "side": 1,
+      "message": "I suspect you\u0027re losing the GCInfoIndex here.\nYou should use new_value \u003d (old_value \u0026 ~MarkBitField::kMask) | MarkBitField::encode(true);",
+      "range": {
+        "startLine": 118,
+        "startChar": 29,
+        "endLine": 118,
+        "endChar": 56
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39143f31_601a4490",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-24T15:12:01Z",
+      "side": 1,
+      "message": "This is not accurate. Both size and mark_bit can change after initialization, but never at the same time.",
+      "range": {
+        "startLine": 141,
+        "startChar": 50,
+        "endLine": 141,
+        "endChar": 76
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "836bc00d_bdce48e3",
+        "filename": "src/heap/cppgc/heap-object-header.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-24T15:12:01Z",
+      "side": 1,
+      "message": "should we replace this with HeapObjectHeader\u0026 similar to what you did for GCInfo?",
+      "range": {
+        "startLine": 51,
+        "startChar": 32,
+        "endLine": 51,
+        "endChar": 33
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ddbedbd_8adfa514",
+        "filename": "src/heap/cppgc/heap-object-header.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-24T15:12:01Z",
+      "side": 1,
+      "message": "I don\u0027t think needs a template. Writing should be always atomic, reading can be either (similar to size).\n+ we never actually use it with kNonAtomic.",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 27
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10af0b06_dde2df8c",
+        "filename": "src/heap/cppgc/heap-object-header.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-24T15:12:01Z",
+      "side": 1,
+      "message": "Same as MarkFullyConstructed.",
+      "range": {
+        "startLine": 79,
+        "startChar": 7,
+        "endLine": 79,
+        "endChar": 14
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ac82608_adb051cc",
+        "filename": "src/heap/cppgc/heap-object-header.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-24T15:12:01Z",
+      "side": 1,
+      "message": "This seems like a good opportunity to merge the BitField we introduced in Blink into v8.\nhttps://osscs.corp.google.com/chromium/chromium/src/+/master:third_party/blink/renderer/platform/wtf/bit_field.h?q\u003dbit_field.h\u0026ss\u003dchromium\n(It\u0027s a bit more encapsulated and I think we can encapsulate std::memory_order for each of the halfs into it as well.)",
+      "range": {
+        "startLine": 87,
+        "startChar": 42,
+        "endLine": 87,
+        "endChar": 52
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41dacefd_813956ed",
+        "filename": "test/unittests/heap/cppgc/heap-object-header_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-24T15:12:01Z",
+      "side": 1,
+      "message": "If you decide to keep the non-atomic version of MarkFullyConstrcuted, I think this should test both versions.",
+      "range": {
+        "startLine": 74,
+        "startChar": 9,
+        "endLine": 74,
+        "endChar": 29
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d70aa3c_266e9463",
+        "filename": "test/unittests/heap/cppgc/heap-object-header_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-24T15:12:01Z",
+      "side": 1,
+      "message": "Please add tests that TryMark doesn\u0027t change GCInfoIndex.\nI believe the current implementation overrides it.\n\nIn general, we should have tests for field isolation, i.e. that changing one field doesn\u0027t affect any other fields.",
+      "range": {
+        "startLine": 78,
+        "startChar": 27,
+        "endLine": 78,
+        "endChar": 34
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f25864a9_a4675f54",
+        "filename": "test/unittests/heap/cppgc/heap-object-header_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-24T15:12:01Z",
+      "side": 1,
+      "message": "Unmark\u003ckAtomic\u003e",
+      "range": {
+        "startLine": 106,
+        "startChar": 10,
+        "endLine": 106,
+        "endChar": 16
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64a274e9_54bc9392",
+        "filename": "test/unittests/heap/cppgc/heap-object-header_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-24T15:12:01Z",
+      "side": 1,
+      "message": "Why is this needed? You already use it in the loop condition.",
+      "range": {
+        "startLine": 126,
+        "startChar": 4,
+        "endLine": 126,
+        "endChar": 17
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64ac2d31_c87a270c",
+        "filename": "test/unittests/heap/cppgc/heap-object-header_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-24T15:12:01Z",
+      "side": 1,
+      "message": "I assume you\u0027re looking to get a TSAN warning here.\nPlease add a comment to state that.",
+      "range": {
+        "startLine": 128,
+        "startChar": 10,
+        "endLine": 128,
         "endChar": 14
       },
       "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
