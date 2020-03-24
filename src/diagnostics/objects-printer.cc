@@ -428,35 +428,6 @@ void PrintDictionaryElements(std::ostream& os, FixedArrayBase elements) {
   dict.Print(os);
 }
 
-void PrintSloppyArgumentElements(std::ostream& os, ElementsKind kind,
-                                 SloppyArgumentsElements elements) {
-  FixedArray arguments_store = elements.arguments();
-  os << "\n    0: context: " << Brief(elements.context())
-     << "\n    1: arguments_store: " << Brief(arguments_store)
-     << "\n    parameter to context slot map:";
-  for (uint32_t i = 0; i < elements.parameter_map_length(); i++) {
-    uint32_t raw_index = i + SloppyArgumentsElements::kParameterMapStart;
-    Object mapped_entry = elements.get_mapped_entry(i);
-    os << "\n    " << raw_index << ": param(" << i
-       << "): " << Brief(mapped_entry);
-    if (mapped_entry.IsTheHole()) {
-      os << " in the arguments_store[" << i << "]";
-    } else {
-      os << " in the context";
-    }
-  }
-  if (arguments_store.length() == 0) return;
-  os << "\n }"
-     << "\n - arguments_store: " << Brief(arguments_store) << " "
-     << ElementsKindToString(arguments_store.map().elements_kind()) << " {";
-  if (kind == FAST_SLOPPY_ARGUMENTS_ELEMENTS) {
-    PrintFixedArrayElements(os, arguments_store);
-  } else {
-    DCHECK_EQ(kind, SLOW_SLOPPY_ARGUMENTS_ELEMENTS);
-    PrintDictionaryElements(os, arguments_store);
-  }
-}
-
 void PrintEmbedderData(std::ostream& os, EmbedderDataSlot slot) {
   DisallowHeapAllocation no_gc;
   Object value = slot.load_tagged();
@@ -512,8 +483,7 @@ void JSObject::PrintElements(std::ostream& os) {  // NOLINT
       break;
     case FAST_SLOPPY_ARGUMENTS_ELEMENTS:
     case SLOW_SLOPPY_ARGUMENTS_ELEMENTS:
-      PrintSloppyArgumentElements(os, map().elements_kind(),
-                                  SloppyArgumentsElements::cast(elements()));
+      SloppyArgumentsElements::cast(elements()).Print(os);
       break;
     case NO_ELEMENTS:
       break;
