@@ -94,6 +94,30 @@
       "revId": "a988c7355f9e102f94da7468fca257851b910a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6c64270_022daf34",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-24T15:19:53Z",
+      "side": 1,
+      "message": "I see now what happened here. After fixing that, I\u0027m actually not addressing the TODO. Doing so would require distinguishing which of the inputs might be -0.",
+      "parentUuid": "5001fa56_75b0ae97",
+      "range": {
+        "startLine": 1060,
+        "startChar": 47,
+        "endLine": 1060,
+        "endChar": 48
+      },
+      "revId": "a988c7355f9e102f94da7468fca257851b910a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
