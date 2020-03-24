@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04f9f265_9261eff8",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2704,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-03-24T16:34:09Z",
+      "side": 1,
+      "message": "This and the bit mask for I16x8 seems non-ideal, though expected.",
+      "revId": "a81358a25cc42977557cdd19dab8bcc728328b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
