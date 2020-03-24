@@ -2402,6 +2402,12 @@ class LiftoffCompiler {
               __ emit_i16x8_add(dst, lhs, rhs);
             });
         break;
+      case wasm::kExprI16x8AddSaturateS:
+        EmitBinOp<ValueType::kS128, ValueType::kS128>(
+            [=](LiftoffRegister dst, LiftoffRegister lhs, LiftoffRegister rhs) {
+              __ emit_i16x8_add_saturate_s(dst, lhs, rhs);
+            });
+        break;
       case wasm::kExprI16x8Sub:
         EmitBinOp<ValueType::kS128, ValueType::kS128>(
             [=](LiftoffRegister dst, LiftoffRegister lhs, LiftoffRegister rhs) {
@@ -2412,6 +2418,12 @@ class LiftoffCompiler {
         EmitBinOp<ValueType::kS128, ValueType::kS128>(
             [=](LiftoffRegister dst, LiftoffRegister lhs, LiftoffRegister rhs) {
               __ emit_i16x8_mul(dst, lhs, rhs);
+            });
+        break;
+      case wasm::kExprI16x8AddSaturateU:
+        EmitBinOp<ValueType::kS128, ValueType::kS128>(
+            [=](LiftoffRegister dst, LiftoffRegister lhs, LiftoffRegister rhs) {
+              __ emit_i16x8_add_saturate_u(dst, lhs, rhs);
             });
         break;
       case wasm::kExprI8x16Splat:
@@ -2426,6 +2438,12 @@ class LiftoffCompiler {
               __ emit_i8x16_add(dst, lhs, rhs);
             });
         break;
+      case wasm::kExprI8x16AddSaturateS:
+        EmitBinOp<ValueType::kS128, ValueType::kS128>(
+            [=](LiftoffRegister dst, LiftoffRegister lhs, LiftoffRegister rhs) {
+              __ emit_i8x16_add_saturate_s(dst, lhs, rhs);
+            });
+        break;
       case wasm::kExprI8x16Sub:
         EmitBinOp<ValueType::kS128, ValueType::kS128>(
             [=](LiftoffRegister dst, LiftoffRegister lhs, LiftoffRegister rhs) {
@@ -2436,6 +2454,12 @@ class LiftoffCompiler {
         EmitBinOp<ValueType::kS128, ValueType::kS128>(
             [=](LiftoffRegister dst, LiftoffRegister lhs, LiftoffRegister rhs) {
               __ emit_i8x16_mul(dst, lhs, rhs);
+            });
+        break;
+      case wasm::kExprI8x16AddSaturateU:
+        EmitBinOp<ValueType::kS128, ValueType::kS128>(
+            [=](LiftoffRegister dst, LiftoffRegister lhs, LiftoffRegister rhs) {
+              __ emit_i8x16_add_saturate_u(dst, lhs, rhs);
             });
         break;
       default:
