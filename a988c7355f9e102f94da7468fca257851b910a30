@@ -70,6 +70,30 @@
       "revId": "a988c7355f9e102f94da7468fca257851b910a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5001fa56_75b0ae97",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-24T15:12:06Z",
+      "side": 1,
+      "message": "Oh you\u0027re right! (I think you mean Math.max, as Math.min should be fine).\n\nBTW, our monotonicity unittests unfortunately don\u0027t generate good enough inputs to find these bugs. I have thought about adding some manual tests there but it\u0027s quite ugly :(",
+      "parentUuid": "3292eb54_43e5e610",
+      "range": {
+        "startLine": 1060,
+        "startChar": 47,
+        "endLine": 1060,
+        "endChar": 48
+      },
+      "revId": "a988c7355f9e102f94da7468fca257851b910a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
