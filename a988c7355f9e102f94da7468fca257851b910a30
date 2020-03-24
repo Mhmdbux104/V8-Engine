@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c096280_b5fa1f32",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-03-24T14:19:34Z",
+      "side": 1,
+      "message": "\u003c\u003d ? What about Math.min(-0, -0)?",
+      "range": {
+        "startLine": 1060,
+        "startChar": 47,
+        "endLine": 1060,
+        "endChar": 48
+      },
+      "revId": "a988c7355f9e102f94da7468fca257851b910a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
