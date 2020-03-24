@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a0d664a7_7ee35852",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-24T21:44:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f31cf369_ae987add",
+      "revId": "eb59f0ae3429f963384a987988506b778c5749f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be6b94d7_6e92e767",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "eb59f0ae3429f963384a987988506b778c5749f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e425d88_8611be29",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2242,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-24T21:44:08Z",
+      "side": 1,
+      "message": "I use export table in PS12. However, I still need to check for export section because there is a bound check in https://cs.chromium.org/chromium/src/v8/src/wasm/wasm-module.cc?q\u003dwasm-module.cc\u0026sq\u003dpackage:chromium\u0026dr\u0026l\u003d171.\n\nWDYT?",
+      "parentUuid": "be6b94d7_6e92e767",
+      "revId": "eb59f0ae3429f963384a987988506b778c5749f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
