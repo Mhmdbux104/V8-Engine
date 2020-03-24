@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f92fad10_17140485",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-03-24T16:41:58Z",
+      "side": 1,
+      "message": "I guess the V8_UNLIKELY isn\u0027t necessary here :)",
+      "revId": "a9a0e1a11d8439882c4f6e8587a4844fea596234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2efa1607_2f317d14",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-03-24T16:41:58Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "a9a0e1a11d8439882c4f6e8587a4844fea596234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
