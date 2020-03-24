@@ -19,6 +19,10 @@ using byte = uint8_t;
 // proposal (http://wg21.link/p0593r2) to make it defined behaviour though.
 template <class T>
 inline T& Memory(Address addr) {
+  if (!IsAligned(addr, alignof(T))) {
+    FATAL("addr: %p, alignof(T)=%d, sizeof(T)=%d\n",
+          reinterpret_cast<void*>(addr), int{alignof(T)}, int{sizeof(T)});
+  }
   DCHECK(IsAligned(addr, alignof(T)));
   return *reinterpret_cast<T*>(addr);
 }
