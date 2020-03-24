@@ -106,17 +106,44 @@ TEST(TestLinkageRuntimeCall) {
 TEST(TestLinkageStubCall) {
   Isolate* isolate = CcTest::InitIsolateOnce();
   Zone zone(isolate->allocator(), ZONE_NAME);
-  Callable callable = Builtins::CallableFor(isolate, Builtins::kToNumber);
+  AllocateDescriptor desc;
   OptimizedCompilationInfo info(ArrayVector("test"), &zone, Code::STUB);
   auto call_descriptor = Linkage::GetStubCallDescriptor(
-      &zone, callable.descriptor(), 0, CallDescriptor::kNoFlags,
+      &zone, desc, desc.GetStackParameterCount(), CallDescriptor::kNoFlags,
       Operator::kNoProperties);
   CHECK(call_descriptor);
   CHECK_EQ(0, static_cast<int>(call_descriptor->StackParameterCount()));
   CHECK_EQ(1, static_cast<int>(call_descriptor->ReturnCount()));
   CHECK_EQ(Operator::kNoProperties, call_descriptor->properties());
   CHECK_EQ(false, call_descriptor->IsJSFunctionCall());
+
+  CHECK_EQ(call_descriptor->GetParameterType(0), MachineType::IntPtr());
+  CHECK_EQ(call_descriptor->GetReturnType(0), MachineType::TaggedPointer());
   // TODO(titzer): test linkage creation for outgoing stub calls.
+}
+
+TEST(TestFPLinkageStubCall) {
+  Isolate* isolate = CcTest::InitIsolateOnce();
+  Zone zone(isolate->allocator(), ZONE_NAME);
+  WasmFloat64ToNumberDescriptor desc;
+  OptimizedCompilationInfo info(ArrayVector("test"), &zone, Code::STUB);
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      &zone, desc, desc.GetStackParameterCount(), CallDescriptor::kNoFlags,
+      Operator::kNoProperties);
+  CHECK(call_descriptor);
+  CHECK_EQ(0, static_cast<int>(call_descriptor->StackParameterCount()));
+  CHECK_EQ(1, static_cast<int>(call_descriptor->ParameterCount()));
+  CHECK_EQ(1, static_cast<int>(call_descriptor->ReturnCount()));
+  CHECK_EQ(Operator::kNoProperties, call_descriptor->properties());
+  CHECK_EQ(false, call_descriptor->IsJSFunctionCall());
+
+  CHECK_EQ(call_descriptor->GetParameterType(0), MachineType::Float64());
+  CHECK_EQ(call_descriptor->GetReturnType(0), MachineType::AnyTagged());
+#if V8_TARGET_ARCH_IA32
+  // xmm0 is not allocatable and should not be used for parameter 0 on ia32.
+  CHECK(call_descriptor->GetInputLocation(1).IsRegister());
+  CHECK_NE(call_descriptor->GetInputLocation(1).GetLocation(), 0);
+#endif
 }
 
 }  // namespace compiler
