@@ -2360,6 +2360,10 @@ class LiftoffCompiler {
         EmitBinOp<ValueType::kS128, ValueType::kS128>(
             &LiftoffAssembler::emit_i16x8_add);
         break;
+      case wasm::kExprI16x8AddSaturateS:
+        EmitBinOp<ValueType::kS128, ValueType::kS128>(
+            &LiftoffAssembler::emit_i16x8_add_saturate_s);
+        break;
       case wasm::kExprI16x8Sub:
         EmitBinOp<ValueType::kS128, ValueType::kS128>(
             &LiftoffAssembler::emit_i16x8_sub);
@@ -2367,6 +2371,10 @@ class LiftoffCompiler {
       case wasm::kExprI16x8Mul:
         EmitBinOp<ValueType::kS128, ValueType::kS128>(
             &LiftoffAssembler::emit_i16x8_mul);
+        break;
+      case wasm::kExprI16x8AddSaturateU:
+        EmitBinOp<ValueType::kS128, ValueType::kS128>(
+            &LiftoffAssembler::emit_i16x8_add_saturate_u);
         break;
       case wasm::kExprI8x16Splat:
         EmitUnOp<ValueType::kI32, ValueType::kS128>(
@@ -2376,6 +2384,10 @@ class LiftoffCompiler {
         EmitBinOp<ValueType::kS128, ValueType::kS128>(
             &LiftoffAssembler::emit_i8x16_add);
         break;
+      case wasm::kExprI8x16AddSaturateS:
+        EmitBinOp<ValueType::kS128, ValueType::kS128>(
+            &LiftoffAssembler::emit_i8x16_add_saturate_s);
+        break;
       case wasm::kExprI8x16Sub:
         EmitBinOp<ValueType::kS128, ValueType::kS128>(
             &LiftoffAssembler::emit_i8x16_sub);
@@ -2383,6 +2395,10 @@ class LiftoffCompiler {
       case wasm::kExprI8x16Mul:
         EmitBinOp<ValueType::kS128, ValueType::kS128>(
             &LiftoffAssembler::emit_i8x16_mul);
+        break;
+      case wasm::kExprI8x16AddSaturateU:
+        EmitBinOp<ValueType::kS128, ValueType::kS128>(
+            &LiftoffAssembler::emit_i8x16_add_saturate_u);
         break;
       default:
         unsupported(decoder, kSimd, "simd");
