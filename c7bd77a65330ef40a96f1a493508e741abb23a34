@@ -22,6 +22,30 @@
       "revId": "c7bd77a65330ef40a96f1a493508e741abb23a34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c10aa71a_baab9d2b",
+        "filename": "src/debug/wasm/gdb-server/wasm-module-debug.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-03-24T03:56:39Z",
+      "side": 1,
+      "message": "Good point, thanks, I missed that.",
+      "parentUuid": "f63a83b7_598a2358",
+      "range": {
+        "startLine": 139,
+        "startChar": 10,
+        "endLine": 139,
+        "endChar": 49
+      },
+      "revId": "c7bd77a65330ef40a96f1a493508e741abb23a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
