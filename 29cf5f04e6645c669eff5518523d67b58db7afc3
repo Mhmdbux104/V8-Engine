@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2e32f43_f6f32a23",
+        "filename": "src/codegen/mips/constants-mips.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-24T07:15:03Z",
+      "side": 1,
+      "message": "Can we also rewrite this macro, for consistency?",
+      "revId": "29cf5f04e6645c669eff5518523d67b58db7afc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
