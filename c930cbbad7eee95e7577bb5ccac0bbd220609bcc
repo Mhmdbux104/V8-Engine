@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "ec840b03_37088e09",
+        "filename": "src/heap/cppgc/atomic-utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-24T19:41:03Z",
+      "side": 1,
+      "message": "Done: Added the helpers without changing any other existing code.",
+      "parentUuid": "ba68e548_972bbfba",
+      "range": {
+        "startLine": 18,
+        "startChar": 24,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "239fe9bf_a6d83e54",
         "filename": "src/heap/cppgc/globals.h",
         "patchSetId": 8
@@ -68,6 +92,30 @@
       "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c80357ba_aac4f1a6",
+        "filename": "src/heap/cppgc/globals.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-24T19:41:03Z",
+      "side": 1,
+      "message": "That\u0027s not a base header, so we should not depend on it for now.\n\nAlso, the constants are mostly cppgc specific (e.g. allocation granularity).",
+      "parentUuid": "239fe9bf_a6d83e54",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 14
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "aef77c4f_3976f3dd",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-24T19:41:03Z",
+      "side": 1,
+      "message": "Done. (DCHECK)",
+      "parentUuid": "64c60058_ebe28c24",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 14
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1db9e4b_63140748",
         "filename": "src/heap/cppgc/heap-object-header-inl.h",
         "patchSetId": 8
@@ -114,6 +186,30 @@
       "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f287e74a_22232fc1",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-24T19:41:03Z",
+      "side": 1,
+      "message": "Done: `old_value | MarkBitField::encode(true)` should be enough as we don\u0027t need to clear the old bit value.",
+      "parentUuid": "d1db9e4b_63140748",
+      "range": {
+        "startLine": 118,
+        "startChar": 29,
+        "endLine": 118,
+        "endChar": 56
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "44441f91_a41a9e1c",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-24T19:41:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39143f31_601a4490",
+      "range": {
+        "startLine": 141,
+        "startChar": 50,
+        "endLine": 141,
+        "endChar": 76
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "836bc00d_bdce48e3",
         "filename": "src/heap/cppgc/heap-object-header.h",
         "patchSetId": 8
@@ -160,6 +280,30 @@
       "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f579ba4a_88c1e08f",
+        "filename": "src/heap/cppgc/heap-object-header.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-24T19:41:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "836bc00d_bdce48e3",
+      "range": {
+        "startLine": 51,
+        "startChar": 32,
+        "endLine": 51,
+        "endChar": 33
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "44d47171_643db778",
+        "filename": "src/heap/cppgc/heap-object-header.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-24T19:41:03Z",
+      "side": 1,
+      "message": "This one actually has to go because we will never call it through the HeapObjectHeader. We only call it through the API where we have to perform constant magic to avoid exposing HeapObjectHeader.",
+      "parentUuid": "2ddbedbd_8adfa514",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 27
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10af0b06_dde2df8c",
         "filename": "src/heap/cppgc/heap-object-header.h",
         "patchSetId": 8
@@ -206,6 +374,30 @@
       "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "003bf6ea_f238d7dc",
+        "filename": "src/heap/cppgc/heap-object-header.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-24T19:41:03Z",
+      "side": 1,
+      "message": "Done and name TryMarkAtomic() as we usually flag concurrency-safe methods.",
+      "parentUuid": "10af0b06_dde2df8c",
+      "range": {
+        "startLine": 79,
+        "startChar": 7,
+        "endLine": 79,
+        "endChar": 14
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -232,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "fe7aad6e_c58245ac",
+        "filename": "src/heap/cppgc/heap-object-header.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-24T19:41:03Z",
+      "side": 1,
+      "message": "This has to wait. We should not adjust existing code in src/base when not absolutely needed.",
+      "parentUuid": "5ac82608_adb051cc",
+      "range": {
+        "startLine": 87,
+        "startChar": 42,
+        "endLine": 87,
+        "endChar": 52
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41dacefd_813956ed",
         "filename": "test/unittests/heap/cppgc/heap-object-header_unittest.cc",
         "patchSetId": 8
@@ -252,6 +468,30 @@
       "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce5f9c2f_63f6c327",
+        "filename": "test/unittests/heap/cppgc/heap-object-header_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-24T19:41:03Z",
+      "side": 1,
+      "message": "The method is gone, see other comment.",
+      "parentUuid": "41dacefd_813956ed",
+      "range": {
+        "startLine": 74,
+        "startChar": 9,
+        "endLine": 74,
+        "endChar": 29
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -278,6 +518,30 @@
     },
     {
       "key": {
+        "uuid": "5461d62f_36930a18",
+        "filename": "test/unittests/heap/cppgc/heap-object-header_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-24T19:41:03Z",
+      "side": 1,
+      "message": "I inlined EXPECT calls that the infos that share the same field do not affect each other.",
+      "parentUuid": "5d70aa3c_266e9463",
+      "range": {
+        "startLine": 78,
+        "startChar": 27,
+        "endLine": 78,
+        "endChar": 34
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f25864a9_a4675f54",
         "filename": "test/unittests/heap/cppgc/heap-object-header_unittest.cc",
         "patchSetId": 8
@@ -298,6 +562,30 @@
       "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "722ac664_c3b248c6",
+        "filename": "test/unittests/heap/cppgc/heap-object-header_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-24T19:41:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f25864a9_a4675f54",
+      "range": {
+        "startLine": 106,
+        "startChar": 10,
+        "endLine": 106,
+        "endChar": 16
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -324,6 +612,30 @@
     },
     {
       "key": {
+        "uuid": "9081c933_292f8f78",
+        "filename": "test/unittests/heap/cppgc/heap-object-header_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-24T19:41:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64a274e9_54bc9392",
+      "range": {
+        "startLine": 126,
+        "startChar": 4,
+        "endLine": 126,
+        "endChar": 17
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64ac2d31_c87a270c",
         "filename": "test/unittests/heap/cppgc/heap-object-header_unittest.cc",
         "patchSetId": 8
@@ -344,6 +656,30 @@
       "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f79b0ae_143b3e64",
+        "filename": "test/unittests/heap/cppgc/heap-object-header_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-24T19:41:03Z",
+      "side": 1,
+      "message": "This whole test is based on TSAN. I added a comment to the test below.",
+      "parentUuid": "64ac2d31_c87a270c",
+      "range": {
+        "startLine": 128,
+        "startChar": 10,
+        "endLine": 128,
+        "endChar": 14
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
