@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f31cf369_ae987add",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-24T07:57:52Z",
+      "side": 1,
+      "message": "There are still typos and redundancy in this sentence. Please make this a proper english sentence.",
+      "revId": "eb59f0ae3429f963384a987988506b778c5749f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be6b94d7_6e92e767",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2242,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-24T07:57:52Z",
+      "side": 1,
+      "message": "I think we don\u0027t need to decode the export section again. All information is already present in WasmModule::export_table.\nWe should use this information instead, which also avoids the duplication of all the decoding logic here.",
+      "revId": "eb59f0ae3429f963384a987988506b778c5749f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
