@@ -16,6 +16,24 @@
       "revId": "1f1b998e69174088c576b968b473577eea4c6e57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69f826c7_78b98ed7",
+        "filename": "test/inspector/debugger/wasm-stepping-liftoff.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-24T15:46:19Z",
+      "side": 1,
+      "message": "I rebased on the CL which fixes OSR, so this is obsolete now.",
+      "parentUuid": "b2d11ea8_1aad0bff",
+      "revId": "1f1b998e69174088c576b968b473577eea4c6e57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
