@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57c24c22_0f361d9b",
+        "filename": "include/cppgc/allocation.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-24T22:11:39Z",
+      "side": 1,
+      "message": "This computation is very confusing. Can you clarify again why this preferable to having the method in HeapObjectHeader? It\u0027s not 100% clear to me.",
+      "range": {
+        "startLine": 19,
+        "startChar": 25,
+        "endLine": 19,
+        "endChar": 48
+      },
+      "revId": "877da7896afde8b4af6a691c6f38586a632c186c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8061b969_e8717c6f",
+        "filename": "include/cppgc/allocation.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-24T22:11:39Z",
+      "side": 1,
+      "message": "nit: AsAtomicPtr",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 46
+      },
+      "revId": "877da7896afde8b4af6a691c6f38586a632c186c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b09195b8_7463f5d1",
+        "filename": "include/cppgc/allocation.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-24T22:11:39Z",
+      "side": 1,
+      "message": "nit: not needed since you\u0027re setting a single bit",
+      "range": {
+        "startLine": 25,
+        "startChar": 17,
+        "endLine": 25,
+        "endChar": 58
+      },
+      "revId": "877da7896afde8b4af6a691c6f38586a632c186c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37ac6532_8da5f564",
+        "filename": "include/cppgc/api-constants.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-24T22:11:39Z",
+      "side": 1,
+      "message": "nit: sizeof(uint32_t)",
+      "range": {
+        "startLine": 20,
+        "startChar": 71,
+        "endLine": 20,
+        "endChar": 72
+      },
+      "revId": "877da7896afde8b4af6a691c6f38586a632c186c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "922fd8dd_a7207e46",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-24T22:11:39Z",
+      "side": 1,
+      "message": "nit: You don\u0027t need to decode if you first init new_value and then compare it to old_value.\nIt\u0027s probably negligible but slightly more efficient.",
+      "range": {
+        "startLine": 104,
+        "startChar": 20,
+        "endLine": 104,
+        "endChar": 26
+      },
+      "revId": "877da7896afde8b4af6a691c6f38586a632c186c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5b972cc_27cefa82",
+        "filename": "src/heap/cppgc/heap-object-header.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-24T22:11:39Z",
+      "side": 1,
+      "message": "Why did you decide to always have padding?",
+      "range": {
+        "startLine": 115,
+        "startChar": 11,
+        "endLine": 115,
+        "endChar": 19
+      },
+      "revId": "877da7896afde8b4af6a691c6f38586a632c186c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
