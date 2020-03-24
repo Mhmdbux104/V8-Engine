@@ -776,22 +776,30 @@ class DebugInfoImpl {
     if (debug_side_table_entry->is_register(index)) {
       LiftoffRegister reg = LiftoffRegister::from_liftoff_code(
           debug_side_table_entry->register_code(index));
+      if (!IsAligned(debug_break_fp, kSystemPointerSize)) {
+        FATAL("debug_break_fp: %p\n", reinterpret_cast<void*>(debug_break_fp));
+      }
       auto gp_addr = [debug_break_fp](Register reg) {
-        return debug_break_fp +
-               WasmDebugBreakFrameConstants::GetPushedGpRegisterOffset(
-                   reg.code());
+        Address addr =
+            debug_break_fp +
+            WasmDebugBreakFrameConstants::GetPushedGpRegisterOffset(reg.code());
+        if (!IsAligned(addr, kSystemPointerSize)) {
+          FATAL("debug_break_fp: %p, addr: %p\n",
+                reinterpret_cast<void*>(debug_break_fp),
+                reinterpret_cast<void*>(addr));
+        }
+        return addr;
       };
       if (reg.is_gp_pair()) {
         DCHECK_EQ(kWasmI64, type);
-        uint32_t low_word = ReadUnalignedValue<uint32_t>(gp_addr(reg.low_gp()));
-        uint32_t high_word =
-            ReadUnalignedValue<uint32_t>(gp_addr(reg.high_gp()));
+        uint32_t low_word = Memory<uint32_t>(gp_addr(reg.low_gp()));
+        uint32_t high_word = Memory<uint32_t>(gp_addr(reg.high_gp()));
         return WasmValue((uint64_t{high_word} << 32) | low_word);
       }
       if (reg.is_gp()) {
         return type == kWasmI32
-                   ? WasmValue(ReadUnalignedValue<uint32_t>(gp_addr(reg.gp())))
-                   : WasmValue(ReadUnalignedValue<uint64_t>(gp_addr(reg.gp())));
+                   ? WasmValue(Memory<uint32_t>(gp_addr(reg.gp())))
+                   : WasmValue(Memory<uint64_t>(gp_addr(reg.gp())));
       }
       // TODO(clemensb/zhin): Fix this for SIMD.
       DCHECK(reg.is_fp() || reg.is_fp_pair());
@@ -800,9 +808,8 @@ class DebugInfoImpl {
           debug_break_fp +
           WasmDebugBreakFrameConstants::GetPushedFpRegisterOffset(
               reg.fp().code());
-      return type == kWasmF32
-                 ? WasmValue(ReadUnalignedValue<float>(spilled_addr))
-                 : WasmValue(ReadUnalignedValue<double>(spilled_addr));
+      return type == kWasmF32 ? WasmValue(Memory<float>(spilled_addr))
+                              : WasmValue(Memory<double>(spilled_addr));
     }
 
     // Otherwise load the value from the stack.
@@ -810,13 +817,13 @@ class DebugInfoImpl {
         stack_frame_base - debug_side_table_entry->stack_offset(index);
     switch (type.kind()) {
       case ValueType::kI32:
-        return WasmValue(ReadUnalignedValue<int32_t>(stack_address));
+        return WasmValue(Memory<int32_t>(stack_address));
       case ValueType::kI64:
-        return WasmValue(ReadUnalignedValue<int64_t>(stack_address));
+        return WasmValue(Memory<int64_t>(stack_address));
       case ValueType::kF32:
-        return WasmValue(ReadUnalignedValue<float>(stack_address));
+        return WasmValue(Memory<float>(stack_address));
       case ValueType::kF64:
-        return WasmValue(ReadUnalignedValue<double>(stack_address));
+        return WasmValue(Memory<double>(stack_address));
       default:
         UNIMPLEMENTED();
     }
