@@ -140,7 +140,7 @@ enum RegisterCode {
 
 class Register : public RegisterBase<Register, kRegAfterLast> {
  public:
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
   static constexpr int kMantissaOffset = 0;
   static constexpr int kExponentOffset = 4;
 #else

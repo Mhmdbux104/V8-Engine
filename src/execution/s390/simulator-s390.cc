@@ -43,7 +43,7 @@ class S390Debugger {
   void Debug();
 
  private:
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
   static const Instr kBreakpointInstr = (0x0000FFB2);  // TRAP4 0000
   static const Instr kNopInstr = (0x00160016);         // OR r0, r0 x2
 #else
@@ -663,7 +663,7 @@ void Simulator::set_last_debugger_input(char* input) {
 
 void Simulator::SetRedirectInstruction(Instruction* instruction) {
 // we use TRAP4 here (0xBF22)
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
   instruction->SetInstructionBits(0x1000FFB2);
 #else
   instruction->SetInstructionBits(0xB2FF0000 | kCallRtRedirected);
@@ -2161,7 +2161,7 @@ void Simulator::SoftwareInterrupt(Instruction* instr) {
         //                                 arg[5]);
         //         int32_t lo_res = static_cast<int32_t>(result);
         //         int32_t hi_res = static_cast<int32_t>(result >> 32);
-        // #if !V8_TARGET_LITTLE_ENDIAN
+        // #if !V8_HOST_LITTLE_ENDIAN
         //         if (::v8::internal::FLAG_trace_sim) {
         //           PrintF("Returned %08x\n", hi_res);
         //         }
