@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d858448a_19d6a690",
+        "filename": "include/cppgc/allocation.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-25T09:49:50Z",
+      "side": 1,
+      "message": "nit: I think there are 2 things that I find confusing in this method:\n1) The number of casts, but I don\u0027t think we can drop any of those.\n2) kFullyConstructedBitFieldOffsetFromPayload is used as a negative offset (i.e. deducted from the address instead of added). Can we maybe clarify that in a comment?",
+      "range": {
+        "startLine": 23,
+        "startChar": 28,
+        "endLine": 23,
+        "endChar": 70
+      },
+      "revId": "4b2ba10c10bd5eb93c10437339929f975cfe3801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4575730a_16e9595a",
         "filename": "src/base/atomic-utils.h",
         "patchSetId": 15
