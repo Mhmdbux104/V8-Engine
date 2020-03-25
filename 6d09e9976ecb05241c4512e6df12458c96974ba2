@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "941680a1_58601f76",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 2811,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2020-03-25T10:11:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5978a075_a33d627a",
+      "range": {
+        "startLine": 2811,
+        "startChar": 14,
+        "endLine": 2811,
+        "endChar": 22
+      },
+      "revId": "6d09e9976ecb05241c4512e6df12458c96974ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91e4e10a_4fa6cc19",
         "filename": "cr-buildbucket.cfg",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c2219365_b97b4910",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 2816,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2020-03-25T10:11:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91e4e10a_4fa6cc19",
+      "range": {
+        "startLine": 2816,
+        "startChar": 20,
+        "endLine": 2816,
+        "endChar": 22
+      },
+      "revId": "6d09e9976ecb05241c4512e6df12458c96974ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0206803d_99c3748f",
         "filename": "cr-buildbucket.cfg",
         "patchSetId": 7
@@ -59,6 +107,30 @@
       "writtenOn": "2020-03-24T14:20:14Z",
       "side": 1,
       "message": "Seems like you also covered FYI? But there\u0027s no comment where the console starts. Also ports console is not there yet.",
+      "range": {
+        "startLine": 2839,
+        "startChar": 4,
+        "endLine": 2839,
+        "endChar": 22
+      },
+      "revId": "6d09e9976ecb05241c4512e6df12458c96974ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74180de5_ed2f76f3",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 2839,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2020-03-25T10:11:31Z",
+      "side": 1,
+      "message": "It was not my intention to cover FYI. I think the Console Main section is a bit messy: lines 478 to 973.",
+      "parentUuid": "0206803d_99c3748f",
       "range": {
         "startLine": 2839,
         "startChar": 4,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "ec6a60ee_2a7be4b5",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 3338,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2020-03-25T10:11:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "539f40f0_3bea1952",
+      "range": {
+        "startLine": 3338,
+        "startChar": 21,
+        "endLine": 3338,
+        "endChar": 23
+      },
+      "revId": "6d09e9976ecb05241c4512e6df12458c96974ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a67b6b02_5a25bf16",
         "filename": "cr-buildbucket.cfg",
         "patchSetId": 7
@@ -114,6 +210,30 @@
       "revId": "6d09e9976ecb05241c4512e6df12458c96974ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4c43f7a_9a8c21fb",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 4026,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2020-03-25T10:11:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a67b6b02_5a25bf16",
+      "range": {
+        "startLine": 4009,
+        "startChar": 4,
+        "endLine": 4026,
+        "endChar": 5
+      },
+      "revId": "6d09e9976ecb05241c4512e6df12458c96974ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +375,30 @@
     },
     {
       "key": {
+        "uuid": "67f4956f_23a4c911",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 2482,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2020-03-25T10:11:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91d5bf03_91bab1b2",
+      "range": {
+        "startLine": 2482,
+        "startChar": 16,
+        "endLine": 2482,
+        "endChar": 28
+      },
+      "revId": "6d09e9976ecb05241c4512e6df12458c96974ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d85d428_135f86ae",
         "filename": "luci-scheduler.cfg",
         "patchSetId": 7
@@ -266,6 +410,30 @@
       "writtenOn": "2020-03-24T14:20:14Z",
       "side": 1,
       "message": "These prefixes need to go away.",
+      "range": {
+        "startLine": 2486,
+        "startChar": 13,
+        "endLine": 2486,
+        "endChar": 16
+      },
+      "revId": "6d09e9976ecb05241c4512e6df12458c96974ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20d10cb9_1a0f2441",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 2486,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2020-03-25T10:11:31Z",
+      "side": 1,
+      "message": "Trigger ids will clash.",
+      "parentUuid": "0d85d428_135f86ae",
       "range": {
         "startLine": 2486,
         "startChar": 13,
