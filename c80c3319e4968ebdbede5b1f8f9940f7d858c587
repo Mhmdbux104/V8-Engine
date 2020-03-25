@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "1d28b7f7_46396f2f",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2244,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-25T19:54:20Z",
+      "side": 1,
+      "message": "In DecodeFunctionBody, the bytes is only pointed to that code section, not whole module. So it failed bound check where function name comes from export table. https://cs.chromium.org/chromium/src/v8/src/wasm/module-decoder.cc?rcl\u003d1aff54a5d8872718236985940b6b049de3fb44a5\u0026l\u003d936\n\nI fixed it. Please take a look.",
+      "parentUuid": "bbad3042_19497619",
+      "range": {
+        "startLine": 2243,
+        "startChar": 0,
+        "endLine": 2244,
+        "endChar": 75
+      },
+      "revId": "c80c3319e4968ebdbede5b1f8f9940f7d858c587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e75f078_e1ff9684",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 12
