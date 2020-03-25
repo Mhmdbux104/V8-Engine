@@ -633,6 +633,9 @@ void EffectControlLinearizer::Run() {
         DCHECK_EQ(BasicBlock::kNone, block->control());
         DCHECK_EQ(1u, block->size());
         effect = nullptr;
+      } else if (block->PredecessorCount() == 0) {
+        // If block has no precessors then it is dead.
+        effect = jsgraph()->Dead();
       } else {
         // If all the predecessors have the same effect, we can use it as our
         // current effect.
