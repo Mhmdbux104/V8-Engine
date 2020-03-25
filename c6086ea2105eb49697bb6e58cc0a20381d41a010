@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "78dbd2b2_e1752288",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-25T21:17:05Z",
+      "side": 1,
+      "message": "they changed when we start decoding some section. You can see in line 939.",
+      "parentUuid": "f39cc7bf_045de2d3",
+      "revId": "c6086ea2105eb49697bb6e58cc0a20381d41a010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f62a9041_401ba914",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 16
@@ -33,6 +51,24 @@
       "revId": "c6086ea2105eb49697bb6e58cc0a20381d41a010",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "409d5f76_f9c30f9d",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2194,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-25T21:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f62a9041_401ba914",
+      "revId": "c6086ea2105eb49697bb6e58cc0a20381d41a010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9ee56fe9_2aa0e05d",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2201,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-25T21:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "000818b9_4a026807",
+      "revId": "c6086ea2105eb49697bb6e58cc0a20381d41a010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c94469b5_063f2b99",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 16
@@ -67,6 +121,24 @@
       "revId": "c6086ea2105eb49697bb6e58cc0a20381d41a010",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29102a5a_ac1d9ecf",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2267,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-25T21:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c94469b5_063f2b99",
+      "revId": "c6086ea2105eb49697bb6e58cc0a20381d41a010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
