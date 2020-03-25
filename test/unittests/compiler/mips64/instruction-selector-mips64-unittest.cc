@@ -1792,9 +1792,9 @@ TEST_F(InstructionSelectorTest, LoadAndShiftRight) {
       EXPECT_EQ(2U, s[0]->InputCount());
       EXPECT_EQ(s.ToVreg(m.Parameter(0)), s.ToVreg(s[0]->InputAt(0)));
       ASSERT_EQ(InstructionOperand::IMMEDIATE, s[0]->InputAt(1)->kind());
-#if defined(V8_TARGET_LITTLE_ENDIAN)
+#if defined(V8_HOST_LITTLE_ENDIAN)
       EXPECT_EQ(index + 4, s.ToInt32(s[0]->InputAt(1)));
-#elif defined(V8_TARGET_BIG_ENDIAN)
+#elif defined(V8_HOST_BIG_ENDIAN)
       EXPECT_EQ(index, s.ToInt32(s[0]->InputAt(1)));
 #endif
 

@@ -1273,7 +1273,7 @@ void RegExpMacroAssemblerS390::LoadCurrentCharacterUnchecked(int cp_offset,
   if (mode_ == LATIN1) {
     // using load reverse for big-endian platforms
     if (characters == 4) {
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
       __ LoadlW(current_character(),
                 MemOperand(current_input_offset(), end_of_input_address(),
                            cp_offset * char_size()));
@@ -1283,7 +1283,7 @@ void RegExpMacroAssemblerS390::LoadCurrentCharacterUnchecked(int cp_offset,
                            cp_offset * char_size()));
 #endif
     } else if (characters == 2) {
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
       __ LoadLogicalHalfWordP(current_character(),
                 MemOperand(current_input_offset(), end_of_input_address(),
                            cp_offset * char_size()));
@@ -1304,7 +1304,7 @@ void RegExpMacroAssemblerS390::LoadCurrentCharacterUnchecked(int cp_offset,
       __ LoadlW(current_character(),
                 MemOperand(current_input_offset(), end_of_input_address(),
                            cp_offset * char_size()));
-#if !V8_TARGET_LITTLE_ENDIAN
+#if !V8_HOST_LITTLE_ENDIAN
       // need to swap the order of the characters for big-endian platforms
       __ rll(current_character(), current_character(), Operand(16));
 #endif
