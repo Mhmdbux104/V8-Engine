@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "90f8e367_0b4a91e2",
+        "filename": "test/unittests/BUILD.gn",
+        "patchSetId": 20
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-25T19:08:17Z",
+      "side": 1,
+      "message": "a) There\u0027s only one test in the whole file that relies on TSAN, and\nb) the test is supposed to work fine without TSAN as it does not depend on any TSAN internals.",
+      "parentUuid": "efb1c410_8e35130f",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 48
+      },
+      "revId": "0a64a52b34bba850e9663d3a15a8075f33522a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6baf2654_897fd60c",
         "filename": "test/unittests/heap/cppgc/heap-object-header_unittest.cc",
         "patchSetId": 20
@@ -36,6 +60,30 @@
       "writtenOn": "2020-03-25T19:02:26Z",
       "side": 1,
       "message": "This line causes a problem with MSVC 16.5 and later (basically because the std::atomic::load is marked as \"nodiscard\" in the system headers).",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 137,
+        "endChar": 42
+      },
+      "revId": "0a64a52b34bba850e9663d3a15a8075f33522a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f9e8517_92151fef",
+        "filename": "test/unittests/heap/cppgc/heap-object-header_unittest.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-25T19:08:17Z",
+      "side": 1,
+      "message": "I guess we could fix that with the USE() macro, will prepare a CL.",
+      "parentUuid": "6baf2654_897fd60c",
       "range": {
         "startLine": 136,
         "startChar": 4,
