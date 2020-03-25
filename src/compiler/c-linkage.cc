@@ -102,7 +102,7 @@ namespace {
 // ===========================================================================
 // == ppc & ppc64 ============================================================
 // ===========================================================================
-#ifdef V8_TARGET_LITTLE_ENDIAN  // ppc64le linux
+#ifdef V8_HOST_LITTLE_ENDIAN  // ppc64le linux
 #define STACK_SHADOW_WORDS 12
 #else  // AIX
 #define STACK_SHADOW_WORDS 14

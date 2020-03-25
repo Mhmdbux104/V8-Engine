@@ -1317,7 +1317,7 @@ void RegExpMacroAssemblerPPC::LoadCurrentCharacterUnchecked(int cp_offset,
   // must only be used to load a single character at a time.
 
   __ add(current_character(), end_of_input_address(), offset);
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
   if (mode_ == LATIN1) {
     if (characters == 4) {
       __ lwz(current_character(), MemOperand(current_character()));

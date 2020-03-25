@@ -180,16 +180,10 @@
 #endif
 #elif __BIG_ENDIAN__  // FOR PPCGR on AIX
 #define V8_TARGET_BIG_ENDIAN 1
-#elif V8_TARGET_ARCH_PPC_LE
+#elif V8_TARGET_ARCH_PPC || V8_TARGET_ARCH_PPC64
 #define V8_TARGET_LITTLE_ENDIAN 1
-#elif V8_TARGET_ARCH_PPC_BE
-#define V8_TARGET_BIG_ENDIAN 1
 #elif V8_TARGET_ARCH_S390
-#if V8_TARGET_ARCH_S390_LE_SIM
-#define V8_TARGET_LITTLE_ENDIAN 1
-#else
 #define V8_TARGET_BIG_ENDIAN 1
-#endif
 #else
 #error Unknown target architecture endianness
 #endif

@@ -124,10 +124,10 @@ InterpreterAssemblerTest::InterpreterAssemblerForTest::IsUnsignedShortOperand(
             c::IsIntPtrConstant(offset)),
         needs_poisoning);
   } else {
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
     const int kStep = -1;
     const int kMsbOffset = 1;
-#elif V8_TARGET_BIG_ENDIAN
+#elif V8_HOST_BIG_ENDIAN
     const int kStep = 1;
     const int kMsbOffset = 0;
 #else
@@ -160,10 +160,10 @@ InterpreterAssemblerTest::InterpreterAssemblerForTest::IsSignedShortOperand(
             c::IsIntPtrConstant(offset)),
         needs_poisoning);
   } else {
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
     const int kStep = -1;
     const int kMsbOffset = 1;
-#elif V8_TARGET_BIG_ENDIAN
+#elif V8_HOST_BIG_ENDIAN
     const int kStep = 1;
     const int kMsbOffset = 0;
 #else
@@ -196,10 +196,10 @@ InterpreterAssemblerTest::InterpreterAssemblerForTest::IsUnsignedQuadOperand(
             c::IsIntPtrConstant(offset)),
         needs_poisoning);
   } else {
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
     const int kStep = -1;
     const int kMsbOffset = 3;
-#elif V8_TARGET_BIG_ENDIAN
+#elif V8_HOST_BIG_ENDIAN
     const int kStep = 1;
     const int kMsbOffset = 0;
 #else
@@ -237,10 +237,10 @@ InterpreterAssemblerTest::InterpreterAssemblerForTest::IsSignedQuadOperand(
             c::IsIntPtrConstant(offset)),
         needs_poisoning);
   } else {
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
     const int kStep = -1;
     int kMsbOffset = 3;
-#elif V8_TARGET_BIG_ENDIAN
+#elif V8_HOST_BIG_ENDIAN
     const int kStep = 1;
     int kMsbOffset = 0;
 #else
