@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "044298f1_45349eda",
+        "filename": "src/heap/cppgc/globals.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-25T09:06:42Z",
+      "side": 1,
+      "message": "Agree, I think we should have a common globals file for what is shared.",
+      "parentUuid": "bb408e3e_288eb94a",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 14
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48b10fd6_67022c90",
         "filename": "src/heap/cppgc/globals.h",
         "patchSetId": 8
@@ -163,6 +187,30 @@
       "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74cf676e_75105f38",
+        "filename": "src/heap/cppgc/globals.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-25T09:06:42Z",
+      "side": 1,
+      "message": "Done.\n\nThe comments hint to the fact that we wanted double-aligned allocations for better float performance on 32bit. I don\u0027t think that should be the reasoning.",
+      "parentUuid": "48b10fd6_67022c90",
+      "range": {
+        "startLine": 20,
+        "startChar": 49,
+        "endLine": 20,
+        "endChar": 55
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6d36dd80_ded0d1fd",
+        "filename": "include/cppgc/allocation.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-25T09:06:42Z",
+      "side": 1,
+      "message": "1) We cannot include heap-object-header.h from the API. \n2) Allocation happens through MakeGarbageCollected on the API.\n3) There\u0027s two ways to allocate.\n3.a) We can tear-off the ctor and pass it to the allocation function and ust HoH::MarkFullyConstructed() in the non-API parts.\n3.b) We can model MarkFullyConstructed() on the API surface without including the header.\n\n3.a) would mean that we always get a function compiled and executed as callback for each ctor, even though it may be very small. That is too inefficient.\n\n3.b) is implemented here which requires the constant dance but allows for inlining the ctor on API level which avoids binary size blowup and preserves existing Blink performance.\n\nI suspect that we need it here and in future for early write barrier bailouts.",
+      "parentUuid": "57c24c22_0f361d9b",
+      "range": {
+        "startLine": 19,
+        "startChar": 25,
+        "endLine": 19,
+        "endChar": 48
+      },
+      "revId": "877da7896afde8b4af6a691c6f38586a632c186c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8061b969_e8717c6f",
         "filename": "include/cppgc/allocation.h",
         "patchSetId": 14
@@ -45,6 +69,30 @@
       "revId": "877da7896afde8b4af6a691c6f38586a632c186c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "798ee37c_4e8c0071",
+        "filename": "include/cppgc/allocation.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-25T09:06:42Z",
+      "side": 1,
+      "message": "Cannot be used on the API.",
+      "parentUuid": "8061b969_e8717c6f",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 46
+      },
+      "revId": "877da7896afde8b4af6a691c6f38586a632c186c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "224ddc6c_9c0e36e9",
+        "filename": "include/cppgc/allocation.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-25T09:06:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b09195b8_7463f5d1",
+      "range": {
+        "startLine": 25,
+        "startChar": 17,
+        "endLine": 25,
+        "endChar": 58
+      },
+      "revId": "877da7896afde8b4af6a691c6f38586a632c186c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37ac6532_8da5f564",
         "filename": "include/cppgc/api-constants.h",
         "patchSetId": 14
@@ -91,6 +163,30 @@
       "revId": "877da7896afde8b4af6a691c6f38586a632c186c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81f0077a_79d41c45",
+        "filename": "include/cppgc/api-constants.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-25T09:06:42Z",
+      "side": 1,
+      "message": "Done: 2*sizeof(uint16_t) (as that\u0027s the field we have to go back).",
+      "parentUuid": "37ac6532_8da5f564",
+      "range": {
+        "startLine": 20,
+        "startChar": 71,
+        "endLine": 20,
+        "endChar": 72
+      },
+      "revId": "877da7896afde8b4af6a691c6f38586a632c186c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "c01b96d6_95a36471",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-25T09:06:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "922fd8dd_a7207e46",
+      "range": {
+        "startLine": 104,
+        "startChar": 20,
+        "endLine": 104,
+        "endChar": 26
+      },
+      "revId": "877da7896afde8b4af6a691c6f38586a632c186c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5b972cc_27cefa82",
         "filename": "src/heap/cppgc/heap-object-header.h",
         "patchSetId": 14
@@ -137,6 +257,30 @@
       "revId": "877da7896afde8b4af6a691c6f38586a632c186c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87543d4b_74a23486",
+        "filename": "src/heap/cppgc/heap-object-header.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-25T09:06:42Z",
+      "side": 1,
+      "message": "Done: Thanks, that\u0027s a left-over from adjusting for the comments. We should have the ifdef there.",
+      "parentUuid": "a5b972cc_27cefa82",
+      "range": {
+        "startLine": 115,
+        "startChar": 11,
+        "endLine": 115,
+        "endChar": 19
+      },
+      "revId": "877da7896afde8b4af6a691c6f38586a632c186c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
