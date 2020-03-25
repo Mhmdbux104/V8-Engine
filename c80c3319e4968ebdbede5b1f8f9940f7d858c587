@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3d9f266_64d22df7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-25T14:21:05Z",
+      "side": 1,
+      "message": "nit: \"functions\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 13,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "c80c3319e4968ebdbede5b1f8f9940f7d858c587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fabe2952_01fbe7cb",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2244,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-25T14:21:05Z",
+      "side": 1,
+      "message": "How can it happen that the export section is out of bounds? Verification should already have failed in that case, and we should not get here.",
+      "range": {
+        "startLine": 2243,
+        "startChar": 0,
+        "endLine": 2244,
+        "endChar": 75
+      },
+      "revId": "c80c3319e4968ebdbede5b1f8f9940f7d858c587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e75f078_e1ff9684",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-25T14:21:05Z",
+      "side": 1,
+      "message": "This move probably has no effect at all (since it is called on a const ref), but it looks very dangerous. Please remove it.",
+      "range": {
+        "startLine": 199,
+        "startChar": 27,
+        "endLine": 199,
+        "endChar": 77
+      },
+      "revId": "c80c3319e4968ebdbede5b1f8f9940f7d858c587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fc478f8_12d75d27",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-25T14:21:05Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 166,
+        "startChar": 29,
+        "endLine": 166,
+        "endChar": 64
+      },
+      "revId": "c80c3319e4968ebdbede5b1f8f9940f7d858c587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ba1f872_6cfc8655",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-25T14:21:05Z",
+      "side": 1,
+      "message": "Please do not take the export table by value. This will unnecessarily create a copy of the whole vector each time you call this method.\nThe best type here would be \"Vector\u003cWasmExport\u003e\", which is a non-owning view. You can create it from the std::vector via \"VectorOf(...)\".",
+      "revId": "c80c3319e4968ebdbede5b1f8f9940f7d858c587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
