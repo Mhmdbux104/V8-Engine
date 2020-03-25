@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "190b83a4_774ce095",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2424,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-25T07:58:29Z",
+      "side": 1,
+      "message": "Capitalization seems unusual here. I think it should be \"pin_src2\" to be consistent with surrounding code.",
+      "range": {
+        "startLine": 2424,
+        "startChar": 26,
+        "endLine": 2424,
+        "endChar": 33
+      },
+      "revId": "444c2794796bc450280b0ea469306538edaba45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
