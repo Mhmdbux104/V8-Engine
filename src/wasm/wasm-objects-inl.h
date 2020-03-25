@@ -84,16 +84,14 @@ CAST_ACCESSOR(AsmWasmData)
   }
 
 // WasmModuleObject
-ACCESSORS(WasmModuleObject, managed_native_module, Managed<wasm::NativeModule>,
-          kNativeModuleOffset)
 ACCESSORS(WasmModuleObject, export_wrappers, FixedArray, kExportWrappersOffset)
 ACCESSORS(WasmModuleObject, script, Script, kScriptOffset)
 wasm::NativeModule* WasmModuleObject::native_module() const {
-  return managed_native_module().raw();
+  return script().wasm_native_module();
 }
-const std::shared_ptr<wasm::NativeModule>&
-WasmModuleObject::shared_native_module() const {
-  return managed_native_module().get();
+std::shared_ptr<wasm::NativeModule> WasmModuleObject::shared_native_module()
+    const {
+  return script().shared_wasm_native_module();
 }
 const wasm::WasmModule* WasmModuleObject::module() const {
   // TODO(clemensb): Remove this helper (inline in callers).

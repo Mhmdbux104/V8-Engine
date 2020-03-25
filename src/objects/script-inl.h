@@ -99,6 +99,10 @@ wasm::NativeModule* Script::wasm_native_module() const {
   return Managed<wasm::NativeModule>::cast(wasm_managed_native_module()).raw();
 }
 
+std::shared_ptr<wasm::NativeModule> Script::shared_wasm_native_module() const {
+  return Managed<wasm::NativeModule>::cast(wasm_managed_native_module()).get();
+}
+
 Script::CompilationType Script::compilation_type() {
   return BooleanBit::get(flags(), kCompilationTypeBit) ? COMPILATION_TYPE_EVAL
                                                        : COMPILATION_TYPE_HOST;

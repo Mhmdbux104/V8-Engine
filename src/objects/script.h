@@ -110,6 +110,7 @@ class Script : public Struct {
   // This must only be called if the type of this script is TYPE_WASM.
   DECL_ACCESSORS(wasm_managed_native_module, Object)
   inline wasm::NativeModule* wasm_native_module() const;
+  inline std::shared_ptr<wasm::NativeModule> shared_wasm_native_module() const;
 
   // [wasm_weak_instance_list]: the list of all {WasmInstanceObject} being
   // affected by breakpoints that are managed via this script.

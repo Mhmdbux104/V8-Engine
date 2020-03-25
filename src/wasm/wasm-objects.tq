@@ -58,7 +58,6 @@ extern class WasmExceptionTag extends Struct {
 }
 
 extern class WasmModuleObject extends JSObject {
-  native_module: Foreign;
   export_wrappers: FixedArray;
   script: Script;
 }

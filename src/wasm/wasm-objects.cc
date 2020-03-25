@@ -201,7 +201,6 @@ Handle<WasmModuleObject> WasmModuleObject::New(
         ReadOnlyRoots(isolate).empty_weak_array_list());
   }
   module_object->set_script(*script);
-  module_object->set_managed_native_module(*managed_native_module);
   return module_object;
 }
 

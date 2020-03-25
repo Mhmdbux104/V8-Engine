@@ -127,12 +127,10 @@ class WasmModuleObject : public JSObject {
  public:
   DECL_CAST(WasmModuleObject)
 
-  DECL_ACCESSORS(managed_native_module, Managed<wasm::NativeModule>)
   DECL_ACCESSORS(export_wrappers, FixedArray)
   DECL_ACCESSORS(script, Script)
   inline wasm::NativeModule* native_module() const;
-  inline const std::shared_ptr<wasm::NativeModule>& shared_native_module()
-      const;
+  inline std::shared_ptr<wasm::NativeModule> shared_native_module() const;
   inline const wasm::WasmModule* module() const;
 
   // Dispatched behavior.
