@@ -1603,7 +1603,7 @@ Node* CodeStubAssembler::LoadObjectField(SloppyTNode<HeapObject> object,
 TNode<IntPtrT> CodeStubAssembler::LoadAndUntagObjectField(
     SloppyTNode<HeapObject> object, int offset) {
   if (SmiValuesAre32Bits()) {
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
     offset += 4;
 #endif
     return ChangeInt32ToIntPtr(LoadObjectField<Int32T>(object, offset));
@@ -1616,7 +1616,7 @@ TNode<IntPtrT> CodeStubAssembler::LoadAndUntagObjectField(
 TNode<Int32T> CodeStubAssembler::LoadAndUntagToWord32ObjectField(
     SloppyTNode<HeapObject> object, int offset) {
   if (SmiValuesAre32Bits()) {
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
     offset += 4;
 #endif
     return UncheckedCast<Int32T>(
@@ -2255,7 +2255,7 @@ TNode<BigInt> CodeStubAssembler::LoadFixedBigInt64ArrayElementAsTagged(
     return BigIntFromInt64(value);
   } else {
     DCHECK(!Is64());
-#if defined(V8_TARGET_BIG_ENDIAN)
+#if defined(V8_HOST_BIG_ENDIAN)
     TNode<IntPtrT> high = Load<IntPtrT>(data_pointer, offset);
     TNode<IntPtrT> low = Load<IntPtrT>(
         data_pointer, IntPtrAdd(offset, IntPtrConstant(kSystemPointerSize)));
@@ -2381,7 +2381,7 @@ TNode<BigInt> CodeStubAssembler::LoadFixedBigUint64ArrayElementAsTagged(
     return BigIntFromUint64(value);
   } else {
     DCHECK(!Is64());
-#if defined(V8_TARGET_BIG_ENDIAN)
+#if defined(V8_HOST_BIG_ENDIAN)
     TNode<UintPtrT> high = Load<UintPtrT>(data_pointer, offset);
     TNode<UintPtrT> low = Load<UintPtrT>(
         data_pointer, IntPtrAdd(offset, IntPtrConstant(kSystemPointerSize)));
@@ -2542,7 +2542,7 @@ TNode<Int32T> CodeStubAssembler::LoadAndUntagToWord32ArrayElement(
   CSA_SLOW_ASSERT(this, MatchesParameterMode(index_node, parameter_mode));
   DCHECK(IsAligned(additional_offset, kTaggedSize));
   int endian_correction = 0;
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
   if (SmiValuesAre32Bits()) endian_correction = 4;
 #endif
   int32_t header_size = array_header_size + additional_offset - kHeapObjectTag +
@@ -9612,7 +9612,7 @@ void CodeStubAssembler::StoreElement(Node* elements, ElementsKind kind,
     BigIntToRawBytes(CAST(value), &var_low, &var_high);
 
     MachineRepresentation rep = WordT::kMachineRepresentation;
-#if defined(V8_TARGET_BIG_ENDIAN)
+#if defined(V8_HOST_BIG_ENDIAN)
     if (!Is64()) {
       StoreNoWriteBarrier(rep, elements, offset, var_high.value());
       StoreNoWriteBarrier(rep, elements,

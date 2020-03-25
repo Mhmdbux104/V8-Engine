@@ -2783,7 +2783,7 @@ void InstructionSelector::VisitS8x16Shuffle(Node* node) {
   S390OperandGenerator g(this);
   Node* input0 = node->InputAt(0);
   Node* input1 = node->InputAt(1);
-#ifdef V8_TARGET_BIG_ENDIAN
+#ifdef V8_HOST_BIG_ENDIAN
   // input registers are each in reverse order, we will have to remap the
   // shuffle indices
   int max_index = 15;

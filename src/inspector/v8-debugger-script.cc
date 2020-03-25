@@ -46,7 +46,7 @@ String16 calculateHash(v8::Isolate* isolate, v8::Local<v8::String> source) {
   for (size_t i = 0; i < sizeInBytes / 4; ++i) {
     uint32_t d = v8::base::ReadUnalignedValue<uint32_t>(
         reinterpret_cast<v8::internal::Address>(data + i));
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
     uint32_t v = d;
 #else
     uint32_t v = (d << 16) | (d >> 16);
@@ -61,7 +61,7 @@ String16 calculateHash(v8::Isolate* isolate, v8::Local<v8::String> source) {
     const uint8_t* data_8b = reinterpret_cast<const uint8_t*>(data);
     for (size_t i = sizeInBytes - sizeInBytes % 4; i < sizeInBytes; ++i) {
       v <<= 8;
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
       v |= data_8b[i];
 #else
       if (i % 2) {
