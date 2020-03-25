@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "83144d8c_625a27c0",
+        "filename": "include/cppgc/api-constants.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-25T15:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04b57bef_d11a400a",
+      "revId": "ae1ed5a400093b6f2c4d5dc881d87dd6c3e073a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8f6d745_3105dfcf",
         "filename": "src/heap/cppgc/heap-object-header.h",
         "patchSetId": 18
@@ -39,6 +57,30 @@
       "revId": "ae1ed5a400093b6f2c4d5dc881d87dd6c3e073a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd54abd8_38973a21",
+        "filename": "src/heap/cppgc/heap-object-header.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-25T15:59:45Z",
+      "side": 1,
+      "message": "Done: I think in practice this will move the const_cast to the caller.",
+      "parentUuid": "e8f6d745_3105dfcf",
+      "range": {
+        "startLine": 53,
+        "startChar": 51,
+        "endLine": 53,
+        "endChar": 56
+      },
+      "revId": "ae1ed5a400093b6f2c4d5dc881d87dd6c3e073a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
