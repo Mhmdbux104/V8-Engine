@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "d3ed8593_ad34d358",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2244,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-25T16:00:35Z",
+      "side": 1,
+      "message": "you can see that DecodeFunctionBody -\u003e VerifyFunctionBody -\u003e https://cs.chromium.org/chromium/src/v8/src/wasm/module-decoder.cc?rcl\u003d2fc052ae83dd1f68d60b17b76f6bcaaa7a564d28\u0026l\u003d1408\n\nI believe in the case the export section is out of bounds.",
+      "parentUuid": "fabe2952_01fbe7cb",
+      "range": {
+        "startLine": 2243,
+        "startChar": 0,
+        "endLine": 2244,
+        "endChar": 75
+      },
+      "revId": "c80c3319e4968ebdbede5b1f8f9940f7d858c587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7e75f078_e1ff9684",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 12
