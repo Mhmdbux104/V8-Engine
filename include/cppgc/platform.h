@@ -6,12 +6,19 @@
 #define INCLUDE_CPPGC_PLATFORM_H_
 
 #include "include/v8-platform.h"
+#include "include/v8config.h"
 
 namespace cppgc {
 
 // TODO(v8:10346): Put PageAllocator in a non-V8 include header to avoid
 // depending on namespace v8.
 using PageAllocator = v8::PageAllocator;
+
+// Initializes the garbage collector with the provided platform. Must be called
+// before creating a Heap.
+V8_EXPORT void InitializePlatform(PageAllocator* page_allocator);
+
+V8_EXPORT void ShutdownPlatform();
 
 }  // namespace cppgc
 
