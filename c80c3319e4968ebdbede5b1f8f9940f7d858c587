@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "291c7169_f9b0d053",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2244,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-25T16:09:21Z",
+      "side": 1,
+      "message": "We should investigate why this is failing. Maybe some fields are not initialized at this point? If so, we should initialize them appropriately.",
+      "parentUuid": "d3ed8593_ad34d358",
+      "range": {
+        "startLine": 2243,
+        "startChar": 0,
+        "endLine": 2244,
+        "endChar": 75
+      },
+      "revId": "c80c3319e4968ebdbede5b1f8f9940f7d858c587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7e75f078_e1ff9684",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 12
