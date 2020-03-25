@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dac504a5_e837f4a5",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-25T20:28:09Z",
+      "side": 1,
+      "message": "The way this is structured is that we have\n- include/cppgc/heap.h\n- src/heap/cppgc/heap.h \n- src/heap/cppgc/heap.cc\n\nFeedback welcome.",
+      "range": {
+        "startLine": 6,
+        "startChar": 8,
+        "endLine": 6,
+        "endChar": 29
+      },
+      "revId": "d2b909471f887a43c8b739e8b96676d6423f6e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8df189c_2479e44f",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-25T20:28:09Z",
+      "side": 1,
+      "message": "fyi: I think we should not repeat V8\u0027s design of reinterpret_casting public\u003c-\u003eprivate objects but rather\n(a) have virtual interfaces where possible. E.g., on Heap where we can afford it.\n(b) dispatch using different types where needed. E.g., allocation going through regular call with inlined logic behind it.",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 9
+      },
+      "revId": "d2b909471f887a43c8b739e8b96676d6423f6e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
