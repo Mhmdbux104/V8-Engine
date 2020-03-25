@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f39cc7bf_045de2d3",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-03-25T21:08:11Z",
+      "side": 1,
+      "message": "Don\u0027t start_ and end_ already point to module_start and module_end, since they are initialized in the Decoder class (Decoder(module_start, module_end))?",
+      "revId": "c6086ea2105eb49697bb6e58cc0a20381d41a010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f62a9041_401ba914",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2194,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-03-25T21:08:11Z",
+      "side": 1,
+      "message": "We should go back to FindNameSection here, since the previous change is not needed anymore.",
+      "revId": "c6086ea2105eb49697bb6e58cc0a20381d41a010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "000818b9_4a026807",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2201,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-03-25T21:08:11Z",
+      "side": 1,
+      "message": "Same here as above, going back to previous version of FindNameSection.",
+      "revId": "c6086ea2105eb49697bb6e58cc0a20381d41a010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c94469b5_063f2b99",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2267,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-03-25T21:08:11Z",
+      "side": 1,
+      "message": "Same here, going back to previous version of FindNameSection.",
+      "revId": "c6086ea2105eb49697bb6e58cc0a20381d41a010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
