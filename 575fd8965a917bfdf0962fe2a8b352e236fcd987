@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "fc6e4937_8da1e795",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-25T10:25:44Z",
+      "side": 1,
+      "message": "The object is not necessarily in construction. Size can change by expanding/shrinking objects after construction.\nThe non atomic store is because we are guaranteed not to have concurrent markers when we change the size (or more precisely, we\u0027re not allowed to change the size during marking).",
+      "parentUuid": "eb50e27b_a8f12f39",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 22
+      },
+      "revId": "575fd8965a917bfdf0962fe2a8b352e236fcd987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34c024a7_1e771d9d",
         "filename": "src/heap/cppgc/heap-object-header-inl.h",
         "patchSetId": 16
