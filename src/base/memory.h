@@ -43,9 +43,9 @@ static inline void WriteUnalignedValue(Address p, V value) {
 
 template <typename V>
 static inline V ReadLittleEndianValue(Address p) {
-#if defined(V8_TARGET_LITTLE_ENDIAN)
+#if defined(V8_HOST_LITTLE_ENDIAN)
   return ReadUnalignedValue<V>(p);
-#elif defined(V8_TARGET_BIG_ENDIAN)
+#elif defined(V8_HOST_BIG_ENDIAN)
   V ret{};
   const byte* src = reinterpret_cast<const byte*>(p);
   byte* dst = reinterpret_cast<byte*>(&ret);
@@ -53,20 +53,20 @@ static inline V ReadLittleEndianValue(Address p) {
     dst[i] = src[sizeof(V) - i - 1];
   }
   return ret;
-#endif  // V8_TARGET_LITTLE_ENDIAN
+#endif  // V8_HOST_LITTLE_ENDIAN
 }
 
 template <typename V>
 static inline void WriteLittleEndianValue(Address p, V value) {
-#if defined(V8_TARGET_LITTLE_ENDIAN)
+#if defined(V8_HOST_LITTLE_ENDIAN)
   WriteUnalignedValue<V>(p, value);
-#elif defined(V8_TARGET_BIG_ENDIAN)
+#elif defined(V8_HOST_BIG_ENDIAN)
   byte* src = reinterpret_cast<byte*>(&value);
   byte* dst = reinterpret_cast<byte*>(p);
   for (size_t i = 0; i < sizeof(V); i++) {
     dst[i] = src[sizeof(V) - i - 1];
   }
-#endif  // V8_TARGET_LITTLE_ENDIAN
+#endif  // V8_HOST_LITTLE_ENDIAN
 }
 
 template <typename V>

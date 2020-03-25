@@ -347,8 +347,8 @@ F FUNCTION_CAST(Address addr) {
 // Determine whether the architecture uses function descriptors
 // which provide a level of indirection between the function pointer
 // and the function entrypoint.
-#if (V8_HOST_ARCH_PPC || V8_HOST_ARCH_PPC64) &&                    \
-    (V8_OS_AIX || (V8_TARGET_ARCH_PPC64 && V8_TARGET_BIG_ENDIAN && \
+#if (V8_HOST_ARCH_PPC || V8_HOST_ARCH_PPC64) &&                  \
+    (V8_OS_AIX || (V8_TARGET_ARCH_PPC64 && V8_HOST_BIG_ENDIAN && \
                    (!defined(_CALL_ELF) || _CALL_ELF == 1)))
 #define USES_FUNCTION_DESCRIPTORS 1
 #define FUNCTION_ENTRYPOINT_ADDRESS(f)       \
@@ -923,7 +923,7 @@ union IeeeDoubleBigEndianArchType {
   } bits;
 };
 
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
 using IeeeDoubleArchType = IeeeDoubleLittleEndianArchType;
 constexpr int kIeeeDoubleMantissaWordOffset = 0;
 constexpr int kIeeeDoubleExponentWordOffset = 4;

@@ -450,7 +450,7 @@ TEST_F(ValueSerializerTest, DecodeNumber) {
   ASSERT_TRUE(value->IsInt32());
   ASSERT_EQ(160, Int32::Cast(*value)->Value());
 
-#if defined(V8_TARGET_LITTLE_ENDIAN)
+#if defined(V8_HOST_LITTLE_ENDIAN)
   // IEEE 754 doubles, little-endian byte order
   value = DecodeTest(
       {0xFF, 0x09, 0x4E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xD0, 0xBF});
@@ -605,7 +605,7 @@ TEST_F(ValueSerializerTest, DecodeString) {
   EXPECT_EQ(kQuebecString, Utf8Value(value));
 
 // And from two-byte strings (endianness dependent).
-#if defined(V8_TARGET_LITTLE_ENDIAN)
+#if defined(V8_HOST_LITTLE_ENDIAN)
   value = DecodeTest({0xFF, 0x09, 0x63, 0x00});
   ASSERT_TRUE(value->IsString());
   EXPECT_EQ(0, String::Cast(*value)->Length());
@@ -635,7 +635,7 @@ TEST_F(ValueSerializerTest, DecodeInvalidString) {
   InvalidDecodeTest({0xFF, 0x09, 0x53, 0x10, 'v', '8'});
   // One-byte string with too few bytes available.
   InvalidDecodeTest({0xFF, 0x0A, 0x22, 0x10, 'v', '8'});
-#if defined(V8_TARGET_LITTLE_ENDIAN)
+#if defined(V8_HOST_LITTLE_ENDIAN)
   // Two-byte string with too few bytes available.
   InvalidDecodeTest({0xFF, 0x09, 0x63, 0x10, 'v', '\0', '8', '\0'});
   // Two-byte string with an odd byte length.
@@ -1266,7 +1266,7 @@ TEST_F(ValueSerializerTest, RoundTripDate) {
 
 TEST_F(ValueSerializerTest, DecodeDate) {
   Local<Value> value;
-#if defined(V8_TARGET_LITTLE_ENDIAN)
+#if defined(V8_HOST_LITTLE_ENDIAN)
   value = DecodeTest({0xFF, 0x09, 0x3F, 0x00, 0x44, 0x00, 0x00, 0x00, 0x00,
                       0x80, 0x84, 0x2E, 0x41, 0x00});
   ASSERT_TRUE(value->IsDate());
@@ -1368,7 +1368,7 @@ TEST_F(ValueSerializerTest, DecodeValueObjects) {
   ExpectScriptTrue("result.a instanceof Boolean");
   ExpectScriptTrue("result.a === result.b");
 
-#if defined(V8_TARGET_LITTLE_ENDIAN)
+#if defined(V8_HOST_LITTLE_ENDIAN)
   value = DecodeTest({0xFF, 0x09, 0x3F, 0x00, 0x6E, 0x00, 0x00, 0x00, 0x00,
                       0x00, 0x00, 0x45, 0xC0, 0x00});
   ExpectScriptTrue("Object.getPrototypeOf(result) === Number.prototype");
@@ -1832,7 +1832,7 @@ TEST_F(ValueSerializerTest, DecodeTypedArray) {
   EXPECT_EQ(2u, TypedArray::Cast(*value)->Length());
   ExpectScriptTrue("Object.getPrototypeOf(result) === Int8Array.prototype");
 
-#if defined(V8_TARGET_LITTLE_ENDIAN)
+#if defined(V8_HOST_LITTLE_ENDIAN)
   value = DecodeTest({0xFF, 0x09, 0x3F, 0x00, 0x3F, 0x00, 0x42, 0x04, 0x00,
                       0x00, 0x00, 0x00, 0x56, 0x57, 0x00, 0x04});
   ASSERT_TRUE(value->IsUint16Array());
@@ -1880,14 +1880,14 @@ TEST_F(ValueSerializerTest, DecodeTypedArray) {
   EXPECT_EQ(2u, TypedArray::Cast(*value)->Length());
   ExpectScriptTrue("Object.getPrototypeOf(result) === Float64Array.prototype");
 
-#endif  // V8_TARGET_LITTLE_ENDIAN
+#endif  // V8_HOST_LITTLE_ENDIAN
 
   // Check that values of various kinds are suitably preserved.
   value = DecodeTest({0xFF, 0x09, 0x3F, 0x00, 0x3F, 0x00, 0x42, 0x03, 0x01,
                       0x80, 0xFF, 0x56, 0x42, 0x00, 0x03, 0x00});
   ExpectScriptTrue("result.toString() === '1,128,255'");
 
-#if defined(V8_TARGET_LITTLE_ENDIAN)
+#if defined(V8_HOST_LITTLE_ENDIAN)
   value = DecodeTest({0xFF, 0x09, 0x3F, 0x00, 0x3F, 0x00, 0x42, 0x06, 0x00,
                       0x00, 0x00, 0x01, 0x00, 0x80, 0x56, 0x77, 0x00, 0x06});
   ExpectScriptTrue("result.toString() === '0,256,-32768'");
@@ -1898,7 +1898,7 @@ TEST_F(ValueSerializerTest, DecodeTypedArray) {
                   0x00, 0x00, 0x80, 0x7F, 0x56, 0x66, 0x00, 0x10});
   ExpectScriptTrue("result.toString() === '0,-0.5,NaN,Infinity'");
 
-#endif  // V8_TARGET_LITTLE_ENDIAN
+#endif  // V8_HOST_LITTLE_ENDIAN
 
   // Array buffer views sharing a buffer should do so on the other side.
   // Similarly, multiple references to the same typed array should be resolved.

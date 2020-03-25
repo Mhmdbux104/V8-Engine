@@ -113,7 +113,7 @@ void InterpreterAssembler::SaveBytecodeOffset() {
   if (SmiValuesAre32Bits()) {
     int zero_offset = store_offset + 4;
     int payload_offset = store_offset;
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
     std::swap(zero_offset, payload_offset);
 #endif
     StoreNoWriteBarrier(MachineRepresentation::kWord32, base,
@@ -262,7 +262,7 @@ TNode<IntPtrT> InterpreterAssembler::LoadAndUntagRegister(Register reg) {
   TNode<RawPtrT> base = GetInterpretedFramePointer();
   int index = reg.ToOperand() * kSystemPointerSize;
   if (SmiValuesAre32Bits()) {
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
     index += 4;
 #endif
     return ChangeInt32ToIntPtr(Load<Int32T>(base, IntPtrConstant(index)));
@@ -414,10 +414,10 @@ TNode<Word32T> InterpreterAssembler::BytecodeOperandReadUnaligned(
   MachineType msb_type =
       result_type.IsSigned() ? MachineType::Int8() : MachineType::Uint8();
 
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
   const int kStep = -1;
   int msb_offset = count - 1;
-#elif V8_TARGET_BIG_ENDIAN
+#elif V8_HOST_BIG_ENDIAN
   const int kStep = 1;
   int msb_offset = 0;
 #else
