@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0d43eb67_49278e74",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-25T10:32:52Z",
+      "side": 1,
+      "message": "Done (const_cast\u003cHeapObjectHeader\u0026\u003e(FromPayloadConst(payload)))",
+      "parentUuid": "149eaf20_6413b306",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 72
+      },
+      "revId": "575fd8965a917bfdf0962fe2a8b352e236fcd987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb50e27b_a8f12f39",
         "filename": "src/heap/cppgc/heap-object-header-inl.h",
         "patchSetId": 16
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "9762b2a6_5e4fb34b",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-25T10:32:52Z",
+      "side": 1,
+      "message": "Size is not immutable but can be changed when marking is off. (Growing/shrinking of backing stores in Blink)",
+      "parentUuid": "fc6e4937_8da1e795",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 22
+      },
+      "revId": "575fd8965a917bfdf0962fe2a8b352e236fcd987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34c024a7_1e771d9d",
         "filename": "src/heap/cppgc/heap-object-header-inl.h",
         "patchSetId": 16
@@ -92,6 +140,30 @@
       "revId": "575fd8965a917bfdf0962fe2a8b352e236fcd987",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b9b6c14_fe26502f",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-25T10:32:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34c024a7_1e771d9d",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 45
+      },
+      "revId": "575fd8965a917bfdf0962fe2a8b352e236fcd987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
