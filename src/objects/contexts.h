@@ -582,6 +582,8 @@ class Context : public HeapObject {
   JSReceiver extension_receiver();
   V8_EXPORT_PRIVATE ScopeInfo scope_info();
 
+  void Detach(Isolate* isolate, int reason);
+
   // Find the module context (assuming there is one) and return the associated
   // module object.
   SourceTextModule module();

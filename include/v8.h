@@ -10220,6 +10220,27 @@ class V8_EXPORT Context {
   void DetachGlobal();
 
   /**
+   * Reason for detaching a window.
+   */
+  enum DetachedWindowReason {
+    kWindowNotDetached = 0,
+    kDetachedWindowByNavigation,
+    kDetachedWindowByClosing,
+    kDetachedWindowByOtherReason
+  };
+
+  /**
+   * Sets a reason for detaching window, for experiment purposes.
+   *
+   * This API is experimental and may change or be deleted. Do not use!
+   *
+   * A window is a Blink concept. This API marks the context as backing
+   * a detached window. This doesn't necessarily mean that the context is
+   * detached.
+   */
+  void SetDetachedWindowReason(DetachedWindowReason reason);
+
+  /**
    * Creates a new context and returns a handle to the newly allocated
    * context.
    *

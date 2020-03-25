@@ -410,6 +410,10 @@ Handle<Object> Context::Lookup(Handle<Context> context, Handle<String> name,
   return Handle<Object>::null();
 }
 
+void Context::Detach(Isolate* isolate, int reason) {
+  set_extension(ReadOnlyRoots(isolate).undefined_value());
+}
+
 void NativeContext::AddOptimizedCode(Code code) {
   DCHECK(code.kind() == Code::OPTIMIZED_FUNCTION);
   DCHECK(code.next_code_link().IsUndefined());
