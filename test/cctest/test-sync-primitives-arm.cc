@@ -53,7 +53,7 @@ namespace internal {
 //                      ; but will likely succeed on hardware.
 #if defined(USE_SIMULATOR)
 
-#ifndef V8_TARGET_LITTLE_ENDIAN
+#ifndef V8_HOST_LITTLE_ENDIAN
 #error Expected ARM to be little-endian
 #endif
 

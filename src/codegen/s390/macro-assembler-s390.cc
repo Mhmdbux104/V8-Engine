@@ -1910,7 +1910,7 @@ void TurboAssembler::CheckPageFlag(
       byte_offset = kSystemPointerSize - 4;
       shifted_mask = mask >> 24;
     }
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
     // Reverse the byte_offset if emulating on little endian platform
     byte_offset = kSystemPointerSize - byte_offset - 1;
 #endif

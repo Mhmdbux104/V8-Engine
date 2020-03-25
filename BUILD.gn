@@ -541,6 +541,13 @@ config("toolchain") {
   cflags = []
   ldflags = []
 
+  # set a global host byte order
+  if (host_byteorder == "little") {
+    defines += [ "V8_HOST_LITTLE_ENDIAN" ]
+  } else {
+    defines += [ "V8_HOST_BIG_ENDIAN" ]
+  }
+
   if (v8_current_cpu == "arm") {
     defines += [ "V8_TARGET_ARCH_ARM" ]
     if (arm_version >= 7) {
@@ -659,9 +666,7 @@ config("toolchain") {
     if (v8_current_cpu == "s390x") {
       defines += [ "V8_TARGET_ARCH_S390X" ]
     }
-    if (host_byteorder == "little") {
-      defines += [ "V8_TARGET_ARCH_S390_LE_SIM" ]
-    } else {
+    if (host_byteorder == "big") {
       cflags += [ "-march=z196" ]
     }
   }
@@ -671,10 +676,7 @@ config("toolchain") {
     } else if (v8_current_cpu == "ppc64") {
       defines += [ "V8_TARGET_ARCH_PPC64" ]
     }
-    if (host_byteorder == "little") {
-      defines += [ "V8_TARGET_ARCH_PPC_LE" ]
-    } else if (host_byteorder == "big") {
-      defines += [ "V8_TARGET_ARCH_PPC_BE" ]
+    if (host_byteorder == "big") {
       if (current_os == "aix") {
         cflags += [
           # Work around AIX ceil, trunc and round oddities.
