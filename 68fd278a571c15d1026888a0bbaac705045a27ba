@@ -34,6 +34,24 @@
       "revId": "68fd278a571c15d1026888a0bbaac705045a27ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8435c13b_9ad9c929",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-25T09:36:50Z",
+      "side": 1,
+      "message": "ptr-compr enabled.",
+      "parentUuid": "41cb26fd_f2df026f",
+      "revId": "68fd278a571c15d1026888a0bbaac705045a27ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

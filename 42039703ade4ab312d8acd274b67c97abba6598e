@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8e34dcd_bab0498e",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-25T09:36:50Z",
+      "side": 1,
+      "message": "How about\n  // When slot size is bigger than the tagged size the CopyRaw() works properly\n  // only for one value in both little- and big-endian cases.\n  DCHECK_IMPLIES(kTaggedSize !\u003d TSlot::kSlotDataSize, size_in_tagged \u003d\u003d 1);",
+      "revId": "42039703ade4ab312d8acd274b67c97abba6598e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "837c4b61_b3ee9a7a",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-25T09:36:50Z",
+      "side": 1,
+      "message": "TSlot::kSlotDataSize",
+      "range": {
+        "startLine": 762,
+        "startChar": 19,
+        "endLine": 762,
+        "endChar": 61
+      },
+      "revId": "42039703ade4ab312d8acd274b67c97abba6598e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
