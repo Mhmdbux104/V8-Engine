@@ -1404,7 +1404,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // Helper to emit the binary encoding of a 2 byte instruction
   void emit2bytes(uint16_t x) {
     CheckBuffer();
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
     // We need to emit instructions in big endian format as disassembler /
     // simulator require the first byte of the instruction in order to decode
     // the instruction length.  Swap the bytes.
@@ -1417,7 +1417,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // Helper to emit the binary encoding of a 4 byte instruction
   void emit4bytes(uint32_t x) {
     CheckBuffer();
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
     // We need to emit instructions in big endian format as disassembler /
     // simulator require the first byte of the instruction in order to decode
     // the instruction length.  Swap the bytes.
@@ -1431,7 +1431,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // Helper to emit the binary encoding of a 6 byte instruction
   void emit6bytes(uint64_t x) {
     CheckBuffer();
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
     // We need to emit instructions in big endian format as disassembler /
     // simulator require the first byte of the instruction in order to decode
     // the instruction length.  Swap the bytes.

@@ -1109,18 +1109,18 @@ void TurboAssembler::Ulh(Register rd, const MemOperand& rs) {
     UseScratchRegisterScope temps(this);
     Register scratch = temps.Acquire();
     if (source.rm() == scratch) {
-#if defined(V8_TARGET_LITTLE_ENDIAN)
+#if defined(V8_HOST_LITTLE_ENDIAN)
       lb(rd, MemOperand(source.rm(), source.offset() + 1));
       lbu(scratch, source);
-#elif defined(V8_TARGET_BIG_ENDIAN)
+#elif defined(V8_HOST_BIG_ENDIAN)
       lb(rd, source);
       lbu(scratch, MemOperand(source.rm(), source.offset() + 1));
 #endif
     } else {
-#if defined(V8_TARGET_LITTLE_ENDIAN)
+#if defined(V8_HOST_LITTLE_ENDIAN)
       lbu(scratch, source);
       lb(rd, MemOperand(source.rm(), source.offset() + 1));
-#elif defined(V8_TARGET_BIG_ENDIAN)
+#elif defined(V8_HOST_BIG_ENDIAN)
       lbu(scratch, MemOperand(source.rm(), source.offset() + 1));
       lb(rd, source);
 #endif
@@ -1144,18 +1144,18 @@ void TurboAssembler::Ulhu(Register rd, const MemOperand& rs) {
     UseScratchRegisterScope temps(this);
     Register scratch = temps.Acquire();
     if (source.rm() == scratch) {
-#if defined(V8_TARGET_LITTLE_ENDIAN)
+#if defined(V8_HOST_LITTLE_ENDIAN)
       lbu(rd, MemOperand(source.rm(), source.offset() + 1));
       lbu(scratch, source);
-#elif defined(V8_TARGET_BIG_ENDIAN)
+#elif defined(V8_HOST_BIG_ENDIAN)
       lbu(rd, source);
       lbu(scratch, MemOperand(source.rm(), source.offset() + 1));
 #endif
     } else {
-#if defined(V8_TARGET_LITTLE_ENDIAN)
+#if defined(V8_HOST_LITTLE_ENDIAN)
       lbu(scratch, source);
       lbu(rd, MemOperand(source.rm(), source.offset() + 1));
-#elif defined(V8_TARGET_BIG_ENDIAN)
+#elif defined(V8_HOST_BIG_ENDIAN)
       lbu(scratch, MemOperand(source.rm(), source.offset() + 1));
       lbu(rd, source);
 #endif
@@ -1183,11 +1183,11 @@ void TurboAssembler::Ush(Register rd, const MemOperand& rs, Register scratch) {
       mov(scratch, rd);
     }
 
-#if defined(V8_TARGET_LITTLE_ENDIAN)
+#if defined(V8_HOST_LITTLE_ENDIAN)
     sb(scratch, source);
     srl(scratch, scratch, 8);
     sb(scratch, MemOperand(source.rm(), source.offset() + 1));
-#elif defined(V8_TARGET_BIG_ENDIAN)
+#elif defined(V8_HOST_BIG_ENDIAN)
     sb(scratch, MemOperand(source.rm(), source.offset() + 1));
     srl(scratch, scratch, 8);
     sb(scratch, source);

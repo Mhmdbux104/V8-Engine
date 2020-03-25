@@ -4156,7 +4156,7 @@ Node* EffectControlLinearizer::LowerStringFromSingleCodePoint(Node* node) {
                               __ Int32Constant(0xDC00));
 
     // codpoint = (trail << 16) | lead;
-#if V8_TARGET_BIG_ENDIAN
+#if V8_HOST_BIG_ENDIAN
     code = __ Word32Or(__ Word32Shl(lead, __ Int32Constant(16)), trail);
 #else
     code = __ Word32Or(__ Word32Shl(trail, __ Int32Constant(16)), lead);
@@ -4955,20 +4955,20 @@ Node* EffectControlLinearizer::LowerLoadDataViewElement(Node* node) {
 
   __ GotoIfNot(is_little_endian, &big_endian);
   {  // Little-endian load.
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
     __ Goto(&done, value);
 #else
     __ Goto(&done, BuildReverseBytes(element_type, value));
-#endif  // V8_TARGET_LITTLE_ENDIAN
+#endif  // V8_HOST_LITTLE_ENDIAN
   }
 
   __ Bind(&big_endian);
   {  // Big-endian load.
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
     __ Goto(&done, BuildReverseBytes(element_type, value));
 #else
     __ Goto(&done, value);
-#endif  // V8_TARGET_LITTLE_ENDIAN
+#endif  // V8_HOST_LITTLE_ENDIAN
   }
 
   // We're done, return {result}.
@@ -4997,20 +4997,20 @@ void EffectControlLinearizer::LowerStoreDataViewElement(Node* node) {
 
   __ GotoIfNot(is_little_endian, &big_endian);
   {  // Little-endian store.
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
     __ Goto(&done, value);
 #else
     __ Goto(&done, BuildReverseBytes(element_type, value));
-#endif  // V8_TARGET_LITTLE_ENDIAN
+#endif  // V8_HOST_LITTLE_ENDIAN
   }
 
   __ Bind(&big_endian);
   {  // Big-endian store.
-#if V8_TARGET_LITTLE_ENDIAN
+#if V8_HOST_LITTLE_ENDIAN
     __ Goto(&done, BuildReverseBytes(element_type, value));
 #else
     __ Goto(&done, value);
-#endif  // V8_TARGET_LITTLE_ENDIAN
+#endif  // V8_HOST_LITTLE_ENDIAN
   }
 
   __ Bind(&done);

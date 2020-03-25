@@ -3648,7 +3648,7 @@ TEST(unaligned_loads) {
 #endif
   auto f = GeneratedCode<F_ppiii>::FromCode(*code);
 
-#ifndef V8_TARGET_LITTLE_ENDIAN
+#ifndef V8_HOST_LITTLE_ENDIAN
 #error This test assumes a little-endian layout.
 #endif
   uint64_t data = UINT64_C(0x84838281807F7E7D);
@@ -3690,7 +3690,7 @@ TEST(unaligned_stores) {
 #endif
   auto f = GeneratedCode<F_ppiii>::FromCode(*code);
 
-#ifndef V8_TARGET_LITTLE_ENDIAN
+#ifndef V8_HOST_LITTLE_ENDIAN
 #error This test assumes a little-endian layout.
 #endif
   {
