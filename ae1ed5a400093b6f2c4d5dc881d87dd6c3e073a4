@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04b57bef_d11a400a",
+        "filename": "include/cppgc/api-constants.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-25T15:51:11Z",
+      "side": 1,
+      "message": "nit: Wouldn\u0027t a namespace clearer describe the intent?",
+      "revId": "ae1ed5a400093b6f2c4d5dc881d87dd6c3e073a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8f6d745_3105dfcf",
+        "filename": "src/heap/cppgc/heap-object-header.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-25T15:51:11Z",
+      "side": 1,
+      "message": "nit: I think it\u0027s type-safer to use C++ overloading based on parameter constness and thereby avoid the internal const_cast (e.g. someone may unintentionally call FromPayload and get the mutable result):\n\n  inline static HeapObjectHeader\u0026 FromPayload(void* address);\n  inline static const HeapObjectHeader\u0026 FromPayload(const void* address);",
+      "range": {
+        "startLine": 53,
+        "startChar": 51,
+        "endLine": 53,
+        "endChar": 56
+      },
+      "revId": "ae1ed5a400093b6f2c4d5dc881d87dd6c3e073a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
