@@ -96,7 +96,7 @@ void Context::set_previous(Context context) { set(PREVIOUS_INDEX, context); }
 Object Context::next_context_link() { return get(Context::NEXT_CONTEXT_LINK); }
 
 bool Context::has_extension() {
-  return scope_info().HasContextExtensionSlot() && !extension().IsUndefined();
+  return !get(EXTENSION_INDEX).IsSmi() && scope_info().HasContextExtensionSlot() && !extension().IsUndefined();
 }
 
 HeapObject Context::extension() {
@@ -104,9 +104,13 @@ HeapObject Context::extension() {
   return HeapObject::cast(get(EXTENSION_INDEX));
 }
 
-void Context::set_extension(HeapObject object) {
+void Context::set_extension(Object object) {
   DCHECK(scope_info().HasContextExtensionSlot());
   set(EXTENSION_INDEX, object);
+}
+
+void Context::Detach(int reason) {
+  set_extension(Smi::FromInt(reason));
 }
 
 NativeContext Context::native_context() const {

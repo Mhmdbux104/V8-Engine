@@ -577,10 +577,12 @@ class Context : public HeapObject {
 
   inline bool has_extension();
   inline HeapObject extension();
-  inline void set_extension(HeapObject object);
+  inline void set_extension(Object object);
   JSObject extension_object();
   JSReceiver extension_receiver();
   V8_EXPORT_PRIVATE ScopeInfo scope_info();
+
+  inline void Detach(int reason);
 
   // Find the module context (assuming there is one) and return the associated
   // module object.
@@ -735,6 +737,11 @@ class NativeContext : public Context {
   void ResetErrorsThrown();
   void IncrementErrorsThrown();
   int GetErrorsThrown();
+
+  void SetDetachedWindowReason(v8::Context::DetachedWindowReason reason);
+  v8::Context::DetachedWindowReason GetDetachedWindowReason() const;
+  // This can be off up to 1s in each direction.
+  int SecondsSinceDetachedWindow() const;
 
  private:
   STATIC_ASSERT(OffsetOfElementAt(EMBEDDER_DATA_INDEX) ==
