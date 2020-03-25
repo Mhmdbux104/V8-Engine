@@ -62,6 +62,7 @@ class V8_EXPORT_PRIVATE MachineOperatorReducer final
   Node* Int32Mul(Node* lhs, Node* rhs);
   Node* Int32Div(Node* dividend, int32_t divisor);
   Node* Uint32Div(Node* dividend, uint32_t divisor);
+  Node* TruncateInt64ToInt32(Node* value);
 
   Reduction ReplaceBool(bool value) { return ReplaceInt32(value ? 1 : 0); }
   Reduction ReplaceFloat32(volatile float value) {
@@ -109,6 +110,7 @@ class V8_EXPORT_PRIVATE MachineOperatorReducer final
   Reduction ReduceFloat64InsertHighWord32(Node* node);
   Reduction ReduceFloat64Compare(Node* node);
   Reduction ReduceFloat64RoundDown(Node* node);
+  Reduction ReduceTruncateInt64ToInt32(Node* node);
   Reduction ReduceConditional(Node* node);
 
   Graph* graph() const;
@@ -124,6 +126,15 @@ class V8_EXPORT_PRIVATE MachineOperatorReducer final
   Reduction ReduceWordNOr(Node* node);
   template <typename WordNAdapter>
   Reduction ReduceWordNXor(Node* node);
+
+  // Helper for ReduceConditional.
+  template <typename WordNAdapter>
+  base::Optional<Node*> ReduceConditionalN(Node* node);
+
+  // Helper for reducing a case in kWord32Equal.
+  template <typename WordNAdapter>
+  base::Optional<std::pair<Node*, Node*>> ReduceWord32EqualForConstantRhs(
+      Node* lhs, uint32_t rhs);
 
   MachineGraph* mcgraph_;
   bool allow_signalling_nan_;

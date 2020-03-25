@@ -17,9 +17,9 @@ namespace internal {
 
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSRegExpStringIterator)
 
-BOOL_ACCESSORS(JSRegExpStringIterator, flags, done, kDoneBit)
-BOOL_ACCESSORS(JSRegExpStringIterator, flags, global, kGlobalBit)
-BOOL_ACCESSORS(JSRegExpStringIterator, flags, unicode, kUnicodeBit)
+BOOL_ACCESSORS(JSRegExpStringIterator, flags, done, kDone)
+BOOL_ACCESSORS(JSRegExpStringIterator, flags, global, kGlobal)
+BOOL_ACCESSORS(JSRegExpStringIterator, flags, unicode, kUnicode)
 
 }  // namespace internal
 }  // namespace v8
