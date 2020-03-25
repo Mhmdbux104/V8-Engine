@@ -238,6 +238,30 @@
     },
     {
       "key": {
+        "uuid": "e3abc229_923d6367",
+        "filename": "src/heap/cppgc/globals.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2020-03-25T09:43:40Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s make it clear that this is enforced by the standard and we would need to bump it to 16 if we would like to support long double.\n\nWe may want to enforce the same alignment for JS objects to provide uniformity.",
+      "parentUuid": "74cf676e_75105f38",
+      "range": {
+        "startLine": 20,
+        "startChar": 49,
+        "endLine": 20,
+        "endChar": 55
+      },
+      "revId": "c930cbbad7eee95e7577bb5ccac0bbd220609bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64c60058_ebe28c24",
         "filename": "src/heap/cppgc/heap-object-header-inl.h",
         "patchSetId": 8
