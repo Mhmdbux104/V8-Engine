@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "include/cppgc/platform.h"
 #include "include/libplatform/libplatform.h"
 #include "include/v8.h"
 #include "src/base/compiler-specific.h"
@@ -19,12 +20,14 @@ class DefaultPlatformEnvironment final : public ::testing::Environment {
     ASSERT_TRUE(platform_.get() != nullptr);
     v8::V8::InitializePlatform(platform_.get());
     ASSERT_TRUE(v8::V8::Initialize());
+    cppgc::InitializePlatform(platform_->GetPageAllocator());
   }
 
   void TearDown() override {
     ASSERT_TRUE(platform_.get() != nullptr);
     v8::V8::Dispose();
     v8::V8::ShutdownPlatform();
+    cppgc::ShutdownPlatform();
   }
 
  private:
