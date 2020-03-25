@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "efb1c410_8e35130f",
+        "filename": "test/unittests/BUILD.gn",
+        "patchSetId": 20
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1177474
+      },
+      "writtenOn": "2020-03-25T19:02:26Z",
+      "side": 1,
+      "message": "Because this test relies on TSAN to find the issues (which MSVC doesn\u0027t have), something like\n\n  if (is_tsan) {\n    sources +\u003d [\"heap/cppgc/heap-object-header_unittest.cc\"]\n  }\n\nwould resolve the problem.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 48
+      },
+      "revId": "0a64a52b34bba850e9663d3a15a8075f33522a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6baf2654_897fd60c",
+        "filename": "test/unittests/heap/cppgc/heap-object-header_unittest.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1177474
+      },
+      "writtenOn": "2020-03-25T19:02:26Z",
+      "side": 1,
+      "message": "This line causes a problem with MSVC 16.5 and later (basically because the std::atomic::load is marked as \"nodiscard\" in the system headers).",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 137,
+        "endChar": 42
+      },
+      "revId": "0a64a52b34bba850e9663d3a15a8075f33522a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
