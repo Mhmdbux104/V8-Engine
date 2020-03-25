@@ -382,11 +382,16 @@ def collect_buckets(story, group=True, repeats=1, output_dir="."):
     # one file found in the traceEvents directory.
     if not os.path.isfile(trace_file):
       trace_files = os.listdir(trace_dir)
-      if len(trace_files) != 1:
-        print("Expecting just one file but got: %s" % trace_files)
+      if len(trace_files) != 2:
+        print("Expecting two files but got: %s" % trace_files)
         sys.exit(1)
 
-      gz_trace_file = os.path.join(trace_dir, trace_files[0])
+      # Grab the json file and ignore the pb.gz
+      trace_file_name = trace_files[0]
+      if not trace_file_name.endswith(".json"):
+        trace_file_name = trace_files[1]
+
+      gz_trace_file = os.path.join(trace_dir, trace_file_name)
       trace_file = os.path.join(trace_dir, "results.json")
 
       with gzip.open(gz_trace_file, "rb") as f_in:
