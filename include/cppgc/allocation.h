@@ -9,6 +9,9 @@
 #include <atomic>
 
 #include "include/cppgc/api-constants.h"
+#include "include/cppgc/garbage-collected.h"
+#include "include/cppgc/gc-info.h"
+#include "include/cppgc/heap.h"
 
 namespace cppgc {
 namespace internal {
@@ -27,7 +30,49 @@ inline void MarkObjectAsFullyConstructed(const void* payload) {
   atomic_mutable_bitfield->store(value, std::memory_order_release);
 }
 
+class MakeGarbageCollectedTraitInternal {
+ protected:
+  static void* Allocate(cppgc::Heap* heap, size_t size, GCInfoIndex index);
+};
+
 }  // namespace internal
+
+template <typename T>
+class MakeGarbageCollectedTraitBase
+    : public internal::MakeGarbageCollectedTraitInternal {
+ protected:
+  // TODO(mlippautz): Allow specifying arena for specific embedder uses.
+  static void* Allocate(Heap* heap, size_t size) {
+    return internal::MakeGarbageCollectedTraitInternal::Allocate(
+        heap, size, internal::GCInfoTrait<T>::Index());
+  }
+};
+
+template <typename T>
+class MakeGarbageCollectedTrait : public MakeGarbageCollectedTraitBase<T> {
+ public:
+  template <typename... Args>
+  static T* Call(Heap* heap, Args&&... args) {
+    static_assert(internal::IsGarbageCollectedType<T>::value,
+                  "T needs to be a garbage collected object");
+    static_assert(
+        !internal::IsGarbageCollectedMixinType<T>::value ||
+            sizeof(T) <= internal::api_constants::kLargeObjectSizeThreshold,
+        "GarbageCollectedMixin may not be a large object");
+    void* memory = MakeGarbageCollectedTraitBase<T>::Allocate(heap, sizeof(T));
+    T* object = ::new (memory) T(std::forward<Args>(args)...);
+    internal::MarkObjectAsFullyConstructed(object);
+    return object;
+  }
+};
+
+// Default MakeGarbageCollected: Constructs an instance of T, which is a garbage
+// collected type.
+template <typename T, typename... Args>
+T* MakeGarbageCollected(Heap* heap, Args&&... args) {
+  return MakeGarbageCollectedTrait<T>::Call(heap, std::forward<Args>(args)...);
+}
+
 }  // namespace cppgc
 
 #endif  // INCLUDE_CPPGC_ALLOCATION_H_
