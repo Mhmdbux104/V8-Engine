@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "149eaf20_6413b306",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-03-25T10:03:51Z",
+      "side": 1,
+      "message": "Nit: \u0026FromPayloadConst(payload)?",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 72
+      },
+      "revId": "575fd8965a917bfdf0962fe2a8b352e236fcd987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb50e27b_a8f12f39",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-03-25T10:03:51Z",
+      "side": 1,
+      "message": "Can we assert IsInConstruction() here? It would justify why we can use the non-atomic store below. BTW why don\u0027t we use StoreEncoded?",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 22
+      },
+      "revId": "575fd8965a917bfdf0962fe2a8b352e236fcd987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34c024a7_1e771d9d",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-03-25T10:03:51Z",
+      "side": 1,
+      "message": "Add a comment to keep this in sync with the API function?",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 45
+      },
+      "revId": "575fd8965a917bfdf0962fe2a8b352e236fcd987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
