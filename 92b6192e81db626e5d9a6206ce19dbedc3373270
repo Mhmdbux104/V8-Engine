@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0c6b58cb_4bb7ca9c",
+        "filename": "src/profiler/strings-storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-03-26T19:27:33Z",
+      "side": 1,
+      "message": "Conceivably a safely-written caller could avoid some extra work during teardown if we let destruction happen without dereffing strings. Thoughts?",
+      "parentUuid": "653de643_0171a86e",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 55
+      },
+      "revId": "92b6192e81db626e5d9a6206ce19dbedc3373270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6a5c2f8_56e8b576",
         "filename": "src/profiler/strings-storage.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a3b91278_904b830b",
+        "filename": "src/profiler/strings-storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-03-26T19:27:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6a5c2f8_56e8b576",
+      "range": {
+        "startLine": 119,
+        "startChar": 41,
+        "endLine": 119,
+        "endChar": 47
+      },
+      "revId": "92b6192e81db626e5d9a6206ce19dbedc3373270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6699138_48489884",
         "filename": "test/unittests/profiler/strings-storage-unittest.cc",
         "patchSetId": 2
@@ -62,6 +110,24 @@
       "revId": "92b6192e81db626e5d9a6206ce19dbedc3373270",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57d4f5d3_d32bd06d",
+        "filename": "test/unittests/profiler/strings-storage-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-03-26T19:27:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6699138_48489884",
+      "revId": "92b6192e81db626e5d9a6206ce19dbedc3373270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "f0b12152_1a90ea29",
+        "filename": "test/unittests/profiler/strings-storage-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-03-26T19:27:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efea743d_624c4f8c",
+      "range": {
+        "startLine": 123,
+        "startChar": 27,
+        "endLine": 123,
+        "endChar": 28
+      },
+      "revId": "92b6192e81db626e5d9a6206ce19dbedc3373270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22b60aeb_7d4c29a7",
         "filename": "test/unittests/profiler/strings-storage-unittest.cc",
         "patchSetId": 2
@@ -108,6 +198,30 @@
       "revId": "92b6192e81db626e5d9a6206ce19dbedc3373270",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fce7d61d_46e835eb",
+        "filename": "test/unittests/profiler/strings-storage-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-03-26T19:27:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22b60aeb_7d4c29a7",
+      "range": {
+        "startLine": 135,
+        "startChar": 27,
+        "endLine": 135,
+        "endChar": 28
+      },
+      "revId": "92b6192e81db626e5d9a6206ce19dbedc3373270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
