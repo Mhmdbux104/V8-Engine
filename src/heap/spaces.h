@@ -432,11 +432,6 @@ class V8_EXPORT_PRIVATE Space : public Malloced {
 
   void AllocationStep(int bytes_since_last, Address soon_object, int size);
 
-  // An AllocationStep equivalent to be called after merging a contiguous
-  // chunk of an off-thread space into this space. The chunk is treated as a
-  // single allocation-folding group.
-  void AllocationStepAfterMerge(Address first_object_in_chunk, int size);
-
   // Return the total amount committed memory for this space, i.e., allocatable
   // memory and page headers.
   virtual size_t CommittedMemory() { return committed_; }
