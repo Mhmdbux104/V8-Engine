@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c994b61_edb4527d",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-03-26T20:52:11Z",
+      "side": 1,
+      "message": "I think it might be cleaner if ExtractMapsAndHandlers returns a vector of pairs of maps and handlers to make it less error prone. Happy to do that in this cl if it isn\u0027t considered too much refactoring. I can leave a TODO and address it later too. Any other suggestions?",
+      "revId": "0b1b793c01394808c04b09ef55a83856d77e61d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
