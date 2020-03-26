@@ -2260,6 +2260,43 @@ void DecodeFunctionNames(const byte* module_start, const byte* module_end,
   }
 }
 
+void DecodeGlobalNames(
+    const Vector<const WasmImport> import_table,
+    const Vector<const WasmExport> export_table,
+    std::unordered_map<uint32_t, std::pair<WireBytesRef, WireBytesRef>>*
+        names) {
+  DCHECK_NOT_NULL(names);
+  DCHECK(names->empty());
+
+  // Extract from import table.
+  for (const WasmImport& imp : import_table) {
+    switch (imp.kind) {
+      case kExternalGlobal:
+        if (names->count(imp.index) == 0) {
+          names->insert(std::make_pair(
+              imp.index, std::make_pair(imp.module_name, imp.field_name)));
+        }
+        break;
+      default:
+        break;
+    }
+  }
+
+  // Extract from export table.
+  for (const WasmExport& exp : export_table) {
+    switch (exp.kind) {
+      case kExternalGlobal:
+        if (names->count(exp.index) == 0) {
+          names->insert(std::make_pair(
+              exp.index, std::make_pair(WireBytesRef(), exp.name)));
+        }
+        break;
+      default:
+        break;
+    }
+  }
+}
+
 LocalNames DecodeLocalNames(Vector<const uint8_t> module_bytes) {
   Decoder decoder(module_bytes);
   if (!FindNameSection(&decoder)) return LocalNames{{}};
