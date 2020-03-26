@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb9638eb_f2b2d48a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3101,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-26T11:30:17Z",
+      "side": 1,
+      "message": "It does not look like this belongs here. It will only be executed if there are still extra source positions left somewhere \u003e\u003d the current position.\nWe only need this if we actually need an extra source position right here, right?\nWe should move it after the following if then. And I would propose to rename the \"after_call\" something that tells more about the effect of that flag, like \"emit_second_source_position\".",
+      "revId": "7e33c0b8f5994698e760f7c9b0ea0424ef541123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f8c2cc3_42968912",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-26T11:30:17Z",
+      "side": 1,
+      "message": "Please add a comment that this checks that the position *after* OSR is the same as before.",
+      "revId": "7e33c0b8f5994698e760f7c9b0ea0424ef541123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
