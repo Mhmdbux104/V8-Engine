@@ -77,6 +77,8 @@ class HeapObjectHeader final {
   void Unmark();
   inline bool TryMarkAtomic();
 
+  void Finalize();
+
  private:
   enum class EncodedHalf : uint8_t { kLow, kHigh };
 
