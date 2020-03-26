@@ -1394,5 +1394,9 @@ void Thread::SetThreadLocal(LocalStorageKey key, void* value) {
 
 void OS::AdjustSchedulingParams() {}
 
+void* GetStackStart() {
+  return reinterpret_cast<void*>(__readfsdword(offsetof(NT_TIB, StackBase)));
+}
+
 }  // namespace base
 }  // namespace v8
