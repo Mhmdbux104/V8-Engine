@@ -1,0 +1,7 @@
+Test wasm globals name
+Waiting for wasm script to be parsed.
+Setting breakpoint in wasm.
+Running main.
+Paused in debugger.
+   globals: {"module_name.imported_global", "exported_global", "global2"}
+Finished.
