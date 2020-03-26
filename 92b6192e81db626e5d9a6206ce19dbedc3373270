@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "653de643_0171a86e",
+        "filename": "src/profiler/strings-storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-03-26T12:58:00Z",
+      "side": 1,
+      "message": "Do we want to make any assertion about the refcount, e.g. that it is 0 here?",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 55
+      },
+      "revId": "92b6192e81db626e5d9a6206ce19dbedc3373270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6a5c2f8_56e8b576",
+        "filename": "src/profiler/strings-storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-03-26T12:58:00Z",
+      "side": 1,
+      "message": "nit: The style guide discourages this style of cast so static_ or reinterpret_ is better here and other places that do the same",
+      "range": {
+        "startLine": 119,
+        "startChar": 41,
+        "endLine": 119,
+        "endChar": 47
+      },
+      "revId": "92b6192e81db626e5d9a6206ce19dbedc3373270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6699138_48489884",
+        "filename": "test/unittests/profiler/strings-storage-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-03-26T12:58:00Z",
+      "side": 1,
+      "message": "Can you also add a test that checks the \u0027false\u0027 return value for Release? Given that this is part of the API",
+      "revId": "92b6192e81db626e5d9a6206ce19dbedc3373270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efea743d_624c4f8c",
+        "filename": "test/unittests/profiler/strings-storage-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-03-26T12:58:00Z",
+      "side": 1,
+      "message": "Also check that string count is still 1 after the first Release?",
+      "range": {
+        "startLine": 123,
+        "startChar": 27,
+        "endLine": 123,
+        "endChar": 28
+      },
+      "revId": "92b6192e81db626e5d9a6206ce19dbedc3373270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22b60aeb_7d4c29a7",
+        "filename": "test/unittests/profiler/strings-storage-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-03-26T12:58:00Z",
+      "side": 1,
+      "message": "Same as above",
+      "range": {
+        "startLine": 135,
+        "startChar": 27,
+        "endLine": 135,
+        "endChar": 28
+      },
+      "revId": "92b6192e81db626e5d9a6206ce19dbedc3373270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
