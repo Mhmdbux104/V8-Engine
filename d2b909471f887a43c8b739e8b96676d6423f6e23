@@ -45,6 +45,30 @@
       "revId": "d2b909471f887a43c8b739e8b96676d6423f6e23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5f00d88_035a1a2b",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-26T18:52:22Z",
+      "side": 1,
+      "message": "+1 to virtual interface instead of casts.",
+      "parentUuid": "c8df189c_2479e44f",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 9
+      },
+      "revId": "d2b909471f887a43c8b739e8b96676d6423f6e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
