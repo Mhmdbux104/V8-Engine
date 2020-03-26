@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "196c4737_573b175e",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-26T08:04:15Z",
+      "side": 1,
+      "message": "This comment is just a transcription of the next two lines. Since it does not add anything, we should remove it.",
+      "revId": "88364af1eaca014edc7796a2f4f6d3e11c5fb7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "784bcf6f_cf77fa71",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2253,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-26T08:04:15Z",
+      "side": 1,
+      "message": "You can just use \"if (names-\u003ecount(exp.index) \u003d\u003d 0)\". Also no need for the surrounding braces then.",
+      "range": {
+        "startLine": 2252,
+        "startChar": 7,
+        "endLine": 2253,
+        "endChar": 33
+      },
+      "revId": "88364af1eaca014edc7796a2f4f6d3e11c5fb7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6b3aed4_4ee4ce1d",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2258,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-26T08:04:15Z",
+      "side": 1,
+      "message": "Braces also not needed here.",
+      "revId": "88364af1eaca014edc7796a2f4f6d3e11c5fb7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
