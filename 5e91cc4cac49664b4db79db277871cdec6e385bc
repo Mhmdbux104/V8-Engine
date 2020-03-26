@@ -143,6 +143,29 @@
     },
     {
       "key": {
+        "uuid": "f0d05b76_13aa54ac",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-26T18:49:48Z",
+      "side": 1,
+      "message": "It doesn\u0027t make much sense to me to add this now without adding GarbageCollectedMixin since you can\u0027t use it or test it.\nCan we also introduce GarbageCollectedMixin in this CL?\nIf not, can we hold of on adding IsGarbageCollectedMixinType until we add GarbageCollectedMixin?",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "5e91cc4cac49664b4db79db277871cdec6e385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c801059a_13a27c3e",
         "filename": "include/cppgc/garbage-collected.h",
         "patchSetId": 17
@@ -328,6 +351,52 @@
       "revId": "5e91cc4cac49664b4db79db277871cdec6e385bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "487fe183_0723dc39",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-26T18:49:48Z",
+      "side": 1,
+      "message": "Why do we need this method? I don\u0027t understand the expected usage of it (outside of the test case you added)",
+      "range": {
+        "startLine": 19,
+        "startChar": 15,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "5e91cc4cac49664b4db79db277871cdec6e385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75cdae01_905faee5",
+        "filename": "src/heap/cppgc/platform.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-26T18:49:48Z",
+      "side": 1,
+      "message": "This method is never used right now.\nShould we add when we need it?",
+      "range": {
+        "startLine": 14,
+        "startChar": 15,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "5e91cc4cac49664b4db79db277871cdec6e385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
