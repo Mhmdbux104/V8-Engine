@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37860fc9_6f773028",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3451,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-26T13:37:32Z",
+      "side": 1,
+      "message": "Please name this length_offset.\n\nBut actually I would prefer to avoid this change of the offset and instead do a Load of the whole field (with the original offset). It seems the way to do this is to use MachineType::Pointer and then do a BitcastWordToTaggedSigned on the result (you\u0027ll have to add that function to graph assembler, right now it only provides BitcastWordToTagged).",
+      "range": {
+        "startLine": 3451,
+        "startChar": 16,
+        "endLine": 3451,
+        "endChar": 22
+      },
+      "revId": "5b60b064007a69b93eec8c6e5c2c867e89c5db81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
