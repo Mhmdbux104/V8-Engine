@@ -22,6 +22,30 @@
       "revId": "0a64a52b34bba850e9663d3a15a8075f33522a57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6d2ca3c_dbd91708",
+        "filename": "include/cppgc/allocation.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-26T17:27:47Z",
+      "side": 0,
+      "message": "I moved it down to the public Trait that should be overriden by the expert user if necessary.",
+      "parentUuid": "a254d1f0_8c3c9a47",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "0a64a52b34bba850e9663d3a15a8075f33522a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
