@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fe093e8_c22bfaa9",
+        "filename": "include/cppgc/api-constants.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2020-03-26T13:53:47Z",
+      "side": 1,
+      "message": "Why do we have to expose this on the API?",
+      "range": {
+        "startLine": 27,
+        "startChar": 24,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "5e91cc4cac49664b4db79db277871cdec6e385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86340d77_dd67b752",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2020-03-26T13:53:47Z",
+      "side": 1,
+      "message": "UNREACHABLE();?",
+      "range": {
+        "startLine": 76,
+        "startChar": 12,
+        "endLine": 76,
+        "endChar": 21
+      },
+      "revId": "5e91cc4cac49664b4db79db277871cdec6e385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ad5a8cb_ba6ecac2",
+        "filename": "src/heap/cppgc/heap-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2020-03-26T13:53:47Z",
+      "side": 1,
+      "message": "Can you add an explanation here that this is just a dummy implementation for now which will change?",
+      "range": {
+        "startLine": 16,
+        "startChar": 21,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "5e91cc4cac49664b4db79db277871cdec6e385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
