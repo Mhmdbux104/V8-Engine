@@ -69,6 +69,7 @@ class HeapObjectHeader final {
 
   template <AccessMode = AccessMode::kNonAtomic>
   bool IsInConstruction() const;
+  inline void MarkAsFullyConstructed();
   // Use MarkObjectAsFullyConstructed() to mark an object as being constructed.
 
   template <AccessMode = AccessMode::kNonAtomic>
@@ -76,6 +77,8 @@ class HeapObjectHeader final {
   template <AccessMode = AccessMode::kNonAtomic>
   void Unmark();
   inline bool TryMarkAtomic();
+
+  void Finalize();
 
  private:
   enum class EncodedHalf : uint8_t { kLow, kHigh };
