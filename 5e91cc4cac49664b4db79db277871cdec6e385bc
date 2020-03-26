@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "8db98b9d_7b77aba3",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-26T19:16:38Z",
+      "side": 1,
+      "message": "Removed. Let\u0027s add it with a CL just for mixins as this is already getting large.",
+      "parentUuid": "f0d05b76_13aa54ac",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "5e91cc4cac49664b4db79db277871cdec6e385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c801059a_13a27c3e",
         "filename": "include/cppgc/garbage-collected.h",
         "patchSetId": 17
@@ -377,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "8dacc535_1bd66a24",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-26T19:16:38Z",
+      "side": 1,
+      "message": "We need it every time we go through a non-virtual call to our internals. Example is allocation where I didn\u0027t use it though. Added the use now.",
+      "parentUuid": "487fe183_0723dc39",
+      "range": {
+        "startLine": 19,
+        "startChar": 15,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "5e91cc4cac49664b4db79db277871cdec6e385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75cdae01_905faee5",
         "filename": "src/heap/cppgc/platform.cc",
         "patchSetId": 17
@@ -397,6 +445,30 @@
       "revId": "5e91cc4cac49664b4db79db277871cdec6e385bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfb9093d_3cb51c59",
+        "filename": "src/heap/cppgc/platform.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-26T19:16:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75cdae01_905faee5",
+      "range": {
+        "startLine": 14,
+        "startChar": 15,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "5e91cc4cac49664b4db79db277871cdec6e385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
