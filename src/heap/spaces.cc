@@ -1762,14 +1762,10 @@ void PagedSpace::MergeLocalSpace(LocalSpace* other) {
         !p->IsFlagSet(Page::NEVER_ALLOCATE_ON_PAGE),
         p->AvailableInFreeList() == p->AvailableInFreeListFromAllocatedBytes());
 
-    if (merging_from_off_thread) {
-      // TODO(leszeks): Allocation groups are currently not handled properly by
-      // the sampling allocation profiler. We'll have to come up with a better
-      // solution for allocation stepping before shipping.
-      AllocationStepAfterMerge(
-          p->area_start(),
-          static_cast<int>(p->HighWaterMark() - p->area_start()));
-    }
+    // TODO(leszeks): We should notify allocation observers after merge, but
+    // currently they don't support allocation folding, and they don't support
+    // notifying after objects were already allocated, e.g. the sampling
+    // profiler allocates a filler in the allocated area.
   }
 
   if (merging_from_off_thread) {
@@ -4394,7 +4390,7 @@ void OldLargeObjectSpace::MergeOffThreadSpace(
     other->RemovePage(page, size);
     AddPage(page, size);
 
-    AllocationStepAfterMerge(object.address(), size);
+    // TODO(leszeks): Add allocation observer support.
     if (heap()->incremental_marking()->black_allocation()) {
       heap()->incremental_marking()->marking_state()->WhiteToBlack(object);
     }
