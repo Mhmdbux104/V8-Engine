@@ -1052,12 +1052,16 @@ void Debug::PrepareStep(StepAction step_action) {
     WasmCompiledFrame* wasm_frame = WasmCompiledFrame::cast(frame);
     wasm::WasmCodeRefScope code_ref_scope;
     wasm::WasmCode* code = wasm_frame->wasm_code();
-    if (code->is_liftoff()) {
-      wasm_frame->native_module()->GetDebugInfo()->PrepareStep(isolate_);
+    if (code->is_liftoff() &&
+        wasm_frame->native_module()->GetDebugInfo()->PrepareStep(isolate_)) {
+      // Set the "hook on function" flag.
+      if (step_action == StepIn) UpdateHookOnFunctionCall();
+      // The next break will happen in wasm. Return here.
+      return;
     }
-    // In case the wasm code returns, prepare the next frame (if JS) to break.
+    // If the step cannot happen in wasm (or wasm will return), then flood the
+    // next frame (if JS) to break.
     step_action = StepOut;
-    UpdateHookOnFunctionCall();
   }
 
   switch (step_action) {

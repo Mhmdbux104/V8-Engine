@@ -153,7 +153,9 @@ class DebugInfo {
 
   void SetBreakpoint(int func_index, int offset, Isolate* current_isolate);
 
-  void PrepareStep(Isolate*);
+  // Returns true if the next break will happen in wasm. False if wasm is
+  // expected to return after this step.
+  bool PrepareStep(Isolate*);
 
   void ClearStepping();
 

@@ -755,7 +755,7 @@ class DebugInfoImpl {
                                     current_isolate);
   }
 
-  void PrepareStep(Isolate* isolate) {
+  bool PrepareStep(Isolate* isolate) {
     StackTraceFrameIterator it(isolate);
     DCHECK(!it.done());
     DCHECK(it.frame()->is_wasm_compiled());
@@ -766,7 +766,8 @@ class DebugInfoImpl {
     // to StepOut, and we need to flood the parent function.
     if (IsAtReturn(frame) || step_action == StepOut) {
       it.Advance();
-      if (it.done() || !it.frame()->is_wasm_compiled()) return;
+      // If there is no parent wasm frame, we cannot prepare stepping there.
+      if (it.done() || !it.frame()->is_wasm_compiled()) return false;
       frame = WasmCompiledFrame::cast(it.frame());
     }
 
@@ -781,6 +782,7 @@ class DebugInfoImpl {
       flooded_function_index_ = frame->function_index();
     }
     stepping_frame_ = frame->id();
+    return true;
   }
 
   void ClearStepping() { stepping_frame_ = NO_ID; }
@@ -992,7 +994,9 @@ void DebugInfo::SetBreakpoint(int func_index, int offset,
   impl_->SetBreakpoint(func_index, offset, current_isolate);
 }
 
-void DebugInfo::PrepareStep(Isolate* isolate) { impl_->PrepareStep(isolate); }
+bool DebugInfo::PrepareStep(Isolate* isolate) {
+  return impl_->PrepareStep(isolate);
+}
 
 void DebugInfo::ClearStepping() { impl_->ClearStepping(); }
 
