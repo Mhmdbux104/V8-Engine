@@ -15,6 +15,8 @@
 #endif  // MINGW_HAS_SECURE_API
 #endif  // __MINGW32__
 
+#include <intrin.h>
+
 #include <limits>
 
 #include "src/base/win32-headers.h"
@@ -1393,6 +1395,10 @@ void Thread::SetThreadLocal(LocalStorageKey key, void* value) {
 }
 
 void OS::AdjustSchedulingParams() {}
+
+void* GetStackStart() {
+  return reinterpret_cast<void*>(__readfsdword(offsetof(NT_TIB, StackBase)));
+}
 
 }  // namespace base
 }  // namespace v8
