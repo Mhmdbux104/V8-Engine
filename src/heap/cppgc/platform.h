@@ -6,11 +6,18 @@
 #define V8_HEAP_CPPGC_PLATFORM_H_
 
 #include "include/cppgc/platform.h"
+#include "src/base/macros.h"
 
 namespace cppgc {
 namespace internal {
 
 PageAllocator* GetPageAllocator();
+
+// Gets the start of the stack of the current thread.
+//
+// TODO(chromium:1056170): This should move to platform as an API the embedder
+// must implement. The default implementation can live on V8's default platform.
+V8_EXPORT_PRIVATE void* GetStackStart();
 
 }  // namespace internal
 }  // namespace cppgc
