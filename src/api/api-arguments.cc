@@ -42,7 +42,7 @@ FunctionCallbackArguments::FunctionCallbackArguments(
   slot_at(T::kNewTargetIndex).store(new_target);
   slot_at(T::kIsolateIndex).store(Object(reinterpret_cast<Address>(isolate)));
   // Here the hole is set as default value.
-  // It cannot escape into js as it's remove in Call below.
+  // It cannot escape into js as it's removed in Call below.
   HeapObject the_hole = ReadOnlyRoots(isolate).the_hole_value();
   slot_at(T::kReturnValueDefaultValueIndex).store(the_hole);
   slot_at(T::kReturnValueIndex).store(the_hole);
