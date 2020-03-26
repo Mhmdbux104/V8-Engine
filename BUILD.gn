@@ -3947,7 +3947,13 @@ v8_source_set("cppgc_base") {
     "src/heap/cppgc/heap.h",
     "src/heap/cppgc/platform.cc",
     "src/heap/cppgc/platform.h",
+    "src/heap/cppgc/stack.cc",
+    "src/heap/cppgc/stack.h",
   ]
+
+  if (v8_target_cpu == "x64") {
+    sources += [ "src/heap/cppgc/asm/x64/push_registers.S" ]
+  }
 
   configs = [ ":internal_config" ]
 

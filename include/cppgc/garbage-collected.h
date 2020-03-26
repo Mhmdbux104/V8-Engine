@@ -7,11 +7,13 @@
 
 #include <type_traits>
 
+#include "include/v8config.h"
+
 namespace cppgc {
 namespace internal {
 
 template <typename T>
-class IsGarbageCollectedMixinType final {
+class V8_EXPORT IsGarbageCollectedMixinType final {
   using NonConstType = typename std::remove_const<T>::type;
 
   template <typename U>
@@ -31,7 +33,10 @@ class IsGarbageCollectedMixinType final {
 };
 
 template <typename T>
-class IsGarbageCollectedType {
+constexpr bool IsGarbageCollectedMixinType<T>::value;
+
+template <typename T>
+class V8_EXPORT IsGarbageCollectedType {
   using NonConstType = typename std::remove_const<T>::type;
 
   template <typename U>
@@ -60,10 +65,13 @@ class IsGarbageCollectedType {
       is_garbage_collected || IsGarbageCollectedMixinType<T>::value;
 };
 
+template <typename T>
+constexpr bool IsGarbageCollectedType<T>::value;
+
 }  // namespace internal
 
 template <typename>
-class GarbageCollected {
+class V8_EXPORT GarbageCollected {
  public:
   using IsGarbageCollectedTypeMarker = void;
 
