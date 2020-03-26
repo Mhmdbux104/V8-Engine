@@ -407,6 +407,21 @@ class V8_BASE_EXPORT Thread {
   DISALLOW_COPY_AND_ASSIGN(Thread);
 };
 
+class V8_BASE_EXPORT Stack {
+ public:
+  // Gets the start of the stack of the current thread.
+  static void* GetStackStart();
+
+  // Returns the current stack top. Works correctly with ASAN and SafeStack.
+  // GetCurrentStackPosition() should not be inlined, because it works on stack
+  // frames if it were inlined into a function with a huge stack frame it would
+  // return an address significantly above the actual current stack position.
+  static V8_NOINLINE void* GetCurrentStackPosition();
+
+  // Translates an ASAN-based slot to a real stack slot if necessary.
+  static void* GetStackSlot(void* slot);
+};
+
 }  // namespace base
 }  // namespace v8
 
