@@ -16,6 +16,24 @@
       "revId": "1d4560892a654d0109826d87417c682ddd2e5a7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6a08e7d_29337efe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-03-26T11:47:43Z",
+      "side": 1,
+      "message": "This seems to have been introduced automatically based on my local branch name (fix2). I already removed it once, but this seems to be reintroduced on every upload. Will remove it.",
+      "parentUuid": "bf539d13_83f723ea",
+      "revId": "1d4560892a654d0109826d87417c682ddd2e5a7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
