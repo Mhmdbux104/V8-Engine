@@ -93,5 +93,7 @@ void OS::AdjustSchedulingParams() {
 #endif
 }
 
+void* GetStackStart() { return pthread_get_stackaddr_np(pthread_self()); }
+
 }  // namespace base
 }  // namespace v8

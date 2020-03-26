@@ -407,6 +407,8 @@ class V8_BASE_EXPORT Thread {
   DISALLOW_COPY_AND_ASSIGN(Thread);
 };
 
+V8_EXPORT_PRIVATE void* GetStackStart();
+
 }  // namespace base
 }  // namespace v8
 
