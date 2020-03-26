@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ee8fc68_4bb14da9",
+        "filename": "test/mjsunit/wasm/asm-wasm-f32.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-03-26T06:37:42Z",
+      "side": 1,
+      "message": "Nit: Maybe we should change all of these to be decimal instead of a mix of hex and decimal? \n\nLooks like the older set of sequences has some duplicates -  was checking for both 2147483647, and 0x7FFFFFFF which are the same value, which would have been otherwise easy to spot. \n\nAlso maybe leave in 0xfffffff{d/e}?",
+      "revId": "f05a2c8ea866158ab0a00ac83f3bbc83701625b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
