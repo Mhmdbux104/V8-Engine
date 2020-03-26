@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dcd6505_7ffeb5ec",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1495,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-26T12:04:51Z",
+      "side": 1,
+      "message": "nit - I think we can drop the newlines here and below (I\u0027m fine with leaving them though if you prefer).",
+      "revId": "8a76503cc280e12cb804f0a74a9433caba6ffb64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
