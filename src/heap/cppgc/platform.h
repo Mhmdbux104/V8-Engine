@@ -12,6 +12,9 @@ namespace internal {
 
 PageAllocator* GetPageAllocator();
 
+// Gets the start of the stack of the current thread.
+void* GetStackStart();
+
 }  // namespace internal
 }  // namespace cppgc
 
