@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "cd8ff5fb_eb219ff2",
+        "filename": "include/cppgc/api-constants.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-26T19:19:51Z",
+      "side": 1,
+      "message": "I removed the mixin parts for now as they were not complete in this CL. This means the constant is gone until we introduce the mixin.",
+      "parentUuid": "84376334_67b5a66c",
+      "range": {
+        "startLine": 27,
+        "startChar": 24,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "5e91cc4cac49664b4db79db277871cdec6e385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0d05b76_13aa54ac",
         "filename": "include/cppgc/garbage-collected.h",
         "patchSetId": 17
