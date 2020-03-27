@@ -52,6 +52,24 @@
       "revId": "ed1b2341939ad4ee0056951d24422abba25c81a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd37d850_74978773",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-27T23:08:35Z",
+      "side": 1,
+      "message": "Yes, it works. Thanks!",
+      "parentUuid": "abccf6b4_694eb5e9",
+      "revId": "ed1b2341939ad4ee0056951d24422abba25c81a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
