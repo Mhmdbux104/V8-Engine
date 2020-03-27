@@ -215,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "c5049d11_3a362ed4",
+        "filename": "include/cppgc/api-constants.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2020-03-27T08:50:16Z",
+      "side": 1,
+      "message": "Hmm, exposing that is not great. Let\u0027s figure out what we can do when we introduce mixin later.",
+      "parentUuid": "cd8ff5fb_eb219ff2",
+      "range": {
+        "startLine": 27,
+        "startChar": 24,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "5e91cc4cac49664b4db79db277871cdec6e385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0d05b76_13aa54ac",
         "filename": "include/cppgc/garbage-collected.h",
         "patchSetId": 17
