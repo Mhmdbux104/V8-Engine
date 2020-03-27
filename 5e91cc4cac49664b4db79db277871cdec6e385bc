@@ -239,6 +239,30 @@
     },
     {
       "key": {
+        "uuid": "119fbb96_866bd9dd",
+        "filename": "include/cppgc/api-constants.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-27T09:03:13Z",
+      "side": 1,
+      "message": "Exposing is never great but the API is the last point throughout the call graph where we have this information directly available.\n\nThe alternative is passing on whether we allocate a mixin structure and only have a DCHECK in the backend. We could put this on GCInfo which would allow more dynamic checking, but also means that we likely will never get rid of the 4th field if we merge bits into pointers.",
+      "parentUuid": "c5049d11_3a362ed4",
+      "range": {
+        "startLine": 27,
+        "startChar": 24,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "5e91cc4cac49664b4db79db277871cdec6e385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0d05b76_13aa54ac",
         "filename": "include/cppgc/garbage-collected.h",
         "patchSetId": 17
