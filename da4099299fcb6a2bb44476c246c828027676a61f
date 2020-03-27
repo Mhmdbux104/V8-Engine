@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9814a7f_4fbac24f",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1402,
+      "author": {
+        "id": 1177474
+      },
+      "writtenOn": "2020-03-27T16:28:54Z",
+      "side": 1,
+      "message": "This line seems to cause a problem on ARM64 Windows systems (__readgsqword is an x64-only function). I\u0027m trying to find an alternative.",
+      "range": {
+        "startLine": 1402,
+        "startChar": 33,
+        "endLine": 1402,
+        "endChar": 46
+      },
+      "revId": "da4099299fcb6a2bb44476c246c828027676a61f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
