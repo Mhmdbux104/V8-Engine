@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "437af8cb_0ef39b36",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2274,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-27T17:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0675c2b6_aafc0392",
+      "range": {
+        "startLine": 2273,
+        "startChar": 4,
+        "endLine": 2274,
+        "endChar": 27
+      },
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fd61475_5e5617ce",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 5
@@ -60,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "1c13a97e_8c9ec2eb",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2286,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-27T17:26:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d215e47b_b7126555",
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87eb7b2c_872d0e01",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 5
@@ -83,6 +125,30 @@
     },
     {
       "key": {
+        "uuid": "92efe41e_862836e4",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2288,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-27T17:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87eb7b2c_872d0e01",
+      "range": {
+        "startLine": 2287,
+        "startChar": 4,
+        "endLine": 2288,
+        "endChar": 27
+      },
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "657f848f_6ace4504",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 5
@@ -97,6 +163,24 @@
       "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25255e3d_ed78bde1",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-27T17:26:35Z",
+      "side": 1,
+      "message": "yes, I don\u0027t want to cast and pass to WasmInstanceObject::GetGlobalNameOrNull",
+      "parentUuid": "657f848f_6ace4504",
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -120,6 +204,30 @@
       "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "411591d4_8bc0d8f0",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-27T17:26:35Z",
+      "side": 1,
+      "message": "Ah, I got it now. I thought one line wouldn\u0027t need braces.",
+      "parentUuid": "6d34cc2a_03c43857",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 58
+      },
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -175,6 +283,24 @@
     },
     {
       "key": {
+        "uuid": "8af3186c_6f8207d4",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-27T17:26:35Z",
+      "side": 1,
+      "message": "ACK, I think we can land this CL and potentially have follow-up CL to fix when we agree on the design doc.",
+      "parentUuid": "a6a0e9b1_6b411fc6",
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46d408c6_ef6fa210",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 5
@@ -189,6 +315,24 @@
       "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddfeb2ec_853c01d9",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-27T17:26:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "46d408c6_ef6fa210",
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +353,24 @@
     },
     {
       "key": {
+        "uuid": "ea5c445e_adddbb68",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1539,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-27T17:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a82d602_455ef19e",
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f74efc58_2f723218",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 5
@@ -223,6 +385,24 @@
       "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd2a18c1_f1609ee7",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-27T17:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f74efc58_2f723218",
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -246,6 +426,30 @@
       "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f75fdb3_90a5b307",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-27T17:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "635054b0_367c91c8",
+      "range": {
+        "startLine": 572,
+        "startChar": 6,
+        "endLine": 572,
+        "endChar": 60
+      },
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -284,6 +488,24 @@
     },
     {
       "key": {
+        "uuid": "f4504a82_94a1d531",
+        "filename": "test/inspector/debugger/wasm-global-names-expected.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-27T17:26:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7272f3b7_47fb3eb8",
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ccae57b_dc01fd4d",
         "filename": "test/inspector/debugger/wasm-global-names.js",
         "patchSetId": 5
@@ -304,6 +526,30 @@
       "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52584613_88967fb3",
+        "filename": "test/inspector/debugger/wasm-global-names.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-27T17:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ccae57b_dc01fd4d",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -330,6 +576,30 @@
     },
     {
       "key": {
+        "uuid": "45701262_c7d85454",
+        "filename": "test/inspector/debugger/wasm-global-names.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-27T17:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64cd395d_4d83d9f4",
+      "range": {
+        "startLine": 6,
+        "startChar": 35,
+        "endLine": 6,
+        "endChar": 47
+      },
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d8048f1_74585efd",
         "filename": "test/inspector/debugger/wasm-global-names.js",
         "patchSetId": 5
@@ -350,6 +620,30 @@
       "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ae0c2ca_682a2c21",
+        "filename": "test/inspector/debugger/wasm-global-names.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-03-27T17:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d8048f1_74585efd",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 5
+      },
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
