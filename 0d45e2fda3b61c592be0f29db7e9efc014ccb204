@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e52aace5_f0c7bc21",
+        "filename": "src/profiler/strings-storage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-03-27T14:08:22Z",
+      "side": 1,
+      "message": "Ah it\u0027s unfortunate we need to remove the DCHECK to test this. It would be good to have this coverage for fuzzers. Maybe you can try using a death test if dchecks are enabled? https://github.com/google/googletest/blob/master/googletest/docs/advanced.md#death-tests",
+      "range": {
+        "startLine": 115,
+        "startChar": 7,
+        "endLine": 115,
+        "endChar": 12
+      },
+      "revId": "0d45e2fda3b61c592be0f29db7e9efc014ccb204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
