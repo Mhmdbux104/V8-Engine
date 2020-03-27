@@ -22,6 +22,30 @@
       "revId": "0d45e2fda3b61c592be0f29db7e9efc014ccb204",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aee96a7_7d8b4ad5",
+        "filename": "src/profiler/strings-storage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-03-27T21:19:02Z",
+      "side": 1,
+      "message": "Sounds good, done.",
+      "parentUuid": "e52aace5_f0c7bc21",
+      "range": {
+        "startLine": 115,
+        "startChar": 7,
+        "endLine": 115,
+        "endChar": 12
+      },
+      "revId": "0d45e2fda3b61c592be0f29db7e9efc014ccb204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
