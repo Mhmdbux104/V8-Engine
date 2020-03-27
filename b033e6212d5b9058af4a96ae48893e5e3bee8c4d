@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "045060d4_84164ef6",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-03-27T14:37:41Z",
+      "side": 1,
+      "message": "Could you extend this comment to mention that this only works because of DeadCodeElimination::ReduceEffectPhi preventing Unreachable from going into an effect-phi.\nAlso, there might be a TODO to extend this if we need the ability to mark control flow as unreachable late in the pipeine.",
+      "revId": "b033e6212d5b9058af4a96ae48893e5e3bee8c4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23fcd13c_14814e45",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-03-27T14:37:41Z",
+      "side": 1,
+      "message": "nit: I consider\n  blocks.count(predecessor) \u003d\u003d 0\n\nmore readable.",
+      "range": {
+        "startLine": 316,
+        "startChar": 10,
+        "endLine": 316,
+        "endChar": 50
+      },
+      "revId": "b033e6212d5b9058af4a96ae48893e5e3bee8c4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
