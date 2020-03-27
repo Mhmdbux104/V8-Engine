@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "886f7df1_2aa8b7e4",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-27T09:37:34Z",
+      "side": 1,
+      "message": "nit: Since we support C++14, you could simplify a bit further with std::remove_const_t, but technically it shouldn\u0027t be required.",
+      "revId": "24c7f6972d0abb908f7bbf39918522b2b33c9e04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
