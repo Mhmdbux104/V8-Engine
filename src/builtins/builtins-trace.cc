@@ -88,8 +88,13 @@ class JsonTraceValue : public ConvertableToTraceFormat {
 
 const uint8_t* GetCategoryGroupEnabled(Isolate* isolate,
                                        Handle<String> string) {
+#if defined(V8_USE_PERFETTO)
+  // TODO(skyostil): Implement.
+  return nullptr;
+#else
   MaybeUtf8 category(isolate, string);
   return TRACE_EVENT_API_GET_CATEGORY_GROUP_ENABLED(*category);
+#endif
 }
 
 #undef MAX_STACK_LENGTH
@@ -178,7 +183,10 @@ BUILTIN(Trace) {
     std::unique_ptr<JsonTraceValue> traced_value;
     traced_value.reset(
         new JsonTraceValue(isolate, Handle<String>::cast(result)));
+#if !defined(V8_USE_PERFETTO)
+    // TODO(skyostil): Implement for Perfetto
     tracing::SetTraceValue(std::move(traced_value), &arg_type, &arg_value);
+#endif
     num_args++;
   }
 

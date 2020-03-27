@@ -1573,7 +1573,10 @@ v8_source_set("v8_initializers") {
     "test/cctest:*",
   ]
 
-  deps = [ ":torque_generated_initializers" ]
+  deps = [
+    ":torque_generated_initializers",
+    ":v8_base_without_compiler",
+  ]
 
   sources = [
     ### gcmole(all) ###
@@ -2040,6 +2043,30 @@ group("v8_compiler_for_mksnapshot") {
   } else {
     deps = [ ":v8_compiler" ]
   }
+}
+
+# The Perfetto tracing library (if enabled).
+v8_component("v8_tracing") {
+  configs = [ ":v8_tracing_config" ]
+  public_configs = [ ":v8_tracing_config" ]
+  if (v8_use_perfetto) {
+    public_configs += [ "//third_party/perfetto/gn:public_config" ]
+    deps = [
+      "//third_party/perfetto/src/trace_processor:export_json",
+      "//third_party/perfetto/src/trace_processor:storage_minimal",
+      "//third_party/perfetto/src/tracing:client_api",
+      "//third_party/perfetto/src/tracing/core",
+
+      # TODO(skyostil): Support non-POSIX platforms.
+      "//third_party/perfetto/src/tracing:in_process_backend",
+      "//third_party/perfetto/src/tracing:platform_posix",
+    ]
+  }
+
+  sources = [
+    "src/tracing/trace-categories.cc",
+    "src/tracing/trace-categories.h",
+  ]
 }
 
 v8_source_set("v8_base_without_compiler") {
@@ -3506,6 +3533,10 @@ v8_source_set("v8_base_without_compiler") {
     ]
     deps += [ "src/third_party/vtune:v8_vtune_trace_mark" ]
   }
+
+  if (v8_use_perfetto) {
+    sources -= [ "//base/trace_event/common/trace_event_common.h" ]
+  }
 }
 
 group("v8_base") {
@@ -3869,19 +3900,23 @@ v8_component("v8_libplatform") {
     ":v8_headers",
     ":v8_libbase",
   ]
+
   if (v8_use_perfetto) {
+    sources -= [
+      "src/libplatform/tracing/trace-buffer.cc",
+      "src/libplatform/tracing/trace-buffer.h",
+      "src/libplatform/tracing/trace-object.cc",
+      "src/libplatform/tracing/trace-writer.cc",
+      "src/libplatform/tracing/trace-writer.h",
+    ]
     sources += [
-      "src/libplatform/tracing/json-trace-event-listener.cc",
-      "src/libplatform/tracing/json-trace-event-listener.h",
       "src/libplatform/tracing/trace-event-listener.cc",
       "src/libplatform/tracing/trace-event-listener.h",
     ]
+    public_deps = [ ":v8_tracing" ]
     deps += [
+      # TODO(skyostil): Switch TraceEventListener to protozero.
       "//third_party/perfetto/protos/perfetto/trace:lite",
-      "//third_party/perfetto/protos/perfetto/trace/chrome:minimal_complete_lite",
-      "//third_party/perfetto/protos/perfetto/trace/chrome:zero",
-      "//third_party/perfetto/src/tracing:client_api",
-      "//third_party/perfetto/src/tracing:platform_posix",
     ]
   }
 }
@@ -4322,10 +4357,6 @@ v8_executable("d8") {
 
   if (v8_enable_vtunejit) {
     deps += [ "src/third_party/vtune:v8_vtune" ]
-  }
-
-  if (v8_use_perfetto) {
-    deps += [ "//third_party/perfetto/src/tracing:in_process_backend" ]
   }
 }
 
