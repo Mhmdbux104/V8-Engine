@@ -756,7 +756,18 @@ bool Deserializer::ReadData(TSlot current, TSlot limit,
       SIXTEEN_CASES(kFixedRawData)
       SIXTEEN_CASES(kFixedRawData + 16) {
         int size_in_tagged = data - kFixedRawDataStart;
-        source_.CopyRaw(current.ToVoidPtr(), size_in_tagged * kTaggedSize);
+        int size = size_in_tagged * kTaggedSize;
+        Address addr = current.address();
+        // When slot size is bigger than the tagged size the CopyRaw() works
+        // properly only for one value in both little- and big-endian cases.
+        DCHECK_IMPLIES(kTaggedSize != TSlot::kSlotDataSize,
+                       size_in_tagged == 1);
+#ifdef V8_TARGET_BIG_ENDIAN
+        addr += (size < static_cast<int>(TSlot::kSlotDataSize))
+                    ? TSlot::kSlotDataSize - size
+                    : 0;
+#endif
+        source_.CopyRaw(reinterpret_cast<void*>(addr), size);
         current += size_in_tagged;
         break;
       }
