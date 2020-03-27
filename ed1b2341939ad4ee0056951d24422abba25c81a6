@@ -34,6 +34,24 @@
       "revId": "ed1b2341939ad4ee0056951d24422abba25c81a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abccf6b4_694eb5e9",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-27T17:35:56Z",
+      "side": 1,
+      "message": "You shouldn\u0027t have to change anything, the operator already exists and is basically a no-op. If you remove the effect and control arguments in the line above, does it not work?",
+      "parentUuid": "90197f1f_e687839c",
+      "revId": "ed1b2341939ad4ee0056951d24422abba25c81a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
