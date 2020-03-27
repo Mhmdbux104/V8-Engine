@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6ba6d200_a53fd432",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-27T08:48:38Z",
+      "side": 1,
+      "message": "Simplification: Done\n\nWidening contract: We had issues in the past where we misused the trait on incomplete types which we should prohibit. Example: We tried having specializations in Member\u003cT\u003e write barrier and missed that T could be incomplete and this restriction caught it.",
+      "parentUuid": "ff03c37a_252275e2",
+      "revId": "f6feb5c6787ee8dff6bc5a17a00090c5c013bbb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cdb07198_ce819b5d",
         "filename": "include/cppgc/heap.h",
         "patchSetId": 21
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "13ea17a6_5aa2dc10",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-27T08:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdb07198_ce819b5d",
+      "range": {
+        "startLine": 17,
+        "startChar": 9,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "f6feb5c6787ee8dff6bc5a17a00090c5c013bbb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b7f0658_2312921c",
         "filename": "include/cppgc/heap.h",
         "patchSetId": 21
@@ -53,6 +95,24 @@
       "writtenOn": "2020-03-27T02:50:31Z",
       "side": 1,
       "message": "Would it be possible to keep the ctor protected?",
+      "revId": "f6feb5c6787ee8dff6bc5a17a00090c5c013bbb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d997ba49_cc4d0e4e",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-27T08:48:38Z",
+      "side": 1,
+      "message": "That would allow others to subclass Heap as well which we want to prohibit.\n\n(Used PassKey idiom before.)",
+      "parentUuid": "1b7f0658_2312921c",
       "revId": "f6feb5c6787ee8dff6bc5a17a00090c5c013bbb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
