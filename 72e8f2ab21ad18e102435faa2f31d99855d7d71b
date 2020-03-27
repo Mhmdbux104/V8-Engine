@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fd61475_5e5617ce",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2286,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-03-27T07:14:59Z",
+      "side": 1,
+      "message": "This is very similar to the code for the function names. Since the names map has different types it\u0027s difficult to merge though. Adding this comment anyway, maybe we can come up with a different solution.",
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "657f848f_6ace4504",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-03-27T07:14:59Z",
+      "side": 1,
+      "message": "Is there a reason to change to uint32_t? As far as I can see globals.size() returns a size_t.",
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44b0cddd_e27eda8d",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-03-27T07:14:59Z",
+      "side": 1,
+      "message": "See comment below.",
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99580d3c_8bb31de9",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-03-27T07:14:59Z",
+      "side": 1,
+      "message": "Even if any of the names (module, field) are not set, we still create a name for the global. This follows the wabt naming scheme, i.e. if it\u0027s an exported global and the field name is not set, it normally is named \"$\" on the front-end (oddity, see design doc for more info). Z, Clemens, while on the front-end side we at least generate the \"$\" on the back-end side there would be no name at all. I\u0027ve added a comment on the design doc, maybe we can discuss it there.\n\n(This is also the case for generated names from imports, i.e. names in wabt can actually just be called \"$.\")",
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46d408c6_ef6fa210",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-03-27T07:14:59Z",
+      "side": 1,
+      "message": "Depending on how we decide to do things on the back-end side (see comment above), we normally should check if it\u0027s an export/import and then generate the name.",
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "578f8b9d_bdfb3b19",
+        "filename": "test/inspector/debugger/wasm-global-names-expected.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-03-27T07:14:59Z",
+      "side": 1,
+      "message": "Sorry, I missed this in the previous CL: we need to make sure that the generated names are valid. The front-end (as does wabt) replaces invalid symbols with an underscore. We should do the same here and also add a test for it. For the functions, we\u0027d need a follow-up to patch that too. Valid identifiers are described here: https://webassembly.github.io/spec/core/text/values.html#text-id",
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
