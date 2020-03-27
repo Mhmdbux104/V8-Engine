@@ -2073,7 +2073,6 @@ void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
     FeedbackSource source(feedback_vector(), slot);
     ProcessedFeedback const& feedback =
         broker()->ProcessFeedbackForCall(source);
-    if (BailoutOnUninitialized(feedback)) return;
 
     if (!feedback.IsInsufficient()) {
       // Incorporate feedback into hints copy to simplify processing.
