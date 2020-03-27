@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "99918207_ad153df9",
+        "filename": "include/cppgc/allocation.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-27T02:50:31Z",
+      "side": 1,
+      "message": "I think you could have just privately inherit from MakeGarbageCollectedTraitInternal to prohibit transitive accessibility.",
+      "parentUuid": "02e1e536_b3fbf65f",
+      "range": {
+        "startLine": 33,
+        "startChar": 15,
+        "endLine": 33,
+        "endChar": 23
+      },
+      "revId": "5e91cc4cac49664b4db79db277871cdec6e385bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2fe093e8_c22bfaa9",
         "filename": "include/cppgc/api-constants.h",
         "patchSetId": 17
