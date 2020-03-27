@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8945dedf_96f34b25",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-03-27T16:44:45Z",
+      "side": 1,
+      "message": "Yes, I think filtering out deprecated maps or updating them based on a flag in ExtractMapsAndHandlers would be good. I will try to get some numbers (Octane, v8.runtime_stats, Jetstream) for both cases.\n\nhandlers-\u003esize() and receiver_maps-\u003esize() can differ by at most 2. We can add upto 2 maps: the incoming receiver_map and the new_receiver_map obtained after adding the element.",
+      "parentUuid": "abbb5f7a_f11207b7",
+      "revId": "0b1b793c01394808c04b09ef55a83856d77e61d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7c994b61_edb4527d",
         "filename": "src/ic/ic.cc",
         "patchSetId": 2
