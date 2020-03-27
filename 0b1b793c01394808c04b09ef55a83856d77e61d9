@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "abbb5f7a_f11207b7",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-03-27T10:23:54Z",
+      "side": 1,
+      "message": "I guess this can be limited to handlers-\u003esize()? I guess handlers-\u003esize() and receiver_maps-\u003esize() should be off by 1 max?\nWe should DCHECK(!deprecated) the diff I guess though.\n\nShould ExtractMapsAndHandlers perhaps have a flag to filter out deprecated maps rather than erasing them later?\n\nOr should we TryUpdate deprecated maps to match what the optimizing compiler does; to avoid losing maps? That could possibly also be done around there and could be unified across compiler and IC. I guess we should measure to make a decision.",
+      "revId": "0b1b793c01394808c04b09ef55a83856d77e61d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7c994b61_edb4527d",
         "filename": "src/ic/ic.cc",
         "patchSetId": 2
@@ -13,6 +30,41 @@
       "writtenOn": "2020-03-26T20:52:11Z",
       "side": 1,
       "message": "I think it might be cleaner if ExtractMapsAndHandlers returns a vector of pairs of maps and handlers to make it less error prone. Happy to do that in this cl if it isn\u0027t considered too much refactoring. I can leave a TODO and address it later too. Any other suggestions?",
+      "revId": "0b1b793c01394808c04b09ef55a83856d77e61d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcb448c0_6a8054b8",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-03-27T10:23:54Z",
+      "side": 1,
+      "message": "A single list would surely be more efficient. I think it would be fine to do the refactoring.",
+      "parentUuid": "7c994b61_edb4527d",
+      "revId": "0b1b793c01394808c04b09ef55a83856d77e61d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24a1bf8b_0b00b3cf",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-03-27T10:23:54Z",
+      "side": 1,
+      "message": "Isn\u0027t the old_handler going to be the same as the new handler in many cases? Not recomputing if possible would avoid churn... Doesn\u0027t need to be done in this CL though since it might be complex to check.",
       "revId": "0b1b793c01394808c04b09ef55a83856d77e61d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
