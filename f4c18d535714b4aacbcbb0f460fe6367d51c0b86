@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19c0e42f_0adfe151",
+        "filename": "tools/heap-stats/trace-file-reader.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-03-27T09:54:23Z",
+      "side": 1,
+      "message": "I think this is unused.",
+      "revId": "f4c18d535714b4aacbcbb0f460fe6367d51c0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7e318b8_f3f6f775",
+        "filename": "tools/heap-stats/trace-file-reader.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-03-27T09:54:23Z",
+      "side": 1,
+      "message": "While we\u0027re at it: console.error ?",
+      "revId": "f4c18d535714b4aacbcbb0f460fe6367d51c0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
