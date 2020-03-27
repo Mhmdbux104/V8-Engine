@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8c0caaf_c4cf8b7a",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-27T15:28:34Z",
+      "side": 1,
+      "message": "This operator takes no effect and control input, I\u0027d be surprised if this works.",
+      "revId": "ed1b2341939ad4ee0056951d24422abba25c81a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
