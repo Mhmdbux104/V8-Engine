@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "0675c2b6_aafc0392",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2274,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-27T07:59:12Z",
+      "side": 1,
+      "message": "nit: A switch with a single case would better be an if. Or even better a negated if:\nif (imp.kind !\u003d kExternalGlobal) continue;",
+      "range": {
+        "startLine": 2273,
+        "startChar": 4,
+        "endLine": 2274,
+        "endChar": 27
+      },
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0fd61475_5e5617ce",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 5
@@ -19,6 +42,47 @@
     },
     {
       "key": {
+        "uuid": "d215e47b_b7126555",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2286,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-27T07:59:12Z",
+      "side": 1,
+      "message": "Since the code is quite simple (and short), I think it\u0027s OK to have this separate.",
+      "parentUuid": "0fd61475_5e5617ce",
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87eb7b2c_872d0e01",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2288,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-27T07:59:12Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 2287,
+        "startChar": 4,
+        "endLine": 2288,
+        "endChar": 27
+      },
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "657f848f_6ace4504",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 5
@@ -30,6 +94,29 @@
       "writtenOn": "2020-03-27T07:14:59Z",
       "side": 1,
       "message": "Is there a reason to change to uint32_t? As far as I can see globals.size() returns a size_t.",
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d34cc2a_03c43857",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-27T07:59:12Z",
+      "side": 1,
+      "message": "This would need braces, since it\u0027s a separate line. You can easily avoid this though by just using \"return {};\".",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 58
+      },
       "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +157,24 @@
     },
     {
       "key": {
+        "uuid": "a6a0e9b1_6b411fc6",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-27T07:59:12Z",
+      "side": 1,
+      "message": "Thanks for bringing this up. This looks more like a front-end issue to me, so I would be fine with landing this CL and fixing the \"$\" and \"$.\" names in the front-end (i.e. avoiding such names there).",
+      "parentUuid": "99580d3c_8bb31de9",
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46d408c6_ef6fa210",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 5
@@ -87,6 +192,63 @@
     },
     {
       "key": {
+        "uuid": "1a82d602_455ef19e",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1539,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-27T07:59:12Z",
+      "side": 1,
+      "message": "This if body needs braces, since it\u0027s in a separate line.",
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f74efc58_2f723218",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-27T07:59:12Z",
+      "side": 1,
+      "message": "Just \"std::string global_name;\".",
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "635054b0_367c91c8",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-27T07:59:12Z",
+      "side": 1,
+      "message": "Please skip the names of these first two arguments, as the surrounding code does. The names don\u0027t add anything, so they can be omitted according to the style guide.",
+      "range": {
+        "startLine": 572,
+        "startChar": 6,
+        "endLine": 572,
+        "endChar": 60
+      },
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "578f8b9d_bdfb3b19",
         "filename": "test/inspector/debugger/wasm-global-names-expected.txt",
         "patchSetId": 5
@@ -98,6 +260,93 @@
       "writtenOn": "2020-03-27T07:14:59Z",
       "side": 1,
       "message": "Sorry, I missed this in the previous CL: we need to make sure that the generated names are valid. The front-end (as does wabt) replaces invalid symbols with an underscore. We should do the same here and also add a test for it. For the functions, we\u0027d need a follow-up to patch that too. Valid identifiers are described here: https://webassembly.github.io/spec/core/text/values.html#text-id",
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7272f3b7_47fb3eb8",
+        "filename": "test/inspector/debugger/wasm-global-names-expected.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-27T07:59:12Z",
+      "side": 1,
+      "message": "This depends on whether we treat the names as \"names\" or \"identifiers\". In disassembly, the \"identifier\" definition makes sense, but in scope views this is less obvious IMO.\nLet\u0027s discuss this on the design doc, and potentially implement it in a follow-up CL.",
+      "parentUuid": "578f8b9d_bdfb3b19",
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ccae57b_dc01fd4d",
+        "filename": "test/inspector/debugger/wasm-global-names.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-27T07:59:12Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64cd395d_4d83d9f4",
+        "filename": "test/inspector/debugger/wasm-global-names.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-27T07:59:12Z",
+      "side": 1,
+      "message": "\"global names\".",
+      "range": {
+        "startLine": 6,
+        "startChar": 35,
+        "endLine": 6,
+        "endChar": 47
+      },
+      "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d8048f1_74585efd",
+        "filename": "test/inspector/debugger/wasm-global-names.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-27T07:59:12Z",
+      "side": 1,
+      "message": "Please move this initialization code out of the async function.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 5
+      },
       "revId": "72e8f2ab21ad18e102435faa2f31d99855d7d71b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
