@@ -16,6 +16,24 @@
       "revId": "24c7f6972d0abb908f7bbf39918522b2b33c9e04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "817782fa_ce34b373",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-27T10:03:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "886f7df1_2aa8b7e4",
+      "revId": "24c7f6972d0abb908f7bbf39918522b2b33c9e04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
