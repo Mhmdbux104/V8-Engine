@@ -62,12 +62,12 @@ wasm::WasmCompilationResult ExecuteInterpreterEntryCompilation(
 // type of the target function/callable and whether the signature matches the
 // argument arity.
 enum class WasmImportCallKind : uint8_t {
-  kLinkError,                      // static WASM->WASM type error
-  kRuntimeTypeError,               // runtime WASM->JS type error
-  kWasmToCapi,                     // fast WASM->C-API call
-  kWasmToWasm,                     // fast WASM->WASM call
-  kJSFunctionArityMatch,           // fast WASM->JS call
-  kJSFunctionArityMismatch,        // WASM->JS, needs adapter frame
+  kLinkError,                // static WASM->WASM type error
+  kRuntimeTypeError,         // runtime WASM->JS type error
+  kWasmToCapi,               // fast WASM->C-API call
+  kWasmToWasm,               // fast WASM->WASM call
+  kJSFunctionArityMatch,     // fast WASM->JS call
+  kJSFunctionArityMismatch,  // WASM->JS, needs adapter frame
   // Math functions imported from JavaScript that are intrinsified
   kFirstMathIntrinsic,
   kF64Acos = kFirstMathIntrinsic,
@@ -94,6 +94,8 @@ enum class WasmImportCallKind : uint8_t {
   kF32Sqrt,
   kF32ConvertF64,
   kLastMathIntrinsic = kF32ConvertF64,
+  // Use builtin stub to directly call JS binding code in embedder.
+  kWasmToApiMethod,
   // For everything else, there's the call builtin.
   kUseCallBuiltin
 };
