@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0786cd4e_bf3545d4",
+        "filename": "tools/clusterfuzz/v8_suppressions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-03-28T12:49:38Z",
+      "side": 1,
+      "message": "This is an iterator now in python3. We use it twice below. I\u0027ll maybe think about how to make this a pure iterator implementation at some point.",
+      "range": {
+        "startLine": 193,
+        "startChar": 16,
+        "endLine": 193,
+        "endChar": 22
+      },
+      "revId": "166d390711a59c676cae6b897dd0445cf949bfa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
