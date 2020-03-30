@@ -168,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "96319090_fb9ad08e",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-30T11:59:23Z",
+      "side": 1,
+      "message": "I think you can get the same thing by making BasicStrongMember and BasicWeakMember into classes that inherit from BasicMember instead of using using. Then they will still be different types, and you won\u0027t need to pass tags around.",
+      "parentUuid": "d5bdf199_f4c93818",
+      "range": {
+        "startLine": 51,
+        "startChar": 28,
+        "endLine": 51,
+        "endChar": 39
+      },
+      "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30e24ad5_d08d6105",
         "filename": "include/cppgc/member.h",
         "patchSetId": 6
@@ -212,6 +236,30 @@
       "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c0f3822_32276421",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-30T11:59:23Z",
+      "side": 1,
+      "message": "So yes, you rely on the implicit cast happening when you call operator\u003d instead of when you assign to raw. That\u0027s fine.",
+      "parentUuid": "7a2fb533_ac72f75f",
+      "range": {
+        "startLine": 84,
+        "startChar": 15,
+        "endLine": 84,
+        "endChar": 24
+      },
+      "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -356,6 +404,30 @@
     },
     {
       "key": {
+        "uuid": "0e8b78a5_deca6308",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-30T11:59:23Z",
+      "side": 1,
+      "message": "In that case, I would rather split AsAtomicPtr to a separate file so that we can use it here. I think that\u0027s preferable to having the explicit casts everywhere.",
+      "parentUuid": "b6fc5936_9d9c0394",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 20
+      },
+      "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62c47ac7_02a27bc8",
         "filename": "include/cppgc/member.h",
         "patchSetId": 6
@@ -403,6 +475,30 @@
     },
     {
       "key": {
+        "uuid": "74e1f48b_b78639f9",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-30T11:59:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3e718c22_a3be26f9",
+      "range": {
+        "startLine": 151,
+        "startChar": 25,
+        "endLine": 151,
+        "endChar": 39
+      },
+      "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c8d2482_33df6409",
         "filename": "test/unittests/heap/cppgc/member_unittests.cc",
         "patchSetId": 6
@@ -438,6 +534,30 @@
       "side": 1,
       "message": "The test tests exactly conversions between different Member types.",
       "parentUuid": "2c8d2482_33df6409",
+      "range": {
+        "startLine": 106,
+        "startChar": 5,
+        "endLine": 106,
+        "endChar": 32
+      },
+      "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b35b322d_f29af59e",
+        "filename": "test/unittests/heap/cppgc/member_unittests.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-30T11:59:23Z",
+      "side": 1,
+      "message": "What I meant is to have a type that inherits from GCed and then assign Member\u003cInheritFromGCed\u003e to Member\u003cGCed\u003e. This would go through a different code path than Member\u003cGCed\u003e\u003dMember\u003cGCed\u003e. The current test doesn\u0027t cover that.",
+      "parentUuid": "bea0b93d_c943a53d",
       "range": {
         "startLine": 106,
         "startChar": 5,
@@ -494,6 +614,30 @@
       "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "224ec918_24146bec",
+        "filename": "test/unittests/heap/cppgc/member_unittests.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-30T11:59:23Z",
+      "side": 1,
+      "message": "I misread the block below and assumed it also tested two equal objects. Never mind.",
+      "parentUuid": "113b0dff_19698d60",
+      "range": {
+        "startLine": 135,
+        "startChar": 5,
+        "endLine": 135,
+        "endChar": 17
+      },
+      "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

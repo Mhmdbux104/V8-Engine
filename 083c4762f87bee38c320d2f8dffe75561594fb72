@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67b76a70_0ec0700e",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-30T11:59:23Z",
+      "side": 1,
+      "message": "I would inline this method here and keep GetRawAtomic as Atomic since we will need it for tracing later (in the existing code we called it GetSafe to denote that it\u0027s thread-safe, but I\u0027m tied down to the name).",
+      "range": {
+        "startLine": 110,
+        "startChar": 26,
+        "endLine": 110,
+        "endChar": 43
+      },
+      "revId": "083c4762f87bee38c320d2f8dffe75561594fb72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
