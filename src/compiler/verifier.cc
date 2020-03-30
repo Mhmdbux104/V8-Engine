@@ -789,7 +789,7 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
     case IrOpcode::kJSConstruct:
     case IrOpcode::kJSConstructWithArrayLike:
     case IrOpcode::kJSConstructWithSpread:
-      CheckTypeIs(node, Type::Receiver());
+      CheckTypeIs(node, Type::Union(Type::Receiver(), Type::Undefined(), zone));
       break;
     case IrOpcode::kJSCallForwardVarargs:
     case IrOpcode::kJSCall:

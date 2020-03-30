@@ -1520,17 +1520,19 @@ Type Typer::Visitor::TypeJSCreateBlockContext(Node* node) {
 // JS other operators.
 
 Type Typer::Visitor::TypeJSConstructForwardVarargs(Node* node) {
-  return Type::Receiver();
+  return Type::Union(Type::Receiver(), Type::Undefined(), zone());
 }
 
-Type Typer::Visitor::TypeJSConstruct(Node* node) { return Type::Receiver(); }
+Type Typer::Visitor::TypeJSConstruct(Node* node) {
+  return Type::Union(Type::Receiver(), Type::Undefined(), zone());
+}
 
 Type Typer::Visitor::TypeJSConstructWithArrayLike(Node* node) {
-  return Type::Receiver();
+  return Type::Union(Type::Receiver(), Type::Undefined(), zone());
 }
 
 Type Typer::Visitor::TypeJSConstructWithSpread(Node* node) {
-  return Type::Receiver();
+  return Type::Union(Type::Receiver(), Type::Undefined(), zone());
 }
 
 Type Typer::Visitor::TypeJSObjectIsArray(Node* node) { return Type::Boolean(); }
