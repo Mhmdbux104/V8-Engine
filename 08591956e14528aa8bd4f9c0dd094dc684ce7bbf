@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66477a9c_39063415",
+        "filename": "include/cppgc/type_traits.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-03-30T13:09:00Z",
+      "side": 1,
+      "message": "This is okay for the transition period. But when the library is released, do we really want the user to be able to define custom types as weak? Ideally we restrict weakness only to WeakMember. I am not sure we can precisely specify what that means in general.",
+      "range": {
+        "startLine": 15,
+        "startChar": 7,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "08591956e14528aa8bd4f9c0dd094dc684ce7bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
