@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8dfa4cb6_5379f933",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-30T10:11:39Z",
+      "side": 1,
+      "message": "Following recent conversations, we can actually have \n\n  enum class WriteType { kInitialize, kUpdate }; \n  template \u003cWriteType\u003e\n  struct WriteBarrierPolicy {};\n\nand _always_ emit the write barrier in BasicMember. This would allow completely customizable barriers at some point.",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
