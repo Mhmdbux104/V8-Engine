@@ -46,6 +46,30 @@
       "revId": "08591956e14528aa8bd4f9c0dd094dc684ce7bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dd7a77f_3f80cff2",
+        "filename": "include/cppgc/type_traits.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-30T13:35:43Z",
+      "side": 1,
+      "message": "Can we use an alias template that refers to an internal Trait that mentions in a comment that users should not override it?\n\nThis way it would not be easily possible to extend it and it makes it clear that this is not intended.",
+      "parentUuid": "5d1ab9f5_8ea4dfbb",
+      "range": {
+        "startLine": 15,
+        "startChar": 7,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "08591956e14528aa8bd4f9c0dd094dc684ce7bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
