@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2f1b16af_2590690a",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-30T09:41:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd0fc5fd_dbf323db",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7bbeaad_c5dd42f7",
         "filename": "include/cppgc/member.h",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f93c033_d65fbfc6",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-30T09:41:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7bbeaad_c5dd42f7",
+      "range": {
+        "startLine": 43,
+        "startChar": 12,
+        "endLine": 43,
+        "endChar": 20
+      },
+      "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6735e397_c9dcc43a",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-30T09:41:16Z",
+      "side": 1,
+      "message": "Done. I planned the name to reflect the null object pattern, but it seems like it is more confusing.",
+      "parentUuid": "4ddf0ad3_6d05558f",
+      "range": {
+        "startLine": 47,
+        "startChar": 7,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a29e7998_3410f841",
         "filename": "include/cppgc/member.h",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2020-03-30T07:07:53Z",
       "side": 1,
       "message": "Can we already add the deleted tag which we will definitely need?",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 17
+      },
+      "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e85e915f_d89da560",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-30T09:41:16Z",
+      "side": 1,
+      "message": "hm, what do you mean by the deleted tag?",
+      "parentUuid": "a29e7998_3410f841",
       "range": {
         "startLine": 53,
         "startChar": 6,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "e3ab8fc3_8aef0744",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-30T09:41:16Z",
+      "side": 1,
+      "message": "cpplint complains about single parameter constructors being not explicit.",
+      "parentUuid": "667d6e97_47f7235b",
+      "range": {
+        "startLine": 60,
+        "startChar": 37,
+        "endLine": 60,
+        "endChar": 43
+      },
+      "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8535764f_e4a515e2",
         "filename": "include/cppgc/member.h",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "601ef6b2_5555072c",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-30T09:41:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8535764f_e4a515e2",
+      "range": {
+        "startLine": 159,
+        "startChar": 67,
+        "endLine": 159,
+        "endChar": 73
+      },
+      "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "463d5576_d4ff31d8",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-30T09:41:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4aa7f38_a61628aa",
+      "range": {
+        "startLine": 162,
+        "startChar": 3,
+        "endLine": 162,
+        "endChar": 9
+      },
+      "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e939f9c9_a61744c9",
         "filename": "include/cppgc/member.h",
         "patchSetId": 4
@@ -183,6 +351,30 @@
       "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "406dca66_e0d55ee9",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-30T09:41:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e939f9c9_a61744c9",
+      "range": {
+        "startLine": 179,
+        "startChar": 11,
+        "endLine": 179,
+        "endChar": 17
+      },
+      "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "0c06919b_576c96a4",
+        "filename": "src/heap/cppgc/member.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-30T09:41:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32e05e2d_d7f3e35a",
+      "range": {
+        "startLine": 12,
+        "startChar": 35,
+        "endLine": 12,
+        "endChar": 41
+      },
+      "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20df47f0_e5d0713a",
         "filename": "src/heap/cppgc/member_traits.h",
         "patchSetId": 4
@@ -220,6 +436,30 @@
       "writtenOn": "2020-03-30T07:07:53Z",
       "side": 1,
       "message": "Since those will always need a type T, they will not be of any use in the library, right?\n\nI\u0027d move them to some test utils file in the unittests directory.",
+      "range": {
+        "startLine": 17,
+        "startChar": 7,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e556a2e_d4db91d7",
+        "filename": "src/heap/cppgc/member_traits.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-30T09:41:16Z",
+      "side": 1,
+      "message": "I actually start thinking that we will probably need them to be public, since they will be used and specialized by WTF containers. Wdyt?",
+      "parentUuid": "20df47f0_e5d0713a",
       "range": {
         "startLine": 17,
         "startChar": 7,
