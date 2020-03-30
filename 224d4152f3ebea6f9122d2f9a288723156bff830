@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "d9608ef9_0c549248",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-30T09:50:28Z",
+      "side": 1,
+      "message": "We will need to support a \"deleted\" Member and WeakMember in addition to the cleared ones. That is required by existing data structures.",
+      "parentUuid": "e85e915f_d89da560",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 17
+      },
+      "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "667d6e97_47f7235b",
         "filename": "include/cppgc/member.h",
         "patchSetId": 4
@@ -234,6 +258,30 @@
       "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a9c9682_2d8c79aa",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-30T09:50:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e3ab8fc3_8aef0744",
+      "range": {
+        "startLine": 60,
+        "startChar": 37,
+        "endLine": 60,
+        "endChar": 43
+      },
+      "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -460,6 +508,30 @@
       "side": 1,
       "message": "I actually start thinking that we will probably need them to be public, since they will be used and specialized by WTF containers. Wdyt?",
       "parentUuid": "20df47f0_e5d0713a",
+      "range": {
+        "startLine": 17,
+        "startChar": 7,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e95faba6_beff10e1",
+        "filename": "src/heap/cppgc/member_traits.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-30T09:50:28Z",
+      "side": 1,
+      "message": "Then, we need to put them into the include/ directory. Wdyt about include/cppgc/type_traits.h?",
+      "parentUuid": "9e556a2e_d4db91d7",
       "range": {
         "startLine": 17,
         "startChar": 7,
