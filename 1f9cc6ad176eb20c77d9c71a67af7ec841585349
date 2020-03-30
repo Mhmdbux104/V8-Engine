@@ -192,6 +192,30 @@
     },
     {
       "key": {
+        "uuid": "e7918796_cdfc0754",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-30T12:29:20Z",
+      "side": 1,
+      "message": "I don\u0027t see any benefit of using inheritance here. Tags are only used once by ourselves when defining BasicStrongMember and BasicWeakMember. With inheritance, you would need to either duplicate or inherit constructors, which is boilerplate I initially wanted to avoid.",
+      "parentUuid": "96319090_fb9ad08e",
+      "range": {
+        "startLine": 51,
+        "startChar": 28,
+        "endLine": 51,
+        "endChar": 39
+      },
+      "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30e24ad5_d08d6105",
         "filename": "include/cppgc/member.h",
         "patchSetId": 6
@@ -428,6 +452,30 @@
     },
     {
       "key": {
+        "uuid": "5f6b01a2_81277e05",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-30T12:29:20Z",
+      "side": 1,
+      "message": "It\u0027s definitely preferable and will make things easier when we switch to C++20 😊\nI would avoid doing it in this CL, since it\u0027ll also require changes in HeapObjectHeader. Need to sync with Michi about it.",
+      "parentUuid": "0e8b78a5_deca6308",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 20
+      },
+      "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62c47ac7_02a27bc8",
         "filename": "include/cppgc/member.h",
         "patchSetId": 6
@@ -567,6 +615,30 @@
       "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aecdbaa_fbc3e80e",
+        "filename": "test/unittests/heap/cppgc/member_unittests.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-30T12:29:20Z",
+      "side": 1,
+      "message": "ah, thanks, that makes sense.",
+      "parentUuid": "b35b322d_f29af59e",
+      "range": {
+        "startLine": 106,
+        "startChar": 5,
+        "endLine": 106,
+        "endChar": 32
+      },
+      "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
