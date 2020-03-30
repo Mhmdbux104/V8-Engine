@@ -1,0 +1,209 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa6b8748_3a77ff96",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-30T19:03:14Z",
+      "side": 1,
+      "message": "Given that scratch1 is reloaded at line 581 anyway you could do \n  __ push(Operand(scratch1, EntryFrameConstants::kReceiverArgOffset));\nthere instead of dealing with xmm registers.",
+      "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3401b55_3544aa0e",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-30T19:03:14Z",
+      "side": 1,
+      "message": "(edi) or just drop the register name here and above (edx) to avoid confusion.",
+      "range": {
+        "startLine": 580,
+        "startChar": 39,
+        "endLine": 580,
+        "endChar": 44
+      },
+      "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "281098fe_f287574f",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-30T19:03:14Z",
+      "side": 1,
+      "message": "times_tagged_size here and in the old loop.",
+      "range": {
+        "startLine": 702,
+        "startChar": 37,
+        "endLine": 702,
+        "endChar": 62
+      },
+      "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3bd326d_699be59f",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1301,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-30T19:03:14Z",
+      "side": 1,
+      "message": "I\u0027d suggest to follow the x64 implementation pattern if it\u0027s possible.",
+      "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6105532_b39bf28d",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1329,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-30T19:03:14Z",
+      "side": 1,
+      "message": "If you inline these instructions into Generate_InterpreterPushArgs() then you could use PushArray() as in x64 implementation.",
+      "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acad4450_693792e9",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-30T19:03:14Z",
+      "side": 1,
+      "message": "Having a comment here would be nice.",
+      "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73788e2c_d7eb5173",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2129,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-30T19:03:14Z",
+      "side": 1,
+      "message": "times_tagged_size here and below",
+      "range": {
+        "startLine": 2129,
+        "startChar": 50,
+        "endLine": 2129,
+        "endChar": 75
+      },
+      "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ab49d38_1413b207",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2256,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-30T19:03:14Z",
+      "side": 1,
+      "message": "Aren\u0027t we pushing the same value here?",
+      "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5522ae51_ac9d59f5",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2413,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-30T19:03:14Z",
+      "side": 1,
+      "message": "Stack overflow check and the comment above could be hoisted out of #ifdef.",
+      "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb795fae_3d921f36",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2442,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-30T19:03:14Z",
+      "side": 1,
+      "message": "// Adjust effective number of arguments (eax contains the number of\n// arguments from the call not including receiver plus the number of\n// [[BoundArguments]]).",
+      "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "496f142d_b75fe143",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2822,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-30T19:03:14Z",
+      "side": 1,
+      "message": "// Restore new.target",
+      "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
