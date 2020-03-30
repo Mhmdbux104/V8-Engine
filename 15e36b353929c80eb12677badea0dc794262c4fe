@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e5053478_a35f537c",
+        "filename": "test/mjsunit/regress/wasm/regress-1065599.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-03-30T21:04:04Z",
+      "side": 1,
+      "message": "This is the default when we generate test cases from fuzzer. Someone it also generated memory that is exported (see the \"true\" argument). That\u0027s not require for this test, so I removed that, and also this staging flag.",
+      "parentUuid": "7bf0ac1f_fb6d606c",
+      "revId": "15e36b353929c80eb12677badea0dc794262c4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5114acd8_cc92de5c",
         "filename": "test/mjsunit/regress/wasm/regress-1065599.js",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "d586297d_3c9ddb2d",
+        "filename": "test/mjsunit/regress/wasm/regress-1065599.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-03-30T21:04:04Z",
+      "side": 1,
+      "message": "Done. Weird that I didn\u0027t get a complaint when uploading.",
+      "parentUuid": "5114acd8_cc92de5c",
+      "revId": "15e36b353929c80eb12677badea0dc794262c4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1065ca1_7474c4d5",
         "filename": "test/mjsunit/regress/wasm/regress-1065599.js",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "15e36b353929c80eb12677badea0dc794262c4fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e134329_049dc716",
+        "filename": "test/mjsunit/regress/wasm/regress-1065599.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-03-30T21:04:04Z",
+      "side": 1,
+      "message": "We will hit it in the form of a crash. We happen to overwrite src registers with 0, causing FP div by 0.",
+      "parentUuid": "a1065ca1_7474c4d5",
+      "revId": "15e36b353929c80eb12677badea0dc794262c4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
