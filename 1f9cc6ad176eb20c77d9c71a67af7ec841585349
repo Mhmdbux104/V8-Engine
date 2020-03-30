@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "d5bdf199_f4c93818",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-30T11:37:00Z",
+      "side": 1,
+      "message": "This is indeed needed to keep Member and WeakMembers as separate types (as is the case in Blink now). Separate types are needed for the visitor to statically dispatch between visiting strong and weak references.",
+      "parentUuid": "17b86075_ec724b0b",
+      "range": {
+        "startLine": 51,
+        "startChar": 28,
+        "endLine": 51,
+        "endChar": 39
+      },
+      "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30e24ad5_d08d6105",
         "filename": "include/cppgc/member.h",
         "patchSetId": 6
@@ -155,6 +179,30 @@
       "writtenOn": "2020-03-30T10:35:30Z",
       "side": 1,
       "message": "We used to have a variant that takes U*:\nhttps://osscs.corp.google.com/chromium/chromium/src/+/master:third_party/blink/renderer/platform/heap/member.h;bpv\u003d1;bpt\u003d1;l\u003d157?q\u003dmember.h\u0026ss\u003dchromium\u0026gsn\u003doperator\u003d\u0026gs\u003dkythe%3A%2F%2Fchromium.googlesource.com%2Fchromium%2Fsrc%3Flang%3Dc%252B%252B%3Fpath%3Dsrc%2Fthird_party%2Fblink%2Frenderer%2Fplatform%2Fheap%2Fmember.h%23KG00j-3KIo0d6S_U7nFtNiLbkdSr9kdICCYTp7Tskps\n\nWhy will that no longer be needed?\nThe existing operator\u003d implicitly converts U* to T* at the assignment to raw_. Are you relying on implicit conversion happening before the call to operator\u003d?",
+      "range": {
+        "startLine": 84,
+        "startChar": 15,
+        "endLine": 84,
+        "endChar": 24
+      },
+      "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a2fb533_ac72f75f",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-30T11:37:00Z",
+      "side": 1,
+      "message": "This is to have better type safety and interface. We don\u0027t want to accept any arbitrary pointer type, only pointers to T or derived from T.",
+      "parentUuid": "30e24ad5_d08d6105",
       "range": {
         "startLine": 84,
         "startChar": 15,
@@ -190,6 +238,30 @@
     },
     {
       "key": {
+        "uuid": "ce49389c_e0232350",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-30T11:37:00Z",
+      "side": 1,
+      "message": "Thanks for pointing this out!",
+      "parentUuid": "2c7389bc_a0092a58",
+      "range": {
+        "startLine": 107,
+        "startChar": 26,
+        "endLine": 107,
+        "endChar": 38
+      },
+      "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a0b5042_ffae4596",
         "filename": "include/cppgc/member.h",
         "patchSetId": 6
@@ -213,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "613b9dc5_e9e7fe6f",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-30T11:37:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0a0b5042_ffae4596",
+      "range": {
+        "startLine": 111,
+        "startChar": 5,
+        "endLine": 111,
+        "endChar": 12
+      },
+      "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53edc30f_66c650ce",
         "filename": "include/cppgc/member.h",
         "patchSetId": 6
@@ -224,6 +320,30 @@
       "writtenOn": "2020-03-30T10:35:30Z",
       "side": 1,
       "message": "use AsAtomicPtr (also below)",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 20
+      },
+      "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6fc5936_9d9c0394",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-30T11:37:00Z",
+      "side": 1,
+      "message": "Unfortunately, we can\u0027t use it here (it\u0027s not part of the public API).",
+      "parentUuid": "53edc30f_66c650ce",
       "range": {
         "startLine": 119,
         "startChar": 4,
@@ -259,6 +379,30 @@
     },
     {
       "key": {
+        "uuid": "3e718c22_a3be26f9",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-30T11:37:00Z",
+      "side": 1,
+      "message": "It doesn\u0027t since this is an elaborated class specifier. I deliberately avoided polluting code with forward declarations.",
+      "parentUuid": "62c47ac7_02a27bc8",
+      "range": {
+        "startLine": 151,
+        "startChar": 25,
+        "endLine": 151,
+        "endChar": 39
+      },
+      "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c8d2482_33df6409",
         "filename": "test/unittests/heap/cppgc/member_unittests.cc",
         "patchSetId": 6
@@ -282,6 +426,30 @@
     },
     {
       "key": {
+        "uuid": "bea0b93d_c943a53d",
+        "filename": "test/unittests/heap/cppgc/member_unittests.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-30T11:37:00Z",
+      "side": 1,
+      "message": "The test tests exactly conversions between different Member types.",
+      "parentUuid": "2c8d2482_33df6409",
+      "range": {
+        "startLine": 106,
+        "startChar": 5,
+        "endLine": 106,
+        "endChar": 32
+      },
+      "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff1cba08_f82a7548",
         "filename": "test/unittests/heap/cppgc/member_unittests.cc",
         "patchSetId": 6
@@ -293,6 +461,30 @@
       "writtenOn": "2020-03-30T10:35:30Z",
       "side": 1,
       "message": "Add InEqualityTest?",
+      "range": {
+        "startLine": 135,
+        "startChar": 5,
+        "endLine": 135,
+        "endChar": 17
+      },
+      "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "113b0dff_19698d60",
+        "filename": "test/unittests/heap/cppgc/member_unittests.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-30T11:37:00Z",
+      "side": 1,
+      "message": "It\u0027s already inside this test",
+      "parentUuid": "ff1cba08_f82a7548",
       "range": {
         "startLine": 135,
         "startChar": 5,
