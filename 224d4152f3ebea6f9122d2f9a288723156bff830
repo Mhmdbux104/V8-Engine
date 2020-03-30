@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd0fc5fd_dbf323db",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-30T07:07:53Z",
+      "side": 1,
+      "message": "nit: not needed anymore?",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7bbeaad_c5dd42f7",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-30T07:07:53Z",
+      "side": 1,
+      "message": "nit: Here and below, ;et\u0027s use TODO(chromium:1056170) for the general porting bugs.",
+      "range": {
+        "startLine": 43,
+        "startChar": 12,
+        "endLine": 43,
+        "endChar": 20
+      },
+      "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ddf0ad3_6d05558f",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-30T07:07:53Z",
+      "side": 1,
+      "message": "nit: NoBarrierPolicy?",
+      "range": {
+        "startLine": 47,
+        "startChar": 7,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a29e7998_3410f841",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-30T07:07:53Z",
+      "side": 1,
+      "message": "Can we already add the deleted tag which we will definitely need?",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 17
+      },
+      "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "667d6e97_47f7235b",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-30T07:07:53Z",
+      "side": 1,
+      "message": "Why NOLINT?",
+      "range": {
+        "startLine": 60,
+        "startChar": 37,
+        "endLine": 60,
+        "endChar": 43
+      },
+      "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8535764f_e4a515e2",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-30T07:07:53Z",
+      "side": 1,
+      "message": "nit: Here and below: We haven\u0027t used the term \"Oilpan\" anywhere so far in the implementation code. Let\u0027s use \"garbage-collected heap objects\" or something similar for now.",
+      "range": {
+        "startLine": 159,
+        "startChar": 67,
+        "endLine": 159,
+        "endChar": 73
+      },
+      "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4aa7f38_a61628aa",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-30T07:07:53Z",
+      "side": 1,
+      "message": "nit: I would drop that sentence to avoid describing implementation details that would get outdated.",
+      "range": {
+        "startLine": 162,
+        "startChar": 3,
+        "endLine": 162,
+        "endChar": 9
+      },
+      "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e939f9c9_a61744c9",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-30T07:07:53Z",
+      "side": 1,
+      "message": "I\u0027d write from here on:\n\nDo not use this unless you know what you are doing. Keeping raw pointers to on-heap objects is prohibited unless used from stack. Pointee must be kept alive through other means.",
+      "range": {
+        "startLine": 179,
+        "startChar": 11,
+        "endLine": 179,
+        "endChar": 17
+      },
+      "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32e05e2d_d7f3e35a",
+        "filename": "src/heap/cppgc/member.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-30T07:07:53Z",
+      "side": 1,
+      "message": "nit: Let\u0027s write \"heap\" here.",
+      "range": {
+        "startLine": 12,
+        "startChar": 35,
+        "endLine": 12,
+        "endChar": 41
+      },
+      "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20df47f0_e5d0713a",
+        "filename": "src/heap/cppgc/member_traits.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-30T07:07:53Z",
+      "side": 1,
+      "message": "Since those will always need a type T, they will not be of any use in the library, right?\n\nI\u0027d move them to some test utils file in the unittests directory.",
+      "range": {
+        "startLine": 17,
+        "startChar": 7,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "224d4152f3ebea6f9122d2f9a288723156bff830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
