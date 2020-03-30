@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bf0ac1f_fb6d606c",
+        "filename": "test/mjsunit/regress/wasm/regress-1065599.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-03-30T18:54:25Z",
+      "side": 1,
+      "message": "Why do you need to enable the staging flag here?",
+      "revId": "15e36b353929c80eb12677badea0dc794262c4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5114acd8_cc92de5c",
+        "filename": "test/mjsunit/regress/wasm/regress-1065599.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-03-30T18:54:25Z",
+      "side": 1,
+      "message": "Can you indent the function body as is done in other regression tests for better readability?",
+      "revId": "15e36b353929c80eb12677badea0dc794262c4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1065ca1_7474c4d5",
+        "filename": "test/mjsunit/regress/wasm/regress-1065599.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-03-30T18:54:25Z",
+      "side": 1,
+      "message": "Should this be an assert instead of a print? Otherwise it looks like the test wouldn\u0027t fail when the source registers are overwritten.",
+      "revId": "15e36b353929c80eb12677badea0dc794262c4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
