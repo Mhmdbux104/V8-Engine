@@ -22,6 +22,30 @@
       "revId": "08591956e14528aa8bd4f9c0dd094dc684ce7bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d1ab9f5_8ea4dfbb",
+        "filename": "include/cppgc/type_traits.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-30T13:12:16Z",
+      "side": 1,
+      "message": "WTF needs it to check whether e.g. a key in a hash table is weak or strong :/\n\nWe could obviously move it there.",
+      "parentUuid": "66477a9c_39063415",
+      "range": {
+        "startLine": 15,
+        "startChar": 7,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "08591956e14528aa8bd4f9c0dd094dc684ce7bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
