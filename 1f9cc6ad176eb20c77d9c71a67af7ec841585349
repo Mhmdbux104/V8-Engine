@@ -476,6 +476,30 @@
     },
     {
       "key": {
+        "uuid": "ed62ec97_a2bb5aeb",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-30T12:34:22Z",
+      "side": 1,
+      "message": "Let\u0027s keep it raw here. There\u0027s only very few places that need atomics cast on the API. (Construct bit, member WB)",
+      "parentUuid": "5f6b01a2_81277e05",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 20
+      },
+      "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62c47ac7_02a27bc8",
         "filename": "include/cppgc/member.h",
         "patchSetId": 6
