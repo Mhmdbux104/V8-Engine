@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "813dff42_f6c9953a",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-03-30T04:55:15Z",
+      "side": 1,
+      "message": "See comment below (the description would need to be changed accordingly).\n\nnit: -find a name + generate a name",
+      "revId": "223029cf78c4b9b78fced70ba8d405487d86e88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c15cf063_53f31fbe",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1539,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-03-30T04:55:15Z",
+      "side": 1,
+      "message": "Like suggested in the design doc, if it\u0027s an import and we only have the field name set, let\u0027s skip the generated name altogether (since we also skip generating a name if it\u0027s an import and the field name is not set).\n\nFor exports of course, only the field name needs to be set.",
+      "revId": "223029cf78c4b9b78fced70ba8d405487d86e88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
