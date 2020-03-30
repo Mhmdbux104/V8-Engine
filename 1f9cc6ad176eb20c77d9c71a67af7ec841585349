@@ -22,6 +22,30 @@
       "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac9ae2cd_79dbcde0",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-30T10:34:14Z",
+      "side": 1,
+      "message": "I think we can just simply have two functions inside a barrier policy:\n\n  static void InitializingWriteBarrier(const void*, const void*);\n  static void AssigningWriteBarrier(const void*, const void*);\n\n, but I would personally avoid overgeneralizing it until we see the real use case (we could also have a separate policy for the read barrier, for example). It will be easy to add a new type of barriers later, if there is a need, without breaking the API. Wdyt?",
+      "parentUuid": "8dfa4cb6_5379f933",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
