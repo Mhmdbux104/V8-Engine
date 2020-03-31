@@ -118,6 +118,30 @@
       "revId": "391ccbd9d6a08e034f96cea849da48c609076e7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6c06502d_1517587a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-31T16:05:20Z",
+      "side": 1,
+      "message": "(to be clear I am thinking about this as a followup CL).",
+      "parentUuid": "2ddae0b8_809ddcc6",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "391ccbd9d6a08e034f96cea849da48c609076e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
