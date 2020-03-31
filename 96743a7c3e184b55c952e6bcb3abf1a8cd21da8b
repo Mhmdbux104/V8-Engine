@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f8d4c830_8858cbce",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-31T14:55:25Z",
+      "side": 1,
+      "message": "Your understanding sgtm.",
+      "parentUuid": "ea2ca528_2149db9c",
+      "revId": "96743a7c3e184b55c952e6bcb3abf1a8cd21da8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e60bb62a_58b00d67",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 24
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "c7b52837_b08137b1",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-31T14:55:25Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "06cfd1f4_4c55a766",
+      "revId": "96743a7c3e184b55c952e6bcb3abf1a8cd21da8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08718538_595a1e6d",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 24
@@ -64,6 +100,24 @@
       "writtenOn": "2020-03-31T14:16:45Z",
       "side": 1,
       "message": "The different condition here is confusing.. Please change to\n\n if (kTaggedSize !\u003d TSlot::kSlotDataSize) {\n  // Should only be reached when deserializing a Smi root.\n  addr +\u003d kTaggedSize;\n }",
+      "revId": "96743a7c3e184b55c952e6bcb3abf1a8cd21da8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44607516_ced9f8e4",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-31T14:55:25Z",
+      "side": 1,
+      "message": "+1. if() looks nicer.",
+      "parentUuid": "08718538_595a1e6d",
       "revId": "96743a7c3e184b55c952e6bcb3abf1a8cd21da8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
