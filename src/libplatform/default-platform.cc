@@ -11,6 +11,8 @@
 #include "src/base/debug/stack_trace.h"
 #include "src/base/logging.h"
 #include "src/base/page-allocator.h"
+#include "src/base/platform/condition-variable.h"
+#include "src/base/platform/mutex.h"
 #include "src/base/platform/platform.h"
 #include "src/base/platform/time.h"
 #include "src/base/sys-info.h"
@@ -197,6 +199,129 @@ void DefaultPlatform::CallDelayedOnWorkerThread(std::unique_ptr<Task> task,
 
 bool DefaultPlatform::IdleTasksEnabled(Isolate* isolate) {
   return idle_task_support_ == IdleTaskSupport::kEnabled;
+}
+
+class JobImpl : public JobHandle, public JobDelegate {
+ public:
+  JobImpl(Platform* platform, JobTask* job_task)
+      : platform_(platform), job_task_(job_task) {}
+  ~JobImpl() override = default;
+
+  void NotifyConcurrencyIncrease() override;
+  void Join() override;
+  bool ShouldYield() override { return false; }
+  void Cancel() override;
+
+  bool WillRunTask();
+  bool DidRunTask();
+
+ private:
+  bool WaitForParticipationOpportunityLockRequired();
+
+  Platform* platform_;
+  JobTask* job_task_;
+
+  base::Mutex mutex_;
+  // Number of workers running a task from this job.
+  size_t worker_count_;
+  // Indicates if the job is canceled.
+  std::atomic_bool is_canceled_;
+  // Signaled when a worker returns.
+  base::ConditionVariable worker_released_condition_;
+};
+
+class JobWorker : public Task {
+ public:
+  JobWorker(JobImpl* job, JobTask* job_task) : job_(job), job_task_(job_task) {}
+  ~JobWorker() override = default;
+
+  void Run() override {
+    if (!job_->WillRunTask()) return;
+    do {
+      job_task_->Run(job_);
+    } while (job_->DidRunTask());
+  }
+
+ private:
+  JobImpl* job_;
+  JobTask* job_task_;
+};
+
+void JobImpl::NotifyConcurrencyIncrease() {
+  if (is_canceled_.load(std::memory_order_relaxed)) return;
+  size_t max_concurrency = job_task_->GetMaxConcurrency();
+  size_t num_tasks_to_post = 0;
+  {
+    base::MutexGuard guard(&mutex_);
+    num_tasks_to_post = max_concurrency - worker_count_;
+  }
+  for (size_t i = 0; i < num_tasks_to_post; ++i) {
+    platform_->CallOnWorkerThread(std::make_unique<JobWorker>(this, job_task_));
+  }
+}
+
+void JobImpl::Join() {
+  {
+    // Acquire
+    base::MutexGuard guard(&mutex_);
+    ++worker_count_;
+    if (!WaitForParticipationOpportunityLockRequired()) return;
+  }
+  do {
+    job_task_->Run(this);
+  } while (WaitForParticipationOpportunityLockRequired());
+}
+
+void JobImpl::Cancel() {
+  {
+    base::MutexGuard guard(&mutex_);
+    is_canceled_ = true;
+    WaitForParticipationOpportunityLockRequired();
+  }
+}
+
+bool JobImpl::WillRunTask() {
+  if (is_canceled_.load(std::memory_order_relaxed)) return false;
+  size_t max_concurrency = job_task_->GetMaxConcurrency();
+  base::MutexGuard guard(&mutex_);
+  if (max_concurrency >= worker_count_) return false;
+  ++worker_count_;
+  return true;
+}
+
+bool JobImpl::DidRunTask() {
+  if (is_canceled_.load(std::memory_order_relaxed)) return false;
+  size_t max_concurrency = job_task_->GetMaxConcurrency();
+  size_t num_tasks_to_post = 0;
+  {
+    base::MutexGuard guard(&mutex_);
+    worker_released_condition_.NotifyAll();
+    if (worker_count_ >= max_concurrency) {
+      --worker_count_;
+      return false;
+    }
+    num_tasks_to_post = max_concurrency - worker_count_;
+  }
+  for (size_t i = 0; i < num_tasks_to_post; ++i) {
+    platform_->CallOnWorkerThread(std::make_unique<JobWorker>(this, job_task_));
+  }
+  return true;
+}
+
+bool JobImpl::WaitForParticipationOpportunityLockRequired() {
+  size_t max_concurrency = job_task_->GetMaxConcurrency();
+  base::MutexGuard guard(&mutex_);
+  while ((worker_count_ > max_concurrency || is_canceled_) &&
+         worker_count_ > 1) {
+    worker_released_condition_.Wait(&mutex_);
+    max_concurrency = job_task_->GetMaxConcurrency();
+  }
+  if (is_canceled_ || max_concurrency == 0) return false;
+  return true;
+}
+
+std::unique_ptr<JobHandle> DefaultPlatform::PostJob(JobTask* job_state) {
+  return std::make_unique<JobImpl>(this, job_state);
 }
 
 double DefaultPlatform::MonotonicallyIncreasingTime() {
