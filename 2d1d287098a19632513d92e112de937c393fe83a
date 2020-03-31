@@ -46,6 +46,30 @@
       "revId": "2d1d287098a19632513d92e112de937c393fe83a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c53fba7_7c6721ce",
+        "filename": "include/cppgc/type_traits.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-31T17:10:00Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "243e0817_3dfaf959",
+      "range": {
+        "startLine": 27,
+        "startChar": 15,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "2d1d287098a19632513d92e112de937c393fe83a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
