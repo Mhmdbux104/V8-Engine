@@ -52,6 +52,24 @@
       "revId": "6f674970aec5f10f52a076f49dced966e7fa5f33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d673c045_02eab900",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-31T17:17:34Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s what I meant.",
+      "parentUuid": "93cd8560_ba0019e0",
+      "revId": "6f674970aec5f10f52a076f49dced966e7fa5f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
