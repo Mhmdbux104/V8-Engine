@@ -8,7 +8,7 @@
 #include "src/base/macros.h"
 
 // TODO(chromium:1056170): Implement all platforms.
-#if defined(V8_TARGET_ARCH_X64)
+#if defined(V8_TARGET_ARCH_X64) || defined(V8_TARGET_ARCH_IA32)
 #define CPPGC_SUPPORTS_CONSERVATIVE_STACK_SCAN 1
 #endif
 
