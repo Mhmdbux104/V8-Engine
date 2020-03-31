@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf618776_17473963",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5814,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-31T17:10:09Z",
+      "side": 1,
+      "message": "Please call this \"receiver\" like elsewhere.",
+      "range": {
+        "startLine": 5814,
+        "startChar": 8,
+        "endLine": 5814,
+        "endChar": 14
+      },
+      "revId": "4523e9b782ce6b90e1b7cb232ea48a5ee0f23140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "526d8524_0fb0c8e0",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5819,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-31T17:10:09Z",
+      "side": 1,
+      "message": "Let\u0027s duplicate this and move it into the if and where it was originally. Otherwise we create the node even when we return NoChange at the end.",
+      "revId": "4523e9b782ce6b90e1b7cb232ea48a5ee0f23140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea6426fc_a90473cf",
+        "filename": "test/mjsunit/regress/regress-crbug-1065741.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-31T17:10:09Z",
+      "side": 1,
+      "message": "You don\u0027t even need apply, right?",
+      "revId": "4523e9b782ce6b90e1b7cb232ea48a5ee0f23140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc659158_9ea32a91",
+        "filename": "test/mjsunit/regress/regress-crbug-1065741.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-03-31T17:10:09Z",
+      "side": 1,
+      "message": "You might as well add a few more lines to make sure that next time we don\u0027t deopt anymore.",
+      "revId": "4523e9b782ce6b90e1b7cb232ea48a5ee0f23140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
