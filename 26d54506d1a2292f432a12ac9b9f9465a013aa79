@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "15efe1c0_a16d2bf0",
+        "filename": "src/heap/cppgc/asm/arm/push_registers.S",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-03-31T18:37:31Z",
+      "side": 1,
+      "message": "Yeah, I tried running the unittests natively on a board but at the moment it\u0027s crashing with a SIGBUS for me, with or without the trampoline so I\u0027m not sure what\u0027s going on.\n\n```\n$ ./unittests --gtest_filter\u003dGCStackTest.IteratePointersFindsOnStackValue\nNote: Google Test filter \u003d GCStackTest.IteratePointersFindsOnStackValue\n[\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d] Running 1 test from 1 test suite.\n[----------] Global test environment set-up.\n[----------] 1 test from GCStackTest\n[ RUN      ] GCStackTest.IteratePointersFindsOnStackValue\nBus error\n```\n\nIt might be something unrelated though, I\u0027ll investigate further tomorrow with a debug build!",
+      "parentUuid": "ca60c954_c521f3ed",
+      "revId": "26d54506d1a2292f432a12ac9b9f9465a013aa79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87caa504_8c000e6e",
         "filename": "src/heap/cppgc/asm/arm/push_registers.S",
         "patchSetId": 6
