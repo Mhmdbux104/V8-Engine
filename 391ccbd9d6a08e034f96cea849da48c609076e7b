@@ -94,6 +94,30 @@
       "revId": "391ccbd9d6a08e034f96cea849da48c609076e7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ddae0b8_809ddcc6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-31T16:03:06Z",
+      "side": 1,
+      "message": "\u003e It was assuming they\u0027re less than 256 because it was in the wrong macro list, and the operand IsScalableUnsignedByte check does a range check on the OperandType enum value rather than checking traits (https://source.chromium.org/chromium/chromium/src/+/master:v8/src/interpreter/bytecode-operands.h;l\u003d190;drc\u003ddc9e0e2d1a56d7a12afb29cd5275dbe5672f85a3)\n\nOhh thanks for the explination, that\u0027s pretty horrible bug. Can we change IsScalable/UnscalableUnsignedByte to look at the traits rather than doing a range check, or have a DCHECK to prove they are doing the right thing to avoid this mistake in the future?",
+      "parentUuid": "b576427f_7850bf56",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "391ccbd9d6a08e034f96cea849da48c609076e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
