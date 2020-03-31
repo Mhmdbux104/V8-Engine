@@ -7,6 +7,8 @@
 
 #include "src/base/platform/condition-variable.h"
 #include "src/base/platform/mutex.h"
+#include "src/handles/persistent-handles.h"
+#include "src/objects/visitors.h"
 
 namespace v8 {
 namespace internal {
@@ -27,6 +29,7 @@ class Safepoint {
 
   // Iterate handles in local heaps
   void Iterate(RootVisitor* visitor);
+  void IteratePersistentHandles(RootVisitor* visitor);
 
   // Use these methods now instead of the more intrusive SafepointScope
   void Start();
@@ -52,14 +55,21 @@ class Safepoint {
   void AddLocalHeap(LocalHeap* local_heap);
   void RemoveLocalHeap(LocalHeap* local_heap);
 
+  void AddPersistentHandles(PersistentHandles* persistent_handles);
+  void RemovePersistentHandles(PersistentHandles* persistent_handles);
+
   Barrier barrier_;
   Heap* heap_;
 
   base::Mutex local_heaps_mutex_;
   LocalHeap* local_heaps_head_;
 
+  base::Mutex persistent_handles_mutex_;
+  PersistentHandles* persistent_handles_head_;
+
   friend class SafepointScope;
   friend class LocalHeap;
+  friend class PersistentHandles;
 };
 
 class SafepointScope {
