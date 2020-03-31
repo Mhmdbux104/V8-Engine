@@ -55,6 +55,8 @@ class PredictablePlatform : public Platform {
 
   bool IdleTasksEnabled(Isolate* isolate) override { return false; }
 
+  std::unique_ptr<JobHandle> PostJob(JobTask* job_state) override;
+
   double MonotonicallyIncreasingTime() override {
     return synthetic_time_in_sec_ += 0.00001;
   }
