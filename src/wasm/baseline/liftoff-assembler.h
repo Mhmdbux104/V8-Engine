@@ -382,6 +382,14 @@ class LiftoffAssembler : public TurboAssembler {
   void SpillLocals();
   void SpillAllRegisters();
 
+  // Checks if a register in {possible_uses} uses {reg}. If so, it allocates a
+  // replacement register for that use, and moves the content of {reg} to {use}.
+  // The replacement register is written into the pointer stored in
+  // {possible_uses}.
+  void ClearRegister(Register reg,
+                     std::initializer_list<Register*> possible_uses,
+                     LiftoffRegList pinned);
+
   // Call this method whenever spilling something, such that the number of used
   // spill slot can be tracked and the stack frame will be allocated big enough.
   void RecordUsedSpillOffset(int offset) {
