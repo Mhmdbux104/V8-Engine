@@ -3957,6 +3957,8 @@ v8_source_set("cppgc_base") {
     } else {
       sources += [ "src/heap/cppgc/asm/x64/push_registers.S" ]
     }
+  } else if (v8_target_cpu == "arm") {
+    sources += [ "src/heap/cppgc/asm/arm/push_registers.S" ]
   }
 
   configs = [ ":internal_config" ]
