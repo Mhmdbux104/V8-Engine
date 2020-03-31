@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c5babbe_9229a97f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-03-31T14:58:35Z",
+      "side": 1,
+      "message": "Quick question on this part of the commit message - where did the interpreter assume the runtime function ids were less than 256? I think we should have worked for JS runtime ids greater than 256. Also could you change \"runtime function ids\" to \"native context intrinsic ids\" or similar to avoid overlap with C++ runtime funciton IDs.\n\nEither way, thanks for the fix, it\u0027s definitely better that these fields always fit in a byte! :)",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "391ccbd9d6a08e034f96cea849da48c609076e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
