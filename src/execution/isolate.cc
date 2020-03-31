@@ -42,6 +42,7 @@
 #include "src/execution/simulator.h"
 #include "src/execution/v8threads.h"
 #include "src/execution/vm-state-inl.h"
+#include "src/handles/persistent-handles.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/read-only-heap.h"
 #include "src/ic/stub-cache.h"
@@ -3653,6 +3654,10 @@ void Isolate::UnlinkDeferredHandles(DeferredHandles* deferred) {
   if (deferred->previous_ != nullptr) {
     deferred->previous_->next_ = deferred->next_;
   }
+}
+
+std::unique_ptr<PersistentHandles> Isolate::NewPersistentHandles() {
+  return std::unique_ptr<PersistentHandles>(new PersistentHandles(this));
 }
 
 void Isolate::DumpAndResetStats() {
