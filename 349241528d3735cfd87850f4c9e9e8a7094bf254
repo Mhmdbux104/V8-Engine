@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf671cb5_515087db",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3242,
+      "author": {
+        "id": 1119620
+      },
+      "writtenOn": "2020-03-31T16:13:07Z",
+      "side": 1,
+      "message": "It\u0027d be good to use the named `actual_addr`, now that we have it.",
+      "range": {
+        "startLine": 3242,
+        "startChar": 13,
+        "endLine": 3242,
+        "endChar": 30
+      },
+      "revId": "349241528d3735cfd87850f4c9e9e8a7094bf254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "753e71fe_367d4a67",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3250,
+      "author": {
+        "id": 1119620
+      },
+      "writtenOn": "2020-03-31T16:13:07Z",
+      "side": 1,
+      "message": "It might be out of scope for this change, but I think {cbnz} would be better here.",
+      "range": {
+        "startLine": 3249,
+        "startChar": 5,
+        "endLine": 3250,
+        "endChar": 23
+      },
+      "revId": "349241528d3735cfd87850f4c9e9e8a7094bf254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
