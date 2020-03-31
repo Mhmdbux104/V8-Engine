@@ -79,8 +79,7 @@ TEST_F(GCStackTest, IteratePointersFindsOnStackValue) {
   auto scanner = std::make_unique<StackScanner>();
 
   // No check that the needle is initially not found as on some platforms it
-  // may be part of the redzone or temporaries after setting it up throuhg
-  // StackScanner.
+  // may be part of  temporaries after setting it up through StackScanner.
   {
     int* volatile tmp = scanner->needle();
     USE(tmp);
@@ -93,8 +92,7 @@ TEST_F(GCStackTest, IteratePointersFindsOnStackValuePotentiallyUnaligned) {
   auto scanner = std::make_unique<StackScanner>();
 
   // No check that the needle is initially not found as on some platforms it
-  // may be part of the redzone or temporaries after setting it up throuhg
-  // StackScanner.
+  // may be part of  temporaries after setting it up through StackScanner.
   {
     char a = 'c';
     USE(a);
@@ -107,11 +105,14 @@ TEST_F(GCStackTest, IteratePointersFindsOnStackValuePotentiallyUnaligned) {
 
 namespace {
 
-void RecursivelyPassOnParameter(int* volatile p1, int* volatile p2,
-                                int* volatile p3, int* volatile p4,
-                                int* volatile p5, int* volatile p6,
-                                int* volatile p7, int* volatile p8,
-                                Stack* stack, StackVisitor* visitor) {
+// Prevent inlining as that would allow the compiler to prove that the parameter
+// must not actually be materialized.
+V8_NOINLINE void RecursivelyPassOnParameter(int* volatile p1, int* volatile p2,
+                                            int* volatile p3, int* volatile p4,
+                                            int* volatile p5, int* volatile p6,
+                                            int* volatile p7, int* volatile p8,
+                                            Stack* stack,
+                                            StackVisitor* visitor) {
   if (p1) {
     RecursivelyPassOnParameter(nullptr, p1, nullptr, nullptr, nullptr, nullptr,
                                nullptr, nullptr, stack, visitor);
@@ -143,8 +144,7 @@ void RecursivelyPassOnParameter(int* volatile p1, int* volatile p2,
 TEST_F(GCStackTest, IteratePointersFindsParameter) {
   auto scanner = std::make_unique<StackScanner>();
   // No check that the needle is initially not found as on some platforms it
-  // may be part of the redzone or temporaries after setting it up throuhg
-  // StackScanner.
+  // may be part of  temporaries after setting it up through StackScanner.
   RecursivelyPassOnParameter(nullptr, nullptr, nullptr, nullptr, nullptr,
                              nullptr, nullptr, scanner->needle(), GetStack(),
                              scanner.get());
@@ -154,8 +154,7 @@ TEST_F(GCStackTest, IteratePointersFindsParameter) {
 TEST_F(GCStackTest, IteratePointersFindsParameterInNestedFunction) {
   auto scanner = std::make_unique<StackScanner>();
   // No check that the needle is initially not found as on some platforms it
-  // may be part of the redzone or temporaries after setting it up throuhg
-  // StackScanner.
+  // may be part of  temporaries after setting it up through StackScanner.
   RecursivelyPassOnParameter(scanner->needle(), nullptr, nullptr, nullptr,
                              nullptr, nullptr, nullptr, nullptr, GetStack(),
                              scanner.get());
@@ -200,8 +199,7 @@ TEST_F(GCStackTest, IteratePointersFindsCalleeSavedRegisters) {
   auto scanner = std::make_unique<StackScanner>();
 
   // No check that the needle is initially not found as on some platforms it
-  // may be part of the redzone or temporaries after setting it up throuhg
-  // StackScanner.
+  // may be part of  temporaries after setting it up through StackScanner.
 
 // First, clear all callee-saved registers.
 #define CLEAR_REGISTER(reg) asm("mov $0, %%" reg : : : reg);
