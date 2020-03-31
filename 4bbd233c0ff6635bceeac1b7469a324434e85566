@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d3d7047_6b6ce533",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-03-31T18:00:58Z",
+      "side": 1,
+      "message": "Sorry I\u0027m a bit unfamiliar with what this is doing. Is this for the case where a LiftoffAssembler member function expects a Register/DoubleRegister, but the function EmitFn takes all LiftoffRegister. So this struct will allow the argument types to match up by providing a conversion?",
+      "range": {
+        "startLine": 893,
+        "startChar": 2,
+        "endLine": 898,
+        "endChar": 4
+      },
+      "revId": "4bbd233c0ff6635bceeac1b7469a324434e85566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51011b46_16eae7bc",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-03-31T18:00:58Z",
+      "side": 1,
+      "message": "nit: typo? AssemblerRegisterConverter",
+      "range": {
+        "startLine": 900,
+        "startChar": 35,
+        "endLine": 900,
+        "endChar": 59
+      },
+      "revId": "4bbd233c0ff6635bceeac1b7469a324434e85566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
