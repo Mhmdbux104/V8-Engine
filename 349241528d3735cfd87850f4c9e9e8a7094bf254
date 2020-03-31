@@ -45,6 +45,30 @@
       "revId": "349241528d3735cfd87850f4c9e9e8a7094bf254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "322b09f0_726f8d56",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3250,
+      "author": {
+        "id": 1119620
+      },
+      "writtenOn": "2020-03-31T17:08:57Z",
+      "side": 1,
+      "message": "Sorry, this is Arm32, which doesn\u0027t have {cbnz}. I\u0027m not paying attention!\n\nIn that case, I\u0027d like to suggest {cmp}+{b.cond} rather than {teq}+{b.cond}. It\u0027s the preferred (idiomatic) sequence on Arm. Again, this might be out of scope for this patch.",
+      "parentUuid": "753e71fe_367d4a67",
+      "range": {
+        "startLine": 3249,
+        "startChar": 5,
+        "endLine": 3250,
+        "endChar": 23
+      },
+      "revId": "349241528d3735cfd87850f4c9e9e8a7094bf254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
