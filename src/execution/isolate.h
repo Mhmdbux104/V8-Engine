@@ -85,6 +85,7 @@ class MaterializedObjectStore;
 class Microtask;
 class MicrotaskQueue;
 class OptimizingCompileDispatcher;
+class PersistentHandles;
 class ReadOnlyDeserializer;
 class RegExpStack;
 class RootVisitor;
@@ -1199,6 +1200,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   void IterateDeferredHandles(RootVisitor* visitor);
   void LinkDeferredHandles(DeferredHandles* deferred_handles);
   void UnlinkDeferredHandles(DeferredHandles* deferred_handles);
+
+  std::unique_ptr<PersistentHandles> NewPersistentHandles();
 
 #ifdef DEBUG
   bool IsDeferredHandle(Address* location);
