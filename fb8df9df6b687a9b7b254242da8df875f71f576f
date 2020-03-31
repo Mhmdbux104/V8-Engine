@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a3cad9b1_aeac265e",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-03-31T18:56:34Z",
+      "side": 1,
+      "message": "Good point, updated. I\u0027ve also changed it a little: instead of a direct inlining (creating a `const newFlags` and assigning that value to receiver.flags), I\u0027ve gone with the more natural `receiver.flags.done \u003d true`. It turns out the code generated for this new version is a little smaller anyway.",
+      "parentUuid": "2185d295_624301f1",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 19
+      },
+      "revId": "fb8df9df6b687a9b7b254242da8df875f71f576f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "beea9d2e_cba7ce36",
         "filename": "src/compiler/machine-operator-reducer.cc",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "fb8df9df6b687a9b7b254242da8df875f71f576f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1736f5e4_98749713",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1752,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-03-31T18:56:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beea9d2e_cba7ce36",
+      "range": {
+        "startLine": 1751,
+        "startChar": 0,
+        "endLine": 1752,
+        "endChar": 33
+      },
+      "revId": "fb8df9df6b687a9b7b254242da8df875f71f576f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "10ccddc4_b1d1d1c7",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-03-31T18:56:34Z",
+      "side": 1,
+      "message": "Great catch! Also updated the place that I copied these from.",
+      "parentUuid": "228965f8_7308d702",
+      "range": {
+        "startLine": 868,
+        "startChar": 48,
+        "endLine": 868,
+        "endChar": 75
+      },
+      "revId": "fb8df9df6b687a9b7b254242da8df875f71f576f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cd2f54b_ac729dcf",
         "filename": "src/torque/csa-generator.cc",
         "patchSetId": 5
@@ -85,6 +157,24 @@
       "revId": "fb8df9df6b687a9b7b254242da8df875f71f576f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57e2a401_e5add7ef",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-03-31T18:56:34Z",
+      "side": 1,
+      "message": "Good idea, thanks!",
+      "parentUuid": "0cd2f54b_ac729dcf",
+      "revId": "fb8df9df6b687a9b7b254242da8df875f71f576f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "cb3ebd1c_384ba7fd",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2008,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-03-31T18:56:34Z",
+      "side": 1,
+      "message": "Great point, I forgot that T is specified as extending from uint31, not as being a bitfield struct.",
+      "parentUuid": "9204aab0_4facc1ad",
+      "range": {
+        "startLine": 2008,
+        "startChar": 28,
+        "endLine": 2008,
+        "endChar": 32
+      },
+      "revId": "fb8df9df6b687a9b7b254242da8df875f71f576f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1128e694_fdbbf46c",
         "filename": "test/mjsunit/harmony/string-matchAll.js",
         "patchSetId": 5
@@ -125,6 +239,24 @@
       "revId": "fb8df9df6b687a9b7b254242da8df875f71f576f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a9fee82_767b6907",
+        "filename": "test/mjsunit/harmony/string-matchAll.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-03-31T18:56:34Z",
+      "side": 1,
+      "message": "This is a drive-by fix. My first revision had a bug that caused this test to fail. While reading the test, I noticed that it likely was intended to test both /./g and \u0027.\u0027, rather than /./g twice.",
+      "parentUuid": "1128e694_fdbbf46c",
+      "revId": "fb8df9df6b687a9b7b254242da8df875f71f576f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
