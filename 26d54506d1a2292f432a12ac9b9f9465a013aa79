@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ca60c954_c521f3ed",
+        "filename": "src/heap/cppgc/asm/arm/push_registers.S",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-31T18:20:10Z",
+      "side": 1,
+      "message": "I just posted the original CL folks claim the process dies with SIGILL. I don\u0027t have a device/bot at hand here. Ideally, we just run the cppgc_unittests target and see if it crashes without the trampoline in thumb mode.",
+      "parentUuid": "e35065ab_c9ad8243",
+      "revId": "26d54506d1a2292f432a12ac9b9f9465a013aa79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87caa504_8c000e6e",
         "filename": "src/heap/cppgc/asm/arm/push_registers.S",
         "patchSetId": 6
