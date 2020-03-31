@@ -2390,6 +2390,18 @@ class LiftoffCompiler {
               __ emit_i32x4_mul(dst, lhs, rhs);
             });
         break;
+      case wasm::kExprI32x4MinS:
+        EmitBinOp<ValueType::kS128, ValueType::kS128>(
+            [=](LiftoffRegister dst, LiftoffRegister lhs, LiftoffRegister rhs) {
+              __ emit_i32x4_min_s(dst, lhs, rhs);
+            });
+        break;
+      case wasm::kExprI32x4MinU:
+        EmitBinOp<ValueType::kS128, ValueType::kS128>(
+            [=](LiftoffRegister dst, LiftoffRegister lhs, LiftoffRegister rhs) {
+              __ emit_i32x4_min_u(dst, lhs, rhs);
+            });
+        break;
       case wasm::kExprI16x8Splat:
         EmitUnOp<ValueType::kI32, ValueType::kS128>(
             [=](LiftoffRegister dst, LiftoffRegister src) {
@@ -2414,6 +2426,18 @@ class LiftoffCompiler {
               __ emit_i16x8_mul(dst, lhs, rhs);
             });
         break;
+      case wasm::kExprI16x8MinS:
+        EmitBinOp<ValueType::kS128, ValueType::kS128>(
+            [=](LiftoffRegister dst, LiftoffRegister lhs, LiftoffRegister rhs) {
+              __ emit_i16x8_min_s(dst, lhs, rhs);
+            });
+        break;
+      case wasm::kExprI16x8MinU:
+        EmitBinOp<ValueType::kS128, ValueType::kS128>(
+            [=](LiftoffRegister dst, LiftoffRegister lhs, LiftoffRegister rhs) {
+              __ emit_i16x8_min_u(dst, lhs, rhs);
+            });
+        break;
       case wasm::kExprI8x16Splat:
         EmitUnOp<ValueType::kI32, ValueType::kS128>(
             [=](LiftoffRegister dst, LiftoffRegister src) {
@@ -2436,6 +2460,18 @@ class LiftoffCompiler {
         EmitBinOp<ValueType::kS128, ValueType::kS128>(
             [=](LiftoffRegister dst, LiftoffRegister lhs, LiftoffRegister rhs) {
               __ emit_i8x16_mul(dst, lhs, rhs);
+            });
+        break;
+      case wasm::kExprI8x16MinS:
+        EmitBinOp<ValueType::kS128, ValueType::kS128>(
+            [=](LiftoffRegister dst, LiftoffRegister lhs, LiftoffRegister rhs) {
+              __ emit_i8x16_min_s(dst, lhs, rhs);
+            });
+        break;
+      case wasm::kExprI8x16MinU:
+        EmitBinOp<ValueType::kS128, ValueType::kS128>(
+            [=](LiftoffRegister dst, LiftoffRegister lhs, LiftoffRegister rhs) {
+              __ emit_i8x16_min_u(dst, lhs, rhs);
             });
         break;
       default:
