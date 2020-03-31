@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2185d295_624301f1",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-03-31T10:29:36Z",
+      "side": 1,
+      "message": "The semantics of this macro are pretty weird. Now that it\u0027s so simple, I think it would make the code more readable to inline it into it\u0027s use-sites.",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 19
+      },
+      "revId": "fb8df9df6b687a9b7b254242da8df875f71f576f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beea9d2e_cba7ce36",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1752,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-03-31T10:29:36Z",
+      "side": 1,
+      "message": "There is actually some temporary negation happening here too, but it doesn\u0027t matter... Perhaps mention that in the comment too?",
+      "range": {
+        "startLine": 1751,
+        "startChar": 0,
+        "endLine": 1752,
+        "endChar": 33
+      },
+      "revId": "fb8df9df6b687a9b7b254242da8df875f71f576f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "228965f8_7308d702",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-03-31T10:29:36Z",
+      "side": 1,
+      "message": "Shouldn\u0027t these constants come from TargetArchitecture?",
+      "range": {
+        "startLine": 868,
+        "startChar": 48,
+        "endLine": 868,
+        "endChar": 75
+      },
+      "revId": "fb8df9df6b687a9b7b254242da8df875f71f576f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cd2f54b_ac729dcf",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-03-31T10:29:36Z",
+      "side": 1,
+      "message": "Can we DCHECK here that if !field_uintptr, that field_type is a subtype of some 32bit type? Also for struct_uintptr. Also for the load instruction.",
+      "revId": "fb8df9df6b687a9b7b254242da8df875f71f576f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9204aab0_4facc1ad",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2008,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-03-31T10:29:36Z",
+      "side": 1,
+      "message": "I think this cast can fail when attempting a field access on a SmiTagged\u003cT\u003e where T is not a bitfield. We should emit an error in this case.",
+      "range": {
+        "startLine": 2008,
+        "startChar": 28,
+        "endLine": 2008,
+        "endChar": 32
+      },
+      "revId": "fb8df9df6b687a9b7b254242da8df875f71f576f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1128e694_fdbbf46c",
+        "filename": "test/mjsunit/harmony/string-matchAll.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-03-31T10:29:36Z",
+      "side": 1,
+      "message": "What is this change about?",
+      "revId": "fb8df9df6b687a9b7b254242da8df875f71f576f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
