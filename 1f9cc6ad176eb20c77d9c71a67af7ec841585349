@@ -453,6 +453,30 @@
     },
     {
       "key": {
+        "uuid": "6c39cdd8_c4d1f100",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-31T17:14:59Z",
+      "side": 1,
+      "message": "The assignments to persistent and member seem a bit redundant to me, but I agree that these 3 are safe usages.\nI also agree that you could get to the same situation by using Get and Clear.\nMy claim is that calling Get and Clear is an explicit UaF by the user, while calling Release could be seen as an implicit one since it encapsulates both actions.\n\nThe question I think we should ask ourselves is whether it makes sense to make it simpler for users to accidentally create a UaF. If not, then I think it makes sense to remove Release and have whoever needs this functionality call Get and Clear explicitly.",
+      "parentUuid": "d001d1a2_b564df68",
+      "range": {
+        "startLine": 111,
+        "startChar": 5,
+        "endLine": 111,
+        "endChar": 12
+      },
+      "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53edc30f_66c650ce",
         "filename": "include/cppgc/member.h",
         "patchSetId": 6
