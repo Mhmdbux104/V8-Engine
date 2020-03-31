@@ -3957,6 +3957,12 @@ v8_source_set("cppgc_base") {
     } else {
       sources += [ "src/heap/cppgc/asm/x64/push_registers.S" ]
     }
+  } else if (target_cpu == "x86") {
+    if (is_win) {
+      sources += [ "src/heap/cppgc/asm/ia32/push_registers_win.S" ]
+    } else {
+      sources += [ "src/heap/cppgc/asm/ia32/push_registers.S" ]
+    }
   }
 
   configs = [ ":internal_config" ]
