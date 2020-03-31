@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7eccf4d2_04b9ce75",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-31T15:42:06Z",
+      "side": 1,
+      "message": "Can we use the same style as above? I.e. handle the easy case first (with early return), then handle the complex case.",
+      "revId": "13fa5bf45f6ea28eaa517f856b253f08f57610d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6402d2e7_6ae587ff",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-31T15:42:06Z",
+      "side": 1,
+      "message": "nit: missing newline after this method.",
+      "revId": "13fa5bf45f6ea28eaa517f856b253f08f57610d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68763d51_1446bc50",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-03-31T15:42:06Z",
+      "side": 1,
+      "message": "Please start the comment by saying what this method is good for. Only then say how it is done. Something like:\n// Clear any uses of {reg} in both the cache and in {possible_uses}.\n// Any use in the stack is spilled. If any register in {possible_uses} matches\n// {reg}, then the content of {reg} is moved to a new temporary register, and\n// all matches in {possible_uses} are rewritten to that temporary register.",
+      "revId": "13fa5bf45f6ea28eaa517f856b253f08f57610d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
