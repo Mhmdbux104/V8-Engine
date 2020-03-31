@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "e35065ab_c9ad8243",
+        "filename": "src/heap/cppgc/asm/arm/push_registers.S",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-03-31T18:16:29Z",
+      "side": 1,
+      "message": "Actually, when testing this I found that I we would never generate the thumb trampoline. When assembling this file, clang wouldn\u0027t pass `-mthumb` and so we assemble this as A32 instead of T32. That\u0027s surprising, I thought we always used T32.\n\nThe steps I took:\n\n```\n# Cross-build with component build\n$ cat out.gn/arm.native.release/args.gn \nis_debug \u003d false\ntarget_cpu \u003d \"arm\"\nv8_target_cpu \u003d \"arm\"\nis_component_build \u003d true\n```\n\nThen the last step for libcppgcc:\n\n```\nout.gn/arm.native.release$ ninja -v libcppgc_for_testing.so\n[1/3] ../../third_party/llvm-build/Release+Asserts/bin/clang -MMD -MF obj/cppgc_base/push_registers.o.d -DUSE_UDEV -DUSE_AURA\u003d1 -DUSE_GLIB\u003d1 -DUSE_NSS_CERTS\u003d1 -DUSE_X11\u003d1 -D_FILE_OFFSET_BITS\u003d64 -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_GNU_SOURCE -DCR_CLANG_REVISION\u003d\\\"n345938-a1762f9c-1\\\" -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D_FORTIFY_SOURCE\u003d2 -DCOMPONENT_BUILD -D_LIBCPP_ABI_UNSTABLE -D_LIBCPP_ABI_VERSION\u003dCr -D_LIBCPP_ENABLE_NODISCARD -DCR_LIBCXX_REVISION\u003d375504 -DCR_SYSROOT_HASH\u003d3fcc1d4e44127006318371002a0f421a4fde2ab4 -DNDEBUG -DNVALGRIND -DDYNAMIC_ANNOTATIONS_ENABLED\u003d0 -DV8_TYPED_ARRAY_MAX_SIZE_IN_HEAP\u003d64 -DENABLE_MINOR_MC -DV8_INTL_SUPPORT -DENABLE_HANDLE_ZAPPING -DV8_USE_EXTERNAL_STARTUP_DATA -DV8_CONCURRENT_MARKING -DV8_ARRAY_BUFFER_EXTENSION -DV8_ENABLE_LAZY_SOURCE_POSITIONS -DV8_EMBEDDED_BUILTINS -DV8_SHARED_RO_HEAP -DV8_WIN64_UNWINDING_INFO -DV8_ENABLE_REGEXP_INTERPRETER_THREADED_DISPATCH -DV8_SNAPSHOT_COMPRESSION -DV8_DEPRECATION_WARNINGS -DV8_IMMINENT_DEPRECATION_WARNINGS -DV8_TARGET_ARCH_ARM -DCAN_USE_ARMV7_INSTRUCTIONS -DCAN_USE_VFP3_INSTRUCTIONS -DCAN_USE_VFP32DREGS -DCAN_USE_NEON -DV8_HAVE_TARGET_OS -DV8_TARGET_OS_LINUX -DDISABLE_UNTRUSTED_CODE_MITIGATIONS -DBUILDING_V8_SHARED -DV8_DEPRECATION_WARNINGS -DV8_IMMINENT_DEPRECATION_WARNINGS -DUSING_V8_BASE_SHARED -I../.. -Igen -I../.. -Igen -fPIC -fno-strict-aliasing --param\u003dssp-buffer-size\u003d4 -fstack-protector -funwind-tables -fPIC -pthread -fcolor-diagnostics -fmerge-all-constants -fcrash-diagnostics-dir\u003d../../tools/clang/crashreports -Xclang -mllvm -Xclang -instcombine-lower-dbg-declare\u003d0 -fcomplete-member-pointers -std\u003dc11 --target\u003darm-linux-gnueabihf -march\u003darmv7-a -mfloat-abi\u003dhard -mtune\u003dgeneric-armv7-a -Wa,-fdebug-compilation-dir,. -mfpu\u003dneon -g0 --sysroot\u003d../../build/linux/debian_sid_arm-sysroot -c ../../src/heap/cppgc/asm/arm/push_registers.S -o obj/cppgc_base/push_registers.o\n...\n```\n\nYou\u0027ll see we do not pass `-mthumb` to clang so the trampoline isn\u0027t generated. But if you disassemble object files from C++, there are using thumb code.\n\nSo I guess we shouldn\u0027t use `__thumb__` here if we want to keep the code as it was?",
+      "revId": "26d54506d1a2292f432a12ac9b9f9465a013aa79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87caa504_8c000e6e",
         "filename": "src/heap/cppgc/asm/arm/push_registers.S",
         "patchSetId": 6
