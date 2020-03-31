@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "6ede5912_afce2706",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-03-31T10:40:19Z",
+      "side": 1,
+      "message": "Nit: It should be \"both sides end in a Throw node.\", because Throw nodes have nothing to do with throwing, unfortunately ...",
+      "range": {
+        "startLine": 13,
+        "startChar": 15,
+        "endLine": 13,
+        "endChar": 37
+      },
+      "revId": "b033e6212d5b9058af4a96ae48893e5e3bee8c4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "045060d4_84164ef6",
         "filename": "src/compiler/graph-assembler.cc",
         "patchSetId": 3
