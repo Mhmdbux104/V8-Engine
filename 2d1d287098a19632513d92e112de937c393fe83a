@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ab2cfc2_174e3aef",
+        "filename": "include/cppgc/type_traits.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-31T16:43:35Z",
+      "side": 1,
+      "message": "Q: Why IsWeakV instead of IsWeak? namespaces would be different.",
+      "range": {
+        "startLine": 27,
+        "startChar": 15,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "2d1d287098a19632513d92e112de937c393fe83a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

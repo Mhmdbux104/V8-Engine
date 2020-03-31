@@ -381,6 +381,30 @@
     },
     {
       "key": {
+        "uuid": "00c3cd43_5901ad80",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-31T16:43:35Z",
+      "side": 1,
+      "message": "Why would this introduce UAF? This is the same as\n\n  T* val \u003d *ref;\n  ref.Clear();\n  ...\n\nIt\u0027s relatively close to e.g. unique_ptr\u0027s release.",
+      "parentUuid": "613b9dc5_e9e7fe6f",
+      "range": {
+        "startLine": 111,
+        "startChar": 5,
+        "endLine": 111,
+        "endChar": 12
+      },
+      "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53edc30f_66c650ce",
         "filename": "include/cppgc/member.h",
         "patchSetId": 6
