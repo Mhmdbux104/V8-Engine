@@ -34,6 +34,24 @@
       "revId": "6f674970aec5f10f52a076f49dced966e7fa5f33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93cd8560_ba0019e0",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-31T17:12:40Z",
+      "side": 1,
+      "message": "The way I envision this is something along these lines:\ntemplate \u003ctypename T\u003e\nstruct HashTraits\u003cMember\u003cT\u003e\u003e {\n  // ...\n  static bool IsDeletedValue(cppgc::Member\u003cT\u003e member) {\n    return member \u003d\u003d kMemberSentinel;\n  }\n  static void ConstructDeletedValue(cppgc::Member\u003cT\u003e\u0026 member, bool) {\n    member \u003d kMemberSentinel;\n  }\n};",
+      "parentUuid": "a0950d39_adea3f52",
+      "revId": "6f674970aec5f10f52a076f49dced966e7fa5f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
