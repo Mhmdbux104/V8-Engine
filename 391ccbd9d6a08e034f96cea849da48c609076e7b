@@ -70,6 +70,30 @@
       "revId": "391ccbd9d6a08e034f96cea849da48c609076e7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b576427f_7850bf56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-03-31T15:52:05Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll just write \"native context index of the runtime function\" here.",
+      "parentUuid": "bd206e84_121d97cf",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "391ccbd9d6a08e034f96cea849da48c609076e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
