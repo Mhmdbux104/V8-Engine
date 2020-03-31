@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c1eab02_8e70e901",
+        "filename": "test/unittests/heap/cppgc/stack_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-31T12:23:44Z",
+      "side": 1,
+      "message": "nit: You can remove the sanitizers include",
+      "range": {
+        "startLine": 12,
+        "startChar": 25,
+        "endLine": 12,
+        "endChar": 35
+      },
+      "revId": "6e102bc577a6006dfaf8fe72339a9db4b82a5294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
