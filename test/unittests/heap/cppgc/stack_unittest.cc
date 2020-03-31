@@ -49,7 +49,7 @@ TEST_F(GCStackTest, IsOnStackForHeapValue) {
 //
 // TODO(chromium:1056170): Add more platforms as backends are implemented.
 #ifdef __clang__
-#ifdef V8_TARGET_ARCH_X64
+#if defined(V8_TARGET_ARCH_X64)
 
 // All of x64 support conservative stack scanning.
 #define CONSERVATIVE_STACK_SCAN_SUPPORTED 1
@@ -77,7 +77,10 @@ TEST_F(GCStackTest, IsOnStackForHeapValue) {
   V("r15")
 
 #endif  // !V8_OS_WIN
-#endif  // V8_TARGET_ARCH_X64
+#elif defined(V8_TARGET_ARCH_IA32)
+// All of ia32 support conservative stack scanning.
+#define CONSERVATIVE_STACK_SCAN_SUPPORTED 1
+#endif  // defined(V8_TARGET_ARCH_IA32)
 #endif  // __clang__
 
 #ifdef CONSERVATIVE_STACK_SCAN_SUPPORTED
@@ -196,6 +199,10 @@ TEST_F(GCStackTest, IteratePointersFindsParameterInNestedFunction) {
   EXPECT_TRUE(scanner->found());
 }
 
+// Only enable IteratePointersFindsCalleeSavedRegisters if the macro loop is
+// indeed defined.
+#ifdef FOR_ALL_CALLEE_SAVED_REGS
+
 TEST_F(GCStackTest, IteratePointersFindsCalleeSavedRegisters) {
   auto scanner = std::make_unique<StackScanner>();
 
@@ -230,8 +237,9 @@ TEST_F(GCStackTest, IteratePointersFindsCalleeSavedRegisters) {
 
   FOR_ALL_CALLEE_SAVED_REGS(KEEP_ALIVE_FROM_CALLEE_SAVED)
 #undef KEEP_ALIVE_FROM_CALLEE_SAVED
-#undef FOR_ALL_CALLEE_SAVED_REGS
 }
+#undef FOR_ALL_CALLEE_SAVED_REGS
+#endif  // FOR_ALL_CALLEE_SAVED_REGS
 
 #endif  // CONSERVATIVE_STACK_SCAN_SUPPORTED
 
