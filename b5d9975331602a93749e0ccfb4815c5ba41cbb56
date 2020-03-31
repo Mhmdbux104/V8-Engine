@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6251ae00_34eeee2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-31T22:51:58Z",
+      "side": 1,
+      "message": "Is \u0027inline\u0027 or \u0027optimize\u0027 missing here?",
+      "range": {
+        "startLine": 10,
+        "startChar": 29,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "b5d9975331602a93749e0ccfb4815c5ba41cbb56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
