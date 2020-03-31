@@ -5,10 +5,11 @@
 #ifndef V8_HEAP_CPPGC_STACK_H_
 #define V8_HEAP_CPPGC_STACK_H_
 
+#include "include/v8config.h"
 #include "src/base/macros.h"
 
 // TODO(chromium:1056170): Implement all platforms.
-#if defined(V8_TARGET_ARCH_X64)
+#if defined(V8_TARGET_ARCH_X64) || defined(V8_TARGET_ARCH_IA32)
 #define CPPGC_SUPPORTS_CONSERVATIVE_STACK_SCAN 1
 #endif
 
@@ -38,7 +39,11 @@ class V8_EXPORT_PRIVATE Stack final {
 #endif  // CPPGC_SUPPORTS_CONSERVATIVE_STACK_SCAN
 
  private:
-  void IteratePointersImpl(StackVisitor* visitor, intptr_t* stack_end) const;
+  // Called by the trampoline that pushes registers on the stack. This method
+  // should never be inlined to ensure that a possible redzone cannot contain
+  // any data that needs to be scanned.
+  V8_NOINLINE void IteratePointersImpl(StackVisitor* visitor,
+                                       intptr_t* stack_end) const;
 
   const void* stack_start_;
 };
