@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "756d291e_7d38ad06",
+        "filename": "test/unittests/heap/cppgc/stack_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-31T07:10:16Z",
+      "side": 1,
+      "message": "Dunno, sanitizer complains about accessing float ouf-of-bounds :\\",
+      "parentUuid": "f9c75da1_ce714418",
+      "range": {
+        "startLine": 244,
+        "startChar": 2,
+        "endLine": 244,
+        "endChar": 21
+      },
+      "revId": "85550a3f4d1cf14779718ca1b1a98f0ae05bdfb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "843ee996_c10f7912",
         "filename": "test/unittests/heap/cppgc/stack_unittest.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "85550a3f4d1cf14779718ca1b1a98f0ae05bdfb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0a58d3c_2b0047b8",
+        "filename": "test/unittests/heap/cppgc/stack_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-31T07:10:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "843ee996_c10f7912",
+      "range": {
+        "startLine": 247,
+        "startChar": 5,
+        "endLine": 247,
+        "endChar": 9
+      },
+      "revId": "85550a3f4d1cf14779718ca1b1a98f0ae05bdfb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
