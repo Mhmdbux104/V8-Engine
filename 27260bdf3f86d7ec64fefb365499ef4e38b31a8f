@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "beae9cb4_f656a88b",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-03-31T08:40:06Z",
+      "side": 1,
+      "message": "Thanks! I haven\u0027t noticed that.",
+      "parentUuid": "aa6b8748_3a77ff96",
+      "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3401b55_3544aa0e",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a937a105_b59ab3b4",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-03-31T08:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3401b55_3544aa0e",
+      "range": {
+        "startLine": 580,
+        "startChar": 39,
+        "endLine": 580,
+        "endChar": 44
+      },
+      "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "08d7efac_e8e894e6",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-03-31T08:40:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "281098fe_f287574f",
+      "range": {
+        "startLine": 702,
+        "startChar": 37,
+        "endLine": 702,
+        "endChar": 62
+      },
+      "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3bd326d_699be59f",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 2
@@ -79,6 +145,24 @@
       "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0284875_0f37d747",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1301,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-03-31T08:40:06Z",
+      "side": 1,
+      "message": "I\u0027ve tried, but I needed another register that I don\u0027t have. Generate_InterpreterPushArgs only uses 2 registers, while PushArray needs 3. That\u0027s why it\u0027s a bit different from x64.",
+      "parentUuid": "d3bd326d_699be59f",
+      "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "ab3b0aa8_2c608610",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1329,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-03-31T08:40:06Z",
+      "side": 1,
+      "message": "See previous comment.",
+      "parentUuid": "c6105532_b39bf28d",
+      "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acad4450_693792e9",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 2
@@ -113,6 +215,24 @@
       "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51687067_4cde4b01",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-03-31T08:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acad4450_693792e9",
+      "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "0f0d1172_3017f44f",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2129,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-03-31T08:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73788e2c_d7eb5173",
+      "range": {
+        "startLine": 2129,
+        "startChar": 50,
+        "endLine": 2129,
+        "endChar": 75
+      },
+      "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ab49d38_1413b207",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 2
@@ -153,6 +297,24 @@
       "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1251081d_9a797979",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2256,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-03-31T08:40:06Z",
+      "side": 1,
+      "message": "You\u0027re right!",
+      "parentUuid": "9ab49d38_1413b207",
+      "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -173,6 +335,24 @@
     },
     {
       "key": {
+        "uuid": "65ed8294_d54a3e1a",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2413,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-03-31T08:40:06Z",
+      "side": 1,
+      "message": "I could hoist the comment (which on itself I think I shouldn\u0027t), but the overflow check is a bit different (due to the arguments relocation in the second case) and it could not be easily hoisted out.",
+      "parentUuid": "5522ae51_ac9d59f5",
+      "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb795fae_3d921f36",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 2
@@ -190,6 +370,24 @@
     },
     {
       "key": {
+        "uuid": "8119ba42_1449863a",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2442,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-03-31T08:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb795fae_3d921f36",
+      "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "496f142d_b75fe143",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 2
@@ -204,6 +402,24 @@
       "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d33f559e_fd1d0e03",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2822,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-03-31T08:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "496f142d_b75fe143",
+      "revId": "27260bdf3f86d7ec64fefb365499ef4e38b31a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
