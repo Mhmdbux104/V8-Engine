@@ -16,6 +16,24 @@
       "revId": "96743a7c3e184b55c952e6bcb3abf1a8cd21da8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "937c8d15_8a249697",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-03-31T12:12:44Z",
+      "side": 1,
+      "message": "We added a DCHECK_IMPLIES on top. I think it\u0027s fine for now.",
+      "parentUuid": "0d8853a0_dc17d27e",
+      "revId": "96743a7c3e184b55c952e6bcb3abf1a8cd21da8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
