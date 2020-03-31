@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d8853a0_dc17d27e",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-31T08:00:26Z",
+      "side": 1,
+      "message": "Sorry for the delay, I\u0027m just back from vacation.\n\nishell\u0027s comment [0] is still marked as unresolved\n\n\"\"\"\nIt looks like the same issue could happen with any number of requested slots if the TSlot::kSlotDataSize !\u003d kTaggedSize (and for kVariableRawData case too).\nHow about adding another version of CopyRaw() accepting target slot as an address argument that would deal with endian-dependent cases when TSlot::kSlotDataSize !\u003d kTaggedSize and when memcpy is not applicable?\n\"\"\"\n\nHas this been addressed? \n\nTo avoid blocking this CL further WDYT about splitting the snapshot/ change out into a separate CL?\n\n[0] https://chromium-review.googlesource.com/c/v8/v8/+/2057355/9/src/snapshot/deserializer.cc",
+      "revId": "96743a7c3e184b55c952e6bcb3abf1a8cd21da8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
