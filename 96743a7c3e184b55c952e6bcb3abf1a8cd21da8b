@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ef0c1361_57e7231d",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-31T15:16:33Z",
+      "side": 1,
+      "message": "Thanks, that\u0027s exactly what we try to do here.",
+      "parentUuid": "f8d4c830_8858cbce",
+      "revId": "96743a7c3e184b55c952e6bcb3abf1a8cd21da8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e60bb62a_58b00d67",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 24
@@ -51,6 +69,24 @@
       "revId": "96743a7c3e184b55c952e6bcb3abf1a8cd21da8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "686ef15d_18c537ce",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-31T15:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e60bb62a_58b00d67",
+      "revId": "96743a7c3e184b55c952e6bcb3abf1a8cd21da8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -89,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "7e1dea95_4fc4b3c1",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-31T15:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7b52837_b08137b1",
+      "revId": "96743a7c3e184b55c952e6bcb3abf1a8cd21da8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08718538_595a1e6d",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 24
@@ -121,6 +175,24 @@
       "revId": "96743a7c3e184b55c952e6bcb3abf1a8cd21da8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b39de3d8_4097451b",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-03-31T15:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44607516_ced9f8e4",
+      "revId": "96743a7c3e184b55c952e6bcb3abf1a8cd21da8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
