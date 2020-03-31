@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5124488_cebb5c4c",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-03-31T14:02:32Z",
+      "side": 1,
+      "message": "I decided to keep the sentinel type outside of the BasicMember class. This allows for\n1) Having unified type across different Member specializations;\n2) Consistent with (std|abseil|Base)::optional type (see nullopt_t).",
+      "revId": "6f674970aec5f10f52a076f49dced966e7fa5f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
