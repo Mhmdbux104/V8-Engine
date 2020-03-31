@@ -429,6 +429,30 @@
     },
     {
       "key": {
+        "uuid": "d001d1a2_b564df68",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-03-31T17:09:32Z",
+      "side": 1,
+      "message": "It depends on where it\u0027s stored. Safe usages:\n- T* stack \u003d ref.Release();\n- Persistent\u003cT\u003e persistent \u003d ref.Release();\n- Member\u003cT\u003e other_member \u003d ref.Release();\n\nrelease on the unique_ptr does give up ownership, same as here.\n\nThere\u0027s no difference between Release() here and any combination of Get() and operator\u003d/Clear/others that override the existing value.",
+      "parentUuid": "2d269938_accb669c",
+      "range": {
+        "startLine": 111,
+        "startChar": 5,
+        "endLine": 111,
+        "endChar": 12
+      },
+      "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53edc30f_66c650ce",
         "filename": "include/cppgc/member.h",
         "patchSetId": 6
