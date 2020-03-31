@@ -46,6 +46,30 @@
       "revId": "391ccbd9d6a08e034f96cea849da48c609076e7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd206e84_121d97cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-03-31T15:46:29Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s a touch messy, it\u0027s the id passed to CallJSRuntime, but that id is the native context index of that runtime function. So, both are kinda right.\n\nIt was assuming they\u0027re less than 256 because it was in the wrong macro list, and the operand IsScalableUnsignedByte check does a range check on the OperandType enum value rather than checking traits (https://source.chromium.org/chromium/chromium/src/+/master:v8/src/interpreter/bytecode-operands.h;l\u003d190;drc\u003ddc9e0e2d1a56d7a12afb29cd5275dbe5672f85a3)",
+      "parentUuid": "e3a15aa1_66fc83e0",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "391ccbd9d6a08e034f96cea849da48c609076e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
