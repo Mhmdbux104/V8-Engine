@@ -22,6 +22,30 @@
       "revId": "391ccbd9d6a08e034f96cea849da48c609076e7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3a15aa1_66fc83e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-03-31T15:39:04Z",
+      "side": 1,
+      "message": "I\u0027m relying heavily on what leszeks@ told me, but afaik it\u0027s BytecodeGraphBuilder::VisitCallRuntime where the problem occurs, also prob that\u0027s where I got the terminology...",
+      "parentUuid": "3c5babbe_9229a97f",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "391ccbd9d6a08e034f96cea849da48c609076e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
