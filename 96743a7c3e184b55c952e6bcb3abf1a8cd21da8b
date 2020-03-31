@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "ea2ca528_2149db9c",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-31T14:16:45Z",
+      "side": 1,
+      "message": "This bytecode has become very confusing with recent changes due to pointer compression. From comments and variable names it implies that the length unit is words/kPointerSize, but the unit is actually kTaggedSize since https://chromium-review.googlesource.com/c/1388529.\n\nAlso, contents can be (tagged) Smis or just a raw byte sequence. In the case of Smis we must be careful when deserializing into full object slots. It is not valid to deserialize a sequence of \u003e1 Smis into full object slots in compressed pointer builds. \n\nLikewise one must pay attention to endianness when deserializing a smi into a full object slot. That is what the code below is trying to address.\n\nThe solution below works because we currently never deserialize \u003e1 Smi into full object slots, or raw byte sequences into full object slots. But those assumptions are fragile.\n\n\nIgor, does that match your understanding?\n\nSo with ptr compression IMO the clean solution (for a future CL) is to distinguish between raw byte sequences and tagged contents.\n\nFor this CL, let\u0027s please be very verbose when describing the situation. If you like, just copy the top part of this gerrit comment into the source code.\n\nMore minor comments below.",
+      "revId": "96743a7c3e184b55c952e6bcb3abf1a8cd21da8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e60bb62a_58b00d67",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-31T14:16:45Z",
+      "side": 1,
+      "message": "While you\u0027re here, please make this and `size` const, also rename `size` to `size_in_bytes`.",
+      "revId": "96743a7c3e184b55c952e6bcb3abf1a8cd21da8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06cfd1f4_4c55a766",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-31T14:16:45Z",
+      "side": 1,
+      "message": "You can remove this comment after adding the one suggested above.",
+      "revId": "96743a7c3e184b55c952e6bcb3abf1a8cd21da8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08718538_595a1e6d",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-31T14:16:45Z",
+      "side": 1,
+      "message": "The different condition here is confusing.. Please change to\n\n if (kTaggedSize !\u003d TSlot::kSlotDataSize) {\n  // Should only be reached when deserializing a Smi root.\n  addr +\u003d kTaggedSize;\n }",
+      "revId": "96743a7c3e184b55c952e6bcb3abf1a8cd21da8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d8853a0_dc17d27e",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 24
@@ -48,6 +116,24 @@
       "writtenOn": "2020-03-31T14:11:50Z",
       "side": 1,
       "message": "Sorry I missed that comment. Since ishell\u0027s fine with it, I will leave it as it is for now.",
+      "parentUuid": "937c8d15_8a249697",
+      "revId": "96743a7c3e184b55c952e6bcb3abf1a8cd21da8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf9d55ec_37e5f027",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-03-31T14:16:45Z",
+      "side": 1,
+      "message": "Ack",
       "parentUuid": "937c8d15_8a249697",
       "revId": "96743a7c3e184b55c952e6bcb3abf1a8cd21da8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
