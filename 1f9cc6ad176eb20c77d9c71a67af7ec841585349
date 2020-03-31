@@ -405,6 +405,30 @@
     },
     {
       "key": {
+        "uuid": "2d269938_accb669c",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-03-31T17:00:01Z",
+      "side": 1,
+      "message": "Because it creates a raw pointer to a garbage collected object that is no longer reachable during tracing. It depends on what the user does with the pointer, but if there\u0027s a GC between the call to Release and using the pointer, then it would be a UaF.\n(if the pointer is held on stack we could still find it, but if it\u0027s in some other object then we have a problem.)\n\nUnique_ptr\u0027s release tells the system not to free the object when the unique_ptr dies. This tells it not to keep the object alive. One could cause memory leaks while the other could cause  a UaF.",
+      "parentUuid": "00c3cd43_5901ad80",
+      "range": {
+        "startLine": 111,
+        "startChar": 5,
+        "endLine": 111,
+        "endChar": 12
+      },
+      "revId": "1f9cc6ad176eb20c77d9c71a67af7ec841585349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53edc30f_66c650ce",
         "filename": "include/cppgc/member.h",
         "patchSetId": 6
