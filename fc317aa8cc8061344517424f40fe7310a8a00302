@@ -16,6 +16,24 @@
       "revId": "fc317aa8cc8061344517424f40fe7310a8a00302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d365e40d_6473f4e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1283828
+      },
+      "writtenOn": "2020-04-01T09:07:14Z",
+      "side": 1,
+      "message": "Thanks for the review. Fixed.",
+      "parentUuid": "4b55344d_565e51a0",
+      "revId": "fc317aa8cc8061344517424f40fe7310a8a00302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
