@@ -112,6 +112,8 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
   Reduction ReduceFastArrayIteratorNext(InstanceType type, Node* node,
                                         IterationKind kind);
 
+  bool CheckIfCallingBuiltin(Node* target);
+
   Reduction ReduceCallOrConstructWithArrayLikeOrSpread(
       Node* node, int arity, CallFrequency const& frequency,
       FeedbackSource const& feedback, SpeculationMode speculation_mode,
