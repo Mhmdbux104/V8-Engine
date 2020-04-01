@@ -10,9 +10,9 @@ namespace cppgc {
 namespace internal {
 
 RegisteredGCInfoIndex::RegisteredGCInfoIndex(
-    FinalizationCallback finalization_callback, bool has_v_table)
+    FinalizationCallback finalization_callback, bool has_v_table, bool is_mixin)
     : index_(GlobalGCInfoTable::GetMutable().RegisterNewGCInfo(
-          {finalization_callback, has_v_table})) {}
+          {finalization_callback, has_v_table, is_mixin})) {}
 
 }  // namespace internal
 }  // namespace cppgc

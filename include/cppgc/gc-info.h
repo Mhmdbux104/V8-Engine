@@ -8,6 +8,7 @@
 #include <stdint.h>
 
 #include "include/cppgc/finalizer-trait.h"
+#include "include/cppgc/garbage-collected.h"
 #include "include/v8config.h"
 
 namespace cppgc {
@@ -18,7 +19,7 @@ using GCInfoIndex = uint16_t;
 class V8_EXPORT RegisteredGCInfoIndex final {
  public:
   RegisteredGCInfoIndex(FinalizationCallback finalization_callback,
-                        bool has_v_table);
+                        bool has_v_table, bool is_mixin);
   GCInfoIndex GetIndex() const { return index_; }
 
  private:
@@ -32,7 +33,8 @@ struct GCInfoTrait {
   static GCInfoIndex Index() {
     static_assert(sizeof(T), "T must be fully defined");
     static const RegisteredGCInfoIndex registered_index(
-        FinalizerTrait<T>::kCallback, std::is_polymorphic<T>::value);
+        FinalizerTrait<T>::kCallback, std::is_polymorphic<T>::value,
+        IsGarbageCollectedMixinType<T>::value);
     return registered_index.GetIndex();
   }
 };

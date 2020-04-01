@@ -22,7 +22,8 @@ namespace internal {
 // inherit from GarbageCollected.
 struct GCInfo final {
   FinalizationCallback finalize;
-  bool has_v_table;
+  bool has_v_table : 1;
+  bool is_mixin : 1;
 };
 
 class V8_EXPORT GCInfoTable final {
