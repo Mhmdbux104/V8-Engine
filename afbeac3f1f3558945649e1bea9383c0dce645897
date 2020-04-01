@@ -70,6 +70,30 @@
       "revId": "afbeac3f1f3558945649e1bea9383c0dce645897",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fd9f49e_0d171c5a",
+        "filename": "include/cppgc/source-location.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-01T22:02:59Z",
+      "side": 1,
+      "message": "That sounds great! Removed FROM_HERE.",
+      "parentUuid": "52d81a29_262486d9",
+      "range": {
+        "startLine": 38,
+        "startChar": 29,
+        "endLine": 38,
+        "endChar": 47
+      },
+      "revId": "afbeac3f1f3558945649e1bea9383c0dce645897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
