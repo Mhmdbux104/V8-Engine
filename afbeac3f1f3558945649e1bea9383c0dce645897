@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e13760b9_0ac3da38",
+        "filename": "include/cppgc/source-location.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-01T21:23:58Z",
+      "side": 1,
+      "message": "Didn\u0027t know about those.\n\nIf it is possible to not have the macro and leverage them in an encapsulated way (i.e. through SourceLocation) I think we would not need the legacy code and macros as this is merely for debugging on modern compilers.\n\nE.g.\n  Persistent(SourceLocation \u003d SourceLocation::Current())\n\nI assume that this returns something around Persistent() and not it\u0027s callers, right?",
+      "range": {
+        "startLine": 38,
+        "startChar": 29,
+        "endLine": 38,
+        "endChar": 47
+      },
+      "revId": "afbeac3f1f3558945649e1bea9383c0dce645897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
