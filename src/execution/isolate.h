@@ -85,6 +85,7 @@ class MaterializedObjectStore;
 class Microtask;
 class MicrotaskQueue;
 class OptimizingCompileDispatcher;
+class PersistentHandles;
 class ReadOnlyDeserializer;
 class RegExpStack;
 class RootVisitor;
@@ -1200,6 +1201,13 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   void LinkDeferredHandles(DeferredHandles* deferred_handles);
   void UnlinkDeferredHandles(DeferredHandles* deferred_handles);
 
+  std::unique_ptr<PersistentHandles> NewPersistentHandles();
+
+  void IteratePersistentHandles(RootVisitor* visitor);
+
+  void AddPersistentHandles(PersistentHandles* persistent_handles);
+  void RemovePersistentHandles(PersistentHandles* persistent_handles);
+
 #ifdef DEBUG
   bool IsDeferredHandle(Address* location);
 #endif  // DEBUG
@@ -1763,6 +1771,9 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   DeferredHandles* deferred_handles_head_ = nullptr;
   OptimizingCompileDispatcher* optimizing_compile_dispatcher_ = nullptr;
+
+  base::Mutex persistent_handles_mutex_;
+  PersistentHandles* persistent_handles_head_ = nullptr;
 
   // Counts deopt points if deopt_every_n_times is enabled.
   unsigned int stress_deopt_count_ = 0;
