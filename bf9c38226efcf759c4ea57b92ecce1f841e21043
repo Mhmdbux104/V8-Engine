@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17a3254f_177b38f3",
+        "filename": "test/intl/relative-time-format/resolved-options-nu-extended.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-04-01T18:19:18Z",
+      "side": 1,
+      "message": "nit: 80col please.",
+      "range": {
+        "startLine": 17,
+        "startChar": 76,
+        "endLine": 17,
+        "endChar": 92
+      },
+      "revId": "bf9c38226efcf759c4ea57b92ecce1f841e21043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfd6fc4b_93229351",
+        "filename": "test/intl/relative-time-format/resolved-options-nu-extended.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-04-01T18:19:18Z",
+      "side": 1,
+      "message": "nit: indentation is off for this line.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 2
+      },
+      "revId": "bf9c38226efcf759c4ea57b92ecce1f841e21043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
