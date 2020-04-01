@@ -46,6 +46,30 @@
       "revId": "afbeac3f1f3558945649e1bea9383c0dce645897",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52d81a29_262486d9",
+        "filename": "include/cppgc/source-location.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-01T21:51:26Z",
+      "side": 1,
+      "message": "Thanks a lot for investigating! I would say we drop the macro and the legacy implementation completely.\n\nThis is a debugging feature, so having empty SourceLocation for unsupported toolchains is okay.",
+      "parentUuid": "7dba6ff9_ab7ece5b",
+      "range": {
+        "startLine": 38,
+        "startChar": 29,
+        "endLine": 38,
+        "endChar": 47
+      },
+      "revId": "afbeac3f1f3558945649e1bea9383c0dce645897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
