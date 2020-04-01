@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee03d51a_b73dcdef",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-01T10:43:25Z",
+      "side": 1,
+      "message": "nit: maybe Capital",
+      "range": {
+        "startLine": 110,
+        "startChar": 9,
+        "endLine": 110,
+        "endChar": 10
+      },
+      "revId": "9abd9b0110866f85d269d9e4cdbdcd26de4e09d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0f8a207_a6ad09ce",
+        "filename": "src/heap/cppgc/gc-info-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-01T10:43:25Z",
+      "side": 1,
+      "message": "I don\u0027t really understand why we need this and don\u0027t think this is correct:\n1) It\u0027s always safer and more reliable to have a compile time check than than to defer it to runtime, even if the price is an exposed constant.\n2) In Blink Oilpan we are able to fold GCInfos. This won\u0027t properly work anymore:\n```\nclass ScriptWrappable: public GarbageCollected\u003cScriptWrappable\u003e {\n  public:\n    virtual ~ScriptWrappable() \u003d default;\n    ...\n};\n\nclass SomeBaseClass: public GarbageCollectedMixin {\n  ...\n};\n\nclass SomeConcreteClass: public ScriptWrappable, public SomeBaseClass {\n  USING_MIXIN();\npublic:\n  static SomeConcreteClass* Create() {\n    return MakeGarbageCollected\u003cSomeConcreteClass\u003e();\n  }\n};\n```\nMakeGarbageCollected will register GCInfo of ScriptWrappable, for which the IsGCMixin trait will return false.",
+      "revId": "9abd9b0110866f85d269d9e4cdbdcd26de4e09d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
