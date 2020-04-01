@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c3e75522_d7719b31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-04-01T12:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed95ed0f_ac39c819",
+      "revId": "bb59f7b05882cdbc368b7c5c9247ab3b69b935c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7e28e63_4c7e0f96",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2020-04-01T08:39:36Z",
       "side": 1,
       "message": "Is that equivalent to \"Bug:\" ?",
+      "revId": "bb59f7b05882cdbc368b7c5c9247ab3b69b935c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0793b444_ca71a324",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-04-01T12:46:57Z",
+      "side": 1,
+      "message": "Yes, besides that it also automatically resolves the bug as \"Fixed\".",
+      "parentUuid": "f7e28e63_4c7e0f96",
       "revId": "bb59f7b05882cdbc368b7c5c9247ab3b69b935c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "34746c39_7e96ffca",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5817,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-04-01T12:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59fdc8da_52efb638",
+      "revId": "bb59f7b05882cdbc368b7c5c9247ab3b69b935c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0aef602_250597b3",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 3
@@ -73,6 +127,30 @@
       "revId": "bb59f7b05882cdbc368b7c5c9247ab3b69b935c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24e5ae08_ce94047e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5819,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-04-01T12:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0aef602_250597b3",
+      "range": {
+        "startLine": 5819,
+        "startChar": 4,
+        "endLine": 5819,
+        "endChar": 12
+      },
+      "revId": "bb59f7b05882cdbc368b7c5c9247ab3b69b935c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
