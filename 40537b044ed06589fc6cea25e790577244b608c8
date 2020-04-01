@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "54c91aab_c69273e7",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-01T13:09:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84547ef8_bb1331f0",
+      "range": {
+        "startLine": 17,
+        "startChar": 40,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "40537b044ed06589fc6cea25e790577244b608c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5ca94ff_d589cb1a",
         "filename": "include/cppgc/garbage-collected.h",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "40537b044ed06589fc6cea25e790577244b608c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc1e7488_f377d017",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-01T13:09:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5ca94ff_d589cb1a",
+      "range": {
+        "startLine": 100,
+        "startChar": 6,
+        "endLine": 100,
+        "endChar": 14
+      },
+      "revId": "40537b044ed06589fc6cea25e790577244b608c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
