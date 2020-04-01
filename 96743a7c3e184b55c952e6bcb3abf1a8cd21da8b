@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "002a5c19_b6134f01",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-01T06:54:16Z",
+      "side": 1,
+      "message": "FYI I\u0027m working on cleaning up in https://crrev.com/c/2130276.",
+      "parentUuid": "ef0c1361_57e7231d",
+      "revId": "96743a7c3e184b55c952e6bcb3abf1a8cd21da8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e60bb62a_58b00d67",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 24
