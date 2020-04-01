@@ -39,6 +39,24 @@
       "revId": "9abd9b0110866f85d269d9e4cdbdcd26de4e09d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c83f4eb_2d54fe38",
+        "filename": "src/heap/cppgc/gc-info-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-01T10:53:41Z",
+      "side": 1,
+      "message": "1) Yes, I thought we keep the constant as well, but\n2) thought we can have the \"is_mixin\" bit on GCInfo for the backend.\n\nLooks like this is not possible because it would disable folding which saves (a lot of) binary size :/",
+      "parentUuid": "f0f8a207_a6ad09ce",
+      "revId": "9abd9b0110866f85d269d9e4cdbdcd26de4e09d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
