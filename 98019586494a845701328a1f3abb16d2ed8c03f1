@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fed2acd9_0ba18564",
+        "filename": "src/heap/cppgc/asm/x64/push_registers_clang.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-01T20:31:29Z",
+      "side": 1,
+      "message": "fyi: I did use the C compiler for generating the function because that will generate the right mangling for each platform.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 31
+      },
+      "revId": "98019586494a845701328a1f3abb16d2ed8c03f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
