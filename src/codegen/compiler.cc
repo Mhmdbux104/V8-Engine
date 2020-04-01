@@ -1172,13 +1172,20 @@ MaybeHandle<SharedFunctionInfo> CompileToplevel(
                          is_compiled_scope);
 }
 
+UnoptimizedCompileFlags MaybeMakeEager(UnoptimizedCompileFlags flags) {
+  if (FLAG_eager_compile_when_streaming) {
+    flags.is_eager = true;
+  }
+  return flags;
+}
+
 }  // namespace
 
 BackgroundCompileTask::BackgroundCompileTask(ScriptStreamingData* streamed_data,
                                              Isolate* isolate)
-    : flags_(UnoptimizedCompileFlags::ForToplevelCompile(
+    : flags_(MaybeMakeEager(UnoptimizedCompileFlags::ForToplevelCompile(
           isolate, true, construct_language_mode(FLAG_use_strict),
-          REPLMode::kNo)),
+          REPLMode::kNo))),
       compile_state_(isolate),
       info_(std::make_unique<ParseInfo>(isolate, flags_, &compile_state_)),
       start_position_(0),
