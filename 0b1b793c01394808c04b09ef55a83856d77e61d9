@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "2362b53d_2b8c6a6b",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-04-01T11:16:45Z",
+      "side": 1,
+      "message": "Done. I added a flag to ExtractMapsAndHandlers that removes deprecated maps. I also have a followup cl that does TryUpdateMap. I ran Octane and there are no regressions on Octane because of TryUpdateMap. I will also run a pinpoint job for v8.runtime_stats benchmark.",
+      "parentUuid": "8945dedf_96f34b25",
+      "revId": "0b1b793c01394808c04b09ef55a83856d77e61d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c994b61_edb4527d",
         "filename": "src/ic/ic.cc",
         "patchSetId": 2
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "78ddd9b7_c26092c4",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-04-01T11:16:45Z",
+      "side": 1,
+      "message": "Thanks! Done.",
+      "parentUuid": "bcb448c0_6a8054b8",
+      "revId": "0b1b793c01394808c04b09ef55a83856d77e61d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24a1bf8b_0b00b3cf",
         "filename": "src/ic/ic.cc",
         "patchSetId": 2
@@ -83,6 +119,24 @@
       "writtenOn": "2020-03-27T10:23:54Z",
       "side": 1,
       "message": "Isn\u0027t the old_handler going to be the same as the new handler in many cases? Not recomputing if possible would avoid churn... Doesn\u0027t need to be done in this CL though since it might be complex to check.",
+      "revId": "0b1b793c01394808c04b09ef55a83856d77e61d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f91b0555_609b2318",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-04-01T11:16:45Z",
+      "side": 1,
+      "message": "Yes, I added a TODO for now. I will try to do that in a followup cl.",
+      "parentUuid": "24a1bf8b_0b00b3cf",
       "revId": "0b1b793c01394808c04b09ef55a83856d77e61d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
