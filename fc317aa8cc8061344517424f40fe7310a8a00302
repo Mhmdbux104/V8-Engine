@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b55344d_565e51a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-01T09:00:10Z",
+      "side": 1,
+      "message": "nit: missing punctuation (dot at end of sentence).",
+      "revId": "fc317aa8cc8061344517424f40fe7310a8a00302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
