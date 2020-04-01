@@ -570,6 +570,12 @@ Node* JSTypeHintLowering::TryBuildSoftDeopt(FeedbackSlot slot, Node* effect,
   FeedbackSource source(feedback_vector(), slot);
   if (!broker()->FeedbackIsInsufficient(source)) return nullptr;
 
+  if (FLAG_turboprop &&
+      (reason == DeoptimizeReason::kInsufficientTypeFeedbackForCall ||
+       reason == DeoptimizeReason::kInsufficientTypeFeedbackForConstruct)) {
+    return nullptr;
+  }
+
   Node* deoptimize = jsgraph()->graph()->NewNode(
       jsgraph()->common()->Deoptimize(DeoptimizeKind::kSoft, reason,
                                       FeedbackSource()),
