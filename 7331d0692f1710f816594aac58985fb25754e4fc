@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a84c5c9f_8534c728",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-01T01:34:30Z",
+      "side": 1,
+      "message": "nit: can be simplified with std::remove_const_t\u003cTYPE\u003e",
+      "range": {
+        "startLine": 113,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 46
+      },
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efb58b09_9c84ba6d",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-01T01:34:30Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this. And I don\u0027t think we even need to have TYPE parameter for this macro. We can just return \u0027this\u0027 because it\u0027s decltype is guaranteed to be correct.\nThe type trait above will also need to be changed into something like\nstd::remove_const_t\u003cstd::remove_pointer_t\u003cdecltype(this)\u003e\u003e.",
+      "range": {
+        "startLine": 114,
+        "startChar": 11,
+        "endLine": 114,
+        "endChar": 41
+      },
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5914544c_6cd9124b",
+        "filename": "include/cppgc/internals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-01T01:34:30Z",
+      "side": 1,
+      "message": "Maybe move this one to type_traits.h?",
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fddcdd0_f0ee134d",
+        "filename": "src/heap/cppgc/allocation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-01T01:34:30Z",
+      "side": 1,
+      "message": "If we anyway expose kLargeObjectSizeThreshold to public API, maybe we can just remove it from implementation?",
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88df9693_2269bcba",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-01T01:34:30Z",
+      "side": 1,
+      "message": "Do we need the function to have wide contract? If not, we could return const ref.",
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa8c8542_9cb80773",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-01T01:34:30Z",
+      "side": 1,
+      "message": "tiny nit: I think it would be slightly clearer with reversed branches:\nif (object \u003d object-\u003eGetObjectStart()) {\n  return \u0026FromPayload(object_start);\n}\nreturn nullptr;",
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afefaf1a_e5722873",
+        "filename": "test/unittests/heap/cppgc/garbage-collected_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-01T01:34:30Z",
+      "side": 1,
+      "message": "Can we make this and below compile-time tests (to fail faster)?",
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
