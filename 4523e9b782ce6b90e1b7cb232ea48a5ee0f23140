@@ -59,6 +59,24 @@
     },
     {
       "key": {
+        "uuid": "7b0bbb2f_2f071fb2",
+        "filename": "test/mjsunit/regress/regress-crbug-1065741.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-01T07:17:43Z",
+      "side": 1,
+      "message": "In any case, it\u0027s fine as it is.",
+      "parentUuid": "ea6426fc_a90473cf",
+      "revId": "4523e9b782ce6b90e1b7cb232ea48a5ee0f23140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc659158_9ea32a91",
         "filename": "test/mjsunit/regress/regress-crbug-1065741.js",
         "patchSetId": 2
