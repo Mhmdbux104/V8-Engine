@@ -1,0 +1,31 @@
+Test scope inspection and stepping after a trap.
+Instantiating.
+Calling div function.
+Paused at:
+--- 0 ---
+Script wasm://wasm/2ffaf16a byte offset 40: Wasm opcode 0x6d
+scope at div (0:40):
+   locals: "a": 1 (number), "b": 0 (number), "unused": 0 (number)
+   stack: 
+--- 1 ---
+    instance.exports.div(0, 1, 4711);  // does not trap
+    instance.exports.#div(1, 0, 4711);  // does trap
+  } catch (e) {
+
+--- 2 ---
+#call_div()
+
+-------------
+-> stepInto
+Paused at:
+--- 0 ---
+  } catch (e) {
+    #return e;
+  }
+
+--- 1 ---
+#call_div()
+
+-------------
+-> resume
+Finished.
