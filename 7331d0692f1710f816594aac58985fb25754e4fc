@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "87aaa91c_b02da0b8",
+        "filename": "include/cppgc/allocation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-01T10:09:55Z",
+      "side": 1,
+      "message": "Done\n\n(I saw the comment on your CL about GCInfo but initially skipped it because we couldn\u0027t use it right now; I added the bit to GCInfo and removed this check.)",
+      "parentUuid": "ef6b6a6c_ca1d8f49",
+      "range": {
+        "startLine": 77,
+        "startChar": 50,
+        "endLine": 77,
+        "endChar": 75
+      },
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7588509_1c049a1b",
         "filename": "include/cppgc/garbage-collected.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e41a2ac8_f1ec231b",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-01T10:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7588509_1c049a1b",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 43,
+        "endChar": 49
+      },
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "97a8dc34_93570a2c",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-01T10:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26146285_457c8053",
+      "range": {
+        "startLine": 85,
+        "startChar": 45,
+        "endLine": 85,
+        "endChar": 52
+      },
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdfa5bdf_6f6f9e8d",
         "filename": "include/cppgc/garbage-collected.h",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfd48108_a4cae186",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-01T10:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdfa5bdf_6f6f9e8d",
+      "range": {
+        "startLine": 92,
+        "startChar": 14,
+        "endLine": 92,
+        "endChar": 28
+      },
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a2123db8_24261534",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-01T10:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a84c5c9f_8534c728",
+      "range": {
+        "startLine": 113,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 46
+      },
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efb58b09_9c84ba6d",
         "filename": "include/cppgc/garbage-collected.h",
         "patchSetId": 1
@@ -137,6 +257,30 @@
       "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8532ec22_362132d5",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-01T10:09:55Z",
+      "side": 1,
+      "message": "Done\nCool, thanks.",
+      "parentUuid": "efb58b09_9c84ba6d",
+      "range": {
+        "startLine": 114,
+        "startChar": 11,
+        "endLine": 114,
+        "endChar": 41
+      },
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "3bbcceb2_387d583e",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-01T10:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "786285d2_fa5a52f4",
+      "range": {
+        "startLine": 125,
+        "startChar": 12,
+        "endLine": 125,
+        "endChar": 30
+      },
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e062f62_cb5684f7",
         "filename": "include/cppgc/garbage-collected.h",
         "patchSetId": 1
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "6b3ccdad_52363e44",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-01T10:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e062f62_cb5684f7",
+      "range": {
+        "startLine": 131,
+        "startChar": 6,
+        "endLine": 131,
+        "endChar": 27
+      },
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5914544c_6cd9124b",
         "filename": "include/cppgc/internals.h",
         "patchSetId": 1
@@ -200,6 +392,24 @@
       "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fe3e0ce_31426bff",
+        "filename": "include/cppgc/internals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-01T10:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5914544c_6cd9124b",
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -235,6 +445,24 @@
       "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa9c2a01_a102578a",
+        "filename": "src/heap/cppgc/allocation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-01T10:09:55Z",
+      "side": 1,
+      "message": "I\u0027m no longer exposing this constant. Added is_mixin bit to GCInfo and allocating a large object would need to check that.",
+      "parentUuid": "f0fa9caf_cf43b28f",
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -278,6 +506,48 @@
     },
     {
       "key": {
+        "uuid": "1aadaca1_e48ed613",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-01T10:09:55Z",
+      "side": 1,
+      "message": "The idea was for this to replace the NeedsAdjustPointer trait in existing usages of GarbageCollectedMixin::GetHeapObjectHeader, such as this one:\nhttps://osscs.corp.google.com/chromium/chromium/src/+/master:third_party/blink/renderer/platform/heap/heap.h;drc\u003d22387b44ff173d263b434889d394cea90368ab06;bpv\u003d1;bpt\u003d1;l\u003d169?q\u003dgarbage_collected.h\u0026ss\u003dchromium\u0026gsn\u003dObjectAliveTrait\u0026gs\u003dkythe%3A%2F%2Fchromium.googlesource.com%2Fchromium%2Fsrc%3Flang%3Dc%252B%252B%3Fpath%3Dsrc%2Fthird_party%2Fblink%2Frenderer%2Fplatform%2Fheap%2Fheap.h%23QVuSKRPB4m0DwwgO3m8J79lExI1k4283OJTFeqHneSw",
+      "parentUuid": "42093866_531696bf",
+      "range": {
+        "startLine": 34,
+        "startChar": 42,
+        "endLine": 34,
+        "endChar": 61
+      },
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03439da2_c8579552",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-01T10:09:55Z",
+      "side": 1,
+      "message": "If T is a mixin and the object is in construction, this will return nullptr. We can\u0027t return nullptr as a const ref.",
+      "parentUuid": "88df9693_2269bcba",
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa8c8542_9cb80773",
         "filename": "src/heap/cppgc/heap-object-header-inl.h",
         "patchSetId": 1
@@ -295,6 +565,24 @@
     },
     {
       "key": {
+        "uuid": "7b1ca9a9_3a6422c2",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-01T10:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa8c8542_9cb80773",
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba9c4cbe_066f48ad",
         "filename": "test/unittests/heap/cppgc/garbage-collected_unittest.cc",
         "patchSetId": 1
@@ -306,6 +594,30 @@
       "writtenOn": "2020-04-01T08:01:32Z",
       "side": 1,
       "message": "Why is this \"using\" needed?",
+      "range": {
+        "startLine": 20,
+        "startChar": 31,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f17238e5_3aa9175e",
+        "filename": "test/unittests/heap/cppgc/garbage-collected_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-01T10:09:55Z",
+      "side": 1,
+      "message": "Because I didn\u0027t want to make GetObjectStart public in garbage-collected.h.\nIn header it is declared as protected and this overrides it and makes it public for the test.",
+      "parentUuid": "ba9c4cbe_066f48ad",
       "range": {
         "startLine": 20,
         "startChar": 31,
@@ -335,6 +647,24 @@
     },
     {
       "key": {
+        "uuid": "b709e2d1_adc368eb",
+        "filename": "test/unittests/heap/cppgc/garbage-collected_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-01T10:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afefaf1a_e5722873",
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc7ef23d_1d822d23",
         "filename": "test/unittests/heap/cppgc/heap-object-header_unittest.cc",
         "patchSetId": 1
@@ -346,6 +676,30 @@
       "writtenOn": "2020-04-01T08:01:32Z",
       "side": 1,
       "message": "Question: All of these tests are for some internal method that can never be used outside of tests. Do we need the helper and the tests at all?",
+      "range": {
+        "startLine": 182,
+        "startChar": 26,
+        "endLine": 182,
+        "endChar": 45
+      },
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df0469a3_5bed6f7e",
+        "filename": "test/unittests/heap/cppgc/heap-object-header_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-01T10:09:55Z",
+      "side": 1,
+      "message": "You\u0027re right, this won\u0027t be visible to users.\nI added while working on the code to check that my implementation was correct.\nWe can remove it if you prefer.",
+      "parentUuid": "bc7ef23d_1d822d23",
       "range": {
         "startLine": 182,
         "startChar": 26,
