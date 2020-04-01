@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a520a6e4_723e0a5d",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2425,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-01T09:20:14Z",
+      "side": 1,
+      "message": "I just landed a CL to avoid all these lambdas: https://crrev.com/c/2129629\nPlease adjust the code here so it matches surrounding code again before landing.",
+      "revId": "68585354208471512abe35bda7d5455e90cde9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
