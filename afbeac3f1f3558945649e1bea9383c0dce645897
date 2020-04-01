@@ -22,6 +22,30 @@
       "revId": "afbeac3f1f3558945649e1bea9383c0dce645897",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dba6ff9_ab7ece5b",
+        "filename": "include/cppgc/source-location.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-01T21:42:46Z",
+      "side": 1,
+      "message": "That\u0027s what I spent some time today 😊\nUnfortunately, it\u0027s not possible to encapsulate __builtin_FUNCTION() and friends somewhere deeper in SourceLocation. They need to be default arguments to stay in the caller side (otherwise __builtin_FUNCTION will always return \"SourceLocation::Current\").\nThat being said, I think for our primary concerns (Blink, Pdfium) it\u0027ll be possible to use\n\n Persistent(SourceLocation \u003d SourceLocation::Current())\n\nThis will resort to empty SourceLocation only on MSVC.",
+      "parentUuid": "e13760b9_0ac3da38",
+      "range": {
+        "startLine": 38,
+        "startChar": 29,
+        "endLine": 38,
+        "endChar": 47
+      },
+      "revId": "afbeac3f1f3558945649e1bea9383c0dce645897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
