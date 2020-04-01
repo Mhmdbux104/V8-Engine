@@ -620,6 +620,30 @@
     },
     {
       "key": {
+        "uuid": "a8f9cb93_a22a6814",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-01T11:49:59Z",
+      "side": 1,
+      "message": "In the api we can have something like that:\n  namespace internal {\n    template \u003ctypename T\u003e\n    struct TraceTraits;  // forward declaration\n  }  // namespace internal\n\n  template \u003ctypename T\u003e\n  struct TraceTraits : public internal::TraceTraits\u003cT\u003e {};\n\nand in the implementation we have:\n  template \u003ctypename T\u003e\n  struct TraceTraits {\n    static TraceDescriptor* GetTraceDescriptor() { ... }\n  };\n\nThat way we can use HeapObjectHeaderFor in the default implementation without exposing it to users.\nWhy wouldn\u0027t that work?",
+      "parentUuid": "4f93253b_9babd471",
+      "range": {
+        "startLine": 34,
+        "startChar": 42,
+        "endLine": 34,
+        "endChar": 61
+      },
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa8c8542_9cb80773",
         "filename": "src/heap/cppgc/heap-object-header-inl.h",
         "patchSetId": 1
