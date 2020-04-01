@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "f0e3b91b_adc6be6b",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-01T13:12:43Z",
+      "side": 1,
+      "message": "Btw, [lex.name] says:\n```\nIn addition, some identifiers are reserved for use by C++ implementations and shall not be used otherwise; no diagnostic is required.\n(3.1)\nEach identifier that contains a double underscore __ or begins with an underscore followed by an uppercase letter is reserved to the implementation for any use.\n```\nFWIW, I don\u0027t mind violating this, but I\u0027m afraid that some static analysers can complain about it.",
+      "parentUuid": "84547ef8_bb1331f0",
+      "range": {
+        "startLine": 17,
+        "startChar": 40,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "40537b044ed06589fc6cea25e790577244b608c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f5ca94ff_d589cb1a",
         "filename": "include/cppgc/garbage-collected.h",
         "patchSetId": 5
