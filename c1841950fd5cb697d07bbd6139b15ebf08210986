@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "941597cf_ab947961",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-04-01T12:40:29Z",
+      "side": 1,
+      "message": "could use for (cons MapAndHandler\u0026 : ...) { } here I guess?",
+      "revId": "c1841950fd5cb697d07bbd6139b15ebf08210986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32f55852_92ddf642",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1803,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-04-01T12:40:29Z",
+      "side": 1,
+      "message": "const MapAndHandler\u0026?",
+      "revId": "c1841950fd5cb697d07bbd6139b15ebf08210986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "814c61bd_c7f2cb13",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1970,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-04-01T12:40:29Z",
+      "side": 1,
+      "message": "Ugh, this is a little ugly ... but I guess alternatives like iterators of specializaton aren\u0027t much better.",
+      "revId": "c1841950fd5cb697d07bbd6139b15ebf08210986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "531a66ac_f153a6c9",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-04-01T12:40:29Z",
+      "side": 1,
+      "message": "We should be able to reserve memory in maps_and_handlers directly based on array.length() / increment?",
+      "revId": "c1841950fd5cb697d07bbd6139b15ebf08210986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
