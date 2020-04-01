@@ -173,6 +173,24 @@
     },
     {
       "key": {
+        "uuid": "6d857ca2_5b6cc244",
+        "filename": "test/mjsunit/regress/regress-crbug-1065741.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-01T12:58:56Z",
+      "side": 1,
+      "message": "In the first example it doesn\u0027t throw (because it\u0027s a string object as I explained) but the optimized will deopt.\n\nIn the second case I made a mistake:\n  (42, String.prototype.startsWith)()\nwill do. Or\n  const f \u003d String.prototype.startsWith;\n  f();\n\nAnyway you can leave it as is.",
+      "parentUuid": "c315aa29_824a4970",
+      "revId": "4523e9b782ce6b90e1b7cb232ea48a5ee0f23140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc659158_9ea32a91",
         "filename": "test/mjsunit/regress/regress-crbug-1065741.js",
         "patchSetId": 2
