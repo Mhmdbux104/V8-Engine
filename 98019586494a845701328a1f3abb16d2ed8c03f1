@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0dc4fde8_782c0d7f",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 3966,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-01T21:29:42Z",
+      "side": 1,
+      "message": "Removed.\n\nThis does not globally reset the defines but starts a local set. It is a left over though as I moved that part to the config.",
+      "parentUuid": "10c03f8d_dc0714f1",
+      "revId": "98019586494a845701328a1f3abb16d2ed8c03f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fed2acd9_0ba18564",
         "filename": "src/heap/cppgc/asm/x64/push_registers_clang.cc",
         "patchSetId": 6
@@ -65,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "e4cc75cc_2e5b1c36",
+        "filename": "src/heap/cppgc/asm/x64/push_registers_clang.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-01T21:29:42Z",
+      "side": 1,
+      "message": "They are passed by the compiler, see https://source.chromium.org/chromium/chromium/src/+/master:v8/BUILD.gn;l\u003d711?q\u003dV8_TARGET_OS_\u0026ss\u003dchromium\u0026originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2Fsearch%2F\n\nI added a guard above checking V8_HAVE_TARGET_OS.",
+      "parentUuid": "da145f2a_318a80f1",
+      "range": {
+        "startLine": 14,
+        "startChar": 7,
+        "endLine": 14,
+        "endChar": 23
+      },
+      "revId": "98019586494a845701328a1f3abb16d2ed8c03f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7833549_d3df8e8f",
         "filename": "src/heap/cppgc/asm/x64/push_registers_clang.cc",
         "patchSetId": 6
@@ -85,6 +127,30 @@
       "revId": "98019586494a845701328a1f3abb16d2ed8c03f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2ce6df5_8cd13730",
+        "filename": "src/heap/cppgc/asm/x64/push_registers_clang.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-01T21:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7833549_d3df8e8f",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "98019586494a845701328a1f3abb16d2ed8c03f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
