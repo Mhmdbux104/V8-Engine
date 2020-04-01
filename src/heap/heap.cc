@@ -4473,6 +4473,8 @@ void Heap::IterateStrongRoots(RootVisitor* v, VisitMode mode) {
   if (FLAG_local_heaps) {
     safepoint_->Iterate(&left_trim_visitor);
     safepoint_->Iterate(v);
+    isolate_->IteratePersistentHandles(&left_trim_visitor);
+    isolate_->IteratePersistentHandles(v);
   }
 
   isolate_->IterateDeferredHandles(&left_trim_visitor);
