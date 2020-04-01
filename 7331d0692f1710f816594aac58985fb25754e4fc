@@ -548,6 +548,30 @@
     },
     {
       "key": {
+        "uuid": "e01b9ab3_fd95a660",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-01T10:17:47Z",
+      "side": 1,
+      "message": "NeedsAdjustPointer trait needs to be on API, so you would leak heap-object-header-inl.h and all its deps which doesn\u0027t work.",
+      "parentUuid": "1aadaca1_e48ed613",
+      "range": {
+        "startLine": 34,
+        "startChar": 42,
+        "endLine": 34,
+        "endChar": 61
+      },
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa8c8542_9cb80773",
         "filename": "src/heap/cppgc/heap-object-header-inl.h",
         "patchSetId": 1
@@ -627,6 +651,30 @@
       "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c315d2c_3eaaf04b",
+        "filename": "test/unittests/heap/cppgc/garbage-collected_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-01T10:17:47Z",
+      "side": 1,
+      "message": "Ah, the reason is that you manually calling it below.",
+      "parentUuid": "f17238e5_3aa9175e",
+      "range": {
+        "startLine": 20,
+        "startChar": 31,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
