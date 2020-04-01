@@ -644,6 +644,30 @@
     },
     {
       "key": {
+        "uuid": "c9c56891_8d136ccf",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-01T12:33:06Z",
+      "side": 1,
+      "message": "Removed HeapObjectHeaderFor because we can get everything we actually need without going through the HeapObjectHeader.",
+      "parentUuid": "a8f9cb93_a22a6814",
+      "range": {
+        "startLine": 34,
+        "startChar": 42,
+        "endLine": 34,
+        "endChar": 61
+      },
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa8c8542_9cb80773",
         "filename": "src/heap/cppgc/heap-object-header-inl.h",
         "patchSetId": 1
@@ -829,6 +853,30 @@
       "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cf4d3c1_409b3187",
+        "filename": "test/unittests/heap/cppgc/heap-object-header_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-01T12:33:06Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "df0469a3_5bed6f7e",
+      "range": {
+        "startLine": 182,
+        "startChar": 26,
+        "endLine": 182,
+        "endChar": 45
+      },
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
