@@ -572,6 +572,30 @@
     },
     {
       "key": {
+        "uuid": "c8503560_c40d312c",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-01T10:39:54Z",
+      "side": 1,
+      "message": "NeedsAdjustPointer is currently only used to get HeapObjectHeader and TraceDescriptor of mixins. Both uses are internal (one in ThreadHeap and one in the default implementation of TraceTrait). My intention is get make NeedsAdjustPointer obsolete so we can get rid of it. The HeapObjectHeaderFor method is the replacement for the HeapObjectHeader use case of NeedsAdjustPointer. We can have a similar replacement for the TraceDescriptor case.\nI don\u0027t think we need to keep NeedsAdjustPointer, much less have it on the api.",
+      "parentUuid": "e01b9ab3_fd95a660",
+      "range": {
+        "startLine": 34,
+        "startChar": 42,
+        "endLine": 34,
+        "endChar": 61
+      },
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa8c8542_9cb80773",
         "filename": "src/heap/cppgc/heap-object-header-inl.h",
         "patchSetId": 1
