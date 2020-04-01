@@ -57,6 +57,24 @@
       "revId": "9abd9b0110866f85d269d9e4cdbdcd26de4e09d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dbb2678_4f1a51f4",
+        "filename": "src/heap/cppgc/gc-info-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-01T11:01:07Z",
+      "side": 1,
+      "message": "We have 2 more bits in the HoH so we could reuse one of them. That can be done when we really want it though (these bits are precious).\n\nI agree with exposing the API constant and having a compile-time check.",
+      "parentUuid": "4c83f4eb_2d54fe38",
+      "revId": "9abd9b0110866f85d269d9e4cdbdcd26de4e09d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
