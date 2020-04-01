@@ -7,6 +7,8 @@
 
 #include "src/base/platform/condition-variable.h"
 #include "src/base/platform/mutex.h"
+#include "src/handles/persistent-handles.h"
+#include "src/objects/visitors.h"
 
 namespace v8 {
 namespace internal {
@@ -60,6 +62,7 @@ class Safepoint {
 
   friend class SafepointScope;
   friend class LocalHeap;
+  friend class PersistentHandles;
 };
 
 class SafepointScope {
