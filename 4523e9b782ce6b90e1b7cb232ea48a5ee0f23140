@@ -191,6 +191,24 @@
     },
     {
       "key": {
+        "uuid": "213a5599_62694d84",
+        "filename": "test/mjsunit/regress/regress-crbug-1065741.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-04-01T13:55:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6d857ca2_5b6cc244",
+      "revId": "4523e9b782ce6b90e1b7cb232ea48a5ee0f23140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc659158_9ea32a91",
         "filename": "test/mjsunit/regress/regress-crbug-1065741.js",
         "patchSetId": 2
