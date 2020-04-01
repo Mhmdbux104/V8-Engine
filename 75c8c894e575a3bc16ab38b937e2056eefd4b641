@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99df3682_cbf09f9a",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3660,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-01T17:27:37Z",
+      "side": 1,
+      "message": "I think this one should be added to the list right away.\n\nOtherwise the user can add create handles in it before transferring to a local heap.\nSuch handles would not be visible to the GC.",
+      "range": {
+        "startLine": 3660,
+        "startChar": 44,
+        "endLine": 3660,
+        "endChar": 71
+      },
+      "revId": "75c8c894e575a3bc16ab38b937e2056eefd4b641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7422ecb_5c0d6df5",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3917,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-01T17:27:37Z",
+      "side": 1,
+      "message": "How about moving this logic into a separate class to avoid bloating Isolate (which is already doing a lot of other stuff). Not sure about the name, maybe PersistentHandlesList.\nAn instance of this class could be in a field in Isolate, Heap, or GlobalHandles.",
+      "range": {
+        "startLine": 3911,
+        "startChar": 2,
+        "endLine": 3917,
+        "endChar": 1
+      },
+      "revId": "75c8c894e575a3bc16ab38b937e2056eefd4b641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
