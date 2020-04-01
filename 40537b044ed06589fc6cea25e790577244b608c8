@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84547ef8_bb1331f0",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-01T12:59:57Z",
+      "side": 1,
+      "message": "FWIW, this name confused me as there is no macro around.\nThis is going to be the first class that the users of the library see.\nCan it be moved closer to the macro?",
+      "range": {
+        "startLine": 17,
+        "startChar": 40,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "40537b044ed06589fc6cea25e790577244b608c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5ca94ff_d589cb1a",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-01T12:59:57Z",
+      "side": 1,
+      "message": "Nit: the clang",
+      "range": {
+        "startLine": 100,
+        "startChar": 6,
+        "endLine": 100,
+        "endChar": 14
+      },
+      "revId": "40537b044ed06589fc6cea25e790577244b608c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
