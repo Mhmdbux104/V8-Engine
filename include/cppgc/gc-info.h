@@ -8,6 +8,7 @@
 #include <stdint.h>
 
 #include "include/cppgc/finalizer-trait.h"
+#include "include/cppgc/garbage-collected.h"
 #include "include/v8config.h"
 
 namespace cppgc {

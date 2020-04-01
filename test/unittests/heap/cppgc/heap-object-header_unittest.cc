@@ -8,11 +8,14 @@
 #include <memory>
 
 #include "include/cppgc/allocation.h"
+#include "include/cppgc/garbage-collected.h"
 #include "src/base/atomic-utils.h"
 #include "src/base/macros.h"
 #include "src/base/platform/platform.h"
 #include "src/heap/cppgc/globals.h"
 #include "src/heap/cppgc/heap-object-header-inl.h"
+#include "src/heap/cppgc/heap.h"
+#include "test/unittests/heap/cppgc/tests.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace cppgc {
@@ -159,6 +162,44 @@ TEST(HeapObjectHeaderTest, ConstructionBitProtectsNonAtomicWrites) {
   new (header->Payload()) Payload();
   header->MarkAsFullyConstructed();
   gc_thread.Join();
+}
+
+namespace {
+
+class Mixin : public GarbageCollectedMixin {};
+class GCedWithMixin : public GarbageCollected<GCedWithMixin>, public Mixin {
+  USING_GARBAGE_COLLECTED_MIXIN();
+};
+
+class HeapObjectHeaderTestWithHeap : public testing::TestWithHeap {
+  void TearDown() override {
+    internal::Heap::From(GetHeap())->CollectGarbage();
+    TestWithHeap::TearDown();
+  }
+};
+
+}  // namespace
+
+TEST_F(HeapObjectHeaderTestWithHeap, HeapObjectHeaderForReturnsCorrectHeaders) {
+  {
+    GCedWithMixin* object = MakeGarbageCollected<GCedWithMixin>(GetHeap());
+    EXPECT_EQ(
+        &HeapObjectHeader::FromPayload(object),
+        HeapObjectHeader::HeapObjectHeaderFor(static_cast<Mixin*>(object)));
+    EXPECT_EQ(
+        HeapObjectHeader::HeapObjectHeaderFor(object),
+        HeapObjectHeader::HeapObjectHeaderFor(static_cast<Mixin*>(object)));
+  }
+  {
+    GCedWithMixin* object1 = MakeGarbageCollected<GCedWithMixin>(GetHeap());
+    GCedWithMixin* object2 = MakeGarbageCollected<GCedWithMixin>(GetHeap());
+    EXPECT_NE(
+        HeapObjectHeader::HeapObjectHeaderFor(object1),
+        HeapObjectHeader::HeapObjectHeaderFor(static_cast<Mixin*>(object2)));
+    EXPECT_NE(
+        HeapObjectHeader::HeapObjectHeaderFor(object2),
+        HeapObjectHeader::HeapObjectHeaderFor(static_cast<Mixin*>(object1)));
+  }
 }
 
 #ifdef DEBUG

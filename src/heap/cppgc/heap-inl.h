@@ -13,6 +13,9 @@
 namespace cppgc {
 namespace internal {
 
+// TODO(chromium:1056170): Allocation of large objects should check
+// GCInfo::is_mixin.
+
 void* Heap::Allocate(size_t size, GCInfoIndex index) {
   // TODO(chromium:1056170): This is merely a dummy implementation and will be
   // replaced with proper allocation code throughout the migration.

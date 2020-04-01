@@ -51,6 +51,10 @@ class HeapObjectHeader final {
   inline static HeapObjectHeader& FromPayload(void* address);
   inline static const HeapObjectHeader& FromPayload(const void* address);
 
+  // Returns nullptr for in construction mixins.
+  template <typename T>
+  inline static const HeapObjectHeader* HeapObjectHeaderFor(const T* object);
+
   inline HeapObjectHeader(size_t size, GCInfoIndex gc_info_index);
 
   // The payload starts directly after the HeapObjectHeader.
