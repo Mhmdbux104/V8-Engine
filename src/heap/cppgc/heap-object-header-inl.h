@@ -6,6 +6,7 @@
 #define V8_HEAP_CPPGC_HEAP_OBJECT_HEADER_INL_H_
 
 #include "include/cppgc/allocation.h"
+#include "include/cppgc/garbage-collected.h"
 #include "include/cppgc/gc-info.h"
 #include "src/base/atomic-utils.h"
 #include "src/base/logging.h"
@@ -26,6 +27,19 @@ HeapObjectHeader& HeapObjectHeader::FromPayload(void* payload) {
 const HeapObjectHeader& HeapObjectHeader::FromPayload(const void* payload) {
   return *reinterpret_cast<const HeapObjectHeader*>(
       static_cast<ConstAddress>(payload) - sizeof(HeapObjectHeader));
+}
+
+// static
+template <typename T>
+const HeapObjectHeader* HeapObjectHeader::HeapObjectHeaderFor(const T* object) {
+  const void* object_start;
+  if (!IsGarbageCollectedMixinType<T>::value) {
+    object_start = object;
+  } else {
+    if (!(object_start = object->GetObjectStart()))
+      return static_cast<HeapObjectHeader*>(nullptr);
+  }
+  return &FromPayload(object_start);
 }
 
 HeapObjectHeader::HeapObjectHeader(size_t size, GCInfoIndex gc_info_index) {
