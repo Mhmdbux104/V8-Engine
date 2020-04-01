@@ -2408,10 +2408,22 @@ class LiftoffCompiler {
               __ emit_i16x8_sub(dst, lhs, rhs);
             });
         break;
+      case wasm::kExprI16x8SubSaturateS:
+        EmitBinOp<ValueType::kS128, ValueType::kS128>(
+            [=](LiftoffRegister dst, LiftoffRegister lhs, LiftoffRegister rhs) {
+              __ emit_i16x8_sub_saturate_s(dst, lhs, rhs);
+            });
+        break;
       case wasm::kExprI16x8Mul:
         EmitBinOp<ValueType::kS128, ValueType::kS128>(
             [=](LiftoffRegister dst, LiftoffRegister lhs, LiftoffRegister rhs) {
               __ emit_i16x8_mul(dst, lhs, rhs);
+            });
+        break;
+      case wasm::kExprI16x8SubSaturateU:
+        EmitBinOp<ValueType::kS128, ValueType::kS128>(
+            [=](LiftoffRegister dst, LiftoffRegister lhs, LiftoffRegister rhs) {
+              __ emit_i16x8_sub_saturate_u(dst, lhs, rhs);
             });
         break;
       case wasm::kExprI8x16Splat:
@@ -2432,10 +2444,22 @@ class LiftoffCompiler {
               __ emit_i8x16_sub(dst, lhs, rhs);
             });
         break;
+      case wasm::kExprI8x16SubSaturateS:
+        EmitBinOp<ValueType::kS128, ValueType::kS128>(
+            [=](LiftoffRegister dst, LiftoffRegister lhs, LiftoffRegister rhs) {
+              __ emit_i8x16_sub_saturate_s(dst, lhs, rhs);
+            });
+        break;
       case wasm::kExprI8x16Mul:
         EmitBinOp<ValueType::kS128, ValueType::kS128>(
             [=](LiftoffRegister dst, LiftoffRegister lhs, LiftoffRegister rhs) {
               __ emit_i8x16_mul(dst, lhs, rhs);
+            });
+        break;
+      case wasm::kExprI8x16SubSaturateU:
+        EmitBinOp<ValueType::kS128, ValueType::kS128>(
+            [=](LiftoffRegister dst, LiftoffRegister lhs, LiftoffRegister rhs) {
+              __ emit_i8x16_sub_saturate_u(dst, lhs, rhs);
             });
         break;
       default:
