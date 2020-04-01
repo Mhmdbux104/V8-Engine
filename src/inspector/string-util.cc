@@ -10,8 +10,44 @@
 #include "src/base/platform/platform.h"
 #include "src/inspector/protocol/Protocol.h"
 #include "src/numbers/conversions.h"
+#include "third_party/modp_b64/modp_b64.h"
 
 namespace v8_inspector {
+
+namespace protocol {
+String Binary::toBase64() const {
+  std::string output;
+  output.resize(modp_b64_encode_len(size()));  // makes room for null byte
+
+  // modp_b64_encode_len() returns at least 1
+  const size_t output_size = modp_b64_encode(
+      &*output.begin(), reinterpret_cast<const char*>(data()), size());
+  if (output_size == MODP_B64_ERROR) return {};
+
+  output.resize(output_size);
+  return {output.data(), output.length()};
+}
+
+/* static */
+Binary Binary::fromBase64(const String& base64, bool* success) {
+  std::string temp;
+  temp.resize(modp_b64_decode_len(base64.length()));
+
+  // does not null terminate result since result is binary data!
+  size_t input_size = base64.length();
+  size_t output_size =
+      modp_b64_decode(&*temp.begin(), base64.utf8().data(), input_size);
+  if (output_size == MODP_B64_ERROR) {
+    *success = false;
+    return {};
+  }
+
+  *success = true;
+  temp.resize(output_size);
+  return Binary::fromSpan(reinterpret_cast<const uint8_t*>(temp.data()),
+                          temp.size());
+}
+}  // namespace protocol
 
 v8::Local<v8::String> toV8String(v8::Isolate* isolate, const String16& string) {
   if (string.isEmpty()) return v8::String::Empty(isolate);
