@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f1f2997_a94739fb",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-01T15:04:20Z",
+      "side": 1,
+      "message": "I suspect the issue on the windows bot may be related to broken unqualified names lookup in msvc. Could you try explicitly qualify this as\n\n  cppgc::GarbageCollected\n\nto fix the issue?",
+      "range": {
+        "startLine": 108,
+        "startChar": 12,
+        "endLine": 108,
+        "endChar": 28
+      },
+      "revId": "c450591957fb3452bb5744cdbdec3b8cebc884b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
