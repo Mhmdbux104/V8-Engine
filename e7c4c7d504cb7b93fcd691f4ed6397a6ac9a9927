@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86110da1_d1cde0ba",
+        "filename": "src/codegen/ppc/assembler-ppc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1760,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-04-01T18:38:40Z",
+      "side": 1,
+      "message": "Maybe this can be added to the PPC_X_OPCODE_D_FORM_LIST instead of defining it separately? take a look t lwzx as an example.",
+      "revId": "e7c4c7d504cb7b93fcd691f4ed6397a6ac9a9927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a13a8a7b_e8a3acee",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2671,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-04-01T18:38:40Z",
+      "side": 1,
+      "message": "Are there offsets in x-form? Do you have to use DCHECK here?\nTake a look t MacroAssembler::LoadWord as an example, you might want to use d-form and x-form instructions both.",
+      "revId": "e7c4c7d504cb7b93fcd691f4ed6397a6ac9a9927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1149c8d_67d22b5f",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2893,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-04-01T18:38:40Z",
+      "side": 1,
+      "message": "remove commnets.",
+      "revId": "e7c4c7d504cb7b93fcd691f4ed6397a6ac9a9927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98570054_1867feff",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-04-01T18:38:40Z",
+      "side": 1,
+      "message": "remove commnets.",
+      "revId": "e7c4c7d504cb7b93fcd691f4ed6397a6ac9a9927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
