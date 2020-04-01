@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b11e965e_bccccc8c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-01T07:29:52Z",
+      "side": 1,
+      "message": "Yes, that\u0027s exactly the purpose. I added a comment. The struct defines three implicit conversions to LiftoffRegister, Register, and DoubleRegister.",
+      "parentUuid": "4d3d7047_6b6ce533",
+      "range": {
+        "startLine": 893,
+        "startChar": 2,
+        "endLine": 898,
+        "endChar": 4
+      },
+      "revId": "4bbd233c0ff6635bceeac1b7469a324434e85566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51011b46_16eae7bc",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "4bbd233c0ff6635bceeac1b7469a324434e85566",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1dbe83c_9871dbe4",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-01T07:29:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51011b46_16eae7bc",
+      "range": {
+        "startLine": 900,
+        "startChar": 35,
+        "endLine": 900,
+        "endChar": 59
+      },
+      "revId": "4bbd233c0ff6635bceeac1b7469a324434e85566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
