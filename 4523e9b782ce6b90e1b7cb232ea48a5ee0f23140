@@ -137,6 +137,24 @@
     },
     {
       "key": {
+        "uuid": "01bbda33_590b8556",
+        "filename": "test/mjsunit/regress/regress-crbug-1065741.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-01T08:00:01Z",
+      "side": 1,
+      "message": "You need anything that\u0027s not a primitive string. String.prototype turns out to be a string but a wrapper object string, not a primitive string, so\n  String.prototype.startsWith()\nshould equally trigger your code path and deopt.\n\nWhat I actually had in mind though was\n(String.prototype.startsWith)()",
+      "parentUuid": "9d0419f3_8f073166",
+      "revId": "4523e9b782ce6b90e1b7cb232ea48a5ee0f23140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc659158_9ea32a91",
         "filename": "test/mjsunit/regress/regress-crbug-1065741.js",
         "patchSetId": 2

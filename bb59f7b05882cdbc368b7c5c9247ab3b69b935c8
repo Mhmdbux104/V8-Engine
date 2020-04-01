@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59fdc8da_52efb638",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5817,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-01T08:00:01Z",
+      "side": 1,
+      "message": "It\u0027s fine to share these three things by keeping them outside where you had them before.",
+      "revId": "bb59f7b05882cdbc368b7c5c9247ab3b69b935c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0aef602_250597b3",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5819,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-01T08:00:01Z",
+      "side": 1,
+      "message": "Assigning to {receiver} is unnecessary here.",
+      "range": {
+        "startLine": 5819,
+        "startChar": 4,
+        "endLine": 5819,
+        "endChar": 12
+      },
+      "revId": "bb59f7b05882cdbc368b7c5c9247ab3b69b935c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
