@@ -59,6 +59,21 @@ std::pair<WireBytesRef, WireBytesRef> DecodedGlobalNames::Lookup(
   return it->second;
 }
 
+std::pair<WireBytesRef, WireBytesRef> DecodedMemoryNames::Lookup(
+    uint32_t global_index, Vector<const WasmImport> import_table,
+    Vector<const WasmExport> export_table) const {
+  base::MutexGuard lock(&mutex_);
+  if (!memory_names_) {
+    memory_names_.reset(
+        new std::unordered_map<uint32_t,
+                               std::pair<WireBytesRef, WireBytesRef>>());
+    DecodeMemoryNames(import_table, export_table, memory_names_.get());
+  }
+  auto it = memory_names_->find(global_index);
+  if (it == memory_names_->end()) return {};
+  return it->second;
+}
+
 // static
 int MaxNumExportWrappers(const WasmModule* module) {
   // For each signature there may exist a wrapper, both for imported and
