@@ -596,6 +596,30 @@
     },
     {
       "key": {
+        "uuid": "4f93253b_9babd471",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-01T10:46:21Z",
+      "side": 1,
+      "message": "We need to have on the API.\n1. Visitor because of Trace()\n2. Trace() requires TraceDescriptor\n3. TraceDescriptor requires having TraceTrait\n4. TraceTrait requires having NeedsAdjustPointerTrait\n\nThe default implementation of TraceTrait is the problem. If you replace that trait with your internal HoH method you will need this method on the API and leak the internals.",
+      "parentUuid": "c8503560_c40d312c",
+      "range": {
+        "startLine": 34,
+        "startChar": 42,
+        "endLine": 34,
+        "endChar": 61
+      },
+      "revId": "7331d0692f1710f816594aac58985fb25754e4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa8c8542_9cb80773",
         "filename": "src/heap/cppgc/heap-object-header-inl.h",
         "patchSetId": 1
