@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c52c8085_1ac2e944",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-04-02T12:42:15Z",
+      "side": 1,
+      "message": "nit: Handle\u003cMap\u003e map(Map::cast(...), isolate);",
+      "revId": "c7cc8ea5d24e8a5a0718b33b99277f4b822f9016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59d62747_da8305df",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-04-02T12:42:15Z",
+      "side": 1,
+      "message": "{} around statement on next line",
+      "revId": "c7cc8ea5d24e8a5a0718b33b99277f4b822f9016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41ce7cbb_0802fb59",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-04-02T12:42:15Z",
+      "side": 1,
+      "message": "{} around statement on next line.",
+      "revId": "c7cc8ea5d24e8a5a0718b33b99277f4b822f9016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
