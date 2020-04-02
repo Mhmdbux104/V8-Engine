@@ -103,6 +103,8 @@ void Stack::IteratePointers(StackVisitor* visitor) const {
 
 // No ASAN support as method accesses redzones while walking the stack.
 NO_SANITIZE_ADDRESS
+// No TSAN support as the stack may be accessed by other threads as well.
+NO_SANITIZE_THREAD
 void Stack::IteratePointersImpl(StackVisitor* visitor,
                                 intptr_t* stack_end) const {
 #ifdef V8_USE_ADDRESS_SANITIZER
