@@ -7,6 +7,7 @@
 
 #include "src/objects/foreign.h"
 
+#include "src/common/external-ptr-inl.h"
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/objects/objects-inl.h"
 
@@ -26,11 +27,14 @@ bool Foreign::IsNormalized(Object value) {
   return Foreign::cast(value).foreign_address() != kNullAddress;
 }
 
-Address Foreign::foreign_address() {
-  return ReadField<Address>(kForeignAddressOffset);
+DEF_GETTER(Foreign, foreign_address, Address) {
+  Address value = ReadField<Address>(kForeignAddressOffset);
+  value = DecodeExternalPointer(isolate, value);
+  return value;
 }
 
-void Foreign::set_foreign_address(Address value) {
+void Foreign::set_foreign_address(const Isolate* isolate, Address value) {
+  value = EncodeExternalPointer(isolate, value);
   WriteField<Address>(kForeignAddressOffset, value);
 }
 
