@@ -22,6 +22,30 @@
       "revId": "8d562e8332b4aedcab1caa3a0cfaaf9ec5d4e83e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3990be3_ad8b1cdc",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-02T13:44:27Z",
+      "side": 1,
+      "message": "I added a second assert for kSystemPointerSize. I check Address here since that is the type used in L222 below.",
+      "parentUuid": "3707dd4f_9a1e33f3",
+      "range": {
+        "startLine": 217,
+        "startChar": 49,
+        "endLine": 217,
+        "endChar": 64
+      },
+      "revId": "8d562e8332b4aedcab1caa3a0cfaaf9ec5d4e83e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
