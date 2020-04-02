@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6192f5ca_80c49b6c",
+        "filename": "src/handles/persistent-handles.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-02T10:05:33Z",
+      "side": 1,
+      "message": "Looks like we could store the isolate directly here.",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "d0daf1d8c2c4311678f06c6b37f4277c2b6d18fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3c386ce_716c290d",
+        "filename": "src/handles/persistent-handles.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-02T10:05:33Z",
+      "side": 1,
+      "message": "It would be nice to assert that: if the owner is a LocalHeap, then it is not parked.",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 42
+      },
+      "revId": "d0daf1d8c2c4311678f06c6b37f4277c2b6d18fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "038c9e12_feca1b03",
+        "filename": "src/handles/persistent-handles.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-02T10:05:33Z",
+      "side": 1,
+      "message": "This implicitly assumes that we are in a safepoint and other LocalHeaps are inactive.\nLet\u0027s add a comment here. Can we asset that as well?",
+      "range": {
+        "startLine": 53,
+        "startChar": 7,
+        "endLine": 53,
+        "endChar": 37
+      },
+      "revId": "d0daf1d8c2c4311678f06c6b37f4277c2b6d18fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
