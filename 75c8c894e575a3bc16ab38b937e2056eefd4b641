@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0e7b25b5_881a562c",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3660,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-04-02T08:04:03Z",
+      "side": 1,
+      "message": "Hmm, maybe I am missing something but shouldn\u0027t the PersistentHandles constructor append this to the list automatically?",
+      "parentUuid": "99df3682_cbf09f9a",
+      "range": {
+        "startLine": 3660,
+        "startChar": 44,
+        "endLine": 3660,
+        "endChar": 71
+      },
+      "revId": "75c8c894e575a3bc16ab38b937e2056eefd4b641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d7422ecb_5c0d6df5",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "75c8c894e575a3bc16ab38b937e2056eefd4b641",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a432866_cd56068e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3917,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-04-02T08:04:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7422ecb_5c0d6df5",
+      "range": {
+        "startLine": 3911,
+        "startChar": 2,
+        "endLine": 3917,
+        "endChar": 1
+      },
+      "revId": "75c8c894e575a3bc16ab38b937e2056eefd4b641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
