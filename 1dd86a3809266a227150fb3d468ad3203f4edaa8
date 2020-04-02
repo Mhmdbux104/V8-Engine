@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4b72bb4_aed01259",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-02T06:20:23Z",
+      "side": 1,
+      "message": "use",
+      "revId": "1dd86a3809266a227150fb3d468ad3203f4edaa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
