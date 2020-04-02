@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "53a9a48b_96457d0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-04-02T17:06:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8ef3646_5e5e2662",
+      "revId": "1c8e2e34d28768ccb24c171e943848e2201ff8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5d81fe1_9b6ecbb0",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2020-04-02T05:22:17Z",
       "side": 1,
       "message": "I\u0027m a newbie to std::move, but doesn\u0027t this call the move constructor of unique_ptr? \nIf yes, we\u0027d repopulate names each time.",
+      "revId": "1c8e2e34d28768ccb24c171e943848e2201ff8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3441072_ca522f9d",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-04-02T17:06:02Z",
+      "side": 1,
+      "message": "yes I\u0027m not quite clear about this as well. Will try to get some knowledge and get back to you\nor @Clemens can educate us 😊",
+      "parentUuid": "a5d81fe1_9b6ecbb0",
       "revId": "1c8e2e34d28768ccb24c171e943848e2201ff8cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "1c8e2e34d28768ccb24c171e943848e2201ff8cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe2b0790_5b53d95c",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-04-02T17:06:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a67f5f4_22cfdb59",
+      "revId": "1c8e2e34d28768ccb24c171e943848e2201ff8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
