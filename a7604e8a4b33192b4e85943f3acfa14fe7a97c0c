@@ -16,6 +16,24 @@
       "revId": "a7604e8a4b33192b4e85943f3acfa14fe7a97c0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01fcfe6e_57ffb772",
+        "filename": "src/heap/cppgc/asm/x64/push_registers_clang.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-02T12:04:28Z",
+      "side": 1,
+      "message": "Done for non-MACOSX as the directive doesn\u0027t work there.",
+      "parentUuid": "ce7774e9_3e1ae27b",
+      "revId": "a7604e8a4b33192b4e85943f3acfa14fe7a97c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
