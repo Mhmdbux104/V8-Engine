@@ -107,10 +107,11 @@ class MemoryLowering final : public Reducer {
                                            Node* value,
                                            AllocationState const* state,
                                            WriteBarrierKind);
+  void DecodeExternalPointer(Node* encoded_pointer);
   Node* ComputeIndex(ElementAccess const& access, Node* node);
   bool NeedsPoisoning(LoadSensitivity load_sensitivity) const;
 
-  Graph* graph() const;
+  Graph* graph() const { return graph_; }
   Isolate* isolate() const { return isolate_; }
   Zone* zone() const { return zone_; }
   Zone* graph_zone() const { return graph_zone_; }
@@ -122,6 +123,7 @@ class MemoryLowering final : public Reducer {
   Isolate* isolate_;
   Zone* zone_;
   Zone* graph_zone_;
+  Graph* graph_;
   CommonOperatorBuilder* common_;
   MachineOperatorBuilder* machine_;
   JSGraphAssembler* graph_assembler_;
