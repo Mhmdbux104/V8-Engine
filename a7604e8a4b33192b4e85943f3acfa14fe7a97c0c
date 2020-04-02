@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce7774e9_3e1ae27b",
+        "filename": "src/heap/cppgc/asm/x64/push_registers_clang.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-02T11:31:14Z",
+      "side": 1,
+      "message": "Are you missing .hidden here? Compilers don\u0027t apply .hidden to symbols declared in asm sources (even with -fvisibility\u003dhidden)",
+      "revId": "a7604e8a4b33192b4e85943f3acfa14fe7a97c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
