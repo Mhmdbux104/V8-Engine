@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8ef3646_5e5e2662",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-04-02T05:22:17Z",
+      "side": 1,
+      "message": "nit: Currently",
+      "revId": "1c8e2e34d28768ccb24c171e943848e2201ff8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5d81fe1_9b6ecbb0",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-04-02T05:22:17Z",
+      "side": 1,
+      "message": "I\u0027m a newbie to std::move, but doesn\u0027t this call the move constructor of unique_ptr? \nIf yes, we\u0027d repopulate names each time.",
+      "revId": "1c8e2e34d28768ccb24c171e943848e2201ff8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a67f5f4_22cfdb59",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-04-02T05:22:17Z",
+      "side": 1,
+      "message": "nit: \"an\" imported/exported one",
+      "revId": "1c8e2e34d28768ccb24c171e943848e2201ff8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
