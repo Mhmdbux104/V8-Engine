@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3707dd4f_9a1e33f3",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-02T09:23:35Z",
+      "side": 1,
+      "message": "Maybe kSystemPointerSize to be consistent.",
+      "range": {
+        "startLine": 217,
+        "startChar": 49,
+        "endLine": 217,
+        "endChar": 64
+      },
+      "revId": "8d562e8332b4aedcab1caa3a0cfaaf9ec5d4e83e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
