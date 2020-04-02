@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73946ea0_f0dfe5a3",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-04-02T14:45:47Z",
+      "side": 1,
+      "message": "8.2 is dead",
+      "range": {
+        "startLine": 205,
+        "startChar": 4,
+        "endLine": 205,
+        "endChar": 33
+      },
+      "revId": "964aba2729b2adf219e3861f4ec6bcfd21b899dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
