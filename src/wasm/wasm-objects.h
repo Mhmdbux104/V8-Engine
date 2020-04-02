@@ -567,10 +567,10 @@ class WasmInstanceObject : public JSObject {
   static wasm::WasmValue GetGlobalValue(Handle<WasmInstanceObject>,
                                         const wasm::WasmGlobal&);
 
-  // Get the name of a global in the given instance by index.
-  static MaybeHandle<String> GetGlobalNameOrNull(Isolate*,
-                                                 Handle<WasmInstanceObject>,
-                                                 uint32_t global_index);
+  // Get the name of a global/memory in the given instance by index.
+  static MaybeHandle<String> GetGlobalOrMemoryNameOrNull(
+      Isolate*, Handle<WasmInstanceObject>, wasm::ImportExportKindCode kind,
+      uint32_t index);
 
   OBJECT_CONSTRUCTORS(WasmInstanceObject, JSObject);
 

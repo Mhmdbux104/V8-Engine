@@ -533,8 +533,16 @@ Handle<JSObject> GetGlobalScopeObject(Handle<WasmInstanceObject> instance) {
   Handle<JSObject> global_scope_object =
       isolate->factory()->NewJSObjectWithNullProto();
   if (instance->has_memory_object()) {
-    Handle<String> name =
-        isolate->factory()->InternalizeString(StaticCharVector("memory"));
+    Handle<String> name;
+    // TODO(duongn): extend the logic when multiple memories are supported.
+    const uint32_t memory_index = 0;
+    if (!WasmInstanceObject::GetGlobalOrMemoryNameOrNull(
+             isolate, instance, wasm::ImportExportKindCode::kExternalMemory,
+             memory_index)
+             .ToHandle(&name)) {
+      const char* label = "memory%d";
+      name = PrintFToOneByteString<true>(isolate, label, memory_index);
+    }
     Handle<JSArrayBuffer> memory_buffer(
         instance->memory_object().array_buffer(), isolate);
     Handle<JSTypedArray> uint8_array = isolate->factory()->NewJSTypedArray(
@@ -554,7 +562,9 @@ Handle<JSObject> GetGlobalScopeObject(Handle<WasmInstanceObject> instance) {
 
     for (uint32_t i = 0; i < globals.size(); ++i) {
       Handle<String> name;
-      if (!WasmInstanceObject::GetGlobalNameOrNull(isolate, instance, i)
+      if (!WasmInstanceObject::GetGlobalOrMemoryNameOrNull(
+               isolate, instance, wasm::ImportExportKindCode::kExternalGlobal,
+               i)
                .ToHandle(&name)) {
         const char* label = "global%d";
         name = PrintFToOneByteString<true>(isolate, label, i);
