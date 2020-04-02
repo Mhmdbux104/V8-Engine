@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9eb34941_fb965b87",
+        "filename": "src/handles/persistent-handles.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-04-02T14:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6192f5ca_80c49b6c",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "d0daf1d8c2c4311678f06c6b37f4277c2b6d18fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3c386ce_716c290d",
         "filename": "src/handles/persistent-handles.cc",
         "patchSetId": 12
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7a6dee2d_1c9659fe",
+        "filename": "src/handles/persistent-handles.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-04-02T14:12:59Z",
+      "side": 1,
+      "message": "Added this. Although reading the state requires to lock the mutex and in the case a GC was requested even might block.",
+      "parentUuid": "e3c386ce_716c290d",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 42
+      },
+      "revId": "d0daf1d8c2c4311678f06c6b37f4277c2b6d18fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "038c9e12_feca1b03",
         "filename": "src/handles/persistent-handles.h",
         "patchSetId": 12
@@ -68,6 +116,30 @@
       "revId": "d0daf1d8c2c4311678f06c6b37f4277c2b6d18fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68befa89_6739dffe",
+        "filename": "src/handles/persistent-handles.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-04-02T14:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "038c9e12_feca1b03",
+      "range": {
+        "startLine": 53,
+        "startChar": 7,
+        "endLine": 53,
+        "endChar": 37
+      },
+      "revId": "d0daf1d8c2c4311678f06c6b37f4277c2b6d18fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
