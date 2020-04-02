@@ -112,10 +112,13 @@ void Stack::IteratePointersImpl(StackVisitor* visitor,
   // sizeof(void*).
   constexpr size_t kMinStackAlignment = sizeof(void*);
   void** current = reinterpret_cast<void**>(stack_end);
+  fprintf(stderr, "start: %p end: %p aligned: %zu\n", stack_start_, current,
+          reinterpret_cast<uintptr_t>(current) & (kMinStackAlignment - 1));
   CHECK_EQ(0u, reinterpret_cast<uintptr_t>(current) & (kMinStackAlignment - 1));
   for (; current < stack_start_; ++current) {
     // MSAN: Instead of unpoisoning the whole stack, the slot's value is copied
     // into a local which is unpoisoned.
+    fprintf(stderr, "  accessing: %p\n", current);
     void* address = *current;
     MSAN_UNPOISON(&address, sizeof(address));
     if (address == nullptr) continue;
@@ -125,6 +128,7 @@ void Stack::IteratePointersImpl(StackVisitor* visitor,
                                     stack_end, address);
 #endif  // V8_USE_ADDRESS_SANITIZER
   }
+  fprintf(stderr, "end iteration\n");
 }
 
 }  // namespace internal
