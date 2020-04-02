@@ -11,6 +11,7 @@
 // TODO(chromium:1056170): Find a place in base for sanitizer support.
 //
 
+// === ASAN ====================================================================
 #ifdef V8_USE_ADDRESS_SANITIZER
 
 #include <sanitizer/asan_interface.h>
@@ -23,6 +24,7 @@
 
 #endif  // V8_USE_ADDRESS_SANITIZER
 
+// === MSAN ====================================================================
 #ifdef V8_USE_MEMORY_SANITIZER
 
 #include <sanitizer/msan_interface.h>
@@ -34,5 +36,16 @@
 #define MSAN_UNPOISON(addr, size) ((void)(addr), (void)(size))
 
 #endif  // V8_USE_MEMORY_SANITIZER
+
+// === TSAN ====================================================================
+#ifdef THREAD_SANITIZER
+
+#define NO_SANITIZE_THREAD __attribute__((no_sanitize_thread))
+
+#else  // !THREAD_SANITIZER
+
+#define NO_SANITIZE_THREAD
+
+#endif  // THREAD_SANITIZER
 
 #endif  // V8_HEAP_CPPGC_SANITIZERS_H_
