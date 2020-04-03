@@ -8,7 +8,12 @@
 #include <stddef.h>
 #include <memory>
 
+#if defined(V8_USE_PERFETTO)
+#include "src/tracing/trace-categories.h"
+#else
 #include "base/trace_event/common/trace_event_common.h"
+#endif  // !defined(V8_USE_PERFETTO)
+
 #include "include/v8-platform.h"
 #include "src/base/atomicops.h"
 #include "src/base/macros.h"
@@ -32,6 +37,8 @@ enum CategoryGroupEnabledFlags {
   kEnabledForETWExport_CategoryGroupEnabledFlags = 1 << 3,
 };
 
+#if !defined(V8_USE_PERFETTO)
+
 // TODO(petermarshall): Remove with the old tracing implementation - Perfetto
 // copies const char* arguments by default.
 // By default, const char* argument values are assumed to have long-lived scope
@@ -53,6 +60,8 @@ enum CategoryGroupEnabledFlags {
 // since an empty implementation is a valid one.
 #define INTERNAL_TRACE_MEMORY(category, name)
 
+#endif  // !V8_USE_PERFETTO
+
 ////////////////////////////////////////////////////////////////////////////////
 // Implementation specific tracing API definitions.
 
@@ -66,9 +75,11 @@ enum CategoryGroupEnabledFlags {
 // for best performance when tracing is disabled.
 // const uint8_t*
 //     TRACE_EVENT_API_GET_CATEGORY_GROUP_ENABLED(const char* category_group)
+#if !defined(V8_USE_PERFETTO)
 #define TRACE_EVENT_API_GET_CATEGORY_GROUP_ENABLED                \
   v8::internal::tracing::TraceEventHelper::GetTracingController() \
       ->GetCategoryGroupEnabled
+#endif  // !defined(V8_USE_PERFETTO)
 
 // Get the number of times traces have been recorded. This is used to implement
 // the TRACE_EVENT_IS_NEW_TRACE facility.
@@ -126,6 +137,8 @@ enum CategoryGroupEnabledFlags {
       INTERNAL_TRACE_EVENT_UID(category_group_enabled)))
 
 ////////////////////////////////////////////////////////////////////////////////
+
+#if !defined(V8_USE_PERFETTO)
 
 // Implementation detail: trace event macros create temporary variables
 // to keep instrumentation overhead low. These macros give each temporary
@@ -263,7 +276,12 @@ enum CategoryGroupEnabledFlags {
     phase, category_group, name, id, thread_id, timestamp, flags, ...) \
   INTERNAL_TRACE_EVENT_ADD_WITH_ID_AND_TIMESTAMP(                      \
       phase, category_group, name, id, timestamp, flags, ##__VA_ARGS__)
+#endif  // !defined(V8_USE_PERFETTO)
 
+#if defined(V8_USE_PERFETTO)
+// TODO(skyostil): Implement
+#define TRACE_EVENT_CALL_STATS_SCOPED(isolate, category_group, name)
+#else
 #define TRACE_EVENT_CALL_STATS_SCOPED(isolate, category_group, name) \
   INTERNAL_TRACE_EVENT_CALL_STATS_SCOPED(isolate, category_group, name)
 
@@ -276,6 +294,7 @@ enum CategoryGroupEnabledFlags {
         .Initialize(isolate, INTERNAL_TRACE_EVENT_UID(category_group_enabled), \
                     name);                                                     \
   }
+#endif  // !defined(V8_USE_PERFETTO)
 
 namespace v8 {
 namespace internal {
@@ -378,9 +397,15 @@ static V8_INLINE uint64_t AddTraceEventImpl(
   DCHECK_LE(num_args, 2);
   v8::TracingController* controller =
       v8::internal::tracing::TraceEventHelper::GetTracingController();
+#if defined(V8_USE_PERFETTO)
+  // TODO(skyostil)
+  (void)controller;
+  return 0;
+#else
   return controller->AddTraceEvent(phase, category_group_enabled, name, scope,
                                    id, bind_id, num_args, arg_names, arg_types,
                                    arg_values, arg_convertables, flags);
+#endif  // !defined(V8_USE_PERFETTO)
 }
 
 static V8_INLINE uint64_t AddTraceEventWithTimestampImpl(
@@ -400,11 +425,18 @@ static V8_INLINE uint64_t AddTraceEventWithTimestampImpl(
   DCHECK_LE(num_args, 2);
   v8::TracingController* controller =
       v8::internal::tracing::TraceEventHelper::GetTracingController();
+#if defined(V8_USE_PERFETTO)
+  // TODO(skyostil)
+  (void)controller;
+  return 0;
+#else
   return controller->AddTraceEventWithTimestamp(
       phase, category_group_enabled, name, scope, id, bind_id, num_args,
       arg_names, arg_types, arg_values, arg_convertables, flags, timestamp);
+#endif  // !defined(V8_USE_PERFETTO)
 }
 
+#if !defined(V8_USE_PERFETTO)
 // Define SetTraceValue for each allowed type. It stores the type and
 // value in the return arguments. This allows this API to avoid declaring any
 // structures so that it is portable to third_party libraries.
@@ -600,6 +632,8 @@ class CallStatsScopedTracer {
   Data* p_data_;
   Data data_;
 };
+
+#endif  // !defined(V8_USE_PERFETTO)
 
 }  // namespace tracing
 }  // namespace internal
