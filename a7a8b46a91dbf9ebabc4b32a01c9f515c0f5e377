@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac336297_25b31e68",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-03T14:59:44Z",
+      "side": 1,
+      "message": "Good thing we removed the checks for \"task has really been posted\" after calling ScheduleTask.",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 35
+      },
+      "revId": "a7a8b46a91dbf9ebabc4b32a01c9f515c0f5e377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
