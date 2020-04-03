@@ -282,23 +282,49 @@ TF_BUILTIN(WasmTableCopy, WasmBuiltinsAssembler) {
 }
 
 TF_BUILTIN(WasmTableGet, WasmBuiltinsAssembler) {
-  TNode<Int32T> entry_index =
-      UncheckedCast<Int32T>(Parameter(Descriptor::kEntryIndex));
   TNode<WasmInstanceObject> instance = LoadInstanceFromFrame();
   TNode<Context> context = LoadContextFromInstance(instance);
-  Label entry_index_out_of_range(this, Label::kDeferred);
 
-  TNode<BoolT> entry_index_fits_in_smi =
-      IsValidPositiveSmi(ChangeInt32ToIntPtr(entry_index));
-  GotoIfNot(entry_index_fits_in_smi, &entry_index_out_of_range);
+  Label call_runtime(this, Label::kDeferred),
+      index_out_of_range(this, Label::kDeferred);
 
-  TNode<Smi> entry_index_smi = SmiFromInt32(entry_index);
-  TNode<Smi> table_index_smi = CAST(Parameter(Descriptor::kTableIndex));
+  TNode<IntPtrT> table_index =
+      SmiToIntPtr(CAST(Parameter(Descriptor::kTableIndex)));
+  GotoIfNot(IsValidPositiveSmi(table_index), &index_out_of_range);
+  TNode<IntPtrT> entry_index = ChangeInt32ToIntPtr(
+      UncheckedCast<Int32T>(Parameter(Descriptor::kEntryIndex)));
+  GotoIfNot(IsValidPositiveSmi(entry_index), &index_out_of_range);
 
+  TNode<FixedArray> tables_array = CAST(
+      Load(MachineType::AnyTagged(), instance,
+           IntPtrConstant(WasmInstanceObject::kTablesOffset - kHeapObjectTag)));
+  TNode<IntPtrT> tables_length = LoadAndUntagFixedArrayBaseLength(tables_array);
+  GotoIfNot(IntPtrLessThan(table_index, tables_length), &index_out_of_range);
+
+  TNode<WasmTableObject> table_object =
+      CAST(UnsafeLoadFixedArrayElement(tables_array, table_index));
+
+  TNode<FixedArray> entries_array = CAST(
+      Load(MachineType::AnyTagged(), table_object,
+           IntPtrConstant(WasmTableObject::kEntriesOffset - kHeapObjectTag)));
+  TNode<IntPtrT> entries_length =
+      LoadAndUntagFixedArrayBaseLength(entries_array);
+  GotoIfNot(IntPtrLessThan(entry_index, entries_length), &index_out_of_range);
+
+  TNode<Object> entry = UnsafeLoadFixedArrayElement(entries_array, entry_index);
+
+  // If the entry is our placeholder for lazy function initialization, then we
+  // fall back to the runtime call.
+  TNode<Map> map = LoadMap(CAST(entry));
+  GotoIf(IsTuple2Map(map), &call_runtime);
+
+  Return(entry);
+
+  BIND(&call_runtime);
   TailCallRuntime(Runtime::kWasmFunctionTableGet, context, instance,
-                  table_index_smi, entry_index_smi);
+                  SmiFromIntPtr(table_index), SmiFromIntPtr(entry_index));
 
-  BIND(&entry_index_out_of_range);
+  BIND(&index_out_of_range);
   MessageTemplate message_id =
       wasm::WasmOpcodes::TrapReasonToMessageId(wasm::kTrapTableOutOfBounds);
   TailCallRuntime(Runtime::kThrowWasmError, context,
