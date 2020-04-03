@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ffd0191_05f237b4",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-03T06:44:12Z",
+      "side": 1,
+      "message": "Is there more than one shuffle? If not, this does not need to be a template.",
+      "revId": "d69316e5e8e86a52b5b28e1537ecb3a3eae4ca40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e020aa06_a7d7015c",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-03T06:44:12Z",
+      "side": 1,
+      "message": "I think we should simplify this. {DataRange::get()} always returns something, also when there is not more data. So you can just get the 16 bytes and emit them one by one.\nIf you want to omit the comment about using EmitI32V, you could also add a new EmitByte method. The underlying ZoneBuffer already has a method for that.",
+      "revId": "d69316e5e8e86a52b5b28e1537ecb3a3eae4ca40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
