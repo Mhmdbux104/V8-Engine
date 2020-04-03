@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9dfc0a26_d1d3da88",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-03T09:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05ada93a_34f2d4d7",
+      "range": {
+        "startLine": 1063,
+        "startChar": 61,
+        "endLine": 1063,
+        "endChar": 77
+      },
+      "revId": "184365649629224ea52319e1b42e7721864c3b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49e14e42_deaf0c4f",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 1
@@ -62,6 +86,48 @@
       "revId": "184365649629224ea52319e1b42e7721864c3b0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d91aec16_22f3ccf2",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-03T09:46:07Z",
+      "side": 1,
+      "message": "Ack, done.",
+      "parentUuid": "49e14e42_deaf0c4f",
+      "range": {
+        "startLine": 445,
+        "startChar": 37,
+        "endLine": 445,
+        "endChar": 70
+      },
+      "revId": "184365649629224ea52319e1b42e7721864c3b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "465fa113_20dec16e",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-03T09:46:07Z",
+      "side": 1,
+      "message": "I remember that there was no good reason given, and we started omitting obvious names anyway.\nReading the old thread again, they say that this was not really discussed between the style arbiters, we were the first ones bringing this up. The argument for keeping it was that an omitted argument name would hint at an unused parameter.\nSince I don\u0027t see that risk here, and this is our code, I think we are free to deviate from this rule. In the end, it\u0027s only a \"this could confuse people\" reason, not any technical reason.",
+      "parentUuid": "d68b4ba1_fb173d8b",
+      "revId": "184365649629224ea52319e1b42e7721864c3b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
