@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c483ed82_4312d0a6",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-04-03T04:51:08Z",
+      "side": 1,
+      "message": "So, here\u0027s what I think what happens, if that helps:\n\nunique_ptr satisfies requirements of MoveConstructible (https://en.cppreference.com/w/cpp/named_req/MoveConstructible). \nSince std::move casts global_names_ to an rvalue, you get the preconditions of\nT u \u003d rv, which leads to the postconditions: \n\"The value of u is equivalent to the value of rv before the initialization. The new value of rv is unspecified\"",
+      "revId": "a9553d373f99bf394f9e27d389fe661f15ecfd31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
