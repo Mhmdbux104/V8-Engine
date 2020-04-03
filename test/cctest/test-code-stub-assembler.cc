@@ -3710,6 +3710,27 @@ TEST(InstructionSchedulingCallerSavedRegisters) {
   FLAG_turbo_instruction_scheduling = old_turbo_instruction_scheduling;
 }
 
+TEST(SmiUntagShiftOptimization) {
+  Isolate* isolate(CcTest::InitIsolateOnce());
+  const int kNumParams = 1;
+  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  CodeStubAssembler m(asm_tester.state());
+
+  {
+    TNode<TaggedIndex> param =
+        TNode<TaggedIndex>::UncheckedCast(m.Parameter(0));
+    TNode<WordT> a =
+        m.IntPtrMul(m.TaggedIndexToIntPtr(param), m.IntPtrConstant(8));
+    TNode<WordT> b = m.WordShl(m.BitcastTaggedToWordForTagAndSmiBits(param),
+                               3 - kSmiTagSize);
+    m.StaticAssert(m.WordEqual(a, b));
+    m.Return(m.UndefinedConstant());
+  }
+
+  AssemblerOptions options = AssemblerOptions::Default(isolate);
+  FunctionTester ft(asm_tester.GenerateCode(options), kNumParams);
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8

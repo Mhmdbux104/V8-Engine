@@ -1259,14 +1259,43 @@ Reduction MachineOperatorReducer::ReduceWord32Shl(Node* node) {
         base::ShlWithWraparound(m.left().Value(), m.right().Value()));
   }
   if (m.right().IsInRange(1, 31)) {
-    // (x >>> K) << K => x & ~(2^K - 1)
-    // (x >> K) << K => x & ~(2^K - 1)
     if (m.left().IsWord32Sar() || m.left().IsWord32Shr()) {
       Int32BinopMatcher mleft(m.left().node());
+
+      // If x >>> K only shifted out zeros:
+      // (x >>> K) << L => x           if K == L
+      // (x >>> K) << L => x >>> (K-L) if K > L
+      // (x >>> K) << L => x << (L-K)  if K < L
+      // Since this is used for Smi untagging, we currently only need it for
+      // signed shifts.
+      if (mleft.IsWord32Sar() &&
+          ShiftKindOf(mleft.op()) == ShiftKind::kShiftOutZeros &&
+          mleft.right().IsInRange(1, 31)) {
+        Node* x = mleft.left().node();
+        int k = mleft.right().Value();
+        int l = m.right().Value();
+        if (k == l) {
+          return Replace(x);
+        } else if (k > l) {
+          node->ReplaceInput(0, x);
+          node->ReplaceInput(1, Uint32Constant(k - l));
+          NodeProperties::ChangeOp(node, machine()->Word32Sar());
+          Reduction reduction = ReduceWord32Sar(node);
+          return reduction.Changed() ? reduction : Changed(node);
+        } else {
+          DCHECK(k < l);
+          node->ReplaceInput(0, x);
+          node->ReplaceInput(1, Uint32Constant(l - k));
+          return Changed(node);
+        }
+      }
+
+      // (x >>> K) << K => x & ~(2^K - 1)
+      // (x >> K) << K => x & ~(2^K - 1)
       if (mleft.right().Is(m.right().Value())) {
         node->ReplaceInput(0, mleft.left().node());
         node->ReplaceInput(1,
-                           Uint32Constant(~((1U << m.right().Value()) - 1U)));
+                           Uint32Constant(uint32_t{-1} << m.right().Value()));
         NodeProperties::ChangeOp(node, machine()->Word32And());
         Reduction reduction = ReduceWord32And(node);
         return reduction.Changed() ? reduction : Changed(node);
@@ -1283,6 +1312,50 @@ Reduction MachineOperatorReducer::ReduceWord64Shl(Node* node) {
   if (m.IsFoldable()) {                                  // K << K => K
     return ReplaceInt64(
         base::ShlWithWraparound(m.left().Value(), m.right().Value()));
+  }
+  if (m.right().IsInRange(1, 63)) {
+    if (m.left().IsWord64Sar() || m.left().IsWord64Shr()) {
+      Int64BinopMatcher mleft(m.left().node());
+
+      // If x >>> K only shifted out zeros:
+      // (x >>> K) << L => x           if K == L
+      // (x >>> K) << L => x >>> (K-L) if K > L
+      // (x >>> K) << L => x << (L-K)  if K < L
+      // Since this is used for Smi untagging, we currently only need it for
+      // signed shifts.
+      if (mleft.IsWord64Sar() &&
+          ShiftKindOf(mleft.op()) == ShiftKind::kShiftOutZeros &&
+          mleft.right().IsInRange(1, 63)) {
+        Node* x = mleft.left().node();
+        int64_t k = mleft.right().Value();
+        int64_t l = m.right().Value();
+        if (k == l) {
+          return Replace(x);
+        } else if (k > l) {
+          node->ReplaceInput(0, x);
+          node->ReplaceInput(1, Uint64Constant(k - l));
+          NodeProperties::ChangeOp(node, machine()->Word64Sar());
+          Reduction reduction = ReduceWord64Sar(node);
+          return reduction.Changed() ? reduction : Changed(node);
+        } else {
+          DCHECK(k < l);
+          node->ReplaceInput(0, x);
+          node->ReplaceInput(1, Uint64Constant(l - k));
+          return Changed(node);
+        }
+      }
+
+      // (x >>> K) << K => x & ~(2^K - 1)
+      // (x >> K) << K => x & ~(2^K - 1)
+      if (mleft.right().Is(m.right().Value())) {
+        node->ReplaceInput(0, mleft.left().node());
+        node->ReplaceInput(1,
+                           Uint64Constant(uint64_t{-1} << m.right().Value()));
+        NodeProperties::ChangeOp(node, machine()->Word64And());
+        Reduction reduction = ReduceWord64And(node);
+        return reduction.Changed() ? reduction : Changed(node);
+      }
+    }
   }
   return NoChange();
 }
