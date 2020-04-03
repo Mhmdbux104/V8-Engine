@@ -9,6 +9,7 @@
 
 #include "src/base/macros.h"
 #include "src/codegen/bailout-reason.h"
+#include "src/common/external-ptr.h"
 #include "src/common/globals.h"
 #include "src/common/message-template.h"
 #include "src/compiler/code-assembler.h"
@@ -1096,6 +1097,15 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<T> LoadObjectField(TNode<HeapObject> object, int offset) {
     return UncheckedCast<T>(
         LoadObjectField(object, offset, MachineTypeOf<T>::value));
+  }
+  TNode<RawPtrT> LoadExternalPointerField(TNode<HeapObject> object,
+                                          int offset) {
+    TNode<RawPtrT> value = LoadObjectField<RawPtrT>(object, offset);
+    if (V8_HEAP_SANDBOX_BOOL) {
+      value = UncheckedCast<RawPtrT>(
+          WordXor(value, UintPtrConstant(kExternalPointerSalt)));
+    }
+    return value;
   }
   TNode<Object> LoadObjectField(SloppyTNode<HeapObject> object, int offset) {
     return UncheckedCast<Object>(
