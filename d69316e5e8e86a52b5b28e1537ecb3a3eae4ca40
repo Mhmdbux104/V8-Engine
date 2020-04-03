@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e09fc2ca_7d528043",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-04-03T23:57:02Z",
+      "side": 1,
+      "message": "There\u0027s only 1 right now. Fixed.",
+      "parentUuid": "9ffd0191_05f237b4",
+      "revId": "d69316e5e8e86a52b5b28e1537ecb3a3eae4ca40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e020aa06_a7d7015c",
         "filename": "test/fuzzer/wasm-compile.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "d69316e5e8e86a52b5b28e1537ecb3a3eae4ca40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0acc16d0_74eb86b3",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-04-03T23:57:02Z",
+      "side": 1,
+      "message": "Good tip, fixed, and modified WasmFunctionBuilder to have a EmitByte method, ptal.",
+      "parentUuid": "e020aa06_a7d7015c",
+      "revId": "d69316e5e8e86a52b5b28e1537ecb3a3eae4ca40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
