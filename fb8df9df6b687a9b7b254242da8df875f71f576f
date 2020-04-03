@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "edd38068_9ecf8c1e",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-03T11:03:57Z",
+      "side": 1,
+      "message": "Interesting, I\u0027d have expected the code to be no better this way, or even worse if we don\u0027t load-eliminate the repeated iterator.flags load.\nIn any case, the new code is about as nice as it gets :)",
+      "parentUuid": "a3cad9b1_aeac265e",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 19
+      },
+      "revId": "fb8df9df6b687a9b7b254242da8df875f71f576f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "beea9d2e_cba7ce36",
         "filename": "src/compiler/machine-operator-reducer.cc",
         "patchSetId": 5
