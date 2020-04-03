@@ -3551,6 +3551,7 @@ int Shell::Main(int argc, char* argv[]) {
     perfetto::Tracing::Initialize(init_args);
 
     tracing->InitializeForPerfetto(&trace_file);
+    v8::TrackEvent::Register();
 #else
     platform::tracing::TraceBuffer* trace_buffer =
         platform::tracing::TraceBuffer::CreateTraceBufferRingBuffer(
