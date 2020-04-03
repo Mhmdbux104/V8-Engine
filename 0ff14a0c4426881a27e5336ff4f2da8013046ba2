@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60ec1f8d_a31074bc",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2151,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-04-03T15:37:58Z",
+      "side": 1,
+      "message": "I think we should check if we have typed arrays on other objects too and not just on JSArrays.\nFor ex: when we have v \u003d {}; v.__proto__ \u003d new Int32Array(1); \n\nShould this check be narrowed down if there are JSObjects that doesn\u0027t need this check?",
+      "revId": "0ff14a0c4426881a27e5336ff4f2da8013046ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
