@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "4dc69eac_3b00cfd6",
+        "filename": "src/common/external-ptr-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-03T19:56:51Z",
+      "side": 1,
+      "message": "Added using ExternalPointer_t \u003d Address; for now to not overcomplicate things.",
+      "parentUuid": "0a39cc7f_d0c42b08",
+      "range": {
+        "startLine": 15,
+        "startChar": 40,
+        "endLine": 15,
+        "endChar": 62
+      },
+      "revId": "e1c44e32687d84b0c45a7641c76a8e40df1fc07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ceff38f_aa5ca617",
         "filename": "src/compiler/graph-assembler.h",
         "patchSetId": 2
@@ -87,6 +111,24 @@
       "revId": "e1c44e32687d84b0c45a7641c76a8e40df1fc07d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18e7373b_3384d978",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-03T19:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ceff38f_aa5ca617",
+      "revId": "e1c44e32687d84b0c45a7641c76a8e40df1fc07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -107,6 +149,24 @@
     },
     {
       "key": {
+        "uuid": "fe92ba63_7f7a1d3a",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-03T19:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4e3c243_387d1f66",
+      "revId": "e1c44e32687d84b0c45a7641c76a8e40df1fc07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9851a74_4e2ad137",
         "filename": "src/compiler/memory-lowering.cc",
         "patchSetId": 2
@@ -124,6 +184,24 @@
     },
     {
       "key": {
+        "uuid": "92db1833_88786b15",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-03T19:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9851a74_4e2ad137",
+      "revId": "e1c44e32687d84b0c45a7641c76a8e40df1fc07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f59186e_751ab000",
         "filename": "src/compiler/memory-lowering.cc",
         "patchSetId": 2
@@ -138,6 +216,24 @@
       "revId": "e1c44e32687d84b0c45a7641c76a8e40df1fc07d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8409c241_d609843a",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-03T19:56:51Z",
+      "side": 1,
+      "message": "Having V8_HEAP_SANDBOX_BOOL in condition as it a) makes it explicit where (experimental) feature dependent code is located, b) leaves non-V8_HEAP_SANDBOX_BOOL version of code binary the same as before the changes.\nSo I added else-DCHECK.",
+      "parentUuid": "5f59186e_751ab000",
+      "revId": "e1c44e32687d84b0c45a7641c76a8e40df1fc07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -164,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "ec650d75_0c22628a",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-03T19:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d6fc27c_8a012fe5",
+      "range": {
+        "startLine": 388,
+        "startChar": 43,
+        "endLine": 388,
+        "endChar": 45
+      },
+      "revId": "e1c44e32687d84b0c45a7641c76a8e40df1fc07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4cf06a4_ece1b6c7",
         "filename": "src/compiler/types.h",
         "patchSetId": 2
@@ -187,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "2a034318_7f18be31",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-03T19:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4cf06a4_ece1b6c7",
+      "range": {
+        "startLine": 132,
+        "startChar": 36,
+        "endLine": 132,
+        "endChar": 43
+      },
+      "revId": "e1c44e32687d84b0c45a7641c76a8e40df1fc07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15915fbe_08383860",
         "filename": "src/compiler/types.h",
         "patchSetId": 2
@@ -207,6 +351,30 @@
       "revId": "e1c44e32687d84b0c45a7641c76a8e40df1fc07d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d51800f_73819fe1",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-03T19:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15915fbe_08383860",
+      "range": {
+        "startLine": 198,
+        "startChar": 4,
+        "endLine": 198,
+        "endChar": 12
+      },
+      "revId": "e1c44e32687d84b0c45a7641c76a8e40df1fc07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
