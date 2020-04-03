@@ -140,6 +140,24 @@
       "revId": "15e36b353929c80eb12677badea0dc794262c4fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72c0a6df_f406437a",
+        "filename": "test/mjsunit/regress/wasm/regress-1065599.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-04-03T17:10:31Z",
+      "side": 1,
+      "message": "You\u0027re right, removed print.\nI think this triggered a slightly different path, I see the crash from v8 (no need for fuzzer)\nwith just `gm ia32.debug mjsunit/regress/wasm/regress-1065599`",
+      "parentUuid": "58d9b726_65c5a162",
+      "revId": "15e36b353929c80eb12677badea0dc794262c4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
