@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "e6ea4ff1_8f6af58a",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-04-03T18:03:55Z",
+      "side": 1,
+      "message": "\"flags\" was spilled, so we\u0027ve replaced a load from the stack with a load from the heap, which just happens to save a few bytes on x64 due to the instruction encodings involved. I doubt it matters much one way or another.\n\nUsing \"flags\" variable that was already loaded:\n 4c8b9d70ffffff  mov     r11,qword ptr [rbp-90h]\n 4983cb02        or      r11,2\n 4c8b6510        mov     r12,qword ptr [rbp+10h]\n 45895c2413      mov     dword ptr [r12+13h],r11d\n\nLoading \"receiver.flags\" again:\n 4c8b5d10        mov     r11,qword ptr [rbp+10h]\n 458b6313        mov     r12d,dword ptr [r11+13h]\n 4983cc02        or      r12,2\n 45896313        mov     dword ptr [r11+13h],r12d",
+      "parentUuid": "edd38068_9ecf8c1e",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 19
+      },
+      "revId": "fb8df9df6b687a9b7b254242da8df875f71f576f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "beea9d2e_cba7ce36",
         "filename": "src/compiler/machine-operator-reducer.cc",
         "patchSetId": 5

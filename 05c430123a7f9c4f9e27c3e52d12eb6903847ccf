@@ -22,6 +22,30 @@
       "revId": "05c430123a7f9c4f9e27c3e52d12eb6903847ccf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42e39ecb_3a418a82",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2014,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-04-03T18:03:55Z",
+      "side": 1,
+      "message": "Okay, updated. I wrote this because I had a vague recollection that holding the error formatter wrong can cause it to print raw pointers instead of something useful. Upon further investigation, I\u0027ve found that I need to make sure the value passed here is a reference not a pointer (in this case, **type_wrapped_in_smi rather than *type_wrapped_in_smi).",
+      "parentUuid": "0c9107aa_3b593e18",
+      "range": {
+        "startLine": 2014,
+        "startChar": 32,
+        "endLine": 2014,
+        "endChar": 44
+      },
+      "revId": "05c430123a7f9c4f9e27c3e52d12eb6903847ccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
