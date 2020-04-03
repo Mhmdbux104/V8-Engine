@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9f4996e9_8937b6a0",
+        "filename": "src/wasm/module-decoder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-03T10:34:07Z",
+      "side": 1,
+      "message": "Since this method does not decode anything, we should rename this. Maybe \"GenerateNamesFromImportsAndExports\"?",
+      "range": {
+        "startLine": 173,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 30
+      },
+      "revId": "a9553d373f99bf394f9e27d389fe661f15ecfd31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c483ed82_4312d0a6",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 6
@@ -13,6 +36,75 @@
       "writtenOn": "2020-04-03T04:51:08Z",
       "side": 1,
       "message": "So, here\u0027s what I think what happens, if that helps:\n\nunique_ptr satisfies requirements of MoveConstructible (https://en.cppreference.com/w/cpp/named_req/MoveConstructible). \nSince std::move casts global_names_ to an rvalue, you get the preconditions of\nT u \u003d rv, which leads to the postconditions: \n\"The value of u is equivalent to the value of rv before the initialization. The new value of rv is unspecified\"",
+      "revId": "a9553d373f99bf394f9e27d389fe661f15ecfd31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f0378a3_85218165",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-03T10:34:07Z",
+      "side": 1,
+      "message": "I agree that std::move is highly misleading, and should be omitted. Also, change \"auto\" to \"auto\u0026\", so it\u0027s clear that we are taking a reference here. With std::move, that reference would be an rvalue reference, but we don\u0027t want that here. It has no effect in the current code, but is a footgun for future changes. It also suggests that we are move-constructing something here, which we don\u0027t.",
+      "parentUuid": "c483ed82_4312d0a6",
+      "revId": "a9553d373f99bf394f9e27d389fe661f15ecfd31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5c25b33_c2b06a70",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-03T10:34:07Z",
+      "side": 1,
+      "message": "I think we should merge this with the DecodedFunctionNames, and just name it \"LazilyGeneratedNames\" or something like that.\n\nIt would have different methods then, like LookupFunctionName, LookupGlobalName, LookupMemoryName.",
+      "revId": "a9553d373f99bf394f9e27d389fe661f15ecfd31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23d2583a_9ea46191",
+        "filename": "test/inspector/debugger/wasm-memory-names.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-03T10:34:07Z",
+      "side": 1,
+      "message": "I better way is to install the function only once, before the test starts:\n\ncontextGroup.addScript(createInstance.toString());",
+      "revId": "a9553d373f99bf394f9e27d389fe661f15ecfd31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de63b8f7_b1c9fa4d",
+        "filename": "test/inspector/debugger/wasm-memory-names.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-03T10:34:07Z",
+      "side": 1,
+      "message": "It would be nicer to put this inside the {check} function. Just pass the module bytes there:\n\nawait check(createModuleBytes());\nawait check(createModuleBytes1());\nawait check(createModuleBytes2());\n\nAnd I would propose to rename those functions to \"createModuleBytesUnnamedMemory\", \"createModuleBytesExportedMemory\", \"createModuleBytesImportedMemory\".",
       "revId": "a9553d373f99bf394f9e27d389fe661f15ecfd31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
