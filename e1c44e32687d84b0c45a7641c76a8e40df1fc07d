@@ -70,6 +70,143 @@
       "revId": "e1c44e32687d84b0c45a7641c76a8e40df1fc07d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ceff38f_aa5ca617",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-03T14:55:22Z",
+      "side": 1,
+      "message": "Please preserve alphabetic ordering.",
+      "revId": "e1c44e32687d84b0c45a7641c76a8e40df1fc07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4e3c243_387d1f66",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-03T14:55:22Z",
+      "side": 1,
+      "message": "Please remove graph_zone_ and change the getter to take it from graph_.",
+      "revId": "e1c44e32687d84b0c45a7641c76a8e40df1fc07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9851a74_4e2ad137",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-03T14:55:22Z",
+      "side": 1,
+      "message": "Please put a DCHECK(V8_HEAP_SANDBOOX_BOOL) at the top too.",
+      "revId": "e1c44e32687d84b0c45a7641c76a8e40df1fc07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f59186e_751ab000",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-03T14:55:22Z",
+      "side": 1,
+      "message": "Please remove the first condition (subtype check against bitset type is\nquite cheap) or add\nelse {\n  DCHECK_(!access.type.Is(Type::SandboxedExternalPointer()));\n}",
+      "revId": "e1c44e32687d84b0c45a7641c76a8e40df1fc07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d6fc27c_8a012fe5",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-03T14:55:22Z",
+      "side": 1,
+      "message": "by",
+      "range": {
+        "startLine": 388,
+        "startChar": 43,
+        "endLine": 388,
+        "endChar": 45
+      },
+      "revId": "e1c44e32687d84b0c45a7641c76a8e40df1fc07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4cf06a4_ece1b6c7",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-03T14:55:22Z",
+      "side": 1,
+      "message": "all",
+      "range": {
+        "startLine": 132,
+        "startChar": 36,
+        "endLine": 132,
+        "endChar": 43
+      },
+      "revId": "e1c44e32687d84b0c45a7641c76a8e40df1fc07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15915fbe_08383860",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-03T14:55:22Z",
+      "side": 1,
+      "message": "We need to add it here too.",
+      "range": {
+        "startLine": 198,
+        "startChar": 4,
+        "endLine": 198,
+        "endChar": 12
+      },
+      "revId": "e1c44e32687d84b0c45a7641c76a8e40df1fc07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
