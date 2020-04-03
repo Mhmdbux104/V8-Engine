@@ -22,6 +22,52 @@
       "revId": "bfd344f3165aec0966569279257f3a338bba4be3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ce6ad12_54c934f4",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-03T15:29:54Z",
+      "side": 1,
+      "message": "IIUC this is a use-after-free for the case when the job was canceled (or joined) before this task had a chance to run.\n\nI think we need something like v8/src/tasks/cancelable-task.cc here.",
+      "range": {
+        "startLine": 253,
+        "startChar": 4,
+        "endLine": 253,
+        "endChar": 29
+      },
+      "revId": "bfd344f3165aec0966569279257f3a338bba4be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14cf0a68_593a3746",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-03T15:29:54Z",
+      "side": 1,
+      "message": "If the platform is slow with running the tasks (e.g. cores are oversubscribed), then each call to NotifyConcurrencyIncrease could potentially post |max_concurrency| tasks?",
+      "range": {
+        "startLine": 276,
+        "startChar": 4,
+        "endLine": 276,
+        "endChar": 13
+      },
+      "revId": "bfd344f3165aec0966569279257f3a338bba4be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
