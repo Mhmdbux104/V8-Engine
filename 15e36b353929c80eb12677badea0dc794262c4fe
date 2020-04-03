@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "869936ec_3a357d96",
+        "filename": "test/mjsunit/regress/wasm/regress-1065599.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-04-03T06:42:06Z",
+      "side": 1,
+      "message": "I don\u0027t think it checks JS files very well.",
+      "parentUuid": "d586297d_3c9ddb2d",
+      "revId": "15e36b353929c80eb12677badea0dc794262c4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1065ca1_7474c4d5",
         "filename": "test/mjsunit/regress/wasm/regress-1065599.js",
         "patchSetId": 1
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "We will hit it in the form of a crash. We happen to overwrite src registers with 0, causing FP div by 0.",
       "parentUuid": "a1065ca1_7474c4d5",
+      "revId": "15e36b353929c80eb12677badea0dc794262c4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58d9b726_65c5a162",
+        "filename": "test/mjsunit/regress/wasm/regress-1065599.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-04-03T06:42:06Z",
+      "side": 1,
+      "message": "Ah cool, then you probably don\u0027t need a print at all? Just calling the function should work? \n\nThe last time I was debugging one of these, it was a value mismatch (not in a fuzzer though, so crash makes sense).",
+      "parentUuid": "5e134329_049dc716",
       "revId": "15e36b353929c80eb12677badea0dc794262c4fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
