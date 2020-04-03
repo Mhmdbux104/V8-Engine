@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5c77373b_4faa34d5",
+        "filename": "test/unittests/heap/cppgc/source-location_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-03T01:13:48Z",
+      "side": 1,
+      "message": "We need this because loc.Filename() can have relative path.",
+      "parentUuid": "dcc54f09_993d6418",
+      "range": {
+        "startLine": 42,
+        "startChar": 14,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "66ab39a37ca2a18d7ccf753bf6c465a9ad70e394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05457ae9_ee67da4c",
         "filename": "test/unittests/heap/cppgc/source-location_unittest.cc",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "66ab39a37ca2a18d7ccf753bf6c465a9ad70e394",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c291097_a7f7ca51",
+        "filename": "test/unittests/heap/cppgc/source-location_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-03T01:13:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05457ae9_ee67da4c",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 13
+      },
+      "revId": "66ab39a37ca2a18d7ccf753bf6c465a9ad70e394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
