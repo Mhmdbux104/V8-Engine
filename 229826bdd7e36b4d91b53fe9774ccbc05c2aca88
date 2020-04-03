@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b3d20fd_1da98c78",
+        "filename": "src/heap/cppgc/asm/x64/push_registers_clang.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-03T07:39:13Z",
+      "side": 1,
+      "message": "Why does mac need a different name? Other platform don\u0027t have an underscore at the start.\n\nIf it can have the same as the other platforms, we can keep only .private_extern and .hidden in the ifdef and take out the rest.",
+      "range": {
+        "startLine": 61,
+        "startChar": 12,
+        "endLine": 61,
+        "endChar": 44
+      },
+      "revId": "229826bdd7e36b4d91b53fe9774ccbc05c2aca88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
