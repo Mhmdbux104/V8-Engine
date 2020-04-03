@@ -22,6 +22,30 @@
       "revId": "e1c44e32687d84b0c45a7641c76a8e40df1fc07d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0772c863_4b0437c0",
+        "filename": "src/common/external-ptr-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-03T10:56:07Z",
+      "side": 1,
+      "message": "Makes sense. I should probably also create a separate value type for encoded external pointers.",
+      "parentUuid": "db9bb098_6ca63e06",
+      "range": {
+        "startLine": 15,
+        "startChar": 40,
+        "endLine": 15,
+        "endChar": 62
+      },
+      "revId": "e1c44e32687d84b0c45a7641c76a8e40df1fc07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
