@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "f3f831ae_75a5ac71",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3661,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-03T16:53:44Z",
+      "side": 1,
+      "message": "Or just\n  return std::make_unique\u003cPersistentHandles\u003e(this);",
+      "revId": "f6757bf3305dc2f5b8afa303e93c535a96afe50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d76db657_b3aa0454",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 16
