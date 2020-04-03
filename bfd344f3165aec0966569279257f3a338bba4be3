@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc019e66_c51f6901",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-03T15:20:09Z",
+      "side": 1,
+      "message": "We should probably expose this as DefaultJob so that embedders that don\u0027t used DefaultPlatform could still have a default implementation of Jobs API using their own platform.",
+      "range": {
+        "startLine": 204,
+        "startChar": 6,
+        "endLine": 204,
+        "endChar": 13
+      },
+      "revId": "bfd344f3165aec0966569279257f3a338bba4be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
