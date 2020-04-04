@@ -102,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "e433d7c3_1b69c68b",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-04-04T01:12:42Z",
+      "side": 1,
+      "message": "it\u0027s very interesting case because \"auto\" without \"std::move\" won\u0027t work (since copying unique_ptr is not allowed). So the only way is to use \"auto\u0026\" or \"auto\u0026\u0026\" I think?",
+      "parentUuid": "7a2d11ec_85e2e44a",
+      "revId": "a9553d373f99bf394f9e27d389fe661f15ecfd31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5c25b33_c2b06a70",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 6
