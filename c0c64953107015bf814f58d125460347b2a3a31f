@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "14c0d382_d50ac9b5",
+        "filename": "src/common/external-ptr-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-06T12:09:54Z",
+      "side": 1,
+      "message": "well, kinda, the const thing is kind of an abuse of syntax at the moment -- we\u0027ve so far only used it to mean \"root pointer for ptr decompression\" and there\u0027s been no expectation that it actually is a valid Isolate pointer.",
+      "parentUuid": "f2731187_a4f0b57d",
+      "range": {
+        "startLine": 26,
+        "startChar": 40,
+        "endLine": 26,
+        "endChar": 63
+      },
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9bd4dbd5_a86f379e",
         "filename": "src/common/external-ptr.h",
         "patchSetId": 6
