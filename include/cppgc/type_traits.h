@@ -11,7 +11,17 @@
 
 namespace cppgc {
 
+class Visitor;
+
 namespace internal {
+
+// Pre-C++17 custom implementation of std::void_t.
+template <typename... Ts>
+struct make_void {
+  typedef void type;
+};
+template <typename... Ts>
+using void_t = typename make_void<Ts...>::type;
 
 // Not supposed to be specialized by the user.
 template <typename T>
@@ -32,6 +42,19 @@ struct IsSubclassOfTemplate {
   static constexpr bool value =
       decltype(SubclassCheck(std::declval<T*>()))::value;
 };
+
+template <typename T, typename = void>
+struct IsTraceable : std::false_type {
+  static_assert(sizeof(T), "T must be fully defined");
+};
+
+template <typename T>
+struct IsTraceable<
+    T, void_t<decltype(std::declval<T>().Trace(std::declval<Visitor*>()))>>
+    : std::true_type {};
+
+template <typename T>
+constexpr bool IsTraceableV = IsTraceable<T>::value;
 
 }  // namespace internal
 

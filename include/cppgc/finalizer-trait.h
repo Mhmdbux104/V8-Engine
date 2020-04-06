@@ -7,7 +7,7 @@
 
 #include <type_traits>
 
-#include "include/cppgc/internals.h"
+#include "include/cppgc/type_traits.h"
 
 namespace cppgc {
 namespace internal {
