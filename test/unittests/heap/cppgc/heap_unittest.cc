@@ -44,6 +44,8 @@ TEST_F(GCHeapTest, PreciseGCReclaimsObjectOnStack) {
   EXPECT_EQ(0u, Foo::destructor_callcount);
   PreciseGC();
   EXPECT_EQ(1u, Foo::destructor_callcount);
+  PreciseGC();
+  EXPECT_EQ(1u, Foo::destructor_callcount);
 }
 
 TEST_F(GCHeapTest, ConservaitveGCRetainsObjectOnStack) {
@@ -52,6 +54,8 @@ TEST_F(GCHeapTest, ConservaitveGCRetainsObjectOnStack) {
   EXPECT_EQ(0u, Foo::destructor_callcount);
   ConservativeGC();
   EXPECT_EQ(0u, Foo::destructor_callcount);
+  PreciseGC();
+  EXPECT_EQ(1u, Foo::destructor_callcount);
   PreciseGC();
   EXPECT_EQ(1u, Foo::destructor_callcount);
 }
