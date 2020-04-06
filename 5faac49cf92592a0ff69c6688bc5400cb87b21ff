@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "690c2c1c_8a6a3455",
+        "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1356167
+      },
+      "writtenOn": "2020-04-06T20:22:27Z",
+      "side": 1,
+      "message": "I keep this here because when I port this function other architectures like x64, arm64 all contains it.",
+      "parentUuid": "d48a7a1f_d015e6a2",
+      "range": {
+        "startLine": 263,
+        "startChar": 2,
+        "endLine": 263,
+        "endChar": 30
+      },
+      "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a0ae45f_e0d0f57c",
         "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
         "patchSetId": 3
@@ -68,6 +92,30 @@
       "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5898d65e_1a021396",
+        "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1356167
+      },
+      "writtenOn": "2020-04-06T20:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a0ae45f_e0d0f57c",
+      "range": {
+        "startLine": 318,
+        "startChar": 6,
+        "endLine": 318,
+        "endChar": 9
+      },
+      "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "b662ff6d_81f6bc19",
+        "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1356167
+      },
+      "writtenOn": "2020-04-06T20:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d6edcbc_bb5bcc24",
+      "range": {
+        "startLine": 392,
+        "startChar": 6,
+        "endLine": 394,
+        "endChar": 14
+      },
+      "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25642feb_6da1d5f2",
         "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
         "patchSetId": 3
@@ -114,6 +186,30 @@
       "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71001bbb_a89da792",
+        "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1356167
+      },
+      "writtenOn": "2020-04-06T20:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25642feb_6da1d5f2",
+      "range": {
+        "startLine": 398,
+        "startChar": 6,
+        "endLine": 400,
+        "endChar": 14
+      },
+      "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "a2e04f30_ed522486",
+        "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1356167
+      },
+      "writtenOn": "2020-04-06T20:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6e415da_302a906f",
+      "range": {
+        "startLine": 416,
+        "startChar": 8,
+        "endLine": 416,
+        "endChar": 30
+      },
+      "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "503c304e_b07bf0cb",
         "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
         "patchSetId": 3
@@ -160,6 +280,30 @@
       "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b65b9e4_aa46a66e",
+        "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1356167
+      },
+      "writtenOn": "2020-04-06T20:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "503c304e_b07bf0cb",
+      "range": {
+        "startLine": 457,
+        "startChar": 6,
+        "endLine": 487,
+        "endChar": 14
+      },
+      "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "3fb4a19a_a89a730c",
+        "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1356167
+      },
+      "writtenOn": "2020-04-06T20:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "305820e1_907ccff5",
+      "range": {
+        "startLine": 520,
+        "startChar": 8,
+        "endLine": 520,
+        "endChar": 11
+      },
+      "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "976d7015_807af860",
         "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
         "patchSetId": 3
@@ -206,6 +374,30 @@
       "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99323b26_2f3e729c",
+        "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1356167
+      },
+      "writtenOn": "2020-04-06T20:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "976d7015_807af860",
+      "range": {
+        "startLine": 770,
+        "startChar": 6,
+        "endLine": 770,
+        "endChar": 9
+      },
+      "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -232,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "b125b81b_f0f2f213",
+        "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1356167
+      },
+      "writtenOn": "2020-04-06T20:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6975cb8e_a865b7c7",
+      "range": {
+        "startLine": 822,
+        "startChar": 2,
+        "endLine": 822,
+        "endChar": 5
+      },
+      "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0b19420_9312dff9",
         "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
         "patchSetId": 3
@@ -255,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "e9c58d6d_ed7f448b",
+        "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1356167
+      },
+      "writtenOn": "2020-04-06T20:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0b19420_9312dff9",
+      "range": {
+        "startLine": 841,
+        "startChar": 4,
+        "endLine": 842,
+        "endChar": 34
+      },
+      "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08309e03_921c7e1d",
         "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
         "patchSetId": 3
@@ -266,6 +506,30 @@
       "writtenOn": "2020-04-02T17:29:05Z",
       "side": 1,
       "message": "clgfi",
+      "range": {
+        "startLine": 1129,
+        "startChar": 2,
+        "endLine": 1129,
+        "endChar": 21
+      },
+      "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f6821e1_5786bcdd",
+        "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1356167
+      },
+      "writtenOn": "2020-04-06T20:22:27Z",
+      "side": 1,
+      "message": "clgfi will cause a floating point exception because clgfi will treat kMinInt as all zeros.",
+      "parentUuid": "08309e03_921c7e1d",
       "range": {
         "startLine": 1129,
         "startChar": 2,
@@ -301,6 +565,30 @@
     },
     {
       "key": {
+        "uuid": "868b10be_c18f872e",
+        "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1356167
+      },
+      "writtenOn": "2020-04-06T20:22:27Z",
+      "side": 1,
+      "message": "clgfi will cause a floating point exception because clgfi will treat kMinInt as all zeros.",
+      "parentUuid": "e05a43a4_00719109",
+      "range": {
+        "startLine": 1165,
+        "startChar": 2,
+        "endLine": 1165,
+        "endChar": 21
+      },
+      "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6c9a92a2_ef78b54e",
         "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
         "patchSetId": 3
@@ -321,6 +609,30 @@
       "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "418105e9_ff13a84f",
+        "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1356167
+      },
+      "writtenOn": "2020-04-06T20:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c9a92a2_ef78b54e",
+      "range": {
+        "startLine": 1213,
+        "startChar": 0,
+        "endLine": 1215,
+        "endChar": 6
+      },
+      "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -347,6 +659,30 @@
     },
     {
       "key": {
+        "uuid": "45bc6791_f06aeecb",
+        "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1356167
+      },
+      "writtenOn": "2020-04-06T20:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2c23055_bc74a9fd",
+      "range": {
+        "startLine": 1241,
+        "startChar": 2,
+        "endLine": 1242,
+        "endChar": 46
+      },
+      "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "753a9891_18b37dc5",
         "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
         "patchSetId": 3
@@ -367,6 +703,30 @@
       "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f953d7c_e95fcb00",
+        "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1356167
+      },
+      "writtenOn": "2020-04-06T20:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "753a9891_18b37dc5",
+      "range": {
+        "startLine": 1245,
+        "startChar": 2,
+        "endLine": 1246,
+        "endChar": 34
+      },
+      "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -393,6 +753,30 @@
     },
     {
       "key": {
+        "uuid": "759826a2_9958dc92",
+        "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1449,
+      "author": {
+        "id": 1356167
+      },
+      "writtenOn": "2020-04-06T20:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb7eec57_2ae2bc84",
+      "range": {
+        "startLine": 1448,
+        "startChar": 2,
+        "endLine": 1449,
+        "endChar": 22
+      },
+      "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "687ddc61_02170e9c",
         "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
         "patchSetId": 3
@@ -413,6 +797,30 @@
       "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25095772_6182fd83",
+        "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1356167
+      },
+      "writtenOn": "2020-04-06T20:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "687ddc61_02170e9c",
+      "range": {
+        "startLine": 1455,
+        "startChar": 2,
+        "endLine": 1455,
+        "endChar": 5
+      },
+      "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -439,6 +847,30 @@
     },
     {
       "key": {
+        "uuid": "36b6eb5a_3c000d48",
+        "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1458,
+      "author": {
+        "id": 1356167
+      },
+      "writtenOn": "2020-04-06T20:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33870d0e_1dd5ca14",
+      "range": {
+        "startLine": 1458,
+        "startChar": 2,
+        "endLine": 1458,
+        "endChar": 5
+      },
+      "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "172a3726_bcaf2e1b",
         "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
         "patchSetId": 3
@@ -459,6 +891,30 @@
       "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80ad881a_267d1e27",
+        "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1471,
+      "author": {
+        "id": 1356167
+      },
+      "writtenOn": "2020-04-06T20:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "172a3726_bcaf2e1b",
+      "range": {
+        "startLine": 1470,
+        "startChar": 2,
+        "endLine": 1471,
+        "endChar": 27
+      },
+      "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -485,6 +941,30 @@
     },
     {
       "key": {
+        "uuid": "dc56cd23_fd2ee31a",
+        "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1356167
+      },
+      "writtenOn": "2020-04-06T20:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d842555a_50b35ac0",
+      "range": {
+        "startLine": 1481,
+        "startChar": 2,
+        "endLine": 1482,
+        "endChar": 27
+      },
+      "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f900e08_93abdd58",
         "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
         "patchSetId": 3
@@ -505,6 +985,30 @@
       "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "218dd50d_f1410615",
+        "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1356167
+      },
+      "writtenOn": "2020-04-06T20:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f900e08_93abdd58",
+      "range": {
+        "startLine": 1486,
+        "startChar": 4,
+        "endLine": 1486,
+        "endChar": 7
+      },
+      "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -531,6 +1035,30 @@
     },
     {
       "key": {
+        "uuid": "1515f2f5_7311407c",
+        "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1498,
+      "author": {
+        "id": 1356167
+      },
+      "writtenOn": "2020-04-06T20:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdf39f5d_a1b2cd91",
+      "range": {
+        "startLine": 1497,
+        "startChar": 2,
+        "endLine": 1498,
+        "endChar": 27
+      },
+      "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d00f41e_d0b16f68",
         "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
         "patchSetId": 3
@@ -551,6 +1079,30 @@
       "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bf09d4c_dfd6df01",
+        "filename": "src/wasm/baseline/s390/liftoff-assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1502,
+      "author": {
+        "id": 1356167
+      },
+      "writtenOn": "2020-04-06T20:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d00f41e_d0b16f68",
+      "range": {
+        "startLine": 1502,
+        "startChar": 4,
+        "endLine": 1502,
+        "endChar": 29
+      },
+      "revId": "5faac49cf92592a0ff69c6688bc5400cb87b21ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
