@@ -154,6 +154,8 @@ class BasicMember : private CheckingPolicy {
   }
 
   T* raw_ = nullptr;
+
+  friend class Visitor;
 };
 
 template <typename T1, typename WeaknessTag1, typename WriteBarrierPolicy1,
