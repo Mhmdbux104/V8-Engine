@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11917361_07870925",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-06T13:12:08Z",
+      "side": 1,
+      "message": "kExternalReference and kApiReference can also be created for addressed embedded into a Code object: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/snapshot/serializer.cc;l\u003d731;drc\u003dace7d8d7961414c3a4f60a4bb8657aad419b353c?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F\n\nSo currently I think we are fine, because the so-called \u0027code serializer\u0027 actually serializes only the SFI+bytecode, and the startup snapshots only contains the (empty) off-heap trampolines. \n\nBut let\u0027s please make sure we don\u0027t actually hit this case. Consider making that VisitExternalReference variant UNREACHABLE with a TODO(ishell) to implement support if needed.",
+      "revId": "d0d7449373ff982fdf1f49f700f0f227b50f2f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
