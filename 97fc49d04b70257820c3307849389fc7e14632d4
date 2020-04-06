@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ff62672_4286c7f5",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-06T11:19:29Z",
+      "side": 1,
+      "message": "A general question: why not use torque to write new wasm builtin code? That is where has been moving for years now. Has this been considered?",
+      "revId": "97fc49d04b70257820c3307849389fc7e14632d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0e9b240_f52cbb53",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-06T11:19:29Z",
+      "side": 1,
+      "message": "nit: Use LoadObjectField to load from tagged objects, here and in other spots.",
+      "revId": "97fc49d04b70257820c3307849389fc7e14632d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12fe7f07_0ccc7007",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-06T11:19:29Z",
+      "side": 1,
+      "message": "Just to point out, the Unsafe variant skips the bounds check. We usually only use it for perf-critical spots when we have high confidence no OOB can happen (e.g. because we control both the array and the index).",
+      "revId": "97fc49d04b70257820c3307849389fc7e14632d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
