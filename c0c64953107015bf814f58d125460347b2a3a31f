@@ -238,6 +238,30 @@
     },
     {
       "key": {
+        "uuid": "0beea8bc_fad84362",
+        "filename": "src/common/external-ptr-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-06T12:16:51Z",
+      "side": 1,
+      "message": "As long as we never have external pointers in RO space, sgtm.",
+      "parentUuid": "f78c9b1d_e2d9ae09",
+      "range": {
+        "startLine": 26,
+        "startChar": 40,
+        "endLine": 26,
+        "endChar": 63
+      },
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bd4dbd5_a86f379e",
         "filename": "src/common/external-ptr.h",
         "patchSetId": 6
