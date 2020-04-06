@@ -25,6 +25,40 @@
     },
     {
       "key": {
+        "uuid": "4afba0dc_1b995637",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-06T11:05:03Z",
+      "side": 1,
+      "message": "nit: on-heap or on-V8-heap would be slightly better to read.",
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f41debe_359b3d7d",
+        "filename": "src/common/external-ptr-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-06T11:05:03Z",
+      "side": 1,
+      "message": "Isn\u0027t the usual pattern to declare all functions (including inline ones) in .h? These two functions are not mentioned in external-ptr.h.",
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "01269cb7_94cb6509",
         "filename": "src/common/external-ptr-inl.h",
         "patchSetId": 6
@@ -42,6 +76,64 @@
         "endLine": 26,
         "endChar": 63
       },
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78f5d40b_da93fc24",
+        "filename": "src/common/external-ptr-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-06T11:05:03Z",
+      "side": 1,
+      "message": "Why have the isolate here at all?",
+      "parentUuid": "01269cb7_94cb6509",
+      "range": {
+        "startLine": 26,
+        "startChar": 40,
+        "endLine": 26,
+        "endChar": 63
+      },
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bd4dbd5_a86f379e",
+        "filename": "src/common/external-ptr.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-06T11:05:03Z",
+      "side": 1,
+      "message": "nit: Currently we\u0027re a bit inconsistent with calling this pointer/ptr (filenames, variable names, type names, method names, etc).",
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd23a461_752fa2fe",
+        "filename": "src/common/globals.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-06T11:05:03Z",
+      "side": 1,
+      "message": "nit: \u0027on the V8 heap\u0027 or \u0027on-V8-heap\u0027 or \u0027on-heap\u0027",
       "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -105,6 +197,30 @@
       "writtenOn": "2020-04-06T08:25:24Z",
       "side": 1,
       "message": "nit: just \u0027inline\u0027?",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 11
+      },
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55dec7fe_3c5e52be",
+        "filename": "src/compiler/memory-lowering.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-06T11:05:03Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me how inline works anyways if the impl is in the .cc file.",
+      "parentUuid": "89b2235d_aa76a88a",
       "range": {
         "startLine": 117,
         "startChar": 2,
