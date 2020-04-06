@@ -1067,6 +1067,8 @@ Type Typer::Visitor::TypeUnreachable(Node* node) { return Type::None(); }
 
 Type Typer::Visitor::TypeStaticAssert(Node* node) { UNREACHABLE(); }
 
+Type Typer::Visitor::TypeObserveNode(Node* node) { return Operand(node, 0); }
+
 // JS comparison operators.
 
 Type Typer::Visitor::JSEqualTyper(Type lhs, Type rhs, Typer* t) {

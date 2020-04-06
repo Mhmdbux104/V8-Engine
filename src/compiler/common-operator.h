@@ -5,7 +5,10 @@
 #ifndef V8_COMPILER_COMMON_OPERATOR_H_
 #define V8_COMPILER_COMMON_OPERATOR_H_
 
+#include <sys/types.h>
 #include "src/base/compiler-specific.h"
+#include "src/base/logging.h"
+#include "src/base/optional.h"
 #include "src/codegen/machine-type.h"
 #include "src/codegen/reloc-info.h"
 #include "src/codegen/string-constants.h"
@@ -440,6 +443,30 @@ V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream&,
 V8_EXPORT_PRIVATE IfValueParameters const& IfValueParametersOf(
     const Operator* op) V8_WARN_UNUSED_RESULT;
 
+class NodeObservation;
+
+class ObserveNodeParameters final {
+ public:
+  explicit ObserveNodeParameters(NodeObservation* observation)
+      : observation_(observation) {}
+
+  NodeObservation* GetObservation() const { return observation_; }
+
+ private:
+  NodeObservation* observation_;
+};
+
+V8_EXPORT_PRIVATE bool operator==(const ObserveNodeParameters&,
+                                  const ObserveNodeParameters&);
+
+std::size_t hash_value(const ObserveNodeParameters&);
+
+V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream&,
+                                           const ObserveNodeParameters&);
+
+const ObserveNodeParameters& ObserveNodeParametersOf(const Operator* op)
+    V8_WARN_UNUSED_RESULT;
+
 const FrameStateInfo& FrameStateInfoOf(const Operator* op)
     V8_WARN_UNUSED_RESULT;
 
@@ -460,6 +487,7 @@ class V8_EXPORT_PRIVATE CommonOperatorBuilder final
   const Operator* DeadValue(MachineRepresentation rep);
   const Operator* Unreachable();
   const Operator* StaticAssert();
+  const Operator* ObserveNode(NodeObservation* observation);
   const Operator* End(size_t control_input_count);
   const Operator* Branch(BranchHint = BranchHint::kNone,
                          IsSafetyCheck = IsSafetyCheck::kSafetyCheck);
