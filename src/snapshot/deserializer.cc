@@ -5,6 +5,7 @@
 #include "src/snapshot/deserializer.h"
 
 #include "src/codegen/assembler-inl.h"
+#include "src/common/external-pointer.h"
 #include "src/execution/isolate.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/heap-write-barrier-inl.h"
@@ -38,6 +39,7 @@ TSlot Deserializer::Write(TSlot dest, MaybeObject value) {
 
 template <typename TSlot>
 TSlot Deserializer::WriteAddress(TSlot dest, Address value) {
+  value = EncodeExternalPointer(isolate(), value);
   DCHECK(!allocator()->next_reference_is_weak());
   memcpy(dest.ToVoidPtr(), &value, kSystemPointerSize);
   STATIC_ASSERT(IsAligned(kSystemPointerSize, TSlot::kSlotDataSize));
