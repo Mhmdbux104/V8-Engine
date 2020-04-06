@@ -19,6 +19,47 @@
     },
     {
       "key": {
+        "uuid": "9c8a7923_e5ffa992",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-04-06T14:21:30Z",
+      "side": 1,
+      "message": "Maybe I\u0027m just talking about myself here, but we don\u0027t have much experience with torque, or how it could be used here. Could you give Bill (and me) some pointers to get started here?",
+      "parentUuid": "2ff62672_4286c7f5",
+      "revId": "97fc49d04b70257820c3307849389fc7e14632d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bdab62d_f4744d53",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-04-06T14:21:30Z",
+      "side": 1,
+      "message": "Is {ChangeInt32ToIntPtr} needed here? It feels like we would want to pass the table_index already in the right format to the builtin, so that no transformation is needed here anymore. Or is ChangeInt32ToIntPtr a no-op?",
+      "range": {
+        "startLine": 290,
+        "startChar": 31,
+        "endLine": 290,
+        "endChar": 50
+      },
+      "revId": "97fc49d04b70257820c3307849389fc7e14632d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f0e9b240_f52cbb53",
         "filename": "src/builtins/builtins-wasm-gen.cc",
         "patchSetId": 9
