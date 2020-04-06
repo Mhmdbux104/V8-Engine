@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "18039437_1f7a5d20",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-06T14:43:17Z",
+      "side": 1,
+      "message": "$ git grep \u0027\\bmem\\(cpy\\|set\\)\\b\u0027 | wc -l\n509\n\nBut I actually don\u0027t have a strong opinion, std::memset is fine :)",
+      "parentUuid": "0e367e96_49aed406",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 16
+      },
+      "revId": "8a3a80693699790892ea1de0517ff4f12c39b526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "291a7366_f45ec54c",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 4
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Ack will update tomorrow. We do have Vector in vector.h.",
       "parentUuid": "291a7366_f45ec54c",
+      "range": {
+        "startLine": 171,
+        "startChar": 7,
+        "endLine": 171,
+        "endChar": 28
+      },
+      "revId": "8a3a80693699790892ea1de0517ff4f12c39b526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "659728f8_ba6b7e10",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-06T14:43:17Z",
+      "side": 1,
+      "message": "Ah, utils instead of base. SGTM, thanks.",
+      "parentUuid": "3e5ff7e0_ba7c18dc",
       "range": {
         "startLine": 171,
         "startChar": 7,
@@ -140,6 +188,30 @@
       "revId": "8a3a80693699790892ea1de0517ff4f12c39b526",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a036305c_0fe9fc1d",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-06T14:43:17Z",
+      "side": 1,
+      "message": "Static is fine :)",
+      "parentUuid": "8b0b477b_47503cd8",
+      "range": {
+        "startLine": 177,
+        "startChar": 23,
+        "endLine": 177,
+        "endChar": 38
+      },
+      "revId": "8a3a80693699790892ea1de0517ff4f12c39b526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
