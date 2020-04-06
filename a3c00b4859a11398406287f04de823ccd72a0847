@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35a7d597_460ba275",
+        "filename": "test/unittests/heap/cppgc/heap_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-06T06:54:52Z",
+      "side": 1,
+      "message": "fyi: I will try to solve the supported platform through GN somehow in a followup.",
+      "range": {
+        "startLine": 5,
+        "startChar": 7,
+        "endLine": 5,
+        "endChar": 45
+      },
+      "revId": "a3c00b4859a11398406287f04de823ccd72a0847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
