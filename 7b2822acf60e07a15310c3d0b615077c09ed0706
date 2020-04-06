@@ -46,6 +46,30 @@
       "revId": "7b2822acf60e07a15310c3d0b615077c09ed0706",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3572915_634cdbf9",
+        "filename": "test/mjsunit/compiler/regress-1067544.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-04-06T13:14:09Z",
+      "side": 1,
+      "message": "Ack, thanks!",
+      "parentUuid": "b5db1c82_a6dffd4d",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "7b2822acf60e07a15310c3d0b615077c09ed0706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
