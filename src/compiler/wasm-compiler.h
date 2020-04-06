@@ -94,6 +94,8 @@ enum class WasmImportCallKind : uint8_t {
   kF32Sqrt,
   kF32ConvertF64,
   kLastMathIntrinsic = kF32ConvertF64,
+  // Use builtin stub to directly call JS binding code in embedder.
+  kWasmToApiMethod,
   // For everything else, there's the call builtin.
   kUseCallBuiltin
 };

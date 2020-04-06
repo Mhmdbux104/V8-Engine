@@ -85,6 +85,10 @@ void CallDescriptors::InitializeOncePerProcess() {
   DCHECK(!AllocateDescriptor{}.HasContextParameter());
   DCHECK(!AllocateHeapNumberDescriptor{}.HasContextParameter());
   DCHECK(!AbortDescriptor{}.HasContextParameter());
+  DCHECK(!WasmFloat32ToNumberDescriptor{}.HasContextParameter());
+  DCHECK(!WasmFloat64ToNumberDescriptor{}.HasContextParameter());
+  DCHECK(!WasmStringToJSStringDescriptor{}.HasContextParameter());
+  DCHECK(!WasmJSStringToStringDescriptor{}.HasContextParameter());
 }
 
 void CallDescriptors::TearDown() {
@@ -373,6 +377,29 @@ void ArrayNArgumentsConstructorDescriptor::InitializePlatformSpecific(
                           kJavaScriptCallExtraArg1Register,
                           kJavaScriptCallArgCountRegister};
   data->InitializePlatformSpecific(arraysize(registers), registers);
+}
+
+#if !V8_TARGET_ARCH_IA32
+// Use custom descriptors on ia32 to avoid xmm0 for FP parameters.
+void WasmFloat32ToNumberDescriptor::InitializePlatformSpecific(
+    CallInterfaceDescriptorData* data) {
+  DefaultInitializePlatformSpecific(data, kParameterCount);
+}
+
+void WasmFloat64ToNumberDescriptor::InitializePlatformSpecific(
+    CallInterfaceDescriptorData* data) {
+  DefaultInitializePlatformSpecific(data, kParameterCount);
+}
+#endif  // !V8_TARGET_ARCH_IA32
+
+void WasmStringToJSStringDescriptor::InitializePlatformSpecific(
+    CallInterfaceDescriptorData* data) {
+  DefaultInitializePlatformSpecific(data, kParameterCount);
+}
+
+void WasmJSStringToStringDescriptor::InitializePlatformSpecific(
+    CallInterfaceDescriptorData* data) {
+  DefaultInitializePlatformSpecific(data, kParameterCount);
 }
 
 void WasmMemoryGrowDescriptor::InitializePlatformSpecific(
