@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbdb234f_5db75a50",
+        "filename": "test/mjsunit/compiler/regress-1067544.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-04-06T13:09:27Z",
+      "side": 1,
+      "message": "Does it make sense to harden this test to guard against optimization loops too?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "7b2822acf60e07a15310c3d0b615077c09ed0706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
