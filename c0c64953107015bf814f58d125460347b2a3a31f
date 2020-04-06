@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "681ca5d1_8a6bcebc",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-06T08:25:24Z",
+      "side": 1,
+      "message": "nit: keep the same name between torque and C++/CSA",
+      "range": {
+        "startLine": 150,
+        "startChar": 5,
+        "endLine": 150,
+        "endChar": 16
+      },
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01269cb7_94cb6509",
+        "filename": "src/common/external-ptr-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-06T08:25:24Z",
+      "side": 1,
+      "message": "this also shouldn\u0027t be const",
+      "range": {
+        "startLine": 26,
+        "startChar": 40,
+        "endLine": 26,
+        "endChar": 63
+      },
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89b2235d_aa76a88a",
+        "filename": "src/compiler/memory-lowering.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-06T08:25:24Z",
+      "side": 1,
+      "message": "nit: just \u0027inline\u0027?",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 11
+      },
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
