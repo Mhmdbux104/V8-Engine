@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0be3f75_f19063da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-06T08:56:38Z",
+      "side": 1,
+      "message": "nit: I expected a much larger change after reading the title. Should we drop the \"[all]\"? Also, maybe replace \"Upstream\" by \"Apply\" for clarity.",
+      "revId": "f15f1d9a223f4782a2f6938bb38a244b8d13ab20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
