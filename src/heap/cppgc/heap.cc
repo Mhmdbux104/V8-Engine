@@ -58,12 +58,14 @@ void Heap::CollectGarbage(GCConfig config) {
     stack_->IteratePointers(&marker);
   }
   // "Sweeping and finalization".
-  for (HeapObjectHeader* header : objects_) {
+  for (auto it = objects_.begin(); it != objects_.end();) {
+    HeapObjectHeader* header = *it;
     if (header->IsMarked()) {
       header->Unmark();
+      ++it;
     } else {
       header->Finalize();
-      free(header);
+      it = objects_.erase(it);
     }
   }
 }
