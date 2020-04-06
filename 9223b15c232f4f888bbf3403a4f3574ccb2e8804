@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06982068_01d7b710",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-06T12:05:09Z",
+      "side": 1,
+      "message": "nit: \"need\", since it\u0027s plural now.",
+      "range": {
+        "startLine": 210,
+        "startChar": 52,
+        "endLine": 210,
+        "endChar": 57
+      },
+      "revId": "9223b15c232f4f888bbf3403a4f3574ccb2e8804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96f74554_e4ffcf90",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-06T12:05:09Z",
+      "side": 1,
+      "message": "This method should be private.",
+      "revId": "9223b15c232f4f888bbf3403a4f3574ccb2e8804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

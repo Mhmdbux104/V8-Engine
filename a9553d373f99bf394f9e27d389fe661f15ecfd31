@@ -120,6 +120,24 @@
     },
     {
       "key": {
+        "uuid": "b1bb7e0d_a105fbc7",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-06T12:05:09Z",
+      "side": 1,
+      "message": "Oh, right. \"auto\" will never be a reference. \"auto\u0026\" is the right thing here. \"auto\u0026\u0026\" *can* be a reference, but does not have to be. It\u0027s a universal reference IIUC, not an r-value reference.",
+      "parentUuid": "e433d7c3_1b69c68b",
+      "revId": "a9553d373f99bf394f9e27d389fe661f15ecfd31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5c25b33_c2b06a70",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 6
