@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90f4a859_89bcd62b",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-06T08:23:31Z",
+      "side": 1,
+      "message": "nit: can be const",
+      "revId": "26b95b2d5af24a3650b2081b4cd9348f3a4b07ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "570a5225_79124e1f",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-06T08:23:31Z",
+      "side": 1,
+      "message": "nit: make_unique?",
+      "range": {
+        "startLine": 49,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "26b95b2d5af24a3650b2081b4cd9348f3a4b07ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0be62006_8c0559fa",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-06T08:23:31Z",
+      "side": 1,
+      "message": "Can we explicitly specify StackState::kEmpty?\n{} doesn\u0027t necessarily initialize StackState to the first value of the enum, it performs value-initialization (\u003dzero-initialization). If StackState is changed to something like:\n```\nenum class StackState : uint8_t {\n  kEmpty \u003d CPPGC_EMPTY_STACK_STATE_VALUE,\n  ...\n};\n```\nthis won\u0027t longer work.\n(I\u0027ve been considering this as a core language defect).",
+      "range": {
+        "startLine": 28,
+        "startChar": 39,
+        "endLine": 28,
+        "endChar": 41
+      },
+      "revId": "26b95b2d5af24a3650b2081b4cd9348f3a4b07ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b867c2d_ee684ba5",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-06T08:23:31Z",
+      "side": 1,
+      "message": "Is it needed here?",
+      "revId": "26b95b2d5af24a3650b2081b4cd9348f3a4b07ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
