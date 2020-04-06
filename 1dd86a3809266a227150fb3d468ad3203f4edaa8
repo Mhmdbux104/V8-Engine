@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "81fbeae2_39a39d14",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-06T14:13:15Z",
+      "side": 1,
+      "message": "Slight consistency nit, please keep \u0027public Operator\u0027 here and all other spots.",
+      "revId": "1dd86a3809266a227150fb3d468ad3203f4edaa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4b72bb4_aed01259",
         "filename": "src/zone/zone.h",
         "patchSetId": 5
