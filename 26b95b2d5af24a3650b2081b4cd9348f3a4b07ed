@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c3cab5ca_31d17425",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-06T08:56:09Z",
+      "side": 1,
+      "message": "StackVisitor\u0027s virtual is non-const to allow keeping state.",
+      "parentUuid": "90f4a859_89bcd62b",
+      "revId": "26b95b2d5af24a3650b2081b4cd9348f3a4b07ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "570a5225_79124e1f",
         "filename": "src/heap/cppgc/heap.cc",
         "patchSetId": 6
@@ -39,6 +57,30 @@
       "revId": "26b95b2d5af24a3650b2081b4cd9348f3a4b07ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a544a2e9_0623809a",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-06T08:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "570a5225_79124e1f",
+      "range": {
+        "startLine": 49,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "26b95b2d5af24a3650b2081b4cd9348f3a4b07ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "7f97b2c5_11db078a",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-06T08:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0be62006_8c0559fa",
+      "range": {
+        "startLine": 28,
+        "startChar": 39,
+        "endLine": 28,
+        "endChar": 41
+      },
+      "revId": "26b95b2d5af24a3650b2081b4cd9348f3a4b07ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b867c2d_ee684ba5",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 6
@@ -79,6 +145,24 @@
       "revId": "26b95b2d5af24a3650b2081b4cd9348f3a4b07ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25b1a8cf_b3ffd55c",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-06T08:56:09Z",
+      "side": 1,
+      "message": "Done (not anymore).",
+      "parentUuid": "9b867c2d_ee684ba5",
+      "revId": "26b95b2d5af24a3650b2081b4cd9348f3a4b07ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
