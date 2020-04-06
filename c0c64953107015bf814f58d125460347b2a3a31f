@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "f78c9b1d_e2d9ae09",
+        "filename": "src/common/external-ptr-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-06T12:14:28Z",
+      "side": 1,
+      "message": "It kinda the pointer suitable for all sorts of decompressions (both tagged pointers and external pointers) :)\n\nThis method is going to be used quite often and I\u0027d like to avoid the need to pass the real isolate here because it may affect non-sandbox mode binary.",
+      "parentUuid": "14c0d382_d50ac9b5",
+      "range": {
+        "startLine": 26,
+        "startChar": 40,
+        "endLine": 26,
+        "endChar": 63
+      },
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bd4dbd5_a86f379e",
         "filename": "src/common/external-ptr.h",
         "patchSetId": 6
