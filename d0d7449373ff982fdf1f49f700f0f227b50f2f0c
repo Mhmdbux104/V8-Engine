@@ -16,6 +16,24 @@
       "revId": "d0d7449373ff982fdf1f49f700f0f227b50f2f0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ebce6b1_54d45033",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-06T13:22:36Z",
+      "side": 1,
+      "message": "By the way, VisitExternalReference (the Foreign variant) still references kSystemPointerSize, not kExternalPointerSize.",
+      "parentUuid": "11917361_07870925",
+      "revId": "d0d7449373ff982fdf1f49f700f0f227b50f2f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
