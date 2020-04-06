@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e1c6dc1a_e188e302",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-06T12:06:07Z",
+      "side": 1,
+      "message": "Good point! Done.",
+      "parentUuid": "681ca5d1_8a6bcebc",
+      "range": {
+        "startLine": 150,
+        "startChar": 5,
+        "endLine": 150,
+        "endChar": 16
+      },
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4afba0dc_1b995637",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 6
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "f87a789d_94ace0d3",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-06T12:06:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4afba0dc_1b995637",
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f41debe_359b3d7d",
         "filename": "src/common/external-ptr-inl.h",
         "patchSetId": 6
@@ -56,6 +98,24 @@
       "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee2222a9_4cdf87d7",
+        "filename": "src/common/external-ptr-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-06T12:06:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f41debe_359b3d7d",
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -106,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "f2731187_a4f0b57d",
+        "filename": "src/common/external-ptr-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-06T12:06:07Z",
+      "side": 1,
+      "message": "Re const: I don\u0027t think so. This operation is not going to modify the Isolate, it will just load value from the external pointer table. I think modifications of existing live entries will only be done by GC during main pause and thus additional synchronization (and therefore writability of the Isolate) should not be necessary here.\n\nRe Isolate: in the future we will store 32-bit indices (into external pointer table) in the heap instead of system pointer size values. We\u0027ll need the isolate in order to get to the table. So this signature is here to reduce the number of changes in the code once we start adding the table.",
+      "parentUuid": "01269cb7_94cb6509",
+      "range": {
+        "startLine": 26,
+        "startChar": 40,
+        "endLine": 26,
+        "endChar": 63
+      },
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bd4dbd5_a86f379e",
         "filename": "src/common/external-ptr.h",
         "patchSetId": 6
@@ -123,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "c9937547_c0603b34",
+        "filename": "src/common/external-ptr.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-06T12:06:07Z",
+      "side": 1,
+      "message": "Done. The canonical name is ExternalPointer.",
+      "parentUuid": "9bd4dbd5_a86f379e",
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd23a461_752fa2fe",
         "filename": "src/common/globals.h",
         "patchSetId": 6
@@ -137,6 +239,24 @@
       "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc3edda4_04aa0ed7",
+        "filename": "src/common/globals.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-06T12:06:07Z",
+      "side": 1,
+      "message": "I think it\u0027s ok to leave it as is for this context unlike the \"on-V8-heap representation\" case.",
+      "parentUuid": "dd23a461_752fa2fe",
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "42d990a1_c89ba038",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-06T12:06:07Z",
+      "side": 1,
+      "message": "Sounds nice, however, in future the pointer decoding logic will use the \"node\" value as an index and thus the decoding nodes should be located after the node in the effect chain. So, I\u0027d prefer to keep it as is to ease the integration of more complicated decoding logic.\n\nAnyway, breakpoint is a temporary thing until we implement a working version of loading external values from the table.",
+      "parentUuid": "04e6a29b_668ec508",
+      "range": {
+        "startLine": 314,
+        "startChar": 17,
+        "endLine": 314,
+        "endChar": 21
+      },
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "443167ef_bf3f5d48",
         "filename": "src/compiler/memory-lowering.cc",
         "patchSetId": 6
@@ -183,6 +327,30 @@
       "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5398ae1a_1c3fd4be",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-06T12:06:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "443167ef_bf3f5d48",
+      "range": {
+        "startLine": 315,
+        "startChar": 18,
+        "endLine": 315,
+        "endChar": 34
+      },
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -230,6 +398,30 @@
       "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceb2ee42_439d15b7",
+        "filename": "src/compiler/memory-lowering.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-06T12:06:07Z",
+      "side": 1,
+      "message": "The function is inlined to the call site. Given that the impl is in the .cc file the code will compile only if all the usages are in the same .cc file.\nGiven that the method is a private one and all the usages are in .cc file it\u0027s fine.\nWe can\u0027t put the impl into the header as it will require the -inl header containing the Graph::zone method implementation.\n\nDone.",
+      "parentUuid": "89b2235d_aa76a88a",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 11
+      },
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
