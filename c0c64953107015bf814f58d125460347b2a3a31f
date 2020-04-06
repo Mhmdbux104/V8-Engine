@@ -48,6 +48,52 @@
     },
     {
       "key": {
+        "uuid": "04e6a29b_668ec508",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-06T10:04:44Z",
+      "side": 1,
+      "message": "If you initialize the effect to NodeProperties::GetEffectInput(node), that is, placing the DebugBreak before the load on the effect chain, then the complex re-wiring below won\u0027t be necessary, instead it will be enough to do\n\n  NodeProperties::ReplaceEffectInput(node, gasm()-\u003eeffect());\n\nin the end.",
+      "range": {
+        "startLine": 314,
+        "startChar": 17,
+        "endLine": 314,
+        "endChar": 21
+      },
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "443167ef_bf3f5d48",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-06T10:04:44Z",
+      "side": 1,
+      "message": "How about NodeProperties::GetControlInput(node)?",
+      "range": {
+        "startLine": 315,
+        "startChar": 18,
+        "endLine": 315,
+        "endChar": 34
+      },
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "89b2235d_aa76a88a",
         "filename": "src/compiler/memory-lowering.h",
         "patchSetId": 6
