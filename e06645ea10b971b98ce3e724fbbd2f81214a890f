@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fa3da32_38a0d7cc",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-06T11:28:08Z",
+      "side": 1,
+      "message": "Can we return GCConfig() (the default ctor)? \nRight now we have 2 separate defaults (one for ctor and one here) and I would like to avoid it.",
+      "range": {
+        "startLine": 28,
+        "startChar": 20,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "e06645ea10b971b98ce3e724fbbd2f81214a890f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e148499_c83ee798",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-06T11:28:08Z",
+      "side": 1,
+      "message": "In the current implementaion, \nvoid ThreadState::AtomicPauseMarkPrologue can set the stack state.\nIn this new implementation, changing the stack state means changing stack_state or creating a new GCConfig?\nI think making stack_state const and creating a new GCConfig when needed will be preferable.",
+      "range": {
+        "startLine": 30,
+        "startChar": 15,
+        "endLine": 30,
+        "endChar": 26
+      },
+      "revId": "e06645ea10b971b98ce3e724fbbd2f81214a890f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22ed68f3_578402c8",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-06T11:28:08Z",
+      "side": 1,
+      "message": "Why do we need to keep this?",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 26
+      },
+      "revId": "e06645ea10b971b98ce3e724fbbd2f81214a890f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
