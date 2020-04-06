@@ -9,9 +9,10 @@
 #include "src/compiler/common-operator.h"
 #include "src/compiler/graph.h"
 #include "src/compiler/machine-operator.h"
-#include "src/compiler/node.h"
 #include "src/compiler/node-matchers.h"
+#include "src/compiler/node-observer.h"
 #include "src/compiler/node-properties.h"
+#include "src/compiler/node.h"
 
 namespace v8 {
 namespace internal {
@@ -80,6 +81,8 @@ Reduction CommonOperatorReducer::Reduce(Node* node) {
       return ReduceSwitch(node);
     case IrOpcode::kStaticAssert:
       return ReduceStaticAssert(node);
+    case IrOpcode::kObserveNode:
+      return ReduceObserveNode(node);
     default:
       break;
   }
@@ -540,6 +543,22 @@ Reduction CommonOperatorReducer::ReduceStaticAssert(Node* node) {
   } else {
     return NoChange();
   }
+}
+
+Reduction CommonOperatorReducer::ReduceObserveNode(Node* node) {
+  DCHECK_EQ(IrOpcode::kObserveNode, node->opcode());
+  Node* const value = node->InputAt(0);
+  const auto& p = ObserveNodeParametersOf(node->op());
+  auto observation = p.GetObservation();
+  DCHECK_NOT_NULL(observation);
+
+  auto obs = observation->Update(NodeObservation::StateOfNode(value));
+  if (obs == NodeObserver::Observation::kStop) {
+    return Replace(value);
+  }
+
+  DCHECK_EQ(obs, NodeObserver::Observation::kContinue);
+  return NoChange();
 }
 
 Reduction CommonOperatorReducer::Change(Node* node, Operator const* op,

@@ -735,7 +735,8 @@ ForInMode ForInModeOf(Operator const* op) V8_WARN_UNUSED_RESULT;
 
 BinaryOperationHint BinaryOperationHintOf(const Operator* op);
 
-CompareOperationHint CompareOperationHintOf(const Operator* op);
+V8_EXPORT_PRIVATE CompareOperationHint
+CompareOperationHintOf(const Operator* op);
 
 int RegisterCountOf(Operator const* op) V8_WARN_UNUSED_RESULT;
 

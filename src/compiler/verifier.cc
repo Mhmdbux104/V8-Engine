@@ -1609,6 +1609,12 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       CHECK_GE(value_count, 1);
       CheckValueInputIs(node, 0, Type::ExternalPointer());
       break;
+    case IrOpcode::kObserveNode:
+      CHECK_EQ(1, value_count);
+      if (typing == TYPED) {
+        CheckValueInputIs(node, 0, NodeProperties::GetType(node));
+      }
+      break;
 
     // Machine operators
     // -----------------------

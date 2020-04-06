@@ -455,6 +455,25 @@ IfValueParameters const& IfValueParametersOf(const Operator* op) {
   return OpParameter<IfValueParameters>(op);
 }
 
+V8_EXPORT_PRIVATE bool operator==(const ObserveNodeParameters& l,
+                                  const ObserveNodeParameters& r) {
+  return l.GetObservation() == r.GetObservation();
+}
+
+std::size_t hash_value(const ObserveNodeParameters& p) {
+  return reinterpret_cast<std::size_t>(p.GetObservation());
+}
+
+V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& out,
+                                           const ObserveNodeParameters& p) {
+  return out << "0x" << reinterpret_cast<intptr_t>(p.GetObservation());
+}
+
+const ObserveNodeParameters& ObserveNodeParametersOf(const Operator* op) {
+  DCHECK_EQ(op->opcode(), IrOpcode::kObserveNode);
+  return OpParameter<ObserveNodeParameters>(op);
+}
+
 #define COMMON_CACHED_OP_LIST(V)                                              \
   V(Dead, Operator::kFoldable, 0, 0, 0, 1, 1, 1)                              \
   V(Unreachable, Operator::kFoldable, 0, 1, 1, 1, 1, 0)                       \
@@ -904,6 +923,13 @@ CommonOperatorBuilder::CommonOperatorBuilder(Zone* zone)
 COMMON_CACHED_OP_LIST(CACHED)
 #undef CACHED
 
+const Operator* CommonOperatorBuilder::ObserveNode(
+    NodeObservation* observation) {
+  DCHECK_NOT_NULL(observation);
+  return new (zone()) Operator1<ObserveNodeParameters>(
+      IrOpcode::kObserveNode, Operator::kPure, "ObserveNode", 1, 0, 0, 1, 0, 0,
+      ObserveNodeParameters{observation});
+}
 
 const Operator* CommonOperatorBuilder::End(size_t control_input_count) {
   switch (control_input_count) {
