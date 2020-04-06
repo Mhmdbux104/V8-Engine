@@ -82,6 +82,7 @@
   V(Unreachable)          \
   V(DeadValue)            \
   V(Dead)                 \
+  V(ObserveNode)          \
   V(StaticAssert)
 
 // Opcodes for JavaScript operators.

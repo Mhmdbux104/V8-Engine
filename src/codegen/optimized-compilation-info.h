@@ -32,6 +32,10 @@ class JavaScriptFrame;
 class JSGlobalObject;
 class Zone;
 
+namespace compiler {
+class NodeObserver;
+}
+
 namespace wasm {
 struct WasmCompilationResult;
 }
@@ -91,6 +95,10 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
   void set_builtin_index(int32_t index) { builtin_index_ = index; }
   BailoutId osr_offset() const { return osr_offset_; }
   JavaScriptFrame* osr_frame() const { return osr_frame_; }
+  void SetNodeObserver(compiler::NodeObserver* observer) {
+    node_observer_ = observer;
+  }
+  compiler::NodeObserver* node_observer() const { return node_observer_; }
 
   // Flags used by optimized compilation.
 
@@ -321,6 +329,8 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
   // The zone from which the compilation pipeline working on this
   // OptimizedCompilationInfo allocates.
   Zone* zone_;
+
+  compiler::NodeObserver* node_observer_;
 
   std::unique_ptr<DeferredHandles> deferred_handles_;
 

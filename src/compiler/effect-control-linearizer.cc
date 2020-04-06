@@ -4327,6 +4327,7 @@ Node* EffectControlLinearizer::LowerCheckFloat64Hole(Node* node,
   // in case of the hole NaN.
   CheckFloat64HoleParameters const& params =
       CheckFloat64HoleParametersOf(node->op());
+
   Node* value = node->InputAt(0);
 
   auto if_nan = __ MakeDeferredLabel();
