@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0e367e96_49aed406",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-06T14:04:39Z",
+      "side": 1,
+      "message": "$ git grep \u0027std::mem[^o]\u0027\n\ngives 29 hits. I always try to use it since it feels more like C++ and less C.",
+      "parentUuid": "a1d179b0_45965961",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 16
+      },
+      "revId": "8a3a80693699790892ea1de0517ff4f12c39b526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "291a7366_f45ec54c",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3e5ff7e0_ba7c18dc",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-06T14:04:39Z",
+      "side": 1,
+      "message": "Ack will update tomorrow. We do have Vector in vector.h.",
+      "parentUuid": "291a7366_f45ec54c",
+      "range": {
+        "startLine": 171,
+        "startChar": 7,
+        "endLine": 171,
+        "endChar": 28
+      },
+      "revId": "8a3a80693699790892ea1de0517ff4f12c39b526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bdb81f7f_b02fca4c",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2020-04-06T13:57:41Z",
       "side": 1,
       "message": "kOnStackCapacity?",
+      "range": {
+        "startLine": 177,
+        "startChar": 23,
+        "endLine": 177,
+        "endChar": 38
+      },
+      "revId": "8a3a80693699790892ea1de0517ff4f12c39b526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b0b477b_47503cd8",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-06T14:04:39Z",
+      "side": 1,
+      "message": "Just staying consistent with L136 above, I can change both if you prefer.",
+      "parentUuid": "bdb81f7f_b02fca4c",
       "range": {
         "startLine": 177,
         "startChar": 23,
