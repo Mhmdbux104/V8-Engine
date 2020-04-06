@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0db92054_8c0d7d6e",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-06T12:53:31Z",
+      "side": 1,
+      "message": "\"Default\" will get us a config that works and makes sense. The default ctor may not always do that.\n\nI am leaving that now, simply because the next followup may already completely rework it and it\u0027s very likely not in the state we want it to be.",
+      "parentUuid": "7fa3da32_38a0d7cc",
+      "range": {
+        "startLine": 28,
+        "startChar": 20,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "e06645ea10b971b98ce3e724fbbd2f81214a890f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e148499_c83ee798",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e7681175_d5efec1d",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-06T12:53:31Z",
+      "side": 1,
+      "message": "I don\u0027t think anything here is fixed yet.\n\nMaking stack_state const and overriding the whole GCConfig does mean that we have mutable state, it\u0027s just that we have to change all to change stack_state.",
+      "parentUuid": "9e148499_c83ee798",
+      "range": {
+        "startLine": 30,
+        "startChar": 15,
+        "endLine": 30,
+        "endChar": 26
+      },
+      "revId": "e06645ea10b971b98ce3e724fbbd2f81214a890f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22ed68f3_578402c8",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 7
@@ -68,6 +116,30 @@
       "revId": "e06645ea10b971b98ce3e724fbbd2f81214a890f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faa7d066_42f3645b",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-06T12:53:31Z",
+      "side": 1,
+      "message": "Done: We can drop it for now.",
+      "parentUuid": "22ed68f3_578402c8",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 26
+      },
+      "revId": "e06645ea10b971b98ce3e724fbbd2f81214a890f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
