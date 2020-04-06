@@ -286,6 +286,30 @@
     },
     {
       "key": {
+        "uuid": "049bba3f_2244aaec",
+        "filename": "src/common/external-ptr-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-06T13:10:38Z",
+      "side": 1,
+      "message": "Not sure if that\u0027s the case if it\u0027s shared between Isolates? Either way, doesn\u0027t matter for now.",
+      "parentUuid": "86c6c89f_307022bb",
+      "range": {
+        "startLine": 26,
+        "startChar": 40,
+        "endLine": 26,
+        "endChar": 63
+      },
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bd4dbd5_a86f379e",
         "filename": "src/common/external-ptr.h",
         "patchSetId": 6
