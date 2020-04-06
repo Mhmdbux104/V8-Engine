@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "d5ea2f0a_c6611df6",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-04-06T14:59:19Z",
+      "side": 1,
+      "message": "Echoing Andreas, I looked at the docs when I began writing builtins but it seemed more oriented towards JS builtins. I\u0027d be happy to redo this as Torque builtins if that\u0027s possible.",
+      "parentUuid": "9c8a7923_e5ffa992",
+      "revId": "97fc49d04b70257820c3307849389fc7e14632d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4bdab62d_f4744d53",
         "filename": "src/builtins/builtins-wasm-gen.cc",
         "patchSetId": 9
