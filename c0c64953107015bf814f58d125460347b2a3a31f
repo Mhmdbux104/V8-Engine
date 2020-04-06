@@ -262,6 +262,30 @@
     },
     {
       "key": {
+        "uuid": "86c6c89f_307022bb",
+        "filename": "src/common/external-ptr-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-06T12:27:26Z",
+      "side": 1,
+      "message": "Well, even in that case the RO space will be within the ptr-compr reservation and therefore GetIsolateForPtrCompr() will work as expected.\nAnyway, the sandbox thing does not make without ptr-compr.",
+      "parentUuid": "0beea8bc_fad84362",
+      "range": {
+        "startLine": 26,
+        "startChar": 40,
+        "endLine": 26,
+        "endChar": 63
+      },
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bd4dbd5_a86f379e",
         "filename": "src/common/external-ptr.h",
         "patchSetId": 6
