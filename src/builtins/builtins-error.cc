@@ -133,5 +133,29 @@ BUILTIN(MakeURIError) {
                                        SKIP_NONE);
 }
 
+BUILTIN(MakeAggregateError) {
+  HandleScope scope(isolate);
+  Handle<JSFunction> constructor = isolate->aggregate_error_function();
+  Handle<Object> undefined = isolate->factory()->undefined_value();
+  Handle<Object> errors_array = args.atOrUndefined(isolate, 1);
+  Handle<Object> message = args.atOrUndefined(isolate, 2);
+
+  Handle<JSObject> error;
+  if (message->IsUndefined()) {
+    MessageTemplate template_index = MessageTemplate::kAllPromisesRejected;
+    error = ErrorUtils::MakeGenericError(isolate, constructor, template_index,
+                                         undefined, undefined, undefined,
+                                         SKIP_NONE);
+  } else {
+    error =
+        ErrorUtils::MakeGenericError(isolate, constructor, message, SKIP_NONE);
+  }
+
+  Object::SetProperty(isolate, error, isolate->factory()->errors_string(),
+                      errors_array)
+      .ToHandleChecked();
+  return *error;
+}
+
 }  // namespace internal
 }  // namespace v8
