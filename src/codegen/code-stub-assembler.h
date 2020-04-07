@@ -3679,6 +3679,16 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                      SmiConstant(message), args...));
   }
 
+  TNode<JSObject> MakeAggregateError(TNode<Context> context,
+                                     TNode<Object> errorsArray,
+                                     TNode<Object> message) {
+    const TNode<Object> make_aggregate_error = LoadContextElement(
+        LoadNativeContext(context), Context::MAKE_AGGREGATE_ERROR_INDEX);
+    return CAST(CallJS(CodeFactory::Call(isolate()), context,
+                       make_aggregate_error, UndefinedConstant(), errorsArray,
+                       message));
+  }
+
   void Abort(AbortReason reason) {
     CallRuntime(Runtime::kAbort, NoContextConstant(), SmiConstant(reason));
     Unreachable();
