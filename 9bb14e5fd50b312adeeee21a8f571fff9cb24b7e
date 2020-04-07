@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "86926a01_68a00b3f",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1292474
+      },
+      "writtenOn": "2020-04-07T13:31:45Z",
+      "side": 1,
+      "message": "Yeah. On the other hand, you can\u0027t change the order between these properties it looks like.",
+      "parentUuid": "d2ac4a84_fa8e0079",
+      "revId": "9bb14e5fd50b312adeeee21a8f571fff9cb24b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e37441f_14a51f92",
         "filename": "src/heap/factory.h",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "9bb14e5fd50b312adeeee21a8f571fff9cb24b7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfc79f7c_3ab0bf56",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1292474
+      },
+      "writtenOn": "2020-04-07T13:31:45Z",
+      "side": 1,
+      "message": "There is no Callable type equivalent in C++, unfortunately. The best we have is DCHECK(then-\u003eIsCallable()), which is already there. See also Factory::NewCallableTask(), which does something similar.",
+      "parentUuid": "3e37441f_14a51f92",
+      "revId": "9bb14e5fd50b312adeeee21a8f571fff9cb24b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
