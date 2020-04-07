@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abebbecf_2f85ed3a",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-07T14:12:33Z",
+      "side": 1,
+      "message": "This is a footgun, and people will most probably produce all kinds of hard-to-find bugs with this.\nIf you intend to use the actual \"operator new\" taking a Zone*, but for some reason what you pass is not a Zone*, you will instead use this new \"operator new\" and accidentally overwrite the Zone. That will not even produce an error, but will leave the Zone in a corrupted state.\n\nTwo proposals:\n1) It might work to change \"void*\" to \"ZoneObject*\" here, and change LeakyInstance to pass a properly casted pointer instead (still ugly, but harder to trip over accidentally; we would have to check that this is not UB).\n2) Since operators don\u0027t need destructors AFAIK, it would be desirable to not even store them in a base::LeakyObject, but just make them static constants. Is this something that could be done as part of this CL, or as a preparatory CL?\n\nNumber 2) is obviously the better long-term solution, but I cannot tell how much work it would be.\nI think for static constants, we would \"just\" need to get rid of the destructor, for actual constexpr constants, we also need to make the constructor(s) constexpr (for selected Operators).\nIf I see it correctly, the base Operator constructor could already be constexpr if we refactor the CheckRange template a bit.",
+      "revId": "b1d65492881da84ad24671d1a890046afa1d8c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
