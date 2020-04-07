@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "65872186_60fc7e4b",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1292474
+      },
+      "writtenOn": "2020-04-07T18:57:58Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "6a694edb_8cabf59b",
+      "revId": "9bb14e5fd50b312adeeee21a8f571fff9cb24b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d938340_f36e5dca",
         "filename": "src/builtins/promise-resolve.tq",
         "patchSetId": 5
@@ -75,6 +93,30 @@
       "revId": "9bb14e5fd50b312adeeee21a8f571fff9cb24b7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38fa04e0_b5f5852e",
+        "filename": "src/builtins/promise-resolve.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1292474
+      },
+      "writtenOn": "2020-04-07T18:57:58Z",
+      "side": 1,
+      "message": "I\u0027d rather scope refactorings in this CL to only ones related to updating the steps. The promise-related Torque source files often use UnsafeCast where they don\u0027t have to be, and I cleaned some of them up in https://crrev.com/c/2107515. I could clean up this one in the future as well.",
+      "parentUuid": "4d938340_f36e5dca",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 0
+      },
+      "revId": "9bb14e5fd50b312adeeee21a8f571fff9cb24b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +170,24 @@
       "revId": "9bb14e5fd50b312adeeee21a8f571fff9cb24b7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deb127d2_b2d881b2",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1292474
+      },
+      "writtenOn": "2020-04-07T18:57:58Z",
+      "side": 1,
+      "message": "There is already one, used in the Torque files. We are talking about if there\u0027s a C++ equivalent.",
+      "parentUuid": "f7afb326_2fe51c35",
+      "revId": "9bb14e5fd50b312adeeee21a8f571fff9cb24b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
