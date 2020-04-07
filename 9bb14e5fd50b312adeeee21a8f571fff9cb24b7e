@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2ac4a84_fa8e0079",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-04-07T03:38:14Z",
+      "side": 1,
+      "message": "Oh wow, I didn\u0027t know Torque had the shorthand syntax.",
+      "revId": "9bb14e5fd50b312adeeee21a8f571fff9cb24b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e37441f_14a51f92",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-04-07T03:38:14Z",
+      "side": 1,
+      "message": "Let\u0027s also refine the type of `then` to be Callable here as well as in the Torque for PromiseResolveThenableJobTask in objects/promise.tq.",
+      "revId": "9bb14e5fd50b312adeeee21a8f571fff9cb24b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
