@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c3e28a4d_e24e2225",
+        "filename": "src/heap/finalization-registry-cleanup-task.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-04-07T21:49:58Z",
+      "side": 1,
+      "message": "Ack. Your comment made me double check when microtasks are run, and it turns out there\u0027s a case in blink where microtasks do not run as intended.\n\nFirst, InvokeFinalizationRegistryCleanupFromTask runs the microtasks only when the microtask policy is kAuto.\n\nIn blink, the mode is kScoped, and the microtask checkpoint is normally performed after the entire task runnable finishes. InvokeFinalizationRegistryCleanupFromTask won\u0027t perform the checkpoint.\n\nThere\u0027s no way for the user to actually observe how many items should be processed in a single cleanup task -- the only observable thing guaranteed by the spec is that if the cleanup callback throws an exception, that the current task ends and microtasks run. When there\u0027s an error in the cleanup task in blink, it\u0027s the message handler that runs and handles it, thanks to the verbose TryCatch here. Blink\u0027s main thread and worker message handler has an explicit MicrotasksScope to run microtasks after any error handlers run, thus preserving the property that microtasks run in between tasks.\n\nHowever, in the case there aren\u0027t any error handlers (i.e. when window.onerror isn\u0027t set), it turns out microtasks do not run.\n\nI\u0027ll change this so that if the FinalizationRegistry is still dirty after running the cleanup loop, it\u0027ll get re-enqueued. Note that this is guaranteed to terminate at some point, because each time through the cleanup loop at least one item will be processed.",
+      "parentUuid": "c9de878e_ef5b243b",
+      "range": {
+        "startLine": 71,
+        "startChar": 65,
+        "endLine": 72,
+        "endChar": 41
+      },
+      "revId": "86e60db11ffea4f4e9e5ffcff769cdf450b362d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6506299b_d4377125",
         "filename": "src/objects/objects.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2020-04-07T10:17:39Z",
       "side": 1,
       "message": "Nit: finalization_registry-\u003eNeedsCleanup() ?",
+      "range": {
+        "startLine": 8329,
+        "startChar": 9,
+        "endLine": 8329,
+        "endChar": 69
+      },
+      "revId": "86e60db11ffea4f4e9e5ffcff769cdf450b362d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89f9888e_0a652eab",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8329,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-04-07T21:49:58Z",
+      "side": 1,
+      "message": "I\u0027ll leave this as is since it\u0027s removed by the next CL in the series that ports this to Torque.",
+      "parentUuid": "6506299b_d4377125",
       "range": {
         "startLine": 8329,
         "startChar": 9,
