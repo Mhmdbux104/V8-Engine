@@ -1334,8 +1334,10 @@ static void InstallWithIntrinsicDefaultProto(Isolate* isolate,
   isolate->native_context()->set(context_index, *function);
 }
 
-static void InstallError(Isolate* isolate, Handle<JSObject> global,
-                         Handle<String> name, int context_index) {
+static void InstallError(
+    Isolate* isolate, Handle<JSObject> global, Handle<String> name,
+    int context_index,
+    Builtins::Name error_constructor = Builtins::kErrorConstructor) {
   Factory* factory = isolate->factory();
 
   // Most Error objects consist of a message and a stack trace.
@@ -1343,10 +1345,9 @@ static void InstallError(Isolate* isolate, Handle<JSObject> global,
   const int kInObjectPropertiesCount = 2;
   const int kErrorObjectSize =
       JSObject::kHeaderSize + kInObjectPropertiesCount * kTaggedSize;
-  Handle<JSFunction> error_fun =
-      InstallFunction(isolate, global, name, JS_ERROR_TYPE, kErrorObjectSize,
-                      kInObjectPropertiesCount, factory->the_hole_value(),
-                      Builtins::kErrorConstructor);
+  Handle<JSFunction> error_fun = InstallFunction(
+      isolate, global, name, JS_ERROR_TYPE, kErrorObjectSize,
+      kInObjectPropertiesCount, factory->the_hole_value(), error_constructor);
   error_fun->shared().DontAdaptArguments();
   error_fun->shared().set_length(1);
 
@@ -2373,6 +2374,9 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     InstallFunctionWithBuiltinId(isolate_, promise_fun, "race",
                                  Builtins::kPromiseRace, 1, true);
 
+    InstallFunctionWithBuiltinId(isolate_, promise_fun, "any",
+                                 Builtins::kPromiseAny, 1, true);
+
     InstallFunctionWithBuiltinId(isolate_, promise_fun, "resolve",
                                  Builtins::kPromiseResolveTrampoline, 1, true);
 
@@ -2471,6 +2475,13 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
           isolate_, Builtins::kPromiseAllResolveElementClosure,
           factory->empty_string(), 1);
       native_context()->set_promise_all_resolve_element_shared_fun(*info);
+    }
+
+    {
+      Handle<SharedFunctionInfo> info = SimpleCreateSharedFunctionInfo(
+          isolate_, Builtins::kPromiseAnyRejectElementClosure,
+          factory->empty_string(), 1);
+      native_context()->set_promise_any_reject_element_shared_fun(*info);
     }
 
     // Force the Promise constructor to fast properties, so that we can use the
@@ -2751,6 +2762,14 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                  Context::URI_ERROR_FUNCTION_INDEX);
     InstallMakeError(isolate_, Builtins::kMakeURIError,
                      Context::MAKE_URI_ERROR_INDEX);
+  }
+
+  {  // -- A g g r e g a t e E r r o r
+    InstallError(isolate_, global, factory->AggregateError_string(),
+                 Context::AGGREGATE_ERROR_FUNCTION_INDEX,
+                 Builtins::kAggregateErrorConstructor);
+    InstallMakeError(isolate_, Builtins::kMakeAggregateError,
+                     Context::MAKE_AGGREGATE_ERROR_INDEX);
   }
 
   {  // -- C o m p i l e E r r o r
