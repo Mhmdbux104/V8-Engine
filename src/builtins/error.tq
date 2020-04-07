@@ -1,0 +1,21 @@
+// Copyright 2020 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+namespace error {
+
+  transitioning javascript builtin AggregateErrorConstructor(
+      js-implicit context: NativeContext)(errors: JSAny, message: JSAny):
+      JSAny {
+    Print('ctor in tq');
+    Print(errors);
+    Print(message);
+    const errorsArray = iterator::IterableToList(errors, Undefined);
+    const obj = MakeAggregateError(errorsArray, message);
+    return obj;
+  }
+
+  extern transitioning macro
+  MakeAggregateError(implicit context: Context)(JSArray, Object): JSObject;
+
+}
