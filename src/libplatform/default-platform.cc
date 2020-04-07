@@ -11,10 +11,13 @@
 #include "src/base/debug/stack_trace.h"
 #include "src/base/logging.h"
 #include "src/base/page-allocator.h"
+#include "src/base/platform/condition-variable.h"
+#include "src/base/platform/mutex.h"
 #include "src/base/platform/platform.h"
 #include "src/base/platform/time.h"
 #include "src/base/sys-info.h"
 #include "src/libplatform/default-foreground-task-runner.h"
+#include "src/libplatform/default-job.h"
 #include "src/libplatform/default-worker-threads-task-runner.h"
 
 namespace v8 {
@@ -197,6 +200,13 @@ void DefaultPlatform::CallDelayedOnWorkerThread(std::unique_ptr<Task> task,
 
 bool DefaultPlatform::IdleTasksEnabled(Isolate* isolate) {
   return idle_task_support_ == IdleTaskSupport::kEnabled;
+}
+
+std::unique_ptr<JobHandle> DefaultPlatform::PostJob(
+    std::unique_ptr<JobTask> job_task) {
+  auto state = std::make_shared<DefaultJobState>(this, std::move(job_task));
+  state->NotifyConcurrencyIncrease();
+  return std::make_unique<DefaultJobHandle>(std::move(state));
 }
 
 double DefaultPlatform::MonotonicallyIncreasingTime() {
