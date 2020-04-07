@@ -49,7 +49,7 @@ inline size_t hash_value(CompareOperationHint hint) {
   return static_cast<unsigned>(hint);
 }
 
-std::ostream& operator<<(std::ostream&, CompareOperationHint);
+V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream&, CompareOperationHint);
 
 // Type hints for for..in statements.
 enum class ForInHint : uint8_t {

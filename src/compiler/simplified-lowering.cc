@@ -3722,6 +3722,11 @@ class RepresentationSelector {
       case IrOpcode::kAssertType:
         return VisitUnop(node, UseInfo::AnyTagged(),
                          MachineRepresentation::kTagged);
+      case IrOpcode::kObserveNode:
+        // Remove ObserveNode here.
+        // TODO(nicohartmann@): Move this to a later phase to allow more
+        // lowerings to be observed.
+        return VisitNoop(node, truncation);
       default:
         FATAL(
             "Representation inference: unsupported opcode %i (%s), node #%i\n.",
