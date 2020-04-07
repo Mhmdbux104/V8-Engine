@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "2c7814e7_f99a0bff",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-04-07T19:38:03Z",
+      "side": 1,
+      "message": "Just to clarify, I will land this as CSA and port to Torque when it\u0027s ready.",
+      "parentUuid": "3805cbbb_82af0e63",
+      "revId": "97fc49d04b70257820c3307849389fc7e14632d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4bdab62d_f4744d53",
         "filename": "src/builtins/builtins-wasm-gen.cc",
         "patchSetId": 9
@@ -102,6 +120,30 @@
       "writtenOn": "2020-04-06T14:21:30Z",
       "side": 1,
       "message": "Is {ChangeInt32ToIntPtr} needed here? It feels like we would want to pass the table_index already in the right format to the builtin, so that no transformation is needed here anymore. Or is ChangeInt32ToIntPtr a no-op?",
+      "range": {
+        "startLine": 290,
+        "startChar": 31,
+        "endLine": 290,
+        "endChar": 50
+      },
+      "revId": "97fc49d04b70257820c3307849389fc7e14632d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5199db3_b42adc01",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-04-07T19:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bdab62d_f4744d53",
       "range": {
         "startLine": 290,
         "startChar": 31,
@@ -131,6 +173,24 @@
     },
     {
       "key": {
+        "uuid": "80e87b62_42391e8c",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-04-07T19:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0e9b240_f52cbb53",
+      "revId": "97fc49d04b70257820c3307849389fc7e14632d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12fe7f07_0ccc7007",
         "filename": "src/builtins/builtins-wasm-gen.cc",
         "patchSetId": 9
@@ -142,6 +202,24 @@
       "writtenOn": "2020-04-06T11:19:29Z",
       "side": 1,
       "message": "Just to point out, the Unsafe variant skips the bounds check. We usually only use it for perf-critical spots when we have high confidence no OOB can happen (e.g. because we control both the array and the index).",
+      "revId": "97fc49d04b70257820c3307849389fc7e14632d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd2f72bc_bb1044a1",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-04-07T19:38:03Z",
+      "side": 1,
+      "message": "We control all of the FixedArrays and all of the indices.\n\nTable.Get is used a lot in certain Wasm scenarios. Since we have to range check here, I would prefer the faster load here. It\u0027s less important for the Set builtin below.",
+      "parentUuid": "12fe7f07_0ccc7007",
       "revId": "97fc49d04b70257820c3307849389fc7e14632d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
