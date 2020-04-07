@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "81fecd17_5fc0e0d2",
+        "filename": "test/inspector/debugger/wasm-inspect-many-registers.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-04-07T08:20:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e84ebc8a_6d3b8edd",
+      "revId": "dd0fb8225e2597e65cb10ec5cb2785b25ef77b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cc8c081_6ca485f8",
         "filename": "test/inspector/debugger/wasm-inspect-many-registers.js",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2020-04-07T07:59:53Z",
       "side": 1,
       "message": "This line is now logged two times, once after adding the locals and once after adding the stack (see output below). Can we fix this to still print it only once per pause?",
+      "revId": "dd0fb8225e2597e65cb10ec5cb2785b25ef77b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60b935d0_5a0f2d05",
+        "filename": "test/inspector/debugger/wasm-inspect-many-registers.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-04-07T08:20:14Z",
+      "side": 1,
+      "message": "Oops, of course! Taken care of.",
+      "parentUuid": "0cc8c081_6ca485f8",
       "revId": "dd0fb8225e2597e65cb10ec5cb2785b25ef77b91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
