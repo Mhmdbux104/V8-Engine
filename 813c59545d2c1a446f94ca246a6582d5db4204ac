@@ -46,6 +46,30 @@
       "revId": "813c59545d2c1a446f94ca246a6582d5db4204ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "212403b5_15ce3488",
+        "filename": "test/unittests/heap/cppgc/garbage-collected_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-07T20:53:39Z",
+      "side": 0,
+      "message": "Because they allocate and the GC was the one that released the allocated memory.",
+      "parentUuid": "17292d7f_39447a3d",
+      "range": {
+        "startLine": 42,
+        "startChar": 37,
+        "endLine": 42,
+        "endChar": 51
+      },
+      "revId": "813c59545d2c1a446f94ca246a6582d5db4204ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

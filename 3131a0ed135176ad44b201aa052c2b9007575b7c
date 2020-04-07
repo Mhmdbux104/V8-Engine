@@ -93,6 +93,30 @@
       "revId": "3131a0ed135176ad44b201aa052c2b9007575b7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f415a596_17240a89",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-07T20:53:39Z",
+      "side": 1,
+      "message": "2 things remain confusing to me:\n1) This doesn\u0027t prevent a GC but instead crashes if a GC starts. I\u0027m assuming your 2nd point (avoid triggering limits) is more the intention.\n2) Can we rename to NoGCScope? The name AlwaysAllocateScope doesn\u0027t convey the meaning you described? I know it will \"diverge\" from the name used in v8 but I would argue both need to be changed.",
+      "parentUuid": "829faed0_7d48973b",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "3131a0ed135176ad44b201aa052c2b9007575b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
