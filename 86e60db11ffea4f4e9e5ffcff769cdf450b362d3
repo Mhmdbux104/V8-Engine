@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9de878e_ef5b243b",
+        "filename": "src/heap/finalization-registry-cleanup-task.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-07T10:17:39Z",
+      "side": 1,
+      "message": "Draining in a single task sounds good as a temporary solution.\nBut I didn\u0027t understand the comment. InvokeFinalizationRegistryCleanupFromTask runs the microtasks. How calling in multiple tasks would be different from draining all in a single task?",
+      "range": {
+        "startLine": 71,
+        "startChar": 65,
+        "endLine": 72,
+        "endChar": 41
+      },
+      "revId": "86e60db11ffea4f4e9e5ffcff769cdf450b362d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6506299b_d4377125",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8329,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-07T10:17:39Z",
+      "side": 1,
+      "message": "Nit: finalization_registry-\u003eNeedsCleanup() ?",
+      "range": {
+        "startLine": 8329,
+        "startChar": 9,
+        "endLine": 8329,
+        "endChar": 69
+      },
+      "revId": "86e60db11ffea4f4e9e5ffcff769cdf450b362d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
