@@ -427,6 +427,30 @@
     },
     {
       "key": {
+        "uuid": "1a3f36ee_d5bb7ae4",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-07T16:46:29Z",
+      "side": 1,
+      "message": "Ok, but even so, it should follow the pattern of the AllocateRaw lowering for more complex lowerings. If the returned node is not {node}, you have to re-add {node} using GraphAssembler::AddNode() while manually updating the effect input of {node}. In any case, the replacement of uses should only happen in the MemoryOptimizer because TurboProp\u0027s ScheduledMachineLowering needs to do something else (see AllocateRaw for an example: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/memory-optimizer.cc;l\u003d293?q\u003dmemory-optimizer).\nThis way, it will also work with TurboProp.",
+      "parentUuid": "42d990a1_c89ba038",
+      "range": {
+        "startLine": 314,
+        "startChar": 17,
+        "endLine": 314,
+        "endChar": 21
+      },
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "443167ef_bf3f5d48",
         "filename": "src/compiler/memory-lowering.cc",
         "patchSetId": 6
