@@ -79,7 +79,20 @@ static inline void WriteLittleEndianValue(V* p, V value) {
   WriteLittleEndianValue<V>(reinterpret_cast<Address>(p), value);
 }
 
+// A thin wrapper around void* used for object construction, to avoid
+// accidential implicit conversions from other pointer types.
+struct UninitializedData {
+  void* ptr;
+};
+
 }  // namespace base
 }  // namespace v8
+
+// A safer overload of the standard operator new: In contrast to void*,
+// UninitializedData cannot be confused with random pointers accidentially
+// passed into a placement new.
+inline void* operator new(size_t size, v8::base::UninitializedData data) {
+  return data.ptr;
+}
 
 #endif  // V8_BASE_MEMORY_H_

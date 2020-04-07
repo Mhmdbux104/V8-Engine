@@ -11,6 +11,7 @@
 
 #include "src/base/hashmap.h"
 #include "src/base/logging.h"
+#include "src/base/memory.h"
 #include "src/common/globals.h"
 #include "src/zone/accounting-allocator.h"
 #include "src/zone/zone-segment.h"
@@ -141,6 +142,11 @@ class ZoneObject {
  public:
   // Allocate a new ZoneObject of 'size' bytes in the Zone.
   void* operator new(size_t size, Zone* zone) { return zone->New(size); }
+  // Preserve the ability to do normal placement new on ZoneObjects.
+  // This is necessary to use base::LeakyInstance with ZoneObject.
+  void* operator new(size_t size, base::UninitializedData data) {
+    return data.ptr;
+  }
 
   // Ideally, the delete operator should be private instead of
   // public, but unfortunately the compiler sometimes synthesizes

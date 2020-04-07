@@ -71,6 +71,7 @@
 #include <type_traits>
 
 #include "src/base/macros.h"
+#include "src/base/memory.h"
 #include "src/base/once.h"
 
 namespace v8 {
@@ -232,7 +233,7 @@ class LeakyObject {
  public:
   template <typename... Args>
   explicit LeakyObject(Args&&... args) {
-    new (&storage_) T(std::forward<Args>(args)...);
+    new (UninitializedData{&storage_}) T(std::forward<Args>(args)...);
   }
 
   T* get() { return reinterpret_cast<T*>(&storage_); }
