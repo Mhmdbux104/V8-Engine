@@ -45,6 +45,29 @@
       "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d42cdb6_00cfeb88",
+        "filename": "include/cppgc/prefinalizer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-07T23:41:52Z",
+      "side": 1,
+      "message": "can we use no_unique_address in v8?\n(supported by clang)",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 10
+      },
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
