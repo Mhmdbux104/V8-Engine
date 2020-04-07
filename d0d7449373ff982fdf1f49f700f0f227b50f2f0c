@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "51b31f8e_5e912a16",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3503,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-07T08:53:46Z",
+      "side": 1,
+      "message": "I think I saw the same thing in builtins-arm.cc\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/builtins/arm/builtins-arm.cc;l\u003d3071;drc\u003d28442cacc3be1a7d05a898aba663025a143095ac;bpv\u003d1;bpt\u003d1",
+      "range": {
+        "startLine": 3503,
+        "startChar": 5,
+        "endLine": 3503,
+        "endChar": 29
+      },
+      "revId": "d0d7449373ff982fdf1f49f700f0f227b50f2f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bfcaecd_816f729d",
+        "filename": "src/objects/foreign.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-07T08:53:46Z",
+      "side": 1,
+      "message": "any way to make kForeignAddressOffset private here?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 64
+      },
+      "revId": "d0d7449373ff982fdf1f49f700f0f227b50f2f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e140713a_58979e76",
+        "filename": "src/objects/foreign.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-07T08:53:46Z",
+      "side": 1,
+      "message": "let\u0027s also get rid of Internals::kForeignAddressOffset to make sure we don\u0027t miss any kForeignAddressOffset uses.",
+      "range": {
+        "startLine": 44,
+        "startChar": 41,
+        "endLine": 44,
+        "endChar": 73
+      },
+      "revId": "d0d7449373ff982fdf1f49f700f0f227b50f2f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11917361_07870925",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 5
