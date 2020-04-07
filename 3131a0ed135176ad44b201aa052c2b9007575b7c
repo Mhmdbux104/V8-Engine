@@ -117,6 +117,30 @@
       "revId": "3131a0ed135176ad44b201aa052c2b9007575b7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12bbc681_07b5bcab",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-07T21:06:46Z",
+      "side": 1,
+      "message": "+1 to both points\nregarding 1), should it be soft bail out?",
+      "parentUuid": "f415a596_17240a89",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "3131a0ed135176ad44b201aa052c2b9007575b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
