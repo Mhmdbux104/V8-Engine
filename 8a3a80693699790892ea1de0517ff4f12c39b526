@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "33d42fe3_23b6fa8b",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-07T06:19:48Z",
+      "side": 1,
+      "message": "Your numbers win.. I don\u0027t have a super-strong opinion either but slightly prefer the std:: versions over global memcpy/memset/memX. Maybe we can update all of V8 to consistently use the std:: version at some point :)",
+      "parentUuid": "18039437_1f7a5d20",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 16
+      },
+      "revId": "8a3a80693699790892ea1de0517ff4f12c39b526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "291a7366_f45ec54c",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 4
@@ -141,6 +165,30 @@
       "revId": "8a3a80693699790892ea1de0517ff4f12c39b526",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80d24655_1643610c",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-07T06:19:48Z",
+      "side": 1,
+      "message": "Done (passed output_registers into the ctor).",
+      "parentUuid": "659728f8_ba6b7e10",
+      "range": {
+        "startLine": 171,
+        "startChar": 7,
+        "endLine": 171,
+        "endChar": 28
+      },
+      "revId": "8a3a80693699790892ea1de0517ff4f12c39b526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
