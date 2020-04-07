@@ -97,6 +97,54 @@
     },
     {
       "key": {
+        "uuid": "11509762_f87c39a7",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-07T15:48:49Z",
+      "side": 1,
+      "message": "They\u0027re not guaranteed to have the same layout. Usually you\u0027d have the same layout as your first parent, but since mixins are not the first parent the layout might be different. If you cast to the mixin then you should get the same layout (msvc if I remember correctly keeps a copy of the vtable for each parent, not sure how clang does it).\nRegardless, I\u0027m not sure why the vtable layout matters here. You templatize by type, so you assume the object is either of that type or was casted to it. Unless you reinterpret_cast, I don\u0027t see why you wouldn\u0027t get the right vtable layout.\n\nRegardless 2, we should go if the more performant implementation and that is the one already implemented in the CL.",
+      "parentUuid": "a282c122_f214f6a5",
+      "range": {
+        "startLine": 66,
+        "startChar": 26,
+        "endLine": 66,
+        "endChar": 44
+      },
+      "revId": "5cb27b1bfc9ef45e41d1dd0c6a7cc7c8883a8152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcc8689f_9c1bef87",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-07T15:48:49Z",
+      "side": 1,
+      "message": "They\u0027re not guaranteed to have the same layout. Usually you\u0027d have the same layout as your first parent, but since mixins are not the first parent, the layout might be different. If you cast to the mixin then you get the same layout (msvc if I remember correctly keeps a copy of the vtable for each parent, not sure how clang does it).\nRegardless, I\u0027m not sure why the vtable layout matters here. You templatize by type, so you assume the object is either of that type or was casted to it. Unless you reinterpret_cast, I don\u0027t see why you wouldn\u0027t get the right vtable layout.\n\nRegardless 2, we should go if the more performant implementation and that is the one already implemented in the CL.",
+      "parentUuid": "a282c122_f214f6a5",
+      "range": {
+        "startLine": 66,
+        "startChar": 26,
+        "endLine": 66,
+        "endChar": 44
+      },
+      "revId": "5cb27b1bfc9ef45e41d1dd0c6a7cc7c8883a8152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3c0b681_2d98ff5d",
         "filename": "include/cppgc/trace-trait.h",
         "patchSetId": 6
