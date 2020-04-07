@@ -34,6 +34,24 @@
       "revId": "b1d65492881da84ad24671d1a890046afa1d8c6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27bdc4e9_3e06bb70",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-07T15:31:16Z",
+      "side": 1,
+      "message": "Thanks, this is safer indeed.\nThe cost of the solution is slightly increased complexity, and potential compile time regressions (the struct and global \"operator new\" are included in almost all compilation units).\n\nDid you think about solution 2 also? Do you think this will eventually be possible?",
+      "parentUuid": "f68d2807_380b78e2",
+      "revId": "b1d65492881da84ad24671d1a890046afa1d8c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
