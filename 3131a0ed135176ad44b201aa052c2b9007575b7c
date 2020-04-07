@@ -141,6 +141,30 @@
       "revId": "3131a0ed135176ad44b201aa052c2b9007575b7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "078cd434_7fe51939",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-07T21:37:40Z",
+      "side": 1,
+      "message": "Renamed to NoGCScope, even though naming is now off with V8.\n\nMechanisms that trigger GC through limits should respect the scope and not call into GC. The main GC call should crash if we entered it though.\n\nWe can also introduce a softer version like we have in Blink (GCForbiddenScope, which we could name DelayGCScope) but I think this one should remain a CHECK as e.g. for testing that would mean we ignore explicit GC calls (that should not be there).",
+      "parentUuid": "12bbc681_07b5bcab",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "3131a0ed135176ad44b201aa052c2b9007575b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

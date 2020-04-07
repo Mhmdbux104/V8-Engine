@@ -16,6 +16,24 @@
       "revId": "3d58287caa62b88fdc3eff670e4fae9310758b9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bc0bdaf_09af8e52",
+        "filename": "test/unittests/heap/cppgc/tests.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-07T21:37:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6981f38d_91a734bd",
+      "revId": "3d58287caa62b88fdc3eff670e4fae9310758b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
