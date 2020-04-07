@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "683aacfc_16917c41",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-07T13:15:32Z",
+      "side": 1,
+      "message": "Looking at the code now I realize that GetObjectStart would suffice without going through HoH, but will be a bit more expensive.\nEssentially TraceTrait\u003cMixin\u003e::GetTraceDescriptor could return {GetObjectStart(), TraceTrait\u003cMixin\u003e::Trace}. That would still work and be correct because Trace is virtual. That will be more expensive since we will need to go through the virtual dispatch.\n\nIf the compiler optimizes away the trace callback when it\u0027s not needed, I agree that having only a virtaul GetTraceDescriptor method is more efficient.",
+      "parentUuid": "c44c4146_608d89ff",
+      "range": {
+        "startLine": 66,
+        "startChar": 26,
+        "endLine": 66,
+        "endChar": 44
+      },
+      "revId": "5cb27b1bfc9ef45e41d1dd0c6a7cc7c8883a8152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3c0b681_2d98ff5d",
         "filename": "include/cppgc/trace-trait.h",
         "patchSetId": 6
