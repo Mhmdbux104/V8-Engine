@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "420d0f42_ea45c7a5",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-07T09:15:41Z",
+      "side": 1,
+      "message": "I didn\u0027t see a real point in using it in InterpreterRegisters vs. just storing both ptr and length. Yes we could wrap in a Vector and unwrap at use sites, but what\u0027s the benefit? There are no indexed accesses that Vector could bounds-check.\n\nIt\u0027d make sense to use a vector for the entire call hierarchy but I didn\u0027t want to add that in this CL.",
+      "parentUuid": "656c19e6_e224866b",
+      "range": {
+        "startLine": 156,
+        "startChar": 49,
+        "endLine": 157,
+        "endChar": 48
+      },
+      "revId": "6450972d50ac287b032a2887602bd61f01bf3cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67194fb3_faa036b2",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "6450972d50ac287b032a2887602bd61f01bf3cc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de85fbbe_187f982f",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-07T09:15:41Z",
+      "side": 1,
+      "message": "The SUCCEED bytecode is the only way to exit with a match, I don\u0027t expect that to change. If we were to add another way, and forget to copy to output registers, we\u0027d immediately notice the incorrect result object (which is exposed to JS).\n\nAll non-success paths must not modify output registers (see the post-condition).",
+      "parentUuid": "67194fb3_faa036b2",
+      "range": {
+        "startLine": 518,
+        "startChar": 6,
+        "endLine": 518,
+        "endChar": 40
+      },
+      "revId": "6450972d50ac287b032a2887602bd61f01bf3cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
