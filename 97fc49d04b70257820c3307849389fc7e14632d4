@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "7a650d4e_1d0b8115",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-07T05:40:01Z",
+      "side": 1,
+      "message": "Yes I agree, these builtins should overall be very easy to port. \n\nThere is one part that may be slightly more involved, namely moving the object definition of WasmInstanceObject and WasmTableObject to torque. While not strictly necessary for a port of these builtins (you could define the used offsets as constants instead, or expose the fields via CSA macros), a real effort to move wasm to torque would include object definitions as well.\n\nPerhaps it\u0027s best to land this as CSA first and move to Torque in a follow-up.\n\nHappy to help if you have questions of course!",
+      "parentUuid": "3805cbbb_82af0e63",
+      "revId": "97fc49d04b70257820c3307849389fc7e14632d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4bdab62d_f4744d53",
         "filename": "src/builtins/builtins-wasm-gen.cc",
         "patchSetId": 9
