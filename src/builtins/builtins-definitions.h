@@ -498,6 +498,7 @@ namespace internal {
   CPP(ErrorConstructor)                                                        \
   CPP(ErrorCaptureStackTrace)                                                  \
   CPP(ErrorPrototypeToString)                                                  \
+  CPP(MakeAggregateError)                                                      \
   CPP(MakeError)                                                               \
   CPP(MakeRangeError)                                                          \
   CPP(MakeSyntaxError)                                                         \

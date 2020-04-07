@@ -42,6 +42,7 @@ enum ContextLookupFlags {
   V(GENERATOR_NEXT_INTERNAL, JSFunction, generator_next_internal) \
   V(ASYNC_MODULE_EVALUATE_INTERNAL, JSFunction,                   \
     async_module_evaluate_internal)                               \
+  V(MAKE_AGGREGATE_ERROR_INDEX, JSFunction, make_aggregate_error) \
   V(MAKE_ERROR_INDEX, JSFunction, make_error)                     \
   V(MAKE_RANGE_ERROR_INDEX, JSFunction, make_range_error)         \
   V(MAKE_SYNTAX_ERROR_INDEX, JSFunction, make_syntax_error)       \
@@ -247,6 +248,8 @@ enum ContextLookupFlags {
     promise_all_settled_resolve_element_shared_fun)                            \
   V(PROMISE_ALL_SETTLED_REJECT_ELEMENT_SHARED_FUN, SharedFunctionInfo,         \
     promise_all_settled_reject_element_shared_fun)                             \
+  V(PROMISE_ANY_REJECT_ELEMENT_SHARED_FUN, SharedFunctionInfo,                 \
+    promise_any_reject_element_shared_fun)                                     \
   V(PROMISE_PROTOTYPE_INDEX, JSObject, promise_prototype)                      \
   V(REGEXP_EXEC_FUNCTION_INDEX, JSFunction, regexp_exec_function)              \
   V(REGEXP_FUNCTION_INDEX, JSFunction, regexp_function)                        \
@@ -343,6 +346,7 @@ enum ContextLookupFlags {
   V(ERROR_FUNCTION_INDEX, JSFunction, error_function)                          \
   V(ERROR_TO_STRING, JSFunction, error_to_string)                              \
   V(EVAL_ERROR_FUNCTION_INDEX, JSFunction, eval_error_function)                \
+  V(AGGREGATE_ERROR_FUNCTION_INDEX, JSFunction, aggregate_error_function)      \
   V(GLOBAL_EVAL_FUN_INDEX, JSFunction, global_eval_fun)                        \
   V(GLOBAL_PROXY_FUNCTION_INDEX, JSFunction, global_proxy_function)            \
   V(MAP_DELETE_INDEX, JSFunction, map_delete)                                  \
