@@ -55,6 +55,29 @@
     },
     {
       "key": {
+        "uuid": "4d938340_f36e5dca",
+        "filename": "src/builtins/promise-resolve.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-07T14:14:29Z",
+      "side": 1,
+      "message": "this isn\u0027t your code, but it\u0027d be better written with a typeswitch on resolution:\n\n    typeswitch (resolution) {\n      case (primitive: JSPrimitive): return FulfillPromise(promise, primitive);\n      case (resolution: JSReceiver): { try {...} }\n    }\n\nThen you don\u0027t need the UnsafeCast for JSReceiver below.",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 0
+      },
+      "revId": "9bb14e5fd50b312adeeee21a8f571fff9cb24b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3e37441f_14a51f92",
         "filename": "src/heap/factory.h",
         "patchSetId": 5
