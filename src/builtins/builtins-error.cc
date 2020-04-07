@@ -133,5 +133,34 @@ BUILTIN(MakeURIError) {
                                        SKIP_NONE);
 }
 
+BUILTIN(MakeAggregateError) {
+  DCHECK(FLAG_harmony_promise_any);
+  HandleScope scope(isolate);
+  Handle<JSFunction> constructor = isolate->aggregate_error_function();
+  Handle<Object> undefined = isolate->factory()->undefined_value();
+  Handle<Object> errors_array = args.atOrUndefined(isolate, 1);
+  Handle<Object> message = args.atOrUndefined(isolate, 2);
+
+  Handle<JSObject> error;
+
+  // Use TheHole to mean "default message"; Undefined is not suitable for this
+  // purpose, because the user might pass Undefined when calling "new
+  // AggregateError".
+  if (message->IsTheHole()) {
+    MessageTemplate template_index = MessageTemplate::kAllPromisesRejected;
+    error = ErrorUtils::MakeGenericError(isolate, constructor, template_index,
+                                         undefined, undefined, undefined,
+                                         SKIP_NONE);
+  } else {
+    error =
+        ErrorUtils::MakeGenericError(isolate, constructor, message, SKIP_NONE);
+  }
+
+  Object::SetProperty(isolate, error, isolate->factory()->errors_string(),
+                      errors_array)
+      .ToHandleChecked();
+  return *error;
+}
+
 }  // namespace internal
 }  // namespace v8
