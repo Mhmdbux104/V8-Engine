@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b10790c4_6bb906a0",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-07T11:31:18Z",
+      "side": 1,
+      "message": "fyi: I was hoping to remove this method from the api, simplify the macros, and reuse GetObjectStart to get the right trace descriptor. Right now the only idea I have for doing this is by going through the HeapObjectHeader which is a no-go due to efficiency. I\u0027m still thinking about it.",
+      "range": {
+        "startLine": 66,
+        "startChar": 26,
+        "endLine": 66,
+        "endChar": 44
+      },
+      "revId": "5cb27b1bfc9ef45e41d1dd0c6a7cc7c8883a8152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3c0b681_2d98ff5d",
+        "filename": "include/cppgc/trace-trait.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-07T11:31:18Z",
+      "side": 1,
+      "message": "nit: Can this be part of TraceTraitImpl?\n(I know we currently have cases where we directly refer to TraceTrait\u003cT\u003e::Trace but I\u0027m not sure if we have to have these cases.)",
+      "range": {
+        "startLine": 43,
+        "startChar": 14,
+        "endLine": 43,
+        "endChar": 19
+      },
+      "revId": "5cb27b1bfc9ef45e41d1dd0c6a7cc7c8883a8152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "159cbdb6_5ec0a31f",
+        "filename": "include/cppgc/trace-trait.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-07T11:31:18Z",
+      "side": 1,
+      "message": "I don\u0027t think TraceTraitImpl needs to be on the public api.\nCan we move this to src/heap/?",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 21
+      },
+      "revId": "5cb27b1bfc9ef45e41d1dd0c6a7cc7c8883a8152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0960f4b8_e43f170e",
+        "filename": "test/unittests/heap/cppgc/garbage-collected_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-07T11:31:18Z",
+      "side": 1,
+      "message": "GCed is also supposed to have a Trace method (and it should be called from GCWithMergedMixins as well).\nI think it would break right now if you were using TraceTrait\u003cGCed\u003e.",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 10
+      },
+      "revId": "5cb27b1bfc9ef45e41d1dd0c6a7cc7c8883a8152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57476813_416abee2",
+        "filename": "test/unittests/heap/cppgc/visitor_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-07T11:31:18Z",
+      "side": 1,
+      "message": "nit: Can Trace be non-virtual here?",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 9
+      },
+      "revId": "5cb27b1bfc9ef45e41d1dd0c6a7cc7c8883a8152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52f1c8cd_b0650751",
+        "filename": "test/unittests/heap/cppgc/visitor_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-07T11:31:18Z",
+      "side": 1,
+      "message": "nit: Is this needed?",
+      "range": {
+        "startLine": 31,
+        "startChar": 42,
+        "endLine": 31,
+        "endChar": 45
+      },
+      "revId": "5cb27b1bfc9ef45e41d1dd0c6a7cc7c8883a8152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
