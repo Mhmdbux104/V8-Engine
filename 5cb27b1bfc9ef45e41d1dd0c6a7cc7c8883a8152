@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "a282c122_f214f6a5",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-07T15:35:13Z",
+      "side": 1,
+      "message": "About \"{GetObjectStart(), TraceTrait\u003cMixin\u003e::Trace}\": I am not sure that works. It would assume vtables have the same layout for mixins and base which I am not sure is guaranteed. Maybe Anton can chime in here.\n\nHere\u0027s some data: https://chromium-review.googlesource.com/c/chromium/src/+/2139819\n\n*RESULT Trace.direct: trace invocations\u003d  307881773.3990148 runs/s\n*RESULT Trace.static: trace invocations\u003d  328299409.0610637 runs/s\n*RESULT Trace.virtual: trace invocations\u003d 151929504.70981464 runs/s\n*RESULT Trace.dynamic: trace invocations\u003d 117178345.44176236 runs/s\n\ndirect... calling it directly\nstatic... computing the offset statically\nvirtual... doing the virtual call\ndynamic... going through HoH and GCInfo\n\n\"dynamic\" is surprisingly close to \"virtual\", only being of by 23%; maybe that\u0027s because the benchmark is not hopping in memory but going through it reverse (which still preserves adjacency somewhat). \"static\" is obviously way ahead (\"direct\" should be same as \"static\"). \n\nRemoving one method on Blink is ~7KiB binary size: https://chromium-review.googlesource.com/c/chromium/src/+/2139758",
+      "parentUuid": "683aacfc_16917c41",
+      "range": {
+        "startLine": 66,
+        "startChar": 26,
+        "endLine": 66,
+        "endChar": 44
+      },
+      "revId": "5cb27b1bfc9ef45e41d1dd0c6a7cc7c8883a8152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3c0b681_2d98ff5d",
         "filename": "include/cppgc/trace-trait.h",
         "patchSetId": 6
