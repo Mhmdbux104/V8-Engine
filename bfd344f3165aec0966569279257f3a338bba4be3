@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e4934756_6bfcdbef",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-07T18:31:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc019e66_c51f6901",
+      "range": {
+        "startLine": 204,
+        "startChar": 6,
+        "endLine": 204,
+        "endChar": 13
+      },
+      "revId": "bfd344f3165aec0966569279257f3a338bba4be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ce6ad12_54c934f4",
         "filename": "src/libplatform/default-platform.cc",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "950f62f4_c5139925",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-07T18:31:54Z",
+      "side": 1,
+      "message": "Yes good catch! that explains the flaky tests.\nI found that cancelable-task was a bit overkilled. I ended up using shared_ptr holding state so that it may live beyond JobHandle.",
+      "parentUuid": "8ce6ad12_54c934f4",
+      "range": {
+        "startLine": 253,
+        "startChar": 4,
+        "endLine": 253,
+        "endChar": 29
+      },
+      "revId": "bfd344f3165aec0966569279257f3a338bba4be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14cf0a68_593a3746",
         "filename": "src/libplatform/default-platform.cc",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "bfd344f3165aec0966569279257f3a338bba4be3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a7ea960_50fd36e9",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-07T18:31:54Z",
+      "side": 1,
+      "message": "Good point.\nI\u0027d like to keep |worker_count| as strictly running worker_task; that allows the main thread to start contributing even if there are pending tasks.\nI added |pending_tasks_| to avoid posting too many tasks at once.",
+      "parentUuid": "14cf0a68_593a3746",
+      "range": {
+        "startLine": 276,
+        "startChar": 4,
+        "endLine": 276,
+        "endChar": 13
+      },
+      "revId": "bfd344f3165aec0966569279257f3a338bba4be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
