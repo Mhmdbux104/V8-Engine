@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fbd4f87_6010c137",
+        "filename": "include/cppgc/trace-trait.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-07T08:56:33Z",
+      "side": 1,
+      "message": "This will probably give a better error message than the compilation error in Trace() (should give an error about ambiguous Trace calls) below.",
+      "range": {
+        "startLine": 36,
+        "startChar": 26,
+        "endLine": 36,
+        "endChar": 38
+      },
+      "revId": "e120e09149659e0d6312cc0231f604fe48e7b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5db2dd8_8f83b902",
+        "filename": "include/cppgc/type-traits.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-07T08:56:33Z",
+      "side": 1,
+      "message": "fyi: Moved \"type_traits.h\" to \"type-traits.h\" as we use dashes in V8.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 36
+      },
+      "revId": "e120e09149659e0d6312cc0231f604fe48e7b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc6a393d_f1d682a9",
+        "filename": "include/cppgc/type-traits.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-07T08:56:33Z",
+      "side": 1,
+      "message": "Moved these traits over to break include cylces (trace-traits.h \u003c-\u003e garbage-collected.h)",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 34
+      },
+      "revId": "e120e09149659e0d6312cc0231f604fe48e7b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
