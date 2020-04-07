@@ -281,6 +281,11 @@ class ErrorUtils : public AllStatic {
       Handle<Object> arg0, Handle<Object> arg1, Handle<Object> arg2,
       FrameSkipMode mode);
 
+  static Handle<JSObject> MakeGenericError(Isolate* isolate,
+                                           Handle<JSFunction> constructor,
+                                           Handle<Object> message,
+                                           FrameSkipMode mode);
+
   // Formats a textual stack trace from the given structured stack trace.
   // Note that this can call arbitrary JS code through Error.prepareStackTrace.
   static MaybeHandle<Object> FormatStackTrace(Isolate* isolate,
