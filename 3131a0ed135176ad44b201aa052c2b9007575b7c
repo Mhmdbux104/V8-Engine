@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a2617ff_1ebcffde",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-07T20:00:51Z",
+      "side": 1,
+      "message": "Is this on purpose?",
+      "range": {
+        "startLine": 12,
+        "startChar": 19,
+        "endLine": 12,
+        "endChar": 23
+      },
+      "revId": "3131a0ed135176ad44b201aa052c2b9007575b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5d1a512_b1fe7416",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-07T20:00:51Z",
+      "side": 1,
+      "message": "I don\u0027t really understand the purpose of the new scope.\nWhat is the meaning of it? Why do we need it?\nI see that you\u0027re checking that we\u0027re not in a scope during a GC but I don\u0027t understand why.",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "3131a0ed135176ad44b201aa052c2b9007575b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
