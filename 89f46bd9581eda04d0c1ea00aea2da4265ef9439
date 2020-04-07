@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ecc2caf_e2f4ba5d",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2463,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-07T15:43:45Z",
+      "side": 1,
+      "message": "The DontEnum value is obsolete and should be removed. I\u0027m also considering making {flags} a parameter rather than an input. But I want to keep this CL minimal, so that\u0027s for some other time.",
+      "revId": "89f46bd9581eda04d0c1ea00aea2da4265ef9439",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
