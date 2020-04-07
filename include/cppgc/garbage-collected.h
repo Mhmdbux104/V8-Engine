@@ -9,35 +9,14 @@
 
 #include "include/cppgc/internals.h"
 #include "include/cppgc/platform.h"
+#include "include/cppgc/trace-trait.h"
 #include "include/cppgc/type_traits.h"
 
 namespace cppgc {
+
+class Visitor;
+
 namespace internal {
-
-template <typename T, typename = void>
-struct IsGarbageCollectedMixinType : std::false_type {
-  static_assert(sizeof(T), "T must be fully defined");
-};
-
-template <typename T>
-struct IsGarbageCollectedMixinType<
-    T,
-    void_t<typename std::remove_const_t<T>::IsGarbageCollectedMixinTypeMarker>>
-    : std::true_type {
-  static_assert(sizeof(T), "T must be fully defined");
-};
-
-template <typename T, typename = void>
-struct IsGarbageCollectedType : IsGarbageCollectedMixinType<T> {
-  static_assert(sizeof(T), "T must be fully defined");
-};
-
-template <typename T>
-struct IsGarbageCollectedType<
-    T, void_t<typename std::remove_const_t<T>::IsGarbageCollectedTypeMarker>>
-    : std::true_type {
-  static_assert(sizeof(T), "T must be fully defined");
-};
 
 class GarbageCollectedBase {
  public:
@@ -75,9 +54,6 @@ class GarbageCollectedMixin : public internal::GarbageCollectedBase {
   // Sentinel used to mark not-fully-constructed mixins.
   static constexpr void* kNotFullyConstructedObject = nullptr;
 
-  // TODO(chromium:1056170): Add virtual Trace method.
-
- protected:
   // Provide default implementation that indicate that the vtable is not yet
   // set up properly. This is used to to get GCInfo objects for mixins so that
   // these objects can be processed later on.
@@ -85,7 +61,11 @@ class GarbageCollectedMixin : public internal::GarbageCollectedBase {
     return kNotFullyConstructedObject;
   }
 
-  GarbageCollectedMixin() = default;
+  virtual void Trace(cppgc::Visitor*) {}
+
+  virtual TraceDescriptor GetTraceDescriptor() const {
+    return {kNotFullyConstructedObject, nullptr};
+  }
 };
 
 namespace internal {
@@ -110,6 +90,11 @@ class __thisIsHereToForceASemicolonAfterThisMacro {};
     return this;                                                             \
   }                                                                          \
                                                                              \
+  TraceDescriptor GetTraceDescriptor() const override {                      \
+    return {this, TraceTrait<std::remove_const_t<                            \
+                      std::remove_pointer_t<decltype(this)>>>::Trace};       \
+  }                                                                          \
+                                                                             \
  private:                                                                    \
   friend class internal::__thisIsHereToForceASemicolonAfterThisMacro
 
@@ -128,13 +113,17 @@ class __thisIsHereToForceASemicolonAfterThisMacro {};
 //    // USING_GARBAGE_COLLECTED_MIXIN() overrides them later and provides the
 //    // implementations.
 //  };
-#define MERGE_GARBAGE_COLLECTED_MIXINS()        \
- public:                                        \
-  const void* GetObjectStart() const override { \
-    return kNotFullyConstructedObject;          \
-  }                                             \
-                                                \
- private:                                       \
+#define MERGE_GARBAGE_COLLECTED_MIXINS()                \
+ public:                                                \
+  const void* GetObjectStart() const override {         \
+    return kNotFullyConstructedObject;                  \
+  }                                                     \
+                                                        \
+  TraceDescriptor GetTraceDescriptor() const override { \
+    return {kNotFullyConstructedObject, nullptr};       \
+  }                                                     \
+                                                        \
+ private:                                               \
   friend class internal::__thisIsHereToForceASemicolonAfterThisMacro
 
 }  // namespace cppgc

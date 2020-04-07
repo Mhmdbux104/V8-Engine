@@ -26,9 +26,21 @@ class GCedWithMixin : public GarbageCollected<GCedWithMixin>, public Mixin {
 class OtherMixin : public GarbageCollectedMixin {};
 class MergedMixins : public Mixin, public OtherMixin {
   MERGE_GARBAGE_COLLECTED_MIXINS();
+
+ public:
+  void Trace(cppgc::Visitor* visitor) override {
+    Mixin::Trace(visitor);
+    OtherMixin::Trace(visitor);
+  }
 };
 class GCWithMergedMixins : public GCed, public MergedMixins {
   USING_GARBAGE_COLLECTED_MIXIN();
+
+ public:
+  void Trace(cppgc::Visitor* visitor) override {
+    // GCed::Trace(visitor);
+    MergedMixins::Trace(visitor);
+  }
 };
 
 class GarbageCollectedTestWithHeap : public testing::TestWithHeap {
