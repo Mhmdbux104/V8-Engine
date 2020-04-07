@@ -1160,20 +1160,27 @@ Handle<JSObject> ErrorUtils::MakeGenericError(
     Isolate* isolate, Handle<JSFunction> constructor, MessageTemplate index,
     Handle<Object> arg0, Handle<Object> arg1, Handle<Object> arg2,
     FrameSkipMode mode) {
+  Handle<String> message = DoFormatMessage(isolate, index, arg0, arg1, arg2);
+  return MakeGenericError(isolate, constructor, message, mode);
+}
+
+Handle<JSObject> ErrorUtils::MakeGenericError(Isolate* isolate,
+                                              Handle<JSFunction> constructor,
+                                              Handle<Object> message,
+                                              FrameSkipMode mode) {
   if (FLAG_clear_exceptions_on_js_entry) {
     // This function used to be implemented in JavaScript, and JSEntry
     // clears any pending exceptions - so whenever we'd call this from C++,
     // pending exceptions would be cleared. Preserve this behavior.
     isolate->clear_pending_exception();
   }
-  Handle<String> msg = DoFormatMessage(isolate, index, arg0, arg1, arg2);
 
   DCHECK(mode != SKIP_UNTIL_SEEN);
 
   Handle<Object> no_caller;
   // The call below can't fail because constructor is a builtin.
   DCHECK(constructor->shared().HasBuiltinId());
-  return ErrorUtils::Construct(isolate, constructor, constructor, msg, mode,
+  return ErrorUtils::Construct(isolate, constructor, constructor, message, mode,
                                no_caller, StackTraceCollection::kDetailed)
       .ToHandleChecked();
 }
