@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "785befe0_d7e23994",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-04-07T13:52:43Z",
+      "side": 1,
+      "message": "nit: cannot",
+      "range": {
+        "startLine": 682,
+        "startChar": 30,
+        "endLine": 682,
+        "endChar": 37
+      },
+      "revId": "90d21c5d7596d064a6ea173c2b307bb907749883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
