@@ -22,6 +22,30 @@
       "revId": "813c59545d2c1a446f94ca246a6582d5db4204ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17292d7f_39447a3d",
+        "filename": "test/unittests/heap/cppgc/garbage-collected_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-07T20:31:08Z",
+      "side": 0,
+      "message": "Why would they need one? The test checks that object starts match.",
+      "parentUuid": "946341a6_4052aa42",
+      "range": {
+        "startLine": 42,
+        "startChar": 37,
+        "endLine": 42,
+        "endChar": 51
+      },
+      "revId": "813c59545d2c1a446f94ca246a6582d5db4204ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

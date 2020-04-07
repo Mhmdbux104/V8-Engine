@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "02f19ead_d984b3fc",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-07T20:31:08Z",
+      "side": 1,
+      "message": "No, done. VSCode tries to be smart and add the headers, I have to disable that as it\u0027s often wrong.",
+      "parentUuid": "9a2617ff_1ebcffde",
+      "range": {
+        "startLine": 12,
+        "startChar": 19,
+        "endLine": 12,
+        "endChar": 23
+      },
+      "revId": "3131a0ed135176ad44b201aa052c2b9007575b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5d1a512_b1fe7416",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2020-04-07T20:00:51Z",
       "side": 1,
       "message": "I don\u0027t really understand the purpose of the new scope.\nWhat is the meaning of it? Why do we need it?\nI see that you\u0027re checking that we\u0027re not in a scope during a GC but I don\u0027t understand why.",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "3131a0ed135176ad44b201aa052c2b9007575b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "829faed0_7d48973b",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-07T20:31:08Z",
+      "side": 1,
+      "message": "We should never enter GC when this scope is active. \n\nThis can be used for\n- testing (to avoid calling into GC randomly during tests), or\n- to avoid triggering limits that would result in a GC. Similar to https://source.chromium.org/chromium/chromium/src/+/master:v8/src/heap/heap.h;l\u003d2294?q\u003dAlwaysAllocateScope\u0026ss\u003dchromium\u0026originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2Fsearch%2F",
+      "parentUuid": "f5d1a512_b1fe7416",
       "range": {
         "startLine": 22,
         "startChar": 8,
