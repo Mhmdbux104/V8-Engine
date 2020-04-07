@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "6a694edb_8cabf59b",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-07T13:52:54Z",
+      "side": 1,
+      "message": "Why not in that case change the order of the fields in src/objects/promise.tq?",
+      "parentUuid": "86926a01_68a00b3f",
+      "revId": "9bb14e5fd50b312adeeee21a8f571fff9cb24b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3e37441f_14a51f92",
         "filename": "src/heap/factory.h",
         "patchSetId": 5
@@ -69,6 +87,24 @@
       "revId": "9bb14e5fd50b312adeeee21a8f571fff9cb24b7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7afb326_2fe51c35",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-07T13:52:54Z",
+      "side": 1,
+      "message": "We could add a union type for Callable (similar to JSAny) for torque at least, but it doesn\u0027t have to be in this CL.",
+      "parentUuid": "cfc79f7c_3ab0bf56",
+      "revId": "9bb14e5fd50b312adeeee21a8f571fff9cb24b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
