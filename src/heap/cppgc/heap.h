@@ -19,6 +19,15 @@ class Stack;
 
 class V8_EXPORT_PRIVATE Heap final : public cppgc::Heap {
  public:
+  class V8_EXPORT_PRIVATE AlwaysAllocateScope final {
+   public:
+    explicit AlwaysAllocateScope(Heap* heap);
+    ~AlwaysAllocateScope();
+
+   private:
+    Heap* heap_;
+  };
+
   struct GCConfig {
     enum class StackState : uint8_t {
       kEmpty,
@@ -40,8 +49,12 @@ class V8_EXPORT_PRIVATE Heap final : public cppgc::Heap {
   void CollectGarbage(GCConfig config = GCConfig::Default());
 
  private:
+  bool always_allocate() { return always_allocate_ > 0; }
+
   std::unique_ptr<Stack> stack_;
   std::vector<HeapObjectHeader*> objects_;
+
+  size_t always_allocate_ = 0;
 };
 
 }  // namespace internal

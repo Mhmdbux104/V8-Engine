@@ -9,6 +9,7 @@
 #include "src/base/platform/platform.h"
 #include "src/heap/cppgc/heap-object-header-inl.h"
 #include "src/heap/cppgc/stack.h"
+#include "src/heap/heap.h"
 
 namespace cppgc {
 
@@ -50,6 +51,9 @@ Heap::Heap()
     : stack_(std::make_unique<Stack>(v8::base::Stack::GetStackStart())) {}
 
 void Heap::CollectGarbage(GCConfig config) {
+  // No GC calls when in AlwaysAllocateScope.
+  CHECK(!always_allocate());
+
   // TODO(chromium:1056170): Replace with proper mark-sweep algorithm.
   // "Marking".
   if (NeedsConservativeStackScan(config)) {
@@ -69,6 +73,12 @@ void Heap::CollectGarbage(GCConfig config) {
     }
   }
 }
+
+Heap::AlwaysAllocateScope::AlwaysAllocateScope(Heap* heap) : heap_(heap) {
+  heap_->always_allocate_++;
+}
+
+Heap::AlwaysAllocateScope::~AlwaysAllocateScope() { heap_->always_allocate_--; }
 
 }  // namespace internal
 }  // namespace cppgc
