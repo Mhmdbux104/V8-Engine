@@ -4345,9 +4345,10 @@ void Genesis::InitializeGlobal_harmony_weak_refs() {
                           "unregister",
                           Builtins::kFinalizationRegistryUnregister, 1, false);
 
-    SimpleInstallFunction(isolate(), finalization_registry_prototype,
-                          "cleanupSome",
-                          Builtins::kFinalizationRegistryCleanupSome, 0, false);
+    Handle<JSFunction> cleanup_some = SimpleInstallFunction(
+        isolate(), finalization_registry_prototype, "cleanupSome",
+        Builtins::kFinalizationRegistryPrototypeCleanupSome, 0, false);
+    native_context()->set_finalization_registry_cleanup_some(*cleanup_some);
   }
   {
     // Create %WeakRefPrototype%
