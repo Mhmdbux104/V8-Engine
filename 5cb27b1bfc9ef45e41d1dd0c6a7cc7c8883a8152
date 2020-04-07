@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c44c4146_608d89ff",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-07T12:38:51Z",
+      "side": 1,
+      "message": "I actually refactored that now to work the other way round:\n- Removing GetObjectStart()\n- Keep GetTraceDescriptor() because that provides both.\n\nWe only need GetObjectStart() for checking liveness on weak members and the compiler can optimize away the second part of the TraceDescriptor when we only need one part.\n\nWe should also get rid of the GetHeapObjectHeader method in Blink asap, as I remember that each method on this mixin macro costs several KB binary size.",
+      "parentUuid": "b10790c4_6bb906a0",
+      "range": {
+        "startLine": 66,
+        "startChar": 26,
+        "endLine": 66,
+        "endChar": 44
+      },
+      "revId": "5cb27b1bfc9ef45e41d1dd0c6a7cc7c8883a8152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e3c0b681_2d98ff5d",
         "filename": "include/cppgc/trace-trait.h",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9bc95ff1_070db8ac",
+        "filename": "include/cppgc/trace-trait.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-07T12:38:51Z",
+      "side": 1,
+      "message": "I think it should stay here as we always should call through TraceTrait when dispatching trace, independent of the type. \n\nExample, will be\n  void Visitor::Trace(const T\u0026)\nin which we dispatch e.g. to composite HeapVector or other composite objects, both should be reachable through TraceTrait\u003cT\u003e::Trace.",
+      "parentUuid": "e3c0b681_2d98ff5d",
+      "range": {
+        "startLine": 43,
+        "startChar": 14,
+        "endLine": 43,
+        "endChar": 19
+      },
+      "revId": "5cb27b1bfc9ef45e41d1dd0c6a7cc7c8883a8152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "159cbdb6_5ec0a31f",
         "filename": "include/cppgc/trace-trait.h",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "5cb27b1bfc9ef45e41d1dd0c6a7cc7c8883a8152",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5aea018_17732f24",
+        "filename": "include/cppgc/trace-trait.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-07T12:38:51Z",
+      "side": 1,
+      "message": "We should not include anything from src/heap/cppgc in include/cppgc/ directly.\n\nEven if we can provide a fully stand-alone header for this trait, it will not be usable from src/heap/.",
+      "parentUuid": "159cbdb6_5ec0a31f",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 21
+      },
+      "revId": "5cb27b1bfc9ef45e41d1dd0c6a7cc7c8883a8152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "6875e7b5_fe194bae",
+        "filename": "test/unittests/heap/cppgc/visitor_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-07T12:38:51Z",
+      "side": 1,
+      "message": "No, because GCed is used for GCedMixinApplication below as well which uses a mixin which requires virtual.",
+      "parentUuid": "57476813_416abee2",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 9
+      },
+      "revId": "5cb27b1bfc9ef45e41d1dd0c6a7cc7c8883a8152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52f1c8cd_b0650751",
         "filename": "test/unittests/heap/cppgc/visitor_unittest.cc",
         "patchSetId": 6
@@ -137,6 +233,30 @@
       "revId": "5cb27b1bfc9ef45e41d1dd0c6a7cc7c8883a8152",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99a88bd9_9114961a",
+        "filename": "test/unittests/heap/cppgc/visitor_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-07T12:38:51Z",
+      "side": 1,
+      "message": "Done: We need a virtual method to get an inner object at a different offset. We don\u0027t need the char/USE dance though.",
+      "parentUuid": "52f1c8cd_b0650751",
+      "range": {
+        "startLine": 31,
+        "startChar": 42,
+        "endLine": 31,
+        "endChar": 45
+      },
+      "revId": "5cb27b1bfc9ef45e41d1dd0c6a7cc7c8883a8152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
