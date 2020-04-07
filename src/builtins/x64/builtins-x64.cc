@@ -2197,6 +2197,8 @@ void Builtins::Generate_CallOrConstructVarargs(MacroAssembler* masm,
   Label stack_overflow;
   Generate_StackOverflowCheck(masm, rcx, r8, &stack_overflow, Label::kNear);
 
+  __ int3();
+
   // Push additional arguments onto the stack.
 #ifdef V8_REVERSE_JSARGS
   // Move the arguments already in the stack,
