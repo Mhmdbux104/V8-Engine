@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15ef6996_ec170c5d",
+        "filename": "test/unittests/heap/cppgc/visitor_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2020-04-07T15:16:24Z",
+      "side": 1,
+      "message": "Nice!",
+      "range": {
+        "startLine": 22,
+        "startChar": 48,
+        "endLine": 22,
+        "endChar": 63
+      },
+      "revId": "ac1f3e99866d064f2518b3ad95b24a031689b7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
