@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a30c14c_4fa3d693",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2466,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-04-07T16:21:47Z",
+      "side": 1,
+      "message": "Nit: Maybe it\u0027s not really important, but this condition will probably hold more often than the `if(cflags \u0026 DataPropertyInLiteralFlag::kSetFunctionName)` bailout, so it makes sense to move this one before checking the flags.",
+      "revId": "919e4bf6852a0b9ad6713a84ec5ca38c89ef8859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
