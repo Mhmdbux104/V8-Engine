@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36c4cb33_25387c80",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-07T23:33:44Z",
+      "side": 1,
+      "message": "This is temporary until we have the page backend and can use that to get the current heap.",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 29
+      },
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03cec725_73f9cdb3",
+        "filename": "include/cppgc/macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-07T23:33:44Z",
+      "side": 1,
+      "message": "These macros are specific to Oilpan. They don\u0027t exist in src/base/macros.h.\nIn Blink, these are declared in allocator.h.\nWe can merge them to v8\u0027s src/base/macros.h or keep them separate.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 31
+      },
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
