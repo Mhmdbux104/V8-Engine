@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "12a6c13b_495c3183",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 3958,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-07T09:45:29Z",
+      "side": 1,
+      "message": "This also need to be fixed.",
+      "range": {
+        "startLine": 3958,
+        "startChar": 19,
+        "endLine": 3958,
+        "endChar": 30
+      },
+      "revId": "e120e09149659e0d6312cc0231f604fe48e7b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5fbd4f87_6010c137",
         "filename": "include/cppgc/trace-trait.h",
         "patchSetId": 5
@@ -13,6 +36,30 @@
       "writtenOn": "2020-04-07T08:56:33Z",
       "side": 1,
       "message": "This will probably give a better error message than the compilation error in Trace() (should give an error about ambiguous Trace calls) below.",
+      "range": {
+        "startLine": 36,
+        "startChar": 26,
+        "endLine": 36,
+        "endChar": 38
+      },
+      "revId": "e120e09149659e0d6312cc0231f604fe48e7b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf632f82_213aafc2",
+        "filename": "include/cppgc/trace-trait.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-07T09:45:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5fbd4f87_6010c137",
       "range": {
         "startLine": 36,
         "startChar": 26,
@@ -48,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "774b64ff_ee986647",
+        "filename": "include/cppgc/type-traits.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-07T09:45:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c5db2dd8_8f83b902",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 36
+      },
+      "revId": "e120e09149659e0d6312cc0231f604fe48e7b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc6a393d_f1d682a9",
         "filename": "include/cppgc/type-traits.h",
         "patchSetId": 5
@@ -59,6 +130,30 @@
       "writtenOn": "2020-04-07T08:56:33Z",
       "side": 1,
       "message": "Moved these traits over to break include cylces (trace-traits.h \u003c-\u003e garbage-collected.h)",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 34
+      },
+      "revId": "e120e09149659e0d6312cc0231f604fe48e7b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e6256f9_404fbaf8",
+        "filename": "include/cppgc/type-traits.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-07T09:45:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fc6a393d_f1d682a9",
       "range": {
         "startLine": 65,
         "startChar": 7,
