@@ -145,6 +145,30 @@
     },
     {
       "key": {
+        "uuid": "a9635ba5_6b608dfb",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-07T15:55:16Z",
+      "side": 1,
+      "message": "I assumed you wanted to use object_start to call the virtual method which would be the wrong pointer. The other one is also still around though (it\u0027s self) so we could save us the virtual call for the Trace method.\n\nWe need the header for marking though :/ which means we anyways always need it.",
+      "parentUuid": "fcc8689f_9c1bef87",
+      "range": {
+        "startLine": 66,
+        "startChar": 26,
+        "endLine": 66,
+        "endChar": 44
+      },
+      "revId": "5cb27b1bfc9ef45e41d1dd0c6a7cc7c8883a8152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3c0b681_2d98ff5d",
         "filename": "include/cppgc/trace-trait.h",
         "patchSetId": 6
