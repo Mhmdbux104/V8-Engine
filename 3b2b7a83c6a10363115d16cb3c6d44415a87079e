@@ -22,6 +22,30 @@
       "revId": "3b2b7a83c6a10363115d16cb3c6d44415a87079e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1e1ef78_49df0b08",
+        "filename": "test/unittests/heap/cppgc/member_unittests.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-08T01:45:30Z",
+      "side": 1,
+      "message": "Ugh, right.. thanks for noting that.\nI\u0027m afraid that if I add wrap Member in MemberHolder the test will become completely unreadable. Wdyt, is it worth changing it?",
+      "parentUuid": "64fa79da_c54c0224",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 14
+      },
+      "revId": "3b2b7a83c6a10363115d16cb3c6d44415a87079e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
