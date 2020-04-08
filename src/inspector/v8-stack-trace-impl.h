@@ -22,7 +22,8 @@ struct V8StackTraceId;
 
 class StackFrame {
  public:
-  explicit StackFrame(v8::Isolate* isolate, v8::Local<v8::StackFrame> frame);
+  explicit StackFrame(v8::Isolate* isolate, v8::Local<v8::StackFrame> frame,
+                      bool sourcePositions);
   ~StackFrame() = default;
 
   const String16& functionName() const;
@@ -51,10 +52,12 @@ class V8StackTraceImpl : public V8StackTrace {
   static std::unique_ptr<V8StackTraceImpl> create(V8Debugger*,
                                                   int contextGroupId,
                                                   v8::Local<v8::StackTrace>,
-                                                  int maxStackSize);
+                                                  int maxStackSize,
+                                                  bool sourcePositions);
   static std::unique_ptr<V8StackTraceImpl> capture(V8Debugger*,
                                                    int contextGroupId,
-                                                   int maxStackSize);
+                                                   int maxStackSize,
+                                                   bool sourcePositions);
 
   ~V8StackTraceImpl() override;
   std::unique_ptr<protocol::Runtime::StackTrace> buildInspectorObjectImpl(

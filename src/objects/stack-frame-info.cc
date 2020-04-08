@@ -12,7 +12,7 @@ namespace internal {
 
 // static
 int StackTraceFrame::GetLineNumber(Handle<StackTraceFrame> frame) {
-  int line = GetFrameInfo(frame)->line_number();
+  int line = GetFrameInfo(frame, true)->line_number();
   return line != StackFrameBase::kNone ? line : Message::kNoLineNumberInfo;
 }
 
@@ -27,7 +27,7 @@ int StackTraceFrame::GetOneBasedLineNumber(Handle<StackTraceFrame> frame) {
 
 // static
 int StackTraceFrame::GetColumnNumber(Handle<StackTraceFrame> frame) {
-  int column = GetFrameInfo(frame)->column_number();
+  int column = GetFrameInfo(frame, true)->column_number();
   return column != StackFrameBase::kNone ? column : Message::kNoColumnInfo;
 }
 
@@ -42,29 +42,29 @@ int StackTraceFrame::GetOneBasedColumnNumber(Handle<StackTraceFrame> frame) {
 
 // static
 int StackTraceFrame::GetScriptId(Handle<StackTraceFrame> frame) {
-  int id = GetFrameInfo(frame)->script_id();
+  int id = GetFrameInfo(frame, false)->script_id();
   return id != StackFrameBase::kNone ? id : Message::kNoScriptIdInfo;
 }
 
 // static
 int StackTraceFrame::GetPromiseAllIndex(Handle<StackTraceFrame> frame) {
-  return GetFrameInfo(frame)->promise_all_index();
+  return GetFrameInfo(frame, false)->promise_all_index();
 }
 
 // static
 int StackTraceFrame::GetFunctionOffset(Handle<StackTraceFrame> frame) {
   DCHECK(IsWasm(frame));
-  return GetFrameInfo(frame)->function_offset();
+  return GetFrameInfo(frame, false)->function_offset();
 }
 
 // static
 int StackTraceFrame::GetWasmFunctionIndex(Handle<StackTraceFrame> frame) {
-  return GetFrameInfo(frame)->wasm_function_index();
+  return GetFrameInfo(frame, false)->wasm_function_index();
 }
 
 // static
 Handle<Object> StackTraceFrame::GetFileName(Handle<StackTraceFrame> frame) {
-  auto name = GetFrameInfo(frame)->script_name();
+  auto name = GetFrameInfo(frame, false)->script_name();
   return handle(name, frame->GetIsolate());
 }
 
@@ -80,7 +80,7 @@ Handle<Object> StackTraceFrame::GetScriptNameOrSourceUrl(
   // the script name, as it is much more expensive than just getting this
   // directly.
   if (!frame->frame_info().IsUndefined()) {
-    auto name = GetFrameInfo(frame)->script_name_or_source_url();
+    auto name = GetFrameInfo(frame, false)->script_name_or_source_url();
     return handle(name, isolate);
   }
   FrameArrayIterator it(isolate,
@@ -92,95 +92,98 @@ Handle<Object> StackTraceFrame::GetScriptNameOrSourceUrl(
 
 // static
 Handle<Object> StackTraceFrame::GetFunctionName(Handle<StackTraceFrame> frame) {
-  auto name = GetFrameInfo(frame)->function_name();
+  auto name = GetFrameInfo(frame, false)->function_name();
   return handle(name, frame->GetIsolate());
 }
 
 // static
 Handle<Object> StackTraceFrame::GetMethodName(Handle<StackTraceFrame> frame) {
-  auto name = GetFrameInfo(frame)->method_name();
+  auto name = GetFrameInfo(frame, false)->method_name();
   return handle(name, frame->GetIsolate());
 }
 
 // static
 Handle<Object> StackTraceFrame::GetTypeName(Handle<StackTraceFrame> frame) {
-  auto name = GetFrameInfo(frame)->type_name();
+  auto name = GetFrameInfo(frame, false)->type_name();
   return handle(name, frame->GetIsolate());
 }
 
 // static
 Handle<Object> StackTraceFrame::GetEvalOrigin(Handle<StackTraceFrame> frame) {
-  auto origin = GetFrameInfo(frame)->eval_origin();
+  auto origin = GetFrameInfo(frame, false)->eval_origin();
   return handle(origin, frame->GetIsolate());
 }
 
 // static
 Handle<Object> StackTraceFrame::GetWasmModuleName(
     Handle<StackTraceFrame> frame) {
-  auto module = GetFrameInfo(frame)->wasm_module_name();
+  auto module = GetFrameInfo(frame, false)->wasm_module_name();
   return handle(module, frame->GetIsolate());
 }
 
 // static
 Handle<WasmInstanceObject> StackTraceFrame::GetWasmInstance(
     Handle<StackTraceFrame> frame) {
-  Object instance = GetFrameInfo(frame)->wasm_instance();
+  Object instance = GetFrameInfo(frame, false)->wasm_instance();
   return handle(WasmInstanceObject::cast(instance), frame->GetIsolate());
 }
 
 // static
 bool StackTraceFrame::IsEval(Handle<StackTraceFrame> frame) {
-  return GetFrameInfo(frame)->is_eval();
+  return GetFrameInfo(frame, false)->is_eval();
 }
 
 // static
 bool StackTraceFrame::IsConstructor(Handle<StackTraceFrame> frame) {
-  return GetFrameInfo(frame)->is_constructor();
+  return GetFrameInfo(frame, false)->is_constructor();
 }
 
 // static
 bool StackTraceFrame::IsWasm(Handle<StackTraceFrame> frame) {
-  return GetFrameInfo(frame)->is_wasm();
+  return GetFrameInfo(frame, false)->is_wasm();
 }
 
 // static
 bool StackTraceFrame::IsAsmJsWasm(Handle<StackTraceFrame> frame) {
-  return GetFrameInfo(frame)->is_asmjs_wasm();
+  return GetFrameInfo(frame, false)->is_asmjs_wasm();
 }
 
 // static
 bool StackTraceFrame::IsUserJavaScript(Handle<StackTraceFrame> frame) {
-  return GetFrameInfo(frame)->is_user_java_script();
+  return GetFrameInfo(frame, false)->is_user_java_script();
 }
 
 // static
 bool StackTraceFrame::IsToplevel(Handle<StackTraceFrame> frame) {
-  return GetFrameInfo(frame)->is_toplevel();
+  return GetFrameInfo(frame, false)->is_toplevel();
 }
 
 // static
 bool StackTraceFrame::IsAsync(Handle<StackTraceFrame> frame) {
-  return GetFrameInfo(frame)->is_async();
+  return GetFrameInfo(frame, false)->is_async();
 }
 
 // static
 bool StackTraceFrame::IsPromiseAll(Handle<StackTraceFrame> frame) {
-  return GetFrameInfo(frame)->is_promise_all();
+  return GetFrameInfo(frame, false)->is_promise_all();
 }
 
 // static
 Handle<StackFrameInfo> StackTraceFrame::GetFrameInfo(
-    Handle<StackTraceFrame> frame) {
-  if (frame->frame_info().IsUndefined()) InitializeFrameInfo(frame);
+    Handle<StackTraceFrame> frame, bool sourcePositions) {
+  fprintf(stderr, "GetFrameInfo: %d\n", sourcePositions);
+  if (frame->frame_info().IsUndefined())
+    InitializeFrameInfo(frame, sourcePositions);
   return handle(StackFrameInfo::cast(frame->frame_info()), frame->GetIsolate());
 }
 
 // static
-void StackTraceFrame::InitializeFrameInfo(Handle<StackTraceFrame> frame) {
+void StackTraceFrame::InitializeFrameInfo(Handle<StackTraceFrame> frame,
+                                          bool sourcePositions) {
   Isolate* isolate = frame->GetIsolate();
   Handle<StackFrameInfo> frame_info = isolate->factory()->NewStackFrameInfo(
       handle(FrameArray::cast(frame->frame_array()), isolate),
-      frame->frame_index());
+      frame->frame_index(), sourcePositions);
   frame->set_frame_info(*frame_info);
 
   // After initializing, we no longer need to keep a reference

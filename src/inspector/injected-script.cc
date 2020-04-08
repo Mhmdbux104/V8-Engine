@@ -276,7 +276,7 @@ class InjectedScript::ProtocolPromiseHandler {
       }
     }
     if (!stack) {
-      stack = m_inspector->debugger()->captureStackTrace(true);
+      stack = m_inspector->debugger()->captureStackTrace(true, true);
     }
 
     // REPL mode implicitly handles the script like an async function.

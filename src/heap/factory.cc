@@ -3050,15 +3050,15 @@ Handle<StackTraceFrame> Factory::NewStackTraceFrame(
 }
 
 Handle<StackFrameInfo> Factory::NewStackFrameInfo(
-    Handle<FrameArray> frame_array, int index) {
+    Handle<FrameArray> frame_array, int index, bool sourcePositions) {
   FrameArrayIterator it(isolate(), frame_array, index);
   DCHECK(it.HasFrame());
 
   const bool is_wasm = frame_array->IsAnyWasmFrame(index);
   StackFrameBase* frame = it.Frame();
 
-  int line = frame->GetLineNumber();
-  int column = frame->GetColumnNumber();
+  int line = sourcePositions ? frame->GetLineNumber() : 0;
+  int column = sourcePositions ? frame->GetColumnNumber() : 0;
   int wasm_function_index = frame->GetWasmFunctionIndex();
 
   const int script_id = frame->GetScriptId();

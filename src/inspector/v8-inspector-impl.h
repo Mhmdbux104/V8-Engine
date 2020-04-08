@@ -95,7 +95,8 @@ class V8InspectorImpl : public V8Inspector {
                         StringView message) override;
   std::unique_ptr<V8StackTrace> createStackTrace(
       v8::Local<v8::StackTrace>) override;
-  std::unique_ptr<V8StackTrace> captureStackTrace(bool fullStack) override;
+  std::unique_ptr<V8StackTrace> captureStackTrace(
+      bool fullStack, bool sourcePositions = true) override;
   void asyncTaskScheduled(StringView taskName, void* task,
                           bool recurring) override;
   void asyncTaskCanceled(void* task) override;

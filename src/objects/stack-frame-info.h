@@ -109,8 +109,10 @@ class StackTraceFrame
   static bool IsPromiseAll(Handle<StackTraceFrame> frame);
 
  private:
-  static Handle<StackFrameInfo> GetFrameInfo(Handle<StackTraceFrame> frame);
-  static void InitializeFrameInfo(Handle<StackTraceFrame> frame);
+  static Handle<StackFrameInfo> GetFrameInfo(Handle<StackTraceFrame> frame,
+                                             bool sourcePositions);
+  static void InitializeFrameInfo(Handle<StackTraceFrame> frame,
+                                  bool source_positions);
 
   TQ_OBJECT_CONSTRUCTORS(StackTraceFrame)
 };

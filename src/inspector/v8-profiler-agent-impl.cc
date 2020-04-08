@@ -147,7 +147,8 @@ std::unique_ptr<protocol::Profiler::Profile> createCPUProfile(
 std::unique_ptr<protocol::Debugger::Location> currentDebugLocation(
     V8InspectorImpl* inspector) {
   std::unique_ptr<V8StackTraceImpl> callStack =
-      inspector->debugger()->captureStackTrace(false /* fullStack */);
+      inspector->debugger()->captureStackTrace(false /* fullStack */,
+                                               true /* sourcePositions */);
   auto location = protocol::Debugger::Location::create()
                       .setScriptId(toString16(callStack->topScriptId()))
                       .setLineNumber(callStack->topLineNumber())

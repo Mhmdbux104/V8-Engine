@@ -111,10 +111,12 @@ class V8Debugger : public v8::debug::DebugDelegate,
   std::shared_ptr<AsyncStackTrace> currentAsyncParent();
   V8StackTraceId currentExternalParent();
 
-  std::shared_ptr<StackFrame> symbolize(v8::Local<v8::StackFrame> v8Frame);
+  std::shared_ptr<StackFrame> symbolize(v8::Local<v8::StackFrame> v8Frame,
+                                        bool sourcePositions);
 
   std::unique_ptr<V8StackTraceImpl> createStackTrace(v8::Local<v8::StackTrace>);
-  std::unique_ptr<V8StackTraceImpl> captureStackTrace(bool fullStack);
+  std::unique_ptr<V8StackTraceImpl> captureStackTrace(bool fullStack,
+                                                      bool sourcePositions);
 
   v8::MaybeLocal<v8::Array> internalProperties(v8::Local<v8::Context>,
                                                v8::Local<v8::Value>);

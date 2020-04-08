@@ -31,13 +31,14 @@ static const v8::StackTrace::StackTraceOptions stackTraceOptions =
 
 std::vector<std::shared_ptr<StackFrame>> toFramesVector(
     V8Debugger* debugger, v8::Local<v8::StackTrace> v8StackTrace,
-    int maxStackSize) {
+    int maxStackSize, bool sourcePositions) {
   DCHECK(debugger->isolate()->InContext());
   int frameCount = std::min(v8StackTrace->GetFrameCount(), maxStackSize);
   std::vector<std::shared_ptr<StackFrame>> frames(frameCount);
   for (int i = 0; i < frameCount; ++i) {
-    frames[i] =
-        debugger->symbolize(v8StackTrace->GetFrame(debugger->isolate(), i));
+    fprintf(stderr, "toFramesVector: %s\n", sourcePositions ? "true" : "false");
+    frames[i] = debugger->symbolize(
+        v8StackTrace->GetFrame(debugger->isolate(), i), sourcePositions);
   }
   return frames;
 }
@@ -169,17 +170,22 @@ std::unique_ptr<StringBuffer> V8StackTraceId::ToString() {
   return StringBufferFrom(std::move(json));
 }
 
-StackFrame::StackFrame(v8::Isolate* isolate, v8::Local<v8::StackFrame> v8Frame)
-    : m_functionName(toProtocolString(isolate, v8Frame->GetFunctionName())),
-      m_scriptId(String16::fromInteger(v8Frame->GetScriptId())),
-      m_sourceURL(
-          toProtocolString(isolate, v8Frame->GetScriptNameOrSourceURL())),
-      m_lineNumber(v8Frame->GetLineNumber() - 1),
-      m_columnNumber(v8Frame->GetColumn() - 1),
-      m_hasSourceURLComment(v8Frame->GetScriptName() !=
-                            v8Frame->GetScriptNameOrSourceURL()) {
-  DCHECK_NE(v8::Message::kNoLineNumberInfo, m_lineNumber + 1);
-  DCHECK_NE(v8::Message::kNoColumnInfo, m_columnNumber + 1);
+StackFrame::StackFrame(v8::Isolate* isolate, v8::Local<v8::StackFrame> v8Frame,
+                       bool sourcePositions) {
+  if (sourcePositions) {
+    m_lineNumber = v8Frame->GetLineNumber() - 1;
+    m_columnNumber = v8Frame->GetColumn() - 1;
+    DCHECK_NE(v8::Message::kNoLineNumberInfo, m_lineNumber + 1);
+    DCHECK_NE(v8::Message::kNoColumnInfo, m_columnNumber + 1);
+  } else {
+    m_lineNumber = v8::Message::kNoLineNumberInfo;
+    m_columnNumber = v8::Message::kNoColumnInfo;
+  }
+  m_functionName = toProtocolString(isolate, v8Frame->GetFunctionName());
+  m_scriptId = String16::fromInteger(v8Frame->GetScriptId());
+  m_sourceURL = toProtocolString(isolate, v8Frame->GetScriptNameOrSourceURL());
+  m_hasSourceURLComment =
+      v8Frame->GetScriptName() != v8Frame->GetScriptNameOrSourceURL();
 }
 
 const String16& StackFrame::functionName() const { return m_functionName; }
@@ -227,7 +233,8 @@ void V8StackTraceImpl::setCaptureStackTraceForUncaughtExceptions(
 // static
 std::unique_ptr<V8StackTraceImpl> V8StackTraceImpl::create(
     V8Debugger* debugger, int contextGroupId,
-    v8::Local<v8::StackTrace> v8StackTrace, int maxStackSize) {
+    v8::Local<v8::StackTrace> v8StackTrace, int maxStackSize,
+    bool sourcePositions) {
   DCHECK(debugger);
 
   v8::Isolate* isolate = debugger->isolate();
@@ -235,7 +242,8 @@ std::unique_ptr<V8StackTraceImpl> V8StackTraceImpl::create(
 
   std::vector<std::shared_ptr<StackFrame>> frames;
   if (!v8StackTrace.IsEmpty() && v8StackTrace->GetFrameCount()) {
-    frames = toFramesVector(debugger, v8StackTrace, maxStackSize);
+    frames =
+        toFramesVector(debugger, v8StackTrace, maxStackSize, sourcePositions);
   }
 
   int maxAsyncDepth = 0;
@@ -251,7 +259,8 @@ std::unique_ptr<V8StackTraceImpl> V8StackTraceImpl::create(
 
 // static
 std::unique_ptr<V8StackTraceImpl> V8StackTraceImpl::capture(
-    V8Debugger* debugger, int contextGroupId, int maxStackSize) {
+    V8Debugger* debugger, int contextGroupId, int maxStackSize,
+    bool sourcePositions) {
   DCHECK(debugger);
   v8::Isolate* isolate = debugger->isolate();
   v8::HandleScope handleScope(isolate);
@@ -261,7 +270,7 @@ std::unique_ptr<V8StackTraceImpl> V8StackTraceImpl::capture(
                                                      stackTraceOptions);
   }
   return V8StackTraceImpl::create(debugger, contextGroupId, v8StackTrace,
-                                  maxStackSize);
+                                  maxStackSize, sourcePositions);
 }
 
 V8StackTraceImpl::V8StackTraceImpl(
@@ -411,7 +420,7 @@ std::shared_ptr<AsyncStackTrace> AsyncStackTrace::capture(
   if (isolate->InContext()) {
     v8::Local<v8::StackTrace> v8StackTrace = v8::StackTrace::CurrentStackTrace(
         isolate, maxStackSize, stackTraceOptions);
-    frames = toFramesVector(debugger, v8StackTrace, maxStackSize);
+    frames = toFramesVector(debugger, v8StackTrace, maxStackSize, true);
   }
 
   std::shared_ptr<AsyncStackTrace> asyncParent;

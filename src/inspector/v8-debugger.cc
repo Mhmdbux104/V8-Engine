@@ -389,7 +389,7 @@ Response V8Debugger::continueToLocation(
     m_continueToLocationTargetCallFrames = targetCallFrames;
     if (m_continueToLocationTargetCallFrames !=
         protocol::Debugger::ContinueToLocation::TargetCallFramesEnum::Any) {
-      m_continueToLocationStack = captureStackTrace(true);
+      m_continueToLocationStack = captureStackTrace(true, true);
       DCHECK(m_continueToLocationStack);
     }
     continueProgram(targetContextGroupId);
@@ -405,7 +405,8 @@ bool V8Debugger::shouldContinueToCurrentLocation() {
       protocol::Debugger::ContinueToLocation::TargetCallFramesEnum::Any) {
     return true;
   }
-  std::unique_ptr<V8StackTraceImpl> currentStack = captureStackTrace(true);
+  std::unique_ptr<V8StackTraceImpl> currentStack =
+      captureStackTrace(true, true);
   if (m_continueToLocationTargetCallFrames ==
       protocol::Debugger::ContinueToLocation::TargetCallFramesEnum::Current) {
     return m_continueToLocationStack->isEqualIgnoringTopFrame(
@@ -802,7 +803,8 @@ v8::Local<v8::Array> V8Debugger::queryObjects(v8::Local<v8::Context> context,
 std::unique_ptr<V8StackTraceImpl> V8Debugger::createStackTrace(
     v8::Local<v8::StackTrace> v8StackTrace) {
   return V8StackTraceImpl::create(this, currentContextGroupId(), v8StackTrace,
-                                  V8StackTraceImpl::maxCallStackSizeToCapture);
+                                  V8StackTraceImpl::maxCallStackSizeToCapture,
+                                  true);
 }
 
 void V8Debugger::setAsyncCallStackDepth(V8DebuggerAgentImpl* agent, int depth) {
@@ -1029,7 +1031,9 @@ void V8Debugger::unmuteScriptParsedEvents() {
 }
 
 std::unique_ptr<V8StackTraceImpl> V8Debugger::captureStackTrace(
-    bool fullStack) {
+    bool fullStack, bool sourcePositions) {
+  fprintf(stderr, "V8Debugger::captureStackTrace(%d, %d)\n", fullStack,
+          sourcePositions);
   if (!m_isolate->InContext()) return nullptr;
 
   v8::HandleScope handles(m_isolate);
@@ -1046,7 +1050,8 @@ std::unique_ptr<V8StackTraceImpl> V8Debugger::captureStackTrace(
             stackSize = V8StackTraceImpl::maxCallStackSizeToCapture;
         });
   }
-  return V8StackTraceImpl::capture(this, contextGroupId, stackSize);
+  return V8StackTraceImpl::capture(this, contextGroupId, stackSize,
+                                   sourcePositions);
 }
 
 int V8Debugger::currentContextGroupId() {
@@ -1075,9 +1080,9 @@ void V8Debugger::collectOldAsyncStacksIfNeeded() {
 }
 
 std::shared_ptr<StackFrame> V8Debugger::symbolize(
-    v8::Local<v8::StackFrame> v8Frame) {
+    v8::Local<v8::StackFrame> v8Frame, bool sourcePositions) {
   CHECK(!v8Frame.IsEmpty());
-  return std::make_shared<StackFrame>(isolate(), v8Frame);
+  return std::make_shared<StackFrame>(isolate(), v8Frame, sourcePositions);
 }
 
 void V8Debugger::setMaxAsyncTaskStacksForTest(int limit) {
