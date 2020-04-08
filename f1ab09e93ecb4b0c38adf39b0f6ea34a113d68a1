@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99e2747c_ae182460",
+        "filename": "src/heap/cppgc/page-memory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-08T19:47:01Z",
+      "side": 1,
+      "message": "We don\u0027t free empty NormalPageRegions? Seems problematic for 32-bit platforms.",
+      "range": {
+        "startLine": 189,
+        "startChar": 1,
+        "endLine": 189,
+        "endChar": 41
+      },
+      "revId": "f1ab09e93ecb4b0c38adf39b0f6ea34a113d68a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f2b9dbd_e2b30d06",
+        "filename": "src/heap/cppgc/page-memory.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-08T19:47:01Z",
+      "side": 1,
+      "message": "We could store std::pair\u003cPageMemoryRegion*, Address\u003e to avoid the lookup of the region on allocation",
+      "range": {
+        "startLine": 185,
+        "startChar": 14,
+        "endLine": 185,
+        "endChar": 21
+      },
+      "revId": "f1ab09e93ecb4b0c38adf39b0f6ea34a113d68a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
