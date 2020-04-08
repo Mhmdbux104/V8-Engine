@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8f2ca177_ebbcfcad",
+        "filename": "src/heap/finalization-registry-cleanup-task.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-08T08:44:02Z",
+      "side": 1,
+      "message": "Thanks for checking and explaining! Now I understand the issue.",
+      "parentUuid": "c3e28a4d_e24e2225",
+      "range": {
+        "startLine": 71,
+        "startChar": 65,
+        "endLine": 72,
+        "endChar": 41
+      },
+      "revId": "86e60db11ffea4f4e9e5ffcff769cdf450b362d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6506299b_d4377125",
         "filename": "src/objects/objects.cc",
         "patchSetId": 2

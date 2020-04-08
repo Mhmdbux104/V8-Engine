@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd814432_3fc20f5d",
+        "filename": "src/heap/finalization-registry-cleanup-task.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-08T08:44:02Z",
+      "side": 1,
+      "message": "This lgtm. The following spec question doesn\u0027t block landing of the CL.\n\nSince this adds the registry to the end of the queue, other registries may be cleanup between two callbacks of this registry.\n\nTo make sure that I am interpreting step 3 of 4.4 CleanupFinalizationRegistry correctly.\n\n\"While finalizationRegistry.[[Cells]] contains a Record cell such that cell.[[WeakRefTarget]] is empty, then an implementation may perform the following steps\"\n\nHere \"While ... may\" is equivalent to \"If ... may\", right? So that spec does not require us to call the callback for all empty cells atomically?\n\nWith that interpretation, the current implementation appears to the application as if HostCleanupFinalizationRegistry was called for each empty cell.",
+      "range": {
+        "startLine": 81,
+        "startChar": 11,
+        "endLine": 81,
+        "endChar": 45
+      },
+      "revId": "a9a4efd4c194e389fd69d326aa148fda2184ce9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
