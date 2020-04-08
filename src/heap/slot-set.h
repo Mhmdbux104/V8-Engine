@@ -242,6 +242,67 @@ class SlotSet {
     }
   }
 
+  bool ContainsAnyInRange(size_t start_offset, size_t end_offset,
+                          size_t buckets) {
+    CHECK_LE(end_offset, buckets * kBitsPerBucket * kTaggedSize);
+    DCHECK_LE(start_offset, end_offset);
+    size_t start_bucket;
+    int start_cell, start_bit;
+    SlotToIndices(start_offset, &start_bucket, &start_cell, &start_bit);
+    size_t end_bucket;
+    int end_cell, end_bit;
+    SlotToIndices(end_offset, &end_bucket, &end_cell, &end_bit);
+    uint32_t start_mask = (1u << start_bit) - 1;
+    uint32_t end_mask = ~((1u << end_bit) - 1);
+    Bucket* bucket;
+    if (start_bucket == end_bucket && start_cell == end_cell) {
+      bucket = LoadBucket(start_bucket);
+      if (bucket != nullptr) {
+        return bucket->LoadCell(start_cell) & ~(start_mask | end_mask);
+      }
+      return false;
+    }
+    size_t current_bucket = start_bucket;
+    int current_cell = start_cell;
+    bucket = LoadBucket(current_bucket);
+    if (bucket != nullptr) {
+      if (bucket->LoadCell(current_cell) & ~start_mask) return true;
+    }
+    current_cell++;
+    if (current_bucket < end_bucket) {
+      if (bucket != nullptr) {
+        while (current_cell < kCellsPerBucket) {
+          if (bucket->LoadCell(current_cell) != 0) return true;
+          current_cell++;
+        }
+      }
+      // The rest of the current bucket is cleared.
+      // Move on to the next bucket.
+      current_bucket++;
+      current_cell = 0;
+    }
+    DCHECK(current_bucket == end_bucket ||
+           (current_bucket < end_bucket && current_cell == 0));
+    while (current_bucket < end_bucket) {
+      bucket = LoadBucket(current_bucket);
+      if (bucket != nullptr && !bucket->IsEmpty()) return true;
+      current_bucket++;
+    }
+    // All buckets between start_bucket and end_bucket are cleared.
+    DCHECK(current_bucket == end_bucket);
+    if (current_bucket == buckets) return false;
+    bucket = LoadBucket(current_bucket);
+    DCHECK(current_cell <= end_cell);
+    if (bucket == nullptr) return false;
+    while (current_cell < end_cell) {
+      if (bucket->LoadCell(current_cell) != 0) return true;
+      current_cell++;
+    }
+    // All cells between start_cell and end_cell are empty.
+    DCHECK(current_bucket == end_bucket && current_cell == end_cell);
+    return bucket->LoadCell(end_cell) & ~end_mask;
+  }
+
   // The slot offsets specify a range of slots at addresses:
   // [page_start_ + start_offset ... page_start_ + end_offset).
   void RemoveRange(size_t start_offset, size_t end_offset, size_t buckets,
