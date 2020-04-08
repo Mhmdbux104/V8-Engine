@@ -70,6 +70,30 @@
       "revId": "66aee6712672ea7bd4498a2fbec85b055356b503",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe5fbc65_da0db201",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-08T10:39:37Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand you. We don\u0027t want to hide kSentinelPointer from the user as it is part of the API (similar to nullptr).\n\n\u003e currently kSentinelPointer is private to SentinelPointer and you don\u0027t have an implicit conversion from kSentinelPointer to SentinelPointer\nkSentinelPointer is an instance of SentinelPointer, similar to nullptr is an instance of nullptr_t. There is no need in conversion. Tests cover kSentinelPointer assignment and \u003d\u003d, so the HashTraits functions described above should work.",
+      "parentUuid": "91625ebc_5235d7e3",
+      "range": {
+        "startLine": 66,
+        "startChar": 25,
+        "endLine": 66,
+        "endChar": 40
+      },
+      "revId": "66aee6712672ea7bd4498a2fbec85b055356b503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
