@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bb1ab64c_c92c739b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3503,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-08T20:24:26Z",
+      "side": 1,
+      "message": "I wanted to implement this for x64 first. We could port all the changes to other platforms in one go if it becomes necessary.",
+      "parentUuid": "51b31f8e_5e912a16",
+      "range": {
+        "startLine": 3503,
+        "startChar": 5,
+        "endLine": 3503,
+        "endChar": 29
+      },
+      "revId": "d0d7449373ff982fdf1f49f700f0f227b50f2f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bfcaecd_816f729d",
         "filename": "src/objects/foreign.h",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9b935da7_b31ede4d",
+        "filename": "src/objects/foreign.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-08T20:24:26Z",
+      "side": 1,
+      "message": "Not sure it\u0027s possible without adding a bunch of friend class/method declarations.",
+      "parentUuid": "8bfcaecd_816f729d",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 64
+      },
+      "revId": "d0d7449373ff982fdf1f49f700f0f227b50f2f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e140713a_58979e76",
         "filename": "src/objects/foreign.h",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "d0d7449373ff982fdf1f49f700f0f227b50f2f0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bc7b1db_a5787290",
+        "filename": "src/objects/foreign.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-08T20:24:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e140713a_58979e76",
+      "range": {
+        "startLine": 44,
+        "startChar": 41,
+        "endLine": 44,
+        "endChar": 73
+      },
+      "revId": "d0d7449373ff982fdf1f49f700f0f227b50f2f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -103,6 +175,24 @@
       "revId": "d0d7449373ff982fdf1f49f700f0f227b50f2f0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d71be6b9_296d99ce",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-08T20:24:26Z",
+      "side": 1,
+      "message": "I added two serializer bytecodes for simplicity of handling sandboxed external pointers.\nDone.",
+      "parentUuid": "5ebce6b1_54d45033",
+      "revId": "d0d7449373ff982fdf1f49f700f0f227b50f2f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
