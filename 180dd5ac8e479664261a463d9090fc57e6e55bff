@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0b075e7a_5552d30f",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-08T15:27:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad03ec02_2d644e72",
+      "range": {
+        "startLine": 377,
+        "startChar": 2,
+        "endLine": 378,
+        "endChar": 29
+      },
+      "revId": "180dd5ac8e479664261a463d9090fc57e6e55bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e757c89f_3e984700",
         "filename": "src/objects/object-macros.h",
         "patchSetId": 8
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "079c2eda_9984b72f",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-08T15:27:20Z",
+      "side": 1,
+      "message": "Right. Removing it from the template is hard, but removing it from the macro is easy. Thanks!",
+      "parentUuid": "e757c89f_3e984700",
+      "revId": "180dd5ac8e479664261a463d9090fc57e6e55bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a02a578_7dd62b17",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 8
@@ -56,6 +98,24 @@
       "revId": "180dd5ac8e479664261a463d9090fc57e6e55bff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce897e15_07010aac",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3715,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-08T15:27:20Z",
+      "side": 1,
+      "message": "I refactored it a bit to share the code with the object verifiers.",
+      "parentUuid": "6a02a578_7dd62b17",
+      "revId": "180dd5ac8e479664261a463d9090fc57e6e55bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +148,24 @@
       "side": 1,
       "message": "I had some trouble with the different getters for names and types right from the beginning. I was always planning to write down some \"standard\" names with examples for the different options and clean up the places where they are not used consistently.",
       "parentUuid": "3cae04fe_1da8ebff",
+      "revId": "180dd5ac8e479664261a463d9090fc57e6e55bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc6affe3_55a6a9b7",
+        "filename": "src/torque/types.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-08T15:27:20Z",
+      "side": 1,
+      "message": "True, I can add a DCHECK for now that the type is indeed a tagged type. We can extend it later when we have an actual use-case, I don\u0027t like writing probably broken unused code.",
+      "parentUuid": "43e24e6e_ee978bbd",
       "revId": "180dd5ac8e479664261a463d9090fc57e6e55bff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
