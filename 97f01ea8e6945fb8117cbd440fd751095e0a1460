@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90791ff5_5cba0319",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-08T08:48:19Z",
+      "side": 1,
+      "message": "Should we add a comment that joining may result in more job tasks than announced work GetMaxConcurrency?",
+      "range": {
+        "startLine": 157,
+        "startChar": 15,
+        "endLine": 157,
+        "endChar": 19
+      },
+      "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "543c5427_af03b056",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-08T08:48:19Z",
+      "side": 1,
+      "message": "I am just wondering: Was this of any use in Chromium? As mentioned in the comment, this seems dangerous.",
+      "range": {
+        "startLine": 170,
+        "startChar": 15,
+        "endLine": 170,
+        "endChar": 30
+      },
+      "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40714035_f58d3d7b",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-08T08:48:19Z",
+      "side": 1,
+      "message": "nit: paren",
+      "range": {
+        "startLine": 21,
+        "startChar": 26,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bbcb6d7_694691cf",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-08T08:48:19Z",
+      "side": 1,
+      "message": "nit: Comment that this ignores max concurrency?",
+      "range": {
+        "startLine": 37,
+        "startChar": 7,
+        "endLine": 37,
+        "endChar": 14
+      },
+      "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fec07583_84904d8d",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-08T08:48:19Z",
+      "side": 1,
+      "message": "Maybe introduce a member (e.g. CappedMaxConcurrency) as this pattern was used multiple times in this file.",
+      "range": {
+        "startLine": 104,
+        "startChar": 9,
+        "endLine": 104,
+        "endChar": 24
+      },
+      "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86ab5289_07aa720a",
+        "filename": "src/libplatform/default-job.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-08T08:48:19Z",
+      "side": 1,
+      "message": "TIL :)",
+      "range": {
+        "startLine": 21,
+        "startChar": 18,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
