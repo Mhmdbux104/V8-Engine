@@ -223,6 +223,24 @@
       "revId": "97fc49d04b70257820c3307849389fc7e14632d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53d7872e_36ae0245",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-04-08T17:03:07Z",
+      "side": 1,
+      "message": "After some discussion, we\u0027ve decided to use the safe forms of Load and Store here.",
+      "parentUuid": "cd2f72bc_bb1044a1",
+      "revId": "97fc49d04b70257820c3307849389fc7e14632d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
