@@ -27,6 +27,10 @@ static constexpr size_t kFullyConstructedBitMask = size_t{1};
 
 static constexpr size_t kLargeObjectSizeThreshold = 65536;
 
+static constexpr size_t kPageAlignment = size_t{1} << 17;
+static constexpr size_t kPageBaseMask = ~(kPageAlignment - 1);
+static constexpr size_t kHeapOffset = 0;
+
 }  // namespace api_constants
 
 }  // namespace internal
