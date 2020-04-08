@@ -46,6 +46,30 @@
       "revId": "66aee6712672ea7bd4498a2fbec85b055356b503",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91625ebc_5235d7e3",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-08T09:25:21Z",
+      "side": 1,
+      "message": "For IsDeletedValue you can just call Member\u003cT\u003e::IsHashTableDeletedValue like we do right now and hide it from the user.\n\nFor ConstructDeletedValue, currently kSentinelPointer is private to SentinelPointer and you don\u0027t have an implicit conversion from kSentinelPointer to SentinelPointer, so I think the current implementation doesn\u0027t support what you describe here.",
+      "parentUuid": "ce462af5_70216ba1",
+      "range": {
+        "startLine": 66,
+        "startChar": 25,
+        "endLine": 66,
+        "endChar": 40
+      },
+      "revId": "66aee6712672ea7bd4498a2fbec85b055356b503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
