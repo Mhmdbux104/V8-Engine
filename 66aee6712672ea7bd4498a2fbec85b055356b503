@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e627a7a_26475de9",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-08T09:05:07Z",
+      "side": 1,
+      "message": "I\u0027m not sure SentinelPointer can be internal.\nBlink needs to use it in HashTraits\u003cMember\u003cT\u003e\u003e. I don\u0027t think we want to make HashTrait internal anytime soon since they\u0027re blink specific.",
+      "range": {
+        "startLine": 66,
+        "startChar": 25,
+        "endLine": 66,
+        "endChar": 40
+      },
+      "revId": "66aee6712672ea7bd4498a2fbec85b055356b503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
