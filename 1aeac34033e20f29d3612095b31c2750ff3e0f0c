@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31d42888_0c93f157",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2672,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2020-04-08T20:50:58Z",
+      "side": 1,
+      "message": "The purpose of \u0027scratch\u0027 register is to be used as a temporary register... you are not initializing it before feeding it into the MemOperand...   Also, how are you handling any potential constant offset passed in from \u0027mem\u0027?",
+      "revId": "1aeac34033e20f29d3612095b31c2750ff3e0f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
