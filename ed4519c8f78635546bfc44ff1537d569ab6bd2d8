@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5a94cca_b67a7d28",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3840,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-08T05:32:55Z",
+      "side": 1,
+      "message": "nit: let\u0027s inline into the single use",
+      "revId": "ed4519c8f78635546bfc44ff1537d569ab6bd2d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9f35215_c1ae34cc",
+        "filename": "src/regexp/regexp-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-08T05:32:55Z",
+      "side": 1,
+      "message": "Please add a comment. \n\nWe should find a better name for this, `WrapRegExp` is too generic on the one hand (I cannot tell what it does from the name); OTOH there\u0027s also other things besides wrapping going on inside it.\n\nMaybe something generic like \u0027Preprocess\u0027?",
+      "revId": "ed4519c8f78635546bfc44ff1537d569ab6bd2d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
