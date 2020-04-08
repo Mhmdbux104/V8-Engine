@@ -59,6 +59,19 @@ class RememberedSetOperations {
                             mode);
     }
   }
+
+  static bool ContainsAnyInRange(SlotSet* slot_set, MemoryChunk* chunk,
+                                 Address start, Address end) {
+    if (slot_set != nullptr) {
+      uintptr_t start_offset = start - chunk->address();
+      uintptr_t end_offset = end - chunk->address();
+      DCHECK_LT(start_offset, end_offset);
+      return slot_set->ContainsAnyInRange(static_cast<int>(start_offset),
+                                          static_cast<int>(end_offset),
+                                          chunk->buckets());
+    }
+    return false;
+  }
 };
 
 // TODO(ulan): Investigate performance of de-templatizing this class.
@@ -87,6 +100,13 @@ class RememberedSet : public AllStatic {
     }
     uintptr_t offset = slot_addr - chunk->address();
     return slot_set->Contains(offset);
+  }
+
+  static bool ContainsAnyInRange(MemoryChunk* chunk, Address start,
+                                 Address end) {
+    SlotSet* slot_set = chunk->slot_set<type>();
+    return RememberedSetOperations::ContainsAnyInRange(slot_set, chunk, start,
+                                                       end);
   }
 
   // Given a page and a slot in that page, this function removes the slot from
