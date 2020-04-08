@@ -54,8 +54,7 @@ declare_args() {
   # Expose symbols for dynamic linking.
   v8_expose_symbols = false
 
-  # Use Perfetto (https://perfetto.dev) as the default TracingController. Not
-  # currently implemented.
+  # Use Perfetto (https://perfetto.dev) as the default TracingController.
   v8_use_perfetto = false
 
   # Override global symbol level setting for v8
