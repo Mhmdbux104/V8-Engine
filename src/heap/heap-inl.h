@@ -219,6 +219,9 @@ AllocationResult Heap::AllocateRaw(int size_in_bytes, AllocationType type,
     } else if (AllocationType::kOld == type) {
       if (large_object) {
         allocation = lo_space_->AllocateRaw(size_in_bytes);
+      } else if (FLAG_concurrent_allocation) {
+        allocation = old_space_->AllocateRawSynchronized(size_in_bytes,
+                                                         alignment, origin);
       } else {
         allocation = old_space_->AllocateRaw(size_in_bytes, alignment, origin);
       }
