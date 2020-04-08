@@ -22,6 +22,76 @@
       "revId": "4a3ad6820068bd355fc4f1485e849de2a04799f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c215edb9_e20b535b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2020-04-08T14:27:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1868cd91_a8848239",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 22
+      },
+      "revId": "4a3ad6820068bd355fc4f1485e849de2a04799f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5026da63_66ddd528",
+        "filename": "src/heap/cppgc/globals.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2020-04-08T14:27:37Z",
+      "side": 1,
+      "message": "Where is this protection optional? Only for testing purposes?",
+      "range": {
+        "startLine": 36,
+        "startChar": 38,
+        "endLine": 36,
+        "endChar": 39
+      },
+      "revId": "4a3ad6820068bd355fc4f1485e849de2a04799f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0da3cf2_d5c86400",
+        "filename": "test/unittests/heap/cppgc/page-memory_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2020-04-08T14:27:37Z",
+      "side": 1,
+      "message": "EQ instead of LE? Also elsewhere.",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 11
+      },
+      "revId": "4a3ad6820068bd355fc4f1485e849de2a04799f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
