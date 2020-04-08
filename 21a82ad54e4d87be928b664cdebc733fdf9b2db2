@@ -22,6 +22,30 @@
       "revId": "21a82ad54e4d87be928b664cdebc733fdf9b2db2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c8c9448_eb8fb014",
+        "filename": "include/cppgc/internal/pointer-policies.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-08T07:36:54Z",
+      "side": 1,
+      "message": "Yeah, right, this is more to separate details.",
+      "parentUuid": "908f616b_23fafc87",
+      "range": {
+        "startLine": 20,
+        "startChar": 7,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "21a82ad54e4d87be928b664cdebc733fdf9b2db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
