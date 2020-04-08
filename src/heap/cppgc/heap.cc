@@ -16,6 +16,10 @@ std::unique_ptr<Heap> Heap::Create() {
   return std::make_unique<internal::Heap>();
 }
 
+bool Heap::IsHeapObjectAlive(const void* payload) {
+  return internal::HeapObjectHeader::FromPayload(payload).IsMarked();
+}
+
 namespace internal {
 
 namespace {
