@@ -46,6 +46,30 @@
       "revId": "3b2b7a83c6a10363115d16cb3c6d44415a87079e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81b6fb67_c09d5f23",
+        "filename": "test/unittests/heap/cppgc/member_unittests.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-08T09:06:01Z",
+      "side": 1,
+      "message": "Decided offline to keep Members on stack in tests.",
+      "parentUuid": "f1e1ef78_49df0b08",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 14
+      },
+      "revId": "3b2b7a83c6a10363115d16cb3c6d44415a87079e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
