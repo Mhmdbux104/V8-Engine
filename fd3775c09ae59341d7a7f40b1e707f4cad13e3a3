@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4dd79b9_8b924b10",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1428,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-04-08T16:24:23Z",
+      "side": 1,
+      "message": "I don\u0027t know if IsStoreGlobalIC() is even required here. If receiver is JSGlobalObject, can it be anything other than StoreGlobal? I am not 100% sure here.",
+      "revId": "fd3775c09ae59341d7a7f40b1e707f4cad13e3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
