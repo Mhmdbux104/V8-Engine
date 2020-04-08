@@ -210,6 +210,8 @@ WasmCompilationResult WasmCompilationUnit::ExecuteFunctionCompilation(
       break;
   }
 
+  result.for_debugging = env->debug;
+
   return result;
 }
 
