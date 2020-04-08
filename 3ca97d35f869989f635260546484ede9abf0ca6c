@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d36acf70_13af6f38",
+        "filename": "src/heap/cppgc/heap-page.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-08T23:38:54Z",
+      "side": 1,
+      "message": "This essentially checks that address is aligned to allocation granularity.\nWould it make sense to rephrase as DCHECK_EQ(0u, this \u0026 ~kPageBaseMask)?",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 11
+      },
+      "revId": "3ca97d35f869989f635260546484ede9abf0ca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
