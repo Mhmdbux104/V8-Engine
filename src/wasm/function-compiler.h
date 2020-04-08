@@ -72,6 +72,7 @@ struct WasmCompilationResult {
   ExecutionTier requested_tier;
   ExecutionTier result_tier;
   Kind kind = kFunction;
+  bool for_debugging = false;
 };
 
 class V8_EXPORT_PRIVATE WasmCompilationUnit final {
