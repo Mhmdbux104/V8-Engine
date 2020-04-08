@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b10e14a1_ad476d33",
+        "filename": "src/heap/cppgc/globals.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-08T14:59:25Z",
+      "side": 1,
+      "message": "PPC64 commits pages in 64KB chunks, which wouldn\u0027t leave us any usable memory with having 128KB pages (2 guard pages).\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:base/allocator/partition_allocator/page_allocator_constants.h;l\u003d34?q\u003dpage_allocator_constants.h\u0026ss\u003dchromium",
+      "parentUuid": "5026da63_66ddd528",
+      "range": {
+        "startLine": 36,
+        "startChar": 38,
+        "endLine": 36,
+        "endChar": 39
+      },
+      "revId": "4a3ad6820068bd355fc4f1485e849de2a04799f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0da3cf2_d5c86400",
         "filename": "test/unittests/heap/cppgc/page-memory_unittest.cc",
         "patchSetId": 3
@@ -92,6 +116,30 @@
       "revId": "4a3ad6820068bd355fc4f1485e849de2a04799f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b9e716e_0dab990a",
+        "filename": "test/unittests/heap/cppgc/page-memory_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-08T14:59:25Z",
+      "side": 1,
+      "message": "The writeable area may be larger than requested because of alignment and page sizes. This is platform specific.",
+      "parentUuid": "a0da3cf2_d5c86400",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 11
+      },
+      "revId": "4a3ad6820068bd355fc4f1485e849de2a04799f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
