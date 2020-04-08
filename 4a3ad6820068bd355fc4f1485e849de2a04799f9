@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1868cd91_a8848239",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-08T07:54:31Z",
+      "side": 1,
+      "message": "This was mentioned by Hannes offline: We do reserve certain arenas for specific types and the GC should not mix pages there. (We may repurpose them in PA, so I am not sure there\u0027s a strong security argument but nevertheless the GC does preserve isolation.)",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 22
+      },
+      "revId": "4a3ad6820068bd355fc4f1485e849de2a04799f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
