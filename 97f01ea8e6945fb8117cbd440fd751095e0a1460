@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a5e5dc24_a8784bab",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-08T11:42:04Z",
+      "side": 1,
+      "message": "IIUC the joining thread waits for WaitForParticipationOpportunityLockRequired to ensure that the number of running tasks does not exceed GetMaxConcurrency.\n\nNote that active_tasks_ \u003e actually_running_tasks in that case",
+      "parentUuid": "90791ff5_5cba0319",
+      "range": {
+        "startLine": 157,
+        "startChar": 15,
+        "endLine": 157,
+        "endChar": 19
+      },
+      "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "543c5427_af03b056",
         "filename": "include/v8-platform.h",
         "patchSetId": 9
@@ -41,6 +65,76 @@
         "startChar": 15,
         "endLine": 170,
         "endChar": 30
+      },
+      "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f3a74b0_adda7baf",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-08T11:42:04Z",
+      "side": 1,
+      "message": "+1, the same warning holds for the Detach() function below?",
+      "parentUuid": "543c5427_af03b056",
+      "range": {
+        "startLine": 170,
+        "startChar": 15,
+        "endLine": 170,
+        "endChar": 30
+      },
+      "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf9f1296_86ca5489",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-08T11:42:04Z",
+      "side": 1,
+      "message": "Please add a comment that this function cannot call NotifyConcurrencyIncrease()",
+      "range": {
+        "startLine": 197,
+        "startChar": 16,
+        "endLine": 197,
+        "endChar": 36
+      },
+      "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8c2404c_a81dbb56",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-08T11:42:04Z",
+      "side": 1,
+      "message": "Please expand the comment with instructions for the embedder on how to implement it.\nE.g. code snippet showing how to use the DefaultJob\n\nIdeally we also explain the background/motivation of Jobs API.",
+      "range": {
+        "startLine": 457,
+        "startChar": 5,
+        "endLine": 457,
+        "endChar": 46
       },
       "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -94,6 +188,29 @@
     },
     {
       "key": {
+        "uuid": "83a592a5_e24f20a2",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-08T11:42:04Z",
+      "side": 1,
+      "message": "Since we didn\u0027t change active_workers_ and any change of max_concurrency is handled by NotifyConcurrencyIncrease, do we need to post new tasks here?\n\nInvariant: if num_tasks_to_post !\u003d 0 here, then NotifyConcurrencyIncrease will be called eventually.",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 61
+      },
+      "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fec07583_84904d8d",
         "filename": "src/libplatform/default-job.cc",
         "patchSetId": 9
@@ -133,6 +250,52 @@
         "startChar": 18,
         "endLine": 21,
         "endChar": 41
+      },
+      "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54dc7c2b_4cc2bf43",
+        "filename": "src/libplatform/default-job.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-08T11:42:04Z",
+      "side": 1,
+      "message": "Stale comment?",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 76
+      },
+      "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bfd5fc1_212b1e67",
+        "filename": "src/libplatform/default-job.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-08T11:42:04Z",
+      "side": 1,
+      "message": "What is the motivation for not calling NotifyConcurrencyIncrease() in the constructor?",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 69
       },
       "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
