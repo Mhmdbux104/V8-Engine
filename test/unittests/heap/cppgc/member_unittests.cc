@@ -34,7 +34,7 @@ size_t CustomWriteBarrierPolicy::InitializingWriteBarriersTriggered = 0;
 size_t CustomWriteBarrierPolicy::AssigningWriteBarriersTriggered = 0;
 
 using MemberWithCustomBarrier =
-    BasicStrongMember<GCed, CustomWriteBarrierPolicy>;
+    BasicMember<GCed, StrongMemberTag, CustomWriteBarrierPolicy>;
 
 struct CustomCheckingPolicy {
   static std::array<GCed, 10> Array;
@@ -49,8 +49,8 @@ std::array<GCed, 10> CustomCheckingPolicy::Array;
 size_t CustomCheckingPolicy::ChecksTriggered = 0;
 
 using MemberWithCustomChecking =
-    internal::BasicMember<GCed, class StrongMemberTag,
-                          DijkstraWriteBarrierPolicy, CustomCheckingPolicy>;
+    BasicMember<GCed, StrongMemberTag, DijkstraWriteBarrierPolicy,
+                CustomCheckingPolicy>;
 
 template <template <typename> class Member>
 void EmptyTest() {
@@ -220,8 +220,9 @@ TEST(MemberTest, WriteBarrierTriggered) {
   // No initializing barriers for std::nullptr_t.
   EXPECT_EQ(1u, CustomWriteBarrierPolicy::InitializingWriteBarriersTriggered);
   EXPECT_EQ(1u, CustomWriteBarrierPolicy::AssigningWriteBarriersTriggered);
-  member2 = kMemberSentinel;
-  // No initializing barriers for member sentinel.
+  member2 = kSentinelPointer;
+  EXPECT_EQ(kSentinelPointer, member2.Get());
+  // No initializing barriers for pointer sentinel.
   EXPECT_EQ(1u, CustomWriteBarrierPolicy::InitializingWriteBarriersTriggered);
   EXPECT_EQ(1u, CustomWriteBarrierPolicy::AssigningWriteBarriersTriggered);
   member2.Swap(member1);
