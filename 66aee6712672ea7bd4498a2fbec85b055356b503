@@ -142,6 +142,30 @@
       "revId": "66aee6712672ea7bd4498a2fbec85b055356b503",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9bad621_d5576ee9",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-08T11:25:06Z",
+      "side": 1,
+      "message": "What I meant is that pointer-policies.h doesn\u0027t belong in the internal directory.",
+      "parentUuid": "45f7fb64_b01eaaac",
+      "range": {
+        "startLine": 66,
+        "startChar": 25,
+        "endLine": 66,
+        "endChar": 40
+      },
+      "revId": "66aee6712672ea7bd4498a2fbec85b055356b503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
