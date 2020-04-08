@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b91b85c_27c14191",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-08T12:30:59Z",
+      "side": 1,
+      "message": "Could this public method be defined in PrefinalizerRegistration class? Since it is only valid when we have markbits and users should not call it outside the prefinalizer context",
+      "range": {
+        "startLine": 34,
+        "startChar": 14,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "b26bae9f0d7f2a90f3dc068a051ac5ad11e2d60b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
