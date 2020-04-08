@@ -451,6 +451,30 @@
     },
     {
       "key": {
+        "uuid": "aa375218_16bf8c78",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-08T19:27:25Z",
+      "side": 1,
+      "message": "In an offline discussion we came up to the conclusion that the proper way of implementing this would be to \n1) clone the lowered load node\n2) add decoding logic and return the Replace(decoded_node)\n3) and in MemoryOptimizer properly replace old node with a new one and kill the old node.\nDone.",
+      "parentUuid": "1a3f36ee_d5bb7ae4",
+      "range": {
+        "startLine": 314,
+        "startChar": 17,
+        "endLine": 314,
+        "endChar": 21
+      },
+      "revId": "c0c64953107015bf814f58d125460347b2a3a31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "443167ef_bf3f5d48",
         "filename": "src/compiler/memory-lowering.cc",
         "patchSetId": 6
