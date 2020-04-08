@@ -22,6 +22,30 @@
       "revId": "b26bae9f0d7f2a90f3dc068a051ac5ad11e2d60b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43844647_15753b23",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-08T18:09:38Z",
+      "side": 1,
+      "message": "We need this method for other things as well (WeakCallbackInfo for checking liveness of objects held alive weakly.)\n\nI think we can move this one into the private section and friend the necessary users, i.e., \nPreFinalizerRegistration in this case.",
+      "parentUuid": "0b91b85c_27c14191",
+      "range": {
+        "startLine": 34,
+        "startChar": 14,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "b26bae9f0d7f2a90f3dc068a051ac5ad11e2d60b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
