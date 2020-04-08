@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70eca9b1_84e41aba",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-08T19:04:31Z",
+      "side": 1,
+      "message": "Omer: This is the almost 1:1 port of Trace(WeakMember). Since you need a similar broker for PreFinalizer, should we generalize WeakCallbackInfo into \"LivenessBroker\" and use it for InvokePreFinalizer as well?",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "a680d3f21515da500e07e2f5f28981d21dea8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
