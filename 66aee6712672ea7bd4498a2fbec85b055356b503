@@ -22,6 +22,30 @@
       "revId": "66aee6712672ea7bd4498a2fbec85b055356b503",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce462af5_70216ba1",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-08T09:14:50Z",
+      "side": 1,
+      "message": "The way I envisioned this is that HashTraits won\u0027t need to have access to the SentinelPointer type:\n```\ntemplate \u003ctypename T\u003e\nstruct HashTraits\u003cMember\u003cT\u003e\u003e {\n  static bool IsDeletedValue(Member\u003cT\u003e m) {\n    return m \u003d\u003d kSentinelPointer;\n  }\n  static void ConstructDeleted(Member\u003cT\u003e\u0026 m) {\n    m \u003d kSentinelPointer;\n  }\n};\n```",
+      "parentUuid": "8e627a7a_26475de9",
+      "range": {
+        "startLine": 66,
+        "startChar": 25,
+        "endLine": 66,
+        "endChar": 40
+      },
+      "revId": "66aee6712672ea7bd4498a2fbec85b055356b503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
