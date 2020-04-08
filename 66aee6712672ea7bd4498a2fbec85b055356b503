@@ -166,6 +166,30 @@
       "revId": "66aee6712672ea7bd4498a2fbec85b055356b503",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4229606_a2d9324e",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-08T11:33:46Z",
+      "side": 1,
+      "message": "Users are not supposed to use pointer-policies.h standalone. What we could do is to move SentinelPointer to a dedicated sentinel-pointer.h or utils.h, but I\u0027m not sure that the juice is worth the squeeze.",
+      "parentUuid": "a9bad621_d5576ee9",
+      "range": {
+        "startLine": 66,
+        "startChar": 25,
+        "endLine": 66,
+        "endChar": 40
+      },
+      "revId": "66aee6712672ea7bd4498a2fbec85b055356b503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
