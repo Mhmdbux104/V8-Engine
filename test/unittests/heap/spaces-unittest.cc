@@ -15,7 +15,15 @@
 namespace v8 {
 namespace internal {
 
-using SpacesTest = TestWithIsolate;
+class SpacesTest : public TestWithIsolate {
+ protected:
+  void TearDown() final {
+    // Clean up the heap between tests.
+    i_isolate()->heap()->CollectAllAvailableGarbage(
+        GarbageCollectionReason::kTesting);
+    TestWithIsolate::TearDown();
+  }
+};
 
 TEST_F(SpacesTest, CompactionSpaceMerge) {
   Heap* heap = i_isolate()->heap();
@@ -167,10 +175,15 @@ TEST_F(SpacesTest, OffThreadSpaceMergeDuringIncrementalMarking) {
     expected_merged_pages += pages_in_off_thread_space;
   }
 
-  heap->FinalizeIncrementalMarkingAtomically(GarbageCollectionReason::kTesting);
-
+  // Check the page size before finalizing marking, since the GC will see the
+  // empty pages and will evacuate them.
+  // TODO(leszeks): Maybe allocate real objects, and hold on to them with
+  // Handles, to make sure incremental marking finalization doesn't clear them
+  // away.
   EXPECT_EQ(pages_in_old_space + expected_merged_pages,
             old_space->CountTotalPages());
+
+  heap->FinalizeIncrementalMarkingAtomically(GarbageCollectionReason::kTesting);
 }
 
 class LargeOffThreadAllocationThread final : public base::Thread {
