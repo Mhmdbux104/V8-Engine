@@ -94,6 +94,30 @@
       "revId": "66aee6712672ea7bd4498a2fbec85b055356b503",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94b7d149_86b82be5",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-08T11:02:57Z",
+      "side": 1,
+      "message": "Stuff under internal are supposed to be things that users should avoid using, right?\nIf the users need to use kSentinelPointer then I don\u0027t think it should be in internal.",
+      "parentUuid": "fe5fbc65_da0db201",
+      "range": {
+        "startLine": 66,
+        "startChar": 25,
+        "endLine": 66,
+        "endChar": 40
+      },
+      "revId": "66aee6712672ea7bd4498a2fbec85b055356b503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
