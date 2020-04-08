@@ -430,6 +430,12 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     return UncheckedCast<HeapObject>(value);
   }
 
+  TNode<JSAggregateError> HeapObjectToJSAggregateError(TNode<HeapObject> heap_object,
+                                     Label* fail) {
+    GotoIfNot(IsJSAggregateError(heap_object), fail);
+    return UncheckedCast<JSAggregateError>(heap_object);
+  }
+
   TNode<JSArray> HeapObjectToJSArray(TNode<HeapObject> heap_object,
                                      Label* fail) {
     GotoIfNot(IsJSArray(heap_object), fail);
@@ -3677,6 +3683,16 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
         LoadNativeContext(context), Context::MAKE_TYPE_ERROR_INDEX);
     return CAST(Call(context, make_type_error, UndefinedConstant(),
                      SmiConstant(message), args...));
+  }
+
+  TNode<JSObject> MakeAggregateError(TNode<Context> context,
+                                     TNode<Object> errorsArray,
+                                     TNode<Object> message) {
+    const TNode<Object> make_aggregate_error = LoadContextElement(
+        LoadNativeContext(context), Context::MAKE_AGGREGATE_ERROR_INDEX);
+    return CAST(CallJS(CodeFactory::Call(isolate()), context,
+                       make_aggregate_error, UndefinedConstant(), errorsArray,
+                       message));
   }
 
   void Abort(AbortReason reason) {
