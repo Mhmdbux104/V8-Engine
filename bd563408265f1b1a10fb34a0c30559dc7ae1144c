@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "5095dc86_b4a5554a",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-08T01:36:59Z",
+      "side": 1,
+      "message": "nit: can it be also moved to type-traits.h?",
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f292dc38_2af83b04",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-08T01:36:59Z",
+      "side": 1,
+      "message": "I don\u0027t like that there is ping-pong in calls between Heap and the trait here. Can we simplify the implementation so that there is a single bottleneck interface?\nI think that the tag dispatching technique should work here:\n```\n  template \u003ctypename T\u003e\n  static bool IsHeapObjectAlive(const T* object) {\n    return IsHeapObjectAliveImpl(object, IsGarbageCollectedMixinType\u003cT\u003e{});\n  }\n\nprivate:\n  static bool IsHeapObjectAliveImpl(const void* object, std::false_type); // in *.cc file\n  template \u003ctypename T\u003e\n  static bool IsHeapObjectAliveImpl(const T* object, std::true_type) {\n    const void* object_start \u003d object-\u003eGetTraceDescriptor().base_object_payload;\n    if (!object_start) {\n      // object is a mixin underconstruction\n      return true;\n    }\n    return IsHeapObjectAliveImpl(object_start, std::false_type{});\n  }\n```\n(not tested). I think this way IsHeapObjectAliveTrait can be removed.",
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "36c4cb33_25387c80",
         "filename": "include/cppgc/heap.h",
         "patchSetId": 1
@@ -18,6 +52,70 @@
         "startChar": 15,
         "endLine": 38,
         "endChar": 29
+      },
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4c59936_89039438",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-08T01:36:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "36c4cb33_25387c80",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 29
+      },
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "638e9af9_2fc79e01",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-08T01:36:59Z",
+      "side": 1,
+      "message": "nit: Can we use a simple struct instead of std::pair? The former is more readable and preferable in the style guide (https://google.github.io/styleguide/cppguide.html#Structs_vs._Tuples).",
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb749369_81a645ca",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-08T01:36:59Z",
+      "side": 1,
+      "message": "nit: comment style",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 10
       },
       "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -48,6 +146,53 @@
     },
     {
       "key": {
+        "uuid": "72afcf59_df07420c",
+        "filename": "include/cppgc/macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-08T01:36:59Z",
+      "side": 1,
+      "message": "These macros are part of API, I don\u0027t think we can move them to src/.",
+      "parentUuid": "03cec725_73f9cdb3",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 31
+      },
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5df91bcf_bd557452",
+        "filename": "include/cppgc/prefinalizer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-08T01:36:59Z",
+      "side": 1,
+      "message": "nit: static_cast is enough",
+      "range": {
+        "startLine": 38,
+        "startChar": 18,
+        "endLine": 38,
+        "endChar": 34
+      },
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2d42cdb6_00cfeb88",
         "filename": "include/cppgc/prefinalizer.h",
         "patchSetId": 1
@@ -65,6 +210,133 @@
         "endLine": 45,
         "endChar": 10
       },
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f24e353_51cabd2d",
+        "filename": "include/cppgc/prefinalizer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-08T01:36:59Z",
+      "side": 1,
+      "message": "I think we definitely can. I tried adding it to Blink (https://chromium-review.googlesource.com/c/chromium/src/+/1865209) but we didn\u0027t agree on where we want to have the macro wrapping no_unique_address. I think we can add it now to e.g. internal/compiler-specific.h.",
+      "parentUuid": "2d42cdb6_00cfeb88",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 10
+      },
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ef2d454_46c59373",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-08T01:36:59Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 105,
+        "startChar": 53,
+        "endLine": 105,
+        "endChar": 55
+      },
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a8a859a_ffaf4c47",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-08T01:36:59Z",
+      "side": 1,
+      "message": "nit: DCHECK_EQ is better for error messages.",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 8
+      },
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89559a0d_0837d152",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-08T01:36:59Z",
+      "side": 1,
+      "message": "To avoid copies and reallocations, wouldn\u0027t this be more efficient:\n```\n#include \"src/base/iterator.h\"\n\nfor (auto\u0026 prefinalizer : v8::Base::Reversed(ordered_pre_finalizers_)) {\n  if (prefinalizer.callback(prefinalizer.object))\n    prefinalizer.object \u003d nullptr;\n}\nordered_pre_finalizers_.erase(std::remove_if(\n   ordered_pre_finalizers_.begin(), ordered_pre_finalizers_.end(),\n   [](Prefinalizer prefinalizer) {\n     return !prefinalizer.object;\n   }), ordered_pre_finalizers_.end());\n\n```\nThis would also allow keeping prefinalizers in simple std::vector.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 72
+      },
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64534e14_a4c50793",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-08T01:36:59Z",
+      "side": 1,
+      "message": "nit: Can it be nested non-friend class?",
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e21da6c_5543e89f",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-08T01:36:59Z",
+      "side": 1,
+      "message": "nit: should it wrapped into DCHECK_IS_ON or something since it\u0027s only used for debugging (same for no_allocation_count_)?",
       "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
