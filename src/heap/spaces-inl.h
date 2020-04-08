@@ -6,6 +6,7 @@
 #define V8_HEAP_SPACES_INL_H_
 
 #include "src/common/globals.h"
+#include "src/heap/heap.h"
 #include "src/heap/spaces.h"
 
 #include "src/base/atomic-utils.h"
