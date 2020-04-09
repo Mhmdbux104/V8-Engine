@@ -6044,6 +6044,11 @@ TNode<BoolT> CodeStubAssembler::IsJSArrayInstanceType(
   return InstanceTypeEqual(instance_type, JS_ARRAY_TYPE);
 }
 
+TNode<BoolT> CodeStubAssembler::IsJSAggregateError(
+    SloppyTNode<HeapObject> object) {
+  return HasInstanceType(object, JS_AGGREGATE_ERROR_TYPE);
+}
+
 TNode<BoolT> CodeStubAssembler::IsJSArray(SloppyTNode<HeapObject> object) {
   return IsJSArrayMap(LoadMap(object));
 }
