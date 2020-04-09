@@ -3038,7 +3038,17 @@ class ThreadImpl {
       byte orig = code->start[pc];
       WasmOpcode opcode = static_cast<WasmOpcode>(orig);
       if (WasmOpcodes::IsPrefixOpcode(opcode)) {
-        opcode = static_cast<WasmOpcode>(opcode << 8 | code->start[pc + 1]);
+        if (opcode == kSimdPrefix) {
+          // SIMD opcodes can be multiple bytes (when LEB128 encoded).
+          uint32_t length = 0;
+          uint32_t index = decoder.read_u32v<Decoder::kNoValidate>(
+              &code->start[pc + 1], &length);
+          DCHECK_LE(index, 0xff);
+          opcode = static_cast<WasmOpcode>(opcode << 8 | index);
+          len += length;
+        } else {
+          opcode = static_cast<WasmOpcode>(opcode << 8 | code->start[pc + 1]);
+        }
       }
       if (V8_UNLIKELY(orig == kInternalBreakpoint)) {
         orig = code->orig_start[pc];
@@ -3656,7 +3666,6 @@ class ThreadImpl {
           break;
         }
         case kSimdPrefix: {
-          ++len;
           if (!ExecuteSimdOp(opcode, &decoder, code, pc, &len)) return;
           break;
         }
