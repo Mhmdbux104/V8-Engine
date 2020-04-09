@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "4adf61fe_d57edbc0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-09T07:02:17Z",
+      "side": 1,
+      "message": "It\u0027s not an arena in the classical sense of allocation. On this level it\u0027s merely a bucket.",
+      "parentUuid": "e5086d33_ad185980",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 22
+      },
+      "revId": "4a3ad6820068bd355fc4f1485e849de2a04799f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "428ef821_bdcae28a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -107,6 +131,54 @@
       "writtenOn": "2020-04-08T23:19:06Z",
       "side": 1,
       "message": "For documentation purposes:\nbase::flat_map is implemented as a vector to leverage locality. This replacement could cause performance regressions.",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 10
+      },
+      "revId": "4a3ad6820068bd355fc4f1485e849de2a04799f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d2615e78_c3144eb4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-09T07:02:17Z",
+      "side": 1,
+      "message": "Added that this can cause regressions.",
+      "parentUuid": "26261b80_b7b0defa",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 10
+      },
+      "revId": "4a3ad6820068bd355fc4f1485e849de2a04799f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b96c7027_5c013877",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-09T07:02:17Z",
+      "side": 1,
+      "message": "Added that vector-like storage can help to mitigate this regression.",
+      "parentUuid": "428ef821_bdcae28a",
       "range": {
         "startLine": 15,
         "startChar": 2,
