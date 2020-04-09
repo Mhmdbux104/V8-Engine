@@ -5,7 +5,7 @@
 #ifndef V8_SNAPSHOT_SNAPSHOT_H_
 #define V8_SNAPSHOT_SNAPSHOT_H_
 
-#include "src/snapshot/partial-serializer.h"
+#include "src/snapshot/context-serializer.h"
 #include "src/snapshot/startup-serializer.h"
 
 #include "src/utils/utils.h"
