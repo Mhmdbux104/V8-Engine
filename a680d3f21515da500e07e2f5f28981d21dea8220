@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "494fddc9_37ea4101",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-09T12:08:52Z",
+      "side": 1,
+      "message": "It\u0027s not sufficient because users should not be able to call Heap::IsHeapObjectAlive on their objects. It\u0027s not an API that should be visible to users because it\u0027s exposing internals (marking state) for an unbounded time.",
+      "parentUuid": "8338d1c5_3b33aa10",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "a680d3f21515da500e07e2f5f28981d21dea8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e7aaf0f_9d967f3a",
         "filename": "include/cppgc/visitor.h",
         "patchSetId": 2
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "fb6af35a_cbb7697d",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-09T12:08:52Z",
+      "side": 1,
+      "message": "Yes UntracedMember can be cleared as well.\n\nThe use case is usually complex weakness handling with custom callbacks where off-heap WTF::Vector or WTF::HashMap is used as storage. There we need to bail out on sentinels (deleted).",
+      "parentUuid": "608c20b6_727cf724",
+      "range": {
+        "startLine": 56,
+        "startChar": 29,
+        "endLine": 56,
+        "endChar": 45
+      },
+      "revId": "a680d3f21515da500e07e2f5f28981d21dea8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1d03884c_8a5534c4",
         "filename": "include/cppgc/visitor.h",
         "patchSetId": 2
@@ -107,6 +155,30 @@
       "writtenOn": "2020-04-09T10:52:00Z",
       "side": 1,
       "message": "Can HandleWeakMember create its own WealCallbackInfo instead of relying on the user to provide it?",
+      "range": {
+        "startLine": 106,
+        "startChar": 37,
+        "endLine": 106,
+        "endChar": 53
+      },
+      "revId": "a680d3f21515da500e07e2f5f28981d21dea8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fca17349_17fdc645",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-09T12:08:52Z",
+      "side": 1,
+      "message": "HandleWeakMember uses the same signature as custom weak callbacks and is invoked by the GC after marking. We invoke all weak callbacks (custom and for WeakMember) in the same loop and use the same signature.",
+      "parentUuid": "1d03884c_8a5534c4",
       "range": {
         "startLine": 106,
         "startChar": 37,
