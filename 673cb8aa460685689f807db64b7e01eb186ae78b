@@ -93,6 +93,30 @@
       "revId": "673cb8aa460685689f807db64b7e01eb186ae78b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9643766a_2cbfebf3",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-09T13:44:15Z",
+      "side": 1,
+      "message": "It works I think. But I guess the best solution would be if EnqueueUses would also do the NodeProperties::ReplaceUses work at the same time as enqueing  them. Or for something simpler: you could call EnqueueUses before the ReplaceUses, with node.",
+      "parentUuid": "f6bf30fe_d66cfd56",
+      "range": {
+        "startLine": 339,
+        "startChar": 4,
+        "endLine": 339,
+        "endChar": 31
+      },
+      "revId": "673cb8aa460685689f807db64b7e01eb186ae78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
