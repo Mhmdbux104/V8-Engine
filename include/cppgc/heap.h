@@ -7,11 +7,20 @@
 
 #include <memory>
 
+#include "include/cppgc/internal/accessors.h"
+#include "include/cppgc/type-traits.h"
+#include "include/cppgc/visitor.h"
 #include "include/v8config.h"
 
 namespace cppgc {
+
 namespace internal {
+
 class Heap;
+
+template <typename T>
+class PrefinalizerRegistration;
+
 }  // namespace internal
 
 class V8_EXPORT Heap {
@@ -20,10 +29,35 @@ class V8_EXPORT Heap {
 
   virtual ~Heap() = default;
 
+  template <typename T>
+  static bool IsHeapObjectAlive(const T* object) {
+    return IsHeapObjectAliveImpl(
+        TraceTrait<T>::GetTraceDescriptor(object).base_object_payload);
+  }
+
+  static Heap* GetCurrentHeap(const void* address) {
+    return internal::GetHeapFromPayload(address);
+  }
+
  private:
   Heap() = default;
 
+  using PreFinalizerCallback = bool (*)(void*);
+  struct PreFinalizer {
+    void* object_;
+    PreFinalizerCallback callback_;
+
+    bool operator==(const PreFinalizer& other);
+  };
+
+  void RegisterPrefinalizer(PreFinalizer prefinalzier);
+
+  // Assumes given address is the start of the object.
+  static bool IsHeapObjectAliveImpl(const void*);
+
   friend class internal::Heap;
+  template <typename T>
+  friend class internal::PrefinalizerRegistration;
 };
 
 }  // namespace cppgc
