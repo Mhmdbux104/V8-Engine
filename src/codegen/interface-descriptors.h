@@ -96,6 +96,7 @@ namespace internal {
   V(WasmI64AtomicWait32)              \
   V(WasmI64AtomicWait64)              \
   V(WasmMemoryGrow)                   \
+  V(WasmRefFunc)                      \
   V(WasmTableInit)                    \
   V(WasmTableCopy)                    \
   V(WasmTableGet)                     \
@@ -1318,6 +1319,14 @@ class WasmMemoryGrowDescriptor final : public CallInterfaceDescriptor {
   DECLARE_DESCRIPTOR(WasmMemoryGrowDescriptor, CallInterfaceDescriptor)
 };
 
+class WasmRefFuncDescriptor final : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS_NO_CONTEXT(kEntryIndex)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::AnyTagged(),  // result
+                                    MachineType::Uint32())     // kEntryIndex
+  DECLARE_DESCRIPTOR(WasmRefFuncDescriptor, CallInterfaceDescriptor)
+};
+
 class WasmTableInitDescriptor final : public CallInterfaceDescriptor {
  public:
   DEFINE_PARAMETERS_NO_CONTEXT(kDestination, kSource, kSize, kTableIndex,
@@ -1367,18 +1376,18 @@ class WasmTableCopyDescriptor final : public CallInterfaceDescriptor {
 class WasmTableGetDescriptor final : public CallInterfaceDescriptor {
  public:
   DEFINE_PARAMETERS_NO_CONTEXT(kTableIndex, kEntryIndex)
-  DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::AnyTagged(),     // result 1
-                                    MachineType::TaggedSigned(),  // kTableIndex
-                                    MachineType::Int32())         // kEntryIndex
+  DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::AnyTagged(),  // result
+                                    MachineType::IntPtr(),     // kTableIndex
+                                    MachineType::Int32())      // kEntryIndex
   DECLARE_DESCRIPTOR(WasmTableGetDescriptor, CallInterfaceDescriptor)
 };
 
 class WasmTableSetDescriptor final : public CallInterfaceDescriptor {
  public:
   DEFINE_PARAMETERS_NO_CONTEXT(kTableIndex, kEntryIndex, kValue)
-  DEFINE_PARAMETER_TYPES(MachineType::TaggedSigned(),  // kTableIndex
-                         MachineType::Int32(),         // kEntryIndex
-                         MachineType::AnyTagged())     // kValue
+  DEFINE_PARAMETER_TYPES(MachineType::IntPtr(),     // kTableIndex
+                         MachineType::Int32(),      // kEntryIndex
+                         MachineType::AnyTagged())  // kValue
   DECLARE_DESCRIPTOR(WasmTableSetDescriptor, CallInterfaceDescriptor)
 };
 
