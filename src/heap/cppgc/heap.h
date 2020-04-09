@@ -5,11 +5,13 @@
 #ifndef V8_HEAP_CPPGC_HEAP_H_
 #define V8_HEAP_CPPGC_HEAP_H_
 
+#include <deque>
 #include <memory>
 #include <vector>
 
 #include "include/cppgc/heap.h"
 #include "include/cppgc/internal/gc-info.h"
+#include "src/base/platform/platform.h"
 #include "src/heap/cppgc/heap-object-header.h"
 
 namespace cppgc {
@@ -26,6 +28,21 @@ class V8_EXPORT_PRIVATE Heap final : public cppgc::Heap {
 
    private:
     Heap* heap_;
+  };
+
+  // The NoAllocationScope class is used in debug mode to catch unwanted
+  // allocations. E.g. allocations during GC.
+  class V8_EXPORT_PRIVATE NoAllocationScope final {
+    STACK_ALLOCATED();
+
+   public:
+    explicit NoAllocationScope(Heap* heap);
+    ~NoAllocationScope();
+
+   private:
+    Heap* const heap_;
+
+    DISALLOW_COPY_AND_ASSIGN(NoAllocationScope);
   };
 
   struct GCConfig {
@@ -48,13 +65,44 @@ class V8_EXPORT_PRIVATE Heap final : public cppgc::Heap {
 
   void CollectGarbage(GCConfig config = GCConfig::Default());
 
+  void RegisterPrefinalizer(PreFinalizer prefinalzier);
+
  private:
+  class PreFinalizerHandler final {
+   public:
+    explicit PreFinalizerHandler(Heap* heap);
+
+    void RegisterPrefinalizer(PreFinalizer prefinalzier);
+
+    void InvokePreFinalizers();
+
+   private:
+    // Checks that the current thread is the thread that created the heap.
+    bool CheckThread();
+
+    // Pre-finalizers are called in the reverse order in which they are
+    // registered by the constructors (including constructors of Mixin objects)
+    // for an object, by processing the ordered_pre_finalizers_ back-to-front.
+    std::vector<PreFinalizer> ordered_pre_finalizers_;
+    Heap* const heap_;
+
+#ifdef DEBUG
+    int creation_thread_id_;
+#endif
+  };
+
   bool in_no_gc_scope() { return no_gc_scope_ > 0; }
+
+  bool IsAllocationAllowed() { return no_allocation_scope_ == 0; }
+
+  void InvokePreFinalizers();
 
   std::unique_ptr<Stack> stack_;
   std::vector<HeapObjectHeader*> objects_;
+  std::unique_ptr<PreFinalizerHandler> prefinalizer_handler_;
 
   size_t no_gc_scope_ = 0;
+  size_t no_allocation_scope_ = 0;
 };
 
 }  // namespace internal
