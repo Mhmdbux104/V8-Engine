@@ -284,6 +284,30 @@
       "revId": "a680d3f21515da500e07e2f5f28981d21dea8220",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6db9dd2_bc5a953e",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T18:50:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fca17349_17fdc645",
+      "range": {
+        "startLine": 106,
+        "startChar": 37,
+        "endLine": 106,
+        "endChar": 53
+      },
+      "revId": "a680d3f21515da500e07e2f5f28981d21dea8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
