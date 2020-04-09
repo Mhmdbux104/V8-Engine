@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8338d1c5_3b33aa10",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T10:52:00Z",
+      "side": 1,
+      "message": "Why is cppgc::Heap::IsHeapObjectAlive not sufficient?\nIt covers what the prefinalizers need and I think you can defer to it here as well.\nIf you inline WealkCallbackInfo::IsHeapObjectHeader(WeakMember\u003cT\u003e) into HandleWeakCallback (i.e. have the kSentinelPointer check there) I think you won\u0027t need WealkCallbackInfo::IsHeapObjectHeader at all.",
+      "parentUuid": "70eca9b1_84e41aba",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "a680d3f21515da500e07e2f5f28981d21dea8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e7aaf0f_9d967f3a",
         "filename": "include/cppgc/visitor.h",
         "patchSetId": 2
@@ -41,6 +65,53 @@
         "startChar": 29,
         "endLine": 56,
         "endChar": 45
+      },
+      "revId": "a680d3f21515da500e07e2f5f28981d21dea8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "608c20b6_727cf724",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T10:52:00Z",
+      "side": 1,
+      "message": "These aren\u0027t cleared members.\nkSentinelPointer is used to mark deleted values in hash tables, so it could apply to UntraceMember as well.\n\nMy problem is that UntracedMembers are not traced so I don\u0027t know why the Visitor should care about them here.",
+      "parentUuid": "6e7aaf0f_9d967f3a",
+      "range": {
+        "startLine": 56,
+        "startChar": 29,
+        "endLine": 56,
+        "endChar": 45
+      },
+      "revId": "a680d3f21515da500e07e2f5f28981d21dea8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d03884c_8a5534c4",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T10:52:00Z",
+      "side": 1,
+      "message": "Can HandleWeakMember create its own WealCallbackInfo instead of relying on the user to provide it?",
+      "range": {
+        "startLine": 106,
+        "startChar": 37,
+        "endLine": 106,
+        "endChar": 53
       },
       "revId": "a680d3f21515da500e07e2f5f28981d21dea8220",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
