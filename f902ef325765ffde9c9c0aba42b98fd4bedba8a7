@@ -16,6 +16,24 @@
       "revId": "f902ef325765ffde9c9c0aba42b98fd4bedba8a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c91a00d_09d12688",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-04-09T12:55:22Z",
+      "side": 1,
+      "message": "Thanks for investigating, I will try this fix then. There\u0027s also a build failure on a win bot, not sure yet what this is about.",
+      "parentUuid": "33fb0da5_61cf02b2",
+      "revId": "f902ef325765ffde9c9c0aba42b98fd4bedba8a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
