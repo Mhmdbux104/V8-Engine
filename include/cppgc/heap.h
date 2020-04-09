@@ -7,11 +7,17 @@
 
 #include <memory>
 
+#include "include/cppgc/internal/accessors.h"
+#include "include/cppgc/type-traits.h"
+#include "include/cppgc/visitor.h"
 #include "include/v8config.h"
 
 namespace cppgc {
+
 namespace internal {
+
 class Heap;
+
 }  // namespace internal
 
 class V8_EXPORT Heap {

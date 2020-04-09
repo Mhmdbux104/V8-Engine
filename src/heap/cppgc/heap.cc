@@ -6,6 +6,8 @@
 
 #include <memory>
 
+#include "include/cppgc/macros.h"
+#include "include/cppgc/type-traits.h"
 #include "src/base/platform/platform.h"
 #include "src/heap/cppgc/heap-object-header-inl.h"
 #include "src/heap/cppgc/heap-page.h"
@@ -26,6 +28,11 @@ constexpr bool NeedsConservativeStackScan(Heap::GCConfig config) {
 }
 
 }  // namespace
+
+// static
+cppgc::LivenessBroker LivenessBrokerFactory::Create() {
+  return cppgc::LivenessBroker();
+}
 
 // TODO(chromium:1056170): Replace with fast stack scanning once
 // object are allocated actual arenas/spaces.
@@ -49,7 +56,8 @@ class StackMarker final : public StackVisitor {
 
 Heap::Heap()
     : stack_(std::make_unique<Stack>(v8::base::Stack::GetStackStart())),
-      allocator_(std::make_unique<BasicAllocator>(this)) {}
+      allocator_(std::make_unique<BasicAllocator>(this)),
+      prefinalizer_handler_(std::make_unique<PreFinalizerHandler>()) {}
 
 Heap::~Heap() {
   for (HeapObjectHeader* header : objects_) {
@@ -68,6 +76,11 @@ void Heap::CollectGarbage(GCConfig config) {
     stack_->IteratePointers(&marker);
   }
   // "Sweeping and finalization".
+  {
+    // Pre finalizers are forbidden from allocating objects
+    NoAllocationScope no_allocation_scope_(this);
+    prefinalizer_handler_->InvokePreFinalizers();
+  }
   for (auto it = objects_.begin(); it != objects_.end();) {
     HeapObjectHeader* header = *it;
     if (header->IsMarked()) {
@@ -83,6 +96,11 @@ void Heap::CollectGarbage(GCConfig config) {
 Heap::NoGCScope::NoGCScope(Heap* heap) : heap_(heap) { heap_->no_gc_scope_++; }
 
 Heap::NoGCScope::~NoGCScope() { heap_->no_gc_scope_--; }
+
+Heap::NoAllocationScope::NoAllocationScope(Heap* heap) : heap_(heap) {
+  heap_->no_allocation_scope_++;
+}
+Heap::NoAllocationScope::~NoAllocationScope() { heap_->no_allocation_scope_--; }
 
 Heap::BasicAllocator::BasicAllocator(Heap* heap) : heap_(heap) {}
 
