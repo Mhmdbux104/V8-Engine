@@ -8260,6 +8260,20 @@ class V8_EXPORT Isolate {
      */
     int embedder_wrapper_type_index;
     int embedder_wrapper_object_index;
+
+    enum EmbedderBuildConfigurationFeatures {
+      kPointerCompression = 1 << 0,
+      k31BitSmis = 1 << 1,
+    };
+
+    /**
+     * This field is used by V8 for checking that the embedder build
+     * configuration is compatible with the V8 binary.
+     * The embedder doesn't have to do anything with this field.
+     */
+    const volatile int kBuildConfiguration =
+        (internal::PointerCompressionIsEnabled() ? kPointerCompression : 0) |
+        (internal::SmiValuesAre31Bits() ? k31BitSmis : 0);
   };
 
 
