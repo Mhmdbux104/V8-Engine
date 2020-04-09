@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a2d03fa7_d68d8537",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-09T15:22:32Z",
+      "side": 1,
+      "message": "As discussed off-line, adding of the ::Clone() method is outside of the scope of this CL. I\u0027ll just add a TODO.",
+      "parentUuid": "69ee1402_696a363c",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 40
+      },
+      "revId": "673cb8aa460685689f807db64b7e01eb186ae78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c3560bc_76f53874",
         "filename": "src/compiler/memory-optimizer.cc",
         "patchSetId": 10
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "It works I think. But I guess the best solution would be if EnqueueUses would also do the NodeProperties::ReplaceUses work at the same time as enqueing  them. Or for something simpler: you could call EnqueueUses before the ReplaceUses, with node.",
       "parentUuid": "f6bf30fe_d66cfd56",
+      "range": {
+        "startLine": 339,
+        "startChar": 4,
+        "endLine": 339,
+        "endChar": 31
+      },
+      "revId": "673cb8aa460685689f807db64b7e01eb186ae78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0091761_c331fc2b",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-09T15:22:32Z",
+      "side": 1,
+      "message": "Indeed! Done.",
+      "parentUuid": "9643766a_2cbfebf3",
       "range": {
         "startLine": 339,
         "startChar": 4,
