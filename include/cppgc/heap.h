@@ -21,8 +21,11 @@ class V8_EXPORT Heap {
   virtual ~Heap() = default;
 
  private:
+  static bool IsHeapObjectAlive(const void*);
+
   Heap() = default;
 
+  friend class LivenessBroker;
   friend class internal::Heap;
 };
 
