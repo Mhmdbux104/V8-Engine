@@ -5,12 +5,16 @@
 #ifndef V8_HEAP_CPPGC_HEAP_H_
 #define V8_HEAP_CPPGC_HEAP_H_
 
+#include <deque>
 #include <memory>
 #include <vector>
 
 #include "include/cppgc/heap.h"
 #include "include/cppgc/internal/gc-info.h"
+#include "include/cppgc/internal/prefinalizer-handler.h"
+#include "src/base/platform/platform.h"
 #include "src/heap/cppgc/heap-object-header.h"
+#include "src/heap/cppgc/prefinalizer-handler.h"
 
 namespace cppgc {
 namespace internal {
@@ -27,6 +31,21 @@ class V8_EXPORT_PRIVATE Heap final : public cppgc::Heap {
 
    private:
     Heap* heap_;
+  };
+
+  // The NoAllocationScope class is used in debug mode to catch unwanted
+  // allocations. E.g. allocations during GC.
+  class V8_EXPORT_PRIVATE NoAllocationScope final {
+    STACK_ALLOCATED();
+
+   public:
+    explicit NoAllocationScope(Heap* heap);
+    ~NoAllocationScope();
+
+   private:
+    Heap* const heap_;
+
+    DISALLOW_COPY_AND_ASSIGN(NoAllocationScope);
   };
 
   struct GCConfig {
@@ -73,11 +92,21 @@ class V8_EXPORT_PRIVATE Heap final : public cppgc::Heap {
 
   bool in_no_gc_scope() { return no_gc_scope_ > 0; }
 
+  bool IsAllocationAllowed() { return no_allocation_scope_ == 0; }
+
+  PreFinalizerHandler* GetPreFinalizerHandler() {
+    return prefinalizer_handler_.get();
+  }
+
   std::unique_ptr<Stack> stack_;
   std::unique_ptr<BasicAllocator> allocator_;
   std::vector<HeapObjectHeader*> objects_;
+  std::unique_ptr<PreFinalizerHandler> prefinalizer_handler_;
 
   size_t no_gc_scope_ = 0;
+  size_t no_allocation_scope_ = 0;
+
+  friend class cppgc::PreFinalizerHandler;
 };
 
 }  // namespace internal

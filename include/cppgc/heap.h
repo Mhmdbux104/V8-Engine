@@ -7,11 +7,17 @@
 
 #include <memory>
 
+#include "include/cppgc/internal/accessors.h"
+#include "include/cppgc/type-traits.h"
+#include "include/cppgc/visitor.h"
 #include "include/v8config.h"
 
 namespace cppgc {
+
 namespace internal {
+
 class Heap;
+
 }  // namespace internal
 
 class V8_EXPORT Heap {
@@ -20,8 +26,17 @@ class V8_EXPORT Heap {
 
   virtual ~Heap() = default;
 
+  template <typename T>
+  static bool IsHeapObjectAlive(const T* object) {
+    return IsHeapObjectAliveImpl(
+        TraceTrait<T>::GetTraceDescriptor(object).base_object_payload);
+  }
+
  private:
   Heap() = default;
+
+  // Assumes given address is the start of the object.
+  static bool IsHeapObjectAliveImpl(const void*);
 
   friend class internal::Heap;
 };
