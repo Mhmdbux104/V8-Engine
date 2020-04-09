@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f4a48e9f_84cf0c19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31c8243d_ebd246bc",
+      "range": {
+        "startLine": 10,
+        "startChar": 16,
+        "endLine": 10,
+        "endChar": 23
+      },
+      "revId": "7d85dda16c79b4de8aa02a847c802653a6735209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5e5f9ea_7212fd34",
         "filename": "include/cppgc/heap.h",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "216b42a8_29273304",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5e5f9ea_7212fd34",
+      "range": {
+        "startLine": 35,
+        "startChar": 21,
+        "endLine": 35,
+        "endChar": 43
+      },
+      "revId": "7d85dda16c79b4de8aa02a847c802653a6735209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db757591_f1c99bac",
         "filename": "include/cppgc/heap.h",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2020-04-08T07:38:45Z",
       "side": 1,
       "message": "I think we should have\n  GetCurrentHeap(const void*);\nwhich checks internally all Heaps and objects for containment.\n\nOtherwise, we will only support a single Heap until we have the page backend.",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 29
+      },
+      "revId": "7d85dda16c79b4de8aa02a847c802653a6735209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "383dd459_1dc64642",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "Since you already have a CL that will add access to the heap via the page, and that CL will likely be submitted before this one, I think it makes sense to skip this change for now.\nI will replace GetCurrentHeap with the proper solution when it\u0027s available.\n\nAdded the void* argument for now since that will be needed for all solutions anyway.",
+      "parentUuid": "db757591_f1c99bac",
       "range": {
         "startLine": 38,
         "startChar": 15,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "13c72109_323ad0df",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "2b5a894d_646185dd",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 15
+      },
+      "revId": "7d85dda16c79b4de8aa02a847c802653a6735209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efa2eb51_1d281dbf",
         "filename": "include/cppgc/macros.h",
         "patchSetId": 2
@@ -105,6 +201,30 @@
       "writtenOn": "2020-04-08T07:38:45Z",
       "side": 1,
       "message": "Can we keep the macros out of the public headers and encode it manually where we need it?",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "7d85dda16c79b4de8aa02a847c802653a6735209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2eb8009_ff0bae82",
+        "filename": "include/cppgc/macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "I think the STACK_ALLOCATED macro is relevant and needed for the users since it affects GC (or more precisely the clang GC plugin).\n\nDISALLOW_NEW can be inlined. There is currently a single user of it and hopefully we won\u0027t have many more.",
+      "parentUuid": "efa2eb51_1d281dbf",
       "range": {
         "startLine": 27,
         "startChar": 8,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "c3e622cd_71937c0e",
+        "filename": "include/cppgc/macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "This is used by the clang plugin. If I\u0027m not mistaken it\u0027s used as a \"bailout\" from the checks that all members are traced.\nWe will need it to keep blink code compiling with the plugin when we migrate it to the library.",
+      "parentUuid": "9eab786e_43b77957",
+      "range": {
+        "startLine": 38,
+        "startChar": 27,
+        "endLine": 38,
+        "endChar": 48
+      },
+      "revId": "7d85dda16c79b4de8aa02a847c802653a6735209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70a6878f_f9b509c8",
         "filename": "include/cppgc/prefinalizer.h",
         "patchSetId": 2
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "aade6941_9fbe0e09",
+        "filename": "include/cppgc/prefinalizer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70a6878f_f9b509c8",
+      "range": {
+        "startLine": 33,
+        "startChar": 35,
+        "endLine": 33,
+        "endChar": 47
+      },
+      "revId": "7d85dda16c79b4de8aa02a847c802653a6735209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64e35acc_ac1eca7f",
         "filename": "src/heap/cppgc/heap.cc",
         "patchSetId": 2
@@ -174,6 +342,30 @@
       "writtenOn": "2020-04-08T07:38:45Z",
       "side": 1,
       "message": "As said above: I think for now we can have a static vector\u003cHeap*\u003e for all active Heaps.",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "7d85dda16c79b4de8aa02a847c802653a6735209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "802cdb51_2648ee84",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "This will be replaced with going through the page header since it seems to me that will be submitted before this CL.",
+      "parentUuid": "64e35acc_ac1eca7f",
       "range": {
         "startLine": 17,
         "startChar": 12,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "ba28dd28_fc81cea4",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ebc3687b_f53796be",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "7d85dda16c79b4de8aa02a847c802653a6735209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08091fc9_f498952c",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 2
@@ -229,6 +445,30 @@
       "revId": "7d85dda16c79b4de8aa02a847c802653a6735209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c49dcf8e_31686ec4",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08091fc9_f498952c",
+      "range": {
+        "startLine": 51,
+        "startChar": 7,
+        "endLine": 51,
+        "endChar": 26
+      },
+      "revId": "7d85dda16c79b4de8aa02a847c802653a6735209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "70a9cb68_91f43748",
+        "filename": "test/unittests/heap/cppgc/prefinalizer_unittests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fb9a40f_c0158c01",
+      "range": {
+        "startLine": 21,
+        "startChar": 7,
+        "endLine": 21,
+        "endChar": 16
+      },
+      "revId": "7d85dda16c79b4de8aa02a847c802653a6735209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c6153e3_0b39d0e1",
         "filename": "test/unittests/heap/cppgc/prefinalizer_unittests.cc",
         "patchSetId": 2
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "c262fcbe_4fbbf909",
+        "filename": "test/unittests/heap/cppgc/prefinalizer_unittests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c6153e3_0b39d0e1",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 15
+      },
+      "revId": "7d85dda16c79b4de8aa02a847c802653a6735209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbe628d5_0eed7a2e",
         "filename": "test/unittests/heap/cppgc/prefinalizer_unittests.cc",
         "patchSetId": 2
@@ -298,6 +586,30 @@
       "revId": "7d85dda16c79b4de8aa02a847c802653a6735209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddc54d61_b6c2d0f9",
+        "filename": "test/unittests/heap/cppgc/prefinalizer_unittests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbe628d5_0eed7a2e",
+      "range": {
+        "startLine": 31,
+        "startChar": 28,
+        "endLine": 31,
+        "endChar": 40
+      },
+      "revId": "7d85dda16c79b4de8aa02a847c802653a6735209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

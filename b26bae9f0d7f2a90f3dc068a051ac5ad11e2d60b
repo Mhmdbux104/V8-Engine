@@ -46,6 +46,30 @@
       "revId": "b26bae9f0d7f2a90f3dc068a051ac5ad11e2d60b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78617688_82d013fc",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "IsHeapObjectAlive is also used by TraceInCollectionTrait (for example during processing of weak hash tables).\nSince these traits are very specific to WTF collections, I doubt we will need them for the generic library anytime soon.\nThat\u0027s why I think it needs to be on the public for now.",
+      "parentUuid": "43844647_15753b23",
+      "range": {
+        "startLine": 34,
+        "startChar": 14,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "b26bae9f0d7f2a90f3dc068a051ac5ad11e2d60b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

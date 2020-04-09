@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1a721160_f9f3c806",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "5095dc86_b4a5554a",
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f292dc38_2af83b04",
         "filename": "include/cppgc/heap.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c7d57f8_6d5c4c87",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "Your solution works but went with Michael suggestion instead since it\u0027s cleaner.",
+      "parentUuid": "f292dc38_2af83b04",
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -100,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "32696914_3e379909",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "638e9af9_2fc79e01",
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb749369_81a645ca",
         "filename": "include/cppgc/heap.h",
         "patchSetId": 1
@@ -120,6 +174,30 @@
       "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46df6daf_1b71962f",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb749369_81a645ca",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 10
+      },
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -193,6 +271,30 @@
     },
     {
       "key": {
+        "uuid": "49718448_45c98d4f",
+        "filename": "include/cppgc/prefinalizer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5df91bcf_bd557452",
+      "range": {
+        "startLine": 38,
+        "startChar": 18,
+        "endLine": 38,
+        "endChar": 34
+      },
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d42cdb6_00cfeb88",
         "filename": "include/cppgc/prefinalizer.h",
         "patchSetId": 1
@@ -240,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "e21ca193_86e14b2b",
+        "filename": "include/cppgc/prefinalizer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "I remembered there was debate about it in blink.\nLet\u0027s hope it gets approval in v8.",
+      "parentUuid": "9f24e353_51cabd2d",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 10
+      },
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ef2d454_46c59373",
         "filename": "src/heap/cppgc/heap.cc",
         "patchSetId": 1
@@ -260,6 +386,30 @@
       "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f67d0967_beabe776",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ef2d454_46c59373",
+      "range": {
+        "startLine": 105,
+        "startChar": 53,
+        "endLine": 105,
+        "endChar": 55
+      },
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -286,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "3e42f141_41992b9b",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a8a859a_ffaf4c47",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 8
+      },
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89559a0d_0837d152",
         "filename": "src/heap/cppgc/heap.cc",
         "patchSetId": 1
@@ -309,6 +483,30 @@
     },
     {
       "key": {
+        "uuid": "ebeb6aa0_2d8c441c",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89559a0d_0837d152",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 72
+      },
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64534e14_a4c50793",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 1
@@ -326,6 +524,24 @@
     },
     {
       "key": {
+        "uuid": "7b4c80ab_79adfc5e",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64534e14_a4c50793",
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e21da6c_5543e89f",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 1
@@ -340,6 +556,24 @@
       "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3601351f_74598a97",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T08:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e21da6c_5543e89f",
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
