@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cd5674e_ae89294e",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-09T10:42:40Z",
+      "side": 1,
+      "message": "I think we can move all of this into something like \"cppgc::PreFinalizerHandler\".\n\nIt can have a static \"Register\" method that takes a cppgc::Heap.\n\nInternally, we can get our internal version from Heap and encapsulate it there.",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 28
+      },
+      "revId": "d34dde0f984021072907b86e46492553e3763fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26311d3d_925d917e",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-09T10:42:40Z",
+      "side": 1,
+      "message": "We can move this to prefinalizer-handler.{h,cc}",
+      "range": {
+        "startLine": 131,
+        "startChar": 27,
+        "endLine": 131,
+        "endChar": 46
+      },
+      "revId": "d34dde0f984021072907b86e46492553e3763fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4cf9ff3_89831221",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-09T10:42:40Z",
+      "side": 1,
+      "message": "If we move this out into the caller (Heap), there\u0027s no Heap dependency anymore.",
+      "range": {
+        "startLine": 153,
+        "startChar": 20,
+        "endLine": 153,
+        "endChar": 39
+      },
+      "revId": "d34dde0f984021072907b86e46492553e3763fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

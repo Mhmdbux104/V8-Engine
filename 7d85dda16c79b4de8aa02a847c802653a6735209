@@ -261,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "dabaa028_463c6c4a",
+        "filename": "include/cppgc/macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-09T10:42:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e2eb8009_ff0bae82",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "7d85dda16c79b4de8aa02a847c802653a6735209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9eab786e_43b77957",
         "filename": "include/cppgc/macros.h",
         "patchSetId": 2
@@ -296,6 +320,30 @@
       "side": 1,
       "message": "This is used by the clang plugin. If I\u0027m not mistaken it\u0027s used as a \"bailout\" from the checks that all members are traced.\nWe will need it to keep blink code compiling with the plugin when we migrate it to the library.",
       "parentUuid": "9eab786e_43b77957",
+      "range": {
+        "startLine": 38,
+        "startChar": 27,
+        "endLine": 38,
+        "endChar": 48
+      },
+      "revId": "7d85dda16c79b4de8aa02a847c802653a6735209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb96dc4a_f50334ad",
+        "filename": "include/cppgc/macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-09T10:42:40Z",
+      "side": 1,
+      "message": "As it is here the clang plugin does not recognize the attribute and will not emit more/less checks because of it.\n\nIIUC, we use it to do more checks, so currently nothing would change.\n\nWe can leave this now but I would guess there\u0027s more to fix up which is why I would do a specific round of changes for clang support later.",
+      "parentUuid": "c3e622cd_71937c0e",
       "range": {
         "startLine": 38,
         "startChar": 27,
