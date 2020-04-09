@@ -34,6 +34,24 @@
       "revId": "f902ef325765ffde9c9c0aba42b98fd4bedba8a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a79e3f2e_5ade290e",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-09T13:38:32Z",
+      "side": 1,
+      "message": "That looks unrelated. gn failed for some reason, but does not say why in the output. I think this can be ignored.",
+      "parentUuid": "9c91a00d_09d12688",
+      "revId": "f902ef325765ffde9c9c0aba42b98fd4bedba8a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
