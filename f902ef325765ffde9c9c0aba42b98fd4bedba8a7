@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33fb0da5_61cf02b2",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-09T12:44:02Z",
+      "side": 1,
+      "message": "The failure in gc-stress mode seems to be caused because during this allocation we verify the heap and find a WasmModuleObject that does not have the managed_native_module set. So we might need to allocate this Managed before allocating the WasmModuleObject.",
+      "revId": "f902ef325765ffde9c9c0aba42b98fd4bedba8a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
