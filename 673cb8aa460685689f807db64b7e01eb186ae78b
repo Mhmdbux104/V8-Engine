@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "69ee1402_696a363c",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-09T13:20:05Z",
+      "side": 1,
+      "message": "Sounds good to me! Maybe it should be called ::AddClone()?\nAlso I\u0027m a bit confused with the semantics of existing AddClonedNode(). Should we use it instead of AddNode() to be on the safe side?",
+      "parentUuid": "fe138967_0e1ab970",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 40
+      },
+      "revId": "673cb8aa460685689f807db64b7e01eb186ae78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c3560bc_76f53874",
         "filename": "src/compiler/memory-optimizer.cc",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "673cb8aa460685689f807db64b7e01eb186ae78b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6bf30fe_d66cfd56",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-09T13:20:05Z",
+      "side": 1,
+      "message": "I didn\u0027t manage to find a nice way of getting the next node in effect chain after the \"node\" and given that the LoadField is already changed to [Poisoned]Load I thought it should be fine to look at the cloned node again to not overcomplicate things. WDYT?",
+      "parentUuid": "0c3560bc_76f53874",
+      "range": {
+        "startLine": 339,
+        "startChar": 4,
+        "endLine": 339,
+        "endChar": 31
+      },
+      "revId": "673cb8aa460685689f807db64b7e01eb186ae78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
