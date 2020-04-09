@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79d6808e_6038ad3b",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-09T10:15:51Z",
+      "side": 1,
+      "message": "This does not do what was intended here. {Managed::FromSharedPtr} takes a const reference to a shared_ptr, so the {std::move} does nothing here. Instead, we create another copy of {shared_ptr}, so increasing and later decreasing the reference count.\nI think the best fix would be to change {Managed::FromSharedPtr} to take an actual {shared_ptr} by value, and {std::move}\u0027ing it into the new heap-allocated one.",
+      "range": {
+        "startLine": 729,
+        "startChar": 49,
+        "endLine": 729,
+        "endChar": 73
+      },
+      "revId": "c9458f5bf892e2db10d7a12e272fc745be11a538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32e43e0c_e8906e1b",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-09T10:15:51Z",
+      "side": 1,
+      "message": "This method only *sometimes* takes (shared) ownership of the native module, so I would propose to pass it as a const reference here instead.",
+      "revId": "c9458f5bf892e2db10d7a12e272fc745be11a538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b875ccca_38ce1278",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-09T10:15:51Z",
+      "side": 1,
+      "message": "This {Managed} should be held in a handle. In this specific case, we might be able to argue that no allocation can happen while this variable is live, but we generally want to handlify either everything or nothing. And since this method allocates, we need to handlify everything.\n\nInstead of creating the handle unnecessarily in the TYPE_WASM case, you can also assign via {set_managed_native_module} directly. Like you prefer.",
+      "revId": "c9458f5bf892e2db10d7a12e272fc745be11a538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
