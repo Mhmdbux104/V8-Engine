@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4961d9da_a2159a4f",
+        "filename": "src/heap/cppgc/prefinalizer-handler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T20:54:02Z",
+      "side": 1,
+      "message": "This is needed only for reducing the memory consumption of the prefinalizers vector.\nAccording to quick-bench, this might actually be costing us a lot in performance:\nhttp://quick-bench.com/PHbY85I7Cu0zno8-e4sIzQy9Pj8\n\nWe should either remove it (and accept that the vector will use more memory) or introduce some heuristic so that we only shrink the vector when it\u0027s beneficial (e.g. at least X prefinalizers were executed since the last shrink so that shrinking would release a memory of non-negligible size).",
+      "range": {
+        "startLine": 53,
+        "startChar": 26,
+        "endLine": 53,
+        "endChar": 39
+      },
+      "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

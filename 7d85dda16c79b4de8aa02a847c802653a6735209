@@ -356,6 +356,30 @@
     },
     {
       "key": {
+        "uuid": "989123fd_9dc4096f",
+        "filename": "include/cppgc/macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T20:54:02Z",
+      "side": 1,
+      "message": "Actually we use it to do *less* checks.\nFor example, no need to check that all Members are traced if object is stack allocated.\n\nYou\u0027re right that right now the plugin won\u0027t recognize it. That\u0027s because it\u0027s searching for \"blink_stack_allocated\". I am assuming we will update that to \"cppgc_stack_allocated\" in blink as well once we migrate.",
+      "parentUuid": "eb96dc4a_f50334ad",
+      "range": {
+        "startLine": 38,
+        "startChar": 27,
+        "endLine": 38,
+        "endChar": 48
+      },
+      "revId": "7d85dda16c79b4de8aa02a847c802653a6735209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70a6878f_f9b509c8",
         "filename": "include/cppgc/prefinalizer.h",
         "patchSetId": 2

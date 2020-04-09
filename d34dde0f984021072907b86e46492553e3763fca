@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c0c72091_530ff8bd",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T20:54:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cd5674e_ae89294e",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 28
+      },
+      "revId": "d34dde0f984021072907b86e46492553e3763fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26311d3d_925d917e",
         "filename": "src/heap/cppgc/heap.cc",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "879fa9a0_4f991f9e",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T20:54:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26311d3d_925d917e",
+      "range": {
+        "startLine": 131,
+        "startChar": 27,
+        "endLine": 131,
+        "endChar": 46
+      },
+      "revId": "d34dde0f984021072907b86e46492553e3763fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4cf9ff3_89831221",
         "filename": "src/heap/cppgc/heap.cc",
         "patchSetId": 9
@@ -68,6 +116,30 @@
       "revId": "d34dde0f984021072907b86e46492553e3763fca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de28b0dd_9e77ecc8",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T20:54:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4cf9ff3_89831221",
+      "range": {
+        "startLine": 153,
+        "startChar": 20,
+        "endLine": 153,
+        "endChar": 39
+      },
+      "revId": "d34dde0f984021072907b86e46492553e3763fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

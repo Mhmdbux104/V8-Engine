@@ -94,6 +94,30 @@
       "revId": "b26bae9f0d7f2a90f3dc068a051ac5ad11e2d60b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c0881fa_c4c18f9b",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T20:54:02Z",
+      "side": 1,
+      "message": "Rebased on top of LivenessBroker CL and updated accordingly.",
+      "parentUuid": "8d1427e0_cb4b9b24",
+      "range": {
+        "startLine": 34,
+        "startChar": 14,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "b26bae9f0d7f2a90f3dc068a051ac5ad11e2d60b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
