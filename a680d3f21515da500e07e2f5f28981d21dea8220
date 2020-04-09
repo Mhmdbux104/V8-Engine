@@ -73,6 +73,54 @@
     },
     {
       "key": {
+        "uuid": "82237d4b_1af18811",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T17:10:16Z",
+      "side": 1,
+      "message": "I think I understand your concern now.\nThe issue is not that users will use IsHeapObjectAlive since they have to use it for their custom weakness callbacks, but that they can use whenever they want and not just during the weakness callback.\nYou want the broker so we have something to pass the user as a way of saying \"now you\u0027re allowed to access this api\". It\u0027s a matter of limiting *when* it can be used.\nCorrect?",
+      "parentUuid": "494fddc9_37ea4101",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "a680d3f21515da500e07e2f5f28981d21dea8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96b924e6_0c18e17c",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T17:10:16Z",
+      "side": 1,
+      "message": "I think I understand your concern now.\nThe issue is not that users will use IsHeapObjectAlive since they have to use it for their custom weakness callbacks, but that they can use whenever they want and not just during the weakness callback.\nYou want the broker so we have something to pass the user as a way of saying \"now you\u0027re allowed to access this api\". It\u0027s a matter of limiting *when* it can be used.\nCorrect?",
+      "parentUuid": "494fddc9_37ea4101",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "a680d3f21515da500e07e2f5f28981d21dea8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e7aaf0f_9d967f3a",
         "filename": "include/cppgc/visitor.h",
         "patchSetId": 2
@@ -141,6 +189,30 @@
       "revId": "a680d3f21515da500e07e2f5f28981d21dea8220",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8825a8c6_a244b896",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T17:10:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fb6af35a_cbb7697d",
+      "range": {
+        "startLine": 56,
+        "startChar": 29,
+        "endLine": 56,
+        "endChar": 45
+      },
+      "revId": "a680d3f21515da500e07e2f5f28981d21dea8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
