@@ -16,6 +16,24 @@
       "revId": "fd3775c09ae59341d7a7f40b1e707f4cad13e3a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49ed4aeb_fce2dcbb",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1428,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-09T12:30:13Z",
+      "side": 1,
+      "message": "IsStoreGlobalIC() \u003d\u003d it-\u003eGetReceiver()-\u003eIsJSGlobalObject() because it doesn\u0027t even pass the receiver value to the MISS function (see StoreGlobalIC::Store() below).\nSo, I\u0027d suggest to leave IsStoreGlobalIC(). \n\nAnd please add a detailed comment inside the if about when do we hit this case and why do we need to install the slow stub.",
+      "parentUuid": "b4dd79b9_8b924b10",
+      "revId": "fd3775c09ae59341d7a7f40b1e707f4cad13e3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
