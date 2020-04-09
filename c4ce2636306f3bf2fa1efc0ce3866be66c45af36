@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6e778bb_8d255c10",
+        "filename": "src/builtins/finalization-registry.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-09T19:54:49Z",
+      "side": 1,
+      "message": "This name has a confusing similarity to MaybeObject.",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 42
+      },
+      "revId": "c4ce2636306f3bf2fa1efc0ce3866be66c45af36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cc6d2f2_48147d09",
+        "filename": "src/builtins/finalization-registry.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-09T19:54:49Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary.",
+      "range": {
+        "startLine": 34,
+        "startChar": 16,
+        "endLine": 34,
+        "endChar": 39
+      },
+      "revId": "c4ce2636306f3bf2fa1efc0ce3866be66c45af36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c56cb473_e05d5525",
+        "filename": "src/builtins/finalization-registry.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-09T19:54:49Z",
+      "side": 1,
+      "message": ": void\nis optional.",
+      "range": {
+        "startLine": 55,
+        "startChar": 71,
+        "endLine": 55,
+        "endChar": 77
+      },
+      "revId": "c4ce2636306f3bf2fa1efc0ce3866be66c45af36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
