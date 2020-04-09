@@ -3953,6 +3953,7 @@ v8_source_set("cppgc_base") {
     "include/cppgc/internal/finalizer-traits.h",
     "include/cppgc/internal/gc-info.h",
     "include/cppgc/internal/pointer-policies.h",
+    "include/cppgc/liveness-broker.h",
     "include/cppgc/member.h",
     "include/cppgc/platform.h",
     "include/cppgc/source-location.h",
