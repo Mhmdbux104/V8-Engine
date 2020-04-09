@@ -14,13 +14,13 @@
 #include "src/compiler/code-assembler.h"
 #include "src/objects/arguments.h"
 #include "src/objects/bigint.h"
+#include "src/objects/js-aggregate-error.h"
 #include "src/objects/objects.h"
 #include "src/objects/promise.h"
 #include "src/objects/shared-function-info.h"
 #include "src/objects/smi.h"
 #include "src/objects/tagged-index.h"
 #include "src/roots/roots.h"
-
 #include "torque-generated/exported-macros-assembler-tq.h"
 
 namespace v8 {
@@ -428,6 +428,12 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<HeapObject> TaggedToHeapObject(TNode<Object> value, Label* fail) {
     GotoIf(TaggedIsSmi(value), fail);
     return UncheckedCast<HeapObject>(value);
+  }
+
+  TNode<JSAggregateError> HeapObjectToJSAggregateError(
+      TNode<HeapObject> heap_object, Label* fail) {
+    GotoIfNot(IsJSAggregateError(heap_object), fail);
+    return UncheckedCast<JSAggregateError>(heap_object);
   }
 
   TNode<JSArray> HeapObjectToJSArray(TNode<HeapObject> heap_object,
@@ -2546,6 +2552,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsOddball(SloppyTNode<HeapObject> object);
   TNode<BoolT> IsOddballInstanceType(SloppyTNode<Int32T> instance_type);
   TNode<BoolT> IsIndirectStringInstanceType(SloppyTNode<Int32T> instance_type);
+  TNode<BoolT> IsJSAggregateError(SloppyTNode<HeapObject> object);
   TNode<BoolT> IsJSArrayBuffer(SloppyTNode<HeapObject> object);
   TNode<BoolT> IsJSDataView(TNode<HeapObject> object);
   TNode<BoolT> IsJSArrayInstanceType(SloppyTNode<Int32T> instance_type);
@@ -3677,6 +3684,16 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
         LoadNativeContext(context), Context::MAKE_TYPE_ERROR_INDEX);
     return CAST(Call(context, make_type_error, UndefinedConstant(),
                      SmiConstant(message), args...));
+  }
+
+  TNode<JSObject> MakeAggregateError(TNode<Context> context,
+                                     TNode<Object> errorsArray,
+                                     TNode<Object> message) {
+    const TNode<Object> make_aggregate_error = LoadContextElement(
+        LoadNativeContext(context), Context::MAKE_AGGREGATE_ERROR_INDEX);
+    return CAST(CallJS(CodeFactory::Call(isolate()), context,
+                       make_aggregate_error, UndefinedConstant(), errorsArray,
+                       message));
   }
 
   void Abort(AbortReason reason) {
