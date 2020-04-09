@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4576fb2_0ef70ba3",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-09T10:21:34Z",
+      "side": 1,
+      "message": "mini-nit: This could be \"if (!slot.is_const()) continue;\"",
+      "revId": "3644c357efb0d465f60755a9a69675323a60d68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
