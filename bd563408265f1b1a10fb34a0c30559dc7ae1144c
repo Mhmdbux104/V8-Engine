@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ddcb19a1_9f015062",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T09:33:25Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "e4c59936_89039438",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 29
+      },
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "638e9af9_2fc79e01",
         "filename": "include/cppgc/heap.h",
         "patchSetId": 1
@@ -245,6 +269,30 @@
       "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7855386c_61164ccd",
+        "filename": "include/cppgc/macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T09:33:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "72afcf59_df07420c",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 31
+      },
+      "revId": "bd563408265f1b1a10fb34a0c30559dc7ae1144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

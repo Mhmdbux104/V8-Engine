@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "89b95376_bb136808",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T09:33:25Z",
+      "side": 1,
+      "message": "Replaced with GetHeapFromPayload.",
+      "parentUuid": "383dd459_1dc64642",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 29
+      },
+      "revId": "7d85dda16c79b4de8aa02a847c802653a6735209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b5a894d_646185dd",
         "filename": "include/cppgc/heap.h",
         "patchSetId": 2
@@ -375,6 +399,30 @@
       "revId": "7d85dda16c79b4de8aa02a847c802653a6735209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f53813d_ecc0c43f",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-09T09:33:25Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "802cdb51_2648ee84",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "7d85dda16c79b4de8aa02a847c802653a6735209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
