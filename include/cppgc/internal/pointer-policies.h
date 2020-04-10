@@ -7,6 +7,7 @@
 
 #include <cstdint>
 
+#include "include/cppgc/source-location.h"
 #include "include/v8config.h"
 
 namespace cppgc {
@@ -50,6 +51,36 @@ class DisabledCheckingPolicy {
 using DefaultCheckingPolicy = EnabledCheckingPolicy;
 #else
 using DefaultCheckingPolicy = DisabledCheckingPolicy;
+#endif
+
+class KeepLocationPolicy {
+ public:
+  const SourceLocation& Location() const { return location_; }
+
+ protected:
+  constexpr explicit KeepLocationPolicy(const SourceLocation& location)
+      : location_(location) {}
+
+  // KeepLocationPolicy must not copy underlying source locations.
+  KeepLocationPolicy(const KeepLocationPolicy&) = delete;
+  KeepLocationPolicy& operator=(const KeepLocationPolicy&) = delete;
+
+ private:
+  SourceLocation location_;
+};
+
+class IgnoreLocationPolicy {
+ public:
+  SourceLocation Location() const { return {}; }
+
+ protected:
+  constexpr explicit IgnoreLocationPolicy(const SourceLocation&) {}
+};
+
+#if CPPGC_DETAILED_DEBUGGING
+using DefaultLocationPolicy = KeepLocationPolicy;
+#else
+using DefaultLocationPolicy = IgnoreLocationPolicy;
 #endif
 
 // Special tag type used to denote some sentinel member. The semantics of the
