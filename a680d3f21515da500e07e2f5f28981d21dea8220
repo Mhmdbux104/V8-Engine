@@ -145,6 +145,29 @@
     },
     {
       "key": {
+        "uuid": "195339a9_6efb61f0",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-10T01:15:55Z",
+      "side": 1,
+      "message": "nit: does it really need to be exposed?",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "a680d3f21515da500e07e2f5f28981d21dea8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e7aaf0f_9d967f3a",
         "filename": "include/cppgc/visitor.h",
         "patchSetId": 2
