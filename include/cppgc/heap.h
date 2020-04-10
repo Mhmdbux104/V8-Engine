@@ -21,8 +21,11 @@ class V8_EXPORT Heap {
   virtual ~Heap() = default;
 
  private:
+  static bool IsHeapObjectAlive(const void* payload);
+
   Heap() = default;
 
+  friend class WeakCallbackInfo;
   friend class internal::Heap;
 };
 

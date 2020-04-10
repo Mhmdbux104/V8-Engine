@@ -10,9 +10,14 @@
 namespace cppgc {
 namespace internal {
 
-// Base visitor that is allowed to create a public cppgc::Visitor object.
+// Base visitor that is allowed to create a public cppgc::Visitor object and
+// use its internals.
 class VisitorBase : public cppgc::Visitor {
  public:
+  static WeakCallbackInfo CreateWeakCallbackInfo() {
+    return cppgc::Visitor::CreateWeakCallbackInfo();
+  }
+
   VisitorBase() = default;
 };
 
