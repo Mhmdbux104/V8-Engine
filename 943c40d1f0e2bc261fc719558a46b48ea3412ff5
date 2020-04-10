@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a481bd95_49fbcc98",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-10T12:31:51Z",
+      "side": 1,
+      "message": "It\u0027s a bit unfortunate that these things can\u0027t be moved to pointer-policies.h. The reason is that they require the Visitor definition, which eventually results in recursive includes. I\u0027m planning to reorganize pointer-policies.h into common-policies.h as soon as we have all pointer abstractions landed.",
+      "revId": "943c40d1f0e2bc261fc719558a46b48ea3412ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b20017d_df0a7932",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-10T12:31:51Z",
+      "side": 1,
+      "message": "Not fun fact: since actual heap implementation lives in src/, we need to defer this to the *.cc file, which means it can no longer be inlined.",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "revId": "943c40d1f0e2bc261fc719558a46b48ea3412ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
