@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba32aa7e_31b385ac",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3040,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-04-10T18:03:14Z",
+      "side": 1,
+      "message": "Would it be possible to centralize this so this can all be done through a helper function, to be consistent across the board? I can see why this case would be obvious to catch, but there are other instances of checking for IsPrefixedOpcode that will then return the wrong value. For example the one right below this for internal breakpoints, and the one above at :784, that uses prefixed_opcode() in function-body-decoder.h, which will also need to be fixed.",
+      "revId": "8ea5bec283168097213328234d4aeebaba1d3356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
