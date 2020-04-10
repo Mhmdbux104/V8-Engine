@@ -174,8 +174,15 @@ class V8_EXPORT_PRIVATE BytecodeIterator : public NON_EXPORTED_BASE(Decoder) {
 
   WasmOpcode prefixed_opcode() {
     byte prefix = read_u8<Decoder::kNoValidate>(pc_, "expected prefix");
-    byte index = read_u8<Decoder::kNoValidate>(pc_ + 1, "expected index");
-    return static_cast<WasmOpcode>(prefix << 8 | index);
+    if (prefix == kSimdPrefix) {
+      // SIMD opcodes can be multiple bytes
+      uint32_t len;
+      uint32_t index = read_u32v<Decoder::kNoValidate>(pc_ + 1, &len);
+      return static_cast<WasmOpcode>(prefix << 8 | index);
+    } else {
+      byte index = read_u8<Decoder::kNoValidate>(pc_ + 1, "expected index");
+      return static_cast<WasmOpcode>(prefix << 8 | index);
+    }
   }
 };
 

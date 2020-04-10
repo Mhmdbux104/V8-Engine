@@ -3038,13 +3038,16 @@ class ThreadImpl {
       byte orig = code->start[pc];
       WasmOpcode opcode = static_cast<WasmOpcode>(orig);
       if (WasmOpcodes::IsPrefixOpcode(opcode)) {
-        opcode = static_cast<WasmOpcode>(opcode << 8 | code->start[pc + 1]);
+        PrefixOpcodeIndex<Decoder::kNoValidate> idx(&decoder, &code->start[pc]);
+        opcode = idx.opcode;
+        len += idx.length;
       }
       if (V8_UNLIKELY(orig == kInternalBreakpoint)) {
         orig = code->orig_start[pc];
         if (WasmOpcodes::IsPrefixOpcode(static_cast<WasmOpcode>(orig))) {
-          opcode =
-              static_cast<WasmOpcode>(orig << 8 | code->orig_start[pc + 1]);
+          PrefixOpcodeIndex<Decoder::kNoValidate> idx(&decoder,
+                                                      &code->start[pc]);
+          opcode = idx.opcode;
         }
         if (SkipBreakpoint(code, pc)) {
           // skip breakpoint by switching on original code.
@@ -3656,7 +3659,6 @@ class ThreadImpl {
           break;
         }
         case kSimdPrefix: {
-          ++len;
           if (!ExecuteSimdOp(opcode, &decoder, code, pc, &len)) return;
           break;
         }
