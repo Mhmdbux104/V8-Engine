@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "feaa7fb9_fa3add32",
+        "filename": "src/builtins/finalization-registry.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-04-10T21:13:16Z",
+      "side": 1,
+      "message": "Fair enough. Any objections to not having a type alias?",
+      "parentUuid": "d6e778bb_8d255c10",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 42
+      },
+      "revId": "c4ce2636306f3bf2fa1efc0ce3866be66c45af36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3cc6d2f2_48147d09",
         "filename": "src/builtins/finalization-registry.tq",
         "patchSetId": 4
