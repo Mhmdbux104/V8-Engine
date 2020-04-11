@@ -309,8 +309,9 @@ class MultiMappedAllocator : public ArrayBufferAllocatorBase {
 v8::Platform* g_default_platform;
 std::unique_ptr<v8::Platform> g_platform;
 
-static Local<Value> Throw(Isolate* isolate, const char* message) {
-  return isolate->ThrowException(
+static void Throw(Isolate* isolate, const char* message) {
+  if (internal::FLAG_correctness_fuzzer_suppressions) return;
+  isolate->ThrowException(
       String::NewFromUtf8(isolate, message).ToLocalChecked());
 }
 
