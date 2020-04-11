@@ -732,8 +732,8 @@ class LiftoffCompiler {
     SLOW_DCHECK(__ ValidateCacheState());
     if (WasmOpcodes::IsPrefixOpcode(opcode) &&
         decoder->pc() + 1 < decoder->end()) {
-      byte op_index = *(decoder->pc() + 1);
-      opcode = static_cast<WasmOpcode>(opcode << 8 | op_index);
+      PrefixOpcodeIndex<Decoder::kNoValidate> idx(decoder, decoder->pc());
+      opcode = idx.opcode;
     }
     DEBUG_CODE_COMMENT(WasmOpcodes::OpcodeName(opcode));
 #endif
