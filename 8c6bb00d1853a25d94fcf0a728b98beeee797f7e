@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17007d42_eb464058",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-11T13:02:43Z",
+      "side": 1,
+      "message": "whitespace",
+      "range": {
+        "startLine": 43,
+        "startChar": 45,
+        "endLine": 43,
+        "endChar": 46
+      },
+      "revId": "8c6bb00d1853a25d94fcf0a728b98beeee797f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecb7690f_ff4404fb",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-11T13:02:43Z",
+      "side": 1,
+      "message": "*garbage collected* base classes?\n(similarly below for mixins)",
+      "range": {
+        "startLine": 49,
+        "startChar": 35,
+        "endLine": 49,
+        "endChar": 47
+      },
+      "revId": "8c6bb00d1853a25d94fcf0a728b98beeee797f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51f18cea_8e2aeee6",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-11T13:02:43Z",
+      "side": 1,
+      "message": "override",
+      "range": {
+        "startLine": 69,
+        "startChar": 40,
+        "endLine": 69,
+        "endChar": 41
+      },
+      "revId": "8c6bb00d1853a25d94fcf0a728b98beeee797f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b0452ec_a1bacb50",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-11T13:02:43Z",
+      "side": 1,
+      "message": "override?\n(we always override since mixins always have a default empty Trace)",
+      "range": {
+        "startLine": 90,
+        "startChar": 52,
+        "endLine": 90,
+        "endChar": 59
+      },
+      "revId": "8c6bb00d1853a25d94fcf0a728b98beeee797f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab9d7880_189cd795",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-11T13:02:43Z",
+      "side": 1,
+      "message": "of",
+      "range": {
+        "startLine": 118,
+        "startChar": 18,
+        "endLine": 118,
+        "endChar": 19
+      },
+      "revId": "8c6bb00d1853a25d94fcf0a728b98beeee797f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1921d49_facaa5ae",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-11T13:02:43Z",
+      "side": 1,
+      "message": "I would rephrase as \"Must be used by *garbage collected* types that use mixins\" to clarify that you shouldn\u0027t call it unless you also inherit from GarbageCollected.",
+      "range": {
+        "startLine": 130,
+        "startChar": 69,
+        "endLine": 131,
+        "endChar": 41
+      },
+      "revId": "8c6bb00d1853a25d94fcf0a728b98beeee797f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

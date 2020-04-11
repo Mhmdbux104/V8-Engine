@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b68b1a93_ff223b35",
+        "filename": "include/cppgc/allocation.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-11T13:02:43Z",
+      "side": 0,
+      "message": "I think this is still useful and would copy it over to the new doc",
+      "range": {
+        "startLine": 44,
+        "startChar": 68,
+        "endLine": 45,
+        "endChar": 44
+      },
+      "revId": "d5f07e76f802fe2854ee71ea62d14991464d50f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
