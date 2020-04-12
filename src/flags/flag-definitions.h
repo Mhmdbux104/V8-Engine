@@ -1013,6 +1013,7 @@ DEFINE_INT(stress_scavenge, 0,
            "percent of the new space capacity")
 DEFINE_IMPLICATION(fuzzer_gc_analysis, stress_marking)
 DEFINE_IMPLICATION(fuzzer_gc_analysis, stress_scavenge)
+DEFINE_BOOL(ignore_gc_fuzzing, false, "")
 
 // These flags will be removed after experiments. Do not rely on them.
 DEFINE_BOOL(gc_experiment_background_schedule, false,
