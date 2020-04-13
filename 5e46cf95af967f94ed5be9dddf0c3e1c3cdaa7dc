@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf49227c_c13437e8",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-13T12:39:07Z",
+      "side": 1,
+      "message": "nit: in modern C++, this would be \"uint64_t{0}\".",
+      "range": {
+        "startLine": 1679,
+        "startChar": 41,
+        "endLine": 1679,
+        "endChar": 65
+      },
+      "revId": "5e46cf95af967f94ed5be9dddf0c3e1c3cdaa7dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b0b841c_2ddd7fc4",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-13T12:39:07Z",
+      "side": 1,
+      "message": "What if dst \u003d\u003d src?",
+      "revId": "5e46cf95af967f94ed5be9dddf0c3e1c3cdaa7dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
