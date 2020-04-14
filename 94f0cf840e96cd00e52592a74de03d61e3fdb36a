@@ -16,6 +16,24 @@
       "revId": "94f0cf840e96cd00e52592a74de03d61e3fdb36a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58b11729_4b9d6ad8",
+        "filename": "src/snapshot/serializer-common.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2020-04-14T13:06:32Z",
+      "side": 1,
+      "message": "Sure, done! I don’t really know the background for Strings \u0026 Scripts here, but if you like, I can also update the comment with an explanation for those.",
+      "parentUuid": "2ec9f533_ce5b7247",
+      "revId": "94f0cf840e96cd00e52592a74de03d61e3fdb36a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
