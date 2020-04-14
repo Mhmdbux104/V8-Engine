@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ec9f533_ce5b7247",
+        "filename": "src/snapshot/serializer-common.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-14T11:22:59Z",
+      "side": 1,
+      "message": "Please add a short comment explaining why they cannot be deferred. (I know the explanation is missing for String,Script,JSTypedArray but we should do a better job of documenting this.)",
+      "revId": "94f0cf840e96cd00e52592a74de03d61e3fdb36a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
