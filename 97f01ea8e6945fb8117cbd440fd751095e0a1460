@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4fcae07c_acf8fc37",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-14T21:19:41Z",
+      "side": 1,
+      "message": "That\u0027s correct, Join() won\u0027t exceed max_concurrency. The DefaultJob impl will allow an extra worker, potentially going beyond platform_-\u003eNumberOfWorkerThreads() since the main thread is helping, but never exceeding max_concurrency.",
+      "parentUuid": "a5e5dc24_a8784bab",
+      "range": {
+        "startLine": 157,
+        "startChar": 15,
+        "endLine": 157,
+        "endChar": 19
+      },
+      "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "543c5427_af03b056",
         "filename": "include/v8-platform.h",
         "patchSetId": 9
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "c4ec9b8d_54b41d51",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-14T21:19:41Z",
+      "side": 1,
+      "message": "I can\u0027t think of a use case for this and would be happy to remove it since it\u0027s somewhat dangerous. Updated in latest patch.\ngab@ WDYT?",
+      "parentUuid": "7f3a74b0_adda7baf",
+      "range": {
+        "startLine": 170,
+        "startChar": 15,
+        "endLine": 170,
+        "endChar": 30
+      },
+      "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bf9f1296_86ca5489",
         "filename": "include/v8-platform.h",
         "patchSetId": 9
@@ -116,6 +164,30 @@
       "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8e2a049_788fea50",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-14T21:19:41Z",
+      "side": 1,
+      "message": "Done.\nAdded a few more restrictions.",
+      "parentUuid": "bf9f1296_86ca5489",
+      "range": {
+        "startLine": 197,
+        "startChar": 16,
+        "endLine": 197,
+        "endChar": 36
+      },
+      "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -142,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "cf385910_2f49c571",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-14T21:19:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8c2404c_a81dbb56",
+      "range": {
+        "startLine": 457,
+        "startChar": 5,
+        "endLine": 457,
+        "endChar": 46
+      },
+      "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40714035_f58d3d7b",
         "filename": "src/libplatform/default-job.cc",
         "patchSetId": 9
@@ -162,6 +258,30 @@
       "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30355613_4387f1d1",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-14T21:19:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40714035_f58d3d7b",
+      "range": {
+        "startLine": 21,
+        "startChar": 26,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -188,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "36cb5462_f0b6f497",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-14T21:19:41Z",
+      "side": 1,
+      "message": "Added comment. \nNote that WaitForParticipationOpportunityLockRequired() will wait for workers to return so we won\u0027t exceed max concurrency",
+      "parentUuid": "4bbcb6d7_694691cf",
+      "range": {
+        "startLine": 37,
+        "startChar": 7,
+        "endLine": 37,
+        "endChar": 14
+      },
+      "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83a592a5_e24f20a2",
         "filename": "src/libplatform/default-job.cc",
         "patchSetId": 9
@@ -208,6 +352,30 @@
       "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65648674_10f6a94b",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-14T21:19:41Z",
+      "side": 1,
+      "message": "The use case for this is max concurrency going up.\nI agree that posting tasks isn\u0027t strictly necessary here since (in theory) NotifyConcurrencyIncrease will be called.\n\nHowever:\n- Chrome impl re-enqueues the job after running. This effectively allows more workers. This impl of DidRunTask tries to reproduce similar behavior. \n- When using Worklist (from what I saw with blink marking), we tend to call NotifyConcurrencyIncrease() late, since we don\u0027t track new segments. DidRunTask is a good opportunity to span new workers sooner.\n\nAdded a comment.",
+      "parentUuid": "83a592a5_e24f20a2",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 61
+      },
+      "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -234,6 +402,30 @@
     },
     {
       "key": {
+        "uuid": "85cfa5cc_2564ec4e",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-14T21:19:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fec07583_84904d8d",
+      "range": {
+        "startLine": 104,
+        "startChar": 9,
+        "endLine": 104,
+        "endChar": 24
+      },
+      "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86ab5289_07aa720a",
         "filename": "src/libplatform/default-job.h",
         "patchSetId": 9
@@ -254,6 +446,30 @@
       "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8de16fb9_d2d036bd",
+        "filename": "src/libplatform/default-job.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-14T21:19:41Z",
+      "side": 1,
+      "message": "I\u0027ve been wondering about use cases for this. Finally found one!",
+      "parentUuid": "86ab5289_07aa720a",
+      "range": {
+        "startLine": 21,
+        "startChar": 18,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -280,6 +496,30 @@
     },
     {
       "key": {
+        "uuid": "26970de5_c8e6ade4",
+        "filename": "src/libplatform/default-job.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-14T21:19:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54dc7c2b_4cc2bf43",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 76
+      },
+      "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bfd5fc1_212b1e67",
         "filename": "src/libplatform/default-job.h",
         "patchSetId": 9
@@ -300,6 +540,30 @@
       "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c43b4a90_124e0eca",
+        "filename": "src/libplatform/default-job.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-14T21:19:41Z",
+      "side": 1,
+      "message": "I think this can actually be called here. I added it.",
+      "parentUuid": "8bfd5fc1_212b1e67",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 69
+      },
+      "revId": "97f01ea8e6945fb8117cbd440fd751095e0a1460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
