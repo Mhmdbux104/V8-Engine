@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d680cec_49085864",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-14T10:24:14Z",
+      "side": 1,
+      "message": "is this field ever used?",
+      "revId": "88f2645ddb951e4557cf41761c19c2a784614337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69446fc5_9a12b275",
+        "filename": "src/wasm/function-body-decoder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-14T10:24:14Z",
+      "side": 1,
+      "message": "nit: missing punctuation.",
+      "revId": "88f2645ddb951e4557cf41761c19c2a784614337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7bf817f_71db53cd",
+        "filename": "src/wasm/function-body-decoder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-14T10:24:14Z",
+      "side": 1,
+      "message": "nit: the style guide used to recommend against else after return, and we generally followed that advice.",
+      "revId": "88f2645ddb951e4557cf41761c19c2a784614337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
