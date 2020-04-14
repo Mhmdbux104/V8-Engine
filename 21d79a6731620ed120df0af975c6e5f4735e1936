@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa84878b_092ce088",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3017,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-14T16:08:58Z",
+      "side": 1,
+      "message": "Is this a debugging leftover?",
+      "revId": "21d79a6731620ed120df0af975c6e5f4735e1936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd0359d1_e56b1095",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-14T16:08:58Z",
+      "side": 1,
+      "message": "mright.left()",
+      "range": {
+        "startLine": 1246,
+        "startChar": 36,
+        "endLine": 1246,
+        "endChar": 49
+      },
+      "revId": "21d79a6731620ed120df0af975c6e5f4735e1936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68a71801_b31cfd6d",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1297,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-14T16:08:58Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 1297,
+        "startChar": 36,
+        "endLine": 1297,
+        "endChar": 49
+      },
+      "revId": "21d79a6731620ed120df0af975c6e5f4735e1936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b020a5b_c20ad80d",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-14T16:08:58Z",
+      "side": 1,
+      "message": "Please add a line in this file somewhere that the ShiftOutZeros kind means that the LHS of the shift is guaranteed to have only zeros in the bits that get shifted.",
+      "revId": "21d79a6731620ed120df0af975c6e5f4735e1936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dde7d58_025d0cc8",
+        "filename": "test/unittests/compiler/machine-operator-reducer-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-14T16:08:58Z",
+      "side": 1,
+      "message": "32",
+      "range": {
+        "startLine": 1063,
+        "startChar": 39,
+        "endLine": 1063,
+        "endChar": 41
+      },
+      "revId": "21d79a6731620ed120df0af975c6e5f4735e1936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab9aba85_d44e1f3d",
+        "filename": "test/unittests/compiler/machine-operator-reducer-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-14T16:08:58Z",
+      "side": 1,
+      "message": "Why not start at 0?",
+      "revId": "21d79a6731620ed120df0af975c6e5f4735e1936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c542c652_35109212",
+        "filename": "test/unittests/compiler/machine-operator-reducer-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-14T16:08:58Z",
+      "side": 1,
+      "message": "I think \u003e\u003e\u003e should be \u003e\u003e and \u003c\u003c should be \u003c\u003c\u003c, to match JS.",
+      "revId": "21d79a6731620ed120df0af975c6e5f4735e1936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "031c68a7_8b2fed2c",
+        "filename": "test/unittests/compiler/machine-operator-reducer-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-14T16:08:58Z",
+      "side": 1,
+      "message": "...ByZero makes more sense to me.",
+      "range": {
+        "startLine": 1091,
+        "startChar": 44,
+        "endLine": 1091,
+        "endChar": 57
+      },
+      "revId": "21d79a6731620ed120df0af975c6e5f4735e1936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
