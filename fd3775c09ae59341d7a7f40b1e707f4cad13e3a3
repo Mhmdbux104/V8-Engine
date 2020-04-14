@@ -34,6 +34,24 @@
       "revId": "fd3775c09ae59341d7a7f40b1e707f4cad13e3a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b29501d4_cf8e2e4e",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1428,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-04-14T11:50:26Z",
+      "side": 1,
+      "message": "Thanks Igor!. I added a comment and a TODO as discussed.",
+      "parentUuid": "49ed4aeb_fce2dcbb",
+      "revId": "fd3775c09ae59341d7a7f40b1e707f4cad13e3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
