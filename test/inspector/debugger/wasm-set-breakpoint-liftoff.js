@@ -83,7 +83,7 @@ Protocol.Debugger.onPaused(async msg => {
       var properties = await Protocol.Runtime.getProperties(
           {'objectId': scope.object.objectId});
       for (var value of properties.result.result) {
-        var value_str = await getScopeValues(value.value);
+        var value_str = await getScopeValues(value.name, value.value);
         InspectorTest.log('   ' + value.name + ': ' + value_str);
       }
     }
@@ -103,15 +103,32 @@ Protocol.Debugger.onPaused(async msg => {
   Protocol.Debugger.resume();
 });
 
-async function getScopeValues(value) {
-  if (value.type == 'object') {
-    let msg = await Protocol.Runtime.getProperties({objectId: value.objectId});
-    const printProperty = function(elem) {
-      return `"${elem.name}": ${elem.value.value} (${elem.value.type})`;
-    }
-    return msg.result.result.map(printProperty).join(', ');
+async function getScopeValues(name, value) {
+  if (value.type != 'object')
+    return `${value.value} (${value.type})`;
+
+  if (name == 'exports') return getExports(value);
+
+  let msg = await Protocol.Runtime.getProperties({objectId: value.objectId});
+  const printProperty = function(elem) {
+    if (elem.value) return `"${elem.name}": ${elem.value.value} (${elem.value.type})`;
   }
-  return value.value + ' (' + value.type + ')';
+  return msg.result.result.map(printProperty).join(', ');
+}
+
+async function getExports(value) {
+  let msg = await Protocol.Runtime.getProperties({objectId: value.objectId});
+  const elements = msg.result.result
+  let scopeValues = [];
+  for (let index = 0; elements[index].name == index; ++index) {
+    let arrayElem = await Protocol.Runtime.getProperties(
+      {objectId: elements[index].value.objectId});
+    const result = arrayElem.result.result;
+
+     // Log 'name' and 'kind' for each export entry.
+     scopeValues.push(`${result[0].value.value} (${result[1].value.value})`);
+  }
+  return scopeValues.join(', ');
 }
 
 (async function test() {
