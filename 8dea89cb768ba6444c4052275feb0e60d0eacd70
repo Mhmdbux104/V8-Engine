@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8109df90_cb529461",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1119620
+      },
+      "writtenOn": "2020-04-14T14:44:56Z",
+      "side": 1,
+      "message": "This is Ok because Move is a real `mov` here.\n\nFor register pairs, Move uses the stack, and these memory accesses would disrupt the ldrexd/strexd pair, but I can\u0027t see how that could happen by accident given that this explicitly uses separate kWasmI32 moves.",
+      "range": {
+        "startLine": 618,
+        "startChar": 0,
+        "endLine": 619,
+        "endChar": 39
+      },
+      "revId": "8dea89cb768ba6444c4052275feb0e60d0eacd70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
