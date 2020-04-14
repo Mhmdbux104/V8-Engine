@@ -16,6 +16,24 @@
       "revId": "31fd77808c06fbcdf2e0080b41c6c99e9f427562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "748d8342_b0ea2eca",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2066,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-04-14T15:46:07Z",
+      "side": 1,
+      "message": "Done. I wanted to preserve the first argument, which is used for error messages inside Pop, but it looks like your suggestion actually matches other uses of Pop.",
+      "parentUuid": "68f26f49_b80f6055",
+      "revId": "31fd77808c06fbcdf2e0080b41c6c99e9f427562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
