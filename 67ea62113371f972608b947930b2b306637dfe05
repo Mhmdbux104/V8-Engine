@@ -70,6 +70,41 @@
       "revId": "67ea62113371f972608b947930b2b306637dfe05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "484ceef6_2eaec987",
+        "filename": "src/heap/cppgc/page-memory.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-04-14T18:12:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cff7ef8_ad7b2de7",
+      "revId": "67ea62113371f972608b947930b2b306637dfe05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06f7022a_26b0659f",
+        "filename": "test/unittests/heap/cppgc/page-memory_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-04-14T18:12:52Z",
+      "side": 1,
+      "message": "Thank you, CL is uploaded. \n\nAnother question is, is there a reason PPC is supposed to return false?\n\nOur pLinux is returning false however AIX is returning true here.",
+      "revId": "67ea62113371f972608b947930b2b306637dfe05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
