@@ -22,6 +22,30 @@
       "revId": "73f5e9c524da63cba791e86adf995691e1de20ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1e6648d_6b9d974f",
+        "filename": "tools/clusterfuzz/v8_mock.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-04-14T07:48:01Z",
+      "side": 1,
+      "message": "I couldn\u0027t get any to repro. If you have one I\u0027d add those cases too. Otherwise I\u0027d wait for the fuzzers to become smart enough to run into these cases.",
+      "parentUuid": "96a95ad2_b416c763",
+      "range": {
+        "startLine": 28,
+        "startChar": 14,
+        "endLine": 28,
+        "endChar": 18
+      },
+      "revId": "73f5e9c524da63cba791e86adf995691e1de20ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
