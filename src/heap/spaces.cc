@@ -30,6 +30,7 @@
 #include "src/init/v8.h"
 #include "src/logging/counters.h"
 #include "src/objects/free-space-inl.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/sanitizer/msan.h"
@@ -2128,6 +2129,40 @@ bool PagedSpace::RefillLinearAllocationAreaFromFreeList(
   SetLinearAllocationArea(start, limit);
 
   return true;
+}
+
+AllocationResult PagedSpace::AllocateSynchronizedBackground(
+    size_t size_in_bytes, AllocationAlignment alignment,
+    AllocationOrigin origin) {
+  DCHECK_EQ(identity(), OLD_SPACE);
+  base::MutexGuard lock(&allocation_mutex_);
+
+  size_t new_node_size = 0;
+  FreeSpace new_node =
+      free_list_->Allocate(size_in_bytes, &new_node_size, origin);
+  if (new_node.is_null()) return AllocationResult::Retry(OLD_SPACE);
+  DCHECK_GE(new_node_size, size_in_bytes);
+
+  // The old-space-step might have finished sweeping and restarted marking.
+  // Verify that it did not turn the page of the new node into an evacuation
+  // candidate.
+  DCHECK(!MarkCompactCollector::IsOnEvacuationCandidate(new_node));
+
+  // Memory in the linear allocation area is counted as allocated.  We may free
+  // a little of this again immediately - see below.
+  Page* page = Page::FromHeapObject(new_node);
+  IncreaseAllocatedBytes(new_node_size, page);
+
+  Address start = new_node.address();
+  Address end = new_node.address() + new_node_size;
+  Address limit = ComputeLimit(start, end, size_in_bytes);
+  DCHECK_LE(limit, end);
+  DCHECK_LE(size_in_bytes, limit - start);
+  if (limit != end) {
+    Free(limit, end - limit, SpaceAccountingMode::kSpaceAccounted);
+  }
+
+  return AllocationResult(HeapObject::FromAddress(start));
 }
 
 #ifdef DEBUG
