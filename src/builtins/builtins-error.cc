@@ -9,6 +9,7 @@
 #include "src/execution/messages.h"
 #include "src/logging/counters.h"
 #include "src/objects/api-callbacks.h"
+#include "src/objects/js-aggregate-error-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/property-descriptor.h"
 
@@ -131,6 +132,34 @@ BUILTIN(MakeURIError) {
   return *ErrorUtils::MakeGenericError(isolate, constructor, template_index,
                                        undefined, undefined, undefined,
                                        SKIP_NONE);
+}
+
+// A helper function to be called when constructing AggregateError objects. This
+// takes care of the Error-related construction, e.g., stack traces.
+BUILTIN(ConstructAggregateErrorHelper) {
+  DCHECK(FLAG_harmony_promise_any);
+  HandleScope scope(isolate);
+  Handle<JSFunction> target =
+      Handle<JSFunction>::cast(args.atOrUndefined(isolate, 1));
+  Handle<Object> new_target = args.atOrUndefined(isolate, 2);
+  Handle<Object> message = args.atOrUndefined(isolate, 3);
+  DCHECK_EQ(*target, *isolate->aggregate_error_function());
+
+  FrameSkipMode mode = SKIP_FIRST;
+  Handle<Object> caller;
+
+  // When we're passed a JSFunction as new target, we can skip frames until that
+  // specific function is seen instead of unconditionally skipping the first
+  // frame.
+  if (new_target->IsJSFunction()) {
+    mode = SKIP_UNTIL_SEEN;
+    caller = new_target;
+  }
+
+  RETURN_RESULT_OR_FAILURE(
+      isolate,
+      ErrorUtils::Construct(isolate, target, new_target, message, mode, caller,
+                            ErrorUtils::StackTraceCollection::kDetailed));
 }
 
 }  // namespace internal
