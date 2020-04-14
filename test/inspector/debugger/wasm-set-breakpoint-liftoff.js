@@ -106,16 +106,33 @@ Protocol.Debugger.onPaused(async msg => {
 });
 
 async function getScopeValues(value) {
-  if (value.type == 'object') {
-    let msg = await Protocol.Runtime.getProperties({objectId: value.objectId});
+  if (value.type != 'object') {
+    return value.value + ' (' + value.type + ')';
+  }
+
+  let msg = await Protocol.Runtime.getProperties({objectId: value.objectId});
+  if (value.subtype == 'array') {
+    // Export scope
+    const elements = msg.result.result
+    let scopeValues = [];
+    for (let index = 0; elements[index].name == index; ++index) {
+      let arrayElem = await Protocol.Runtime.getProperties({objectId: elements[index].value.objectId});
+      const result = arrayElem.result.result;
+      if (result[0].name == 'name' && result[1].name == 'kind') {
+        scopeValues.push(`${arrayElem.result.result[0].value.value} (${arrayElem.result.result[1].value.value})`);
+      } else {
+        InspectorTest.log('Unexpected array element. Found:');
+        InspectorTest.logObject(result);
+      }
+    }
+    return scopeValues.join(', ');
+  } else {
     const printProperty = function(elem) {
-      return `"${elem.name}": ${elem.value.value} (${elem.value.type})`;
+      if (elem.value) return `"${elem.name}": ${elem.value.value} (${elem.value.type})`;
     }
     return msg.result.result.map(printProperty).join(', ');
   }
-  return value.value + ' (' + value.type + ')';
 }
-
 (async function test() {
   await Protocol.Debugger.enable();
   InspectorTest.log('Instantiating.');

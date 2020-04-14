@@ -2,10 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --debug-in-liftoff
+// Flags:   --expose-wasm --allow-natives-syntax
 
 let {session, contextGroup, Protocol} = InspectorTest.start(
     'Test retrieving scope information when pausing in wasm functions');
+
 session.setupScriptMap();
 Protocol.Debugger.enable();
 Protocol.Debugger.onPaused(printPauseLocationsAndContinue);
@@ -69,8 +70,10 @@ async function instantiateWasm() {
   utils.load('test/mjsunit/wasm/wasm-module-builder.js');
 
   var builder = new WasmModuleBuilder();
-  // Also add a global, so we have some global scope.
-  builder.addGlobal(kWasmI32, true);
+  // Add a few exports, to ensure that the exported entities are shown
+  builder.addGlobal(kWasmI32, true).exportAs("exported_global");
+  builder.addMemory(1,1).exportMemoryAs("exported_memory");
+  builder.addTable(kWasmAnyFunc, 0).exportAs("exported_table");
 
   // Add a function without breakpoint, to check that locals are shown
   // correctly in compiled code.
@@ -144,22 +147,41 @@ async function waitForWasmScripts() {
   return wasm_script_ids;
 }
 
-async function getScopeValues(value) {
-  if (value.type == 'object') {
-    let msg = await Protocol.Runtime.getProperties({objectId: value.objectId});
-    printIfFailure(msg);
-    const printProperty = function(elem) {
-      return `"${elem.name}": ${elem.value.value} (${elem.value.type})`;
-    }
-    return msg.result.result.map(printProperty).join(', ');
+async function getScopeValues(name, value) {
+  if (value.type != 'object') {
+    return value.value + ' (' + value.type + ')';
   }
-  return value.value + ' (' + value.type + ')';
+
+  if (name == 'exports') return getExports(value);
+  if (value.subtype == 'typedarray') return `${value.description}`;
+
+  let msg = await Protocol.Runtime.getProperties({objectId: value.objectId});
+  printIfFailure(msg);
+  const printProperty = function(elem) {
+    if (elem.value) return `"${elem.name}": ${elem.value.value} (${elem.value.type})`;
+  }
+  return msg.result.result.map(printProperty).join(', ');
+ }
+
+async function getExports(value) {
+  let msg = await Protocol.Runtime.getProperties({objectId: value.objectId});
+  printIfFailure(msg);
+  const elements = msg.result.result
+  let scopeValues = [];
+  for (let index = 0; elements[index].name == index; ++index) {
+    let arrayElem = await Protocol.Runtime.getProperties({objectId: elements[index].value.objectId});
+    const result = arrayElem.result.result;
+
+    // Logging 'name' and 'kind'
+    scopeValues.push(`${result[0].value.value} (${result[1].value.value})`);
+  }
+  return scopeValues.join(', ');
 }
 
 async function dumpScopeProperties(message) {
   printIfFailure(message);
   for (var value of message.result.result) {
-    var value_str = await getScopeValues(value.value);
-    InspectorTest.log('   ' + value.name + ': ' + value_str);
+    var value_str = await getScopeValues(value.name, value.value);
+    InspectorTest.log(`   ${value.name}: ${value_str}`);
   }
 }
