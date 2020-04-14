@@ -9,6 +9,7 @@
 #include "src/execution/messages.h"
 #include "src/logging/counters.h"
 #include "src/objects/api-callbacks.h"
+#include "src/objects/js-aggregate-error-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/property-descriptor.h"
 
@@ -131,6 +132,35 @@ BUILTIN(MakeURIError) {
   return *ErrorUtils::MakeGenericError(isolate, constructor, template_index,
                                        undefined, undefined, undefined,
                                        SKIP_NONE);
+}
+
+BUILTIN(ConstructAggregateError) {
+  DCHECK(FLAG_harmony_promise_any);
+  HandleScope scope(isolate);
+  // FIXME: is this correct? What about realms and stuff?
+  Handle<JSFunction> constructor = isolate->aggregate_error_function();
+  fprintf(stderr, "agg err ctor cpp\n");
+  args.target()->Print();
+  constructor->Print();
+  // new_target is passed as an explicit parameter, not via BuiltinArguments.
+  Handle<Object> new_target = args.atOrUndefined(isolate, 1);
+  Handle<Object> message = args.atOrUndefined(isolate, 2);
+
+  FrameSkipMode mode = SKIP_FIRST;
+  Handle<Object> caller;
+
+  // When we're passed a JSFunction as new target, we can skip frames until that
+  // specific function is seen instead of unconditionally skipping the first
+  // frame.
+  if (new_target->IsJSFunction()) {
+    mode = SKIP_UNTIL_SEEN;
+    caller = new_target;
+  }
+
+  RETURN_RESULT_OR_FAILURE(
+      isolate, ErrorUtils::Construct(
+                   isolate, constructor, new_target, message, mode, caller,
+                   ErrorUtils::StackTraceCollection::kDetailed));
 }
 
 }  // namespace internal
