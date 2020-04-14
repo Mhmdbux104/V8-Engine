@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96a95ad2_b416c763",
+        "filename": "tools/clusterfuzz/v8_mock.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-04-14T07:42:46Z",
+      "side": 1,
+      "message": "From what I see in the patch linked from the bug, TF also has special handling of 0.5, 2 and -2. Does any of those produce incorrect results too?",
+      "range": {
+        "startLine": 28,
+        "startChar": 14,
+        "endLine": 28,
+        "endChar": 18
+      },
+      "revId": "73f5e9c524da63cba791e86adf995691e1de20ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
