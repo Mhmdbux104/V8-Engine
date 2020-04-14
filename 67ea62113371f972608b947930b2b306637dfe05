@@ -34,6 +34,24 @@
       "revId": "67ea62113371f972608b947930b2b306637dfe05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81336b10_027344cc",
+        "filename": "src/heap/cppgc/page-memory.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-04-14T16:42:54Z",
+      "side": 1,
+      "message": "We will have to explicitly construct the std::pair, we had this issue before:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/1857552\n\nI can make a CL if you like.",
+      "parentUuid": "94d30a14_8f7fdc95",
+      "revId": "67ea62113371f972608b947930b2b306637dfe05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
