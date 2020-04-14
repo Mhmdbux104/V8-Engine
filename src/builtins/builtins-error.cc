@@ -9,6 +9,7 @@
 #include "src/execution/messages.h"
 #include "src/logging/counters.h"
 #include "src/objects/api-callbacks.h"
+#include "src/objects/js-aggregate-error-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/property-descriptor.h"
 
@@ -18,6 +19,8 @@ namespace internal {
 // ES6 section 19.5.1.1 Error ( message )
 BUILTIN(ErrorConstructor) {
   HandleScope scope(isolate);
+  fprintf(stderr, "ErrorConstructor\n");
+  args.new_target()->Print();
 
   FrameSkipMode mode = SKIP_FIRST;
   Handle<Object> caller;
@@ -132,6 +135,66 @@ BUILTIN(MakeURIError) {
                                        undefined, undefined, undefined,
                                        SKIP_NONE);
 }
+
+BUILTIN(ConstructAggregateError) {
+  HandleScope scope(isolate);
+  //Handle<JSFunction> constructor = isolate->aggregate_error_function();
+  fprintf(stderr, "ConstructAggregateError\n");
+  fprintf(stderr, "args length %d\n", args.length());
+  args.new_target()->Print();
+  args.receiver()->Print();
+  args.target()->Print();
+  return *isolate->factory()->undefined_value();
+}
+
+/*BUILTIN(MakeAggregateError) {
+  DCHECK(FLAG_harmony_promise_any);
+  HandleScope scope(isolate);
+  Handle<JSFunction> constructor = isolate->aggregate_error_function();
+  Handle<Object> undefined = isolate->factory()->undefined_value();
+  Handle<Object> errors_array = args.atOrUndefined(isolate, 1);
+  Handle<Object> message = args.atOrUndefined(isolate, 2);
+
+  Handle<JSAggregateError> error;
+
+  // Use TheHole to mean "default message"; Undefined is not suitable for this
+  // purpose, because the user might pass Undefined when calling "new
+  // AggregateError".
+  if (message->IsTheHole()) {
+    MessageTemplate template_index = MessageTemplate::kAllPromisesRejected;
+    error = Handle<JSAggregateError>::cast(ErrorUtils::MakeGenericError(
+        isolate, constructor, template_index, undefined, undefined, undefined,
+        SKIP_NONE));
+  } else {
+    error = Handle<JSAggregateError>::cast(
+        ErrorUtils::MakeGenericError(isolate, constructor, message, SKIP_NONE));
+  }
+  error->set_errors(*errors_array);
+  return *error;
+}*/
+
+/*BUILTIN(AggregateErrorConstructorCPP) {
+  HandleScope scope(isolate);
+
+  FrameSkipMode mode = SKIP_FIRST;
+  Handle<Object> caller;
+
+  // When we're passed a JSFunction as new target, we can skip frames until that
+  // specific function is seen instead of unconditionally skipping the first
+  // frame.
+  if (args.new_target()->IsJSFunction()) {
+    mode = SKIP_UNTIL_SEEN;
+    caller = args.new_target();
+  }
+
+  args.new_target()->Print();
+  RETURN_RESULT_OR_FAILURE(
+      isolate,
+      ErrorUtils::Construct(isolate, args.target(),
+                            Handle<Object>::cast(args.new_target()),
+                            args.atOrUndefined(isolate, 1), mode, caller,
+                            ErrorUtils::StackTraceCollection::kDetailed));
+}*/
 
 }  // namespace internal
 }  // namespace v8

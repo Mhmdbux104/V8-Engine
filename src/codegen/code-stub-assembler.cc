@@ -4900,6 +4900,12 @@ void CodeStubAssembler::CopyFixedArrayElements(
   Comment("] CopyFixedArrayElements");
 }
 
+TNode<JSAggregateError> CodeStubAssembler::HeapObjectToJSAggregateError(
+    TNode<HeapObject> heap_object, Label* fail) {
+  GotoIfNot(IsJSAggregateError(heap_object), fail);
+  return UncheckedCast<JSAggregateError>(heap_object);
+}
+
 TNode<FixedArray> CodeStubAssembler::HeapObjectToFixedArray(
     TNode<HeapObject> base, Label* cast_fail) {
   Label fixed_array(this);
@@ -4925,8 +4931,8 @@ void CodeStubAssembler::CopyPropertyArrayValues(TNode<HeapObject> from_array,
   bool needs_write_barrier = barrier_mode == UPDATE_WRITE_BARRIER;
 
   if (destroy_source == DestroySource::kNo) {
-    // PropertyArray may contain mutable HeapNumbers, which will be cloned on
-    // the heap, requiring a write barrier.
+    // PropertyArray may contain mutable HeapNumbers, which will be cloned
+    // on the heap, requiring a write barrier.
     needs_write_barrier = true;
   }
 
@@ -5114,8 +5120,8 @@ TNode<Float64T> CodeStubAssembler::TruncateTaggedToFloat64(
     // Load the current {value}.
     value = var_value.value();
 
-    // Convert {value} to Float64 if it is a number and convert it to a number
-    // otherwise.
+    // Convert {value} to Float64 if it is a number and convert it to a
+    // number otherwise.
     var_result = TryTaggedToFloat64(value, &if_valueisnotnumber);
     Goto(&done_loop);
 
@@ -5199,9 +5205,10 @@ void CodeStubAssembler::TaggedToWord32OrBigIntImpl(
     // Not HeapNumber (or BigInt if conversion == kToNumeric).
     {
       if (var_feedback != nullptr) {
-        // We do not require an Or with earlier feedback here because once we
-        // convert the value to a Numeric, we cannot reach this path. We can
-        // only reach this path on the first pass when the feedback is kNone.
+        // We do not require an Or with earlier feedback here because once
+        // we convert the value to a Numeric, we cannot reach this path.
+        // We can only reach this path on the first pass when the feedback
+        // is kNone.
         CSA_ASSERT(this, SmiEqual(var_feedback->value(),
                                   SmiConstant(BinaryOperationFeedback::kNone)));
       }
@@ -6044,6 +6051,11 @@ TNode<BoolT> CodeStubAssembler::IsJSArrayInstanceType(
   return InstanceTypeEqual(instance_type, JS_ARRAY_TYPE);
 }
 
+TNode<BoolT> CodeStubAssembler::IsJSAggregateError(
+    SloppyTNode<HeapObject> object) {
+  return HasInstanceType(object, JS_AGGREGATE_ERROR_TYPE);
+}
+
 TNode<BoolT> CodeStubAssembler::IsJSArray(SloppyTNode<HeapObject> object) {
   return IsJSArrayMap(LoadMap(object));
 }
@@ -6124,15 +6136,15 @@ TNode<BoolT> CodeStubAssembler::IsPromiseFulfillReactionJobTask(
   return HasInstanceType(object, PROMISE_FULFILL_REACTION_JOB_TASK_TYPE);
 }
 
-// This complicated check is due to elements oddities. If a smi array is empty
-// after Array.p.shift, it is replaced by the empty array constant. If it is
-// later filled with a double element, we try to grow it but pass in a double
-// elements kind. Usually this would cause a size mismatch (since the source
-// fixed array has HOLEY_ELEMENTS and destination has
+// This complicated check is due to elements oddities. If a smi array is
+// empty after Array.p.shift, it is replaced by the empty array constant.
+// If it is later filled with a double element, we try to grow it but pass
+// in a double elements kind. Usually this would cause a size mismatch
+// (since the source fixed array has HOLEY_ELEMENTS and destination has
 // HOLEY_DOUBLE_ELEMENTS), but we don't have to worry about it when the
 // source array is empty.
-// TODO(jgruber): It might we worth creating an empty_double_array constant to
-// simplify this case.
+// TODO(jgruber): It might we worth creating an empty_double_array
+// constant to simplify this case.
 TNode<BoolT> CodeStubAssembler::IsFixedArrayWithKindOrEmpty(
     SloppyTNode<FixedArrayBase> object, ElementsKind kind) {
   Label out(this);
@@ -6248,10 +6260,11 @@ TNode<BoolT> CodeStubAssembler::IsUniqueName(TNode<HeapObject> object) {
       [=] { return IsSymbolInstanceType(instance_type); });
 }
 
-// Semantics: guaranteed not to be an integer index (i.e. contains non-digit
-// characters, or is outside MAX_SAFE_INTEGER/size_t range). Note that for
-// non-TypedArray receivers, there are additional strings that must be treated
-// as named property keys, namely the range [0xFFFFFFFF, MAX_SAFE_INTEGER].
+// Semantics: guaranteed not to be an integer index (i.e. contains
+// non-digit characters, or is outside MAX_SAFE_INTEGER/size_t range).
+// Note that for non-TypedArray receivers, there are additional strings
+// that must be treated as named property keys, namely the range
+// [0xFFFFFFFF, MAX_SAFE_INTEGER].
 TNode<BoolT> CodeStubAssembler::IsUniqueNameNoIndex(TNode<HeapObject> object) {
   TNode<Uint16T> instance_type = LoadInstanceType(object);
   return Select<BoolT>(
@@ -6266,9 +6279,10 @@ TNode<BoolT> CodeStubAssembler::IsUniqueNameNoIndex(TNode<HeapObject> object) {
 // Semantics: {object} is a Symbol, or a String that doesn't have a cached
 // index. This returns {true} for strings containing representations of
 // integers in the range above 9999999 (per kMaxCachedArrayIndexLength)
-// and below MAX_SAFE_INTEGER. For CSA_ASSERTs ensuring correct usage, this is
-// better than no checking; and we don't have a good/fast way to accurately
-// check such strings for being within "array index" (uint32_t) range.
+// and below MAX_SAFE_INTEGER. For CSA_ASSERTs ensuring correct usage,
+// this is better than no checking; and we don't have a good/fast way to
+// accurately check such strings for being within "array index" (uint32_t)
+// range.
 TNode<BoolT> CodeStubAssembler::IsUniqueNameNoCachedIndex(
     TNode<HeapObject> object) {
   TNode<Uint16T> instance_type = LoadInstanceType(object);
@@ -6515,7 +6529,8 @@ TNode<BoolT> CodeStubAssembler::IsInteger(TNode<HeapNumber> number) {
   TNode<Float64T> number_value = LoadHeapNumberValue(number);
   // Truncate the value of {number} to an integer (or an infinity).
   TNode<Float64T> integer = Float64Trunc(number_value);
-  // Check if {number}s value matches the integer (ruling out the infinities).
+  // Check if {number}s value matches the integer (ruling out the
+  // infinities).
   return Float64Equal(Float64Sub(number_value, integer), Float64Constant(0.0));
 }
 
@@ -6605,8 +6620,8 @@ TNode<String> CodeStubAssembler::StringFromSingleCharCode(TNode<Int32T> code) {
     TNode<FixedArray> cache = SingleCharacterStringCacheConstant();
     TNode<IntPtrT> code_index = Signed(ChangeUint32ToWord(code));
 
-    // Check if we have an entry for the {code} in the single character string
-    // cache already.
+    // Check if we have an entry for the {code} in the single character
+    // string cache already.
     Label if_entryisundefined(this, Label::kDeferred),
         if_entryisnotundefined(this);
     TNode<Object> entry = UnsafeLoadFixedArrayElement(cache, code_index);
@@ -6614,7 +6629,8 @@ TNode<String> CodeStubAssembler::StringFromSingleCharCode(TNode<Int32T> code) {
 
     BIND(&if_entryisundefined);
     {
-      // Allocate a new SeqOneByteString for {code} and store it in the {cache}.
+      // Allocate a new SeqOneByteString for {code} and store it in the
+      // {cache}.
       TNode<String> result = AllocateSeqOneByteString(1);
       StoreNoWriteBarrier(
           MachineRepresentation::kWord8, result,
@@ -6855,7 +6871,8 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input,
     TNode<HeapObject> number_key_heap_object = CAST(number_key);
     GotoIfNot(IsHeapNumber(number_key_heap_object), bailout);
 
-    // Cache entry's key must match the heap number value we're looking for.
+    // Cache entry's key must match the heap number value we're looking
+    // for.
     TNode<Int32T> low_compare = LoadObjectField<Int32T>(
         number_key_heap_object, HeapNumber::kValueOffset);
     TNode<Int32T> high_compare = LoadObjectField<Int32T>(
@@ -6937,7 +6954,8 @@ TNode<Numeric> CodeStubAssembler::NonNumberToNumberOrNumeric(
 
     BIND(&if_inputisstring);
     {
-      // The {input} is a String, use the fast stub to convert it to a Number.
+      // The {input} is a String, use the fast stub to convert it to a
+      // Number.
       TNode<String> string_input = CAST(input);
       var_result = StringToNumber(string_input);
       Goto(&end);
@@ -6962,7 +6980,8 @@ TNode<Numeric> CodeStubAssembler::NonNumberToNumberOrNumeric(
 
     BIND(&if_inputisoddball);
     {
-      // The {input} is an Oddball, we just need to load the Number value of it.
+      // The {input} is an Oddball, we just need to load the Number value
+      // of it.
       var_result = LoadObjectField<Number>(input, Oddball::kToNumberOffset);
       Goto(&end);
     }
@@ -6970,8 +6989,9 @@ TNode<Numeric> CodeStubAssembler::NonNumberToNumberOrNumeric(
     BIND(&if_inputisreceiver);
     {
       CSA_ASSERT(this, Word32And(TaggedIsNotSmi(context), IsContext(context)));
-      // The {input} is a JSReceiver, we need to convert it to a Primitive first
-      // using the ToPrimitive type conversion, preferably yielding a Number.
+      // The {input} is a JSReceiver, we need to convert it to a Primitive
+      // first using the ToPrimitive type conversion, preferably yielding
+      // a Number.
       Callable callable = CodeFactory::NonPrimitiveToPrimitive(
           isolate(), ToPrimitiveHint::kNumber);
       TNode<Object> result = CallStub(callable, context, input);
@@ -6984,15 +7004,16 @@ TNode<Numeric> CodeStubAssembler::NonNumberToNumberOrNumeric(
 
       BIND(&if_done);
       {
-        // The ToPrimitive conversion already gave us a Number/Numeric, so we're
-        // done.
+        // The ToPrimitive conversion already gave us a Number/Numeric, so
+        // we're done.
         var_result = CAST(result);
         Goto(&end);
       }
 
       BIND(&if_notdone);
       {
-        // We now have a Primitive {result}, but it's not yet a Number/Numeric.
+        // We now have a Primitive {result}, but it's not yet a
+        // Number/Numeric.
         var_input = CAST(result);
         Goto(&loop);
       }
@@ -7001,12 +7022,11 @@ TNode<Numeric> CodeStubAssembler::NonNumberToNumberOrNumeric(
     BIND(&if_inputisother);
     {
       CSA_ASSERT(this, Word32And(TaggedIsNotSmi(context), IsContext(context)));
-      // The {input} is something else (e.g. Symbol), let the runtime figure
-      // out the correct exception.
-      // Note: We cannot tail call to the runtime here, as js-to-wasm
-      // trampolines also use this code currently, and they declare all
-      // outgoing parameters as untagged, while we would push a tagged
-      // object here.
+      // The {input} is something else (e.g. Symbol), let the runtime
+      // figure out the correct exception. Note: We cannot tail call to
+      // the runtime here, as js-to-wasm trampolines also use this code
+      // currently, and they declare all outgoing parameters as untagged,
+      // while we would push a tagged object here.
       auto function_id = mode == Object::Conversion::kToNumber
                              ? Runtime::kToNumber
                              : Runtime::kToNumeric;
@@ -7185,8 +7205,8 @@ TNode<Number> CodeStubAssembler::ToUint32(SloppyTNode<Context> context,
 
   // Early exit for positive smis.
   {
-    // TODO(jgruber): This branch and the recheck below can be removed once we
-    // have a ToNumber with multiple exits.
+    // TODO(jgruber): This branch and the recheck below can be removed
+    // once we have a ToNumber with multiple exits.
     Label next(this, Label::kDeferred);
     Branch(TaggedIsPositiveSmi(input), &out, &next);
     BIND(&next);
@@ -7250,7 +7270,8 @@ TNode<Number> CodeStubAssembler::ToUint32(SloppyTNode<Context> context,
       BIND(&next);
     }
 
-    // * Let int be the mathematical value that is the same sign as number and
+    // * Let int be the mathematical value that is the same sign as number
+    // and
     //   whose magnitude is floor(abs(number)).
     // * Let int32bit be int modulo 2^32.
     // * Return int32bit.
@@ -7381,8 +7402,8 @@ void CodeStubAssembler::IncrementCounter(StatsCounter* counter, int delta) {
     TNode<ExternalReference> counter_address =
         ExternalConstant(ExternalReference::Create(counter));
     // This operation has to be exactly 32-bit wide in case the external
-    // reference table redirects the counter to a uint32_t dummy_stats_counter_
-    // field.
+    // reference table redirects the counter to a uint32_t
+    // dummy_stats_counter_ field.
     TNode<Int32T> value = Load<Int32T>(counter_address);
     value = Int32Add(value, Int32Constant(delta));
     StoreNoWriteBarrier(MachineRepresentation::kWord32, counter_address, value);
@@ -7395,8 +7416,8 @@ void CodeStubAssembler::DecrementCounter(StatsCounter* counter, int delta) {
     TNode<ExternalReference> counter_address =
         ExternalConstant(ExternalReference::Create(counter));
     // This operation has to be exactly 32-bit wide in case the external
-    // reference table redirects the counter to a uint32_t dummy_stats_counter_
-    // field.
+    // reference table redirects the counter to a uint32_t
+    // dummy_stats_counter_ field.
     TNode<Int32T> value = Load<Int32T>(counter_address);
     value = Int32Sub(value, Int32Constant(delta));
     StoreNoWriteBarrier(MachineRepresentation::kWord32, counter_address, value);
@@ -7462,8 +7483,9 @@ void CodeStubAssembler::TryToName(SloppyTNode<Object> key, Label* if_keyisindex,
       TNode<Uint32T> hash = LoadNameHashField(CAST(key));
       GotoIf(IsClearWord32(hash, Name::kDoesNotContainCachedArrayIndexMask),
              &if_has_cached_index);
-      // No cached array index. If the string knows that it contains an index,
-      // then it must be an uncacheable index. Handle this case in the runtime.
+      // No cached array index. If the string knows that it contains an
+      // index, then it must be an uncacheable index. Handle this case in
+      // the runtime.
       GotoIf(IsClearWord32(hash, Name::kIsNotIntegerIndexMask), if_bailout);
 
       GotoIf(InstanceTypeEqual(var_instance_type.value(), THIN_STRING_TYPE),
@@ -7893,7 +7915,8 @@ void CodeStubAssembler::InsertEntry<NameDictionary>(
   PropertyDetails d(kData, NONE, PropertyCellType::kNoCell);
   enum_index =
       SmiShl(enum_index, PropertyDetails::DictionaryStorageField::kShift);
-  // We OR over the actual index below, so we expect the initial value to be 0.
+  // We OR over the actual index below, so we expect the initial value to
+  // be 0.
   DCHECK_EQ(0, d.dictionary_index());
   TVARIABLE(Smi, var_details, SmiOr(SmiConstant(d.AsSmi()), enum_index));
 
@@ -7930,7 +7953,8 @@ void CodeStubAssembler::Add(TNode<Dictionary> dictionary, TNode<Name> key,
   // But that's OK here because it's only used for a comparison.
   TNode<Smi> required_capacity_pseudo_smi = SmiAdd(new_nof, SmiShr(new_nof, 1));
   GotoIf(SmiBelow(capacity, required_capacity_pseudo_smi), bailout);
-  // Require rehashing if more than 50% of free elements are deleted elements.
+  // Require rehashing if more than 50% of free elements are deleted
+  // elements.
   TNode<Smi> deleted = GetNumberOfDeletedElements<Dictionary>(dictionary);
   CSA_ASSERT(this, SmiAbove(capacity, new_nof));
   TNode<Smi> half_of_free_elements = SmiShr(SmiSub(capacity, new_nof), 1);
@@ -8091,7 +8115,8 @@ void CodeStubAssembler::LookupBinary(TNode<Name> unique_name,
   Goto(&binary_loop);
   BIND(&binary_loop);
   {
-    // mid = low + (high - low) / 2 (to avoid overflow in "(low + high) / 2").
+    // mid = low + (high - low) / 2 (to avoid overflow in "(low + high) /
+    // 2").
     TNode<Uint32T> mid = Unsigned(
         Int32Add(var_low.value(),
                  Word32Shr(Int32Sub(var_high.value(), var_low.value()), 1)));
@@ -8192,11 +8217,11 @@ void CodeStubAssembler::ForEachEnumerableOwnProperty(
           Branch(IsSymbol(next_key), &if_symbol, &if_string);
           BIND(&if_symbol);
           {
-            // Process symbol property when |var_is_symbol_processing_loop| is
-            // true.
+            // Process symbol property when
+            // |var_is_symbol_processing_loop| is true.
             GotoIf(var_is_symbol_processing_loop.value(), &if_name_ok);
-            // First iteration need to calculate smaller range for processing
-            // symbols
+            // First iteration need to calculate smaller range for
+            // processing symbols
             Label if_first_symbol(this);
             // var_end_key_index is still inclusive at this point.
             var_end_key_index = descriptor_key_index;
@@ -8211,8 +8236,8 @@ void CodeStubAssembler::ForEachEnumerableOwnProperty(
           BIND(&if_string);
           {
             CSA_ASSERT(this, IsString(next_key));
-            // Process string property when |var_is_symbol_processing_loop| is
-            // false.
+            // Process string property when
+            // |var_is_symbol_processing_loop| is false.
             Branch(var_is_symbol_processing_loop.value(), &next_iteration,
                    &if_name_ok);
           }
@@ -8231,8 +8256,8 @@ void CodeStubAssembler::ForEachEnumerableOwnProperty(
           Branch(var_stable.value(), &if_stable, &if_not_stable);
           BIND(&if_stable);
           {
-            // Directly decode from the descriptor array if |object| did not
-            // change shape.
+            // Directly decode from the descriptor array if |object| did
+            // not change shape.
             var_map = map;
             var_meta_storage = var_descriptors.value();
             var_entry = Signed(descriptor_key_index);
@@ -8241,8 +8266,8 @@ void CodeStubAssembler::ForEachEnumerableOwnProperty(
           BIND(&if_not_stable);
           {
             // If the map did change, do a slower lookup. We are still
-            // guaranteed that the object has a simple shape, and that the key
-            // is a name.
+            // guaranteed that the object has a simple shape, and that the
+            // key is a name.
             var_map = LoadMap(object);
             TryLookupPropertyInSimpleObject(
                 object, var_map.value(), next_key, &if_found_fast,
@@ -8299,13 +8324,14 @@ void CodeStubAssembler::ForEachEnumerableOwnProperty(
             BIND(&callback);
             body(next_key, var_value.value());
 
-            // Check if |object| is still stable, i.e. the descriptors in the
-            // preloaded |descriptors| are still the same modulo in-place
-            // representation changes.
+            // Check if |object| is still stable, i.e. the descriptors in
+            // the preloaded |descriptors| are still the same modulo
+            // in-place representation changes.
             GotoIfNot(var_stable.value(), &next_iteration);
             var_stable = TaggedEqual(LoadMap(object), map);
-            // Reload the descriptors just in case the actual array changed, and
-            // any of the field representations changed in-place.
+            // Reload the descriptors just in case the actual array
+            // changed, and any of the field representations changed
+            // in-place.
             var_descriptors = LoadMapDescriptors(map);
 
             Goto(&next_iteration);
@@ -8321,8 +8347,8 @@ void CodeStubAssembler::ForEachEnumerableOwnProperty(
     GotoIfNot(var_has_symbol.value(), &done);
     // All string properties are processed, now process symbol properties.
     var_is_symbol_processing_loop = Int32TrueConstant();
-    // Add DescriptorArray::kEntrySize to make the var_end_key_index exclusive
-    // as BuildFastLoop() expects.
+    // Add DescriptorArray::kEntrySize to make the var_end_key_index
+    // exclusive as BuildFastLoop() expects.
     Increment(&var_end_key_index, DescriptorArray::kEntrySize);
     Goto(&descriptor_array_loop);
 
@@ -8698,9 +8724,9 @@ void CodeStubAssembler::LoadPropertyFromGlobalDictionary(
   Comment("] LoadPropertyFromGlobalDictionary");
 }
 
-// |value| is the property backing store's contents, which is either a value
-// or an accessor pair, as specified by |details|.
-// Returns either the original value, or the result of the getter call.
+// |value| is the property backing store's contents, which is either a
+// value or an accessor pair, as specified by |details|. Returns either
+// the original value, or the result of the getter call.
 TNode<Object> CodeStubAssembler::CallGetterIfAccessor(
     TNode<Object> value, TNode<Uint32T> details, TNode<Context> context,
     TNode<Object> receiver, Label* if_bailout, GetOwnPropertyMode mode) {
@@ -8798,8 +8824,8 @@ TNode<Object> CodeStubAssembler::CallGetterIfAccessor(
     // JSPrimitiveWrapper AccessorInfo case.
     BIND(&if_wrapper);
     {
-      // We only deal with the "length" accessor on JSPrimitiveWrapper string
-      // wrappers.
+      // We only deal with the "length" accessor on JSPrimitiveWrapper
+      // string wrappers.
       GotoIfNot(IsLengthString(
                     LoadObjectField(accessor_info, AccessorInfo::kNameOffset)),
                 if_bailout);
@@ -9049,8 +9075,8 @@ void CodeStubAssembler::BranchIfMaybeSpecialIndex(TNode<String> name_string,
   GotoIf(SmiGreaterThan(string_length, SmiConstant(kBufferSize)),
          if_not_special_index);
 
-  // If the first character of name is not a digit or '-', or we can't match it
-  // to Infinity or NaN, then this is not a special index.
+  // If the first character of name is not a digit or '-', or we can't
+  // match it to Infinity or NaN, then this is not a special index.
   TNode<Int32T> first_char = StringCharCodeAt(name_string, UintPtrConstant(0));
   // If the name starts with '-', it can be a negative index.
   GotoIf(Word32Equal(first_char, Int32Constant('-')), if_maybe_special_index);
@@ -9058,8 +9084,8 @@ void CodeStubAssembler::BranchIfMaybeSpecialIndex(TNode<String> name_string,
   GotoIf(Word32Equal(first_char, Int32Constant('I')), if_maybe_special_index);
   // If the name starts with 'N', it can be "NaN".
   GotoIf(Word32Equal(first_char, Int32Constant('N')), if_maybe_special_index);
-  // Finally, if the first character is not a digit either, then we are sure
-  // that the name is not a special index.
+  // Finally, if the first character is not a digit either, then we are
+  // sure that the name is not a special index.
   GotoIf(Uint32LessThan(first_char, Int32Constant('0')), if_not_special_index);
   GotoIf(Uint32LessThan(Int32Constant('9'), first_char), if_not_special_index);
   Goto(if_maybe_special_index);
@@ -9182,7 +9208,8 @@ TNode<Oddball> CodeStubAssembler::HasInPrototypeChain(TNode<Context> context,
   Goto(&loop);
   BIND(&loop);
   {
-    // Check if we can determine the prototype directly from the {object_map}.
+    // Check if we can determine the prototype directly from the
+    // {object_map}.
     Label if_objectisdirect(this), if_objectisspecial(this, Label::kDeferred);
     TNode<Map> object_map = var_object_map.value();
     TNode<Uint16T> object_instance_type = LoadMapInstanceType(object_map);
@@ -9190,8 +9217,9 @@ TNode<Oddball> CodeStubAssembler::HasInPrototypeChain(TNode<Context> context,
            &if_objectisspecial, &if_objectisdirect);
     BIND(&if_objectisspecial);
     {
-      // The {object_map} is a special receiver map or a primitive map, check
-      // if we need to use the if_objectisspecial path in the runtime.
+      // The {object_map} is a special receiver map or a primitive map,
+      // check if we need to use the if_objectisspecial path in the
+      // runtime.
       GotoIf(InstanceTypeEqual(object_instance_type, JS_PROXY_TYPE),
              &return_runtime);
       TNode<Int32T> object_bitfield = LoadMapBitField(object_map);
@@ -9275,8 +9303,8 @@ TNode<Oddball> CodeStubAssembler::OrdinaryHasInstance(
       Goto(&walk_prototype_chain);
 
       BIND(&no_initial_map);
-      // {callable_prototype} is the hole if the "prototype" property hasn't
-      // been requested so far.
+      // {callable_prototype} is the hole if the "prototype" property
+      // hasn't been requested so far.
       Branch(TaggedEqual(callable_prototype, TheHoleConstant()),
              &return_runtime, &walk_prototype_chain);
 
@@ -9284,7 +9312,8 @@ TNode<Oddball> CodeStubAssembler::OrdinaryHasInstance(
       callable_prototype = var_callable_prototype.value();
     }
 
-    // Loop through the prototype chain looking for the {callable} prototype.
+    // Loop through the prototype chain looking for the {callable}
+    // prototype.
     var_result = HasInPrototypeChain(context, object, callable_prototype);
     Goto(&return_result);
   }
@@ -9553,8 +9582,8 @@ TNode<IntPtrT> CodeStubAssembler::TryToIntptr(
     GotoIfNot(Float64Equal(value, RoundIntPtrToFloat64(int_value)),
               if_not_intptr);
 #if V8_TARGET_ARCH_64_BIT
-    // We can't rely on Is64() alone because 32-bit compilers rightly complain
-    // about kMaxSafeIntegerUint64 not fitting into an intptr_t.
+    // We can't rely on Is64() alone because 32-bit compilers rightly
+    // complain about kMaxSafeIntegerUint64 not fitting into an intptr_t.
     DCHECK(Is64());
     // TODO(jkummerow): Investigate whether we can drop support for
     // negative indices.
@@ -9829,7 +9858,8 @@ void CodeStubAssembler::EmitElementStore(
     GotoIf(IsFixedCOWArrayMap(LoadMap(elements)), bailout);
   }
 
-  // TODO(ishell): introduce TryToIntPtrOrSmi() and use OptimalParameterMode().
+  // TODO(ishell): introduce TryToIntPtrOrSmi() and use
+  // OptimalParameterMode().
   ParameterMode parameter_mode = INTPTR_PARAMETERS;
   TNode<IntPtrT> intptr_key = TryToIntptr(key, bailout);
 
@@ -9839,8 +9869,8 @@ void CodeStubAssembler::EmitElementStore(
   if (IsTypedArrayElementsKind(elements_kind)) {
     Label done(this), update_value_and_bailout(this, Label::kDeferred);
 
-    // IntegerIndexedElementSet converts value to a Number/BigInt prior to the
-    // bounds check.
+    // IntegerIndexedElementSet converts value to a Number/BigInt prior to
+    // the bounds check.
     converted_value =
         PrepareValueForWriteToTypedArray(value, elements_kind, context);
     TNode<JSTypedArray> typed_array = CAST(object);
@@ -9876,13 +9906,14 @@ void CodeStubAssembler::EmitElementStore(
     Goto(&done);
 
     BIND(&update_value_and_bailout);
-    // We already prepared the incoming value for storing into a typed array.
-    // This might involve calling ToNumber in some cases. We shouldn't call
-    // ToNumber again in the runtime so pass the converted value to the runtime.
-    // The prepared value is an untagged value. Convert it to a tagged value
-    // to pass it to runtime. It is not possible to do the detached buffer check
-    // before we prepare the value, since ToNumber can detach the ArrayBuffer.
-    // The spec specifies the order of these operations.
+    // We already prepared the incoming value for storing into a typed
+    // array. This might involve calling ToNumber in some cases. We
+    // shouldn't call ToNumber again in the runtime so pass the converted
+    // value to the runtime. The prepared value is an untagged value.
+    // Convert it to a tagged value to pass it to runtime. It is not
+    // possible to do the detached buffer check before we prepare the
+    // value, since ToNumber can detach the ArrayBuffer. The spec
+    // specifies the order of these operations.
     if (maybe_converted_value != nullptr) {
       switch (elements_kind) {
         case UINT8_ELEMENTS:
@@ -9949,9 +9980,9 @@ void CodeStubAssembler::EmitElementStore(
          IsSealedElementsKind(elements_kind) ||
          IsNonextensibleElementsKind(elements_kind));
 
-  // In case value is stored into a fast smi array, assure that the value is
-  // a smi before manipulating the backing store. Otherwise the backing store
-  // may be left in an invalid state.
+  // In case value is stored into a fast smi array, assure that the value
+  // is a smi before manipulating the backing store. Otherwise the backing
+  // store may be left in an invalid state.
   if (IsSmiElementsKind(elements_kind)) {
     GotoIfNot(TaggedIsSmi(value), bailout);
   } else if (IsDoubleElementsKind(elements_kind)) {
@@ -10149,8 +10180,8 @@ void CodeStubAssembler::TrapAllocationMemento(TNode<JSObject> object,
                        IntPtrConstant(MemoryChunk::kIsInYoungGenerationMask)),
                IntPtrConstant(0)),
            &no_memento_found);
-    // TODO(ulan): Support allocation memento for a large object by allocating
-    // additional word for the memento after the large object.
+    // TODO(ulan): Support allocation memento for a large object by
+    // allocating additional word for the memento after the large object.
     GotoIf(WordNotEqual(WordAnd(page_flags,
                                 IntPtrConstant(MemoryChunk::kIsLargePageMask)),
                         IntPtrConstant(0)),
@@ -10168,14 +10199,14 @@ void CodeStubAssembler::TrapAllocationMemento(TNode<JSObject> object,
   // potential memento object is on the same page as the current top.
   GotoIf(WordEqual(memento_last_word_page, new_space_top_page), &top_check);
 
-  // The object is on a different page than allocation top. Bail out if the
-  // object sits on the page boundary as no memento can follow and we cannot
-  // touch the memory following it.
+  // The object is on a different page than allocation top. Bail out if
+  // the object sits on the page boundary as no memento can follow and we
+  // cannot touch the memory following it.
   Branch(WordEqual(object_page, memento_last_word_page), &map_check,
          &no_memento_found);
 
-  // If top is on the same page as the current object, we need to check whether
-  // we are below top.
+  // If top is on the same page as the current object, we need to check
+  // whether we are below top.
   BIND(&top_check);
   {
     Branch(UintPtrGreaterThanOrEqual(memento_last_word, new_space_top),
@@ -10231,11 +10262,12 @@ TNode<AllocationSite> CodeStubAssembler::CreateAllocationSiteInFeedbackVector(
   TNode<Object> next_site =
       LoadBufferObject(ReinterpretCast<RawPtrT>(site_list), 0);
 
-  // TODO(mvstanton): This is a store to a weak pointer, which we may want to
-  // mark as such in order to skip the write barrier, once we have a unified
-  // system for weakness. For now we decided to keep it like this because having
-  // an initial write barrier backed store makes this pointer strong until the
-  // next GC, and allocation sites are designed to survive several GCs anyway.
+  // TODO(mvstanton): This is a store to a weak pointer, which we may want
+  // to mark as such in order to skip the write barrier, once we have a
+  // unified system for weakness. For now we decided to keep it like this
+  // because having an initial write barrier backed store makes this
+  // pointer strong until the next GC, and allocation sites are designed
+  // to survive several GCs anyway.
   StoreObjectField(site, AllocationSite::kWeakNextOffset, next_site);
   StoreFullTaggedNoWriteBarrier(site_list, site);
 
@@ -10293,13 +10325,13 @@ TNode<TIndex> CodeStubAssembler::BuildFastLoop(const VariableList& vars,
   vars_copy.push_back(&var);
   Label loop(this, vars_copy);
   Label after_loop(this);
-  // Introduce an explicit second check of the termination condition before the
-  // loop that helps turbofan generate better code. If there's only a single
-  // check, then the CodeStubAssembler forces it to be at the beginning of the
-  // loop requiring a backwards branch at the end of the loop (it's not possible
-  // to force the loop header check at the end of the loop and branch forward to
-  // it from the pre-header). The extra branch is slower in the case that the
-  // loop actually iterates.
+  // Introduce an explicit second check of the termination condition
+  // before the loop that helps turbofan generate better code. If there's
+  // only a single check, then the CodeStubAssembler forces it to be at
+  // the beginning of the loop requiring a backwards branch at the end of
+  // the loop (it's not possible to force the loop header check at the end
+  // of the loop and branch forward to it from the pre-header). The extra
+  // branch is slower in the case that the loop actually iterates.
   TNode<BoolT> first_check = IntPtrOrSmiEqual(var.value(), end_index);
   int32_t first_check_val;
   if (ToInt32Constant(first_check, &first_check_val)) {
@@ -10543,14 +10575,14 @@ TNode<Oddball> CodeStubAssembler::RelationalComparison(
   TVARIABLE(Float64T, var_left_float);
   TVARIABLE(Float64T, var_right_float);
 
-  // We might need to loop several times due to ToPrimitive and/or ToNumeric
-  // conversions.
+  // We might need to loop several times due to ToPrimitive and/or
+  // ToNumeric conversions.
   TVARIABLE(Object, var_left, left);
   TVARIABLE(Object, var_right, right);
   VariableList loop_variable_list({&var_left, &var_right}, zone());
   if (var_type_feedback != nullptr) {
-    // Initialize the type feedback to None. The current feedback is combined
-    // with the previous feedback.
+    // Initialize the type feedback to None. The current feedback is
+    // combined with the previous feedback.
     *var_type_feedback = SmiConstant(CompareOperationFeedback::kNone);
     loop_variable_list.push_back(var_type_feedback);
   }
@@ -10671,8 +10703,8 @@ TNode<Oddball> CodeStubAssembler::RelationalComparison(
           OverwriteFeedback(var_type_feedback, CompareOperationFeedback::kAny);
           // Convert {left} to a Numeric; we don't need to perform the
           // dedicated ToPrimitive(left, hint Number) operation, as the
-          // ToNumeric(left) will by itself already invoke ToPrimitive with
-          // a Number hint.
+          // ToNumeric(left) will by itself already invoke ToPrimitive
+          // with a Number hint.
           var_left = CallBuiltin(Builtins::kNonNumberToNumeric, context, left);
           Goto(&loop);
         }
@@ -10726,8 +10758,8 @@ TNode<Oddball> CodeStubAssembler::RelationalComparison(
                               CompareOperationFeedback::kAny);
             // Convert {right} to a Numeric; we don't need to perform
             // dedicated ToPrimitive(right, hint Number) operation, as the
-            // ToNumeric(right) will by itself already invoke ToPrimitive with
-            // a Number hint.
+            // ToNumeric(right) will by itself already invoke ToPrimitive
+            // with a Number hint.
             var_right =
                 CallBuiltin(Builtins::kNonNumberToNumeric, context, right);
             Goto(&loop);
@@ -10781,8 +10813,8 @@ TNode<Oddball> CodeStubAssembler::RelationalComparison(
                               CompareOperationFeedback::kAny);
             // Convert {right} to a Numeric; we don't need to perform
             // dedicated ToPrimitive(right, hint Number) operation, as the
-            // ToNumeric(right) will by itself already invoke ToPrimitive with
-            // a Number hint.
+            // ToNumeric(right) will by itself already invoke ToPrimitive
+            // with a Number hint.
             var_right =
                 CallBuiltin(Builtins::kNonNumberToNumeric, context, right);
             Goto(&loop);
@@ -10823,9 +10855,9 @@ TNode<Oddball> CodeStubAssembler::RelationalComparison(
           {
             OverwriteFeedback(var_type_feedback,
                               CompareOperationFeedback::kAny);
-            // {left} is a String, while {right} isn't. Check if {right} is
-            // a BigInt, otherwise call ToPrimitive(right, hint Number) if
-            // {right} is a receiver, or ToNumeric(left) and then
+            // {left} is a String, while {right} isn't. Check if {right}
+            // is a BigInt, otherwise call ToPrimitive(right, hint Number)
+            // if {right} is a receiver, or ToNumeric(left) and then
             // ToNumeric(right) in the other cases.
             STATIC_ASSERT(LAST_JS_RECEIVER_TYPE == LAST_TYPE);
             Label if_right_bigint(this),
@@ -10859,11 +10891,12 @@ TNode<Oddball> CodeStubAssembler::RelationalComparison(
 
         BIND(&if_left_other);
         {
-          // {left} is neither a Numeric nor a String, and {right} is not a Smi.
+          // {left} is neither a Numeric nor a String, and {right} is not
+          // a Smi.
           if (var_type_feedback != nullptr) {
             // Collect NumberOrOddball feedback if {left} is an Oddball
-            // and {right} is either a HeapNumber or Oddball. Otherwise collect
-            // Any feedback.
+            // and {right} is either a HeapNumber or Oddball. Otherwise
+            // collect Any feedback.
             Label collect_any_feedback(this), collect_oddball_feedback(this),
                 collect_feedback_done(this);
             GotoIfNot(InstanceTypeEqual(left_instance_type, ODDBALL_TYPE),
@@ -10972,9 +11005,10 @@ TNode<Smi> CodeStubAssembler::CollectFeedbackForString(
 void CodeStubAssembler::GenerateEqual_Same(SloppyTNode<Object> value,
                                            Label* if_equal, Label* if_notequal,
                                            TVariable<Smi>* var_type_feedback) {
-  // In case of abstract or strict equality checks, we need additional checks
-  // for NaN values because they are not considered equal, even if both the
-  // left and the right hand side reference exactly the same value.
+  // In case of abstract or strict equality checks, we need additional
+  // checks for NaN values because they are not considered equal, even if
+  // both the left and the right hand side reference exactly the same
+  // value.
 
   Label if_smi(this), if_heapnumber(this);
   GotoIf(TaggedIsSmi(value), &if_smi);
@@ -11076,12 +11110,12 @@ TNode<Oddball> CodeStubAssembler::Equal(SloppyTNode<Object> left,
   TVARIABLE(Float64T, var_left_float);
   TVARIABLE(Float64T, var_right_float);
 
-  // We can avoid code duplication by exploiting the fact that abstract equality
-  // is symmetric.
+  // We can avoid code duplication by exploiting the fact that abstract
+  // equality is symmetric.
   Label use_symmetry(this);
 
-  // We might need to loop several times due to ToPrimitive and/or ToNumber
-  // conversions.
+  // We might need to loop several times due to ToPrimitive and/or
+  // ToNumber conversions.
   TVARIABLE(Object, var_left, left);
   TVARIABLE(Object, var_right, right);
   VariableList loop_variable_list({&var_left, &var_right}, zone());
@@ -11101,8 +11135,8 @@ TNode<Oddball> CodeStubAssembler::Equal(SloppyTNode<Object> left,
     Label if_notsame(this);
     GotoIf(TaggedNotEqual(left, right), &if_notsame);
     {
-      // {left} and {right} reference the exact same value, yet we need special
-      // treatment for HeapNumber, as NaN is not equal to NaN.
+      // {left} and {right} reference the exact same value, yet we need
+      // special treatment for HeapNumber, as NaN is not equal to NaN.
       GenerateEqual_Same(left, &if_equal, &if_notequal, var_type_feedback);
     }
 
@@ -11117,8 +11151,8 @@ TNode<Oddball> CodeStubAssembler::Equal(SloppyTNode<Object> left,
 
       BIND(&if_right_smi);
       {
-        // We have already checked for {left} and {right} being the same value,
-        // so when we get here they must be different Smis.
+        // We have already checked for {left} and {right} being the same
+        // value, so when we get here they must be different Smis.
         CombineFeedback(var_type_feedback,
                         CompareOperationFeedback::kSignedSmall);
         Goto(&if_notequal);
@@ -11337,8 +11371,8 @@ TNode<Oddball> CodeStubAssembler::Equal(SloppyTNode<Object> left,
       {
         Label if_right_receiver(this);
         GotoIf(IsJSReceiverInstanceType(right_type), &if_right_receiver);
-        // {right} is not a JSReceiver and also not the same Symbol as {left},
-        // so the result is "not equal".
+        // {right} is not a JSReceiver and also not the same Symbol as
+        // {left}, so the result is "not equal".
         if (var_type_feedback != nullptr) {
           Label if_right_symbol(this);
           GotoIf(IsSymbolInstanceType(right_type), &if_right_symbol);
@@ -11357,8 +11391,8 @@ TNode<Oddball> CodeStubAssembler::Equal(SloppyTNode<Object> left,
 
         BIND(&if_right_receiver);
         {
-          // {left} is a Primitive and {right} is a JSReceiver, so swapping
-          // the order is not observable.
+          // {left} is a Primitive and {right} is a JSReceiver, so
+          // swapping the order is not observable.
           if (var_type_feedback != nullptr) {
             *var_type_feedback = SmiConstant(CompareOperationFeedback::kAny);
           }
@@ -11384,7 +11418,8 @@ TNode<Oddball> CodeStubAssembler::Equal(SloppyTNode<Object> left,
         BIND(&if_right_not_receiver);
         {
           // Check if {right} is undetectable, which means it must be Null
-          // or Undefined, since we already ruled out Receiver for {right}.
+          // or Undefined, since we already ruled out Receiver for
+          // {right}.
           Label if_right_undetectable(this),
               if_right_not_undetectable(this, Label::kDeferred);
           Branch(IsUndetectableMap(right_map), &if_right_undetectable,
@@ -11458,8 +11493,8 @@ TNode<Oddball> CodeStubAssembler::StrictEqual(
   // Pseudo-code for the algorithm below:
   //
   // if (lhs == rhs) {
-  //   if (lhs->IsHeapNumber()) return HeapNumber::cast(lhs)->value() != NaN;
-  //   return true;
+  //   if (lhs->IsHeapNumber()) return HeapNumber::cast(lhs)->value() !=
+  //   NaN; return true;
   // }
   // if (!lhs->IsSmi()) {
   //   if (lhs->IsHeapNumber()) {
@@ -11516,15 +11551,15 @@ TNode<Oddball> CodeStubAssembler::StrictEqual(
 
   BIND(&if_same);
   {
-    // The {lhs} and {rhs} reference the exact same value, yet we need special
-    // treatment for HeapNumber, as NaN is not equal to NaN.
+    // The {lhs} and {rhs} reference the exact same value, yet we need
+    // special treatment for HeapNumber, as NaN is not equal to NaN.
     GenerateEqual_Same(lhs, &if_equal, &if_notequal, var_type_feedback);
   }
 
   BIND(&if_notsame);
   {
-    // The {lhs} and {rhs} reference different objects, yet for Smi, HeapNumber,
-    // BigInt and String they can still be considered equal.
+    // The {lhs} and {rhs} reference different objects, yet for Smi,
+    // HeapNumber, BigInt and String they can still be considered equal.
 
     // Check if {lhs} is a Smi or a HeapObject.
     Label if_lhsissmi(this), if_lhsisnotsmi(this);
@@ -11725,9 +11760,9 @@ TNode<Oddball> CodeStubAssembler::StrictEqual(
 
     BIND(&if_lhsissmi);
     {
-      // We already know that {lhs} and {rhs} are not reference equal, and {lhs}
-      // is a Smi; so {lhs} and {rhs} can only be strictly equal if {rhs} is a
-      // HeapNumber with an equal floating point value.
+      // We already know that {lhs} and {rhs} are not reference equal, and
+      // {lhs} is a Smi; so {lhs} and {rhs} can only be strictly equal if
+      // {rhs} is a HeapNumber with an equal floating point value.
 
       // Check if {rhs} is a Smi or a HeapObject.
       Label if_rhsissmi(this), if_rhsisnotsmi(this);
@@ -11788,8 +11823,8 @@ TNode<Oddball> CodeStubAssembler::StrictEqual(
 }
 
 // ECMA#sec-samevalue
-// This algorithm differs from the Strict Equality Comparison Algorithm in its
-// treatment of signed zeroes and NaNs.
+// This algorithm differs from the Strict Equality Comparison Algorithm in
+// its treatment of signed zeroes and NaNs.
 void CodeStubAssembler::BranchIfSameValue(SloppyTNode<Object> lhs,
                                           SloppyTNode<Object> rhs,
                                           Label* if_true, Label* if_false,
@@ -11832,10 +11867,10 @@ void CodeStubAssembler::BranchIfSameValue(SloppyTNode<Object> lhs,
           Goto(&do_fcmp);
         },
         [&] {
-          // Now this can only yield true if either both {lhs} and {rhs} are
-          // HeapNumbers with the same value, or both are Strings with the
-          // same character sequence, or both are BigInts with the same
-          // value.
+          // Now this can only yield true if either both {lhs} and {rhs}
+          // are HeapNumbers with the same value, or both are Strings with
+          // the same character sequence, or both are BigInts with the
+          // same value.
           Label if_lhsisheapnumber(this), if_lhsisstring(this),
               if_lhsisbigint(this);
           const TNode<Map> lhs_map = LoadMap(CAST(lhs));
@@ -12859,8 +12894,8 @@ TNode<Code> CodeStubAssembler::GetSharedFunctionInfoCode(
   sfi_code = HeapConstant(BUILTIN_CODE(isolate(), InstantiateAsmJs));
   Goto(&done);
 
-  // IsUncompiledDataWithPreparseData | IsUncompiledDataWithoutPreparseData:
-  // Compile lazy
+  // IsUncompiledDataWithPreparseData |
+  // IsUncompiledDataWithoutPreparseData: Compile lazy
   BIND(&check_is_uncompiled_data_with_preparse_data);
   Goto(&check_is_uncompiled_data_without_preparse_data);
   BIND(&check_is_uncompiled_data_without_preparse_data);
@@ -12874,7 +12909,8 @@ TNode<Code> CodeStubAssembler::GetSharedFunctionInfoCode(
 
   // IsInterpreterData: Interpret bytecode
   BIND(&check_is_interpreter_data);
-  // This is the default branch, so assert that we have the expected data type.
+  // This is the default branch, so assert that we have the expected data
+  // type.
   CSA_ASSERT(this,
              Word32Equal(data_type, Int32Constant(INTERPRETER_DATA_TYPE)));
   sfi_code = CAST(LoadObjectField(
@@ -12903,8 +12939,8 @@ TNode<JSFunction> CodeStubAssembler::AllocateFunctionWithMapAndContext(
   const TNode<Code> code = GetSharedFunctionInfoCode(shared_info);
 
   // TODO(ishell): All the callers of this function pass map loaded from
-  // Context::STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX. So we can remove
-  // map parameter.
+  // Context::STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX. So we can
+  // remove map parameter.
   CSA_ASSERT(this, Word32BinaryNot(IsConstructorMap(map)));
   CSA_ASSERT(this, Word32BinaryNot(IsFunctionWithPrototypeSlotMap(map)));
   const TNode<HeapObject> fun = Allocate(JSFunction::kSizeWithoutPrototype);
@@ -12937,9 +12973,9 @@ void CodeStubAssembler::CheckPrototypeEnumCache(TNode<JSReceiver> receiver,
     // Check that there are no elements on the current {var_object}.
     Label if_no_elements(this);
 
-    // The following relies on the elements only aliasing with JSProxy::target,
-    // which is a JavaScript value and hence cannot be confused with an elements
-    // backing store.
+    // The following relies on the elements only aliasing with
+    // JSProxy::target, which is a JavaScript value and hence cannot be
+    // confused with an elements backing store.
     STATIC_ASSERT(static_cast<int>(JSObject::kElementsOffset) ==
                   static_cast<int>(JSProxy::kTargetOffset));
     TNode<Object> object_elements =
@@ -12958,7 +12994,8 @@ void CodeStubAssembler::CheckPrototypeEnumCache(TNode<JSReceiver> receiver,
     TNode<HeapObject> object = LoadMapPrototype(object_map.value());
     GotoIf(IsNull(object), if_fast);
 
-    // For all {object}s but the {receiver}, check that the cache is empty.
+    // For all {object}s but the {receiver}, check that the cache is
+    // empty.
     var_object = CAST(object);
     object_map = LoadMap(object);
     TNode<WordT> object_enum_length = LoadMapEnumLength(object_map.value());
@@ -12972,8 +13009,8 @@ TNode<Map> CodeStubAssembler::CheckEnumCache(TNode<JSReceiver> receiver,
   Label if_fast(this), if_cache(this), if_no_cache(this, Label::kDeferred);
   TNode<Map> receiver_map = LoadMap(receiver);
 
-  // Check if the enum length field of the {receiver} is properly initialized,
-  // indicating that there is an enum cache.
+  // Check if the enum length field of the {receiver} is properly
+  // initialized, indicating that there is an enum cache.
   TNode<WordT> receiver_enum_length = LoadMapEnumLength(receiver_map);
   Branch(WordEqual(receiver_enum_length,
                    IntPtrConstant(kInvalidEnumCacheSentinel)),
@@ -12991,10 +13028,10 @@ TNode<Map> CodeStubAssembler::CheckEnumCache(TNode<JSReceiver> receiver,
                   static_cast<int>(GlobalDictionary::kNumberOfElementsIndex));
     TNode<Smi> length = GetNumberOfElements(properties);
     GotoIfNot(TaggedEqual(length, SmiConstant(0)), if_runtime);
-    // Check that there are no elements on the {receiver} and its prototype
-    // chain. Given that we do not create an EnumCache for dict-mode objects,
-    // directly jump to {if_empty} if there are no elements and no properties
-    // on the {receiver}.
+    // Check that there are no elements on the {receiver} and its
+    // prototype chain. Given that we do not create an EnumCache for
+    // dict-mode objects, directly jump to {if_empty} if there are no
+    // elements and no properties on the {receiver}.
     CheckPrototypeEnumCache(receiver, receiver_map, if_empty, if_runtime);
   }
 
@@ -13035,7 +13072,8 @@ void CodeStubAssembler::Print(const char* prefix,
                 HeapConstant(string));
   }
   // CallRuntime only accepts Objects, so do an UncheckedCast to object.
-  // DebugPrint explicitly checks whether the tagged value is a MaybeObject.
+  // DebugPrint explicitly checks whether the tagged value is a
+  // MaybeObject.
   TNode<Object> arg = UncheckedCast<Object>(tagged_value);
   CallRuntime(Runtime::kDebugPrint, NoContextConstant(), arg);
 }
@@ -13098,8 +13136,8 @@ TNode<Object> CodeStubAssembler::CallApiCallback(
     TNode<Object> data, TNode<Object> holder, TNode<Object> receiver,
     TNode<Object> value) {
   // CallApiCallback receives the first four arguments in registers
-  // (callback, argc, data and holder). The last arguments are in the stack in
-  // JS ordering. See ApiCallbackDescriptor.
+  // (callback, argc, data and holder). The last arguments are in the
+  // stack in JS ordering. See ApiCallbackDescriptor.
   Callable callable = CodeFactory::CallApiCallback(isolate());
 #ifdef V8_REVERSE_JSARGS
   return CallStub(callable, context, callback, argc, data, holder, value,
@@ -13113,9 +13151,9 @@ TNode<Object> CodeStubAssembler::CallApiCallback(
 TNode<Object> CodeStubAssembler::CallRuntimeNewArray(
     TNode<Context> context, TNode<Object> receiver, TNode<Object> length,
     TNode<Object> new_target, TNode<Object> allocation_site) {
-  // Runtime_NewArray receives arguments in the JS order (to avoid unnecessary
-  // copy). Except the last two (new_target and allocation_site) which are add
-  // on top of the stack later.
+  // Runtime_NewArray receives arguments in the JS order (to avoid
+  // unnecessary copy). Except the last two (new_target and
+  // allocation_site) which are add on top of the stack later.
 #ifdef V8_REVERSE_JSARGS
   return CallRuntime(Runtime::kNewArray, context, length, receiver, new_target,
                      allocation_site);
@@ -13130,9 +13168,9 @@ void CodeStubAssembler::TailCallRuntimeNewArray(TNode<Context> context,
                                                 TNode<Object> length,
                                                 TNode<Object> new_target,
                                                 TNode<Object> allocation_site) {
-  // Runtime_NewArray receives arguments in the JS order (to avoid unnecessary
-  // copy). Except the last two (new_target and allocation_site) which are add
-  // on top of the stack later.
+  // Runtime_NewArray receives arguments in the JS order (to avoid
+  // unnecessary copy). Except the last two (new_target and
+  // allocation_site) which are add on top of the stack later.
 #ifdef V8_REVERSE_JSARGS
   return TailCallRuntime(Runtime::kNewArray, context, length, receiver,
                          new_target, allocation_site);
@@ -13196,10 +13234,11 @@ void CodeStubAssembler::SetPropertyLength(TNode<Context> context,
   // as the set is not observable. Otherwise fall back to the run-time.
 
   // 1) Check that the array has fast elements.
-  // TODO(delphick): Consider changing this since it does an an unnecessary
-  // check for SMIs.
-  // TODO(delphick): Also we could hoist this to after the array construction
-  // and copy the args into array in the same way as the Array constructor.
+  // TODO(delphick): Consider changing this since it does an an
+  // unnecessary check for SMIs.
+  // TODO(delphick): Also we could hoist this to after the array
+  // construction and copy the args into array in the same way as the
+  // Array constructor.
   BranchIfFastJSArray(array, context, &fast, &runtime);
 
   BIND(&fast);
@@ -13212,8 +13251,8 @@ void CodeStubAssembler::SetPropertyLength(TNode<Context> context,
 
     // 2) If the created array's length matches the required length, then
     //    there's nothing else to do. Otherwise use the runtime to set the
-    //    property as that will insert holes into excess elements or shrink
-    //    the backing store as appropriate.
+    //    property as that will insert holes into excess elements or
+    //    shrink the backing store as appropriate.
     Branch(SmiNotEqual(length_smi, old_length), &runtime, &done);
   }
 
@@ -13266,9 +13305,9 @@ void PrototypeCheckAssembler::CheckAndBranch(TNode<HeapObject> prototype,
   TNode<Map> prototype_map = LoadMap(prototype);
   TNode<DescriptorArray> descriptors = LoadMapDescriptors(prototype_map);
 
-  // The continuation of a failed fast check: if property identity checks are
-  // enabled, we continue there (since they may still classify the prototype as
-  // fast), otherwise we bail out.
+  // The continuation of a failed fast check: if property identity checks
+  // are enabled, we continue there (since they may still classify the
+  // prototype as fast), otherwise we bail out.
   Label property_identity_check(this, Label::kDeferred);
   Label* if_fast_check_failed =
       ((flags_ & kCheckPrototypePropertyIdentity) == 0)
@@ -13276,9 +13315,9 @@ void PrototypeCheckAssembler::CheckAndBranch(TNode<HeapObject> prototype,
           : &property_identity_check;
 
   if ((flags_ & kCheckPrototypePropertyConstness) != 0) {
-    // A simple prototype map identity check. Note that map identity does not
-    // guarantee unmodified properties. It does guarantee that no new properties
-    // have been added, or old properties deleted.
+    // A simple prototype map identity check. Note that map identity does
+    // not guarantee unmodified properties. It does guarantee that no new
+    // properties have been added, or old properties deleted.
 
     GotoIfNot(TaggedEqual(prototype_map, initial_prototype_map_),
               if_fast_check_failed);
@@ -13322,11 +13361,12 @@ void PrototypeCheckAssembler::CheckAndBranch(TNode<HeapObject> prototype,
   }
 
   if ((flags_ & kCheckPrototypePropertyIdentity) != 0) {
-    // The above checks have failed, for whatever reason (maybe the prototype
-    // map has changed, or a property is no longer const). This block implements
-    // a more thorough check that can also accept maps which 1. do not have the
-    // initial map, 2. have mutable relevant properties, but 3. still match the
-    // expected value for all relevant properties.
+    // The above checks have failed, for whatever reason (maybe the
+    // prototype map has changed, or a property is no longer const). This
+    // block implements a more thorough check that can also accept maps
+    // which 1. do not have the initial map, 2. have mutable relevant
+    // properties, but 3. still match the expected value for all relevant
+    // properties.
 
     BIND(&property_identity_check);
 
@@ -13336,8 +13376,8 @@ void PrototypeCheckAssembler::CheckAndBranch(TNode<HeapObject> prototype,
           std::max(max_descriptor_index, properties_[i].descriptor_index);
     }
 
-    // If the greatest descriptor index is out of bounds, the map cannot be
-    // fast.
+    // If the greatest descriptor index is out of bounds, the map cannot
+    // be fast.
     GotoIfNot(Int32LessThan(Int32Constant(max_descriptor_index),
                             LoadNumberOfDescriptors(descriptors)),
               if_modified);
@@ -13356,7 +13396,8 @@ void PrototypeCheckAssembler::CheckAndBranch(TNode<HeapObject> prototype,
                             CodeAssembler::LoadRoot(p.name_root_index)),
                 if_modified);
 
-      // Finally, check whether the actual value equals the expected value.
+      // Finally, check whether the actual value equals the expected
+      // value.
       TNode<Uint32T> details =
           DescriptorArrayGetDetails(descriptors, Uint32Constant(descriptor));
       TVARIABLE(Uint32T, var_details, details);
