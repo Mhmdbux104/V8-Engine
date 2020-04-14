@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a8796db_579ffdc2",
+        "filename": "src/heap/cppgc/page-memory.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-04-14T16:32:58Z",
+      "side": 1,
+      "message": "Hello, on certain gcc 6 compilers, we are getting the following compilation error:\n\nsrc/heap/cppgc/page-memory.cc:198:64:   required from here\n/usr/include/c++/6/ext/new_allocator.h:120:4: error: use of deleted function \u0027constexpr std::pair\u003c_T1, _T2\u003e::pair(const std::pair\u003c_T1, _T2\u003e\u0026) [with _T1 \u003d cppgc::internal::PageMemoryRegion* const; _T2 \u003d std::unique_ptr\u003ccppgc::internal::PageMemoryRegion\u003e]\u0027\n  { ::new((void *)__p) _Up(std::forward\u003c_Args\u003e(__args)...); }\n    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+      "revId": "67ea62113371f972608b947930b2b306637dfe05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
