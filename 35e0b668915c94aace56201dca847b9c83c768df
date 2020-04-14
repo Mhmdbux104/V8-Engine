@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "165234ee_088e6191",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-14T10:01:13Z",
+      "side": 1,
+      "message": "We have v8_enable_slow_dchecks. Is this flag similar? If so, let\u0027s name it similarly.",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 26
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b168ac4_321aa8ca",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-14T10:01:13Z",
+      "side": 1,
+      "message": "Maybe for a future cleanup: should this be TraceWeakRoot?\nCurrently this doesn\u0027t give the visitor a chance to look at the object and decide based on that whether to register a weak callback or not. For example, the marking visitor could skip registering the callback if the target object is already alive.\n\nSimilarly, non-marking visitor may want to look at the target object for other reasons (e.g. record the weak root in heap snapshot).",
+      "range": {
+        "startLine": 35,
+        "startChar": 7,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6535b23a_3b9da438",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-14T10:01:13Z",
+      "side": 1,
+      "message": "Nit: our conventions is to use \"ClassNameBase\", can this be called PersistentBase?",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 21
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9664455a_ae81a929",
+        "filename": "src/heap/cppgc/persistent-node.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-14T10:01:13Z",
+      "side": 1,
+      "message": "This is a bit difficult to understand as one needs to check the whole loop above to see that slots[0] contains the initial free_list_head before the loop.\n\nHow about saving the initial_free_list_head before the loop explicitly to make it clear (and also independent from the loop)?",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 51
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cf1662b_b3bbfbc7",
+        "filename": "src/heap/cppgc/persistent-node.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-14T10:01:13Z",
+      "side": 1,
+      "message": "Cool trick!",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
