@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3d061537_53c4f3eb",
+        "filename": "include/cppgc/internal/compiler-specific.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T15:05:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7e4cc7f_36f5feee",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "407269b4455de1b327c346de42f13719b5170bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "659cfc48_cadcad3e",
         "filename": "include/cppgc/internal/prefinalizer-handler.h",
         "patchSetId": 19
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c31a841b_ea666e93",
+        "filename": "include/cppgc/internal/prefinalizer-handler.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T15:05:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "659cfc48_cadcad3e",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "407269b4455de1b327c346de42f13719b5170bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13a0fdea_abd45c07",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 19
@@ -59,6 +107,30 @@
       "writtenOn": "2020-04-14T14:32:35Z",
       "side": 1,
       "message": "nit: Since it\u0027s only called from heap.cc, can we hide it by forward declaring it as private and moving the definition to *.cc?",
+      "range": {
+        "startLine": 41,
+        "startChar": 26,
+        "endLine": 41,
+        "endChar": 43
+      },
+      "revId": "407269b4455de1b327c346de42f13719b5170bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4917b86c_57cb9b55",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T15:05:23Z",
+      "side": 1,
+      "message": "The current NoAllocationScope in blink is used by the allocator as well, so I\u0027m assuming whatever allocator we build here might need it as well.\nLet\u0027s leave it as public anticipating it will be used and make it private later if we can.",
+      "parentUuid": "13a0fdea_abd45c07",
       "range": {
         "startLine": 41,
         "startChar": 26,
@@ -91,6 +163,30 @@
       "revId": "407269b4455de1b327c346de42f13719b5170bfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a953faa0_f9aafe0f",
+        "filename": "src/heap/cppgc/prefinalizer-handler.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T15:05:23Z",
+      "side": 1,
+      "message": "I don\u0027t think it really matters since the only user of the class is cppgc::internal::PreFinalizerRegistrationDispatcher but changed it to public anyway.",
+      "parentUuid": "ce1b4e62_4c50e4e9",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 20
+      },
+      "revId": "407269b4455de1b327c346de42f13719b5170bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
