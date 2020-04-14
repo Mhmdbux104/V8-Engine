@@ -52,6 +52,24 @@
       "revId": "67ea62113371f972608b947930b2b306637dfe05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cff7ef8_ad7b2de7",
+        "filename": "src/heap/cppgc/page-memory.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T16:46:06Z",
+      "side": 1,
+      "message": "Sure, if you can draft a CL, just send it my way. Thanks!",
+      "parentUuid": "81336b10_027344cc",
+      "revId": "67ea62113371f972608b947930b2b306637dfe05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
