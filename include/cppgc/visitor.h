@@ -9,14 +9,13 @@
 #include "include/cppgc/internal/pointer-policies.h"
 #include "include/cppgc/liveness-broker.h"
 #include "include/cppgc/member.h"
+#include "include/cppgc/source-location.h"
 #include "include/cppgc/trace-trait.h"
 
 namespace cppgc {
 namespace internal {
 class VisitorBase;
 }  // namespace internal
-
-class Visitor;
 
 using WeakCallback = void (*)(const LivenessBroker&, const void*);
 
@@ -53,21 +52,64 @@ class Visitor {
               &HandleWeakMember<T>, &weak_member);
   }
 
+  template <typename Persistent,
+            std::enable_if_t<Persistent::IsStrongPersistent::value>* = nullptr>
+  void TraceRoot(const Persistent& p, const SourceLocation& loc) {
+    using PointeeType = typename Persistent::PointeeType;
+    static_assert(sizeof(PointeeType),
+                  "Persistent's pointee type must be fully defined");
+    static_assert(internal::IsGarbageCollectedType<PointeeType>::value,
+                  "Persisent's pointee type must be GarabgeCollected or "
+                  "GarbageCollectedMixin");
+    if (!p.Get()) {
+      return;
+    }
+    VisitRoot(p.Get(), TraceTrait<PointeeType>::GetTraceDescriptor(p.Get()),
+              loc);
+  }
+
+  template <typename Persistent,
+            std::enable_if_t<!Persistent::IsStrongPersistent::value>* = nullptr>
+  void TraceRoot(const Persistent& p, const SourceLocation& loc) {
+    using PointeeType = typename Persistent::PointeeType;
+    static_assert(sizeof(PointeeType),
+                  "Persistent's pointee type must be fully defined");
+    static_assert(internal::IsGarbageCollectedType<PointeeType>::value,
+                  "Persisent's pointee type must be GarabgeCollected or "
+                  "GarbageCollectedMixin");
+    RegisterWeakCallback(&HandleWeakPersistent<Persistent>, &p);
+  }
+
  protected:
   virtual void Visit(const void* self, TraceDescriptor) {}
   virtual void VisitWeak(const void* self, TraceDescriptor, WeakCallback,
                          const void* weak_member) {}
+  virtual void VisitRoot(const void*, TraceDescriptor,
+                         const SourceLocation& loc) {}
+
+  virtual void RegisterWeakCallback(WeakCallback callback,
+                                    const void* parameter) {}
 
  private:
   template <typename T>
   static void HandleWeakMember(const LivenessBroker& info, const void* object) {
     const WeakMember<T>* weak_member =
-        reinterpret_cast<const WeakMember<T>*>(object);
+        static_cast<const WeakMember<T>*>(object);
     if (!info.IsHeapObjectAlive(*weak_member)) {
       // Object is passed down through the marker as const. Alternatives are
       // - non-const Trace method;
       // - mutable pointer in MemberBase;
       const_cast<WeakMember<T>*>(weak_member)->Clear();
+    }
+  }
+
+  template <typename Persistent>
+  static void HandleWeakPersistent(const LivenessBroker& info,
+                                   const void* ptr) {
+    Persistent* persistent = static_cast<Persistent*>(const_cast<void*>(ptr));
+    auto* const object = persistent->Get();
+    if (object && !info.IsHeapObjectAlive(object)) {
+      persistent->Clear();
     }
   }
 
