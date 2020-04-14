@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "cb960903_f018d9d5",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T11:44:26Z",
+      "side": 1,
+      "message": "patchset 3 is still missing \"of\"",
+      "parentUuid": "0efaf198_e3c7046e",
+      "range": {
+        "startLine": 118,
+        "startChar": 18,
+        "endLine": 118,
+        "endChar": 19
+      },
+      "revId": "8c6bb00d1853a25d94fcf0a728b98beeee797f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1921d49_facaa5ae",
         "filename": "include/cppgc/garbage-collected.h",
         "patchSetId": 2
