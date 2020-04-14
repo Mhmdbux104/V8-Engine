@@ -22,6 +22,30 @@
       "revId": "36b108ee046d072a0e9917769483184eeccf4fe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3eab3c0_9bab920d",
+        "filename": "src/compiler/typed-optimization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-14T13:21:56Z",
+      "side": 1,
+      "message": "It\u0027s asserted by the verifier:\n    case IrOpcode::kMaybeGrowFastElements:\n      CheckValueInputIs(node, 0, Type::Any());\n      CheckValueInputIs(node, 1, Type::Internal());\n      CheckValueInputIs(node, 2, Type::Unsigned31());\n      CheckValueInputIs(node, 3, Type::Unsigned31());\n      CheckTypeIs(node, Type::Internal());                                                                                                                                                                \n      break;                                                                                        \n\nI think it makes sense to assert it in this function as well, I will do that.",
+      "parentUuid": "fde0a14c_8945de8f",
+      "range": {
+        "startLine": 177,
+        "startChar": 6,
+        "endLine": 177,
+        "endChar": 42
+      },
+      "revId": "36b108ee046d072a0e9917769483184eeccf4fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
