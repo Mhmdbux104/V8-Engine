@@ -261,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "0642df5b_950add7c",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T11:46:03Z",
+      "side": 1,
+      "message": "The sentence is different. It\u0027s not the \"trace method of objects..\" but \"(This is ) the trace method objects...\"",
+      "parentUuid": "cb960903_f018d9d5",
+      "range": {
+        "startLine": 118,
+        "startChar": 18,
+        "endLine": 118,
+        "endChar": 19
+      },
+      "revId": "8c6bb00d1853a25d94fcf0a728b98beeee797f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1921d49_facaa5ae",
         "filename": "include/cppgc/garbage-collected.h",
         "patchSetId": 2
