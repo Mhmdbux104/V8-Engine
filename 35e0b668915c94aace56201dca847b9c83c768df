@@ -25,6 +25,53 @@
     },
     {
       "key": {
+        "uuid": "9e13defe_5858be93",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T10:11:38Z",
+      "side": 1,
+      "message": "It\u0027s the new version of the \"add_additional_object_names\" flag that got moved from V8 to Blink  and now needs a home here again.\n\nI think the flag is generally fine, we could make it explicitly about object names though and avoid a broad debugging flag.",
+      "parentUuid": "165234ee_088e6191",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 26
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b4d7f5a_67901bec",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T10:11:38Z",
+      "side": 1,
+      "message": "nit: In V8 we often use \"owner_or_next_\". You could also do a union?",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 14
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b168ac4_321aa8ca",
         "filename": "include/cppgc/persistent.h",
         "patchSetId": 6
@@ -36,6 +83,30 @@
       "writtenOn": "2020-04-14T10:01:13Z",
       "side": 1,
       "message": "Maybe for a future cleanup: should this be TraceWeakRoot?\nCurrently this doesn\u0027t give the visitor a chance to look at the object and decide based on that whether to register a weak callback or not. For example, the marking visitor could skip registering the callback if the target object is already alive.\n\nSimilarly, non-marking visitor may want to look at the target object for other reasons (e.g. record the weak root in heap snapshot).",
+      "range": {
+        "startLine": 35,
+        "startChar": 7,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c3d424d_0476c9a6",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T10:11:38Z",
+      "side": 1,
+      "message": "Anton: Can we delegate to TraceWeakRoot in this CL? It seems that this is not far away and it does not directly affect API usage.",
+      "parentUuid": "5b168ac4_321aa8ca",
       "range": {
         "startLine": 35,
         "startChar": 7,
@@ -64,6 +135,53 @@
         "startChar": 6,
         "endLine": 53,
         "endChar": 21
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdc67e29_58ad390c",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T10:11:38Z",
+      "side": 1,
+      "message": "+1, although I realize we have \"BasicMember\". I think we should align to \"*Base\" as followup.",
+      "parentUuid": "6535b23a_3b9da438",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 21
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91005c85_866b17c7",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T10:11:38Z",
+      "side": 1,
+      "message": "This one could move to protected once we have TraceWeakRoot.",
+      "range": {
+        "startLine": 107,
+        "startChar": 15,
+        "endLine": 107,
+        "endChar": 35
       },
       "revId": "35e0b668915c94aace56201dca847b9c83c768df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
