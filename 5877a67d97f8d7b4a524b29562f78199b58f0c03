@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f3c2fa4_4d17d2fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-04-14T08:41:52Z",
+      "side": 1,
+      "message": "I don\u0027t understand this sentence. What is \"the back\"?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 26
+      },
+      "revId": "5877a67d97f8d7b4a524b29562f78199b58f0c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adec6dee_1be7b6fa",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2551,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-04-14T08:41:52Z",
+      "side": 1,
+      "message": "Do you want to remove this TODO now?",
+      "range": {
+        "startLine": 2551,
+        "startChar": 8,
+        "endLine": 2551,
+        "endChar": 72
+      },
+      "revId": "5877a67d97f8d7b4a524b29562f78199b58f0c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d78a8941_9bac65f6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2719,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-04-14T08:41:52Z",
+      "side": 1,
+      "message": "Is the meaning of {matches} here that recompilation finished for this unit?\n\nI think it\u0027s not obvious what the code here does. Could you add a comment or more telling variable names to make the code more readable?",
+      "range": {
+        "startLine": 2719,
+        "startChar": 13,
+        "endLine": 2719,
+        "endChar": 21
+      },
+      "revId": "5877a67d97f8d7b4a524b29562f78199b58f0c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
