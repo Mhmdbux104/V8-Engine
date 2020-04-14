@@ -2031,6 +2031,7 @@ void Isolate::PrintCurrentStackTrace(FILE* out) {
 }
 
 bool Isolate::ComputeLocation(MessageLocation* target) {
+  if (FLAG_correctness_fuzzer_suppressions) return false;
   StackTraceFrameIterator it(this);
   if (it.done()) return false;
   StandardFrame* frame = it.frame();
