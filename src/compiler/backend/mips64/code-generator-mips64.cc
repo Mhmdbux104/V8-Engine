@@ -2410,8 +2410,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     }
     case kMips64F32x4Max: {
       CpuFeatureScope msa_scope(tasm(), MIPS_SIMD);
-      __ fmax_w(i.OutputSimd128Register(), i.InputSimd128Register(0),
-                i.InputSimd128Register(1));
+      __ fmax_w(i.OutputSimd128Register(), i.InputSimd128Register(1),
+                i.InputSimd128Register(0));
       break;
     }
     case kMips64F32x4Min: {
