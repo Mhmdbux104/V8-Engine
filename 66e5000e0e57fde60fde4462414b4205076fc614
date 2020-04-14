@@ -2,6 +2,190 @@
   "comments": [
     {
       "key": {
+        "uuid": "cf55a45c_173f3ccc",
+        "filename": "include/cppgc/internal/compiler-specific.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T11:06:28Z",
+      "side": 1,
+      "message": "Prefix with CPPGC_ as there can otherwise be clashes.",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92575e7f_e30b6efd",
+        "filename": "include/cppgc/internal/prefinalizer-handler.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T11:06:28Z",
+      "side": 1,
+      "message": "nit: internal namespace",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c872dc86_04c52acc",
+        "filename": "include/cppgc/macros.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T11:06:28Z",
+      "side": 1,
+      "message": "Needs CPPGC_ prefix",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f57c584_225836bc",
+        "filename": "include/cppgc/prefinalizer.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T11:06:28Z",
+      "side": 1,
+      "message": "Can we mark this as delete as well, or is it needed for the construction below?\n\n(I thought it\u0027s only placement new).",
+      "range": {
+        "startLine": 29,
+        "startChar": 17,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87078ebb_a568763e",
+        "filename": "include/cppgc/prefinalizer.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T11:06:28Z",
+      "side": 1,
+      "message": "nit: Can all be public.",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddccbce3_ae4fcff0",
+        "filename": "include/cppgc/prefinalizer.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T11:06:28Z",
+      "side": 1,
+      "message": "CPPGC_",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 27
+      },
+      "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b459b89_b77229f1",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T11:06:28Z",
+      "side": 1,
+      "message": "nit: Let\u0027s use hacker_case() for trivial getters.",
+      "range": {
+        "startLine": 99,
+        "startChar": 7,
+        "endLine": 99,
+        "endChar": 26
+      },
+      "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f327fb3_e5909d23",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T11:06:28Z",
+      "side": 1,
+      "message": "nit: Can be public and we can avoid the friend decl below.",
+      "range": {
+        "startLine": 101,
+        "startChar": 23,
+        "endLine": 101,
+        "endChar": 45
+      },
+      "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4961d9da_a2159a4f",
         "filename": "src/heap/cppgc/prefinalizer-handler.cc",
         "patchSetId": 17
@@ -18,6 +202,76 @@
         "startChar": 26,
         "endLine": 53,
         "endChar": 39
+      },
+      "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a599a7fb_e09ca579",
+        "filename": "src/heap/cppgc/prefinalizer-handler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T11:06:28Z",
+      "side": 1,
+      "message": "Okay, let\u0027s keep the vector compact after GC for now.",
+      "parentUuid": "4961d9da_a2159a4f",
+      "range": {
+        "startLine": 53,
+        "startChar": 26,
+        "endLine": 53,
+        "endChar": 39
+      },
+      "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2a7adef_cc638017",
+        "filename": "src/heap/cppgc/prefinalizer-handler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T11:06:28Z",
+      "side": 1,
+      "message": "nit: CurrentThreadIsCreationThread()",
+      "range": {
+        "startLine": 56,
+        "startChar": 26,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "306e83a6_ff8656b8",
+        "filename": "test/unittests/heap/cppgc/prefinalizer_unittests.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T11:06:28Z",
+      "side": 1,
+      "message": "Thanks for testing this behavior. Can you write it using 3 static call counts?",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 13
       },
       "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

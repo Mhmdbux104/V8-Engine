@@ -380,6 +380,30 @@
     },
     {
       "key": {
+        "uuid": "6a2f3309_80d9b569",
+        "filename": "include/cppgc/macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T11:06:28Z",
+      "side": 1,
+      "message": "Looking at the code for detection [1], I am not sure we need both. It should be sufficient to have a macro that adds the IsStackAllocatedTypeMarker and just delete the operator new().\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:tools/clang/blink_gc_plugin/RecordInfo.cpp;l\u003d233?q\u003dIsStackAnnotated\u0026ss\u003dchromium\u0026originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F",
+      "parentUuid": "989123fd_9dc4096f",
+      "range": {
+        "startLine": 38,
+        "startChar": 27,
+        "endLine": 38,
+        "endChar": 48
+      },
+      "revId": "7d85dda16c79b4de8aa02a847c802653a6735209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70a6878f_f9b509c8",
         "filename": "include/cppgc/prefinalizer.h",
         "patchSetId": 2
