@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "ccf14d47_fa5bc0a3",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T23:39:37Z",
+      "side": 1,
+      "message": "I think you already guarantee the same layout by using the union (and I don\u0027t worry about changes here because we control it and will know if it breaks).\nYes, having subclassed has the disadvantage of requiring casts but on the other hand it has the advantage of being safer.\nAnyway, I leave the decision up to you.",
+      "parentUuid": "4a8b1e1c_614d45b2",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b4d7f5a_67901bec",
         "filename": "include/cppgc/internal/persistent-node.h",
         "patchSetId": 6
@@ -497,6 +521,30 @@
     },
     {
       "key": {
+        "uuid": "e8a2b2a8_fb180dcb",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T23:39:37Z",
+      "side": 1,
+      "message": "I see.\nI think naming it something like ptr would be less confusing (for me at least).",
+      "parentUuid": "dff3a997_a381240f",
+      "range": {
+        "startLine": 193,
+        "startChar": 44,
+        "endLine": 193,
+        "endChar": 50
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "faf01c5d_fbf8e00c",
         "filename": "include/cppgc/persistent.h",
         "patchSetId": 6
@@ -532,6 +580,30 @@
       "side": 1,
       "message": "This is a private method which is not accessible to users such as HashTable. Also,\nI want to keep the API minimized and not introduce IsSentinel() or IsNullptr() functions.",
       "parentUuid": "faf01c5d_fbf8e00c",
+      "range": {
+        "startLine": 201,
+        "startChar": 48,
+        "endLine": 201,
+        "endChar": 64
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e840f6e5_508273d0",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T23:39:37Z",
+      "side": 1,
+      "message": "I believe we will need the IsSentinel (or some other method similar to IsHashDeletedValue) down the line anyway. Will need it both here and in Member since it is needed for HashTable. I doubt we can avoid it.",
+      "parentUuid": "d25333d3_55aaf8d9",
       "range": {
         "startLine": 201,
         "startChar": 48,
@@ -709,6 +781,30 @@
     },
     {
       "key": {
+        "uuid": "0bee2808_adb2c69e",
+        "filename": "src/heap/cppgc/persistent-node.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T23:39:37Z",
+      "side": 1,
+      "message": "Thanks for the clarification about (*slots)[0].\n\nI would at least add a comment above this line to explain (*slots)[0].FreeListNext().",
+      "parentUuid": "ef755f41_5b54b11b",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 51
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4cf1662b_b3bbfbc7",
         "filename": "src/heap/cppgc/persistent-node.cc",
         "patchSetId": 6
@@ -791,6 +887,30 @@
       "side": 1,
       "message": "I actually meant \"in valid\" state, but I\u0027ll add the article to make it clearer :)",
       "parentUuid": "0a0fb7fa_3e9b9901",
+      "range": {
+        "startLine": 199,
+        "startChar": 28,
+        "endLine": 199,
+        "endChar": 36
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5a7978b_38b0b269",
+        "filename": "test/unittests/heap/cppgc/persistent_unittests.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T23:39:37Z",
+      "side": 1,
+      "message": "I think what confused me was the comma between valid and specified. Can you remove it?",
+      "parentUuid": "a5460696_f8473598",
       "range": {
         "startLine": 199,
         "startChar": 28,
