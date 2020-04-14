@@ -2064,7 +2064,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             // values.
             int num_returns = static_cast<int>(this->sig_->return_count());
             for (int i = 0; i < num_returns; ++i) {
-              Pop(i, this->sig_->GetReturn(i));
+              Pop(i, this->sig_->GetReturn(num_returns - i - 1));
             }
           }
 
