@@ -49,6 +49,52 @@
     },
     {
       "key": {
+        "uuid": "4dae2cff_958b7c4e",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T18:56:42Z",
+      "side": 1,
+      "message": "nit: Don\u0027t forget to remove this when rebasing on top of LivenessBroker",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9838a8a4_2e9a856b",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T18:56:42Z",
+      "side": 1,
+      "message": "We could split this to two subclasses that inherit from PersistentNodeBase, one for used nodes and one for free nodes. All fields of these subclasses could be const and updating a node would be done using new placement.\nThat way you couldn\u0027t accidentally call Trace on a free node for example.",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b4d7f5a_67901bec",
         "filename": "include/cppgc/internal/persistent-node.h",
         "patchSetId": 6
@@ -166,6 +212,121 @@
     },
     {
       "key": {
+        "uuid": "344d94b0_73b64425",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T18:56:42Z",
+      "side": 1,
+      "message": "We will also need constructors (and assignments) for member from persistents.",
+      "range": {
+        "startLine": 112,
+        "startChar": 22,
+        "endLine": 112,
+        "endChar": 28
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab79c136_4d2df4a7",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T18:56:42Z",
+      "side": 1,
+      "message": "Can we check that T is base of U here as well?",
+      "range": {
+        "startLine": 131,
+        "startChar": 19,
+        "endLine": 131,
+        "endChar": 27
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79138be3_fa5c05dd",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T18:56:42Z",
+      "side": 1,
+      "message": "nit: Why is this called erased?",
+      "range": {
+        "startLine": 193,
+        "startChar": 44,
+        "endLine": 193,
+        "endChar": 50
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faf01c5d_fbf8e00c",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T18:56:42Z",
+      "side": 1,
+      "message": "This is merging empty and deleted values. I think for users (e.g. HashTable, etc.) it would be better to keep this separate (and have a separate method for each of them).",
+      "range": {
+        "startLine": 201,
+        "startChar": 48,
+        "endLine": 201,
+        "endChar": 64
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5176b7eb_f64d734c",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T18:56:42Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be more efficient to reuse the current node if ptr is not null?\n(i.e. only free the node if ptr is nullptr of sentinel)",
+      "range": {
+        "startLine": 205,
+        "startChar": 44,
+        "endLine": 205,
+        "endChar": 52
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91005c85_866b17c7",
         "filename": "include/cppgc/visitor.h",
         "patchSetId": 6
@@ -212,6 +373,30 @@
     },
     {
       "key": {
+        "uuid": "b477da03_fdec0bf4",
+        "filename": "src/heap/cppgc/persistent-node.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T18:56:42Z",
+      "side": 1,
+      "message": "+1 to saving the initial_free_list_head explicitly.\n\nAlso, couldn\u0027t (*slots)[0] be used? If it\u0027s used then (*slots)[0].FreeListNext() wouldn\u0027t be the initial_free_list_head.",
+      "parentUuid": "9664455a_ae81a929",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 51
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4cf1662b_b3bbfbc7",
         "filename": "src/heap/cppgc/persistent-node.cc",
         "patchSetId": 6
@@ -228,6 +413,29 @@
         "startChar": 2,
         "endLine": 49,
         "endChar": 14
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a0fb7fa_3e9b9901",
+        "filename": "test/unittests/heap/cppgc/persistent_unittests.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T18:56:42Z",
+      "side": 1,
+      "message": "invalid (3 more instances below)",
+      "range": {
+        "startLine": 199,
+        "startChar": 28,
+        "endLine": 199,
+        "endChar": 36
       },
       "revId": "35e0b668915c94aace56201dca847b9c83c768df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
