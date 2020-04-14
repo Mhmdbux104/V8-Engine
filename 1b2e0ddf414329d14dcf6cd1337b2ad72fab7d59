@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0a3d0ba_3303bf72",
+        "filename": "src/compiler/backend/s390/code-generator-s390.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2976,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-04-14T21:01:11Z",
+      "side": 1,
+      "message": "Hi Clemens and Zhi,\n\nI have  a question regarding the future of liftoff and TF in relation to compiling wasm and js code.\n\nAs all the simd opcodes of TF are being migrated to liftoff, will there be a need for TF simd opcodes once the transition is done? Will regular JS use TF simd at one point to do the compilation?\n\nReason I\u0027m asking is that, S390 is Big Endian and our TF simd opcodes have been coded with wasm little endian byte order enforcement.\n\nAs an example, present on this line, if we use \"32x4ExtractLane\" to get the 0th lane, we have hardcoded to return the 3rd lane instead as the bytes are reversed. This will cause issues if regular JS code ever uses the same simd opcode as it no longer has the little endian byte order enforcement.\n\nBased on the above questions, how would you suggest us fixing this issue? if TF remains as the wasm compiler then this might need to be fixed at the the wasm-compiler level before hitting TF code-gen?",
+      "revId": "1b2e0ddf414329d14dcf6cd1337b2ad72fab7d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
