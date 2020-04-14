@@ -123,6 +123,24 @@
       "revId": "67ea62113371f972608b947930b2b306637dfe05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fcc3998_be5bed32",
+        "filename": "test/unittests/heap/cppgc/page-memory_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T19:08:45Z",
+      "side": 1,
+      "message": "The test should ensure that we do support guard pages on platforms where we expect them. We can only have guard pages though if they are small enough.\n\nFrom your description it looks like we should only ifdef out pLinux and expect them to work on AIX.",
+      "parentUuid": "d491ce8b_f55b2938",
+      "revId": "67ea62113371f972608b947930b2b306637dfe05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
