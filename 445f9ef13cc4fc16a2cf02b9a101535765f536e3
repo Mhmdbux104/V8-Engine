@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22593040_577953b1",
+        "filename": "src/base/platform/platform-aix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T09:49:39Z",
+      "side": 0,
+      "message": "nit: This URL made it easier to review the code I\u0027d keep it if it\u0027s not expected to go away (soon).",
+      "range": {
+        "startLine": 135,
+        "startChar": 21,
+        "endLine": 135,
+        "endChar": 24
+      },
+      "revId": "445f9ef13cc4fc16a2cf02b9a101535765f536e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
