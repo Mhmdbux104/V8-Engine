@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2a7db3c_d2013a95",
+        "filename": "include/cppgc/internal/logging.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-14T12:25:47Z",
+      "side": 1,
+      "message": "This is btw a new thing. Would probably make sense to port it to V8 as well.",
+      "range": {
+        "startLine": 33,
+        "startChar": 25,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "9601c3f92edf79d9d2bbef5c0ab517c312dd417e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
