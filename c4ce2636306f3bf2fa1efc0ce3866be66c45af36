@@ -92,6 +92,29 @@
       "revId": "c4ce2636306f3bf2fa1efc0ce3866be66c45af36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6da05d24_a34ad1c0",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8318,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-14T07:31:31Z",
+      "side": 1,
+      "message": "Style nit: I think it would be clearer if this was the first line of the function. (Esp the line after this is a DCHECK related to the WeakCell which you got just before this line.)",
+      "range": {
+        "startLine": 8318,
+        "startChar": 2,
+        "endLine": 8318,
+        "endChar": 30
+      },
+      "revId": "c4ce2636306f3bf2fa1efc0ce3866be66c45af36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
