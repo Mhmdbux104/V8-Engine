@@ -34,6 +34,24 @@
       "revId": "94f0cf840e96cd00e52592a74de03d61e3fdb36a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47e69549_97ef2dae",
+        "filename": "src/snapshot/serializer-common.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-14T13:08:38Z",
+      "side": 1,
+      "message": "Just for the added JSArrayBuffer case is fine, thanks.",
+      "parentUuid": "58b11729_4b9d6ad8",
+      "revId": "94f0cf840e96cd00e52592a74de03d61e3fdb36a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
