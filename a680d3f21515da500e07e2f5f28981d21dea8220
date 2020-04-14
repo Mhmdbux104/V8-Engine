@@ -168,6 +168,54 @@
     },
     {
       "key": {
+        "uuid": "97153e50_7f211332",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T09:47:41Z",
+      "side": 1,
+      "message": "Yes, while most uses are internal (WeakPersistent, WeakMember, PreFinalizer) we also have custom weak callbacks. Reworking them is on the radar for Blink folks.",
+      "parentUuid": "195339a9_6efb61f0",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "a680d3f21515da500e07e2f5f28981d21dea8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f744755_eb011b67",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T09:47:41Z",
+      "side": 1,
+      "message": "Only saw this now. Yes it\u0027s about exposing the marking info only temporarily.",
+      "parentUuid": "6ec1956d_ccf4e56e",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "a680d3f21515da500e07e2f5f28981d21dea8220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e7aaf0f_9d967f3a",
         "filename": "include/cppgc/visitor.h",
         "patchSetId": 2
