@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6c60a27d_6956341d",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-04-14T12:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8e2973e_a78174a8",
+      "range": {
+        "startLine": 143,
+        "startChar": 4,
+        "endLine": 144,
+        "endChar": 51
+      },
+      "revId": "380116332f91bd25f137ec6251674571abdf91d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f43188f8_4a7f398a",
         "filename": "src/wasm/wasm-debug-evaluate.cc",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "380116332f91bd25f137ec6251674571abdf91d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bd8c682_21a9fe8b",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-04-14T12:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f43188f8_4a7f398a",
+      "range": {
+        "startLine": 145,
+        "startChar": 4,
+        "endLine": 145,
+        "endChar": 12
+      },
+      "revId": "380116332f91bd25f137ec6251674571abdf91d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e4871416_ad546459",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-04-14T12:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cb762bd_58cb4c7b",
+      "range": {
+        "startLine": 215,
+        "startChar": 7,
+        "endLine": 215,
+        "endChar": 16
+      },
+      "revId": "380116332f91bd25f137ec6251674571abdf91d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcb87c1e_d88d3845",
         "filename": "src/wasm/wasm-debug-evaluate.cc",
         "patchSetId": 5
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "9c6e8c96_b66fb786",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-04-14T12:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcb87c1e_d88d3845",
+      "range": {
+        "startLine": 251,
+        "startChar": 16,
+        "endLine": 251,
+        "endChar": 26
+      },
+      "revId": "380116332f91bd25f137ec6251674571abdf91d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6e7f215_4db0b9dc",
         "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
         "patchSetId": 5
@@ -105,6 +201,30 @@
       "writtenOn": "2020-04-09T17:37:44Z",
       "side": 1,
       "message": "missing \"to\"; also: what does this test have to do with the other test?",
+      "range": {
+        "startLine": 288,
+        "startChar": 5,
+        "endLine": 289,
+        "endChar": 16
+      },
+      "revId": "380116332f91bd25f137ec6251674571abdf91d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "787f4afc_082385cb",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-04-14T12:29:20Z",
+      "side": 1,
+      "message": "In this test here, we check the error path for when we access an address outside of the initial memory. In the test below we access the same address, but we grow the memory first, and make sure the error we get here does _not_ occur. This way we make sure growing the memory does something useful :)",
+      "parentUuid": "c6e7f215_4db0b9dc",
       "range": {
         "startLine": 288,
         "startChar": 5,
@@ -137,6 +257,30 @@
       "revId": "380116332f91bd25f137ec6251674571abdf91d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6045eaaa_21ff04d8",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-04-14T12:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f126ada2_9a0dd072",
+      "range": {
+        "startLine": 323,
+        "startChar": 65,
+        "endLine": 323,
+        "endChar": 71
+      },
+      "revId": "380116332f91bd25f137ec6251674571abdf91d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
