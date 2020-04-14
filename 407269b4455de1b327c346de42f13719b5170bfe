@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7e4cc7f_36f5feee",
+        "filename": "include/cppgc/internal/compiler-specific.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-14T14:32:35Z",
+      "side": 1,
+      "message": "nit: Should it be also prefixed with CPPGC_?",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "407269b4455de1b327c346de42f13719b5170bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "659cfc48_cadcad3e",
+        "filename": "include/cppgc/internal/prefinalizer-handler.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-14T14:32:35Z",
+      "side": 1,
+      "message": "nit: If this is anyway exposed to the user part (as a PreFinalizerCallback member), should it be public?",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "407269b4455de1b327c346de42f13719b5170bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13a0fdea_abd45c07",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-14T14:32:35Z",
+      "side": 1,
+      "message": "nit: Since it\u0027s only called from heap.cc, can we hide it by forward declaring it as private and moving the definition to *.cc?",
+      "range": {
+        "startLine": 41,
+        "startChar": 26,
+        "endLine": 41,
+        "endChar": 43
+      },
+      "revId": "407269b4455de1b327c346de42f13719b5170bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce1b4e62_4c50e4e9",
+        "filename": "src/heap/cppgc/prefinalizer-handler.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-14T14:32:35Z",
+      "side": 1,
+      "message": "nit: this also seems to be used by the user of the class (as a RegisterPrefinalizer parameter), should it be public?",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 20
+      },
+      "revId": "407269b4455de1b327c346de42f13719b5170bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
