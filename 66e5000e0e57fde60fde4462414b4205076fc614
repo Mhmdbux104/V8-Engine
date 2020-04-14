@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0eb7ea53_a03cb2f6",
+        "filename": "include/cppgc/internal/compiler-specific.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T12:22:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf55a45c_173f3ccc",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92575e7f_e30b6efd",
         "filename": "include/cppgc/internal/prefinalizer-handler.h",
         "patchSetId": 17
@@ -36,6 +60,30 @@
       "writtenOn": "2020-04-14T11:06:28Z",
       "side": 1,
       "message": "nit: internal namespace",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2496bc17_84e83e45",
+        "filename": "include/cppgc/internal/prefinalizer-handler.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T12:22:14Z",
+      "side": 1,
+      "message": "I intentionally didn\u0027t put this in internal namespace.\nI wanted the naming to convey the relation to internal::PreFinalizerHandler (in src/) and putting this one in the internal namespace would cause a conflict.\n\nWe could rename PreFinalizerHandler here to PreFinalizerHandlerDispatcher and then they can both leave in the same namespace, but I think that would be more confusing.\nwdyt?",
+      "parentUuid": "92575e7f_e30b6efd",
       "range": {
         "startLine": 11,
         "startChar": 10,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "11586faa_0dcbfa17",
+        "filename": "include/cppgc/macros.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T12:22:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c872dc86_04c52acc",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f57c584_225836bc",
         "filename": "include/cppgc/prefinalizer.h",
         "patchSetId": 17
@@ -91,6 +163,30 @@
       "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc67ea55_708f5ae8",
+        "filename": "include/cppgc/prefinalizer.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T12:22:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f57c584_225836bc",
+      "range": {
+        "startLine": 29,
+        "startChar": 17,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "fa1bf0ab_d6a6094a",
+        "filename": "include/cppgc/prefinalizer.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T12:22:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87078ebb_a568763e",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ddccbce3_ae4fcff0",
         "filename": "include/cppgc/prefinalizer.h",
         "patchSetId": 17
@@ -137,6 +257,30 @@
       "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7601b762_56e7d8cf",
+        "filename": "include/cppgc/prefinalizer.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T12:22:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddccbce3_ae4fcff0",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 27
+      },
+      "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "5b16811d_cdbad4db",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T12:22:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b459b89_b77229f1",
+      "range": {
+        "startLine": 99,
+        "startChar": 7,
+        "endLine": 99,
+        "endChar": 26
+      },
+      "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f327fb3_e5909d23",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 17
@@ -174,6 +342,30 @@
       "writtenOn": "2020-04-14T11:06:28Z",
       "side": 1,
       "message": "nit: Can be public and we can avoid the friend decl below.",
+      "range": {
+        "startLine": 101,
+        "startChar": 23,
+        "endLine": 101,
+        "endChar": 45
+      },
+      "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd25a210_392851d3",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T12:22:14Z",
+      "side": 1,
+      "message": "I don\u0027t anyone else other than PreFinalizerHandler should ever access this.",
+      "parentUuid": "9f327fb3_e5909d23",
       "range": {
         "startLine": 101,
         "startChar": 23,
@@ -256,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "fecab117_4a4aecf7",
+        "filename": "src/heap/cppgc/prefinalizer-handler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T12:22:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2a7adef_cc638017",
+      "range": {
+        "startLine": 56,
+        "startChar": 26,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "306e83a6_ff8656b8",
         "filename": "test/unittests/heap/cppgc/prefinalizer_unittests.cc",
         "patchSetId": 17
@@ -276,6 +492,30 @@
       "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a3478ab_5fcf5c28",
+        "filename": "test/unittests/heap/cppgc/prefinalizer_unittests.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T12:22:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "306e83a6_ff8656b8",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 13
+      },
+      "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

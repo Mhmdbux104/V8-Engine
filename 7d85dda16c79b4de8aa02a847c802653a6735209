@@ -404,6 +404,30 @@
     },
     {
       "key": {
+        "uuid": "76703b5f_76d4ba1c",
+        "filename": "include/cppgc/macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-14T12:22:14Z",
+      "side": 1,
+      "message": "Sorry that this wasn\u0027t clearer from the start but no, we don\u0027t actually need to have the attribute. Having the macro with the marker should suffice.\nI\u0027m keeping the attribute here until we update the clang gc plugin to keep the library and plugin in a consistent state (otherwise things might break).",
+      "parentUuid": "6a2f3309_80d9b569",
+      "range": {
+        "startLine": 38,
+        "startChar": 27,
+        "endLine": 38,
+        "endChar": 48
+      },
+      "revId": "7d85dda16c79b4de8aa02a847c802653a6735209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70a6878f_f9b509c8",
         "filename": "include/cppgc/prefinalizer.h",
         "patchSetId": 2
