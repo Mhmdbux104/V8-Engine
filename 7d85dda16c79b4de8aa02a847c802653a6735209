@@ -428,6 +428,30 @@
     },
     {
       "key": {
+        "uuid": "ed7129ae_9dedec39",
+        "filename": "include/cppgc/macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T12:31:08Z",
+      "side": 1,
+      "message": "The clang plugin will anyway be out of sync right away, so we can immediately drop the attribute. I don\u0027t see anything breaking here.",
+      "parentUuid": "76703b5f_76d4ba1c",
+      "range": {
+        "startLine": 38,
+        "startChar": 27,
+        "endLine": 38,
+        "endChar": 48
+      },
+      "revId": "7d85dda16c79b4de8aa02a847c802653a6735209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70a6878f_f9b509c8",
         "filename": "include/cppgc/prefinalizer.h",
         "patchSetId": 2

@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "aafd4ab9_cfb06bb2",
+        "filename": "include/cppgc/internal/prefinalizer-handler.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T12:31:08Z",
+      "side": 1,
+      "message": "I think they should both be in internal because there\u0027s nothing the user should worry/override here. If that requires two different names/a rename that sgtm.",
+      "parentUuid": "2496bc17_84e83e45",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c872dc86_04c52acc",
         "filename": "include/cppgc/macros.h",
         "patchSetId": 17
@@ -366,6 +390,30 @@
       "side": 1,
       "message": "I don\u0027t anyone else other than PreFinalizerHandler should ever access this.",
       "parentUuid": "9f327fb3_e5909d23",
+      "range": {
+        "startLine": 101,
+        "startChar": 23,
+        "endLine": 101,
+        "endChar": 45
+      },
+      "revId": "66e5000e0e57fde60fde4462414b4205076fc614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "974d898e_a38cac10",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-14T12:31:08Z",
+      "side": 1,
+      "message": "We will have more accessors on Heap for internals as that\u0027s our state that we carry around. We can have public accessors on the internal Heap and avoid the dance with friend\u0027ed declarations.",
+      "parentUuid": "cd25a210_392851d3",
       "range": {
         "startLine": 101,
         "startChar": 23,
