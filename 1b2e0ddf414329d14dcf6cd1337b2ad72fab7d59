@@ -16,6 +16,24 @@
       "revId": "1b2e0ddf414329d14dcf6cd1337b2ad72fab7d59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4fe2ade_148950a7",
+        "filename": "src/compiler/backend/s390/code-generator-s390.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2976,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-04-14T22:01:04Z",
+      "side": 1,
+      "message": "All SIMD opcodes will be implemented in both TF and Liftoff. I think it is safe for the Liftoff implementation to be written with the assumption that it comes from Wasm code, so we don\u0027t need to worry about regular JS code. Clemens, wdyt?",
+      "parentUuid": "b0a3d0ba_3303bf72",
+      "revId": "1b2e0ddf414329d14dcf6cd1337b2ad72fab7d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
