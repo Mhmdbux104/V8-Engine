@@ -496,6 +496,7 @@ namespace internal {
                                                                                \
   /* Error */                                                                  \
   CPP(ErrorConstructor)                                                        \
+  CPP(ConstructAggregateError)                                                \
   CPP(ErrorCaptureStackTrace)                                                  \
   CPP(ErrorPrototypeToString)                                                  \
   CPP(MakeError)                                                               \
