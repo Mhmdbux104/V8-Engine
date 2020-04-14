@@ -360,7 +360,15 @@ const char* NEONFormatDecoder::Substitute(const char* string,
                                           SubstitutionMode mode0,
                                           SubstitutionMode mode1,
                                           SubstitutionMode mode2) {
-  snprintf(form_buffer_, sizeof(form_buffer_), string, GetSubstitute(0, mode0),
+// On Windows snprintf doesn't support positional parameters.
+// _sprintf_p could be used instead of that.
+// https://docs.microsoft.com/en-us/cpp/c-runtime-library/vprintf-functions
+#if defined(V8_OS_WIN)
+#define SNPRINTF _sprintf_p
+#else
+#define SNPRINTF snprintf
+#endif
+  SNPRINTF(form_buffer_, sizeof(form_buffer_), string, GetSubstitute(0, mode0),
            GetSubstitute(1, mode1), GetSubstitute(2, mode2));
   return form_buffer_;
 }
