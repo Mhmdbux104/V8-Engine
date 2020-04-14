@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4b31d23_031ac69e",
+        "filename": "src/heap/concurrent-allocator-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-14T11:58:09Z",
+      "side": 1,
+      "message": "Please add a TODO to support allocation observers in future. I guess we would need to make them thread safe.",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 36
+      },
+      "revId": "8ce704bffe7a4ab311799dbe90a060df6b414cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa230ddf_e765c1ae",
+        "filename": "src/heap/concurrent-allocator-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-14T11:58:09Z",
+      "side": 1,
+      "message": "This result maybe larger than kLabSize.\n\nWe have two choices here:\n1) Either make the LAB size variable so that it can exceed 4KB if there is large linear allocation area available.\n2) Or fix AllocateSynchronizedBackground to return exactly the requested size.",
+      "range": {
+        "startLine": 48,
+        "startChar": 19,
+        "endLine": 48,
+        "endChar": 25
+      },
+      "revId": "8ce704bffe7a4ab311799dbe90a060df6b414cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0baee1c2_eb82f2f6",
+        "filename": "src/heap/concurrent-allocator-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-14T11:58:09Z",
+      "side": 1,
+      "message": "I think it should get the origin from the top-level allocate function.",
+      "range": {
+        "startLine": 49,
+        "startChar": 30,
+        "endLine": 49,
+        "endChar": 57
+      },
+      "revId": "8ce704bffe7a4ab311799dbe90a060df6b414cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6859389_aec2ef5b",
+        "filename": "src/heap/concurrent-allocator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-14T11:58:09Z",
+      "side": 1,
+      "message": "I wonder if it would be simpler to make one-to-one correspondence between a concurrent allocator and a space?\n\nSo that LocalHeap could do concurrent_allocator_[space]-\u003eAllocate()?\n\nIn that case we could rename old_space_ into space_, old_space_lab_ into lab_, etc.",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "8ce704bffe7a4ab311799dbe90a060df6b414cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b904dcf7_167aa438",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2134,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-14T11:58:09Z",
+      "side": 1,
+      "message": "We have too many Allocate methods. Let\u0027s give this a more descriptive name.\nE.g. how about naming this SlowGetLinearAllocationArea that returns an optional pair of \u003cstart, end\u003e?\n\nThis would align with the mutex taken by SlowRefillLinearAllocationArea\n\nBTW I think this function should also try to sweep and expand the old space with new pages. Ideally it fails only if 1)  the old generation allocation limit is reached or 2) max old generation limit is reached (i.e. cannot expand the old generation with new pages).\n\nSo this function would be closer to SlowRefillLinearAllocationArea than to RefillLinearAllocationAreaFromFreeList",
+      "range": {
+        "startLine": 2134,
+        "startChar": 29,
+        "endLine": 2134,
+        "endChar": 59
+      },
+      "revId": "8ce704bffe7a4ab311799dbe90a060df6b414cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03610c11_03733e02",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2154,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-14T11:58:09Z",
+      "side": 1,
+      "message": "TODO: start incremental marking if the incremental marking limit has reached (it is tricky to do right away because of thread-safety).",
+      "range": {
+        "startLine": 2154,
+        "startChar": 2,
+        "endLine": 2154,
+        "endChar": 24
+      },
+      "revId": "8ce704bffe7a4ab311799dbe90a060df6b414cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3f1ad02_b314e588",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2158,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-14T11:58:09Z",
+      "side": 1,
+      "message": "This is useful only for the main thread because the background thread cannot call allocation observers.",
+      "range": {
+        "startLine": 2158,
+        "startChar": 18,
+        "endLine": 2158,
+        "endChar": 30
+      },
+      "revId": "8ce704bffe7a4ab311799dbe90a060df6b414cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
