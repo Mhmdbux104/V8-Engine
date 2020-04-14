@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f8869744_6afe738c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-14T10:51:50Z",
+      "side": 1,
+      "message": "Oops, I meant the \"hack\" :)",
+      "parentUuid": "9f3c2fa4_4d17d2fb",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 26
+      },
+      "revId": "5877a67d97f8d7b4a524b29562f78199b58f0c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adec6dee_1be7b6fa",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e44c75ea_44e2888d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2551,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-14T10:51:50Z",
+      "side": 1,
+      "message": "Oh, yes. Thanks, done.",
+      "parentUuid": "adec6dee_1be7b6fa",
+      "range": {
+        "startLine": 2551,
+        "startChar": 8,
+        "endLine": 2551,
+        "endChar": 72
+      },
+      "revId": "5877a67d97f8d7b4a524b29562f78199b58f0c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d78a8941_9bac65f6",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "5877a67d97f8d7b4a524b29562f78199b58f0c03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cebb9f0_5fcb35c2",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2719,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-14T10:51:50Z",
+      "side": 1,
+      "message": "Yes, we check whether the new code is the code we need for the current recompilation. I added a comment about the logic here.",
+      "parentUuid": "d78a8941_9bac65f6",
+      "range": {
+        "startLine": 2719,
+        "startChar": 13,
+        "endLine": 2719,
+        "endChar": 21
+      },
+      "revId": "5877a67d97f8d7b4a524b29562f78199b58f0c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
