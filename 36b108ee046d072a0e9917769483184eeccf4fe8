@@ -46,6 +46,30 @@
       "revId": "36b108ee046d072a0e9917769483184eeccf4fe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70d58933_11553c69",
+        "filename": "src/compiler/typed-optimization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-14T13:25:20Z",
+      "side": 1,
+      "message": "Yes, especially because there is already a less strict assert here...",
+      "parentUuid": "f3eab3c0_9bab920d",
+      "range": {
+        "startLine": 177,
+        "startChar": 6,
+        "endLine": 177,
+        "endChar": 42
+      },
+      "revId": "36b108ee046d072a0e9917769483184eeccf4fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
