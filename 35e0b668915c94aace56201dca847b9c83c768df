@@ -712,6 +712,30 @@
     },
     {
       "key": {
+        "uuid": "ee5292af_993c72e8",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-15T08:53:06Z",
+      "side": 1,
+      "message": "Done, IsValid is certainly clearer.",
+      "parentUuid": "71e4667d_b7be38a6",
+      "range": {
+        "startLine": 201,
+        "startChar": 48,
+        "endLine": 201,
+        "endChar": 64
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5176b7eb_f64d734c",
         "filename": "include/cppgc/persistent.h",
         "patchSetId": 6
