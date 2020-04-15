@@ -20,7 +20,6 @@
 #include "src/objects/smi.h"
 #include "src/objects/tagged-index.h"
 #include "src/roots/roots.h"
-
 #include "torque-generated/exported-macros-assembler-tq.h"
 
 namespace v8 {
@@ -425,6 +424,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     GotoIf(TaggedIsSmi(value), fail);
     return UncheckedCast<HeapObject>(value);
   }
+
+  TNode<JSAggregateError> HeapObjectToJSAggregateError(
+      TNode<HeapObject> heap_object, Label* fail);
 
   TNode<JSArray> HeapObjectToJSArray(TNode<HeapObject> heap_object,
                                      Label* fail) {
@@ -2542,6 +2544,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsOddball(SloppyTNode<HeapObject> object);
   TNode<BoolT> IsOddballInstanceType(SloppyTNode<Int32T> instance_type);
   TNode<BoolT> IsIndirectStringInstanceType(SloppyTNode<Int32T> instance_type);
+  TNode<BoolT> IsJSAggregateError(SloppyTNode<HeapObject> object);
   TNode<BoolT> IsJSArrayBuffer(SloppyTNode<HeapObject> object);
   TNode<BoolT> IsJSDataView(TNode<HeapObject> object);
   TNode<BoolT> IsJSArrayInstanceType(SloppyTNode<Int32T> instance_type);
@@ -3673,6 +3676,19 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
         LoadNativeContext(context), Context::MAKE_TYPE_ERROR_INDEX);
     return CAST(Call(context, make_type_error, UndefinedConstant(),
                      SmiConstant(message), args...));
+  }
+
+  TNode<JSObject> ConstructAggregateErrorHelper(TNode<Context> context,
+                                                TNode<JSFunction> target,
+                                                TNode<Object> new_target,
+                                                TNode<Object> message) {
+    const TNode<Object> construct_aggregate_error_helper =
+        LoadContextElement(LoadNativeContext(context),
+                           Context::CONSTRUCT_AGGREGATE_ERROR_HELPER_INDEX);
+    // Pass target and new.target as explicit parameters.
+    return CAST(CallJS(CodeFactory::Call(isolate()), context,
+                       construct_aggregate_error_helper, UndefinedConstant(),
+                       target, new_target, message));
   }
 
   void Abort(AbortReason reason) {
