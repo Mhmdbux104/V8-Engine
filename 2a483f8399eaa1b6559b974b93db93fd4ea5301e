@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e34a928a_74265ff4",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-04-15T15:05:10Z",
+      "side": 1,
+      "message": "This is invalid if {input} is an empty string.\n\nThe switch-statement is meant to be an optimization, right? Let me suggest two alternatives:\n- just drop it, until we have a benchmark that shows that this function benefits from optimization.\n- optimize it properly: a 3-way switch is compiled to a cascade of comparisons anyway; memcmp is faster than strncmp but needs an external length check. You could do:\n\nif (upper.length() \u003e\u003d 3) {\n  if (memcmp(upper.c_str(), \"ETC\", 3) \u003d\u003d 0) {\n    // ...as before...\n  } else if (memcmp(upper.c_str(), \"GMT\", 3) \u003d\u003d 0) {\n    // ...as before...\n  } else if (memcmp(upper.c_str(), \"US/\", 3) \u003d\u003d 0) {\n    // ...as before...\n  } else if (upper \u003d\u003d \"UTC\") {\n    return \"UTC\";\n  }\n}\n\nYou can check on godbolt.org that this generates better code than the switch+strncmp approach, because it contains no calls and no ascii constants, all the memcmps are done inline with cmp instructions.",
+      "range": {
+        "startLine": 397,
+        "startChar": 10,
+        "endLine": 397,
+        "endChar": 18
+      },
+      "revId": "2a483f8399eaa1b6559b974b93db93fd4ea5301e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
