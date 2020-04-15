@@ -19,7 +19,9 @@ namespace array {
       capacity: Smi): FixedDoubleArray|EmptyFixedArray {
     typeswitch (elements) {
       case (EmptyFixedArray): {
-        return AllocateZeroedFixedDoubleArray(Convert<intptr>(capacity));
+        return AllocateFixedDoubleArrayWithHoles(
+            Convert<intptr>(capacity),
+            AllocationFlag::kAllowLargeObjectAllocation);
       }
       case (elements: FixedDoubleArray): {
         return ExtractFixedDoubleArray(
