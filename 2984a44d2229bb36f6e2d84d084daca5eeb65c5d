@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "847aefe1_7fec447c",
+        "filename": "src/heap/cppgc/asm/mips64/push_registers_asm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2020-04-15T07:31:05Z",
+      "side": 1,
+      "message": "move to the top.\nlooks like this code cause the stack data overwrited.",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "2984a44d2229bb36f6e2d84d084daca5eeb65c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9746585f_51c584b6",
         "filename": "src/heap/cppgc/asm/mips64/push_registers_asm.cc",
         "patchSetId": 2
@@ -64,6 +87,29 @@
         "startChar": 7,
         "endLine": 39,
         "endChar": 18
+      },
+      "revId": "2984a44d2229bb36f6e2d84d084daca5eeb65c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2006a542_0ff13c33",
+        "filename": "src/heap/cppgc/asm/mips64/push_registers_asm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2020-04-15T07:31:05Z",
+      "side": 1,
+      "message": "check which registers need to be restored.",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 27
       },
       "revId": "2984a44d2229bb36f6e2d84d084daca5eeb65c5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
