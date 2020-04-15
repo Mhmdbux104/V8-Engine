@@ -149,6 +149,23 @@
     },
     {
       "key": {
+        "uuid": "a74622a6_3fd02c74",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1388,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-15T12:51:50Z",
+      "side": 1,
+      "message": "Please merge the two ifs.",
+      "revId": "21d79a6731620ed120df0af975c6e5f4735e1936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4b020a5b_c20ad80d",
         "filename": "src/compiler/machine-operator.h",
         "patchSetId": 7
