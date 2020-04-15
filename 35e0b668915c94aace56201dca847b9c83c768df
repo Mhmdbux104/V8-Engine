@@ -949,6 +949,30 @@
     },
     {
       "key": {
+        "uuid": "ae69010b_ad4e874b",
+        "filename": "src/heap/cppgc/persistent-node.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-15T12:39:21Z",
+      "side": 1,
+      "message": "\"Since we know that all the slots are empty, initial_free_list_head will always be the first element.\"\n\nI was actually referring to this implication as \"difficult\". It depends on the order of iteration and on where the new free list items are inserted (at the head or the tail of the list). So one needs to inspect the loop to be convinced that this is correct.\n\nIn any case, I am fine with the current approach as well.",
+      "parentUuid": "89c331d1_988986d4",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 51
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cf1662b_b3bbfbc7",
         "filename": "src/heap/cppgc/persistent-node.cc",
         "patchSetId": 6
