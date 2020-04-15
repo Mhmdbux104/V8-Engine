@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "945764f1_c5915150",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3017,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-15T09:41:19Z",
+      "side": 1,
+      "message": "I once had a version of Print that takes a depth integer and recurses, but I never made a CL out of that.",
+      "parentUuid": "375b462f_291cce16",
+      "revId": "21d79a6731620ed120df0af975c6e5f4735e1936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd0359d1_e56b1095",
         "filename": "src/compiler/machine-operator-reducer.cc",
         "patchSetId": 7
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "It should actually be mright.right(), to check that the two constants are the same.",
       "parentUuid": "fd0359d1_e56b1095",
+      "range": {
+        "startLine": 1246,
+        "startChar": 36,
+        "endLine": 1246,
+        "endChar": 49
+      },
+      "revId": "21d79a6731620ed120df0af975c6e5f4735e1936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd04978e_273b349d",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-15T09:41:19Z",
+      "side": 1,
+      "message": "YEah I mixed it up too ;)",
+      "parentUuid": "9617088c_fcde1f92",
       "range": {
         "startLine": 1246,
         "startChar": 36,
