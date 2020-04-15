@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "5c146e49_8805049a",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-04-15T12:09:19Z",
+      "side": 1,
+      "message": "Agreed this CL is fine. I guess my opinion here is not particularly strong,  so I\u0027d be open to leaving as is.",
+      "parentUuid": "1246c6bd_b80657c6",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "acbbabde58db90d64b62ff96af0669418eb237ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dae6a828_ae88cd7f",
         "filename": "src/snapshot/snapshot.cc",
         "patchSetId": 4
