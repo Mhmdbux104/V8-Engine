@@ -210,6 +210,30 @@
     },
     {
       "key": {
+        "uuid": "d61db2ca_5bccb755",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-15T11:45:03Z",
+      "side": 1,
+      "message": "Thanks for the clarification.\nI\u0027ll take a crack at it if you don\u0027t mind, but in the meantime I don\u0027t think you should be blocked by this.",
+      "parentUuid": "5a099798_bc7e0b42",
+      "range": {
+        "startLine": 57,
+        "startChar": 7,
+        "endLine": 57,
+        "endChar": 16
+      },
+      "revId": "5891d7c117bb7354e75e42165c8aa9ae790e9a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf30be75_19854605",
         "filename": "include/cppgc/visitor.h",
         "patchSetId": 11
