@@ -46,6 +46,53 @@
       "revId": "acbbabde58db90d64b62ff96af0669418eb237ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28a2c156_77b1b2ec",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-04-15T09:51:58Z",
+      "side": 1,
+      "message": "Personally I think this just adds boilerplate that doesn\u0027t add anything and should be removed in a follow-up CL. It\u0027s not really an interface but a private implementation detail.",
+      "parentUuid": "d170f791_01bd234a",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "acbbabde58db90d64b62ff96af0669418eb237ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dae6a828_ae88cd7f",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-04-15T09:51:58Z",
+      "side": 1,
+      "message": "This isn\u0027t necessary since this is a SnapshotImpl method. Same for methods below.",
+      "range": {
+        "startLine": 314,
+        "startChar": 12,
+        "endLine": 314,
+        "endChar": 26
+      },
+      "revId": "acbbabde58db90d64b62ff96af0669418eb237ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
