@@ -1,0 +1,49 @@
+// Copyright 2020 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include 'src/objects/js-aggregate-error.h'
+
+@generateCppClass
+extern class JSAggregateError extends JSObject {
+  errors: JSAny;
+}
+
+namespace error {
+
+  transitioning javascript builtin AggregateErrorConstructor(
+      js-implicit context: NativeContext, target: JSFunction,
+      newTarget: JSAny)(...arguments): JSAny {
+    const errors: JSAny = arguments.length > 0 ? arguments[0] : Undefined;
+    const errorsArray = iterator::IterableToListWithSymbolLookup(errors);
+    const message: JSAny = arguments.length > 1 ? arguments[1] : Undefined;
+    const obj: JSAggregateError = UnsafeCast<JSAggregateError>(
+        ConstructAggregateErrorHelper(target, newTarget, message));
+    obj.errors = errorsArray;
+    return obj;
+  }
+
+  transitioning javascript builtin AggregateErrorPrototypeErrorsGetter(
+      js-implicit context: NativeContext, receiver: JSAny)(): JSAny {
+    typeswitch (receiver) {
+      case (receiver: JSAggregateError): {
+        try {
+          const errors =
+              iterator::FastIterableToList(receiver.errors) otherwise Slow;
+          return errors;
+        }
+        label Slow {
+          unreachable;
+        }
+      }
+      case (Object): {
+        ThrowTypeError(
+            MessageTemplate::kNotGeneric,
+            'JSAggregateError.prototype.errors.get', 'AggregateError');
+      }
+    }
+  }
+
+  extern transitioning macro ConstructAggregateErrorHelper(
+      implicit context: Context)(JSFunction, JSAny, JSAny): JSObject;
+}
