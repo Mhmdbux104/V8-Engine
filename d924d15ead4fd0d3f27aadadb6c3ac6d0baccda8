@@ -22,6 +22,52 @@
       "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cdefeb5_ac66da3e",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-15T13:19:08Z",
+      "side": 1,
+      "message": "CappedMaxConcurrency()",
+      "range": {
+        "startLine": 65,
+        "startChar": 15,
+        "endLine": 65,
+        "endChar": 24
+      },
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b70d40ca_6a5944c7",
+        "filename": "src/libplatform/default-job.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-15T13:19:08Z",
+      "side": 1,
+      "message": "nit: of",
+      "range": {
+        "startLine": 50,
+        "startChar": 54,
+        "endLine": 50,
+        "endChar": 55
+      },
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
