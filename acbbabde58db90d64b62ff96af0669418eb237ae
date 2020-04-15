@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "1246c6bd_b80657c6",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-15T11:19:49Z",
+      "side": 1,
+      "message": "Even if private it\u0027s still a collection of related constants and methods to operate on some data structure. I don\u0027t have a super strong opinion but also don\u0027t see that \u0027anonymous namespace constants + functions\u0027 are clearly preferable over the \u0027AllStatic class in anonymous namespace\u0027 approach. Feels like a matter of taste to me, or do you see a clear benefit?\n\nAnyways we can change to whatever we agree on in a follow-up, for this CL I\u0027d like to keep the diff small. Sound good?",
+      "parentUuid": "28a2c156_77b1b2ec",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "acbbabde58db90d64b62ff96af0669418eb237ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dae6a828_ae88cd7f",
         "filename": "src/snapshot/snapshot.cc",
         "patchSetId": 4
@@ -141,6 +165,30 @@
       "revId": "acbbabde58db90d64b62ff96af0669418eb237ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e47e578b_195f5130",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-15T11:19:49Z",
+      "side": 1,
+      "message": "Thanks, updated all the spots inside SnapshotImpl methods.",
+      "parentUuid": "4c1e132e_64249f43",
+      "range": {
+        "startLine": 314,
+        "startChar": 12,
+        "endLine": 314,
+        "endChar": 26
+      },
+      "revId": "acbbabde58db90d64b62ff96af0669418eb237ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
