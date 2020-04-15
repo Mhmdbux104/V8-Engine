@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cd7c74f7_165e2d41",
+        "filename": "src/heap/concurrent-allocator-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-15T09:00:08Z",
+      "side": 1,
+      "message": "Yep, there is only one use. Knowing about that use case doesn\u0027t make this function simpler though. So it seems like unnecessary coupling between this function and the top level use case. Another way to think about this:\nIf we pass the origin, then the reader can easily see that this part of the code is correct. In the other case, the reader has to check all callers to verify that all of them come from runtime.",
+      "parentUuid": "957ce573_fecc5011",
+      "range": {
+        "startLine": 49,
+        "startChar": 30,
+        "endLine": 49,
+        "endChar": 57
+      },
+      "revId": "8ce704bffe7a4ab311799dbe90a060df6b414cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e6859389_aec2ef5b",
         "filename": "src/heap/concurrent-allocator.h",
         "patchSetId": 7
@@ -154,6 +178,30 @@
       "side": 1,
       "message": "Agreed, however allocation might probably differ between NewSpace and PagedSpace. So we need to make that slow allocation then either virtual or the class generic. What do you think?",
       "parentUuid": "e6859389_aec2ef5b",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "8ce704bffe7a4ab311799dbe90a060df6b414cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c23a2156_1d9b0f7c",
+        "filename": "src/heap/concurrent-allocator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-15T09:00:08Z",
+      "side": 1,
+      "message": "For the new space we probably need a completely separate concurrent allocator class (similar to how the large object space has a separate way to allocate).",
+      "parentUuid": "fe6e8146_5ed836a9",
       "range": {
         "startLine": 26,
         "startChar": 8,
