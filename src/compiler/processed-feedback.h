@@ -5,6 +5,7 @@
 #ifndef V8_COMPILER_PROCESSED_FEEDBACK_H_
 #define V8_COMPILER_PROCESSED_FEEDBACK_H_
 
+#include "src/common/globals.h"
 #include "src/compiler/heap-refs.h"
 
 namespace v8 {
@@ -158,14 +159,16 @@ class ElementAccessFeedback : public ProcessedFeedback {
 class NamedAccessFeedback : public ProcessedFeedback {
  public:
   NamedAccessFeedback(NameRef const& name, ZoneVector<Handle<Map>> const& maps,
-                      FeedbackSlotKind slot_kind);
+                      FeedbackSlotKind slot_kind, InlineCacheState ic_state);
 
   NameRef const& name() const { return name_; }
   ZoneVector<Handle<Map>> const& maps() const { return maps_; }
+  InlineCacheState const& ic_state() const { return ic_state_; }
 
  private:
   NameRef const name_;
   ZoneVector<Handle<Map>> const maps_;
+  InlineCacheState const ic_state_;
 };
 
 class CallFeedback : public ProcessedFeedback {
