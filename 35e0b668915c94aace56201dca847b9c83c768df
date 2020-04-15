@@ -688,6 +688,30 @@
     },
     {
       "key": {
+        "uuid": "71e4667d_b7be38a6",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-15T08:24:56Z",
+      "side": 1,
+      "message": "On second thought, we could encapsulate that in the relevant HashTraits.\nThe downside is that right now I think the HashTraits will live in Blink, so that would \"expose\" this implementation detail (which right now is already exposed otherwise the trait can\u0027t assign the sentinel to the member).\nWe should probably add an operator\u003d\u003d specialization for Member and Persistent that compares them to sentinelPointer so that we can at least avoid exposing kSentinelValue and comparing to the raw value.\n\nCan we rename the method to something like IsValid (I\u0027m not sure that\u0027s the best name) to denote that it\u0027s not just checking for nullptr?",
+      "parentUuid": "cbcfa5d1_a6a1aa71",
+      "range": {
+        "startLine": 201,
+        "startChar": 48,
+        "endLine": 201,
+        "endChar": 64
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5176b7eb_f64d734c",
         "filename": "include/cppgc/persistent.h",
         "patchSetId": 6
