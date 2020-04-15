@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "375b462f_291cce16",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3017,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-15T08:41:00Z",
+      "side": 1,
+      "message": "Yes and no, I think it\u0027s actually pretty helpful in general, so I thought about leaving it. Perhaps I should generalize it to an arbitrary number of inputs though...",
+      "parentUuid": "aa84878b_092ce088",
+      "revId": "21d79a6731620ed120df0af975c6e5f4735e1936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd0359d1_e56b1095",
         "filename": "src/compiler/machine-operator-reducer.cc",
         "patchSetId": 7
@@ -30,6 +48,30 @@
       "writtenOn": "2020-04-14T16:08:58Z",
       "side": 1,
       "message": "mright.left()",
+      "range": {
+        "startLine": 1246,
+        "startChar": 36,
+        "endLine": 1246,
+        "endChar": 49
+      },
+      "revId": "21d79a6731620ed120df0af975c6e5f4735e1936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9617088c_fcde1f92",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-15T08:41:00Z",
+      "side": 1,
+      "message": "It should actually be mright.right(), to check that the two constants are the same.",
+      "parentUuid": "fd0359d1_e56b1095",
       "range": {
         "startLine": 1246,
         "startChar": 36,
@@ -139,6 +181,24 @@
     },
     {
       "key": {
+        "uuid": "fee10668_0804f52e",
+        "filename": "test/unittests/compiler/machine-operator-reducer-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-15T08:41:00Z",
+      "side": 1,
+      "message": "I\u0027m confused, \u003c\u003c\u003c doesn\u0027t exist.",
+      "parentUuid": "c542c652_35109212",
+      "revId": "21d79a6731620ed120df0af975c6e5f4735e1936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "031c68a7_8b2fed2c",
         "filename": "test/unittests/compiler/machine-operator-reducer-unittest.cc",
         "patchSetId": 7
@@ -150,6 +210,30 @@
       "writtenOn": "2020-04-14T16:08:58Z",
       "side": 1,
       "message": "...ByZero makes more sense to me.",
+      "range": {
+        "startLine": 1091,
+        "startChar": 44,
+        "endLine": 1091,
+        "endChar": 57
+      },
+      "revId": "21d79a6731620ed120df0af975c6e5f4735e1936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4ea4836_2afcb290",
+        "filename": "test/unittests/compiler/machine-operator-reducer-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-15T08:41:00Z",
+      "side": 1,
+      "message": "True, but this is copy-pasted from existing tests for the 32bit version. They should be consistent, and I\u0027m not sure it is worth it to rename existing tests.",
+      "parentUuid": "031c68a7_8b2fed2c",
       "range": {
         "startLine": 1091,
         "startChar": 44,
