@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5a099798_bc7e0b42",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-15T10:58:30Z",
+      "side": 1,
+      "message": "That\u0027s a good question, thanks for spotting this 😊\nI spent some time yesterday trying to do that. Unfortunately, there is a cycle dependency between Persistent and Visitor. Persistent needs Visitor interface to instantiate trace methods that are put in PersistentRegion. It could also be workarounded by putting visitor methods into visitor-inl.h, but I wanted to avoid doing that in API: making users depend on the order of includes would be even worse.",
+      "parentUuid": "9f6339f0_937e3c8c",
+      "range": {
+        "startLine": 57,
+        "startChar": 7,
+        "endLine": 57,
+        "endChar": 16
+      },
+      "revId": "5891d7c117bb7354e75e42165c8aa9ae790e9a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cf30be75_19854605",
         "filename": "include/cppgc/visitor.h",
         "patchSetId": 11
@@ -36,6 +60,30 @@
       "writtenOn": "2020-04-15T10:00:27Z",
       "side": 1,
       "message": "Can we merge HandleWeakMember and HandleWeakPersistent?\n\nI\u0027m imagining something like:\n  template \u003ctypename RefType\u003e\n  static void HandleWeakRef(const LivenessBroker\u0026 info,\n                                   const void* ptr) {\n    RefType* ref \u003d static_cast\u003cRefType*\u003e(const_cast\u003cvoid*\u003e(ptr));\n    auto* const object \u003d RefType-\u003eGet();\n    if (object \u0026\u0026 !info.IsHeapObjectAlive(object)) {\n      ref-\u003eClear();\n    }\n  }\nAnd we register them as \u0026HandleWeakRef\u003cWeakMember\u003cT\u003e\u003e and \u0026HandleWeakRef\u003cWeakPersistent\u003cT\u003e\u003e.",
+      "range": {
+        "startLine": 107,
+        "startChar": 14,
+        "endLine": 107,
+        "endChar": 34
+      },
+      "revId": "5891d7c117bb7354e75e42165c8aa9ae790e9a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09adcab3_e2c65caf",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-15T10:58:30Z",
+      "side": 1,
+      "message": "That\u0027s a nice idea, thanks!",
+      "parentUuid": "cf30be75_19854605",
       "range": {
         "startLine": 107,
         "startChar": 14,
