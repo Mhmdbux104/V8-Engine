@@ -22,6 +22,30 @@
       "revId": "2a483f8399eaa1b6559b974b93db93fd4ea5301e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e375344_138eaa5b",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2020-04-15T17:34:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e34a928a_74265ff4",
+      "range": {
+        "startLine": 397,
+        "startChar": 10,
+        "endLine": 397,
+        "endChar": 18
+      },
+      "revId": "2a483f8399eaa1b6559b974b93db93fd4ea5301e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
