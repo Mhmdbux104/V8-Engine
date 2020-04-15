@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3d189b7_0ececb02",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-04-15T14:55:53Z",
+      "side": 1,
+      "message": "Could you also plan adding an optional trybot? E.g. v8_linux_arm64_cfi_rel_ng. Note, it should have the same config as the CI bot (i.e. not the _trybot part, but a normal release part, since we don\u0027t have the builder in debug).",
+      "range": {
+        "startLine": 261,
+        "startChar": 32,
+        "endLine": 261,
+        "endChar": 61
+      },
+      "revId": "ed209bb06b0996ef529263fc73e65f6d1de9519b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
