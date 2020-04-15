@@ -7,6 +7,7 @@
 #include "src/ast/ast.h"
 #include "src/builtins/builtins-constructor.h"
 #include "src/codegen/code-factory.h"
+#include "src/common/globals.h"
 #include "src/compiler/common-operator.h"
 #include "src/compiler/js-graph.h"
 #include "src/compiler/js-heap-broker.h"
@@ -155,7 +156,7 @@ bool ShouldUseMegamorphicLoadBuiltin(FeedbackSource const& source,
   if (feedback.kind() == ProcessedFeedback::kElementAccess) {
     return feedback.AsElementAccess().transition_groups().empty();
   } else if (feedback.kind() == ProcessedFeedback::kNamedAccess) {
-    return feedback.AsNamedAccess().maps().empty();
+    return feedback.AsNamedAccess().ic_state() == MEGAMORPHIC;
   } else if (feedback.kind() == ProcessedFeedback::kInsufficient) {
     return false;
   }
