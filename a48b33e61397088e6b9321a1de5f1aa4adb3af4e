@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb01ea3f_9f469da6",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-15T10:33:07Z",
+      "side": 1,
+      "message": "This check was here to guard against out of bounds reads. I think we should remove it now, and switch to kValidate below. Performance does not matter, since this is debug code anyway, but it should never read out of bounds.",
+      "revId": "a48b33e61397088e6b9321a1de5f1aa4adb3af4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f557f9c0_86210260",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-15T10:33:07Z",
+      "side": 1,
+      "message": "nit: since the length is often unused, you could think about making it optional (allowing {nullptr}), or alternatively, introduce a second method without the length parameter (which does \"uint32_t unused_length; return read_prefixed_opcode(..., \u0026unused_length);\").",
+      "revId": "a48b33e61397088e6b9321a1de5f1aa4adb3af4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "157034ea_3664dc12",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 2692,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-15T10:33:07Z",
+      "side": 1,
+      "message": "For each single use below, the opcode_length should be a constant, right?\nIt\u0027s not particularly nice to put constants (\"1\" or \"2\") everywhere, but it should still be pretty robust. We would see immediately if one of the is wrong, right?",
+      "revId": "a48b33e61397088e6b9321a1de5f1aa4adb3af4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ef909b7_8de358f9",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3641,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-15T10:33:07Z",
+      "side": 1,
+      "message": "We should DCHECK_GE(2, len);",
+      "revId": "a48b33e61397088e6b9321a1de5f1aa4adb3af4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
