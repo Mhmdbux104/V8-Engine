@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12f2f605_613e69fa",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-15T12:25:36Z",
+      "side": 1,
+      "message": "Nit: we usually use kBestEffort for enum class items and all caps for non-class enums.",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 13
+      },
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
