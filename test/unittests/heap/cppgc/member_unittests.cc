@@ -8,6 +8,7 @@
 #include "include/cppgc/allocation.h"
 #include "include/cppgc/garbage-collected.h"
 #include "include/cppgc/member.h"
+#include "include/cppgc/persistent.h"
 #include "include/cppgc/type-traits.h"
 
 #include "test/unittests/heap/cppgc/tests.h"
@@ -18,8 +19,12 @@ namespace internal {
 
 namespace {
 
-struct GCed : GarbageCollected<GCed> {};
-struct DerivedGCed : GCed {};
+struct GCed : GarbageCollected<GCed> {
+  void Trace(cppgc::Visitor*) {}
+};
+struct DerivedGCed : GCed {
+  void Trace(cppgc::Visitor*) {}
+};
 
 // Compile tests.
 static_assert(!IsWeakV<Member<GCed>>, "Member is always strong.");
@@ -177,6 +182,45 @@ TEST_F(MemberTest, HeterogeneousInterface) {
   HeterogeneousConversionTest<UntracedMember, UntracedMember>(heap);
 }
 
+template <template <typename> class Member,
+          template <typename> class Persistent>
+void PersistentConversionTest(cppgc::Heap* heap) {
+  {
+    Persistent<GCed> persistent = MakeGarbageCollected<GCed>(heap);
+    Member<GCed> member = persistent;
+    EXPECT_EQ(persistent.Get(), member.Get());
+  }
+  {
+    Persistent<DerivedGCed> persistent =
+        MakeGarbageCollected<DerivedGCed>(heap);
+    Member<GCed> member = persistent;
+    EXPECT_EQ(persistent.Get(), member.Get());
+  }
+  {
+    Persistent<GCed> persistent = MakeGarbageCollected<GCed>(heap);
+    Member<GCed> member;
+    member = persistent;
+    EXPECT_EQ(persistent.Get(), member.Get());
+  }
+  {
+    Persistent<DerivedGCed> persistent =
+        MakeGarbageCollected<DerivedGCed>(heap);
+    Member<GCed> member;
+    member = persistent;
+    EXPECT_EQ(persistent.Get(), member.Get());
+  }
+}
+
+TEST_F(MemberTest, PersistentConversion) {
+  cppgc::Heap* heap = GetHeap();
+  PersistentConversionTest<Member, Persistent>(heap);
+  PersistentConversionTest<Member, WeakPersistent>(heap);
+  PersistentConversionTest<WeakMember, Persistent>(heap);
+  PersistentConversionTest<WeakMember, WeakPersistent>(heap);
+  PersistentConversionTest<UntracedMember, Persistent>(heap);
+  PersistentConversionTest<UntracedMember, WeakPersistent>(heap);
+}
+
 template <template <typename> class Member1, template <typename> class Member2>
 void EqualityTest(cppgc::Heap* heap) {
   {
@@ -229,6 +273,7 @@ TEST_F(MemberTest, WriteBarrierTriggered) {
   EXPECT_EQ(1u, CustomWriteBarrierPolicy::AssigningWriteBarriersTriggered);
   member2 = kSentinelPointer;
   EXPECT_EQ(kSentinelPointer, member2.Get());
+  EXPECT_EQ(kSentinelPointer, member2);
   // No initializing barriers for pointer sentinel.
   EXPECT_EQ(1u, CustomWriteBarrierPolicy::InitializingWriteBarriersTriggered);
   EXPECT_EQ(1u, CustomWriteBarrierPolicy::AssigningWriteBarriersTriggered);
