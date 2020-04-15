@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "c3271d15_bcbb5669",
+        "filename": "src/heap/concurrent-allocator-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-04-15T08:01:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa230ddf_e765c1ae",
+      "range": {
+        "startLine": 48,
+        "startChar": 19,
+        "endLine": 48,
+        "endChar": 25
+      },
+      "revId": "8ce704bffe7a4ab311799dbe90a060df6b414cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0baee1c2_eb82f2f6",
         "filename": "src/heap/concurrent-allocator-inl.h",
         "patchSetId": 7
@@ -59,6 +83,30 @@
       "writtenOn": "2020-04-14T11:58:09Z",
       "side": 1,
       "message": "I think it should get the origin from the top-level allocate function.",
+      "range": {
+        "startLine": 49,
+        "startChar": 30,
+        "endLine": 49,
+        "endChar": 57
+      },
+      "revId": "8ce704bffe7a4ab311799dbe90a060df6b414cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "957ce573_fecc5011",
+        "filename": "src/heap/concurrent-allocator-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-04-15T08:01:36Z",
+      "side": 1,
+      "message": "I used to pass AllocationOrigin in the beginning as an argument, I removed it since we can (so far) never use this class in generated code or from the GC. I can definitely add the argument again, just wanted to mention this.",
+      "parentUuid": "0baee1c2_eb82f2f6",
       "range": {
         "startLine": 49,
         "startChar": 30,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "fe6e8146_5ed836a9",
+        "filename": "src/heap/concurrent-allocator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-04-15T08:01:36Z",
+      "side": 1,
+      "message": "Agreed, however allocation might probably differ between NewSpace and PagedSpace. So we need to make that slow allocation then either virtual or the class generic. What do you think?",
+      "parentUuid": "e6859389_aec2ef5b",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "8ce704bffe7a4ab311799dbe90a060df6b414cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b904dcf7_167aa438",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 7
@@ -114,6 +186,30 @@
       "revId": "8ce704bffe7a4ab311799dbe90a060df6b414cef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01acdd50_d7b5784a",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2134,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-04-15T08:01:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b904dcf7_167aa438",
+      "range": {
+        "startLine": 2134,
+        "startChar": 29,
+        "endLine": 2134,
+        "endChar": 59
+      },
+      "revId": "8ce704bffe7a4ab311799dbe90a060df6b414cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "e77dd828_452907ca",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2154,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-04-15T08:01:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03610c11_03733e02",
+      "range": {
+        "startLine": 2154,
+        "startChar": 2,
+        "endLine": 2154,
+        "endChar": 24
+      },
+      "revId": "8ce704bffe7a4ab311799dbe90a060df6b414cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3f1ad02_b314e588",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 7
@@ -160,6 +280,30 @@
       "revId": "8ce704bffe7a4ab311799dbe90a060df6b414cef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dea4027_8d50a12d",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2158,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-04-15T08:01:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3f1ad02_b314e588",
+      "range": {
+        "startLine": 2158,
+        "startChar": 18,
+        "endLine": 2158,
+        "endChar": 30
+      },
+      "revId": "8ce704bffe7a4ab311799dbe90a060df6b414cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
