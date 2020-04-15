@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "c58c9e0e_3640e913",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-15T01:01:10Z",
+      "side": 1,
+      "message": "To me, they both seem to be unsafe 😊 Specifically, static_cast\u003c\u003e needs to be coupled with the IsUsed() check in the Parent, which may be missing, or e.g. the cast might be wrong. In a larger scenario I would prefer having something what std::variant has - the visitation API (or better, pattern matching):\n```\nstd::visit(node,\n  [](UsedNode node) {\n    node.trace(node.owner);\n  },\n  [](FreeListNode free) {\n    // ignore\n  });\n```\nbut this seems to be overkill for the simple scenario that we have.",
+      "parentUuid": "ccf14d47_fa5bc0a3",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b4d7f5a_67901bec",
         "filename": "include/cppgc/internal/persistent-node.h",
         "patchSetId": 6
@@ -545,6 +569,30 @@
     },
     {
       "key": {
+        "uuid": "9a4d3c21_98bb354b",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-15T01:01:10Z",
+      "side": 1,
+      "message": "Makes sense. Done.",
+      "parentUuid": "e8a2b2a8_fb180dcb",
+      "range": {
+        "startLine": 193,
+        "startChar": 44,
+        "endLine": 193,
+        "endChar": 50
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "faf01c5d_fbf8e00c",
         "filename": "include/cppgc/persistent.h",
         "patchSetId": 6
@@ -604,6 +652,30 @@
       "side": 1,
       "message": "I believe we will need the IsSentinel (or some other method similar to IsHashDeletedValue) down the line anyway. Will need it both here and in Member since it is needed for HashTable. I doubt we can avoid it.",
       "parentUuid": "d25333d3_55aaf8d9",
+      "range": {
+        "startLine": 201,
+        "startChar": 48,
+        "endLine": 201,
+        "endChar": 64
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbcfa5d1_a6a1aa71",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-15T01:01:10Z",
+      "side": 1,
+      "message": "Why can\u0027t we just use\n  member \u003d\u003d kSentinelValue;\n\n(this is how I envisioned it in HashTraits::IsDeletedValue)?",
+      "parentUuid": "e840f6e5_508273d0",
       "range": {
         "startLine": 201,
         "startChar": 48,
@@ -805,6 +877,30 @@
     },
     {
       "key": {
+        "uuid": "89c331d1_988986d4",
+        "filename": "src/heap/cppgc/persistent-node.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-15T01:01:10Z",
+      "side": 1,
+      "message": "Done, but I\u0027m always open to discuss if you have better ideas.",
+      "parentUuid": "0bee2808_adb2c69e",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 51
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4cf1662b_b3bbfbc7",
         "filename": "src/heap/cppgc/persistent-node.cc",
         "patchSetId": 6
@@ -911,6 +1007,30 @@
       "side": 1,
       "message": "I think what confused me was the comma between valid and specified. Can you remove it?",
       "parentUuid": "a5460696_f8473598",
+      "range": {
+        "startLine": 199,
+        "startChar": 28,
+        "endLine": 199,
+        "endChar": 36
+      },
+      "revId": "35e0b668915c94aace56201dca847b9c83c768df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b63f3910_737f6276",
+        "filename": "test/unittests/heap/cppgc/persistent_unittests.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-15T01:01:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5a7978b_38b0b269",
       "range": {
         "startLine": 199,
         "startChar": 28,
