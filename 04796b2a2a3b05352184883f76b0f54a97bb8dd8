@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f097f462_dc1823ce",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-15T15:38:03Z",
+      "side": 1,
+      "message": "Can you elaborate why this is needed? Without setting the build flag, the symbol should not never appear anywhere, or am I missing something?",
+      "revId": "04796b2a2a3b05352184883f76b0f54a97bb8dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
