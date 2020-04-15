@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "07828670_ab27ca9e",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-04-15T20:20:10Z",
+      "side": 1,
+      "message": "Good point, thanks.",
+      "parentUuid": "b6072d2c_9d12ab8c",
+      "range": {
+        "startLine": 884,
+        "startChar": 6,
+        "endLine": 884,
+        "endChar": 26
+      },
+      "revId": "739c513625018f8f768ef0e4954b1c3b5ce33092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86260893_78198f85",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "739c513625018f8f768ef0e4954b1c3b5ce33092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da751d3f_56d321ad",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1938,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-04-15T20:20:10Z",
+      "side": 1,
+      "message": "Oh, good point, there would be an extra masking step that we don\u0027t need. I added another parameter to CodeStubAssembler::UpdateWord and related functions so that the caller can specify that the value starts as zero; what do you think of that?",
+      "parentUuid": "86260893_78198f85",
+      "range": {
+        "startLine": 1938,
+        "startChar": 15,
+        "endLine": 1938,
+        "endChar": 34
+      },
+      "revId": "739c513625018f8f768ef0e4954b1c3b5ce33092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
