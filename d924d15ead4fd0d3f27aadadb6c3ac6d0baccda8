@@ -89,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "0cc786bc_a6f18096",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-15T20:55:08Z",
+      "side": 1,
+      "message": "This requirement is for correctness: GetMaxConcurrency() is called inside a lock. It should avoid taking another lock to avoid potential deadlock.\n\nIt seems we just opened Pandora\u0027s box: I realized that base:: has the same restriction (though probably easier to work around with atomics) and I\u0027m considering ways to avoid GetMaxConcurrency() calls under a lock.",
+      "parentUuid": "78335bd7_96b9bd20",
+      "range": {
+        "startLine": 191,
+        "startChar": 21,
+        "endLine": 192,
+        "endChar": 23
+      },
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac113d57_c53ac646",
         "filename": "include/v8-platform.h",
         "patchSetId": 10
@@ -112,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "7dda96b6_65c65ff1",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-15T20:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac113d57_c53ac646",
+      "range": {
+        "startLine": 453,
+        "startChar": 12,
+        "endLine": 453,
+        "endChar": 21
+      },
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f94d5340_3dec1312",
         "filename": "include/v8-platform.h",
         "patchSetId": 10
@@ -123,6 +171,30 @@
       "writtenOn": "2020-04-15T18:34:34Z",
       "side": 1,
       "message": "DefaultJobDelegate? Why \"State\"?",
+      "range": {
+        "startLine": 470,
+        "startChar": 29,
+        "endLine": 470,
+        "endChar": 44
+      },
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c71fcbf1_069cadd5",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-15T20:55:08Z",
+      "side": 1,
+      "message": "Semantically, I see this class as internal job state; it implements Join(),Cancel(), etc. It also implements JobDelegate interface, but I don\u0027t think it should be considered as the main thing.",
+      "parentUuid": "f94d5340_3dec1312",
       "range": {
         "startLine": 470,
         "startChar": 29,
@@ -205,6 +277,30 @@
     },
     {
       "key": {
+        "uuid": "fbd93c95_3473b694",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-15T20:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac280458_d0a7cebe",
+      "range": {
+        "startLine": 94,
+        "startChar": 36,
+        "endLine": 94,
+        "endChar": 41
+      },
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dff60442_94e5a8e1",
         "filename": "src/libplatform/default-job.cc",
         "patchSetId": 10
@@ -225,6 +321,30 @@
       "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2e027a6_bdeaaab1",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-15T20:55:08Z",
+      "side": 1,
+      "message": "Done again :)",
+      "parentUuid": "dff60442_94e5a8e1",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 69
+      },
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -292,6 +412,24 @@
     },
     {
       "key": {
+        "uuid": "65a843d7_33e5b344",
+        "filename": "src/libplatform/default-job.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-15T20:55:08Z",
+      "side": 1,
+      "message": "It\u0027s not const since it\u0027s modified when Join() is called.",
+      "parentUuid": "791658de_915588cf",
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebb5eded_1dfe44f4",
         "filename": "src/libplatform/default-platform.cc",
         "patchSetId": 10
@@ -306,6 +444,24 @@
       "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a58e183_7ddd7591",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-15T20:55:08Z",
+      "side": 1,
+      "message": "I meant to do that and somehow forgot to do it..",
+      "parentUuid": "ebb5eded_1dfe44f4",
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -332,6 +488,30 @@
     },
     {
       "key": {
+        "uuid": "c48c113d_a76be061",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-15T20:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d29b30d_3ad1b729",
+      "range": {
+        "startLine": 55,
+        "startChar": 11,
+        "endLine": 55,
+        "endChar": 19
+      },
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad894789_ba8aa0e6",
         "filename": "test/unittests/libplatform/default-job-unittest.cc",
         "patchSetId": 10
@@ -343,6 +523,30 @@
       "writtenOn": "2020-04-15T18:34:34Z",
       "side": 1,
       "message": "delegate?",
+      "range": {
+        "startLine": 103,
+        "startChar": 7,
+        "endLine": 103,
+        "endChar": 13
+      },
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af89c8aa_0a25d6fd",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-15T20:55:08Z",
+      "side": 1,
+      "message": "Same as https://chromium-review.googlesource.com/c/v8/v8/+/2130886/10/include/v8-platform.h#470",
+      "parentUuid": "ad894789_ba8aa0e6",
       "range": {
         "startLine": 103,
         "startChar": 7,
@@ -378,6 +582,30 @@
     },
     {
       "key": {
+        "uuid": "6557e0bd_a5631e73",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-15T20:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c44afdc_391fdf69",
+      "range": {
+        "startLine": 112,
+        "startChar": 56,
+        "endLine": 112,
+        "endChar": 65
+      },
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de208805_9c98e1cb",
         "filename": "test/unittests/libplatform/default-job-unittest.cc",
         "patchSetId": 10
@@ -392,6 +620,24 @@
       "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1628ff08_1c598496",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-15T20:55:08Z",
+      "side": 1,
+      "message": "Right, I updated to DCHECK that handles are Join()ed or Cancel()ed.\n\nAdded 2 tests for:\n- Join() doesn\u0027t contribute if the job is already finished\n- Leaked handle DCHECKs",
+      "parentUuid": "de208805_9c98e1cb",
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
