@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05f73d3f_09dc74dc",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-04-15T11:01:23Z",
+      "side": 1,
+      "message": "This is always true, right? Could you not invert the condition and just return CrashUnlessFuzzing(isolate)?",
+      "range": {
+        "startLine": 499,
+        "startChar": 6,
+        "endLine": 499,
+        "endChar": 40
+      },
+      "revId": "63ad0acb23caa0a36c0477afc8c0ec2416098d2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
