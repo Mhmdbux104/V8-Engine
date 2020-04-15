@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30921289_51d2c43f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4708,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-15T13:03:03Z",
+      "side": 1,
+      "message": "This issue seems very similar to the one hinted at below in line 4715. I think the conclusion was that in these cases we should instead do a soft-deopt. That would solve the current bug as well, right?",
+      "revId": "eabeae29a308ba4eb4d81c3195f71d3d9a8bc5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "946ea0b0_153de67f",
+        "filename": "test/mjsunit/compiler/monomorphic-named-load-with-no-map.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-15T13:03:03Z",
+      "side": 1,
+      "message": "Awesome test!",
+      "revId": "eabeae29a308ba4eb4d81c3195f71d3d9a8bc5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
