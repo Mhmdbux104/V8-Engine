@@ -117,6 +117,30 @@
       "revId": "acbbabde58db90d64b62ff96af0669418eb237ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c1e132e_64249f43",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-04-15T10:36:39Z",
+      "side": 1,
+      "message": "argh I put the comment on the wrong one. sorry meant it to be on line 321.",
+      "parentUuid": "194c9837_0d8819f4",
+      "range": {
+        "startLine": 314,
+        "startChar": 12,
+        "endLine": 314,
+        "endChar": 26
+      },
+      "revId": "acbbabde58db90d64b62ff96af0669418eb237ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
