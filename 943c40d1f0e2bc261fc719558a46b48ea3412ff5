@@ -57,6 +57,30 @@
       "revId": "943c40d1f0e2bc261fc719558a46b48ea3412ff5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a148b26c_9c927a01",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-15T11:13:00Z",
+      "side": 1,
+      "message": "Ack. We can benchmark and see if we need a shortcut on the API level.",
+      "parentUuid": "4b20017d_df0a7932",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "revId": "943c40d1f0e2bc261fc719558a46b48ea3412ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

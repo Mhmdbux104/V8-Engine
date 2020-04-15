@@ -2,6 +2,167 @@
   "comments": [
     {
       "key": {
+        "uuid": "9991ff53_9cfcaf13",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-15T11:13:00Z",
+      "side": 1,
+      "message": "nit: Maybe InitializeAsUsedNode?",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "5891d7c117bb7354e75e42165c8aa9ae790e9a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0881bbb5_a8c56606",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-15T11:13:00Z",
+      "side": 1,
+      "message": "nit: DCHECK_NOT_NULL(trace_)?",
+      "range": {
+        "startLine": 36,
+        "startChar": 34,
+        "endLine": 36,
+        "endChar": 40
+      },
+      "revId": "5891d7c117bb7354e75e42165c8aa9ae790e9a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b246bcf_713afa3c",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-15T11:13:00Z",
+      "side": 1,
+      "message": "nit: Maybe InitializeAsFreeNode?",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "5891d7c117bb7354e75e42165c8aa9ae790e9a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d35184c9_7b987c95",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-15T11:13:00Z",
+      "side": 1,
+      "message": "nit: DCHECK_NULL(trace_)?",
+      "range": {
+        "startLine": 43,
+        "startChar": 41,
+        "endLine": 43,
+        "endChar": 47
+      },
+      "revId": "5891d7c117bb7354e75e42165c8aa9ae790e9a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1766f6da_f93692f7",
+        "filename": "include/cppgc/internal/pointer-policies.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-15T11:13:00Z",
+      "side": 1,
+      "message": "nit: forward declarations :)",
+      "range": {
+        "startLine": 101,
+        "startChar": 21,
+        "endLine": 101,
+        "endChar": 25
+      },
+      "revId": "5891d7c117bb7354e75e42165c8aa9ae790e9a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bdfc209_16377ea5",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-15T11:13:00Z",
+      "side": 1,
+      "message": "I guess that\u0027s new? I think this can have some impact as we often pass around (strong and weak) Persistent through various layers for callbacks.",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 17
+      },
+      "revId": "5891d7c117bb7354e75e42165c8aa9ae790e9a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9399ef04_6c6067e9",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-15T11:13:00Z",
+      "side": 1,
+      "message": "Can we pass through location of other? I think it\u0027s useful where the value originated when the Persistent was initially allocated.",
+      "range": {
+        "startLine": 78,
+        "startChar": 23,
+        "endLine": 78,
+        "endChar": 26
+      },
+      "revId": "5891d7c117bb7354e75e42165c8aa9ae790e9a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f6339f0_937e3c8c",
         "filename": "include/cppgc/visitor.h",
         "patchSetId": 11
@@ -89,6 +250,29 @@
         "startChar": 14,
         "endLine": 107,
         "endChar": 34
+      },
+      "revId": "5891d7c117bb7354e75e42165c8aa9ae790e9a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef44c53a_6571c8f3",
+        "filename": "src/heap/cppgc/persistent-node.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-15T11:13:00Z",
+      "side": 1,
+      "message": "I see why that works, maybe we can make it a little clearer, using:\n  PersistentNode* first_next \u003d (*slots)[0].FreeListNext();\n  // First next is was processed first in loop above, guaranteeing \n  // that it either points to null or into a different node block.\n  DCHECK(!first_next || first_next \u003c slots || first_next \u003e\u003d \u0026slots[kSlotsSize -1]);\n  free_list_head_ \u003d first_next;\n\nwdyt?",
+      "range": {
+        "startLine": 47,
+        "startChar": 26,
+        "endLine": 47,
+        "endChar": 31
       },
       "revId": "5891d7c117bb7354e75e42165c8aa9ae790e9a5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

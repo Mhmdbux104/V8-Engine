@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93f9d2e5_5f384b08",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-15T11:13:00Z",
+      "side": 1,
+      "message": "nit: Maybe add a comment that ideally we would leave all of the handling of kSentinelPointer to the embedder but not wasting a node is beneficial.",
+      "range": {
+        "startLine": 174,
+        "startChar": 59,
+        "endLine": 174,
+        "endChar": 75
+      },
+      "revId": "b74e0d88e34570554f6cd9aafee6eb8129e88e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d87b759_2eecc4eb",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-15T11:13:00Z",
+      "side": 1,
+      "message": "nit: Since this is public doc, you could already use doxygen format (which we use for public comments).",
+      "range": {
+        "startLine": 275,
+        "startChar": 1,
+        "endLine": 275,
+        "endChar": 2
+      },
+      "revId": "b74e0d88e34570554f6cd9aafee6eb8129e88e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b239680f_937557f6",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-15T11:13:00Z",
+      "side": 1,
+      "message": "Can we put that into VisitWeakRoot so that visitors could override its handling?",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 24
+      },
+      "revId": "b74e0d88e34570554f6cd9aafee6eb8129e88e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0150730e_4ae90fc6",
+        "filename": "test/unittests/heap/cppgc/member_unittests.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-15T11:13:00Z",
+      "side": 1,
+      "message": "nit: virtual?",
+      "range": {
+        "startLine": 23,
+        "startChar": 7,
+        "endLine": 23,
+        "endChar": 12
+      },
+      "revId": "b74e0d88e34570554f6cd9aafee6eb8129e88e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "936803f1_7227d8d1",
+        "filename": "test/unittests/heap/cppgc/member_unittests.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-15T11:13:00Z",
+      "side": 1,
+      "message": "nit: Maybe MemberType to make reading easier?",
+      "range": {
+        "startLine": 185,
+        "startChar": 36,
+        "endLine": 185,
+        "endChar": 42
+      },
+      "revId": "b74e0d88e34570554f6cd9aafee6eb8129e88e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ed4d02d_5c3b1081",
+        "filename": "test/unittests/heap/cppgc/member_unittests.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-15T11:13:00Z",
+      "side": 1,
+      "message": "nit: PersistentType?",
+      "range": {
+        "startLine": 186,
+        "startChar": 36,
+        "endLine": 186,
+        "endChar": 46
+      },
+      "revId": "b74e0d88e34570554f6cd9aafee6eb8129e88e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa829f3f_a6ac7be3",
+        "filename": "test/unittests/heap/cppgc/persistent_unittests.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-15T11:13:00Z",
+      "side": 1,
+      "message": "nit: virtual",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 12
+      },
+      "revId": "b74e0d88e34570554f6cd9aafee6eb8129e88e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebe8f6f1_4724ff3f",
+        "filename": "test/unittests/heap/cppgc/persistent_unittests.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-15T11:13:00Z",
+      "side": 1,
+      "message": "nit: Dispatch to GCed.",
+      "range": {
+        "startLine": 30,
+        "startChar": 7,
+        "endLine": 30,
+        "endChar": 12
+      },
+      "revId": "b74e0d88e34570554f6cd9aafee6eb8129e88e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a7d8fe0_78e9779e",
+        "filename": "test/unittests/heap/cppgc/persistent_unittests.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-15T11:13:00Z",
+      "side": 1,
+      "message": "Here and below PersistentType to show that it\u0027s templatized?",
+      "range": {
+        "startLine": 33,
+        "startChar": 36,
+        "endLine": 33,
+        "endChar": 46
+      },
+      "revId": "b74e0d88e34570554f6cd9aafee6eb8129e88e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
