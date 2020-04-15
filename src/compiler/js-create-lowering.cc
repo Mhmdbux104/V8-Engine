@@ -651,7 +651,9 @@ Reduction JSCreateLowering::ReduceJSCreateArray(Node* node) {
   if (site_ref) {
     elements_kind = site_ref->GetElementsKind();
     can_inline_call = site_ref->CanInlineCall();
-    allocation = dependencies()->DependOnPretenureMode(*site_ref);
+    if (FLAG_turbo_allocation_site_pretenuring) {
+      allocation = dependencies()->DependOnPretenureMode(*site_ref);
+    }
     dependencies()->DependOnElementsKind(*site_ref);
   } else {
     PropertyCellRef array_constructor_protector(
@@ -1096,7 +1098,8 @@ Reduction JSCreateLowering::ReduceJSCreateLiteralArrayOrObject(Node* node) {
     AllocationSiteRef site = feedback.AsLiteral().value();
     if (site.IsFastLiteral()) {
       AllocationType allocation = AllocationType::kYoung;
-      if (FLAG_allocation_site_pretenuring) {
+      if (FLAG_allocation_site_pretenuring &&
+          FLAG_turbo_allocation_site_pretenuring) {
         allocation = dependencies()->DependOnPretenureMode(site);
       }
       dependencies()->DependOnElementsKinds(site);
@@ -1121,8 +1124,10 @@ Reduction JSCreateLowering::ReduceJSCreateEmptyLiteralArray(Node* node) {
     DCHECK(!site.PointsToLiteral());
     MapRef initial_map =
         native_context().GetInitialJSArrayMap(site.GetElementsKind());
-    AllocationType const allocation =
-        dependencies()->DependOnPretenureMode(site);
+    AllocationType allocation = AllocationType::kYoung;
+    if (FLAG_turbo_allocation_site_pretenuring) {
+      allocation = dependencies()->DependOnPretenureMode(site);
+    }
     dependencies()->DependOnElementsKind(site);
     Node* length = jsgraph()->ZeroConstant();
     DCHECK(!initial_map.IsInobjectSlackTrackingInProgress());
