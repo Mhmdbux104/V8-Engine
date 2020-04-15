@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6072d2c_9d12ab8c",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-15T09:11:31Z",
+      "side": 1,
+      "message": "nit: I think this can just be called SmiTag, as it can also be used for non-bitfield types.",
+      "range": {
+        "startLine": 884,
+        "startChar": 6,
+        "endLine": 884,
+        "endChar": 26
+      },
+      "revId": "739c513625018f8f768ef0e4954b1c3b5ce33092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86260893_78198f85",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1938,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-15T09:11:31Z",
+      "side": 1,
+      "message": "This is actually not as efficient as it could be, since we know that the bitfield is zero.",
+      "range": {
+        "startLine": 1938,
+        "startChar": 15,
+        "endLine": 1938,
+        "endChar": 34
+      },
+      "revId": "739c513625018f8f768ef0e4954b1c3b5ce33092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
