@@ -355,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "263f9156_7f77ce91",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-15T13:25:35Z",
+      "side": 1,
+      "message": "That\u0027s certainly possible, although I\u0027m not sure that it will buy us much other than avoiding extra copies in the move ctor/assignment operator. I think that if we find that move happens a lot for persistents, that will be a cool project to move locations to nodes.",
+      "parentUuid": "a57873ba_228a04f6",
+      "range": {
+        "startLine": 78,
+        "startChar": 23,
+        "endLine": 78,
+        "endChar": 26
+      },
+      "revId": "5891d7c117bb7354e75e42165c8aa9ae790e9a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f6339f0_937e3c8c",
         "filename": "include/cppgc/visitor.h",
         "patchSetId": 11
