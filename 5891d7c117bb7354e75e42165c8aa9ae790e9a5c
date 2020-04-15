@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "103874a1_51fad933",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-15T12:46:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9991ff53_9cfcaf13",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "5891d7c117bb7354e75e42165c8aa9ae790e9a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0881bbb5_a8c56606",
         "filename": "include/cppgc/internal/persistent-node.h",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "5891d7c117bb7354e75e42165c8aa9ae790e9a5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a08aa18_8179e1bc",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-15T12:46:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0881bbb5_a8c56606",
+      "range": {
+        "startLine": 36,
+        "startChar": 34,
+        "endLine": 36,
+        "endChar": 40
+      },
+      "revId": "5891d7c117bb7354e75e42165c8aa9ae790e9a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "81d04ca4_5978aa7b",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-15T12:46:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b246bcf_713afa3c",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "5891d7c117bb7354e75e42165c8aa9ae790e9a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d35184c9_7b987c95",
         "filename": "include/cppgc/internal/persistent-node.h",
         "patchSetId": 11
@@ -91,6 +163,30 @@
       "revId": "5891d7c117bb7354e75e42165c8aa9ae790e9a5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01d88acf_a045bf83",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-15T12:46:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d35184c9_7b987c95",
+      "range": {
+        "startLine": 43,
+        "startChar": 41,
+        "endLine": 43,
+        "endChar": 47
+      },
+      "revId": "5891d7c117bb7354e75e42165c8aa9ae790e9a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "491279cd_a4bf322e",
+        "filename": "include/cppgc/internal/pointer-policies.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-15T12:46:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1766f6da_f93692f7",
+      "range": {
+        "startLine": 101,
+        "startChar": 21,
+        "endLine": 101,
+        "endChar": 25
+      },
+      "revId": "5891d7c117bb7354e75e42165c8aa9ae790e9a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bdfc209_16377ea5",
         "filename": "include/cppgc/persistent.h",
         "patchSetId": 11
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "06c14b94_97ada977",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-15T12:46:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6bdfc209_16377ea5",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 17
+      },
+      "revId": "5891d7c117bb7354e75e42165c8aa9ae790e9a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9399ef04_6c6067e9",
         "filename": "include/cppgc/persistent.h",
         "patchSetId": 11
@@ -151,6 +295,30 @@
       "writtenOn": "2020-04-15T11:13:00Z",
       "side": 1,
       "message": "Can we pass through location of other? I think it\u0027s useful where the value originated when the Persistent was initially allocated.",
+      "range": {
+        "startLine": 78,
+        "startChar": 23,
+        "endLine": 78,
+        "endChar": 26
+      },
+      "revId": "5891d7c117bb7354e75e42165c8aa9ae790e9a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b82000b4_5a63e664",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-15T12:46:19Z",
+      "side": 1,
+      "message": "Yeah, thanks for noting that. That certainly makes sense. Otherwise, we would probably see many source-locations created inside vector::resize or similar. Added a test for it.\nA bit trickier: do you think we also want to steal the other\u0027s location when move assigning? I currently made it so to be consistent with move ctor, but not sure this is correct (this means that move ctor is stronger than copy ctor).",
+      "parentUuid": "9399ef04_6c6067e9",
       "range": {
         "startLine": 78,
         "startChar": 23,
@@ -301,6 +469,30 @@
       "revId": "5891d7c117bb7354e75e42165c8aa9ae790e9a5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "871e24cb_ccc559f3",
+        "filename": "src/heap/cppgc/persistent-node.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-15T12:46:19Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s clearer and the DCHECK is cool 😊",
+      "parentUuid": "ef44c53a_6571c8f3",
+      "range": {
+        "startLine": 47,
+        "startChar": 26,
+        "endLine": 47,
+        "endChar": 31
+      },
+      "revId": "5891d7c117bb7354e75e42165c8aa9ae790e9a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
