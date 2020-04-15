@@ -715,8 +715,10 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   // The function may corrupt its register arguments. The registers must not
   // alias each other.
   enum CopyDoubleWordsMode { kDstLessThanSrc, kSrcLessThanDst };
+  enum CopyDoubleWordsOrder { kSame, kReverse };
   void CopyDoubleWords(Register dst, Register src, Register count,
-                       CopyDoubleWordsMode mode = kDstLessThanSrc);
+                       CopyDoubleWordsMode mode = kDstLessThanSrc,
+                       CopyDoubleWordsOrder order = kSame);
 
   // Calculate the address of a double word-sized slot at slot_offset from the
   // stack pointer, and write it to dst. Positive slot_offsets are at addresses
@@ -1761,6 +1763,8 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
   void DecodeField(Register reg) {
     DecodeField<Field>(reg, reg);
   }
+
+  Operand ReceiverOperand(const Register arg_count);
 
   // ---- SMI and Number Utilities ----
 
