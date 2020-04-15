@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ac061afe_1b6a7a36",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4708,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-15T13:32:23Z",
+      "side": 1,
+      "message": "True! Added a path here and did some drive-by refactoring. WDYT?",
+      "parentUuid": "30921289_51d2c43f",
+      "revId": "eabeae29a308ba4eb4d81c3195f71d3d9a8bc5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "946ea0b0_153de67f",
         "filename": "test/mjsunit/compiler/monomorphic-named-load-with-no-map.js",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "eabeae29a308ba4eb4d81c3195f71d3d9a8bc5b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d8a8bd0_b65d798c",
+        "filename": "test/mjsunit/compiler/monomorphic-named-load-with-no-map.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-15T13:32:23Z",
+      "side": 1,
+      "message": "Thanks! Kinda fragile of course, but what mjsunit test isn\u0027t.",
+      "parentUuid": "946ea0b0_153de67f",
+      "revId": "eabeae29a308ba4eb4d81c3195f71d3d9a8bc5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
