@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4414541d_05cb89bb",
+        "filename": "src/heap/cppgc/asm/mips64/push_registers_asm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-04-15T10:02:42Z",
+      "side": 1,
+      "message": "The code fits both MIPS64r2 and MIPS64r6.",
+      "parentUuid": "a022896b_232fbf3a",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 6
+      },
+      "revId": "2984a44d2229bb36f6e2d84d084daca5eeb65c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44f82b42_c4a048fa",
         "filename": "src/heap/cppgc/asm/mips64/push_registers_asm.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "2984a44d2229bb36f6e2d84d084daca5eeb65c5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ef1b6d3_2ef63282",
+        "filename": "src/heap/cppgc/asm/mips64/push_registers_asm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-04-15T10:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44f82b42_c4a048fa",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 44
+      },
+      "revId": "2984a44d2229bb36f6e2d84d084daca5eeb65c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "71cb3dd3_783f174c",
+        "filename": "src/heap/cppgc/asm/mips64/push_registers_asm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-04-15T10:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "847aefe1_7fec447c",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "2984a44d2229bb36f6e2d84d084daca5eeb65c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9746585f_51c584b6",
         "filename": "src/heap/cppgc/asm/mips64/push_registers_asm.cc",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "1fe3b22d_71b2e38d",
+        "filename": "src/heap/cppgc/asm/mips64/push_registers_asm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-04-15T10:02:42Z",
+      "side": 1,
+      "message": "Move the previous instruction into the delay slot.",
+      "parentUuid": "9746585f_51c584b6",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 18
+      },
+      "revId": "2984a44d2229bb36f6e2d84d084daca5eeb65c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2006a542_0ff13c33",
         "filename": "src/heap/cppgc/asm/mips64/push_registers_asm.cc",
         "patchSetId": 2
@@ -105,6 +201,30 @@
       "writtenOn": "2020-04-15T07:31:05Z",
       "side": 1,
       "message": "check which registers need to be restored.",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "2984a44d2229bb36f6e2d84d084daca5eeb65c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0de30316_c2712a9b",
+        "filename": "src/heap/cppgc/asm/mips64/push_registers_asm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-04-15T10:02:42Z",
+      "side": 1,
+      "message": "It seems that all the callee-saved registers are not be changed in the subroutine.",
+      "parentUuid": "2006a542_0ff13c33",
       "range": {
         "startLine": 44,
         "startChar": 5,
@@ -137,6 +257,30 @@
       "revId": "2984a44d2229bb36f6e2d84d084daca5eeb65c5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65eb2bfa_bb2015f0",
+        "filename": "src/heap/cppgc/asm/mips64/push_registers_asm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-04-15T10:02:42Z",
+      "side": 1,
+      "message": "Move the previous instruction into the delay slot.",
+      "parentUuid": "52b4b47b_195496b0",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 14
+      },
+      "revId": "2984a44d2229bb36f6e2d84d084daca5eeb65c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
