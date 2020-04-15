@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e65a6f9e_2849bff9",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-04-15T08:02:55Z",
+      "side": 1,
+      "message": "This is a AllStatic class in an anonymous namespace. Why not just remove the class? Also you could move all the implementations up to the declarations instead of forward-declaring.\n\nOr are you trying to keep the similarity index high, so that gerrit realises this is a file-move?",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "acbbabde58db90d64b62ff96af0669418eb237ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
