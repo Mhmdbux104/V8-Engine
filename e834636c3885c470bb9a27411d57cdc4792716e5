@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b86942fb_f72a5193",
+        "filename": "src/compiler/common-operator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-15T12:46:52Z",
+      "side": 1,
+      "message": "Making this node a renaming will either block optimizations if you put it in the middle of operations, or it is difficult to avoid this node being deleted because of missing uses. You returned the runtime call in your test, which works, but is not very nice or intuitive.\nInstead, you could put it on the effect chain. This solves most of these problems.",
+      "range": {
+        "startLine": 930,
+        "startChar": 62,
+        "endLine": 930,
+        "endChar": 78
+      },
+      "revId": "e834636c3885c470bb9a27411d57cdc4792716e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bd709e9_c04d5f05",
+        "filename": "src/compiler/node-observer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-15T12:46:52Z",
+      "side": 1,
+      "message": "So NodeObservation is a wrapper around a NodeObserver that filters out Update calls without an operator change and bakes in the assumption that the identity of the node never changes? Why does it do that, we seem to know the node at the callsites of Update and could just pass it there.\nA comment would be good to explain the difference between these two classes with very similar name and functionality.\nWhy does ObservableNodeState store the id of the node when this can never change anyway?\nHow can your framework be extended to handle nodes being replaced with other nodes, like by the value numbering reducer?",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 21
+      },
+      "revId": "e834636c3885c470bb9a27411d57cdc4792716e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
