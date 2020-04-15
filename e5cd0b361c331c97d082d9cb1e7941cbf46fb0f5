@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1f5058e_d37737a1",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2692,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-15T16:25:02Z",
+      "side": 1,
+      "message": "How about keeping all these comments uniform either old or new way?",
+      "revId": "e5cd0b361c331c97d082d9cb1e7941cbf46fb0f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
