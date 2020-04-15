@@ -22,6 +22,30 @@
       "revId": "acbbabde58db90d64b62ff96af0669418eb237ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d170f791_01bd234a",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-15T09:20:26Z",
+      "side": 1,
+      "message": "Yes preserving similarity was the main reason, plus I kinda like how the declarations are an easy to read documentation of the available interface.",
+      "parentUuid": "e65a6f9e_2849bff9",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "acbbabde58db90d64b62ff96af0669418eb237ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
