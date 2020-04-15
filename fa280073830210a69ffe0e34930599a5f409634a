@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9e1a4754_e7a5cf50",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-15T08:52:46Z",
+      "side": 1,
+      "message": "Anything is an Object.",
+      "parentUuid": "2b8e4071_09ee1369",
+      "range": {
+        "startLine": 483,
+        "startChar": 2,
+        "endLine": 483,
+        "endChar": 28
+      },
+      "revId": "fa280073830210a69ffe0e34930599a5f409634a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ace8e4e1_d02c7f43",
         "filename": "src/runtime/runtime-test.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-04-15T08:50:56Z",
       "side": 1,
       "message": "Can this not also be different on fuzzer?",
+      "range": {
+        "startLine": 498,
+        "startChar": 6,
+        "endLine": 498,
+        "endChar": 11
+      },
+      "revId": "fa280073830210a69ffe0e34930599a5f409634a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8248e72a_bf84ec75",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-15T08:52:46Z",
+      "side": 1,
+      "message": "Oh sorry, this should be using CrashUnlessFuzzing too. Will fix.",
+      "parentUuid": "ace8e4e1_d02c7f43",
       "range": {
         "startLine": 498,
         "startChar": 6,
