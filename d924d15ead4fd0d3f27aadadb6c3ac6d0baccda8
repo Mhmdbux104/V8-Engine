@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "bbea488e_3f4bbb3b",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-15T18:34:34Z",
+      "side": 1,
+      "message": "Shall we add a cross-reference to //base? Or is that non-kosher in v8?\n\n// Maps to base::TaskPriority in Chromium.",
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12f2f605_613e69fa",
         "filename": "include/v8-platform.h",
         "patchSetId": 10
@@ -46,6 +63,75 @@
       "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78335bd7_96b9bd20",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-15T18:34:34Z",
+      "side": 1,
+      "message": "post_job.h\u0027s |max_concurrency_callback| doesn\u0027t have this requirement? Yes it should be fast but avoiding a quick lock to say check the size() of a vector doesn\u0027t seem necessary?",
+      "range": {
+        "startLine": 191,
+        "startChar": 21,
+        "endLine": 192,
+        "endChar": 23
+      },
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac113d57_c53ac646",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-15T18:34:34Z",
+      "side": 1,
+      "message": "job_task ?",
+      "range": {
+        "startLine": 453,
+        "startChar": 12,
+        "endLine": 453,
+        "endChar": 21
+      },
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f94d5340_3dec1312",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-15T18:34:34Z",
+      "side": 1,
+      "message": "DefaultJobDelegate? Why \"State\"?",
+      "range": {
+        "startLine": 470,
+        "startChar": 29,
+        "endLine": 470,
+        "endChar": 44
+      },
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -96,6 +182,52 @@
     },
     {
       "key": {
+        "uuid": "ac280458_d0a7cebe",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-15T18:34:34Z",
+      "side": 1,
+      "message": "spawn",
+      "range": {
+        "startLine": 94,
+        "startChar": 36,
+        "endLine": 94,
+        "endChar": 41
+      },
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dff60442_94e5a8e1",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-15T18:34:34Z",
+      "side": 1,
+      "message": "CappedMaxConcurrency",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 69
+      },
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b70d40ca_6a5944c7",
         "filename": "src/libplatform/default-job.h",
         "patchSetId": 10
@@ -140,6 +272,126 @@
       "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "791658de_915588cf",
+        "filename": "src/libplatform/default-job.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-15T18:34:34Z",
+      "side": 1,
+      "message": "const",
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebb5eded_1dfe44f4",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-15T18:34:34Z",
+      "side": 1,
+      "message": "case TaskPriority::BEST_EFFORT:\n\n(prefer listing all cases to using a default case)",
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d29b30d_3ad1b729",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-15T18:34:34Z",
+      "side": 1,
+      "message": "nit: I typically call such variables |job_raw| (i.e. it\u0027s especially not a ref)",
+      "range": {
+        "startLine": 55,
+        "startChar": 11,
+        "endLine": 55,
+        "endChar": 19
+      },
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad894789_ba8aa0e6",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-15T18:34:34Z",
+      "side": 1,
+      "message": "delegate?",
+      "range": {
+        "startLine": 103,
+        "startChar": 7,
+        "endLine": 103,
+        "endChar": 13
+      },
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c44afdc_391fdf69",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-15T18:34:34Z",
+      "side": 1,
+      "message": "schedules\n        ^",
+      "range": {
+        "startLine": 112,
+        "startChar": 56,
+        "endLine": 112,
+        "endChar": 65
+      },
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de208805_9c98e1cb",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-15T18:34:34Z",
+      "side": 1,
+      "message": "Can we also add a test for a basic job that has kMaxTasks threads and kMaxTasks*5 max_concurrency, let\u0027s all workers churn through the max_concurrency (atomic). Let\u0027s all workers exit when done. Confirms that Join() does no work (assert Run() isn\u0027t called from main thread).\n\nAlso, doesn\u0027t look like it\u0027s mandatory to call Join() in this API. It is in //base (join-or-cancel-or-explicit-detach is mandatory). Not having this calls for unintentional UAF. If we really want implicit detach, then we should have a test for exit-without-join too.",
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
