@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7262a616_bbd9c52c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-04-15T19:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb01ea3f_9f469da6",
+      "revId": "a48b33e61397088e6b9321a1de5f1aa4adb3af4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f557f9c0_86210260",
         "filename": "src/wasm/decoder.h",
         "patchSetId": 10
@@ -33,6 +51,24 @@
       "revId": "a48b33e61397088e6b9321a1de5f1aa4adb3af4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f7a0133_eb3f3de7",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-04-15T19:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f557f9c0_86210260",
+      "revId": "a48b33e61397088e6b9321a1de5f1aa4adb3af4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "dd1b1787_157264e9",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 2692,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-04-15T19:03:09Z",
+      "side": 1,
+      "message": "That depends on the opcode encoding. If we change the encoding for LoadTransform, then whatever constant we put there, 1 or 2, might have to change.\nAfter the renumbering, https://github.com/WebAssembly/simd/pull/209/files, all the load splats and load extends will only be 1 byte.\nMaybe I can change this to be constant after the renumbering lands.",
+      "parentUuid": "157034ea_3664dc12",
+      "revId": "a48b33e61397088e6b9321a1de5f1aa4adb3af4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ef909b7_8de358f9",
         "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
         "patchSetId": 10
@@ -67,6 +121,24 @@
       "revId": "a48b33e61397088e6b9321a1de5f1aa4adb3af4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61ad728b_3bef5361",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3641,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-04-15T19:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ef909b7_8de358f9",
+      "revId": "a48b33e61397088e6b9321a1de5f1aa4adb3af4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
