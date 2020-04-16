@@ -398,6 +398,113 @@ class PrimitiveValueMirror final : public ValueMirror {
   String16 m_subtype;
 };
 
+class WasmValueMirror final : public ValueMirror {
+ public:
+  explicit WasmValueMirror(v8::Local<v8::debug::WasmValue> value)
+      : m_value(value) {}
+  v8::Local<v8::Value> v8Value() const override { return m_value; }
+
+  String16 subtype() const {
+    switch (m_value->value_type()) {
+      case 1:
+        return RemoteObject::SubtypeEnum::I32;
+      case 2:
+        return RemoteObject::SubtypeEnum::I64;
+      case 3:
+        return RemoteObject::SubtypeEnum::F32;
+      case 4:
+        return RemoteObject::SubtypeEnum::F64;
+      case 5:
+        return RemoteObject::SubtypeEnum::V128;
+      default:
+        UNREACHABLE();
+    }
+  }
+
+  Response buildRemoteObject(
+      v8::Local<v8::Context> context, WrapMode mode,
+      std::unique_ptr<RemoteObject>* result) const override {
+    String16 descriptionValue = description(context);
+    *result = RemoteObject::create()
+                  .setType(RemoteObject::TypeEnum::Wasm)
+                  .setSubtype(subtype())
+                  .setDescription(descriptionValue)
+                  .build();
+    (*result)->setUnserializableValue(descriptionValue);
+    return Response::Success();
+  }
+  void buildPropertyPreview(
+      v8::Local<v8::Context> context, const String16& name,
+      std::unique_ptr<PropertyPreview>* result) const override {
+    *result = PropertyPreview::create()
+                  .setName(name)
+                  .setType(RemoteObject::TypeEnum::Wasm)
+                  .setSubtype(subtype())
+                  .setValue(description(context))
+                  .build();
+  }
+  void buildEntryPreview(
+      v8::Local<v8::Context> context, int* nameLimit, int* indexLimit,
+      std::unique_ptr<ObjectPreview>* preview) const override {
+    *preview =
+        ObjectPreview::create()
+            .setType(RemoteObject::TypeEnum::Wasm)
+            .setSubtype(subtype())
+            .setDescription(description(context))
+            .setOverflow(false)
+            .setProperties(std::make_unique<protocol::Array<PropertyPreview>>())
+            .build();
+  }
+
+ private:
+  void copyWasmValue(v8::Local<v8::Context> context, int n,
+                     v8::Local<v8::Array> array, uint8_t* dst) const {
+    v8::Local<v8::Value> value;
+    for (int i = 0; i < n; i++) {
+      if (!array->Get(context, i).ToLocal(&value)) return;
+      v8::Local<v8::Int32> i32 = value.As<v8::Int32>();
+      dst[i] = static_cast<uint8_t>(i32->Value());
+    }
+  }
+
+  String16 descriptionForWasmValue(v8::Local<v8::Context> context,
+                                   v8::Local<v8::Array> bytes) const {
+    uint8_t b[16];
+    switch (m_value->value_type()) {
+      case 1:
+        // int32
+        copyWasmValue(context, 4, bytes, b);
+        return String16::fromInteger(*reinterpret_cast<int32_t*>(b));
+      case 2:
+        copyWasmValue(context, 8, bytes, b);
+        // int64
+        return String16::fromInteger64(*reinterpret_cast<int64_t*>(b));
+      case 3:
+        copyWasmValue(context, 4, bytes, b);
+        // f32
+        return String16::fromDouble(*reinterpret_cast<float*>(b));
+      case 4:
+        // f64
+        copyWasmValue(context, 8, bytes, b);
+        return String16::fromDouble(*reinterpret_cast<float*>(b));
+      case 5:
+        // s128
+        return String16("s128");
+      default:
+        return String16("Unknown");
+    }
+  }
+
+  String16 description(v8::Local<v8::Context> context) const {
+    v8::Local<v8::Value> v = m_value->bytes();
+    DCHECK(v->IsArray());
+    v8::Local<v8::Array> array = v.As<v8::Array>();
+    return descriptionForWasmValue(context, array);
+  }
+
+  v8::Local<v8::debug::WasmValue> m_value;
+};
+
 class NumberMirror final : public ValueMirror {
  public:
   explicit NumberMirror(v8::Local<v8::Number> value) : m_value(value) {}
@@ -1603,8 +1710,7 @@ std::unique_ptr<ValueMirror> ValueMirror::create(v8::Local<v8::Context> context,
     return std::make_unique<SymbolMirror>(value.As<v8::Symbol>());
   }
   if (v8::debug::WasmValue::IsWasmValue(value)) {
-    // TODO(v8:10347) WasmValue is not created anywhere yet.
-    UNIMPLEMENTED();
+    return std::make_unique<WasmValueMirror>(value.As<v8::debug::WasmValue>());
   }
   auto clientSubtype = (value->IsUndefined() || value->IsObject())
                            ? clientFor(context)->valueSubtype(value)

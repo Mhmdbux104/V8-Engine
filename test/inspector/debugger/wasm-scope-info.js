@@ -147,7 +147,7 @@ async function getScopeValues(value) {
     let msg = await Protocol.Runtime.getProperties({objectId: value.objectId});
     printIfFailure(msg);
     const printProperty = function(elem) {
-      return `"${elem.name}": ${elem.value.value} (${elem.value.type})`;
+      return `"${elem.name}": ${elem.value.unserializableValue} (${elem.value.subtype})`;
     }
     return msg.result.result.map(printProperty).join(', ');
   }
