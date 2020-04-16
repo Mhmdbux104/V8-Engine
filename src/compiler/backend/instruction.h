@@ -1460,7 +1460,7 @@ class V8_EXPORT_PRIVATE InstructionSequence final
     return *instruction_blocks_;
   }
 
-  const InstructionBlocks& ao_blocks() const { return *ao_blocks_; }
+  InstructionBlocks& ao_blocks() const { return *ao_blocks_; }
 
   int InstructionBlockCount() const {
     return static_cast<int>(instruction_blocks_->size());
@@ -1478,6 +1478,8 @@ class V8_EXPORT_PRIVATE InstructionSequence final
   const InstructionBlock* InstructionBlockAt(RpoNumber rpo_number) const {
     return instruction_blocks_->at(rpo_number.ToSize());
   }
+
+  void AppendBlock(InstructionBlock* block);
 
   InstructionBlock* GetInstructionBlock(int instruction_index) const;
 

@@ -12,22 +12,6 @@ namespace compiler {
 
 namespace {
 
-struct MoveKey {
-  InstructionOperand source;
-  InstructionOperand destination;
-};
-
-struct MoveKeyCompare {
-  bool operator()(const MoveKey& a, const MoveKey& b) const {
-    if (a.source.EqualsCanonicalized(b.source)) {
-      return a.destination.CompareCanonicalized(b.destination);
-    }
-    return a.source.CompareCanonicalized(b.source);
-  }
-};
-
-using MoveMap = ZoneMap<MoveKey, unsigned, MoveKeyCompare>;
-
 class OperandSet {
  public:
   explicit OperandSet(ZoneVector<InstructionOperand>* buffer)
@@ -142,20 +126,6 @@ void MoveOptimizer::Run() {
   }
   for (InstructionBlock* block : code()->instruction_blocks()) {
     if (block->PredecessorCount() <= 1) continue;
-    if (!block->IsDeferred()) {
-      bool has_only_deferred = true;
-      for (RpoNumber& pred_id : block->predecessors()) {
-        if (!code()->InstructionBlockAt(pred_id)->IsDeferred()) {
-          has_only_deferred = false;
-          break;
-        }
-      }
-      // This would pull down common moves. If the moves occur in deferred
-      // blocks, and the closest common successor is not deferred, we lose the
-      // optimization of just spilling/filling in deferred blocks, when the
-      // current block is not deferred.
-      if (has_only_deferred) continue;
-    }
     OptimizeMerge(block);
   }
   for (Instruction* gap : code()->instructions()) {
@@ -358,7 +328,7 @@ void MoveOptimizer::CompressBlock(InstructionBlock* block) {
 
   for (int index = first_instr_index + 1; index <= last_instr_index; ++index) {
     Instruction* instr = code()->instructions()[index];
-    // Migrate to the gap of prev_instr eligible moves from instr.
+    // Migrate to the gap of instr eligible moves from prev_instr.
     MigrateMoves(instr, prev_instr);
     // Remove gap assignments clobbered by instr's output.
     RemoveClobberedDestinations(instr);
@@ -371,104 +341,9 @@ const Instruction* MoveOptimizer::LastInstruction(
   return code()->instructions()[block->last_instruction_index()];
 }
 
-void MoveOptimizer::OptimizeMerge(InstructionBlock* block) {
-  DCHECK_LT(1, block->PredecessorCount());
-  // Ensure that the last instruction in all incoming blocks don't contain
-  // things that would prevent moving gap moves across them.
-  for (RpoNumber& pred_index : block->predecessors()) {
-    const InstructionBlock* pred = code()->InstructionBlockAt(pred_index);
-
-    // If the predecessor has more than one successor, we shouldn't attempt to
-    // move down to this block (one of the successors) any of the gap moves,
-    // because their effect may be necessary to the other successors.
-    if (pred->SuccessorCount() > 1) return;
-
-    const Instruction* last_instr =
-        code()->instructions()[pred->last_instruction_index()];
-    if (last_instr->IsCall()) return;
-    if (last_instr->TempCount() != 0) return;
-    if (last_instr->OutputCount() != 0) return;
-    for (size_t i = 0; i < last_instr->InputCount(); ++i) {
-      const InstructionOperand* op = last_instr->InputAt(i);
-      if (!op->IsConstant() && !op->IsImmediate()) return;
-    }
-  }
-  // TODO(dcarney): pass a ZoneStats down for this?
-  MoveMap move_map(local_zone());
-  size_t correct_counts = 0;
-  // Accumulate set of shared moves.
-  for (RpoNumber& pred_index : block->predecessors()) {
-    const InstructionBlock* pred = code()->InstructionBlockAt(pred_index);
-    const Instruction* instr = LastInstruction(pred);
-    if (instr->parallel_moves()[0] == nullptr ||
-        instr->parallel_moves()[0]->empty()) {
-      return;
-    }
-    for (const MoveOperands* move : *instr->parallel_moves()[0]) {
-      if (move->IsRedundant()) continue;
-      InstructionOperand src = move->source();
-      InstructionOperand dst = move->destination();
-      MoveKey key = {src, dst};
-      auto res = move_map.insert(std::make_pair(key, 1));
-      if (!res.second) {
-        res.first->second++;
-        if (res.first->second == block->PredecessorCount()) {
-          correct_counts++;
-        }
-      }
-    }
-  }
-  if (move_map.empty() || correct_counts == 0) return;
-
-  // Find insertion point.
-  Instruction* instr = code()->instructions()[block->first_instruction_index()];
-
-  if (correct_counts != move_map.size()) {
-    // Moves that are unique to each predecessor won't be pushed to the common
-    // successor.
-    OperandSet conflicting_srcs(&operand_buffer1);
-    for (auto iter = move_map.begin(), end = move_map.end(); iter != end;) {
-      auto current = iter;
-      ++iter;
-      if (current->second != block->PredecessorCount()) {
-        InstructionOperand dest = current->first.destination;
-        // Not all the moves in all the gaps are the same. Maybe some are. If
-        // there are such moves, we could move them, but the destination of the
-        // moves staying behind can't appear as a source of a common move,
-        // because the move staying behind will clobber this destination.
-        conflicting_srcs.InsertOp(dest);
-        move_map.erase(current);
-      }
-    }
-
-    bool changed = false;
-    do {
-      // If a common move can't be pushed to the common successor, then its
-      // destination also can't appear as source to any move being pushed.
-      changed = false;
-      for (auto iter = move_map.begin(), end = move_map.end(); iter != end;) {
-        auto current = iter;
-        ++iter;
-        DCHECK_EQ(block->PredecessorCount(), current->second);
-        if (conflicting_srcs.ContainsOpOrAlias(current->first.source)) {
-          conflicting_srcs.InsertOp(current->first.destination);
-          move_map.erase(current);
-          changed = true;
-        }
-      }
-    } while (changed);
-  }
-
-  if (move_map.empty()) return;
-
-  DCHECK_NOT_NULL(instr);
-  bool gap_initialized = true;
-  if (instr->parallel_moves()[0] != nullptr &&
-      !instr->parallel_moves()[0]->empty()) {
-    // Will compress after insertion.
-    gap_initialized = false;
-    std::swap(instr->parallel_moves()[0], instr->parallel_moves()[1]);
-  }
+// Adds the gap moves to the block and deletes them from its predecessors.
+void MoveOptimizer::PushDown(const MoveSet& movable, InstructionBlock* block) {
+  Instruction* instr = code()->InstructionAt(block->first_instruction_index());
   ParallelMove* moves = instr->GetOrCreateParallelMove(
       static_cast<Instruction::GapPosition>(0), code_zone());
   // Delete relevant entries in predecessors and move everything to block.
@@ -478,8 +353,7 @@ void MoveOptimizer::OptimizeMerge(InstructionBlock* block) {
     for (MoveOperands* move : *LastInstruction(pred)->parallel_moves()[0]) {
       if (move->IsRedundant()) continue;
       MoveKey key = {move->source(), move->destination()};
-      auto it = move_map.find(key);
-      if (it != move_map.end()) {
+      if (movable.find(key) != movable.end()) {
         if (first_iteration) {
           moves->AddMove(move->source(), move->destination());
         }
@@ -488,9 +362,290 @@ void MoveOptimizer::OptimizeMerge(InstructionBlock* block) {
     }
     first_iteration = false;
   }
+}
+
+void MoveOptimizer::PushDownExisting(const MoveSet& movable,
+                                     InstructionBlock* block) {
+  int first = block->first_instruction_index();
+  Instruction* instr = code()->InstructionAt(first);
+  DCHECK_NOT_NULL(instr);
+
+  bool gap_initialized = true;
+  if (instr->parallel_moves()[0] != nullptr &&
+      !instr->parallel_moves()[0]->empty()) {
+    // Will compress after insertion.
+    gap_initialized = false;
+    std::swap(instr->parallel_moves()[0], instr->parallel_moves()[1]);
+  }
+  PushDown(movable, block);
   // Compress.
   if (!gap_initialized) {
     CompressMoves(instr->parallel_moves()[0], instr->parallel_moves()[1]);
+  }
+}
+
+// Returns the set of keys that can be migrated from the given predecessors.
+MoveSet MoveOptimizer::Movable(MoveMap move_map,
+                               const ZoneVector<RpoNumber>& pred) {
+  OperandSet conflicting_srcs(&operand_buffer1);
+  for (auto iter = move_map.begin(), end = move_map.end(); iter != end;) {
+    auto current = iter;
+    ++iter;
+    if (current->second != pred) {
+      InstructionOperand dest = current->first.destination;
+      // Not all the moves in all the gaps are the same. Maybe some are. If
+      // there are such moves, we could move them, but the destination of the
+      // moves staying behind can't appear as a source of a common move,
+      // because the move staying behind will clobber this destination.
+      conflicting_srcs.InsertOp(dest);
+      move_map.erase(current);
+    }
+  }
+
+  bool changed = false;
+  do {
+    // If a common move can't be pushed to the common successor, then its
+    // destination also can't appear as source to any move being pushed.
+    changed = false;
+    for (auto iter = move_map.begin(), end = move_map.end(); iter != end;) {
+      auto current = iter;
+      ++iter;
+      DCHECK_EQ(pred, current->second);
+      if (conflicting_srcs.ContainsOpOrAlias(current->first.source)) {
+        conflicting_srcs.InsertOp(current->first.destination);
+        move_map.erase(current);
+        changed = true;
+      }
+    }
+  } while (changed);
+
+  MoveSet movable(local_zone());
+  for (auto& it : move_map) {
+    movable.emplace(it.first);
+  }
+  return movable;
+}
+
+// Creates a new instruction block and updates the instruction sequence.
+// Updates the assembly order.
+InstructionBlock* MoveOptimizer::InsertBlock(const RpoNumber& successor,
+                                             const ZoneVector<RpoNumber>& preds,
+                                             bool deferred) {
+  // This RPO number doesn't represent an actual RPO
+  RpoNumber rpo = RpoNumber::FromInt(code()->InstructionBlockCount());
+  InstructionBlock* instr_block =
+      new (code_zone()) InstructionBlock(code_zone(), rpo, RpoNumber::Invalid(),
+                                         RpoNumber::Invalid(), deferred, false);
+
+  // Initialize successor and predecessors
+  instr_block->successors().reserve(1);
+  instr_block->successors().push_back(successor);
+  instr_block->predecessors().reserve(preds.size());
+  for (const RpoNumber& predecessor : preds) {
+    instr_block->predecessors().push_back(predecessor);
+  }
+
+  // Update obsolete predecessors from successor
+  InstructionBlock* successor_block = code()->InstructionBlockAt(successor);
+  for (auto it = successor_block->predecessors().begin();
+       it != successor_block->predecessors().end();) {
+    if (std::find(preds.begin(), preds.end(), *it) != preds.end()) {
+      it = successor_block->predecessors().erase(it);
+    } else {
+      ++it;
+    }
+  }
+  successor_block->predecessors().push_back(rpo);
+
+  // Update obsolete successor from predecessors
+  for (const RpoNumber& predecessor : preds) {
+    InstructionBlock* block = code()->InstructionBlockAt(predecessor);
+    DCHECK_EQ(block->SuccessorCount(), 1);
+    block->successors().clear();
+    block->successors().push_back(rpo);
+
+    int last = block->last_instruction_index();
+    DCHECK(code()->InstructionAt(last)->IsJump());
+    InstructionOperand* instr_op = code()->InstructionAt(last)->InputAt(0);
+    ImmediateOperand* imm_op = static_cast<ImmediateOperand*>(instr_op);
+    code()->immediates().at(imm_op->indexed_value()) = Constant(rpo);
+  }
+
+  // Add new block to sequence
+  code()->AppendBlock(instr_block);
+  code()->StartBlock(rpo);
+  InstructionOperand ops[] = {code()->AddImmediate(Constant(successor))};
+  Instruction* instr =
+      Instruction::New(code_zone(), kArchJmp, 0, nullptr, 1, ops, 0, nullptr);
+  code()->AddInstruction(instr);
+  code()->EndBlock(rpo);
+
+  // Update the AO to have the new block right before the original block.
+  // Note: this way of updating the AO might be sub-optimal in terms of jumps.
+  size_t ao = successor_block->ao_number().ToSize();
+  instr_block->set_ao_number(successor_block->ao_number());
+  code()->ao_blocks().insert(code()->ao_blocks().begin() + ao, instr_block);
+  for (auto it = code()->ao_blocks().begin() + ao + 1,
+            end = code()->ao_blocks().end();
+       it != end; ++it) {
+    (*it)->set_ao_number((*it)->ao_number().Next());
+  }
+
+  return instr_block;
+}
+
+// Splits the original MoveMap in two, after a new block has been created and
+// moves migrated to it.
+// Modifies map to retain only the moves that concern the new block.
+// Returns the remaining moves that concern the original block.
+MoveMap MoveOptimizer::Split(MoveMap* map, const ZoneVector<RpoNumber>& moved) {
+  MoveMap remaining(local_zone());
+  for (auto iter = map->begin(), end = map->end(); iter != end;) {
+    auto current = iter;
+    ++iter;
+    for (auto it = current->second.begin(); it != current->second.end();) {
+      if (std::find(moved.begin(), moved.end(), *it) == moved.end()) {
+        auto ins = remaining.emplace(current->first,
+                                     ZoneVector<RpoNumber>(local_zone()));
+        ins.first->second.push_back(*it);
+        it = current->second.erase(it);
+      } else {
+        ++it;
+      }
+    }
+    if (current->second.empty()) {
+      map->erase(current);
+    }
+  }
+  return remaining;
+}
+
+bool MoveOptimizer::AllDeferred(const ZoneVector<RpoNumber>& predecessors) {
+  bool has_only_deferred = true;
+  for (const RpoNumber& pred_id : predecessors) {
+    if (!code()->InstructionBlockAt(pred_id)->IsDeferred()) {
+      has_only_deferred = false;
+      break;
+    }
+  }
+  // This would pull down common moves. If the moves occur in deferred
+  // blocks, and the closest common successor is not deferred, we lose the
+  // optimization of just spilling/filling in deferred blocks, when the
+  // current block is not deferred.
+  return has_only_deferred;
+}
+
+// Recursively checks the block's predecessors for common gap moves.
+// The iterations are done by decreasing the size of the considered subsets.
+// If common moves are identified on a subset of predecessors, a new block is
+// created to migrate the moves to, and the recursion continues both on this new
+// block and on the original block with the remaining predecessors.
+void MoveOptimizer::RecursiveOptimize(size_t pred_subset_size,
+                                      MoveMap* move_map,
+                                      InstructionBlock* block) {
+  if (pred_subset_size < 2 || move_map->empty()) return;
+
+  // Find set of movable moves for the current subset size.
+  MoveSet movable(local_zone());
+  ZoneVector<RpoNumber>* preds;
+  size_t next_biggest_subset_size = 0;
+  for (auto& current : *move_map) {
+    if (current.second.size() < pred_subset_size &&
+        current.second.size() > next_biggest_subset_size) {
+      next_biggest_subset_size = current.second.size();
+    }
+    if (current.second.size() != pred_subset_size) continue;
+    movable = Movable(*move_map, current.second);
+    if (movable.empty()) continue;
+    // Make sure deferred code isn't leaked into a non-deferred block.
+    if (!block->IsDeferred() && AllDeferred(current.second)) return;
+    preds = &current.second;
+    break;
+  }
+
+  // None found, try again.
+  if (movable.empty()) {
+    RecursiveOptimize(next_biggest_subset_size, move_map, block);
+    return;
+  }
+
+  // block is the common successor, push the moves down.
+  if (pred_subset_size == block->PredecessorCount()) {
+    PushDownExisting(movable, block);
+    for (const MoveKey& key : movable) {
+      move_map->erase(key);
+    }
+    RecursiveOptimize(pred_subset_size - 1, move_map, block);
+    return;
+  }
+
+  // There is no common successor, create it and push the moves down.
+  InstructionBlock* new_block =
+      InsertBlock(block->rpo_number(), *preds, block->IsDeferred());
+  PushDown(movable, new_block);
+  ZoneVector<RpoNumber> removed = ZoneVector<RpoNumber>(*preds);
+  for (const MoveKey& key : movable) {
+    move_map->erase(key);
+  }
+  MoveMap remaining = Split(move_map, removed);
+  DCHECK_EQ(pred_subset_size, removed.size());
+  RecursiveOptimize(pred_subset_size, move_map, new_block);
+  RecursiveOptimize(block->PredecessorCount() - 1, &remaining, block);
+}
+
+void MoveOptimizer::OptimizeMerge(InstructionBlock* block) {
+  size_t nb_predecessors = block->PredecessorCount();
+  DCHECK_LT(1, nb_predecessors);
+  size_t limit = FLAG_turbo_recursive_move_optimization ? 2 : nb_predecessors;
+  ZoneVector<RpoNumber> eligible(local_zone());
+  // Ensure that the last instruction in all incoming blocks doesn't contain
+  // things that would prevent moving gap moves across them.
+  for (RpoNumber& pred_index : block->predecessors()) {
+    const InstructionBlock* pred = code()->InstructionBlockAt(pred_index);
+
+    // If the predecessor has more than one successor, we shouldn't attempt to
+    // move down to this block (one of the successors) any of the gap moves,
+    // because their effect may be necessary to the other successors.
+    if (pred->SuccessorCount() > 1) continue;
+
+    const Instruction* last_instr = LastInstruction(pred);
+    if (!last_instr->IsJump()) continue;
+    if (last_instr->parallel_moves()[0] == nullptr ||
+        last_instr->parallel_moves()[0]->empty()) {
+      continue;
+    }
+    eligible.push_back(pred_index);
+  }
+  if (eligible.size() < limit) return;
+  if (!block->IsDeferred() && AllDeferred(eligible)) return;
+
+  // TODO(dcarney): pass a ZoneStats down for this?
+  MoveMap move_map(local_zone());
+  size_t eligible_move_count = 0;
+  // Accumulate set of shared moves.
+  for (const RpoNumber& pred_index : eligible) {
+    const InstructionBlock* pred = code()->InstructionBlockAt(pred_index);
+    const Instruction* instr = LastInstruction(pred);
+    for (const MoveOperands* move : *instr->parallel_moves()[0]) {
+      if (move->IsRedundant()) continue;
+      InstructionOperand src = move->source();
+      InstructionOperand dst = move->destination();
+      MoveKey key = {src, dst};
+      auto ins = move_map.emplace(key, ZoneVector<RpoNumber>(local_zone()));
+      ins.first->second.push_back(pred_index);
+      if (ins.first->second.size() == limit) {
+        eligible_move_count++;
+      }
+    }
+  }
+  if (eligible_move_count == 0) return;
+
+  if (FLAG_turbo_recursive_move_optimization) {
+    RecursiveOptimize(eligible.size(), &move_map, block);
+  } else {
+    MoveSet movable = Movable(move_map, block->predecessors());
+    if (movable.empty()) return;
+    PushDownExisting(movable, block);
   }
   CompressBlock(block);
 }
