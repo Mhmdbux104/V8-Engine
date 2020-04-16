@@ -52,6 +52,24 @@
       "revId": "667c0d3606a367a7a5826b56c9c0ebdad99e5f89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b34f1f94_0b7b4355",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-16T10:30:08Z",
+      "side": 0,
+      "message": "So we are guaranteed that ResetLocation is called before ~WeakScriptHandle?\nThen can we CHECK that location_address is null at this point to prevent accidental use-after-free?",
+      "parentUuid": "fabd0c85_8da427b0",
+      "revId": "667c0d3606a367a7a5826b56c9c0ebdad99e5f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
