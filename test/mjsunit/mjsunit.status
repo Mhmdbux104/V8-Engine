@@ -937,8 +937,22 @@
 
   # BUG(v8:7166).
   'd8/enable-tracing': [SKIP],
+
   # Relies on async compilation which requires background tasks.
+  'compiler/concurrent-invalidate-transition-map': [SKIP],
+  'compiler/concurrent-proto-change': [SKIP],
+  'compiler/manual-concurrent-recompile': [SKIP],
+  'compiler/regress-905555-2': [SKIP],
+  'compiler/regress-905555': [SKIP],
+  'compiler/regress-9945-1': [SKIP],
+  'concurrent-initial-prototype-change': [SKIP],
+  'regress/regress-343609': [SKIP],
+  'regress/regress-356053': [SKIP],
+  'regress/regress-4023': [SKIP],
+  'regress/regress-embedded-cons-string': [SKIP],
+  'regress/regress-sync-optimized-lists': [SKIP],
   'wasm/streaming-error-position': [SKIP],
+
   # Intentionally non-deterministic using shared arraybuffers.
   'wasm/atomics-stress': [SKIP],
   'wasm/atomics64-stress': [SKIP],
