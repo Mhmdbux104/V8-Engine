@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6acfa61_c1a9ac45",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-04-16T13:51:12Z",
+      "side": 1,
+      "message": "Make a full_debug_x64 to match the above?",
+      "range": {
+        "startLine": 101,
+        "startChar": 40,
+        "endLine": 101,
+        "endChar": 63
+      },
+      "revId": "6f45aeb16cf54204e2e66251c4b3b880b8e78b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a195b935_4c0ba1cb",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-04-16T13:51:12Z",
+      "side": 1,
+      "message": "Could you add in this CL also the trybot? E.g. v8_mac64_compile_full_dbg_ng with the exact same config as the CI builder. I.e. no trybot config.",
+      "range": {
+        "startLine": 254,
+        "startChar": 7,
+        "endLine": 254,
+        "endChar": 22
+      },
+      "revId": "6f45aeb16cf54204e2e66251c4b3b880b8e78b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efc33531_a3c52271",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-04-16T13:51:12Z",
+      "side": 1,
+      "message": "Could you reuse this?",
+      "range": {
+        "startLine": 810,
+        "startChar": 5,
+        "endLine": 810,
+        "endChar": 18
+      },
+      "revId": "6f45aeb16cf54204e2e66251c4b3b880b8e78b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
