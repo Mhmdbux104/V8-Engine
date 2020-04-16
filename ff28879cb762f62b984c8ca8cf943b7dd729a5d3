@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9aac80cf_5ffad491",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-16T09:49:56Z",
+      "side": 1,
+      "message": "Can we make this a static method on WeakScriptHandle?",
+      "revId": "ff28879cb762f62b984c8ca8cf943b7dd729a5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
