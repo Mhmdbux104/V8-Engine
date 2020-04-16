@@ -70,6 +70,24 @@
       "revId": "13b7a59a9adf29703c1178a742aafef3f90cec6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85d761a7_b90f7351",
+        "filename": "src/builtins/array-splice.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-04-16T09:37:51Z",
+      "side": 1,
+      "message": "+1 on the rename to {source}, which communicates a lot. I also like Mythri\u0027s naming, also {result_capacity} or {new_capacity} might be a good name.",
+      "parentUuid": "fc5bd9e1_8e9f7b8f",
+      "revId": "13b7a59a9adf29703c1178a742aafef3f90cec6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
