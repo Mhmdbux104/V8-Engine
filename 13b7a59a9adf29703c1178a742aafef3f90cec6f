@@ -34,6 +34,24 @@
       "revId": "13b7a59a9adf29703c1178a742aafef3f90cec6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8a3068e_dd7403a4",
+        "filename": "src/builtins/array-splice.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-04-16T09:25:04Z",
+      "side": 1,
+      "message": "Extract is used to expand the array when inserting new elements. Basically, we want to delete \"n\" elements and insert \"m\" elements into the existing array at a position \"start\". If m \u003e n then we may have to expand the array. The capacity is the capacity needed for the new array. This function basically creates a new array with new capacity and copies over the starting elements (0:\"start\") from the existing array. The existing array could be empty too. The ExtractFixedDoubleArray expects a FixedDoubleArray as the existing array and doesn\u0027t accept an EmptyFixedArray. So this case, basically handles the case where existing elements is empty.\n\nI agree it is confusing though. I asked Tobias, since I had the same question. I will add a comment explaining this. And also possibly rename the parameters of this function to better reflect what they are meant. For ex: capacity -\u003e new_capacity, elements -\u003e old_elements, first -\u003e start_index",
+      "parentUuid": "f3f570f9_3bfcf781",
+      "revId": "13b7a59a9adf29703c1178a742aafef3f90cec6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
