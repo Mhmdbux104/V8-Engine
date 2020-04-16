@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a5b6c29_545b0a63",
+        "filename": "test/cctest/parsing/test-scanner-streams.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-04-16T16:37:48Z",
+      "side": 1,
+      "message": "Hello,\n\nWe are experimenting with RH devtoolset 8 and gcc 8 to compile V8.\n\nIt is however throwing a compilation error at this line with error:\n\nerror: ‘char* strncpy(char*, const char*, size_t)’ output truncated copying between 1 and 15 bytes from a string of length 15 [-Werror\u003dstringop-truncation]\n     strncpy(buffer, unicode_utf8, i);\n     ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~\n\nWhich basically says the null character is not being added at the end of the destination buffer. Is this an actual error in this case or should it be ignored (maybe using #pragma GCC diagnostic push)?",
+      "revId": "fcfd995aa1ce3095dd3b8e34aa2c9b34b3d47f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
