@@ -49,28 +49,47 @@ Handle<String> PrintFToOneByteString(Isolate* isolate, const char* format,
 }
 
 Handle<Object> WasmValueToValueObject(Isolate* isolate, WasmValue value) {
+  Handle<ByteArray> value_bytes;
   switch (value.type().kind()) {
-    case ValueType::kI32:
-      if (Smi::IsValid(value.to<int32_t>()))
-        return handle(Smi::FromInt(value.to<int32_t>()), isolate);
-      return PrintFToOneByteString<false>(isolate, "%d", value.to<int32_t>());
-    case ValueType::kI64: {
-      int64_t i64 = value.to<int64_t>();
-      int32_t i32 = static_cast<int32_t>(i64);
-      if (i32 == i64 && Smi::IsValid(i32))
-        return handle(Smi::FromIntptr(i32), isolate);
-      return PrintFToOneByteString<false>(isolate, "%" PRId64, i64);
+    case ValueType::kI32: {
+      int32_t val = value.to_i32();
+      value_bytes = isolate->factory()->NewByteArray(4);
+      value_bytes->copy_in(0, reinterpret_cast<byte*>(&val), 4);
+      break;
     }
-    case ValueType::kF32:
-      return isolate->factory()->NewNumber(value.to<float>());
-    case ValueType::kF64:
-      return isolate->factory()->NewNumber(value.to<double>());
+    case ValueType::kI64: {
+      int64_t val = value.to_i64();
+      value_bytes = isolate->factory()->NewByteArray(8);
+      value_bytes->copy_in(0, reinterpret_cast<byte*>(&val), 8);
+      break;
+    }
+    case ValueType::kF32: {
+      float val = value.to_f32();
+      value_bytes = isolate->factory()->NewByteArray(4);
+      value_bytes->copy_in(0, reinterpret_cast<byte*>(&val), 4);
+      break;
+    }
+    case ValueType::kF64: {
+      double val = value.to_f64();
+      value_bytes = isolate->factory()->NewByteArray(8);
+      value_bytes->copy_in(0, reinterpret_cast<byte*>(&val), 8);
+      break;
+    }
+    case ValueType::kS128: {
+      int16 val = value.to_s128().to_i8x16();
+      value_bytes = isolate->factory()->NewByteArray(16);
+      value_bytes->copy_in(0, reinterpret_cast<byte*>(val.val), 16);
+      break;
+    }
     case ValueType::kAnyRef:
       return value.to_anyref();
     default:
       UNIMPLEMENTED();
       return isolate->factory()->undefined_value();
   }
+  auto wasm_value = isolate->factory()->NewWasmValue(
+      static_cast<int32_t>(value.type().kind()), value_bytes);
+  return wasm_value;
 }
 
 MaybeHandle<String> GetLocalNameString(Isolate* isolate,
