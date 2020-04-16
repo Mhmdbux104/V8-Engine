@@ -13,6 +13,23 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+struct MoveKey {
+  InstructionOperand source;
+  InstructionOperand destination;
+};
+
+struct MoveKeyCompare {
+  bool operator()(const MoveKey& a, const MoveKey& b) const {
+    if (a.source.EqualsCanonicalized(b.source)) {
+      return a.destination.CompareCanonicalized(b.destination);
+    }
+    return a.source.CompareCanonicalized(b.source);
+  }
+};
+
+using MoveMap = ZoneMap<MoveKey, ZoneVector<RpoNumber>, MoveKeyCompare>;
+using MoveSet = ZoneSet<MoveKey, MoveKeyCompare>;
+
 class V8_EXPORT_PRIVATE MoveOptimizer final {
  public:
   MoveOptimizer(Zone* local_zone, InstructionSequence* code);
@@ -48,6 +65,17 @@ class V8_EXPORT_PRIVATE MoveOptimizer final {
   // Consolidate common moves appearing across all predecessors of a block.
   void OptimizeMerge(InstructionBlock* block);
   void FinalizeMoves(Instruction* instr);
+
+  void PushDown(const MoveSet& movable, InstructionBlock* block);
+  void PushDownExisting(const MoveSet& movable, InstructionBlock* block);
+  void RecursiveOptimize(size_t pred_subset_size, MoveMap* move_map,
+                         InstructionBlock* block);
+  MoveSet Movable(MoveMap move_map, const ZoneVector<RpoNumber>& pred);
+  InstructionBlock* InsertBlock(const RpoNumber& successor,
+                                const ZoneVector<RpoNumber>& preds,
+                                bool deferred);
+  MoveMap Split(MoveMap* map, const ZoneVector<RpoNumber>& moved);
+  bool AllDeferred(const ZoneVector<RpoNumber>& predecessors);
 
   Zone* const local_zone_;
   InstructionSequence* const code_;

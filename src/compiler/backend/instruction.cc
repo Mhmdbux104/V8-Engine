@@ -840,6 +840,10 @@ Instruction* InstructionSequence::GetBlockStart(RpoNumber rpo) const {
   return InstructionAt(block->code_start());
 }
 
+void InstructionSequence::AppendBlock(InstructionBlock* block) {
+  instruction_blocks_->push_back(block);
+}
+
 void InstructionSequence::StartBlock(RpoNumber rpo) {
   DCHECK_NULL(current_block_);
   current_block_ = InstructionBlockAt(rpo);
