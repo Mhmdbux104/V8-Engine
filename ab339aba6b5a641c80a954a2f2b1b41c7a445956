@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81a2f92b_71b05d4c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2641,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-16T10:03:24Z",
+      "side": 1,
+      "message": "This currently *always* gives you a register different from the value register. This is not needed if I understand correctly. If the value register is not otherwise used, you can just reuse it for the result. This should do that:\nLiftoffRegister result \u003d __ GetUnusedRegister(value.reg_class(), {value});",
+      "revId": "ab339aba6b5a641c80a954a2f2b1b41c7a445956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
