@@ -22,6 +22,30 @@
       "revId": "ed209bb06b0996ef529263fc73e65f6d1de9519b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5819401_cc6fd44f",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-04-16T15:28:28Z",
+      "side": 1,
+      "message": "Also added the testing config for these bots.",
+      "parentUuid": "b3d189b7_0ececb02",
+      "range": {
+        "startLine": 261,
+        "startChar": 32,
+        "endLine": 261,
+        "endChar": 61
+      },
+      "revId": "ed209bb06b0996ef529263fc73e65f6d1de9519b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
