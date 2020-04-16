@@ -14,6 +14,7 @@
 #include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/wasm/value-type.h"
+#include "src/wasm/wasm-value.h"
 
 namespace v8 {
 namespace internal {
@@ -143,6 +144,9 @@ class DebugInfo {
 
   // {fp} is the frame pointer of the Liftoff frame, {debug_break_fp} that of
   // the {WasmDebugBreak} frame (if any).
+  WasmValue GetLocalValue(int local, Isolate* isolate, Address pc, Address fp,
+                          Address debug_break_fp);
+
   Handle<JSObject> GetLocalScopeObject(Isolate*, Address pc, Address fp,
                                        Address debug_break_fp);
 
