@@ -131,13 +131,20 @@ class WasmGCForegroundTask : public CancelableTask {
   Isolate* isolate_;
 };
 
+void ResetLocation(const v8::WeakCallbackInfo<void>& data) {
+  Address** location_address = reinterpret_cast<Address**>(data.GetParameter());
+  GlobalHandles::Destroy(*location_address);
+  *location_address = nullptr;
+}
+
 class WeakScriptHandle {
  public:
   explicit WeakScriptHandle(Handle<Script> handle) {
     auto global_handle =
         handle->GetIsolate()->global_handles()->Create(*handle);
     location_ = std::make_unique<Address*>(global_handle.location());
-    GlobalHandles::MakeWeak(location_.get());
+    GlobalHandles::MakeWeak(*location_, location_.get(), &ResetLocation,
+                            v8::WeakCallbackType::kParameter);
   }
 
   WeakScriptHandle(WeakScriptHandle&&) V8_NOEXCEPT = default;
