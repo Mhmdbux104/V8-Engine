@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4f170f5_d00826c6",
+        "filename": "commit-queue.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-04-16T14:05:05Z",
+      "side": 1,
+      "message": "Let\u0027s not add it to CQ at all. More builders mean more capacity. I\u0027d add it to CQ only if it frequently breaks.",
+      "range": {
+        "startLine": 131,
+        "startChar": 6,
+        "endLine": 134,
+        "endChar": 7
+      },
+      "revId": "2a81755feb99d95376093e5adc17f02e38d0e4cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd3ace25_d854ad4c",
+        "filename": "commit-queue.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-04-16T14:05:05Z",
+      "side": 1,
+      "message": "I think CQ doesn\u0027t support triggered experiments.",
+      "range": {
+        "startLine": 135,
+        "startChar": 6,
+        "endLine": 138,
+        "endChar": 7
+      },
+      "revId": "2a81755feb99d95376093e5adc17f02e38d0e4cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c86c60dc_8fec45c7",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-04-16T14:05:05Z",
+      "side": 1,
+      "message": "Do we need this? Unless you are sure, let\u0027s remove it and see if it works without it. AFAIK it\u0027s needed for msan only.",
+      "range": {
+        "startLine": 807,
+        "startChar": 6,
+        "endLine": 807,
+        "endChar": 47
+      },
+      "revId": "2a81755feb99d95376093e5adc17f02e38d0e4cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
