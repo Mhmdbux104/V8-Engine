@@ -113,6 +113,30 @@
     },
     {
       "key": {
+        "uuid": "1b3ea909_7222d702",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-16T15:00:56Z",
+      "side": 1,
+      "message": "Let\u0027s update the API as discussed offline (locks are fine but must be leaves -- can\u0027t ever call task APIs while holding a user-lock)",
+      "parentUuid": "0cc786bc_a6f18096",
+      "range": {
+        "startLine": 191,
+        "startChar": 21,
+        "endLine": 192,
+        "endChar": 23
+      },
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac113d57_c53ac646",
         "filename": "include/v8-platform.h",
         "patchSetId": 10
@@ -204,6 +228,30 @@
       "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61b522a5_bb564cc8",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-16T15:00:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c71fcbf1_069cadd5",
+      "range": {
+        "startLine": 470,
+        "startChar": 29,
+        "endLine": 470,
+        "endChar": 44
+      },
+      "revId": "d924d15ead4fd0d3f27aadadb6c3ac6d0baccda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

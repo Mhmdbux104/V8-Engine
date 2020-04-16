@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d12aaaea_1148f1b8",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-16T15:00:56Z",
+      "side": 1,
+      "message": "// Assert that main thread doesn\u0027t contribute in this test.",
+      "revId": "1fa38c9032f84f5b049a0fa730fcf77886c93acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d7232f9_94b7dcd3",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-16T15:00:56Z",
+      "side": 1,
+      "message": "v8 doesn\u0027t have EXPECT_DCHECK_DEATH so you\u0027ll probably need to ifdef this test to only whatever DCHECK is enabled for",
+      "revId": "1fa38c9032f84f5b049a0fa730fcf77886c93acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
