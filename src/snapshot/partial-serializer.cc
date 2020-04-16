@@ -53,7 +53,7 @@ void PartialSerializer::Serialize(Context* o, bool include_global_proxy) {
   DCHECK_EQ(0, microtask_queue->GetMicrotasksScopeDepth());
   DCHECK(microtask_queue->DebugMicrotasksScopeDepthIsZero());
 #endif
-  context_.native_context().set_microtask_queue(nullptr);
+  context_.native_context().set_microtask_queue(isolate(), nullptr);
 
   VisitRootPointer(Root::kPartialSnapshotCache, nullptr, FullObjectSlot(o));
   SerializeDeferredObjects();
