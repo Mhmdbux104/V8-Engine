@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "f3dcbc5f_70cf8021",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3672,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-16T06:57:13Z",
+      "side": 1,
+      "message": "nit: \u0027return CAST(CallRuntime\u0027 is slightly simpler.",
+      "revId": "e5cd0b361c331c97d082d9cb1e7941cbf46fb0f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a1f5058e_d37737a1",
         "filename": "src/init/bootstrapper.cc",
         "patchSetId": 2
@@ -13,6 +30,41 @@
       "writtenOn": "2020-04-15T16:25:02Z",
       "side": 1,
       "message": "How about keeping all these comments uniform either old or new way?",
+      "revId": "e5cd0b361c331c97d082d9cb1e7941cbf46fb0f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82498f11_0986bc9d",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2692,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-16T06:57:13Z",
+      "side": 1,
+      "message": "IMO for the simple cases (Error -\u003e URIError) we could just remove the scope, whitespace, and comment. Up to you :)",
+      "parentUuid": "a1f5058e_d37737a1",
+      "revId": "e5cd0b361c331c97d082d9cb1e7941cbf46fb0f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b852286_c01fb645",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-16T06:57:13Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be [1,4] since CSA::MakeTypeError supports up to 0 to 3 args?",
       "revId": "e5cd0b361c331c97d082d9cb1e7941cbf46fb0f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
