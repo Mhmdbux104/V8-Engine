@@ -3568,6 +3568,8 @@ bool Isolate::Init(ReadOnlyDeserializer* read_only_deserializer,
     PrintF("[Initializing isolate from scratch took %0.3f ms]\n", ms);
   }
 
+  Protectors::CountIsolateCreation(this);
+
   return true;
 }
 

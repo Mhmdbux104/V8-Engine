@@ -33,7 +33,34 @@ void TraceProtectorInvalidation(const char* protector_name) {
                        protector_name);
 }
 
+static constexpr int kIsolateCreationBin = Protectors::kCount;
+
+void AddProtectorBehaviorSample(Isolate* isolate, int bin) {
+  // One histogram bin tracks the # of created isolates.
+  static constexpr int kIsolateCreationBinCount = 1;
+  static constexpr int kBinCount =
+      Protectors::kCount + kIsolateCreationBinCount;
+
+  // Sanity check that the histogram has exactly one bin per enum entry.
+  Histogram* histogram = isolate->counters()->protector_behavior();
+  DCHECK_EQ(0, histogram->min());
+  DCHECK_EQ(kBinCount, histogram->max() + 1);
+  DCHECK_EQ(kBinCount, histogram->num_buckets());
+  DCHECK(base::IsInBounds(bin, 0, kBinCount - 1));
+
+  histogram->AddSample(bin);
+}
+
+void CountProtectorInvalidation(Isolate* isolate, Protectors::ProtectorId id) {
+  AddProtectorBehaviorSample(isolate, static_cast<int>(id));
+}
+
 }  // namespace
+
+// static
+void Protectors::CountIsolateCreation(Isolate* isolate) {
+  AddProtectorBehaviorSample(isolate, kIsolateCreationBin);
+}
 
 #define INVALIDATE_PROTECTOR_ON_NATIVE_CONTEXT_DEFINITION(name, cell)       \
   void Protectors::Invalidate##name(Isolate* isolate,                       \
@@ -43,6 +70,7 @@ void TraceProtectorInvalidation(const char* protector_name) {
     if (FLAG_trace_protector_invalidation) {                                \
       TraceProtectorInvalidation(#name);                                    \
     }                                                                       \
+    CountProtectorInvalidation(isolate, k##name);                           \
     Handle<PropertyCell> species_cell(native_context->cell(), isolate);     \
     PropertyCell::SetValueWithInvalidation(                                 \
         isolate, #cell, species_cell,                                       \
@@ -60,6 +88,7 @@ DECLARED_PROTECTORS_ON_NATIVE_CONTEXT(
     if (FLAG_trace_protector_invalidation) {                                 \
       TraceProtectorInvalidation(#name);                                     \
     }                                                                        \
+    CountProtectorInvalidation(isolate, k##name);                            \
     PropertyCell::SetValueWithInvalidation(                                  \
         isolate, #cell, isolate->factory()->cell(),                          \
         handle(Smi::FromInt(kProtectorInvalid), isolate));                   \

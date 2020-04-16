@@ -10,11 +10,6 @@
 namespace v8 {
 namespace internal {
 
-class Protectors : public AllStatic {
- public:
-  static const int kProtectorValid = 1;
-  static const int kProtectorInvalid = 0;
-
 #define DECLARED_PROTECTORS_ON_NATIVE_CONTEXT(V) \
   V(RegExpSpeciesLookupChain, regexp_species_protector)
 
@@ -82,6 +77,18 @@ class Protectors : public AllStatic {
   V(TypedArraySpeciesLookupChain, TypedArraySpeciesProtector,                 \
     typed_array_species_protector)
 
+class Protectors : public AllStatic {
+ public:
+  static const int kProtectorValid = 1;
+  static const int kProtectorInvalid = 0;
+
+  enum ProtectorId {
+#define V(name, ...) k##name,
+    DECLARED_PROTECTORS_ON_ISOLATE(V) DECLARED_PROTECTORS_ON_NATIVE_CONTEXT(V)
+#undef V
+        kCount,
+  };
+
 #define DECLARE_PROTECTOR_ON_NATIVE_CONTEXT(name, unused_cell) \
   V8_EXPORT_PRIVATE static inline bool Is##name##Intact(       \
       Handle<NativeContext> native_context);                   \
@@ -97,6 +104,18 @@ class Protectors : public AllStatic {
 
   DECLARED_PROTECTORS_ON_ISOLATE(DECLARE_PROTECTOR_ON_ISOLATE)
 #undef DECLARE_PROTECTOR_ON_ISOLATE
+
+  // Track all created isolates on the protector histogram to be able to report
+  // # invalidations per isolate.
+  static void CountIsolateCreation(Isolate* isolate);
+
+ private:
+#define V(...) +1
+  // Just to sanity-check numeric enum values.
+  static constexpr int kProtectorCount = DECLARED_PROTECTORS_ON_ISOLATE(V)
+      DECLARED_PROTECTORS_ON_NATIVE_CONTEXT(V);
+  STATIC_ASSERT(kProtectorCount == ProtectorId::kCount);
+#undef V
 };
 
 }  // namespace internal
