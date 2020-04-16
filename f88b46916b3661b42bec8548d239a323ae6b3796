@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e09bb64_62205103",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3611,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-04-16T22:59:03Z",
+      "side": 1,
+      "message": "It might be a little clearer if we rename:\n[mask, mask1] \u003d\u003e [mask1, mask2] or similar.",
+      "range": {
+        "startLine": 3611,
+        "startChar": 0,
+        "endLine": 3611,
+        "endChar": 30
+      },
+      "revId": "f88b46916b3661b42bec8548d239a323ae6b3796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
