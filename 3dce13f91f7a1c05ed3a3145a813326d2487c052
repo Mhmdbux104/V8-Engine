@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "4338d710_beddb2b5",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-04-16T13:46:58Z",
+      "side": 1,
+      "message": "no need to repeat #includes in foo.cc that you already have in foo.h",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "3dce13f91f7a1c05ed3a3145a813326d2487c052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f81d6c2c_7bc0df0c",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 7
@@ -13,6 +36,29 @@
       "writtenOn": "2020-04-16T13:46:11Z",
       "side": 1,
       "message": "This method requires that a WasmCodeRefScope is live somewhere. I think we should just add it to this method.",
+      "revId": "3dce13f91f7a1c05ed3a3145a813326d2487c052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d009c4d3_aca20cd8",
+        "filename": "src/wasm/wasm-debug.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-04-16T13:46:58Z",
+      "side": 1,
+      "message": "would a forward declaration be enough?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 32
+      },
       "revId": "3dce13f91f7a1c05ed3a3145a813326d2487c052",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
