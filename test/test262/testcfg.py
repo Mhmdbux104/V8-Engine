@@ -64,6 +64,7 @@ FEATURE_FLAGS = {
   'class-methods-private': '--harmony-private-methods',
   'class-static-methods-private': '--harmony-private-methods',
   'coalesce-expression': '--harmony-nullish',
+  'AggregateError': '--harmony-promise-any',
 }
 
 SKIPPED_FEATURES = set([])
