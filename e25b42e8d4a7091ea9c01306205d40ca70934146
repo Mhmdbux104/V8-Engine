@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c1cb299_b6435512",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-16T10:48:36Z",
+      "side": 1,
+      "message": "Up to this point, {pinned} is completely static. So I would propose to express this in code:\nLiftoffRegList pinned \u003d LiftoffRegList::ForRegs(dst_low, dst_high);",
+      "revId": "e25b42e8d4a7091ea9c01306205d40ca70934146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13060b73_b4a5f765",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-16T10:48:36Z",
+      "side": 1,
+      "message": "TurboAssembler::Move already does this check. Either remove this here, or just generally use Assembler::mov directly. I think I would prefer the latter, since the rest of the implementation is also written in raw Assembler language.",
+      "revId": "e25b42e8d4a7091ea9c01306205d40ca70934146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
