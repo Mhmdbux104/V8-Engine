@@ -22,6 +22,30 @@
       "revId": "fcb7d7f9c89af163090880f6c8d0f39e4be559ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "747b57e0_75e256fa",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-04-16T15:22:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9676995_fa890ab4",
+      "range": {
+        "startLine": 101,
+        "startChar": 18,
+        "endLine": 101,
+        "endChar": 25
+      },
+      "revId": "fcb7d7f9c89af163090880f6c8d0f39e4be559ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
