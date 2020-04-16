@@ -88,6 +88,24 @@
       "revId": "13b7a59a9adf29703c1178a742aafef3f90cec6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "069fd52f_bc305469",
+        "filename": "src/builtins/array-splice.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-16T10:12:02Z",
+      "side": 1,
+      "message": "To clarify, the snippet above is for changing the signature at https://cs.chromium.org/chromium/src/v8/src/objects/fixed-array.tq?l\u003d113\u0026rcl\u003dbf321a1884e860c02e6263624fc5f09aa7fd99a9, not renaming to \u0027source\u0027 here.",
+      "parentUuid": "85d761a7_b90f7351",
+      "revId": "13b7a59a9adf29703c1178a742aafef3f90cec6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
