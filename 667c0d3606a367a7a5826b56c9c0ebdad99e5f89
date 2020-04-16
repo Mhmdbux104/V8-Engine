@@ -16,6 +16,24 @@
       "revId": "667c0d3606a367a7a5826b56c9c0ebdad99e5f89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1a221ac_fb467618",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-04-16T10:15:44Z",
+      "side": 0,
+      "message": "I don\u0027t think this can happen, the WeakScriptHandle should stay alive at least as long as the script for the cache to work correctly. In this case this should be guaranteed by the fact that the script holds a reference to the native module, and we only destroy the weak handle when the latter dies.",
+      "parentUuid": "97742faa_c82e9166",
+      "revId": "667c0d3606a367a7a5826b56c9c0ebdad99e5f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
