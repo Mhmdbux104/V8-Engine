@@ -28,6 +28,7 @@
 #include "src/codegen/compiler.h"
 #include "src/codegen/cpu-features.h"
 #include "src/common/assert-scope.h"
+#include "src/common/external-pointer.h"
 #include "src/common/globals.h"
 #include "src/compiler-dispatcher/compiler-dispatcher.h"
 #include "src/date/date.h"
@@ -5531,6 +5532,19 @@ String::ExternalStringResource* String::GetExternalStringResourceSlow() const {
     return reinterpret_cast<String::ExternalStringResource*>(value);
   }
   return nullptr;
+}
+
+void* String::ReadExternalStringResourceField(internal::Address obj) const {
+  using I = internal::Internals;
+  internal::Isolate* isolate =
+      internal::IsolateFromNeverReadOnlySpaceObject(obj);
+
+  internal::ExternalPointer_t encoded_address =
+      I::ReadRawField<internal::ExternalPointer_t>(obj,
+                                                   I::kStringResourceOffset);
+  internal::Address value =
+      internal::DecodeExternalPointer(isolate, encoded_address);
+  return reinterpret_cast<void*>(value);
 }
 
 String::ExternalStringResourceBase* String::GetExternalStringResourceBaseSlow(
