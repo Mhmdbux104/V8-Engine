@@ -34,6 +34,24 @@
       "revId": "667c0d3606a367a7a5826b56c9c0ebdad99e5f89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fabd0c85_8da427b0",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-16T10:23:36Z",
+      "side": 0,
+      "message": "Ah, I see. Makes sense. Might be worth noting this somewhere, maybe as a general comment on the WeakScriptHandle class.",
+      "parentUuid": "d1a221ac_fb467618",
+      "revId": "667c0d3606a367a7a5826b56c9c0ebdad99e5f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
