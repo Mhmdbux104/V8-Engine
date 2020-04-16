@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0a20607_cd9d1789",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5729,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-16T16:57:17Z",
+      "side": 1,
+      "message": "Extra empty line.",
+      "revId": "4302d138f5cc3f6a3bd7371adc2bca2e30e9854a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f13e38c_419e08de",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-16T16:57:17Z",
+      "side": 1,
+      "message": "const Isolate*",
+      "range": {
+        "startLine": 460,
+        "startChar": 23,
+        "endLine": 460,
+        "endChar": 39
+      },
+      "revId": "4302d138f5cc3f6a3bd7371adc2bca2e30e9854a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f5afcc4_7284d468",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-16T16:57:17Z",
+      "side": 1,
+      "message": "You can move this inside if (embedder_fields \u003e 0) and use GetIsolateForPtrCompr(obj);\nGetIsolateForPtrCompr() is generally cheaper than GetIsolate() although printing is not performance critical.",
+      "revId": "4302d138f5cc3f6a3bd7371adc2bca2e30e9854a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c734508d_8fa04163",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-16T16:57:17Z",
+      "side": 1,
+      "message": "You can pass const Isolate* to PrintEmbedderData.",
+      "range": {
+        "startLine": 770,
+        "startChar": 21,
+        "endLine": 770,
+        "endChar": 41
+      },
+      "revId": "4302d138f5cc3f6a3bd7371adc2bca2e30e9854a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "078a90db_e04883c2",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-16T16:57:17Z",
+      "side": 1,
+      "message": "const Isolate* isolate \u003d GetIsolateForPtrCompr(jsobject);",
+      "revId": "4302d138f5cc3f6a3bd7371adc2bca2e30e9854a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47160145_3621d4ab",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-16T16:57:17Z",
+      "side": 1,
+      "message": "isolate",
+      "range": {
+        "startLine": 388,
+        "startChar": 30,
+        "endLine": 388,
+        "endChar": 51
+      },
+      "revId": "4302d138f5cc3f6a3bd7371adc2bca2e30e9854a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a53c7ba_c99b15f7",
+        "filename": "src/objects/embedder-data-slot-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-16T16:57:17Z",
+      "side": 1,
+      "message": "const Isolate*",
+      "revId": "4302d138f5cc3f6a3bd7371adc2bca2e30e9854a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aa70aea_b12a6fac",
+        "filename": "src/objects/embedder-data-slot-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-16T16:57:17Z",
+      "side": 1,
+      "message": "How about just\n  if (..) return ..\n  return ..",
+      "revId": "4302d138f5cc3f6a3bd7371adc2bca2e30e9854a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
