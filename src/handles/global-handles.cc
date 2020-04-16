@@ -384,7 +384,8 @@ void ExtractInternalFields(JSObject jsobject, void** embedder_fields, int len) {
   for (int i = 0; i < len; ++i) {
     if (field_count == i) break;
     void* pointer;
-    if (EmbedderDataSlot(jsobject, i).ToAlignedPointer(&pointer)) {
+    if (EmbedderDataSlot(jsobject, i)
+            .ToAlignedPointer(jsobject.GetIsolate(), &pointer)) {
       embedder_fields[i] = pointer;
     }
   }

@@ -15,14 +15,14 @@ namespace internal {
 V8_INLINE ExternalPointer_t EncodeExternalPointer(Isolate* isolate,
                                                   Address external_pointer) {
   STATIC_ASSERT(kExternalPointerSize == kSystemPointerSize);
-  if (!V8_HEAP_SANDBOX_BOOL) return external_pointer;
+  if (!V8_HEAP_SANDBOX_BOOL || !external_pointer) return external_pointer;
   return external_pointer ^ kExternalPointerSalt;
 }
 
 V8_INLINE Address DecodeExternalPointer(const Isolate* isolate,
                                         ExternalPointer_t encoded_pointer) {
   STATIC_ASSERT(kExternalPointerSize == kSystemPointerSize);
-  if (!V8_HEAP_SANDBOX_BOOL) return encoded_pointer;
+  if (!V8_HEAP_SANDBOX_BOOL || !encoded_pointer) return encoded_pointer;
   return encoded_pointer ^ kExternalPointerSalt;
 }
 
