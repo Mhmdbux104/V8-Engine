@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b62706f2_66103c8a",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11396,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-16T14:53:50Z",
+      "side": 1,
+      "message": "Could you please rebase your CL on top of https://chromium-review.googlesource.com/c/v8/v8/+/2151354 and use ReadExternalPointerField()?",
+      "revId": "e1df6d251b58892e7bd03f6765d873fc2a6214fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9085946_5851f238",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11418,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-16T14:53:50Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "e1df6d251b58892e7bd03f6765d873fc2a6214fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6417cab6_167d91f2",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5566,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-16T14:53:50Z",
+      "side": 1,
+      "message": "Probably this requires decoding too. Not sure how to trigger this path though.",
+      "revId": "e1df6d251b58892e7bd03f6765d873fc2a6214fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91af4a89_00b16d5a",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-16T14:53:50Z",
+      "side": 1,
+      "message": "Jakob, should this be called GetResourceRefForDeserialization()?",
+      "range": {
+        "startLine": 278,
+        "startChar": 28,
+        "endLine": 278,
+        "endChar": 46
+      },
+      "revId": "e1df6d251b58892e7bd03f6765d873fc2a6214fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea83caa9_672953cd",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-16T14:53:50Z",
+      "side": 1,
+      "message": "Jakob, should this be called SetResourceRefForSerialization()?",
+      "range": {
+        "startLine": 441,
+        "startChar": 11,
+        "endLine": 441,
+        "endChar": 33
+      },
+      "revId": "e1df6d251b58892e7bd03f6765d873fc2a6214fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
