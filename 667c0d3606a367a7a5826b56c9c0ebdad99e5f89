@@ -142,6 +142,24 @@
       "revId": "667c0d3606a367a7a5826b56c9c0ebdad99e5f89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33572ec5_05f6c7de",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-04-16T13:06:44Z",
+      "side": 0,
+      "message": "You\u0027re right, I think the destructor should be called from the foreground in the first place, so this change does not address the issue.\nThe failing test has an invalid module, so that would explain why the native module dies in the background, but then there should not be any script attached to it yet.\nI will abandon this change for now and investigate further.",
+      "parentUuid": "93afc9dd_dd3f7d28",
+      "revId": "667c0d3606a367a7a5826b56c9c0ebdad99e5f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
