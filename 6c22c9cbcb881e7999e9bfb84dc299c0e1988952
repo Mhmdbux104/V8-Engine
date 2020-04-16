@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a76c106c_93bc2dd6",
+        "filename": "third_party/modp_b64/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-04-16T12:43:56Z",
+      "side": 1,
+      "message": "I would have said \"there should be V8 folks in here, or alternatively there shouldn\u0027t be an OWNERS file at all\", but it seems that existing deps in third_party/ are following the same practice of copying existing OWNERS files along with everything else, so I guess it\u0027s fine :-)",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 22
+      },
+      "revId": "6c22c9cbcb881e7999e9bfb84dc299c0e1988952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
