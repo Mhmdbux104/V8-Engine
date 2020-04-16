@@ -98,6 +98,7 @@
       'V8 Linux64 - gcov coverage': 'release_x64_gcc_coverage',
       'V8 Linux - predictable': 'release_x86_predictable',
       'V8 Linux - full debug': 'full_debug_x86',
+      'V8 Mac64 - compile full debug': 'debug_x64_non_optimized',
       'V8 Random Deopt Fuzzer - debug': 'debug_x64',
     },
     'client.v8.clusterfuzz': {
@@ -507,6 +508,8 @@
       'debug_bot', 'x64', 'v8_check_header_includes'],
     'debug_x64_minimal_symbols': [
       'debug_bot', 'x64', 'minimal_symbols'],
+    'debug_x64_non_optimized': [
+      'debug_bot', 'x64', 'non_optimized'],
     'debug_x64_perfetto': [
       'debug_bot', 'x64', 'perfetto'],
     'debug_x64_trybot': [
@@ -684,6 +687,10 @@
 
     'no_sysroot': {
       'gn_args': 'use_sysroot=false',
+    },
+
+    'non_optimized': {
+      'gn_args': 'v8_optimized_debug=false',
     },
 
     'perfetto': {
