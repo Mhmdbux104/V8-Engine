@@ -7,6 +7,8 @@
 
 #include "src/objects/string.h"
 
+#include "src/common/external-pointer-inl.h"
+#include "src/common/globals.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/factory.h"
 #include "src/numbers/conversions-inl.h"
@@ -603,12 +605,13 @@ Address ExternalString::resource_as_address() {
   return ReadField<Address>(kResourceOffset);
 }
 
-void ExternalString::set_address_as_resource(Address address) {
+void ExternalString::set_address_as_resource(Isolate* isolate,
+                                             Address address) {
   WriteField<Address>(kResourceOffset, address);
   if (IsExternalOneByteString()) {
-    ExternalOneByteString::cast(*this).update_data_cache();
+    ExternalOneByteString::cast(*this).update_data_cache(isolate);
   } else {
-    ExternalTwoByteString::cast(*this).update_data_cache();
+    ExternalTwoByteString::cast(*this).update_data_cache(isolate);
   }
 }
 
@@ -616,10 +619,11 @@ uint32_t ExternalString::resource_as_uint32() {
   return static_cast<uint32_t>(ReadField<Address>(kResourceOffset));
 }
 
-void ExternalString::set_uint32_as_resource(uint32_t value) {
+void ExternalString::set_uint32_as_resource(Isolate* isolate, uint32_t value) {
   WriteField<Address>(kResourceOffset, value);
   if (is_uncached()) return;
-  WriteField<Address>(kResourceDataOffset, kNullAddress);
+  WriteField<ExternalPointer_t>(kResourceDataOffset,
+                                EncodeExternalPointer(isolate, kNullAddress));
 }
 
 void ExternalString::DisposeResource() {
@@ -638,15 +642,17 @@ const ExternalOneByteString::Resource* ExternalOneByteString::resource() {
   return reinterpret_cast<Resource*>(ReadField<Address>(kResourceOffset));
 }
 
-void ExternalOneByteString::update_data_cache() {
+void ExternalOneByteString::update_data_cache(Isolate* isolate) {
   if (is_uncached()) return;
-  WriteField<Address>(kResourceDataOffset,
-                      reinterpret_cast<Address>(resource()->data()));
+  WriteField<ExternalPointer_t>(
+      kResourceDataOffset,
+      EncodeExternalPointer(isolate,
+                            reinterpret_cast<Address>(resource()->data())));
 }
 
 void ExternalOneByteString::SetResource(
     Isolate* isolate, const ExternalOneByteString::Resource* resource) {
-  set_resource(resource);
+  set_resource(isolate, resource);
   size_t new_payload = resource == nullptr ? 0 : resource->length();
   if (new_payload > 0) {
     isolate->heap()->UpdateExternalString(*this, 0, new_payload);
@@ -654,9 +660,9 @@ void ExternalOneByteString::SetResource(
 }
 
 void ExternalOneByteString::set_resource(
-    const ExternalOneByteString::Resource* resource) {
+    Isolate* isolate, const ExternalOneByteString::Resource* resource) {
   WriteField<Address>(kResourceOffset, reinterpret_cast<Address>(resource));
-  if (resource != nullptr) update_data_cache();
+  if (resource != nullptr) update_data_cache(isolate);
 }
 
 const uint8_t* ExternalOneByteString::GetChars() {
@@ -672,15 +678,17 @@ const ExternalTwoByteString::Resource* ExternalTwoByteString::resource() {
   return reinterpret_cast<Resource*>(ReadField<Address>(kResourceOffset));
 }
 
-void ExternalTwoByteString::update_data_cache() {
+void ExternalTwoByteString::update_data_cache(Isolate* isolate) {
   if (is_uncached()) return;
-  WriteField<Address>(kResourceDataOffset,
-                      reinterpret_cast<Address>(resource()->data()));
+  WriteField<ExternalPointer_t>(
+      kResourceDataOffset,
+      EncodeExternalPointer(isolate,
+                            reinterpret_cast<Address>(resource()->data())));
 }
 
 void ExternalTwoByteString::SetResource(
     Isolate* isolate, const ExternalTwoByteString::Resource* resource) {
-  set_resource(resource);
+  set_resource(isolate, resource);
   size_t new_payload = resource == nullptr ? 0 : resource->length() * 2;
   if (new_payload > 0) {
     isolate->heap()->UpdateExternalString(*this, 0, new_payload);
@@ -688,9 +696,9 @@ void ExternalTwoByteString::SetResource(
 }
 
 void ExternalTwoByteString::set_resource(
-    const ExternalTwoByteString::Resource* resource) {
+    Isolate* isolate, const ExternalTwoByteString::Resource* resource) {
   WriteField<Address>(kResourceOffset, reinterpret_cast<Address>(resource));
-  if (resource != nullptr) update_data_cache();
+  if (resource != nullptr) update_data_cache(isolate);
 }
 
 const uint16_t* ExternalTwoByteString::GetChars() { return resource()->data(); }

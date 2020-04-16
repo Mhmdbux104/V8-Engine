@@ -18,7 +18,7 @@ extern class ConsString extends String {
 @abstract
 extern class ExternalString extends String {
   resource: RawPtr;
-  resource_data: RawPtr;
+  resource_data: ExternalPointer;
 }
 
 extern class ExternalOneByteString extends ExternalString {}
