@@ -106,6 +106,24 @@
       "revId": "667c0d3606a367a7a5826b56c9c0ebdad99e5f89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3b9d14e_7a58fbd8",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-16T12:41:03Z",
+      "side": 0,
+      "message": "Yeah, I am confused. What is the failing scenario that this CL is fixing?\n\nIf the destructor is called on a background thread after the weak callback runs, then the code before this CL would also work because clearing of the handle is guaranteed to happen during GC on the main thread.",
+      "parentUuid": "93afc9dd_dd3f7d28",
+      "revId": "667c0d3606a367a7a5826b56c9c0ebdad99e5f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
