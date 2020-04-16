@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e86b4c05_0ab72b5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-16T09:45:42Z",
+      "side": 1,
+      "message": "Please add a \"[wasm]\" prefix, try to make it shorter, and avoid the trailing punctuation. See http://go/chromium-commit-messages for more details and rationale.\n\nAlso, please add one sentence of description to say why this needs to be fixed.",
+      "revId": "baf56aa4e30478983e43f7a6514f480f8c84886e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
