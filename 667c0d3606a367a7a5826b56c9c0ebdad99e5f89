@@ -88,6 +88,24 @@
       "revId": "667c0d3606a367a7a5826b56c9c0ebdad99e5f89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93afc9dd_dd3f7d28",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-16T12:25:03Z",
+      "side": 0,
+      "message": "Wouldn\u0027t it suffice to destroy the global handle from the destructor, in case it was not already destroyed by the finalizer before?",
+      "parentUuid": "c7dd7d64_ba682833",
+      "revId": "667c0d3606a367a7a5826b56c9c0ebdad99e5f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
