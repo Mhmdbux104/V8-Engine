@@ -70,6 +70,24 @@
       "revId": "667c0d3606a367a7a5826b56c9c0ebdad99e5f89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7dd7d64_ba682833",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-04-16T12:20:33Z",
+      "side": 0,
+      "message": "Actually it looks like during isolate tear down, managed pointers are freed explicitly, so the native module can be freed before its script is collected. This breaks the assumption that the weak callback is always called before the WeakScriptHandle destructor. I will try a more robust approach then, maybe posting a foreground task from the destructor as suggested by Clemens in the issue thread.",
+      "parentUuid": "b34f1f94_0b7b4355",
+      "revId": "667c0d3606a367a7a5826b56c9c0ebdad99e5f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
