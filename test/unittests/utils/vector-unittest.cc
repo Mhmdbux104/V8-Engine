@@ -87,10 +87,8 @@ TEST(VectorTest, ConstexprFactories) {
   STATIC_ASSERT(kVec2.size() == 2);
   EXPECT_TRUE(std::equal(kVec2.begin(), kVec2.end(), kInit1, kInit1 + 2));
 
-  // TODO(clemensb): Use StaticCharVector.
   static constexpr const char kInit3[] = "foobar";
-  static constexpr auto kVec3 =
-      VectorOf(kInit3, 6);  // StaticCharVector(kInit3);
+  static constexpr auto kVec3 = StaticCharVector(kInit3);
   STATIC_ASSERT(kVec3.size() == 6);
   EXPECT_TRUE(std::equal(kVec3.begin(), kVec3.end(), kInit3, kInit3 + 6));
 }
