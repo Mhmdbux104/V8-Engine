@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0532c113_78266620",
+        "filename": "src/builtins/builtins-wasm-gen.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-04-17T16:54:36Z",
+      "side": 1,
+      "message": "This was so I could test the builtins, in test-code-stub-assembler.cc. The tests are kind of abusing the CSA test infrastructure, but they do work, and they need to construct a WasmBuiltinsAssembler.",
+      "parentUuid": "41866197_260cf112",
+      "revId": "e937033f9974634c4763dbbc783e577c0de0f326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5bb4c719_3a0c3cad",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 38
@@ -30,6 +48,24 @@
       "writtenOn": "2020-04-17T09:59:21Z",
       "side": 1,
       "message": "I think you can make this a \"GotoIfNot(TaggedIsSmi(number, \u0026if_heapnumber));\" and avoid the if_smi label (it\u0027s the implicit \"fall-through\" label then).",
+      "revId": "e937033f9974634c4763dbbc783e577c0de0f326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f28f9b71_7929c26e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 5241,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-04-17T16:54:36Z",
+      "side": 1,
+      "message": "That\u0027s better. Done.",
+      "parentUuid": "5bb4c719_3a0c3cad",
       "revId": "e937033f9974634c4763dbbc783e577c0de0f326",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
