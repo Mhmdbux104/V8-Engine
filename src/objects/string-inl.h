@@ -8,6 +8,8 @@
 #include "src/common/external-pointer.h"
 #include "src/objects/string.h"
 
+#include "src/common/external-pointer-inl.h"
+#include "src/common/globals.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/factory.h"
 #include "src/numbers/conversions-inl.h"
@@ -613,9 +615,9 @@ void ExternalString::set_address_as_resource(Isolate* isolate,
       EncodeExternalPointer(isolate, address);
   WriteField<ExternalPointer_t>(kResourceOffset, encoded_address);
   if (IsExternalOneByteString()) {
-    ExternalOneByteString::cast(*this).update_data_cache();
+    ExternalOneByteString::cast(*this).update_data_cache(isolate);
   } else {
-    ExternalTwoByteString::cast(*this).update_data_cache();
+    ExternalTwoByteString::cast(*this).update_data_cache(isolate);
   }
 }
 
@@ -625,10 +627,11 @@ uint32_t ExternalString::resource_as_uint32() {
   return static_cast<uint32_t>(encoded_address);
 }
 
-void ExternalString::set_uint32_as_resource(uint32_t value) {
+void ExternalString::set_uint32_as_resource(Isolate* isolate, uint32_t value) {
   WriteField<ExternalPointer_t>(kResourceOffset, value);
   if (is_uncached()) return;
-  WriteField<Address>(kResourceDataOffset, kNullAddress);
+  WriteField<ExternalPointer_t>(kResourceDataOffset,
+                                EncodeExternalPointer(isolate, kNullAddress));
 }
 
 void ExternalString::DisposeResource(Isolate* isolate) {
@@ -655,10 +658,11 @@ DEF_GETTER(ExternalOneByteString, resource,
       DecodeExternalPointer(isolate, encoded_address));
 }
 
-void ExternalOneByteString::update_data_cache() {
+void ExternalOneByteString::update_data_cache(Isolate* isolate) {
   if (is_uncached()) return;
-  WriteField<Address>(kResourceDataOffset,
-                      reinterpret_cast<Address>(resource()->data()));
+  const ExternalPointer_t encoded_resource_data = EncodeExternalPointer(
+      isolate, reinterpret_cast<Address>(resource()->data()));
+  WriteField<ExternalPointer_t>(kResourceDataOffset, encoded_resource_data);
 }
 
 void ExternalOneByteString::SetResource(
@@ -675,7 +679,7 @@ void ExternalOneByteString::set_resource(
   const ExternalPointer_t encoded_address =
       EncodeExternalPointer(isolate, reinterpret_cast<Address>(resource));
   WriteField<ExternalPointer_t>(kResourceOffset, encoded_address);
-  if (resource != nullptr) update_data_cache();
+  if (resource != nullptr) update_data_cache(isolate);
 }
 
 const uint8_t* ExternalOneByteString::GetChars() {
@@ -695,10 +699,11 @@ DEF_GETTER(ExternalTwoByteString, resource,
       DecodeExternalPointer(isolate, encoded_address));
 }
 
-void ExternalTwoByteString::update_data_cache() {
+void ExternalTwoByteString::update_data_cache(Isolate* isolate) {
   if (is_uncached()) return;
-  WriteField<Address>(kResourceDataOffset,
-                      reinterpret_cast<Address>(resource()->data()));
+  const ExternalPointer_t encoded_resource_data = EncodeExternalPointer(
+      isolate, reinterpret_cast<Address>(resource()->data()));
+  WriteField<ExternalPointer_t>(kResourceDataOffset, encoded_resource_data);
 }
 
 void ExternalTwoByteString::SetResource(
@@ -715,7 +720,7 @@ void ExternalTwoByteString::set_resource(
   const ExternalPointer_t encoded_address =
       EncodeExternalPointer(isolate, reinterpret_cast<Address>(resource));
   WriteField<ExternalPointer_t>(kResourceOffset, encoded_address);
-  if (resource != nullptr) update_data_cache();
+  if (resource != nullptr) update_data_cache(isolate);
 }
 
 const uint16_t* ExternalTwoByteString::GetChars() { return resource()->data(); }

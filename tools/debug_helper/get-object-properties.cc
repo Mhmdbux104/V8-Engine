@@ -7,7 +7,9 @@
 #include "debug-helper-internal.h"
 #include "heap-constants.h"
 #include "include/v8-internal.h"
+#include "src/common/external-pointer.h"
 #include "src/common/ptr-compr-inl.h"
+#include "src/execution/isolate-utils.h"
 #include "src/objects/string-inl.h"
 #include "src/strings/unicode-inl.h"
 #include "torque-generated/class-debug-readers-tq.h"
@@ -323,8 +325,11 @@ class ReadStringVisitor : public TqObjectVisitor {
     // require knowledge of the embedder. For now, we only read cached external
     // strings.
     if (IsExternalStringCached(object)) {
-      uintptr_t data_address = reinterpret_cast<uintptr_t>(
-          GetOrFinish(object->GetResourceDataValue(accessor_)));
+      uintptr_t data_address =
+          reinterpret_cast<uintptr_t>(DecodeExternalPointer(
+              Isolate::FromRoot(
+                  GetIsolateRoot(heap_addresses_.any_heap_pointer)),
+              GetOrFinish(object->GetResourceDataValue(accessor_))));
       if (done_) return;
       ReadStringCharacters<TChar>(object, data_address);
     } else {
