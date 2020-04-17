@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff7eef22_2de52aa2",
+        "filename": "src/wasm/wasm-opcodes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-17T14:39:14Z",
+      "side": 1,
+      "message": "Should we put an UNREACHABLE here? It looks like an error to call this method with a prefix opcode.",
+      "revId": "26d4631eee0fdd5083faa3512e5d1419846b96d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

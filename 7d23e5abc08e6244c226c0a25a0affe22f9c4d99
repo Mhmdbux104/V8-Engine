@@ -34,6 +34,24 @@
       "revId": "7d23e5abc08e6244c226c0a25a0affe22f9c4d99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5dacddf_f47a5a5d",
+        "filename": "test/unittests/wasm/wasm-opcodes-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-17T14:39:14Z",
+      "side": 0,
+      "message": "Ack, that makes sense.",
+      "parentUuid": "79680cd6_f197f299",
+      "revId": "7d23e5abc08e6244c226c0a25a0affe22f9c4d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
