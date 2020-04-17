@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e945cdf3_39f98f75",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-17T10:06:00Z",
+      "side": 1,
+      "message": "This if-body would need braces. I recommend negating the condition, and making it an early return instead.",
+      "revId": "bce4c24e13b6d168083a6cb511cedb2276199b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
