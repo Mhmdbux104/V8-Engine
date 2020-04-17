@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "0961bfc7_9d5b3b61",
+        "filename": "src/inspector/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-04-17T08:33:13Z",
+      "side": 1,
+      "message": "So we build with different versions of modp_b64 depending if its with chromium or standalone V8? That sounds like a source of very hard to debug issues, cant we always use the V8 shipped version?\n\nMight require to place modp_64 in v8/src/third_party instead of v8/third_party, not sure about that one though.",
+      "parentUuid": "9ecbbf38_d0d1e5b8",
+      "range": {
+        "startLine": 99,
+        "startChar": 5,
+        "endLine": 99,
+        "endChar": 7
+      },
+      "revId": "d6fb52daf1691a81efaf065002fbabe867630155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44cdca74_3a49d9e0",
         "filename": "test/cctest/test-inspector.cc",
         "patchSetId": 1
@@ -128,6 +152,24 @@
       "revId": "d6fb52daf1691a81efaf065002fbabe867630155",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ccc3a55_ffc64ec1",
+        "filename": "test/cctest/test-inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-04-17T08:33:13Z",
+      "side": 1,
+      "message": "Ah, I wasn\u0027t thinking it through :)",
+      "parentUuid": "bc19a01a_7edd6fb5",
+      "revId": "d6fb52daf1691a81efaf065002fbabe867630155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
