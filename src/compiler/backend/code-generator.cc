@@ -197,7 +197,6 @@ void CodeGenerator::AssembleCode() {
   }
   offsets_info_.code_start_register_check = tasm()->pc_offset();
 
-  tasm()->CodeEntry();
 
   // Check that {kJavaScriptCallCodeStartRegister} has been set correctly.
   if (FLAG_debug_code && (info->code_kind() == Code::OPTIMIZED_FUNCTION ||
