@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8ce3b59_6696c58a",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-04-17T07:26:40Z",
+      "side": 1,
+      "message": "kSize",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "6809ea6b33ae2cb890bd83ef81b365528712a493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10cbccb6_59ff321f",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-04-17T07:26:40Z",
+      "side": 1,
+      "message": "kHalfSize",
+      "range": {
+        "startLine": 47,
+        "startChar": 9,
+        "endLine": 47,
+        "endChar": 16
+      },
+      "revId": "6809ea6b33ae2cb890bd83ef81b365528712a493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bfd2412_b34ee719",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-04-17T07:26:40Z",
+      "side": 1,
+      "message": "I think you should create a PlatformEmbeddedFileWriterMips class (with associated files) and put your MIPS specific modifications there.\n\nThen if you need to make later MIPS-specific changes you can get approvals without going through the V8 team. (We\u0027ll need to modify the OWNERS file to make that happen but that\u0027s not difficult).",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 66
+      },
+      "revId": "6809ea6b33ae2cb890bd83ef81b365528712a493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
