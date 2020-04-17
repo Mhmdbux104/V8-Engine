@@ -331,6 +331,13 @@ TEST(Utf8AdvanceUntilOverChunkBoundaries) {
   for (size_t i = 1; i < len; i++) {
     // Copy source string into buffer, splitting it at i.
     // Then add three chunks, 0..i-1, i..strlen-1, empty.
+#if __GNUC__ && defined(__has_warning)
+#if __has_warning("-Wduplicated-branches")
+#pragma GCC diagnostic ignored "-Wstringop-truncation"
+#endif
+#else
+#pragma GCC diagnostic ignored "-Wstringop-truncation"
+#endif
     strncpy(buffer, unicode_utf8, i);
     strncpy(buffer + i + 1, unicode_utf8 + i, len - i);
     buffer[i] = '\0';
@@ -360,6 +367,13 @@ TEST(Utf8ChunkBoundaries) {
   for (size_t i = 1; i < len; i++) {
     // Copy source string into buffer, splitting it at i.
     // Then add three chunks, 0..i-1, i..strlen-1, empty.
+#if __GNUC__ && defined(__has_warning)
+#if __has_warning("-Wduplicated-branches")
+#pragma GCC diagnostic ignored "-Wstringop-truncation"
+#endif
+#else
+#pragma GCC diagnostic ignored "-Wstringop-truncation"
+#endif
     strncpy(buffer, unicode_utf8, i);
     strncpy(buffer + i + 1, unicode_utf8 + i, len - i);
     buffer[i] = '\0';
