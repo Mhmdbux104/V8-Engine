@@ -223,6 +223,20 @@ inline Register EnsureNoAlias(Assembler* assm, Register reg,
   return tmp;
 }
 
+template <void (Assembler::*op)(NeonDataType, NeonDataType, DwVfpRegister,
+                                QwNeonRegister)>
+inline void S128NarrowOp(LiftoffAssembler* assm, NeonDataType dt,
+                         LiftoffRegister dst, LiftoffRegister lhs,
+                         LiftoffRegister rhs) {
+  if (dst == lhs) {
+    (assm->*op)(dt, dt, dst.low_fp(), liftoff::GetSimd128Register(lhs));
+    (assm->*op)(dt, dt, dst.high_fp(), liftoff::GetSimd128Register(rhs));
+  } else {
+    (assm->*op)(dt, dt, dst.high_fp(), liftoff::GetSimd128Register(rhs));
+    (assm->*op)(dt, dt, dst.low_fp(), liftoff::GetSimd128Register(lhs));
+  }
+}
+
 }  // namespace liftoff
 
 int LiftoffAssembler::PrepareStackFrame() {
@@ -2202,25 +2216,25 @@ void LiftoffAssembler::emit_f64x2_eq(LiftoffRegister dst, LiftoffRegister lhs,
 void LiftoffAssembler::emit_i8x16_sconvert_i16x8(LiftoffRegister dst,
                                                  LiftoffRegister lhs,
                                                  LiftoffRegister rhs) {
-  bailout(kSimd, "i8x16_sconvert_i16x8");
+  liftoff::S128NarrowOp<&Assembler::vqmovn>(this, NeonS8, dst, lhs, rhs);
 }
 
 void LiftoffAssembler::emit_i8x16_uconvert_i16x8(LiftoffRegister dst,
                                                  LiftoffRegister lhs,
                                                  LiftoffRegister rhs) {
-  bailout(kSimd, "i8x16_uconvert_i16x8");
+  liftoff::S128NarrowOp<&Assembler::vqmovn>(this, NeonU8, dst, lhs, rhs);
 }
 
 void LiftoffAssembler::emit_i16x8_sconvert_i32x4(LiftoffRegister dst,
                                                  LiftoffRegister lhs,
                                                  LiftoffRegister rhs) {
-  bailout(kSimd, "i16x8_sconvert_i32x4");
+  liftoff::S128NarrowOp<&Assembler::vqmovn>(this, NeonS16, dst, lhs, rhs);
 }
 
 void LiftoffAssembler::emit_i16x8_uconvert_i32x4(LiftoffRegister dst,
                                                  LiftoffRegister lhs,
                                                  LiftoffRegister rhs) {
-  bailout(kSimd, "i16x8_uconvert_i32x4");
+  liftoff::S128NarrowOp<&Assembler::vqmovn>(this, NeonU16, dst, lhs, rhs);
 }
 
 void LiftoffAssembler::emit_s128_not(LiftoffRegister dst, LiftoffRegister src) {
