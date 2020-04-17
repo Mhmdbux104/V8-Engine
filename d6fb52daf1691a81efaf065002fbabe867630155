@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b18a4ef9_2d6ab9a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-04-17T08:29:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f20f2f8_3b3dd2b2",
+      "range": {
+        "startLine": 10,
+        "startChar": 17,
+        "endLine": 11,
+        "endChar": 46
+      },
+      "revId": "d6fb52daf1691a81efaf065002fbabe867630155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e43faf06_6672e4b2",
         "filename": "src/inspector/BUILD.gn",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9ecbbf38_d0d1e5b8",
+        "filename": "src/inspector/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-04-17T08:29:08Z",
+      "side": 1,
+      "message": "That will conflict with the chromium version when V8 is built in-tree.",
+      "parentUuid": "e43faf06_6672e4b2",
+      "range": {
+        "startLine": 99,
+        "startChar": 5,
+        "endLine": 99,
+        "endChar": 7
+      },
+      "revId": "d6fb52daf1691a81efaf065002fbabe867630155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44cdca74_3a49d9e0",
         "filename": "test/cctest/test-inspector.cc",
         "patchSetId": 1
@@ -59,6 +107,24 @@
       "writtenOn": "2020-04-17T04:57:48Z",
       "side": 1,
       "message": "Lets also add one negative test case for both, BinaryFromBase64 and BinaryToBase64.",
+      "revId": "d6fb52daf1691a81efaf065002fbabe867630155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc19a01a_7edd6fb5",
+        "filename": "test/cctest/test-inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-04-17T08:29:08Z",
+      "side": 1,
+      "message": "BinaryToBase64 doesn\u0027t have a failure mode, what could I test there?",
+      "parentUuid": "44cdca74_3a49d9e0",
       "revId": "d6fb52daf1691a81efaf065002fbabe867630155",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
