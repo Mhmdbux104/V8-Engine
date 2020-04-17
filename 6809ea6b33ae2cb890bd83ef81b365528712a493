@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "38137d1e_d7955280",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1314732
+      },
+      "writtenOn": "2020-04-17T07:59:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10cbccb6_59ff321f",
+      "range": {
+        "startLine": 47,
+        "startChar": 9,
+        "endLine": 47,
+        "endChar": 16
+      },
+      "revId": "6809ea6b33ae2cb890bd83ef81b365528712a493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f321217_8619e827",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1314732
+      },
+      "writtenOn": "2020-04-17T07:59:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8ce3b59_6696c58a",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "6809ea6b33ae2cb890bd83ef81b365528712a493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bfd2412_b34ee719",
         "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.cc",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "6809ea6b33ae2cb890bd83ef81b365528712a493",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c91fa66_0b0dbd2f",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1314732
+      },
+      "writtenOn": "2020-04-17T07:59:49Z",
+      "side": 1,
+      "message": "There will be no more MIPS-specific changes I think.\nMIPS is just using regular clang \u0026 gcc toolchain and this is simply a \"bug\" workaround.",
+      "parentUuid": "9bfd2412_b34ee719",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 66
+      },
+      "revId": "6809ea6b33ae2cb890bd83ef81b365528712a493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
