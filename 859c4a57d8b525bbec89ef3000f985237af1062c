@@ -22,6 +22,30 @@
       "revId": "859c4a57d8b525bbec89ef3000f985237af1062c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9706b1f6_89bc1d9f",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2362,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-04-17T16:38:20Z",
+      "side": 1,
+      "message": "Good catch, thanks.",
+      "parentUuid": "add8d8e5_b2c8a6eb",
+      "range": {
+        "startLine": 2362,
+        "startChar": 12,
+        "endLine": 2362,
+        "endChar": 46
+      },
+      "revId": "859c4a57d8b525bbec89ef3000f985237af1062c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
