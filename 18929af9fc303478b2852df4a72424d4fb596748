@@ -22,6 +22,30 @@
       "revId": "18929af9fc303478b2852df4a72424d4fb596748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5bff256_862ca015",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-04-17T19:00:19Z",
+      "side": 1,
+      "message": "Yes, we need 0xd3 above now (line 232). I suppose we could reorder all the Asmjs opcodes, but I didn\u0027t feel that it was worth it at this point. Once we know what the final GC opcodes will be, we can clean up the others. They\u0027re only used internally AFAIU, so it\u0027s just an unobservable implementation detail.",
+      "parentUuid": "5c5e1615_46b185c4",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 40
+      },
+      "revId": "18929af9fc303478b2852df4a72424d4fb596748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
