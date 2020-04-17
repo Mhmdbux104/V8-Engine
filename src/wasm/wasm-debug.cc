@@ -560,6 +560,55 @@ class DebugInfoImpl {
     return GetValue(debug_side_table_entry, local, fp, debug_break_fp);
   }
 
+  int GetLocalCount(Isolate* isolate, Address pc, Address fp) {
+    wasm::WasmCodeRefScope wasm_code_ref_scope;
+    wasm::WasmCode* code =
+        isolate->wasm_engine()->code_manager()->LookupCode(pc);
+    // Only Liftoff code can be inspected.
+    if (!code->is_liftoff()) return 0;
+
+    auto* debug_side_table = GetDebugSideTable(code, isolate->allocator());
+    return debug_side_table->num_locals();
+  }
+
+  WasmValue GetStackValue(int index, Isolate* isolate, Address pc, Address fp,
+                          Address debug_break_fp) {
+    wasm::WasmCodeRefScope wasm_code_ref_scope;
+    wasm::WasmCode* code =
+        isolate->wasm_engine()->code_manager()->LookupCode(pc);
+    // Only Liftoff code can be inspected.
+    if (!code->is_liftoff()) return {};
+
+    auto* debug_side_table = GetDebugSideTable(code, isolate->allocator());
+    int pc_offset = static_cast<int>(pc - code->instruction_start());
+    auto* debug_side_table_entry = debug_side_table->GetEntry(pc_offset);
+    DCHECK_NOT_NULL(debug_side_table_entry);
+
+    int num_locals = static_cast<int>(debug_side_table->num_locals());
+    int value_count = debug_side_table_entry->num_values();
+    if (num_locals + index < value_count)
+      return GetValue(debug_side_table_entry, num_locals + index, fp,
+                      debug_break_fp);
+    return {};
+  }
+
+  int GetStackValueCount(Isolate* isolate, Address pc, Address fp) {
+    wasm::WasmCodeRefScope wasm_code_ref_scope;
+    wasm::WasmCode* code =
+        isolate->wasm_engine()->code_manager()->LookupCode(pc);
+    // Only Liftoff code can be inspected.
+    if (!code->is_liftoff()) return 0;
+
+    auto* debug_side_table = GetDebugSideTable(code, isolate->allocator());
+    int pc_offset = static_cast<int>(pc - code->instruction_start());
+    auto* debug_side_table_entry = debug_side_table->GetEntry(pc_offset);
+    DCHECK_NOT_NULL(debug_side_table_entry);
+
+    int num_locals = static_cast<int>(debug_side_table->num_locals());
+    int value_count = debug_side_table_entry->num_values();
+    return value_count - num_locals;
+  }
+
   Handle<JSObject> GetLocalScopeObject(Isolate* isolate, Address pc, Address fp,
                                        Address debug_break_fp) {
     Handle<JSObject> local_scope_object =
@@ -972,6 +1021,19 @@ DebugInfo::~DebugInfo() = default;
 WasmValue DebugInfo::GetLocalValue(int local, Isolate* isolate, Address pc,
                                    Address fp, Address debug_break_fp) {
   return impl_->GetLocalValue(local, isolate, pc, fp, debug_break_fp);
+}
+
+int DebugInfo::GetLocalCount(Isolate* isolate, Address pc, Address fp) {
+  return impl_->GetLocalCount(isolate, pc, fp);
+}
+
+WasmValue DebugInfo::GetStackValue(int index, Isolate* isolate, Address pc,
+                                   Address fp, Address debug_break_fp) {
+  return impl_->GetStackValue(index, isolate, pc, fp, debug_break_fp);
+}
+
+int DebugInfo::GetStackValueCount(Isolate* isolate, Address pc, Address fp) {
+  return impl_->GetStackValueCount(isolate, pc, fp);
 }
 
 Handle<JSObject> DebugInfo::GetLocalScopeObject(Isolate* isolate, Address pc,
