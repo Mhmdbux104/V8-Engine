@@ -96,6 +96,29 @@
     },
     {
       "key": {
+        "uuid": "78040a6b_f7d118f9",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-04-17T09:04:03Z",
+      "side": 1,
+      "message": "Also looks like the windows implementation is the same, so please update that one as well, make this non-virtual and move this down to just after WriteByteChunk (so it\u0027s away from the virtual functions).",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 41
+      },
+      "revId": "6809ea6b33ae2cb890bd83ef81b365528712a493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9bfd2412_b34ee719",
         "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.cc",
         "patchSetId": 1
