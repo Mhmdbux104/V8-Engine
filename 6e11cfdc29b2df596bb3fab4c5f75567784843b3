@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8504ea1b_30410ecf",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-17T13:10:36Z",
+      "side": 0,
+      "message": "This seems to check a bunch of stuff we no longer check now. It would be good not to regress on this verification.",
+      "revId": "6e11cfdc29b2df596bb3fab4c5f75567784843b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7eafb78_25865d72",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-17T13:10:36Z",
+      "side": 0,
+      "message": "This has a bunch of customized printing that\u0027s better than the Torque-generated version and it would be nice to keep it.",
+      "revId": "6e11cfdc29b2df596bb3fab4c5f75567784843b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

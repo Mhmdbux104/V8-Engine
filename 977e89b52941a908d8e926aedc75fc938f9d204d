@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e60bbdbb_5e126788",
+        "filename": "src/compiler/allocation-builder-inl.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-17T13:10:36Z",
+      "side": 1,
+      "message": "I think this function could also take the context and arguments as parameters. At the same time, there is no point in taking the map as an argument since it\u0027s always factory()-\u003esloppy_arguments_elements_map().\n\nI actually think that instead of having an AllocationBuilder, we should just pass the variable-sized part too as an std::vector of Node* or something like this. But that\u0027s out-of-scope for this CL.",
+      "range": {
+        "startLine": 45,
+        "startChar": 24,
+        "endLine": 46,
+        "endChar": 54
+      },
+      "revId": "977e89b52941a908d8e926aedc75fc938f9d204d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
