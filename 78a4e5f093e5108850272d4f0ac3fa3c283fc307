@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "518049bf_eb87e1a2",
+        "filename": "src/utils/vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-17T14:48:15Z",
+      "side": 1,
+      "message": "we can get rid of this.",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 26
+      },
+      "revId": "78a4e5f093e5108850272d4f0ac3fa3c283fc307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
