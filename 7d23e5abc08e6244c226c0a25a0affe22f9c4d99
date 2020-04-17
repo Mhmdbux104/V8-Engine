@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4494639b_053978b4",
+        "filename": "test/unittests/wasm/wasm-opcodes-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-17T14:23:34Z",
+      "side": 0,
+      "message": "Why did you delete this file? It\u0027s still referenced from BUILD.gn, and I think it still has its purpose.",
+      "revId": "7d23e5abc08e6244c226c0a25a0affe22f9c4d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
