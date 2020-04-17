@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f20f2f8_3b3dd2b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-04-17T04:57:48Z",
+      "side": 1,
+      "message": "nit1: \"parameter\"\n\nnit2: \"Currently, the required base64 conversions are not implemented\"",
+      "range": {
+        "startLine": 10,
+        "startChar": 17,
+        "endLine": 11,
+        "endChar": 46
+      },
+      "revId": "d6fb52daf1691a81efaf065002fbabe867630155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e43faf06_6672e4b2",
+        "filename": "src/inspector/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-04-17T04:57:48Z",
+      "side": 1,
+      "message": "nit: Lets stay consistent and make this \"../../third_party\" as well.",
+      "range": {
+        "startLine": 99,
+        "startChar": 5,
+        "endLine": 99,
+        "endChar": 7
+      },
+      "revId": "d6fb52daf1691a81efaf065002fbabe867630155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44cdca74_3a49d9e0",
+        "filename": "test/cctest/test-inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-04-17T04:57:48Z",
+      "side": 1,
+      "message": "Lets also add one negative test case for both, BinaryFromBase64 and BinaryToBase64.",
+      "revId": "d6fb52daf1691a81efaf065002fbabe867630155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
