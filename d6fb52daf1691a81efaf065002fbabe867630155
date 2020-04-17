@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "43444b49_231a5933",
+        "filename": "src/inspector/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-04-17T08:42:25Z",
+      "side": 1,
+      "message": "We can\u0027t use the V8 version because we end up with duplicate symbols when linking chromium\u0027s version and the v8 version together.\n\nRerolling DEPS from chromium in v8/third_party is the established practise, is it not? What is the goto approach for other DESP when chromium updates? This particular library hasn\u0027t been touched in years, so I don\u0027t think it\u0027s likely that we will run into desyncing issues in the near future.",
+      "parentUuid": "0961bfc7_9d5b3b61",
+      "range": {
+        "startLine": 99,
+        "startChar": 5,
+        "endLine": 99,
+        "endChar": 7
+      },
+      "revId": "d6fb52daf1691a81efaf065002fbabe867630155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44cdca74_3a49d9e0",
         "filename": "test/cctest/test-inspector.cc",
         "patchSetId": 1
