@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bcb5b937_756ce470",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1314732
+      },
+      "writtenOn": "2020-04-17T09:25:55Z",
+      "side": 1,
+      "message": "Not exactly, Windows x86 MSVC have different implementation, see Line522 of platform-embedded-file-writer-win.cc.\n\nThanks.",
+      "parentUuid": "78040a6b_f7d118f9",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 41
+      },
+      "revId": "6809ea6b33ae2cb890bd83ef81b365528712a493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9bfd2412_b34ee719",
         "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.cc",
         "patchSetId": 1
