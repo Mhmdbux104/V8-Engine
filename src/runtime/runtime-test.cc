@@ -651,15 +651,20 @@ RUNTIME_FUNCTION(Runtime_SetAllocationTimeout) {
   SealHandleScope shs(isolate);
   DCHECK(args.length() == 2 || args.length() == 3);
 #ifdef V8_ENABLE_ALLOCATION_TIMEOUT
-  CONVERT_INT32_ARG_CHECKED(timeout, 1);
+  if (!args[1].IsNumber()) return CrashUnlessFuzzing(isolate);
+  int32_t timeout = 0;
+  if (!args[1].ToInt32(&timeout)) return CrashUnlessFuzzing(isolate);
   isolate->heap()->set_allocation_timeout(timeout);
 #endif
 #ifdef DEBUG
-  CONVERT_INT32_ARG_CHECKED(interval, 0);
+  if (!args[0].IsNumber()) return CrashUnlessFuzzing(isolate);
+  int32_t interval = 0;
+  if (!args[0].ToInt32(&interval)) return CrashUnlessFuzzing(isolate);
   FLAG_gc_interval = interval;
   if (args.length() == 3) {
     // Enable/disable inline allocation if requested.
-    CONVERT_BOOLEAN_ARG_CHECKED(inline_allocation, 2);
+    if (!args[2].IsBoolean()) return CrashUnlessFuzzing(isolate);
+    bool inline_allocation = args[2].IsTrue(isolate);
     if (inline_allocation) {
       isolate->heap()->EnableInlineAllocation();
     } else {
