@@ -113,6 +113,7 @@ class HeapVisitor : public ObjectVisitor {
   V8_INLINE ResultType VisitStruct(Map map, HeapObject object);
   V8_INLINE ResultType VisitFreeSpace(Map map, FreeSpace object);
   V8_INLINE ResultType VisitWeakArray(Map map, HeapObject object);
+  V8_INLINE ResultType VisitWasmStruct(Map map, HeapObject object);
 
   template <typename T>
   static V8_INLINE T Cast(HeapObject object);
