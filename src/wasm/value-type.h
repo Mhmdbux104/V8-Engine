@@ -41,6 +41,9 @@ class Simd128;
   V(FuncRef, kSystemPointerSizeLog2, FuncRef, TaggedPointer, 'a', "funcref") \
   V(NullRef, kSystemPointerSizeLog2, NullRef, TaggedPointer, 'n', "nullref") \
   V(ExnRef, kSystemPointerSizeLog2, ExnRef, TaggedPointer, 'e', "exn")       \
+  V(Ref, kSystemPointerSizeLog2, Ref, TaggedPointer, '*', "ref")             \
+  V(OptRef, kSystemPointerSizeLog2, OptRef, TaggedPointer, 'o', "optref")    \
+  V(EqRef, kSystemPointerSizeLog2, EqRef, TaggedPointer, 'q', "eqref")       \
   V(Bottom, -1, Void, None, '*', "<bot>")
 
 class ValueType {
@@ -51,10 +54,16 @@ class ValueType {
 #undef DEF_ENUM
   };
 
-  constexpr ValueType() : kind_(kStmt) {}
-  explicit constexpr ValueType(Kind kind) : kind_(kind) {}
+  constexpr ValueType() : kind_(kStmt), ref_index_(kInvalidRefIndex) {}
+  explicit constexpr ValueType(Kind kind)
+      : kind_(kind), ref_index_(kInvalidRefIndex) {
+    DCHECK(kind != kRef && kind != kOptRef);
+  }
+  constexpr ValueType(Kind kind, uint32_t ref_index)
+      : kind_(kind), ref_index_(ref_index) {}
 
   constexpr Kind kind() const { return kind_; }
+  constexpr uint32_t ref_index() const { return ref_index_; }
 
   constexpr int element_size_log2() const {
 #if V8_HAS_CXX14_CONSTEXPR
@@ -90,7 +99,8 @@ class ValueType {
 
   bool IsReferenceType() const {
     return kind_ == kAnyRef || kind_ == kFuncRef || kind_ == kNullRef ||
-           kind_ == kExnRef;
+           kind_ == kExnRef || kind_ == kRef || kind_ == kOptRef ||
+           kind_ == kEqRef;
   }
 
   static ValueType CommonSubType(ValueType a, ValueType b) {
@@ -178,9 +188,11 @@ class ValueType {
   }
 
  private:
+  // TODO(jkummerow): Would 0 give a performance benefit?
+  static const int kInvalidRefIndex = 0xFFFFFF;
+
   Kind kind_ : 8;
-  // TODO(jkummerow): Add and use the following for reference types:
-  // uint32_t ref_index_ : 24;
+  uint32_t ref_index_ : 24;
 };
 
 static_assert(sizeof(ValueType) <= kUInt32Size,
@@ -200,8 +212,7 @@ constexpr ValueType kWasmI64 = ValueType(ValueType::kI64);
 constexpr ValueType kWasmF32 = ValueType(ValueType::kF32);
 constexpr ValueType kWasmF64 = ValueType(ValueType::kF64);
 constexpr ValueType kWasmAnyRef = ValueType(ValueType::kAnyRef);
-// TODO(jkummerow): introduce ValueType::kEqRef
-constexpr ValueType kWasmEqRef = ValueType(ValueType::kAnyRef);
+constexpr ValueType kWasmEqRef = ValueType(ValueType::kEqRef);
 constexpr ValueType kWasmExnRef = ValueType(ValueType::kExnRef);
 constexpr ValueType kWasmFuncRef = ValueType(ValueType::kFuncRef);
 constexpr ValueType kWasmNullRef = ValueType(ValueType::kNullRef);
