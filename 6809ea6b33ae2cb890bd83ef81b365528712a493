@@ -163,6 +163,30 @@
       "revId": "6809ea6b33ae2cb890bd83ef81b365528712a493",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92550033_fed9b207",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1314732
+      },
+      "writtenOn": "2020-04-17T08:51:30Z",
+      "side": 1,
+      "message": "Compile performance impact is negligible in my test.\nThe alternative solution needs more rework. Looks like not worthy to do so.\nThanks.",
+      "parentUuid": "a6f243d4_a2826e95",
+      "range": {
+        "startLine": 148,
+        "startChar": 1,
+        "endLine": 150,
+        "endChar": 15
+      },
+      "revId": "6809ea6b33ae2cb890bd83ef81b365528712a493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
