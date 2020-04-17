@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3ac434d_c814974f",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 5
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-04-17T08:47:00Z",
+      "side": 1,
+      "message": "Please don\u0027t add tests on trybot that don\u0027t run in CI. This should use the same configs as CI with maybe potentially some more shards to be faster as trybot.\n\nThe CI builder seems to orient on the msan builder, while this on is cp from v8_linux_arm64_rel_ng_triggered. Note that the builder above runs with dcheck_always_on. I don\u0027t know if that or CFI is slower... hence I can\u0027t predict how many shards we need.\n\nLet\u0027s start with fewer test and leave it to compiler folks to decide what more we might need.",
+      "range": {
+        "startLine": 489,
+        "startChar": 5,
+        "endLine": 494,
+        "endChar": 63
+      },
+      "revId": "d141d3418c03bf55c1b0d76e7e9022383b93edf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
