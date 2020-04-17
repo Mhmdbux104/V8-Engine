@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c536a51_7b13b930",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5083,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-17T15:06:17Z",
+      "side": 1,
+      "message": "Let\u0027s use the GraphAssembler for any new code. That makes code more concise and prevents most errors with the effect and control chain.",
+      "revId": "6cd72ee004d6a48834bf43dcf3067308510300f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2df0cc0a_dfa6780a",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2563,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-17T15:06:17Z",
+      "side": 1,
+      "message": "How can it happen that type is nullptr here? If this is an error case, shouldn\u0027t we handle it before calling this method?",
+      "revId": "6cd72ee004d6a48834bf43dcf3067308510300f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65426d04_510b0ab6",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2883,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-17T15:06:17Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of this comment?\n(also everywhere below)",
+      "revId": "6cd72ee004d6a48834bf43dcf3067308510300f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
