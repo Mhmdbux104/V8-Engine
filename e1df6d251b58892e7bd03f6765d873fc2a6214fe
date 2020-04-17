@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5557341f_05df622a",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11396,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-04-17T12:34:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b62706f2_66103c8a",
+      "revId": "e1df6d251b58892e7bd03f6765d873fc2a6214fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9085946_5851f238",
         "filename": "include/v8.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "e1df6d251b58892e7bd03f6765d873fc2a6214fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3bb3957_5c778d8e",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11418,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-04-17T12:34:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9085946_5851f238",
+      "revId": "e1df6d251b58892e7bd03f6765d873fc2a6214fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +101,24 @@
       "side": 1,
       "message": "My wild guess is that the inlined implementation in v8.h is equivalent to the non-inlined slow version and the String::GetExternalStringResource() is just missing\n  #ifndef V8_ENABLE_CHECKS \nwhich is used in other inlined implementations in v8.h",
       "parentUuid": "6417cab6_167d91f2",
+      "revId": "e1df6d251b58892e7bd03f6765d873fc2a6214fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43d0736d_9c0117a0",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5566,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-04-17T12:34:54Z",
+      "side": 1,
+      "message": "To me it looks like the Slow versions are additionally handling thin strings, but the Slow and Fast alternatives look very similar indeed.",
+      "parentUuid": "fd63aa91_1a30e17c",
       "revId": "e1df6d251b58892e7bd03f6765d873fc2a6214fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
