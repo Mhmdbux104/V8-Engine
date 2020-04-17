@@ -100,8 +100,12 @@ class V8_EXPORT_PRIVATE Bitmap {
 
   static const size_t kLength = (1 << kPageSizeBits) >> (kTaggedSizeLog2);
 
-  static const size_t kSize = (1 << kPageSizeBits) >>
-                              (kTaggedSizeLog2 + kBitsPerByteLog2);
+  // The size is kPageSize / kTaggedSize / kBitsPerByte + kBytesPerCell,
+  // where kBytesPerCell accounts for the case where the markbits are
+  // queried for a one-word filler at the end of the page.
+  static const size_t kSize =
+      ((1 << kPageSizeBits) >> (kTaggedSizeLog2 + kBitsPerByteLog2)) +
+      kBytesPerCell;
 
   static int CellsForLength(int length) {
     return (length + kBitsPerCell - 1) >> kBitsPerCellLog2;
