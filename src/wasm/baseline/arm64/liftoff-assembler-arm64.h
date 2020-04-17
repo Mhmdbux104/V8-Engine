@@ -1537,25 +1537,57 @@ void LiftoffAssembler::emit_f64x2_eq(LiftoffRegister dst, LiftoffRegister lhs,
 void LiftoffAssembler::emit_i8x16_sconvert_i16x8(LiftoffRegister dst,
                                                  LiftoffRegister lhs,
                                                  LiftoffRegister rhs) {
-  bailout(kSimd, "i8x16_sconvert_i16x8");
+  UseScratchRegisterScope temps(this);
+  VRegister tmp = temps.AcquireV(kFormat8H);
+  VRegister left = lhs.fp().V8H();
+  if (dst == lhs) {
+    Mov(tmp, left);
+    left = tmp;
+  }
+  Sqxtn(dst.fp().V8B(), left);
+  Sqxtn2(dst.fp().V16B(), rhs.fp().V8H());
 }
 
 void LiftoffAssembler::emit_i8x16_uconvert_i16x8(LiftoffRegister dst,
                                                  LiftoffRegister lhs,
                                                  LiftoffRegister rhs) {
-  bailout(kSimd, "i8x16_uconvert_i16x8");
+  UseScratchRegisterScope temps(this);
+  VRegister tmp = temps.AcquireV(kFormat8H);
+  VRegister left = lhs.fp().V8H();
+  if (dst == lhs) {
+    Mov(tmp, left);
+    left = tmp;
+  }
+  Sqxtun(dst.fp().V8B(), left);
+  Sqxtun2(dst.fp().V16B(), rhs.fp().V8H());
 }
 
 void LiftoffAssembler::emit_i16x8_sconvert_i32x4(LiftoffRegister dst,
                                                  LiftoffRegister lhs,
                                                  LiftoffRegister rhs) {
-  bailout(kSimd, "i16x8_sconvert_i32x4");
+  UseScratchRegisterScope temps(this);
+  VRegister tmp = temps.AcquireV(kFormat4S);
+  VRegister left = lhs.fp().V4S();
+  if (dst == lhs) {
+    Mov(tmp, left);
+    left = tmp;
+  }
+  Sqxtn(dst.fp().V4H(), left);
+  Sqxtn2(dst.fp().V8H(), rhs.fp().V4S());
 }
 
 void LiftoffAssembler::emit_i16x8_uconvert_i32x4(LiftoffRegister dst,
                                                  LiftoffRegister lhs,
                                                  LiftoffRegister rhs) {
-  bailout(kSimd, "i16x8_uconvert_i32x4");
+  UseScratchRegisterScope temps(this);
+  VRegister tmp = temps.AcquireV(kFormat4S);
+  VRegister left = lhs.fp().V4S();
+  if (dst == lhs) {
+    Mov(tmp, left);
+    left = tmp;
+  }
+  Sqxtun(dst.fp().V4H(), left);
+  Sqxtun2(dst.fp().V8H(), rhs.fp().V4S());
 }
 
 void LiftoffAssembler::emit_i8x16_rounding_average_u(LiftoffRegister dst,
