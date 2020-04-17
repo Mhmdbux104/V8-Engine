@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "fd63aa91_1a30e17c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5566,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-17T09:47:31Z",
+      "side": 1,
+      "message": "My wild guess is that the inlined implementation in v8.h is equivalent to the non-inlined slow version and the String::GetExternalStringResource() is just missing\n  #ifndef V8_ENABLE_CHECKS \nwhich is used in other inlined implementations in v8.h",
+      "parentUuid": "6417cab6_167d91f2",
+      "revId": "e1df6d251b58892e7bd03f6765d873fc2a6214fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91af4a89_00b16d5a",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 1
