@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13d3b777_01a07d4a",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-04-17T06:18:38Z",
+      "side": 1,
+      "message": "I checked in the js_protocol.pdl file, and it\u0027s mentioned there that \"Primitive value which can not be JSON-stringified does not have `value`, but gets this [unserializable] property\". So my take on this is that i32-f64 should be added normal values, and simd an unserializable one -- does that make sense?",
+      "revId": "ef29229946ace6cc263e54fb3aa438f81fb22b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "945e3b14_b23a6202",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-04-17T06:18:38Z",
+      "side": 1,
+      "message": "To get the values of the wasm-expression-stack you need to change the logging of the stack here (the values of the stack at this point are already the wasm values): value.unserializableValue \u0026 value.subtype.",
+      "revId": "ef29229946ace6cc263e54fb3aa438f81fb22b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
