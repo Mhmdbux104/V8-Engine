@@ -16,6 +16,24 @@
       "revId": "7d23e5abc08e6244c226c0a25a0affe22f9c4d99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79680cd6_f197f299",
+        "filename": "test/unittests/wasm/wasm-opcodes-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-04-17T14:34:27Z",
+      "side": 0,
+      "message": "I\u0027ve dropped it from BUILD.gn. The test asserts that all opcodes are handled in the OpcodeName() function in wasm-opcodes.cc, which this CL now ensures by removing the \"default:\" case from the switch statement there. (See also CL description.)",
+      "parentUuid": "4494639b_053978b4",
+      "revId": "7d23e5abc08e6244c226c0a25a0affe22f9c4d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
