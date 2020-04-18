@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "f79c8181_03a7d45a",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-18T22:35:00Z",
+      "side": 1,
+      "message": "The plugin does verify things for non-GCed classes, but the plugin shouldn\u0027t interfere with non-GCed logic, e.g. the Trace method may be an arbitrary user method, in which case the plugin has to ignore it. Also please note that the plugin doesn\u0027t verify anything that lives in the heap/ implementation.\n\nConst is a contract that provides user guarantees such as thread-compatibility (go/totw/174). I would strongly avoid violating this contract (especially here, since it shouldn\u0027t be a problem for the plugin).",
+      "parentUuid": "7ab205e9_bfe00d65",
+      "range": {
+        "startLine": 94,
+        "startChar": 7,
+        "endLine": 94,
+        "endChar": 12
+      },
+      "revId": "a7958f954059312e27d650a4c5fd8b1171d283b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc373148_af72087d",
         "filename": "include/cppgc/type-traits.h",
         "patchSetId": 2
