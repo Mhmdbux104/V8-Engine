@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8ef4eea6_63acfec5",
+        "filename": "src/builtins/builtins-wasm-gen.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-18T14:42:37Z",
+      "side": 1,
+      "message": "I think in the test you can just replace the WasmBuiltinsAssembler by a CodeStubAssembler. You don\u0027t use any method specific to the WasmBuiltinsAssembler anyway.",
+      "parentUuid": "0532c113_78266620",
+      "revId": "e937033f9974634c4763dbbc783e577c0de0f326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5bb4c719_3a0c3cad",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 38
