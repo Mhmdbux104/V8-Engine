@@ -91,15 +91,15 @@ class V8_EXPORT PersistentRegion {
     free_list_head_ = node;
   }
 
-  void Trace(Visitor*);
+  void Trace(Visitor*) const;
 
   size_t NodesInUse() const;
 
  private:
   void EnsureNodeSlots();
 
-  std::vector<std::unique_ptr<PersistentNodeSlots>> nodes_;
-  PersistentNode* free_list_head_ = nullptr;
+  mutable std::vector<std::unique_ptr<PersistentNodeSlots>> nodes_;
+  mutable PersistentNode* free_list_head_ = nullptr;
 };
 
 }  // namespace internal
