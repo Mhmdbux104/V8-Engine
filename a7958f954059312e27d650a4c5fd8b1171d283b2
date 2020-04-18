@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20744f85_0e1c04c2",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-18T19:09:14Z",
+      "side": 1,
+      "message": "Making this method const is questionable.\nThe method not only traces the region but also rebuild the freelist and deletes empty slots.\nOur options are as follows:\n1) Leave this method as non-const and mark it so that clang plugin ignores it.\n2) Leave this method as non-const and rename it so the clang plugin doesn\u0027t even consider it.\n3) Make Trace const and add a non-const TraceImpl that Trace will dispatch to after const_cast.\n4) Make Trace const and mark fields as mutable (implemented here to make the CL consistent).\n5) Split Trace to \u0027Trace\u0027 that only traces and \u0027Sweep\u0027 that does the rest (this option will require 2 loops and will be the least efficient).\n\nwdyt?",
+      "range": {
+        "startLine": 94,
+        "startChar": 7,
+        "endLine": 94,
+        "endChar": 12
+      },
+      "revId": "a7958f954059312e27d650a4c5fd8b1171d283b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
