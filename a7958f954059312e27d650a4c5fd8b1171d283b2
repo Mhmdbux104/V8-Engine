@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "7ab205e9_bfe00d65",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-18T21:28:23Z",
+      "side": 1,
+      "message": "I haven\u0027t seen anything in the code that would tell it to ignore non-gced classes.\nHonestly, I would expect it to ignore such classes since I think it should examine Trace methods of non-gced classes that have Member fields.",
+      "parentUuid": "251a10ab_43ead4c2",
+      "range": {
+        "startLine": 94,
+        "startChar": 7,
+        "endLine": 94,
+        "endChar": 12
+      },
+      "revId": "a7958f954059312e27d650a4c5fd8b1171d283b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc373148_af72087d",
         "filename": "include/cppgc/type-traits.h",
         "patchSetId": 2
@@ -60,6 +84,30 @@
       "writtenOn": "2020-04-18T20:25:37Z",
       "side": 1,
       "message": "This check will never trigger (i.e. it\u0027ll always evaluate to true), because the condition is already checked in IsTraceable\u003cT,...\u003e.",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 60
+      },
+      "revId": "a7958f954059312e27d650a4c5fd8b1171d283b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7091901f_10489492",
+        "filename": "include/cppgc/type-traits.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-18T21:28:23Z",
+      "side": 1,
+      "message": "I meant for the type used in IsTraceable to be \u0027T\u0027, not \u0027const T\u0027. The idea is for the trait to catch all Trace methods and then this check verifies that they are const. Otherwise, we could have a non-const trace method but the object will be treated as non-traceable.\nThanks for pointing it out. Fixed it.",
+      "parentUuid": "cc373148_af72087d",
       "range": {
         "startLine": 64,
         "startChar": 2,
