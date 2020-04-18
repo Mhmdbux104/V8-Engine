@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "4ce01990_58ad9c6b",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-18T23:34:58Z",
+      "side": 1,
+      "message": "The plugin only considers Trace(Visitor*) as a trace method. If a non-gced class has such a method, Oilpan considers that class as traceable and would try to trace it (for example if it is used in a collection). A non-gced class in Blink can\u0027t just have a Trace method that takes Visitor* since it affects Oilpan. Thus it should be held to the same standard as gced classes. I double-checked and I don\u0027t see anything in the code that will make the checks of Trace methods not apply to non-gced classes.\n\nThe point about ignoring anything under /heap is a good point. I didn\u0027t consider that. This allows us to leave this method as non-const 😊.\n\n(Regarding thread-safety, afaik Persistents and PersistentRegion are not considered thread-safe regardless of whether Trace is const or not)",
+      "parentUuid": "f79c8181_03a7d45a",
+      "range": {
+        "startLine": 94,
+        "startChar": 7,
+        "endLine": 94,
+        "endChar": 12
+      },
+      "revId": "a7958f954059312e27d650a4c5fd8b1171d283b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc373148_af72087d",
         "filename": "include/cppgc/type-traits.h",
         "patchSetId": 2
