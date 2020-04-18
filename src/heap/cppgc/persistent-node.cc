@@ -28,7 +28,7 @@ void PersistentRegion::EnsureNodeSlots() {
   }
 }
 
-void PersistentRegion::Trace(Visitor* visitor) {
+void PersistentRegion::Trace(Visitor* visitor) const {
   free_list_head_ = nullptr;
   for (auto& slots : nodes_) {
     bool is_empty = true;
