@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1531d63a_5ba45538",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-04-18T15:03:59Z",
+      "side": 1,
+      "message": "These are analogue to https://cs.chromium.org/chromium/src/v8/src/runtime/runtime-utils.h?sq\u003dpackage:chromium\u0026dr\u0026g\u003d0\u0026l\u003d92\n\nIs returning in a macro bad style?\n\nAlso, should this be moved to runtime-utils.h?",
+      "revId": "80177d62a4f02afbb79c07c4030908abbf1eb36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
