@@ -22,6 +22,53 @@
       "revId": "a7958f954059312e27d650a4c5fd8b1171d283b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "251a10ab_43ead4c2",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-18T20:25:37Z",
+      "side": 1,
+      "message": "This is not GCed class, the plugin shouldn\u0027t consider this.\nI would strongly prefer this to not be const as it\u0027s intended to modify the state of the object (PersistentRegion).",
+      "parentUuid": "20744f85_0e1c04c2",
+      "range": {
+        "startLine": 94,
+        "startChar": 7,
+        "endLine": 94,
+        "endChar": 12
+      },
+      "revId": "a7958f954059312e27d650a4c5fd8b1171d283b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc373148_af72087d",
+        "filename": "include/cppgc/type-traits.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-18T20:25:37Z",
+      "side": 1,
+      "message": "This check will never trigger (i.e. it\u0027ll always evaluate to true), because the condition is already checked in IsTraceable\u003cT,...\u003e.",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 60
+      },
+      "revId": "a7958f954059312e27d650a4c5fd8b1171d283b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
