@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "4b9c00ca_7ec858ef",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-19T01:10:11Z",
+      "side": 1,
+      "message": "That\u0027s correct, they are not thread-safe, but I was telling about thread-compatibility, which is not equal to thread-safety (the terminology: https://engdoc.corp.google.com/eng/doc/devguide/cpp/concurrency.md?cl\u003dhead#thread_safety).\nThe modifying const method with mutable fields would make the class thread-unsafe (while it was thread-compatible). Thread-unsafe classes are recommended to be avoided because it\u0027s very easy to get external synchronization wrong with them (if you are interested, see e.g. https://youtu.be/tn7oVNrPM8I?t\u003d247).\n\nThanks, the point about types in collections makes sense to me.",
+      "parentUuid": "4ce01990_58ad9c6b",
+      "range": {
+        "startLine": 94,
+        "startChar": 7,
+        "endLine": 94,
+        "endChar": 12
+      },
+      "revId": "a7958f954059312e27d650a4c5fd8b1171d283b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc373148_af72087d",
         "filename": "include/cppgc/type-traits.h",
         "patchSetId": 2
