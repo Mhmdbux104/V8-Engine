@@ -1161,4 +1161,17 @@
   'compiler/number-toboolean': [SKIP],
 }],  # variant == assert_types
 
+##############################################################################
+['variant == slow_path', {
+  # Skip tests not suitable for slow_path.
+  'es6/array-iterator-turbo': [SKIP],
+  'filter-element-kinds': [SKIP],
+  'regexp-tier-up': [SKIP],
+  'regexp-tier-up-multiple': [SKIP],
+  'regress/wasm/regress-9759': [SKIP],
+  'regress/regress-crbug-493779': [SKIP],
+  'string-replace-gc': [SKIP],
+  'wasm/stack': [SKIP],
+}]
+
 ]
