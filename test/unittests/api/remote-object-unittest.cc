@@ -109,8 +109,7 @@ TEST_F(RemoteObjectTest, ClassOf) {
 
   Local<Object> remote_object =
       constructor_template->NewRemoteInstance().ToLocalChecked();
-  Local<String> class_name = Utils::ToLocal(
-      i::handle(Utils::OpenHandle(*remote_object)->class_name(), i_isolate()));
+  Local<String> class_name = remote_object->GetConstructorName();
   String::Utf8Value result(isolate(), class_name);
   EXPECT_STREQ("test_class", *result);
 }
