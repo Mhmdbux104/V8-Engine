@@ -19,6 +19,58 @@
     },
     {
       "key": {
+        "uuid": "21662fea_981c1a97",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-04-20T14:30:29Z",
+      "side": 1,
+      "message": "{store_result} has to be different from the other inputs of the store-exclusive instructions, otherwise the behaviour is unpredictable.",
+      "parentUuid": "2033c435_2dcb14c2",
+      "revId": "565175a90a4f366f9b6dbcb488a6cf5918ab70ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cddc4806_a8f0010a",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-04-20T14:30:29Z",
+      "side": 1,
+      "message": "We only have one temp register available through UseScratchRegisterScope (ip). So you could consider skipping the second call to {temps.CanAcquire()} here and call {GetUnusedRegister} immediately instead.",
+      "revId": "565175a90a4f366f9b6dbcb488a6cf5918ab70ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f21b7f84_0cb5ea10",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-04-20T14:30:29Z",
+      "side": 1,
+      "message": "Similarly to my comment on the 64-bit review, is it possible for result to be the same as {value} or {dst_addr}? If not, some DCHECKs would be useful.",
+      "revId": "565175a90a4f366f9b6dbcb488a6cf5918ab70ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b967f04_e2c9fff8",
         "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
         "patchSetId": 3
@@ -81,6 +133,40 @@
       "writtenOn": "2020-04-17T16:40:26Z",
       "side": 1,
       "message": "Why did this comment change?",
+      "revId": "565175a90a4f366f9b6dbcb488a6cf5918ab70ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8abd498f_1fa86d53",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-04-20T14:30:29Z",
+      "side": 1,
+      "message": "nit: this isn\u0027t using the same syntax for passing the function pointer as for {liftoff::I64Store} above.",
+      "revId": "565175a90a4f366f9b6dbcb488a6cf5918ab70ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40847b27_a3f905e9",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-04-20T14:30:29Z",
+      "side": 1,
+      "message": "Does this belong in the 64-bit atomic ops review?",
       "revId": "565175a90a4f366f9b6dbcb488a6cf5918ab70ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
