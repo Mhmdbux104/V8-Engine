@@ -2480,30 +2480,6 @@ class LiftoffCompiler {
       case wasm::kExprI16x8UConvertI32x4:
         return EmitBinOp<kS128, kS128>(
             &LiftoffAssembler::emit_i16x8_uconvert_i32x4);
-      case wasm::kExprI16x8SConvertI8x16Low:
-        return EmitUnOp<kS128, kS128>(
-            &LiftoffAssembler::emit_i16x8_sconvert_i8x16_low);
-      case wasm::kExprI16x8SConvertI8x16High:
-        return EmitUnOp<kS128, kS128>(
-            &LiftoffAssembler::emit_i16x8_sconvert_i8x16_high);
-      case wasm::kExprI16x8UConvertI8x16Low:
-        return EmitUnOp<kS128, kS128>(
-            &LiftoffAssembler::emit_i16x8_uconvert_i8x16_low);
-      case wasm::kExprI16x8UConvertI8x16High:
-        return EmitUnOp<kS128, kS128>(
-            &LiftoffAssembler::emit_i16x8_uconvert_i8x16_high);
-      case wasm::kExprI32x4SConvertI16x8Low:
-        return EmitUnOp<kS128, kS128>(
-            &LiftoffAssembler::emit_i32x4_sconvert_i16x8_low);
-      case wasm::kExprI32x4SConvertI16x8High:
-        return EmitUnOp<kS128, kS128>(
-            &LiftoffAssembler::emit_i32x4_sconvert_i16x8_high);
-      case wasm::kExprI32x4UConvertI16x8Low:
-        return EmitUnOp<kS128, kS128>(
-            &LiftoffAssembler::emit_i32x4_uconvert_i16x8_low);
-      case wasm::kExprI32x4UConvertI16x8High:
-        return EmitUnOp<kS128, kS128>(
-            &LiftoffAssembler::emit_i32x4_uconvert_i16x8_high);
       case wasm::kExprS128AndNot:
         return EmitBinOp<kS128, kS128>(&LiftoffAssembler::emit_s128_and_not);
       case wasm::kExprI8x16RoundingAverageU:
@@ -3222,6 +3198,18 @@ class LiftoffCompiler {
   void TableFill(FullDecoder* decoder, const TableIndexImmediate<validate>& imm,
                  const Value& start, const Value& value, const Value& count) {
     unsupported(decoder, kAnyRef, "table.fill");
+  }
+
+  void StructNew(FullDecoder* decoder,
+                 const StructIndexImmediate<validate>& imm, const Value args[],
+                 Value* result) {
+    // TODO(7748): Implement.
+    unsupported(decoder, kGC, "struct.new");
+  }
+  void StructGet(FullDecoder* decoder, const Value& struct_obj,
+                 const FieldIndexImmediate<validate>& field, Value* result) {
+    // TODO(7748): Implement.
+    unsupported(decoder, kGC, "struct.get");
   }
 
  private:

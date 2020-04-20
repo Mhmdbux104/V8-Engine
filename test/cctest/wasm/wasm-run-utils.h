@@ -152,7 +152,9 @@ class TestingModuleBuilder {
   byte AddSignature(const FunctionSig* sig) {
     // TODO(7748): This will need updating for struct/array types support.
     DCHECK_EQ(test_module_->types.size(), test_module_->signature_ids.size());
-    test_module_->add_signature(sig);
+    test_module_->types.push_back(TypeDefinition(sig));
+    uint32_t canonical_sig_num = test_module_->signature_map.FindOrInsert(*sig);
+    test_module_->signature_ids.push_back(canonical_sig_num);
     size_t size = test_module_->types.size();
     CHECK_GT(127, size);
     return static_cast<byte>(size - 1);

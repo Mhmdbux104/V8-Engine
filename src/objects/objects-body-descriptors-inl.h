@@ -828,9 +828,17 @@ class CodeDataContainer::BodyDescriptor final : public BodyDescriptorBase {
 class WasmStruct::BodyDescriptor final : public BodyDescriptorBase {
  public:
   static bool IsValidSlot(Map map, HeapObject obj, int offset) {
-    // Fields in WasmStructs never change their types in place, so
-    // there should never be a need to call this function.
-    UNREACHABLE();
+    if (offset < WasmStruct::kHeaderSize) return false;
+    uint32_t field_offset =
+        static_cast<uint32_t>(offset - WasmStruct::kHeaderSize);
+    WasmStruct wasm_struct = WasmStruct::cast(obj);
+    wasm::StructType* type = wasm_struct.type();
+    for (uint32_t i = 0; i < type->field_count(); i++) {
+      uint32_t o = type->field_offset(i);
+      if (o < field_offset) continue;
+      if (o > field_offset) break;
+      return type->field(i).IsReferenceType();
+    }
     return false;
   }
 
@@ -838,7 +846,7 @@ class WasmStruct::BodyDescriptor final : public BodyDescriptorBase {
   static inline void IterateBody(Map map, HeapObject obj, int object_size,
                                  ObjectVisitor* v) {
     WasmStruct wasm_struct = WasmStruct::cast(obj);
-    wasm::StructType* type = WasmStruct::type(map);
+    wasm::StructType* type = wasm_struct.type();
     for (uint32_t i = 0; i < type->field_count(); i++) {
       if (!type->field(i).IsReferenceType()) continue;
       int offset =
@@ -989,7 +997,6 @@ ReturnType BodyDescriptorApply(InstanceType type, T1 p1, T2 p2, T3 p3, T4 p4) {
     case JS_ASYNC_GENERATOR_OBJECT_TYPE:
     case JS_PRIMITIVE_WRAPPER_TYPE:
     case JS_DATE_TYPE:
-    case JS_AGGREGATE_ERROR_TYPE:
     case JS_ARRAY_TYPE:
     case JS_ARRAY_ITERATOR_TYPE:
     case JS_MODULE_NAMESPACE_TYPE:

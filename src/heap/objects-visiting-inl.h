@@ -63,6 +63,8 @@ ResultType HeapVisitor<ResultType, ConcreteVisitor>::Visit(Map map,
       return visitor->VisitFreeSpace(map, FreeSpace::cast(object));
     case kVisitWeakArray:
       return visitor->VisitWeakArray(map, object);
+    case kVisitWasmStruct:
+      return visitor->VisitWasmStruct(map, object);
     case kDataOnlyVisitorIdCount:
     case kVisitorIdCount:
       UNREACHABLE();
@@ -179,6 +181,17 @@ ResultType HeapVisitor<ResultType, ConcreteVisitor>::VisitWeakArray(
     visitor->VisitMapPointer(object);
   }
   WeakArrayBodyDescriptor::IterateBody(map, object, size, visitor);
+  return size;
+}
+
+template <typename ResultType, typename ConcreteVisitor>
+ResultType HeapVisitor<ResultType, ConcreteVisitor>::VisitWasmStruct(
+    Map map, HeapObject object) {
+  ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);
+  if (!visitor->ShouldVisit(object)) return ResultType();
+  if (visitor->ShouldVisitMapPointer()) visitor->VisitMapPointer(object);
+  int size = map.instance_size();
+  WasmStruct::BodyDescriptor::IterateBody(map, object, size, visitor);
   return size;
 }
 

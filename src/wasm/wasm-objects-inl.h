@@ -414,13 +414,10 @@ ACCESSORS(AsmWasmData, managed_native_module, Managed<wasm::NativeModule>,
 ACCESSORS(AsmWasmData, export_wrappers, FixedArray, kExportWrappersOffset)
 ACCESSORS(AsmWasmData, uses_bitset, HeapNumber, kUsesBitsetOffset)
 
-wasm::StructType* WasmStruct::type(Map map) {
-  DCHECK_EQ(WASM_STRUCT_TYPE, map.instance_type());
-  Foreign foreign = Foreign::cast(map.constructor_or_backpointer());
+wasm::StructType* WasmStruct::type() const {
+  Foreign foreign = Foreign::cast(map().constructor_or_backpointer());
   return reinterpret_cast<wasm::StructType*>(foreign.foreign_address());
 }
-
-wasm::StructType* WasmStruct::type() const { return type(map()); }
 
 ObjectSlot WasmStruct::RawField(int raw_offset) {
   int offset = WasmStruct::kHeaderSize + raw_offset;

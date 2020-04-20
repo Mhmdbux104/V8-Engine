@@ -560,31 +560,31 @@ class ModuleDecoderImpl : public Decoder {
       switch (kind) {
         case kWasmFunctionTypeCode: {
           const FunctionSig* s = consume_sig(module_->signature_zone.get());
-          module_->add_signature(s);
+          module_->types.push_back(TypeDefinition(s));
+          module_->type_kinds.push_back(kWasmFunctionTypeCode);
+          uint32_t id = s ? module_->signature_map.FindOrInsert(*s) : 0;
+          module_->signature_ids.push_back(id);
           break;
         }
         case kWasmStructTypeCode: {
-          if (!enabled_features_.has_gc()) {
-            errorf(pc(), "struct types are part of the GC proposal");
-            break;
-          }
           const StructType* s = consume_struct(module_->signature_zone.get());
-          module_->add_struct_type(s);
+          module_->types.push_back(TypeDefinition(s));
+          module_->type_kinds.push_back(kWasmStructTypeCode);
           // TODO(7748): Should we canonicalize struct types, like
           // {signature_map} does for function signatures?
           break;
         }
         case kWasmArrayTypeCode: {
-          if (!enabled_features_.has_gc()) {
-            errorf(pc(), "array types are part of the GC proposal");
-            break;
-          }
           const ArrayType* type = consume_array(module_->signature_zone.get());
-          module_->add_array_type(type);
+          module_->types.push_back(TypeDefinition(type));
+          module_->type_kinds.push_back(kWasmArrayTypeCode);
           break;
         }
         default:
-          errorf(pc(), "unknown type form: %d", kind);
+          module_->types.push_back(
+              TypeDefinition(static_cast<FunctionSig*>(nullptr)));
+          module_->type_kinds.push_back(kWasmFunctionTypeCode);
+          module_->signature_ids.push_back(0);
           break;
       }
     }
@@ -1286,8 +1286,6 @@ class ModuleDecoderImpl : public Decoder {
                                       const WasmModule* module,
                                       std::unique_ptr<WasmFunction> function) {
     pc_ = start_;
-    expect_u8("type form", kWasmFunctionTypeCode);
-    if (!ok()) return FunctionResult{std::move(intermediate_error_)};
     function->sig = consume_sig(zone);
     function->code = {off(pc_), static_cast<uint32_t>(end_ - pc_)};
 
@@ -1305,7 +1303,6 @@ class ModuleDecoderImpl : public Decoder {
   // Decodes a single function signature at {start}.
   const FunctionSig* DecodeFunctionSignature(Zone* zone, const byte* start) {
     pc_ = start;
-    if (!expect_u8("type form", kWasmFunctionTypeCode)) return nullptr;
     const FunctionSig* result = consume_sig(zone);
     return ok() ? result : nullptr;
   }

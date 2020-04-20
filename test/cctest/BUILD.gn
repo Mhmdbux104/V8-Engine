@@ -35,14 +35,6 @@ v8_executable("cctest") {
 
   ldflags = []
 
-  if (v8_use_perfetto) {
-    deps += [
-      # TODO(skyostil): Switch the test to use protozero.
-      "//third_party/perfetto/protos/perfetto/trace/interned_data:lite",
-      "//third_party/perfetto/protos/perfetto/trace/track_event:lite",
-    ]
-  }
-
   # TODO(machenbach): Translate from gyp.
   #["OS=="aix"", {
   #  "ldflags": [ "-Wl,-bbigtoc" ],
@@ -386,11 +378,6 @@ v8_source_set("cctest_sources") {
     ]
   }
 
-  if (v8_use_perfetto) {
-    # Perfetto doesn't use TraceObject.
-    sources -= [ "test-trace-event.cc" ]
-  }
-
   configs = [
     "../..:external_config",
     "../..:internal_config_base",
@@ -448,8 +435,10 @@ v8_source_set("cctest_sources") {
 
   if (v8_use_perfetto) {
     deps += [
-      # TODO(skyostil): Migrate to protozero.
-      "//third_party/perfetto/protos/perfetto/trace:lite",
+      "//third_party/perfetto/include/perfetto/tracing",
+      "//third_party/perfetto/protos/perfetto/trace/chrome:lite",
+      "//third_party/perfetto/protos/perfetto/trace/chrome:zero",
+      "//third_party/perfetto/src/tracing:in_process_backend",
     ]
   }
 }

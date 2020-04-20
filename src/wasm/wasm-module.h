@@ -287,10 +287,6 @@ struct V8_EXPORT_PRIVATE WasmModule {
   std::vector<TypeDefinition> types;    // by type index
   std::vector<uint8_t> type_kinds;      // by type index
   std::vector<uint32_t> signature_ids;  // by signature index
-  void add_signature(const FunctionSig* sig) {
-    types.push_back(TypeDefinition(sig));
-    type_kinds.push_back(kWasmFunctionTypeCode);
-  }
   const FunctionSig* signature(uint32_t index) const {
     DCHECK(type_kinds[index] == kWasmFunctionTypeCode);
     return types[index].function_sig;
@@ -298,20 +294,12 @@ struct V8_EXPORT_PRIVATE WasmModule {
   bool has_signature(uint32_t index) const {
     return index < types.size() && type_kinds[index] == kWasmFunctionTypeCode;
   }
-  void add_struct_type(const StructType* type) {
-    types.push_back(TypeDefinition(type));
-    type_kinds.push_back(kWasmStructTypeCode);
-  }
   const StructType* struct_type(uint32_t index) const {
     DCHECK(type_kinds[index] == kWasmStructTypeCode);
     return types[index].struct_type;
   }
   bool has_struct(uint32_t index) const {
     return index < types.size() && type_kinds[index] == kWasmStructTypeCode;
-  }
-  void add_array_type(const ArrayType* type) {
-    types.push_back(TypeDefinition(type));
-    type_kinds.push_back(kWasmArrayTypeCode);
   }
   const ArrayType* array_type(uint32_t index) const {
     DCHECK(type_kinds[index] == kWasmArrayTypeCode);

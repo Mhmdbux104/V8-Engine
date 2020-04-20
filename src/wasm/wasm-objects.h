@@ -1003,7 +1003,6 @@ class AsmWasmData : public Struct {
 
 class WasmStruct : public TorqueGeneratedWasmStruct<WasmStruct, HeapObject> {
  public:
-  static inline wasm::StructType* type(Map map);
   inline wasm::StructType* type() const;
 
   inline ObjectSlot RawField(int raw_offset);

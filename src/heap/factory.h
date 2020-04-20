@@ -184,14 +184,10 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
     return InternalizeUtf8String(CStrVector(str));
   }
 
-  Handle<String> InternalizeString(Vector<const uint8_t> str,
+  template <typename Char>
+  EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+  Handle<String> InternalizeString(const Vector<const Char>& str,
                                    bool convert_encoding = false);
-  Handle<String> InternalizeString(Vector<const uint16_t> str,
-                                   bool convert_encoding = false);
-  Handle<String> InternalizeString(Vector<const char> str,
-                                   bool convert_encoding = false) {
-    return InternalizeString(Vector<const uint8_t>::cast(str));
-  }
 
   template <typename SeqString>
   Handle<String> InternalizeString(Handle<SeqString>, int from, int length,
@@ -234,7 +230,7 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
       const char (&str)[N],
       AllocationType allocation = AllocationType::kYoung) {
     DCHECK_EQ(N, strlen(str) + 1);
-    return NewStringFromOneByte(StaticOneByteVector(str), allocation)
+    return NewStringFromOneByte(StaticCharVector(str), allocation)
         .ToHandleChecked();
   }
 

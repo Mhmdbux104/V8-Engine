@@ -17,8 +17,8 @@ namespace wasm {
 
 class StructType : public ZoneObject {
  public:
-  StructType(uint32_t field_count, uint32_t* field_offsets,
-             const ValueType* reps)
+  constexpr StructType(uint32_t field_count, uint32_t* field_offsets,
+                       const ValueType* reps)
       : field_count_(field_count), field_offsets_(field_offsets), reps_(reps) {
     InitializeOffsets();
   }
