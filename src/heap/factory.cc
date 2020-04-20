@@ -530,19 +530,19 @@ Handle<String> Factory::InternalizeUtf8String(
       Vector<const uc16>(buffer.get(), decoder.utf16_length()));
 }
 
-Handle<String> Factory::InternalizeString(Vector<const uint8_t> string,
+template <typename Char>
+Handle<String> Factory::InternalizeString(const Vector<const Char>& string,
                                           bool convert_encoding) {
-  SequentialStringKey<uint8_t> key(string, HashSeed(isolate()),
-                                   convert_encoding);
+  SequentialStringKey<Char> key(string, HashSeed(isolate()), convert_encoding);
   return InternalizeStringWithKey(&key);
 }
 
-Handle<String> Factory::InternalizeString(Vector<const uint16_t> string,
-                                          bool convert_encoding) {
-  SequentialStringKey<uint16_t> key(string, HashSeed(isolate()),
-                                    convert_encoding);
-  return InternalizeStringWithKey(&key);
-}
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
+    Handle<String> Factory::InternalizeString(
+        const Vector<const uint8_t>& string, bool convert_encoding);
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
+    Handle<String> Factory::InternalizeString(
+        const Vector<const uint16_t>& string, bool convert_encoding);
 
 template <typename SeqString>
 Handle<String> Factory::InternalizeString(Handle<SeqString> string, int from,
@@ -1051,7 +1051,6 @@ Handle<NativeContext> Factory::NewNativeContext() {
   context->set_serialized_objects(*empty_fixed_array());
   context->set_microtask_queue(nullptr);
   context->set_osr_code_cache(*empty_weak_fixed_array());
-  context->set_retained_maps(*empty_weak_array_list());
   return context;
 }
 
@@ -2436,6 +2435,13 @@ Handle<JSGeneratorObject> Factory::NewJSGeneratorObject(
          map->instance_type() == JS_ASYNC_GENERATOR_OBJECT_TYPE);
 
   return Handle<JSGeneratorObject>::cast(NewJSObjectFromMap(map));
+}
+
+Handle<WasmStruct> Factory::NewWasmStruct(Handle<Map> map) {
+  int size = map->instance_size();
+  HeapObject result = AllocateRaw(size, AllocationType::kYoung);
+  result.set_map_after_allocation(*map);
+  return handle(WasmStruct::cast(result), isolate());
 }
 
 Handle<SourceTextModule> Factory::NewSourceTextModule(

@@ -173,9 +173,6 @@ void GenerateTestCase(Isolate* isolate, ModuleWireBytes wire_bytes,
   }
 
   // TODO(7748): Support array/struct types.
-  for (uint8_t kind : module->type_kinds) {
-    DCHECK_EQ(kWasmFunctionTypeCode, kind);
-  }
   for (TypeDefinition type : module->types) {
     const FunctionSig* sig = type.function_sig;
     os << "builder.addType(makeSig(" << PrintParameters(sig) << ", "

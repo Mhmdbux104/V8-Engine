@@ -153,7 +153,6 @@ class TestingModuleBuilder {
     // TODO(7748): This will need updating for struct/array types support.
     DCHECK_EQ(test_module_->types.size(), test_module_->signature_ids.size());
     test_module_->types.push_back(TypeDefinition(sig));
-    test_module_->type_kinds.push_back(kWasmFunctionTypeCode);
     uint32_t canonical_sig_num = test_module_->signature_map.FindOrInsert(*sig);
     test_module_->signature_ids.push_back(canonical_sig_num);
     size_t size = test_module_->types.size();

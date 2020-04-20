@@ -567,10 +567,6 @@ class ModuleDecoderImpl : public Decoder {
           break;
         }
         case kWasmStructTypeCode: {
-          if (!enabled_features_.has_gc()) {
-            errorf(pc(), "struct types are part of the GC proposal");
-            break;
-          }
           const StructType* s = consume_struct(module_->signature_zone.get());
           module_->types.push_back(TypeDefinition(s));
           module_->type_kinds.push_back(kWasmStructTypeCode);
@@ -579,17 +575,16 @@ class ModuleDecoderImpl : public Decoder {
           break;
         }
         case kWasmArrayTypeCode: {
-          if (!enabled_features_.has_gc()) {
-            errorf(pc(), "array types are part of the GC proposal");
-            break;
-          }
           const ArrayType* type = consume_array(module_->signature_zone.get());
           module_->types.push_back(TypeDefinition(type));
           module_->type_kinds.push_back(kWasmArrayTypeCode);
           break;
         }
         default:
-          errorf(pc(), "unknown type form: %d", kind);
+          module_->types.push_back(
+              TypeDefinition(static_cast<FunctionSig*>(nullptr)));
+          module_->type_kinds.push_back(kWasmFunctionTypeCode);
+          module_->signature_ids.push_back(0);
           break;
       }
     }
@@ -1291,8 +1286,6 @@ class ModuleDecoderImpl : public Decoder {
                                       const WasmModule* module,
                                       std::unique_ptr<WasmFunction> function) {
     pc_ = start_;
-    expect_u8("type form", kWasmFunctionTypeCode);
-    if (!ok()) return FunctionResult{std::move(intermediate_error_)};
     function->sig = consume_sig(zone);
     function->code = {off(pc_), static_cast<uint32_t>(end_ - pc_)};
 
@@ -1310,7 +1303,6 @@ class ModuleDecoderImpl : public Decoder {
   // Decodes a single function signature at {start}.
   const FunctionSig* DecodeFunctionSignature(Zone* zone, const byte* start) {
     pc_ = start;
-    if (!expect_u8("type form", kWasmFunctionTypeCode)) return nullptr;
     const FunctionSig* result = consume_sig(zone);
     return ok() ? result : nullptr;
   }

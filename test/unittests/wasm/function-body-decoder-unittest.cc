@@ -218,7 +218,6 @@ class TestModuleBuilder {
   }
   byte AddSignature(const FunctionSig* sig) {
     mod.types.push_back(TypeDefinition(sig));
-    mod.type_kinds.push_back(kWasmFunctionTypeCode);
     CHECK_LE(mod.types.size(), kMaxByteSizedLeb128);
     return static_cast<byte>(mod.types.size() - 1);
   }

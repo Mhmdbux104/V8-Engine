@@ -331,10 +331,14 @@ class InstantiateBytesResultResolver
         isolate_->factory()->NewJSObject(isolate_->object_function());
 
     i::Handle<i::String> instance_name =
-        isolate_->factory()->NewStringFromStaticChars("instance");
+        isolate_->factory()
+            ->NewStringFromOneByte(i::StaticCharVector("instance"))
+            .ToHandleChecked();
 
     i::Handle<i::String> module_name =
-        isolate_->factory()->NewStringFromStaticChars("module");
+        isolate_->factory()
+            ->NewStringFromOneByte(i::StaticCharVector("module"))
+            .ToHandleChecked();
 
     i::JSObject::AddProperty(isolate_, result, instance_name, instance,
                              i::NONE);
