@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a9412a7_a430fb8b",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-04-20T15:52:06Z",
+      "side": 1,
+      "message": "I think you could build the StructType here the same as the FunctionSig below, without the builder. But that\u0027s up to you.",
+      "revId": "d8a496972050d8c70723f820c676c882e593239b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bb4ae47_59cf4831",
+        "filename": "test/common/wasm/wasm-macro-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-04-20T15:52:06Z",
+      "side": 1,
+      "message": "I think you could make the macros here consistent with the other macros here and take the parameters of the instruction as parameters of the macro. An example would be WASM_CALL_INDIRECT, with it\u0027s use of __VA_ARGS__.\n\nSame for WASM_STRUCT_GET.",
+      "range": {
+        "startLine": 413,
+        "startChar": 8,
+        "endLine": 413,
+        "endChar": 23
+      },
+      "revId": "d8a496972050d8c70723f820c676c882e593239b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
