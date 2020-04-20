@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bcdf62b2_6c816bd1",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5074,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-04-20T21:11:52Z",
+      "side": 1,
+      "message": "Sure; I tried to implement it in the simplest way possible for now. Ideally we\u0027d inline the allocation, and not call the runtime at all, but that requires more work.\nI\u0027ve added a TODO documenting these plans.",
+      "parentUuid": "15a2fb17_0bb37ce8",
+      "range": {
+        "startLine": 5074,
+        "startChar": 12,
+        "endLine": 5074,
+        "endChar": 30
+      },
+      "revId": "6cd72ee004d6a48834bf43dcf3067308510300f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c536a51_7b13b930",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "6cd72ee004d6a48834bf43dcf3067308510300f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "162404a9_83023c85",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5083,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-04-20T21:11:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c536a51_7b13b930",
+      "revId": "6cd72ee004d6a48834bf43dcf3067308510300f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "f83fc8a1_dd75988d",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-04-20T21:11:52Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "6541e174_91c33c46",
+      "revId": "6cd72ee004d6a48834bf43dcf3067308510300f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2df0cc0a_dfa6780a",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 1
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "1147b0f3_f53ded82",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2563,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-04-20T21:11:52Z",
+      "side": 1,
+      "message": "Done. (It was modeled after PopArgs(FunctionSig*) above; I agree that it shouldn\u0027t be needed here.)",
+      "parentUuid": "2df0cc0a_dfa6780a",
+      "revId": "6cd72ee004d6a48834bf43dcf3067308510300f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65426d04_510b0ab6",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 1
@@ -90,6 +168,24 @@
       "revId": "6cd72ee004d6a48834bf43dcf3067308510300f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaa46b16_0c1dd102",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2883,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-04-20T21:11:52Z",
+      "side": 1,
+      "message": "These comments documented the spec\u0027ed parameters of each of these instructions, which was meant to be an easy-to-read description of \"what are we even trying to decode here?\". Dropped.",
+      "parentUuid": "65426d04_510b0ab6",
+      "revId": "6cd72ee004d6a48834bf43dcf3067308510300f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
