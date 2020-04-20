@@ -177,7 +177,7 @@ Reduction TypedOptimization::ReduceMaybeGrowFastElements(Node* node) {
       index_type.Max() < length_type.Min()) {
     Node* check_bounds = graph()->NewNode(
         simplified()->CheckBounds(FeedbackSource{},
-                                  CheckBoundsParameters::kAbortOnOutOfBounds),
+                                  CheckBoundsFlag::kAbortOnOutOfBounds),
         index, length, effect, control);
     ReplaceWithValue(node, elements);
     return Replace(check_bounds);

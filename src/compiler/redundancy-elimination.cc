@@ -272,7 +272,12 @@ Reduction RedundancyElimination::ReduceCheckNode(Node* node) {
   }
 
   // Learn from this check.
+  // if (node->opcode() != IrOpcode::kCheckBounds ||
+  //    !NodeProperties::GetTypeOrAny(node->InputAt(0)).Maybe(Type::String())) {
   return UpdateChecks(node, checks->AddCheck(zone(), node));
+  //} else {
+  //  return NoChange();
+  //}
 }
 
 Reduction RedundancyElimination::ReduceEffectPhi(Node* node) {

@@ -2648,9 +2648,8 @@ JSNativeContextSpecialization::BuildElementAccess(
             // protect against a potential typer bug leading to the elimination
             // of the NumberLessThan above.
             index = etrue = graph()->NewNode(
-                simplified()->CheckBounds(
-                    FeedbackSource(),
-                    CheckBoundsParameters::kAbortOnOutOfBounds),
+                simplified()->CheckBounds(FeedbackSource(),
+                                          CheckBoundsFlag::kAbortOnOutOfBounds),
                 index, length, etrue, if_true);
 
             // Perform the actual load
@@ -2718,9 +2717,8 @@ JSNativeContextSpecialization::BuildElementAccess(
             // protect against a potential typer bug leading to the elimination
             // of the NumberLessThan above.
             index = etrue = graph()->NewNode(
-                simplified()->CheckBounds(
-                    FeedbackSource(),
-                    CheckBoundsParameters::kAbortOnOutOfBounds),
+                simplified()->CheckBounds(FeedbackSource(),
+                                          CheckBoundsFlag::kAbortOnOutOfBounds),
                 index, length, etrue, if_true);
 
             // Perform the actual store.
@@ -2859,8 +2857,8 @@ JSNativeContextSpecialization::BuildElementAccess(
           // protect against a potential typer bug leading to the elimination of
           // the NumberLessThan above.
           index = etrue = graph()->NewNode(
-              simplified()->CheckBounds(
-                  FeedbackSource(), CheckBoundsParameters::kAbortOnOutOfBounds),
+              simplified()->CheckBounds(FeedbackSource(),
+                                        CheckBoundsFlag::kAbortOnOutOfBounds),
               index, length, etrue, if_true);
 
           // Perform the actual load
@@ -3137,7 +3135,7 @@ Node* JSNativeContextSpecialization::BuildIndexedStringLoad(
     // NumberLessThan above.
     Node* etrue = index = graph()->NewNode(
         simplified()->CheckBounds(FeedbackSource(),
-                                  CheckBoundsParameters::kAbortOnOutOfBounds),
+                                  CheckBoundsFlag::kAbortOnOutOfBounds),
         index, length, *effect, if_true);
     Node* masked_index = graph()->NewNode(simplified()->PoisonIndex(), index);
     Node* vtrue = etrue =
