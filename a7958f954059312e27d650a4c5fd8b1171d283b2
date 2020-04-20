@@ -145,6 +145,30 @@
     },
     {
       "key": {
+        "uuid": "b447e46e_beadfd22",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-20T06:30:39Z",
+      "side": 1,
+      "message": "The idea of \u0027const Trace method\u0027  is that we want the Trace methods that described GCed objects to be const. This method here has nothing to do with that and can stay as is, even with the plugin verifying heap/. It\u0027s named Trace because of convenience but could e.g. also be named \"Process\".",
+      "parentUuid": "4b9c00ca_7ec858ef",
+      "range": {
+        "startLine": 94,
+        "startChar": 7,
+        "endLine": 94,
+        "endChar": 12
+      },
+      "revId": "a7958f954059312e27d650a4c5fd8b1171d283b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc373148_af72087d",
         "filename": "include/cppgc/type-traits.h",
         "patchSetId": 2
