@@ -137,16 +137,26 @@ class WeakScriptHandle {
     auto global_handle =
         handle->GetIsolate()->global_handles()->Create(*handle);
     location_ = std::make_unique<Address*>(global_handle.location());
-    GlobalHandles::MakeWeak(location_.get());
+    GlobalHandles::MakeWeak(*location_, location_.get(), &ResetLocation,
+                            v8::WeakCallbackType::kParameter);
+  }
+
+  // Usually the destructor of this class should always be called after the weak
+  // callback, and we expect the handle to be destroyed and the location to be
+  // reset already.
+  // We cannot check this because of one exception. When the native module is
+  // freed during isolate shutdown, the destructor will be called
+  // first, and the callback will never be called.
+  ~WeakScriptHandle() = default;
+
+  static void ResetLocation(const v8::WeakCallbackInfo<void>& data) {
+    Address** location_address =
+        reinterpret_cast<Address**>(data.GetParameter());
+    GlobalHandles::Destroy(*location_address);
+    *location_address = nullptr;
   }
 
   WeakScriptHandle(WeakScriptHandle&&) V8_NOEXCEPT = default;
-
-  ~WeakScriptHandle() {
-    if (location_) {
-      GlobalHandles::Destroy(*location_);
-    }
-  }
 
   Handle<Script> handle() { return Handle<Script>(*location_); }
 
