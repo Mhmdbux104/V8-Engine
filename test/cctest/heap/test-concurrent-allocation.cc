@@ -23,31 +23,33 @@
 namespace v8 {
 namespace internal {
 
-const int kNumObjects = 100;
-const int kObjectSize = 10 * kTaggedSize;
+const int kNumObjects = 100000;
+const int kObjectSize = 10000 * kTaggedSize;
 
 class ConcurrentAllocationThread final : public v8::base::Thread {
  public:
-  explicit ConcurrentAllocationThread(Heap* heap)
+  explicit ConcurrentAllocationThread(Heap* heap, std::atomic<int>* pending)
       : v8::base::Thread(base::Thread::Options("ThreadWithLocalHeap")),
-        heap_(heap) {}
+        heap_(heap),
+        pending_(pending) {}
 
   void Run() override {
     LocalHeap local_heap(heap_);
     ConcurrentAllocator* allocator = local_heap.old_space_allocator();
 
     for (int i = 0; i < kNumObjects; i++) {
-      AllocationResult result =
-          allocator->Allocate(kObjectSize, AllocationAlignment::kWordAligned,
-                              AllocationOrigin::kRuntime);
-
-      if (result.IsRetry()) {
-        break;
-      }
+      Address address = allocator->AllocateOrFail(
+          kObjectSize, AllocationAlignment::kWordAligned,
+          AllocationOrigin::kRuntime);
+      heap_->CreateFillerObjectAt(address, kObjectSize,
+                                  ClearRecordedSlots::kNo);
     }
+
+    pending_->fetch_sub(1);
   }
 
   Heap* heap_;
+  std::atomic<int>* pending_;
 };
 
 TEST(ConcurrentAllocationInOldSpace) {
@@ -60,10 +62,18 @@ TEST(ConcurrentAllocationInOldSpace) {
 
   const int kThreads = 4;
 
+  std::atomic<int> pending(kThreads);
+
   for (int i = 0; i < kThreads; i++) {
-    auto thread = std::make_unique<ConcurrentAllocationThread>(isolate->heap());
+    auto thread =
+        std::make_unique<ConcurrentAllocationThread>(isolate->heap(), &pending);
     CHECK(thread->Start());
     threads.push_back(std::move(thread));
+  }
+
+  while (pending > 0) {
+    v8::platform::PumpMessageLoop(i::V8::GetCurrentPlatform(),
+                                  CcTest::isolate());
   }
 
   for (auto& thread : threads) {
