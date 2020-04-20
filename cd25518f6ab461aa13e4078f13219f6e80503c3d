@@ -1,0 +1,329 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b6935fb_cc7f5ca4",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-20T14:56:01Z",
+      "side": 1,
+      "message": "task_traits.h is very explicit about these (that\u0027s why they have meaningful names and not low/medium/high in the first place). Shall we copy this here? The point is that these are global priority levels (it\u0027s not because it\u0027s most important to your thing that it\u0027s high priority overall). Work with v8 folks to adapt the examples to v8 use cases?\n\n  // This task will only start running when machine resources are available. The\n  // application may preempt the task if it expects that resources will soon be\n  // needed by work of higher priority. Dependending on the ThreadPolicy, the\n  // task may run on a thread that is likely to be descheduled when higher\n  // priority work arrives (in this process or another).\n  //\n  // Examples:\n  // - Reporting metrics.\n  // - Persisting data to disk.\n  // - Loading data that is required for a potential future user interaction\n  //   (Note: Use CreateUpdateableSequencedTaskRunner() to increase the priority\n  //   when that user interactions happens).\n  BEST_EFFORT \u003d LOWEST,\n\n  // The result of this task is visible to the user (in the UI or as a\n  // side-effect on the system) but it is not an immediate response to a user\n  // interaction.\n  //\n  // Examples:\n  // - Updating the UI to reflect progress on a long task.\n  // - Downloading a file requested by the user.\n  // - Loading an image that is displayed in the UI but is non-critical.\n  USER_VISIBLE,\n\n  // This task affects UI immediately after a user interaction.\n  //\n  // Example:\n  // - Loading and rendering a web page after the user clicks a link.\n  // - Sorting suggestions after the user types a character in the omnibox.\n  //\n  // This is the default TaskPriority in order for tasks to run in order by\n  // default and avoid unintended consequences. The only way to get a task to\n  // run at a higher priority than USER_BLOCKING is to coordinate with a\n  // higher-level scheduler (contact scheduler-dev@chromium.org for such use\n  // cases).\n  USER_BLOCKING,",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f5e0cb7_e25225fc",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-20T14:56:01Z",
+      "side": 1,
+      "message": "Give a minimal example of how to call this which involves all of PostJob/JobTask/JobDelegate/JobHandle. e.g.\n\nclass MyJobTask : public JobTask {\n public:\n  MyJobTask(...) : work_items_(...) {}\n\n  // JobTask:\n  void Run(JobDelegate* delegate) override {\n    while (!delegate-\u003eShouldYield()) {\n      WorkItem* work_item \u003d nullptr;\n      {\n        base::MutexGuard guard(\u0026work_items_lock_);\n        if (work_items_.empty())\n          return;\n        work_item \u003d work_items_.back();\n        work_items_.pop_back();\n      }\n      work_item-\u003eProcess();\n    }\n  }\n\n  size_t GetMaxConcurrency() const override {\n    base::MutexGuard guard(\u0026work_items_lock_);\n    return work_items_.size();\n  }\n\n private:\n  base::Mutex work_items_lock_;\n  std::vector\u003cWorkItem*\u003e work_items_;\n};\n\nauto handle \u003d PostJob(TaskPriority::kUserVisible, std::make_unique\u003cMyJobTask\u003e(...));\nhandle-\u003eJoin();",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57d32103_4f1c0de6",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-20T14:56:01Z",
+      "side": 1,
+      "message": "Why is this a pointer rather than a move-only handle like in //base? We already have JobHandle::Valid to assert validity, no?\n\nEdit: Oh, I see, because in v8 this is a virtual interface and hence we need pointers.",
+      "range": {
+        "startLine": 475,
+        "startChar": 10,
+        "endLine": 475,
+        "endChar": 36
+      },
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a10b7d30_0e727bb9",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-20T14:56:01Z",
+      "side": 1,
+      "message": "const",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73c35400_90e0b908",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-20T14:56:01Z",
+      "side": 1,
+      "message": "Isn\u0027t |pending_tasks| the number of workers pending start? And if so, isn\u0027t it problematic that a worker running multiple tasks in its while loop will decrease this multiple times?\n\nEdit: Oh nvm, a worker only calls WillRunTask() once but DidRunTask() multiple times... This is confusing. How about renaming to : OnWorkerBegins() or something? Documenting above will likely make it clearer what this should be called",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dba7514_2038bcbe",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-20T14:56:01Z",
+      "side": 1,
+      "message": "CappedMaxConcurrency()",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 67
+      },
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5f815f8_4b37f73c",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-20T14:56:01Z",
+      "side": 1,
+      "message": "nit: {} for multiline conditional",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f383e19f_3f67f6ce",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-20T14:56:01Z",
+      "side": 1,
+      "message": "const",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71de6794_139961e8",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-20T14:56:01Z",
+      "side": 1,
+      "message": "\u0027.\u0027 (dot before starting a new sentence with \"However\" here)",
+      "range": {
+        "startLine": 92,
+        "startChar": 61,
+        "endLine": 92,
+        "endChar": 62
+      },
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee071c0c_54fb0d37",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-20T14:56:01Z",
+      "side": 1,
+      "message": "allows",
+      "range": {
+        "startLine": 94,
+        "startChar": 24,
+        "endLine": 94,
+        "endChar": 30
+      },
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e44ff86_41446211",
+        "filename": "src/libplatform/default-job.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-20T14:56:01Z",
+      "side": 1,
+      "message": "Document the boolean return value of both of these",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fda9bec_8d5591cc",
+        "filename": "src/libplatform/default-job.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-20T14:56:01Z",
+      "side": 1,
+      "message": "s/to/the/",
+      "range": {
+        "startLine": 65,
+        "startChar": 52,
+        "endLine": 65,
+        "endChar": 54
+      },
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93f8cbac_ecc619d9",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-20T14:56:01Z",
+      "side": 1,
+      "message": "How does this test confirm that Join() contributed, i.e. that it wasn\u0027t just another worker that completed the work?\n\nIn other words, I think that if we added a Sleep(2000) here instead of a Join(), this test would pass (short of the DCHECK in ~JobHandle() that Join() was called that is)",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c06efe1_0212a925",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-20T14:56:01Z",
+      "side": 1,
+      "message": "This should work even if max_concurrency goes beyond kMaxTask right? Let\u0027s try with *2?",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92b5790a_00f57857",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-20T14:56:01Z",
+      "side": 1,
+      "message": "We should be able to reach the condition on L162 without Join() (otherwise we don\u0027t know if it\u0027s the Join() loop that made the test pass).",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f82fad6_ce957070",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-20T14:56:01Z",
+      "side": 1,
+      "message": "|kMaxTask * 5| for consistency with other such statements",
+      "range": {
+        "startLine": 202,
+        "startChar": 35,
+        "endLine": 202,
+        "endChar": 47
+      },
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa8c4922_111f61a1",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-20T14:56:01Z",
+      "side": 1,
+      "message": "nit : {}",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
