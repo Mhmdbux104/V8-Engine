@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ac8c97be_30665a09",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-04-20T04:19:17Z",
+      "side": 1,
+      "message": "SG. Will take a look at the front-end side.",
+      "parentUuid": "78b4d071_d0e9c69a",
+      "revId": "ef29229946ace6cc263e54fb3aa438f81fb22b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "945e3b14_b23a6202",
         "filename": "test/inspector/debugger/wasm-scope-info.js",
         "patchSetId": 2
