@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "15a2fb17_0bb37ce8",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5074,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-04-20T15:34:58Z",
+      "side": 1,
+      "message": "I think eventually we should do calls to the runtime through a builtin, to save code space. Also, this makes it easier to generate Liftoff code. That was the conclusion of implementing AtomicWait in Liftoff.",
+      "range": {
+        "startLine": 5074,
+        "startChar": 12,
+        "endLine": 5074,
+        "endChar": 30
+      },
+      "revId": "6cd72ee004d6a48834bf43dcf3067308510300f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c536a51_7b13b930",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 1
@@ -13,6 +36,23 @@
       "writtenOn": "2020-04-17T15:06:17Z",
       "side": 1,
       "message": "Let\u0027s use the GraphAssembler for any new code. That makes code more concise and prevents most errors with the effect and control chain.",
+      "revId": "6cd72ee004d6a48834bf43dcf3067308510300f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6541e174_91c33c46",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-04-20T15:34:58Z",
+      "side": 1,
+      "message": "Did you consider adding a StructIndexImmediate field to FieldIndexImmediate? Something similar is done for example with the TableCopyImmediate, which embeds two TableIndexImmediate.",
       "revId": "6cd72ee004d6a48834bf43dcf3067308510300f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
