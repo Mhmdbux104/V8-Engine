@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33283d4d_69de952c",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-04-20T10:07:22Z",
+      "side": 0,
+      "message": "Did this comment get deleted accidentally?",
+      "revId": "720a5770f424724d80e2b995fcb9444d8f5caa5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
