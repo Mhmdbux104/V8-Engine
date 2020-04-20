@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecf8beb6_fb5a2746",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-20T18:15:55Z",
+      "side": 1,
+      "message": "I think this was missing here as we currently only have the directory because v8 internals depend on \"libsampler_config\" which provides that include as well. I think this is accidental as without \"include\" we cannot use \"include/v8.h\" or similar from internal sources.",
+      "range": {
+        "startLine": 302,
+        "startChar": 5,
+        "endLine": 302,
+        "endChar": 12
+      },
+      "revId": "794c53ad296b182bf06421a7db352b46f3ac9aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
