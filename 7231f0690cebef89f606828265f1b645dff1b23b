@@ -46,6 +46,30 @@
       "revId": "7231f0690cebef89f606828265f1b645dff1b23b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5eb9ab3_7bff0a76",
+        "filename": "include/cppgc/type-traits.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-20T08:17:49Z",
+      "side": 1,
+      "message": "Actually, right now, all types that aren\u0027t used in collection (whether they are gced or not) won\u0027t go through IsTraceable.\n\nAlso, this static assert doesn\u0027t cover TraceAfterDispatch.",
+      "parentUuid": "02360533_04274825",
+      "range": {
+        "startLine": 63,
+        "startChar": 19,
+        "endLine": 63,
+        "endChar": 26
+      },
+      "revId": "7231f0690cebef89f606828265f1b645dff1b23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
