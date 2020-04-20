@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "adb323f6_0e3eab5c",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-04-20T14:05:39Z",
+      "side": 1,
+      "message": "Looking at this again, will the generated code be correct if this doesn\u0027t overlap with {dst_low} and {dst_high} (so remains unchanged), but overlaps with {value_low} or {value_high}? Similarly for {result_high}.\n\nI think we could end up overwriting {value} before using it in the loop below.\n\nIs overlap with {actual_addr} potentially problematic too? E.g. in the case where we don\u0027t have an offset, so {actual_addr} \u003d\u003d {dst_addr}.",
+      "revId": "25b83fb59fd99aac3853580923bec23b6138fab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "36f80965_77b7d73e",
         "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
         "patchSetId": 4
