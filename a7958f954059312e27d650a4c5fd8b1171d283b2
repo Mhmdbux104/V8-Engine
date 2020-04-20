@@ -169,6 +169,30 @@
     },
     {
       "key": {
+        "uuid": "9ff172aa_bb678e1c",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-20T08:14:32Z",
+      "side": 1,
+      "message": "To clarify, I wasn\u0027t saying that it should be const. My claim was that it needed to be const if the clang plugin looks at it otherwise it would be flagged.\nThat is no longer a concern since the plugin is set up to ignore anything under heap/ (and assuming it will be updated to ignore anything in these folders as well).",
+      "parentUuid": "b447e46e_beadfd22",
+      "range": {
+        "startLine": 94,
+        "startChar": 7,
+        "endLine": 94,
+        "endChar": 12
+      },
+      "revId": "a7958f954059312e27d650a4c5fd8b1171d283b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc373148_af72087d",
         "filename": "include/cppgc/type-traits.h",
         "patchSetId": 2
