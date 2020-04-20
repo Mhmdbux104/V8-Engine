@@ -30,24 +30,28 @@ PYTHON3 = sys.version_info >= (3, 0)
 CONFIGS = dict(
   default=[],
   ignition=[
+    '--ignore-gc-fuzzing',
     '--turbo-filter=~',
     '--noopt',
     '--liftoff',
     '--no-wasm-tier-up',
   ],
   ignition_asm=[
+    '--ignore-gc-fuzzing',
     '--turbo-filter=~',
     '--noopt',
     '--validate-asm',
     '--stress-validate-asm',
   ],
   ignition_eager=[
+    '--ignore-gc-fuzzing',
     '--turbo-filter=~',
     '--noopt',
     '--no-lazy',
     '--no-lazy-inner-functions',
   ],
   ignition_no_ic=[
+    '--ignore-gc-fuzzing',
     '--turbo-filter=~',
     '--noopt',
     '--liftoff',

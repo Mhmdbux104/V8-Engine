@@ -75,6 +75,7 @@ Maybe<GCOptions> Parse(v8::Isolate* isolate,
 
 void InvokeGC(v8::Isolate* isolate, v8::Isolate::GarbageCollectionType type,
               v8::EmbedderHeapTracer::EmbedderStackState embedder_stack_state) {
+  if (FLAG_ignore_gc_fuzzing) return;
   Heap* heap = reinterpret_cast<Isolate*>(isolate)->heap();
   switch (type) {
     case v8::Isolate::GarbageCollectionType::kMinorGarbageCollection:
