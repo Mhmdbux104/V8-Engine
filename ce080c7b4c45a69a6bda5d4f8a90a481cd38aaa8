@@ -16,6 +16,24 @@
       "revId": "ce080c7b4c45a69a6bda5d4f8a90a481cd38aaa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fd86bbd_765fd029",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1543,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-04-20T17:08:47Z",
+      "side": 1,
+      "message": "Good catch, fixed, thanks!",
+      "parentUuid": "33061331_12bfa504",
+      "revId": "ce080c7b4c45a69a6bda5d4f8a90a481cd38aaa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
