@@ -16,6 +16,7 @@
 #include "src/builtins/builtins.h"
 #include "src/codegen/code-factory.h"
 #include "src/codegen/machine-type.h"
+#include "src/codegen/signature.h"
 #include "src/codegen/source-position.h"
 #include "src/codegen/tnode.h"
 #include "src/heap/heap.h"
@@ -78,9 +79,6 @@ class Zone;
 #define MAKE_FORWARD_DECLARATION(Name) class Name;
 TORQUE_INTERNAL_CLASS_LIST(MAKE_FORWARD_DECLARATION)
 #undef MAKE_FORWARD_DECLARATION
-
-template <typename T>
-class Signature;
 
 #define ENUM_ELEMENT(Name) k##Name,
 #define ENUM_STRUCT_ELEMENT(NAME, Name, name) k##Name,

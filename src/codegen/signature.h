@@ -14,14 +14,15 @@ namespace v8 {
 namespace internal {
 
 // Describes the inputs and outputs of a function or call.
-template <typename T>
+template <typename T, typename U = T>
 class Signature : public ZoneObject {
  public:
   constexpr Signature(size_t return_count, size_t parameter_count,
                       const T* reps)
       : return_count_(return_count),
         parameter_count_(parameter_count),
-        reps_(reps) {}
+        reps_(reps),
+        annotation_(nullptr) {}
 
   size_t return_count() const { return return_count_; }
   size_t parameter_count() const { return parameter_count_; }
@@ -34,6 +35,11 @@ class Signature : public ZoneObject {
   T GetReturn(size_t index = 0) const {
     DCHECK_LT(index, return_count_);
     return reps_[index];
+  }
+
+  const Signature<U>* annotation() const { return annotation_; }
+  void set_annotation(const Signature<U>* annotation) {
+    annotation_ = annotation;
   }
 
   // Iteration support.
@@ -86,10 +92,11 @@ class Signature : public ZoneObject {
       pcursor_ = std::max(pcursor_, index + 1);
     }
 
-    Signature<T>* Build() {
+    Signature<T, U>* Build() {
       DCHECK_EQ(rcursor_, return_count_);
       DCHECK_EQ(pcursor_, parameter_count_);
-      return new (zone_) Signature<T>(return_count_, parameter_count_, buffer_);
+      return new (zone_)
+          Signature<T, U>(return_count_, parameter_count_, buffer_);
     }
 
    private:
@@ -103,14 +110,17 @@ class Signature : public ZoneObject {
   size_t return_count_;
   size_t parameter_count_;
   const T* reps_;
+  const Signature<U>* annotation_;
 };
 
 using MachineSignature = Signature<MachineType>;
 
-template <typename T>
-size_t hash_value(const Signature<T>& sig) {
+template <typename T, typename U = T>
+size_t hash_value(const Signature<T, U>& sig) {
   size_t hash = base::hash_combine(sig.parameter_count(), sig.return_count());
   for (const T& t : sig.all()) hash = base::hash_combine(hash, t);
+  if (sig.annotation())
+    base::hash_combine(hash, hash_value<>(*sig.annotation()));
   return hash;
 }
 

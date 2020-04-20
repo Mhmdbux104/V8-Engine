@@ -6,13 +6,11 @@
 #define V8_WASM_VALUE_TYPE_H_
 
 #include "src/codegen/machine-type.h"
+#include "src/codegen/signature.h"
 #include "src/wasm/wasm-constants.h"
 
 namespace v8 {
 namespace internal {
-
-template <typename T>
-class Signature;
 
 namespace wasm {
 
@@ -214,8 +212,6 @@ constexpr ValueType kWasmBottom = ValueType(ValueType::kBottom);
   V(kF64, double)                   \
   V(kS128, Simd128)
 
-using FunctionSig = Signature<ValueType>;
-
 #define FOREACH_LOAD_TYPE(V) \
   V(I32, , Int32)            \
   V(I32, 8S, Int8)           \
@@ -363,6 +359,27 @@ class StoreType {
 #undef MEMREP
   };
 };
+
+enum class InterfaceType : uint32_t {
+  kS8,
+  kU8,
+  kS16,
+  kU16,
+  kS32,
+  kU32,
+  kS64,
+  kU64,
+  kF32,
+  kF64,
+  kAny,
+  kString8,
+};
+
+inline size_t hash_value(InterfaceType type) {
+  return static_cast<size_t>(type);
+}
+
+using FunctionSig = Signature<ValueType, InterfaceType>;
 
 }  // namespace wasm
 }  // namespace internal

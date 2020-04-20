@@ -5,6 +5,7 @@
 #ifndef V8_COMPILER_SIMD_SCALAR_LOWERING_H_
 #define V8_COMPILER_SIMD_SCALAR_LOWERING_H_
 
+#include "src/codegen/signature.h"
 #include "src/compiler/common-operator.h"
 #include "src/compiler/graph.h"
 #include "src/compiler/machine-graph.h"
@@ -14,9 +15,6 @@
 
 namespace v8 {
 namespace internal {
-
-template <typename T>
-class Signature;
 
 namespace compiler {
 

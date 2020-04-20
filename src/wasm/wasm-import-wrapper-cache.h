@@ -7,6 +7,7 @@
 
 #include "src/base/platform/mutex.h"
 #include "src/compiler/wasm-compiler.h"
+#include "src/wasm/value-type.h"
 
 namespace v8 {
 namespace internal {
@@ -17,8 +18,6 @@ namespace wasm {
 
 class WasmCode;
 class WasmEngine;
-
-using FunctionSig = Signature<ValueType>;
 
 // Implements a cache for import wrappers.
 class WasmImportWrapperCache {

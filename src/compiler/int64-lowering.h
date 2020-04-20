@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "src/codegen/signature.h"
 #include "src/common/globals.h"
 #include "src/compiler/common-operator.h"
 #include "src/compiler/graph.h"
@@ -16,9 +17,6 @@
 
 namespace v8 {
 namespace internal {
-
-template <typename T>
-class Signature;
 
 namespace compiler {
 
