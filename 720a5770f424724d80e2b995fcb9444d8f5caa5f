@@ -16,6 +16,24 @@
       "revId": "720a5770f424724d80e2b995fcb9444d8f5caa5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5934656d_4e630dbb",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-04-20T13:22:46Z",
+      "side": 0,
+      "message": "This file wasn\u0027t touched at all; must be a rebasing artifact. Not sure why gerrit displays it like this.",
+      "parentUuid": "33283d4d_69de952c",
+      "revId": "720a5770f424724d80e2b995fcb9444d8f5caa5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
