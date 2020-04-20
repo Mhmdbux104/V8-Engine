@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43e61c06_f39b94ed",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-20T14:26:12Z",
+      "side": 1,
+      "message": "Can you add that this is because the Script keeps the NativeModule alive?",
+      "range": {
+        "startLine": 144,
+        "startChar": 49,
+        "endLine": 145,
+        "endChar": 13
+      },
+      "revId": "5fd8b806f0ec1f2a17307ab865f9cdba08829a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaf4e6e7_fed0da90",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-20T14:26:12Z",
+      "side": 1,
+      "message": "nit: the main action done here is destroying the global handle, so I would propose to rename this to \"DestroyHandle\" or something similar.",
+      "range": {
+        "startLine": 152,
+        "startChar": 14,
+        "endLine": 152,
+        "endChar": 27
+      },
+      "revId": "5fd8b806f0ec1f2a17307ab865f9cdba08829a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
