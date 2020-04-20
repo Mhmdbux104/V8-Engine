@@ -311,6 +311,9 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
   Node* WordSar(Node* a, Node* b) {
     return AddNode(machine()->WordSar(), a, b);
   }
+  Node* WordRol(Node* a, Node* b) {
+    return AddNode(machine()->WordRol(), a, b);
+  }
   Node* WordRor(Node* a, Node* b) {
     return AddNode(machine()->WordRor(), a, b);
   }
@@ -346,6 +349,9 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
   Node* Word32Sar(Node* a, Node* b) {
     return AddNode(machine()->Word32Sar(), a, b);
   }
+  Node* Word32Rol(Node* a, Node* b) {
+    return AddNode(machine()->Word32Rol(), a, b);
+  }
   Node* Word32Ror(Node* a, Node* b) {
     return AddNode(machine()->Word32Ror(), a, b);
   }
@@ -376,6 +382,9 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
   }
   Node* Word64Sar(Node* a, Node* b) {
     return AddNode(machine()->Word64Sar(), a, b);
+  }
+  Node* Word64Rol(Node* a, Node* b) {
+    return AddNode(machine()->Word64Rol(), a, b);
   }
   Node* Word64Ror(Node* a, Node* b) {
     return AddNode(machine()->Word64Ror(), a, b);
