@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afdfcb10_52ae59d0",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-20T13:13:23Z",
+      "side": 1,
+      "message": "Can we use FLAG_allocation_site_pretenuring here?",
+      "range": {
+        "startLine": 654,
+        "startChar": 8,
+        "endLine": 654,
+        "endChar": 46
+      },
+      "revId": "a245bb7356852e3414c82287e439c1f6566bfb27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
