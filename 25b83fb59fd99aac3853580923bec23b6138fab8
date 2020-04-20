@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27df9047_1d0733d9",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-04-20T12:01:16Z",
+      "side": 1,
+      "message": "{type} seems to be unused (and removed in the follow-up CL for 32-bit ops).",
+      "revId": "25b83fb59fd99aac3853580923bec23b6138fab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36f80965_77b7d73e",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-04-20T12:01:16Z",
+      "side": 1,
+      "message": "nit: this label could be renamed now that the code has been generalised.",
+      "revId": "25b83fb59fd99aac3853580923bec23b6138fab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
