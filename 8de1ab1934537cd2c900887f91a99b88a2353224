@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6b17a97_b0aef98c",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-04-20T14:40:34Z",
+      "side": 1,
+      "message": "Do you think it would be nice to have these two operations extracted in a small helper function, so that you never forget to push a value into one of the vectors.",
+      "range": {
+        "startLine": 563,
+        "startChar": 0,
+        "endLine": 564,
+        "endChar": 63
+      },
+      "revId": "8de1ab1934537cd2c900887f91a99b88a2353224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
