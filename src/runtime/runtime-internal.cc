@@ -208,6 +208,7 @@ RUNTIME_FUNCTION(Runtime_NewError) {
 }
 
 RUNTIME_FUNCTION(Runtime_NewTypeError) {
+  fprintf(stderr, "Runtime_NewTypeError\n");
   HandleScope scope(isolate);
   DCHECK_LE(args.length(), 4);
   DCHECK_GE(args.length(), 1);
