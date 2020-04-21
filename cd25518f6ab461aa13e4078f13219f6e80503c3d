@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "94dc2b2a_843307f8",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-21T13:05:45Z",
+      "side": 1,
+      "message": "Yeah 😞\nWish we had dispatching without memory allocations",
+      "parentUuid": "57d32103_4f1c0de6",
+      "range": {
+        "startLine": 475,
+        "startChar": 10,
+        "endLine": 475,
+        "endChar": 36
+      },
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a10b7d30_0e727bb9",
         "filename": "src/libplatform/default-job.cc",
         "patchSetId": 13
@@ -76,6 +100,24 @@
     },
     {
       "key": {
+        "uuid": "33d84333_80ceb166",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-21T13:05:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a10b7d30_0e727bb9",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73c35400_90e0b908",
         "filename": "src/libplatform/default-job.cc",
         "patchSetId": 13
@@ -87,6 +129,24 @@
       "writtenOn": "2020-04-20T14:56:01Z",
       "side": 1,
       "message": "Isn\u0027t |pending_tasks| the number of workers pending start? And if so, isn\u0027t it problematic that a worker running multiple tasks in its while loop will decrease this multiple times?\n\nEdit: Oh nvm, a worker only calls WillRunTask() once but DidRunTask() multiple times... This is confusing. How about renaming to : OnWorkerBegins() or something? Documenting above will likely make it clearer what this should be called",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7bbd6e0_a89d6ef1",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-21T13:05:45Z",
+      "side": 1,
+      "message": "How about CanRunFirstTask()?\nAlso added comment on that method.",
+      "parentUuid": "73c35400_90e0b908",
       "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -116,6 +176,30 @@
     },
     {
       "key": {
+        "uuid": "d4d4cd39_7db52b0c",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-21T13:05:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dba7514_2038bcbe",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 67
+      },
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5f815f8_4b37f73c",
         "filename": "src/libplatform/default-job.cc",
         "patchSetId": 13
@@ -133,6 +217,24 @@
     },
     {
       "key": {
+        "uuid": "608ea5fd_8954247a",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-21T13:05:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5f815f8_4b37f73c",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f383e19f_3f67f6ce",
         "filename": "src/libplatform/default-job.cc",
         "patchSetId": 13
@@ -147,6 +249,24 @@
       "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7502742_a8b209dd",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-21T13:05:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f383e19f_3f67f6ce",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -173,6 +293,30 @@
     },
     {
       "key": {
+        "uuid": "c4da9274_2ba6c963",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-21T13:05:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71de6794_139961e8",
+      "range": {
+        "startLine": 92,
+        "startChar": 61,
+        "endLine": 92,
+        "endChar": 62
+      },
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee071c0c_54fb0d37",
         "filename": "src/libplatform/default-job.cc",
         "patchSetId": 13
@@ -196,6 +340,30 @@
     },
     {
       "key": {
+        "uuid": "225bee0a_34d94b71",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-21T13:05:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee071c0c_54fb0d37",
+      "range": {
+        "startLine": 94,
+        "startChar": 24,
+        "endLine": 94,
+        "endChar": 30
+      },
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e44ff86_41446211",
         "filename": "src/libplatform/default-job.h",
         "patchSetId": 13
@@ -210,6 +378,24 @@
       "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d73e880_a6c0da3b",
+        "filename": "src/libplatform/default-job.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-21T13:05:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e44ff86_41446211",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -236,6 +422,30 @@
     },
     {
       "key": {
+        "uuid": "60b36628_624cf043",
+        "filename": "src/libplatform/default-job.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-21T13:05:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fda9bec_8d5591cc",
+      "range": {
+        "startLine": 65,
+        "startChar": 52,
+        "endLine": 65,
+        "endChar": 54
+      },
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93f8cbac_ecc619d9",
         "filename": "test/unittests/libplatform/default-job-unittest.cc",
         "patchSetId": 13
@@ -247,6 +457,24 @@
       "writtenOn": "2020-04-20T14:56:01Z",
       "side": 1,
       "message": "How does this test confirm that Join() contributed, i.e. that it wasn\u0027t just another worker that completed the work?\n\nIn other words, I think that if we added a Sleep(2000) here instead of a Join(), this test would pass (short of the DCHECK in ~JobHandle() that Join() was called that is)",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c276ddc_76524260",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-21T13:05:45Z",
+      "side": 1,
+      "message": "platform is initialized with SetThreadPoolSize(kMaxTask). In order to reach  kMaxTask + 1 workers, the main thread must be contributing, or else Join() would hang forever.\nI tried Sleep(2000) and I can confirm it hangs :p\nAdded comment.",
+      "parentUuid": "93f8cbac_ecc619d9",
       "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -270,6 +498,24 @@
     },
     {
       "key": {
+        "uuid": "c5974aba_a9817ec4",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-21T13:05:45Z",
+      "side": 1,
+      "message": "Lines 127/128 wait for kMaxTask to reach that point at once. Since platform is initialized with SetThreadPoolSize(kMaxTask), I don\u0027t think we can go over kMaxTask.",
+      "parentUuid": "3c06efe1_0212a925",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "92b5790a_00f57857",
         "filename": "test/unittests/libplatform/default-job-unittest.cc",
         "patchSetId": 13
@@ -284,6 +530,24 @@
       "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0bc59d7_610c5c78",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-21T13:05:45Z",
+      "side": 1,
+      "message": "The join is necessary to wait for workers to reach line 129. If they didn\u0027t, then the test would hang at Join().\nAdded comment.",
+      "parentUuid": "92b5790a_00f57857",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -310,6 +574,30 @@
     },
     {
       "key": {
+        "uuid": "a197552e_8a67fe84",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-21T13:05:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f82fad6_ce957070",
+      "range": {
+        "startLine": 202,
+        "startChar": 35,
+        "endLine": 202,
+        "endChar": 47
+      },
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa8c4922_111f61a1",
         "filename": "test/unittests/libplatform/default-job-unittest.cc",
         "patchSetId": 13
@@ -321,6 +609,24 @@
       "writtenOn": "2020-04-20T14:56:01Z",
       "side": 1,
       "message": "nit : {}",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5db6fad9_669dfb89",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-21T13:05:45Z",
+      "side": 1,
+      "message": "The while() is 1 line and EXPECT_EQ is outside of that scope, so nay?",
+      "parentUuid": "fa8c4922_111f61a1",
       "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
