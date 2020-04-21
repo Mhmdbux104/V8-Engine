@@ -16,6 +16,24 @@
       "revId": "7f3bd63c87808b946002ad2cb6dbbbcdf51a56fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90131437_8f448a4c",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5408,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-04-21T16:31:00Z",
+      "side": 1,
+      "message": "Ah! So that\u0027s what is happening. Quite confusing. Let me take a look at the callers and see if we can clean things up a bit. Thanks!",
+      "parentUuid": "f86a2af2_0931d175",
+      "revId": "7f3bd63c87808b946002ad2cb6dbbbcdf51a56fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
