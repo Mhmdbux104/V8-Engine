@@ -34,6 +34,24 @@
       "revId": "1b3bb41ccf723a21697c48d5a2e43abf47f1efc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cabf459_96e40fe7",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-04-21T11:07:56Z",
+      "side": 1,
+      "message": "I\u0027d prefer we change it to zero initialize. A smart compiler should optimize away any overhead anyway.",
+      "parentUuid": "17cdec1e_499d4743",
+      "revId": "1b3bb41ccf723a21697c48d5a2e43abf47f1efc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
