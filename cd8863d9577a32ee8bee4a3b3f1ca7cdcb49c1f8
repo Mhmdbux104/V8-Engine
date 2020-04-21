@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c99c71d5_8f8ac29f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3349,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-21T08:00:08Z",
+      "side": 1,
+      "message": "Could this use the GetBuiltinCallDescriptor helper? Same below.",
+      "revId": "cd8863d9577a32ee8bee4a3b3f1ca7cdcb49c1f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
