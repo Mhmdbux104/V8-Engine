@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "335baa7f_d25e000e",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-04-21T12:46:36Z",
+      "side": 1,
+      "message": "Do you not have to handle the case where you should merge {region} with {above}?",
+      "revId": "dd1483b0634de5bb34300d970099cbae1ae3f4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3355ed77_da26206b",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-04-21T12:46:36Z",
+      "side": 1,
+      "message": "Would it not be better to never put the allocation into the middle of a {it}, but either at the beginning or the end? Is is actually possible that {it} is so big that {region} neither contains {it}\u0027s beginning nor end?",
+      "revId": "dd1483b0634de5bb34300d970099cbae1ae3f4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
