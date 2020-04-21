@@ -74,7 +74,7 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
                            Handle<JSFunction> closure);
   // Construct a compilation info for stub compilation, Wasm, and testing.
   OptimizedCompilationInfo(Vector<const char> debug_name, Zone* zone,
-                           Code::Kind code_kind);
+                           Code::Kind code_kind, Isolate* isolate = nullptr);
 
   ~OptimizedCompilationInfo();
 
@@ -284,6 +284,8 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
 
   TickCounter& tick_counter() { return tick_counter_; }
 
+  Handle<BasicBlockProfilingData> profiling_data() { return profiling_data_; }
+
  private:
   OptimizedCompilationInfo(Code::Kind code_kind, Zone* zone);
   void ConfigureFlags();
@@ -292,6 +294,10 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
   bool GetFlag(Flag flag) const { return (flags_ & flag) != 0; }
 
   void SetTracingFlags(bool passes_filter);
+
+  // Set up profiling_data. This must be run on the main thread before
+  // background compilation begins.
+  void AllocateProfilingData(Isolate* isolate);
 
   // Compilation flags.
   unsigned flags_ = 0;
@@ -311,6 +317,11 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
 
   // The compiled code.
   Handle<Code> code_;
+
+  // Container for basic block counters, if profiling is enabled and an Isolate
+  // is available. This is allocated on the main thread before compilation
+  // begins, so that generated code can refer to it via a HeapConstant.
+  Handle<BasicBlockProfilingData> profiling_data_;
 
   // The WebAssembly compilation result, not published in the NativeModule yet.
   std::unique_ptr<wasm::WasmCompilationResult> wasm_compilation_result_;

@@ -36,15 +36,27 @@ OptimizedCompilationInfo::OptimizedCompilationInfo(
   }
 
   SetTracingFlags(shared->PassesFilter(FLAG_trace_turbo_filter));
+
+  if (FLAG_turbo_profiling) {
+    AllocateProfilingData(isolate);
+  }
 }
 
 OptimizedCompilationInfo::OptimizedCompilationInfo(
-    Vector<const char> debug_name, Zone* zone, Code::Kind code_kind)
+    Vector<const char> debug_name, Zone* zone, Code::Kind code_kind,
+    Isolate* isolate)
     : OptimizedCompilationInfo(code_kind, zone) {
   debug_name_ = debug_name;
 
   SetTracingFlags(
       PassesFilter(debug_name, CStrVector(FLAG_trace_turbo_filter)));
+
+  // Wasm doesn't have an Isolate* available, and tests may or may not provide
+  // one. Profiling is still possible in that case, but it uses C++ struct
+  // outside the JS heap and thus doesn't support snapshotting.
+  if (FLAG_turbo_profiling && isolate) {
+    AllocateProfilingData(isolate);
+  }
 }
 
 OptimizedCompilationInfo::OptimizedCompilationInfo(Code::Kind code_kind,
@@ -241,6 +253,13 @@ OptimizedCompilationInfo::InlinedFunctionHolder::InlinedFunctionHolder(
   position.position = pos;
   // initialized when generating the deoptimization literals
   position.inlined_function_id = DeoptimizationData::kNotInlinedIndex;
+}
+
+void OptimizedCompilationInfo::AllocateProfilingData(Isolate* isolate) {
+  Handle<Oddball> undefined = ReadOnlyRoots(isolate).undefined_value_handle();
+  profiling_data_ = isolate->factory()->NewBasicBlockProfilingData(
+      undefined, undefined, undefined, undefined, undefined,
+      AllocationType::kOld);
 }
 
 }  // namespace internal

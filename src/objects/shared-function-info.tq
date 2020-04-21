@@ -77,3 +77,12 @@ extern class UncompiledDataWithoutPreparseData extends UncompiledData {
 extern class UncompiledDataWithPreparseData extends UncompiledData {
   preparse_data: PreparseData;
 }
+
+@export
+class BasicBlockProfilingData extends HeapObject {
+  block_rpo_numbers: ByteArray|Undefined;  // Stored as 4-byte ints
+  counts: ByteArray|Undefined;             // Stored as 4-byte ints
+  name: String|Undefined;
+  schedule: String|Undefined;
+  code: String|Undefined;
+}
