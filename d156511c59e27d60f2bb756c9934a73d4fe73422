@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4116f952_7c24edd4",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-21T14:31:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02757ec4_d09d930a",
+      "range": {
+        "startLine": 235,
+        "startChar": 10,
+        "endLine": 235,
+        "endChar": 14
+      },
+      "revId": "d156511c59e27d60f2bb756c9934a73d4fe73422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97b789ac_f00c0730",
         "filename": "src/snapshot/snapshot.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "d156511c59e27d60f2bb756c9934a73d4fe73422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaacd1c2_9f215ac0",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-21T14:31:47Z",
+      "side": 1,
+      "message": "Moved to a named const bool.",
+      "parentUuid": "97b789ac_f00c0730",
+      "range": {
+        "startLine": 242,
+        "startChar": 51,
+        "endLine": 242,
+        "endChar": 70
+      },
+      "revId": "d156511c59e27d60f2bb756c9934a73d4fe73422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -83,6 +131,30 @@
       "side": 1,
       "message": "Right TBH I was lazy and didn\u0027t want to start modifying the callchain signatures. There\u0027s three options here, 1. keep the old manual delete calls, 2. the current impl, 3. pass in the unique_ptr vector. From a performance perspective I don\u0027t think it matters which one we pick since the context count will be low. \n\nAnyways updating callchain signatures doesn\u0027t seem to be too bad so I\u0027ll go that way in the next PS.",
       "parentUuid": "af2b325d_c3869572",
+      "range": {
+        "startLine": 246,
+        "startChar": 4,
+        "endLine": 246,
+        "endChar": 68
+      },
+      "revId": "d156511c59e27d60f2bb756c9934a73d4fe73422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9612127a_7644610a",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-21T14:31:47Z",
+      "side": 1,
+      "message": "Okay I remember now why I didn\u0027t do this, I\u0027d have to modify more than I like in this CL since CreateSnapshotBlob ends up interacting with SnapshotCompression::Compress. We can clean this up to use unique_ptrs everywhere but I\u0027d postpone to another CL.\n\nIf you like, I can move back to manual delete calls. Wdyt?",
+      "parentUuid": "c1f8cbb7_856f3395",
       "range": {
         "startLine": 246,
         "startChar": 4,
