@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d059b347_53c06a6e",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-21T13:19:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b6935fb_cc7f5ca4",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f5e0cb7_e25225fc",
         "filename": "include/v8-platform.h",
         "patchSetId": 13
@@ -33,6 +51,24 @@
       "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eed4895_f77e9beb",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-21T13:19:45Z",
+      "side": 1,
+      "message": "Done, but simplified a bit; the example I wrote is similar to what we have in post_job.h.",
+      "parentUuid": "1f5e0cb7_e25225fc",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
