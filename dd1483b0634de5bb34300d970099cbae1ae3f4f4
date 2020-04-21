@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "66e27f82_91334712",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-21T16:43:51Z",
+      "side": 1,
+      "message": "Wow, good catch. I restructured the order of checks a few times to avoid duplication, and somehow this case went missing. I fixed this and added a test to the existing unittests.\n(I guess that the newly added \"sanity check\" would eventually have found this, as a flake or via fuzzing.)",
+      "parentUuid": "335baa7f_d25e000e",
+      "revId": "dd1483b0634de5bb34300d970099cbae1ae3f4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3355ed77_da26206b",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2020-04-21T12:46:36Z",
       "side": 1,
       "message": "Would it not be better to never put the allocation into the middle of a {it}, but either at the beginning or the end? Is is actually possible that {it} is so big that {region} neither contains {it}\u0027s beginning nor end?",
+      "revId": "dd1483b0634de5bb34300d970099cbae1ae3f4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8da7d3fe_be04d10e",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-21T16:43:51Z",
+      "side": 1,
+      "message": "I would like to avoid making assumptions about how big {region} is in relation to the regions contained in this allocation pool. In most cases, {region} should be much bigger than the regions in this allocator, so the overlap is most often a complete contained region. It should also work for all other cases though.\n\nGenerally, the overlap can either be at the beginning of {it}, or at the end, or in the middle. I don\u0027t think that it\u0027s worth optimizing for this. As noted above, I expect that in most cases the overlap is a full region, so we would allocate at the beginning anyway.",
+      "parentUuid": "3355ed77_da26206b",
       "revId": "dd1483b0634de5bb34300d970099cbae1ae3f4f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
