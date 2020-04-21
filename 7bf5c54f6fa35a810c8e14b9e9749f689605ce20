@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ace5bc1b_22a99877",
+        "filename": "test/cctest/test-api-icu.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2020-04-21T02:32:34Z",
+      "side": 1,
+      "message": "zn is not a valid language code. Sorry I didn\u0027t catch it earlier.",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 21
+      },
+      "revId": "7bf5c54f6fa35a810c8e14b9e9749f689605ce20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
