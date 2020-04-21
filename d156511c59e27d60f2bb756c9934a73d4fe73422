@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02757ec4_d09d930a",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-04-21T13:59:32Z",
+      "side": 1,
+      "message": "nit: add v8: prefix",
+      "range": {
+        "startLine": 235,
+        "startChar": 10,
+        "endLine": 235,
+        "endChar": 14
+      },
+      "revId": "d156511c59e27d60f2bb756c9934a73d4fe73422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97b789ac_f00c0730",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-04-21T13:59:32Z",
+      "side": 1,
+      "message": "nit: add /* include_global_proxy\u003d */ here",
+      "range": {
+        "startLine": 242,
+        "startChar": 51,
+        "endLine": 242,
+        "endChar": 70
+      },
+      "revId": "d156511c59e27d60f2bb756c9934a73d4fe73422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af2b325d_c3869572",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-04-21T13:59:32Z",
+      "side": 1,
+      "message": "Rather than creating this extra vector, you could make CreateSnapshotBlock take std::vector\u003cstd::unique_ptr\u003c\u003e\u003e and then std::move it into that method, since you don\u0027t access context_snapshots after calling that method.",
+      "range": {
+        "startLine": 246,
+        "startChar": 4,
+        "endLine": 246,
+        "endChar": 68
+      },
+      "revId": "d156511c59e27d60f2bb756c9934a73d4fe73422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
