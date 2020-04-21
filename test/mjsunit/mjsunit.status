@@ -1014,6 +1014,18 @@
 
   # Too memory hungry on Odroid devices.
   'regress/regress-678917': [PASS, ['arch == arm and not simulator_run', SKIP]],
+
+  # Tests already specifying --always-opt
+  'compiler/regress-446647': [SKIP],
+  'regress/regress-354357': [SKIP],
+  'compiler/expression-trees': [SKIP],
+  'compiler/deopt-inlined-smi': [SKIP],
+
+  # Tests requiring Liftoff (conflicting with --no-liftoff as specified by the stress variant)
+  'regress/wasm/regress-1046472': [SKIP],
+  'regress/wasm/regress-1045737': [SKIP],
+  'wasm/liftoff-trap-handler': [SKIP],
+  'wasm/liftoff': [SKIP],
 }],  # variant == stress
 
 ##############################################################################
@@ -1159,6 +1171,27 @@
   # which in turn can lead to different deopt behavior.
   'compiler/number-abs': [SKIP],
   'compiler/number-toboolean': [SKIP],
+  'compiler/constant-fold-add-static': [SKIP],
 }],  # variant == assert_types
+
+##############################################################################
+['variant == slow_path', {
+  # Skip tests not suitable for slow_path.
+  'es6/array-iterator-turbo': [SKIP],
+  'filter-element-kinds': [SKIP],
+  'regexp-tier-up': [SKIP],
+  'regexp-tier-up-multiple': [SKIP],
+  'regress/wasm/regress-9759': [SKIP],
+  'regress/regress-crbug-493779': [SKIP],
+  'string-replace-gc': [SKIP],
+  'wasm/stack': [SKIP],
+}],  # variant == slow_path
+
+##############################################################################
+['variant == stress_incremental_marking', {
+  # Skip tests not suitable for stress_incremental_marking.
+  'code-coverage-precise': [SKIP],
+  'code-coverage-block-async': [SKIP],
+}]  # variant == stress_incremental_marking
 
 ]

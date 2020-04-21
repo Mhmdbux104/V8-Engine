@@ -11,6 +11,7 @@
 #include <sstream>
 
 #include "src/base/functional.h"
+#include "src/base/logging.h"
 #include "src/base/platform/platform.h"
 #include "src/codegen/cpu-features.h"
 #include "src/logging/counters.h"
@@ -33,6 +34,10 @@ namespace internal {
 
 namespace {
 
+struct Flag;
+Flag* FindFlagByPointer(void* ptr);
+Flag* FindFlagByName(const char* name);
+
 // This structure represents a single entry in the flag system, with a pointer
 // to the actual flag, default value, comment, etc.  This is designed to be POD
 // initialized as to avoid requiring static constructors.
@@ -48,12 +53,16 @@ struct Flag {
     TYPE_STRING,
   };
 
+  enum class SetBy { kDefault, kImplied, kUserDefined, kOverwritable };
+
   FlagType type_;       // What type of flag, bool, int, or string.
   const char* name_;    // Name of the flag, ex "my_flag".
   void* valptr_;        // Pointer to the global flag variable.
   const void* defptr_;  // Pointer to the default value.
   const char* cmt_;     // A comment about the flags purpose.
   bool owns_ptr_;       // Does the flag own its string value?
+  SetBy set_by_ = SetBy::kDefault;
+  const char* implied_by_ = "";
 
   FlagType type() const { return type_; }
 
@@ -61,39 +70,91 @@ struct Flag {
 
   const char* comment() const { return cmt_; }
 
-  bool* bool_variable() const {
+  bool PointsTo(void* ptr) const { return valptr_ == ptr; }
+
+  bool bool_variable() const {
     DCHECK(type_ == TYPE_BOOL);
-    return reinterpret_cast<bool*>(valptr_);
+    return *reinterpret_cast<bool*>(valptr_);
   }
 
-  MaybeBoolFlag* maybe_bool_variable() const {
+  void set_bool_variable(bool value, SetBy set_by) {
+    DCHECK(type_ == TYPE_BOOL);
+    if (*reinterpret_cast<bool*>(valptr_) != value || set_by != set_by_)
+      NotifyChange(set_by);
+    *reinterpret_cast<bool*>(valptr_) = value;
+  }
+
+  MaybeBoolFlag maybe_bool_variable() const {
     DCHECK(type_ == TYPE_MAYBE_BOOL);
-    return reinterpret_cast<MaybeBoolFlag*>(valptr_);
+    return *reinterpret_cast<MaybeBoolFlag*>(valptr_);
   }
 
-  int* int_variable() const {
+  void set_maybe_bool_variable(MaybeBoolFlag value, SetBy set_by) {
+    DCHECK(type_ == TYPE_MAYBE_BOOL);
+    if (*reinterpret_cast<MaybeBoolFlag*>(valptr_) != value ||
+        set_by != set_by_)
+      NotifyChange(set_by);
+    *reinterpret_cast<MaybeBoolFlag*>(valptr_) = value;
+  }
+
+  int int_variable() const {
     DCHECK(type_ == TYPE_INT);
-    return reinterpret_cast<int*>(valptr_);
+    return *reinterpret_cast<int*>(valptr_);
   }
 
-  unsigned int* uint_variable() const {
+  void set_int_variable(int value, SetBy set_by) {
+    DCHECK(type_ == TYPE_INT);
+    if (*reinterpret_cast<int*>(valptr_) != value || set_by != set_by_)
+      NotifyChange(set_by);
+    *reinterpret_cast<int*>(valptr_) = value;
+  }
+
+  unsigned int uint_variable() const {
     DCHECK(type_ == TYPE_UINT);
-    return reinterpret_cast<unsigned int*>(valptr_);
+    return *reinterpret_cast<unsigned int*>(valptr_);
   }
 
-  uint64_t* uint64_variable() const {
+  void set_uint_variable(unsigned int value, SetBy set_by) {
+    DCHECK(type_ == TYPE_UINT);
+    if (*reinterpret_cast<unsigned int*>(valptr_) != value || set_by != set_by_)
+      NotifyChange(set_by);
+    *reinterpret_cast<unsigned int*>(valptr_) = value;
+  }
+
+  uint64_t uint64_variable() const {
     DCHECK(type_ == TYPE_UINT64);
-    return reinterpret_cast<uint64_t*>(valptr_);
+    return *reinterpret_cast<uint64_t*>(valptr_);
   }
 
-  double* float_variable() const {
+  void set_uint64_variable(uint64_t value, SetBy set_by) {
+    DCHECK(type_ == TYPE_UINT64);
+    if (*reinterpret_cast<uint64_t*>(valptr_) != value || set_by != set_by_)
+      NotifyChange(set_by);
+    *reinterpret_cast<uint64_t*>(valptr_) = value;
+  }
+
+  double float_variable() const {
     DCHECK(type_ == TYPE_FLOAT);
-    return reinterpret_cast<double*>(valptr_);
+    return *reinterpret_cast<double*>(valptr_);
   }
 
-  size_t* size_t_variable() const {
+  void set_float_variable(double value, SetBy set_by) {
+    DCHECK(type_ == TYPE_FLOAT);
+    if (*reinterpret_cast<double*>(valptr_) != value || set_by != set_by_)
+      NotifyChange(set_by);
+    *reinterpret_cast<double*>(valptr_) = value;
+  }
+
+  size_t size_t_variable() const {
     DCHECK(type_ == TYPE_SIZE_T);
-    return reinterpret_cast<size_t*>(valptr_);
+    return *reinterpret_cast<size_t*>(valptr_);
+  }
+
+  void set_size_t_variable(size_t value, SetBy set_by) {
+    DCHECK(type_ == TYPE_SIZE_T);
+    if (*reinterpret_cast<size_t*>(valptr_) != value || set_by != set_by_)
+      NotifyChange(set_by);
+    *reinterpret_cast<size_t*>(valptr_) = value;
   }
 
   const char* string_value() const {
@@ -101,10 +162,20 @@ struct Flag {
     return *reinterpret_cast<const char**>(valptr_);
   }
 
-  void set_string_value(const char* value, bool owns_ptr) {
+  void set_string_value(const char* value, bool owns_ptr, SetBy set_by) {
     DCHECK(type_ == TYPE_STRING);
+    if (PointsTo(&FLAG_allow_overwriting_flag) && value) {
+      Flag* flag = FindFlagByName(value);
+      if (!flag)
+        FATAL("Unknown flag \"%s\" provided for --allow-overwriting-flag\n",
+              value);
+      flag->set_by_ = SetBy::kOverwritable;
+      if (owns_ptr) DeleteArray(value);
+      return;
+    }
     const char** ptr = reinterpret_cast<const char**>(valptr_);
     if (owns_ptr_ && *ptr != nullptr) DeleteArray(*ptr);
+    if (*ptr != value || set_by != set_by_) NotifyChange(set_by);
     *ptr = value;
     owns_ptr_ = owns_ptr;
   }
@@ -144,23 +215,51 @@ struct Flag {
     return *reinterpret_cast<const char* const*>(defptr_);
   }
 
+  void NotifyChange(SetBy new_set_by, const char* implied_by = "") {
+    if (!FLAG_check_contradictory_flags) return;
+    switch (set_by_) {
+      case SetBy::kOverwritable:
+        return;
+      case SetBy::kDefault:
+        break;
+      case SetBy::kImplied:
+        if (new_set_by == SetBy::kImplied) {
+          FATAL("Contradictory flag implications from %s and %s for flag %s",
+                implied_by_, implied_by, name());
+        }
+        break;
+      case SetBy::kUserDefined:
+        if (new_set_by == SetBy::kImplied) {
+          FATAL(
+              "Flag implication from %s contradicts explicitly provided "
+              "argument for flag %s",
+              implied_by, name());
+        } else if (new_set_by == SetBy::kUserDefined) {
+          FATAL("Contradictory user-provided values for flag %s", name());
+        }
+        break;
+    }
+    set_by_ = new_set_by;
+    if (new_set_by == SetBy::kImplied) implied_by_ = implied_by;
+  }
+
   // Compare this flag's current value against the default.
   bool IsDefault() const {
     switch (type_) {
       case TYPE_BOOL:
-        return *bool_variable() == bool_default();
+        return bool_variable() == bool_default();
       case TYPE_MAYBE_BOOL:
-        return maybe_bool_variable()->has_value == false;
+        return maybe_bool_variable().has_value == false;
       case TYPE_INT:
-        return *int_variable() == int_default();
+        return int_variable() == int_default();
       case TYPE_UINT:
-        return *uint_variable() == uint_default();
+        return uint_variable() == uint_default();
       case TYPE_UINT64:
-        return *uint64_variable() == uint64_default();
+        return uint64_variable() == uint64_default();
       case TYPE_FLOAT:
-        return *float_variable() == float_default();
+        return float_variable() == float_default();
       case TYPE_SIZE_T:
-        return *size_t_variable() == size_t_default();
+        return size_t_variable() == size_t_default();
       case TYPE_STRING: {
         const char* str1 = string_value();
         const char* str2 = string_default();
@@ -176,28 +275,29 @@ struct Flag {
   void Reset() {
     switch (type_) {
       case TYPE_BOOL:
-        *bool_variable() = bool_default();
+        set_bool_variable(bool_default(), SetBy::kDefault);
         break;
       case TYPE_MAYBE_BOOL:
-        *maybe_bool_variable() = MaybeBoolFlag::Create(false, false);
+        set_maybe_bool_variable(MaybeBoolFlag::Create(false, false),
+                                SetBy::kDefault);
         break;
       case TYPE_INT:
-        *int_variable() = int_default();
+        set_int_variable(int_default(), SetBy::kDefault);
         break;
       case TYPE_UINT:
-        *uint_variable() = uint_default();
+        set_uint_variable(uint_default(), SetBy::kDefault);
         break;
       case TYPE_UINT64:
-        *uint64_variable() = uint64_default();
+        set_uint64_variable(uint64_default(), SetBy::kDefault);
         break;
       case TYPE_FLOAT:
-        *float_variable() = float_default();
+        set_float_variable(float_default(), SetBy::kDefault);
         break;
       case TYPE_SIZE_T:
-        *size_t_variable() = size_t_default();
+        set_size_t_variable(size_t_default(), SetBy::kDefault);
         break;
       case TYPE_STRING:
-        set_string_value(string_default(), false);
+        set_string_value(string_default(), false, SetBy::kDefault);
         break;
     }
   }
@@ -209,6 +309,31 @@ Flag flags[] = {
 };
 
 const size_t num_flags = sizeof(flags) / sizeof(*flags);
+
+inline char NormalizeChar(char ch) { return ch == '_' ? '-' : ch; }
+
+bool EqualNames(const char* a, const char* b) {
+  for (int i = 0; NormalizeChar(a[i]) == NormalizeChar(b[i]); i++) {
+    if (a[i] == '\0') {
+      return true;
+    }
+  }
+  return false;
+}
+
+Flag* FindFlagByName(const char* name) {
+  for (size_t i = 0; i < num_flags; ++i) {
+    if (EqualNames(name, flags[i].name())) return &flags[i];
+  }
+  return nullptr;
+}
+
+Flag* FindFlagByPointer(void* ptr) {
+  for (size_t i = 0; i < num_flags; ++i) {
+    if (flags[i].PointsTo(ptr)) return &flags[i];
+  }
+  return nullptr;
+}
 
 }  // namespace
 
@@ -237,27 +362,27 @@ static const char* Type2String(Flag::FlagType type) {
 std::ostream& operator<<(std::ostream& os, const Flag& flag) {  // NOLINT
   switch (flag.type()) {
     case Flag::TYPE_BOOL:
-      os << (*flag.bool_variable() ? "true" : "false");
+      os << (flag.bool_variable() ? "true" : "false");
       break;
     case Flag::TYPE_MAYBE_BOOL:
-      os << (flag.maybe_bool_variable()->has_value
-                 ? (flag.maybe_bool_variable()->value ? "true" : "false")
+      os << (flag.maybe_bool_variable().has_value
+                 ? (flag.maybe_bool_variable().value ? "true" : "false")
                  : "unset");
       break;
     case Flag::TYPE_INT:
-      os << *flag.int_variable();
+      os << flag.int_variable();
       break;
     case Flag::TYPE_UINT:
-      os << *flag.uint_variable();
+      os << flag.uint_variable();
       break;
     case Flag::TYPE_UINT64:
-      os << *flag.uint64_variable();
+      os << flag.uint64_variable();
       break;
     case Flag::TYPE_FLOAT:
-      os << *flag.float_variable();
+      os << flag.float_variable();
       break;
     case Flag::TYPE_SIZE_T:
-      os << *flag.size_t_variable();
+      os << flag.size_t_variable();
       break;
     case Flag::TYPE_STRING: {
       const char* str = flag.string_value();
@@ -275,7 +400,7 @@ std::vector<const char*>* FlagList::argv() {
     Flag* f = &flags[i];
     if (!f->IsDefault()) {
       {
-        bool disabled = f->type() == Flag::TYPE_BOOL && !*f->bool_variable();
+        bool disabled = f->type() == Flag::TYPE_BOOL && !f->bool_variable();
         std::ostringstream os;
         os << (disabled ? "--no" : "--") << f->name();
         args->push_back(StrDup(os.str().c_str()));
@@ -289,8 +414,6 @@ std::vector<const char*>* FlagList::argv() {
   }
   return args;
 }
-
-inline char NormalizeChar(char ch) { return ch == '_' ? '-' : ch; }
 
 // Helper function to parse flags: Takes an argument arg and splits it into
 // a flag name and flag value (or nullptr if they are missing). negated is set
@@ -334,22 +457,6 @@ static void SplitArgument(const char* arg, char* buffer, int buffer_size,
   }
 }
 
-static bool EqualNames(const char* a, const char* b) {
-  for (int i = 0; NormalizeChar(a[i]) == NormalizeChar(b[i]); i++) {
-    if (a[i] == '\0') {
-      return true;
-    }
-  }
-  return false;
-}
-
-static Flag* FindFlag(const char* name) {
-  for (size_t i = 0; i < num_flags; ++i) {
-    if (EqualNames(name, flags[i].name())) return &flags[i];
-  }
-  return nullptr;
-}
-
 template <typename T>
 bool TryParseUnsigned(Flag* flag, const char* arg, const char* value,
                       char** endp, T* out_val) {
@@ -388,7 +495,7 @@ int FlagList::SetFlagsFromCommandLine(int* argc, char** argv,
 
     if (name != nullptr) {
       // lookup the flag
-      Flag* flag = FindFlag(name);
+      Flag* flag = FindFlagByName(name);
       if (flag == nullptr) {
         if (remove_flags) {
           // We don't recognize this flag but since we're removing
@@ -421,37 +528,50 @@ int FlagList::SetFlagsFromCommandLine(int* argc, char** argv,
       char* endp = const_cast<char*>("");  // *endp is only read
       switch (flag->type()) {
         case Flag::TYPE_BOOL:
-          *flag->bool_variable() = !negated;
+          flag->set_bool_variable(!negated, Flag::SetBy::kUserDefined);
           break;
         case Flag::TYPE_MAYBE_BOOL:
-          *flag->maybe_bool_variable() = MaybeBoolFlag::Create(true, !negated);
+          flag->set_maybe_bool_variable(MaybeBoolFlag::Create(true, !negated),
+                                        Flag::SetBy::kUserDefined);
           break;
         case Flag::TYPE_INT:
-          *flag->int_variable() = static_cast<int>(strtol(value, &endp, 10));
+          flag->set_int_variable(static_cast<int>(strtol(value, &endp, 10)),
+                                 Flag::SetBy::kUserDefined);
           break;
-        case Flag::TYPE_UINT:
-          if (!TryParseUnsigned(flag, arg, value, &endp,
-                                flag->uint_variable())) {
+        case Flag::TYPE_UINT: {
+          unsigned int parsed_value;
+          if (TryParseUnsigned(flag, arg, value, &endp, &parsed_value)) {
+            flag->set_uint_variable(parsed_value, Flag::SetBy::kUserDefined);
+          } else {
             return_code = j;
           }
           break;
-        case Flag::TYPE_UINT64:
-          if (!TryParseUnsigned(flag, arg, value, &endp,
-                                flag->uint64_variable())) {
+        }
+        case Flag::TYPE_UINT64: {
+          uint64_t parsed_value;
+          if (TryParseUnsigned(flag, arg, value, &endp, &parsed_value)) {
+            flag->set_uint64_variable(parsed_value, Flag::SetBy::kUserDefined);
+          } else {
             return_code = j;
           }
           break;
+        }
         case Flag::TYPE_FLOAT:
-          *flag->float_variable() = strtod(value, &endp);
+          flag->set_float_variable(strtod(value, &endp),
+                                   Flag::SetBy::kUserDefined);
           break;
-        case Flag::TYPE_SIZE_T:
-          if (!TryParseUnsigned(flag, arg, value, &endp,
-                                flag->size_t_variable())) {
+        case Flag::TYPE_SIZE_T: {
+          size_t parsed_value;
+          if (TryParseUnsigned(flag, arg, value, &endp, &parsed_value)) {
+            flag->set_size_t_variable(parsed_value, Flag::SetBy::kUserDefined);
+          } else {
             return_code = j;
           }
           break;
+        }
         case Flag::TYPE_STRING:
-          flag->set_string_value(value ? StrDup(value) : nullptr, true);
+          flag->set_string_value(value ? StrDup(value) : nullptr, true,
+                                 Flag::SetBy::kUserDefined);
           break;
       }
 
@@ -590,6 +710,8 @@ void FlagList::PrintHelp() {
   }
 }
 
+namespace {
+
 static uint32_t flag_hash = 0;
 
 void ComputeFlagListHash() {
@@ -602,8 +724,7 @@ void ComputeFlagListHash() {
   }
   for (size_t i = 0; i < num_flags; ++i) {
     Flag* current = &flags[i];
-    if (current->type() == Flag::TYPE_BOOL &&
-        current->bool_variable() == &FLAG_profile_deserialization) {
+    if (current->PointsTo(&FLAG_profile_deserialization)) {
       // We want to be able to flip --profile-deserialization without
       // causing the code cache to get invalidated by this hash.
       continue;
@@ -618,11 +739,34 @@ void ComputeFlagListHash() {
       base::hash_range(args.c_str(), args.c_str() + args.length()));
 }
 
+template <class T>
+struct Identity {
+  using type = T;
+};
+
+template <class A>
+bool TriggerImplication(bool premise, const char* premise_name, A* conclusion,
+                        typename Identity<A>::type value) {
+  if (premise && *conclusion != value) {
+    Flag* flag = FindFlagByPointer(conclusion);
+    flag->NotifyChange(Flag::SetBy::kImplied, premise_name);
+    *conclusion = value;
+    return true;
+  }
+  return false;
+}
+
+}  // namespace
+
 // static
 void FlagList::EnforceFlagImplications() {
+  bool changed;
+  do {
+    changed = false;
 #define FLAG_MODE_DEFINE_IMPLICATIONS
 #include "src/flags/flag-definitions.h"  // NOLINT(build/include)
 #undef FLAG_MODE_DEFINE_IMPLICATIONS
+  } while (changed);
   ComputeFlagListHash();
 }
 

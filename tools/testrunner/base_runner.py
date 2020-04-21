@@ -123,7 +123,7 @@ class ModeConfig(object):
     self.execution_mode = execution_mode
 
 
-DEBUG_FLAGS = ["--nohard-abort", "--enable-slow-asserts", "--verify-heap"]
+DEBUG_FLAGS = ["--nohard-abort", "--enable-slow-asserts", "--allow-overwriting-flag=verify-heap", "--verify-heap"]
 RELEASE_FLAGS = ["--nohard-abort"]
 MODES = {
   "debug": ModeConfig(
