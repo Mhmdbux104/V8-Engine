@@ -16,6 +16,24 @@
       "revId": "cd8863d9577a32ee8bee4a3b3f1ca7cdcb49c1f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75178bc4_ff26ab85",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3349,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-04-21T21:20:05Z",
+      "side": 1,
+      "message": "Yes, that\u0027s a nice simplification, if I move GetBuiltinCallDescriptor into an earlier anonymous namespace.",
+      "parentUuid": "c99c71d5_8f8ac29f",
+      "revId": "cd8863d9577a32ee8bee4a3b3f1ca7cdcb49c1f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
