@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8877a454_7251bb50",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3767,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-21T18:00:00Z",
+      "side": 1,
+      "message": "Do we have the other GC events in v8 as well or would we need v8.gc to make sense of the trace?",
+      "range": {
+        "startLine": 3767,
+        "startChar": 18,
+        "endLine": 3767,
+        "endChar": 20
+      },
+      "revId": "95cba49988eb59f8b1eef4485cad517d6565d5ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
