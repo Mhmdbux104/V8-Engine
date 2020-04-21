@@ -11,6 +11,7 @@
 #include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/heap/cppgc/gc-info-table.h"
+#include "src/heap/cppgc/globals.h"
 #include "src/heap/cppgc/heap-object-header.h"
 
 namespace cppgc {
@@ -109,6 +110,11 @@ bool HeapObjectHeader::TryMarkAtomic() {
   }
   return atomic_encoded->compare_exchange_strong(old_value, new_value,
                                                  std::memory_order_relaxed);
+}
+
+template <HeapObjectHeader::AccessMode mode>
+bool HeapObjectHeader::IsFree() const {
+  return GetGCInfoIndex() == kFreeListGCInfoIndex;
 }
 
 template <HeapObjectHeader::AccessMode mode, HeapObjectHeader::EncodedHalf part,
