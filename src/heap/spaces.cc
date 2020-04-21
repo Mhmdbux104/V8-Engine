@@ -1897,12 +1897,12 @@ bool PagedSpace::Expand() {
   if (identity() == CODE_SPACE && !is_compaction_space()) {
     heap()->isolate()->AddCodeMemoryChunk(page);
   }
+
   Free(page->area_start(), page->area_size(),
        SpaceAccountingMode::kSpaceAccounted);
   heap()->NotifyOldGenerationExpansion();
   return true;
 }
-
 
 int PagedSpace::CountTotalPages() {
   int count = 0;
