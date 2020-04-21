@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e77a172_1d098d5f",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3946,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-04-21T10:28:39Z",
+      "side": 1,
+      "message": "mature (same comment as Gus, just on the latest patchset).",
+      "range": {
+        "startLine": 3946,
+        "startChar": 35,
+        "endLine": 3946,
+        "endChar": 43
+      },
+      "revId": "ebad495777939d16f10c2fff5013c01fbedc1fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
