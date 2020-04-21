@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "674ed72f_5bcc41d0",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-04-21T15:08:36Z",
+      "side": 1,
+      "message": "I guess this is referring to use_info? If so, can we update the comment please.\nProbably it\u0027s best to keep this comment with the original (untemplated) EnqueueInput.\nI would find it useful if you could add a one line comment on top of the templated version expressing that this is the EnqueueInput for RETYPE and LOWER and that there is a specialization for PROPAGATE.",
+      "range": {
+        "startLine": 671,
+        "startChar": 48,
+        "endLine": 671,
+        "endChar": 51
+      },
+      "revId": "1ef022641df01ccf2886b57ee5bc4015c9642280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f4dae74_59fde100",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-04-21T15:08:36Z",
+      "side": 1,
+      "message": "This is outdated as well.",
+      "range": {
+        "startLine": 895,
+        "startChar": 0,
+        "endLine": 898,
+        "endChar": 23
+      },
+      "revId": "1ef022641df01ccf2886b57ee5bc4015c9642280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24141b4f_ac8cc189",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-04-21T15:08:36Z",
+      "side": 1,
+      "message": "How about replacing these calls with T \u003d\u003d LOWER? Too bad we don\u0027t have if constexpr() yet, but the former should lead to the same result with any decent compiler.",
+      "range": {
+        "startLine": 945,
+        "startChar": 8,
+        "endLine": 945,
+        "endChar": 15
+      },
+      "revId": "1ef022641df01ccf2886b57ee5bc4015c9642280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
