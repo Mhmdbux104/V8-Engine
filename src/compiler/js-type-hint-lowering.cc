@@ -464,6 +464,7 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceCallOperation(
     Node* control, FeedbackSlot slot) const {
   DCHECK(op->opcode() == IrOpcode::kJSCall ||
          op->opcode() == IrOpcode::kJSCallWithSpread);
+  if (FLAG_turboprop) return LoweringResult::NoChange();
   if (Node* node = TryBuildSoftDeopt(
           slot, effect, control,
           DeoptimizeReason::kInsufficientTypeFeedbackForCall)) {
@@ -477,6 +478,7 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceConstructOperation(
     Node* control, FeedbackSlot slot) const {
   DCHECK(op->opcode() == IrOpcode::kJSConstruct ||
          op->opcode() == IrOpcode::kJSConstructWithSpread);
+  if (FLAG_turboprop) return LoweringResult::NoChange();
   if (Node* node = TryBuildSoftDeopt(
           slot, effect, control,
           DeoptimizeReason::kInsufficientTypeFeedbackForConstruct)) {
@@ -498,6 +500,7 @@ JSTypeHintLowering::ReduceGetIteratorOperation(const Operator* op,
           DeoptimizeReason::kInsufficientTypeFeedbackForGenericNamedAccess)) {
     return LoweringResult::Exit(node);
   }
+  if (FLAG_turboprop) return LoweringResult::NoChange();
   // Insert soft deopt if the call feedback is invalid.
   if (Node* node = TryBuildSoftDeopt(
           call_slot, effect, control,
