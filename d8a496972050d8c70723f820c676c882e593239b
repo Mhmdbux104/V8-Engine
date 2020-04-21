@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f3b8be29_aec64a8b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2903,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-04-21T15:35:58Z",
+      "side": 1,
+      "message": "This was a bug; struct.get needs a struct of precisely the correct type, not just any eqref.",
+      "range": {
+        "startLine": 2903,
+        "startChar": 33,
+        "endLine": 2903,
+        "endChar": 43
+      },
+      "revId": "d8a496972050d8c70723f820c676c882e593239b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a9412a7_a430fb8b",
         "filename": "test/cctest/wasm/test-gc.cc",
         "patchSetId": 1
@@ -16,6 +39,24 @@
       "revId": "d8a496972050d8c70723f820c676c882e593239b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f35fd728_e5da0d46",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-04-21T15:35:58Z",
+      "side": 1,
+      "message": "I\u0027d rather expose the Builder to some test coverage :-)",
+      "parentUuid": "3a9412a7_a430fb8b",
+      "revId": "d8a496972050d8c70723f820c676c882e593239b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -39,6 +80,30 @@
       "revId": "d8a496972050d8c70723f820c676c882e593239b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3f2c9b0_6ac4d41e",
+        "filename": "test/common/wasm/wasm-macro-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-04-21T15:35:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bb4ae47_59cf4831",
+      "range": {
+        "startLine": 413,
+        "startChar": 8,
+        "endLine": 413,
+        "endChar": 23
+      },
+      "revId": "d8a496972050d8c70723f820c676c882e593239b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

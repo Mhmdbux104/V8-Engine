@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d10bc1c_3d67c1c4",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2890,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-04-21T15:35:58Z",
+      "side": 1,
+      "message": "This was a mixup: ref is parameterized by type index, eqref is not.",
+      "range": {
+        "startLine": 2890,
+        "startChar": 48,
+        "endLine": 2890,
+        "endChar": 52
+      },
+      "revId": "c130951716d7f2c109ab17828bc998b0af6acd36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3b57012_9f21ff1c",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1748,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-04-21T15:35:58Z",
+      "side": 1,
+      "message": "ref and optref always have a type index. (Whereas anyref, funcref, eqref are non-parameterized singletons.)",
+      "range": {
+        "startLine": 1748,
+        "startChar": 16,
+        "endLine": 1748,
+        "endChar": 65
+      },
+      "revId": "c130951716d7f2c109ab17828bc998b0af6acd36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07089ad7_efcbc5a1",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-04-21T15:35:58Z",
+      "side": 1,
+      "message": "Same here: ref and optref always have a type index.",
+      "range": {
+        "startLine": 412,
+        "startChar": 4,
+        "endLine": 412,
+        "endChar": 41
+      },
+      "revId": "c130951716d7f2c109ab17828bc998b0af6acd36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "752d17c2_6964d08c",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1424,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-04-21T15:35:58Z",
+      "side": 1,
+      "message": "The order of the comparison was mixed up here.",
+      "range": {
+        "startLine": 1424,
+        "startChar": 2,
+        "endLine": 1424,
+        "endChar": 11
+      },
+      "revId": "c130951716d7f2c109ab17828bc998b0af6acd36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
