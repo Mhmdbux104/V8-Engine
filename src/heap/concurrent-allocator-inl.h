@@ -5,6 +5,7 @@
 #ifndef V8_HEAP_CONCURRENT_ALLOCATOR_INL_H_
 #define V8_HEAP_CONCURRENT_ALLOCATOR_INL_H_
 
+#include "include/v8-internal.h"
 #include "src/common/globals.h"
 #include "src/heap/concurrent-allocator.h"
 
@@ -33,6 +34,14 @@ AllocationResult ConcurrentAllocator::Allocate(int object_size,
   }
 
   return AllocateInLab(object_size, alignment, origin);
+}
+
+Address ConcurrentAllocator::AllocateOrFail(int object_size,
+                                            AllocationAlignment alignment,
+                                            AllocationOrigin origin) {
+  AllocationResult result = Allocate(object_size, alignment, origin);
+  if (!result.IsRetry()) return result.ToObjectChecked().address();
+  return PerformCollectionAndAllocateAgain(object_size, alignment, origin);
 }
 
 AllocationResult ConcurrentAllocator::AllocateInLab(

@@ -1878,7 +1878,7 @@ void PagedSpace::ShrinkImmortalImmovablePages() {
   }
 }
 
-bool PagedSpace::Expand() {
+bool PagedSpace::Expand(bool needs_lock_for_freeing) {
   // Always lock against the main space as we can only adjust capacity and
   // pages concurrently for the main paged space.
   base::MutexGuard guard(heap()->paged_space(identity())->mutex());
@@ -1897,12 +1897,19 @@ bool PagedSpace::Expand() {
   if (identity() == CODE_SPACE && !is_compaction_space()) {
     heap()->isolate()->AddCodeMemoryChunk(page);
   }
+
+  base::Optional<base::MutexGuard> optional_mutex;
+
+  if (needs_lock_for_freeing && FLAG_concurrent_allocation &&
+      identity() == OLD_SPACE) {
+    optional_mutex.emplace(&allocation_mutex_);
+  }
+
   Free(page->area_start(), page->area_size(),
        SpaceAccountingMode::kSpaceAccounted);
   heap()->NotifyOldGenerationExpansion();
   return true;
 }
-
 
 int PagedSpace::CountTotalPages() {
   int count = 0;
@@ -2172,7 +2179,7 @@ PagedSpace::SlowGetLinearAllocationAreaBackground(size_t min_size_in_bytes,
           min_size_in_bytes, max_size_in_bytes, alignment, origin);
   }
 
-  if (heap()->ShouldExpandOldGenerationOnSlowAllocation() && Expand()) {
+  if (heap()->ShouldExpandOldGenerationOnSlowAllocation() && Expand(false)) {
     DCHECK((CountTotalPages() > 1) ||
            (min_size_in_bytes <= free_list_->Available()));
     return TryAllocationFromFreeListBackground(

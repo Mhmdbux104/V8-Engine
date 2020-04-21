@@ -49,6 +49,19 @@ class LocalHeap {
 
   ConcurrentAllocator* old_space_allocator() { return &old_space_allocator_; }
 
+  class MutexGuard {
+    MutexGuard(LocalHeap* local_heap, base::Mutex* mutex) : mutex_(mutex) {
+      local_heap->Park();
+      mutex_->Lock();
+      local_heap->Unpark();
+    }
+
+    ~MutexGuard() { mutex_->Unlock(); }
+
+   private:
+    base::Mutex* mutex_;
+  };
+
  private:
   enum class ThreadState {
     // Threads in this state need to be stopped in a safepoint.
