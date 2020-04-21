@@ -283,6 +283,13 @@ class PipelineData {
     DeleteInstructionZone();
     DeleteCodegenZone();
     DeleteGraphZone();
+
+    // If the profiling data exists and is not being stored in the JS heap (as
+    // is the case for wasm), then transfer ownership to a global list which
+    // will keep the profiling data alive forever.
+    if (profiler_data() && info()->profiling_data().is_null()) {
+      BasicBlockProfiler::Get()->AddData(std::move(profiler_data_));
+    }
   }
 
   Isolate* isolate() const { return isolate_; }
@@ -349,9 +356,12 @@ class PipelineData {
     return register_allocation_data_;
   }
 
-  BasicBlockProfiler::Data* profiler_data() const { return profiler_data_; }
-  void set_profiler_data(BasicBlockProfiler::Data* profiler_data) {
-    profiler_data_ = profiler_data;
+  BasicBlockProfiler::Data* profiler_data() const {
+    return profiler_data_.get();
+  }
+  void set_profiler_data(
+      std::unique_ptr<BasicBlockProfiler::Data> profiler_data) {
+    profiler_data_ = std::move(profiler_data);
   }
 
   std::string const& source_position_output() const {
@@ -600,7 +610,7 @@ class PipelineData {
   RegisterAllocationData* register_allocation_data_ = nullptr;
 
   // Basic block profiling support.
-  BasicBlockProfiler::Data* profiler_data_ = nullptr;
+  std::unique_ptr<BasicBlockProfiler::Data> profiler_data_;
 
   // Source position output for --trace-turbo.
   std::string source_position_output_;
@@ -1214,7 +1224,7 @@ class WasmHeapStubCompilationJob final : public OptimizedCompilationJob {
       : OptimizedCompilationJob(&info_, "TurboFan",
                                 CompilationJob::State::kReadyToExecute),
         debug_name_(std::move(debug_name)),
-        info_(CStrVector(debug_name_.get()), graph->zone(), kind),
+        info_(CStrVector(debug_name_.get()), graph->zone(), kind, isolate),
         call_descriptor_(call_descriptor),
         zone_stats_(zone->allocator()),
         zone_(std::move(zone)),
@@ -2609,7 +2619,8 @@ MaybeHandle<Code> Pipeline::GenerateCodeForCodeStub(
     JSGraph* jsgraph, SourcePositionTable* source_positions, Code::Kind kind,
     const char* debug_name, int32_t builtin_index,
     PoisoningMitigationLevel poisoning_level, const AssemblerOptions& options) {
-  OptimizedCompilationInfo info(CStrVector(debug_name), graph->zone(), kind);
+  OptimizedCompilationInfo info(CStrVector(debug_name), graph->zone(), kind,
+                                isolate);
   info.set_builtin_index(builtin_index);
 
   if (poisoning_level != PoisoningMitigationLevel::kDontPoison) {
@@ -3022,7 +3033,7 @@ bool Pipeline::AllocateRegistersForTesting(const RegisterConfiguration* config,
                                            InstructionSequence* sequence,
                                            bool run_verifier) {
   OptimizedCompilationInfo info(ArrayVector("testing"), sequence->zone(),
-                                Code::STUB);
+                                Code::STUB, sequence->isolate());
   ZoneStats zone_stats(sequence->isolate()->allocator());
   PipelineData data(&zone_stats, &info, sequence->isolate(), sequence);
   data.InitializeFrameData(nullptr);
@@ -3276,6 +3287,14 @@ MaybeHandle<Code> PipelineImpl::FinalizeCode(bool retire_broker) {
     code->Disassemble(nullptr, os, isolate());
     data->profiler_data()->SetCode(&os);
 #endif  // ENABLE_DISASSEMBLER
+
+    if (!data->info()->profiling_data().is_null()) {
+      // Now that the profiler data is complete, copy it into the JS heap, which
+      // allows it to survive snapshotting.
+      DCHECK_NE(data->isolate(), nullptr);
+      data->profiler_data()->CopyToJSHeap(data->isolate(),
+                                          data->info()->profiling_data());
+    }
   }
 
   info()->SetCode(code);

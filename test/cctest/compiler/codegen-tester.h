@@ -82,13 +82,16 @@ class RawMachineAssemblerTester : public HandleAndZoneScope,
       Schedule* schedule = this->ExportForTest();
       auto call_descriptor = this->call_descriptor();
       Graph* graph = this->graph();
-      OptimizedCompilationInfo info(ArrayVector("testing"), main_zone(), kind_);
+      OptimizedCompilationInfo info(ArrayVector("testing"), main_zone(), kind_,
+                                    IsolateForOptimizedCompilationInfo());
       code_ = Pipeline::GenerateCodeForTesting(
           &info, main_isolate(), call_descriptor, graph,
           AssemblerOptions::Default(main_isolate()), schedule);
     }
     return this->code_.ToHandleChecked()->entry();
   }
+
+  virtual Isolate* IsolateForOptimizedCompilationInfo() { return isolate(); }
 
  private:
   Code::Kind kind_ = Code::Kind::STUB;
