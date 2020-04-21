@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "824f6805_937728c1",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-21T14:18:01Z",
+      "side": 1,
+      "message": "Even better, thanks",
+      "parentUuid": "8eed4895_f77e9beb",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57d32103_4f1c0de6",
         "filename": "include/v8-platform.h",
         "patchSetId": 13
@@ -116,6 +134,30 @@
       "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24836a91_e379e802",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-21T14:18:01Z",
+      "side": 1,
+      "message": "Do we need JobHandle::IsValid? Given we have nullptr to return an invalid job? Doesn\u0027t seem like it\u0027s called in this CL.",
+      "parentUuid": "94dc2b2a_843307f8",
+      "range": {
+        "startLine": 475,
+        "startChar": 10,
+        "endLine": 475,
+        "endChar": 36
+      },
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -186,6 +228,24 @@
       "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffe2b77a_5c6caf2b",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-21T14:18:01Z",
+      "side": 1,
+      "message": "SG",
+      "parentUuid": "e7bbd6e0_a89d6ef1",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -517,6 +577,24 @@
     },
     {
       "key": {
+        "uuid": "bc85688d_c27cd460",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-21T14:18:01Z",
+      "side": 1,
+      "message": "All platform()-\u003eSetThreadPoolSize(kMaxTask); tells me is that no more than 4 workers can run at the *same time*. Nothing tells me once one Run() completes, a 5th one can\u0027t be started? Why wouldn\u0027t DidRunTask() start another worker if max_concurrency \u003d\u003d 4 and num_workers \u003d\u003d 3?\n\nOh, I see, all workers are hung on threads_continue.Wait() until we reach worker_count \u003d\u003d kMaxTask+1. Tricky. Maybe have a meta comment that explains each test\u0027s concept? They\u0027re each tricky in their own way",
+      "parentUuid": "2c276ddc_76524260",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3c06efe1_0212a925",
         "filename": "test/unittests/libplatform/default-job-unittest.cc",
         "patchSetId": 13
@@ -552,6 +630,24 @@
     },
     {
       "key": {
+        "uuid": "a2438735_d6dde0ee",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-21T14:18:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c5974aba_a9817ec4",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92b5790a_00f57857",
         "filename": "test/unittests/libplatform/default-job-unittest.cc",
         "patchSetId": 13
@@ -581,6 +677,24 @@
       "side": 1,
       "message": "The join is necessary to wait for workers to reach line 129. If they didn\u0027t, then the test would hang at Join().\nAdded comment.",
       "parentUuid": "92b5790a_00f57857",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e680ef0_0a4aa281",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-21T14:18:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f0bc59d7_610c5c78",
       "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -666,6 +780,24 @@
       "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "070cbbf3_34040a33",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-21T14:18:01Z",
+      "side": 1,
+      "message": "Ah oops misread",
+      "parentUuid": "5db6fad9_669dfb89",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

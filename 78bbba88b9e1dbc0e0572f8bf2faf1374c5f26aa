@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa1122f3_b7dc0dd9",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-21T14:18:01Z",
+      "side": 1,
+      "message": "s/This task/ Best effort tasks/ ? i.e. BEST_EFFORT is not a task on its own, so \"this task\" doesn\u0027t make sense here?\n\nEdit: I realize that\u0027s what task_traits.h says... hmmm. Optionally fix both?",
+      "range": {
+        "startLine": 23,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "78bbba88b9e1dbc0e0572f8bf2faf1374c5f26aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79dbb4d8_b9c25b43",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-21T14:18:01Z",
+      "side": 1,
+      "message": "rm extra space",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 6
+      },
+      "revId": "78bbba88b9e1dbc0e0572f8bf2faf1374c5f26aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36c80a97_c0b78d1e",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-21T14:18:01Z",
+      "side": 1,
+      "message": "Same here and below; s/the task/best effort tasks/",
+      "range": {
+        "startLine": 24,
+        "startChar": 33,
+        "endLine": 24,
+        "endChar": 41
+      },
+      "revId": "78bbba88b9e1dbc0e0572f8bf2faf1374c5f26aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b371c393_c3c9e007",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-21T14:18:01Z",
+      "side": 1,
+      "message": "@v8 folks, these examples are coming from Chromium //base. Are there better ones for v8?",
+      "revId": "78bbba88b9e1dbc0e0572f8bf2faf1374c5f26aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "166a7ccb_7ea071cb",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-21T14:18:01Z",
+      "side": 1,
+      "message": "\" or its completion is blocking a critical thread (e.g. major GC).\"",
+      "revId": "78bbba88b9e1dbc0e0572f8bf2faf1374c5f26aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0166ced5_1b2c3564",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-21T14:18:01Z",
+      "side": 1,
+      "message": "v8 doesn\u0027t have a notion of default priority AFAIK. Remove this.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 12
+      },
+      "revId": "78bbba88b9e1dbc0e0572f8bf2faf1374c5f26aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a6034d1_bb0747df",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-21T14:18:01Z",
+      "side": 1,
+      "message": ";",
+      "range": {
+        "startLine": 511,
+        "startChar": 33,
+        "endLine": 511,
+        "endChar": 34
+      },
+      "revId": "78bbba88b9e1dbc0e0572f8bf2faf1374c5f26aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
