@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/diagnostics/basic-block-profiler.h"
+#include "src/heap/heap-inl.h"
 #include "src/objects/objects-inl.h"
 #include "test/cctest/cctest.h"
 #include "test/cctest/compiler/codegen-tester.h"
@@ -13,29 +14,57 @@ namespace compiler {
 
 class BasicBlockProfilerTest : public RawMachineAssemblerTester<int32_t> {
  public:
-  BasicBlockProfilerTest()
-      : RawMachineAssemblerTester<int32_t>(MachineType::Int32()) {
+  enum class ProfileMode {
+    kCppObject,
+    kJSHeapObject,
+  };
+
+  explicit BasicBlockProfilerTest(ProfileMode mode)
+      : RawMachineAssemblerTester<int32_t>(MachineType::Int32()), mode_(mode) {
     FLAG_turbo_profiling = true;
   }
 
-  void ResetCounts() { BasicBlockProfiler::Get()->ResetCounts(); }
+  void ResetCounts() { BasicBlockProfiler::Get()->ResetCounts(isolate()); }
 
   void Expect(size_t size, uint32_t* expected) {
-    const BasicBlockProfiler::DataList* l =
-        BasicBlockProfiler::Get()->data_list();
-    CHECK_NE(0, static_cast<int>(l->size()));
-    const BasicBlockProfiler::Data* data = l->back();
+    if (mode_ == ProfileMode::kJSHeapObject) {
+      Handle<ArrayList> list(isolate()->heap()->basic_block_profiling_data(),
+                             isolate());
+      CHECK_NE(0, static_cast<int>(list->Length()));
+      Handle<Object> entry(list->Get(list->Length() - 1), isolate());
+      CHECK(entry->IsBasicBlockProfilingData());
+      BasicBlockProfiler::Data data(
+          Handle<BasicBlockProfilingData>::cast(entry), isolate());
+      Expect(size, expected, &data);
+    } else {
+      const BasicBlockProfiler::DataList* l =
+          BasicBlockProfiler::Get()->data_list();
+      CHECK_NE(0, static_cast<int>(l->size()));
+      const BasicBlockProfiler::Data* data = l->back().get();
+      Expect(size, expected, data);
+    }
+  }
+
+ protected:
+  Isolate* IsolateForOptimizedCompilationInfo() override {
+    return mode_ == ProfileMode::kJSHeapObject ? isolate() : nullptr;
+  }
+
+ private:
+  void Expect(size_t size, uint32_t* expected,
+              const BasicBlockProfiler::Data* data) {
     CHECK_EQ(static_cast<int>(size), static_cast<int>(data->n_blocks()));
     const uint32_t* counts = data->counts();
     for (size_t i = 0; i < size; ++i) {
       CHECK_EQ(static_cast<int>(expected[i]), static_cast<int>(counts[i]));
     }
   }
+
+  ProfileMode mode_;
 };
 
-
-TEST(ProfileDiamond) {
-  BasicBlockProfilerTest m;
+void ProfileDiamond(BasicBlockProfilerTest::ProfileMode mode) {
+  BasicBlockProfilerTest m(mode);
 
   RawMachineLabel blocka, blockb, end;
   m.Branch(m.Parameter(0), &blocka, &blockb);
@@ -72,10 +101,15 @@ TEST(ProfileDiamond) {
     m.Expect(arraysize(expected), expected);
   }
 }
+TEST(ProfileDiamondOnJSHeap) {
+  ProfileDiamond(BasicBlockProfilerTest::ProfileMode::kJSHeapObject);
+}
+TEST(ProfileDiamondInCppObject) {
+  ProfileDiamond(BasicBlockProfilerTest::ProfileMode::kCppObject);
+}
 
-
-TEST(ProfileLoop) {
-  BasicBlockProfilerTest m;
+void ProfileLoop(BasicBlockProfilerTest::ProfileMode mode) {
+  BasicBlockProfilerTest m(mode);
 
   RawMachineLabel header, body, end;
   Node* one = m.Int32Constant(1);
@@ -105,6 +139,12 @@ TEST(ProfileLoop) {
     uint32_t expected[] = {1, runs[i] + 1, runs[i], runs[i], 1, 1};
     m.Expect(arraysize(expected), expected);
   }
+}
+TEST(ProfileLoopOnJSHeap) {
+  ProfileLoop(BasicBlockProfilerTest::ProfileMode::kJSHeapObject);
+}
+TEST(ProfileLoopInCppObject) {
+  ProfileLoop(BasicBlockProfilerTest::ProfileMode::kCppObject);
 }
 
 }  // namespace compiler
