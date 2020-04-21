@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4413fc7_1cb53fcb",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 5240,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-21T09:10:27Z",
+      "side": 1,
+      "message": "Deferred labels are slow.. Is the HeapNumber case expected to be very uncommon? Otherwise I\u0027d remove the kDeferred annotation.",
+      "revId": "980345dc2fe0ff1a57100f2430b21d83133ccc16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d055c8d5_116a728b",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 5500,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-21T09:10:27Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "980345dc2fe0ff1a57100f2430b21d83133ccc16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec2cd678_8f8b361d",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 2414,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-21T09:10:27Z",
+      "side": 1,
+      "message": "nit: I\u0027d remove the comment, it just repeats the function name.",
+      "revId": "980345dc2fe0ff1a57100f2430b21d83133ccc16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aec07a71_bc4b6159",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 2431,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-21T09:10:27Z",
+      "side": 1,
+      "message": "Please use TNode and not SloppyTNode for new code, same below.",
+      "revId": "980345dc2fe0ff1a57100f2430b21d83133ccc16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36fa7375_4c374c33",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 2432,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-21T09:10:27Z",
+      "side": 1,
+      "message": "TNode\u003cHeapObject\u003e would exclude smis based on the type.",
+      "range": {
+        "startLine": 2432,
+        "startChar": 48,
+        "endLine": 2432,
+        "endChar": 61
+      },
+      "revId": "980345dc2fe0ff1a57100f2430b21d83133ccc16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
