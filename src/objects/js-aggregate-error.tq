@@ -7,7 +7,7 @@
 @generateCppClass
 extern class JSAggregateError extends JSObject {
   // Only Undefined during AggregateError object creation.
-  errors: JSAny|Undefined;
+  errors: FixedArray|Undefined;
 }
 
 namespace error {
@@ -34,7 +34,8 @@ namespace error {
 
     // 4. Let errorsList be ? IterableToList(errors).
     const errors: JSAny = arguments.length > 0 ? arguments[0] : Undefined;
-    const errorsArray = iterator::IterableToListWithSymbolLookup(errors);
+    const errorsArray =
+        iterator::IterableToFixedArrayWithSymbolLookupSlow(errors);
 
     // 5. Set O.[[AggregateErrors]] to errorsList.
     obj.errors = errorsArray;
@@ -54,8 +55,7 @@ namespace error {
     // 5. Return ! CreateArrayFromList(E.[[AggregateErrors]]).
     typeswitch (receiver) {
       case (receiver: JSAggregateError): {
-        return CloneFastJSArrayFillingHoles(
-            context, UnsafeCast<JSArray>(receiver.errors));
+        return FixedArrayToJSArray(UnsafeCast<FixedArray>(receiver.errors));
       }
       case (Object): {
         ThrowTypeError(
