@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "47f5c46d_e09f097d",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-04-21T16:23:52Z",
+      "side": 1,
+      "message": "Done. I remove it now in this CL.",
+      "parentUuid": "27df9047_1d0733d9",
+      "revId": "25b83fb59fd99aac3853580923bec23b6138fab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adb323f6_0e3eab5c",
         "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a20f06f3_cca28ada",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-04-21T16:23:52Z",
+      "side": 1,
+      "message": "Thanks for noticing this. I think it is guaranteed at the moment that result is not one of these registers, but that may change in the future. I adjusted the code to make sure result is unique.",
+      "parentUuid": "adb323f6_0e3eab5c",
+      "revId": "25b83fb59fd99aac3853580923bec23b6138fab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36f80965_77b7d73e",
         "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
         "patchSetId": 4
@@ -50,6 +86,24 @@
       "revId": "25b83fb59fd99aac3853580923bec23b6138fab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29d0ca59_5751e33c",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-04-21T16:23:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36f80965_77b7d73e",
+      "revId": "25b83fb59fd99aac3853580923bec23b6138fab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
