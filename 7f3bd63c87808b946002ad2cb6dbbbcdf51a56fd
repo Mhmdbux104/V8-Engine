@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f86a2af2_0931d175",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5408,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-04-21T14:55:38Z",
+      "side": 1,
+      "message": "Oh dear, this is calling `static inline int Bit(Instr instr, int nr) { return (instr \u003e\u003e nr) \u0026 1; }` from https://source.chromium.org/chromium/chromium/src/+/master:v8/src/codegen/arm/constants-arm.h;l\u003d466;drc\u003d64e07f7da5ace185e7b5a7c270578a48d9216e63 isn\u0027t it? Nice catch! I wonder if we can remove those static methods, to try and prevent this sort of bugs.\n\nI checked the encoding, it looks good to me.",
+      "revId": "7f3bd63c87808b946002ad2cb6dbbbcdf51a56fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
