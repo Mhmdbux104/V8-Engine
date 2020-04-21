@@ -363,7 +363,7 @@ F FUNCTION_CAST(Address addr) {
 
 // The Strict Mode (ECMA-262 5th edition, 4.2.2).
 
-enum class LanguageMode : bool { kSloppy, kStrict };
+enum class LanguageMode : uint8_t { kSloppy, kStrict };
 static const size_t LanguageModeSize = 2;
 
 inline size_t hash_value(LanguageMode mode) {
@@ -837,7 +837,7 @@ enum NativesFlag { NOT_NATIVES_CODE, EXTENSION_CODE, INSPECTOR_CODE };
 
 // ParseRestriction is used to restrict the set of valid statements in a
 // unit of compilation.  Restriction violations cause a syntax error.
-enum ParseRestriction {
+enum ParseRestriction : uint8_t {
   NO_PARSE_RESTRICTION,         // All expressions are allowed.
   ONLY_SINGLE_FUNCTION_LITERAL  // Only a single FunctionLiteral expression.
 };
