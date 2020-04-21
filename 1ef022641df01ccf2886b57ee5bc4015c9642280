@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d3406780_d8057bf8",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-04-21T15:25:59Z",
+      "side": 1,
+      "message": "\u003e I guess this is referring to use_info? If so, can we update the comment please.\nYes, done (will upload patchset after resolving this comment).\n\n\u003e Probably it\u0027s best to keep this comment with the original (untemplated) EnqueueInput.\nDo you mean just for the untemplated one? Why not for the templated specialization as well? Would the comment disappear once we template all uses?\n\n\u003e I would find it useful if you could add a one line comment on top of the templated version expressing that this is the EnqueueInput for RETYPE and LOWER and that there is a specialization for PROPAGATE.\nI am not sure about adding something like this since the static_assert implies it. Do you think adds more information that clutter? I could be thinking from the point of view of someone that has been working with the file a lot recently.\nI don\u0027t have strong opinions either way.",
+      "parentUuid": "674ed72f_5bcc41d0",
+      "range": {
+        "startLine": 671,
+        "startChar": 48,
+        "endLine": 671,
+        "endChar": 51
+      },
+      "revId": "1ef022641df01ccf2886b57ee5bc4015c9642280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f4dae74_59fde100",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2020-04-21T15:08:36Z",
       "side": 1,
       "message": "This is outdated as well.",
+      "range": {
+        "startLine": 895,
+        "startChar": 0,
+        "endLine": 898,
+        "endChar": 23
+      },
+      "revId": "1ef022641df01ccf2886b57ee5bc4015c9642280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8b5e6e9_930539ae",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-04-21T15:25:59Z",
+      "side": 1,
+      "message": "By this do you mean to move it toward the template specializations?",
+      "parentUuid": "2f4dae74_59fde100",
       "range": {
         "startLine": 895,
         "startChar": 0,
@@ -68,6 +116,30 @@
       "revId": "1ef022641df01ccf2886b57ee5bc4015c9642280",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6ff7305_399598ed",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-04-21T15:25:59Z",
+      "side": 1,
+      "message": "This is done in a following CL via templates using static constexpr bool (pt. 4 https://chromium-review.googlesource.com/c/v8/v8/+/2135638)",
+      "parentUuid": "24141b4f_ac8cc189",
+      "range": {
+        "startLine": 945,
+        "startChar": 8,
+        "endLine": 945,
+        "endChar": 15
+      },
+      "revId": "1ef022641df01ccf2886b57ee5bc4015c9642280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
