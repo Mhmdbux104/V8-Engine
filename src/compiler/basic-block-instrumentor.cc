@@ -37,16 +37,16 @@ static NodeVector::iterator FindInsertionPoint(BasicBlock* block) {
   return i;
 }
 
-
 // TODO(dcarney): need to mark code as non-serializable.
 static const Operator* PointerConstant(CommonOperatorBuilder* common,
-                                       intptr_t ptr) {
+                                       const void* ptr) {
+  intptr_t ptr_as_int = reinterpret_cast<intptr_t>(ptr);
   return kSystemPointerSize == 8
-             ? common->Int64Constant(ptr)
-             : common->Int32Constant(static_cast<int32_t>(ptr));
+             ? common->Int64Constant(ptr_as_int)
+             : common->Int32Constant(static_cast<int32_t>(ptr_as_int));
 }
 
-BasicBlockProfiler::Data* BasicBlockInstrumentor::Instrument(
+std::unique_ptr<BasicBlockProfiler::Data> BasicBlockInstrumentor::Instrument(
     OptimizedCompilationInfo* info, Graph* graph, Schedule* schedule,
     Isolate* isolate) {
   // Basic block profiling disables concurrent compilation, so handle deref is
@@ -54,8 +54,9 @@ BasicBlockProfiler::Data* BasicBlockInstrumentor::Instrument(
   AllowHandleDereference allow_handle_dereference;
   // Skip the exit block in profiles, since the register allocator can't handle
   // it and entry into it means falling off the end of the function anyway.
-  size_t n_blocks = static_cast<size_t>(schedule->RpoBlockCount()) - 1;
-  BasicBlockProfiler::Data* data = BasicBlockProfiler::Get()->NewData(n_blocks);
+  size_t n_blocks = schedule->RpoBlockCount() - 1;
+  std::unique_ptr<BasicBlockProfiler::Data> data =
+      std::make_unique<BasicBlockProfiler::Data>(n_blocks);
   // Set the function name.
   data->SetFunctionName(info->GetDebugName());
   // Capture the schedule string before instrumentation.
@@ -64,32 +65,63 @@ BasicBlockProfiler::Data* BasicBlockInstrumentor::Instrument(
     os << *schedule;
     data->SetSchedule(&os);
   }
+  // Check whether we should write counts to a JS heap object or to the
+  // BasicBlockProfiler::Data directly.
+  bool on_heap_counters = !info->profiling_data().is_null();
   // Add the increment instructions to the start of every block.
   CommonOperatorBuilder common(graph->zone());
-  Node* zero = graph->NewNode(common.Int32Constant(0));
-  Node* one = graph->NewNode(common.Int32Constant(1));
   MachineOperatorBuilder machine(graph->zone());
+  Node* profiling_data = nullptr;
+  Node* offset_to_counters_array = nullptr;
+  Node* counters_array = nullptr;
+  if (on_heap_counters) {
+    profiling_data =
+        graph->NewNode(common.HeapConstant(info->profiling_data()));
+    offset_to_counters_array = graph->NewNode(common.Int32Constant(
+        BasicBlockProfilingData::kCountsOffset - kHeapObjectTag));
+    counters_array = graph->NewNode(machine.Load(MachineType::TaggedPointer()),
+                                    profiling_data, offset_to_counters_array,
+                                    graph->start(), graph->start());
+  } else {
+    counters_array = graph->NewNode(PointerConstant(&common, data->counts()));
+  }
+  Node* one = graph->NewNode(common.Int32Constant(1));
   BasicBlockVector* blocks = schedule->rpo_order();
   size_t block_number = 0;
   for (BasicBlockVector::iterator it = blocks->begin(); block_number < n_blocks;
        ++it, ++block_number) {
     BasicBlock* block = (*it);
     data->SetBlockRpoNumber(block_number, block->rpo_number());
-    // TODO(dcarney): wire effect and control deps for load and store.
+    // It is unnecessary to wire effect and control deps for load and store
+    // since this happens after scheduling.
     // Construct increment operation.
-    Node* base = graph->NewNode(
-        PointerConstant(&common, data->GetCounterAddress(block_number)));
-    Node* load = graph->NewNode(machine.Load(MachineType::Uint32()), base, zero,
-                                graph->start(), graph->start());
+    int offset_to_counter_value = static_cast<int>(block_number) * kInt32Size;
+    if (on_heap_counters) {
+      offset_to_counter_value += ByteArray::kHeaderSize - kHeapObjectTag;
+    }
+    Node* offset_to_counter =
+        graph->NewNode(common.Int32Constant(offset_to_counter_value));
+    Node* load =
+        graph->NewNode(machine.Load(MachineType::Uint32()), counters_array,
+                       offset_to_counter, graph->start(), graph->start());
     Node* inc = graph->NewNode(machine.Int32Add(), load, one);
-    Node* store =
-        graph->NewNode(machine.Store(StoreRepresentation(
-                           MachineRepresentation::kWord32, kNoWriteBarrier)),
-                       base, zero, inc, graph->start(), graph->start());
+    Node* store = graph->NewNode(
+        machine.Store(StoreRepresentation(MachineRepresentation::kWord32,
+                                          kNoWriteBarrier)),
+        counters_array, offset_to_counter, inc, graph->start(), graph->start());
     // Insert the new nodes.
-    static const int kArraySize = 6;
-    Node* to_insert[kArraySize] = {zero, one, base, load, inc, store};
-    int insertion_start = block_number == 0 ? 0 : 2;
+    static const int kArraySize = 8;
+    Node* to_insert[kArraySize] = {profiling_data,
+                                   offset_to_counters_array,
+                                   counters_array,
+                                   one,
+                                   offset_to_counter,
+                                   load,
+                                   inc,
+                                   store};
+    // The first two Nodes are only used in on_heap_counters mode, and the next
+    // two are constant across all blocks.
+    int insertion_start = block_number == 0 ? (on_heap_counters ? 0 : 2) : 4;
     NodeVector::iterator insertion_point = FindInsertionPoint(block);
     block->InsertNodes(insertion_point, &to_insert[insertion_start],
                        &to_insert[kArraySize]);

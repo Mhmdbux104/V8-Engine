@@ -36,15 +36,27 @@ OptimizedCompilationInfo::OptimizedCompilationInfo(
   }
 
   SetTracingFlags(shared->PassesFilter(FLAG_trace_turbo_filter));
+
+  if (FLAG_turbo_profiling) {
+    AllocateProfilingData(isolate);
+  }
 }
 
 OptimizedCompilationInfo::OptimizedCompilationInfo(
-    Vector<const char> debug_name, Zone* zone, Code::Kind code_kind)
+    Vector<const char> debug_name, Zone* zone, Code::Kind code_kind,
+    Isolate* isolate)
     : OptimizedCompilationInfo(code_kind, zone) {
   debug_name_ = debug_name;
 
   SetTracingFlags(
       PassesFilter(debug_name, CStrVector(FLAG_trace_turbo_filter)));
+
+  // Wasm doesn't have an Isolate* available, and tests may or may not provide
+  // one. Profiling is still possible in that case, but it uses C++ struct
+  // outside the JS heap and thus doesn't support snapshotting.
+  if (FLAG_turbo_profiling && isolate) {
+    AllocateProfilingData(isolate);
+  }
 }
 
 OptimizedCompilationInfo::OptimizedCompilationInfo(Code::Kind code_kind,
@@ -118,13 +130,16 @@ void OptimizedCompilationInfo::set_deferred_handles(
 
 void OptimizedCompilationInfo::ReopenHandlesInNewHandleScope(Isolate* isolate) {
   if (!shared_info_.is_null()) {
-    shared_info_ = Handle<SharedFunctionInfo>(*shared_info_, isolate);
+    shared_info_ = handle(*shared_info_, isolate);
   }
   if (!bytecode_array_.is_null()) {
-    bytecode_array_ = Handle<BytecodeArray>(*bytecode_array_, isolate);
+    bytecode_array_ = handle(*bytecode_array_, isolate);
   }
   if (!closure_.is_null()) {
-    closure_ = Handle<JSFunction>(*closure_, isolate);
+    closure_ = handle(*closure_, isolate);
+  }
+  if (!profiling_data_.is_null()) {
+    profiling_data_ = handle(*profiling_data_, isolate);
   }
   DCHECK(code_.is_null());
 }
@@ -241,6 +256,15 @@ OptimizedCompilationInfo::InlinedFunctionHolder::InlinedFunctionHolder(
   position.position = pos;
   // initialized when generating the deoptimization literals
   position.inlined_function_id = DeoptimizationData::kNotInlinedIndex;
+}
+
+void OptimizedCompilationInfo::AllocateProfilingData(Isolate* isolate) {
+  Handle<String> empty_string = ReadOnlyRoots(isolate).empty_string_handle();
+  Handle<ByteArray> empty_byte_array =
+      ReadOnlyRoots(isolate).empty_byte_array_handle();
+  profiling_data_ = isolate->factory()->NewBasicBlockProfilingData(
+      empty_byte_array, empty_byte_array, empty_string, empty_string,
+      empty_string, AllocationType::kOld);
 }
 
 }  // namespace internal
