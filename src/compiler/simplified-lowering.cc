@@ -1658,7 +1658,9 @@ class RepresentationSelector {
         VisitBinop(node, UseInfo::TruncatingWord32(),
                    MachineRepresentation::kWord32);
         if (lower()) {
-          CheckBoundsParameters::Mode mode = p.mode();
+          // XXX typed-optimization should change flag (both dimensions)
+          CheckBoundsFlags flags =
+              p.flags().without(CheckBoundsFlag::kTryConvertString);
           if (lowering->poisoning_level_ ==
                   PoisoningMitigationLevel::kDontPoison &&
               (index_type.IsNone() || length_type.IsNone() ||
@@ -1666,22 +1668,33 @@ class RepresentationSelector {
                 index_type.Max() < length_type.Min()))) {
             // The bounds check is redundant if we already know that
             // the index is within the bounds of [0.0, length[.
-            mode = CheckBoundsParameters::kAbortOnOutOfBounds;
+            flags = flags & CheckBoundsFlag::kAbortOnOutOfBounds;
           }
           NodeProperties::ChangeOp(
-              node, simplified()->CheckedUint32Bounds(feedback, mode));
+              node, simplified()->CheckedUint32Bounds(feedback, flags));
         }
-      } else {
+      } else if (p.flags() & CheckBoundsFlag::kTryConvertString) {
         VisitBinop(node, UseInfo::CheckedTaggedAsArrayIndex(feedback),
                    UseInfo::Word(), MachineType::PointerRepresentation());
         if (lower()) {
+          CheckBoundsFlags flags =
+              p.flags().without(CheckBoundsFlag::kTryConvertString);
           if (jsgraph_->machine()->Is64()) {
             NodeProperties::ChangeOp(
-                node, simplified()->CheckedUint64Bounds(feedback, p.mode()));
+                node, simplified()->CheckedUint64Bounds(feedback, flags));
           } else {
             NodeProperties::ChangeOp(
-                node, simplified()->CheckedUint32Bounds(feedback, p.mode()));
+                node, simplified()->CheckedUint32Bounds(feedback, flags));
           }
+        }
+      } else {
+        DCHECK(!(p.flags() & CheckBoundsFlag::kTryConvertString));
+        VisitBinop(node,
+                   UseInfo::CheckedSigned32AsWord32(kIdentifyZeros, feedback),
+                   UseInfo::Word(), MachineRepresentation::kWord32);
+        if (lower()) {
+          NodeProperties::ChangeOp(
+              node, simplified()->CheckedUint32Bounds(feedback, p.flags()));
         }
       }
     } else {
@@ -1691,7 +1704,9 @@ class RepresentationSelector {
                  UseInfo::Word64(), MachineRepresentation::kWord64);
       if (lower()) {
         NodeProperties::ChangeOp(
-            node, simplified()->CheckedUint64Bounds(feedback, p.mode()));
+            node, simplified()->CheckedUint64Bounds(
+                      feedback,
+                      p.flags().without(CheckBoundsFlag::kTryConvertString)));
       }
     }
   }
