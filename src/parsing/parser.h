@@ -196,13 +196,6 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
     Mode old_mode_;
   };
 
-  // Runtime encoding of different completion modes.
-  enum CompletionKind {
-    kNormalCompletion,
-    kThrowCompletion,
-    kAbruptCompletion
-  };
-
   Variable* NewTemporary(const AstRawString* name) {
     return scope()->NewTemporary(name);
   }
