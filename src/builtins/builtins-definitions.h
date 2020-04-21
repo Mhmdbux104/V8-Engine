@@ -574,7 +574,9 @@ namespace internal {
   /* IterableToList */                                                         \
   /* ES #sec-iterabletolist */                                                 \
   TFS(IterableToList, kIterable, kIteratorFn)                                  \
+  TFS(IterableToFixedCOWArray, kIterable, kIteratorFn)                         \
   TFS(IterableToListWithSymbolLookup, kIterable)                               \
+  TFS(IterableToFixedCOWArrayWithSymbolLookupSlow, kIterable)                  \
   TFS(IterableToListMayPreserveHoles, kIterable, kIteratorFn)                  \
   TFS(IterableToFixedArrayForWasm, kIterable, kExpectedLength)                 \
                                                                                \

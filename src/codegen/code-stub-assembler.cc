@@ -4046,6 +4046,11 @@ TNode<FixedArray> CodeStubAssembler::ExtractToFixedArray(
   TVARIABLE(FixedArrayBase, var_result);
   TVARIABLE(Map, var_target_map, source_map);
 
+  if (extract_flags & ExtractFixedArrayFlag::kMakeTargetCOW) {
+    CSA_ASSERT(this, IsFixedArrayMap(source_map));
+    var_target_map = FixedCOWArrayMapConstant();
+  }
+
   Label done(this, {&var_result}), is_cow(this),
       new_space_check(this, {&var_target_map});
 
@@ -4058,8 +4063,8 @@ TNode<FixedArray> CodeStubAssembler::ExtractToFixedArray(
     Goto(&new_space_check);
   } else {
     CSA_ASSERT(this, Word32BinaryNot(IsFixedDoubleArrayMap(source_map)));
-    Branch(TaggedEqual(var_target_map.value(), FixedCOWArrayMapConstant()),
-           &is_cow, &new_space_check);
+    Branch(TaggedEqual(source_map, FixedCOWArrayMapConstant()), &is_cow,
+           &new_space_check);
 
     BIND(&is_cow);
     {

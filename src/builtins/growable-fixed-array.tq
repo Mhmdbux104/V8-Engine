@@ -44,3 +44,12 @@ namespace growable_fixed_array {
     return GrowableFixedArray{array: kEmptyFixedArray, capacity: 0, length: 0};
   }
 }
+
+macro FixedArrayToJSArray(implicit context: Context)(array: FixedArray):
+    JSArray {
+  const nativeContext: NativeContext = LoadNativeContext(context);
+  const map: Map =
+      LoadJSArrayElementsMap(ElementsKind::PACKED_ELEMENTS, nativeContext);
+  const lengthSmi = Convert<Smi>(array.length);
+  return AllocateJSArray(map, array, lengthSmi);
+}
