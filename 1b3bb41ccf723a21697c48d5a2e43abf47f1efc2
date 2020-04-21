@@ -16,6 +16,24 @@
       "revId": "1b3bb41ccf723a21697c48d5a2e43abf47f1efc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17cdec1e_499d4743",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-21T11:00:09Z",
+      "side": 1,
+      "message": "I was thinking that too, but the no-args constructor is used exactly once, and that\u0027s in a place where it\u0027s initialised two lines down with an if deciding between one of two of the static constructors below. So it\u0027s kind of like an \u0027int\u0027 default constructor, in the sense that it\u0027s undefined what the default value is. I\u0027m ok with those semantics, but can change them if you like.",
+      "parentUuid": "854c396d_ad161f6b",
+      "revId": "1b3bb41ccf723a21697c48d5a2e43abf47f1efc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
