@@ -715,6 +715,10 @@ void InstructionSelector::VisitWord32PairSar(Node* node) {
 }
 
 void InstructionSelector::VisitWord32Ror(Node* node) {
+  // VisitRRO(this, kMipsRor, node);
+}
+
+void InstructionSelector::VisitWord32Ror(Node* node) {
   VisitRRO(this, kMipsRor, node);
 }
 

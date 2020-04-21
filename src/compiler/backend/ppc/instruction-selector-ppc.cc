@@ -894,10 +894,18 @@ void InstructionSelector::VisitWord32Ror(Node* node) {
   VisitRRO(this, kPPC_RotRight32, node, kShift32Imm);
 }
 
+void InstructionSelector::VisitWord32Rol(Node* node) {
+  VisitRRO(this, kPPC_RotLeft32, node, kShift32Imm);
+}
+
 #if V8_TARGET_ARCH_PPC64
 // TODO(mbrandy): Absorb logical-and into rldic?
 void InstructionSelector::VisitWord64Ror(Node* node) {
   VisitRRO(this, kPPC_RotRight64, node, kShift64Imm);
+}
+
+void InstructionSelector::VisitWord64Rol(Node* node) {
+  VisitRRO(this, kPPC_RotLeft64, node, kShift64Imm);
 }
 #endif
 

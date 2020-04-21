@@ -29,6 +29,8 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kPPC_ShiftRightAlgPair:
     case kPPC_RotRight32:
     case kPPC_RotRight64:
+    case kPPC_RotLeft32:
+    case kPPC_RotLeft64:
     case kPPC_Not:
     case kPPC_RotLeftAndMask32:
     case kPPC_RotLeftAndClear64:
