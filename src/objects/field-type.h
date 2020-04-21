@@ -39,8 +39,7 @@ class FieldType : public Object {
   bool IsAny() const { return *this == Any(); }
   bool NowStable() const;
   bool NowIs(FieldType other) const;
-  bool NowIs(Handle<FieldType> other) const;
-
+  V8_EXPORT_PRIVATE bool NowIs(Handle<FieldType> other) const;
   V8_EXPORT_PRIVATE void PrintTo(std::ostream& os) const;
 
  private:
