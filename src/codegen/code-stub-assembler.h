@@ -2197,7 +2197,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     kDontCopyCOW = 4,
     kNewSpaceAllocationOnly = 8,
     kAllFixedArrays = kFixedArrays | kFixedDoubleArrays,
-    kAllFixedArraysDontCopyCOW = kAllFixedArrays | kDontCopyCOW
+    kAllFixedArraysDontCopyCOW = kAllFixedArrays | kDontCopyCOW,
+    kMakeTargetCOW = 16
   };
 
   using ExtractFixedArrayFlags = base::Flags<ExtractFixedArrayFlag>;

@@ -4,6 +4,7 @@
 
 #include "src/builtins/growable-fixed-array-gen.h"
 
+#include "src/codegen/code-stub-assembler.h"
 #include "src/compiler/code-assembler.h"
 
 namespace v8 {
@@ -77,7 +78,8 @@ TNode<IntPtrT> GrowableFixedArray::NewCapacity(
 }
 
 TNode<FixedArray> GrowableFixedArray::ResizeFixedArray(
-    const TNode<IntPtrT> element_count, const TNode<IntPtrT> new_capacity) {
+    const TNode<IntPtrT> element_count, const TNode<IntPtrT> new_capacity,
+    bool make_new_array_cow) {
   CSA_ASSERT(this, IntPtrGreaterThanOrEqual(element_count, IntPtrConstant(0)));
   CSA_ASSERT(this, IntPtrGreaterThanOrEqual(new_capacity, IntPtrConstant(0)));
   CSA_ASSERT(this, IntPtrGreaterThanOrEqual(new_capacity, element_count));
@@ -86,6 +88,10 @@ TNode<FixedArray> GrowableFixedArray::ResizeFixedArray(
 
   CodeStubAssembler::ExtractFixedArrayFlags flags;
   flags |= CodeStubAssembler::ExtractFixedArrayFlag::kFixedArrays;
+  if (make_new_array_cow) {
+    flags |= CodeStubAssembler::ExtractFixedArrayFlag::kMakeTargetCOW;
+  }
+
   TNode<FixedArray> to_array = CAST(ExtractFixedArray(
       from_array, nullptr, element_count, new_capacity, flags));
 
