@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "54f44af6_203f03a5",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-04-21T15:45:34Z",
+      "side": 1,
+      "message": "I\u0027m okay with keeping the comment with both functions as long as the comment reflects what the function is doing. I like to have a comment, because the static_assert only tells you that this should only be called with RETYPE and LOWER and it\u0027s not obvious right away that there is another implementation for PROPAGATE (at least when I was reading the code for the first time I was wondering where it is), so I think having a 1-line comment here helps that this is for RETYPE and LOWER and that PROPAGATE has special handling.",
+      "parentUuid": "d3406780_d8057bf8",
+      "range": {
+        "startLine": 671,
+        "startChar": 48,
+        "endLine": 671,
+        "endChar": 51
+      },
+      "revId": "1ef022641df01ccf2886b57ee5bc4015c9642280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f4dae74_59fde100",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 5
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "By this do you mean to move it toward the template specializations?",
       "parentUuid": "2f4dae74_59fde100",
+      "range": {
+        "startLine": 895,
+        "startChar": 0,
+        "endLine": 898,
+        "endChar": 23
+      },
+      "revId": "1ef022641df01ccf2886b57ee5bc4015c9642280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b201dd8_4a81b7ed",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-04-21T15:45:34Z",
+      "side": 1,
+      "message": "I guess that\u0027s more useful. At least I feel the comment does not fit here, since it describes a lot of stuff, none of which this function is actually doing :)",
+      "parentUuid": "a8b5e6e9_930539ae",
       "range": {
         "startLine": 895,
         "startChar": 0,
