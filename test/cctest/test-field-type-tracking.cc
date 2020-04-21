@@ -31,11 +31,9 @@ namespace test_field_type_tracking {
 // and observed transitions caused generalization of all fields).
 const bool IS_PROTO_TRANS_ISSUE_FIXED = false;
 
-
 // TODO(ishell): fix this once TransitionToAccessorProperty is able to always
 // keep map in fast mode.
 const bool IS_ACCESSOR_FIELD_SUPPORTED = false;
-
 
 // Number of properties used in the tests.
 const int kPropCount = 7;
@@ -606,6 +604,24 @@ Handle<Code> CreateDummyOptimizedCode(Isolate* isolate) {
       .Build();
 }
 
+static std::vector<DependentCode::DependencyGroup> FindAllDependencyGroups(
+    const CRFTData& from, const CRFTData& expected) {
+  std::vector<DependentCode::DependencyGroup> groups;
+  if (!from.type->Equals(*expected.type)) {
+    groups.push_back(DependentCode::kFieldTypeGroup);
+  }
+
+  if (!from.representation.Equals(expected.representation)) {
+    groups.push_back(DependentCode::kFieldRepresentationGroup);
+  }
+
+  if (from.constness != expected.constness) {
+    groups.push_back(DependentCode::kFieldConstGroup);
+  }
+
+  return groups;
+}
+
 // This test ensures that field generalization at |property_index| is done
 // correctly independently of the fact that the |map| is detached from
 // transition tree or not.
@@ -621,7 +637,8 @@ Handle<Code> CreateDummyOptimizedCode(Isolate* isolate) {
 void TestGeneralizeField(int detach_property_at_index, int property_index,
                          const CRFTData& from, const CRFTData& to,
                          const CRFTData& expected, bool expected_deprecation,
-                         bool expected_field_owner_dependency) {
+                         bool expected_field_owner_dependency,
+                         DependentCode::DependencyGroup group) {
   Isolate* isolate = CcTest::i_isolate();
   Handle<FieldType> any_type = FieldType::Any(isolate);
 
@@ -672,8 +689,7 @@ void TestGeneralizeField(int detach_property_at_index, int property_index,
   Handle<Map> field_owner(
       map->FindFieldOwner(isolate, InternalIndex(property_index)), isolate);
   DependentCode::InstallDependency(isolate, MaybeObjectHandle::Weak(code),
-                                   field_owner,
-                                   DependentCode::kFieldOwnerGroup);
+                                   field_owner, group);
   CHECK(!code->marked_for_deoptimization());
 
   // Create new maps by generalizing representation of propX field.
@@ -725,6 +741,19 @@ void TestGeneralizeField(int detach_property_at_index, int property_index,
   Handle<Map> updated_map = Map::Update(isolate, map);
   CHECK_EQ(*new_map, *updated_map);
   CheckMigrationTarget(isolate, *map, *updated_map);
+}
+
+void TestGeneralizeField(int detach_property_at_index, int property_index,
+                         const CRFTData& from, const CRFTData& to,
+                         const CRFTData& expected, bool expected_deprecation,
+                         bool expected_field_owner_dependency) {
+  std::vector<DependentCode::DependencyGroup> groups =
+      FindAllDependencyGroups(from, expected);
+  for (auto& group : groups) {
+    TestGeneralizeField(detach_property_at_index, property_index, from, to,
+                        expected, expected_deprecation,
+                        expected_field_owner_dependency, group);
+  }
 }
 
 void TestGeneralizeField(const CRFTData& from, const CRFTData& to,
@@ -1002,7 +1031,6 @@ TEST(GeneralizeFieldWithAccessorProperties) {
   }
 }
 
-
 ////////////////////////////////////////////////////////////////////////////////
 // A set of tests for attribute reconfiguration case.
 //
@@ -1019,7 +1047,8 @@ namespace {
 // where "p2A" and "p2B" differ only in the attributes.
 //
 void TestReconfigureDataFieldAttribute_GeneralizeField(
-    const CRFTData& from, const CRFTData& to, const CRFTData& expected) {
+    const CRFTData& from, const CRFTData& to, const CRFTData& expected,
+    DependentCode::DependencyGroup group) {
   Isolate* isolate = CcTest::i_isolate();
 
   Expectations expectations(isolate);
@@ -1034,7 +1063,6 @@ void TestReconfigureDataFieldAttribute_GeneralizeField(
   CHECK(!map->is_deprecated());
   CHECK(map->is_stable());
   CHECK(expectations.Check(*map));
-
 
   // Create another branch in transition tree (property at index |kSplitProp|
   // has different attributes), initialize expectations.
@@ -1063,8 +1091,7 @@ void TestReconfigureDataFieldAttribute_GeneralizeField(
   Handle<Map> field_owner(
       map->FindFieldOwner(isolate, InternalIndex(kSplitProp)), isolate);
   DependentCode::InstallDependency(isolate, MaybeObjectHandle::Weak(code),
-                                   field_owner,
-                                   DependentCode::kFieldOwnerGroup);
+                                   field_owner, group);
   CHECK(!code->marked_for_deoptimization());
 
   // Reconfigure attributes of property |kSplitProp| of |map2| to NONE, which
@@ -1097,6 +1124,16 @@ void TestReconfigureDataFieldAttribute_GeneralizeField(
   CheckMigrationTarget(isolate, *map, *updated_map);
 }
 
+void TestReconfigureDataFieldAttribute_GeneralizeField(
+    const CRFTData& from, const CRFTData& to, const CRFTData& expected) {
+  std::vector<DependentCode::DependencyGroup> groups =
+      FindAllDependencyGroups(from, expected);
+  for (auto& group : groups) {
+    TestReconfigureDataFieldAttribute_GeneralizeField(from, to, expected,
+                                                      group);
+  }
+}
+
 // This test ensures that trivial field generalization (from HeapObject to
 // HeapObject) is correctly propagated from one branch of transition tree
 // (|map2|) to another (|map|).
@@ -1109,7 +1146,8 @@ void TestReconfigureDataFieldAttribute_GeneralizeField(
 //
 void TestReconfigureDataFieldAttribute_GeneralizeFieldTrivial(
     const CRFTData& from, const CRFTData& to, const CRFTData& expected,
-    bool expected_field_owner_dependency = true) {
+    bool expected_field_owner_dependency,
+    DependentCode::DependencyGroup group) {
   Isolate* isolate = CcTest::i_isolate();
 
   Expectations expectations(isolate);
@@ -1124,7 +1162,6 @@ void TestReconfigureDataFieldAttribute_GeneralizeFieldTrivial(
   CHECK(!map->is_deprecated());
   CHECK(map->is_stable());
   CHECK(expectations.Check(*map));
-
 
   // Create another branch in transition tree (property at index |kSplitProp|
   // has different attributes), initialize expectations.
@@ -1153,8 +1190,7 @@ void TestReconfigureDataFieldAttribute_GeneralizeFieldTrivial(
   Handle<Map> field_owner(
       map->FindFieldOwner(isolate, InternalIndex(kSplitProp)), isolate);
   DependentCode::InstallDependency(isolate, MaybeObjectHandle::Weak(code),
-                                   field_owner,
-                                   DependentCode::kFieldOwnerGroup);
+                                   field_owner, group);
   CHECK(!code->marked_for_deoptimization());
 
   // Reconfigure attributes of property |kSplitProp| of |map2| to NONE, which
@@ -1186,6 +1222,17 @@ void TestReconfigureDataFieldAttribute_GeneralizeFieldTrivial(
 
   Handle<Map> updated_map = Map::Update(isolate, map);
   CHECK_EQ(*new_map, *updated_map);
+}
+
+void TestReconfigureDataFieldAttribute_GeneralizeFieldTrivial(
+    const CRFTData& from, const CRFTData& to, const CRFTData& expected,
+    bool expected_field_owner_dependency = true) {
+  std::vector<DependentCode::DependencyGroup> groups =
+      FindAllDependencyGroups(from, expected);
+  for (auto& group : groups) {
+    TestReconfigureDataFieldAttribute_GeneralizeFieldTrivial(
+        from, to, expected, expected_field_owner_dependency, group);
+  }
 }
 
 }  // namespace
@@ -1364,7 +1411,6 @@ TEST(ReconfigureDataFieldAttribute_GeneralizeHeapObjectFieldToTagged) {
       {PropertyConstness::kMutable, Representation::Tagged(), any_type});
 }
 
-
 // Checks that given |map| is deprecated and that it updates to given |new_map|
 // which in turn should match expectations.
 struct CheckDeprecated {
@@ -1382,7 +1428,6 @@ struct CheckDeprecated {
     CheckMigrationTarget(isolate, *map, *updated_map);
   }
 };
-
 
 // Checks that given |map| is NOT deprecated, equals to given |new_map| and
 // matches expectations.
@@ -1402,7 +1447,6 @@ struct CheckSameMap {
     CHECK_EQ(*new_map, *updated_map);
   }
 };
-
 
 // Checks that given |map| is NOT deprecated and matches expectations.
 // |new_map| is unrelated to |map|.
@@ -1471,7 +1515,6 @@ static void TestReconfigureProperty_CustomPropertyAfterTargetMap(
   CHECK(map->is_stable());
   CHECK(expectations.Check(*map));
 
-
   // Create branch to |map1|.
   Handle<Map> map1 = map;
   Expectations expectations1 = expectations;
@@ -1487,7 +1530,6 @@ static void TestReconfigureProperty_CustomPropertyAfterTargetMap(
   CHECK(!map1->is_deprecated());
   CHECK(map1->is_stable());
   CHECK(expectations1.Check(*map1));
-
 
   // Create another branch in transition tree (property at index |kSplitProp|
   // has different attributes), initialize expectations.
@@ -1507,7 +1549,6 @@ static void TestReconfigureProperty_CustomPropertyAfterTargetMap(
   CHECK(!map2->is_deprecated());
   CHECK(map2->is_stable());
   CHECK(expectations2.Check(*map2));
-
 
   // Reconfigure attributes of property |kSplitProp| of |map2| to NONE, which
   // should generalize representations in |map1|.
@@ -1555,7 +1596,6 @@ TEST(ReconfigureDataFieldAttribute_SameDataConstantAfterTargetMap) {
   TestReconfigureProperty_CustomPropertyAfterTargetMap(&config, &checker);
 }
 
-
 TEST(ReconfigureDataFieldAttribute_DataConstantToDataFieldAfterTargetMap) {
   CcTest::InitializeVM();
   v8::HandleScope scope(CcTest::isolate());
@@ -1599,7 +1639,6 @@ TEST(ReconfigureDataFieldAttribute_DataConstantToDataFieldAfterTargetMap) {
   CheckSameMap checker;
   TestReconfigureProperty_CustomPropertyAfterTargetMap(&config, &checker);
 }
-
 
 TEST(ReconfigureDataFieldAttribute_DataConstantToAccConstantAfterTargetMap) {
   CcTest::InitializeVM();
@@ -1754,7 +1793,8 @@ namespace {
 // where "p2A" and "p2B" differ only in the representation/field type.
 //
 static void TestReconfigureElementsKind_GeneralizeFieldTrivial(
-    const CRFTData& from, const CRFTData& to, const CRFTData& expected) {
+    const CRFTData& from, const CRFTData& to, const CRFTData& expected,
+    DependentCode::DependencyGroup group) {
   Isolate* isolate = CcTest::i_isolate();
 
   Expectations expectations(isolate, PACKED_SMI_ELEMENTS);
@@ -1799,8 +1839,7 @@ static void TestReconfigureElementsKind_GeneralizeFieldTrivial(
   Handle<Map> field_owner(
       map->FindFieldOwner(isolate, InternalIndex(kDiffProp)), isolate);
   DependentCode::InstallDependency(isolate, MaybeObjectHandle::Weak(code),
-                                   field_owner,
-                                   DependentCode::kFieldOwnerGroup);
+                                   field_owner, group);
   CHECK(!code->marked_for_deoptimization());
 
   // Reconfigure elements kinds of |map2|, which should generalize
@@ -1822,8 +1861,10 @@ static void TestReconfigureElementsKind_GeneralizeFieldTrivial(
                             expected.representation, expected.type);
   CHECK(!map->is_deprecated());
   CHECK_EQ(*map, *new_map);
-  CHECK_EQ(IsGeneralizableTo(to.constness, from.constness),
-           !code->marked_for_deoptimization());
+  if (group == DependentCode::kFieldConstGroup) {
+    CHECK_EQ(IsGeneralizableTo(to.constness, from.constness),
+             !code->marked_for_deoptimization());
+  }
 
   CHECK(!new_map->is_deprecated());
   CHECK(expectations.Check(*new_map));
@@ -1839,6 +1880,16 @@ static void TestReconfigureElementsKind_GeneralizeFieldTrivial(
     Map transitioned_map =
         map2->FindElementsKindTransitionedMap(isolate, map_list);
     CHECK_EQ(*updated_map, transitioned_map);
+  }
+}
+
+static void TestReconfigureElementsKind_GeneralizeFieldTrivial(
+    const CRFTData& from, const CRFTData& to, const CRFTData& expected) {
+  std::vector<DependentCode::DependencyGroup> groups =
+      FindAllDependencyGroups(from, expected);
+  for (auto& group : groups) {
+    TestReconfigureElementsKind_GeneralizeFieldTrivial(from, to, expected,
+                                                       group);
   }
 }
 
@@ -2287,7 +2338,6 @@ TEST(ElementsKindTransitionFromMapOwningDescriptor) {
         FLAG_unbox_double_fields || !FLAG_modify_field_representation_inplace);
   }
 }
-
 
 TEST(ElementsKindTransitionFromMapNotOwningDescriptor) {
   CcTest::InitializeVM();
