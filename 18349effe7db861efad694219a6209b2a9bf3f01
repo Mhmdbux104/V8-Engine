@@ -19,6 +19,103 @@
     },
     {
       "key": {
+        "uuid": "8811eba3_e921a9b5",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-22T09:09:09Z",
+      "side": 1,
+      "message": "fast",
+      "range": {
+        "startLine": 469,
+        "startChar": 3,
+        "endLine": 469,
+        "endChar": 8
+      },
+      "revId": "18349effe7db861efad694219a6209b2a9bf3f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ce1ca06_ba12ace1",
+        "filename": "src/builtins/growable-fixed-array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-22T09:09:09Z",
+      "side": 1,
+      "message": "FixedArray\u0027s length is already a Smi.",
+      "range": {
+        "startLine": 53,
+        "startChar": 20,
+        "endLine": 53,
+        "endChar": 33
+      },
+      "revId": "18349effe7db861efad694219a6209b2a9bf3f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff415cfe_1b75f602",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4052,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-22T09:09:09Z",
+      "side": 1,
+      "message": "It seems that this block doesn\u0027t make sense for double elements kinds...",
+      "revId": "18349effe7db861efad694219a6209b2a9bf3f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccf66a9a_cd497f30",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4060,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-22T09:09:09Z",
+      "side": 1,
+      "message": "... so DCHECK_EQ(extract_flags \u0026 ExtractFixedArrayFlag::kMakeTargetCOW, 0);",
+      "revId": "18349effe7db861efad694219a6209b2a9bf3f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5180869_2e28c79c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4064,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-22T09:09:09Z",
+      "side": 1,
+      "message": "... and move the block here.",
+      "revId": "18349effe7db861efad694219a6209b2a9bf3f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f4a2cdd_62cc4ffe",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 3
@@ -30,6 +127,46 @@
       "writtenOn": "2020-04-22T09:06:45Z",
       "side": 1,
       "message": "nit: if we keep this, it should go just after the \u0027\u003d 8\u0027 line. Also IMHO we should state these as \u00271 \u003c\u003c X\u0027.",
+      "revId": "18349effe7db861efad694219a6209b2a9bf3f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3e1238f_6b169215",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2201,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-22T09:09:09Z",
+      "side": 1,
+      "message": "Nit: how about moving this up after kNewSpace... to put bit flags together.",
+      "revId": "18349effe7db861efad694219a6209b2a9bf3f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "889e4ba6_efa320ed",
+        "filename": "src/objects/js-aggregate-error.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-22T09:09:09Z",
+      "side": 1,
+      "message": "Given that we have canonical empty fixed array which we can use for initial field initialization, this could always be FixedArray.",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 30
+      },
       "revId": "18349effe7db861efad694219a6209b2a9bf3f01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
