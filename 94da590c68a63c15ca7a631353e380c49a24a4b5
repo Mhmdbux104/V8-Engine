@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "41784ec7_ba916420",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2497,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2020-04-22T04:19:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea100a90_eec46235",
+      "range": {
+        "startLine": 2497,
+        "startChar": 28,
+        "endLine": 2497,
+        "endChar": 49
+      },
+      "revId": "94da590c68a63c15ca7a631353e380c49a24a4b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4edbbced_0ea20062",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-04-21T18:44:56Z",
       "side": 1,
       "message": "think we can use `byte{10}` here.",
+      "range": {
+        "startLine": 2528,
+        "startChar": 28,
+        "endLine": 2528,
+        "endChar": 49
+      },
+      "revId": "94da590c68a63c15ca7a631353e380c49a24a4b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bd63afe_77efc35a",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2528,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2020-04-22T04:19:13Z",
+      "side": 1,
+      "message": "Done in patchset 4.",
+      "parentUuid": "4edbbced_0ea20062",
       "range": {
         "startLine": 2528,
         "startChar": 28,
