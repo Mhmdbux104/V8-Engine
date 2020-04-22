@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2033bfcb_3b07819f",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-04-22T12:11:02Z",
+      "side": 1,
+      "message": "I think this is more idiomatic:\n\n\u003d std::make_unique\u003cint[kInstancetypes]\u003e()\n\nand same on line below",
+      "range": {
+        "startLine": 31,
+        "startChar": 33,
+        "endLine": 31,
+        "endChar": 66
+      },
+      "revId": "cb5a4e6ab78b98cdfb8d4edd65a8cc28e53d45a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bc6db62_ef212d22",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-04-22T12:11:02Z",
+      "side": 1,
+      "message": "\u003d std::make_unique\u003cCodeAddressMap\u003e(isolate_)",
+      "range": {
+        "startLine": 276,
+        "startChar": 19,
+        "endLine": 276,
+        "endChar": 55
+      },
+      "revId": "cb5a4e6ab78b98cdfb8d4edd65a8cc28e53d45a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
