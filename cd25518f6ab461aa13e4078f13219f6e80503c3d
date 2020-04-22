@@ -161,6 +161,30 @@
     },
     {
       "key": {
+        "uuid": "df9942cb_88602e0c",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-22T16:07:53Z",
+      "side": 1,
+      "message": "This relates to discussion here in patch #16.\nIsValid (renamed IsRunning()) is different since it goes false after Join/Cancel. I added documentation on that. \nIt\u0027s used in blink sweeping (thought in base:: it\u0027s operator bool()): \nhttps://cs.chromium.org/chromium/src/third_party/blink/renderer/platform/heap/thread_state.cc?type\u003dcs\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d846",
+      "parentUuid": "24836a91_e379e802",
+      "range": {
+        "startLine": 475,
+        "startChar": 10,
+        "endLine": 475,
+        "endChar": 36
+      },
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a10b7d30_0e727bb9",
         "filename": "src/libplatform/default-job.cc",
         "patchSetId": 13
@@ -592,6 +616,24 @@
       "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68f28dc5_38fbe39c",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-22T16:07:53Z",
+      "side": 1,
+      "message": "Added comment on each JobTest impl.\nAlso somewhat unified JobNotifyConcurrencyIncrease/JoinJobContributes job.",
+      "parentUuid": "bc85688d_c27cd460",
+      "revId": "cd25518f6ab461aa13e4078f13219f6e80503c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
