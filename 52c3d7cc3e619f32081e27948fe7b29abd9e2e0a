@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d97b1e90_e057f2b0",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-22T13:44:04Z",
+      "side": 1,
+      "message": "suggestion: We could wrap this somewhat strange resize call in a ToFixedArray() helper on GrowableFixedArray. The ResizeFixedArray function was never intended to be exposed, in fact it is private on the original C++ implementation: \n\nhttps://cs.chromium.org/chromium/src/v8/src/builtins/growable-fixed-array-gen.h?l\u003d42\u0026rcl\u003d5b10d8bdbc2d88467de863887b5c5b8a934fa92d\n\nDoesn\u0027t have to be part of this CL.",
+      "revId": "52c3d7cc3e619f32081e27948fe7b29abd9e2e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a92b4df_5284322d",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3692,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-22T13:44:04Z",
+      "side": 1,
+      "message": "nit: I think this is part of the TNode\u003cFixedArray\u003e type check anyways.",
+      "revId": "52c3d7cc3e619f32081e27948fe7b29abd9e2e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
