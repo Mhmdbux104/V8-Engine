@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05476ba9_7d2af9e7",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4471,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-22T12:31:25Z",
+      "side": 1,
+      "message": "How about combining all these if branches into a single branch at the end of this function?\nThis would change the order of VisitorSynchronization, which is used by serializer/deserializer. I guess changing the order is okay?\n\nPlease also add a comment explaining the condition for blacklisting a root for serialization.\nThat would be useful when we add new roots.",
+      "range": {
+        "startLine": 4471,
+        "startChar": 1,
+        "endLine": 4471,
+        "endChar": 40
+      },
+      "revId": "473d57eb5949325d1fdceb153f159aafe6bfc3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
