@@ -191,7 +191,6 @@ std::ostream& operator<<(std::ostream& os, const BinaryOperation& bop) {
   return os << bop.constructor_name;
 }
 
-
 const BinaryOperation kWord32BinaryOperations[] = {
     {&RawMachineAssembler::Word32And, "Word32And"},
     {&RawMachineAssembler::Word32Or, "Word32Or"},
@@ -199,6 +198,7 @@ const BinaryOperation kWord32BinaryOperations[] = {
     {&RawMachineAssembler::Word32Shl, "Word32Shl"},
     {&RawMachineAssembler::Word32Shr, "Word32Shr"},
     {&RawMachineAssembler::Word32Sar, "Word32Sar"},
+    {&RawMachineAssembler::Word32Rol, "Word32Rol"},
     {&RawMachineAssembler::Word32Ror, "Word32Ror"},
     {&RawMachineAssembler::Word32Equal, "Word32Equal"},
     {&RawMachineAssembler::Int32Add, "Int32Add"},
@@ -262,6 +262,8 @@ const MachInst2 kCanElideChangeUint32ToUint64[] = {
     {&RawMachineAssembler::Word32Shr, "Word32Shr", kX64Shr32,
      MachineType::Uint32()},
     {&RawMachineAssembler::Word32Sar, "Word32Sar", kX64Sar32,
+     MachineType::Uint32()},
+    {&RawMachineAssembler::Word32Rol, "Word32Rol", kX64Rol32,
      MachineType::Uint32()},
     {&RawMachineAssembler::Word32Ror, "Word32Ror", kX64Ror32,
      MachineType::Uint32()},

@@ -294,6 +294,7 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const Operator* Word32Shl();
   const Operator* Word32Shr();
   const Operator* Word32Sar();
+  const Operator* Word32Rol();
   const Operator* Word32Ror();
   const Operator* Word32Equal();
   const Operator* Word32Clz();
@@ -319,6 +320,7 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const Operator* Word64Shl();
   const Operator* Word64Shr();
   const Operator* Word64Sar();
+  const Operator* Word64Rol();
   const Operator* Word64Ror();
   const Operator* Word64Clz();
   const OptionalOperator Word64Ctz();
@@ -842,6 +844,7 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   V(Word, Shl)                 \
   V(Word, Shr)                 \
   V(Word, Sar)                 \
+  V(Word, Rol)                 \
   V(Word, Ror)                 \
   V(Word, Clz)                 \
   V(Word, Equal)               \
