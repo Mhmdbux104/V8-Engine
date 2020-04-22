@@ -1378,6 +1378,15 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         __ rotrwi(i.OutputRegister(), i.InputRegister(0), sh, i.OutputRCBit());
       }
       break;
+    case kPPC_RotLeft32:
+      if (HasRegisterInput(instr, 1)) {
+        __ rotlw(i.OutputRegister(), i.InputRegister(0), i.InputRegister(1),
+                 i.OutputRCBit());
+      } else {
+        int sh = i.InputInt32(1);
+        __ rotlwi(i.OutputRegister(), i.InputRegister(0), sh, i.OutputRCBit());
+      }
+      break;
 #if V8_TARGET_ARCH_PPC64
     case kPPC_RotRight64:
       if (HasRegisterInput(instr, 1)) {
@@ -1387,6 +1396,15 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       } else {
         int sh = i.InputInt32(1);
         __ rotrdi(i.OutputRegister(), i.InputRegister(0), sh, i.OutputRCBit());
+      }
+      break;
+    case kPPC_RotLeft64:
+      if (HasRegisterInput(instr, 1)) {
+        __ rotld(i.OutputRegister(), i.InputRegister(0), i.InputRegister(1),
+                 i.OutputRCBit());
+      } else {
+        int sh = i.InputInt32(1);
+        __ rotldi(i.OutputRegister(), i.InputRegister(0), sh, i.OutputRCBit());
       }
       break;
 #endif

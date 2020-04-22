@@ -30,6 +30,8 @@ namespace compiler {
   V(PPC_ShiftRightAlgPair)           \
   V(PPC_RotRight32)                  \
   V(PPC_RotRight64)                  \
+  V(PPC_RotLeft32)                   \
+  V(PPC_RotLeft64)                   \
   V(PPC_Not)                         \
   V(PPC_RotLeftAndMask32)            \
   V(PPC_RotLeftAndClear64)           \

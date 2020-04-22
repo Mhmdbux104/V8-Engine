@@ -181,6 +181,7 @@ const PureOperator kPureOperators[] = {
     PURE(Word32Shl, 2, 0, 1),                 // --
     PURE(Word32Shr, 2, 0, 1),                 // --
     PURE(Word32Sar, 2, 0, 1),                 // --
+    PURE(Word32Rol, 2, 0, 1),                 // --
     PURE(Word32Ror, 2, 0, 1),                 // --
     PURE(Word32Equal, 2, 0, 1),               // --
     PURE(Word32Clz, 1, 0, 1),                 // --
@@ -190,6 +191,7 @@ const PureOperator kPureOperators[] = {
     PURE(Word64Shl, 2, 0, 1),                 // --
     PURE(Word64Shr, 2, 0, 1),                 // --
     PURE(Word64Sar, 2, 0, 1),                 // --
+    PURE(Word64Rol, 2, 0, 1),                 // --
     PURE(Word64Ror, 2, 0, 1),                 // --
     PURE(Word64Equal, 2, 0, 1),               // --
     PURE(Int32Add, 2, 0, 1),                  // --
@@ -354,6 +356,7 @@ TEST_F(MachineOperatorTest, PseudoOperatorsWhenWordSizeIs32Bit) {
   EXPECT_EQ(machine.Word32Shl(), machine.WordShl());
   EXPECT_EQ(machine.Word32Shr(), machine.WordShr());
   EXPECT_EQ(machine.Word32Sar(), machine.WordSar());
+  EXPECT_EQ(machine.Word32Rol(), machine.WordRol());
   EXPECT_EQ(machine.Word32Ror(), machine.WordRor());
   EXPECT_EQ(machine.Word32Equal(), machine.WordEqual());
   EXPECT_EQ(machine.Int32Add(), machine.IntAdd());
@@ -376,6 +379,7 @@ TEST_F(MachineOperatorTest, PseudoOperatorsWhenWordSizeIs64Bit) {
   EXPECT_EQ(machine.Word64Shl(), machine.WordShl());
   EXPECT_EQ(machine.Word64Shr(), machine.WordShr());
   EXPECT_EQ(machine.Word64Sar(), machine.WordSar());
+  EXPECT_EQ(machine.Word64Rol(), machine.WordRol());
   EXPECT_EQ(machine.Word64Ror(), machine.WordRor());
   EXPECT_EQ(machine.Word64Equal(), machine.WordEqual());
   EXPECT_EQ(machine.Int64Add(), machine.IntAdd());
