@@ -18,9 +18,6 @@
 #define DEFINE_NEG_IMPLICATION(whenflag, thenflag) \
   DEFINE_VALUE_IMPLICATION(whenflag, thenflag, false)
 
-#define DEFINE_NEG_NEG_IMPLICATION(whenflag, thenflag) \
-  DEFINE_NEG_VALUE_IMPLICATION(whenflag, thenflag, false)
-
 // We want to declare the names of the variables for the header file.  Normally
 // this will just be an extern declaration, but for a readonly flag we let the
 // compiler make better optimizations by giving it the value.
@@ -60,13 +57,10 @@
 // We produce the code to set flags when it is implied by another flag.
 #elif defined(FLAG_MODE_DEFINE_IMPLICATIONS)
 #define DEFINE_VALUE_IMPLICATION(whenflag, thenflag, value) \
-  if (FLAG_##whenflag) FLAG_##thenflag = value;
+  changed |= TriggerImplication(whenflag, #whenflag, &thenflag, value);
 
 #define DEFINE_GENERIC_IMPLICATION(whenflag, statement) \
-  if (FLAG_##whenflag) statement;
-
-#define DEFINE_NEG_VALUE_IMPLICATION(whenflag, thenflag, value) \
-  if (!FLAG_##whenflag) FLAG_##thenflag = value;
+  if (whenflag) statement;
 
 // We apply a generic macro to the flags.
 #elif defined(FLAG_MODE_APPLY)
@@ -204,11 +198,12 @@ DEFINE_BOOL(es_staging, false,
             "enable test-worthy harmony features (for internal use only)")
 DEFINE_BOOL(harmony, false, "enable all completed harmony features")
 DEFINE_BOOL(harmony_shipping, true, "enable all shipped harmony features")
-DEFINE_IMPLICATION(es_staging, harmony)
+DEFINE_IMPLICATION(FLAG_es_staging, FLAG_harmony)
 // Enabling import.meta requires to also enable import()
-DEFINE_IMPLICATION(harmony_import_meta, harmony_dynamic_import)
+DEFINE_IMPLICATION(FLAG_harmony_import_meta, FLAG_harmony_dynamic_import)
 // Enabling FinalizationRegistry#cleanupSome also enables weak refs
-DEFINE_IMPLICATION(harmony_weak_refs_with_cleanup_some, harmony_weak_refs)
+DEFINE_IMPLICATION(FLAG_harmony_weak_refs_with_cleanup_some,
+                   FLAG_harmony_weak_refs)
 
 // Update bootstrapper.cc whenever adding a new feature flag.
 
@@ -279,13 +274,13 @@ HARMONY_INPROGRESS(FLAG_INPROGRESS_FEATURES)
 
 #define FLAG_STAGED_FEATURES(id, description)    \
   DEFINE_BOOL(id, false, "enable " #description) \
-  DEFINE_IMPLICATION(harmony, id)
+  DEFINE_IMPLICATION(FLAG_harmony, FLAG_##id)
 HARMONY_STAGED(FLAG_STAGED_FEATURES)
 #undef FLAG_STAGED_FEATURES
 
 #define FLAG_SHIPPING_FEATURES(id, description) \
   DEFINE_BOOL(id, true, "enable " #description) \
-  DEFINE_NEG_NEG_IMPLICATION(harmony_shipping, id)
+  DEFINE_NEG_IMPLICATION(!FLAG_harmony_shipping, FLAG_##id)
 HARMONY_SHIPPING(FLAG_SHIPPING_FEATURES)
 #undef FLAG_SHIPPING_FEATURES
 
@@ -321,9 +316,9 @@ DEFINE_BOOL(lite_mode, V8_LITE_BOOL,
             "enables trade-off of performance for memory savings")
 
 // Lite mode implies other flags to trade-off performance for memory.
-DEFINE_IMPLICATION(lite_mode, jitless)
-DEFINE_IMPLICATION(lite_mode, lazy_feedback_allocation)
-DEFINE_IMPLICATION(lite_mode, optimize_for_size)
+DEFINE_IMPLICATION(FLAG_lite_mode, FLAG_jitless)
+DEFINE_IMPLICATION(FLAG_lite_mode, FLAG_lazy_feedback_allocation)
+DEFINE_IMPLICATION(FLAG_lite_mode, FLAG_optimize_for_size)
 
 #ifdef V8_ENABLE_THIRD_PARTY_HEAP
 #define V8_ENABLE_THIRD_PARTY_HEAP_BOOL true
@@ -345,7 +340,7 @@ DEFINE_BOOL_READONLY(disable_write_barriers, V8_DISABLE_WRITE_BARRIERS_BOOL,
                      "and heap contains single generation.")
 
 // Disable incremental marking barriers
-DEFINE_NEG_IMPLICATION(disable_write_barriers, incremental_marking)
+DEFINE_NEG_IMPLICATION(FLAG_disable_write_barriers, FLAG_incremental_marking)
 
 #ifdef V8_ENABLE_SINGLE_GENERATION
 #define V8_GENERATION_BOOL true
@@ -358,8 +353,8 @@ DEFINE_BOOL_READONLY(
     "allocate all objects from young generation to old generation")
 
 // Prevent inline allocation into new space
-DEFINE_NEG_IMPLICATION(single_generation, inline_new)
-DEFINE_NEG_IMPLICATION(single_generation, turbo_allocation_folding)
+DEFINE_NEG_IMPLICATION(FLAG_single_generation, FLAG_inline_new)
+DEFINE_NEG_IMPLICATION(FLAG_single_generation, FLAG_turbo_allocation_folding)
 
 #ifdef V8_ENABLE_FUTURE
 #define FUTURE_BOOL true
@@ -370,7 +365,8 @@ DEFINE_BOOL(future, FUTURE_BOOL,
             "Implies all staged features that we want to ship in the "
             "not-too-far future")
 
-DEFINE_IMPLICATION(future, write_protect_code_memory)
+DEFINE_IMPLICATION(FLAG_future && !FLAG_perf_prof,
+                   FLAG_write_protect_code_memory)
 
 DEFINE_BOOL(assert_types, false,
             "generate runtime type assertions to test the typer")
@@ -391,12 +387,12 @@ DEFINE_BOOL(track_fields, true, "track fields with only smi values")
 DEFINE_BOOL(track_double_fields, true, "track fields with double values")
 DEFINE_BOOL(track_heap_object_fields, true, "track fields with heap values")
 DEFINE_BOOL(track_computed_fields, true, "track computed boilerplate fields")
-DEFINE_IMPLICATION(track_double_fields, track_fields)
-DEFINE_IMPLICATION(track_heap_object_fields, track_fields)
-DEFINE_IMPLICATION(track_computed_fields, track_fields)
+DEFINE_IMPLICATION(FLAG_track_double_fields, FLAG_track_fields)
+DEFINE_IMPLICATION(FLAG_track_heap_object_fields, FLAG_track_fields)
+DEFINE_IMPLICATION(FLAG_track_computed_fields, FLAG_track_fields)
 DEFINE_BOOL(track_field_types, true, "track field types")
-DEFINE_IMPLICATION(track_field_types, track_fields)
-DEFINE_IMPLICATION(track_field_types, track_heap_object_fields)
+DEFINE_IMPLICATION(FLAG_track_field_types, FLAG_track_fields)
+DEFINE_IMPLICATION(FLAG_track_field_types, FLAG_track_heap_object_fields)
 DEFINE_BOOL(trace_block_coverage, false,
             "trace collected block coverage information")
 DEFINE_BOOL(trace_protector_invalidation, false,
@@ -428,19 +424,19 @@ DEFINE_BOOL(jitless, V8_LITE_BOOL,
             "Disable runtime allocation of executable memory.")
 
 // Jitless V8 has a few implications:
-DEFINE_NEG_IMPLICATION(jitless, opt)
+DEFINE_NEG_IMPLICATION(FLAG_jitless, FLAG_opt)
 // Field representation tracking is only used by TurboFan.
-DEFINE_NEG_IMPLICATION(jitless, track_field_types)
-DEFINE_NEG_IMPLICATION(jitless, track_heap_object_fields)
+DEFINE_NEG_IMPLICATION(FLAG_jitless, FLAG_track_field_types)
+DEFINE_NEG_IMPLICATION(FLAG_jitless, FLAG_track_heap_object_fields)
 // Regexps are interpreted.
-DEFINE_IMPLICATION(jitless, regexp_interpret_all)
+DEFINE_IMPLICATION(FLAG_jitless, FLAG_regexp_interpret_all)
 // asm.js validation is disabled since it triggers wasm code generation.
-DEFINE_NEG_IMPLICATION(jitless, validate_asm)
+DEFINE_NEG_IMPLICATION(FLAG_jitless, FLAG_validate_asm)
 // Wasm is put into interpreter-only mode. We repeat flag implications down
 // here to ensure they're applied correctly by setting the --jitless flag.
-DEFINE_IMPLICATION(jitless, wasm_interpret_all)
-DEFINE_NEG_IMPLICATION(jitless, asm_wasm_lazy_compilation)
-DEFINE_NEG_IMPLICATION(jitless, wasm_lazy_compilation)
+DEFINE_IMPLICATION(FLAG_jitless, FLAG_wasm_interpret_all)
+DEFINE_NEG_IMPLICATION(FLAG_jitless, FLAG_asm_wasm_lazy_compilation)
+DEFINE_NEG_IMPLICATION(FLAG_jitless, FLAG_wasm_lazy_compilation)
 // --jitless also implies --no-expose-wasm, see InitializeOncePerProcessImpl.
 
 // Flags for inline caching and feedback vectors.
@@ -495,10 +491,10 @@ DEFINE_BOOL(trace_generalization, false, "trace map generalization")
 // Flags for TurboProp.
 DEFINE_BOOL(turboprop, false,
             "enable experimental turboprop mid-tier compiler.")
-DEFINE_NEG_IMPLICATION(turboprop, turbo_inlining)
-DEFINE_IMPLICATION(turboprop, concurrent_inlining)
-DEFINE_VALUE_IMPLICATION(turboprop, interrupt_budget, 15 * KB)
-DEFINE_VALUE_IMPLICATION(turboprop, reuse_opt_code_count, 2)
+DEFINE_NEG_IMPLICATION(FLAG_turboprop, FLAG_turbo_inlining)
+DEFINE_IMPLICATION(FLAG_turboprop, FLAG_concurrent_inlining)
+DEFINE_VALUE_IMPLICATION(FLAG_turboprop, FLAG_interrupt_budget, 15 * KB)
+DEFINE_VALUE_IMPLICATION(FLAG_turboprop, reuse_opt_code_count, 2)
 
 // Flags for concurrent recompilation.
 DEFINE_BOOL(concurrent_recompilation, true,
@@ -515,15 +511,15 @@ DEFINE_BOOL(concurrent_inlining, false,
             "run optimizing compiler's inlining phase on a separate thread")
 DEFINE_INT(max_serializer_nesting, 25,
            "maximum levels for nesting child serializers")
-DEFINE_IMPLICATION(future, concurrent_inlining)
+DEFINE_IMPLICATION(FLAG_future, FLAG_concurrent_inlining)
 DEFINE_BOOL(trace_heap_broker_verbose, false,
             "trace the heap broker verbosely (all reports)")
 DEFINE_BOOL(trace_heap_broker_memory, false,
             "trace the heap broker memory (refs analysis and zone numbers)")
 DEFINE_BOOL(trace_heap_broker, false,
             "trace the heap broker (reports on missing data only)")
-DEFINE_IMPLICATION(trace_heap_broker_verbose, trace_heap_broker)
-DEFINE_IMPLICATION(trace_heap_broker_memory, trace_heap_broker)
+DEFINE_IMPLICATION(FLAG_trace_heap_broker_verbose, FLAG_trace_heap_broker)
+DEFINE_IMPLICATION(FLAG_trace_heap_broker_memory, FLAG_trace_heap_broker)
 
 // Flags for stress-testing the compiler.
 DEFINE_INT(stress_runs, 0, "number of stress runs")
@@ -546,7 +542,7 @@ DEFINE_STRING(trace_turbo_filter, "*",
               "filter for tracing turbofan compilation")
 DEFINE_BOOL(trace_turbo_graph, false, "trace generated TurboFan graphs")
 DEFINE_BOOL(trace_turbo_scheduled, false, "trace TurboFan IR with schedule")
-DEFINE_IMPLICATION(trace_turbo_scheduled, trace_turbo_graph)
+DEFINE_IMPLICATION(FLAG_trace_turbo_scheduled, FLAG_trace_turbo_graph)
 DEFINE_STRING(trace_turbo_cfg_file, nullptr,
               "trace turbo cfg graph (for C1 visualizer) to a given file name")
 DEFINE_BOOL(trace_turbo_types, true, "trace TurboFan's types")
@@ -604,13 +600,14 @@ DEFINE_FLOAT(min_inlining_frequency, 0.15, "minimum frequency for inlining")
 DEFINE_BOOL(polymorphic_inlining, true, "polymorphic inlining")
 DEFINE_BOOL(stress_inline, false,
             "set high thresholds for inlining to inline as much as possible")
-DEFINE_VALUE_IMPLICATION(stress_inline, max_inlined_bytecode_size, 999999)
-DEFINE_VALUE_IMPLICATION(stress_inline, max_inlined_bytecode_size_cumulative,
+DEFINE_VALUE_IMPLICATION(FLAG_stress_inline, FLAG_max_inlined_bytecode_size,
                          999999)
-DEFINE_VALUE_IMPLICATION(stress_inline, max_inlined_bytecode_size_absolute,
-                         999999)
-DEFINE_VALUE_IMPLICATION(stress_inline, min_inlining_frequency, 0)
-DEFINE_IMPLICATION(stress_inline, polymorphic_inlining)
+DEFINE_VALUE_IMPLICATION(FLAG_stress_inline,
+                         FLAG_max_inlined_bytecode_size_cumulative, 999999)
+DEFINE_VALUE_IMPLICATION(FLAG_stress_inline,
+                         FLAG_max_inlined_bytecode_size_absolute, 999999)
+DEFINE_VALUE_IMPLICATION(FLAG_stress_inline, FLAG_min_inlining_frequency, 0)
+DEFINE_IMPLICATION(FLAG_stress_inline, FLAG_polymorphic_inlining)
 DEFINE_BOOL(trace_turbo_inlining, false, "trace TurboFan inlining")
 DEFINE_BOOL(turbo_inline_array_builtins, true,
             "inline array builtins in TurboFan code")
@@ -638,8 +635,8 @@ DEFINE_BOOL(turbo_instruction_scheduling, false,
             "enable instruction scheduling in TurboFan")
 DEFINE_BOOL(turbo_stress_instruction_scheduling, false,
             "randomly schedule instructions to stress dependency tracking")
-DEFINE_IMPLICATION(turbo_stress_instruction_scheduling,
-                   turbo_instruction_scheduling)
+DEFINE_IMPLICATION(FLAG_turbo_stress_instruction_scheduling,
+                   FLAG_turbo_instruction_scheduling)
 DEFINE_BOOL(turbo_store_elimination, true,
             "enable store-store elimination in TurboFan")
 DEFINE_BOOL(trace_store_elimination, false, "trace store elimination")
@@ -656,7 +653,7 @@ DEFINE_INT(reuse_opt_code_count, 0,
 DEFINE_BOOL(optimize_for_size, false,
             "Enables optimizations which favor memory size over execution "
             "speed")
-DEFINE_VALUE_IMPLICATION(optimize_for_size, max_semi_space_size, 1)
+DEFINE_VALUE_IMPLICATION(FLAG_optimize_for_size, FLAG_max_semi_space_size, 1)
 
 #ifdef DISABLE_UNTRUSTED_CODE_MITIGATIONS
 #define V8_DEFAULT_UNTRUSTED_CODE_MITIGATIONS false
@@ -713,7 +710,7 @@ DEFINE_BOOL(liftoff, true,
 #else
 DEFINE_BOOL(liftoff, false,
             "enable Liftoff, the baseline compiler for WebAssembly")
-DEFINE_IMPLICATION(future, liftoff)
+DEFINE_IMPLICATION(FLAG_future, FLAG_liftoff)
 #endif
 DEFINE_DEBUG_BOOL(trace_liftoff, false,
                   "trace Liftoff, the baseline compiler for WebAssembly")
@@ -751,7 +748,7 @@ FOREACH_WASM_FEATURE_FLAG(DECL_WASM_FLAG)
 DEFINE_BOOL(wasm_staging, false, "enable staged wasm features")
 
 #define WASM_STAGING_IMPLICATION(feat, desc, val) \
-  DEFINE_IMPLICATION(wasm_staging, experimental_wasm_##feat)
+  DEFINE_IMPLICATION(FLAG_wasm_staging, FLAG_experimental_wasm_##feat)
 FOREACH_WASM_STAGING_FEATURE_FLAG(WASM_STAGING_IMPLICATION)
 #undef WASM_STAGING_IMPLICATION
 
@@ -769,14 +766,13 @@ DEFINE_BOOL(wasm_trap_handler, true,
             " (currently Linux x86_64 only)")
 DEFINE_BOOL(wasm_fuzzer_gen_test, false,
             "generate a test case when running a wasm fuzzer")
-DEFINE_IMPLICATION(wasm_fuzzer_gen_test, single_threaded)
+DEFINE_IMPLICATION(FLAG_wasm_fuzzer_gen_test, FLAG_single_threaded)
 DEFINE_BOOL(print_wasm_code, false, "Print WebAssembly code")
 DEFINE_BOOL(print_wasm_stub_code, false, "Print WebAssembly stub code")
 DEFINE_BOOL(wasm_interpret_all, false,
             "execute all wasm code in the wasm interpreter")
-DEFINE_BOOL(asm_wasm_lazy_compilation, false,
+DEFINE_BOOL(asm_wasm_lazy_compilation, true,
             "enable lazy compilation for asm-wasm modules")
-DEFINE_IMPLICATION(validate_asm, asm_wasm_lazy_compilation)
 DEFINE_BOOL(wasm_lazy_compilation, false,
             "enable lazy compilation for all wasm modules")
 DEFINE_DEBUG_BOOL(trace_wasm_lazy_compilation, false,
@@ -793,12 +789,12 @@ DEFINE_BOOL(wasm_grow_shared_memory, true,
 DEFINE_BOOL(wasm_simd_post_mvp, false,
             "allow experimental SIMD operations for prototyping that are not "
             "included in the current proposal")
-DEFINE_IMPLICATION(wasm_simd_post_mvp, experimental_wasm_simd)
+DEFINE_IMPLICATION(FLAG_wasm_simd_post_mvp, FLAG_experimental_wasm_simd)
 
 // wasm-interpret-all resets {asm-,}wasm-lazy-compilation.
-DEFINE_NEG_IMPLICATION(wasm_interpret_all, asm_wasm_lazy_compilation)
-DEFINE_NEG_IMPLICATION(wasm_interpret_all, wasm_lazy_compilation)
-DEFINE_NEG_IMPLICATION(wasm_interpret_all, wasm_tier_up)
+DEFINE_NEG_IMPLICATION(FLAG_wasm_interpret_all, FLAG_asm_wasm_lazy_compilation)
+DEFINE_NEG_IMPLICATION(FLAG_wasm_interpret_all, FLAG_wasm_lazy_compilation)
+DEFINE_NEG_IMPLICATION(FLAG_wasm_interpret_all, FLAG_wasm_tier_up)
 DEFINE_BOOL(wasm_code_gc, true, "enable garbage collection of wasm code")
 DEFINE_BOOL(trace_wasm_code_gc, false, "trace garbage collection of wasm code")
 DEFINE_BOOL(stress_wasm_code_gc, false,
@@ -853,14 +849,14 @@ DEFINE_BOOL(trace_idle_notification_verbose, false,
             "prints the heap state used by the idle notification")
 DEFINE_BOOL(trace_gc_verbose, false,
             "print more details following each garbage collection")
-DEFINE_IMPLICATION(trace_gc_verbose, trace_gc)
+DEFINE_IMPLICATION(FLAG_trace_gc_verbose, FLAG_trace_gc)
 DEFINE_BOOL(trace_gc_freelists, false,
             "prints details of each freelist before and after "
             "each major garbage collection")
 DEFINE_BOOL(trace_gc_freelists_verbose, false,
             "prints details of freelists of each page before and after "
             "each major garbage collection")
-DEFINE_IMPLICATION(trace_gc_freelists_verbose, trace_gc_freelists)
+DEFINE_IMPLICATION(FLAG_trace_gc_freelists_verbose, FLAG_trace_gc_freelists)
 DEFINE_BOOL(trace_evacuation_candidates, false,
             "Show statistics about the pages evacuation by the compaction")
 DEFINE_BOOL(
@@ -918,7 +914,7 @@ DEFINE_BOOL(concurrent_marking, V8_CONCURRENT_MARKING_BOOL,
 #endif
 DEFINE_BOOL_READONLY(array_buffer_extension, V8_ARRAY_BUFFER_EXTENSION_BOOL,
                      "enable array buffer tracking using extension objects")
-DEFINE_IMPLICATION(array_buffer_extension, always_promote_young_mc)
+DEFINE_IMPLICATION(FLAG_array_buffer_extension, FLAG_always_promote_young_mc)
 DEFINE_BOOL(concurrent_array_buffer_sweeping, true,
             "concurrently sweep array buffers")
 DEFINE_BOOL(concurrent_allocation, false, "concurrently allocate in old space")
@@ -951,24 +947,24 @@ DEFINE_DEBUG_BOOL(trace_backing_store, false, "trace backing store events")
 DEFINE_BOOL(concurrent_array_buffer_freeing, true,
             "free array buffer allocations on a background thread")
 DEFINE_INT(gc_stats, 0, "Used by tracing internally to enable gc statistics")
-DEFINE_IMPLICATION(trace_gc_object_stats, track_gc_object_stats)
+DEFINE_IMPLICATION(FLAG_trace_gc_object_stats, FLAG_track_gc_object_stats)
 DEFINE_GENERIC_IMPLICATION(
-    track_gc_object_stats,
+    FLAG_track_gc_object_stats,
     TracingFlags::gc_stats.store(
         v8::tracing::TracingCategoryObserver::ENABLED_BY_NATIVE))
 DEFINE_GENERIC_IMPLICATION(
-    trace_gc_object_stats,
+    FLAG_trace_gc_object_stats,
     TracingFlags::gc_stats.store(
         v8::tracing::TracingCategoryObserver::ENABLED_BY_NATIVE))
-DEFINE_NEG_IMPLICATION(trace_gc_object_stats, incremental_marking)
-DEFINE_NEG_IMPLICATION(track_retaining_path, incremental_marking)
-DEFINE_NEG_IMPLICATION(track_retaining_path, parallel_marking)
-DEFINE_NEG_IMPLICATION(track_retaining_path, concurrent_marking)
+DEFINE_NEG_IMPLICATION(FLAG_trace_gc_object_stats, FLAG_incremental_marking)
+DEFINE_NEG_IMPLICATION(FLAG_track_retaining_path, FLAG_incremental_marking)
+DEFINE_NEG_IMPLICATION(FLAG_track_retaining_path, FLAG_parallel_marking)
+DEFINE_NEG_IMPLICATION(FLAG_track_retaining_path, FLAG_concurrent_marking)
 DEFINE_BOOL(track_detached_contexts, true,
             "track native contexts that are expected to be garbage collected")
 DEFINE_BOOL(trace_detached_contexts, false,
             "trace native contexts that are expected to be garbage collected")
-DEFINE_IMPLICATION(trace_detached_contexts, track_detached_contexts)
+DEFINE_IMPLICATION(FLAG_trace_detached_contexts, FLAG_track_detached_contexts)
 #ifdef VERIFY_HEAP
 DEFINE_BOOL(verify_heap, false, "verify heap pointers before and after GC")
 DEFINE_BOOL(verify_heap_skip_remembered_set, false,
@@ -988,7 +984,7 @@ DEFINE_BOOL(compact_code_space, true, "Compact code space on full collections")
 DEFINE_BOOL(flush_bytecode, true,
             "flush of bytecode when it has not been executed recently")
 DEFINE_BOOL(stress_flush_bytecode, false, "stress bytecode flushing")
-DEFINE_IMPLICATION(stress_flush_bytecode, flush_bytecode)
+DEFINE_IMPLICATION(FLAG_stress_flush_bytecode, FLAG_flush_bytecode)
 DEFINE_BOOL(use_marking_progress_bar, true,
             "Use a progress bar to scan large objects in increments when "
             "incremental marking is active.")
@@ -1015,8 +1011,8 @@ DEFINE_INT(stress_marking, 0,
 DEFINE_INT(stress_scavenge, 0,
            "force scavenge at random points between 0 and X (inclusive) "
            "percent of the new space capacity")
-DEFINE_IMPLICATION(fuzzer_gc_analysis, stress_marking)
-DEFINE_IMPLICATION(fuzzer_gc_analysis, stress_scavenge)
+DEFINE_IMPLICATION(FLAG_fuzzer_gc_analysis, FLAG_stress_marking)
+DEFINE_IMPLICATION(FLAG_fuzzer_gc_analysis, FLAG_stress_scavenge)
 
 // These flags will be removed after experiments. Do not rely on them.
 DEFINE_BOOL(gc_experiment_background_schedule, false,
@@ -1101,7 +1097,7 @@ DEFINE_BOOL(disable_old_api_accessors, false,
 DEFINE_BOOL(expose_gc, false, "expose gc extension")
 DEFINE_STRING(expose_gc_as, nullptr,
               "expose gc extension under the specified name")
-DEFINE_IMPLICATION(expose_gc_as, expose_gc)
+DEFINE_IMPLICATION(FLAG_expose_gc_as, FLAG_expose_gc)
 DEFINE_BOOL(expose_externalize_string, false,
             "expose externalize string extension")
 DEFINE_BOOL(expose_trigger_failure, false, "expose trigger-failure extension")
@@ -1128,7 +1124,7 @@ DEFINE_BOOL(test_small_max_function_context_stub_size, false,
             "by making the maximum size smaller")
 
 DEFINE_BOOL(inline_new, true, "use fast inline allocation")
-DEFINE_NEG_NEG_IMPLICATION(inline_new, turbo_allocation_folding)
+DEFINE_NEG_IMPLICATION(!FLAG_inline_new, FLAG_turbo_allocation_folding)
 
 // codegen-ia32.cc / codegen-arm.cc
 DEFINE_BOOL(trace, false, "trace function calls")
@@ -1136,10 +1132,10 @@ DEFINE_BOOL(trace, false, "trace function calls")
 // codegen.cc
 DEFINE_BOOL(lazy, true, "use lazy compilation")
 DEFINE_BOOL(max_lazy, false, "ignore eager compilation hints")
-DEFINE_IMPLICATION(max_lazy, lazy)
+DEFINE_IMPLICATION(FLAG_max_lazy, FLAG_lazy)
 DEFINE_BOOL(trace_opt, false, "trace lazy optimization")
 DEFINE_BOOL(trace_opt_verbose, false, "extra verbose compilation tracing")
-DEFINE_IMPLICATION(trace_opt_verbose, trace_opt)
+DEFINE_IMPLICATION(FLAG_trace_opt_verbose, FLAG_trace_opt)
 DEFINE_BOOL(trace_opt_stats, false, "trace lazy optimization statistics")
 DEFINE_BOOL(trace_deopt, false, "trace optimize function deoptimization")
 DEFINE_BOOL(trace_file_names, false,
@@ -1162,7 +1158,7 @@ DEFINE_BOOL(cache_prototype_transitions, true, "cache prototype transitions")
 // compiler-dispatcher.cc
 DEFINE_BOOL(parallel_compile_tasks, false, "enable parallel compile tasks")
 DEFINE_BOOL(compiler_dispatcher, false, "enable compiler dispatcher")
-DEFINE_IMPLICATION(parallel_compile_tasks, compiler_dispatcher)
+DEFINE_IMPLICATION(FLAG_parallel_compile_tasks, FLAG_compiler_dispatcher)
 DEFINE_BOOL(trace_compiler_dispatcher, false,
             "trace compiler dispatcher activity")
 
@@ -1214,10 +1210,10 @@ DEFINE_BOOL(use_idle_notification, true,
 // ic.cc
 DEFINE_BOOL(trace_ic, false,
             "trace inline cache state transitions for tools/ic-processor")
-DEFINE_IMPLICATION(trace_ic, log_code)
+DEFINE_IMPLICATION(FLAG_trace_ic, FLAG_log_code)
 DEFINE_GENERIC_IMPLICATION(
-    trace_ic, TracingFlags::ic_stats.store(
-                  v8::tracing::TracingCategoryObserver::ENABLED_BY_NATIVE))
+    FLAG_trace_ic, TracingFlags::ic_stats.store(
+                       v8::tracing::TracingCategoryObserver::ENABLED_BY_NATIVE))
 DEFINE_BOOL_READONLY(fast_map_update, false,
                      "enable fast map update by caching the migration target")
 DEFINE_BOOL(modify_field_representation_inplace, true,
@@ -1236,7 +1232,7 @@ DEFINE_BOOL(use_verbose_printer, true, "allows verbose printing")
 DEFINE_BOOL(trace_for_in_enumerate, false, "Trace for-in enumerate slow-paths")
 DEFINE_BOOL(trace_maps, false, "trace map creation")
 DEFINE_BOOL(trace_maps_details, true, "also log map details")
-DEFINE_IMPLICATION(trace_maps, log_code)
+DEFINE_IMPLICATION(FLAG_trace_maps, FLAG_log_code)
 
 // parser.cc
 DEFINE_BOOL(allow_natives_syntax, false, "allow natives syntax")
@@ -1245,10 +1241,11 @@ DEFINE_BOOL(allow_natives_for_fuzzing, false,
 DEFINE_BOOL(allow_natives_for_differential_fuzzing, false,
             "allow only natives explicitly whitelisted for differential "
             "fuzzers")
-DEFINE_IMPLICATION(allow_natives_for_differential_fuzzing, allow_natives_syntax)
-DEFINE_IMPLICATION(allow_natives_for_fuzzing, allow_natives_syntax)
-DEFINE_IMPLICATION(allow_natives_for_differential_fuzzing,
-                   allow_natives_for_fuzzing)
+DEFINE_IMPLICATION(FLAG_allow_natives_for_differential_fuzzing,
+                   FLAG_allow_natives_syntax)
+DEFINE_IMPLICATION(FLAG_allow_natives_for_fuzzing, FLAG_allow_natives_syntax)
+DEFINE_IMPLICATION(FLAG_allow_natives_for_differential_fuzzing,
+                   FLAG_allow_natives_for_fuzzing)
 DEFINE_BOOL(parse_only, false, "only parse the sources")
 
 // simulator-arm.cc, simulator-arm64.cc and simulator-mips.cc
@@ -1312,15 +1309,15 @@ DEFINE_BOOL(adjust_os_scheduling_parameters, true,
 // runtime.cc
 DEFINE_BOOL(runtime_call_stats, false, "report runtime call counts and times")
 DEFINE_GENERIC_IMPLICATION(
-    runtime_call_stats,
+    FLAG_runtime_call_stats,
     TracingFlags::runtime_stats.store(
         v8::tracing::TracingCategoryObserver::ENABLED_BY_NATIVE))
 DEFINE_BOOL(rcs, false, "report runtime call counts and times")
-DEFINE_IMPLICATION(rcs, runtime_call_stats)
+DEFINE_IMPLICATION(FLAG_rcs, FLAG_runtime_call_stats)
 
 DEFINE_BOOL(rcs_cpu_time, false,
             "report runtime times in cpu time (the default is wall time)")
-DEFINE_IMPLICATION(rcs_cpu_time, rcs)
+DEFINE_IMPLICATION(FLAG_rcs_cpu_time, FLAG_rcs)
 
 // snapshot-common.cc
 DEFINE_BOOL(profile_deserialization, false,
@@ -1377,6 +1374,18 @@ DEFINE_BOOL(
     fuzzing, false,
     "Fuzzers use this flag to signal that they are ... fuzzing. This causes "
     "intrinsics to fail silently (e.g. return undefined) on invalid usage.")
+
+// ATTENTION: This is set to true by default in d8. But For API compatibility,
+// it generally defaults to false.
+DEFINE_BOOL(
+    check_contradictory_flags, false,
+    "Allow running with flags that contradict each other: later flags override "
+    "earlier flags, and flag implications override user-provided flags.")
+DEFINE_NEG_IMPLICATION(FLAG_fuzzing, FLAG_check_contradictory_flags)
+
+DEFINE_STRING(allow_overwriting_flag, nullptr,
+              "In the presence of --check-contradictory-flags, do not check "
+              "the provided flag for contradictions.")
 
 // mksnapshot.cc
 DEFINE_STRING(embedded_src, nullptr,
@@ -1460,10 +1469,10 @@ DEFINE_STRING(gdbjit_dump_filter, "",
               "dump only objects containing this substring")
 
 #ifdef ENABLE_GDB_JIT_INTERFACE
-DEFINE_IMPLICATION(gdbjit_full, gdbjit)
-DEFINE_IMPLICATION(gdbjit_dump, gdbjit)
+DEFINE_IMPLICATION(FLAG_gdbjit_full, FLAG_gdbjit)
+DEFINE_IMPLICATION(FLAG_gdbjit_dump, FLAG_gdbjit)
 #endif
-DEFINE_NEG_IMPLICATION(gdbjit, compact_code_space)
+DEFINE_NEG_IMPLICATION(FLAG_gdbjit, FLAG_compact_code_space)
 
 //
 // Debug only flags
@@ -1569,7 +1578,7 @@ DEFINE_INT(prof_sampling_interval, DEFAULT_PROF_SAMPLING_INTERVAL,
 #undef DEFAULT_PROF_SAMPLING_INTERVAL
 
 DEFINE_BOOL(prof_cpp, false, "Like --prof, but ignore generated code.")
-DEFINE_IMPLICATION(prof, prof_cpp)
+DEFINE_IMPLICATION(FLAG_prof, FLAG_prof_cpp)
 DEFINE_BOOL(prof_browser_mode, true,
             "Used with --prof, turns on browser-compatible mode for profiling.")
 DEFINE_STRING(logfile, "v8.log", "Specify the name of the log file.")
@@ -1586,11 +1595,12 @@ DEFINE_BOOL(ll_prof, false, "Enable low-level linux profiler.")
 
 DEFINE_PERF_PROF_BOOL(perf_basic_prof,
                       "Enable perf linux profiler (basic support).")
-DEFINE_NEG_IMPLICATION(perf_basic_prof, compact_code_space)
+DEFINE_NEG_IMPLICATION(FLAG_perf_basic_prof, FLAG_compact_code_space)
 DEFINE_PERF_PROF_BOOL(
     perf_basic_prof_only_functions,
     "Only report function code ranges to perf (i.e. no stubs).")
-DEFINE_PERF_PROF_IMPLICATION(perf_basic_prof_only_functions, perf_basic_prof)
+DEFINE_PERF_PROF_IMPLICATION(FLAG_perf_basic_prof_only_functions,
+                             FLAG_perf_basic_prof)
 DEFINE_PERF_PROF_BOOL(
     perf_prof, "Enable perf linux profiler (experimental annotate support).")
 DEFINE_PERF_PROF_BOOL(
@@ -1600,10 +1610,10 @@ DEFINE_PERF_PROF_BOOL(
 DEFINE_PERF_PROF_BOOL(
     perf_prof_delete_file,
     "Remove the perf file right after creating it (for testing only).")
-DEFINE_NEG_IMPLICATION(perf_prof, compact_code_space)
+DEFINE_NEG_IMPLICATION(FLAG_perf_prof, FLAG_compact_code_space)
 // TODO(v8:8462) Remove implication once perf supports remapping.
-DEFINE_NEG_IMPLICATION(perf_prof, write_protect_code_memory)
-DEFINE_NEG_IMPLICATION(perf_prof, wasm_write_protect_code_memory)
+DEFINE_NEG_IMPLICATION(FLAG_perf_prof, FLAG_write_protect_code_memory)
+DEFINE_NEG_IMPLICATION(FLAG_perf_prof, FLAG_wasm_write_protect_code_memory)
 
 // --perf-prof-unwinding-info is available only on selected architectures.
 #if !V8_TARGET_ARCH_ARM && !V8_TARGET_ARCH_ARM64 && !V8_TARGET_ARCH_X64 && \
@@ -1617,7 +1627,7 @@ DEFINE_NEG_IMPLICATION(perf_prof, wasm_write_protect_code_memory)
 DEFINE_PERF_PROF_BOOL(
     perf_prof_unwinding_info,
     "Enable unwinding info for perf linux profiler (experimental).")
-DEFINE_PERF_PROF_IMPLICATION(perf_prof, perf_prof_unwinding_info)
+DEFINE_PERF_PROF_IMPLICATION(FLAG_perf_prof, FLAG_perf_prof_unwinding_info)
 
 #undef DEFINE_PERF_PROF_BOOL
 #undef DEFINE_PERF_PROF_IMPLICATION
@@ -1625,7 +1635,7 @@ DEFINE_PERF_PROF_IMPLICATION(perf_prof, perf_prof_unwinding_info)
 DEFINE_STRING(gc_fake_mmap, "/tmp/__v8_gc__",
               "Specify the name of the file for fake gc mmap used in ll_prof")
 DEFINE_BOOL(log_internal_timer_events, false, "Time internal events.")
-DEFINE_IMPLICATION(log_internal_timer_events, prof)
+DEFINE_IMPLICATION(FLAG_log_internal_timer_events, FLAG_prof)
 
 DEFINE_BOOL(redirect_code_traces, false,
             "output deopt information and disassembly into file "
@@ -1686,17 +1696,17 @@ DEFINE_BOOL(sodium, false,
             "print generated code output suitable for use with "
             "the Sodium code viewer")
 
-DEFINE_IMPLICATION(sodium, print_code)
-DEFINE_IMPLICATION(sodium, print_opt_code)
-DEFINE_IMPLICATION(sodium, code_comments)
+DEFINE_IMPLICATION(FLAG_sodium, FLAG_print_code)
+DEFINE_IMPLICATION(FLAG_sodium, FLAG_print_opt_code)
+DEFINE_IMPLICATION(FLAG_sodium, FLAG_code_comments)
 
 DEFINE_BOOL(print_all_code, false, "enable all flags related to printing code")
-DEFINE_IMPLICATION(print_all_code, print_code)
-DEFINE_IMPLICATION(print_all_code, print_opt_code)
-DEFINE_IMPLICATION(print_all_code, print_code_verbose)
-DEFINE_IMPLICATION(print_all_code, print_builtin_code)
-DEFINE_IMPLICATION(print_all_code, print_regexp_code)
-DEFINE_IMPLICATION(print_all_code, code_comments)
+DEFINE_IMPLICATION(FLAG_print_all_code, FLAG_print_code)
+DEFINE_IMPLICATION(FLAG_print_all_code, FLAG_print_opt_code)
+DEFINE_IMPLICATION(FLAG_print_all_code, FLAG_print_code_verbose)
+DEFINE_IMPLICATION(FLAG_print_all_code, FLAG_print_builtin_code)
+DEFINE_IMPLICATION(FLAG_print_all_code, FLAG_print_regexp_code)
+DEFINE_IMPLICATION(FLAG_print_all_code, FLAG_code_comments)
 #endif
 
 #undef FLAG
@@ -1707,44 +1717,50 @@ DEFINE_IMPLICATION(print_all_code, code_comments)
 //
 
 DEFINE_BOOL(predictable, false, "enable predictable mode")
-DEFINE_IMPLICATION(predictable, single_threaded)
-DEFINE_NEG_IMPLICATION(predictable, memory_reducer)
-DEFINE_VALUE_IMPLICATION(single_threaded, wasm_num_compilation_tasks, 0)
-DEFINE_NEG_IMPLICATION(single_threaded, wasm_async_compilation)
+DEFINE_IMPLICATION(FLAG_predictable, FLAG_single_threaded)
+DEFINE_NEG_IMPLICATION(FLAG_predictable, FLAG_memory_reducer)
+DEFINE_VALUE_IMPLICATION(FLAG_single_threaded, FLAG_wasm_num_compilation_tasks,
+                         0)
+DEFINE_NEG_IMPLICATION(FLAG_single_threaded, FLAG_wasm_async_compilation)
 
 DEFINE_BOOL(predictable_gc_schedule, false,
             "Predictable garbage collection schedule. Fixes heap growing, "
             "idle, and memory reducing behavior.")
-DEFINE_VALUE_IMPLICATION(predictable_gc_schedule, min_semi_space_size, 4)
-DEFINE_VALUE_IMPLICATION(predictable_gc_schedule, max_semi_space_size, 4)
-DEFINE_VALUE_IMPLICATION(predictable_gc_schedule, heap_growing_percent, 30)
-DEFINE_NEG_IMPLICATION(predictable_gc_schedule, memory_reducer)
+DEFINE_VALUE_IMPLICATION(FLAG_predictable_gc_schedule, FLAG_min_semi_space_size,
+                         4)
+DEFINE_VALUE_IMPLICATION(FLAG_predictable_gc_schedule, FLAG_max_semi_space_size,
+                         4)
+DEFINE_VALUE_IMPLICATION(FLAG_predictable_gc_schedule,
+                         FLAG_heap_growing_percent, 30)
+DEFINE_NEG_IMPLICATION(FLAG_predictable_gc_schedule, FLAG_memory_reducer)
 
 //
 // Threading related flags.
 //
 
 DEFINE_BOOL(single_threaded, false, "disable the use of background tasks")
-DEFINE_IMPLICATION(single_threaded, single_threaded_gc)
-DEFINE_NEG_IMPLICATION(single_threaded, concurrent_recompilation)
-DEFINE_NEG_IMPLICATION(single_threaded, compiler_dispatcher)
+DEFINE_IMPLICATION(FLAG_single_threaded, FLAG_single_threaded_gc)
+DEFINE_NEG_IMPLICATION(FLAG_single_threaded, FLAG_concurrent_recompilation)
+DEFINE_NEG_IMPLICATION(FLAG_single_threaded, FLAG_compiler_dispatcher)
 
 //
 // Parallel and concurrent GC (Orinoco) related flags.
 //
 DEFINE_BOOL(single_threaded_gc, false, "disable the use of background gc tasks")
-DEFINE_NEG_IMPLICATION(single_threaded_gc, concurrent_marking)
-DEFINE_NEG_IMPLICATION(single_threaded_gc, concurrent_sweeping)
-DEFINE_NEG_IMPLICATION(single_threaded_gc, parallel_compaction)
-DEFINE_NEG_IMPLICATION(single_threaded_gc, parallel_marking)
-DEFINE_NEG_IMPLICATION(single_threaded_gc, parallel_pointer_update)
-DEFINE_NEG_IMPLICATION(single_threaded_gc, parallel_scavenge)
-DEFINE_NEG_IMPLICATION(single_threaded_gc, concurrent_store_buffer)
+DEFINE_NEG_IMPLICATION(FLAG_single_threaded_gc, FLAG_concurrent_marking)
+DEFINE_NEG_IMPLICATION(FLAG_single_threaded_gc, FLAG_concurrent_sweeping)
+DEFINE_NEG_IMPLICATION(FLAG_single_threaded_gc, FLAG_parallel_compaction)
+DEFINE_NEG_IMPLICATION(FLAG_single_threaded_gc, FLAG_parallel_marking)
+DEFINE_NEG_IMPLICATION(FLAG_single_threaded_gc, FLAG_parallel_pointer_update)
+DEFINE_NEG_IMPLICATION(FLAG_single_threaded_gc, FLAG_parallel_scavenge)
+DEFINE_NEG_IMPLICATION(FLAG_single_threaded_gc, FLAG_concurrent_store_buffer)
 #ifdef ENABLE_MINOR_MC
-DEFINE_NEG_IMPLICATION(single_threaded_gc, minor_mc_parallel_marking)
+DEFINE_NEG_IMPLICATION(FLAG_single_threaded_gc, FLAG_minor_mc_parallel_marking)
 #endif  // ENABLE_MINOR_MC
-DEFINE_NEG_IMPLICATION(single_threaded_gc, concurrent_array_buffer_freeing)
-DEFINE_NEG_IMPLICATION(single_threaded_gc, concurrent_array_buffer_sweeping)
+DEFINE_NEG_IMPLICATION(FLAG_single_threaded_gc,
+                       FLAG_concurrent_array_buffer_freeing)
+DEFINE_NEG_IMPLICATION(FLAG_single_threaded_gc,
+                       FLAG_concurrent_array_buffer_sweeping)
 
 #undef FLAG
 
@@ -1771,7 +1787,7 @@ DEFINE_BOOL(enable_embedded_constant_pool, V8_EMBEDDED_CONSTANT_POOL,
 
 DEFINE_BOOL(unbox_double_fields, V8_DOUBLE_FIELDS_UNBOXING,
             "enable in-object double fields unboxing (64-bit only)")
-DEFINE_IMPLICATION(unbox_double_fields, track_double_fields)
+DEFINE_IMPLICATION(FLAG_unbox_double_fields, FLAG_track_double_fields)
 
 // Cleanup...
 #undef FLAG_FULL
