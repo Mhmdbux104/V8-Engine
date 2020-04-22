@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "743e48c0_ed47eb53",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-04-22T11:55:58Z",
+      "side": 1,
+      "message": "Ok, done.\nRegarding the comments for static_asserts and specializations, I added the same comment for the other methods (e.g VisitInputs) to keep consistency.",
+      "parentUuid": "54f44af6_203f03a5",
+      "range": {
+        "startLine": 671,
+        "startChar": 48,
+        "endLine": 671,
+        "endChar": 51
+      },
+      "revId": "1ef022641df01ccf2886b57ee5bc4015c9642280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f4dae74_59fde100",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 5
@@ -141,6 +165,30 @@
       "revId": "1ef022641df01ccf2886b57ee5bc4015c9642280",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2622e528_d8a807cc",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-04-22T11:55:58Z",
+      "side": 1,
+      "message": "Agreed. Done.",
+      "parentUuid": "8b201dd8_4a81b7ed",
+      "range": {
+        "startLine": 895,
+        "startChar": 0,
+        "endLine": 898,
+        "endChar": 23
+      },
+      "revId": "1ef022641df01ccf2886b57ee5bc4015c9642280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
