@@ -22,6 +22,30 @@
       "revId": "9ca31aba5e06c3f5765e840d8704efd9a285eae7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b281217_137d7338",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3870,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-04-22T16:23:53Z",
+      "side": 1,
+      "message": "I have added the ifdef similar to \"WasmInt32ToHeapNumber\".",
+      "parentUuid": "1b86c71c_a7f0bcd9",
+      "range": {
+        "startLine": 3868,
+        "startChar": 0,
+        "endLine": 3870,
+        "endChar": 0
+      },
+      "revId": "9ca31aba5e06c3f5765e840d8704efd9a285eae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
