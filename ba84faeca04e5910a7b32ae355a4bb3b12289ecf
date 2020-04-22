@@ -70,6 +70,24 @@
       "revId": "ba84faeca04e5910a7b32ae355a4bb3b12289ecf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03c0d337_5e51cfc2",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 3868,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-04-22T17:42:14Z",
+      "side": 1,
+      "message": "Thanks for looking into it, here is the CL: https://chromium-review.googlesource.com/c/v8/v8/+/2161388",
+      "parentUuid": "b550ce67_4b1c821d",
+      "revId": "ba84faeca04e5910a7b32ae355a4bb3b12289ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
