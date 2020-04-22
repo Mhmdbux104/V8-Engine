@@ -88,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "24f80436_106c67b2",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-22T11:21:26Z",
+      "side": 1,
+      "message": "The target audience of these comments are implementers of v8 platform and Jobs API.\n\nThey should define the contract between V8 and Jobs API and recommendation for the implementers. Something like:\n1) BEST_EFFORT: V8 will use it to post low priority tasks that are not critical for performance of the application. The platform implementation should preempt such tasks if higher priority tasks arrive.\n\n2) USER_VISIBLE: these are long running background tasks that will improve performance and memory usage of the application upon completion. Example: background compilation and garbage collection.\n\n3) USER_BLOCKING: these are highest priority tasks that block the execution thread. They must be finished as soon as possible.\n\nI would remove Chrome examples as they don\u0027t apply to V8.",
+      "parentUuid": "b371c393_c3c9e007",
+      "revId": "78bbba88b9e1dbc0e0572f8bf2faf1374c5f26aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "166a7ccb_7ea071cb",
         "filename": "include/v8-platform.h",
         "patchSetId": 15
