@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43729996_52230eb4",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-22T12:17:29Z",
+      "side": 1,
+      "message": "Looks like a change to kBestEffort got lost in one of the patch sets.",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 13
+      },
+      "revId": "f8c05dda1035aefb2d75c3752c9ae6ededc99880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c605504e_a3a5df5c",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-22T12:17:29Z",
+      "side": 1,
+      "message": "This looks like a strict restriction that may be difficult to satisfy and check.\n\nI guess a sufficient condition to avoid deadlock is to ensure that Task::GetMaxConcurrency() can be called from each of these methods without deadlocking? Should we mention this here?\nE.g.: avoid user locks if possible. Otherwise, ensure that calling Task::GetMaxConcurrency() does not deadlock.",
+      "range": {
+        "startLine": 158,
+        "startChar": 35,
+        "endLine": 159,
+        "endChar": 52
+      },
+      "revId": "f8c05dda1035aefb2d75c3752c9ae6ededc99880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83704b0c_b741f7f3",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-22T12:17:29Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 180,
+        "startChar": 19,
+        "endLine": 181,
+        "endChar": 36
+      },
+      "revId": "f8c05dda1035aefb2d75c3752c9ae6ededc99880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "611053b2_97885157",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-22T12:17:29Z",
+      "side": 1,
+      "message": "Does this return false after Join and Cancel? If so, maybe it should be called Completed(), CompletedOrCancelled()?\n\nIn any case please clarify in the comment when the handle becomes not associated with a Job.",
+      "range": {
+        "startLine": 208,
+        "startChar": 5,
+        "endLine": 208,
+        "endChar": 43
+      },
+      "revId": "f8c05dda1035aefb2d75c3752c9ae6ededc99880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9882f09d_e3302904",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-22T12:17:29Z",
+      "side": 1,
+      "message": "I think there is an implicit assumption that if GetMaxConcurrency reaches 0 then it will never increase. Is that right?\n\nThe scenario I am considering is when Join() succeeds after observing GetMaxConcurrency() \u003d\u003d 0 but there are still a task pending that didn\u0027t have a chance to run yet.\nThe pending task starts running before the shared_state is released, so it manages to enter CanRunFirstTask, observes GetMaxConcurrency() \u003d\u003d 1 and runs, which breaks the postcondition of Join.\n\nMaybe we should have a flag is_joined that is similar to is_canceled? Or comment that GetMaxConcurrency() cannot change after it reaches 0.",
+      "range": {
+        "startLine": 228,
+        "startChar": 17,
+        "endLine": 228,
+        "endChar": 34
+      },
+      "revId": "f8c05dda1035aefb2d75c3752c9ae6ededc99880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "541f6b05_eb25ee76",
+        "filename": "src/libplatform/default-job.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-22T12:17:29Z",
+      "side": 1,
+      "message": "If it returns true then the worker must contribute and must call DidRunTask.",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 40
+      },
+      "revId": "f8c05dda1035aefb2d75c3752c9ae6ededc99880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
