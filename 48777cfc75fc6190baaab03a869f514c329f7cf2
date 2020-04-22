@@ -22,6 +22,30 @@
       "revId": "48777cfc75fc6190baaab03a869f514c329f7cf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "241c043f_27863271",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-22T09:15:21Z",
+      "side": 1,
+      "message": "I renamed to \"new_region\" now. That\u0027s hopefully better.",
+      "parentUuid": "4a7f0d44_0ef214e7",
+      "range": {
+        "startLine": 50,
+        "startChar": 70,
+        "endLine": 50,
+        "endChar": 76
+      },
+      "revId": "48777cfc75fc6190baaab03a869f514c329f7cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
