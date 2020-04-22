@@ -34,13 +34,13 @@ class GrowableFixedArray : public CodeStubAssembler {
 
   TNode<JSArray> ToJSArray(const TNode<Context> context);
 
- private:
-  TNode<IntPtrT> NewCapacity(TNode<IntPtrT> current_capacity);
-
   // Creates a new array with {new_capacity} and copies the first
   // {element_count} elements from the current array.
   TNode<FixedArray> ResizeFixedArray(const TNode<IntPtrT> element_count,
                                      const TNode<IntPtrT> new_capacity);
+
+ private:
+  TNode<IntPtrT> NewCapacity(TNode<IntPtrT> current_capacity);
 
  private:
   TVariable<FixedArray> var_array_;

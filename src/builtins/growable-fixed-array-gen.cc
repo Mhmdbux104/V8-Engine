@@ -4,6 +4,7 @@
 
 #include "src/builtins/growable-fixed-array-gen.h"
 
+#include "src/codegen/code-stub-assembler.h"
 #include "src/compiler/code-assembler.h"
 
 namespace v8 {
@@ -86,6 +87,7 @@ TNode<FixedArray> GrowableFixedArray::ResizeFixedArray(
 
   CodeStubAssembler::ExtractFixedArrayFlags flags;
   flags |= CodeStubAssembler::ExtractFixedArrayFlag::kFixedArrays;
+
   TNode<FixedArray> to_array = CAST(ExtractFixedArray(
       from_array, nullptr, element_count, new_capacity, flags));
 
