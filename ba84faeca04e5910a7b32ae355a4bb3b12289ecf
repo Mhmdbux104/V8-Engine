@@ -52,6 +52,24 @@
       "revId": "ba84faeca04e5910a7b32ae355a4bb3b12289ecf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b550ce67_4b1c821d",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 3868,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-04-22T17:32:38Z",
+      "side": 1,
+      "message": "The test code in TestFPLinkageStubCall lines 144-145 should be removed. It passes by coincidence on other platforms, but is clearly wrong, as a parameter register has nothing to do with the FP return register.\n\nIf you put together the CL I will +1 it ASAP.",
+      "parentUuid": "e4422822_00fe9ca9",
+      "revId": "ba84faeca04e5910a7b32ae355a4bb3b12289ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
