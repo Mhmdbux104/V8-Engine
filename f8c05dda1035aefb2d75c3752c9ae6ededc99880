@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "63723716_4829c6ae",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-22T16:25:29Z",
+      "side": 1,
+      "message": "IsRunning() sgtm.\n\nAnother option would be to make the second Join()/Cancel() no-op by checking IsValid()/IsRunning() internally.",
+      "parentUuid": "5e5018b5_e040dd6f",
+      "range": {
+        "startLine": 208,
+        "startChar": 5,
+        "endLine": 208,
+        "endChar": 43
+      },
+      "revId": "f8c05dda1035aefb2d75c3752c9ae6ededc99880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9882f09d_e3302904",
         "filename": "include/v8-platform.h",
         "patchSetId": 16
