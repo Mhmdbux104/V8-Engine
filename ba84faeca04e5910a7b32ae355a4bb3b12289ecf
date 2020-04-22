@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c057071_a0d57800",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 3868,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-04-22T01:10:52Z",
+      "side": 1,
+      "message": "Hello,\n\nI wanted to point out 2 problems with this CL:\n\nWe are getting the following errors when compiling with GCC on native machines:\ntest/cctest/test-code-stub-assembler.cc: In function \u0027void v8::internal::compiler::TestWasmTaggedToFloat64()\u0027:\ntest/cctest/test-code-stub-assembler.cc:3868:28: error: integer overflow in expression [-Werror\u003doverflow]\n       factory-\u003eNewNumber(2 * kSmiMaxValue),\n                          ~~^~~~~~~~~~~~~~\ntest/cctest/test-code-stub-assembler.cc:3869:28: error: integer overflow in expression [-Werror\u003doverflow]\n       factory-\u003eNewNumber(2 * kSmiMinValue),\n\n\n\nAlso \"TestFPLinkageStubCall\" is failing with the following difference:\n#\n# Fatal error in ../../test/cctest/compiler/test-linkage.cc, line 145\n# Check failed: call_descriptor-\u003eGetInputLocation(1).GetLocation() \u003d\u003d kFPReturnRegister0.code() (2 vs. 0).\n#\n\nGetLocation() is \"2\" on s390 and \"3\" on ppc. How would you suggest us try to debug and solve this issue?",
+      "revId": "ba84faeca04e5910a7b32ae355a4bb3b12289ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
