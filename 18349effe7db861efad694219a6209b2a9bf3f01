@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b1ac5ff_8453028a",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-22T09:06:45Z",
+      "side": 1,
+      "message": "Instead of adding COW logic to GrowableFixedArray and ExtractFixedArray, why not swap out the map *after* getting the final result from GrowableFixedArray? That feels way simpler than what is currently going on in this CL.",
+      "revId": "18349effe7db861efad694219a6209b2a9bf3f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f4a2cdd_62cc4ffe",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2201,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-22T09:06:45Z",
+      "side": 1,
+      "message": "nit: if we keep this, it should go just after the \u0027\u003d 8\u0027 line. Also IMHO we should state these as \u00271 \u003c\u003c X\u0027.",
+      "revId": "18349effe7db861efad694219a6209b2a9bf3f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
