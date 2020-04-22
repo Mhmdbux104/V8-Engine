@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b86c71c_a7f0bcd9",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3870,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-04-22T15:55:30Z",
+      "side": 1,
+      "message": "I think we want to test integers that are non-Smis here. So the right fix is to #ifdef this out on platforms with 32 bit Smis.",
+      "range": {
+        "startLine": 3868,
+        "startChar": 0,
+        "endLine": 3870,
+        "endChar": 0
+      },
+      "revId": "9ca31aba5e06c3f5765e840d8704efd9a285eae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
