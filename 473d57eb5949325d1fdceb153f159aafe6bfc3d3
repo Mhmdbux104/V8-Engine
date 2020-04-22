@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "52adf8aa_43682263",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-04-22T13:23:16Z",
+      "side": 1,
+      "message": "Ok that makes sense. kSerializerFlagsForTesting sounds like a useful addition",
+      "parentUuid": "24ef83f8_4e593db0",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 40
+      },
+      "revId": "473d57eb5949325d1fdceb153f159aafe6bfc3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eef91bd1_075afbc2",
         "filename": "test/cctest/test-serialize.cc",
         "patchSetId": 1
