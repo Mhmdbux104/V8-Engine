@@ -3852,6 +3852,22 @@ bool ShouldUseCallICFeedback(Node* node) {
 
 }  // namespace
 
+bool JSCallReducer::IsBuiltinTarget(Node* target) {
+  HeapObjectMatcher m(target);
+  if (!m.HasValue()) return false;
+
+  ObjectRef target_ref = m.Ref(broker());
+  if (!target_ref.IsJSFunction()) return false;
+
+  JSFunctionRef function = target_ref.AsJSFunction();
+  if (should_disallow_heap_access() && !function.serialized()) {
+    return false;
+  }
+
+  return function.shared().HasBuiltinId() ||
+         function.shared().function_template_info().has_value();
+}
+
 Reduction JSCallReducer::ReduceJSCall(Node* node) {
   DCHECK_EQ(IrOpcode::kJSCall, node->opcode());
   CallParameters const& p = CallParametersOf(node->op());
@@ -3978,6 +3994,7 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
   ProcessedFeedback const& feedback =
       broker()->GetFeedbackForCall(p.feedback());
   if (feedback.IsInsufficient()) {
+    if (FLAG_turboprop) return NoChange();
     return ReduceSoftDeoptimize(
         node, DeoptimizeReason::kInsufficientTypeFeedbackForCall);
   }
@@ -3985,6 +4002,8 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
   base::Optional<HeapObjectRef> feedback_target = feedback.AsCall().target();
   if (feedback_target.has_value() && feedback_target->map().is_callable()) {
     Node* target_function = jsgraph()->Constant(*feedback_target);
+
+    if (FLAG_turboprop && !IsBuiltinTarget(target_function)) return NoChange();
 
     // Check that the {target} is still the {target_function}.
     Node* check = graph()->NewNode(simplified()->ReferenceEqual(), target,
@@ -4013,6 +4032,12 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
             broker(), "feedback vector, not serialized: " << feedback_vector);
         return NoChange();
       }
+
+      if (FLAG_turboprop &&
+          !feedback_vector.shared_function_info().HasBuiltinId()) {
+        return NoChange();
+      }
+
       Node* target_closure = effect =
           graph()->NewNode(simplified()->CheckClosure(feedback_cell.object()),
                            target, effect, control);
@@ -4417,6 +4442,7 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
     ProcessedFeedback const& feedback =
         broker()->GetFeedbackForCall(p.feedback());
     if (feedback.IsInsufficient()) {
+      if (FLAG_turboprop) return NoChange();
       return ReduceSoftDeoptimize(
           node, DeoptimizeReason::kInsufficientTypeFeedbackForConstruct);
     }
