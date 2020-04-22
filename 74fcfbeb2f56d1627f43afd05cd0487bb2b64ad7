@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18291361_f474d065",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-22T18:14:46Z",
+      "side": 1,
+      "message": "Just realized that \"B\" is more correct than \"A\" in this example; i.e. \"B\u003d\u003eJobHandle::foo\u003d\u003eB\".\n\n(I know it\u0027s my example but hey... only a fool doesn\u0027t change his mind..)",
+      "range": {
+        "startLine": 529,
+        "startChar": 6,
+        "endLine": 529,
+        "endChar": 7
+      },
+      "revId": "74fcfbeb2f56d1627f43afd05cd0487bb2b64ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a176c48_e537b851",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-22T18:14:46Z",
+      "side": 1,
+      "message": "rm \"waits\"?",
+      "range": {
+        "startLine": 31,
+        "startChar": 14,
+        "endLine": 31,
+        "endChar": 20
+      },
+      "revId": "74fcfbeb2f56d1627f43afd05cd0487bb2b64ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed4da873_6af0db69",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-22T18:14:46Z",
+      "side": 1,
+      "message": "s/threads_running/worker_ran/ or something?",
+      "range": {
+        "startLine": 184,
+        "startChar": 6,
+        "endLine": 184,
+        "endChar": 21
+      },
+      "revId": "74fcfbeb2f56d1627f43afd05cd0487bb2b64ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5071620_32df9593",
+        "filename": "test/unittests/libplatform/default-job-unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-22T18:14:46Z",
+      "side": 1,
+      "message": "s/worker_count/workers_run/ ?",
+      "range": {
+        "startLine": 195,
+        "startChar": 11,
+        "endLine": 195,
+        "endChar": 24
+      },
+      "revId": "74fcfbeb2f56d1627f43afd05cd0487bb2b64ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
