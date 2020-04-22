@@ -65,7 +65,18 @@ namespace error {
     }
   }
 
+  transitioning macro CreateAggregateError(implicit context: Context)(
+      nativeContext: NativeContext, errorsArray: FixedArray): JSObject {
+    const aggregateErrorFunction = UnsafeCast<JSFunction>(
+        nativeContext
+            [NativeContextSlot::PROMISE_ANY_REJECT_ELEMENT_SHARED_FUN]);
+    const obj: JSAggregateError = ConstructAggregateErrorHelper(
+        context, aggregateErrorFunction, aggregateErrorFunction, TheHole);
+    obj.errors = errorsArray;
+    return obj;
+  }
+
   extern runtime ConstructAggregateErrorHelper(
-      Context, JSFunction, JSAny, JSAny): JSAggregateError;
+      Context, JSFunction, JSAny, Object): JSAggregateError;
 
 }

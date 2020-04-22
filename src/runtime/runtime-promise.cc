@@ -272,6 +272,12 @@ RUNTIME_FUNCTION(Runtime_ConstructAggregateErrorHelper) {
 
   DCHECK_EQ(*target, *isolate->aggregate_error_function());
 
+  if (message->IsTheHole()) {
+    message = isolate->factory()->NewStringFromAsciiChecked(
+        MessageFormatter::TemplateString(
+            MessageTemplate::kAllPromisesRejected));
+  }
+
   Handle<Object> result;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, result,
