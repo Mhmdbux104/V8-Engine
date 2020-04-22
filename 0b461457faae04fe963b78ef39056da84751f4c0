@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "b1c43f4b_84f063b6",
+        "filename": "src/execution/off-thread-isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-22T16:56:29Z",
+      "side": 1,
+      "message": "And logger_ too!",
+      "parentUuid": "aacf3342_10b30812",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 39
+      },
+      "revId": "0b461457faae04fe963b78ef39056da84751f4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d8c3d00_44cf350c",
         "filename": "src/execution/off-thread-isolate.h",
         "patchSetId": 1
@@ -59,6 +83,70 @@
         "endLine": 38,
         "endChar": 52
       },
+      "revId": "0b461457faae04fe963b78ef39056da84751f4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bac20622_0af3a6ce",
+        "filename": "src/execution/off-thread-isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-22T16:56:29Z",
+      "side": 1,
+      "message": "Or you can put the state value into next_ )) See PointerWithPayload.",
+      "parentUuid": "7d8c3d00_44cf350c",
+      "range": {
+        "startLine": 38,
+        "startChar": 31,
+        "endLine": 38,
+        "endChar": 52
+      },
+      "revId": "0b461457faae04fe963b78ef39056da84751f4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0978778d_75700a25",
+        "filename": "src/execution/off-thread-isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-22T16:56:29Z",
+      "side": 1,
+      "message": "Could there be an issue with handle\u0027s value being modified somewhere else via\n  *handle.location() \u003d new_value;\nCan the handle and its scope die while we are doing stuff off thread?\n\nIt could be useful to have a DCHECK on the off-thread-to-on-thread boundary that all OffThreadTransferHandles are in respective state.",
+      "range": {
+        "startLine": 140,
+        "startChar": 8,
+        "endLine": 140,
+        "endChar": 21
+      },
+      "revId": "0b461457faae04fe963b78ef39056da84751f4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c504500_7906a4f9",
+        "filename": "test/unittests/heap/off-thread-factory-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-22T16:56:29Z",
+      "side": 1,
+      "message": "I wonder, does it make sense to put a DCHECK(is_transferred()) into destructor of OffThreadTransferHandleStorage?",
       "revId": "0b461457faae04fe963b78ef39056da84751f4c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
