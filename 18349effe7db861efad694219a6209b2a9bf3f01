@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "44de8ce1_6c10ff79",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-22T13:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b1ac5ff_8453028a",
+      "revId": "18349effe7db861efad694219a6209b2a9bf3f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8811eba3_e921a9b5",
         "filename": "src/builtins/builtins-iterator-gen.cc",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "18349effe7db861efad694219a6209b2a9bf3f01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "708c3de8_67889947",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-22T13:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8811eba3_e921a9b5",
+      "range": {
+        "startLine": 469,
+        "startChar": 3,
+        "endLine": 469,
+        "endChar": 8
+      },
+      "revId": "18349effe7db861efad694219a6209b2a9bf3f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "1c1802f0_7e226cff",
+        "filename": "src/builtins/growable-fixed-array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-22T13:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ce1ca06_ba12ace1",
+      "range": {
+        "startLine": 53,
+        "startChar": 20,
+        "endLine": 53,
+        "endChar": 33
+      },
+      "revId": "18349effe7db861efad694219a6209b2a9bf3f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff415cfe_1b75f602",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 3
@@ -79,6 +145,24 @@
       "revId": "18349effe7db861efad694219a6209b2a9bf3f01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cabeb9e_d7e720da",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4052,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-22T13:34:25Z",
+      "side": 1,
+      "message": "Added a CSA_ASSERT into the new MakeFixedArrayCOW that the the map is FixedArrayMap. For other arrays we can\u0027t do it. But for this feature, the FixedArray we\u0027re makikng COW is never a FixedDoubleArray.",
+      "parentUuid": "ff415cfe_1b75f602",
+      "revId": "18349effe7db861efad694219a6209b2a9bf3f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "4b9082a5_6d68e4d3",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4060,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-22T13:34:25Z",
+      "side": 1,
+      "message": "This code was removed.",
+      "parentUuid": "ccf66a9a_cd497f30",
+      "revId": "18349effe7db861efad694219a6209b2a9bf3f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5180869_2e28c79c",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 3
@@ -113,6 +215,24 @@
       "revId": "18349effe7db861efad694219a6209b2a9bf3f01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26c4c0c9_4c65829b",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4064,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-22T13:34:25Z",
+      "side": 1,
+      "message": "This code was removed",
+      "parentUuid": "b5180869_2e28c79c",
+      "revId": "18349effe7db861efad694219a6209b2a9bf3f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -150,6 +270,42 @@
     },
     {
       "key": {
+        "uuid": "a5b252e4_30a093b3",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2201,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-22T13:34:25Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "6f4a2cdd_62cc4ffe",
+      "revId": "18349effe7db861efad694219a6209b2a9bf3f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4856e923_bfefcb5a",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2201,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-22T13:34:25Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "a3e1238f_6b169215",
+      "revId": "18349effe7db861efad694219a6209b2a9bf3f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "889e4ba6_efa320ed",
         "filename": "src/objects/js-aggregate-error.tq",
         "patchSetId": 3
@@ -170,6 +326,30 @@
       "revId": "18349effe7db861efad694219a6209b2a9bf3f01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3073cd73_ff8d50e7",
+        "filename": "src/objects/js-aggregate-error.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-22T13:34:25Z",
+      "side": 1,
+      "message": "As discussed, we don\u0027t want to put the code to initialize this into ErrorUtils::Construct, and if we don\u0027t put it there, it\u0027s too late.",
+      "parentUuid": "889e4ba6_efa320ed",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "18349effe7db861efad694219a6209b2a9bf3f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
