@@ -261,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "b7c44672_efcb808d",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1001534
+      },
+      "writtenOn": "2020-04-22T17:28:44Z",
+      "side": 1,
+      "message": "I think some use cases we had in mind did allow for 0\u003d\u003e1+ max concurrency? I remember discussing this but maybe we had concluded they should just create a new job? Happy to fix this in the base impl too if we arrive at a different conclusion here",
+      "parentUuid": "2e40c757_fe09e03a",
+      "range": {
+        "startLine": 228,
+        "startChar": 17,
+        "endLine": 228,
+        "endChar": 34
+      },
+      "revId": "f8c05dda1035aefb2d75c3752c9ae6ededc99880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "541f6b05_eb25ee76",
         "filename": "src/libplatform/default-job.h",
         "patchSetId": 16
