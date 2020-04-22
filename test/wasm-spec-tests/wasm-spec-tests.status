@@ -76,6 +76,7 @@
   'proposals/js-types/conversions': [SKIP],
   'proposals/JS-BigInt-integration/conversions': [SKIP],
   'proposals/bulk-memory-operations/conversions': [SKIP],
+  'proposals/multi-value/conversions': [SKIP],
   'proposals/reference-types/conversions':  [SKIP],
 }],  # 'arch == ppc or arch == ppc64'
 
