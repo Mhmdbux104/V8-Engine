@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "576de58a_0ad85804",
+        "filename": "src/execution/off-thread-isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-04-22T14:46:32Z",
+      "side": 1,
+      "message": "Could we just make data_ an enum that is either a raw Address or a Handle and choose based on the state?",
+      "revId": "0b461457faae04fe963b78ef39056da84751f4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aacf3342_10b30812",
+        "filename": "src/execution/off-thread-isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-04-22T14:46:32Z",
+      "side": 1,
+      "message": "What about making this (and the next_ fields) std:unique_ptr to avoid the need for explicit deletes and make it clear only one pointer should exist to each?",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 39
+      },
+      "revId": "0b461457faae04fe963b78ef39056da84751f4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d8c3d00_44cf350c",
+        "filename": "src/execution/off-thread-isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-04-22T14:46:32Z",
+      "side": 1,
+      "message": "This is clever, but I\u0027d prefer we just had a separate field for this.",
+      "range": {
+        "startLine": 38,
+        "startChar": 31,
+        "endLine": 38,
+        "endChar": 52
+      },
+      "revId": "0b461457faae04fe963b78ef39056da84751f4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
