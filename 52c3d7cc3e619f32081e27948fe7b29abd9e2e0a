@@ -33,6 +33,24 @@
       "revId": "52c3d7cc3e619f32081e27948fe7b29abd9e2e0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f596ad0_104324d2",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3692,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-22T13:53:56Z",
+      "side": 1,
+      "message": "Correction: it is not. The TNode\u003cFixedArray\u003e check calls CheckObjectType which will check the instance type. CSA::IsFixedArrayMap compares against the map constant.",
+      "parentUuid": "2a92b4df_5284322d",
+      "revId": "52c3d7cc3e619f32081e27948fe7b29abd9e2e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
