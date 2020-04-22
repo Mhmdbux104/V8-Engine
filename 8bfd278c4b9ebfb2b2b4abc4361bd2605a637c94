@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41837437_db0495be",
+        "filename": "src/api/api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-22T06:38:17Z",
+      "side": 0,
+      "message": "Note: already done in the SnapshotCreatorData ctor.",
+      "revId": "8bfd278c4b9ebfb2b2b4abc4361bd2605a637c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c95a8ae_dc6ae4ed",
+        "filename": "src/api/api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-22T06:38:17Z",
+      "side": 0,
+      "message": "Note: moved below.",
+      "revId": "8bfd278c4b9ebfb2b2b4abc4361bd2605a637c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb32c6ab_fc3d5baa",
+        "filename": "src/api/api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-22T06:38:17Z",
+      "side": 0,
+      "message": "Note: this block moved into i::Snapshot::Create.",
+      "revId": "8bfd278c4b9ebfb2b2b4abc4361bd2605a637c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
