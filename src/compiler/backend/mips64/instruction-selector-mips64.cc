@@ -838,6 +838,10 @@ void InstructionSelector::VisitWord64Sar(Node* node) {
   VisitRRO(this, kMips64Dsar, node);
 }
 
+void InstructionSelector::VisitWord32Rol(Node* node) {
+  // VisitRRO(this, kMips64Ror, node);
+}
+
 void InstructionSelector::VisitWord32Ror(Node* node) {
   VisitRRO(this, kMips64Ror, node);
 }
@@ -886,6 +890,10 @@ void InstructionSelector::VisitWord64Popcnt(Node* node) {
   Mips64OperandGenerator g(this);
   Emit(kMips64Dpopcnt, g.DefineAsRegister(node),
        g.UseRegister(node->InputAt(0)));
+}
+
+void InstructionSelector::VisitWord64Rol(Node* node) {
+  // VisitRRO(this, kMips64Dror, node);
 }
 
 void InstructionSelector::VisitWord64Ror(Node* node) {

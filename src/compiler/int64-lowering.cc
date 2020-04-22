@@ -670,6 +670,7 @@ void Int64Lowering::LowerNode(Node* node) {
       ReplaceNode(node, low_node, high_node);
       break;
     }
+    case IrOpcode::kWord64Rol:
     case IrOpcode::kWord64Ror: {
       DCHECK_EQ(2, node->InputCount());
       Node* input = node->InputAt(0);
@@ -702,14 +703,30 @@ void Int64Lowering::LowerNode(Node* node) {
           Node* inv_shift = graph()->NewNode(
               common()->Int32Constant(32 - masked_shift_value));
 
-          Node* low_node = graph()->NewNode(
-              machine()->Word32Or(),
-              graph()->NewNode(machine()->Word32Shr(), low_input, masked_shift),
-              graph()->NewNode(machine()->Word32Shl(), high_input, inv_shift));
-          Node* high_node = graph()->NewNode(
-              machine()->Word32Or(), graph()->NewNode(machine()->Word32Shr(),
+          Node* low_node =
+              node->opcode() == IrOpcode::kWord64Ror
+                  ? graph()->NewNode(machine()->Word32Or(),
+                                     graph()->NewNode(machine()->Word32Shr(),
+                                                      low_input, masked_shift),
+                                     graph()->NewNode(machine()->Word32Shl(),
+                                                      high_input, inv_shift))
+                  : graph()->NewNode(machine()->Word32Or(),
+                                     graph()->NewNode(machine()->Word32Shl(),
+                                                      low_input, masked_shift),
+                                     graph()->NewNode(machine()->Word32Shr(),
+                                                      high_input, inv_shift));
+          Node* high_node =
+              node->opcode() == IrOpcode::kWord64Ror
+                  ? graph()->NewNode(machine()->Word32Or(),
+                                     graph()->NewNode(machine()->Word32Shr(),
                                                       high_input, masked_shift),
-              graph()->NewNode(machine()->Word32Shl(), low_input, inv_shift));
+                                     graph()->NewNode(machine()->Word32Shl(),
+                                                      low_input, inv_shift))
+                  : graph()->NewNode(machine()->Word32Or(),
+                                     graph()->NewNode(machine()->Word32Shl(),
+                                                      high_input, masked_shift),
+                                     graph()->NewNode(machine()->Word32Shr(),
+                                                      low_input, inv_shift));
           ReplaceNode(node, low_node, high_node);
         }
       } else {
@@ -722,13 +739,20 @@ void Int64Lowering::LowerNode(Node* node) {
 
         // By creating this bit-mask with SAR and SHL we do not have to deal
         // with shift == 0 as a special case.
-        Node* inv_mask = graph()->NewNode(
-            machine()->Word32Shl(),
-            graph()->NewNode(machine()->Word32Sar(),
-                             graph()->NewNode(common()->Int32Constant(
-                                 std::numeric_limits<int32_t>::min())),
-                             safe_shift),
-            graph()->NewNode(common()->Int32Constant(1)));
+        Node* inv_mask =
+            node->opcode() == IrOpcode::kWord64Ror
+                ? graph()->NewNode(
+                      machine()->Word32Shl(),
+                      graph()->NewNode(
+                          machine()->Word32Sar(),
+                          graph()->NewNode(common()->Int32Constant(
+                              std::numeric_limits<int32_t>::min())),
+                          safe_shift),
+                      graph()->NewNode(common()->Int32Constant(1)))
+                : graph()->NewNode(
+                      machine()->Word32Shl(),
+                      graph()->NewNode(common()->Int32Constant(-1)),
+                      safe_shift);
 
         Node* bit_mask =
             graph()->NewNode(machine()->Word32Xor(), inv_mask,
@@ -759,20 +783,38 @@ void Int64Lowering::LowerNode(Node* node) {
             lt32.Phi(MachineRepresentation::kWord32, GetReplacementHigh(input),
                      GetReplacementLow(input));
 
-        Node* rotate_low =
-            graph()->NewNode(machine()->Word32Ror(), input_low, safe_shift);
-        Node* rotate_high =
-            graph()->NewNode(machine()->Word32Ror(), input_high, safe_shift);
+        const Operator* oper = node->opcode() == IrOpcode::kWord64Ror
+                                   ? machine()->Word32Ror()
+                                   : machine()->Word32Rol();
 
-        Node* low_node = graph()->NewNode(
-            machine()->Word32Or(),
-            graph()->NewNode(machine()->Word32And(), rotate_low, bit_mask),
-            graph()->NewNode(machine()->Word32And(), rotate_high, inv_mask));
+        Node* rotate_low = graph()->NewNode(oper, input_low, safe_shift);
+        Node* rotate_high = graph()->NewNode(oper, input_high, safe_shift);
 
-        Node* high_node = graph()->NewNode(
-            machine()->Word32Or(),
-            graph()->NewNode(machine()->Word32And(), rotate_high, bit_mask),
-            graph()->NewNode(machine()->Word32And(), rotate_low, inv_mask));
+        Node* low_node =
+            node->opcode() == IrOpcode::kWord64Ror
+                ? graph()->NewNode(machine()->Word32Or(),
+                                   graph()->NewNode(machine()->Word32And(),
+                                                    rotate_low, bit_mask),
+                                   graph()->NewNode(machine()->Word32And(),
+                                                    rotate_high, inv_mask))
+                : graph()->NewNode(machine()->Word32Or(),
+                                   graph()->NewNode(machine()->Word32And(),
+                                                    rotate_low, inv_mask),
+                                   graph()->NewNode(machine()->Word32And(),
+                                                    rotate_high, bit_mask));
+
+        Node* high_node =
+            node->opcode() == IrOpcode::kWord64Ror
+                ? graph()->NewNode(machine()->Word32Or(),
+                                   graph()->NewNode(machine()->Word32And(),
+                                                    rotate_high, bit_mask),
+                                   graph()->NewNode(machine()->Word32And(),
+                                                    rotate_low, inv_mask))
+                : graph()->NewNode(machine()->Word32Or(),
+                                   graph()->NewNode(machine()->Word32And(),
+                                                    rotate_high, inv_mask),
+                                   graph()->NewNode(machine()->Word32And(),
+                                                    rotate_low, bit_mask));
 
         ReplaceNode(node, low_node, high_node);
       }
