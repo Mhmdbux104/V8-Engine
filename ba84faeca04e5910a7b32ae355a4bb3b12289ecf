@@ -34,6 +34,24 @@
       "revId": "ba84faeca04e5910a7b32ae355a4bb3b12289ecf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4422822_00fe9ca9",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 3868,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-04-22T12:34:39Z",
+      "side": 1,
+      "message": "Thank you, How do you suggest we debug the result returned by GetLocation?",
+      "parentUuid": "8b01e31d_5d23cdd3",
+      "revId": "ba84faeca04e5910a7b32ae355a4bb3b12289ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
