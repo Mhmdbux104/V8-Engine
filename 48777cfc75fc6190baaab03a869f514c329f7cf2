@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a7f0d44_0ef214e7",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-04-22T08:41:55Z",
+      "side": 1,
+      "message": "Tiny nit, feel free to ignore: The code below is difficult to read because {region} and {regions_} look so similar. I don\u0027t know though if there is a better way.",
+      "range": {
+        "startLine": 50,
+        "startChar": 70,
+        "endLine": 50,
+        "endChar": 76
+      },
+      "revId": "48777cfc75fc6190baaab03a869f514c329f7cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
