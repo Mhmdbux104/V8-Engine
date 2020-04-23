@@ -64,4 +64,10 @@
   'asm-*': [SKIP],
 }], # lite_mode or variant == jitless
 
+##############################################################################
+['variant == stress', {
+  # Tests requiring Liftoff (conflicting with --no-liftoff as specified by the stress variant)
+  'wasm-trace-memory-liftoff': [SKIP],
+}],  # variant == stress
+
 ]
