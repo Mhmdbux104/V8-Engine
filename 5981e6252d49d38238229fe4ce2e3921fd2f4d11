@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63f7cdc9_8c2e9f7b",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-04-23T14:54:02Z",
+      "side": 1,
+      "message": "Rebase leftover? I think we can remove this now.",
+      "revId": "5981e6252d49d38238229fe4ce2e3921fd2f4d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8a577f7_5531f6f0",
+        "filename": "src/parsing/pending-compilation-error-handler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-04-23T14:54:02Z",
+      "side": 1,
+      "message": "Missing end of comment? Or just remove.",
+      "revId": "5981e6252d49d38238229fe4ce2e3921fd2f4d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55629d14_a666f763",
+        "filename": "src/parsing/pending-compilation-error-handler.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-04-23T14:54:02Z",
+      "side": 1,
+      "message": "Unless I\u0027ve missed something, it looks like this doesn\u0027t move any longer. Could we make it DISALLOW_COPY_AND_ASSIGN again?",
+      "revId": "5981e6252d49d38238229fe4ce2e3921fd2f4d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83a2d400_c8aba7c3",
+        "filename": "src/parsing/pending-compilation-error-handler.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-04-23T14:54:02Z",
+      "side": 1,
+      "message": "nit - kOffThreadTransferHandle",
+      "revId": "5981e6252d49d38238229fe4ce2e3921fd2f4d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
