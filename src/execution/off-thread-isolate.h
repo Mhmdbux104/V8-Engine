@@ -17,6 +17,73 @@ namespace internal {
 class Isolate;
 class OffThreadLogger;
 
+class OffThreadTransferHandleStorage {
+ public:
+  explicit OffThreadTransferHandleStorage(
+      Address* off_thread_handle_location,
+      std::unique_ptr<OffThreadTransferHandleStorage> next)
+      : handle_location_(off_thread_handle_location),
+        next_(std::move(next)),
+        state_(kOffThreadHandle) {
+#ifdef DEBUG
+    Object obj = Object(*off_thread_handle_location);
+    DCHECK(obj.IsSmi() || Heap::InOffThreadSpace(HeapObject::cast(obj)));
+#endif
+  }
+
+  void ConvertFromOffThreadHandleOnFinish();
+
+  void ConvertToHandleOnPublish(Isolate* isolate);
+
+  Address* handle_location() const {
+    DCHECK_EQ(state_, kHandle);
+    return handle_location_;
+  }
+
+  OffThreadTransferHandleStorage* next() { return next_.get(); }
+
+ private:
+  enum State { kOffThreadHandle, kRawObject, kHandle };
+  union {
+    Address* handle_location_;
+    Address raw_obj_ptr_;
+  };
+  std::unique_ptr<OffThreadTransferHandleStorage> next_;
+  State state_;
+};
+
+// Helper class for transferring ownership of an off-thread allocated object's
+// handler to the main thread. OffThreadTransferHandles should be created before
+// the OffThreadIsolate is finished, and can be accessessed as a Handle after
+// the OffThreadIsolate is published.
+template <typename T>
+class OffThreadTransferHandle {
+ public:
+  OffThreadTransferHandle() : storage_(nullptr) {}
+  explicit OffThreadTransferHandle(OffThreadTransferHandleStorage* storage)
+      : storage_(storage) {}
+
+  Handle<T> ToHandle() { return Handle<T>(storage_->handle_location()); }
+
+ private:
+  OffThreadTransferHandleStorage* storage_;
+};
+
+template <typename T>
+class OffThreadTransferMaybeHandle {
+ public:
+  OffThreadTransferMaybeHandle() : storage_(nullptr) {}
+  explicit OffThreadTransferMaybeHandle(OffThreadTransferHandleStorage* storage)
+      : storage_(storage) {}
+
+  MaybeHandle<T> ToHandle() {
+    return MaybeHandle<T>(storage_->handle_location());
+  }
+
+ private:
+  OffThreadTransferHandleStorage* storage_;
+};
+
 // HiddenOffThreadFactory parallels Isolate's HiddenFactory
 class V8_EXPORT_PRIVATE HiddenOffThreadFactory : private OffThreadFactory {
  public:
@@ -74,6 +141,25 @@ class V8_EXPORT_PRIVATE OffThreadIsolate final
     return location;
   }
 
+  template <typename T>
+  OffThreadTransferHandle<T> TransferHandle(Handle<T> handle) {
+    DCHECK_NOT_NULL(handle_zone_);
+    off_thread_transfer_handles_head_ =
+        std::make_unique<OffThreadTransferHandleStorage>(
+            handle.location(), std::move(off_thread_transfer_handles_head_));
+    return OffThreadTransferHandle<T>(off_thread_transfer_handles_head_.get());
+  }
+
+  template <typename T>
+  OffThreadTransferMaybeHandle<T> TransferHandle(MaybeHandle<T> handle) {
+    DCHECK_NOT_NULL(handle_zone_);
+    off_thread_transfer_handles_head_ =
+        std::make_unique<OffThreadTransferHandleStorage>(
+            handle.location(), std::move(off_thread_transfer_handles_head_));
+    return OffThreadTransferMaybeHandle<T>(
+        off_thread_transfer_handles_head_.get());
+  }
+
   int GetNextScriptId();
 #if V8_SFI_HAS_UNIQUE_ID
   int GetNextUniqueSharedFunctionInfoId();
@@ -82,7 +168,7 @@ class V8_EXPORT_PRIVATE OffThreadIsolate final
   bool NeedsSourcePositionsForProfiling();
   bool is_collecting_type_profile();
 
-  OffThreadLogger* logger() { return logger_; }
+  OffThreadLogger* logger() { return logger_.get(); }
 
   void PinToCurrentThread();
   ThreadId thread_id() { return thread_id_; }
@@ -96,9 +182,11 @@ class V8_EXPORT_PRIVATE OffThreadIsolate final
   // those instead of the whole thing.
   Isolate* isolate_;
 
-  OffThreadLogger* logger_;
+  std::unique_ptr<OffThreadLogger> logger_;
   ThreadId thread_id_;
   Zone* handle_zone_;
+  std::unique_ptr<OffThreadTransferHandleStorage>
+      off_thread_transfer_handles_head_;
 };
 
 }  // namespace internal
