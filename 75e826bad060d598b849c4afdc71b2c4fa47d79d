@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b393583e_59582425",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-23T08:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b0d14bd_770758a9",
+      "range": {
+        "startLine": 9,
+        "startChar": 13,
+        "endLine": 9,
+        "endChar": 36
+      },
+      "revId": "75e826bad060d598b849c4afdc71b2c4fa47d79d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "869dec99_f66b157c",
         "filename": "src/execution/off-thread-isolate.h",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "75e826bad060d598b849c4afdc71b2c4fa47d79d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc41845e_11e5da7b",
+        "filename": "src/execution/off-thread-isolate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-23T08:58:20Z",
+      "side": 1,
+      "message": "I remember std::deque being quite heavy-weight by default (large chunks etc)? I think I\u0027d rather leave this as-is just to make it crystal clear what\u0027s going on -- this will all be deprecated by LocalHeap persistent handles anyway.",
+      "parentUuid": "869dec99_f66b157c",
+      "revId": "75e826bad060d598b849c4afdc71b2c4fa47d79d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
