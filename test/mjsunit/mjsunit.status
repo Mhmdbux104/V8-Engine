@@ -380,6 +380,34 @@
 
   # Flag --interpreted-frames-native-stack incompatible with jitless
   'regress/regress-10138': [SKIP],
+
+  # Flag --track-field-types incompatible with jitless
+  'field-type-tracking': [SKIP],
+  'regress/regress-365172-1': [SKIP],
+  'regress/regress-365172-2': [SKIP],
+  'regress/regress-365172-3': [SKIP],
+  'regress/regress-gvn-ftt': [SKIP],
+
+  # Flag --validate_asm incompatible with jitless
+  'asm/noexpose-wasm': [SKIP],
+  'asm/regress-672045': [SKIP],
+  'asm/regress-674089': [SKIP],
+  'asm/regress-681707': [SKIP],
+  'regress/regress-575364': [SKIP],
+  'regress/regress-592352': [SKIP],
+  'regress/regress-599717': [SKIP],
+  'regress/regress-599825': [SKIP],
+  'regress/regress-608630': [SKIP],
+  'regress/regress-613928': [SKIP],
+  'regress/regress-617529': [SKIP],
+  'regress/regress-617525': [SKIP],
+  'regress/regress-618608': [SKIP],
+  'regress/regress-673241': [SKIP],
+  'regress/regress-673297': [SKIP],
+  'regress/regress-743622': [SKIP],
+  'regress/regress-crbug-644111': [SKIP],
+  'regress/regress-wasm-crbug-599413': [SKIP],
+  'regress/regress-wasm-crbug-618602': [SKIP],
 }],  # 'lite_mode or variant == jitless'
 
 ##############################################################################
@@ -1027,6 +1055,55 @@
 
   # Too memory hungry on Odroid devices.
   'regress/regress-678917': [PASS, ['arch == arm and not simulator_run', SKIP]],
+
+  # Tests already specifying --always-opt
+  'compiler/deopt-inlined-smi': [SKIP],
+  'compiler/expression-trees': [SKIP],
+  'compiler/regress-446647': [SKIP],
+  'harmony/regress/regress-912504': [SKIP],
+  'regress/regress-354357': [SKIP],
+  'regress/regress-453481': [SKIP],
+  'regress/regress-476488': [SKIP],
+  'regress/regress-4908': [SKIP],
+  'regress/regress-543994': [SKIP],
+  'regress/regress-5440': [SKIP],
+  'regress/regress-619382': [SKIP],
+  'regress/regress-632289': [SKIP],
+  'regress/regress-681171-1': [SKIP],
+  'regress/regress-681171-2': [SKIP],
+  'regress/regress-681171-3': [SKIP],
+  'regress/regress-722978': [SKIP],
+  'regress/regress-772190': [SKIP],
+  'regress/regress-863155': [SKIP],
+  'regress/regress-assignment-in-test-context': [SKIP],
+  'regress/regress-crbug-1002628': [SKIP],
+  'regress/regress-crbug-1004037': [SKIP],
+  'regress/regress-crbug-431602': [SKIP],
+  'regress/regress-crbug-467531': [SKIP],
+  'regress/regress-crbug-480819': [SKIP],
+  'regress/regress-crbug-608279': [SKIP],
+  'regress/regress-crbug-609029': [SKIP],
+  'regress/regress-crbug-617524': [SKIP],
+  'regress/regress-crbug-630952': [SKIP],
+  'regress/regress-crbug-633585': [SKIP],
+  'regress/regress-crbug-644111': [SKIP],
+  'regress/regress-crbug-644631': [SKIP],
+  'regress/regress-crbug-651403-global': [SKIP],
+  'regress/regress-crbug-651403': [SKIP],
+  'regress/regress-crbug-652186-global': [SKIP],
+  'regress/regress-crbug-652186-local': [SKIP],
+  'regress/regress-crbug-691687': [SKIP],
+  'regress/regress-crbug-768158': [SKIP],
+  'regress/regress-fast-literal-transition': [SKIP],
+
+  # Tests requiring Liftoff (conflicting with --no-liftoff as specified by the stress variant)
+  'regress/wasm/regress-1045737': [SKIP],
+  'regress/wasm/regress-1046472': [SKIP],
+  'regress/wasm/regress-864509': [SKIP],
+  'regress/wasm/regress-9017': [SKIP],
+  'wasm/liftoff-trap-handler': [SKIP],
+  'wasm/liftoff': [SKIP],
+  'wasm/tier-up-testing-flag': [SKIP],
 }],  # variant == stress
 
 ##############################################################################
@@ -1086,6 +1163,9 @@
   'math-*': [SKIP],
   'unicode-test': [SKIP],
   'whitespaces': [SKIP],
+
+  # Skip tests relying on wasm traps
+  'wasm/liftoff-trap-handler': [SKIP],
 }],  # variant == no_wasm_traps
 
 ##############################################################################
@@ -1143,20 +1223,32 @@
   'compiler/serializer-transition-propagation': [SKIP],
 
   # Some tests rely on inlining.
+  'code-coverage-block-opt': [SKIP],
   'compiler/inlined-call-polymorphic': [SKIP],
   'compiler/opt-higher-order-functions': [SKIP],
+  'compiler/regress-crbug-540593': [SKIP],
   'regress/regress-1049982-1': [SKIP],
   'regress/regress-1049982-2': [SKIP],
+  'regress/regress-4374': [SKIP],
+  'regress/regress-crbug-530598': [SKIP],
 
   # interrupt_budget overrides don't work with TurboProp.
   'interrupt-budget-override': [SKIP],
   'never-optimize': [SKIP],
+  'compiler/regress-1037771': [SKIP],
+  'compiler/regress-1028208': [SKIP],
+  'compiler/regress-1063661': [SKIP],
+  'regress/regress-1029530': [SKIP],
+  'regress/regress-crbug-1031479': [SKIP],
 
   # In turboprop we reuse the optimized code on soft deopt. The following tests
   # test for a soft deopt and they won't work in TurboProp.
   'deopt-recursive-soft-once': [SKIP],
   'regress/regress-3709': [SKIP],
   'regress/regress-5790': [SKIP],
+
+  # tests specifying --no-turboprop
+  'compiler/bound-functions-serialize': [SKIP],
 }],  # variant == turboprop
 
 ##############################################################################
@@ -1178,6 +1270,30 @@
   # which in turn can lead to different deopt behavior.
   'compiler/number-abs': [SKIP],
   'compiler/number-toboolean': [SKIP],
+  'compiler/constant-fold-add-static': [SKIP],
 }],  # variant == assert_types
+
+##############################################################################
+['variant == slow_path', {
+  # Skip tests not suitable for slow_path.
+  'es6/array-iterator-turbo': [SKIP],
+  'filter-element-kinds': [SKIP],
+  'regexp-tier-up': [SKIP],
+  'regexp-tier-up-multiple': [SKIP],
+  'regress/wasm/regress-9759': [SKIP],
+  'regress/regress-crbug-493779': [SKIP],
+  'string-replace-gc': [SKIP],
+  'wasm/stack': [SKIP],
+}],  # variant == slow_path
+
+##############################################################################
+['variant == stress_incremental_marking', {
+  # Skip tests not suitable for stress_incremental_marking.
+  'code-coverage-precise': [SKIP],
+  'code-coverage-block-async': [SKIP],
+  'regress/regress-430201': [SKIP],
+  'regress/regress-678917': [SKIP],
+  'regress/regress-752764': [SKIP],
+}]  # variant == stress_incremental_marking
 
 ]
