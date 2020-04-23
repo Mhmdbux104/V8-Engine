@@ -217,6 +217,9 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
                            Node* control, Node** if_true, Node** if_false);
   Node* LoadReceiverElementsKind(Node* receiver, Node** effect, Node** control);
 
+  // Helper to check if the target is a builtin or Api function,
+  bool IsTargetBuiltinOrApiFunction(HeapObjectRef target_ref) const;
+
   Graph* graph() const;
   JSGraph* jsgraph() const { return jsgraph_; }
   JSHeapBroker* broker() const { return broker_; }
