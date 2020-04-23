@@ -558,8 +558,6 @@ namespace internal {
   F(WasmI32AtomicWait, 4, 1)            \
   F(WasmI64AtomicWait, 5, 1)            \
   F(WasmAtomicNotify, 3, 1)             \
-  F(WasmExceptionGetValues, 1, 1)       \
-  F(WasmExceptionGetTag, 1, 1)          \
   F(WasmMemoryGrow, 2, 1)               \
   F(WasmRunInterpreter, 2, 1)           \
   F(WasmStackGuard, 0, 1)               \
@@ -574,8 +572,6 @@ namespace internal {
   F(WasmTableFill, 4, 1)                \
   F(WasmIsValidFuncRefValue, 1, 1)      \
   F(WasmCompileLazy, 2, 1)              \
-  F(WasmNewMultiReturnFixedArray, 1, 1) \
-  F(WasmNewMultiReturnJSArray, 1, 1)    \
   F(WasmDebugBreak, 0, 1)               \
   F(WasmStructNew, 1, 1)
 
