@@ -134,6 +134,24 @@
       "revId": "9f20fa4673c6058a694bc733396555c715e6d075",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a899a17f_91a93381",
+        "filename": "src/parsing/pending-compilation-error-handler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-23T14:24:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a7143bb4_f2fdc277",
+      "revId": "9f20fa4673c6058a694bc733396555c715e6d075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
