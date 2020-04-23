@@ -82,7 +82,6 @@ class HeapProfiler;
 class InnerPointerToCodeCache;
 class Logger;
 class MaterializedObjectStore;
-class Microtask;
 class MicrotaskQueue;
 class OptimizingCompileDispatcher;
 class PersistentHandles;
