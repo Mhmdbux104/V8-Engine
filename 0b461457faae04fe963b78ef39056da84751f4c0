@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5a843c78_18a57b8e",
+        "filename": "src/execution/off-thread-isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-23T07:56:44Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "576de58a_0ad85804",
+      "revId": "0b461457faae04fe963b78ef39056da84751f4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aacf3342_10b30812",
         "filename": "src/execution/off-thread-isolate.cc",
         "patchSetId": 1
@@ -63,6 +81,30 @@
       "revId": "0b461457faae04fe963b78ef39056da84751f4c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f97ed1e_b566b63e",
+        "filename": "src/execution/off-thread-isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-23T07:56:44Z",
+      "side": 1,
+      "message": "I like it!",
+      "parentUuid": "b1c43f4b_84f063b6",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 39
+      },
+      "revId": "0b461457faae04fe963b78ef39056da84751f4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -113,6 +155,30 @@
     },
     {
       "key": {
+        "uuid": "d90ff5af_e59eabea",
+        "filename": "src/execution/off-thread-isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-23T07:56:44Z",
+      "side": 1,
+      "message": "Funnily enough, a union + enum is what I had originally, but I was concerned about handle size when in a union. That was in a previous version that didn\u0027t have this out-of-line storage so that reasoning doesn\u0027t make sense anyway. Changed.",
+      "parentUuid": "7d8c3d00_44cf350c",
+      "range": {
+        "startLine": 38,
+        "startChar": 31,
+        "endLine": 38,
+        "endChar": 52
+      },
+      "revId": "0b461457faae04fe963b78ef39056da84751f4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0978778d_75700a25",
         "filename": "src/execution/off-thread-isolate.h",
         "patchSetId": 1
@@ -124,6 +190,30 @@
       "writtenOn": "2020-04-22T16:56:29Z",
       "side": 1,
       "message": "Could there be an issue with handle\u0027s value being modified somewhere else via\n  *handle.location() \u003d new_value;\nCan the handle and its scope die while we are doing stuff off thread?\n\nIt could be useful to have a DCHECK on the off-thread-to-on-thread boundary that all OffThreadTransferHandles are in respective state.",
+      "range": {
+        "startLine": 140,
+        "startChar": 8,
+        "endLine": 140,
+        "endChar": 21
+      },
+      "revId": "0b461457faae04fe963b78ef39056da84751f4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c530ecac_d389c81a",
+        "filename": "src/execution/off-thread-isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-23T07:56:44Z",
+      "side": 1,
+      "message": "Interesting, I suppose there could be; in practice I expect these methods to only be used close to the end of OffThreadIsolate use, and this isn\u0027t any less safe currently (with the raw object pointer) but it\u0027s fair that this is a concern. The issue is that the original handle\u0027s location is in a Zone that is killed, so I can\u0027t use it directly.\n\nSo, what I\u0027ve changed it to is a three-state process -- first store the off-thread handle, then transfer it to raw object in Finish, finally transfer back to (main-thread) Handle in Publish. WDYT?",
+      "parentUuid": "0978778d_75700a25",
       "range": {
         "startLine": 140,
         "startChar": 8,
@@ -150,6 +240,24 @@
       "revId": "0b461457faae04fe963b78ef39056da84751f4c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d570e375_1866548e",
+        "filename": "test/unittests/heap/off-thread-factory-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-23T07:56:44Z",
+      "side": 1,
+      "message": "That wouldn\u0027t work if we want to be able to prematurely discard the off-thread isolate, without publishing it.",
+      "parentUuid": "8c504500_7906a4f9",
+      "revId": "0b461457faae04fe963b78ef39056da84751f4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
