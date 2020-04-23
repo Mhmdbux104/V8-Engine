@@ -16,6 +16,24 @@
       "revId": "ba3a0ce82a80cbf976a50a5d91face06a9adcfbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd9c2982_b19aaf97",
+        "filename": "test/cctest/compiler/test-linkage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-04-23T19:20:19Z",
+      "side": 1,
+      "message": "The old test was incorrect, but passed by coincidence (param reg 0 is also return reg 0). I\u0027ve added another test case for an interface descriptor that takes a FP parameter.",
+      "parentUuid": "2b3c38fb_c10e705b",
+      "revId": "ba3a0ce82a80cbf976a50a5d91face06a9adcfbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
