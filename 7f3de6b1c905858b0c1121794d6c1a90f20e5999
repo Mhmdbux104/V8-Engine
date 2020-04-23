@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17a4ba94_2d26cca4",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2101,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-23T22:42:57Z",
+      "side": 1,
+      "message": "(Here and for x64) If we going to subtract sp several pages away the memory at new sp value could not be committed yet and it will segfault when you try to write values there. The safe way of adding many values to the stack is to put them in higher-to-lower addresses order.\nYou could try to trigger this by passing a huge arguments list here.\n\nConsider using __ AllocateStackSpace() instead.",
+      "revId": "7f3de6b1c905858b0c1121794d6c1a90f20e5999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
