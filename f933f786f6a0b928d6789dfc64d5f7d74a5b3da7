@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "987307c3_60115eb9",
+        "filename": "src/execution/off-thread-isolate.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-04-23T09:25:07Z",
+      "side": 1,
+      "message": "Can this live in off-thread-isolate.cc since it\u0027s mostly an implementation detail?",
+      "revId": "f933f786f6a0b928d6789dfc64d5f7d74a5b3da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f932afd_e3ccc364",
+        "filename": "src/execution/off-thread-isolate.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-04-23T09:25:07Z",
+      "side": 1,
+      "message": "nit - I\u0027d prefer we do the #if DEBUG in the definition rather than the declaration.",
+      "revId": "f933f786f6a0b928d6789dfc64d5f7d74a5b3da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "968b74ad_a2bdfc10",
+        "filename": "src/execution/off-thread-isolate.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-04-23T09:25:07Z",
+      "side": 1,
+      "message": "Can we check off_thread_transfer_handles_head_-\u003estate \u003d\u003d kOffThreadHandle (if it\u0027s non-null) to ensure we aren\u0027t adding anything after ConvertFromOffThreadHandleOnFinish has been called.",
+      "revId": "f933f786f6a0b928d6789dfc64d5f7d74a5b3da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
