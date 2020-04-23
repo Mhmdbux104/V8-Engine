@@ -126,25 +126,53 @@ TEST(TestLinkageStubCall) {
 TEST(TestFPLinkageStubCall) {
   Isolate* isolate = CcTest::InitIsolateOnce();
   Zone zone(isolate->allocator(), ZONE_NAME);
-  Callable callable =
-      Builtins::CallableFor(isolate, Builtins::kWasmFloat64ToNumber);
-  OptimizedCompilationInfo info(ArrayVector("test"), &zone, Code::STUB);
-  auto call_descriptor = Linkage::GetStubCallDescriptor(
-      &zone, callable.descriptor(), 0, CallDescriptor::kNoFlags,
-      Operator::kNoProperties);
-  CHECK(call_descriptor);
-  CHECK_EQ(0, static_cast<int>(call_descriptor->StackParameterCount()));
-  CHECK_EQ(1, static_cast<int>(call_descriptor->ParameterCount()));
-  CHECK_EQ(1, static_cast<int>(call_descriptor->ReturnCount()));
-  CHECK_EQ(Operator::kNoProperties, call_descriptor->properties());
-  CHECK_EQ(false, call_descriptor->IsJSFunctionCall());
+  // Test WasmTaggedToFloat64, taking a context and tagged parameter, returning
+  // a Float64, to test FP linkage for return values.
+  {
+    Callable callable =
+        Builtins::CallableFor(isolate, Builtins::kWasmTaggedToFloat64);
+    OptimizedCompilationInfo info(ArrayVector("test"), &zone, Code::STUB);
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        &zone, callable.descriptor(), 0, CallDescriptor::kNoFlags,
+        Operator::kNoProperties);
+    CHECK(call_descriptor);
+    CHECK_EQ(0, static_cast<int>(call_descriptor->StackParameterCount()));
+    CHECK_EQ(Operator::kNoProperties, call_descriptor->properties());
+    CHECK_EQ(false, call_descriptor->IsJSFunctionCall());
 
-  CHECK_EQ(call_descriptor->GetInputType(1), MachineType::Float64());
-  CHECK(call_descriptor->GetInputLocation(1).IsRegister());
-  CHECK_EQ(call_descriptor->GetReturnType(0), MachineType::AnyTagged());
-  CHECK(call_descriptor->GetReturnLocation(0).IsRegister());
-  CHECK_EQ(call_descriptor->GetReturnLocation(0).GetLocation(),
-           kReturnRegister0.code());
+    // Second parameter is tagged.
+    CHECK_EQ(2, static_cast<int>(call_descriptor->ParameterCount()));
+    CHECK_EQ(call_descriptor->GetInputType(1), MachineType::AnyTagged());
+    // Return value is Float64, and should be in |kFPReturnRegister0|.
+    CHECK_EQ(1, static_cast<int>(call_descriptor->ReturnCount()));
+    CHECK_EQ(call_descriptor->GetReturnType(0), MachineType::Float64());
+    CHECK(call_descriptor->GetReturnLocation(0).IsRegister());
+    CHECK_EQ(call_descriptor->GetReturnLocation(0).GetLocation(),
+             kFPReturnRegister0.code());
+  }
+  // Test WasmFloat64ToNumber, taking a Float64 and returning a Number.
+  {
+    Callable callable =
+        Builtins::CallableFor(isolate, Builtins::kWasmFloat64ToNumber);
+    OptimizedCompilationInfo info(ArrayVector("test"), &zone, Code::STUB);
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        &zone, callable.descriptor(), 0, CallDescriptor::kNoFlags,
+        Operator::kNoProperties);
+    CHECK(call_descriptor);
+    CHECK_EQ(0, static_cast<int>(call_descriptor->StackParameterCount()));
+    CHECK_EQ(Operator::kNoProperties, call_descriptor->properties());
+    CHECK_EQ(false, call_descriptor->IsJSFunctionCall());
+
+    // First parameter is Float64.
+    CHECK_EQ(1, static_cast<int>(call_descriptor->ParameterCount()));
+    CHECK_EQ(call_descriptor->GetInputType(1), MachineType::Float64());
+    // Return value is tagged, and should be in |kReturnRegister0|.
+    CHECK_EQ(1, static_cast<int>(call_descriptor->ReturnCount()));
+    CHECK_EQ(call_descriptor->GetReturnType(0), MachineType::AnyTagged());
+    CHECK(call_descriptor->GetReturnLocation(0).IsRegister());
+    CHECK_EQ(call_descriptor->GetReturnLocation(0).GetLocation(),
+             kReturnRegister0.code());
+  }
 }
 
 }  // namespace compiler
