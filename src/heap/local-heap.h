@@ -77,6 +77,8 @@ class LocalHeap {
 
   std::atomic<bool> safepoint_requested_;
 
+  bool allocation_failed_;
+
   LocalHeap* prev_;
   LocalHeap* next_;
 
@@ -88,6 +90,7 @@ class LocalHeap {
   friend class Heap;
   friend class GlobalSafepoint;
   friend class ParkedScope;
+  friend class ConcurrentAllocator;
 };
 
 class ParkedScope {
