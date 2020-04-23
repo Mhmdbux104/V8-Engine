@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b3c38fb_c10e705b",
+        "filename": "test/cctest/compiler/test-linkage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-23T12:13:46Z",
+      "side": 1,
+      "message": "q: Why is this replacing the old test? They seem to test different things, so perhaps it makes sense to preserve both.",
+      "revId": "ba3a0ce82a80cbf976a50a5d91face06a9adcfbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
