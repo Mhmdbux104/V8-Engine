@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "88e4e4cf_72c4bfdd",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-23T15:13:48Z",
+      "side": 1,
+      "message": "Yes, thanks.",
+      "parentUuid": "63f7cdc9_8c2e9f7b",
+      "revId": "5981e6252d49d38238229fe4ce2e3921fd2f4d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8a577f7_5531f6f0",
         "filename": "src/parsing/pending-compilation-error-handler.cc",
         "patchSetId": 17
@@ -33,6 +51,24 @@
       "revId": "5981e6252d49d38238229fe4ce2e3921fd2f4d11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12b29c5b_a6f54422",
+        "filename": "src/parsing/pending-compilation-error-handler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-23T15:13:48Z",
+      "side": 1,
+      "message": "Removed this and replaced with comments on the methods themselves.",
+      "parentUuid": "e8a577f7_5531f6f0",
+      "revId": "5981e6252d49d38238229fe4ce2e3921fd2f4d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f7c66976_4744c612",
+        "filename": "src/parsing/pending-compilation-error-handler.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-23T15:13:48Z",
+      "side": 1,
+      "message": "I\u0027m personally a fan of enabling move where possible, but in this case it is indeed not required. Done.",
+      "parentUuid": "55629d14_a666f763",
+      "revId": "5981e6252d49d38238229fe4ce2e3921fd2f4d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83a2d400_c8aba7c3",
         "filename": "src/parsing/pending-compilation-error-handler.h",
         "patchSetId": 17
@@ -67,6 +121,24 @@
       "revId": "5981e6252d49d38238229fe4ce2e3921fd2f4d11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e49204f_862e98fc",
+        "filename": "src/parsing/pending-compilation-error-handler.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-23T15:13:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83a2d400_c8aba7c3",
+      "revId": "5981e6252d49d38238229fe4ce2e3921fd2f4d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
