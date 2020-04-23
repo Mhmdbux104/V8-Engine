@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "e74c70cd_dc2e7d42",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-23T19:24:29Z",
+      "side": 1,
+      "message": "I\u0027ll keep IsRunning() since this mimmics base:: interface more closely.",
+      "parentUuid": "63723716_4829c6ae",
+      "range": {
+        "startLine": 208,
+        "startChar": 5,
+        "endLine": 208,
+        "endChar": 43
+      },
+      "revId": "f8c05dda1035aefb2d75c3752c9ae6ededc99880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9882f09d_e3302904",
         "filename": "include/v8-platform.h",
         "patchSetId": 16
@@ -282,6 +306,30 @@
       "revId": "f8c05dda1035aefb2d75c3752c9ae6ededc99880",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b9e341e_cc0cfd13",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-04-23T19:24:29Z",
+      "side": 1,
+      "message": "Oh we\u0027re actually already doing is_canceled_ \u003d true in WaitForParticipationOpportunityLockRequired() so that workers don\u0027t contribute after Join(). \nI do think it\u0027s invalid for 0\u003d\u003e1+ max concurrency while Join(), but should be fine otherwise.\nI\u0027ll tweak base:: as well.",
+      "parentUuid": "b7c44672_efcb808d",
+      "range": {
+        "startLine": 228,
+        "startChar": 17,
+        "endLine": 228,
+        "endChar": 34
+      },
+      "revId": "f8c05dda1035aefb2d75c3752c9ae6ededc99880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
