@@ -234,31 +234,38 @@ BinaryOperationHint BinaryOperationHintFromFeedback(int type_feedback) {
 
 // Helper function to transform the feedback to CompareOperationHint.
 CompareOperationHint CompareOperationHintFromFeedback(int type_feedback) {
-  switch (type_feedback) {
-    case CompareOperationFeedback::kNone:
-      return CompareOperationHint::kNone;
-    case CompareOperationFeedback::kSignedSmall:
-      return CompareOperationHint::kSignedSmall;
-    case CompareOperationFeedback::kNumber:
-      return CompareOperationHint::kNumber;
-    case CompareOperationFeedback::kNumberOrOddball:
-      return CompareOperationHint::kNumberOrOddball;
-    case CompareOperationFeedback::kInternalizedString:
-      return CompareOperationHint::kInternalizedString;
-    case CompareOperationFeedback::kString:
-      return CompareOperationHint::kString;
-    case CompareOperationFeedback::kSymbol:
-      return CompareOperationHint::kSymbol;
-    case CompareOperationFeedback::kBigInt:
-      return CompareOperationHint::kBigInt;
-    case CompareOperationFeedback::kReceiver:
-      return CompareOperationHint::kReceiver;
-    case CompareOperationFeedback::kReceiverOrNullOrUndefined:
-      return CompareOperationHint::kReceiverOrNullOrUndefined;
-    default:
-      return CompareOperationHint::kAny;
+  DCHECK_EQ(0, type_feedback & ~CompareOperationFeedback::kAny);
+
+  if (type_feedback == CompareOperationFeedback::kNone) {
+    return CompareOperationHint::kNone;
   }
-  UNREACHABLE();
+
+  if (0 == (type_feedback & ~CompareOperationFeedback::kNumberOrOddball)) {
+    if (0 == (type_feedback & ~CompareOperationFeedback::kNumber)) {
+      if (0 == (type_feedback & ~CompareOperationFeedback::kSignedSmall)) {
+        return CompareOperationHint::kSignedSmall;
+      }
+      return CompareOperationHint::kNumber;
+    }
+    return CompareOperationHint::kNumberOrOddball;
+  } else if (0 == (type_feedback & ~CompareOperationFeedback::kString)) {
+    if (0 == (type_feedback & ~CompareOperationFeedback::kInternalizedString)) {
+      return CompareOperationHint::kInternalizedString;
+    }
+    return CompareOperationHint::kString;
+  } else if (0 == (type_feedback &
+                   ~CompareOperationFeedback::kReceiverOrNullOrUndefined)) {
+    if (0 == (type_feedback & ~CompareOperationFeedback::kReceiver)) {
+      return CompareOperationHint::kReceiver;
+    }
+    return CompareOperationHint::kReceiverOrNullOrUndefined;
+  } else if (0 == (type_feedback & ~CompareOperationFeedback::kBigInt)) {
+    return CompareOperationHint::kBigInt;
+  } else if (0 == (type_feedback & ~CompareOperationFeedback::kSymbol)) {
+    return CompareOperationHint::kSymbol;
+  }
+
+  return CompareOperationHint::kAny;
 }
 
 // Helper function to transform the feedback to ForInHint.
