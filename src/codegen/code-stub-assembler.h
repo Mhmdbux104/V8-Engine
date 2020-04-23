@@ -3904,9 +3904,11 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                    TNode<Uint32T> entry_index);
 
   TNode<Smi> CollectFeedbackForString(SloppyTNode<Int32T> instance_type);
+  enum class GenerateEqualMode { kStrict, kSloppy };
   void GenerateEqual_Same(SloppyTNode<Object> value, Label* if_equal,
                           Label* if_notequal,
-                          TVariable<Smi>* var_type_feedback = nullptr);
+                          TVariable<Smi>* var_type_feedback = nullptr,
+                          GenerateEqualMode mode = GenerateEqualMode::kStrict);
 
   static const int kElementLoopUnrollThreshold = 8;
 

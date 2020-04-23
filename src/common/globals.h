@@ -1354,19 +1354,29 @@ class BinaryOperationFeedback {
 // This is distinct from BinaryOperationFeedback on purpose, because the
 // feedback that matters differs greatly as well as the way it is consumed.
 class CompareOperationFeedback {
+  enum {
+    kOtherNumber = 1 << 1,
+    kOtherOddball = 1 << 3,
+    kOtherString = 1 << 6,
+  };
+
  public:
   enum {
-    kNone = 0x000,
-    kSignedSmall = 0x001,
-    kNumber = 0x003,
-    kNumberOrOddball = 0x007,
-    kInternalizedString = 0x008,
-    kString = 0x018,
-    kSymbol = 0x020,
-    kBigInt = 0x040,
-    kReceiver = 0x080,
-    kReceiverOrNullOrUndefined = 0x180,
-    kAny = 0x1ff
+    kNone = 0,
+    kSignedSmall = 1 << 0,
+    kBoolean = 1 << 2,
+    kNullOrUndefined = 1 << 4,
+    kInternalizedString = 1 << 5,
+    kSymbol = 1 << 7,
+    kBigInt = 1 << 8,
+    kReceiver = 1 << 9,
+
+    kNumber = kSignedSmall | kOtherNumber,
+    kOddball = kBoolean | kOtherOddball | kNullOrUndefined,
+    kNumberOrOddball = kNumber | kOddball,
+    kString = kInternalizedString | kOtherString,
+    kReceiverOrNullOrUndefined = kReceiver | kNullOrUndefined,
+    kAny = 0x3ff
   };
 };
 
