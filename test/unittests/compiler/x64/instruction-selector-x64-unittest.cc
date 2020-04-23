@@ -191,7 +191,6 @@ std::ostream& operator<<(std::ostream& os, const BinaryOperation& bop) {
   return os << bop.constructor_name;
 }
 
-
 const BinaryOperation kWord32BinaryOperations[] = {
     {&RawMachineAssembler::Word32And, "Word32And"},
     {&RawMachineAssembler::Word32Or, "Word32Or"},
