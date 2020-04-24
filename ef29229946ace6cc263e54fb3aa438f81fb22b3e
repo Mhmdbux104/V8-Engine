@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "f2ae2742_4b3fb668",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-24T14:38:06Z",
+      "side": 1,
+      "message": "We already discussed before whether we should have some centralized helper file for all the wasm stack inspection and location printing tests. Something like protocol-test.js, but wasm-specific. Maybe now would be a good time to introduce this?",
+      "parentUuid": "ac8c97be_30665a09",
+      "revId": "ef29229946ace6cc263e54fb3aa438f81fb22b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "945e3b14_b23a6202",
         "filename": "test/inspector/debugger/wasm-scope-info.js",
         "patchSetId": 2
