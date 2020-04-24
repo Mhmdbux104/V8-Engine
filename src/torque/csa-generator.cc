@@ -513,6 +513,10 @@ void CSAGenerator::EmitInstruction(const CallBuiltinInstruction& instruction,
   if (instruction.is_tailcall) {
     out() << "   CodeStubAssembler(state_).TailCallBuiltin(Builtins::k"
           << instruction.builtin->ExternalName() << ", ";
+    if (!instruction.builtin->signature().HasContextParameter()) {
+      // Add dummy context parameter to satisfy the TailCallBuiltin signature.
+      out() << "TNode<Object>(), ";
+    }
     PrintCommaSeparatedList(out(), arguments);
     out() << ");\n";
   } else {
@@ -532,6 +536,10 @@ void CSAGenerator::EmitInstruction(const CallBuiltinInstruction& instruction,
       if (generated_type != "Object") out() << "TORQUE_CAST(";
       out() << "CodeStubAssembler(state_).CallBuiltin(Builtins::k"
             << instruction.builtin->ExternalName() << ", ";
+      if (!instruction.builtin->signature().HasContextParameter()) {
+        // Add dummy context parameter to satisfy the CallBuiltin signature.
+        out() << "TNode<Object>(), ";
+      }
       PrintCommaSeparatedList(out(), arguments);
       if (generated_type != "Object") out() << ")";
       out() << ");\n";
@@ -541,6 +549,10 @@ void CSAGenerator::EmitInstruction(const CallBuiltinInstruction& instruction,
       // not have to handle this case.
       out() << "    CodeStubAssembler(state_).CallBuiltin(Builtins::k"
             << instruction.builtin->ExternalName() << ", ";
+      if (!instruction.builtin->signature().HasContextParameter()) {
+        // Add dummy context parameter to satisfy the CallBuiltin signature.
+        out() << "TNode<Object>(), ";
+      }
       PrintCommaSeparatedList(out(), arguments);
       out() << ");\n";
     }
@@ -555,8 +567,8 @@ void CSAGenerator::EmitInstruction(const CallBuiltinInstruction& instruction,
 void CSAGenerator::EmitInstruction(
     const CallBuiltinPointerInstruction& instruction,
     Stack<std::string>* stack) {
-  std::vector<std::string> function_and_arguments =
-      stack->PopMany(1 + instruction.argc);
+  std::vector<std::string> arguments = stack->PopMany(instruction.argc);
+  std::string function = stack->Pop();
   std::vector<const Type*> result_types =
       LowerType(instruction.type->return_type());
   if (result_types.size() != 1) {
@@ -576,8 +588,13 @@ void CSAGenerator::EmitInstruction(
            "CallableFor(ca_."
            "isolate(),"
            "ExampleBuiltinForTorqueFunctionPointerType("
-        << instruction.type->function_pointer_type_id() << ")).descriptor(), ";
-  PrintCommaSeparatedList(out(), function_and_arguments);
+        << instruction.type->function_pointer_type_id() << ")).descriptor(), "
+        << function << ", ";
+  if (!instruction.type->HasContextParameter()) {
+    // Add dummy context parameter to satisfy the CallBuiltinPointer signature.
+    out() << "TNode<Object>(), ";
+  }
+  PrintCommaSeparatedList(out(), arguments);
   out() << ")";
   if (generated_type != "Object") out() << ")";
   out() << ";\n";
