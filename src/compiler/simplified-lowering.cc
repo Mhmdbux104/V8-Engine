@@ -34,10 +34,16 @@ namespace internal {
 namespace compiler {
 
 // Macro for outputting trace information from representation inference.
+#if DEBUG
 #define TRACE(...)                                      \
   do {                                                  \
     if (FLAG_trace_representation) PrintF(__VA_ARGS__); \
   } while (false)
+#else
+#define TRACE(...) \
+  do {             \
+  } while (false)
+#endif
 
 // Representation selection and lowering of {Simplified} operators to machine
 // operators are interwined. We use a fixpoint calculation to compute both the
@@ -520,9 +526,11 @@ class RepresentationSelector {
 
     if (!type.IsInvalid() && new_type.Is(type)) return false;
     GetInfo(node)->set_feedback_type(new_type);
+#if DEBUG
     if (FLAG_trace_representation) {
       PrintNodeFeedbackType(node);
     }
+#endif
     return true;
   }
 
@@ -3766,28 +3774,36 @@ class RepresentationSelector {
   }
 
   void PrintOutputInfo(NodeInfo* info) {
+#if DEBUG
     if (FLAG_trace_representation) {
       StdoutStream{} << info->representation();
     }
+#endif
   }
 
   void PrintRepresentation(MachineRepresentation rep) {
+#if DEBUG
     if (FLAG_trace_representation) {
       StdoutStream{} << rep;
     }
+#endif
   }
 
   void PrintTruncation(Truncation truncation) {
+#if DEBUG
     if (FLAG_trace_representation) {
       StdoutStream{} << truncation.description() << std::endl;
     }
+#endif
   }
 
   void PrintUseInfo(UseInfo info) {
+#if DEBUG
     if (FLAG_trace_representation) {
       StdoutStream{} << info.representation() << ":"
                      << info.truncation().description();
     }
+#endif
   }
 
  private:
