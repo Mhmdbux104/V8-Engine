@@ -144,19 +144,19 @@ namespace promise {
     let promiseResolveFunction: JSAny = Undefined;
     try {
       if (!IsPromiseResolveLookupChainIntact(nativeContext, constructor)) {
-        // 5. Let _promiseResolve_ be ? Get(_constructor_, `"resolve"`).
         let promiseResolve: JSAny;
         try {
+          // 5. Let _promiseResolve_ be ? Get(_constructor_, `"resolve"`).
           promiseResolve = GetProperty(constructor, kResolveString);
+
+          // 6. If IsCallable(_promiseResolve_) is *false*, throw a *TypeError*
+          // exception.
+          promiseResolveFunction = Cast<Callable>(promiseResolve)
+              otherwise ThrowTypeError(
+              MessageTemplate::kCalledNonCallable, 'resolve');
         } catch (e) deferred {
           iterator::IteratorCloseOnException(iter, e) otherwise Reject;
         }
-
-        // 6. If IsCallable(_promiseResolve_) is *false*, throw a *TypeError*
-        // exception.
-        promiseResolveFunction = Cast<Callable>(promiseResolve)
-            otherwise ThrowTypeError(
-            MessageTemplate::kCalledNonCallable, 'resolve');
       }
 
       const fastIteratorResultMap = UnsafeCast<Map>(
