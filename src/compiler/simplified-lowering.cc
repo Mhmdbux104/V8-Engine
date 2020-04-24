@@ -70,6 +70,43 @@ enum Phase {
 
 namespace {
 
+bool MightNeedRetypeVist(Node* node) {
+  switch (node->opcode()) {
+    case IrOpcode::kPhi:
+    case IrOpcode::kSelect:
+    case IrOpcode::kCheckBounds:
+    case IrOpcode::kCheckBigInt:
+    case IrOpcode::kCheckNumber:
+    case IrOpcode::kNumberAdd:
+    case IrOpcode::kNumberSubtract:
+    case IrOpcode::kNumberMultiply:
+    case IrOpcode::kNumberDivide:
+    case IrOpcode::kNumberModulus:
+    case IrOpcode::kNumberAbs:
+    case IrOpcode::kNumberMax:
+    case IrOpcode::kNumberMin:
+    case IrOpcode::kNumberToUint8Clamped:
+    case IrOpcode::kSpeculativeSafeIntegerAdd:
+    case IrOpcode::kSpeculativeSafeIntegerSubtract:
+    case IrOpcode::kSpeculativeNumberModulus:
+    case IrOpcode::kSpeculativeNumberLessThan:
+    case IrOpcode::kSpeculativeNumberLessThanOrEqual:
+    case IrOpcode::kSpeculativeNumberEqual:
+    case IrOpcode::kSpeculativeNumberMultiply:
+    case IrOpcode::kLoadTypedElement:
+    case IrOpcode::kLoadDataViewElement:
+    case IrOpcode::kStoreTypedElement:
+    case IrOpcode::kStoreDataViewElement:
+    case IrOpcode::kTypeGuard:
+    case IrOpcode::kFindOrderedHashMapEntry:
+      return true;
+    default:
+      return false;
+  }
+
+  UNREACHABLE();
+}
+
 MachineRepresentation MachineRepresentationFromArrayType(
     ExternalArrayType array_type) {
   switch (array_type) {
@@ -315,8 +352,11 @@ class RepresentationSelector {
       NodeInfo* info = GetInfo(node);
       info->set_visited();
       bool updated = UpdateFeedbackType(node);
-      TRACE(" visit #%d: %s\n", node->id(), node->op()->mnemonic());
-      VisitNode<RETYPE>(node, info->truncation(), nullptr);
+      // PrintF(" visit #%d: %s %s\n", node->id(), node->op()->mnemonic(),
+      // updated ? "Udpated" : "NO UPDATE");
+      if (MightNeedRetypeVist(node)) {
+        VisitNode<RETYPE>(node, info->truncation(), nullptr);
+      }
       TRACE("  ==> output ");
       PrintOutputInfo(info);
       TRACE("\n");
@@ -341,8 +381,10 @@ class RepresentationSelector {
       NodeInfo* info = GetInfo(node);
       info->set_visited();
       bool updated = UpdateFeedbackType(node);
-      TRACE(" revisit #%d: %s\n", node->id(), node->op()->mnemonic());
-      VisitNode<RETYPE>(node, info->truncation(), nullptr);
+      // PrintF(" revisit #%d: %s\n", node->id(), node->op()->mnemonic());
+      if (MightNeedRetypeVist(node)) {
+        VisitNode<RETYPE>(node, info->truncation(), nullptr);
+      }
       TRACE("  ==> output ");
       PrintOutputInfo(info);
       TRACE("\n");
@@ -1031,6 +1073,8 @@ class RepresentationSelector {
 
     MachineRepresentation output =
         GetOutputInfoForPhi(node, TypeOf(node), truncation);
+    // PrintF(" visit #%d: \n", node->id());
+    // StdoutStream{} << output;
     SetOutput<T>(node, output);
 
     if (lower<T>()) {
@@ -3870,6 +3914,7 @@ void RepresentationSelector::SetOutput<PROPAGATE>(
     Node* node, MachineRepresentation representation, Type restriction_type) {
   NodeInfo* const info = GetInfo(node);
   info->set_restriction_type(restriction_type);
+  info->set_output(representation);
 }
 
 template <>
@@ -3878,6 +3923,8 @@ void RepresentationSelector::SetOutput<RETYPE>(
   NodeInfo* const info = GetInfo(node);
   DCHECK(info->restriction_type().Is(restriction_type));
   DCHECK(restriction_type.Is(info->restriction_type()));
+  DCHECK_IMPLIES(info->representation() != representation,
+                 MightNeedRetypeVist(node));
   info->set_output(representation);
 }
 
