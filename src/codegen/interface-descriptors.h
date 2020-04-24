@@ -92,6 +92,7 @@ namespace internal {
   V(Void)                             \
   V(WasmInt32ToHeapNumber)            \
   V(WasmTaggedNonSmiToInt32)          \
+  V(WasmFloat32ToNumber)              \
   V(WasmFloat64ToNumber)              \
   V(WasmTaggedToFloat64)              \
   V(WasmAtomicNotify)                 \
@@ -100,6 +101,7 @@ namespace internal {
   V(WasmI64AtomicWait32)              \
   V(WasmI64AtomicWait64)              \
   V(WasmMemoryGrow)                   \
+  V(WasmRefFunc)                      \
   V(WasmTableInit)                    \
   V(WasmTableCopy)                    \
   V(WasmTableGet)                     \
@@ -1330,6 +1332,14 @@ class WasmTaggedNonSmiToInt32Descriptor final : public CallInterfaceDescriptor {
   DECLARE_DESCRIPTOR(WasmTaggedNonSmiToInt32Descriptor, CallInterfaceDescriptor)
 };
 
+class WasmFloat32ToNumberDescriptor final : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS_NO_CONTEXT(kValue)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::AnyTagged(),  // result
+                                    MachineType::Float32())    // value
+  DECLARE_DESCRIPTOR(WasmFloat32ToNumberDescriptor, CallInterfaceDescriptor)
+};
+
 class WasmFloat64ToNumberDescriptor final : public CallInterfaceDescriptor {
  public:
   DEFINE_PARAMETERS_NO_CONTEXT(kValue)
@@ -1352,6 +1362,14 @@ class WasmMemoryGrowDescriptor final : public CallInterfaceDescriptor {
   DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::Int32(),  // result 1
                                     MachineType::Int32())  // kNumPages
   DECLARE_DESCRIPTOR(WasmMemoryGrowDescriptor, CallInterfaceDescriptor)
+};
+
+class WasmRefFuncDescriptor final : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS_NO_CONTEXT(kFunctionIndex)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::AnyTagged(),  // result
+                                    MachineType::Uint32())     // kFunctionIndex
+  DECLARE_DESCRIPTOR(WasmRefFuncDescriptor, CallInterfaceDescriptor)
 };
 
 class WasmTableInitDescriptor final : public CallInterfaceDescriptor {
