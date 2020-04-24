@@ -147,6 +147,15 @@ class DebugInfo {
   WasmValue GetLocalValue(int local, Isolate*, Address pc, Address fp,
                           Address debug_break_fp);
 
+  int GetLocalCount(Isolate*, Address pc, Address fp);
+
+  // {fp} is the frame pointer of the Liftoff frame, {debug_break_fp} that of
+  // the {WasmDebugBreak} frame (if any).
+  WasmValue GetStackValue(int index, Isolate* isolate, Address pc, Address fp,
+                          Address debug_break_fp);
+
+  int GetStackValueCount(Isolate* isolate, Address pc, Address fp);
+
   Handle<JSObject> GetLocalScopeObject(Isolate*, Address pc, Address fp,
                                        Address debug_break_fp);
 
