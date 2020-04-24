@@ -181,6 +181,24 @@
       "revId": "6a32521f718295ca0b0f7541ba43337a6e3163da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38832596_ce1211a3",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2599,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-24T15:13:34Z",
+      "side": 1,
+      "message": "I didn\u0027t *have* to, I just wanted to avoid the additional preparse data allocation logic or general lazy-compiled SFI allocation which didn\u0027t seem necessary (it should already be handled in finalization). I could change it back to Compiler::GetSharedFunctionInfo though if you think that\u0027s useful?",
+      "parentUuid": "73ac7a5c_24bd3476",
+      "revId": "6a32521f718295ca0b0f7541ba43337a6e3163da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

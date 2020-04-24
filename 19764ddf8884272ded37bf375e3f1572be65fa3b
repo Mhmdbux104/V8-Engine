@@ -22,6 +22,30 @@
       "revId": "19764ddf8884272ded37bf375e3f1572be65fa3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d344d34_5b4685d0",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2622,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-24T15:13:34Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s true actually, I\u0027ll change it to a ToHandleChecked",
+      "parentUuid": "8469ed29_384d68c0",
+      "range": {
+        "startLine": 2622,
+        "startChar": 14,
+        "endLine": 2622,
+        "endChar": 37
+      },
+      "revId": "19764ddf8884272ded37bf375e3f1572be65fa3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
