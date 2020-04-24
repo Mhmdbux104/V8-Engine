@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62e0d3aa_87a66a6a",
+        "filename": "test/js-perf-test/Operators/sloppy-equal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-24T13:00:00Z",
+      "side": 1,
+      "message": "I read this as \"a smi number\" and wonder why it\u0027s not a smi.\n\nHow about just \"heap_numbers\"? But I don\u0027t see the point of this array given that it contains 100 000 times the same number.",
+      "revId": "05c7f29b017ff5291aa83e5d15d141be96af2a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
