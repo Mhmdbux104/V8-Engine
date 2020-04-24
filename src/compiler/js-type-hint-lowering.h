@@ -164,6 +164,7 @@ class JSTypeHintLowering {
   BinaryOperationHint GetBinaryOperationHint(FeedbackSlot slot) const;
   CompareOperationHint GetCompareOperationHint(FeedbackSlot slot) const;
   Node* TryBuildSoftDeopt(FeedbackSlot slot, Node* effect, Node* control,
+                          Operator::Opcode opcode,
                           DeoptimizeReason reson) const;
 
   JSHeapBroker* broker() const { return broker_; }

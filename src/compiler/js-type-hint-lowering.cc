@@ -277,7 +277,7 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceUnaryOperation(
     const Operator* op, Node* operand, Node* effect, Node* control,
     FeedbackSlot slot) const {
   if (Node* node = TryBuildSoftDeopt(
-          slot, effect, control,
+          slot, effect, control, op->opcode(),
           DeoptimizeReason::kInsufficientTypeFeedbackForUnaryOperation)) {
     return LoweringResult::Exit(node);
   }
@@ -345,7 +345,7 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceBinaryOperation(
   switch (op->opcode()) {
     case IrOpcode::kJSStrictEqual: {
       if (Node* node = TryBuildSoftDeopt(
-              slot, effect, control,
+              slot, effect, control, op->opcode(),
               DeoptimizeReason::kInsufficientTypeFeedbackForCompareOperation)) {
         return LoweringResult::Exit(node);
       }
@@ -359,7 +359,7 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceBinaryOperation(
     case IrOpcode::kJSLessThanOrEqual:
     case IrOpcode::kJSGreaterThanOrEqual: {
       if (Node* node = TryBuildSoftDeopt(
-              slot, effect, control,
+              slot, effect, control, op->opcode(),
               DeoptimizeReason::kInsufficientTypeFeedbackForCompareOperation)) {
         return LoweringResult::Exit(node);
       }
@@ -371,7 +371,7 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceBinaryOperation(
     }
     case IrOpcode::kJSInstanceOf: {
       if (Node* node = TryBuildSoftDeopt(
-              slot, effect, control,
+              slot, effect, control, op->opcode(),
               DeoptimizeReason::kInsufficientTypeFeedbackForCompareOperation)) {
         return LoweringResult::Exit(node);
       }
@@ -391,7 +391,7 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceBinaryOperation(
     case IrOpcode::kJSDivide:
     case IrOpcode::kJSModulus: {
       if (Node* node = TryBuildSoftDeopt(
-              slot, effect, control,
+              slot, effect, control, op->opcode(),
               DeoptimizeReason::kInsufficientTypeFeedbackForBinaryOperation)) {
         return LoweringResult::Exit(node);
       }
@@ -409,7 +409,7 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceBinaryOperation(
     }
     case IrOpcode::kJSExponentiate: {
       if (Node* node = TryBuildSoftDeopt(
-              slot, effect, control,
+              slot, effect, control, op->opcode(),
               DeoptimizeReason::kInsufficientTypeFeedbackForBinaryOperation)) {
         return LoweringResult::Exit(node);
       }
@@ -426,7 +426,7 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceForInNextOperation(
     Node* receiver, Node* cache_array, Node* cache_type, Node* index,
     Node* effect, Node* control, FeedbackSlot slot) const {
   if (Node* node = TryBuildSoftDeopt(
-          slot, effect, control,
+          slot, effect, control, IrOpcode::kJSForInNext,
           DeoptimizeReason::kInsufficientTypeFeedbackForForIn)) {
     return LoweringResult::Exit(node);
   }
@@ -438,7 +438,7 @@ JSTypeHintLowering::ReduceForInPrepareOperation(Node* enumerator, Node* effect,
                                                 Node* control,
                                                 FeedbackSlot slot) const {
   if (Node* node = TryBuildSoftDeopt(
-          slot, effect, control,
+          slot, effect, control, IrOpcode::kJSForInPrepare,
           DeoptimizeReason::kInsufficientTypeFeedbackForForIn)) {
     return LoweringResult::Exit(node);
   }
@@ -465,7 +465,7 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceCallOperation(
   DCHECK(op->opcode() == IrOpcode::kJSCall ||
          op->opcode() == IrOpcode::kJSCallWithSpread);
   if (Node* node = TryBuildSoftDeopt(
-          slot, effect, control,
+          slot, effect, control, op->opcode(),
           DeoptimizeReason::kInsufficientTypeFeedbackForCall)) {
     return LoweringResult::Exit(node);
   }
@@ -478,7 +478,7 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceConstructOperation(
   DCHECK(op->opcode() == IrOpcode::kJSConstruct ||
          op->opcode() == IrOpcode::kJSConstructWithSpread);
   if (Node* node = TryBuildSoftDeopt(
-          slot, effect, control,
+          slot, effect, control, op->opcode(),
           DeoptimizeReason::kInsufficientTypeFeedbackForConstruct)) {
     return LoweringResult::Exit(node);
   }
@@ -494,13 +494,13 @@ JSTypeHintLowering::ReduceGetIteratorOperation(const Operator* op,
   DCHECK_EQ(IrOpcode::kJSGetIterator, op->opcode());
   // Insert soft deopt if the load feedback is invalid.
   if (Node* node = TryBuildSoftDeopt(
-          load_slot, effect, control,
+          load_slot, effect, control, op->opcode(),
           DeoptimizeReason::kInsufficientTypeFeedbackForGenericNamedAccess)) {
     return LoweringResult::Exit(node);
   }
   // Insert soft deopt if the call feedback is invalid.
   if (Node* node = TryBuildSoftDeopt(
-          call_slot, effect, control,
+          call_slot, effect, control, IrOpcode::kJSCall,
           DeoptimizeReason::kInsufficientTypeFeedbackForCall)) {
     return LoweringResult::Exit(node);
   }
@@ -512,7 +512,7 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceLoadNamedOperation(
     FeedbackSlot slot) const {
   DCHECK_EQ(IrOpcode::kJSLoadNamed, op->opcode());
   if (Node* node = TryBuildSoftDeopt(
-          slot, effect, control,
+          slot, effect, control, op->opcode(),
           DeoptimizeReason::kInsufficientTypeFeedbackForGenericNamedAccess)) {
     return LoweringResult::Exit(node);
   }
@@ -524,7 +524,7 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceLoadKeyedOperation(
     FeedbackSlot slot) const {
   DCHECK_EQ(IrOpcode::kJSLoadProperty, op->opcode());
   if (Node* node = TryBuildSoftDeopt(
-          slot, effect, control,
+          slot, effect, control, op->opcode(),
           DeoptimizeReason::kInsufficientTypeFeedbackForGenericKeyedAccess)) {
     return LoweringResult::Exit(node);
   }
@@ -539,7 +539,7 @@ JSTypeHintLowering::ReduceStoreNamedOperation(const Operator* op, Node* obj,
   DCHECK(op->opcode() == IrOpcode::kJSStoreNamed ||
          op->opcode() == IrOpcode::kJSStoreNamedOwn);
   if (Node* node = TryBuildSoftDeopt(
-          slot, effect, control,
+          slot, effect, control, op->opcode(),
           DeoptimizeReason::kInsufficientTypeFeedbackForGenericNamedAccess)) {
     return LoweringResult::Exit(node);
   }
@@ -555,7 +555,7 @@ JSTypeHintLowering::ReduceStoreKeyedOperation(const Operator* op, Node* obj,
          op->opcode() == IrOpcode::kJSStoreInArrayLiteral ||
          op->opcode() == IrOpcode::kJSStoreDataPropertyInLiteral);
   if (Node* node = TryBuildSoftDeopt(
-          slot, effect, control,
+          slot, effect, control, op->opcode(),
           DeoptimizeReason::kInsufficientTypeFeedbackForGenericKeyedAccess)) {
     return LoweringResult::Exit(node);
   }
@@ -564,8 +564,15 @@ JSTypeHintLowering::ReduceStoreKeyedOperation(const Operator* op, Node* obj,
 
 Node* JSTypeHintLowering::TryBuildSoftDeopt(FeedbackSlot slot, Node* effect,
                                             Node* control,
+                                            Operator::Opcode opcode,
                                             DeoptimizeReason reason) const {
   if (!(flags() & kBailoutOnUninitialized)) return nullptr;
+  if (FLAG_turboprop &&
+      (opcode == IrOpcode::kJSCall || opcode == IrOpcode::kJSCallWithSpread ||
+       opcode == IrOpcode::kJSConstructWithSpread ||
+       opcode == IrOpcode::kJSConstruct)) {
+    return nullptr;
+  }
 
   FeedbackSource source(feedback_vector(), slot);
   if (!broker()->FeedbackIsInsufficient(source)) return nullptr;

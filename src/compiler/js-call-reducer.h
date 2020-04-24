@@ -158,7 +158,7 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
                                         const SharedFunctionInfoRef& shared);
   Reduction ReduceTypedArrayPrototypeToStringTag(Node* node);
 
-  Reduction ReduceSoftDeoptimize(Node* node, DeoptimizeReason reason);
+  Reduction ReduceForInsufficientFeedback(Node* node, DeoptimizeReason reason);
 
   Reduction ReduceMathUnary(Node* node, const Operator* op);
   Reduction ReduceMathBinary(Node* node, const Operator* op);
@@ -216,6 +216,9 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
   void CheckIfElementsKind(Node* receiver_elements_kind, ElementsKind kind,
                            Node* control, Node** if_true, Node** if_false);
   Node* LoadReceiverElementsKind(Node* receiver, Node** effect, Node** control);
+
+  // Helper to check if the target is a builtin or Api function,
+  bool IsTargetBuiltinOrApiFunction(HeapObjectRef target_ref) const;
 
   Graph* graph() const;
   JSGraph* jsgraph() const { return jsgraph_; }
