@@ -56,6 +56,30 @@
       "revId": "6a32521f718295ca0b0f7541ba43337a6e3163da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e409016_fd90b1df",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-24T14:22:47Z",
+      "side": 1,
+      "message": "Hm, it\u0027s kind of a grab-bag of stuff; post-finalization is actually kinda accurate (as silly as the name sounds) because it\u0027s various things we want to do with a finalized job.\n\nMaybe (Post?)ProcessCompletedCompilation to keep it generic?",
+      "parentUuid": "e75aa749_43d71b73",
+      "range": {
+        "startLine": 463,
+        "startChar": 5,
+        "endLine": 463,
+        "endChar": 17
+      },
+      "revId": "6a32521f718295ca0b0f7541ba43337a6e3163da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
