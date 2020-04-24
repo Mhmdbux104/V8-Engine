@@ -95,6 +95,8 @@ namespace internal {
   V(WasmFloat32ToNumber)              \
   V(WasmFloat64ToNumber)              \
   V(WasmTaggedToFloat64)              \
+  V(WasmStringToJSString)             \
+  V(WasmJSStringToString)             \
   V(WasmAtomicNotify)                 \
   V(WasmI32AtomicWait32)              \
   V(WasmI32AtomicWait64)              \
@@ -1354,6 +1356,24 @@ class WasmTaggedToFloat64Descriptor final : public CallInterfaceDescriptor {
   DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::Float64(),    // result
                                     MachineType::AnyTagged())  // value
   DECLARE_DESCRIPTOR(WasmTaggedToFloat64Descriptor, CallInterfaceDescriptor)
+};
+
+class WasmStringToJSStringDescriptor : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS_NO_CONTEXT(kPointer, kLength)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::AnyTagged(),  // result
+                                    MachineType::IntPtr(),     // kPointer
+                                    MachineType::Int32())      // kLength
+  DECLARE_DESCRIPTOR(WasmStringToJSStringDescriptor, CallInterfaceDescriptor)
+};
+
+class WasmJSStringToStringDescriptor : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS_NO_CONTEXT(kString, kPointer, kLengthPointer)
+  DEFINE_PARAMETER_TYPES(MachineType::AnyTagged(),  // kString
+                         MachineType::IntPtr(),     // kPointer
+                         MachineType::IntPtr())     // kLengthPointer
+  DECLARE_DESCRIPTOR(WasmJSStringToStringDescriptor, CallInterfaceDescriptor)
 };
 
 class WasmMemoryGrowDescriptor final : public CallInterfaceDescriptor {

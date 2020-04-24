@@ -86,7 +86,10 @@ void CallDescriptors::InitializeOncePerProcess() {
   DCHECK(!AllocateHeapNumberDescriptor{}.HasContextParameter());
   DCHECK(!AbortDescriptor{}.HasContextParameter());
   DCHECK(!WasmInt32ToHeapNumberDescriptor{}.HasContextParameter());
+  DCHECK(!WasmFloat32ToNumberDescriptor{}.HasContextParameter());
   DCHECK(!WasmFloat64ToNumberDescriptor{}.HasContextParameter());
+  DCHECK(!WasmStringToJSStringDescriptor{}.HasContextParameter());
+  DCHECK(!WasmJSStringToStringDescriptor{}.HasContextParameter());
 }
 
 void CallDescriptors::TearDown() {
@@ -402,6 +405,16 @@ void WasmFloat64ToNumberDescriptor::InitializePlatformSpecific(
 #endif  // !V8_TARGET_ARCH_IA32
 
 void WasmTaggedToFloat64Descriptor::InitializePlatformSpecific(
+    CallInterfaceDescriptorData* data) {
+  DefaultInitializePlatformSpecific(data, kParameterCount);
+}
+
+void WasmStringToJSStringDescriptor::InitializePlatformSpecific(
+    CallInterfaceDescriptorData* data) {
+  DefaultInitializePlatformSpecific(data, kParameterCount);
+}
+
+void WasmJSStringToStringDescriptor::InitializePlatformSpecific(
     CallInterfaceDescriptorData* data) {
   DefaultInitializePlatformSpecific(data, kParameterCount);
 }
