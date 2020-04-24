@@ -16,6 +16,24 @@
       "revId": "03e689463031cd1e5dab206d513ae6933b3dc34c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25206494_18d56b05",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-04-24T07:29:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee77c5a4_87593be0",
+      "revId": "03e689463031cd1e5dab206d513ae6933b3dc34c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
