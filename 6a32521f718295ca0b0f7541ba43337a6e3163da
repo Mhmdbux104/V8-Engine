@@ -199,6 +199,24 @@
       "revId": "6a32521f718295ca0b0f7541ba43337a6e3163da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89eea9eb_26b67ac2",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2599,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-04-24T15:16:23Z",
+      "side": 1,
+      "message": "Nope this sounds fine, thanks for the explanation.",
+      "parentUuid": "38832596_ce1211a3",
+      "revId": "6a32521f718295ca0b0f7541ba43337a6e3163da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
