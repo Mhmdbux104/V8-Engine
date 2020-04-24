@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/builtins/builtins-wasm-gen.h"
+
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/codegen/code-stub-assembler.h"
 #include "src/codegen/interface-descriptors.h"
@@ -12,30 +14,36 @@
 namespace v8 {
 namespace internal {
 
-class WasmBuiltinsAssembler : public CodeStubAssembler {
- public:
-  explicit WasmBuiltinsAssembler(compiler::CodeAssemblerState* state)
-      : CodeStubAssembler(state) {}
+TNode<WasmInstanceObject> WasmBuiltinsAssembler::LoadInstanceFromFrame() {
+  return CAST(
+      LoadFromParentFrame(WasmCompiledFrameConstants::kWasmInstanceOffset));
+}
 
- protected:
-  TNode<WasmInstanceObject> LoadInstanceFromFrame() {
-    return CAST(
-        LoadFromParentFrame(WasmCompiledFrameConstants::kWasmInstanceOffset));
-  }
+TNode<Context> WasmBuiltinsAssembler::LoadContextFromInstance(
+    TNode<WasmInstanceObject> instance) {
+  return CAST(Load(MachineType::AnyTagged(), instance,
+                   IntPtrConstant(WasmInstanceObject::kNativeContextOffset -
+                                  kHeapObjectTag)));
+}
 
-  TNode<Context> LoadContextFromInstance(TNode<WasmInstanceObject> instance) {
-    return CAST(Load(MachineType::AnyTagged(), instance,
-                     IntPtrConstant(WasmInstanceObject::kNativeContextOffset -
-                                    kHeapObjectTag)));
-  }
+TNode<Smi> WasmBuiltinsAssembler::SmiFromUint32WithSaturation(
+    TNode<Uint32T> value, uint32_t max) {
+  DCHECK_LE(max, static_cast<uint32_t>(Smi::kMaxValue));
+  TNode<Uint32T> capped_value = SelectConstant(
+      Uint32LessThan(value, Uint32Constant(max)), value, Uint32Constant(max));
+  return SmiFromUint32(capped_value);
+}
 
-  TNode<Smi> SmiFromUint32WithSaturation(TNode<Uint32T> value, uint32_t max) {
-    DCHECK_LE(max, static_cast<uint32_t>(Smi::kMaxValue));
-    TNode<Uint32T> capped_value = SelectConstant(
-        Uint32LessThan(value, Uint32Constant(max)), value, Uint32Constant(max));
-    return SmiFromUint32(capped_value);
-  }
-};
+void WasmBuiltinsAssembler::Copy(TNode<IntPtrT> src, TNode<IntPtrT> dst,
+                                 TNode<Int32T> length) {
+  BuildFastLoop<IntPtrT>(
+      IntPtrConstant(0), ChangeInt32ToIntPtr(length),
+      [=](TNode<IntPtrT> offset) {
+        StoreNoWriteBarrier(MachineRepresentation::kWord8, dst, offset,
+                            Load(MachineType::Uint8(), src, offset));
+      },
+      kUInt8Size, IndexAdvanceMode::kPost);
+}
 
 TF_BUILTIN(WasmInt32ToHeapNumber, WasmBuiltinsAssembler) {
   TNode<Int32T> val = UncheckedCast<Int32T>(Parameter(Descriptor::kValue));
@@ -61,6 +69,45 @@ TF_BUILTIN(WasmFloat64ToNumber, WasmBuiltinsAssembler) {
 TF_BUILTIN(WasmTaggedToFloat64, WasmBuiltinsAssembler) {
   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
   Return(ChangeTaggedToFloat64(context, CAST(Parameter(Descriptor::kValue))));
+}
+
+TF_BUILTIN(WasmStringToJSString, WasmBuiltinsAssembler) {
+  TNode<IntPtrT> src_data =
+      UncheckedCast<IntPtrT>(Parameter(Descriptor::kPointer));
+  // Memory from kPointer to kPointer + kLength - 1 will be copied. The range
+  // should be validated by the caller.
+  TNode<Int32T> length = UncheckedCast<Int32T>(Parameter(Descriptor::kLength));
+  TNode<String> string = AllocateSeqOneByteString(Unsigned(length));
+  TNode<IntPtrT> dst_data =
+      IntPtrAdd(BitcastTaggedToWord(string),
+                IntPtrConstant(SeqOneByteString::kHeaderSize - kHeapObjectTag));
+  Copy(src_data, dst_data, length);
+  Return(string);
+}
+
+TF_BUILTIN(WasmJSStringToString, WasmBuiltinsAssembler) {
+  // TODO(bbudge) check that string is sequential.
+  TNode<String> string = CAST(Parameter(Descriptor::kString));
+  TNode<IntPtrT> src_data =
+      IntPtrAdd(BitcastTaggedToWord(string),
+                IntPtrConstant(SeqOneByteString::kHeaderSize - kHeapObjectTag));
+  TNode<IntPtrT> dst_data =
+      UncheckedCast<IntPtrT>(Parameter(Descriptor::kPointer));
+  // Memory from kPointer to kPointer + *kLengthPointer - 1 will potentially be
+  // written. The range should be validated by the caller.
+  TNode<IntPtrT> length_ptr =
+      UncheckedCast<IntPtrT>(Parameter(Descriptor::kLengthPointer));
+  TNode<Int32T> length =
+      UncheckedCast<Int32T>(Load(MachineType::Int32(), length_ptr));
+  // Don't copy more bytes than are in the JS string.
+  TNode<Int32T> str_length =
+      TruncateIntPtrToInt32(LoadStringLengthAsWord(string));
+  TNode<Int32T> copy_length = SelectConstant<Int32T>(
+      Int32LessThanOrEqual(length, str_length), length, str_length);
+  Copy(src_data, dst_data, copy_length);
+  // Store the number of bytes copied to *kLengthPointer.
+  StoreNoWriteBarrier(MachineRepresentation::kWord32, length_ptr, copy_length);
+  Return(UndefinedConstant());
 }
 
 TF_BUILTIN(WasmStackGuard, WasmBuiltinsAssembler) {

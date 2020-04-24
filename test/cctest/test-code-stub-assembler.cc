@@ -9,6 +9,7 @@
 #include "src/builtins/builtins-promise-gen.h"
 #include "src/builtins/builtins-promise.h"
 #include "src/builtins/builtins-string-gen.h"
+#include "src/builtins/builtins-wasm-gen.h"
 #include "src/codegen/code-factory.h"
 #include "src/codegen/code-stub-assembler.h"
 #include "src/compiler/node.h"
@@ -3734,7 +3735,7 @@ TEST(WasmInt32ToHeapNumber) {
   for (size_t i = 0; i < arraysize(test_values); ++i) {
     int32_t test_value = test_values[i];
     CodeAssemblerTester asm_tester(isolate, kNumParams);
-    CodeStubAssembler m(asm_tester.state());
+    WasmBuiltinsAssembler m(asm_tester.state());
     Node* context = m.Parameter(kNumParams + 1);
     const TNode<Int32T> arg = m.Int32Constant(test_value);
     const TNode<Object> call_result =
@@ -3779,7 +3780,7 @@ TEST(WasmTaggedNonSmiToInt32) {
 
   const int kNumParams = 2;
   CodeAssemblerTester asm_tester(isolate, kNumParams);
-  CodeStubAssembler m(asm_tester.state());
+  WasmBuiltinsAssembler m(asm_tester.state());
   Node* context = m.Parameter(kNumParams + 2);
   const TNode<Object> arg = m.CAST(m.Parameter(0));
   int32_t result = 0;
@@ -3821,7 +3822,7 @@ TEST(WasmFloat32ToNumber) {
   for (size_t i = 0; i < arraysize(test_values); ++i) {
     double test_value = test_values[i];
     CodeAssemblerTester asm_tester(isolate, kNumParams);
-    CodeStubAssembler m(asm_tester.state());
+    WasmBuiltinsAssembler m(asm_tester.state());
     Node* context = m.Parameter(kNumParams + 1);
     const TNode<Float32T> arg = m.Float32Constant(test_value);
     const TNode<Object> call_result =
@@ -3862,7 +3863,7 @@ TEST(WasmFloat64ToNumber) {
   for (size_t i = 0; i < arraysize(test_values); ++i) {
     double test_value = test_values[i];
     CodeAssemblerTester asm_tester(isolate, kNumParams);
-    CodeStubAssembler m(asm_tester.state());
+    WasmBuiltinsAssembler m(asm_tester.state());
     Node* context = m.Parameter(kNumParams + 1);
     const TNode<Float64T> arg = m.Float64Constant(test_value);
     const TNode<Object> call_result =
@@ -3917,7 +3918,7 @@ TEST(WasmTaggedToFloat64) {
 
   const int kNumParams = 1;
   CodeAssemblerTester asm_tester(isolate, kNumParams);
-  CodeStubAssembler m(asm_tester.state());
+  WasmBuiltinsAssembler m(asm_tester.state());
   Node* context = m.Parameter(kNumParams + 2);
   const TNode<Object> arg = m.CAST(m.Parameter(0));
   double result = 0;
@@ -3937,6 +3938,82 @@ TEST(WasmTaggedToFloat64) {
     } else {
       CHECK_EQ(result, expected);
     }
+  }
+}
+
+TEST(WasmStringToJSString) {
+  Isolate* isolate(CcTest::InitIsolateOnce());
+
+  const char* test_values[] = {"", "Hello World!"};
+
+  // FunctionTester can't handle Wasm type arguments, so for each test value,
+  // build a function with the arguments baked in, then generate a no-argument
+  // function to call.
+  const int kNumParams = 2;
+  for (size_t i = 0; i < arraysize(test_values); ++i) {
+    const char* test_value = test_values[i];
+    CodeAssemblerTester asm_tester(isolate, kNumParams);
+    WasmBuiltinsAssembler m(asm_tester.state());
+    Node* context = m.Parameter(kNumParams + 1);
+    const TNode<IntPtrT> arg0 =
+        m.IntPtrConstant(reinterpret_cast<intptr_t>(test_value));
+    const TNode<Int32T> arg1 =
+        m.Int32Constant(static_cast<int32_t>(strlen(test_value)));
+    const TNode<Object> call_result =
+        m.CallBuiltin(Builtins::kWasmStringToJSString, context, arg0, arg1);
+    m.Return(call_result);
+
+    FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
+    Handle<Object> result = ft.Call().ToHandleChecked();
+    CHECK(result->IsString());
+    Handle<String> expected =
+        isolate->factory()->NewStringFromAsciiChecked(test_value);
+    CHECK(String::Equals(isolate, Handle<String>::cast(result), expected));
+  }
+}
+
+TEST(WasmJSStringToString) {
+  Isolate* isolate(CcTest::InitIsolateOnce());
+
+  Factory* factory = isolate->factory();
+  HandleScope scope(isolate);
+
+  Handle<String> test_values[] = {
+      factory->NewStringFromAsciiChecked(""),
+      factory->NewStringFromAsciiChecked("hello world"),
+  };
+  // The buffer should be big enough for all values, plus a null terminator.
+  const size_t kBufferSize = 16;
+
+  // FunctionTester can't handle Wasm type arguments, so for each test value,
+  // build a function with the arguments baked in, then generate a no-argument
+  // function to call.
+  const int kNumParams = 3;
+  for (size_t i = 0; i < arraysize(test_values); ++i) {
+    Handle<String> test_value = test_values[i];
+    char buffer[kBufferSize + 1];
+    int32_t buffer_length;
+    CodeAssemblerTester asm_tester(isolate, kNumParams);
+    WasmBuiltinsAssembler m(asm_tester.state());
+    Node* context = m.Parameter(kNumParams + 1);
+    const TNode<String> arg0 = m.HeapConstant(test_value);
+    const TNode<IntPtrT> arg1 =
+        m.IntPtrConstant(reinterpret_cast<intptr_t>(&buffer));
+    const TNode<IntPtrT> arg2 =
+        m.IntPtrConstant(reinterpret_cast<intptr_t>(&buffer_length));
+    const TNode<Object> call_result = m.CallBuiltin(
+        Builtins::kWasmJSStringToString, context, arg0, arg1, arg2);
+    m.Return(call_result);
+
+    FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
+
+    buffer_length = kBufferSize;  // maximum bytes to return.
+    ft.Call().ToHandleChecked();
+    CHECK_EQ(test_value->length(), buffer_length);
+    // Null terminate the string.
+    buffer[buffer_length] = 0;
+    Handle<String> result = factory->NewStringFromAsciiChecked(buffer);
+    CHECK(String::Equals(isolate, result, test_value));
   }
 }
 

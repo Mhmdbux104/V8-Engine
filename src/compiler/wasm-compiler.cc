@@ -5707,6 +5707,83 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         break;
       }
       // =======================================================================
+      // === Direct call to API Function in embedder ===========================
+      // =======================================================================
+      case WasmImportCallKind::kWasmToApiMethod: {
+        base::SmallVector<Node*, 16> args(wasm_count + 6);
+        int pos = 0;
+        Node* function_context =
+            gasm_->Load(MachineType::TaggedPointer(), callable_node,
+                        wasm::ObjectAccess::ContextOffsetInTaggedJSFunction());
+
+        args[pos++] = GetBuiltinPointerTarget(
+            Builtins::kCallFunctionTemplate_CheckCompatibleReceiver);
+
+        // Load shared function info, and then the function template info.
+        Node* shared_function_info = gasm_->Load(
+            MachineType::TaggedPointer(), callable_node,
+            wasm::ObjectAccess::SharedFunctionInfoOffsetInTaggedJSFunction());
+        Node* function_template_info = SetEffect(graph()->NewNode(
+            mcgraph()->machine()->Load(MachineType::TaggedPointer()),
+            shared_function_info,
+            mcgraph()->Int32Constant(
+                wasm::ObjectAccess::FunctionDataOffsetInSharedFunctionInfo()),
+            effect(), control()));
+        args[pos++] = function_template_info;
+        args[pos++] =
+            mcgraph()->Int32Constant(wasm_count - 1);  // argument count
+
+        auto call_descriptor = Linkage::GetStubCallDescriptor(
+            graph()->zone(), CallFunctionTemplateDescriptor{}, wasm_count,
+            CallDescriptor::kNoFlags, Operator::kNoProperties,
+            StubCallMode::kCallBuiltinPointer);
+
+        // The receiver is next. It should be the first wasm argument, so we
+        // add it with the rest of the arguments below.
+        pos = AddArgumentNodes(VectorOf(args), pos, wasm_count, sig_);
+
+        args[pos++] = function_context;
+        args[pos++] = effect();
+        args[pos++] = control();
+
+        DCHECK_EQ(pos, args.size());
+        call = graph()->NewNode(mcgraph()->common()->Call(call_descriptor), pos,
+                                args.begin());
+
+        break;
+      }
+      // =======================================================================
+      // === Direct call to V8 internal builtin function =======================
+      // =======================================================================
+      case WasmImportCallKind::kWasmToBuiltin: {
+        base::SmallVector<Node*, 16> args(wasm_count + 6);
+        int pos = 0;
+        Node* function_context =
+            gasm_->Load(MachineType::TaggedPointer(), callable_node,
+                        wasm::ObjectAccess::ContextOffsetInTaggedJSFunction());
+
+        args[pos++] = GetBuiltinPointerTarget(Builtins::kCall_ReceiverIsAny);
+        args[pos++] = callable_node;
+        args[pos++] = mcgraph()->Int32Constant(wasm_count - 1);  // arg count
+
+        auto call_descriptor = Linkage::GetStubCallDescriptor(
+            graph()->zone(), CallTrampolineDescriptor{}, wasm_count,
+            CallDescriptor::kNoFlags, Operator::kNoProperties,
+            StubCallMode::kCallBuiltinPointer);
+
+        // Convert wasm numbers to JS values.
+        pos = AddArgumentNodes(VectorOf(args), pos, wasm_count, sig_);
+
+        args[pos++] = function_context;
+        args[pos++] = effect();
+        args[pos++] = control();
+
+        DCHECK_EQ(pos, args.size());
+        call = graph()->NewNode(mcgraph()->common()->Call(call_descriptor), pos,
+                                args.begin());
+        break;
+      }
+      // =======================================================================
       // === General case of unknown callable ==================================
       // =======================================================================
       case WasmImportCallKind::kUseCallBuiltin: {
@@ -6127,6 +6204,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
   SetOncePointer<const Operator> float32_to_number_operator_;
   SetOncePointer<const Operator> float64_to_number_operator_;
   SetOncePointer<const Operator> tagged_to_float64_operator_;
+  SetOncePointer<const Operator> cstring_to_string_operator_;
   wasm::WasmFeatures enabled_features_;
   CallDescriptor* bigint_to_i64_descriptor_ = nullptr;
   CallDescriptor* i64_to_bigint_descriptor_ = nullptr;
@@ -6273,6 +6351,14 @@ std::pair<WasmImportCallKind, Handle<JSReceiver>> ResolveWasmImportCall(
 #undef COMPARE_SIG_FOR_BUILTIN_F64
 #undef COMPARE_SIG_FOR_BUILTIN_F32_F64
 
+    if (shared.IsApiFunction()) {
+      // Wasm call to a JavaScript binding function in embedder.
+      return std::make_pair(WasmImportCallKind::kWasmToApiMethod, callable);
+    }
+    if (shared.HasBuiltinId()) {
+      // Wasm call to a V8 builtin function.
+      return std::make_pair(WasmImportCallKind::kWasmToBuiltin, callable);
+    }
     if (IsClassConstructor(shared.kind())) {
       // Class constructor will throw anyway.
       return std::make_pair(WasmImportCallKind::kUseCallBuiltin, callable);

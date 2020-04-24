@@ -34,6 +34,11 @@ class ObjectAccess : public AllStatic {
     return ToTagged(JSFunction::kSharedFunctionInfoOffset);
   }
 
+  // Get the offset of the flags in a {SharedFunctionInfo} object.
+  static constexpr int FunctionDataOffsetInSharedFunctionInfo() {
+    return ToTagged(SharedFunctionInfo::kFunctionDataOffset);
+  }
+
   // Get the offset of the formal parameter count in a {SharedFunctionInfo}
   // object.
   static constexpr int FormalParameterCountOffsetInSharedFunctionInfo() {

@@ -55,6 +55,8 @@ struct WasmModule;
   V(WasmFloat32ToNumber)                 \
   V(WasmFloat64ToNumber)                 \
   V(WasmTaggedToFloat64)                 \
+  V(WasmStringToJSString)                \
+  V(WasmJSStringToString)                \
   V(WasmAtomicNotify)                    \
   V(WasmI32AtomicWait32)                 \
   V(WasmI32AtomicWait64)                 \
