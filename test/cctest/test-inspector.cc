@@ -138,7 +138,7 @@ TEST(BinaryBase64RoundTrip) {
   std::array<uint8_t, 256> values;
   for (uint16_t b = 0x0; b <= 0xFF; ++b) values[b] = b;
   auto binary =
-      v8_inspector::protocol::Binary::fromSpan(values.begin(), values.size());
+      v8_inspector::protocol::Binary::fromSpan(values.data(), values.size());
   v8_inspector::protocol::String base64 = binary.toBase64();
   bool success = false;
   auto roundtrip_binary =
