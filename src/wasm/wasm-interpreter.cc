@@ -1243,8 +1243,6 @@ class ThreadImpl {
 
   bool PossibleNondeterminism() { return possible_nondeterminism_; }
 
-  uint64_t NumInterpretedCalls() { return num_interpreted_calls_; }
-
   void AddBreakFlags(uint8_t flags) { break_flags_ |= flags; }
 
   void ClearBreakFlags() { break_flags_ = WasmInterpreter::BreakFlag::None; }
@@ -4230,9 +4228,6 @@ TrapReason WasmInterpreter::Thread::GetTrapReason() {
 }
 bool WasmInterpreter::Thread::PossibleNondeterminism() {
   return ToImpl(this)->PossibleNondeterminism();
-}
-uint64_t WasmInterpreter::Thread::NumInterpretedCalls() {
-  return ToImpl(this)->NumInterpretedCalls();
 }
 void WasmInterpreter::Thread::AddBreakFlags(uint8_t flags) {
   ToImpl(this)->AddBreakFlags(flags);
