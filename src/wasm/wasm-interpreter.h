@@ -144,9 +144,6 @@ class V8_EXPORT_PRIVATE WasmInterpreter {
     // where the sign bit of a NaN is nondeterministic.
     bool PossibleNondeterminism();
 
-    // Returns the number of calls / function frames executed on this thread.
-    uint64_t NumInterpretedCalls();
-
     // Thread-specific breakpoints.
     // TODO(wasm): Implement this once we support multiple threads.
     // bool SetBreakpoint(const WasmFunction* function, int pc, bool enabled);
