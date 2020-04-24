@@ -164,6 +164,23 @@
       "revId": "6a32521f718295ca0b0f7541ba43337a6e3163da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73ac7a5c_24bd3476",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2599,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-04-24T14:58:09Z",
+      "side": 1,
+      "message": "Any reason you had to change this to FindSharedFunctionInfo on the script?",
+      "revId": "6a32521f718295ca0b0f7541ba43337a6e3163da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
