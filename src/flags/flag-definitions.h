@@ -908,6 +908,7 @@ DEFINE_BOOL(write_protect_code_memory, true, "write protect code memory")
 #endif
 DEFINE_BOOL(concurrent_marking, V8_CONCURRENT_MARKING_BOOL,
             "use concurrent marking")
+DEFINE_INT(concurrent_marking_tasks, 0, "number of concurrent marking tasks")
 #ifdef V8_ARRAY_BUFFER_EXTENSION
 #define V8_ARRAY_BUFFER_EXTENSION_BOOL true
 #else
