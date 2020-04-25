@@ -1,0 +1,3 @@
+Num fans: 2
+Fan 0 - Left side   at 2187 RPM (58%)
+Fan 1 - Right side  at 2025 RPM (58%)

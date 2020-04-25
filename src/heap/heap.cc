@@ -5058,6 +5058,10 @@ HeapObject Heap::AllocateRawCodeInLargeObjectSpace(int size) {
 }
 
 void Heap::SetUp() {
+  if (FLAG_concurrent_marking_tasks == 0) {
+    FLAG_concurrent_marking = false;
+    FLAG_parallel_marking = false;
+  }
 #ifdef V8_ENABLE_ALLOCATION_TIMEOUT
   allocation_timeout_ = NextAllocationTimeout();
 #endif
