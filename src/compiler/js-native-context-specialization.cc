@@ -1153,6 +1153,10 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
     effect = continuation.effect();
     control = continuation.control();
   } else {
+    if (FLAG_turboprop) {
+      return NoChange();
+    }
+
     // The final states for every polymorphic branch. We join them with
     // Merge+Phi+EffectPhi at the bottom.
     ZoneVector<Node*> values(zone());
@@ -1579,6 +1583,11 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
   if (!access_info_factory.ComputeElementAccessInfos(refined_feedback,
                                                      &access_infos) ||
       access_infos.empty()) {
+    return NoChange();
+  }
+
+  // Don't inline polymorphic access in turboprop
+  if (FLAG_turboprop && (access_infos.size() > 1)) {
     return NoChange();
   }
 

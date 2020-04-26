@@ -671,6 +671,10 @@ namespace {
 
 Maybe<ElementsKind> GeneralizeElementsKind(ElementsKind this_kind,
                                            ElementsKind that_kind) {
+  if (FLAG_turboprop) {
+    return Nothing<ElementsKind>();
+  }
+
   if (IsHoleyElementsKind(this_kind)) {
     that_kind = GetHoleyElementsKind(that_kind);
   } else if (IsHoleyElementsKind(that_kind)) {
