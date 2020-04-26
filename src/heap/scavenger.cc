@@ -427,6 +427,9 @@ int ScavengerCollector::NumberOfScavengeTasks() {
   const int num_scavenge_tasks =
       static_cast<int>(heap_->new_space()->TotalCapacity()) / MB + 1;
   static int num_cores = V8::GetCurrentPlatform()->NumberOfWorkerThreads() + 1;
+  if (FLAG_parallel_scavenge_tasks) {
+    num_cores = FLAG_parallel_scavenge_tasks;
+  }
   int tasks =
       Max(1, Min(Min(num_scavenge_tasks, kMaxScavengerTasks), num_cores));
   if (!heap_->CanExpandOldGeneration(

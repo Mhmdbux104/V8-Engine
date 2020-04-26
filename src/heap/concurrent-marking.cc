@@ -526,6 +526,10 @@ void ConcurrentMarking::ScheduleTasks() {
     // thread.
     total_task_count_ = Max(1, Min(kMaxTasks, num_cores - 2));
 #endif  // defined(OS_MACOSX)
+    if (FLAG_parallel_marking_tasks) {
+      // Leave one for the main thread.
+      total_task_count_ = FLAG_parallel_marking_tasks - 1;
+    }
     DCHECK_LE(total_task_count_, kMaxTasks);
     // One task is for the main thread.
     STATIC_ASSERT(kMaxTasks + 1 <= MarkingWorklist::kMaxNumTasks);
