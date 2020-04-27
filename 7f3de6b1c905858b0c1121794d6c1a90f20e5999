@@ -16,6 +16,24 @@
       "revId": "7f3de6b1c905858b0c1121794d6c1a90f20e5999",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91716910_0ba32e9b",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2101,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-04-27T12:15:41Z",
+      "side": 1,
+      "message": "I see, thanks for noticing this. That only happens on Windows right?\nI will create a CL to fix the x64 as well.",
+      "parentUuid": "17a4ba94_2d26cca4",
+      "revId": "7f3de6b1c905858b0c1121794d6c1a90f20e5999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
