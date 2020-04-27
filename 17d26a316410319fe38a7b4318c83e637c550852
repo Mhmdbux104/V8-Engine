@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f477753_82f60480",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4765,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-27T15:37:10Z",
+      "side": 1,
+      "message": "Can we set this in the constructor already? The Utils::Convert method also needs to be extended then (in src/api/api.h), or maybe we just drop this method if that makes it simpler. It would not follow the usual pattern any more any way, since it would have two parameters.",
+      "revId": "17d26a316410319fe38a7b4318c83e637c550852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d616ca70_99858384",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4777,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-27T15:37:10Z",
+      "side": 1,
+      "message": "Please call this \"source_url_\", to make the meaning more clear.",
+      "revId": "17d26a316410319fe38a7b4318c83e637c550852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ade2f2b5_3c668fec",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-27T15:37:10Z",
+      "side": 1,
+      "message": "I don\u0027t think we should pass the URL to every callback. Callbacks are bound to a NativeModule, which does not have a source URL per se.\nSince this specific callback is bound to this streaming compilation, we should just get the source URL from the StreamingDecoder.",
+      "revId": "17d26a316410319fe38a7b4318c83e637c550852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
