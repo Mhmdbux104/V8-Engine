@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f23e858b_609a11e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-27T10:15:29Z",
+      "side": 1,
+      "message": "nit: a \"[wasm-simd]\" tag would help anyone doing bisects or looking for suspect CLs later.",
+      "revId": "d57478b72e32ccc37bbd1ce6d1fda5fafa0d20dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaf28b9a_f7273036",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-27T10:15:29Z",
+      "side": 1,
+      "message": "If this line is the only difference to the method above, then I would prefer putting this behind a conditional (\"if (cond !\u003d eq \u0026\u0026 cond !\u003d ne) { ...\"), and sharing the implementation.",
+      "revId": "d57478b72e32ccc37bbd1ce6d1fda5fafa0d20dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
