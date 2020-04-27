@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e70317de_bdba37e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-04-27T17:18:01Z",
+      "side": 1,
+      "message": "Makes sense, I removed all the usual hash tags cos the line was getting too long :) But I should keep at least wasm-simd and liftoff",
+      "parentUuid": "f23e858b_609a11e8",
+      "revId": "d57478b72e32ccc37bbd1ce6d1fda5fafa0d20dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aaf28b9a_f7273036",
         "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "d57478b72e32ccc37bbd1ce6d1fda5fafa0d20dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95e30aee_bbeaba0f",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-04-27T17:18:01Z",
+      "side": 1,
+      "message": "Good suggestion, there is 1 more different line below, and can be guarded in the same way. Thanks!",
+      "parentUuid": "aaf28b9a_f7273036",
+      "revId": "d57478b72e32ccc37bbd1ce6d1fda5fafa0d20dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
