@@ -16,6 +16,15 @@ class Heap;
 
 class V8_EXPORT Heap {
  public:
+  enum class ArenaType {
+    kNormal1,
+    kNormal2,
+    kNormal3,
+    kNormal4,
+    kLarge,
+    kFirstUserDefined,
+  };
+
   static std::unique_ptr<Heap> Create();
 
   virtual ~Heap() = default;
