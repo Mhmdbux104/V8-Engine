@@ -38,6 +38,8 @@ namespace error {
     const errors: JSAny = arguments.length > 0 ? arguments[0] : Undefined;
     const errorsArray =
         iterator::IterableToFixedArrayWithSymbolLookupSlow(errors);
+    // errorsArray must be marked copy-on-write, since the "errors" getter
+    // creates a thin JSArray wrapper around it.
     MakeFixedArrayCOW(errorsArray);
 
     // 5. Set O.[[AggregateErrors]] to errorsList.
@@ -69,8 +71,18 @@ namespace error {
     }
   }
 
+  transitioning macro CreateAggregateError(implicit context: Context)(
+      nativeContext: NativeContext, errorsArray: FixedArray): JSObject {
+    const aggregateErrorFunction = UnsafeCast<JSFunction>(
+        nativeContext[NativeContextSlot::AGGREGATE_ERROR_FUNCTION_INDEX]);
+    const obj: JSAggregateError = ConstructAggregateErrorHelper(
+        context, aggregateErrorFunction, aggregateErrorFunction, TheHole);
+    obj.errors = errorsArray;
+    return obj;
+  }
+
   extern runtime ConstructAggregateErrorHelper(
-      Context, JSFunction, JSAny, JSAny): JSAggregateError;
+      Context, JSFunction, JSAny, Object): JSAggregateError;
 
   extern macro MakeFixedArrayCOW(FixedArray);
 
