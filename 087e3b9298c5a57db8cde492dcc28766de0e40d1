@@ -236,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "6c52e369_3acd7820",
+        "filename": "src/heap/cppgc/heap-arena.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-27T19:18:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5b3e57e0_9b2fd2a2",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 29
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "000b7cf3_e14b3ebe",
         "filename": "src/heap/cppgc/heap-arena.h",
         "patchSetId": 7
@@ -423,6 +447,30 @@
     },
     {
       "key": {
+        "uuid": "bdf20e58_b5b031df",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-27T19:18:12Z",
+      "side": 1,
+      "message": "Still replying 😊\n\nAll of the reasons make a lot of sense and I agree that it\u0027s not a clear win. If it hurts us more than it gets us we can mass refactor.\n\n(Personally, I often make the assumption that snake_case() is cheap whereas CamelCase() may be expensive.)",
+      "parentUuid": "ed0859d4_5f7e5ff7",
+      "range": {
+        "startLine": 95,
+        "startChar": 11,
+        "endLine": 95,
+        "endChar": 21
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d40a4a85_9702e919",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 7
@@ -434,6 +482,30 @@
       "writtenOn": "2020-04-27T18:39:52Z",
       "side": 1,
       "message": "nit: can we make this a unique_ptr to have consistency across all fields?",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 17
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb207163_cfa7e4e4",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-27T19:18:12Z",
+      "side": 1,
+      "message": "We want to avoid the indirection when going to the allocator.",
+      "parentUuid": "d40a4a85_9702e919",
       "range": {
         "startLine": 109,
         "startChar": 2,
@@ -540,6 +612,30 @@
     },
     {
       "key": {
+        "uuid": "f83d0427_b68e4f23",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-27T19:18:12Z",
+      "side": 1,
+      "message": "It\u0027s fine as is.\n\nMaybe if it\u0027s detached (with a nullptr back ptr) we could do more testing? Not sure I see a win here.",
+      "parentUuid": "6edf2b1d_396e96ec",
+      "range": {
+        "startLine": 30,
+        "startChar": 31,
+        "endLine": 30,
+        "endChar": 37
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00fd42ad_29488e20",
         "filename": "src/heap/cppgc/object-allocator.cc",
         "patchSetId": 7
@@ -598,6 +694,30 @@
       "side": 1,
       "message": "This can definitely be. The only problem is that it will impose a limit on the number of user defined arenas, i.e. in include/cppgc/heap.h it will look something like\nenum ArenaType {\n    kNormal1,\n    kNormal2,\n    kNormal3,\n    kNormal4,\n    kLarge,\n    kUserDefined1,\n    kUserDefined2,\n    kUserDefined3,\n    kUserDefined4\n};\n\nBut I\u0027m not sure if it\u0027s a big problem.",
       "parentUuid": "5a6cccb7_eb8622c7",
+      "range": {
+        "startLine": 25,
+        "startChar": 22,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f147e4e_71ca448e",
+        "filename": "src/heap/cppgc/raw-heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-27T19:18:12Z",
+      "side": 1,
+      "message": "We should not have more user-defined arenas as we have for Blink (2 compaction, 2 typed). As I see it now, we should rather try to get rid of them instead supporting more.",
+      "parentUuid": "cad26870_b9d2edd2",
       "range": {
         "startLine": 25,
         "startChar": 22,
