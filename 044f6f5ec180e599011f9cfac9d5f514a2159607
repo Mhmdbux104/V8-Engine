@@ -1,0 +1,493 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a326edd_0cdd5f08",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "// Skip receiver.",
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9316da21_7f18a0a4",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "I think it would be nicer to put this into the block above before line 364.",
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e8d1a99_e69b6a11",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "Please put it back above.",
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7f7be24_166b952c",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "How about\n  __ Add(x5, x5, Operand(x10, LSL, kTaggedSizeLog2));\n  __ Add(x5, x5, Operand(FixedArray::kHeaderSize));\n\nbefore the loop and in the loop\n\n  __ LoadAnyTaggedField(x11, FieldMemOperand(x5, -kTaggedSize, PreIndex));",
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4763b6ea_06c886c8",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "// If we\u0027re not given an explicit receiver to store, we\u0027ll need to copy it\n// together with the rest of the arguments.",
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c077a37c_047e6c15",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "Maybe just\n  __ Poke(receiver, 0);\n?",
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49ba84a0_9ea00602",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2216,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "Instead of this you could add\n  __ Mov(new_target, target); // new.target defaults to target\nto line 2169.",
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbe530a8_758183f2",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2278,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "// Copy with receiver.",
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b91072e_f5d3c0e0",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2703,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "I was confused with multiple meanings of \"even\" here. How about this\n  // Arguments count is odd (with the receiver it\u0027s even),\n  // so there\u0027s no alignment padding above the arguments\n  // and we have to \"add\" it.\n\n\"Above\" is to stay consistent with the existing naming conventions.",
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6290b36f_c16e3472",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2704,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "(+1 here is for stack alignment padding).",
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15f280b2_977358e2",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2707,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "I think there\u0027s a convention about directions in the source code that the stack grows down, so here you are actually moving args one slot down.",
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42b9574e_1b77a50e",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2713,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "or with less instructions:\n  __ SlotAddress(copy_to, slots_to_claim);\n  __ Add(copy_from, copy_to, kSystemPointerSize);",
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b8330ed_1eba6644",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2716,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "Write?",
+      "range": {
+        "startLine": 2716,
+        "startChar": 12,
+        "endLine": 2716,
+        "endChar": 15
+      },
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97b51681_6a1173a8",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2723,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "How about this\n  // Arguments count is even (with the receiver it\u0027s odd),\n  // so there\u0027s an alignment padding above the arguments\n  // and we can reuse it.",
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1aeec3c_31c9201d",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2727,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "one slot up",
+      "range": {
+        "startLine": 2727,
+        "startChar": 23,
+        "endLine": 2727,
+        "endChar": 32
+      },
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a45bc31_40ea08b7",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2732,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "Or just with one instruction\n  __ SlotAddress(copy_from, total_argc);",
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daf00226_15466f16",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2740,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "Please consider Claiming(RoundUp(bound_argc, 2)) only once at line 2698 and then dropping two slots if necessary.\nThus we\u0027ll have less branches and there will be only one copy of Claim code (which could be wordy in certain cases).",
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45c908ce_6398ca62",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2752,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "I think at this point you can already corrupt bound_argc.",
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7a403f0_9ee68b9a",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3084,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "// TODO(v8:10201) update comment once reversed arguments order sticks",
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc4d4279_0377f021",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3102,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "// This optimization is disabled when the arguments are reversed.",
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26f311e2_8c03f851",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3151,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "I think the filling code can be made simpler. We don\u0027t have to check for overshooting if we start writing undefineds from higher (aligned) addresses of the arguments area. \n\nIf you\u0027ll not corrupt scratch1 in the block above then\n  // scratch1 contains RoundUp(argc_expected + 1, 2).\n  __ SlotAddress(copy_to, scratch1);\n  __ SlotAddress(copy_end, argc_to_copy);\n  __ LoadRoot(scratch2, RootIndex::kUndefinedValue);\n  // Now we can write pairs of unfedineds, potentially overwriting word at copy_end.\n  // This loop will execute at least once because at this point we know that there\u0027s\n  // at least one undefined to be pushed and argc_to_copy \u003e\u003d 1.\n  __ Bind(\u0026fill);\n  __ Stp(scratch2, scratch2,\n         MemOperand(copy_to, -2 * kSystemPointerSize, PreIndex));\n  __ Cmp(copy_end, copy_to);\n  __ B(hi, \u0026fill);\n\n  // Enough arguments.\n  ...",
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75e4a7dd_3d0abe17",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3153,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "Just\n  __ SlotAddress(copy_to, argc_to_copy);",
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77727c72_1316e74f",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3159,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "We are copying towards bigger addresses, so Add?",
+      "range": {
+        "startLine": 3159,
+        "startChar": 7,
+        "endLine": 3159,
+        "endChar": 10
+      },
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ecc2e76_00faed5c",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3174,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "Just\n  __ SlotAddress(scratch1, argc_expected);",
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95a385ad_012360f9",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2190,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "Operand(0)?",
+      "range": {
+        "startLine": 2190,
+        "startChar": 9,
+        "endLine": 2190,
+        "endChar": 10
+      },
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d51708c2_ab944aab",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "It looks like it\u0027s rather a third mode kDstLessThanSrcAndReverse because for interpreter registers do not overlap with the destination on the stack. I think it will make the implementation simpler since you will not have to support kSrcLessThanDst + kReverse case.",
+      "range": {
+        "startLine": 718,
+        "startChar": 37,
+        "endLine": 718,
+        "endChar": 45
+      },
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a1996e1_f297db01",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1767,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:00:36Z",
+      "side": 1,
+      "message": "Please add a TODO to inline this once you start removing #ifdef V8_REVERSE_JSARGS.",
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
