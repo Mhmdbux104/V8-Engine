@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c6d00cf_fb9cdc9b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-04-27T14:33:17Z",
+      "side": 1,
+      "message": "nit: Use",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "a86a216e7575dc5c8d152bc57963eddcd3f591a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a562f7f_bc046427",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-04-27T14:33:17Z",
+      "side": 1,
+      "message": "nit: Add bug",
+      "revId": "a86a216e7575dc5c8d152bc57963eddcd3f591a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b761f12b_f8580f83",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 2507,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-04-27T14:33:17Z",
+      "side": 1,
+      "message": "I assume this is repeatable?",
+      "range": {
+        "startLine": 2507,
+        "startChar": 4,
+        "endLine": 2507,
+        "endChar": 8
+      },
+      "revId": "a86a216e7575dc5c8d152bc57963eddcd3f591a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
