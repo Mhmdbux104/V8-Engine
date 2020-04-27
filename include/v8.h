@@ -4762,11 +4762,19 @@ class V8_EXPORT CompiledWasmModule {
    */
   MemorySpan<const uint8_t> GetWireBytesRef();
 
+  void SetUrl(const char* url, size_t length) {
+    url_ = std::string(url, length);
+  }
+
+  const std::string& url() const { return url_; }
+
  private:
   explicit CompiledWasmModule(std::shared_ptr<internal::wasm::NativeModule>);
   friend class Utils;
 
   const std::shared_ptr<internal::wasm::NativeModule> native_module_;
+
+  std::string url_;
 };
 
 // An instance of WebAssembly.Module.

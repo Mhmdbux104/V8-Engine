@@ -1123,9 +1123,8 @@ STREAM_TEST(TestSetModuleCompiledCallback) {
   StreamTester tester;
   bool callback_called = false;
   tester.stream()->SetModuleCompiledCallback(
-      [&callback_called](const std::shared_ptr<NativeModule> module) {
-        callback_called = true;
-      });
+      [&callback_called](const std::shared_ptr<NativeModule> module,
+                         Vector<const char> url) { callback_called = true; });
 
   uint8_t code[] = {
       U32V_1(4),                  // body size
