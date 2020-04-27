@@ -10375,6 +10375,13 @@ v8::Local<v8::Value> debug::WasmValue::bytes() {
   return Utils::ToLocal(arr);
 }
 
+v8::Local<v8::Value> debug::WasmValue::ref() {
+  i::Handle<i::WasmValue> obj = Utils::OpenHandle(this);
+  i::Isolate* isolate = obj->GetIsolate();
+  i::Handle<i::Object> ref(obj->ref(), isolate);
+  return Utils::ToLocal(ref);
+}
+
 bool debug::WasmValue::IsWasmValue(Local<Value> that) {
   i::Handle<i::Object> obj = Utils::OpenHandle(*that);
   return obj->IsWasmValue();

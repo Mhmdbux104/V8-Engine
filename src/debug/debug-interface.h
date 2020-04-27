@@ -594,6 +594,7 @@ class V8_EXPORT_PRIVATE WasmValue : public v8::Value {
   V8_INLINE static WasmValue* Cast(v8::Value* obj);
   int value_type();
   v8::Local<v8::Value> bytes();
+  v8::Local<v8::Value> ref();
 
  private:
   WasmValue();

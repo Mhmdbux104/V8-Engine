@@ -3033,7 +3033,17 @@ Handle<WasmValue> Factory::NewWasmValue(int value_type,
   Handle<WasmValue> wasm_value =
       Handle<WasmValue>::cast(NewStruct(WASM_VALUE_TYPE, AllocationType::kOld));
   wasm_value->set_value_type(value_type);
+  DCHECK_NE(6 /* anyref */, value_type);
   wasm_value->set_bytes(*bytes);
+  return wasm_value;
+}
+
+Handle<WasmValue> Factory::NewWasmValue(int value_type, Handle<Object> ref) {
+  Handle<WasmValue> wasm_value =
+      Handle<WasmValue>::cast(NewStruct(WASM_VALUE_TYPE, AllocationType::kOld));
+  wasm_value->set_value_type(value_type);
+  DCHECK_EQ(6 /* anyref */, value_type);
+  wasm_value->set_ref(*ref);
   return wasm_value;
 }
 
