@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8209b4a2_44b3a679",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-27T06:59:56Z",
+      "side": 1,
+      "message": "For my understanding, I checked why this works, and it\u0027s because CodeAssembler::TailCallStubImpl only uses the context param if HasContextParameter() is set. I thought about ways of making this cleaner, for example by adding a CSA::TailCallBuiltinNoContext method but didn\u0027t reach a really satisfying solution.",
+      "revId": "617d163ddd5866bd4d6fd340c2d7f3c8009fde21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adc95fdc_65643ff8",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-27T06:59:56Z",
+      "side": 1,
+      "message": "Why not DCHECK_EQ(, 1) above and remove this branch?",
+      "revId": "617d163ddd5866bd4d6fd340c2d7f3c8009fde21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9904e239_7977bfc8",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-27T06:59:56Z",
+      "side": 1,
+      "message": "Does this work if there\u0027s no context and 0 args? Same above.",
+      "revId": "617d163ddd5866bd4d6fd340c2d7f3c8009fde21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
