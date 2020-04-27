@@ -278,8 +278,9 @@ class Utils {
   }
 
   static inline CompiledWasmModule Convert(
-      std::shared_ptr<i::wasm::NativeModule> native_module) {
-    return CompiledWasmModule{std::move(native_module)};
+      std::shared_ptr<i::wasm::NativeModule> native_module,
+      const char* source_url, size_t url_length) {
+    return CompiledWasmModule(std::move(native_module), source_url, url_length);
   }
 
   static inline const std::shared_ptr<i::wasm::NativeModule>& Open(
