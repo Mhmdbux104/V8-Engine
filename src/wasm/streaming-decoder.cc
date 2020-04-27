@@ -123,8 +123,10 @@ namespace {
 class TopTierCompiledCallback {
  public:
   TopTierCompiledCallback(std::weak_ptr<NativeModule> native_module,
+                          Vector<const char> url,
                           StreamingDecoder::ModuleCompiledCallback callback)
       : native_module_(std::move(native_module)),
+        url_(url),
         callback_(std::move(callback)) {}
 
   void operator()(CompilationEvent event) const {
@@ -132,7 +134,7 @@ class TopTierCompiledCallback {
     // If the native module is still alive, get back a shared ptr and call the
     // callback.
     if (std::shared_ptr<NativeModule> native_module = native_module_.lock()) {
-      callback_(native_module);
+      callback_(native_module, url_);
     }
 #ifdef DEBUG
     DCHECK(!called_);
@@ -142,6 +144,7 @@ class TopTierCompiledCallback {
 
  private:
   const std::weak_ptr<NativeModule> native_module_;
+  Vector<const char> url_;
   const StreamingDecoder::ModuleCompiledCallback callback_;
 #ifdef DEBUG
   mutable bool called_ = false;
@@ -154,8 +157,9 @@ void StreamingDecoder::NotifyNativeModuleCreated(
     const std::shared_ptr<NativeModule>& native_module) {
   if (!module_compiled_callback_) return;
   auto* comp_state = native_module->compilation_state();
-  comp_state->AddCallback(TopTierCompiledCallback{
-      std::move(native_module), std::move(module_compiled_callback_)});
+  comp_state->AddCallback(
+      TopTierCompiledCallback{std::move(native_module), VectorOf(url_),
+                              std::move(module_compiled_callback_)});
   module_compiled_callback_ = {};
 }
 

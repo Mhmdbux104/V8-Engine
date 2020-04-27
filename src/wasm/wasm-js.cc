@@ -73,8 +73,11 @@ class WasmStreaming::WasmStreamingImpl {
 
   void SetClient(std::shared_ptr<Client> client) {
     streaming_decoder_->SetModuleCompiledCallback(
-        [client](const std::shared_ptr<i::wasm::NativeModule>& native_module) {
-          client->OnModuleCompiled(Utils::Convert(native_module));
+        [client](const std::shared_ptr<i::wasm::NativeModule>& native_module,
+                 i::Vector<const char> url) {
+          auto compiled_wasm_module = Utils::Convert(native_module);
+          compiled_wasm_module.set_url(url.begin(), url.size());
+          client->OnModuleCompiled(compiled_wasm_module);
         });
   }
 

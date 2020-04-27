@@ -7282,9 +7282,11 @@ CompiledWasmModule WasmModuleObject::GetCompiledModule() {
 MaybeLocal<WasmModuleObject> WasmModuleObject::FromCompiledModule(
     Isolate* isolate, const CompiledWasmModule& compiled_module) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  i::Vector<const char> url(compiled_module.url(),
+                            compiled_module.url_length());
   i::Handle<i::WasmModuleObject> module_object =
       i_isolate->wasm_engine()->ImportNativeModule(
-          i_isolate, Utils::Open(compiled_module));
+          i_isolate, Utils::Open(compiled_module), url);
   return Local<WasmModuleObject>::Cast(
       Utils::ToLocal(i::Handle<i::JSObject>::cast(module_object)));
 }
