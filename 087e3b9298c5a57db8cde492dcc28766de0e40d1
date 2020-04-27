@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "98579389_7efcf3fe",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-27T18:39:52Z",
+      "side": 1,
+      "message": "Also why we need them please.",
+      "parentUuid": "fbc2526e_4e7beb40",
+      "range": {
+        "startLine": 20,
+        "startChar": 11,
+        "endLine": 20,
+        "endChar": 12
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef1dc4d0_727ed5c2",
         "filename": "src/heap/cppgc/heap-arena.h",
         "patchSetId": 7
@@ -41,6 +65,29 @@
         "startChar": 24,
         "endLine": 21,
         "endChar": 33
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "707c611f_e0a0603e",
+        "filename": "src/heap/cppgc/heap-arena.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-27T18:39:52Z",
+      "side": 1,
+      "message": "Why do you need ExtractPages? I\u0027m not seeing it used anywhere.",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 20
       },
       "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -94,6 +141,29 @@
     },
     {
       "key": {
+        "uuid": "000b7cf3_e14b3ebe",
+        "filename": "src/heap/cppgc/heap-arena.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-27T18:39:52Z",
+      "side": 1,
+      "message": "nit: I think the const version here and below (GetFreeList) are redundant. You only call these when you intend to modify them.",
+      "range": {
+        "startLine": 86,
+        "startChar": 47,
+        "endLine": 86,
+        "endChar": 52
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "462c44cf_f08b4f7b",
         "filename": "src/heap/cppgc/heap-page.h",
         "patchSetId": 7
@@ -117,6 +187,52 @@
     },
     {
       "key": {
+        "uuid": "88eba5de_57e69d89",
+        "filename": "src/heap/cppgc/heap-page.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-27T18:39:52Z",
+      "side": 1,
+      "message": "nit: Just to be safe, can we have somewhere a static_assert that allocation granularity is a multiple of sizeof(HeapObjectHeader)?",
+      "range": {
+        "startLine": 57,
+        "startChar": 27,
+        "endLine": 57,
+        "endChar": 28
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d457ba6_f64bc9de",
+        "filename": "src/heap/cppgc/heap-page.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-27T18:39:52Z",
+      "side": 1,
+      "message": "If sizeof(T)!\u003dsizeof(HeapObjectHeader), I think this will be wrong.\nWhy do we need the template?",
+      "range": {
+        "startLine": 57,
+        "startChar": 29,
+        "endLine": 57,
+        "endChar": 35
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "604d0506_20afea7b",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 7
@@ -133,6 +249,76 @@
         "startChar": 11,
         "endLine": 95,
         "endChar": 21
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45b89244_c8d83d5d",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-27T18:39:52Z",
+      "side": 1,
+      "message": "I thought about this while working on marking and there\u0027s a corner case that I\u0027m not sure about.\nsnake case is great for stuff like raw_heap_, but if you have a field with a name consisting of 1 word it get weird. For example, assume the field is:\nHeap* heap_;\nThe getter is then:\nHeap* heap() { return heap_; }\nIn this specific case I\u0027m not sure that calling the getter heap() is better than GetHeap().",
+      "parentUuid": "604d0506_20afea7b",
+      "range": {
+        "startLine": 95,
+        "startChar": 11,
+        "endLine": 95,
+        "endChar": 21
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d40a4a85_9702e919",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-27T18:39:52Z",
+      "side": 1,
+      "message": "nit: can we make this a unique_ptr to have consistency across all fields?",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 17
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce7dcc6c_76c076c0",
+        "filename": "src/heap/cppgc/object-allocator-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-27T18:39:52Z",
+      "side": 1,
+      "message": "Is the single if we save for objects larger than 64 significant (performance-wise)?",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 18
       },
       "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
