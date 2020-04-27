@@ -34,6 +34,24 @@
       "revId": "7f3de6b1c905858b0c1121794d6c1a90f20e5999",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07376ba8_3a37c1ee",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2101,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:15:28Z",
+      "side": 1,
+      "message": "Yes, it\u0027s Windows-only.",
+      "parentUuid": "91716910_0ba32e9b",
+      "revId": "7f3de6b1c905858b0c1121794d6c1a90f20e5999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
