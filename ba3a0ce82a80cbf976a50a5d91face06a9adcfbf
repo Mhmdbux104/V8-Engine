@@ -34,6 +34,24 @@
       "revId": "ba3a0ce82a80cbf976a50a5d91face06a9adcfbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e86de382_dbefaa9d",
+        "filename": "test/cctest/compiler/test-linkage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-27T06:03:53Z",
+      "side": 1,
+      "message": "I see, ty. lgtm.",
+      "parentUuid": "fd9c2982_b19aaf97",
+      "revId": "ba3a0ce82a80cbf976a50a5d91face06a9adcfbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
