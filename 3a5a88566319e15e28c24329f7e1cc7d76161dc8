@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a24468fe_b6320087",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-27T12:33:21Z",
+      "side": 1,
+      "message": "It is sometimes required to put the implications in a specific order in this file, since they are applied exactly in the order in which they are specified. I assumed that this comment explains some oddity in the order, but I also don\u0027t see what that should be.\nThus removed it, and also removed one more negative implication (to --asm-wasm-lazy-compilation), which also does not make sense any more.",
+      "parentUuid": "0a771365_26e9605e",
+      "range": {
+        "startLine": 440,
+        "startChar": 0,
+        "endLine": 441,
+        "endChar": 30
+      },
+      "revId": "3a5a88566319e15e28c24329f7e1cc7d76161dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd68c568_0c6b75e6",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "fba5a323_0586e82a",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-27T12:33:21Z",
+      "side": 1,
+      "message": "Oops, thanks. Done.",
+      "parentUuid": "bd68c568_0c6b75e6",
+      "revId": "3a5a88566319e15e28c24329f7e1cc7d76161dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "780fd136_e2202b5c",
         "filename": "src/wasm/function-compiler.cc",
         "patchSetId": 1
@@ -56,6 +98,24 @@
       "revId": "3a5a88566319e15e28c24329f7e1cc7d76161dc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84329605_55345f71",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-27T12:33:21Z",
+      "side": 1,
+      "message": "Moved it to CompileNativeModule for now, as suggested. If we miss some case and accidentally compile code, we will still crash reliably when trying to make it executable (which is not allowed on jitless platforms).",
+      "parentUuid": "780fd136_e2202b5c",
+      "revId": "3a5a88566319e15e28c24329f7e1cc7d76161dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
