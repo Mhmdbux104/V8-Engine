@@ -516,6 +516,30 @@
     },
     {
       "key": {
+        "uuid": "6edf2b1d_396e96ec",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-27T18:56:09Z",
+      "side": 1,
+      "message": "Personally I think of Create as a proxy for the ctor so it makes sense to me to initialize the parent reference during the ctor.\nI\u0027m not too concerned about the asymmetry.\nJust my 2 cents.",
+      "parentUuid": "6c96c8f3_3e0cbe62",
+      "range": {
+        "startLine": 30,
+        "startChar": 31,
+        "endLine": 30,
+        "endChar": 37
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00fd42ad_29488e20",
         "filename": "src/heap/cppgc/object-allocator.cc",
         "patchSetId": 7
