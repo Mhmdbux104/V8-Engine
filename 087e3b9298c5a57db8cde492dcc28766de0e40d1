@@ -168,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "9fd88778_eeaedaaf",
+        "filename": "include/cppgc/internal/accessors.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-27T21:41:56Z",
+      "side": 1,
+      "message": "To me, the main problem with this function is that it introduces dependency between the interface and the layout of implementation classes (BasePage). For example, this wouldn\u0027t work if BasePage was polymorphic.\n\nEspecially now that we are moving to V8 and have to support more platforms, I would personally prefer to stay as much as possible within the well defined world and relying less on ABI and implementation defined things.",
+      "parentUuid": "f68bfa76_fe0d9287",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef1dc4d0_727ed5c2",
         "filename": "src/heap/cppgc/heap-arena.h",
         "patchSetId": 7
