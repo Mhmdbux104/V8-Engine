@@ -403,6 +403,30 @@
     },
     {
       "key": {
+        "uuid": "184e8a63_8d834981",
+        "filename": "src/heap/cppgc/heap-arena.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-27T21:20:17Z",
+      "side": 1,
+      "message": "Thanks for noting that. Currently it\u0027s not used, but I would personally prefer the getters to be workable in constant scenarios too. There are a couple of them I can think of:\n1) dchecks, e.g. in FreeList.Size() and FreeList.Contains;\n2) when iterating over pages while not in GC we need to hop over linear allocation areas, e.g. in\nVerifyObjectStartBitmap() and Unmark().",
+      "parentUuid": "000b7cf3_e14b3ebe",
+      "range": {
+        "startLine": 86,
+        "startChar": 47,
+        "endLine": 86,
+        "endChar": 52
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "462c44cf_f08b4f7b",
         "filename": "src/heap/cppgc/heap-page.h",
         "patchSetId": 7
@@ -556,6 +580,30 @@
       "side": 1,
       "message": "I see your point. I guess you need the template so you can have one instance with const and one without.\n\nWw could replace sizeof(HeapObjectHeader) with sizeof(T). That would make IteratorImpl correct regardless of which type is used to instantiate it. wdyt?",
       "parentUuid": "7c73fda1_818d83b0",
+      "range": {
+        "startLine": 57,
+        "startChar": 29,
+        "endLine": 57,
+        "endChar": 35
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79db5306_bbe13bba",
+        "filename": "src/heap/cppgc/heap-page.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-27T21:20:17Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to generalize IteratorImpl for arbitrary types. IteratorImpl relies on the page layout to properly decode the size of an object (the GetSize() method).",
+      "parentUuid": "0e9dd9fc_57ff18d8",
       "range": {
         "startLine": 57,
         "startChar": 29,
@@ -924,6 +972,30 @@
     },
     {
       "key": {
+        "uuid": "a8e93cd8_757de052",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-27T21:20:17Z",
+      "side": 1,
+      "message": "Okay, thanks for your opinions",
+      "parentUuid": "f83d0427_b68e4f23",
+      "range": {
+        "startLine": 30,
+        "startChar": 31,
+        "endLine": 30,
+        "endChar": 37
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00fd42ad_29488e20",
         "filename": "src/heap/cppgc/object-allocator.cc",
         "patchSetId": 7
@@ -944,6 +1016,30 @@
       "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dfb2498_91c8307a",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-27T21:20:17Z",
+      "side": 1,
+      "message": "Ugh, thanks for pointing this out! I somehow missed this logic when moved allocation from heap classes to ObjectAllocator 😊",
+      "parentUuid": "00fd42ad_29488e20",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 56
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1015,6 +1111,30 @@
       "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4502097_dbd5f60d",
+        "filename": "src/heap/cppgc/raw-heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-27T21:20:17Z",
+      "side": 1,
+      "message": "Makes sense, done",
+      "parentUuid": "6f147e4e_71ca448e",
+      "range": {
+        "startLine": 25,
+        "startChar": 22,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
