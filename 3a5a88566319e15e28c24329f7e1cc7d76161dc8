@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a771365_26e9605e",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-04-27T10:54:18Z",
+      "side": 1,
+      "message": "I am not sure I understand this comment, does it still make sense without the implication?",
+      "range": {
+        "startLine": 440,
+        "startChar": 0,
+        "endLine": 441,
+        "endChar": 30
+      },
+      "revId": "3a5a88566319e15e28c24329f7e1cc7d76161dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd68c568_0c6b75e6",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-04-27T10:54:18Z",
+      "side": 1,
+      "message": "This comment can be removed.",
+      "revId": "3a5a88566319e15e28c24329f7e1cc7d76161dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "780fd136_e2202b5c",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-04-27T10:54:18Z",
+      "side": 1,
+      "message": "There is already a check in AsyncCompileJob\u0027s constructor so I would suggest adding a check in CompileNativeModule instead, to cover all cases without having to check each compilation unit individually.",
+      "revId": "3a5a88566319e15e28c24329f7e1cc7d76161dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
