@@ -23,6 +23,7 @@ namespace cppgc {
 namespace internal {
 
 class Stack;
+class Sweeper;
 
 class V8_EXPORT_PRIVATE LivenessBrokerFactory {
  public:
@@ -100,7 +101,12 @@ class V8_EXPORT_PRIVATE Heap final : public cppgc::Heap {
 
   size_t ObjectPayloadSize() const;
 
+  Sweeper* get_sweeper() { return sweeper_.get(); }
+  const Sweeper* get_sweeper() const { return sweeper_.get(); }
+
  private:
+  void Sweep();
+
   bool in_no_gc_scope() const { return no_gc_scope_ > 0; }
   bool is_allocation_allowed() const { return no_allocation_scope_ == 0; }
 
@@ -109,6 +115,7 @@ class V8_EXPORT_PRIVATE Heap final : public cppgc::Heap {
   v8::base::PageAllocator system_allocator_;
   std::unique_ptr<PageBackend> page_backend_;
   ObjectAllocator object_allocator_;
+  std::unique_ptr<Sweeper> sweeper_;
 
   std::unique_ptr<Stack> stack_;
   std::unique_ptr<PreFinalizerHandler> prefinalizer_handler_;

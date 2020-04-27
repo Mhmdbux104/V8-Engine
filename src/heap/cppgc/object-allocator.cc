@@ -11,6 +11,7 @@
 #include "src/heap/cppgc/heap-object-header.h"
 #include "src/heap/cppgc/heap-page.h"
 #include "src/heap/cppgc/heap.h"
+#include "src/heap/cppgc/sweeper.h"
 
 namespace cppgc {
 namespace internal {
@@ -24,8 +25,7 @@ void* AllocateLargeObject(RawHeap* raw_heap, LargePageArena* arena, size_t size,
 
   // 2. If we have failed in sweeping size bytes, we complete sweeping before
   // allocating this large object.
-  // TODO(chromium:1056170):
-  // raw_heap->GetHeap()->GetSweeper()->Complete(arena);
+  raw_heap->GetHeap()->get_sweeper()->Complete(arena);
 
   LargePage* page = LargePage::Create(arena, size);
   auto* header = new (page->ObjectHeader())
@@ -61,7 +61,7 @@ void* ObjectAllocator::OutOfLineAllocate(NormalPageArena* arena, size_t size,
 
   // 4. Complete sweeping.
   // TODO(chromium:1056170):
-  // raw_heap_->GetHeap()->GetSweeper()->Complete(arena);
+  raw_heap_->GetHeap()->get_sweeper()->Complete(arena);
 
   // 5. Add a new page to this heap.
   NormalPage::Create(arena);
