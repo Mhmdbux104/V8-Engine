@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "280c97a0_588224ba",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-27T17:16:52Z",
+      "side": 1,
+      "message": "Can we also have source_url here, for consistency?",
+      "revId": "b324b472c8c8a33bb067042bda66dc0f0d09be7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "247114e3_745835e9",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-27T17:16:52Z",
+      "side": 1,
+      "message": "The lifetime of this Vector is not clear. I think it would be nicer to just capture the StreamingDecoder in the callback.",
+      "revId": "b324b472c8c8a33bb067042bda66dc0f0d09be7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
