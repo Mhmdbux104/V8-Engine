@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e71976c1_ea301b6b",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-27T19:26:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "98579389_7efcf3fe",
+      "range": {
+        "startLine": 20,
+        "startChar": 11,
+        "endLine": 20,
+        "endChar": 12
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b696e293_54b8049b",
         "filename": "include/cppgc/internal/accessors.h",
         "patchSetId": 7
@@ -60,6 +84,30 @@
       "writtenOn": "2020-04-27T18:50:15Z",
       "side": 1,
       "message": "We now have to method of getting Heap. One through GetHeapFromPayload() and one through BasePage::FromPayload()-\u003eGetHeap(). Do we need both? Can we merge them?",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa9575ed_16bf1303",
+        "filename": "include/cppgc/internal/accessors.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-27T19:26:55Z",
+      "side": 1,
+      "message": "This one is needed to gain access to Heap from the API layer (in the future WriteBarrier, for example). Currently it\u0027s only used by PreFinalizers (this use can be moved to src/ though).",
+      "parentUuid": "b696e293_54b8049b",
       "range": {
         "startLine": 16,
         "startChar": 20,
@@ -139,6 +187,30 @@
       "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cee9cdf1_c9e01fd7",
+        "filename": "src/heap/cppgc/heap-arena.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-27T19:26:55Z",
+      "side": 1,
+      "message": "Ah, this is actually needed for Sweeper (not in this CL). I\u0027ll remove it, thanks for noting.",
+      "parentUuid": "707c611f_e0a0603e",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 20
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -376,6 +448,54 @@
     },
     {
       "key": {
+        "uuid": "7c73fda1_818d83b0",
+        "filename": "src/heap/cppgc/heap-page.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-27T19:26:55Z",
+      "side": 1,
+      "message": "Yeah, it\u0027ll be wrong, but the template is only supposed to be instantiated for const and non-const iterators. If you think it\u0027s necessary, we can ensure it with something like\nstatic_assert(std::is_same_v\u003cHeapObjectHeader, std::remove_cv_t\u003cT\u003e\u003e);",
+      "parentUuid": "0d457ba6_f64bc9de",
+      "range": {
+        "startLine": 57,
+        "startChar": 29,
+        "endLine": 57,
+        "endChar": 35
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6c657ce_ed2fe965",
+        "filename": "src/heap/cppgc/heap-page.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-27T19:26:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "88eba5de_57e69d89",
+      "range": {
+        "startLine": 57,
+        "startChar": 27,
+        "endLine": 57,
+        "endChar": 28
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "604d0506_20afea7b",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 7
@@ -518,6 +638,30 @@
     },
     {
       "key": {
+        "uuid": "67875cc3_2f046a7c",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-27T19:26:55Z",
+      "side": 1,
+      "message": "There are two reasons I made it a simple object (not unique_ptr):\n1) to avoid extra indirection for the hot allocation path;\n2) since this header is not exported to users, I don\u0027t think there is a reason to worry about compilation time.",
+      "parentUuid": "d40a4a85_9702e919",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 17
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce7dcc6c_76c076c0",
         "filename": "src/heap/cppgc/object-allocator-inl.h",
         "patchSetId": 7
@@ -529,6 +673,30 @@
       "writtenOn": "2020-04-27T18:39:52Z",
       "side": 1,
       "message": "Is the single if we save for objects larger than 64 significant (performance-wise)?",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 18
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e2c0923_303a2415",
+        "filename": "src/heap/cppgc/object-allocator-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-27T19:26:55Z",
+      "side": 1,
+      "message": "Sorry, not sure I understood your question. Could you please elaborate a bit?",
+      "parentUuid": "ce7dcc6c_76c076c0",
       "range": {
         "startLine": 31,
         "startChar": 4,
