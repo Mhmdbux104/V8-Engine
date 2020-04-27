@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "54b3f008_4a6c6c5f",
+        "filename": "include/cppgc/internal/accessors.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-27T19:59:30Z",
+      "side": 1,
+      "message": "I don\u0027t think this should move to src/.\nI guess my question is why shouldn\u0027t we use this method in src/ as well (seems right now you go through page even when you just need the heap)?",
+      "parentUuid": "fa9575ed_16bf1303",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef1dc4d0_727ed5c2",
         "filename": "src/heap/cppgc/heap-arena.h",
         "patchSetId": 7
@@ -496,6 +520,30 @@
     },
     {
       "key": {
+        "uuid": "0e9dd9fc_57ff18d8",
+        "filename": "src/heap/cppgc/heap-page.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-27T19:59:30Z",
+      "side": 1,
+      "message": "I see your point. I guess you need the template so you can have one instance with const and one without.\n\nWw could replace sizeof(HeapObjectHeader) with sizeof(T). That would make IteratorImpl correct regardless of which type is used to instantiate it. wdyt?",
+      "parentUuid": "7c73fda1_818d83b0",
+      "range": {
+        "startLine": 57,
+        "startChar": 29,
+        "endLine": 57,
+        "endChar": 35
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "604d0506_20afea7b",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 7
@@ -697,6 +745,30 @@
       "side": 1,
       "message": "Sorry, not sure I understood your question. Could you please elaborate a bit?",
       "parentUuid": "ce7dcc6c_76c076c0",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 18
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e563c2d1_709dc783",
+        "filename": "src/heap/cppgc/object-allocator-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-27T19:59:30Z",
+      "side": 1,
+      "message": "I think this question is addressed more to Michi.\nThe advantage of the current code compared to the following is that object larger than 64 need to execute 1 less if ( so it is probably faster):\n  if (size \u003c 32) return RawHeap::ArenaType::kNormal1; \n  if (size \u003c 64) return RawHeap::ArenaType::kNormal2; \n  if (size \u003c 128) return RawHeap::ArenaType::kNormal3; \n  return RawHeap::ArenaType::kNormal4; \nBecause I think the above code is more readable, I wonder how much of an advantage saving that 1 if really is. Was it ever measured? Was it noticeable on traces?",
+      "parentUuid": "9e2c0923_303a2415",
       "range": {
         "startLine": 31,
         "startChar": 4,
