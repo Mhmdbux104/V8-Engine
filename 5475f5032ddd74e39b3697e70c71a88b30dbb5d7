@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e0d1598_2f044f06",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-04-27T10:14:45Z",
+      "side": 0,
+      "message": "This looks dead now, the only use was in PrepareStep.",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 3
+      },
+      "revId": "5475f5032ddd74e39b3697e70c71a88b30dbb5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f920e23e_f0d96395",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-04-27T10:14:45Z",
+      "side": 0,
+      "message": "I think this and the one below were the only uses of this function, so we can probably also remove it from the interpreter, as well as all the break flags logic.",
+      "revId": "5475f5032ddd74e39b3697e70c71a88b30dbb5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c7bfca5_225fd57a",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-04-27T10:14:45Z",
+      "side": 0,
+      "message": "This also looks dead.",
+      "range": {
+        "startLine": 269,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 3
+      },
+      "revId": "5475f5032ddd74e39b3697e70c71a88b30dbb5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7584e505_a0444dc3",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-04-27T10:14:45Z",
+      "side": 0,
+      "message": "This looks dead too.",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 3
+      },
+      "revId": "5475f5032ddd74e39b3697e70c71a88b30dbb5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cd2e1e4_90cbaa63",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-04-27T10:14:45Z",
+      "side": 0,
+      "message": "This also looks dead.",
+      "range": {
+        "startLine": 1232,
+        "startChar": 0,
+        "endLine": 1234,
+        "endChar": 1
+      },
+      "revId": "5475f5032ddd74e39b3697e70c71a88b30dbb5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
