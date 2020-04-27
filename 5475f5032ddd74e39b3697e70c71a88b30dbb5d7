@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "832b7e80_8f0cbacd",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-27T12:19:08Z",
+      "side": 0,
+      "message": "Good catch, removed.",
+      "parentUuid": "5e0d1598_2f044f06",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 3
+      },
+      "revId": "5475f5032ddd74e39b3697e70c71a88b30dbb5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f920e23e_f0d96395",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "5475f5032ddd74e39b3697e70c71a88b30dbb5d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "916478f5_92d34bac",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-27T12:19:08Z",
+      "side": 0,
+      "message": "Yes, I plan to do this in a follow-up CL. I tried to break it up a little bit, the goal of this CL is to break any dependence between debug interface and interpreter.",
+      "parentUuid": "f920e23e_f0d96395",
+      "revId": "5475f5032ddd74e39b3697e70c71a88b30dbb5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "6f473130_7a88e464",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-27T12:19:08Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "6c7bfca5_225fd57a",
+      "range": {
+        "startLine": 269,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 3
+      },
+      "revId": "5475f5032ddd74e39b3697e70c71a88b30dbb5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7584e505_a0444dc3",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 1
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "92ca15ac_00dff8ee",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-27T12:19:08Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "7584e505_a0444dc3",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 3
+      },
+      "revId": "5475f5032ddd74e39b3697e70c71a88b30dbb5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cd2e1e4_90cbaa63",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 1
@@ -99,6 +189,30 @@
       "writtenOn": "2020-04-27T10:14:45Z",
       "side": 0,
       "message": "This also looks dead.",
+      "range": {
+        "startLine": 1232,
+        "startChar": 0,
+        "endLine": 1234,
+        "endChar": 1
+      },
+      "revId": "5475f5032ddd74e39b3697e70c71a88b30dbb5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13b4e9d0_b9114d75",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-27T12:19:08Z",
+      "side": 0,
+      "message": "It will be dead after removing the respective method from WasmInterpreterEntryFrame. I plan to remove that whole frame type in a follow-up CL, and then also remove more dead code here (like GetInterpretedStack).",
+      "parentUuid": "4cd2e1e4_90cbaa63",
       "range": {
         "startLine": 1232,
         "startChar": 0,
