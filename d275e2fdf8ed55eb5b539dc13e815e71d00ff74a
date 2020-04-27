@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1a29ff8_f5ad4052",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 1573,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-04-27T12:24:26Z",
+      "side": 1,
+      "message": "now you need to use the new header here instead of the old. Also on the other new consoles.",
+      "range": {
+        "startLine": 1573,
+        "startChar": 14,
+        "endLine": 1573,
+        "endChar": 16
+      },
+      "revId": "d275e2fdf8ed55eb5b539dc13e815e71d00ff74a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
