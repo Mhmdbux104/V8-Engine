@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02314c11_47577ed2",
+        "filename": "src/heap/cppgc/heap-page.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-27T18:50:15Z",
+      "side": 1,
+      "message": "Should we check that heap and space hold the same raw_heap?",
+      "range": {
+        "startLine": 74,
+        "startChar": 46,
+        "endLine": 74,
+        "endChar": 51
+      },
+      "revId": "b9c4476067d16fd1c8877580cafa52d60bd18c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "625dedf8_5fd44a41",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-27T18:50:15Z",
+      "side": 1,
+      "message": "heap()\n(also below)",
+      "range": {
+        "startLine": 29,
+        "startChar": 15,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "b9c4476067d16fd1c8877580cafa52d60bd18c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

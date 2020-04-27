@@ -49,6 +49,29 @@
     },
     {
       "key": {
+        "uuid": "b696e293_54b8049b",
+        "filename": "include/cppgc/internal/accessors.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-27T18:50:15Z",
+      "side": 1,
+      "message": "We now have to method of getting Heap. One through GetHeapFromPayload() and one through BasePage::FromPayload()-\u003eGetHeap(). Do we need both? Can we merge them?",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef1dc4d0_727ed5c2",
         "filename": "src/heap/cppgc/heap-arena.h",
         "patchSetId": 7
