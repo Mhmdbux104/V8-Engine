@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4b0a2048_75c0d636",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-27T09:00:21Z",
+      "side": 1,
+      "message": "I tried to do the same and gave up because it would duplicate all the complex call machinery in CSA.\nBut I do think that the special treatment of context in all the CSA functions is a mistake and that we should clean it up one day, only passing context to builtin calls that actually need it.",
+      "parentUuid": "8209b4a2_44b3a679",
+      "revId": "617d163ddd5866bd4d6fd340c2d7f3c8009fde21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adc95fdc_65643ff8",
         "filename": "src/torque/csa-generator.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "f8fb5884_c3ceafff",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-27T09:00:21Z",
+      "side": 1,
+      "message": "Sounds good, better than dead code :)",
+      "parentUuid": "adc95fdc_65643ff8",
+      "revId": "617d163ddd5866bd4d6fd340c2d7f3c8009fde21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9904e239_7977bfc8",
         "filename": "src/torque/csa-generator.cc",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2020-04-27T06:59:56Z",
       "side": 1,
       "message": "Does this work if there\u0027s no context and 0 args? Same above.",
+      "revId": "617d163ddd5866bd4d6fd340c2d7f3c8009fde21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ed80ed4_307b58ac",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-27T09:00:21Z",
+      "side": 1,
+      "message": "Good catch, thanks!",
+      "parentUuid": "9904e239_7977bfc8",
       "revId": "617d163ddd5866bd4d6fd340c2d7f3c8009fde21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
