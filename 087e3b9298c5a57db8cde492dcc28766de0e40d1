@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "26fb5f36_fb458ec5",
+        "filename": "src/heap/cppgc/heap-arena.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-27T18:48:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef1dc4d0_727ed5c2",
+      "range": {
+        "startLine": 21,
+        "startChar": 24,
+        "endLine": 21,
+        "endChar": 33
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "707c611f_e0a0603e",
         "filename": "src/heap/cppgc/heap-arena.h",
         "patchSetId": 7
@@ -141,6 +165,54 @@
     },
     {
       "key": {
+        "uuid": "5b3e57e0_9b2fd2a2",
+        "filename": "src/heap/cppgc/heap-arena.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-27T18:48:17Z",
+      "side": 1,
+      "message": "Currently LinearAllocationBlock is always instantiated as part of NormalPageArena, so it sort of belongs to it in my vision, even though it\u0027s referred by other components (like ObjectAllocator). I think if we move it to the API layer in the future, then it\u0027ll definitely make sense to make it more global and probably independent of arena.",
+      "parentUuid": "d10b227c_efc1630d",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 29
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54c73a38_f92abf53",
+        "filename": "src/heap/cppgc/heap-arena.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-27T18:48:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "136595df_642f67b4",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 7
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "000b7cf3_e14b3ebe",
         "filename": "src/heap/cppgc/heap-arena.h",
         "patchSetId": 7
@@ -184,6 +256,30 @@
       "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "881898a3_e171a519",
+        "filename": "src/heap/cppgc/heap-page.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-27T18:48:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "462c44cf_f08b4f7b",
+      "range": {
+        "startLine": 41,
+        "startChar": 7,
+        "endLine": 41,
+        "endChar": 16
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -280,6 +376,30 @@
     },
     {
       "key": {
+        "uuid": "ed0859d4_5f7e5ff7",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-27T18:48:17Z",
+      "side": 1,
+      "message": "Done. I think that style consistency is more important than the following bikeshedding (please take it easy or ignore this, I don\u0027t expect any replies to this).\nI don\u0027t really like this difference in casing for a few reasons:\n1) triviality is an implementation detail that most of the time doesn\u0027t concern users. As an API user I usually value consistency much more.\n2) Reflecting triviality in a function name makes the interface coupled with potential future changes in the implementation.\n3) It isn\u0027t clear what exactly meant by triviality. For example, if I have a dcheck in a getter/setter, does the function remain trivial? Or if a function becomes concurrently-accessed and requires a lock now, should I change the casing with all the uses of the function?",
+      "parentUuid": "604d0506_20afea7b",
+      "range": {
+        "startLine": 95,
+        "startChar": 11,
+        "endLine": 95,
+        "endChar": 21
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d40a4a85_9702e919",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 7
@@ -349,6 +469,30 @@
     },
     {
       "key": {
+        "uuid": "6c96c8f3_3e0cbe62",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-27T18:48:17Z",
+      "side": 1,
+      "message": "I think there are two things about it.\n1) We need to support the parent reference (from page to arena). I think passing the parent reference to Create() and the BaseArena\u0027s ctor is better than calling a setter later.\n2) A bit trickier problem: asymmetry between the Create() and Destroy() functions. Currently Create() implicitly adds a page to the parent arena, whereas Destroy() being called by the sweeper requires the page to be in the detached state. On the other hand, this has the advantage that Create() serves as a bottleneck that ensures that parent-child references are properly established. I\u0027m not sure which option I like more. What are your thoughts?",
+      "parentUuid": "3ac9c2e0_f18267ab",
+      "range": {
+        "startLine": 30,
+        "startChar": 31,
+        "endLine": 30,
+        "endChar": 37
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00fd42ad_29488e20",
         "filename": "src/heap/cppgc/object-allocator.cc",
         "patchSetId": 7
@@ -383,6 +527,30 @@
       "writtenOn": "2020-04-27T10:54:27Z",
       "side": 1,
       "message": "Can this be std::array\u003cBaseArena, ArenaType::kNumberOfArenas\u003e to avoid the indirection to LAB allocation?",
+      "range": {
+        "startLine": 25,
+        "startChar": 22,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cad26870_b9d2edd2",
+        "filename": "src/heap/cppgc/raw-heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-27T18:48:17Z",
+      "side": 1,
+      "message": "This can definitely be. The only problem is that it will impose a limit on the number of user defined arenas, i.e. in include/cppgc/heap.h it will look something like\nenum ArenaType {\n    kNormal1,\n    kNormal2,\n    kNormal3,\n    kNormal4,\n    kLarge,\n    kUserDefined1,\n    kUserDefined2,\n    kUserDefined3,\n    kUserDefined4\n};\n\nBut I\u0027m not sure if it\u0027s a big problem.",
+      "parentUuid": "5a6cccb7_eb8622c7",
       "range": {
         "startLine": 25,
         "startChar": 22,
