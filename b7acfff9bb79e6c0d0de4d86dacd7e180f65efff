@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45d85085_287887c9",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-04-27T22:04:39Z",
+      "side": 1,
+      "message": "Nit: How about kTooManyElementsInPromiseCombinator to be more specific than Func?",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f518036_528e7ec4",
+        "filename": "src/builtins/builtins-promise.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-04-27T22:04:39Z",
+      "side": 1,
+      "message": "Nit: // Errors array from Promise.any",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dd2c12f_d981a58a",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-04-27T22:04:39Z",
+      "side": 1,
+      "message": "How neat, namespaced operator overloading.",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c8fec2c_9fcb2307",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-04-27T22:04:39Z",
+      "side": 1,
+      "message": "Perhaps a mention that the same \"abuse of notation\" to track the index and whether the closure\u0027s been called is used for the Promise.all resolve closures.",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f26c570_cf63cab1",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-04-27T22:04:39Z",
+      "side": 1,
+      "message": "This should say \"reject element closures\".",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a8e6655_6b4a3764",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-04-27T22:04:39Z",
+      "side": 1,
+      "message": "Could growing the errors array be done lazily in the reject closure? AFAICT the [[Errors]] array is unobservable until the AggregateError is created, so we should be able to confine any extra work to do with the error path purely to the error path.",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80246612_8039c7f8",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-04-27T22:04:39Z",
+      "side": 1,
+      "message": "I don\u0027t understand this part. kPromiseHandledBySymbol is a V8 devtools internal thing?",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61bf0b36_604a0bbf",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-04-27T22:04:39Z",
+      "side": 1,
+      "message": "Nit: no need for else here, since the if unconditionally jumps.",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10b597dc_34bef3a3",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-04-27T22:04:39Z",
+      "side": 1,
+      "message": "Comment should be updated for \u0027any\u0027, but reads kind of awkwardly. Maybe s/all/Promise.any",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcb3edb0_65ec2204",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-04-27T22:04:39Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed if the AggregateError helper takes a MessageTemplate or JS message string for as the third argument.",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "103cab81_813167da",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-04-27T22:04:39Z",
+      "side": 1,
+      "message": "Nit: I think the message would read better as \"were rejected\"",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85ebb058_f9d6e20c",
+        "filename": "src/runtime/runtime-promise.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-04-27T22:04:39Z",
+      "side": 1,
+      "message": "Using a hole check to special case Promise.any feels non-obvious. Perhaps make the 3rd argument message_or_id, and if it\u0027s a Smi, use MessageTemplateFromId.",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40f8d7e1_6f9ab953",
+        "filename": "src/runtime/runtime-promise.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-04-27T22:04:39Z",
+      "side": 1,
+      "message": "MessageFormatter should be used here over NewStringFromAsciiChecked. All error messages happen to be ASCII right now, but better to future-proof and be consistent with the other error message code.",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "453dc271_71780c22",
+        "filename": "test/mjsunit/harmony/promise-any.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-04-27T22:04:39Z",
+      "side": 1,
+      "message": "Nit: indent",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
