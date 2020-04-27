@@ -4751,6 +4751,9 @@ struct OwnedBuffer {
 // different WasmModuleObjects.
 class V8_EXPORT CompiledWasmModule {
  public:
+  explicit CompiledWasmModule(std::shared_ptr<internal::wasm::NativeModule>,
+                              const char* source_url, size_t url_length);
+
   /**
    * Serialize the compiled module. The serialized data does not include the
    * wire bytes.
@@ -4762,11 +4765,13 @@ class V8_EXPORT CompiledWasmModule {
    */
   MemorySpan<const uint8_t> GetWireBytesRef();
 
+  const std::string& source_url() const { return source_url_; }
+
  private:
-  explicit CompiledWasmModule(std::shared_ptr<internal::wasm::NativeModule>);
   friend class Utils;
 
   const std::shared_ptr<internal::wasm::NativeModule> native_module_;
+  std::string source_url_;
 };
 
 // An instance of WebAssembly.Module.
