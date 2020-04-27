@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4d4f1a5_32cddc8b",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-04-27T10:41:36Z",
+      "side": 1,
+      "message": "Could you make separate headers? E.g. a separate branches header with the links for beta/stable and not the links for all the other builders.\n\nAlso include the short version of the waterfalls.",
+      "range": {
+        "startLine": 9,
+        "startChar": 7,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "1b06089827c57365f410d265321d5341def39fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
