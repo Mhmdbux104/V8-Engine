@@ -222,6 +222,30 @@
       "revId": "5475f5032ddd74e39b3697e70c71a88b30dbb5d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af5a554f_a25da2c9",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-04-27T12:51:54Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "13b4e9d0_b9114d75",
+      "range": {
+        "startLine": 1232,
+        "startChar": 0,
+        "endLine": 1234,
+        "endChar": 1
+      },
+      "revId": "5475f5032ddd74e39b3697e70c71a88b30dbb5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
