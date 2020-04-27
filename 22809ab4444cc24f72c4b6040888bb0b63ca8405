@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "432149dd_9d984813",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:18:55Z",
+      "side": 1,
+      "message": "Please add [x64]",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "22809ab4444cc24f72c4b6040888bb0b63ca8405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab9e4571_50d3b8d6",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2209,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-27T16:18:55Z",
+      "side": 1,
+      "message": "Let\u0027s combine two operations above into one:\n  __ leaq(kScratchRegister, Operand(rcx, times_system_pointer_size, 0));",
+      "revId": "22809ab4444cc24f72c4b6040888bb0b63ca8405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
