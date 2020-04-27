@@ -22,6 +22,30 @@
       "revId": "1b06089827c57365f410d265321d5341def39fce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbad3a1f_2fc19a89",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-04-27T11:59:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4d4f1a5_32cddc8b",
+      "range": {
+        "startLine": 9,
+        "startChar": 7,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "1b06089827c57365f410d265321d5341def39fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
