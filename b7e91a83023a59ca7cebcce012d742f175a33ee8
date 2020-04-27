@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c5d1764_c3804873",
+        "filename": "src/builtins/growable-fixed-array.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-27T12:20:55Z",
+      "side": 1,
+      "message": "nit: Calling ResizeFixedArray is more consistent with CSA, plus you get the extra assertions for free.",
+      "revId": "b7e91a83023a59ca7cebcce012d742f175a33ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c2ba157_0df82799",
+        "filename": "src/runtime/runtime-promise.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-27T12:20:55Z",
+      "side": 1,
+      "message": "So why not pass the correct message to the runtime function instead of using the hole as a marker?",
+      "revId": "b7e91a83023a59ca7cebcce012d742f175a33ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
