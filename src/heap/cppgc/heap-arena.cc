@@ -36,6 +36,13 @@ BaseArena::Pages BaseArena::ExtractPages() {
 NormalPageArena::NormalPageArena(RawHeap* heap, size_t index)
     : BaseArena(heap, index, /*is_large*/ false) {}
 
+void NormalPageArena::ResetLinearAllocation() {
+  if (current_lab_.Size()) {
+    free_list_.Add({current_lab_.Start(), current_lab_.Size()});
+    current_lab_.Set(nullptr, 0);
+  }
+}
+
 LargePageArena::LargePageArena(RawHeap* heap, size_t index)
     : BaseArena(heap, index, /*is_large*/ true) {}
 

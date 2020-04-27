@@ -82,6 +82,8 @@ class V8_EXPORT_PRIVATE NormalPageArena final : public BaseArena {
 
   NormalPageArena(RawHeap* heap, size_t index);
 
+  void ResetLinearAllocation();
+
   LinearAllocationBlock& GetCurrentLAB() { return current_lab_; }
   const LinearAllocationBlock& GetCurrentLAB() const { return current_lab_; }
 
