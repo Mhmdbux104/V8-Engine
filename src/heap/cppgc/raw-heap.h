@@ -1,0 +1,63 @@
+// Copyright 2020 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef V8_HEAP_CPPGC_RAW_HEAP_H_
+#define V8_HEAP_CPPGC_RAW_HEAP_H_
+
+#include <memory>
+#include <vector>
+
+#include "include/cppgc/heap.h"
+#include "src/base/logging.h"
+#include "src/base/macros.h"
+
+namespace cppgc {
+namespace internal {
+
+class Heap;
+class BaseSpace;
+
+// RawHeap is responsible for space management.
+class V8_EXPORT_PRIVATE RawHeap final {
+ public:
+  using SpaceType = cppgc::Heap::SpaceType;
+  using Spaces = std::vector<std::unique_ptr<BaseSpace>>;
+
+  using iterator = Spaces::iterator;
+  using const_iterator = Spaces::const_iterator;
+
+  explicit RawHeap(Heap* heap);
+  ~RawHeap();
+
+  // Space iteration support.
+  iterator begin() { return spaces_.begin(); }
+  const_iterator begin() const { return spaces_.begin(); }
+  iterator end() { return spaces_.end(); }
+  const_iterator end() const { return spaces_.end(); }
+
+  size_t size() const { return spaces_.size(); }
+
+  BaseSpace* Space(SpaceType type) {
+    const size_t index = static_cast<size_t>(type);
+    DCHECK_GT(spaces_.size(), index);
+    BaseSpace* space = spaces_[index].get();
+    DCHECK(space);
+    return space;
+  }
+  const BaseSpace* Space(SpaceType space) const {
+    return const_cast<RawHeap&>(*this).Space(space);
+  }
+
+  Heap* heap() { return main_heap_; }
+  const Heap* heap() const { return main_heap_; }
+
+ private:
+  Heap* main_heap_;
+  Spaces spaces_;
+};
+
+}  // namespace internal
+}  // namespace cppgc
+
+#endif  // V8_HEAP_CPPGC_RAW_HEAP_H_

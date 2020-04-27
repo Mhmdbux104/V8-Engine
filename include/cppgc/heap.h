@@ -7,7 +7,7 @@
 
 #include <memory>
 
-#include "v8config.h"  // NOLINT(build/include)
+#include "v8config.h"  // NOLINT(build/include_directory)
 
 namespace cppgc {
 namespace internal {
@@ -16,6 +16,15 @@ class Heap;
 
 class V8_EXPORT Heap {
  public:
+  enum class SpaceType {
+    kNormal1,
+    kNormal2,
+    kNormal3,
+    kNormal4,
+    kLarge,
+    kFirstUserDefined,
+  };
+
   static std::unique_ptr<Heap> Create();
 
   virtual ~Heap() = default;
