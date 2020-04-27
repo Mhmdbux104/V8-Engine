@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "fbc2526e_4e7beb40",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-27T12:31:28Z",
+      "side": 1,
+      "message": "Please add a comment explaining what 1,2,3,4 means here.",
+      "range": {
+        "startLine": 20,
+        "startChar": 11,
+        "endLine": 20,
+        "endChar": 12
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef1dc4d0_727ed5c2",
         "filename": "src/heap/cppgc/heap-arena.h",
         "patchSetId": 7
@@ -133,6 +156,29 @@
         "startChar": 31,
         "endLine": 30,
         "endChar": 37
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00fd42ad_29488e20",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-27T12:31:28Z",
+      "side": 1,
+      "message": "Should we return the remaining space in the current LAB to the free list? (This seems important for the Normal4 arena where the remaining space may be large).",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 56
       },
       "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
