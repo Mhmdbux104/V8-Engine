@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6fbca49_753e5237",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-04-27T10:39:17Z",
+      "side": 1,
+      "message": "This needs an explaining comment, otherwise one may think this is needed for correctness.",
+      "revId": "9a28b99cdd718ee16daa07c1827f6632a45957b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
