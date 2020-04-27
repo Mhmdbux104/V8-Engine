@@ -100,6 +100,7 @@
       'V8 Linux - predictable': 'release_x86_predictable',
       'V8 Linux - full debug': 'full_debug_x86',
       'V8 Mac64 - full debug': 'full_debug_x64',
+      'V8 Mac64 - full debug - Duplicate': 'full_debug_x64',
       'V8 Random Deopt Fuzzer - debug': 'debug_x64',
     },
     'client.v8.clusterfuzz': {
