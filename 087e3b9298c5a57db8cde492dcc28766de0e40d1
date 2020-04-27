@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "f68bfa76_fe0d9287",
+        "filename": "include/cppgc/internal/accessors.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-27T20:54:51Z",
+      "side": 1,
+      "message": "I would use the BasePage accessor in src/ as well, as it shows me how the access is structured: payload -\u003e base page -\u003e heap\n\nOn the API we don\u0027t see that (we also don\u0027t need it that often). Also, using the API method we would need to cast to the internal Heap version which we likely need in src/.",
+      "parentUuid": "54b3f008_4a6c6c5f",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef1dc4d0_727ed5c2",
         "filename": "src/heap/cppgc/heap-arena.h",
         "patchSetId": 7
@@ -769,6 +793,30 @@
       "side": 1,
       "message": "I think this question is addressed more to Michi.\nThe advantage of the current code compared to the following is that object larger than 64 need to execute 1 less if ( so it is probably faster):\n  if (size \u003c 32) return RawHeap::ArenaType::kNormal1; \n  if (size \u003c 64) return RawHeap::ArenaType::kNormal2; \n  if (size \u003c 128) return RawHeap::ArenaType::kNormal3; \n  return RawHeap::ArenaType::kNormal4; \nBecause I think the above code is more readable, I wonder how much of an advantage saving that 1 if really is. Was it ever measured? Was it noticeable on traces?",
       "parentUuid": "9e2c0923_303a2415",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 18
+      },
+      "revId": "087e3b9298c5a57db8cde492dcc28766de0e40d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3291cd18_5c9d3fc0",
+        "filename": "src/heap/cppgc/object-allocator-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-27T20:54:51Z",
+      "side": 1,
+      "message": "I think this was always there. Since it\u0027s in the hottest path of allocation (MakedGCed -\u003e LAB -\u003e and back) I would leave as is.\n\nIMHO, I don\u0027t think that this 10-line method has a readability problem, as everything in there is local.",
+      "parentUuid": "e563c2d1_709dc783",
       "range": {
         "startLine": 31,
         "startChar": 4,
