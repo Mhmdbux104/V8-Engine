@@ -187,7 +187,8 @@ namespace promise {
           // and it's unclear how the rest of the system deals with 2**21 live
           // Promises anyways.
           try {
-            ThrowRangeError(MessageTemplate::kTooManyElementsInPromiseAll);
+            ThrowRangeError(
+                MessageTemplate::kTooManyElementsInPromiseFunc, 'all');
           } catch (e) deferred {
             iterator::IteratorCloseOnException(iter, e) otherwise Reject;
           }
