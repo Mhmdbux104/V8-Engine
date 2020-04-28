@@ -83,6 +83,14 @@ class V8_EXPORT_PRIVATE NormalPage final : public BasePage {
   // corresponding space (i.e. be swept when called).
   static void Destroy(NormalPage*);
 
+  static NormalPage* From(BasePage* page) {
+    DCHECK(!page->is_large());
+    return static_cast<NormalPage*>(page);
+  }
+  static const NormalPage* From(const BasePage* page) {
+    return From(const_cast<BasePage*>(page));
+  }
+
   iterator begin() {
     return iterator(reinterpret_cast<HeapObjectHeader*>(PayloadStart()));
   }
@@ -117,6 +125,14 @@ class V8_EXPORT_PRIVATE LargePage final : public BasePage {
   // Destroys and frees the page. The page must be detached from the
   // corresponding space (i.e. be swept when called).
   static void Destroy(LargePage*);
+
+  static LargePage* From(BasePage* page) {
+    DCHECK(page->is_large());
+    return static_cast<LargePage*>(page);
+  }
+  static const LargePage* From(const BasePage* page) {
+    return From(const_cast<BasePage*>(page));
+  }
 
   HeapObjectHeader* ObjectHeader();
   const HeapObjectHeader* ObjectHeader() const;
