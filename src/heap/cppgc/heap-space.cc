@@ -26,8 +26,22 @@ void BaseSpace::RemovePage(BasePage* page) {
   pages_.erase(it);
 }
 
+BaseSpace::Pages BaseSpace::ExtractPages() {
+  BaseSpace::Pages detached = std::move(pages_);
+  // pages_ are still in valid, but unspecified state. Clear them explicitly.
+  pages_.clear();
+  return detached;
+}
+
 NormalPageSpace::NormalPageSpace(RawHeap* heap, size_t index)
     : BaseSpace(heap, index, PageType::kNormal) {}
+
+void NormalPageSpace::ResetLinearAllocation() {
+  if (current_lab_.size()) {
+    free_list_.Add({current_lab_.start(), current_lab_.size()});
+    current_lab_.Set(nullptr, 0);
+  }
+}
 
 LargePageSpace::LargePageSpace(RawHeap* heap, size_t index)
     : BaseSpace(heap, index, PageType::kLarge) {}

@@ -44,6 +44,7 @@ class V8_EXPORT_PRIVATE BaseSpace {
   // Page manipulation functions.
   void AddPage(BasePage*);
   void RemovePage(BasePage*);
+  Pages ExtractPages();
 
  protected:
   enum class PageType { kNormal, kLarge };
@@ -82,6 +83,8 @@ class V8_EXPORT_PRIVATE NormalPageSpace final : public BaseSpace {
   };
 
   NormalPageSpace(RawHeap* heap, size_t index);
+
+  void ResetLinearAllocation();
 
   LinearAllocationBuffer& linear_allocation_buffer() { return current_lab_; }
   const LinearAllocationBuffer& linear_allocation_buffer() const {
