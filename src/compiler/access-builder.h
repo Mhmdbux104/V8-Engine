@@ -209,6 +209,9 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   // Provides access to Module::regular_imports() field.
   static FieldAccess ForModuleRegularImports();
 
+  // Provides access to SourceTextModule::import_meta() field
+  static FieldAccess ForModuleImportMeta();
+
   // Provides access to Name::hash_field() field.
   static FieldAccess ForNameHashField();
 

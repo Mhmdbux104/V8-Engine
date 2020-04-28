@@ -619,6 +619,16 @@ FieldAccess AccessBuilder::ForModuleRegularImports() {
 }
 
 // static
+FieldAccess AccessBuilder::ForModuleImportMeta() {
+  FieldAccess access = {
+      kTaggedBase,         SourceTextModule::kImportMetaOffset,
+      Handle<Name>(),      MaybeHandle<Map>(),
+      Type::Receiver(),    MachineType::TaggedPointer(),
+      kPointerWriteBarrier};
+  return access;
+}
+
+// static
 FieldAccess AccessBuilder::ForNameHashField() {
   FieldAccess access = {kTaggedBase,        Name::kHashFieldOffset,
                         Handle<Name>(),     MaybeHandle<Map>(),

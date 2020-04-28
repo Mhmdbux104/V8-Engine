@@ -88,6 +88,8 @@ Reduction JSIntrinsicLowering::Reduce(Node* node) {
       return ReduceCall(node);
     case Runtime::kInlineIncBlockCounter:
       return ReduceIncBlockCounter(node);
+    case Runtime::kInlineGetImportMetaObject:
+      return ReduceGetImportMetaObject(node);
     default:
       break;
   }
@@ -341,6 +343,50 @@ Reduction JSIntrinsicLowering::ReduceIncBlockCounter(Node* node) {
   return Change(node,
                 Builtins::CallableFor(isolate(), Builtins::kIncBlockCounter), 0,
                 kDoesNotNeedFrameState);
+}
+
+Reduction JSIntrinsicLowering::ReduceGetImportMetaObject(Node* node) {
+  // module = context.extension()
+  // import_meta = module.import_meta()
+  // if (import_meta == TheHole) {
+  //   return CallRuntime(GetImportMetaObject)
+  // } else {
+  //   return import_meta
+  // }
+  Node* const context = NodeProperties::GetContextInput(node);
+  Node* const frame_state = NodeProperties::GetFrameStateInput(node);
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* const control = NodeProperties::GetControlInput(node);
+
+  Node* const module = effect = graph()->NewNode(
+      simplified()->LoadField(
+          AccessBuilder::ForContextSlot(Context::EXTENSION_INDEX)),
+      context, effect, control);
+  Node* const import_meta = effect = graph()->NewNode(
+      simplified()->LoadField(AccessBuilder::ForModuleImportMeta()), module,
+      effect, control);
+
+  Node* check = graph()->NewNode(simplified()->ReferenceEqual(),
+                                 jsgraph()->TheHoleConstant(), import_meta);
+  Node* branch = graph()->NewNode(common()->Branch(), check, control);
+
+  Node* if_true = graph()->NewNode(common()->IfTrue(), branch);
+  Node* vtrue = import_meta;
+
+  Node* if_false = graph()->NewNode(common()->IfFalse(), branch);
+  Node* vfalse =
+      graph()->NewNode(javascript()->CallRuntime(Runtime::kGetImportMetaObject),
+                       context, frame_state, effect, if_false);
+
+  Node* merge = graph()->NewNode(common()->Merge(2), if_true, if_false);
+
+  // Replace all effect uses of {node} with the {ephi}.
+  Node* ephi = graph()->NewNode(common()->EffectPhi(2), vtrue, vfalse, merge);
+  ReplaceWithValue(node, node, ephi, merge);
+
+  // Turn the {node} into a Phi.
+  return Change(node, common()->Phi(MachineRepresentation::kTagged, 2), vtrue,
+                vfalse, merge);
 }
 
 Reduction JSIntrinsicLowering::Change(Node* node, const Operator* op, Node* a,
