@@ -22,6 +22,30 @@
       "revId": "3c2c86ea9baf312f54e8a36ba850f73603f3266a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0b93d50_9e9f49ae",
+        "filename": "include/v8.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 4755,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-04-28T16:06:30Z",
+      "side": 1,
+      "message": "The call site uses a base::Vector, but we can absolutely construct the string there instead of in the constructor if you think that\u0027s a better API.",
+      "parentUuid": "59f7ff92_516203e2",
+      "range": {
+        "startLine": 4755,
+        "startChar": 30,
+        "endLine": 4755,
+        "endChar": 72
+      },
+      "revId": "3c2c86ea9baf312f54e8a36ba850f73603f3266a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
