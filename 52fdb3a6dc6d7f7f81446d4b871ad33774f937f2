@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d85eaaa9_b2b7fc6d",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3031,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-04-28T05:30:28Z",
+      "side": 1,
+      "message": "Hm, these two methods are nearly identical modulo the DCHECK. What about having only a single `NewWasmValue(int,Handle\u003cObject\u003e)` instead, and only having a single field `Object* bytes_or_ref` on the `WasmValue` class?",
+      "revId": "52fdb3a6dc6d7f7f81446d4b871ad33774f937f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
