@@ -276,6 +276,30 @@
       "revId": "940640a539a476bb353afa484a537adf38079019",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e149da66_9fd35685",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-28T17:24:55Z",
+      "side": 1,
+      "message": "I would add the comment anyway since the reason for the reset isn\u0027t immediately clear even if it\u0027s just for testing.",
+      "parentUuid": "110af4e5_88d37b71",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "940640a539a476bb353afa484a537adf38079019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
