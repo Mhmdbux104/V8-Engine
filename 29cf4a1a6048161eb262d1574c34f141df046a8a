@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65e1db62_f60c89bb",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-04-28T18:05:41Z",
+      "side": 1,
+      "message": "I think we want to do this only for JSPromises right? It doesn\u0027t matter for userland promises: https://cs.chromium.org/chromium/src/v8/src/execution/isolate.cc?l\u003d2458-2462\u0026rcl\u003dd50c00bfa54da754ca6fcf345bf9b24eea0ece9d",
+      "range": {
+        "startLine": 267,
+        "startChar": 31,
+        "endLine": 267,
+        "endChar": 32
+      },
+      "revId": "29cf4a1a6048161eb262d1574c34f141df046a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
