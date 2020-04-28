@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "356c2dcd_525a56b6",
+        "filename": "include/cppgc/trace-trait.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-28T16:31:16Z",
+      "side": 1,
+      "message": "drive by fix",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 36
+      },
+      "revId": "1424feb16851f660613774062fd47a3ec4ae1614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a336916_b12566d9",
+        "filename": "src/heap/cppgc/worklist.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-28T16:31:16Z",
+      "side": 1,
+      "message": "This is a copy of V8\u0027s worklist with some updates we know we will need for cppgc (e.g. IsLocalViewEmpty, etc.).\nThis file can be used as the shared version when we start to merge the codebases.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 33
+      },
+      "revId": "1424feb16851f660613774062fd47a3ec4ae1614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0482ce9b_b8bf99ae",
+        "filename": "test/unittests/heap/cppgc/worklist_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-28T16:31:16Z",
+      "side": 1,
+      "message": "This is a copy of the worklist tests from V8.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 0
+      },
+      "revId": "1424feb16851f660613774062fd47a3ec4ae1614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
