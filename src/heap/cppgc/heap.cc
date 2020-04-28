@@ -8,7 +8,9 @@
 
 #include "src/base/platform/platform.h"
 #include "src/heap/cppgc/heap-object-header-inl.h"
+#include "src/heap/cppgc/heap-object-header.h"
 #include "src/heap/cppgc/heap-page.h"
+#include "src/heap/cppgc/heap-visitor.h"
 #include "src/heap/cppgc/stack.h"
 
 namespace cppgc {
@@ -24,6 +26,48 @@ namespace {
 constexpr bool NeedsConservativeStackScan(Heap::GCConfig config) {
   return config.stack_state == Heap::GCConfig::StackState::kNonEmpty;
 }
+
+class ObjectSizeCounter : public HeapVisitor<ObjectSizeCounter> {
+  friend class HeapVisitor<ObjectSizeCounter>;
+
+ public:
+  size_t GetSize(RawHeap* heap) {
+    Traverse(heap);
+    return accumulated_size_;
+  }
+
+ private:
+  bool VisitNormalPage(NormalPage* page) {
+    const auto& area =
+        NormalPageSpace::From(page->space())->linear_allocation_buffer();
+    for (Address address = page->PayloadStart();
+         address < page->PayloadEnd();) {
+      // Hop over allocation area.
+      if (address == area.start() && area.size()) {
+        address += area.size();
+        continue;
+      }
+      const HeapObjectHeader* header =
+          reinterpret_cast<HeapObjectHeader*>(address);
+      const size_t size = header->GetSize();
+      if (!header->IsFree()) {
+        accumulated_size_ += (size - sizeof(HeapObjectHeader));
+      }
+      address += size;
+    }
+    return true;
+  }
+
+  bool VisitLargePage(LargePage* page) {
+    const HeapObjectHeader* header = page->ObjectHeader();
+    if (!header->IsFree()) {
+      accumulated_size_ += (page->PayloadSize() - sizeof(HeapObjectHeader));
+    }
+    return true;
+  }
+
+  size_t accumulated_size_ = 0;
+};
 
 }  // namespace
 
@@ -91,6 +135,10 @@ void Heap::CollectGarbage(GCConfig config) {
       it = objects_.erase(it);
     }
   }
+}
+
+size_t Heap::ObjectPayloadSize() const {
+  return ObjectSizeCounter().GetSize(const_cast<RawHeap*>(&raw_heap()));
 }
 
 Heap::NoGCScope::NoGCScope(Heap* heap) : heap_(heap) { heap_->no_gc_scope_++; }
