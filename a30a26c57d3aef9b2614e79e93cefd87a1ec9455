@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "40798931_b92deab7",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-28T16:07:08Z",
+      "side": 1,
+      "message": "I see why we need p.Get() (checking liveness).\n\nWe can drop SourceLocation\u0026 from Visit because the compiler cannot optimize that away and we don\u0027t need it.\n\nIt\u0027s fine on Trace() as we can decide whether we want it in future.",
+      "parentUuid": "1eb3ea46_03288ed4",
+      "range": {
+        "startLine": 97,
+        "startChar": 15,
+        "endLine": 97,
+        "endChar": 28
+      },
+      "revId": "a30a26c57d3aef9b2614e79e93cefd87a1ec9455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a67cc167_5b51197a",
         "filename": "src/heap/cppgc/heap.cc",
         "patchSetId": 1
@@ -152,6 +176,30 @@
       "side": 1,
       "message": "After thought: Tracing of weak persistents is only done after we finish marking (between marking and calling the weak callbacks, in order to collect the callbacks). If I\u0027m not mistaken, we don\u0027t have an option to strongify weak persistents.\nShould we just call the callback here instead of registering it? Seems a bit more efficient.",
       "parentUuid": "e71674a0_f59bc2dd",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 11
+      },
+      "revId": "a30a26c57d3aef9b2614e79e93cefd87a1ec9455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69d5f197_0f5610c5",
+        "filename": "src/heap/cppgc/marking-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-28T16:07:08Z",
+      "side": 1,
+      "message": "(a) We should bail out on already marked WeakPersistent: That\u0027s an optimization that avoids registering useless callbacks.\n(b) We should forward to VisitWeak but VisitWeak may directly call the callback.",
+      "parentUuid": "eae8753f_686c144f",
       "range": {
         "startLine": 73,
         "startChar": 2,
