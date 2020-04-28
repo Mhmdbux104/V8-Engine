@@ -324,6 +324,30 @@
       "revId": "940640a539a476bb353afa484a537adf38079019",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88846115_ef0d567e",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-28T17:56:44Z",
+      "side": 1,
+      "message": "Another idea: if you add a VisitLAB method you don\u0027t need to reimplement the HeapObjectHeader iteration and VisitLAB can reduce the size of it from accumulated_size_. wdyt?",
+      "parentUuid": "3ccdeb6d_c96b0a80",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "940640a539a476bb353afa484a537adf38079019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
