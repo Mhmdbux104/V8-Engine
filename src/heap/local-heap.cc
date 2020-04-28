@@ -19,6 +19,7 @@ LocalHeap::LocalHeap(Heap* heap,
     : heap_(heap),
       state_(ThreadState::Running),
       safepoint_requested_(false),
+      allocation_failed_(false),
       prev_(nullptr),
       next_(nullptr),
       handles_(new LocalHandles),
@@ -94,6 +95,10 @@ void LocalHeap::ClearSafepointRequested() {
 }
 
 void LocalHeap::EnterSafepoint() { heap_->safepoint()->EnterFromThread(this); }
+
+void LocalHeap::FreeLinearAllocationArea() {
+  old_space_allocator_.FreeLinearAllocationArea();
+}
 
 }  // namespace internal
 }  // namespace v8
