@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c9547b75_7e470b0a",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-28T17:01:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40798931_b92deab7",
+      "range": {
+        "startLine": 97,
+        "startChar": 15,
+        "endLine": 97,
+        "endChar": 28
+      },
+      "revId": "a30a26c57d3aef9b2614e79e93cefd87a1ec9455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a67cc167_5b51197a",
         "filename": "src/heap/cppgc/heap.cc",
         "patchSetId": 1
@@ -200,6 +224,30 @@
       "side": 1,
       "message": "(a) We should bail out on already marked WeakPersistent: That\u0027s an optimization that avoids registering useless callbacks.\n(b) We should forward to VisitWeak but VisitWeak may directly call the callback.",
       "parentUuid": "eae8753f_686c144f",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 11
+      },
+      "revId": "a30a26c57d3aef9b2614e79e93cefd87a1ec9455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98001703_e7120b1b",
+        "filename": "src/heap/cppgc/marking-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-28T17:01:57Z",
+      "side": 1,
+      "message": "If we call the callback instead of register it, then there\u0027s no need to check whether WeakPersistent is marked since the callback will check that for us.\nForwarding to VisitWeak now means we will check IsMarked twice and will need to add another argument to VisitWeak (to tell whether to register or execute the callback). I don\u0027t think it will beneficial.\n(I suspect LivenessBroker, which is used by the callback, will fail for in construction mixin but that\u0027s a different issue)\n\nThe whole reason I revised VisitWeakRoot was so that we can have uniform handling (and forward to VisitWeak). Since handling is no longer uniform, I rethinking the revised version. Do you think it will be useful elsewhere (e.g. V8EmbedderGraphBuilder)? If not I will revert it to avoid passing the redundant arguments.",
+      "parentUuid": "69d5f197_0f5610c5",
       "range": {
         "startLine": 73,
         "startChar": 2,
