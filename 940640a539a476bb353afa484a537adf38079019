@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3c515abd_4ed4ab85",
+        "filename": "src/heap/cppgc/heap-space.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-28T15:07:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a77732f5_2174f6e1",
+      "revId": "940640a539a476bb353afa484a537adf38079019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7854b8f_b8ade8df",
         "filename": "src/heap/cppgc/heap-visitor.h",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2020-04-28T13:49:25Z",
       "side": 1,
       "message": "Just to confirm: I think CRTP should be the better fit here as I don\u0027t see why (yet) where we would need a virtualized interface.\n\nOn the other hand: Could we rely on de-virtualization and keep it virtual or is that too brittle?",
+      "revId": "940640a539a476bb353afa484a537adf38079019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ea4ddfa_00a31891",
+        "filename": "src/heap/cppgc/heap-visitor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-28T15:07:51Z",
+      "side": 1,
+      "message": "Good question. I\u0027ll try writing a final Unmarker and see the generated code.",
+      "parentUuid": "f7854b8f_b8ade8df",
       "revId": "940640a539a476bb353afa484a537adf38079019",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "decef3ac_6e8102f4",
+        "filename": "src/heap/cppgc/heap-visitor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-28T15:07:51Z",
+      "side": 1,
+      "message": "Cool idea. I would probably prefer From:\n  auto* large_page \u003d LargePage::From(page);\n\ninstead of\n\n  auto* large_page \u003d To\u003cLargePage\u003e(page).\n\nWdyt?",
+      "parentUuid": "c42d8201_951079df",
+      "revId": "940640a539a476bb353afa484a537adf38079019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae46fcdf_2aa98ae9",
         "filename": "src/heap/cppgc/heap.cc",
         "patchSetId": 5
@@ -64,6 +118,24 @@
       "writtenOn": "2020-04-28T13:49:25Z",
       "side": 1,
       "message": "Why the friend?",
+      "revId": "940640a539a476bb353afa484a537adf38079019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61689f6b_9f9ea378",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-28T15:07:51Z",
+      "side": 1,
+      "message": "This is due to CRTP. I want the overridden Visit* functions to be private in ObjectSizeCounter.",
+      "parentUuid": "ae46fcdf_2aa98ae9",
       "revId": "940640a539a476bb353afa484a537adf38079019",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
