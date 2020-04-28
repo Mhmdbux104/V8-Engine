@@ -140,6 +140,30 @@
       "revId": "23c95bbd39511f49c75ee10b61ad086bbe171924",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb6f2834_7d13dae4",
+        "filename": "src/heap/slot-set.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-28T15:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ccad538_8a31f197",
+      "range": {
+        "startLine": 247,
+        "startChar": 4,
+        "endLine": 247,
+        "endChar": 65
+      },
+      "revId": "23c95bbd39511f49c75ee10b61ad086bbe171924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
