@@ -252,6 +252,30 @@
       "revId": "940640a539a476bb353afa484a537adf38079019",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "110af4e5_88d37b71",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-28T17:21:41Z",
+      "side": 1,
+      "message": "Alternatively, you could rename the outer function to ObjectPayloadSizeForTesting(). The *ForTesting() functions often have some additional magic in them.\n\nI agree that regular counter reads should have no side effects :)",
+      "parentUuid": "bfcdca95_be62e6d2",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "940640a539a476bb353afa484a537adf38079019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
