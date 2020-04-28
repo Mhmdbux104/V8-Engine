@@ -64,8 +64,7 @@ class Visitor {
     if (!p.Get()) {
       return;
     }
-    VisitRoot(p.Get(), TraceTrait<PointeeType>::GetTraceDescriptor(p.Get()),
-              loc);
+    VisitRoot(p.Get(), TraceTrait<PointeeType>::GetTraceDescriptor(p.Get()));
   }
 
   template <typename Persistent,
@@ -77,7 +76,8 @@ class Visitor {
     static_assert(internal::IsGarbageCollectedType<PointeeType>::value,
                   "Persisent's pointee type must be GarabgeCollected or "
                   "GarbageCollectedMixin");
-    VisitWeakRoot(&p, &HandleWeak<Persistent>);
+    VisitWeakRoot(p.Get(), TraceTrait<PointeeType>::GetTraceDescriptor(p.Get()),
+                  &HandleWeak<Persistent>, &p);
   }
 
   template <typename T, void (T::*method)(const LivenessBroker&)>
@@ -91,9 +91,9 @@ class Visitor {
   virtual void Visit(const void* self, TraceDescriptor) {}
   virtual void VisitWeak(const void* self, TraceDescriptor, WeakCallback,
                          const void* weak_member) {}
-  virtual void VisitRoot(const void*, TraceDescriptor,
-                         const SourceLocation& loc) {}
-  virtual void VisitWeakRoot(const void*, WeakCallback) {}
+  virtual void VisitRoot(const void*, TraceDescriptor) {}
+  virtual void VisitWeakRoot(const void* self, TraceDescriptor, WeakCallback,
+                             const void* weak_root) {}
 
  private:
   template <typename T, void (T::*method)(const LivenessBroker&)>
