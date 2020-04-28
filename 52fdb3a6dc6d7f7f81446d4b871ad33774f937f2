@@ -16,6 +16,24 @@
       "revId": "52fdb3a6dc6d7f7f81446d4b871ad33774f937f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97837850_c65a7c81",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3031,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-04-28T18:45:51Z",
+      "side": 1,
+      "message": "Made the change to debug-objects.tq.\nI\u0027m not sure if the Union type there affects cpp code at all, since we don\u0027t really make use of it, but at least its more clear to read.\nAlso, I kept debug-interface.h the same, having bytes() and ref(), instead of simply having bytes_or_ref(). I think it will be helpful for the future changes in value-mirror.",
+      "parentUuid": "d85eaaa9_b2b7fc6d",
+      "revId": "52fdb3a6dc6d7f7f81446d4b871ad33774f937f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
