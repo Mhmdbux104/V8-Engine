@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "079a352f_05a675ad",
+        "filename": "include/cppgc/trace-trait.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-28T15:50:02Z",
+      "side": 1,
+      "message": "drive by fix",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 36
+      },
+      "revId": "a30a26c57d3aef9b2614e79e93cefd87a1ec9455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eb3ea46_03288ed4",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-28T15:50:02Z",
+      "side": 1,
+      "message": "I revised VisitWeakRoot so that it resembles a mix of VisitWeak and VisitRoot.\nI think it will allow us to support more uniform handling of WeakMember and WeakPersistent.",
+      "range": {
+        "startLine": 97,
+        "startChar": 15,
+        "endLine": 97,
+        "endChar": 28
+      },
+      "revId": "a30a26c57d3aef9b2614e79e93cefd87a1ec9455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a67cc167_5b51197a",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-28T15:50:02Z",
+      "side": 1,
+      "message": "Currently this is just a standalone atomic pause GC so the handler is created and destroyed here. It is help in a unique_ptr in preparation for incremental marking.",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 18
+      },
+      "revId": "a30a26c57d3aef9b2614e79e93cefd87a1ec9455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e58dcf49_863f3d5d",
+        "filename": "src/heap/cppgc/marking-handler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-28T15:50:02Z",
+      "side": 1,
+      "message": "IncrementalMarking and ConcurrentMarking flags are currently unused but are here for more illustrative purposes.",
+      "range": {
+        "startLine": 45,
+        "startChar": 15,
+        "endLine": 45,
+        "endChar": 33
+      },
+      "revId": "a30a26c57d3aef9b2614e79e93cefd87a1ec9455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75cf73e4_c7db1489",
+        "filename": "src/heap/cppgc/marking-handler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-28T15:50:02Z",
+      "side": 1,
+      "message": "I chose to merge weakness handling into marking. They are very intertwined anyway and have very similar lifespans.",
+      "range": {
+        "startLine": 79,
+        "startChar": 7,
+        "endLine": 79,
+        "endChar": 22
+      },
+      "revId": "a30a26c57d3aef9b2614e79e93cefd87a1ec9455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e71674a0_f59bc2dd",
+        "filename": "src/heap/cppgc/marking-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-28T15:50:02Z",
+      "side": 1,
+      "message": "This differs from the current WeakPersistent handling in Oilpan in that Oilpan does bail on already marked objects.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 11
+      },
+      "revId": "a30a26c57d3aef9b2614e79e93cefd87a1ec9455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1f9bfc2_b2d67d35",
+        "filename": "src/heap/cppgc/marking-visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-28T15:50:02Z",
+      "side": 1,
+      "message": "We will need the IsInConstruction check to be in a separate static method for concurrent marking (to distinguish checks main thread and concurrent threads).",
+      "range": {
+        "startLine": 34,
+        "startChar": 14,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "a30a26c57d3aef9b2614e79e93cefd87a1ec9455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3aa7b8e_2347dd68",
+        "filename": "src/heap/cppgc/worklist.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-28T15:50:02Z",
+      "side": 1,
+      "message": "This is a copy of V8\u0027s worklist with some updates we know we will need for cppgc (e.g. IsLocalViewEmpty, etc.).\nThis file can be used as the shared version when we start to merge the codebases.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 33
+      },
+      "revId": "a30a26c57d3aef9b2614e79e93cefd87a1ec9455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4f7e3f2_966063cd",
+        "filename": "test/unittests/heap/cppgc/worklist_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-28T15:50:02Z",
+      "side": 1,
+      "message": "This is a copy of the worklist tests from V8.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 0
+      },
+      "revId": "a30a26c57d3aef9b2614e79e93cefd87a1ec9455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
