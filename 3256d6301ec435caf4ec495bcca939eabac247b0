@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c90f3669_2a70ac0b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-04-28T14:05:08Z",
+      "side": 1,
+      "message": "I guess we could rerun the requesting threads later - but we would still continue execution of threads in other threads at the end of the safepoint.",
+      "revId": "3256d6301ec435caf4ec495bcca939eabac247b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceefe82b_d7e5d5b7",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3868,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-04-28T14:05:08Z",
+      "side": 1,
+      "message": "Only required because directly invoked in e.g. CollectGarbageOnMemoryPressure. I think with a flag we could also invoke this from within the safepoint.",
+      "revId": "3256d6301ec435caf4ec495bcca939eabac247b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de418e67_d76f5028",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1772,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-04-28T14:05:08Z",
+      "side": 1,
+      "message": "Needed because:\n\n1. thread) Allocates memory: SlowGetLinearAllocationAreaBackground -\u003e PagedSpace::Expand -\u003e AllocationStats::IncreaseAllocatedBytes\n\n2. thread) GC: Heap::CollectGarbageOnMemoryPressure -\u003e Heap::SizeOfObjects -\u003e PagedSpace::SizeOfObjects\n\nNot sure it is worth it to move it into the safepoint.",
+      "revId": "3256d6301ec435caf4ec495bcca939eabac247b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afa64919_d752e02d",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 2330,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-04-28T14:05:08Z",
+      "side": 1,
+      "message": "Needed because e.g. tracer()-\u003eStart(...) accesses FreeList::Available (which is outside the safepoint).",
+      "revId": "3256d6301ec435caf4ec495bcca939eabac247b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
