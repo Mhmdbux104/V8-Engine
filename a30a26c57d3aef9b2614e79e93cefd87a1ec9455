@@ -260,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "d883c8c4_1bdafbcb",
+        "filename": "src/heap/cppgc/marking-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-28T17:17:21Z",
+      "side": 1,
+      "message": "\u003e If we call the callback instead of register it, then there\u0027s no need to check whether WeakPersistent is marked since the callback will check that for us.\n\u003e Forwarding to VisitWeak now means we will check IsMarked twice and will need to add another argument to VisitWeak (to tell whether to register or execute the callback). I don\u0027t think it will beneficial.\n\nChecking liveness should be cheaper than invoking a callback that checks liveness. I see the point with checking it twice though, so we may just revert to old behavior.\n\nWe need to go through VisitWeak as Trace* should not implement any marking semantics.\n\n\u003e (I suspect LivenessBroker, which is used by the callback, will fail for in construction mixin but that\u0027s a different issue)\n\nLivenessBroker should return true for in-construction objects.\n\n\u003e The whole reason I revised VisitWeakRoot was so that we can have uniform handling (and forward to VisitWeak). Since handling is no longer uniform, I rethinking the revised version. Do you think it will be useful elsewhere (e.g. V8EmbedderGraphBuilder)? If not I will revert it to avoid passing the redundant arguments.\n\nI don\u0027t see where we would need uniform handling, so reverting that change is okay.\n\nWe could do something slightly different where we untangle clearing from liveness checking for WeakMember and WeakPersistent and do that upfront in the GC. That\u0027s probably slightly more expensive on memory (we need the object base pointer separated out) but could be a bit faster. We would also need to separate out other weakness callbacks that still use LivenessBroker. We could check that on the side at some point.",
+      "parentUuid": "98001703_e7120b1b",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 11
+      },
+      "revId": "a30a26c57d3aef9b2614e79e93cefd87a1ec9455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a1f9bfc2_b2d67d35",
         "filename": "src/heap/cppgc/marking-visitor.h",
         "patchSetId": 1
