@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59f7ff92_516203e2",
+        "filename": "include/v8.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 4755,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-28T15:21:14Z",
+      "side": 1,
+      "message": "Any reason to not use std::string here?",
+      "range": {
+        "startLine": 4755,
+        "startChar": 30,
+        "endLine": 4755,
+        "endChar": 72
+      },
+      "revId": "3c2c86ea9baf312f54e8a36ba850f73603f3266a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
