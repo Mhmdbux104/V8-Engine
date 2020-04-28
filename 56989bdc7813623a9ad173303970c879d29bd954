@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f953170_3e86db10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-28T13:33:06Z",
+      "side": 1,
+      "message": "Just to point out, this would\u0027ve been possible outside the JS heap by adding the counter arrays to IsolateData. I haven\u0027t looked at the remaining CL yet so not sure how involved the move from off-heap to on-heap is. I guess there wont be a big difference between the two alternatives.\n\nEdit: Differences would be that we could stay consistent with wasm and wouldn\u0027t need object allocation in the pipeline.",
+      "revId": "56989bdc7813623a9ad173303970c879d29bd954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73a8de19_35b35bfa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-28T13:33:06Z",
+      "side": 1,
+      "message": "Please open a tracking bug.",
+      "revId": "56989bdc7813623a9ad173303970c879d29bd954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d35c702_ddcbc964",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-28T13:33:06Z",
+      "side": 1,
+      "message": "Suggestion: v8_enable_builtins_profiling or something similar to --turbo-profiling.",
+      "revId": "56989bdc7813623a9ad173303970c879d29bd954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aef846ec_8ee8f297",
+        "filename": "src/codegen/optimized-compilation-info.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-28T13:33:06Z",
+      "side": 1,
+      "message": "nit: const",
+      "revId": "56989bdc7813623a9ad173303970c879d29bd954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7bdbb71_d3ed6b6e",
+        "filename": "src/codegen/optimized-compilation-info.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-28T13:33:06Z",
+      "side": 1,
+      "message": "Feels like this should be in src/objects/ or in factory instead. \n\nIn general, having OptimizedCompilationInfo alloc the object seems slightly off. It forces you to have an indirection to get to the actual backing store. A possible alternative is to reference a dummy object and fix up reference to the real object after the Code object has been created. We do something similar for self-references, see https://cs.chromium.org/chromium/src/v8/src/heap/factory.cc?l\u003d179\u0026rcl\u003d2e08eda894ed59c472c6e9baa868473e55dee6e0.\n\nOr stick to the off-heap approach.",
+      "revId": "56989bdc7813623a9ad173303970c879d29bd954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "930fec74_6d53cd68",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-28T13:33:06Z",
+      "side": 1,
+      "message": "q: Doesn\u0027t the arraylist always need at least 1 slot for the length?",
+      "revId": "56989bdc7813623a9ad173303970c879d29bd954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
