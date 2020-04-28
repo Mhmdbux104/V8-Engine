@@ -286,6 +286,17 @@ class UpdateTypedSlotHelper {
         RelocInfo rinfo(addr, RelocInfo::FULL_EMBEDDED_OBJECT, 0, Code());
         return UpdateEmbeddedPointer(heap, &rinfo, callback);
       }
+      case COMPRESSED_OBJECT_SLOT: {
+        HeapObject old_target = HeapObject::cast(Object(
+            DecompressTaggedAny(heap->isolate(), base::Memory<Address>(addr))));
+        HeapObject new_target = old_target;
+        SlotCallbackResult result = callback(FullMaybeObjectSlot(&new_target));
+        DCHECK(!HasWeakHeapObjectTag(new_target));
+        if (new_target != old_target) {
+          base::Memory<Address>(addr) = new_target.ptr();
+        }
+        return result;
+      }
       case OBJECT_SLOT: {
         return callback(FullMaybeObjectSlot(addr));
       }
