@@ -300,6 +300,30 @@
       "revId": "940640a539a476bb353afa484a537adf38079019",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ccdeb6d_c96b0a80",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-28T17:25:49Z",
+      "side": 1,
+      "message": "I changed it so that it now hops over allocation area and has no side effects. I was thinking of providing a specific iterator (with make_range) so that it does it automatically for normal spaces.",
+      "parentUuid": "110af4e5_88d37b71",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "940640a539a476bb353afa484a537adf38079019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
