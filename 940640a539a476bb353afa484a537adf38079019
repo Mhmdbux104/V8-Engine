@@ -204,6 +204,30 @@
       "revId": "940640a539a476bb353afa484a537adf38079019",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ffd6c35_b3b57491",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-28T16:42:57Z",
+      "side": 1,
+      "message": "It seems a bit odd that the counter has side effects.",
+      "parentUuid": "ecd08d71_e0ae4313",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "940640a539a476bb353afa484a537adf38079019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
