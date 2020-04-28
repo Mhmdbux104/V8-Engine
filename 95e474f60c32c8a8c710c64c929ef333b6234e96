@@ -22,6 +22,30 @@
       "revId": "95e474f60c32c8a8c710c64c929ef333b6234e96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54d9bca2_247c29f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-28T15:14:24Z",
+      "side": 1,
+      "message": "Oops, copied the wrong line into the title 😊",
+      "parentUuid": "9540aca6_0d9cd5f0",
+      "range": {
+        "startLine": 7,
+        "startChar": 21,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "95e474f60c32c8a8c710c64c929ef333b6234e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
