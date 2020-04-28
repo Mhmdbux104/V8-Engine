@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ceb892ee_769ea03e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4471,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-28T07:11:16Z",
+      "side": 1,
+      "message": "Done. I wasn\u0027t sure if order matters here, but apparently changing it just works. Nice!",
+      "parentUuid": "05476ba9_7d2af9e7",
+      "range": {
+        "startLine": 4471,
+        "startChar": 1,
+        "endLine": 4471,
+        "endChar": 40
+      },
+      "revId": "473d57eb5949325d1fdceb153f159aafe6bfc3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66eb6d7a_5572b6a8",
         "filename": "src/runtime/runtime-test.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "473d57eb5949325d1fdceb153f159aafe6bfc3d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bdb0a0b_90b1b34b",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-28T07:11:16Z",
+      "side": 1,
+      "message": "There\u0027s a comment attached to Snapshot::SerializeDeserializeAndVerifyForTesting. Also the function name already gives a pretty good of what it does. I think it\u0027s fine the way it is, we don\u0027t want to duplicate comments unnecessarily. Wdyt?",
+      "parentUuid": "66eb6d7a_5572b6a8",
+      "range": {
+        "startLine": 1191,
+        "startChar": 0,
+        "endLine": 1191,
+        "endChar": 51
+      },
+      "revId": "473d57eb5949325d1fdceb153f159aafe6bfc3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -130,6 +178,30 @@
       "writtenOn": "2020-04-22T13:06:52Z",
       "side": 1,
       "message": "can these be default parameters? Same for Startup/Partial if we move it to the end of the parameter list.",
+      "range": {
+        "startLine": 391,
+        "startChar": 44,
+        "endLine": 391,
+        "endChar": 78
+      },
+      "revId": "473d57eb5949325d1fdceb153f159aafe6bfc3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e111051_a1317dc9",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-28T07:11:16Z",
+      "side": 1,
+      "message": "Sure it\u0027s possible.. but this test file is literally the only place where we pass in kDefaultSerializerFlags. Given that I\u0027m currently trying to hide snapshot impl details inside src/snapshot/, I don\u0027t see other uses upcoming. I also like keeping things explicit so I don\u0027t see default args as a definite improvement. Does it really matter? ;)",
+      "parentUuid": "eef91bd1_075afbc2",
       "range": {
         "startLine": 391,
         "startChar": 44,
