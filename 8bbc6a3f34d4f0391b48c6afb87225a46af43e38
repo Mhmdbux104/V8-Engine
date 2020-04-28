@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb545018_0630949b",
+        "filename": "include/v8.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4774,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-28T12:28:34Z",
+      "side": 1,
+      "message": "nit: This should be const, since it cannot be changed after construction, and also for consistency with the other field (above).",
+      "revId": "8bbc6a3f34d4f0391b48c6afb87225a46af43e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82e740ec_4a0efbb1",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-28T12:28:34Z",
+      "side": 1,
+      "message": "This is still just \"url\", I suggest \"source_url\" for consistency (with other code and with the implementation in wasm-engine.cc).",
+      "revId": "8bbc6a3f34d4f0391b48c6afb87225a46af43e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
