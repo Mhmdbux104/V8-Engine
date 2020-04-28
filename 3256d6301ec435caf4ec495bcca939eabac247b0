@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5d23bfbb_9d6c5e18",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-28T16:53:11Z",
+      "side": 1,
+      "message": "Ack, sgtm",
+      "parentUuid": "c90f3669_2a70ac0b",
+      "revId": "3256d6301ec435caf4ec495bcca939eabac247b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ceefe82b_d7e5d5b7",
         "filename": "src/heap/heap.cc",
         "patchSetId": 16
@@ -30,6 +48,24 @@
       "writtenOn": "2020-04-28T14:05:08Z",
       "side": 1,
       "message": "Only required because directly invoked in e.g. CollectGarbageOnMemoryPressure. I think with a flag we could also invoke this from within the safepoint.",
+      "revId": "3256d6301ec435caf4ec495bcca939eabac247b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69d23094_29ad1f5d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3868,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-28T16:53:11Z",
+      "side": 1,
+      "message": "What is the actual race here? It doesn\u0027t seem to modify the free list and counters.",
+      "parentUuid": "ceefe82b_d7e5d5b7",
       "revId": "3256d6301ec435caf4ec495bcca939eabac247b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "db8d69de_933ae58d",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1772,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-28T16:53:11Z",
+      "side": 1,
+      "message": "IncreaseAllocatedBytes has to be changed to do fetch_add then?\n\nLet\u0027s see how much overhead that introduces for the main thread.",
+      "parentUuid": "de418e67_d76f5028",
+      "revId": "3256d6301ec435caf4ec495bcca939eabac247b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afa64919_d752e02d",
         "filename": "src/heap/spaces.h",
         "patchSetId": 16
@@ -64,6 +118,24 @@
       "writtenOn": "2020-04-28T14:05:08Z",
       "side": 1,
       "message": "Needed because e.g. tracer()-\u003eStart(...) accesses FreeList::Available (which is outside the safepoint).",
+      "revId": "3256d6301ec435caf4ec495bcca939eabac247b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c55e85e_97f54911",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 2330,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-28T16:53:11Z",
+      "side": 1,
+      "message": "How about removing FreeList::Available from GCTracer?",
+      "parentUuid": "afa64919_d752e02d",
       "revId": "3256d6301ec435caf4ec495bcca939eabac247b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
