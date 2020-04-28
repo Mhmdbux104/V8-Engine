@@ -29,6 +29,13 @@ void BaseSpace::RemovePage(BasePage* page) {
 NormalPageSpace::NormalPageSpace(RawHeap* heap, size_t index)
     : BaseSpace(heap, index, PageType::kNormal) {}
 
+void NormalPageSpace::ResetLinearAllocationBuffer() {
+  if (current_lab_.size()) {
+    free_list_.Add({current_lab_.start(), current_lab_.size()});
+    current_lab_.Set(nullptr, 0);
+  }
+}
+
 LargePageSpace::LargePageSpace(RawHeap* heap, size_t index)
     : BaseSpace(heap, index, PageType::kLarge) {}
 
