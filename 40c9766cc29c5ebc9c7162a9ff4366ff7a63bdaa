@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fadc14a_d80d2a84",
+        "filename": "test/mjsunit/regress/wasm/regress-1074586-b.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-28T13:59:19Z",
+      "side": 1,
+      "message": "By hard-coding these flags, you are enforcing the same flags in all variants. I think it would be better to only include \"--wasm-staging\" here, in order to *additionally* check the other variants (\"--no-wasm-tier-up --liftoff\" will be tested in the nooptimization variant then).",
+      "revId": "40c9766cc29c5ebc9c7162a9ff4366ff7a63bdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
