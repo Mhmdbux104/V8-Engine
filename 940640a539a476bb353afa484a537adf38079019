@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a77732f5_2174f6e1",
+        "filename": "src/heap/cppgc/heap-space.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-28T13:49:25Z",
+      "side": 1,
+      "message": "nit: ResetLinearAllocationBuffer()",
+      "revId": "940640a539a476bb353afa484a537adf38079019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7854b8f_b8ade8df",
+        "filename": "src/heap/cppgc/heap-visitor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-28T13:49:25Z",
+      "side": 1,
+      "message": "Just to confirm: I think CRTP should be the better fit here as I don\u0027t see why (yet) where we would need a virtualized interface.\n\nOn the other hand: Could we rely on de-virtualization and keep it virtual or is that too brittle?",
+      "revId": "940640a539a476bb353afa484a537adf38079019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c42d8201_951079df",
+        "filename": "src/heap/cppgc/heap-visitor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-28T13:49:25Z",
+      "side": 1,
+      "message": "I guess we will have see the page case a few times. Should we add convenience functions to heap_page.h?\n\n  LargePage* To(BasePage* base_page) {\n    DCHECK(base_page-\u003eis_large());\n    return static_cast\u003cLargePage*\u003e(base_page);\n  }\n\n(Similar to To(), IsA(), DynamicTo() in Blink without the traits.)",
+      "revId": "940640a539a476bb353afa484a537adf38079019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae46fcdf_2aa98ae9",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-28T13:49:25Z",
+      "side": 1,
+      "message": "Why the friend?",
+      "revId": "940640a539a476bb353afa484a537adf38079019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
