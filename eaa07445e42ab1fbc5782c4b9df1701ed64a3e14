@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a2db7c2_bc99e8a0",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-28T15:48:59Z",
+      "side": 0,
+      "message": "Did you intentionally remove this line? Without this, the whole {last_spilled_regs} field becomes basically unused.\nThe idea of this line is to ensure a more or less round-robin register spilling scheme, which more or less correlates to a LRU scheme. I would assume that this improves code quality significantly.",
+      "revId": "eaa07445e42ab1fbc5782c4b9df1701ed64a3e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
