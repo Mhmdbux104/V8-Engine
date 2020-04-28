@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d86d2949_3738640b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-04-28T16:08:55Z",
+      "side": 1,
+      "message": "Thanks! I like the idea of keeping this data off-heap so it\u0027s consistent for all kinds of code. I\u0027ll take a look at the IsolateData approach.",
+      "parentUuid": "6f953170_3e86db10",
+      "revId": "56989bdc7813623a9ad173303970c879d29bd954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73a8de19_35b35bfa",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "dabe1dce_7859c45c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-04-28T16:08:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73a8de19_35b35bfa",
+      "revId": "56989bdc7813623a9ad173303970c879d29bd954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d35c702_ddcbc964",
         "filename": "BUILD.gn",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2020-04-28T13:33:06Z",
       "side": 1,
       "message": "Suggestion: v8_enable_builtins_profiling or something similar to --turbo-profiling.",
+      "revId": "56989bdc7813623a9ad173303970c879d29bd954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb4c0ad5_3d32457c",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-04-28T16:08:55Z",
+      "side": 1,
+      "message": "Sounds good, thanks.",
+      "parentUuid": "6d35c702_ddcbc964",
       "revId": "56989bdc7813623a9ad173303970c879d29bd954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "7e0180ef_f654bd81",
+        "filename": "src/codegen/optimized-compilation-info.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-04-28T16:08:55Z",
+      "side": 1,
+      "message": "Thanks for the advice! I\u0027ll try to keep this data off-heap if possible, but it\u0027s good to know that it\u0027s also possible to fix up references after compilation is done.",
+      "parentUuid": "e7bdbb71_d3ed6b6e",
+      "revId": "56989bdc7813623a9ad173303970c879d29bd954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "930fec74_6d53cd68",
         "filename": "src/heap/setup-heap-internal.cc",
         "patchSetId": 5
@@ -98,6 +170,24 @@
       "writtenOn": "2020-04-28T13:33:06Z",
       "side": 1,
       "message": "q: Doesn\u0027t the arraylist always need at least 1 slot for the length?",
+      "revId": "56989bdc7813623a9ad173303970c879d29bd954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c09a52c3_21720010",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-04-28T16:08:55Z",
+      "side": 1,
+      "message": "There is special logic in ArrayList::Length, ArrayList::EnsureSpace, and HeapObject::IsArrayList to deal with using the empty fixed array as an ArrayList. It looks to me like this usage is intentionally supported.",
+      "parentUuid": "930fec74_6d53cd68",
       "revId": "56989bdc7813623a9ad173303970c879d29bd954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
