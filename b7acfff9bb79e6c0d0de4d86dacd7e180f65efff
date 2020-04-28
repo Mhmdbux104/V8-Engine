@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "49c2838e_440ca007",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-28T14:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45d85085_287887c9",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f518036_528e7ec4",
         "filename": "src/builtins/builtins-promise.h",
         "patchSetId": 19
@@ -33,6 +51,24 @@
       "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56c97f88_79c256dd",
+        "filename": "src/builtins/builtins-promise.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-28T14:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f518036_528e7ec4",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c2c2da6c_7aa82f95",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-28T14:58:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9dd2c12f_d981a58a",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c8fec2c_9fcb2307",
         "filename": "src/builtins/promise-any.tq",
         "patchSetId": 19
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "88d65e54_759c4b0a",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-28T14:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c8fec2c_9fcb2307",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f26c570_cf63cab1",
         "filename": "src/builtins/promise-any.tq",
         "patchSetId": 19
@@ -84,6 +156,24 @@
       "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52682a3a_0680e10e",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-28T14:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f26c570_cf63cab1",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "40927925_3e06f04a",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-28T14:58:04Z",
+      "side": 1,
+      "message": "I don\u0027t understand the inner life of catch prediction either, but I\u0027m asking Sathya to review these parts 😊",
+      "parentUuid": "80246612_8039c7f8",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61bf0b36_604a0bbf",
         "filename": "src/builtins/promise-any.tq",
         "patchSetId": 19
@@ -135,6 +243,24 @@
       "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f20a1e1_387cc8cb",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-28T14:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61bf0b36_604a0bbf",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +281,24 @@
     },
     {
       "key": {
+        "uuid": "a8b1b657_f2f5ea1e",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-28T14:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10b597dc_34bef3a3",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcb3edb0_65ec2204",
         "filename": "src/builtins/promise-any.tq",
         "patchSetId": 19
@@ -169,6 +313,24 @@
       "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "597d531d_8dac8ef0",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-28T14:58:04Z",
+      "side": 1,
+      "message": "(Closing this as there\u0027s another comment discussing this.)",
+      "parentUuid": "fcb3edb0_65ec2204",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -206,6 +368,24 @@
     },
     {
       "key": {
+        "uuid": "77bbc653_16f0e003",
+        "filename": "src/runtime/runtime-promise.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-28T14:58:04Z",
+      "side": 1,
+      "message": "That\u0027d be a funny bug, what if somebody does:\n\nnew AggregateError([], 5);\n\nThat\u0027d basically allow the users to enumerate the V8 error messages.\n\nToString is only done deeper, inside ErrorUtils::Construct.",
+      "parentUuid": "85ebb058_f9d6e20c",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40f8d7e1_6f9ab953",
         "filename": "src/runtime/runtime-promise.cc",
         "patchSetId": 19
@@ -223,6 +403,24 @@
     },
     {
       "key": {
+        "uuid": "471720af_450ed684",
+        "filename": "src/runtime/runtime-promise.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-28T14:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40f8d7e1_6f9ab953",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "453dc271_71780c22",
         "filename": "test/mjsunit/harmony/promise-any.js",
         "patchSetId": 19
@@ -237,6 +435,24 @@
       "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdc5fbf4_4808ee99",
+        "filename": "test/mjsunit/harmony/promise-any.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-28T14:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "453dc271_71780c22",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

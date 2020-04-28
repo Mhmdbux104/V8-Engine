@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7e7828c9_f7b4ea86",
+        "filename": "src/builtins/growable-fixed-array.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-28T14:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c5d1764_c3804873",
+      "revId": "b7e91a83023a59ca7cebcce012d742f175a33ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c2ba157_0df82799",
         "filename": "src/runtime/runtime-promise.cc",
         "patchSetId": 18
@@ -48,6 +66,24 @@
       "side": 1,
       "message": "+1\n\nI missed this comment before my review.",
       "parentUuid": "4c2ba157_0df82799",
+      "revId": "b7e91a83023a59ca7cebcce012d742f175a33ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa73c362_1c57c1fb",
+        "filename": "src/runtime/runtime-promise.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-28T14:58:04Z",
+      "side": 1,
+      "message": "The current problem is that DoFormatMessage is not available to Torque at the moment, and it\u0027s a bit overkill to add a builtin / runtime function only for that purpose... or is it?",
+      "parentUuid": "d25359f8_54a8bf0b",
       "revId": "b7e91a83023a59ca7cebcce012d742f175a33ee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
