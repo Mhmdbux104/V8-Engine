@@ -19,38 +19,10 @@ std::unique_ptr<Heap> Heap::Create() {
 
 namespace internal {
 
-namespace {
-
-constexpr bool NeedsConservativeStackScan(Heap::GCConfig config) {
-  return config.stack_state == Heap::GCConfig::StackState::kNonEmpty;
-}
-
-}  // namespace
-
 // static
 cppgc::LivenessBroker LivenessBrokerFactory::Create() {
   return cppgc::LivenessBroker();
 }
-
-// TODO(chromium:1056170): Replace with fast stack scanning once
-// object are allocated actual arenas/spaces.
-class StackMarker final : public StackVisitor {
- public:
-  explicit StackMarker(const std::vector<HeapObjectHeader*>& objects)
-      : objects_(objects) {}
-
-  void VisitPointer(const void* address) final {
-    for (auto* header : objects_) {
-      if (address >= header->Payload() &&
-          address < (header + header->GetSize())) {
-        header->TryMarkAtomic();
-      }
-    }
-  }
-
- private:
-  const std::vector<HeapObjectHeader*>& objects_;
-};
 
 Heap::Heap()
     : raw_heap_(this),
@@ -71,16 +43,18 @@ void Heap::CollectGarbage(GCConfig config) {
 
   // TODO(chromium:1056170): Replace with proper mark-sweep algorithm.
   // "Marking".
-  if (NeedsConservativeStackScan(config)) {
-    StackMarker marker(objects_);
-    stack_->IteratePointers(&marker);
-  }
+  marking_handler_.reset(new MarkingHandler(this));
+  marking_handler_->StartMarking(
+      MarkingHandler::MarkingConfig(config.stack_state));
+  marking_handler_->FinishMarking();
   // "Sweeping and finalization".
   {
     // Pre finalizers are forbidden from allocating objects
     NoAllocationScope no_allocation_scope_(this);
+    marking_handler_->ProcessWeakness();
     prefinalizer_handler_->InvokePreFinalizers();
   }
+  marking_handler_.reset();
   for (auto it = objects_.begin(); it != objects_.end();) {
     HeapObjectHeader* header = *it;
     if (header->IsMarked()) {

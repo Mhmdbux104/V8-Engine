@@ -63,8 +63,10 @@ class RootVisitor final : public VisitorBase {
                  const SourceLocation&) final {
     desc.callback(this, desc.base_object_payload);
   }
-  void VisitWeakRoot(const void* object, WeakCallback callback) final {
-    weak_callbacks_.emplace_back(callback, object);
+  void VisitWeakRoot(const void* object, TraceDescriptor desc,
+                     WeakCallback weak_callback, const void* weak_root,
+                     const SourceLocation&) final {
+    weak_callbacks_.emplace_back(weak_callback, weak_root);
   }
 
  private:
