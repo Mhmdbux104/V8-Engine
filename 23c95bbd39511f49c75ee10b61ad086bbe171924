@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7ca72cba_3ddcec6e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2937,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-28T13:39:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ef39a5f_9177e5b4",
+      "range": {
+        "startLine": 2937,
+        "startChar": 2,
+        "endLine": 2937,
+        "endChar": 45
+      },
+      "revId": "23c95bbd39511f49c75ee10b61ad086bbe171924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea310ad3_20589590",
         "filename": "src/heap/heap.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e8db5be7_7895d5e1",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2979,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-28T13:39:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea310ad3_20589590",
+      "range": {
+        "startLine": 2979,
+        "startChar": 7,
+        "endLine": 2979,
+        "endChar": 38
+      },
+      "revId": "23c95bbd39511f49c75ee10b61ad086bbe171924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "328d441d_92bcdc28",
         "filename": "src/heap/slot-set.h",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2020-04-07T10:05:22Z",
       "side": 1,
       "message": "We could call Iterate here if we add an optional parameter for start_bucket_index there.\n\nSomething like:\n\nSlotToIndices(start_offset, \u0026start_bucket, \u0026start_cell, \u0026start_bit);\nSlotToIndices(end_offset - 1, \u0026end_bucket, \u0026end_cell, \u0026end_bit);\nIterate(chunk_start, end_bucket - start_bucket + 1, [](MaybeObjectSlot slot) {\n  CHECK(start_address \u003c slot.address() || end_address \u003c\u003d slot.address());\n  return KEEP_SLOT;\n}, KEEP_EMPTY_BUCKETS, start_bucket);",
+      "range": {
+        "startLine": 247,
+        "startChar": 4,
+        "endLine": 247,
+        "endChar": 65
+      },
+      "revId": "23c95bbd39511f49c75ee10b61ad086bbe171924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ccad538_8a31f197",
+        "filename": "src/heap/slot-set.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-04-28T13:39:31Z",
+      "side": 1,
+      "message": "Hm, using iterate means either CHECKing in the method (rather than returning a bool), and having to check per-bit rather than per-cell. Also passing around chunk offset where it\u0027s not actually really needed (I guess I could just pass in 0).\n\nI was trying to keep this implementation close to RemoveRange below; I could try to abstract both of them into a shared iteration?",
+      "parentUuid": "328d441d_92bcdc28",
       "range": {
         "startLine": 247,
         "startChar": 4,
