@@ -8,8 +8,11 @@
 
 #include "src/base/platform/platform.h"
 #include "src/heap/cppgc/heap-object-header-inl.h"
+#include "src/heap/cppgc/heap-object-header.h"
 #include "src/heap/cppgc/heap-page.h"
+#include "src/heap/cppgc/heap-visitor.h"
 #include "src/heap/cppgc/stack.h"
+#include "src/heap/cppgc/sweeper.h"
 
 namespace cppgc {
 
@@ -24,6 +27,40 @@ namespace {
 constexpr bool NeedsConservativeStackScan(Heap::GCConfig config) {
   return config.stack_state == Heap::GCConfig::StackState::kNonEmpty;
 }
+
+class ObjectSizeCounter : public HeapVisitor<ObjectSizeCounter> {
+  friend class HeapVisitor<ObjectSizeCounter>;
+
+ public:
+  size_t GetSize(RawHeap* heap) {
+    Traverse(heap);
+    return accumulated_size_;
+  }
+
+ private:
+  static size_t ObjectSize(const HeapObjectHeader* header) {
+    const size_t size =
+        header->IsLargeObject()
+            ? static_cast<const LargePage*>(BasePage::FromPayload(header))
+                  ->PayloadSize()
+            : header->GetSize();
+    DCHECK_GE(size, sizeof(HeapObjectHeader));
+    return size - sizeof(HeapObjectHeader);
+  }
+
+  bool VisitNormalPageSpace(NormalPageSpace* space) {
+    space->ResetLinearAllocation();
+    return false;
+  }
+
+  bool VisitHeapObjectHeader(HeapObjectHeader* header) {
+    if (header->IsFree()) return true;
+    accumulated_size_ += ObjectSize(header);
+    return true;
+  }
+
+  size_t accumulated_size_ = 0;
+};
 
 }  // namespace
 
@@ -56,14 +93,11 @@ Heap::Heap()
     : raw_heap_(this),
       page_backend_(std::make_unique<PageBackend>(&system_allocator_)),
       object_allocator_(&raw_heap_),
+      sweeper_(std::make_unique<Sweeper>()),
       stack_(std::make_unique<Stack>(v8::base::Stack::GetStackStart())),
       prefinalizer_handler_(std::make_unique<PreFinalizerHandler>()) {}
 
-Heap::~Heap() {
-  for (HeapObjectHeader* header : objects_) {
-    header->Finalize();
-  }
-}
+Heap::~Heap() { Sweep(); }
 
 void Heap::CollectGarbage(GCConfig config) {
   // No GC calls when in NoGCScope.
@@ -81,16 +115,16 @@ void Heap::CollectGarbage(GCConfig config) {
     NoAllocationScope no_allocation_scope_(this);
     prefinalizer_handler_->InvokePreFinalizers();
   }
-  for (auto it = objects_.begin(); it != objects_.end();) {
-    HeapObjectHeader* header = *it;
-    if (header->IsMarked()) {
-      header->Unmark();
-      ++it;
-    } else {
-      header->Finalize();
-      it = objects_.erase(it);
-    }
-  }
+  Sweep();
+}
+
+size_t Heap::ObjectPayloadSize() const {
+  return ObjectSizeCounter().GetSize(const_cast<RawHeap*>(&raw_heap()));
+}
+
+void Heap::Sweep() {
+  sweeper_->Prepare(&raw_heap());
+  sweeper_->Complete(&raw_heap());
 }
 
 Heap::NoGCScope::NoGCScope(Heap* heap) : heap_(heap) { heap_->no_gc_scope_++; }
