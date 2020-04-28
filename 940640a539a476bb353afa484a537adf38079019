@@ -348,6 +348,30 @@
       "revId": "940640a539a476bb353afa484a537adf38079019",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46931aac_9ed7e0a0",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-04-28T23:57:21Z",
+      "side": 1,
+      "message": "Moving the logic to skip the LAB to the iterator (as you did in PS 9) is a good idea in my opinion 😊",
+      "parentUuid": "88846115_ef0d567e",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "940640a539a476bb353afa484a537adf38079019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
