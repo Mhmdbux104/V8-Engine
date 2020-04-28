@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3776174e_e809b353",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1977,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-28T15:33:42Z",
+      "side": 1,
+      "message": "Nit: maybe RequestAndWaitForCollection()?",
+      "range": {
+        "startLine": 1977,
+        "startChar": 11,
+        "endLine": 1977,
+        "endChar": 28
+      },
+      "revId": "6e0ca4005a705c96a71092cc4846ed6227dfbe11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9114531d_4cde2c4b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3868,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-28T15:33:42Z",
+      "side": 1,
+      "message": "Why do we need this?\n\nIt seems dangerous because there is page-\u003emutex() taken inside. I am not sure if there are places that can take these mutexes in opposite order.",
+      "range": {
+        "startLine": 3868,
+        "startChar": 1,
+        "endLine": 3868,
+        "endChar": 47
+      },
+      "revId": "6e0ca4005a705c96a71092cc4846ed6227dfbe11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
