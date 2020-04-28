@@ -386,6 +386,24 @@
     },
     {
       "key": {
+        "uuid": "1c22ec0c_2bfabd09",
+        "filename": "src/runtime/runtime-promise.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-04-28T16:23:45Z",
+      "side": 1,
+      "message": "Good point, it\u0027d have to be a non-exposed runtime helper that takes the Smi. That still seems more desirable to me than passing TheHole.",
+      "parentUuid": "77bbc653_16f0e003",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40f8d7e1_6f9ab953",
         "filename": "src/runtime/runtime-promise.cc",
         "patchSetId": 19
