@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "49002c8d_c4304b1b",
+        "filename": "src/heap/cppgc/heap-visitor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-28T15:43:07Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "decef3ac_6e8102f4",
+      "revId": "940640a539a476bb353afa484a537adf38079019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae46fcdf_2aa98ae9",
         "filename": "src/heap/cppgc/heap.cc",
         "patchSetId": 5
