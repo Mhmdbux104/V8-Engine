@@ -283,6 +283,13 @@ class UnoptimizedCompilationJob : public CompilationJob {
 
   uintptr_t stack_limit() const { return stack_limit_; }
 
+  base::TimeDelta time_taken_to_execute() const {
+    return time_taken_to_execute_;
+  }
+  base::TimeDelta time_taken_to_finalize() const {
+    return time_taken_to_finalize_;
+  }
+
   bool can_off_thread_finalize() const { return can_off_thread_finalize_; }
 
  protected:
@@ -381,6 +388,19 @@ class V8_EXPORT_PRIVATE BackgroundCompileTask {
 
   void Run();
 
+  // Register some script parameters that are only available during main-thread
+  // finalization, and for off-thread finalizations have to be set on the script
+  // in an off-thread isolate publish callback.
+  void RegisterCompileScriptParameters(Handle<String> source,
+                                       Compiler::ScriptDetails script_details,
+                                       ScriptOriginOptions origin_options,
+                                       NativesFlag natives) {
+    source_.emplace(source);
+    script_details_.emplace(script_details);
+    origin_options_.emplace(origin_options);
+    natives_.emplace(natives);
+  }
+
   ParseInfo* info() {
     DCHECK_NOT_NULL(info_);
     return info_.get();
@@ -394,7 +414,6 @@ class V8_EXPORT_PRIVATE BackgroundCompileTask {
   }
   UnoptimizedCompileFlags flags() const { return flags_; }
   LanguageMode language_mode() { return language_mode_; }
-  bool collected_source_positions() { return collected_source_positions_; }
   bool finalize_on_background_thread() {
     return finalize_on_background_thread_;
   }
@@ -435,6 +454,12 @@ class V8_EXPORT_PRIVATE BackgroundCompileTask {
   OffThreadTransferMaybeHandle<SharedFunctionInfo> outer_function_sfi_;
   OffThreadTransferHandle<Script> script_;
 
+  // Script parameters register by RegisterCompileScriptParameters.
+  base::Optional<Handle<String>> source_;
+  base::Optional<Compiler::ScriptDetails> script_details_;
+  base::Optional<ScriptOriginOptions> origin_options_;
+  base::Optional<NativesFlag> natives_;
+
   // Single function data for top-level function compilation.
   int start_position_;
   int end_position_;
@@ -444,7 +469,6 @@ class V8_EXPORT_PRIVATE BackgroundCompileTask {
   WorkerThreadRuntimeCallStats* worker_thread_runtime_call_stats_;
   TimedHistogram* timer_;
   LanguageMode language_mode_;
-  bool collected_source_positions_;
 
   // True if the background compilation should be finalized on the background
   // thread. When this is true, the ParseInfo, Parser and compilation jobs are

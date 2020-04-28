@@ -98,6 +98,16 @@ class V8_EXPORT_PRIVATE OffThreadIsolate final
   // on the main thread.
   void Publish(Isolate* isolate);
 
+  // Register a callback that will be called, with the Isolate, after Publish
+  // completes. These callbacks will be called in the order they are added.
+  void AddOnPublishCallback(std::function<void(Isolate*)> callback) {
+    // TODO(leszeks): It's too easy to pass a closure that closes over an
+    // off-thread handle. If this becomes too problematic, we could change this
+    // into macro magic that works somewhat like std::bind, but transforms
+    // Handles into OffThreadTransferHandles.
+    on_publish_callbacks_.push_back(callback);
+  }
+
   template <typename T>
   Handle<T> Throw(Handle<Object> exception) {
     UNREACHABLE();
@@ -161,6 +171,8 @@ class V8_EXPORT_PRIVATE OffThreadIsolate final
   Zone* handle_zone_;
   std::unique_ptr<OffThreadTransferHandleStorage>
       off_thread_transfer_handles_head_;
+
+  std::vector<std::function<void(Isolate*)>> on_publish_callbacks_;
 };
 
 }  // namespace internal

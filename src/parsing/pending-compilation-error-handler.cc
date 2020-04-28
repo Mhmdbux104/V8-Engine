@@ -94,9 +94,17 @@ void PendingCompilationErrorHandler::ReportWarnings(OffThreadIsolate* isolate,
   // Change any AstRawStrings to raw object pointers before the Ast Zone dies,
   // re-report later on the main thread.
   DCHECK(!has_pending_error());
+  if (!has_pending_warnings()) return;
+
   for (MessageDetails& warning : warning_messages_) {
     warning.TransferOffThreadHandle(isolate);
   }
+
+  OffThreadTransferHandle<Script> transfer_script =
+      isolate->TransferHandle(script);
+  isolate->AddOnPublishCallback([this, transfer_script](Isolate* isolate) {
+    ReportWarnings(isolate, transfer_script.ToHandle());
+  });
 }
 
 void PendingCompilationErrorHandler::ReportErrors(
@@ -112,25 +120,23 @@ void PendingCompilationErrorHandler::ReportErrors(
   }
 }
 
-void PendingCompilationErrorHandler::PrepareErrorsOffThread(
+void PendingCompilationErrorHandler::ReportErrors(
     OffThreadIsolate* isolate, Handle<Script> script,
     AstValueFactory* ast_value_factory) {
-  if (!stack_overflow()) {
+  if (stack_overflow()) {
+    isolate->AddOnPublishCallback(
+        [](Isolate* isolate) { isolate->StackOverflow(); });
+  } else {
     DCHECK(has_pending_error());
     // Internalize ast values for later throwing the pending error.
     ast_value_factory->Internalize(isolate);
     error_details_.TransferOffThreadHandle(isolate);
-  }
-}
 
-void PendingCompilationErrorHandler::ReportErrorsAfterOffThreadFinalization(
-    Isolate* isolate, Handle<Script> script) {
-  if (stack_overflow()) {
-    isolate->StackOverflow();
-  } else {
-    DCHECK(has_pending_error());
-    // Ast values should already be internalized.
-    ThrowPendingError(isolate, script);
+    OffThreadTransferHandle<Script> transfer_script =
+        isolate->TransferHandle(script);
+    isolate->AddOnPublishCallback([this, transfer_script](Isolate* isolate) {
+      ThrowPendingError(isolate, transfer_script.ToHandle());
+    });
   }
 }
 

@@ -50,14 +50,8 @@ class PendingCompilationErrorHandler {
   // Handle errors detected during parsing.
   void ReportErrors(Isolate* isolate, Handle<Script> script,
                     AstValueFactory* ast_value_factory);
-  // Prepare errors detected during off-thread parsing, to be reported later on
-  // the main thread.
-  void PrepareErrorsOffThread(OffThreadIsolate* isolate, Handle<Script> script,
-                              AstValueFactory* ast_value_factory);
-  // Report errors detected during off-thread parsing, which were prepared
-  // off-thread during finalization by the above method.
-  void ReportErrorsAfterOffThreadFinalization(Isolate* isolate,
-                                              Handle<Script> script);
+  void ReportErrors(OffThreadIsolate* isolate, Handle<Script> script,
+                    AstValueFactory* ast_value_factory);
 
   // Handle warnings detected during compilation.
   void ReportWarnings(Isolate* isolate, Handle<Script> script);
