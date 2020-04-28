@@ -10,21 +10,15 @@
 #include "src/execution/isolate.h"
 #include "src/execution/messages.h"
 #include "src/handles/handles.h"
+#include "src/heap/off-thread-factory-inl.h"
 #include "src/objects/objects-inl.h"
 
 namespace v8 {
 namespace internal {
 
-void PendingCompilationErrorHandler::MessageDetails::TransferOffThreadHandle(
-    OffThreadIsolate* isolate) {
-  DCHECK_NE(type_, kMainThreadHandle);
-  if (type_ != kAstRawString) return;
-  arg_transfer_handle_ = isolate->TransferHandle(arg_->string());
-  type_ = kOffThreadTransferHandle;
-}
-
+template <typename LocalIsolate>
 Handle<String> PendingCompilationErrorHandler::MessageDetails::ArgumentString(
-    Isolate* isolate) const {
+    LocalIsolate* isolate) const {
   switch (type_) {
     case kAstRawString:
       return arg_->string();
@@ -34,10 +28,6 @@ Handle<String> PendingCompilationErrorHandler::MessageDetails::ArgumentString(
       return isolate->factory()
           ->NewStringFromUtf8(CStrVector(char_arg_))
           .ToHandleChecked();
-    case kMainThreadHandle:
-      return arg_handle_;
-    case kOffThreadTransferHandle:
-      return arg_transfer_handle_.ToHandle();
   }
 }
 
@@ -74,44 +64,41 @@ void PendingCompilationErrorHandler::ReportWarningAt(int start_position,
       MessageDetails(start_position, end_position, message, arg));
 }
 
-void PendingCompilationErrorHandler::ReportWarnings(Isolate* isolate,
+template <typename LocalIsolate>
+void PendingCompilationErrorHandler::ReportWarnings(LocalIsolate* isolate,
                                                     Handle<Script> script) {
   DCHECK(!has_pending_error());
 
   for (const MessageDetails& warning : warning_messages_) {
-    MessageLocation location = warning.GetLocation(script);
     Handle<String> argument = warning.ArgumentString(isolate);
-    Handle<JSMessageObject> message =
-        MessageHandler::MakeMessageObject(isolate, warning.message(), &location,
-                                          argument, Handle<FixedArray>::null());
-    message->set_error_level(v8::Isolate::kMessageWarning);
-    MessageHandler::ReportMessage(isolate, &location, message);
+    CallOnMainThread(
+        isolate,
+        [](Isolate* isolate, Handle<Script> script, Handle<String> argument,
+           const MessageDetails* warning) {
+          MessageLocation location = warning->GetLocation(script);
+
+          Handle<JSMessageObject> message = MessageHandler::MakeMessageObject(
+              isolate, warning->message(), &location, argument,
+              Handle<FixedArray>::null());
+          message->set_error_level(v8::Isolate::kMessageWarning);
+          MessageHandler::ReportMessage(isolate, &location, message);
+        },
+        isolate, script, argument, &warning);
   }
 }
 
-void PendingCompilationErrorHandler::ReportWarnings(OffThreadIsolate* isolate,
-                                                    Handle<Script> script) {
-  // Change any AstRawStrings to raw object pointers before the Ast Zone dies,
-  // re-report later on the main thread.
-  DCHECK(!has_pending_error());
-  if (!has_pending_warnings()) return;
+template void PendingCompilationErrorHandler::ReportWarnings(
+    Isolate* isolate, Handle<Script> script);
+template void PendingCompilationErrorHandler::ReportWarnings(
+    OffThreadIsolate* isolate, Handle<Script> script);
 
-  for (MessageDetails& warning : warning_messages_) {
-    warning.TransferOffThreadHandle(isolate);
-  }
-
-  OffThreadTransferHandle<Script> transfer_script =
-      isolate->TransferHandle(script);
-  isolate->AddOnPublishCallback([this, transfer_script](Isolate* isolate) {
-    ReportWarnings(isolate, transfer_script.ToHandle());
-  });
-}
-
+template <typename LocalIsolate>
 void PendingCompilationErrorHandler::ReportErrors(
-    Isolate* isolate, Handle<Script> script,
+    LocalIsolate* isolate, Handle<Script> script,
     AstValueFactory* ast_value_factory) {
   if (stack_overflow()) {
-    isolate->StackOverflow();
+    CallOnMainThread(
+        isolate, [](Isolate* isolate) { isolate->StackOverflow(); }, isolate);
   } else {
     DCHECK(has_pending_error());
     // Internalize ast values for throwing the pending error.
@@ -120,38 +107,32 @@ void PendingCompilationErrorHandler::ReportErrors(
   }
 }
 
-void PendingCompilationErrorHandler::ReportErrors(
+template void PendingCompilationErrorHandler::ReportErrors(
+    Isolate* isolate, Handle<Script> script,
+    AstValueFactory* ast_value_factory);
+template void PendingCompilationErrorHandler::ReportErrors(
     OffThreadIsolate* isolate, Handle<Script> script,
-    AstValueFactory* ast_value_factory) {
-  if (stack_overflow()) {
-    isolate->AddOnPublishCallback(
-        [](Isolate* isolate) { isolate->StackOverflow(); });
-  } else {
-    DCHECK(has_pending_error());
-    // Internalize ast values for later throwing the pending error.
-    ast_value_factory->Internalize(isolate);
-    error_details_.TransferOffThreadHandle(isolate);
+    AstValueFactory* ast_value_factory);
 
-    OffThreadTransferHandle<Script> transfer_script =
-        isolate->TransferHandle(script);
-    isolate->AddOnPublishCallback([this, transfer_script](Isolate* isolate) {
-      ThrowPendingError(isolate, transfer_script.ToHandle());
-    });
-  }
-}
-
-void PendingCompilationErrorHandler::ThrowPendingError(Isolate* isolate,
+template <typename LocalIsolate>
+void PendingCompilationErrorHandler::ThrowPendingError(LocalIsolate* isolate,
                                                        Handle<Script> script) {
   if (!has_pending_error_) return;
 
-  MessageLocation location = error_details_.GetLocation(script);
   Handle<String> argument = error_details_.ArgumentString(isolate);
-  isolate->debug()->OnCompileError(script);
+  CallOnMainThread(
+      isolate,
+      [](Isolate* isolate, Handle<Script> script, Handle<String> argument,
+         MessageDetails* error_details) {
+        MessageLocation location = error_details->GetLocation(script);
+        isolate->debug()->OnCompileError(script);
 
-  Factory* factory = isolate->factory();
-  Handle<JSObject> error =
-      factory->NewSyntaxError(error_details_.message(), argument);
-  isolate->ThrowAt(error, &location);
+        Factory* factory = isolate->factory();
+        Handle<JSObject> error =
+            factory->NewSyntaxError(error_details->message(), argument);
+        isolate->ThrowAt(error, &location);
+      },
+      isolate, script, argument, &error_details_);
 }
 
 Handle<String> PendingCompilationErrorHandler::FormatErrorMessageForTest(

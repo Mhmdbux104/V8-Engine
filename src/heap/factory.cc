@@ -587,36 +587,6 @@ MaybeHandle<String> Factory::NewStringFromOneByte(
   return result;
 }
 
-MaybeHandle<String> Factory::NewStringFromUtf8(const Vector<const char>& string,
-                                               AllocationType allocation) {
-  Vector<const uint8_t> utf8_data = Vector<const uint8_t>::cast(string);
-  Utf8Decoder decoder(utf8_data);
-
-  if (decoder.utf16_length() == 0) return empty_string();
-
-  if (decoder.is_one_byte()) {
-    // Allocate string.
-    Handle<SeqOneByteString> result;
-    ASSIGN_RETURN_ON_EXCEPTION(
-        isolate(), result,
-        NewRawOneByteString(decoder.utf16_length(), allocation), String);
-
-    DisallowHeapAllocation no_gc;
-    decoder.Decode(result->GetChars(no_gc), utf8_data);
-    return result;
-  }
-
-  // Allocate string.
-  Handle<SeqTwoByteString> result;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate(), result,
-      NewRawTwoByteString(decoder.utf16_length(), allocation), String);
-
-  DisallowHeapAllocation no_gc;
-  decoder.Decode(result->GetChars(no_gc), utf8_data);
-  return result;
-}
-
 MaybeHandle<String> Factory::NewStringFromUtf8SubString(
     Handle<SeqOneByteString> str, int begin, int length,
     AllocationType allocation) {

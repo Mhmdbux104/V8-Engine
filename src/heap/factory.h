@@ -244,12 +244,6 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
         .ToHandleChecked();
   }
 
-  // UTF8 strings are pretenured when used for regexp literal patterns and
-  // flags in the parser.
-  V8_WARN_UNUSED_RESULT MaybeHandle<String> NewStringFromUtf8(
-      const Vector<const char>& str,
-      AllocationType allocation = AllocationType::kYoung);
-
   V8_WARN_UNUSED_RESULT MaybeHandle<String> NewStringFromUtf8SubString(
       Handle<SeqOneByteString> str, int begin, int end,
       AllocationType allocation = AllocationType::kYoung);

@@ -127,7 +127,7 @@ void OffThreadIsolate::Publish(Isolate* isolate) {
   heap()->Publish(isolate->heap());
 
   for (auto&& callback : on_publish_callbacks_) {
-    callback(isolate);
+    callback.call(isolate);
   }
 }
 

@@ -30,6 +30,7 @@
 #include "src/execution/frames-inl.h"
 #include "src/execution/isolate-inl.h"
 #include "src/execution/isolate.h"
+#include "src/execution/off-thread-isolate.h"
 #include "src/execution/runtime-profiler.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/handles/maybe-handles.h"
@@ -425,15 +426,6 @@ void InstallInterpreterTrampolineCopy(Isolate* isolate,
                                    script_name, line_num, column_num));
 }
 
-void InstallInterpreterTrampolineCopy(OffThreadIsolate* isolate,
-                                      Handle<SharedFunctionInfo> shared_info) {
-  OffThreadTransferHandle<SharedFunctionInfo> transfer_shared_info =
-      isolate->TransferHandle(shared_info);
-  isolate->AddOnPublishCallback([transfer_shared_info](Isolate* isolate) {
-    InstallInterpreterTrampolineCopy(isolate, transfer_shared_info.ToHandle());
-  });
-}
-
 void InstallCoverageInfo(Isolate* isolate, Handle<SharedFunctionInfo> shared,
                          Handle<CoverageInfo> coverage_info) {
   DCHECK(isolate->is_block_code_coverage());
@@ -471,7 +463,8 @@ void InstallUnoptimizedCode(UnoptimizedCompilationInfo* compilation_info,
 
     shared_info->set_bytecode_array(*compilation_info->bytecode_array());
     if (FLAG_interpreted_frames_native_stack) {
-      InstallInterpreterTrampolineCopy(isolate, shared_info);
+      CallOnMainThread(isolate, InstallInterpreterTrampolineCopy, isolate,
+                       shared_info);
     }
 
     Handle<FeedbackMetadata> feedback_metadata = FeedbackMetadata::New(
@@ -513,21 +506,6 @@ void LogUnoptimizedCompilation(Isolate* isolate,
   RecordUnoptimizedCompilationStats(isolate, shared_info);
 }
 
-void LogUnoptimizedCompilation(OffThreadIsolate* isolate,
-                               Handle<SharedFunctionInfo> shared_info,
-                               UnoptimizedCompileFlags flags,
-                               base::TimeDelta time_taken_to_execute,
-                               base::TimeDelta time_taken_to_finalize) {
-  OffThreadTransferHandle<SharedFunctionInfo> transfer_shared =
-      isolate->TransferHandle(shared_info);
-  isolate->AddOnPublishCallback([transfer_shared, flags, time_taken_to_execute,
-                                 time_taken_to_finalize](Isolate* isolate) {
-    Handle<SharedFunctionInfo> shared_info = transfer_shared.ToHandle();
-    LogUnoptimizedCompilation(isolate, shared_info, flags,
-                              time_taken_to_execute, time_taken_to_finalize);
-  });
-}
-
 template <typename LocalIsolate>
 void EnsureSharedFunctionInfosArrayOnScript(Handle<Script> script,
                                             ParseInfo* parse_info,
@@ -560,22 +538,6 @@ void SetSharedFunctionFlagsFromLiteral(FunctionLiteral* literal,
       literal->has_static_private_methods_or_accessors());
 }
 
-void EnsureSourcePositionsAvailable(Isolate* isolate,
-                                    Handle<SharedFunctionInfo> shared_info) {
-  if (isolate->NeedsDetailedOptimizedCodeLineInfo()) {
-    SharedFunctionInfo::EnsureSourcePositionsAvailable(isolate, shared_info);
-  }
-}
-
-void EnsureSourcePositionsAvailable(OffThreadIsolate* isolate,
-                                    Handle<SharedFunctionInfo> shared_info) {
-  OffThreadTransferHandle<SharedFunctionInfo> transfer_shared_info =
-      isolate->TransferHandle(shared_info);
-  isolate->AddOnPublishCallback([transfer_shared_info](Isolate* isolate) {
-    EnsureSourcePositionsAvailable(isolate, transfer_shared_info.ToHandle());
-  });
-}
-
 template <typename LocalIsolate>
 CompilationJob::Status FinalizeUnoptimizedCompilationJob(
     UnoptimizedCompilationJob* job, Handle<SharedFunctionInfo> shared_info,
@@ -593,12 +555,20 @@ CompilationJob::Status FinalizeUnoptimizedCompilationJob(
     // missing source positions (for instance by enabling the cpu profiler). So
     // force source position collection now in that case.
     if (!compilation_info->flags().collect_source_positions()) {
-      EnsureSourcePositionsAvailable(isolate, shared_info);
+      CallOnMainThread(
+          isolate,
+          [](Isolate* isolate, Handle<SharedFunctionInfo> shared_info) {
+            if (isolate->NeedsDetailedOptimizedCodeLineInfo()) {
+              SharedFunctionInfo::EnsureSourcePositionsAvailable(isolate,
+                                                                 shared_info);
+            }
+          },
+          isolate, shared_info);
     }
 
-    LogUnoptimizedCompilation(isolate, shared_info, compilation_info->flags(),
-                              job->time_taken_to_execute(),
-                              job->time_taken_to_finalize());
+    CallOnMainThread(isolate, LogUnoptimizedCompilation, isolate, shared_info,
+                     compilation_info->flags(), job->time_taken_to_execute(),
+                     job->time_taken_to_finalize());
   }
   return status;
 }
@@ -1420,11 +1390,11 @@ void BackgroundCompileTask::Run() {
       isolate, isolate->factory()->empty_string(), kNullMaybeHandle,
       ScriptOriginOptions(), NOT_NATIVES_CODE);
   // Register the fix-up already so that it happens in the right order.
-  isolate->AddOnPublishCallback([this](Isolate* isolate) {
-    FixUpOffThreadAllocatedScript(isolate, script_.ToHandle(), *source_,
-                                  *script_details_, *origin_options_,
-                                  *natives_);
-  });
+  isolate->AddOnPublishCallback(
+      [](BackgroundCompileTask* task, Isolate* isolate) {
+        task->FixUpCompileScriptParameters(isolate);
+      },
+      this, isolate);
 
   MaybeHandle<SharedFunctionInfo> maybe_result;
   if (info_->literal() != nullptr) {
@@ -1459,6 +1429,11 @@ void BackgroundCompileTask::Run() {
   info_.reset();
   outer_function_job_.reset();
   inner_function_jobs_.clear();
+}
+
+void BackgroundCompileTask::FixUpCompileScriptParameters(Isolate* isolate) {
+  FixUpOffThreadAllocatedScript(isolate, script_.ToHandle(), *source_,
+                                *script_details_, *origin_options_, *natives_);
 }
 
 // ----------------------------------------------------------------------------

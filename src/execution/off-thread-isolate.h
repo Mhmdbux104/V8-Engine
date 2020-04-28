@@ -57,6 +57,9 @@ class OffThreadTransferMaybeHandle : public OffThreadTransferHandleBase {
   }
 };
 
+template <typename T, typename Enable = void>
+struct OffThreadTransferTraits;
+
 // HiddenOffThreadFactory parallels Isolate's HiddenFactory
 class V8_EXPORT_PRIVATE HiddenOffThreadFactory : private OffThreadFactory {
  public:
@@ -74,6 +77,16 @@ class V8_EXPORT_PRIVATE OffThreadIsolate final
     : private HiddenOffThreadFactory {
  public:
   using HandleScopeType = OffThreadHandleScope;
+
+  template <typename... Args>
+  using PublishFunction =
+      void(typename OffThreadTransferTraits<
+           typename std::decay<Args>::type>::MainThreadType...);
+
+  template <typename... Args>
+  using PublishFunctionArgTransferTuple =
+      std::tuple<typename OffThreadTransferTraits<
+          typename std::decay<Args>::type>::TransferType...>;
 
   explicit OffThreadIsolate(Isolate* isolate, Zone* zone);
   ~OffThreadIsolate();
@@ -99,14 +112,15 @@ class V8_EXPORT_PRIVATE OffThreadIsolate final
   void Publish(Isolate* isolate);
 
   // Register a callback that will be called, with the Isolate, after Publish
-  // completes. These callbacks will be called in the order they are added.
-  void AddOnPublishCallback(std::function<void(Isolate*)> callback) {
-    // TODO(leszeks): It's too easy to pass a closure that closes over an
-    // off-thread handle. If this becomes too problematic, we could change this
-    // into macro magic that works somewhat like std::bind, but transforms
-    // Handles into OffThreadTransferHandles.
-    on_publish_callbacks_.push_back(callback);
+  // completes. These callbacks will be called with the passed in arguments,
+  // transferring them from off-thread to main-thread as defined by
+  // OffThreadTransferTraits, in the order they are added.
+  template <typename... Args>
+  void AddOnPublishCallback(PublishFunction<Args...>* func, Args... args) {
+    on_publish_callbacks_.push_back(PublishCallback::Make(this, func, args...));
   }
+
+  bool has_pending_exception() const { return false; }
 
   template <typename T>
   Handle<T> Throw(Handle<Object> exception) {
@@ -156,6 +170,58 @@ class V8_EXPORT_PRIVATE OffThreadIsolate final
   ThreadId thread_id() { return thread_id_; }
 
  private:
+  // The PublishCallback wraps a function and arguments to it, converting those
+  // arguments into their transfer type (as defined by OffThreadTransferTraits),
+  // all in a malloced tuple. The function, arguments tuple, and a deleter for
+  // it, are all type-erased for storage, to avoid virtual call overheads and to
+  // allow the callbacks objects to be stored by value.
+  class PublishCallback {
+   public:
+    template <typename... Args>
+    static PublishCallback Make(OffThreadIsolate* isolate,
+                                PublishFunction<Args...>* func,
+                                Args... args) noexcept {
+      struct Data {
+        PublishFunction<Args...>* func;
+        PublishFunctionArgTransferTuple<Args...> tuple;
+      };
+
+      return PublishCallback(
+          [](Isolate* isolate, void* p) {
+            Data* data = reinterpret_cast<Data*>(p);
+
+            CallPublishFunction<Args...>(
+                isolate, data->func, data->tuple,
+                std::make_index_sequence<sizeof...(Args)>());
+          },
+          [](void* p) { delete reinterpret_cast<Data*>(p); },
+          new Data{
+              func,
+              PublishFunctionArgTransferTuple<Args...>(
+                  OffThreadTransferTraits<typename std::decay<Args>::type>::
+                      TransferFromOffThread(isolate, args)...)});
+    }
+
+    void call(Isolate* isolate) { func_(isolate, data_.get()); }
+
+   private:
+    PublishCallback(void (*func)(Isolate*, void*), void (*deleter)(void*),
+                    void* data)
+        : func_(func), data_(data, deleter) {}
+
+    template <typename... Args, std::size_t... I>
+    static void CallPublishFunction(
+        Isolate* isolate, PublishFunction<Args...>* func,
+        const PublishFunctionArgTransferTuple<Args...>& t,
+        std::index_sequence<I...>) {
+      func(OffThreadTransferTraits<typename std::decay<Args>::type>::
+               TransferToMainThread(isolate, std::get<I>(t))...);
+    }
+
+    void (*func_)(Isolate*, void*);
+    std::unique_ptr<void, void (*)(void*)> data_;
+  };
+
   friend class v8::internal::OffThreadFactory;
 
   OffThreadTransferHandleStorage* AddTransferHandleStorage(HandleBase handle);
@@ -172,8 +238,85 @@ class V8_EXPORT_PRIVATE OffThreadIsolate final
   std::unique_ptr<OffThreadTransferHandleStorage>
       off_thread_transfer_handles_head_;
 
-  std::vector<std::function<void(Isolate*)>> on_publish_callbacks_;
+  std::vector<PublishCallback> on_publish_callbacks_;
 };
+
+// This is a neat hack -- OffThreadIsolate* arguments get converted into
+// Isolate* arguments, allowing the caller to mark where the Isolate* argument
+// is with an OffThreadIsolate*.
+template <>
+struct OffThreadTransferTraits<OffThreadIsolate*> {
+  using OffThreadType = OffThreadIsolate*;
+  using TransferType = OffThreadIsolate*;
+  using MainThreadType = Isolate*;
+  static TransferType TransferFromOffThread(OffThreadIsolate* isolate,
+                                            OffThreadType value) {
+    DCHECK_EQ(isolate, value);
+    return isolate;
+  }
+  static MainThreadType TransferToMainThread(Isolate* isolate, TransferType) {
+    return isolate;
+  }
+};
+
+// Off-thread Handles get converted to main-thread Handles via
+// OffThreadTransferHandle.
+template <typename T>
+struct OffThreadTransferTraits<Handle<T>> {
+  using OffThreadType = Handle<T>;
+  using TransferType = OffThreadTransferHandle<T>;
+  using MainThreadType = Handle<T>;
+  static TransferType TransferFromOffThread(OffThreadIsolate* isolate,
+                                            OffThreadType value) {
+    return isolate->TransferHandle(value);
+  }
+  static MainThreadType TransferToMainThread(Isolate* isolate,
+                                             TransferType value) {
+    return value.ToHandle();
+  }
+};
+
+template <typename T>
+struct PrimitiveOffThreadTransferTraits {
+  static_assert(std::is_same<T, typename std::decay<T>::type>::value,
+                "OffThreadTransferTraits should be passed a decayed type (use "
+                "std::decay)");
+  using OffThreadType = T;
+  using TransferType = T;
+  using MainThreadType = T;
+  static TransferType TransferFromOffThread(OffThreadIsolate* isolate,
+                                            OffThreadType value) {
+    return value;
+  }
+  static MainThreadType TransferToMainThread(Isolate* isolate,
+                                             TransferType value) {
+    return value;
+  }
+};
+
+template <>
+struct OffThreadTransferTraits<class UnoptimizedCompileFlags>
+    : public PrimitiveOffThreadTransferTraits<UnoptimizedCompileFlags> {};
+template <>
+struct OffThreadTransferTraits<base::TimeDelta>
+    : public PrimitiveOffThreadTransferTraits<base::TimeDelta> {};
+template <typename T>
+struct OffThreadTransferTraits<T*>
+    : public PrimitiveOffThreadTransferTraits<T*> {};
+
+template <typename... Args>
+void CallOnMainThread(OffThreadIsolate* isolate,
+                      OffThreadIsolate::PublishFunction<Args...>* func,
+                      Args... args) noexcept {
+  isolate->AddOnPublishCallback(func, args...);
+}
+
+template <typename... Args>
+void CallOnMainThread(Isolate* isolate,
+                      OffThreadIsolate::PublishFunction<Args...>* func,
+                      Args... args) noexcept {
+  func(args...);
+}
 
 }  // namespace internal
 }  // namespace v8

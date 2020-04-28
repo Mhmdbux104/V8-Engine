@@ -142,6 +142,12 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) FactoryBase {
 
   Handle<CoverageInfo> NewCoverageInfo(const ZoneVector<SourceRange>& slots);
 
+  // UTF8 strings are pretenured when used for regexp literal patterns and
+  // flags in the parser.
+  V8_WARN_UNUSED_RESULT MaybeHandle<String> NewStringFromUtf8(
+      const Vector<const char>& str,
+      AllocationType allocation = AllocationType::kYoung);
+
   Handle<SeqOneByteString> NewOneByteInternalizedString(
       const Vector<const uint8_t>& str, uint32_t hash_field);
   Handle<SeqTwoByteString> NewTwoByteInternalizedString(

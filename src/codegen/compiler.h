@@ -401,6 +401,8 @@ class V8_EXPORT_PRIVATE BackgroundCompileTask {
     natives_.emplace(natives);
   }
 
+  void FixUpCompileScriptParameters(Isolate* isolate);
+
   ParseInfo* info() {
     DCHECK_NOT_NULL(info_);
     return info_.get();

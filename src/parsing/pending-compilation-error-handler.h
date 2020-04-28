@@ -48,14 +48,13 @@ class PendingCompilationErrorHandler {
   bool has_pending_warnings() const { return !warning_messages_.empty(); }
 
   // Handle errors detected during parsing.
-  void ReportErrors(Isolate* isolate, Handle<Script> script,
-                    AstValueFactory* ast_value_factory);
-  void ReportErrors(OffThreadIsolate* isolate, Handle<Script> script,
+  template <typename LocalIsolate>
+  void ReportErrors(LocalIsolate* isolate, Handle<Script> script,
                     AstValueFactory* ast_value_factory);
 
   // Handle warnings detected during compilation.
-  void ReportWarnings(Isolate* isolate, Handle<Script> script);
-  void ReportWarnings(OffThreadIsolate* isolate, Handle<Script> script);
+  template <typename LocalIsolate>
+  void ReportWarnings(LocalIsolate* isolate, Handle<Script> script);
 
   V8_EXPORT_PRIVATE Handle<String> FormatErrorMessageForTest(
       Isolate* isolate) const;
@@ -96,22 +95,13 @@ class PendingCompilationErrorHandler {
           char_arg_(char_arg),
           type_(char_arg_ ? kConstCharString : kNone) {}
 
-    Handle<String> ArgumentString(Isolate* isolate) const;
+    template <typename LocalIsolate>
+    Handle<String> ArgumentString(LocalIsolate* isolate) const;
     MessageLocation GetLocation(Handle<Script> script) const;
     MessageTemplate message() const { return message_; }
 
-    // After off-thread finalization, the Ast Zone will be deleted, so before
-    // that happens we have to transfer any string handles.
-    void TransferOffThreadHandle(OffThreadIsolate* isolate);
-
    private:
-    enum Type {
-      kNone,
-      kAstRawString,
-      kConstCharString,
-      kOffThreadTransferHandle,
-      kMainThreadHandle
-    };
+    enum Type { kNone, kAstRawString, kConstCharString };
 
     int start_position_;
     int end_position_;
@@ -119,13 +109,12 @@ class PendingCompilationErrorHandler {
     union {
       const AstRawString* arg_;
       const char* char_arg_;
-      OffThreadTransferHandle<String> arg_transfer_handle_;
-      Handle<String> arg_handle_;
     };
     Type type_;
   };
 
-  void ThrowPendingError(Isolate* isolate, Handle<Script> script);
+  template <typename LocalIsolate>
+  void ThrowPendingError(LocalIsolate* isolate, Handle<Script> script);
 
   bool has_pending_error_;
   bool stack_overflow_;
