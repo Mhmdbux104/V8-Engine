@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b88040d3_84062966",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-29T19:34:54Z",
+      "side": 1,
+      "message": "Could we phrase that in a general way so that it doesn\u0027t mention Node.js as I guess this could be useful to other V8 embedders as well.",
+      "range": {
+        "startLine": 154,
+        "startChar": 8,
+        "endLine": 154,
+        "endChar": 12
+      },
+      "revId": "8500d92a3c05adb43efee03b0763192e3ce30d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
