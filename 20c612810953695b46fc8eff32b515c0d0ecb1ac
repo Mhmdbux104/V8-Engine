@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbddc0ce_88d4a12d",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 23
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-04-29T11:12:10Z",
+      "side": 1,
+      "message": "Lets set the symbol on rejectElement here.\n\n  SetPropertyStrict(\n              context, rejectElement, kPromiseForwardingHandlerSymbol,\n              True);",
+      "revId": "20c612810953695b46fc8eff32b515c0d0ecb1ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
