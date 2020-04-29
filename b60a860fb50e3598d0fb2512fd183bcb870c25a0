@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f03b68da_ea445286",
+        "filename": "src/inspector/string-util.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2020-04-29T08:25:30Z",
+      "side": 1,
+      "message": "I think the treatment of \u0027\u003d\u0027 is problematic, maybe.\nbase64 allows it only as \u0027\u003d\u0027 or \u0027\u003d\u003d\u0027 at the very end,\nbut if it appears anywhere else it\u0027s not cool.\n\nBut this looks to me that if it were at base64[i+1]\nwe\u0027d allow it, since DecodeByte returns npos\nbut doesn\u0027t actually modify success to false.\n\nPerhaps \u0027\u003d\u0027 needs to be treated special, e.g. really only\nallow it if it\u0027s at base64.length - 1 or\nboth at length - 1 and length - 2?",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 50
+      },
+      "revId": "b60a860fb50e3598d0fb2512fd183bcb870c25a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d417f0f1_a68f1fe4",
+        "filename": "src/inspector/string-util.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1280850
+      },
+      "writtenOn": "2020-04-29T08:25:30Z",
+      "side": 1,
+      "message": "Perhaps the comment may be out of date now that your\u0027e implementing it?",
+      "range": {
+        "startLine": 45,
+        "startChar": 14,
+        "endLine": 46,
+        "endChar": 64
+      },
+      "revId": "b60a860fb50e3598d0fb2512fd183bcb870c25a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
