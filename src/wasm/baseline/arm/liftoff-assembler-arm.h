@@ -572,13 +572,7 @@ inline void AtomicOp32(
     void (Assembler::*load)(Register, Register, Condition),
     void (Assembler::*store)(Register, Register, Register, Condition),
     void (*op)(LiftoffAssembler*, Register, Register, Register)) {
-  UseScratchRegisterScope temps(lasm);
-  Register actual_addr = liftoff::CalculateActualAddress(
-      lasm, &temps, dst_addr, offset_reg, offset_imm);
-  Register store_result =
-      temps.CanAcquire()
-          ? temps.Acquire()
-          : pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
+  Register store_result = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
 
   // Allocate an additional {temp} register to hold the result that should be
   // stored to memory. Note that {temp} and {store_result} are not allowed to be
@@ -587,9 +581,15 @@ inline void AtomicOp32(
 
   // Make sure that {result} is unique.
   Register result_reg = result.gp();
-  if (result_reg == value.gp() || result_reg == actual_addr) {
+  if (result_reg == value.gp() || result_reg == dst_addr ||
+      result_reg == offset_reg) {
     result_reg = __ GetUnusedRegister(kGpReg, pinned).gp();
   }
+
+  UseScratchRegisterScope temps(lasm);
+  Register actual_addr = liftoff::CalculateActualAddress(
+      lasm, &temps, dst_addr, offset_reg, offset_imm);
+
   __ dmb(ISH);
   Label retry;
   __ bind(&retry);
@@ -952,6 +952,10 @@ void LiftoffAssembler::Move(DoubleRegister dst, DoubleRegister src,
 }
 
 void LiftoffAssembler::Spill(int offset, LiftoffRegister reg, ValueType type) {
+#ifdef DEBUG
+  UseScratchRegisterScope temps(this);
+  DCHECK(temps.CanAcquire());
+#endif
   RecordUsedSpillOffset(offset);
   MemOperand dst = liftoff::GetStackSlot(offset);
   switch (type.kind()) {
