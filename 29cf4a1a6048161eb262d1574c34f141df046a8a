@@ -101,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "9e41c9f3_fe750acb",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 4429,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-29T12:42:26Z",
+      "side": 1,
+      "message": "Looks like the whole MigrateSlowToFast thing is outdated, so I don\u0027t want to add an unnecessary call here. Instead I added a DCHECK that the promise_fun is in fast mode after installing Promise.any.",
+      "parentUuid": "ddd973b0_93289f85",
+      "revId": "29cf4a1a6048161eb262d1574c34f141df046a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24e4032f_3fae50cb",
         "filename": "src/objects/js-aggregate-error.tq",
         "patchSetId": 21
