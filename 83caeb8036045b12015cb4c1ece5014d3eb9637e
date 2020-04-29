@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "47990893_a4ab6515",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-29T16:00:14Z",
+      "side": 1,
+      "message": "See other.",
+      "parentUuid": "03468bc4_aa2f17bc",
+      "revId": "83caeb8036045b12015cb4c1ece5014d3eb9637e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd93fc2f_404c9328",
         "filename": "test/wasm-api-tests/callbacks.cc",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "83caeb8036045b12015cb4c1ece5014d3eb9637e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6028af5f_a9391a54",
+        "filename": "test/wasm-api-tests/callbacks.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-29T16:00:14Z",
+      "side": 1,
+      "message": "We are (still) a little paranoid about API calls such as {GarbageCollectionForTesting} or window.gc() from JS and require that users pass --expose-gc to make them work.\n\nwasm is v8 internal, so it is allowed to directly call GC without setting that flag. I am assuming here that you don\u0027t want to pass --expose-gc for the uses that I changed.\n\nPlease lmk if you think it should be different.",
+      "parentUuid": "fd93fc2f_404c9328",
+      "range": {
+        "startLine": 33,
+        "startChar": 19,
+        "endLine": 33,
+        "endChar": 43
+      },
+      "revId": "83caeb8036045b12015cb4c1ece5014d3eb9637e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
