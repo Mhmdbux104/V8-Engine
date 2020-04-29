@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03468bc4_aa2f17bc",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-04-29T15:45:07Z",
+      "side": 1,
+      "message": "same as below.",
+      "revId": "83caeb8036045b12015cb4c1ece5014d3eb9637e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd93fc2f_404c9328",
+        "filename": "test/wasm-api-tests/callbacks.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-04-29T15:45:07Z",
+      "side": 1,
+      "message": "Nit: Is there a reason why we cannot just call {GarbageCollectionForTesting} here? Maybe with all the parameters here it would be nicer to just call that function. An alternative would be a PreciseCollectAllGarbageForTesting function.",
+      "range": {
+        "startLine": 33,
+        "startChar": 19,
+        "endLine": 33,
+        "endChar": 43
+      },
+      "revId": "83caeb8036045b12015cb4c1ece5014d3eb9637e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
