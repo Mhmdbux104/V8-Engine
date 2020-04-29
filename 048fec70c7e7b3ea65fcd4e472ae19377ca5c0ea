@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63ac58d0_46d5cb88",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10362,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-29T09:36:18Z",
+      "side": 1,
+      "message": "This DCHECK is redundant. It already happens in the cast below.\nIf you keep the DCHECK in the ref() method, then I am Ok with also keeping it here, for symmetry.",
+      "revId": "048fec70c7e7b3ea65fcd4e472ae19377ca5c0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "822ab1ce_80bbd0d4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10387,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-29T09:36:18Z",
+      "side": 1,
+      "message": "This cast does nothing.\nYou could make it a cast to i::JSReceiver, to ensure that this is a proper JS object.\nThe DCHECK(!IsByteArray()) would be redundant then, because a ByteArray is not a JSReceiver.",
+      "range": {
+        "startLine": 10387,
+        "startChar": 27,
+        "endLine": 10387,
+        "endChar": 53
+      },
+      "revId": "048fec70c7e7b3ea65fcd4e472ae19377ca5c0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be628c0d_b613bc0f",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3032,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-29T09:36:18Z",
+      "side": 1,
+      "message": "Similarly to above, you could make this a bit scricter:\nDCHECK(value_type \u003d\u003d 6 ? ref-\u003eIsJSReceiver() : reg-\u003eIsByteArray());",
+      "revId": "048fec70c7e7b3ea65fcd4e472ae19377ca5c0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
