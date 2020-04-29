@@ -6,12 +6,94 @@
 
 #include <cinttypes>
 #include <cmath>
+#include <cstddef>
 
 #include "src/base/platform/platform.h"
 #include "src/inspector/protocol/Protocol.h"
 #include "src/numbers/conversions.h"
 
 namespace v8_inspector {
+
+namespace protocol {
+namespace {
+std::pair<uint8_t, uint8_t> SplitByte(uint8_t byte, uint8_t split) {
+  return {byte >> split, (byte & ((1 << split) - 1)) << (6 - split)};
+}
+
+size_t DecodeByte(char byte, bool* success) {
+  if ('A' <= byte && byte <= 'Z') return byte - 'A';
+  if ('a' <= byte && byte <= 'z') return byte - 'a' + 26;
+  if ('0' <= byte && byte <= '9') return byte - '0' + 26 + 26;
+  if (byte == '+') return 62;
+  if (byte == '/') return 63;
+  if (byte == '=') return std::string::npos;
+  *success = false;
+  return std::string::npos;
+}
+}  // namespace
+
+String Binary::toBase64() const {
+  const char* table =
+      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  if (size() == 0) return {};
+  std::basic_string<UChar> result;
+  result.reserve(4 * ((size() + 2) / 3));
+  uint8_t last = 0;
+  for (size_t n = 0; n < size();) {
+    auto split = SplitByte((*bytes_)[n], 2 + 2 * (n % 3));
+    result.push_back(table[split.first | last]);
+
+    ++n;
+    if (n < size() && n % 3 == 0) {
+      result.push_back(table[split.second]);
+      last = 0;
+    } else {
+      last = split.second;
+    }
+  }
+  result.push_back(table[last]);
+  while (result.size() % 4 > 0) result.push_back('=');
+  return String16(std::move(result));
+}
+
+/* static */
+Binary Binary::fromBase64(const String& base64, bool* success) {
+  *success = true;
+  if (base64.isEmpty()) return Binary::fromSpan(nullptr, 0);
+  // Fail if the length is invalid or decoding would overflow.
+  if (base64.length() % 4 != 0 || base64.length() + 4 < base64.length()) {
+    *success = false;
+    return Binary::fromSpan(nullptr, 0);
+  }
+  std::vector<uint8_t> result;
+  result.reserve(3 * base64.length() / 4);
+
+  // Iterate groups of four
+  for (size_t i = 0; i < base64.length(); i += 4) {
+    size_t a = DecodeByte(base64[i + 0], success);
+    size_t b = DecodeByte(base64[i + 1], success);
+    size_t c = DecodeByte(base64[i + 2], success);
+    size_t d = DecodeByte(base64[i + 3], success);
+
+    // Check if group is valid
+    if (!*success ||                // Invalid byte in one of the four positions
+        a == std::string::npos ||   // Invalid padding in the first position
+        b == std::string::npos ||   // Invalid padding in the second position
+        (c == std::string::npos &&  // Invalid padding in only the third
+         d != std::string::npos) ||  // position
+        (i + 4 < base64.length() &&  // Invalid padding in non-final group
+         (c == std::string::npos || d == std::string::npos))) {
+      *success = false;
+      return Binary::fromSpan(nullptr, 0);
+    }
+
+    result.push_back((a << 2) | (b >> 4));
+    if (c != std::string::npos) result.push_back((0xFF & (b << 4)) | (c >> 2));
+    if (d != std::string::npos) result.push_back((0xFF & (c << 6)) | d);
+  }
+  return Binary(std::make_shared<std::vector<uint8_t>>(std::move(result)));
+}
+}  // namespace protocol
 
 v8::Local<v8::String> toV8String(v8::Isolate* isolate, const String16& string) {
   if (string.isEmpty()) return v8::String::Empty(isolate);
