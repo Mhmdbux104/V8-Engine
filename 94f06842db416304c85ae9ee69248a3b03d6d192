@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8f33b43_bcf451a1",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-29T19:55:06Z",
+      "side": 1,
+      "message": "nit: std::make_unique\n\nI think we could also persist the bigger things like Marker or Sweeper throughout the lifetime of Heap.",
+      "range": {
+        "startLine": 81,
+        "startChar": 10,
+        "endLine": 81,
+        "endChar": 15
+      },
+      "revId": "94f06842db416304c85ae9ee69248a3b03d6d192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bb65bd0_005104a3",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-29T19:55:06Z",
+      "side": 1,
+      "message": "Why flush after advancing marking?",
+      "range": {
+        "startLine": 75,
+        "startChar": 20,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "94f06842db416304c85ae9ee69248a3b03d6d192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "367fc29e_cb36913d",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-29T19:55:06Z",
+      "side": 1,
+      "message": "I think we can inline this as there will not be any other calls from the marker.",
+      "range": {
+        "startLine": 98,
+        "startChar": 13,
+        "endLine": 98,
+        "endChar": 29
+      },
+      "revId": "94f06842db416304c85ae9ee69248a3b03d6d192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5e9618e_bd8a5a8a",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-29T19:55:06Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 102,
+        "startChar": 13,
+        "endLine": 102,
+        "endChar": 33
+      },
+      "revId": "94f06842db416304c85ae9ee69248a3b03d6d192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beb5630b_229e2cb8",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-29T19:55:06Z",
+      "side": 1,
+      "message": "Why private virtual? I guess you want the JS version to somehow override this. Wouldn\u0027t it be easier if we pass the visitor on construction?\n\nHave you thought how the integration would look like, e.g., how would the C++/JS marker make progress? E.g., would we have 2 AdvanceTracing calls for now?",
+      "range": {
+        "startLine": 95,
+        "startChar": 42,
+        "endLine": 95,
+        "endChar": 62
+      },
+      "revId": "94f06842db416304c85ae9ee69248a3b03d6d192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28085082_294f946b",
+        "filename": "src/heap/cppgc/marking-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-29T19:55:06Z",
+      "side": 1,
+      "message": "Can we separate out the StackVisitor implementation into a StackMarkingVisitor.",
+      "range": {
+        "startLine": 115,
+        "startChar": 21,
+        "endLine": 115,
+        "endChar": 33
+      },
+      "revId": "94f06842db416304c85ae9ee69248a3b03d6d192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f10615ac_a0bdc4c0",
+        "filename": "src/heap/cppgc/marking-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-29T19:55:06Z",
+      "side": 1,
+      "message": "There\u0027s no dependency on the bloom filter for correctness. We could already scan the body here.",
+      "range": {
+        "startLine": 123,
+        "startChar": 37,
+        "endLine": 123,
+        "endChar": 42
+      },
+      "revId": "94f06842db416304c85ae9ee69248a3b03d6d192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
