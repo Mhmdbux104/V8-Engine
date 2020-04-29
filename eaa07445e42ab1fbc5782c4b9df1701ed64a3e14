@@ -52,6 +52,24 @@
       "revId": "eaa07445e42ab1fbc5782c4b9df1701ed64a3e14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "822ffb02_82f484cc",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-29T13:52:03Z",
+      "side": 0,
+      "message": "Understood the idea after offline discussion. LGTM.",
+      "parentUuid": "3898e954_78ef16e3",
+      "revId": "eaa07445e42ab1fbc5782c4b9df1701ed64a3e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
