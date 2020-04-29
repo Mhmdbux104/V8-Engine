@@ -34,6 +34,24 @@
       "revId": "eaa07445e42ab1fbc5782c4b9df1701ed64a3e14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3898e954_78ef16e3",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-29T12:06:18Z",
+      "side": 0,
+      "message": "Is there a semantical difference? It seems like LiftoffRegList::set also adds both registers in a pair.\nSetting it in {SpillRegister} splits the use of this field across the two methods. Before, it was exclusively used in {GetNextSpillReg}.\nIf we really need to do this change, then I would propose to inline {GetNextSpillReg} into {SpillRegister}, which is the only call site anyway. It would all be in a single function again then, making it easier to understand how this field is being used.",
+      "parentUuid": "84acf341_b2bb4193",
+      "revId": "eaa07445e42ab1fbc5782c4b9df1701ed64a3e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
