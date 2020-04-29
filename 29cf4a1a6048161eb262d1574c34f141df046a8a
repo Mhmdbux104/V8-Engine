@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "6b40f9c9_2cb244b4",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 4397,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-29T07:51:10Z",
+      "side": 1,
+      "message": "Yes, AggregateError has \"message\" and \"stack\" like normal errors.",
+      "parentUuid": "39dc5fb5_5623c2e9",
+      "revId": "29cf4a1a6048161eb262d1574c34f141df046a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ddd973b0_93289f85",
         "filename": "src/init/bootstrapper.cc",
         "patchSetId": 21
@@ -76,6 +94,24 @@
     },
     {
       "key": {
+        "uuid": "97793937_daf573df",
+        "filename": "src/objects/js-aggregate-error.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-29T07:51:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "24e4032f_3fae50cb",
+      "revId": "29cf4a1a6048161eb262d1574c34f141df046a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a26ad8a1_16d210fd",
         "filename": "src/objects/js-aggregate-error.tq",
         "patchSetId": 21
@@ -90,6 +126,24 @@
       "revId": "29cf4a1a6048161eb262d1574c34f141df046a8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e29871a_56145e27",
+        "filename": "src/objects/js-aggregate-error.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-29T07:51:10Z",
+      "side": 1,
+      "message": "- Got rid of Create vs Construct, now they\u0027re all Construct (because the runtime func calls ErrorUtils::Construct). \"Create\" was used to signal that it\u0027s not the AggregateError ctor, but that is moot, since it delegates to \"Construct\" anyway.\n\n- Keeping the \"helper\" in the runtime function name though since adding it was a result of another code review discussion. It\u0027s not there because of disambiguating, it\u0027s for making it clearer it\u0027s a helper function and not the AggregateError ctor.\n\n- Also moved ConstructAggregateError into promise-any.tq, since that\u0027s the func for constructing AggregateErrors with the promise.any specific error message.",
+      "parentUuid": "a26ad8a1_16d210fd",
+      "revId": "29cf4a1a6048161eb262d1574c34f141df046a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +164,24 @@
     },
     {
       "key": {
+        "uuid": "6f2541ee_69407724",
+        "filename": "src/runtime/runtime-promise.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-29T07:51:10Z",
+      "side": 1,
+      "message": "With the \"2 helpers\" approach, I made the second helper now generic, taking 0 - 2 additional args, so this code is gone.\n\n(The empty_string() was needed here since it\u0027s a required param..)",
+      "parentUuid": "81f287e7_3b5fb201",
+      "revId": "29cf4a1a6048161eb262d1574c34f141df046a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06f3a71b_5541e5e4",
         "filename": "src/runtime/runtime-promise.cc",
         "patchSetId": 21
@@ -124,6 +196,24 @@
       "revId": "29cf4a1a6048161eb262d1574c34f141df046a8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab24deb5_ae8e8b0b",
+        "filename": "src/runtime/runtime-promise.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-29T07:51:10Z",
+      "side": 1,
+      "message": "As discussed offline:\n\n- We want stack traces to be consistent with other Error objects. (If the user does \"new AggregateError\".) I\u0027ll add a test about it later, but not in this CL since it\u0027s not really related to Promise.any.\n\n- It\u0027s a new object and we\u0027re setting an own property, so it\u0027s fine.",
+      "parentUuid": "06f3a71b_5541e5e4",
+      "revId": "29cf4a1a6048161eb262d1574c34f141df046a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

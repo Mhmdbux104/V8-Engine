@@ -194,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "1b72353d_0081ad46",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-29T07:51:10Z",
+      "side": 1,
+      "message": "As discussed offline, doing this as a follow up.",
+      "parentUuid": "8a8e6655_6b4a3764",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80246612_8039c7f8",
         "filename": "src/builtins/promise-any.tq",
         "patchSetId": 19
@@ -348,6 +366,24 @@
       "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4abefe49_6be3c1e2",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-29T07:51:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "103cab81_813167da",
+      "revId": "b7acfff9bb79e6c0d0de4d86dacd7e180f65efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

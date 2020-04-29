@@ -105,6 +105,24 @@
       "revId": "b7e91a83023a59ca7cebcce012d742f175a33ee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ac80bbd_074a8769",
+        "filename": "src/runtime/runtime-promise.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-29T07:51:10Z",
+      "side": 1,
+      "message": "Added Runtime_ConstructInternalAggregateErrorHelper, it does slightly different stuff:\n- Template string + params\n- Target \u0026 new_target always fixed",
+      "parentUuid": "d9c457dd_ed62c62a",
+      "revId": "b7e91a83023a59ca7cebcce012d742f175a33ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
