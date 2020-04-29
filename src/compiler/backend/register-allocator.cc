@@ -2424,6 +2424,16 @@ void LiveRangeBuilder::ProcessInstructions(const InstructionBlock* block,
         if (from.IsUnallocated()) {
           live->Add(UnallocatedOperand::cast(from).virtual_register());
         }
+        // When the value is moved to a register to meet input constraints,
+        // we should consider this value use similar as a register use in the
+        // backward spilling heuristics, even though this value use is not
+        // register benefical at the AllocateBlockedReg stage.
+        if (to.IsAnyRegister() ||
+            (to.IsUnallocated() &&
+             UnallocatedOperand::cast(&to)->HasRegisterPolicy())) {
+          LiveRangeFor(&from, spill_mode)
+              ->set_spilling_at_loop_header_not_beneficial();
+        }
         // Resolve use position hints just created.
         if (to_use != nullptr && from_use != nullptr) {
           to_use->ResolveHint(from_use);
@@ -3848,12 +3858,23 @@ void LinearScanAllocator::AllocateRegisters() {
               auto& spill_state = data()->GetSpillState(pred);
               TRACE("Not a fallthrough. Adding %zu elements...\n",
                     spill_state.size());
+              const InstructionBlock* pred_block =
+                  this->code()->InstructionBlockAt(pred);
+              LifetimePosition pred_end =
+                  LifetimePosition::GapFromInstructionIndex(
+                      pred_block->code_end());
               for (const auto range : spill_state) {
+                // Skip ranges that have been split out by backwards working
+                // spill heuristics and cannot reach the end of the block.
+                LiveRange* current = range;
+                while (current != nullptr && current->End() < pred_end)
+                  current = current->next();
                 // Filter out ranges that had their register stolen by backwards
                 // working spill heuristics. These have been spilled after the
                 // fact, so ignore them.
-                if (!range->HasRegisterAssigned()) continue;
-                to_be_live->emplace(range);
+                if (current == nullptr || !current->HasRegisterAssigned())
+                  continue;
+                to_be_live->emplace(current);
               }
             }
             return is_noop;
