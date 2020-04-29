@@ -22,6 +22,108 @@
       "revId": "29cf4a1a6048161eb262d1574c34f141df046a8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39dc5fb5_5623c2e9",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 4397,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-29T05:56:32Z",
+      "side": 1,
+      "message": "Drive-by comments for the earlier CL: InstallError will reserve 2 in-object properties. I\u0027m a bit confused, does AggregateError use them? Does AggregateError have a stack property? Should it be possible to call `new AggregateError([], 44).stack` (currently it is).",
+      "revId": "29cf4a1a6048161eb262d1574c34f141df046a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddd973b0_93289f85",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 4429,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-29T05:56:32Z",
+      "side": 1,
+      "message": "Do we need to repeat MigrateSlowToFast here after modifying the promise function?\n\n https://cs.chromium.org/chromium/src/v8/src/init/bootstrapper.cc?l\u003d2468\u0026rcl\u003dcc9ee2d6427374db53eaf7fb98bd5b3fb8211e6c\n\n(Check the output of %DebugPrint(Promise) with and without the harmony flag.)",
+      "revId": "29cf4a1a6048161eb262d1574c34f141df046a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24e4032f_3fae50cb",
+        "filename": "src/objects/js-aggregate-error.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-29T05:56:32Z",
+      "side": 1,
+      "message": "newTarget is user-controlled and so is the prototype of the returned object. I think the remaining method here is still okay, but just pointing it out to make sure it\u0027s considered everywhere.",
+      "revId": "29cf4a1a6048161eb262d1574c34f141df046a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a26ad8a1_16d210fd",
+        "filename": "src/objects/js-aggregate-error.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-29T05:56:32Z",
+      "side": 1,
+      "message": "nit: the usual way to disambiguate runtime functions from macros/builtins is by putting them in the runtime namespace (so this would be runtime::CreateAggregateError).\n\nAlso, why the slight change in name (Create vs. Construct)? Would it make sense for these to be the same?",
+      "revId": "29cf4a1a6048161eb262d1574c34f141df046a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81f287e7_3b5fb201",
+        "filename": "src/runtime/runtime-promise.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-29T05:56:32Z",
+      "side": 1,
+      "message": "The empty_string arg isn\u0027t needed since the template contains 0 args, no?",
+      "revId": "29cf4a1a6048161eb262d1574c34f141df046a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06f3a71b_5541e5e4",
+        "filename": "src/runtime/runtime-promise.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-29T05:56:32Z",
+      "side": 1,
+      "message": "Note this also collects a stack trace, do you want that?\n\nIt also sets the message property, ignoring its current attributes. Looking at the spec, I think in this case the attributes should not be ignored.",
+      "revId": "29cf4a1a6048161eb262d1574c34f141df046a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -87,6 +87,24 @@
       "revId": "b7e91a83023a59ca7cebcce012d742f175a33ee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9c457dd_ed62c62a",
+        "filename": "src/runtime/runtime-promise.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-29T05:56:32Z",
+      "side": 1,
+      "message": "Nah I think that\u0027s perfectly fine and preferable to this approach. I\u0027d either add\n\n Runtime_ConstructAggregateErrorWithTemplate (takes a smi template id)\n\nor\n\n Runtime_FormatMessage (takes a smi template id and 3 optional args just like Runtime_ThrowTypeError and friends).",
+      "parentUuid": "fa73c362_1c57c1fb",
+      "revId": "b7e91a83023a59ca7cebcce012d742f175a33ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
