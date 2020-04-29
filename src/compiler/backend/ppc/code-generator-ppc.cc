@@ -2003,6 +2003,19 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       DCHECK_EQ(LeaveRC, i.OutputRCBit());
       break;
     }
+    case kPPC_LoadReverseSimd128RR:
+      // TODO(gaoandre): implement
+      break;
+    case kPPC_LoadReverseSimd128: {
+      Simd128Register result = i.OutputSimd128Register();
+      AddressingMode mode = kMode_None;
+      MemOperand operand = i.MemoryOperand(&mode);
+      bool is_atomic = i.InputInt32(2);
+      DCHECK_EQ(mode, kMode_MRR);
+      __ lvx(result, operand);
+      __ xxbrq(result, result);
+      break;
+    }
     case kPPC_StoreWord8:
       ASSEMBLE_STORE_INTEGER(stb, stbx);
       break;
@@ -2035,6 +2048,10 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ stvx(value, operand);
       if (is_atomic) __ sync();
       DCHECK_EQ(LeaveRC, i.OutputRCBit());
+      break;
+    }
+    case kPPC_StoreReverseSimd128: {
+      // TODO(gaoandre): implement
       break;
     }
     case kWord32AtomicLoadInt8:
