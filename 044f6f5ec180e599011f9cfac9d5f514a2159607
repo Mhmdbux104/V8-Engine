@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "465ea754_d2842461",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-29T18:08:57Z",
+      "side": 1,
+      "message": "Ah! Then how about\n\n  __ Add(x5, x5, Operand(x10, LSL, kTaggedSizeLog2));\n  __ Add(x5, x5, Operand(FixedArray::kHeaderSize - kHeapObjectTag));\n\nbefore the loop and in the loop\n\n  __ LoadAnyTaggedField(x11, MemOperand(x5, -kTaggedSize, PreIndex));",
+      "parentUuid": "6208c5da_f374ab31",
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4763b6ea_06c886c8",
         "filename": "src/builtins/arm64/builtins-arm64.cc",
         "patchSetId": 2
@@ -586,6 +604,24 @@
     },
     {
       "key": {
+        "uuid": "932f638e_a4789751",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2732,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-29T18:08:57Z",
+      "side": 1,
+      "message": "So, at this point we already allocated proper stack size (by claiming a bit more and then dropping 2 slots, because we are going to reuse the padding) which is now equal to total_argc + 1 (for receiver).\nNow we want to copy argc slots one word up, therefore kSrcLessThanDst and therefore copy_to/copy_from should point to the rightmost slots which correspond to total_argc\u0027th and (total_argc-1)\u0027th slots respectively.\nSo:\n  __ SlotAddress(copy_to, total_argc);\n  __ Sub(copy_from, copy_to, kSystemPointerSize);\n\nI think this way of calculating is simpler to understand. WDYT?",
+      "parentUuid": "3bd6a716_e35b5e0b",
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "daf00226_15466f16",
         "filename": "src/builtins/arm64/builtins-arm64.cc",
         "patchSetId": 2
@@ -840,6 +876,30 @@
       "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a13927d0_8a53ae11",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3159,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-29T18:08:57Z",
+      "side": 1,
+      "message": "Then we should start filling from the highest address in the claimed area. And Stp instruction below should decrease copy_to, so... ))\n\nPlease consider the implementation I suggested above.",
+      "parentUuid": "0e311395_cc34602c",
+      "range": {
+        "startLine": 3159,
+        "startChar": 7,
+        "endLine": 3159,
+        "endChar": 10
+      },
+      "revId": "044f6f5ec180e599011f9cfac9d5f514a2159607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {

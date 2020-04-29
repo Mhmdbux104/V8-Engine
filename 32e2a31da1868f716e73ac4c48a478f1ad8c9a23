@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f11673a1_8cac2744",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2699,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-29T18:08:57Z",
+      "side": 1,
+      "message": "Or with just one instruction\n  __ Add(slots_to_claim, bound_argc, 1);",
+      "revId": "32e2a31da1868f716e73ac4c48a478f1ad8c9a23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04077040_56d5025a",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2738,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-29T18:08:57Z",
+      "side": 1,
+      "message": "See comment for line 2732.",
+      "revId": "32e2a31da1868f716e73ac4c48a478f1ad8c9a23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a163817c_8cdd7fe4",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2742,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-29T18:08:57Z",
+      "side": 1,
+      "message": "No need to jump, it could just fall through ))",
+      "revId": "32e2a31da1868f716e73ac4c48a478f1ad8c9a23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3077173_5b061e76",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3156,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-29T18:08:57Z",
+      "side": 1,
+      "message": "one slot down",
+      "range": {
+        "startLine": 3156,
+        "startChar": 28,
+        "endLine": 3156,
+        "endChar": 36
+      },
+      "revId": "32e2a31da1868f716e73ac4c48a478f1ad8c9a23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
