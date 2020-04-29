@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d88df36_5951fef9",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-29T15:35:46Z",
+      "side": 1,
+      "message": "This scope will stay alive throughout this function, which might be fine, but it\u0027s not nice to have a different number of open scopes in debug vs release builds.\nWe could fix this either using\nUseScratchRegisterScope{}.CanAcquire()\nor just repeating what CanAcquire does:\n*GetScratchRegisterList() !\u003d 0;",
+      "revId": "7d2ca70739679dff468c5faa5ead82974da81b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3dd344c_1793f97c",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-29T15:35:46Z",
+      "side": 1,
+      "message": "Can we add a short comment to say why we check this here?",
+      "revId": "7d2ca70739679dff468c5faa5ead82974da81b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
