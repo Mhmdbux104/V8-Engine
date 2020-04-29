@@ -16,6 +16,24 @@
       "revId": "20c612810953695b46fc8eff32b515c0d0ecb1ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0e2dd2a_f153a1ff",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 23
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-29T11:33:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbddc0ce_88d4a12d",
+      "revId": "20c612810953695b46fc8eff32b515c0d0ecb1ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

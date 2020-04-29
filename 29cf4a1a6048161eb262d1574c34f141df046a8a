@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d6eb9c77_fef5c05b",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-29T11:33:34Z",
+      "side": 1,
+      "message": "Oops, this is a copy-paste error, it should be Is\u003cJSPromise\u003e like in Promise.all.",
+      "parentUuid": "65e1db62_f60c89bb",
+      "range": {
+        "startLine": 267,
+        "startChar": 31,
+        "endLine": 267,
+        "endChar": 32
+      },
+      "revId": "29cf4a1a6048161eb262d1574c34f141df046a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39dc5fb5_5623c2e9",
         "filename": "src/init/bootstrapper.cc",
         "patchSetId": 21
