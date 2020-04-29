@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfa61c75_14d15abc",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-04-29T00:12:36Z",
+      "side": 1,
+      "message": "Is this a factory method supposed to be overridden by cppgc-js marker? Can we return std::unique_ptr from it (and use make_unique)?",
+      "revId": "e2f2f4cd84ab425d05dbb28047cf69fe74b4da07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
