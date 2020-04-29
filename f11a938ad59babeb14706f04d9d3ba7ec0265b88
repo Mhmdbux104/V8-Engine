@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2513dd1f_fe78359e",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-29T15:23:37Z",
+      "side": 0,
+      "message": "Maya: I assume that flag is used to avoid bytcode aging? If so, the new flag does the same thing.",
+      "range": {
+        "startLine": 538,
+        "startChar": 8,
+        "endLine": 538,
+        "endChar": 29
+      },
+      "revId": "f11a938ad59babeb14706f04d9d3ba7ec0265b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
