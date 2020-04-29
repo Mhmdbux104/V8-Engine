@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cef0b81_530ee8e7",
+        "filename": "commit-queue.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-04-29T17:54:54Z",
+      "side": 1,
+      "message": "Where are the compiling builders of this and the ones below? E.g. here v8_linux64_gc_stress_custom_snapshot_dbg_ng. If they are not listed yet, they should also get added with includable_only. Ideally paired with the triggered ones like with other builders in this file here.",
+      "range": {
+        "startLine": 130,
+        "startChar": 6,
+        "endLine": 135,
+        "endChar": 7
+      },
+      "revId": "53a22012445a1ab27a66fd2188e2a54dd0c08283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac9835d7_e7e42656",
+        "filename": "commit-queue.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-04-29T17:54:54Z",
+      "side": 1,
+      "message": "@tandrii: I wonder if these regexps work and should be copied to the triggered one below? I wonder what the current behavior was. Probably wrong. Ideally we want CQ to block on both v8_linux_noi18n_rel_ng and v8_linux_noi18n_rel_ng_triggered on changes in those files, but only the first should be triggered.",
+      "range": {
+        "startLine": 347,
+        "startChar": 8,
+        "endLine": 348,
+        "endChar": 45
+      },
+      "revId": "53a22012445a1ab27a66fd2188e2a54dd0c08283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
