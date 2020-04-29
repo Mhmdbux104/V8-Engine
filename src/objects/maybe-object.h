@@ -10,6 +10,8 @@
 namespace v8 {
 namespace internal {
 
+class OffThreadIsolate;
+
 // A MaybeObject is either a SMI, a strong reference to a HeapObject, a weak
 // reference to a HeapObject, or a cleared weak reference. It's used for
 // implementing in-place weak references (see design doc: goo.gl/j6SdcK )
@@ -47,7 +49,10 @@ class HeapObjectReference : public MaybeObject {
 
   V8_INLINE static HeapObjectReference Weak(Object object);
 
-  V8_INLINE static HeapObjectReference ClearedValue(Isolate* isolate);
+  V8_INLINE static HeapObjectReference ClearedValue(const Isolate* isolate);
+
+  V8_INLINE static HeapObjectReference ClearedValue(
+      const OffThreadIsolate* isolate);
 
   template <typename THeapObjectSlot>
   V8_INLINE static void Update(THeapObjectSlot slot, HeapObject value);

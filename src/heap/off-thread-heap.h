@@ -21,6 +21,18 @@ class V8_EXPORT_PRIVATE OffThreadHeap {
                          AllocationAlignment alignment = kWordAligned);
   void AddToScriptList(Handle<Script> shared);
 
+  void OnAllocationEvent(HeapObject obj, int size) {
+    // TODO(leszeks): Do something here.
+  }
+
+  bool deserialization_complete() const { return true; }
+
+  PagedSpace* read_only_space() const {
+    return space_.heap()->read_only_space();
+  }
+
+  bool ReserveSpace(Heap::Reservation* reservations);
+
   HeapObject CreateFillerObjectAt(Address addr, int size,
                                   ClearFreedMemoryMode clear_memory_mode);
 
@@ -28,6 +40,8 @@ class V8_EXPORT_PRIVATE OffThreadHeap {
   void Publish(Heap* heap);
 
  private:
+  friend class DeserializerAllocator;
+
   class StringSlotCollectingVisitor;
 
   struct RelativeSlot {

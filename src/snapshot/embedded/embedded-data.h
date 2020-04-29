@@ -5,6 +5,7 @@
 #ifndef V8_SNAPSHOT_EMBEDDED_EMBEDDED_DATA_H_
 #define V8_SNAPSHOT_EMBEDDED_EMBEDDED_DATA_H_
 
+#include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/builtins/builtins.h"
 #include "src/common/globals.h"
@@ -45,9 +46,12 @@ class EmbeddedData final {
   }
 
   static EmbeddedData FromBlob(Isolate* isolate) {
+    CHECK_NOT_NULL(isolate->embedded_blob());
     return EmbeddedData(isolate->embedded_blob(),
                         isolate->embedded_blob_size());
   }
+
+  static EmbeddedData FromBlob(OffThreadIsolate* isolate) { UNREACHABLE(); }
 
   const uint8_t* data() const { return data_; }
   uint32_t size() const { return size_; }

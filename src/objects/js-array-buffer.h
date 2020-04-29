@@ -328,7 +328,8 @@ class JSTypedArray : public JSArrayBufferView {
 #endif
 
  private:
-  friend class Deserializer;
+  template <typename LocalIsolate>
+  friend class DeserializerBase;
 
   // [base_pointer]: TODO(v8:4153)
   DECL_ACCESSORS(base_pointer, Object)

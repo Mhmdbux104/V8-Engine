@@ -14,6 +14,7 @@ namespace internal {
 
 class CodeReference;
 class EmbeddedData;
+class OffThreadHeap;
 
 // Specifies whether to perform icache flush operations on RelocInfo updates.
 // If FLUSH_ICACHE_IF_NEEDED, the icache will always be flushed if an
@@ -246,6 +247,10 @@ class RelocInfo {
       Heap* heap, HeapObject target,
       WriteBarrierMode write_barrier_mode = UPDATE_WRITE_BARRIER,
       ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED);
+  V8_INLINE void set_target_object(OffThreadHeap* heap, HeapObject target) {
+    UNREACHABLE();
+  }
+
   V8_INLINE Address target_runtime_entry(Assembler* origin);
   V8_INLINE void set_target_runtime_entry(
       Address target,

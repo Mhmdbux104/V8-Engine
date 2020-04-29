@@ -30,6 +30,23 @@ class ObjectDeserializer final : public Deserializer {
   void CommitPostProcessedObjects();
 };
 
+// Deserializes the object graph rooted at a given object.
+class OffThreadObjectDeserializer final
+    : public DeserializerBase<OffThreadIsolate> {
+ public:
+  static MaybeHandle<SharedFunctionInfo> DeserializeSharedFunctionInfo(
+      OffThreadIsolate* isolate, const SerializedCodeData* data,
+      Handle<String> source);
+
+ private:
+  explicit OffThreadObjectDeserializer(const SerializedCodeData* data);
+
+  // Deserialize an object graph. Fail gracefully.
+  MaybeHandle<HeapObject> Deserialize(OffThreadIsolate* isolate);
+
+  void CommitPostProcessedObjects();
+};
+
 }  // namespace internal
 }  // namespace v8
 

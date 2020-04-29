@@ -6,6 +6,8 @@
 #define V8_EXECUTION_OFF_THREAD_ISOLATE_H_
 
 #include "src/base/logging.h"
+#include "src/base/macros.h"
+#include "src/execution/isolate.h"
 #include "src/execution/thread-id.h"
 #include "src/handles/handles.h"
 #include "src/handles/maybe-handles.h"
@@ -79,6 +81,14 @@ class V8_EXPORT_PRIVATE OffThreadIsolate final
   ~OffThreadIsolate();
 
   OffThreadHeap* heap() { return &heap_; }
+  Address isolate_root() const { return isolate_->isolate_root(); }
+  Address* api_external_references() { return nullptr; }
+  class ExternalReferenceTable* external_reference_table() {
+    UNREACHABLE();
+  }
+  ReadOnlyHeap* read_only_heap() { return isolate_->read_only_heap(); }
+
+  Object root(RootIndex index) { return Object(ReadOnlyRoots(this).at(index)); }
 
   v8::internal::OffThreadFactory* factory() {
     // Upcast to the privately inherited base-class using c-style casts to avoid

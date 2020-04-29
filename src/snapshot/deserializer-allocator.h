@@ -14,14 +14,25 @@
 namespace v8 {
 namespace internal {
 
-class Deserializer;
+template <typename LocalIsolate>
+class DeserializerBase;
 class StartupDeserializer;
+class OffThreadHeap;
 
 class DeserializerAllocator final {
  public:
   DeserializerAllocator() = default;
 
-  void Initialize(Heap* heap) { heap_ = heap; }
+  void Initialize(Heap* heap) {
+    DCHECK_NULL(heap_);
+    DCHECK_NULL(off_thread_heap_);
+    heap_ = heap;
+  }
+  void Initialize(OffThreadHeap* off_thread_heap) {
+    DCHECK_NULL(heap_);
+    DCHECK_NULL(off_thread_heap_);
+    off_thread_heap_ = off_thread_heap;
+  }
 
   // ------- Allocation Methods -------
   // Methods related to memory allocation during deserialization.
@@ -99,7 +110,8 @@ class DeserializerAllocator final {
   // back-references.
   std::vector<HeapObject> deserialized_large_objects_;
 
-  Heap* heap_;
+  Heap* heap_ = nullptr;
+  OffThreadHeap* off_thread_heap_ = nullptr;
 
   DISALLOW_COPY_AND_ASSIGN(DeserializerAllocator);
 };
