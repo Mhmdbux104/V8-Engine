@@ -521,6 +521,8 @@ using Instr = uint32_t;
   V(xvsqrtsp, XVSQRTSP, 0xF000022C)                                          \
   /* VSX Vector Test for software Square Root Double-Precision */            \
   V(xvtsqrtdp, XVTSQRTDP, 0xF00003A8)                                        \
+  /* VSX Vector Byte-Reverse Quadword */                                     \
+  V(xxbrq, XXBRQ, 0xF01F01DB)                                                \
   /* VSX Vector Test for software Square Root Single-Precision */            \
   V(xvtsqrtsp, XVTSQRTSP, 0xF00002A8)
 
