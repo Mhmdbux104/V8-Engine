@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36f8729f_87156a5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-04-29T18:44:31Z",
+      "side": 1,
+      "message": "Please clean your description, seems to be duplicated.",
+      "revId": "6c0576694f49ee1906fa4a59fd04812fc86dd78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
