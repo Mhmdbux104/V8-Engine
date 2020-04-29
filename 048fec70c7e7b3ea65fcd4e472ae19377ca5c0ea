@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7e929bc7_0383401c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10362,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-04-29T20:41:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63ac58d0_46d5cb88",
+      "revId": "048fec70c7e7b3ea65fcd4e472ae19377ca5c0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "822ab1ce_80bbd0d4",
         "filename": "src/api/api.cc",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "048fec70c7e7b3ea65fcd4e472ae19377ca5c0ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d94dbb3_941bee45",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10387,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-04-29T20:41:56Z",
+      "side": 1,
+      "message": "Ah, good point. I don\u0027t think I will cast to JSReceiver, since the type of anyref is Handle\u003cObject\u003e we can potentially store, Smi, BigInt, etc.",
+      "parentUuid": "822ab1ce_80bbd0d4",
+      "range": {
+        "startLine": 10387,
+        "startChar": 27,
+        "endLine": 10387,
+        "endChar": 53
+      },
+      "revId": "048fec70c7e7b3ea65fcd4e472ae19377ca5c0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
