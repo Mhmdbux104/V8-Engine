@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "72cfddd4_99086f30",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-04-29T20:58:30Z",
+      "side": 1,
+      "message": "Sorry, after looking into this some more I found that I don\u0027t know how to proceed. I think I\u0027m probably missing something important, as I have only very basic knowledge of how snapshotting works. If I try to explain what I see to be the problem, could you please help me understand what I\u0027m missing?\n\nMy goal in this change was to take all of the stuff that\u0027s currently stored in the singleton BasicBlockProfiler and allow it to be included in the snapshot. This would let us use --turbo-profiling to see the same data about builtins that we can currently see about runtime-compiled functions. (Maybe this is the wrong goal; basic block usage output for builtins has been unavailable since V8 disabled the no-snapshot build configuration, and I haven\u0027t heard of anyone complaining.)\n\nBasicBlockProfiler contains a list of Data objects for each compiled function, where each one contains a couple of strings and a couple of integer arrays. We don\u0027t know statically how big these strings and arrays will be; the sizes depend on the contents of the builtin functions. One of the arrays (the counters) is all zero at the time we serialize a snapshot, but the other array and the strings all contain data that must be copied as-is if we wish to support the --turbo-profiling output format.\n\nI looked through IsolateData and, as far as I can tell, it seems to contain only fixed-size things. I see that the ExternalReferenceTable contains pointers to data outside the JS heap which can be set up during Isolate initialization, and that sounds promising. Maybe each builtin could have an entry in that table with a pointer to its counter array. However, I don\u0027t see any simple way to know the right size of counter array to allocate during initialization, nor to restore the other diagnostic data from the pre-snapshot Data object. Presumably we could add some custom serialization logic to include these things in their own section of the snapshot, but I imagine that option to be more intrusive and complex than putting the data in the JS heap.",
+      "parentUuid": "d86d2949_3738640b",
+      "revId": "56989bdc7813623a9ad173303970c879d29bd954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73a8de19_35b35bfa",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
