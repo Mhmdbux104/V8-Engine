@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8600aa69_c0ae5855",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-04-29T13:05:31Z",
+      "side": 1,
+      "message": "Let\u0027s make this private so that only Heap and OffThreadHeap can use it.\nOtherwise, people may choose by default this unsafe variant over the one that clears slots.",
+      "range": {
+        "startLine": 459,
+        "startChar": 38,
+        "endLine": 459,
+        "endChar": 58
+      },
+      "revId": "8ee6554aaf3f324227aef0cd6e9b4069b467eb33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
