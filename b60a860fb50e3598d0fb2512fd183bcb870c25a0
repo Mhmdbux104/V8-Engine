@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f9cc0dba_2d216c1d",
+        "filename": "src/inspector/string-util.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-04-29T13:27:20Z",
+      "side": 1,
+      "message": "Good catch! Added tests and handling for those cases.",
+      "parentUuid": "f03b68da_ea445286",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 50
+      },
+      "revId": "b60a860fb50e3598d0fb2512fd183bcb870c25a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d417f0f1_a68f1fe4",
         "filename": "src/inspector/string-util.h",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "b60a860fb50e3598d0fb2512fd183bcb870c25a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa5e92e5_23f7504c",
+        "filename": "src/inspector/string-util.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-04-29T13:27:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d417f0f1_a68f1fe4",
+      "range": {
+        "startLine": 45,
+        "startChar": 14,
+        "endLine": 46,
+        "endChar": 64
+      },
+      "revId": "b60a860fb50e3598d0fb2512fd183bcb870c25a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
