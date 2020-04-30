@@ -202,10 +202,10 @@ void LiftoffAssembler::LoadConstant(LiftoffRegister reg, WasmValue value,
       Mov(reg.gp().X(), Immediate(value.to_i64(), rmode));
       break;
     case ValueType::kF32:
-      Fmov(reg.fp().S(), value.to_f32_boxed().get_scalar());
+      Fmov(reg.fp().S(), value.to_f32_boxed().get_bits());
       break;
     case ValueType::kF64:
-      Fmov(reg.fp().D(), value.to_f64_boxed().get_scalar());
+      Fmov(reg.fp().D(), value.to_f64_boxed().get_bits());
       break;
     default:
       UNREACHABLE();
