@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "cebeffd8_963f5be8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-30T05:26:50Z",
+      "side": 1,
+      "message": "I was on the verge of writing a comment on this yesterday and then got distracted. Yes the off-heap solution moves complexity from the pipeline to isolate setup, where we\u0027d have to set up data structures for builtins if the --turbo-profiling flag is passed. \n\nWithout having hacked on this myself I cannot tell which is ultimately better. To be honest, I assumed we only needed space for counters and not other metadata fields.\n\nWhat I had in mind for counters: preserve the needed size somewhere, and create the arrays at isolate-setup time. The IsolateData table could contain a table of pointers to the arrays.\n\nWith metadata this becomes trickier. Possibly one could split metadata from the counters array and keep builtin metadata on the heap.. Or generate a file during mksnapshot to hold relevant information. Or add builtin profiling metadata as part of the embedded blob metadata table.\n\nIt does sound like the off-heap solution could be at least as complex as on-heap. I\u0027m not opposed to on-heap if that does turn out to be the better way.",
+      "parentUuid": "72cfddd4_99086f30",
+      "revId": "56989bdc7813623a9ad173303970c879d29bd954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73a8de19_35b35bfa",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
