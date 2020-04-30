@@ -344,6 +344,8 @@ void IncrementalMarking::StartMarking() {
     heap()->isolate()->PrintWithTimestamp("[IncrementalMarking] Running\n");
   }
 
+  heap_->InvokeIncrementalMarkingPrologueCallbacks();
+
   {
     // TracePrologue may call back into V8 in corner cases, requiring that
     // marking (including write barriers) is fully set up.
