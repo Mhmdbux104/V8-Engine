@@ -5,7 +5,7 @@
 #include 'src/builtins/builtins-constructor-gen.h'
 #include 'src/builtins/builtins-promise-gen.h'
 
-namespace runtime {
+    namespace runtime {
   extern transitioning runtime
   DebugPushPromise(implicit context: Context)(JSAny): JSAny;
 

@@ -4,7 +4,7 @@
 
 #include 'src/builtins/builtins-iterator-gen.h'
 
-namespace iterator {
+    namespace iterator {
   // Returned from IteratorBuiltinsAssembler::GetIterator().
   @export
   struct IteratorRecord {
@@ -46,8 +46,8 @@ namespace iterator {
   extern macro IteratorBuiltinsAssembler::StringListFromIterable(
       implicit context: Context)(JSAny): JSArray;
 
-  extern builtin IterableToListWithSymbolLookup(implicit context:
-                                                    Context)(JSAny): JSArray;
+  extern builtin IterableToListWithSymbolLookup(implicit context: Context)(
+      JSAny): JSArray;
   extern builtin IterableToFixedArrayWithSymbolLookupSlow(
       implicit context: Context)(JSAny): FixedArray;
 

@@ -4,9 +4,9 @@
 
 #include 'src/builtins/builtins-constructor-gen.h'
 
-namespace typed_array {
-  extern builtin IterableToListMayPreserveHoles(Context, Object, Callable):
-      JSArray;
+    namespace typed_array {
+  extern builtin IterableToListMayPreserveHoles(
+      Context, Object, Callable): JSArray;
 
   extern macro TypedArrayBuiltinsAssembler::AllocateEmptyOnHeapBuffer(
       implicit context: Context)(uintptr): JSArrayBuffer;
@@ -313,8 +313,8 @@ namespace typed_array {
     return newTypedArray;
   }
 
-  transitioning macro ConstructByJSReceiver(implicit context:
-                                                Context)(obj: JSReceiver): never
+  transitioning macro ConstructByJSReceiver(implicit context: Context)(
+      obj: JSReceiver): never
       labels IfConstructByArrayLike(JSReceiver, uintptr, JSReceiver) {
     try {
       // TODO(v8:8906): Use iterator::GetIteratorMethod() once it supports
@@ -426,8 +426,8 @@ namespace typed_array {
   }
 
   @export
-  transitioning macro TypedArraySpeciesCreateByLength(implicit context:
-                                                          Context)(
+  transitioning macro TypedArraySpeciesCreateByLength(
+      implicit context: Context)(
       methodName: constexpr string, exemplar: JSTypedArray, length: uintptr):
       JSTypedArray {
     const numArgs: constexpr int31 = 1;
@@ -441,8 +441,8 @@ namespace typed_array {
     return typedArray;
   }
 
-  transitioning macro TypedArraySpeciesCreateByBuffer(implicit context:
-                                                          Context)(
+  transitioning macro TypedArraySpeciesCreateByBuffer(
+      implicit context: Context)(
       methodName: constexpr string, exemplar: JSTypedArray,
       buffer: JSArrayBuffer, beginByteOffset: uintptr,
       newLength: uintptr): JSTypedArray {

@@ -4,8 +4,7 @@
 
 #include 'src/builtins/builtins-promise-gen.h'
 
-namespace promise {
-
+    namespace promise {
   macro
   IsPromiseSpeciesLookupChainIntact(
       nativeContext: NativeContext, promiseMap: Map): bool {

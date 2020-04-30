@@ -4,7 +4,7 @@
 
 #include 'src/builtins/builtins-typed-array-gen.h'
 
-namespace typed_array {
+    namespace typed_array {
   const kBuiltinNameFind: constexpr string = '%TypedArray%.prototype.find';
 
   transitioning macro FindAllElements(implicit context: Context)(

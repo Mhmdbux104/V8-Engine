@@ -4,15 +4,15 @@
 
 #include 'src/builtins/builtins-typed-array-gen.h'
 
-namespace typed_array {
+    namespace typed_array {
   const kBuiltinNameFrom: constexpr string = '%TypedArray%.from';
 
   type BuiltinsName extends int31 constexpr 'Builtins::Name';
   const kTypedArrayPrototypeValues: constexpr BuiltinsName
   generates 'Builtins::kTypedArrayPrototypeValues';
 
-  extern builtin IterableToList(implicit context: Context)(JSAny, JSAny):
-      JSArray;
+  extern builtin IterableToList(implicit context: Context)(
+      JSAny, JSAny): JSArray;
 
   // %TypedArray%.from ( source [ , mapfn [ , thisArg ] ] )
   // https://tc39.github.io/ecma262/#sec-%typedarray%.from

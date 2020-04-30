@@ -4,7 +4,7 @@
 
 #include 'src/builtins/builtins-regexp-gen.h'
 
-namespace runtime {
+    namespace runtime {
   extern transitioning runtime
   RegExpSplit(implicit context: Context)(JSReceiver, String, Object): JSAny;
 }  // namespace runtime

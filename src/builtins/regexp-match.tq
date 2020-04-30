@@ -4,8 +4,7 @@
 
 #include 'src/builtins/builtins-regexp-gen.h'
 
-namespace regexp {
-
+    namespace regexp {
   const kATOM: constexpr int31
   generates 'JSRegExp::ATOM';
   const kTagIndex: constexpr int31
@@ -16,8 +15,8 @@ namespace regexp {
   extern transitioning macro RegExpBuiltinsAssembler::FlagGetter(
       implicit context: Context)(Object, constexpr Flag, constexpr bool): bool;
 
-  extern macro UnsafeLoadFixedArrayElement(RegExpMatchInfo, constexpr int31):
-      Object;
+  extern macro UnsafeLoadFixedArrayElement(
+      RegExpMatchInfo, constexpr int31): Object;
 
   transitioning macro RegExpPrototypeMatchBody(implicit context: Context)(
       regexp: JSReceiver, string: String, isFastPath: constexpr bool): JSAny {

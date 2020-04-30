@@ -4,8 +4,7 @@
 
 #include 'src/builtins/builtins-regexp-gen.h'
 
-namespace internal_coverage {
-
+    namespace internal_coverage {
   macro GetCoverageInfo(implicit context: Context)(function: JSFunction):
       CoverageInfo labels IfNoCoverageInfo {
     const shared: SharedFunctionInfo = function.shared_function_info;

@@ -5,7 +5,7 @@
 #include 'src/builtins/builtins-promise.h'
 #include 'src/builtins/builtins-promise-gen.h'
 
-namespace runtime {
+    namespace runtime {
   extern transitioning runtime
   RejectPromise(implicit context: Context)(JSPromise, JSAny, Boolean): JSAny;
 
@@ -13,16 +13,16 @@ namespace runtime {
   PromiseRevokeReject(implicit context: Context)(JSPromise): JSAny;
 
   extern transitioning runtime
-  PromiseRejectAfterResolved(implicit context: Context)(JSPromise, JSAny):
-      JSAny;
+  PromiseRejectAfterResolved(implicit context: Context)(
+      JSPromise, JSAny): JSAny;
 
   extern transitioning runtime
-  PromiseResolveAfterResolved(implicit context: Context)(JSPromise, JSAny):
-      JSAny;
+  PromiseResolveAfterResolved(implicit context: Context)(
+      JSPromise, JSAny): JSAny;
 
   extern transitioning runtime
-  PromiseRejectEventFromStack(implicit context: Context)(JSPromise, JSAny):
-      JSAny;
+  PromiseRejectEventFromStack(implicit context: Context)(
+      JSPromise, JSAny): JSAny;
 }
 
 // https://tc39.es/ecma262/#sec-promise-abstract-operations

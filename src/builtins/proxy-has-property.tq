@@ -4,8 +4,7 @@
 
 #include 'src/builtins/builtins-proxy-gen.h'
 
-namespace proxy {
-
+    namespace proxy {
   // ES #sec-proxy-object-internal-methods-and-internal-slots-hasproperty-p
   // https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-hasproperty-p
   transitioning builtin ProxyHasProperty(implicit context: Context)(

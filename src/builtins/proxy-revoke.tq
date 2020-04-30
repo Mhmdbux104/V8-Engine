@@ -4,8 +4,7 @@
 
 #include 'src/builtins/builtins-proxy-gen.h'
 
-namespace proxy {
-
+    namespace proxy {
   // Proxy Revocation Functions
   // https://tc39.github.io/ecma262/#sec-proxy-revocation-functions
   transitioning javascript builtin

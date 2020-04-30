@@ -4,7 +4,7 @@
 
 #include 'src/builtins/builtins-typed-array-gen.h'
 
-namespace typed_array {
+    namespace typed_array {
   // Naming convention from elements.cc. We have a similar intent but implement
   // fastpaths using generics instead of using a class hierarchy for elements
   // kinds specific implementations.
@@ -52,8 +52,8 @@ namespace typed_array {
     sizeLog2: uintptr;
     kind: ElementsKind;
   }
-  extern runtime TypedArrayCopyElements(Context, JSTypedArray, Object, Number):
-      void;
+  extern runtime TypedArrayCopyElements(
+      Context, JSTypedArray, Object, Number): void;
   extern macro TypedArrayBuiltinsAssembler::ValidateTypedArray(
       Context, JSAny, constexpr string): JSTypedArray;
 
@@ -78,8 +78,8 @@ namespace typed_array {
   extern macro TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromNumeric(
       Context, JSTypedArray, uintptr, Numeric, constexpr ElementsKind);
   extern macro TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromTagged(
-      Context, JSTypedArray, uintptr, JSAny,
-      constexpr ElementsKind) labels IfDetached;
+      Context, JSTypedArray, uintptr, JSAny, constexpr ElementsKind)
+      labels IfDetached;
 
   type LoadNumericFn = builtin(JSTypedArray, uintptr) => Numeric;
   type StoreNumericFn = builtin(Context, JSTypedArray, uintptr, Numeric) => Smi;

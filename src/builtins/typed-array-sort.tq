@@ -4,14 +4,14 @@
 
 #include 'src/builtins/builtins-typed-array-gen.h'
 
-namespace typed_array {
+    namespace typed_array {
   const kBuiltinNameSort: constexpr string = '%TypedArray%.prototype.sort';
 
   extern runtime TypedArraySortFast(Context, JSAny): JSTypedArray;
 
   transitioning macro CallCompare(
-      implicit context: Context, array: JSTypedArray,
-      comparefn: Callable)(a: JSAny, b: JSAny): Number {
+      implicit context: Context, array: JSTypedArray, comparefn: Callable)(
+      a: JSAny, b: JSAny): Number {
     // a. Let v be ? ToNumber(? Call(comparefn, undefined, x, y)).
     const v: Number =
         ToNumber_Inline(Call(context, comparefn, Undefined, a, b));

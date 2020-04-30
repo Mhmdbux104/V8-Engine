@@ -5,7 +5,7 @@
 #include 'src/builtins/builtins-promise.h'
 #include 'src/builtins/builtins-promise-gen.h'
 
-namespace promise {
+    namespace promise {
   const kPromiseBuiltinsPromiseContextLength: constexpr int31
   generates 'PromiseBuiltins::kPromiseContextLength';
 
@@ -115,11 +115,12 @@ namespace promise {
     }
   }
 
-  transitioning macro PerformPromiseAll<F1: type, F2: type>(implicit context:
-                                                                  Context)(
+  transitioning macro PerformPromiseAll<F1: type, F2: type>(
+      implicit context: Context)(
       constructor: JSReceiver, capability: PromiseCapability,
       iter: iterator::IteratorRecord, createResolveElementFunctor: F1,
-      createRejectElementFunctor: F2): JSAny labels Reject(Object) {
+      createRejectElementFunctor: F2): JSAny labels
+  Reject(Object) {
     const nativeContext = LoadNativeContext(context);
     const promise = capability.promise;
     const resolve = capability.resolve;
@@ -318,8 +319,8 @@ namespace promise {
     return promise;
   }
 
-  transitioning macro GeneratePromiseAll<F1: type, F2: type>(implicit context:
-                                                                   Context)(
+  transitioning macro GeneratePromiseAll<F1: type, F2: type>(
+      implicit context: Context)(
       receiver: JSAny, iterable: JSAny, createResolveElementFunctor: F1,
       createRejectElementFunctor: F2): JSAny {
     // Let C be the this value.
