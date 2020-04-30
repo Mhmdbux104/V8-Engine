@@ -105,6 +105,30 @@
       "revId": "83caeb8036045b12015cb4c1ece5014d3eb9637e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f026a6c2_410b4384",
+        "filename": "test/wasm-api-tests/callbacks.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-04-30T11:21:27Z",
+      "side": 1,
+      "message": "We could but we were in the past not too happy about changing flags at runtime because we often encountered data races.\n\n(We didn\u0027t want to add yet another indirection layer there.)",
+      "parentUuid": "dd8e1e7d_11b3fef9",
+      "range": {
+        "startLine": 33,
+        "startChar": 19,
+        "endLine": 33,
+        "endChar": 43
+      },
+      "revId": "83caeb8036045b12015cb4c1ece5014d3eb9637e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
