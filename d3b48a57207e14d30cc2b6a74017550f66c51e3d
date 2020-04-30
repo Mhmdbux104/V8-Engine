@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4b972e2_db55e8aa",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-30T09:19:49Z",
+      "side": 1,
+      "message": "Suggestion for follow-up cleanup of AllocateSyntheticFunctionContext()-allocated contexts: although these contexts don\u0027t have their unique map they could still be defined as classes with fields at certain offsets. Thus the code that deals with such contexts could look nicer - instead of\n\n  let context: Context;\n  ... \u003d UnsafeCast\u003cSmi\u003e(context[PromiseAnyRejectElementContextSlots::kPromiseAnyRejectElementRemainingSlot]);\n\nit could be just\n\n  let context: PromiseAnyRejectElementContext;\n  ... \u003d context.remaining_slot;\n\nif you declare remaining_slot as Smi.\n\nAnd same applies to NativeContext fields.\n\nThis will be aligned with a \"TODO(ishell): eventually migrate to the offset based access instead of index-based.\" in contexts.h",
+      "revId": "d3b48a57207e14d30cc2b6a74017550f66c51e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfc96585_44656bb2",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-30T09:19:49Z",
+      "side": 1,
+      "message": "This TODO might not be relevant anymore as Torque might already do allocation folding,",
+      "revId": "d3b48a57207e14d30cc2b6a74017550f66c51e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "195bf672_6bb54e8c",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-30T09:19:49Z",
+      "side": 1,
+      "message": "You can use index directly: errorsArray[index]",
+      "range": {
+        "startLine": 110,
+        "startChar": 16,
+        "endLine": 110,
+        "endChar": 35
+      },
+      "revId": "d3b48a57207e14d30cc2b6a74017550f66c51e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffa395dc_9497a230",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-30T09:19:49Z",
+      "side": 1,
+      "message": "How about just\n  Constructor\n\nand removing assert and UnsafeCast\u003cConstructor\u003e below?",
+      "range": {
+        "startLine": 136,
+        "startChar": 61,
+        "endLine": 136,
+        "endChar": 71
+      },
+      "revId": "d3b48a57207e14d30cc2b6a74017550f66c51e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c32714c2_49cba1ae",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-30T09:19:49Z",
+      "side": 1,
+      "message": "How about\n  // NewPromiseCapability guarantees that receiver is Constructor\n  assert(Is\u003cConstructor\u003e(receiver));\n  const constructor \u003d UnsafeCast\u003cConstructor\u003e(receiver);",
+      "revId": "d3b48a57207e14d30cc2b6a74017550f66c51e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "560ebbe1_4c3ad372",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 4422,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-30T09:19:49Z",
+      "side": 1,
+      "message": "You are not first here, but as a suggestion for follow-up cleanup...\nIt looks like we could store all these promises-related SFIs in the roots table instead of NativeContext.",
+      "revId": "d3b48a57207e14d30cc2b6a74017550f66c51e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
