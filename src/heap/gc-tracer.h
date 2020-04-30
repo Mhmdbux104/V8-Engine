@@ -219,6 +219,7 @@ class V8_EXPORT_PRIVATE GCTracer {
   // Start collecting data.
   void Start(GarbageCollector collector, GarbageCollectionReason gc_reason,
              const char* collector_reason);
+  void SecondStart();
 
   // Stop collecting data and print results.
   void Stop(GarbageCollector collector);
