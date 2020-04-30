@@ -6,8 +6,7 @@
 #include 'src/builtins/builtins-promise-gen.h'
 #include 'src/objects/property-array.h'
 
-namespace promise {
-
+    namespace promise {
   struct PromiseAllWrapResultAsFulfilledFunctor {
     macro Call(_nativeContext: NativeContext, value: JSAny): JSAny {
       return value;
@@ -81,9 +80,8 @@ namespace promise {
   generates 'PropertyArray::HashField::kMax';
 
   transitioning macro PromiseAllResolveElementClosure<F: type>(
-      implicit context:
-          Context)(value: JSAny, function: JSFunction, wrapResultFunctor: F):
-      JSAny {
+      implicit context: Context)(
+      value: JSAny, function: JSFunction, wrapResultFunctor: F): JSAny {
     // We use the {function}s context as the marker to remember whether this
     // resolve element closure was already called. It points to the resolve
     // element context (which is a FunctionContext) until it was called the

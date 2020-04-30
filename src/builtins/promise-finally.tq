@@ -5,8 +5,7 @@
 #include 'src/builtins/builtins-promise.h'
 #include 'src/builtins/builtins-promise-gen.h'
 
-namespace promise {
-
+    namespace promise {
   // TODO(joshualitt): The below ContextSlots are only available on synthetic
   // contexts created by the promise pipeline for use in the promise pipeline.
   // However, with Torque we should type the context and its slots to prevent
@@ -23,14 +22,14 @@ namespace promise {
   generates 'PromiseBuiltins::kPromiseFinallyContextLength';
 
   transitioning javascript builtin
-  PromiseValueThunkFinally(js-implicit context: Context, receiver: JSAny)():
-      JSAny {
+  PromiseValueThunkFinally(
+      js-implicit context: Context, receiver: JSAny)(): JSAny {
     return UnsafeCast<JSAny>(context[kPromiseBuiltinsValueSlot]);
   }
 
   transitioning javascript builtin
-  PromiseThrowerFinally(js-implicit context: Context, receiver: JSAny)():
-      never {
+  PromiseThrowerFinally(
+      js-implicit context: Context, receiver: JSAny)(): never {
     const reason = UnsafeCast<JSAny>(context[kPromiseBuiltinsValueSlot]);
     Throw(reason);
   }
@@ -49,8 +48,8 @@ namespace promise {
   }
 
   transitioning javascript builtin
-  PromiseCatchFinally(js-implicit context: Context, receiver: JSAny)(
-      reason: JSAny): JSAny {
+  PromiseCatchFinally(
+      js-implicit context: Context, receiver: JSAny)(reason: JSAny): JSAny {
     // 1. Let onFinally be F.[[OnFinally]].
     // 2. Assert: IsCallable(onFinally) is true.
     const onFinally =
@@ -93,8 +92,8 @@ namespace promise {
   }
 
   transitioning javascript builtin
-  PromiseThenFinally(js-implicit context: Context, receiver: JSAny)(
-      value: JSAny): JSAny {
+  PromiseThenFinally(
+      js-implicit context: Context, receiver: JSAny)(value: JSAny): JSAny {
     // 1. Let onFinally be F.[[OnFinally]].
     // 2.  Assert: IsCallable(onFinally) is true.
     const onFinally =
@@ -151,8 +150,8 @@ namespace promise {
   }
 
   transitioning javascript builtin
-  PromisePrototypeFinally(js-implicit context: Context, receiver: JSAny)(
-      onFinally: JSAny): JSAny {
+  PromisePrototypeFinally(
+      js-implicit context: Context, receiver: JSAny)(onFinally: JSAny): JSAny {
     // 1. Let promise be the this value.
     // 2. If Type(promise) is not Object, throw a TypeError exception.
     const jsReceiver = Cast<JSReceiver>(receiver) otherwise ThrowTypeError(

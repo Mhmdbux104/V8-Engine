@@ -4,9 +4,9 @@
 
 #include 'src/builtins/builtins-string-gen.h'
 
-namespace string {
-  extern macro StringBuiltinsAssembler::SubString(String, uintptr, uintptr):
-      String;
+    namespace string {
+  extern macro StringBuiltinsAssembler::SubString(
+      String, uintptr, uintptr): String;
 
   // ES6 #sec-string.prototype.tostring
   transitioning javascript builtin
@@ -18,8 +18,8 @@ namespace string {
 
   // ES6 #sec-string.prototype.valueof
   transitioning javascript builtin
-  StringPrototypeValueOf(js-implicit context: NativeContext, receiver: JSAny)():
-      JSAny {
+  StringPrototypeValueOf(
+      js-implicit context: NativeContext, receiver: JSAny)(): JSAny {
     return ToThisValue(
         receiver, PrimitiveType::kString, 'String.prototype.valueOf');
   }

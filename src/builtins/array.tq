@@ -4,7 +4,7 @@
 
 #include 'src/builtins/builtins-array-gen.h'
 
-namespace array {
+    namespace array {
   // Naming convention from elements.cc. We have a similar intent but implement
   // fastpaths using generics instead of using a class hierarchy for elements
   // kinds specific implementations.
@@ -33,8 +33,8 @@ namespace array {
     assert(array.elements.map != kCOWMap);
   }
 
-  macro LoadElementOrUndefined(implicit context:
-                                   Context)(a: FixedArray, i: Smi): JSAny {
+  macro LoadElementOrUndefined(implicit context: Context)(
+      a: FixedArray, i: Smi): JSAny {
     const e = UnsafeCast<(JSAny | TheHole)>(a.objects[i]);
     return ReplaceTheHoleWithUndefined(e);
   }
@@ -87,5 +87,4 @@ namespace array {
         LoadJSArrayElementsMap(ElementsKind::PACKED_ELEMENTS, nativeContext);
     return AllocateJSArray(map, array, array.length);
   }
-
 }

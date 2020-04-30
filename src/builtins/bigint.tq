@@ -4,9 +4,9 @@
 
 #include 'src/builtins/builtins-bigint-gen.h'
 
-// TODO(nicohartmann): Discuss whether types used by multiple builtins should be
-// in global namespace
-extern class BigIntBase extends PrimitiveHeapObject
+    // TODO(nicohartmann): Discuss whether types used by multiple builtins
+    // should be in global namespace
+    extern class BigIntBase extends PrimitiveHeapObject
     generates 'TNode<BigInt>' {}
 
 type BigInt extends BigIntBase;

@@ -4,7 +4,7 @@
 
 #include 'src/builtins/builtins-typed-array-gen.h'
 
-namespace typed_array {
+    namespace typed_array {
   const kBuiltinNameOf: constexpr string = '%TypedArray%.of';
 
   // %TypedArray%.of ( ...items )

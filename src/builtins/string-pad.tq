@@ -4,8 +4,7 @@
 
 #include 'src/builtins/builtins-string-gen.h'
 
-namespace string {
-
+    namespace string {
   extern transitioning builtin
   StringSubstring(implicit context: Context)(String, intptr, intptr): String;
 

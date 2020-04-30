@@ -4,7 +4,7 @@
 
 #include 'src/builtins/builtins-collections-gen.h'
 
-namespace collections {
+    namespace collections {
   @export
   macro LoadKeyValuePairNoSideEffects(implicit context: Context)(o: JSAny):
       KeyValuePair labels MayHaveSideEffects {

@@ -20,6 +20,7 @@ namespace test_run_wasm_simd {
 namespace {
 
 using DoubleUnOp = double (*)(double);
+
 using DoubleBinOp = double (*)(double, double);
 using DoubleCompareOp = int64_t (*)(double, double);
 using FloatUnOp = float (*)(float);

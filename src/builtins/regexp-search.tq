@@ -4,8 +4,7 @@
 
 #include 'src/builtins/builtins-regexp-gen.h'
 
-namespace regexp {
-
+    namespace regexp {
   transitioning macro
   RegExpPrototypeSearchBodyFast(implicit context: Context)(
       regexp: JSRegExp, string: String): JSAny {

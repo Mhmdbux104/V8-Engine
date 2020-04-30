@@ -4,7 +4,7 @@
 
 #include 'src/builtins/builtins-string-gen.h'
 
-namespace string {
+    namespace string {
   extern macro ReplaceSymbolConstant(): Symbol;
 
   extern macro StringBuiltinsAssembler::GetSubstitution(
@@ -93,8 +93,8 @@ namespace string {
 
   // https://tc39.es/ecma262/#sec-string.prototype.replaceall
   transitioning javascript builtin StringPrototypeReplaceAll(
-      js-implicit context: NativeContext,
-      receiver: JSAny)(searchValue: JSAny, replaceValue: JSAny): JSAny {
+      js-implicit context: NativeContext, receiver: JSAny)(
+      searchValue: JSAny, replaceValue: JSAny): JSAny {
     // 1. Let O be ? RequireObjectCoercible(this value).
     RequireObjectCoercible(receiver, 'String.prototype.replaceAll');
 

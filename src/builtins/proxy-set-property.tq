@@ -4,11 +4,10 @@
 
 #include 'src/builtins/builtins-proxy-gen.h'
 
-namespace proxy {
-
+    namespace proxy {
   extern transitioning runtime
-  SetPropertyWithReceiver(implicit context:
-                              Context)(Object, Name, Object, Object): void;
+  SetPropertyWithReceiver(implicit context: Context)(
+      Object, Name, Object, Object): void;
 
   transitioning macro CallThrowTypeErrorIfStrict(implicit context: Context)(
       message: constexpr MessageTemplate) {

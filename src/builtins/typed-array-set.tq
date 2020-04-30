@@ -4,11 +4,11 @@
 
 #include 'src/builtins/builtins-typed-array-gen.h'
 
-namespace typed_array {
+    namespace typed_array {
   const kBuiltinNameSet: constexpr string = '%TypedArray%.prototype.set';
 
-  extern runtime TypedArraySet(Context, JSTypedArray, Object, Number, Number):
-      void;
+  extern runtime TypedArraySet(
+      Context, JSTypedArray, Object, Number, Number): void;
 
   extern macro
   TypedArrayBuiltinsAssembler::CallCCopyFastNumberJSArrayElementsToTypedArray(

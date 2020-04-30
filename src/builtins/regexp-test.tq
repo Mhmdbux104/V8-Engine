@@ -4,8 +4,7 @@
 
 #include 'src/builtins/builtins-regexp-gen.h'
 
-namespace regexp {
-
+    namespace regexp {
   // ES#sec-regexp.prototype.test
   // RegExp.prototype.test ( S )
   transitioning javascript builtin RegExpPrototypeTest(

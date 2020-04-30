@@ -4,8 +4,7 @@
 
 #include 'src/builtins/builtins-proxy-gen.h'
 
-namespace proxy {
-
+    namespace proxy {
   extern macro ProxiesCodeStubAssembler::AllocateProxyRevokeFunction(
       implicit context: Context)(JSProxy): JSFunction;
 
