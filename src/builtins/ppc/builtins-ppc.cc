@@ -116,34 +116,24 @@ void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
     __ SmiTag(r3);
     __ Push(cp, r3);
     __ SmiUntag(r3, SetRC);
+
+#ifdef V8_REVERSE_JSARGS
+    // Set up pointer to last argument (skip receiver).
+    __ addi(
+        r7, fp,
+        Operand(StandardFrameConstants::kCallerSPOffset + kSystemPointerSize));
+    // Copy arguments and receiver to the expression stack.
+    __ PushArray(r7, r3, scratch);
+    // The receiver for the builtin/api call.
+    __ PushRoot(RootIndex::kTheHoleValue);
+#else
     // The receiver for the builtin/api call.
     __ PushRoot(RootIndex::kTheHoleValue);
     // Set up pointer to last argument.
     __ addi(r7, fp, Operand(StandardFrameConstants::kCallerSPOffset));
-
     // Copy arguments and receiver to the expression stack.
-
-    Label loop, no_args;
-    // ----------- S t a t e -------------
-    //  --                 r3: number of arguments (untagged)
-    //  --                 r4: constructor function
-    //  --                 r6: new target
-    //  --                 r7: pointer to last argument
-    //  --                 cr0: condition indicating whether r3 is zero
-    //  -- sp[0*kSystemPointerSize]: the hole (receiver)
-    //  -- sp[1*kSystemPointerSize]: number of arguments (tagged)
-    //  -- sp[2*kSystemPointerSize]: context
-    // -----------------------------------
-    __ beq(&no_args, cr0);
-    __ ShiftLeftImm(scratch, r3, Operand(kSystemPointerSizeLog2));
-    __ sub(sp, sp, scratch);
-    __ mtctr(r3);
-    __ bind(&loop);
-    __ subi(scratch, scratch, Operand(kSystemPointerSize));
-    __ LoadPX(r0, MemOperand(r7, scratch));
-    __ StorePX(r0, MemOperand(sp, scratch));
-    __ bdnz(&loop);
-    __ bind(&no_args);
+    __ PushArray(r7, r3, scratch);
+#endif
 
     // Call the function.
     // r3: number of arguments (untagged)
@@ -241,28 +231,35 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
 
     // Restore new target.
     __ Pop(r6);
+
+#ifdef V8_REVERSE_JSARGS
+    // Push the allocated receiver to the stack.
+    __ Push(r3);
+    // We need two copies because we may have to return the original one
+    // and the calling conventions dictate that the called function pops the
+    // receiver. The second copy is pushed after the arguments, we saved in r9
+    // since r3 needs to store the number of arguments before
+    // InvokingFunction.
+    __ mov(r9, r3);
+
+    // Set up pointer to first argument (skip receiver).
+    __ add(
+        r7, fp,
+        Operand(StandardFrameConstants::kCallerSPOffset + kSystemPointerSize));
+#else
     // Push the allocated receiver to the stack. We need two copies
     // because we may have to return the original one and the calling
     // conventions dictate that the called function pops the receiver.
     __ Push(r3, r3);
 
-    // ----------- S t a t e -------------
-    //  --                 r6: new target
-    //  -- sp[0*kSystemPointerSize]: implicit receiver
-    //  -- sp[1*kSystemPointerSize]: implicit receiver
-    //  -- sp[2*kSystemPointerSize]: padding
-    //  -- sp[3*kSystemPointerSize]: constructor function
-    //  -- sp[4*kSystemPointerSize]: number of arguments (tagged)
-    //  -- sp[5*kSystemPointerSize]: context
-    // -----------------------------------
+    // Set up pointer to last argument.
+    __ addi(r7, fp, Operand(StandardFrameConstants::kCallerSPOffset));
+#endif
 
     // Restore constructor function and argument count.
     __ LoadP(r4, MemOperand(fp, ConstructFrameConstants::kConstructorOffset));
     __ LoadP(r3, MemOperand(fp, ConstructFrameConstants::kLengthOffset));
     __ SmiUntag(r3);
-
-    // Set up pointer to last argument.
-    __ addi(r7, fp, Operand(StandardFrameConstants::kCallerSPOffset));
 
     Label enough_stack_space, stack_overflow;
     Generate_StackOverflowCheck(masm, r3, r8, &stack_overflow);
@@ -277,31 +274,13 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
 
     __ bind(&enough_stack_space);
 
-    // Copy arguments and receiver to the expression stack.
-    Label loop, no_args;
-    // ----------- S t a t e -------------
-    //  --                        r3: number of arguments (untagged)
-    //  --                        r6: new target
-    //  --                        r7: pointer to last argument
-    //  --                        cr0: condition indicating whether r3 is zero
-    //  --        sp[0*kSystemPointerSize]: implicit receiver
-    //  --        sp[1*kSystemPointerSize]: implicit receiver
-    //  --        sp[2*kSystemPointerSize]: padding
-    //  -- r4 and sp[3*kSystemPointerSize]: constructor function
-    //  --        sp[4*kSystemPointerSize]: number of arguments (tagged)
-    //  --        sp[5*kSystemPointerSize]: context
-    // -----------------------------------
-    __ cmpi(r3, Operand::Zero());
-    __ beq(&no_args);
-    __ ShiftLeftImm(r9, r3, Operand(kSystemPointerSizeLog2));
-    __ sub(sp, sp, r9);
-    __ mtctr(r3);
-    __ bind(&loop);
-    __ subi(r9, r9, Operand(kSystemPointerSize));
-    __ LoadPX(r0, MemOperand(r7, r9));
-    __ StorePX(r0, MemOperand(sp, r9));
-    __ bdnz(&loop);
-    __ bind(&no_args);
+    // Copy arguments to the expression stack.
+    __ PushArray(r7, r3, r5);
+
+#ifdef V8_REVERSE_JSARGS
+    // Push implicit receiver.
+    __ Push(r9);
+#endif
 
     // Call the function.
     {
@@ -454,6 +433,31 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
   __ LoadP(r5, FieldMemOperand(
                    r4, JSGeneratorObject::kParametersAndRegistersOffset));
   {
+#ifdef V8_REVERSE_JSARGS
+    Label loop, done_loop;
+    __ cmpi(r6, Operand::Zero());
+    __ ble(&done_loop);
+
+    // setup r9 to first element address - kSystemPointerSize
+    __ addi(
+        r9, r5,
+        Operand(FixedArray::kHeaderSize - kHeapObjectTag - kSystemPointerSize));
+
+    __ ShiftLeftImm(r0, r6, Operand(kSystemPointerSizeLog2));
+    __ sub(sp, sp, r0);
+    __ mtctr(r6);
+    __ bind(&loop);
+    __ subi(r0, r0, Operand(kSystemPointerSize));
+    __ LoadPU(scratch, MemOperand(r9, kSystemPointerSize));
+    __ StorePX(scratch, MemOperand(sp, r0));
+    __ bdnz(&loop);
+
+    __ bind(&done_loop);
+
+    // Push receiver.
+    __ LoadP(scratch, FieldMemOperand(r4, JSGeneratorObject::kReceiverOffset));
+    __ Push(scratch);
+#else
     Label loop, done_loop;
     __ cmpi(r6, Operand::Zero());
     __ ble(&done_loop);
@@ -470,6 +474,7 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
     __ bdnz(&loop);
 
     __ bind(&done_loop);
+#endif
   }
 
   // Underlying function needs to have bytecode available.
@@ -760,21 +765,24 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
     __ Move(cp, context_address);
     __ LoadP(cp, MemOperand(cp));
 
-    // Push the function and the receiver onto the stack.
-    __ Push(r5, r6);
+    // Push the function.
+    __ Push(r5);
 
-    // Check if we have enough stack space to push all arguments.
+    // Check if we have enough stack space to push all arguments + receiver.
     // Clobbers r3 and r6.
-    Generate_CheckStackOverflow(masm, r7, r3, r6);
+    __ addi(r9, r7, Operand(1));  // Add one for receiver.
+    Generate_CheckStackOverflow(masm, r9, r3, r0);
 
     // r4: new.target
     // r5: function
+    // r6: receiver
     // r7: argc
     // r8: argv
     // r0,r3,r6,r9, cp may be clobbered
 
     // Setup new.target, argc and function.
     __ mr(r3, r7);
+    __ mr(r9, r6);
     __ mr(r6, r4);
     __ mr(r4, r5);
 
@@ -782,24 +790,48 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
     // r4: function
     // r6: new.target
     // r8: argv
+    // r9: receiver
 
     // Copy arguments to the stack in a loop.
     // r4: function
     // r3: argc
     // r8: argv, i.e. points to first arg
+    // r9: receiver
+#ifdef V8_REVERSE_JSARGS
     Label loop, entry;
     __ ShiftLeftImm(r0, r3, Operand(kSystemPointerSizeLog2));
     __ add(r5, r8, r0);
     // r5 points past last arg.
     __ b(&entry);
     __ bind(&loop);
-    __ LoadP(r9, MemOperand(r8));  // read next parameter
-    __ addi(r8, r8, Operand(kSystemPointerSize));
-    __ LoadP(r0, MemOperand(r9));  // dereference handle
+    __ addi(r5, r5, Operand(-kSystemPointerSize));
+    __ LoadP(ip, MemOperand(r8));  // read next parameter
+    __ LoadP(r0, MemOperand(ip));  // dereference handle
     __ push(r0);                   // push parameter
     __ bind(&entry);
     __ cmp(r8, r5);
     __ bne(&loop);
+
+    // Push the receiver.
+    __ Push(r9);
+#else
+    // Push the receiver.
+    __ Push(r9);
+
+    Label loop, entry;
+    __ ShiftLeftImm(r0, r3, Operand(kSystemPointerSizeLog2));
+    __ add(r5, r8, r0);
+    // r5 points past last arg.
+    __ b(&entry);
+    __ bind(&loop);
+    __ LoadP(ip, MemOperand(r8));  // read next parameter
+    __ addi(r8, r8, Operand(kSystemPointerSize));
+    __ LoadP(r0, MemOperand(ip));  // dereference handle
+    __ push(r0);                   // push parameter
+    __ bind(&entry);
+    __ cmp(r8, r5);
+    __ bne(&loop);
+#endif
 
     // r3: argc
     // r4: function
