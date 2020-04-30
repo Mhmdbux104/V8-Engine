@@ -900,6 +900,64 @@ void LiftoffAssembler::AtomicCompareExchange(
     Register dst_addr, Register offset_reg, uint32_t offset_imm,
     LiftoffRegister expected, LiftoffRegister new_value, LiftoffRegister result,
     StoreType type) {
+  if (type.value() == StoreType::kI64Store) {
+    // {ip} is the scratch register of {UseScratchRegisterScope}. Either it will
+    // be used by the actual address, or we force it to.
+    Register actual_addr = ip;
+    Register result_low = r4;
+    Register result_high = r5;
+    Register new_value_low = r2;
+    Register new_value_high = r3;
+    Register store_result = r6;
+    Register expected_low = r8;
+    Register expected_high = r9;
+
+    // We spill all registers, so that we can re-assign them afterwards.
+    SpillRegisters(result_low, result_high, new_value_low, new_value_high,
+                   store_result, expected_low, expected_high);
+
+    // We calculate the address after spilling. Spilling may require the scratch
+    // register.
+    UseScratchRegisterScope temps(this);
+    Register initial_addr = liftoff::CalculateActualAddress(
+        this, &temps, dst_addr, offset_reg, offset_imm);
+    // Make sure the actual address is stored in the right register.
+    if (initial_addr != actual_addr) {
+      mov(actual_addr, initial_addr);
+    }
+
+    ParallelRegisterMoveTuple reg_moves[]{
+        {LiftoffRegister::ForPair(new_value_low, new_value_high), new_value,
+         kWasmI64},
+        {LiftoffRegister::ForPair(expected_low, expected_high), expected,
+         kWasmI64}};
+    ParallelRegisterMove(ArrayVector(reg_moves));
+
+    Label retry;
+    Label done;
+    dmb(ISH);
+    bind(&retry);
+    // {ldrexd} is needed here so that the {strexd} instruction below can
+    // succeed. We don't need the value we are reading. We use {dst_low} and
+    // {dst_high} as the destination registers because {ldrexd} has the same
+    // restrictions on registers as {strexd}, see the comment above.
+    ldrexd(result_low, result_high, actual_addr);
+    cmp(result_low, expected_low);
+    b(ne, &done);
+    cmp(result_high, expected_high);
+    b(ne, &done);
+    strexd(store_result, new_value_low, new_value_high, actual_addr);
+    cmp(store_result, Operand(0));
+    b(ne, &retry);
+    dmb(ISH);
+    bind(&done);
+
+    ParallelRegisterMoveTuple reg_moves_result[]{
+        {result, LiftoffRegister::ForPair(result_low, result_high), kWasmI64}};
+    ParallelRegisterMove(ArrayVector(reg_moves_result));
+    return;
+  }
+
   bailout(kAtomics, "AtomicCompareExchange");
 }
 
