@@ -16,6 +16,24 @@
       "revId": "05c7f29b017ff5291aa83e5d15d141be96af2a67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b035e9d_5ec8f1a5",
+        "filename": "test/js-perf-test/Operators/sloppy-equal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-04-30T13:28:32Z",
+      "side": 1,
+      "message": "Yes I agree, the name is a bit stupid, just started with \"a\" and then changed over time into different variants. I use an array here to not have just a constant that leads to the operation being tested to be hoisted out of the loop. Maybe there is a better way to ensure that?",
+      "parentUuid": "62e0d3aa_87a66a6a",
+      "revId": "05c7f29b017ff5291aa83e5d15d141be96af2a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
