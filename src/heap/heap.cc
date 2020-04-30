@@ -3494,6 +3494,17 @@ void Heap::FinalizeIncrementalMarkingAtomically(
   CollectAllGarbage(current_gc_flags_, gc_reason, current_gc_callback_flags_);
 }
 
+void Heap::InvokeIncrementalMarkingPrologueCallbacks() {
+  GCCallbacksScope scope(this);
+  if (scope.CheckReenter()) {
+    AllowHeapAllocation allow_allocation;
+    TRACE_GC(tracer(), GCTracer::Scope::MC_INCREMENTAL_EXTERNAL_PROLOGUE);
+    VMState<EXTERNAL> state(isolate_);
+    HandleScope handle_scope(isolate_);
+    CallGCPrologueCallbacks(kGCTypeIncrementalMarkingStart, kNoGCCallbackFlags);
+  }
+}
+
 void Heap::FinalizeIncrementalMarkingIncrementally(
     GarbageCollectionReason gc_reason) {
   if (FLAG_trace_incremental_marking) {
