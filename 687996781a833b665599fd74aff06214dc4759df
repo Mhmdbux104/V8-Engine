@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e08ae99e_7bedf348",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-04-30T11:55:39Z",
+      "side": 1,
+      "message": "These should be declared with an implicit context parameter to follow the usual style.\n\nextern macro ChangeTaggedNonSmiToInt32(implicit context: Context)(HeapObject): int32;\nextern macro ChangeTaggedToFloat64(implicit context: Context)(Object): float64;\n\nAlso I think we could give more precise types here. These conversion functions only support JavaScript user-exposed values, so ChangeTaggedNonSmiToInt32 shoud take JSAnyNotSmi and ChangeTaggedToFloat64 should take JSAny. This will also require changing the builtin parameter types.",
+      "range": {
+        "startLine": 901,
+        "startChar": 0,
+        "endLine": 902,
+        "endChar": 61
+      },
+      "revId": "687996781a833b665599fd74aff06214dc4759df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "59ef4546_e62d7b16",
         "filename": "src/builtins/wasm.tq",
         "patchSetId": 2
