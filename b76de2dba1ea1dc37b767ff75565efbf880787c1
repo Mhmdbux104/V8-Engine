@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d08e3568_a2b3d2ec",
+        "filename": "test/inspector/debugger/wasm-debug-evaluate.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-30T12:42:07Z",
+      "side": 1,
+      "message": "Since you don\u0027t care about URLs in this test, this should not be needed.",
+      "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71a7e31d_fab06ff2",
+        "filename": "test/inspector/debugger/wasm-debug-evaluate.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-30T12:42:07Z",
+      "side": 1,
+      "message": "this should be lower case.",
+      "range": {
+        "startLine": 72,
+        "startChar": 10,
+        "endLine": 72,
+        "endChar": 14
+      },
+      "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83ce8bb0_0650cd27",
+        "filename": "test/inspector/debugger/wasm-debug-evaluate.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-30T12:42:07Z",
+      "side": 1,
+      "message": "This is our old style of doing this. There is a much nicer way though, see e.g. wasm-step-after-trap.js.",
+      "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8c4d451_f962b9e0",
+        "filename": "test/inspector/debugger/wasm-debug-evaluate.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-04-30T12:42:07Z",
+      "side": 1,
+      "message": "Can we indent this a bit more (so align with the comment above)?",
+      "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
