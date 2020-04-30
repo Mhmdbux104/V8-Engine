@@ -3848,12 +3848,23 @@ void LinearScanAllocator::AllocateRegisters() {
               auto& spill_state = data()->GetSpillState(pred);
               TRACE("Not a fallthrough. Adding %zu elements...\n",
                     spill_state.size());
+              const InstructionBlock* pred_block =
+                  this->code()->InstructionBlockAt(pred);
+              LifetimePosition pred_end =
+                  LifetimePosition::GapFromInstructionIndex(
+                      pred_block->code_end());
               for (const auto range : spill_state) {
+                // Skip ranges that have been split out by backwards working
+                // spill heuristics and end before the pre_block does.
+                LiveRange* current = range;
+                while (current != nullptr && current->End() < pred_end)
+                  current = current->next();
                 // Filter out ranges that had their register stolen by backwards
                 // working spill heuristics. These have been spilled after the
                 // fact, so ignore them.
-                if (!range->HasRegisterAssigned()) continue;
-                to_be_live->emplace(range);
+                if (current == nullptr || !current->HasRegisterAssigned())
+                  continue;
+                to_be_live->emplace(current);
               }
             }
             return is_noop;
