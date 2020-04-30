@@ -22,6 +22,30 @@
       "revId": "10842cad3ce659e310ad600a6e68ac3a401fb1ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d46a766_cb3a657c",
+        "filename": "test/cctest/test-regexp.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2363,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-04-30T06:37:39Z",
+      "side": 1,
+      "message": "Please check the size of the above regexp using d8, once with --regexp-optimization and once without. You can see the instruction size by passing --print-regexp-code.\n\nWith this CL, both sizes should be equal. If they are, and still exceed 150KB, then we should increase the limit. 200 KB would also be fine.",
+      "parentUuid": "482f5484_52068d92",
+      "range": {
+        "startLine": 2363,
+        "startChar": 4,
+        "endLine": 2363,
+        "endChar": 54
+      },
+      "revId": "10842cad3ce659e310ad600a6e68ac3a401fb1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
