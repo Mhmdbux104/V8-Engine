@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "df6fec85_a7dfded1",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-30T13:35:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e4b972e2_db55e8aa",
+      "revId": "d3b48a57207e14d30cc2b6a74017550f66c51e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfc96585_44656bb2",
         "filename": "src/builtins/promise-any.tq",
         "patchSetId": 27
@@ -33,6 +51,24 @@
       "revId": "d3b48a57207e14d30cc2b6a74017550f66c51e3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82f93906_03158b8f",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-30T13:35:07Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "dfc96585_44656bb2",
+      "revId": "d3b48a57207e14d30cc2b6a74017550f66c51e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "d4675094_faa4548e",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-30T13:35:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "195bf672_6bb54e8c",
+      "range": {
+        "startLine": 110,
+        "startChar": 16,
+        "endLine": 110,
+        "endChar": 35
+      },
+      "revId": "d3b48a57207e14d30cc2b6a74017550f66c51e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ffa395dc_9497a230",
         "filename": "src/builtins/promise-any.tq",
         "patchSetId": 27
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "14e70da6_797edda9",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-30T13:35:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffa395dc_9497a230",
+      "range": {
+        "startLine": 136,
+        "startChar": 61,
+        "endLine": 136,
+        "endChar": 71
+      },
+      "revId": "d3b48a57207e14d30cc2b6a74017550f66c51e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c32714c2_49cba1ae",
         "filename": "src/builtins/promise-any.tq",
         "patchSetId": 27
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "54ef967d_b51365b4",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-30T13:35:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c32714c2_49cba1ae",
+      "revId": "d3b48a57207e14d30cc2b6a74017550f66c51e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "560ebbe1_4c3ad372",
         "filename": "src/init/bootstrapper.cc",
         "patchSetId": 27
@@ -113,6 +215,24 @@
       "revId": "d3b48a57207e14d30cc2b6a74017550f66c51e3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95e26420_aec68be1",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 4422,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-04-30T13:35:07Z",
+      "side": 1,
+      "message": "Filed https://bugs.chromium.org/p/v8/issues/detail?id\u003d10482 , fixing as a follow up",
+      "parentUuid": "560ebbe1_4c3ad372",
+      "revId": "d3b48a57207e14d30cc2b6a74017550f66c51e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
