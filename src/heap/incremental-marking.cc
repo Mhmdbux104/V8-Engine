@@ -344,6 +344,15 @@ void IncrementalMarking::StartMarking() {
     heap()->isolate()->PrintWithTimestamp("[IncrementalMarking] Running\n");
   }
 
+  GCCallbacksScope scope(this);
+  if (scope.CheckReenter()) {
+    AllowHeapAllocation allow_allocation;
+    TRACE_GC(tracer(), GCTracer::Scope::MC_INCREMENTAL_EXTERNAL_PROLOGUE);
+    VMState<EXTERNAL> state(isolate_);
+    HandleScope handle_scope(isolate_);
+    CallGCPrologueCallbacks(kGCTypeIncrementalMarkingStart, kNoGCCallbackFlags);
+  }
+
   {
     // TracePrologue may call back into V8 in corner cases, requiring that
     // marking (including write barriers) is fully set up.
