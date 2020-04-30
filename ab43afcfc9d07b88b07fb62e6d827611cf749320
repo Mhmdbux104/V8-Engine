@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "b3d97c5c_3fda0924",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-04-30T16:03:02Z",
+      "side": 1,
+      "message": "[ptr-compr][ppc] Implement pointer compression",
+      "revId": "ab43afcfc9d07b88b07fb62e6d827611cf749320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98fe2033_c81b335b",
         "filename": "src/heap/remembered-set.h",
         "patchSetId": 6
