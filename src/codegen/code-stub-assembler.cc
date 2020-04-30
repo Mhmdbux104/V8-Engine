@@ -7022,8 +7022,8 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input) {
   BIND(&runtime);
   {
     // No cache entry, go to the runtime.
-    result =
-        CAST(CallRuntime(Runtime::kNumberToString, NoContextConstant(), input));
+    result = CAST(CallRuntime(Runtime::kNumberToStringFallback,
+                              NoContextConstant(), input));
     Goto(&done);
   }
   BIND(&done);
