@@ -7533,8 +7533,10 @@ enum GCType {
   kGCTypeMarkSweepCompact = 1 << 1,
   kGCTypeIncrementalMarking = 1 << 2,
   kGCTypeProcessWeakCallbacks = 1 << 3,
+  kGCTypeIncrementalMarkingStart = 1 << 4,
   kGCTypeAll = kGCTypeScavenge | kGCTypeMarkSweepCompact |
-               kGCTypeIncrementalMarking | kGCTypeProcessWeakCallbacks
+               kGCTypeIncrementalMarking | kGCTypeIncrementalMarkingStart |
+               kGCTypeProcessWeakCallbacks
 };
 
 /**
