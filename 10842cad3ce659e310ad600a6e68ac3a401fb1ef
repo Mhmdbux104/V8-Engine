@@ -46,6 +46,30 @@
       "revId": "10842cad3ce659e310ad600a6e68ac3a401fb1ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dce04ce_d3e7e9ee",
+        "filename": "test/cctest/test-regexp.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2363,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-04-30T07:32:53Z",
+      "side": 1,
+      "message": "Thanks for your information, and the test got the same code size (about 160K) with or without --regexp-optimization, so I draft a CL to loosen the limit to 200KB at https://chromium-review.googlesource.com/c/v8/v8/+/2172927.",
+      "parentUuid": "4d46a766_cb3a657c",
+      "range": {
+        "startLine": 2363,
+        "startChar": 4,
+        "endLine": 2363,
+        "endChar": 54
+      },
+      "revId": "10842cad3ce659e310ad600a6e68ac3a401fb1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
