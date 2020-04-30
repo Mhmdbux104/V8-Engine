@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "482f5484_52068d92",
+        "filename": "test/cctest/test-regexp.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2363,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-04-30T06:24:11Z",
+      "side": 1,
+      "message": "Hi Jakob,\n\nThis check failed on mips64 (164128 \u003e 153600), and I\u0027m not sure why the kMaxSize is 150K? \nIs this failure suggesting there is a bug on mips64 or we just should use a more relaxed restriction? \n\nThanks!",
+      "range": {
+        "startLine": 2363,
+        "startChar": 4,
+        "endLine": 2363,
+        "endChar": 54
+      },
+      "revId": "10842cad3ce659e310ad600a6e68ac3a401fb1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
