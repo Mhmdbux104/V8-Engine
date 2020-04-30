@@ -9227,6 +9227,13 @@ void CodeStubAssembler::TryPrototypeChainLookup(
   TVARIABLE(IntPtrT, var_index);
   TVARIABLE(Name, var_unique);
 
+  // We should not do a prototype walk for private symbols. Since this case is
+  // not checked here, we should never enter with a private symbol key.
+  CSA_ASSERT(
+      this, Select<BoolT>(
+                TaggedIsSmi(key), [] { return Int32TrueConstant(); },
+                [key] { return Word32BinaryNot(IsPrivateSymbol(CAST(key))); }));
+
   Label if_keyisindex(this), if_iskeyunique(this);
   TryToName(key, &if_keyisindex, &var_index, &if_iskeyunique, &var_unique,
             if_bailout);
