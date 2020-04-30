@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebf53c32_a7f229e0",
+        "filename": "commit-queue.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-04-30T14:23:38Z",
+      "side": 1,
+      "message": "This fails because the parent is experimental. Just omit this builder. It can\u0027t be experimental and includable_only it seems.\n\n@Andrii: Is this something that principally could work? E.g. have an experimental parent, but also make both the parent and the triggered one includable.",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 7
+      },
+      "revId": "1869539ba1323457edd1ce6066176a7c0f802057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "368cff24_9ca6eac5",
+        "filename": "commit-queue.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-04-30T14:23:38Z",
+      "side": 1,
+      "message": "This one should not get includable_only: true\nIt should get the same regexp the parent builder has. But it depends on the CLs Andrii referred to landing first. So you could just omit this builder here in this CL and add it later.",
+      "range": {
+        "startLine": 424,
+        "startChar": 8,
+        "endLine": 424,
+        "endChar": 29
+      },
+      "revId": "1869539ba1323457edd1ce6066176a7c0f802057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
