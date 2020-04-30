@@ -69,6 +69,30 @@
       "revId": "53a22012445a1ab27a66fd2188e2a54dd0c08283",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb62b75a_4f792a5d",
+        "filename": "commit-queue.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-04-30T02:13:47Z",
+      "side": 1,
+      "message": "... but I had lingering doubts about my reply, so I wrote a regression test, which failed. So, to correct my lie, here is a fix: https://crrev.com/i/2944202",
+      "parentUuid": "71b0539d_35b50879",
+      "range": {
+        "startLine": 347,
+        "startChar": 8,
+        "endLine": 348,
+        "endChar": 45
+      },
+      "revId": "53a22012445a1ab27a66fd2188e2a54dd0c08283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
