@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "02ffb71c_3b5109ab",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2004,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-01T20:50:10Z",
+      "side": 1,
+      "message": "This check might also be missing the following condition\n  || receiver_map()-\u003eis_abandoned_prototype_map()",
+      "parentUuid": "37d129d5_566ece9d",
+      "revId": "8172ab6f54fb2816c910a829170cebd64c85db45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9b1de249_2ad72ee0",
         "filename": "src/ic/ic.cc",
         "patchSetId": 2
