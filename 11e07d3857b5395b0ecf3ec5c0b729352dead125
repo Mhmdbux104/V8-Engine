@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "288ecf2a_b3025513",
+        "filename": "src/compiler/js-intrinsic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-05-01T07:07:09Z",
+      "side": 1,
+      "message": "Instead of generating code to load the import.meta object from the context, can we just look it up at this point and inline it as a constant?",
+      "revId": "11e07d3857b5395b0ecf3ec5c0b729352dead125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9849cb2_79e42292",
+        "filename": "src/compiler/js-intrinsic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-05-01T07:07:09Z",
+      "side": 1,
+      "message": "I wonder if this runtime call branch should just be a NoChange() -- I bet we\u0027ll deopt at some point in this case if there\u0027s a property load on the import meta object which doesn\u0027t have any feedback.",
+      "revId": "11e07d3857b5395b0ecf3ec5c0b729352dead125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
