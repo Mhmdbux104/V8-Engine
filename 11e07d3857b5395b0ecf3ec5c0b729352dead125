@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1b3cd352_e4d1a5a1",
+        "filename": "src/compiler/js-intrinsic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-05-01T16:22:43Z",
+      "side": 1,
+      "message": "that sounds like a good idea but I have no idea how to do that.",
+      "parentUuid": "288ecf2a_b3025513",
+      "revId": "11e07d3857b5395b0ecf3ec5c0b729352dead125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9849cb2_79e42292",
         "filename": "src/compiler/js-intrinsic-lowering.cc",
         "patchSetId": 2
