@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "c2399ebf_83e7e62b",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-01T04:15:42Z",
+      "side": 1,
+      "message": "These don\u0027t match up, loadsplats start at 0x07 to 0x0a, after the load extends.",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 36
+      },
+      "revId": "66bdbccf1999b86d59369805b13a5ba3313ca0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76d5d318_7261554c",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-01T04:15:42Z",
+      "side": 1,
+      "message": "should be 9b",
+      "range": {
+        "startLine": 386,
+        "startChar": 27,
+        "endLine": 386,
+        "endChar": 33
+      },
+      "revId": "66bdbccf1999b86d59369805b13a5ba3313ca0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "187a9a03_6a0b32c0",
         "filename": "src/wasm/wasm-opcodes.h",
         "patchSetId": 4
@@ -30,6 +76,70 @@
       "writtenOn": "2020-05-01T00:59:51Z",
       "side": 1,
       "message": "From the log, the test checks for FP/GP register reuse, so the add opcodes shouldn\u0027t matter. I don\u0027t have access to the bug though, so let me know if this doesn\u0027t look right and I can skip instead.",
+      "revId": "66bdbccf1999b86d59369805b13a5ba3313ca0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55a0b182_48d8992a",
+        "filename": "test/mjsunit/regress/wasm/regress-1054466.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-01T04:15:42Z",
+      "side": 1,
+      "message": "Got it, I would run a the v8_linux_optional tryjob that exercises nosse, since we sometimes have trouble with scalar lowering when we mix operations of different shapes.",
+      "parentUuid": "2f8b3f7e_02918f10",
+      "revId": "66bdbccf1999b86d59369805b13a5ba3313ca0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19e58601_0159d84a",
+        "filename": "test/mjsunit/regress/wasm/regress-1070078.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-01T04:15:42Z",
+      "side": 1,
+      "message": "nit: fix this comment too?",
+      "range": {
+        "startLine": 33,
+        "startChar": 41,
+        "endLine": 33,
+        "endChar": 42
+      },
+      "revId": "66bdbccf1999b86d59369805b13a5ba3313ca0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38204072_5a3cac74",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-01T04:15:42Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/chromium/src/+/master:v8/test/mjsunit/regress/wasm/regress-905815.js uses this opcode, does that test need to change to ...kExprF32x4Min? Or disabled via status file?",
+      "range": {
+        "startLine": 484,
+        "startChar": 4,
+        "endLine": 484,
+        "endChar": 17
+      },
       "revId": "66bdbccf1999b86d59369805b13a5ba3313ca0e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
