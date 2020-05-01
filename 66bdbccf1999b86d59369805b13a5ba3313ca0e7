@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "187a9a03_6a0b32c0",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-05-01T00:59:51Z",
+      "side": 1,
+      "message": "These are for now somewhat random, I\u0027ll follow up matching toolchain numbers (for the ones implemented) for these once that lands so that post-MVP opcodes match up as well.",
+      "revId": "66bdbccf1999b86d59369805b13a5ba3313ca0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f8b3f7e_02918f10",
+        "filename": "test/mjsunit/regress/wasm/regress-1054466.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-05-01T00:59:51Z",
+      "side": 1,
+      "message": "From the log, the test checks for FP/GP register reuse, so the add opcodes shouldn\u0027t matter. I don\u0027t have access to the bug though, so let me know if this doesn\u0027t look right and I can skip instead.",
+      "revId": "66bdbccf1999b86d59369805b13a5ba3313ca0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
