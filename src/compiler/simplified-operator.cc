@@ -269,16 +269,18 @@ std::ostream& operator<<(std::ostream& os, CheckMapsFlags flags) {
 bool operator==(CheckMapsParameters const& lhs,
                 CheckMapsParameters const& rhs) {
   return lhs.flags() == rhs.flags() && lhs.maps() == rhs.maps() &&
-         lhs.feedback() == rhs.feedback();
+         lhs.slot() == rhs.slot() && lhs.feedback() == rhs.feedback();
 }
 
 size_t hash_value(CheckMapsParameters const& p) {
   FeedbackSource::Hash feedback_hash;
-  return base::hash_combine(p.flags(), p.maps(), feedback_hash(p.feedback()));
+  return base::hash_combine(p.flags(), p.maps(), p.slot(),
+                            feedback_hash(p.feedback()));
 }
 
 std::ostream& operator<<(std::ostream& os, CheckMapsParameters const& p) {
-  return os << p.flags() << ", " << p.maps() << ", " << p.feedback();
+  return os << p.flags() << ", " << p.maps() << ", "
+            << "," << p.slot() << ", " << p.feedback();
 }
 
 CheckMapsParameters const& CheckMapsParametersOf(Operator const* op) {
@@ -1429,9 +1431,9 @@ const Operator* SimplifiedOperatorBuilder::CheckedTruncateTaggedToWord32(
 }
 
 const Operator* SimplifiedOperatorBuilder::CheckMaps(
-    CheckMapsFlags flags, ZoneHandleSet<Map> maps,
+    CheckMapsFlags flags, ZoneHandleSet<Map> maps, const FeedbackSlot& slot,
     const FeedbackSource& feedback) {
-  CheckMapsParameters const parameters(flags, maps, feedback);
+  CheckMapsParameters const parameters(flags, maps, slot, feedback);
   return new (zone()) Operator1<CheckMapsParameters>(  // --
       IrOpcode::kCheckMaps,                            // opcode
       Operator::kNoThrow | Operator::kNoWrite,         // flags

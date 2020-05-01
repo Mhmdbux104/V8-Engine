@@ -84,6 +84,12 @@ bool PropertyAccessBuilder::TryBuildNumberCheck(
 void PropertyAccessBuilder::BuildCheckMaps(
     Node* receiver, Node** effect, Node* control,
     ZoneVector<Handle<Map>> const& receiver_maps) {
+  BuildCheckMaps(receiver, effect, control, receiver_maps, FeedbackSlot());
+}
+
+void PropertyAccessBuilder::BuildCheckMaps(
+    Node* receiver, Node** effect, Node* control,
+    ZoneVector<Handle<Map>> const& receiver_maps, FeedbackSlot const& slot) {
   HeapObjectMatcher m(receiver);
   if (m.HasValue()) {
     MapRef receiver_map = m.Ref(broker()).map();
@@ -105,8 +111,8 @@ void PropertyAccessBuilder::BuildCheckMaps(
       flags |= CheckMapsFlag::kTryMigrateInstance;
     }
   }
-  *effect = graph()->NewNode(simplified()->CheckMaps(flags, maps), receiver,
-                             *effect, control);
+  *effect = graph()->NewNode(simplified()->CheckMaps(flags, maps, slot),
+                             receiver, *effect, control);
 }
 
 Node* PropertyAccessBuilder::BuildCheckValue(Node* receiver, Node** effect,

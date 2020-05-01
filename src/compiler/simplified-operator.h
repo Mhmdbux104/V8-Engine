@@ -398,16 +398,18 @@ std::ostream& operator<<(std::ostream&, CheckMapsFlags);
 class CheckMapsParameters final {
  public:
   CheckMapsParameters(CheckMapsFlags flags, ZoneHandleSet<Map> const& maps,
-                      const FeedbackSource& feedback)
-      : flags_(flags), maps_(maps), feedback_(feedback) {}
+                      const FeedbackSlot& slot, const FeedbackSource& feedback)
+      : flags_(flags), maps_(maps), slot_(slot), feedback_(feedback) {}
 
   CheckMapsFlags flags() const { return flags_; }
   ZoneHandleSet<Map> const& maps() const { return maps_; }
   FeedbackSource const& feedback() const { return feedback_; }
+  FeedbackSlot const& slot() const { return slot_; }
 
  private:
   CheckMapsFlags const flags_;
   ZoneHandleSet<Map> const maps_;
+  FeedbackSlot const slot_;
   FeedbackSource const feedback_;
 };
 
@@ -803,6 +805,7 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
                           const FeedbackSource& feedback = FeedbackSource());
   const Operator* CheckInternalizedString();
   const Operator* CheckMaps(CheckMapsFlags, ZoneHandleSet<Map>,
+                            const FeedbackSlot& slot = FeedbackSlot(),
                             const FeedbackSource& = FeedbackSource());
   const Operator* CheckNotTaggedHole();
   const Operator* CheckNumber(const FeedbackSource& feedback);

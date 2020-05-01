@@ -106,7 +106,8 @@ void MapInference::InsertMapChecks(JSGraph* jsgraph, Node** effect,
   ZoneHandleSet<Map> maps;
   for (Handle<Map> map : maps_) maps.insert(map, jsgraph->graph()->zone());
   *effect = jsgraph->graph()->NewNode(
-      jsgraph->simplified()->CheckMaps(CheckMapsFlag::kNone, maps, feedback),
+      jsgraph->simplified()->CheckMaps(CheckMapsFlag::kNone, maps,
+                                       FeedbackSlot(), feedback),
       object_, *effect, control);
   SetGuarded();
 }
