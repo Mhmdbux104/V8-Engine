@@ -1133,7 +1133,8 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
         Node* efalse = effect;
         {
           access_builder.BuildCheckMaps(receiver, &efalse, if_false,
-                                        access_info.receiver_maps());
+                                        access_info.receiver_maps(),
+                                        feedback.slot());
         }
 
         control = graph()->NewNode(common()->Merge(2), if_true, if_false);
@@ -1141,7 +1142,8 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
             graph()->NewNode(common()->EffectPhi(2), etrue, efalse, control);
       } else {
         access_builder.BuildCheckMaps(receiver, &effect, control,
-                                      access_info.receiver_maps());
+                                      access_info.receiver_maps(),
+                                      feedback.slot());
       }
     }
 
@@ -1201,7 +1203,7 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
           // Last map check on the fallthrough control path, do a
           // conditional eager deoptimization exit here.
           access_builder.BuildCheckMaps(receiver, &this_effect, this_control,
-                                        receiver_maps);
+                                        receiver_maps, feedback.slot());
           fallthrough_control = nullptr;
 
           // Don't insert a MapGuard in this case, as the CheckMaps
@@ -1662,7 +1664,7 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
 
     // Perform map check on the {receiver}.
     access_builder.BuildCheckMaps(receiver, &effect, control,
-                                  access_info.receiver_maps());
+                                  access_info.receiver_maps(), feedback.slot());
 
     // Access the actual element.
     ValueEffectControl continuation =
@@ -1710,7 +1712,7 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
         // Last map check on the fallthrough control path, do a
         // conditional eager deoptimization exit here.
         access_builder.BuildCheckMaps(receiver, &this_effect, this_control,
-                                      receiver_maps);
+                                      receiver_maps, feedback.slot());
         fallthrough_control = nullptr;
       } else {
         // Explicitly branch on the {receiver_maps}.
