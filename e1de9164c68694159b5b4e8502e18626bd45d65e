@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adda0e72_21528476",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-01T04:30:57Z",
+      "side": 1,
+      "message": "WasmInstanceObject has a Torque-unfriendly field layout, so expose its internals this way.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 38
+      },
+      "revId": "e1de9164c68694159b5b4e8502e18626bd45d65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
