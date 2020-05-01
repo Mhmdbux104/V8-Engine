@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02fbdb32_7c331ab1",
+        "filename": "src/compiler/graph-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-01T10:11:24Z",
+      "side": 1,
+      "message": "I am reusing this flag to trigger then UNREACHABLE since it was a convinient runtime flag. Then, I am commenting its two proper uses.",
+      "range": {
+        "startLine": 96,
+        "startChar": 15,
+        "endLine": 96,
+        "endChar": 41
+      },
+      "revId": "d5baf24a552916cc081bfca7d0b8c70c1dbb04c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38a2f4e7_9f0981cc",
+        "filename": "src/compiler/graph-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-01T10:11:24Z",
+      "side": 1,
+      "message": "If guard from line 194 (including the if inside Revisit). It has the extra runtime flag since it was failing at compile time otherwise",
+      "range": {
+        "startLine": 174,
+        "startChar": 14,
+        "endLine": 175,
+        "endChar": 49
+      },
+      "revId": "d5baf24a552916cc081bfca7d0b8c70c1dbb04c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
