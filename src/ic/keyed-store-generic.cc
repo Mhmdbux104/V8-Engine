@@ -80,10 +80,6 @@ class KeyedStoreGenericAssembler : public AccessorAssembler {
                              Nothing<LanguageMode>());
   }
 
-  void BranchIfPrototypesHaveNonFastElements(TNode<Map> receiver_map,
-                                             Label* non_fast_elements,
-                                             Label* only_fast_elements);
-
   void TryRewriteElements(TNode<JSObject> receiver, TNode<Map> receiver_map,
                           TNode<FixedArrayBase> elements,
                           TNode<NativeContext> native_context,
@@ -174,31 +170,6 @@ void KeyedStoreGenericGenerator::SetPropertyInLiteral(
     TNode<JSObject> receiver, TNode<Object> key, TNode<Object> value) {
   KeyedStoreGenericAssembler assembler(state, StoreMode::kInLiteral);
   assembler.SetProperty(context, receiver, key, value, LanguageMode::kStrict);
-}
-
-void KeyedStoreGenericAssembler::BranchIfPrototypesHaveNonFastElements(
-    TNode<Map> receiver_map, Label* non_fast_elements,
-    Label* only_fast_elements) {
-  TVARIABLE(Map, var_map);
-  var_map = receiver_map;
-  Label loop_body(this, &var_map);
-  Goto(&loop_body);
-
-  BIND(&loop_body);
-  {
-    TNode<Map> map = var_map.value();
-    TNode<HeapObject> prototype = LoadMapPrototype(map);
-    GotoIf(IsNull(prototype), only_fast_elements);
-    TNode<Map> prototype_map = LoadMap(prototype);
-    var_map = prototype_map;
-    TNode<Uint16T> instance_type = LoadMapInstanceType(prototype_map);
-    GotoIf(IsCustomElementsReceiverInstanceType(instance_type),
-           non_fast_elements);
-    TNode<Int32T> elements_kind = LoadMapElementsKind(prototype_map);
-    GotoIf(IsFastElementsKind(elements_kind), &loop_body);
-    GotoIf(Word32Equal(elements_kind, Int32Constant(NO_ELEMENTS)), &loop_body);
-    Goto(non_fast_elements);
-  }
 }
 
 void KeyedStoreGenericAssembler::TryRewriteElements(
@@ -350,8 +321,8 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
               CAST(Load(MachineType::AnyTagged(), elements, offset));
           GotoIf(IsNotTheHole(element), &hole_check_passed);
         }
-        BranchIfPrototypesHaveNonFastElements(receiver_map, slow,
-                                              &hole_check_passed);
+        BranchIfPrototypesMayHaveReadOnlyElements(receiver_map, slow,
+                                                  &hole_check_passed);
         BIND(&hole_check_passed);
       }
     }
@@ -443,7 +414,6 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
         ElementOffsetFromIndex(index, PACKED_DOUBLE_ELEMENTS, kHeaderSize);
     if (!IsStoreInLiteral()) {
       // Check if we're about to overwrite the hole. We can safely do that
-      // Check if we're about to overwrite the hole. We can safely do that
       // only if there can be no setters on the prototype chain.
       {
         Label hole_check_passed(this);
@@ -456,8 +426,8 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
           Goto(&hole_check_passed);
           BIND(&found_hole);
         }
-        BranchIfPrototypesHaveNonFastElements(receiver_map, slow,
-                                              &hole_check_passed);
+        BranchIfPrototypesMayHaveReadOnlyElements(receiver_map, slow,
+                                                  &hole_check_passed);
         BIND(&hole_check_passed);
       }
     }

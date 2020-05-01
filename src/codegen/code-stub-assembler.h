@@ -3424,6 +3424,21 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   void BigIntToRawBytes(TNode<BigInt> bigint, TVariable<UintPtrT>* var_low,
                         TVariable<UintPtrT>* var_high);
 
+  void BranchIfPrototypesMayHaveReadOnlyElements(
+      TNode<Map> receiver_map, Label* maybe_read_only_elements,
+      Label* only_fast_writable_elements);
+
+  // Checks if the element at given key can be owerwritten: either it's not a
+  // hole or the prototype chain does not contain potentially read-only
+  // elements.
+  enum class BoundsCheckResult { kIndexIsWithinBounds, kIndexIsOutOfBounds };
+  void EnsureElementIsWritable(TNode<HeapObject> object,
+                               TNode<FixedArrayBase> elements,
+                               ElementsKind elements_kind,
+                               TNode<IntPtrT> intptr_key,
+                               BoundsCheckResult bounds_check_result,
+                               Label* bailout);
+
   void EmitElementStore(TNode<JSObject> object, TNode<Object> key,
                         TNode<Object> value, ElementsKind elements_kind,
                         KeyedAccessStoreMode store_mode, Label* bailout,

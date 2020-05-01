@@ -6,6 +6,7 @@
 
 #include "include/v8-internal.h"
 #include "src/base/macros.h"
+#include "src/base/v8-fallthrough.h"
 #include "src/codegen/code-factory.h"
 #include "src/codegen/tnode.h"
 #include "src/common/globals.h"
@@ -9952,6 +9953,109 @@ void CodeStubAssembler::BigIntToRawBytes(TNode<BigInt> bigint,
   BIND(&done);
 }
 
+void CodeStubAssembler::BranchIfPrototypesMayHaveReadOnlyElements(
+    TNode<Map> receiver_map, Label* maybe_read_only_elements,
+    Label* only_fast_writable_elements) {
+  TVARIABLE(Map, var_map);
+  var_map = receiver_map;
+  Label loop_body(this, &var_map);
+  Goto(&loop_body);
+
+  BIND(&loop_body);
+  {
+    TNode<Map> map = var_map.value();
+    TNode<HeapObject> prototype = LoadMapPrototype(map);
+    GotoIf(IsNull(prototype), only_fast_writable_elements);
+    TNode<Map> prototype_map = LoadMap(prototype);
+    var_map = prototype_map;
+    TNode<Uint16T> instance_type = LoadMapInstanceType(prototype_map);
+    GotoIf(IsCustomElementsReceiverInstanceType(instance_type),
+           maybe_read_only_elements);
+    TNode<Int32T> elements_kind = LoadMapElementsKind(prototype_map);
+    GotoIf(IsFastElementsKind(elements_kind), &loop_body);
+    GotoIf(Word32Equal(elements_kind, Int32Constant(NO_ELEMENTS)), &loop_body);
+    Goto(maybe_read_only_elements);
+  }
+}
+
+void CodeStubAssembler::EnsureElementIsWritable(
+    TNode<HeapObject> object, TNode<FixedArrayBase> elements,
+    ElementsKind elements_kind, TNode<IntPtrT> intptr_key,
+    BoundsCheckResult bounds_check_result, Label* bailout) {
+  DCHECK(IsFastElementsKind(elements_kind) ||
+         IsSealedElementsKind(elements_kind) ||
+         IsNonextensibleElementsKind(elements_kind));
+
+  // Check if we can overwrite a potential hole.
+  if (elements_kind == HOLEY_SEALED_ELEMENTS ||
+      elements_kind == HOLEY_NONEXTENSIBLE_ELEMENTS) {
+    switch (bounds_check_result) {
+      case BoundsCheckResult::kIndexIsWithinBounds: {
+        // Index is guaranteed to be within bounds, so no prototype chain check
+        // is required.
+        TNode<Object> target_value =
+            LoadFixedArrayElement(CAST(elements), intptr_key);
+        // Cannot store to a hole in holey sealed elements so bailout.
+        GotoIf(IsTheHole(target_value), bailout);
+        break;
+      }
+      case BoundsCheckResult::kIndexIsOutOfBounds:
+        // This case is not used for these elements kinds.
+        UNREACHABLE();
+        break;
+    }
+
+  } else if (IsHoleyElementsKind(elements_kind)) {
+    Label hole_check_passed(this);
+    switch (bounds_check_result) {
+      case BoundsCheckResult::kIndexIsWithinBounds:
+        // Index is guaranteed to be within bounds, first check is whether
+        // we overwrite a hole.
+        if (elements_kind == HOLEY_DOUBLE_ELEMENTS) {
+          const int kHeaderSize =
+              FixedDoubleArray::kHeaderSize - kHeapObjectTag;
+          TNode<IntPtrT> offset = ElementOffsetFromIndex(
+              intptr_key, PACKED_DOUBLE_ELEMENTS, kHeaderSize);
+          GotoIfNot(IsDoubleHole(elements, offset), &hole_check_passed);
+        } else {
+          TNode<Object> target_value =
+              LoadFixedArrayElement(CAST(elements), intptr_key);
+          GotoIfNot(IsTheHole(target_value), &hole_check_passed);
+        }
+        // Now check the prototype chain.
+        V8_FALLTHROUGH;
+      case BoundsCheckResult::kIndexIsOutOfBounds:
+        // Ensure that the prototype chain does not have read-only elements,
+        // otherwise bailout.
+        BranchIfPrototypesMayHaveReadOnlyElements(LoadMap(object), bailout,
+                                                  &hole_check_passed);
+        break;
+    }
+    BIND(&hole_check_passed);
+
+  } else {
+    DCHECK(IsFastPackedElementsKind(elements_kind) ||
+           elements_kind == PACKED_SEALED_ELEMENTS ||
+           elements_kind == PACKED_NONEXTENSIBLE_ELEMENTS);
+    Label hole_check_passed(this);
+
+    switch (bounds_check_result) {
+      case BoundsCheckResult::kIndexIsWithinBounds:
+        // Index is guaranteed to be within bounds, so no prototype chain check
+        // is required.
+        break;
+
+      case BoundsCheckResult::kIndexIsOutOfBounds:
+        // Ensure that the prototype chain does not have read-only elements,
+        // otherwise bailout.
+        BranchIfPrototypesMayHaveReadOnlyElements(LoadMap(object), bailout,
+                                                  &hole_check_passed);
+        BIND(&hole_check_passed);
+        break;
+    }
+  }
+}
+
 void CodeStubAssembler::EmitElementStore(
     TNode<JSObject> object, TNode<Object> key, TNode<Object> value,
     ElementsKind elements_kind, KeyedAccessStoreMode store_mode, Label* bailout,
@@ -10112,14 +10216,8 @@ void CodeStubAssembler::EmitElementStore(
                                          length, intptr_key, bailout));
   } else {
     GotoIfNot(UintPtrLessThan(Unsigned(intptr_key), length), bailout);
-  }
-
-  // Cannot store to a hole in holey sealed elements so bailout.
-  if (elements_kind == HOLEY_SEALED_ELEMENTS ||
-      elements_kind == HOLEY_NONEXTENSIBLE_ELEMENTS) {
-    TNode<Object> target_value =
-        LoadFixedArrayElement(CAST(elements), intptr_key);
-    GotoIf(IsTheHole(target_value), bailout);
+    EnsureElementIsWritable(object, elements, elements_kind, intptr_key,
+                            BoundsCheckResult::kIndexIsWithinBounds, bailout);
   }
 
   // If we didn't grow {elements}, it might still be COW, in which case we
@@ -10157,6 +10255,11 @@ Node* CodeStubAssembler::CheckForCapacityGrow(
 
   BIND(&grow_case);
   {
+    // Before we grow the backing store and update JSArray's length ensure
+    // that the element is overwritable.
+    EnsureElementIsWritable(object, elements, kind, key,
+                            BoundsCheckResult::kIndexIsOutOfBounds, bailout);
+
     TNode<IntPtrT> current_capacity =
         SmiUntag(LoadFixedArrayBaseLength(elements));
     checked_elements.Bind(elements);
@@ -10196,6 +10299,8 @@ Node* CodeStubAssembler::CheckForCapacityGrow(
   BIND(&no_grow_case);
   {
     GotoIfNot(UintPtrLessThan(key, length), bailout);
+    EnsureElementIsWritable(object, elements, kind, key,
+                            BoundsCheckResult::kIndexIsWithinBounds, bailout);
     checked_elements.Bind(elements);
     Goto(&done);
   }
