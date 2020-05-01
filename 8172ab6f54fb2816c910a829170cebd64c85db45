@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36ec3f8b_40028040",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9956,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-01T20:47:56Z",
+      "side": 1,
+      "message": "I moved the method here under a new name...",
+      "revId": "8172ab6f54fb2816c910a829170cebd64c85db45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cf10690_2c2e5a42",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9975,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-01T20:47:56Z",
+      "side": 1,
+      "message": "... and extended this condition to also include both non-extensible elements kinds and both sealed elements kinds (which are known to be writable).",
+      "revId": "8172ab6f54fb2816c910a829170cebd64c85db45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07c672ee_abe3d9f4",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1939,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-01T20:47:56Z",
+      "side": 1,
+      "message": "This version of the check is stricter and looks more correct to me.",
+      "revId": "8172ab6f54fb2816c910a829170cebd64c85db45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37d129d5_566ece9d",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2004,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-01T20:47:56Z",
+      "side": 1,
+      "message": "Checking receiver_map for dictionary case doesn\u0027t seem necessary here, AFAICT.",
+      "revId": "8172ab6f54fb2816c910a829170cebd64c85db45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b1de249_2ad72ee0",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2184,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-01T20:47:56Z",
+      "side": 1,
+      "message": "I didn\u0027t change the logic, but the comment doesn\u0027t seem to match the condition.\nThis code was introduced here: https://codereview.chromium.org/35413006/diff/800001/src/ic.cc\n\nIf my understanding of things is correct then the condition and the comment should rather look like:\n        } else if (!IsDictionaryElementsKind(\n                       old_receiver_map-\u003eelements_kind()) \u0026\u0026\n                   !old_receiver_map-\u003eMayHaveReadOnlyElementsInPrototypeChain(\n                       isolate())) {\n          // Generally, we should go generic if receiver isn\u0027t a dictionary, but\n          // our prototype chain contains neither dictionary elements (thus, no\n          // elements with accessors) nor potentially read-only elements.\n          // The code below ensures that other non-dictionary receivers in\n          // the polymorphic case benefit from fast path keyed stores.",
+      "revId": "8172ab6f54fb2816c910a829170cebd64c85db45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
