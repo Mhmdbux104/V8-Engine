@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf7c4d03_be6fed46",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-05-01T15:19:53Z",
+      "side": 0,
+      "message": "It looks like this function was added to avoid zone memory growing due to compiling everything the later finalizing (https://chromium.googlesource.com/v8/v8.git/+/0a7e08ef26fb6afe473f7a51809207894c588f84).\n\nI think your new approach goes back to compiling everything then finalizing. Aren\u0027t we going to end up with the same zone memory regression again? (Saying that, I\u0027d love if we could get rid of this extra function).",
+      "revId": "7a1d71276392f3ab5eeb98f8f48072e455dc238f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
