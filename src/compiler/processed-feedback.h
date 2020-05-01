@@ -42,6 +42,7 @@ class ProcessedFeedback : public ZoneObject {
   Kind kind() const { return kind_; }
 
   FeedbackSlotKind slot_kind() const { return slot_kind_; }
+  FeedbackSlot const& slot() const { return slot_; }
   bool IsInsufficient() const { return kind() == kInsufficient; }
 
   BinaryOperationFeedback const& AsBinaryOperation() const;
@@ -58,10 +59,12 @@ class ProcessedFeedback : public ZoneObject {
 
  protected:
   ProcessedFeedback(Kind kind, FeedbackSlotKind slot_kind);
+  ProcessedFeedback(Kind kind, FeedbackSlotKind slot_kind, FeedbackSlot slot);
 
  private:
   Kind const kind_;
   FeedbackSlotKind const slot_kind_;
+  FeedbackSlot const slot_;
 };
 
 class InsufficientFeedback final : public ProcessedFeedback {
@@ -119,7 +122,7 @@ class KeyedAccessMode {
 class ElementAccessFeedback : public ProcessedFeedback {
  public:
   ElementAccessFeedback(Zone* zone, KeyedAccessMode const& keyed_mode,
-                        FeedbackSlotKind slot_kind);
+                        FeedbackSlotKind slot_kind, FeedbackSlot const& slot);
 
   KeyedAccessMode keyed_mode() const;
 
@@ -158,7 +161,7 @@ class ElementAccessFeedback : public ProcessedFeedback {
 class NamedAccessFeedback : public ProcessedFeedback {
  public:
   NamedAccessFeedback(NameRef const& name, ZoneVector<Handle<Map>> const& maps,
-                      FeedbackSlotKind slot_kind);
+                      FeedbackSlotKind slot_kind, FeedbackSlot const& slot);
 
   NameRef const& name() const { return name_; }
   ZoneVector<Handle<Map>> const& maps() const { return maps_; }

@@ -44,6 +44,9 @@ class PropertyAccessBuilder {
 
   void BuildCheckMaps(Node* receiver, Node** effect, Node* control,
                       ZoneVector<Handle<Map>> const& receiver_maps);
+  void BuildCheckMaps(Node* receiver, Node** effect, Node* control,
+                      ZoneVector<Handle<Map>> const& receiver_maps,
+                      FeedbackSlot const& slot);
   Node* BuildCheckValue(Node* receiver, Node** effect, Node* control,
                         Handle<HeapObject> value);
 

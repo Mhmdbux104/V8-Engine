@@ -121,7 +121,7 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
   // TODO(neis): Move these into serializer when we're always in the background.
   ElementAccessFeedback const& ProcessFeedbackMapsForElementAccess(
       MapHandles const& maps, KeyedAccessMode const& keyed_mode,
-      FeedbackSlotKind slot_kind);
+      FeedbackSlotKind slot_kind, FeedbackSlot const& slot);
   BytecodeAnalysis const& GetBytecodeAnalysis(
       Handle<BytecodeArray> bytecode_array, BailoutId osr_offset,
       bool analyze_liveness,
