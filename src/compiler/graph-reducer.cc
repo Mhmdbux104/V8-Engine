@@ -93,22 +93,23 @@ Reduction GraphReducer::Reduce(Node* const node) {
         // {replacement} == {node} represents an in-place reduction. Rerun
         // all the other reducers for this node, as now there may be more
         // opportunities for reduction.
-        if (FLAG_trace_turbo_reduction) {
-          AllowHandleDereference allow_deref;
-          StdoutStream{} << "- In-place update of #" << *node << " by reducer "
-                         << (*i)->reducer_name() << std::endl;
-        }
+        // if (FLAG_trace_turbo_reduction) {
+        //   AllowHandleDereference allow_deref;
+        //   StdoutStream{} << "- In-place update of #" << *node << " by reducer
+        //   "
+        //                  << (*i)->reducer_name() << std::endl;
+        // }
         skip = i;
         i = reducers_.begin();
         continue;
       } else {
         // {node} was replaced by another node.
-        if (FLAG_trace_turbo_reduction) {
-          AllowHandleDereference allow_deref;
-          StdoutStream{} << "- Replacement of #" << *node << " with #"
-                         << *(reduction.replacement()) << " by reducer "
-                         << (*i)->reducer_name() << std::endl;
-        }
+        // if (FLAG_trace_turbo_reduction) {
+        //   AllowHandleDereference allow_deref;
+        //   StdoutStream{} << "- Replacement of #" << *node << " with #"
+        //                  << *(reduction.replacement()) << " by reducer "
+        //                  << (*i)->reducer_name() << std::endl;
+        // }
         return reduction;
       }
     }
@@ -167,6 +168,14 @@ void GraphReducer::ReduceTop() {
       Node* input = node_inputs[i];
       if (input != node && Recurse(input)) {
         entry.input_index = i + 1;
+        for (Node* const user : node->uses()) {
+          // These are the nodes that we should be revisiting but we are
+          // ignoring.
+          if (user != node && FLAG_trace_turbo_reduction &&
+              state_.Get(user) == State::kVisited) {
+            UNREACHABLE();
+          }
+        }
         return;
       }
     }
