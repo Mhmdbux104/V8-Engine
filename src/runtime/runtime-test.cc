@@ -1503,5 +1503,25 @@ RUNTIME_FUNCTION(Runtime_NewRegExpWithBacktrackLimit) {
       isolate, JSRegExp::New(isolate, pattern, flags, backtrack_limit));
 }
 
+RUNTIME_FUNCTION(Runtime_AnalyseWrongMapDeopt) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  CONVERT_ARG_CHECKED(Map, incoming_map, 0);
+  CONVERT_INT32_ARG_CHECKED(slot_id, 1);
+
+  JavaScriptFrameIterator it(isolate);
+  JavaScriptFrame* frame = it.frame();
+  JSFunction function = frame->function();
+
+  std::stringstream input;
+  input << "WrongMap"
+        << "," << AsHex::Address(function.context().native_context().ptr())
+        << "," << AsHex::Address(function.shared().ptr()) << ","
+        << AsHex::Address(incoming_map.ptr()) << "," << slot_id << ","
+        << std::endl;
+  printf("%s", input.str().c_str());
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
 }  // namespace internal
 }  // namespace v8

@@ -1799,6 +1799,22 @@ void EffectControlLinearizer::LowerCheckMaps(Node* node, Node* frame_state) {
       Node* map = __ HeapConstant(maps[i]);
       Node* check = __ TaggedEqual(value_map, map);
       if (i == map_count - 1) {
+        __ GotoIf(check, &done);
+
+        Operator::Properties properties =
+            Operator::kNoDeopt | Operator::kNoThrow;
+        Runtime::FunctionId id = Runtime::kAnalyseWrongMapDeopt;
+
+        Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
+        Node* slot_id = ChangeIntPtrToSmi(
+            p.slot().IsInvalid() ? SmiMaxValueConstant()
+                                 : __ IntPtrConstant(p.slot().ToInt()));
+        auto call_descriptor = Linkage::GetRuntimeCallDescriptor(
+            graph()->zone(), id, 2, properties, CallDescriptor::kNoFlags);
+        __ Call(call_descriptor, __ CEntryStubConstant(1), value_map, slot_id,
+                __ ExternalConstant(ExternalReference::Create(id)),
+                __ Int32Constant(2), __ NoContextConstant());
+
         __ DeoptimizeIfNot(DeoptimizeReason::kWrongMap, p.feedback(), check,
                            frame_state, IsSafetyCheck::kCriticalSafetyCheck);
       } else {
@@ -1821,6 +1837,19 @@ void EffectControlLinearizer::LowerCheckMaps(Node* node, Node* frame_state) {
       Node* check = __ TaggedEqual(value_map, map);
 
       if (i == map_count - 1) {
+        __ GotoIf(check, &done);
+        Operator::Properties properties =
+            Operator::kNoDeopt | Operator::kNoThrow;
+        Runtime::FunctionId id = Runtime::kAnalyseWrongMapDeopt;
+        Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
+        Node* slot_id = ChangeIntPtrToSmi(
+            p.slot().IsInvalid() ? SmiMaxValueConstant()
+                                 : __ IntPtrConstant(p.slot().ToInt()));
+        auto call_descriptor = Linkage::GetRuntimeCallDescriptor(
+            graph()->zone(), id, 2, properties, CallDescriptor::kNoFlags);
+        __ Call(call_descriptor, __ CEntryStubConstant(1), value_map, slot_id,
+                __ ExternalConstant(ExternalReference::Create(id)),
+                __ Int32Constant(2), __ NoContextConstant());
         __ DeoptimizeIfNot(DeoptimizeReason::kWrongMap, p.feedback(), check,
                            frame_state, IsSafetyCheck::kCriticalSafetyCheck);
       } else {

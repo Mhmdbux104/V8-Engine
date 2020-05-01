@@ -4449,6 +4449,10 @@ bool CanInlineElementAccess(MapRef const& map) {
 ProcessedFeedback::ProcessedFeedback(Kind kind, FeedbackSlotKind slot_kind)
     : kind_(kind), slot_kind_(slot_kind) {}
 
+ProcessedFeedback::ProcessedFeedback(Kind kind, FeedbackSlotKind slot_kind,
+                                     FeedbackSlot slot)
+    : kind_(kind), slot_kind_(slot_kind), slot_(slot) {}
+
 KeyedAccessMode ElementAccessFeedback::keyed_mode() const {
   return keyed_mode_;
 }
@@ -4460,8 +4464,8 @@ ElementAccessFeedback::transition_groups() const {
 
 ElementAccessFeedback const& ElementAccessFeedback::Refine(
     ZoneVector<Handle<Map>> const& inferred_maps, Zone* zone) const {
-  ElementAccessFeedback& refined_feedback =
-      *new (zone) ElementAccessFeedback(zone, keyed_mode(), slot_kind());
+  ElementAccessFeedback& refined_feedback = *new (zone) ElementAccessFeedback(
+      zone, keyed_mode(), slot_kind(), slot());
   if (inferred_maps.empty()) return refined_feedback;
 
   ZoneUnorderedSet<Handle<Map>, Handle<Map>::hash, Handle<Map>::equal_to>
@@ -4619,8 +4623,9 @@ KeyedAccessMode::KeyedAccessMode(AccessMode access_mode,
 
 ElementAccessFeedback::ElementAccessFeedback(Zone* zone,
                                              KeyedAccessMode const& keyed_mode,
-                                             FeedbackSlotKind slot_kind)
-    : ProcessedFeedback(kElementAccess, slot_kind),
+                                             FeedbackSlotKind slot_kind,
+                                             FeedbackSlot const& slot)
+    : ProcessedFeedback(kElementAccess, slot_kind, slot),
       keyed_mode_(keyed_mode),
       transition_groups_(zone) {
   DCHECK(IsKeyedLoadICKind(slot_kind) || IsKeyedHasICKind(slot_kind) ||
@@ -4640,8 +4645,11 @@ bool ElementAccessFeedback::HasOnlyStringMaps(JSHeapBroker* broker) const {
 
 NamedAccessFeedback::NamedAccessFeedback(NameRef const& name,
                                          ZoneVector<Handle<Map>> const& maps,
-                                         FeedbackSlotKind slot_kind)
-    : ProcessedFeedback(kNamedAccess, slot_kind), name_(name), maps_(maps) {
+                                         FeedbackSlotKind slot_kind,
+                                         FeedbackSlot const& slot)
+    : ProcessedFeedback(kNamedAccess, slot_kind, slot),
+      name_(name),
+      maps_(maps) {
   DCHECK(IsLoadICKind(slot_kind) || IsStoreICKind(slot_kind) ||
          IsStoreOwnICKind(slot_kind) || IsKeyedLoadICKind(slot_kind) ||
          IsKeyedHasICKind(slot_kind) || IsKeyedStoreICKind(slot_kind) ||
@@ -4730,17 +4738,18 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForPropertyAccess(
     // We rely on this invariant in JSGenericLowering.
     DCHECK_IMPLIES(maps.empty(), nexus.ic_state() == MEGAMORPHIC);
     return *new (zone()) NamedAccessFeedback(
-        *name, ZoneVector<Handle<Map>>(maps.begin(), maps.end(), zone()), kind);
+        *name, ZoneVector<Handle<Map>>(maps.begin(), maps.end(), zone()), kind,
+        source.slot);
   } else if (nexus.GetKeyType() == ELEMENT && !maps.empty()) {
     return ProcessFeedbackMapsForElementAccess(
-        maps, KeyedAccessMode::FromNexus(nexus), kind);
+        maps, KeyedAccessMode::FromNexus(nexus), kind, source.slot);
   } else {
     // No actionable feedback.
     DCHECK(maps.empty());
     DCHECK_EQ(nexus.ic_state(), MEGAMORPHIC);
     // TODO(neis): Using ElementAccessFeedback here is kind of an abuse.
-    return *new (zone())
-        ElementAccessFeedback(zone(), KeyedAccessMode::FromNexus(nexus), kind);
+    return *new (zone()) ElementAccessFeedback(
+        zone(), KeyedAccessMode::FromNexus(nexus), kind, source.slot);
   }
 }
 
@@ -5068,7 +5077,7 @@ ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForGlobalAccess(
 
 ElementAccessFeedback const& JSHeapBroker::ProcessFeedbackMapsForElementAccess(
     MapHandles const& maps, KeyedAccessMode const& keyed_mode,
-    FeedbackSlotKind slot_kind) {
+    FeedbackSlotKind slot_kind, FeedbackSlot const& slot) {
   DCHECK(!maps.empty());
 
   // Collect possible transition targets.
@@ -5110,7 +5119,7 @@ ElementAccessFeedback const& JSHeapBroker::ProcessFeedbackMapsForElementAccess(
   }
 
   ElementAccessFeedback* result =
-      new (zone()) ElementAccessFeedback(zone(), keyed_mode, slot_kind);
+      new (zone()) ElementAccessFeedback(zone(), keyed_mode, slot_kind, slot);
   for (auto entry : transition_groups) {
     result->AddGroup(std::move(entry.second));
   }
