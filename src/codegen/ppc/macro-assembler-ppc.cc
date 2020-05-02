@@ -318,6 +318,37 @@ void TurboAssembler::Push(Smi smi) {
   push(r0);
 }
 
+void TurboAssembler::PushArray(Register array, Register size, Register scratch,
+                               PushArrayOrder order) {
+  UseScratchRegisterScope temps(this);
+  DCHECK(!AreAliased(array, size));
+  Label loop, no_args;
+  if (order == PushArrayOrder::kReverse) {
+    cmpi(size, Operand::Zero());
+    beq(&no_args);
+    mtctr(size);
+    mov(scratch, Operand(0));
+    bind(&loop);
+    LoadPX(r0, MemOperand(array, scratch));
+    Push(r0);
+    addi(scratch, scratch, Operand(1));
+    bdnz(&loop);
+    bind(&no_args);
+  } else {
+    cmpi(size, Operand::Zero());
+    beq(&no_args);
+    ShiftLeftImm(scratch, size, Operand(kSystemPointerSizeLog2));
+    sub(sp, sp, scratch);
+    mtctr(size);
+    bind(&loop);
+    subi(scratch, scratch, Operand(kSystemPointerSize));
+    LoadPX(r0, MemOperand(array, scratch));
+    StorePX(r0, MemOperand(sp, scratch));
+    bdnz(&loop);
+    bind(&no_args);
+  }
+}
+
 void TurboAssembler::Move(Register dst, Handle<HeapObject> value) {
   // TODO(jgruber,v8:8887): Also consider a root-relative load when generating
   // non-isolate-independent code. In many cases it might be cheaper than
