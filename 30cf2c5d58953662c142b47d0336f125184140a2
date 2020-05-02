@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "f06be3c2_74272739",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3156,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-05-02T15:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "344f3abb_66ea3bce",
+      "revId": "30cf2c5d58953662c142b47d0336f125184140a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44b6c975_505d2be3",
         "filename": "src/builtins/arm64/builtins-arm64.cc",
         "patchSetId": 5
@@ -50,6 +68,24 @@
       "revId": "30cf2c5d58953662c142b47d0336f125184140a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05fd3121_266e64cf",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3158,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-05-02T15:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44b6c975_505d2be3",
+      "revId": "30cf2c5d58953662c142b47d0336f125184140a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "e2328060_94b188d3",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3162,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-05-02T15:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e03aba30_36968774",
+      "range": {
+        "startLine": 3162,
+        "startChar": 57,
+        "endLine": 3162,
+        "endChar": 76
+      },
+      "revId": "30cf2c5d58953662c142b47d0336f125184140a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d79db0a_947d32b4",
         "filename": "src/builtins/arm64/builtins-arm64.cc",
         "patchSetId": 5
@@ -90,6 +150,24 @@
       "revId": "30cf2c5d58953662c142b47d0336f125184140a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a24f3f42_4634ff9b",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3169,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-05-02T15:02:37Z",
+      "side": 1,
+      "message": "No, it\u0027s not.\n\nBefore the loop we have: argc_to_copy \u003d argc_actua, argc_expected \u003e argc_to_copy and scratch1 \u003d RoundUp(argc_expected).\n\nTherefore copy_to \u003e copy_end. In every loop, we substract -2 from copy_to, while copy_to \u003e copy_end.\n\nOf course, we could also do:\n__ Cmp(copy_end, copy_to);\n__ B(le, \u0026fill);",
+      "parentUuid": "1d79db0a_947d32b4",
+      "revId": "30cf2c5d58953662c142b47d0336f125184140a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
