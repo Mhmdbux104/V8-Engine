@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d29d2c1_161afddc",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3148,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-02T14:06:43Z",
+      "side": 1,
+      "message": "Nice! ))",
+      "revId": "30cf2c5d58953662c142b47d0336f125184140a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "344f3abb_66ea3bce",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3156,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-02T14:06:43Z",
+      "side": 1,
+      "message": "I think we can remove this comment since the big comment below already explains things.",
+      "revId": "30cf2c5d58953662c142b47d0336f125184140a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44b6c975_505d2be3",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3158,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-02T14:06:43Z",
+      "side": 1,
+      "message": "// scratch1 still contains the size of the claimed area, which is RoundUp(argc_expected + 1, 2).",
+      "revId": "30cf2c5d58953662c142b47d0336f125184140a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e03aba30_36968774",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3162,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-02T14:06:43Z",
+      "side": 1,
+      "message": "Small correction here (since argc_to_copy is already increased by 1):\n  ... potentially overwriting one word below copy_end, but that\u0027s ok because\n  that slot is still within claimed region. ...",
+      "range": {
+        "startLine": 3162,
+        "startChar": 57,
+        "endLine": 3162,
+        "endChar": 76
+      },
+      "revId": "30cf2c5d58953662c142b47d0336f125184140a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d79db0a_947d32b4",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3169,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-02T14:06:43Z",
+      "side": 1,
+      "message": "I think it\u0027s the other way round. \n  __ Cmp(copy_end, copy_to);\ncopy_end is smaller than copy_to in the beginning and we should keep decreasing copy_to while it\u0027s greater than copy_end.",
+      "revId": "30cf2c5d58953662c142b47d0336f125184140a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
