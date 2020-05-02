@@ -365,11 +365,12 @@ MaybeHandle<JSLocale> JSLocale::New(Isolate* isolate, Handle<Map> map,
 }
 
 namespace {
-Handle<String> MorphLocale(Isolate* isolate, String locale,
-                           void (*morph_func)(icu::Locale*, UErrorCode*)) {
+
+MaybeHandle<JSLocale> Construct(Isolate* isolate, const icu::Locale& input,
+                                Handle<Map> map,
+                                void (*morph_func)(icu::Locale*, UErrorCode*)) {
   UErrorCode status = U_ZERO_ERROR;
-  icu::Locale icu_locale =
-      icu::Locale::forLanguageTag(locale.ToCString().get(), status);
+  icu::Locale icu_locale(input);
   // TODO(ftang): Remove the following lines after ICU-8420 fixed.
   // Due to ICU-8420 "und" is turn into "" by forLanguageTag,
   // we have to work around to use icu::Locale("und") directly
@@ -379,24 +380,32 @@ Handle<String> MorphLocale(Isolate* isolate, String locale,
   (*morph_func)(&icu_locale, &status);
   CHECK(U_SUCCESS(status));
   CHECK(!icu_locale.isBogus());
-  std::string locale_str = Intl::ToLanguageTag(icu_locale).FromJust();
-  return isolate->factory()->NewStringFromAsciiChecked(locale_str.c_str());
+
+  Handle<Managed<icu::Locale>> managed_locale =
+      Managed<icu::Locale>::FromRawPtr(isolate, 0, icu_locale.clone());
+  Handle<JSLocale> locale = Handle<JSLocale>::cast(
+      isolate->factory()->NewFastOrSlowJSObjectFromMap(map));
+  DisallowHeapAllocation no_gc;
+  locale->set_icu_locale(*managed_locale);
+  return locale;
 }
 
 }  // namespace
 
-Handle<String> JSLocale::Maximize(Isolate* isolate, String locale) {
-  return MorphLocale(isolate, locale,
-                     [](icu::Locale* icu_locale, UErrorCode* status) {
-                       icu_locale->addLikelySubtags(*status);
-                     });
+MaybeHandle<JSLocale> JSLocale::Maximize(Isolate* isolate, Handle<Map> map,
+                                         Handle<JSLocale> locale) {
+  return Construct(isolate, *(locale->icu_locale().raw()), map,
+                   [](icu::Locale* icu_locale, UErrorCode* status) {
+                     icu_locale->addLikelySubtags(*status);
+                   });
 }
 
-Handle<String> JSLocale::Minimize(Isolate* isolate, String locale) {
-  return MorphLocale(isolate, locale,
-                     [](icu::Locale* icu_locale, UErrorCode* status) {
-                       icu_locale->minimizeSubtags(*status);
-                     });
+MaybeHandle<JSLocale> JSLocale::Minimize(Isolate* isolate, Handle<Map> map,
+                                         Handle<JSLocale> locale) {
+  return Construct(isolate, *(locale->icu_locale().raw()), map,
+                   [](icu::Locale* icu_locale, UErrorCode* status) {
+                     icu_locale->minimizeSubtags(*status);
+                   });
 }
 
 Handle<Object> JSLocale::Language(Isolate* isolate, Handle<JSLocale> locale) {

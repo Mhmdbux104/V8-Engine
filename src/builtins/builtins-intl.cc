@@ -679,11 +679,11 @@ BUILTIN(LocalePrototypeMaximize) {
   CHECK_RECEIVER(JSLocale, locale, "Intl.Locale.prototype.maximize");
   Handle<JSFunction> constructor(
       isolate->native_context()->intl_locale_function(), isolate);
-  Handle<String> locale_str = JSLocale::ToString(isolate, locale);
-  RETURN_RESULT_OR_FAILURE(
-      isolate, CreateLocale(isolate, constructor, constructor,
-                            JSLocale::Maximize(isolate, *locale_str),
-                            isolate->factory()->NewJSObjectWithNullProto()));
+  Handle<Map> map;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, map,
+      JSFunction::GetDerivedMap(isolate, constructor, constructor));
+  RETURN_RESULT_OR_FAILURE(isolate, JSLocale::Maximize(isolate, map, locale));
 }
 
 BUILTIN(LocalePrototypeMinimize) {
@@ -691,11 +691,11 @@ BUILTIN(LocalePrototypeMinimize) {
   CHECK_RECEIVER(JSLocale, locale, "Intl.Locale.prototype.minimize");
   Handle<JSFunction> constructor(
       isolate->native_context()->intl_locale_function(), isolate);
-  Handle<String> locale_str = JSLocale::ToString(isolate, locale);
-  RETURN_RESULT_OR_FAILURE(
-      isolate, CreateLocale(isolate, constructor, constructor,
-                            JSLocale::Minimize(isolate, *locale_str),
-                            isolate->factory()->NewJSObjectWithNullProto()));
+  Handle<Map> map;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, map,
+      JSFunction::GetDerivedMap(isolate, constructor, constructor));
+  RETURN_RESULT_OR_FAILURE(isolate, JSLocale::Minimize(isolate, map, locale));
 }
 
 BUILTIN(RelativeTimeFormatSupportedLocalesOf) {
