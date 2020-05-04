@@ -22,6 +22,30 @@
       "revId": "e1de9164c68694159b5b4e8502e18626bd45d65e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2751256f_fbaab908",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-04T05:35:01Z",
+      "side": 1,
+      "message": "What is torque-unfriendly about it? How hard would it be to change that?",
+      "parentUuid": "adda0e72_21528476",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 38
+      },
+      "revId": "e1de9164c68694159b5b4e8502e18626bd45d65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5bbf4dd_4cbd6d85",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-04T05:35:01Z",
+      "side": 1,
+      "message": "Doesn\u0027t `receiver.map` work? If we do need this new macro, it should take at least a HeapObject instead of Object.",
+      "revId": "4dbed45a0353d4af95ce893e286834dab5d5d166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d04847f_4fcf91a7",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-04T05:35:01Z",
+      "side": 1,
+      "message": "nit: indent",
+      "revId": "4dbed45a0353d4af95ce893e286834dab5d5d166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
