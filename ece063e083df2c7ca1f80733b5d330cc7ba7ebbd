@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2096ee7_28fe9311",
+        "filename": "commit-queue.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-05-04T07:33:04Z",
+      "side": 0,
+      "message": "Why was this builder completely removed? Was this anticipated? I\u0027m not against it, the builder was there to initially test the fuchsia approach, but there\u0027s no reason to keep it running forever.\n\nBut please mention it in the CL description. Also: When it\u0027s not experimental anymore, it should also be added with includable_only, also its triggered builder.",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 7
+      },
+      "revId": "ece063e083df2c7ca1f80733b5d330cc7ba7ebbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c939191_553b020d",
+        "filename": "commit-queue.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-05-04T07:33:04Z",
+      "side": 0,
+      "message": "Why was this builder completely removed?",
+      "range": {
+        "startLine": 237,
+        "startChar": 6,
+        "endLine": 242,
+        "endChar": 7
+      },
+      "revId": "ece063e083df2c7ca1f80733b5d330cc7ba7ebbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
