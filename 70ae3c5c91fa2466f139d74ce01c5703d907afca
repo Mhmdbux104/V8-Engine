@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8d75fb2a_abfaf544",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-04T21:40:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "237ac09d_2d026254",
+      "range": {
+        "startLine": 95,
+        "startChar": 16,
+        "endLine": 95,
+        "endChar": 24
+      },
+      "revId": "70ae3c5c91fa2466f139d74ce01c5703d907afca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b15285e_9adbcdbe",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2020-05-04T20:07:02Z",
       "side": 1,
       "message": "Can this go? The logic in heap.cc is gone but allocations still record it in heap-inl.h",
+      "range": {
+        "startLine": 119,
+        "startChar": 33,
+        "endLine": 119,
+        "endChar": 41
+      },
+      "revId": "70ae3c5c91fa2466f139d74ce01c5703d907afca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14be4c4c_2eef46b1",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-04T21:40:00Z",
+      "side": 1,
+      "message": "I was planning to get rid of this after porting ObjectStartBitmap (it\u0027s currently needed to mark objects on stack).",
+      "parentUuid": "4b15285e_9adbcdbe",
       "range": {
         "startLine": 119,
         "startChar": 33,
