@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd6d45ac_ed391864",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-04T07:37:00Z",
+      "side": 1,
+      "message": "Dan: I went back to one flag as you suggested. More use-cases keep popping up and adding new flags for each one is too tedious.",
+      "revId": "ae4c35849fe25366d18d475173f29d6af0dfd6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
