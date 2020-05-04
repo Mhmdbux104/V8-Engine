@@ -51,8 +51,9 @@ bool ParseProgram(ParseInfo* info, Handle<Script> script,
 
   if (mode == ReportErrorsAndStatisticsMode::kYes) {
     if (result == nullptr) {
-      info->pending_error_handler()->ReportErrors(isolate, script,
-                                                  info->ast_value_factory());
+      info->pending_error_handler()->PrepareErrors(isolate,
+                                                   info->ast_value_factory());
+      info->pending_error_handler()->ReportErrors(isolate, script);
     }
     parser.UpdateStatistics(isolate, script);
   }
@@ -98,8 +99,9 @@ bool ParseFunction(ParseInfo* info, Handle<SharedFunctionInfo> shared_info,
 
   if (mode == ReportErrorsAndStatisticsMode::kYes) {
     if (result == nullptr) {
-      info->pending_error_handler()->ReportErrors(isolate, script,
-                                                  info->ast_value_factory());
+      info->pending_error_handler()->PrepareErrors(isolate,
+                                                   info->ast_value_factory());
+      info->pending_error_handler()->ReportErrors(isolate, script);
     }
     parser.UpdateStatistics(isolate, script);
   }
