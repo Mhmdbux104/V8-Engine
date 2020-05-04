@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "31c092c7_837e2849",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-04T21:48:56Z",
+      "side": 1,
+      "message": "Jakob, I reworked the wasm code to use TaggedToHeapObject so we can access the .map. Thus we don\u0027t need to add LoadReceiverMap here.",
+      "parentUuid": "25d8e564_ffad51f3",
+      "revId": "4dbed45a0353d4af95ce893e286834dab5d5d166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d04847f_4fcf91a7",
         "filename": "src/builtins/wasm.tq",
         "patchSetId": 4
