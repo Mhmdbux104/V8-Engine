@@ -85,9 +85,13 @@ class RawMachineAssemblerTester : public HandleAndZoneScope,
       OptimizedCompilationInfo info(ArrayVector("testing"), main_zone(), kind_);
       code_ = Pipeline::GenerateCodeForTesting(
           &info, main_isolate(), call_descriptor, graph,
-          AssemblerOptions::Default(main_isolate()), schedule);
+          CreateAssemblerOptions(), schedule);
     }
     return this->code_.ToHandleChecked()->entry();
+  }
+
+  virtual AssemblerOptions CreateAssemblerOptions() {
+    return AssemblerOptions::Default(main_isolate());
   }
 
  private:

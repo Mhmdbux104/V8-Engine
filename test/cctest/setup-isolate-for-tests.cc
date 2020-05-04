@@ -11,6 +11,9 @@ void SetupIsolateDelegateForTests::SetupBuiltins(Isolate* isolate) {
   if (create_heap_objects_) {
     SetupBuiltinsInternal(isolate);
   }
+  if (setup_builtins_callback_) {
+    setup_builtins_callback_(isolate);
+  }
 }
 
 bool SetupIsolateDelegateForTests::SetupHeap(Heap* heap) {
