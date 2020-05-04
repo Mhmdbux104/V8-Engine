@@ -528,22 +528,7 @@ Vector<const byte> SnapshotImpl::ExtractContextData(const v8::StartupData* data,
 }
 
 void SnapshotImpl::CheckVersion(const v8::StartupData* data) {
-  char version[kVersionStringLength];
-  memset(version, 0, kVersionStringLength);
-  CHECK_LT(kVersionStringOffset + kVersionStringLength,
-           static_cast<uint32_t>(data->raw_size));
-  Version::GetString(Vector<char>(version, kVersionStringLength));
-  if (strncmp(version, data->data + kVersionStringOffset,
-              kVersionStringLength) != 0) {
-    FATAL(
-        "Version mismatch between V8 binary and snapshot.\n"
-        "#   V8 binary version: %.*s\n"
-        "#    Snapshot version: %.*s\n"
-        "# The snapshot consists of %d bytes and contains %d context(s).",
-        kVersionStringLength, version, kVersionStringLength,
-        data->data + kVersionStringOffset, data->raw_size,
-        ExtractNumContexts(data));
-  }
+  return data.IsValid(kVersionStringLength, kVersionStringOffset);
 }
 
 namespace {
