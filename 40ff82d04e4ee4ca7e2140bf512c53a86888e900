@@ -34,6 +34,24 @@
       "revId": "40ff82d04e4ee4ca7e2140bf512c53a86888e900",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61070e0e_f6a1ba67",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-04T10:25:42Z",
+      "side": 1,
+      "message": "There are other field types such as SignedSmall. They can end up as the type of a LoadField, and that type can be relied on by optimizations.\n\nI\u0027m not sure why the code in your link looks like that, perhaps for stores it happens to be safe but it looks dangerous to me.",
+      "parentUuid": "2a75efe1_9aa34ad2",
+      "revId": "40ff82d04e4ee4ca7e2140bf512c53a86888e900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
