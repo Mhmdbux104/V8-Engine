@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "50a058ab_f7449b12",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-05-04T10:22:17Z",
+      "side": 1,
+      "message": "Returning Nothing or undefined seems reasonable. But I\u0027d prefer to still check the flag in the CDP agent to report the appropriate error. A JS exception feels like it\u0027s the wrong format for that signal, wdyt?",
+      "parentUuid": "3cafb3c3_b1d7ad8b",
+      "range": {
+        "startLine": 449,
+        "startChar": 2,
+        "endLine": 449,
+        "endChar": 42
+      },
+      "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6228fd01_73317f4d",
         "filename": "src/debug/debug-stack-trace-iterator.cc",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "bd248865_9188e78c",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-05-04T10:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6228fd01_73317f4d",
+      "range": {
+        "startLine": 204,
+        "startChar": 2,
+        "endLine": 204,
+        "endChar": 29
+      },
+      "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a677d686_0875104a",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 9
@@ -59,6 +107,30 @@
       "writtenOn": "2020-05-04T06:13:21Z",
       "side": 1,
       "message": "I am not sure I fully get the intention of this flag.\n\n1) The corresponding CDP command is already marked \"experimental\"\n2) The StackTraceDebugIterator doesn\u0027t respect the flag in \"EvaluateWasm\"\n\nCould you elaborate the motivation for the flag?",
+      "range": {
+        "startLine": 725,
+        "startChar": 12,
+        "endLine": 725,
+        "endChar": 34
+      },
+      "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73351b67_ae78b16d",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-05-04T10:22:17Z",
+      "side": 1,
+      "message": "The command is a path to code execution in the debuggee isolate. The flag serves to make that opt-in for the time being, at least until security has signed off on it.\n\n2) should be fixed.",
+      "parentUuid": "a677d686_0875104a",
       "range": {
         "startLine": 725,
         "startChar": 12,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "fcfb2aeb_a8c30532",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-05-04T10:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33b7c4f0_72ce8016",
+      "range": {
+        "startLine": 1174,
+        "startChar": 35,
+        "endLine": 1174,
+        "endChar": 48
+      },
+      "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a425e410_a23a1ae1",
         "filename": "test/inspector/debugger/wasm-debug-evaluate.js",
         "patchSetId": 9
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "8d07bad5_73b5a489",
+        "filename": "test/inspector/debugger/wasm-debug-evaluate.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-05-04T10:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a425e410_a23a1ae1",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d08e3568_a2b3d2ec",
         "filename": "test/inspector/debugger/wasm-debug-evaluate.js",
         "patchSetId": 9
@@ -131,6 +251,24 @@
       "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f87c7ad0_ff9082d6",
+        "filename": "test/inspector/debugger/wasm-debug-evaluate.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-05-04T10:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d08e3568_a2b3d2ec",
+      "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "858dbdde_260b4741",
+        "filename": "test/inspector/debugger/wasm-debug-evaluate.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-05-04T10:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71a7e31d_fab06ff2",
+      "range": {
+        "startLine": 72,
+        "startChar": 10,
+        "endLine": 72,
+        "endChar": 14
+      },
+      "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83ce8bb0_0650cd27",
         "filename": "test/inspector/debugger/wasm-debug-evaluate.js",
         "patchSetId": 9
@@ -174,6 +336,24 @@
     },
     {
       "key": {
+        "uuid": "036e4b6b_d09f7050",
+        "filename": "test/inspector/debugger/wasm-debug-evaluate.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-05-04T10:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83ce8bb0_0650cd27",
+      "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8c4d451_f962b9e0",
         "filename": "test/inspector/debugger/wasm-debug-evaluate.js",
         "patchSetId": 9
@@ -188,6 +368,24 @@
       "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b9b9fab_64937253",
+        "filename": "test/inspector/debugger/wasm-debug-evaluate.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-05-04T10:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8c4d451_f962b9e0",
+      "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
