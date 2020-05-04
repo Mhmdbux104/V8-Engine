@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61076c0c_7e98fb62",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-05-04T17:38:13Z",
+      "side": 1,
+      "message": "This will include new_value.high() and expected.high() even though it looks like we don\u0027t always need them, could they be added to pinned later?",
+      "revId": "d3b6c8dbd634829af5cc6fe44181fbba6f86743d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8b5aee3_9e395ca6",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-05-04T17:38:13Z",
+      "side": 1,
+      "message": "Could this be done at the end of the operation instead? It wouldn\u0027t need to be in {pinned}, and it might be more robust to calling this function with overlapping result and inputs.\n\nI wonder if the additional setup code for the 64-bit versions is getting long enough to be worth factoring out.",
+      "revId": "d3b6c8dbd634829af5cc6fe44181fbba6f86743d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
