@@ -22,6 +22,30 @@
       "revId": "8ee6554aaf3f324227aef0cd6e9b4069b467eb33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b847ba8_71309b34",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-05-04T10:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8600aa69_c0ae5855",
+      "range": {
+        "startLine": 459,
+        "startChar": 38,
+        "endLine": 459,
+        "endChar": 58
+      },
+      "revId": "8ee6554aaf3f324227aef0cd6e9b4069b467eb33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
