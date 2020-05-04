@@ -16,6 +16,42 @@
       "revId": "4105460c22db8cc68ccf778a5f3180619984801e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94d26315_e51c9e4c",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-05-04T09:41:10Z",
+      "side": 1,
+      "message": "I\u0027ve changed some to (Execute|Finalize)SingleUnoptimizedCompilationJob, some to be explicitly Recursive, and got rid of a few. WDYT?",
+      "parentUuid": "98982506_c163cf53",
+      "revId": "4105460c22db8cc68ccf778a5f3180619984801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a65fa1e_1362313d",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-05-04T09:41:10Z",
+      "side": 1,
+      "message": "Ah, you\u0027re right, I should have looked at \"why does this exist\" rather than assuming it\u0027s technical debt. I\u0027ve re-introduced it, but still using single job helpers, as the very pronouncable IterativelyExecuteAndFinalizeUnoptimizedCompilationJobs",
+      "parentUuid": "bf7c4d03_be6fed46",
+      "revId": "4105460c22db8cc68ccf778a5f3180619984801e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
