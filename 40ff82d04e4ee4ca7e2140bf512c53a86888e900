@@ -70,6 +70,24 @@
       "revId": "40ff82d04e4ee4ca7e2140bf512c53a86888e900",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88edf2cc_7ed24768",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-04T13:21:17Z",
+      "side": 1,
+      "message": "I\u0027m talking about the possible values of the {field_type} variable in that code, which makes its way into the returned PropertyAccessInfo.\n\nGood point about what the IC does. Looking at the code in access-info.cc again, it seems that the SignedSmall and Float64 types are chosen based on the representation, and in these cases we create a representation dependency. That leaves the initial NonInternal type, which I suppose holds regardless of the IC-tracked field type. Or can a field\u0027s value ever be something internal like the hole?\n\nIf you\u0027re confident about the change, then lgtm. But please keep the TODO (and maybe adjust the CL title). The point is that not all consumers of the resulting PropertyAccessInfo actually care about the field type, yet they are currently forced to record the dependency eventually.",
+      "parentUuid": "82fce1ad_edd6dca4",
+      "revId": "40ff82d04e4ee4ca7e2140bf512c53a86888e900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
