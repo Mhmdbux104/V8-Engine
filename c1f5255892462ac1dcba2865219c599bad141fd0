@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ed7d165_1619f6d1",
+        "filename": "AUTHORS",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-04T05:51:41Z",
+      "side": 1,
+      "message": "nit: Please revert this change.",
+      "revId": "c1f5255892462ac1dcba2865219c599bad141fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccd3af00_ce4038e5",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-04T05:51:41Z",
+      "side": 1,
+      "message": "I suggest changing this to take 0 args, and move the implementation details to src/snapshot (where you also have access to the constants you need).",
+      "revId": "c1f5255892462ac1dcba2865219c599bad141fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c41d943f_f247b9b7",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-04T05:51:41Z",
+      "side": 1,
+      "message": "This should still fail with the old error message on a mismatch.",
+      "revId": "c1f5255892462ac1dcba2865219c599bad141fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
