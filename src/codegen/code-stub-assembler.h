@@ -2738,6 +2738,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   bool IsFastElementsKind(ElementsKind kind) {
     return v8::internal::IsFastElementsKind(kind);
   }
+  TNode<BoolT> IsFastOrNonExtensibleOrSealedElementsKind(
+      TNode<Int32T> elements_kind);
+
   TNode<BoolT> IsDictionaryElementsKind(TNode<Int32T> elements_kind) {
     return ElementsKindEqual(elements_kind, Int32Constant(DICTIONARY_ELEMENTS));
   }
@@ -3423,6 +3426,21 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // {var_high} is only used on 32-bit platforms.
   void BigIntToRawBytes(TNode<BigInt> bigint, TVariable<UintPtrT>* var_low,
                         TVariable<UintPtrT>* var_high);
+
+  void BranchIfPrototypesMayHaveReadOnlyElements(
+      TNode<Map> receiver_map, Label* maybe_read_only_elements,
+      Label* only_fast_writable_elements);
+
+  // Checks if the element at given key can be owerwritten: either it's not a
+  // hole or the prototype chain does not contain potentially read-only
+  // elements.
+  enum class BoundsCheckResult { kIndexIsWithinBounds, kIndexIsOutOfBounds };
+  void EnsureElementIsWritable(TNode<HeapObject> object,
+                               TNode<FixedArrayBase> elements,
+                               ElementsKind elements_kind,
+                               TNode<IntPtrT> intptr_key,
+                               BoundsCheckResult bounds_check_result,
+                               Label* bailout);
 
   void EmitElementStore(TNode<JSObject> object, TNode<Object> key,
                         TNode<Object> value, ElementsKind elements_kind,
