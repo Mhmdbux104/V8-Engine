@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e679873e_73ea6816",
+        "filename": "src/snapshot/context-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-04T09:45:40Z",
+      "side": 1,
+      "message": "GC can\u0027t happen. Adding a DisallowHeapAllocation witness arg as discussed offline.",
+      "parentUuid": "20490b35_196dc9d7",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 57
+      },
+      "revId": "ae4c35849fe25366d18d475173f29d6af0dfd6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd6d45ac_ed391864",
         "filename": "src/snapshot/snapshot.h",
         "patchSetId": 2
@@ -57,6 +81,24 @@
       "revId": "ae4c35849fe25366d18d475173f29d6af0dfd6a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46fd0a27_4e01eac8",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-04T09:45:40Z",
+      "side": 1,
+      "message": "That one triggers behavioral changes (unknown extrefs are serialized verbatim), while kAllowActiveIsolateForTesting is DCHECK/CHECK-only.",
+      "parentUuid": "ff9aa4f7_0f200bdb",
+      "revId": "ae4c35849fe25366d18d475173f29d6af0dfd6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
