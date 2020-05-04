@@ -17,6 +17,8 @@ include_rules = [
   "+src/heap/heap-write-barrier-inl.h",
   "+src/heap/heap-write-barrier.h",
   "+src/heap/local-heap.h",
+  "+src/heap/memory-chunk.h",
+  "+src/heap/memory-chunk-inl.h",
   "+src/heap/off-thread-factory-inl.h",
   "+src/heap/off-thread-factory.h",
   "+src/heap/off-thread-heap.h",
