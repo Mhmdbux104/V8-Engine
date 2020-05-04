@@ -25,6 +25,47 @@
     },
     {
       "key": {
+        "uuid": "d75cc90b_7068b02f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5050,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-04T17:05:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92ed8bf8_c36ccfb8",
+      "range": {
+        "startLine": 5044,
+        "startChar": 4,
+        "endLine": 5050,
+        "endChar": 44
+      },
+      "revId": "3d957e7d55163625508f50ff51417467eb1688c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db71c220_fe359a3b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5061,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-04T17:05:43Z",
+      "side": 1,
+      "message": "Do we need SetEffectControl here?",
+      "revId": "3d957e7d55163625508f50ff51417467eb1688c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a066688c_eaddca29",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 6
@@ -42,6 +83,47 @@
         "endLine": 5068,
         "endChar": 5
       },
+      "revId": "3d957e7d55163625508f50ff51417467eb1688c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b431d6b_c6727044",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5068,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-04T17:05:43Z",
+      "side": 1,
+      "message": "Actually I think it cannot, since it is called from the BUILD macro of the graph-builder-interface.",
+      "parentUuid": "a066688c_eaddca29",
+      "range": {
+        "startLine": 5068,
+        "startChar": 0,
+        "endLine": 5068,
+        "endChar": 5
+      },
+      "revId": "3d957e7d55163625508f50ff51417467eb1688c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3f8b02e_2292bbbc",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5079,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-04T17:05:43Z",
+      "side": 1,
+      "message": "Do we need SetEffectControl here?",
       "revId": "3d957e7d55163625508f50ff51417467eb1688c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -71,6 +153,30 @@
     },
     {
       "key": {
+        "uuid": "7ffa2f8d_e9caf558",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-04T17:05:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd8f5f30_6d898497",
+      "range": {
+        "startLine": 384,
+        "startChar": 39,
+        "endLine": 384,
+        "endChar": 51
+      },
+      "revId": "3d957e7d55163625508f50ff51417467eb1688c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7feb7054_81e285c0",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 6
@@ -94,6 +200,30 @@
     },
     {
       "key": {
+        "uuid": "e17637dc_aa4e0b8e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2939,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-04T17:05:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7feb7054_81e285c0",
+      "range": {
+        "startLine": 2939,
+        "startChar": 26,
+        "endLine": 2939,
+        "endChar": 31
+      },
+      "revId": "3d957e7d55163625508f50ff51417467eb1688c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81e8c8e5_9247ad34",
         "filename": "src/wasm/graph-builder-interface.cc",
         "patchSetId": 6
@@ -105,6 +235,30 @@
       "writtenOn": "2020-05-04T14:51:24Z",
       "side": 1,
       "message": "while you\u0027re here, please replace `default` with an explicit cases list, or at least `TODO(7748): Add other reference types here.`",
+      "range": {
+        "startLine": 742,
+        "startChar": 6,
+        "endLine": 742,
+        "endChar": 13
+      },
+      "revId": "3d957e7d55163625508f50ff51417467eb1688c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a4a7131_3e260360",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-04T17:05:43Z",
+      "side": 1,
+      "message": "Non-nullable ref types are not defaultable, so we are only missing eqref correct?",
+      "parentUuid": "81e8c8e5_9247ad34",
       "range": {
         "startLine": 742,
         "startChar": 6,
@@ -183,6 +337,30 @@
       "revId": "3d957e7d55163625508f50ff51417467eb1688c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0476117_1bb5a684",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-04T17:05:43Z",
+      "side": 1,
+      "message": "I\u0027m fixing this in a later CL, so I think I will mark it resolved for now :)",
+      "parentUuid": "17165d4c_98bc9f1c",
+      "range": {
+        "startLine": 73,
+        "startChar": 7,
+        "endLine": 73,
+        "endChar": 13
+      },
+      "revId": "3d957e7d55163625508f50ff51417467eb1688c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
