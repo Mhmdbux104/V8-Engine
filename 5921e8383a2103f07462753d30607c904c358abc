@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "14ba6ae8_cf07157c",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-04T19:39:14Z",
+      "side": 1,
+      "message": "Thanks for the note. I was also thinking of moving it into Start(). Currently in Blink the following things happen after PrepareForSweep() and before actual sweeping:\n1) SetGCPhase(kSweeping);\n2) UnifiedHeapController::IterateTracedGlobalHandles()\n3) InvokePrefinalizers\n4) Compaction()-\u003eFilterNonLiveSlots()\n5) VerifyMarking()\n5) Compact()\nI guess that we can move compaction into Sweeper, when implemented. The rest of the stuff can probably be executed before sweeping. In any case we can split it back later if needed.",
+      "parentUuid": "9343970e_3d055db3",
+      "range": {
+        "startLine": 108,
+        "startChar": 11,
+        "endLine": 108,
+        "endChar": 18
+      },
+      "revId": "5921e8383a2103f07462753d30607c904c358abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "01ccf3ac_536ea0e1",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "904a6950_52e70899",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-04T19:39:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01ccf3ac_536ea0e1",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 13
+      },
+      "revId": "5921e8383a2103f07462753d30607c904c358abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09a9d69d_0fa42286",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 8
@@ -59,6 +107,30 @@
       "writtenOn": "2020-05-04T15:28:30Z",
       "side": 1,
       "message": "I guess we can decide whether we want to allocate the essentials dynamically or just have them inlined.\n\nIMHO, Marker, Sweeper, PreFinalizerHandler, etc are essential and needed in any config, so inlining is probably the best here.\n\n(In V8 we wanted forward decls for most parts because v8::internal::Heap is also an interface.)",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 9
+      },
+      "revId": "5921e8383a2103f07462753d30607c904c358abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "275db3d7_c9bd5091",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-04T19:39:14Z",
+      "side": 1,
+      "message": "It used to be in std::unique_ptr (that\u0027s why the fwd leftover above :) ) until I made Sweeper pimpled. This way Sweeper is very lightweight and doesn\u0027t bring any dependencies.\n\nIn general I try to follow this strategy for inlining non-polymorphic objects:\n1) performance-critical (ObjectAllocator) -\u003e inlined;\n2) lightweight and doesn\u0027t impair compilation time -\u003e inlined;\n3) the rest is not inlined (std::unique_ptr).",
+      "parentUuid": "09a9d69d_0fa42286",
       "range": {
         "startLine": 116,
         "startChar": 2,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "727043a6_eb24e499",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-04T19:39:14Z",
+      "side": 1,
+      "message": "Good point, thanks.",
+      "parentUuid": "2fb91fb9_2d2fab2a",
+      "range": {
+        "startLine": 29,
+        "startChar": 30,
+        "endLine": 29,
+        "endChar": 36
+      },
+      "revId": "5921e8383a2103f07462753d30607c904c358abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13c19490_61dfb998",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 8
@@ -114,6 +210,30 @@
       "revId": "5921e8383a2103f07462753d30607c904c358abc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f877c65_a2f0d7ff",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-04T19:39:14Z",
+      "side": 1,
+      "message": "Moved to sanitizers.h (not sure it\u0027s the right place, but didn\u0027t want to create yet another header for macros).",
+      "parentUuid": "13c19490_61dfb998",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 30
+      },
+      "revId": "5921e8383a2103f07462753d30607c904c358abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "2ba988d7_cc6408c7",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-04T19:39:14Z",
+      "side": 1,
+      "message": "Thanks, was going to fix it and forgot 😊",
+      "parentUuid": "da3d9552_d11e5a1f",
+      "range": {
+        "startLine": 28,
+        "startChar": 43,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "5921e8383a2103f07462753d30607c904c358abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8e5286_f96fa3ee",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 8
@@ -160,6 +304,30 @@
       "revId": "5921e8383a2103f07462753d30607c904c358abc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1085e194_7727d959",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-04T19:39:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8e5286_f96fa3ee",
+      "range": {
+        "startLine": 94,
+        "startChar": 7,
+        "endLine": 94,
+        "endChar": 16
+      },
+      "revId": "5921e8383a2103f07462753d30607c904c358abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "f7999e4e_757008d1",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-04T19:39:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a6a18be_5ec473b1",
+      "range": {
+        "startLine": 103,
+        "startChar": 6,
+        "endLine": 103,
+        "endChar": 25
+      },
+      "revId": "5921e8383a2103f07462753d30607c904c358abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7ffc4b5_ea9e69d5",
         "filename": "src/heap/cppgc/sweeper.h",
         "patchSetId": 8
@@ -206,6 +398,30 @@
       "revId": "5921e8383a2103f07462753d30607c904c358abc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e29179f6_d8915194",
+        "filename": "src/heap/cppgc/sweeper.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-04T19:39:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7ffc4b5_ea9e69d5",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "5921e8383a2103f07462753d30607c904c358abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
