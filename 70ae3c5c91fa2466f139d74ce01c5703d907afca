@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "237ac09d_2d026254",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-04T20:07:02Z",
+      "side": 1,
+      "message": "nit: Add a comment that we finish an already running GC but do not finalize objects that have been live on tear down. \n\nI think this is the behavior we want for now; ideally we can keep it that way.",
+      "range": {
+        "startLine": 95,
+        "startChar": 16,
+        "endLine": 95,
+        "endChar": 24
+      },
+      "revId": "70ae3c5c91fa2466f139d74ce01c5703d907afca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b15285e_9adbcdbe",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-04T20:07:02Z",
+      "side": 1,
+      "message": "Can this go? The logic in heap.cc is gone but allocations still record it in heap-inl.h",
+      "range": {
+        "startLine": 119,
+        "startChar": 33,
+        "endLine": 119,
+        "endChar": 41
+      },
+      "revId": "70ae3c5c91fa2466f139d74ce01c5703d907afca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

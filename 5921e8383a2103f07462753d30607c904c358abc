@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b9e94148_27b5edfc",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-04T20:07:02Z",
+      "side": 1,
+      "message": "Let\u0027s see if we can get away without split.",
+      "parentUuid": "14ba6ae8_cf07157c",
+      "range": {
+        "startLine": 108,
+        "startChar": 11,
+        "endLine": 108,
+        "endChar": 18
+      },
+      "revId": "5921e8383a2103f07462753d30607c904c358abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01ccf3ac_536ea0e1",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 8
@@ -140,6 +164,30 @@
       "revId": "5921e8383a2103f07462753d30607c904c358abc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31287b2d_a6ea4077",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-04T20:07:02Z",
+      "side": 1,
+      "message": "Strategy makes sense and we should probably apply it to the rest as well.",
+      "parentUuid": "275db3d7_c9bd5091",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 9
+      },
+      "revId": "5921e8383a2103f07462753d30607c904c358abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
