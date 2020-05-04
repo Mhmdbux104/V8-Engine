@@ -203,8 +203,7 @@ void Snapshot::SerializeDeserializeAndVerifyForTesting(
 
     Snapshot::SerializerFlags flags(
         Snapshot::kAllowUnknownExternalReferencesForTesting |
-        Snapshot::kAllowOpenHandlesForTesting |
-        Snapshot::kAllowMicrotasksForTesting);
+        Snapshot::kAllowActiveIsolateForTesting);
     serialized_data =
         Snapshot::Create(isolate, *default_context, &no_gc, flags);
     auto_delete_serialized_data.reset(serialized_data.data);
@@ -285,11 +284,9 @@ v8::StartupData Snapshot::Create(
   bool can_be_rehashed = true;
 
   for (int i = 0; i < num_contexts; i++) {
-    const bool is_default_context = (i == 0);
-    const bool include_global_proxy = !is_default_context;
     ContextSerializer context_serializer(isolate, flags, &startup_serializer,
                                          embedder_fields_serializers[i]);
-    context_serializer.Serialize(&contexts->at(i), include_global_proxy);
+    context_serializer.Serialize(&contexts->at(i), no_gc);
     can_be_rehashed = can_be_rehashed && context_serializer.can_be_rehashed();
     context_snapshots.push_back(new SnapshotData(&context_serializer));
   }
