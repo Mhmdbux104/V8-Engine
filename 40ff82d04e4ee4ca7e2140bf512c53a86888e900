@@ -16,6 +16,24 @@
       "revId": "40ff82d04e4ee4ca7e2140bf512c53a86888e900",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a75efe1_9aa34ad2",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-05-04T09:03:36Z",
+      "side": 1,
+      "message": "Can you tell me why code generated with field type none or any could be invalidated by a change? How are they used for codegen?\n\nAlso note we do conditionally install a field type dependency here:\nhttps://cs.chromium.org/chromium/src/v8/src/compiler/access-info.cc?l\u003d820-828\u0026rcl\u003dffa14bc12c71f817f31eaeaa7dbe4c90871f67d6\n\nIs this incorrect?",
+      "parentUuid": "a0ed1eb7_be29f519",
+      "revId": "40ff82d04e4ee4ca7e2140bf512c53a86888e900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
