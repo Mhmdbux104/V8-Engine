@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "1a08514d_282c6624",
+        "filename": "src/compiler/js-intrinsic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-04T11:20:24Z",
+      "side": 1,
+      "message": "Sorry, that wasn\u0027t quite right, I had thought the module is in the native context but it\u0027s in the module context.\n\nThat means your code is incorrect: it assumes that {context} is the module context but that\u0027s not guaranteed. The fix would be to generate code for walking the context chain starting at {context} looking for the module context.\n\nAnyways, we want to do it at compile time. Since you don\u0027t know the context  here, the main work will have to be done in JSContextSpecialization. You\u0027d also have to generalize the latter a little bit to either grant explicit access to the module context or to provide the distance from function context to module context.\n\nNothing is ever easy.",
+      "parentUuid": "7ae604a1_dcc36939",
+      "revId": "11e07d3857b5395b0ecf3ec5c0b729352dead125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9849cb2_79e42292",
         "filename": "src/compiler/js-intrinsic-lowering.cc",
         "patchSetId": 2
