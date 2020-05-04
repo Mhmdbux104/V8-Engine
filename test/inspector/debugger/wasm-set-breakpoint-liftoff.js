@@ -103,15 +103,23 @@ Protocol.Debugger.onPaused(async msg => {
   Protocol.Debugger.resume();
 });
 
+function getWasmValue(value) {
+  if (value.subtype == "i32" || value.subtype == "f32" || value.subtype == "f64") {
+    return value.value;
+  } else {
+    return value.unserializableValue;
+  }
+}
+
 async function getScopeValues(value) {
   if (value.type == 'object') {
     let msg = await Protocol.Runtime.getProperties({objectId: value.objectId});
     const printProperty = function(elem) {
-      return `"${elem.name}": ${elem.value.value} (${elem.value.type})`;
+      return `"${elem.name}": ${getWasmValue(elem.value)} (${elem.value.subtype})`;
     }
     return msg.result.result.map(printProperty).join(', ');
   }
-  return value.value + ' (' + value.type + ')';
+  return getWasmValue(value) + ' (' + value.subtype + ')';
 }
 
 (async function test() {
