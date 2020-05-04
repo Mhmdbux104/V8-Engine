@@ -2,6 +2,121 @@
   "comments": [
     {
       "key": {
+        "uuid": "3cafb3c3_b1d7ad8b",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-05-04T06:13:21Z",
+      "side": 1,
+      "message": "wdyt about not exposing this flag to the inspector but rather have \"EvaluateWasm\" return an empty v8::MaybeLocal or \"undefined\" (or throw a JS exception with the \"wasm local debug evaluate not supported\")?",
+      "range": {
+        "startLine": 449,
+        "startChar": 2,
+        "endLine": 449,
+        "endChar": 42
+      },
+      "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6228fd01_73317f4d",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-05-04T06:13:21Z",
+      "side": 1,
+      "message": "If I am reading this right, then the way this is currently wired up, will cause any CDP user that passes a non-wasm frame id to the new CDP method, to crash the renderer.\n\nI suggest throwing an error (\"evaluateWasm can\u0027t be called on non-wasm frames\", or simliar) or returning undefined here.",
+      "range": {
+        "startLine": 204,
+        "startChar": 2,
+        "endLine": 204,
+        "endChar": 29
+      },
+      "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a677d686_0875104a",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-05-04T06:13:21Z",
+      "side": 1,
+      "message": "I am not sure I fully get the intention of this flag.\n\n1) The corresponding CDP command is already marked \"experimental\"\n2) The StackTraceDebugIterator doesn\u0027t respect the flag in \"EvaluateWasm\"\n\nCould you elaborate the motivation for the flag?",
+      "range": {
+        "startLine": 725,
+        "startChar": 12,
+        "endLine": 725,
+        "endChar": 34
+      },
+      "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33b7c4f0_72ce8016",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-05-04T06:13:21Z",
+      "side": 1,
+      "message": "We should introduce the timeout option here as well. Current evaluator modules might be predictable w.r.t to their runtime but user-provided and future evaluator modules might be not so straight-forward. wdyt?",
+      "range": {
+        "startLine": 1174,
+        "startChar": 35,
+        "endLine": 1174,
+        "endChar": 48
+      },
+      "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a425e410_a23a1ae1",
+        "filename": "test/inspector/debugger/wasm-debug-evaluate.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-05-04T06:13:21Z",
+      "side": 1,
+      "message": "nit: Please use \"const\" throughout the test where variable bindings are not reassigned.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d08e3568_a2b3d2ec",
         "filename": "test/inspector/debugger/wasm-debug-evaluate.js",
         "patchSetId": 9
