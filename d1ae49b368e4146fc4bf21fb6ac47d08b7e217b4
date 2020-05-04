@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32f49c7b_a7c3c6a1",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-05-04T15:54:11Z",
+      "side": 1,
+      "message": "I find this a bit difficult to read now with the way git cl formatted it, could we seperate into two if(...) { return false; }",
+      "revId": "d1ae49b368e4146fc4bf21fb6ac47d08b7e217b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53e99ff0_a45a57c3",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-05-04T15:54:11Z",
+      "side": 1,
+      "message": "Question: When off-thread-finalization is the default, could we use the iterative execute+finalize approach on the background thread too? If so, let\u0027s add a TODO here.",
+      "range": {
+        "startLine": 1155,
+        "startChar": 25,
+        "endLine": 1155,
+        "endChar": 69
+      },
+      "revId": "d1ae49b368e4146fc4bf21fb6ac47d08b7e217b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5068633_22bd08f6",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1587,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-05-04T15:54:11Z",
+      "side": 1,
+      "message": "Do we no longer add anything to the ast_value_factory during compile? Looks like we don\u0027t but might be nice to enforce that somehow.",
+      "revId": "d1ae49b368e4146fc4bf21fb6ac47d08b7e217b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
