@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14e14c35_2f64240a",
+        "filename": "src/snapshot/context-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-05-04T10:06:04Z",
+      "side": 1,
+      "message": "Nit: should be a reference (\u0026), otherwise the caller can simply pass nullptr.",
+      "range": {
+        "startLine": 27,
+        "startChar": 57,
+        "endLine": 27,
+        "endChar": 58
+      },
+      "revId": "775223730037c5c8cc2f2f0415fb06000c9f0082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
