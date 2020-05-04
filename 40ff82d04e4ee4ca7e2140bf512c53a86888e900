@@ -52,6 +52,24 @@
       "revId": "40ff82d04e4ee4ca7e2140bf512c53a86888e900",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82fce1ad_edd6dca4",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-05-04T10:34:20Z",
+      "side": 1,
+      "message": "\u003e There are other field types such as SignedSmall\n\nThe ICs only track if it\u0027s Any, None or a Class field type:\nhttps://cs.chromium.org/chromium/src/v8/src/objects/field-type.h?l\u003d22-26\u0026rcl\u003dffa14bc12c71f817f31eaeaa7dbe4c90871f67d6\n\nI wonder if you\u0027re talking about field representation and not field type?\nhttps://cs.chromium.org/chromium/src/v8/src/compiler/access-info.cc?l\u003d347-382\u0026rcl\u003dffa14bc12c71f817f31eaeaa7dbe4c90871f67d6",
+      "parentUuid": "61070e0e_f6a1ba67",
+      "revId": "40ff82d04e4ee4ca7e2140bf512c53a86888e900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
