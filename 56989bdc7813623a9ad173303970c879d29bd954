@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "8f894f76_daf4d2c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-04T22:48:16Z",
+      "side": 1,
+      "message": "Thanks a lot for the insightful advice! I\u0027ve tried out the code-patching option, and overall I like it, but the tests I\u0027ve written are amazingly slow. Do you have any advice for a faster or simpler test that would still be effective? Currently, the tests compile the normal builtins, and then compile an extra function containing the test case code before finalizing the builtins_constants_table and allowing the Isolate to finish initializing. This setup seems to work, but I expect we would have to disable it on many configs due to slowness.",
+      "parentUuid": "e3a9940a_c62238c0",
+      "revId": "56989bdc7813623a9ad173303970c879d29bd954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73a8de19_35b35bfa",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
