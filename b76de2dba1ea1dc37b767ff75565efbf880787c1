@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c1903a4b_c6a82892",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-05-04T11:55:24Z",
+      "side": 1,
+      "message": "sgtm. A JS exception is indeed to wrong thing here.",
+      "parentUuid": "50a058ab_f7449b12",
+      "range": {
+        "startLine": 449,
+        "startChar": 2,
+        "endLine": 449,
+        "endChar": 42
+      },
+      "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6228fd01_73317f4d",
         "filename": "src/debug/debug-stack-trace-iterator.cc",
         "patchSetId": 9
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "6228fd01_73317f4d",
+      "range": {
+        "startLine": 204,
+        "startChar": 2,
+        "endLine": 204,
+        "endChar": 29
+      },
+      "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfa53693_aa168e28",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-05-04T11:55:24Z",
+      "side": 1,
+      "message": "I suggest we either leave the CHECK, but make it very clear from the API that this method is only allowed to be called on Wasm frames. Or we convert the check into a \"if (!summary.IsWasm()) return ...\".\n\nNo strong opinion which one you choose, but it should be consistent. (The check in the debugger agent is sufficient to protect the V8 inspector from erroneous CDP usage).",
+      "parentUuid": "bd248865_9188e78c",
       "range": {
         "startLine": 204,
         "startChar": 2,
@@ -140,6 +188,30 @@
       "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ddcd678_02c646fa",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-05-04T11:55:24Z",
+      "side": 1,
+      "message": "Sounds good.\n\nAlthough I don\u0027t see the security concern here. Local wasm evaluation seems like a strict subset of what is exposed via \"evaluateOnCallFrame\" anyway, or are there additional APIs available for wasm modules run through the local debug evaluate machinery?",
+      "parentUuid": "73351b67_ae78b16d",
+      "range": {
+        "startLine": 725,
+        "startChar": 12,
+        "endLine": 725,
+        "endChar": 34
+      },
+      "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
