@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecc4d6f0_fd3894b8",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 4771,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-04T10:29:00Z",
+      "side": 1,
+      "message": "I think this friends declaration is not needed any more.\nWe could change it to \"friend class WasmModuleObject\" and keep the constructor private. That would make future changes easier, because we would not have to deprecate when changing private methods.\nIf that works, I would strongly prefer that.",
+      "revId": "4b39df33982181e9029529e4561b8ccbc278d7e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3de8ff99_7f595e32",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 7284,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-04T10:29:00Z",
+      "side": 1,
+      "message": "Instead of going through the external API again here, you could use String::ToCString. It gives you a char* and the length output, so should be pretty equivalent.",
+      "range": {
+        "startLine": 7283,
+        "startChar": 0,
+        "endLine": 7284,
+        "endChar": 60
+      },
+      "revId": "4b39df33982181e9029529e4561b8ccbc278d7e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
