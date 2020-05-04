@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "9dfe01f8_95cfab1c",
+        "filename": "src/compiler/js-intrinsic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-05-04T19:29:00Z",
+      "side": 1,
+      "message": "is there documentation available for the heap broker or some synchronous chat full of people that understand this stuff that i could join?",
+      "parentUuid": "1a08514d_282c6624",
+      "revId": "11e07d3857b5395b0ecf3ec5c0b729352dead125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9849cb2_79e42292",
         "filename": "src/compiler/js-intrinsic-lowering.cc",
         "patchSetId": 2
@@ -190,6 +208,24 @@
       "writtenOn": "2020-05-04T07:56:44Z",
       "side": 1,
       "message": "Please add more tests, covering all the possible situations (hole at compilation time \u0026 hole at run time, hole at compilation time \u0026 non-hole at runtime, non-hole at compilation time). Not sure if that\u0027s possible as an mjsunit test.",
+      "revId": "11e07d3857b5395b0ecf3ec5c0b729352dead125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c3ca201_7281b812",
+        "filename": "test/mjsunit/modules-import-meta-turbo.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-05-04T19:29:00Z",
+      "side": 1,
+      "message": "what test system should i be using for the more complex ones",
+      "parentUuid": "ae1d24fb_bceed344",
       "revId": "11e07d3857b5395b0ecf3ec5c0b729352dead125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
