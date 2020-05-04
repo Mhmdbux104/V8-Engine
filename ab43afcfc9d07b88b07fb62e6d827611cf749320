@@ -37,6 +37,29 @@
     },
     {
       "key": {
+        "uuid": "5ffd422a_09bf1e5c",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2574,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-05-04T11:53:09Z",
+      "side": 1,
+      "message": "Please remove",
+      "range": {
+        "startLine": 2567,
+        "startChar": 0,
+        "endLine": 2574,
+        "endChar": 4
+      },
+      "revId": "ab43afcfc9d07b88b07fb62e6d827611cf749320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98fe2033_c81b335b",
         "filename": "src/heap/remembered-set.h",
         "patchSetId": 6
@@ -72,6 +95,30 @@
       "side": 1,
       "message": "The problem is that we need to have the constant pool address for the RelocInfo constructor. In this context, how would you recommend to get the constant pool address?",
       "parentUuid": "98fe2033_c81b335b",
+      "range": {
+        "startLine": 317,
+        "startChar": 7,
+        "endLine": 324,
+        "endChar": 9
+      },
+      "revId": "ab43afcfc9d07b88b07fb62e6d827611cf749320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0323aa00_f5fc1352",
+        "filename": "src/heap/remembered-set.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-05-04T11:53:09Z",
+      "side": 1,
+      "message": "Please ignore my comment about RelocInfo here. I was confused about the meaning of OBJECT_SLOT.\n\nWhenever we have OBJECT_SLOT, the addr is the address in the constant pool and we have to load it directly.",
+      "parentUuid": "b2f88bf2_736d19b0",
       "range": {
         "startLine": 317,
         "startChar": 7,
