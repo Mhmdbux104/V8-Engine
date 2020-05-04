@@ -318,6 +318,40 @@ void TurboAssembler::Push(Smi smi) {
   push(r0);
 }
 
+void TurboAssembler::PushArray(Register array, Register size, Register scratch,
+                               PushArrayOrder order) {
+  UseScratchRegisterScope temps(this);
+  // DCHECK(!AreAliased(array, size));
+  Register counter = scratch;
+  Register tmp = temps.Acquire();
+  DCHECK(!AreAliased(array, size, counter, tmp));
+  Label loop, no_args, entry;
+  if (order == PushArrayOrder::kReverse) {
+    mov(counter, Operand(0));
+    b(&entry);
+    bind(&loop);
+    ShiftLeftImm(ip, counter, Operand(kSystemPointerSizeLog2));
+    LoadPX(tmp, MemOperand(array, ip));
+    push(tmp);
+    addi(counter, counter, Operand(1));
+    bind(&entry);
+    cmp(counter, size);
+    blt(&loop);
+  } else {
+    cmpi(size, Operand::Zero());
+    beq(&no_args);
+    ShiftLeftImm(scratch, size, Operand(kSystemPointerSizeLog2));
+    sub(sp, sp, scratch);
+    mtctr(size);
+    bind(&loop);
+    subi(scratch, scratch, Operand(kSystemPointerSize));
+    LoadPX(r0, MemOperand(array, scratch));
+    StorePX(r0, MemOperand(sp, scratch));
+    bdnz(&loop);
+    bind(&no_args);
+  }
+}
+
 void TurboAssembler::Move(Register dst, Handle<HeapObject> value) {
   // TODO(jgruber,v8:8887): Also consider a root-relative load when generating
   // non-isolate-independent code. In many cases it might be cheaper than
@@ -1236,8 +1270,7 @@ void MacroAssembler::CheckDebugHook(Register fun, Register new_target,
 
   {
     // Load receiver to pass it later to DebugOnFunctionCall hook.
-    ShiftLeftImm(r7, actual_parameter_count, Operand(kSystemPointerSizeLog2));
-    LoadPX(r7, MemOperand(sp, r7));
+    LoadPX(r7, ReceiverOperand(actual_parameter_count, r7));
     FrameScope frame(this,
                      has_frame() ? StackFrame::NONE : StackFrame::INTERNAL);
 
