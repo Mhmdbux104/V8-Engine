@@ -52,6 +52,24 @@
       "revId": "05c7f29b017ff5291aa83e5d15d141be96af2a67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1ea4369_80cf1896",
+        "filename": "test/js-perf-test/Operators/sloppy-equal.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-05-04T07:54:36Z",
+      "side": 1,
+      "message": "Did rename them in the meantime. Please take another look.",
+      "parentUuid": "c54936ce_98817574",
+      "revId": "05c7f29b017ff5291aa83e5d15d141be96af2a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
