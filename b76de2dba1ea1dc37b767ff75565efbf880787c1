@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "17b5aea2_fb6ae80f",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-05-04T12:08:37Z",
+      "side": 1,
+      "message": "Converting the check to an early return sounds good!",
+      "parentUuid": "bfa53693_aa168e28",
+      "range": {
+        "startLine": 204,
+        "startChar": 2,
+        "endLine": 204,
+        "endChar": 29
+      },
+      "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a677d686_0875104a",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 9
@@ -203,6 +227,30 @@
       "side": 1,
       "message": "Sounds good.\n\nAlthough I don\u0027t see the security concern here. Local wasm evaluation seems like a strict subset of what is exposed via \"evaluateOnCallFrame\" anyway, or are there additional APIs available for wasm modules run through the local debug evaluate machinery?",
       "parentUuid": "73351b67_ae78b16d",
+      "range": {
+        "startLine": 725,
+        "startChar": 12,
+        "endLine": 725,
+        "endChar": 34
+      },
+      "revId": "b76de2dba1ea1dc37b767ff75565efbf880787c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d42136a_70f7b99d",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-05-04T12:08:37Z",
+      "side": 1,
+      "message": "Evaluator modules get access to the debuggee module\u0027s memory. They can read linear memory, globals, and locals, and they can call functions in the debuggee context (and thus generally also write memory).",
+      "parentUuid": "5ddcd678_02c646fa",
       "range": {
         "startLine": 725,
         "startChar": 12,
