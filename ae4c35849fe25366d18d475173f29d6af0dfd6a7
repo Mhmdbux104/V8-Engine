@@ -16,6 +16,24 @@
       "revId": "ae4c35849fe25366d18d475173f29d6af0dfd6a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff9aa4f7_0f200bdb",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-05-04T08:46:50Z",
+      "side": 1,
+      "message": "No problem. Why is kAllowUnknownExternalReferencesForTesting different?",
+      "parentUuid": "bd6d45ac_ed391864",
+      "revId": "ae4c35849fe25366d18d475173f29d6af0dfd6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
