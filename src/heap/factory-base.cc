@@ -301,8 +301,9 @@ FactoryBase<Impl>::NewUncompiledDataWithPreparseData(
 template <typename Impl>
 Handle<SharedFunctionInfo> FactoryBase<Impl>::NewSharedFunctionInfo(
     MaybeHandle<String> maybe_name, MaybeHandle<HeapObject> maybe_function_data,
-    int maybe_builtin_index, FunctionKind kind) {
-  Handle<SharedFunctionInfo> shared = NewSharedFunctionInfo();
+    int maybe_builtin_index, FunctionKind kind,
+    AllocationType allocation_type) {
+  Handle<SharedFunctionInfo> shared = NewSharedFunctionInfo(allocation_type);
 
   // Function names are assumed to be flat elsewhere.
   Handle<String> shared_name;
@@ -629,12 +630,13 @@ Handle<SourceTextModuleInfo> FactoryBase<Impl>::NewSourceTextModuleInfo() {
 }
 
 template <typename Impl>
-Handle<SharedFunctionInfo> FactoryBase<Impl>::NewSharedFunctionInfo() {
+Handle<SharedFunctionInfo> FactoryBase<Impl>::NewSharedFunctionInfo(
+    AllocationType allocation_type) {
   Map map = read_only_roots().shared_function_info_map();
 
-  Handle<SharedFunctionInfo> shared = handle(
-      SharedFunctionInfo::cast(NewWithImmortalMap(map, AllocationType::kOld)),
-      isolate());
+  Handle<SharedFunctionInfo> shared =
+      handle(SharedFunctionInfo::cast(NewWithImmortalMap(map, allocation_type)),
+             isolate());
   int unique_id = -1;
 #if V8_SFI_HAS_UNIQUE_ID
   unique_id = isolate()->GetNextUniqueSharedFunctionInfoId();

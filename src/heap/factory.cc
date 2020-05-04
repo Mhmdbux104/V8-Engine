@@ -2861,9 +2861,10 @@ Handle<SharedFunctionInfo> Factory::NewSharedFunctionInfoForWasmCapiFunction(
 }
 
 Handle<SharedFunctionInfo> Factory::NewSharedFunctionInfoForBuiltin(
-    MaybeHandle<String> maybe_name, int builtin_index, FunctionKind kind) {
+    MaybeHandle<String> maybe_name, int builtin_index, FunctionKind kind,
+    AllocationType allocation_type) {
   Handle<SharedFunctionInfo> shared = NewSharedFunctionInfo(
-      maybe_name, MaybeHandle<Code>(), builtin_index, kind);
+      maybe_name, MaybeHandle<Code>(), builtin_index, kind, allocation_type);
   return shared;
 }
 

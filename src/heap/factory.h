@@ -706,7 +706,8 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
 
   Handle<SharedFunctionInfo> NewSharedFunctionInfoForBuiltin(
       MaybeHandle<String> name, int builtin_index,
-      FunctionKind kind = kNormalFunction);
+      FunctionKind kind = kNormalFunction,
+      AllocationType allocation_type = AllocationType::kOld);
 
   static bool IsFunctionModeWithPrototype(FunctionMode function_mode) {
     return (function_mode & kWithPrototypeBits) != 0;

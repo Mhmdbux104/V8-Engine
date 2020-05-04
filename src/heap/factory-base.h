@@ -200,11 +200,13 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) FactoryBase {
                                              Handle<Oddball> filler,
                                              AllocationType allocation);
 
-  Handle<SharedFunctionInfo> NewSharedFunctionInfo();
+  Handle<SharedFunctionInfo> NewSharedFunctionInfo(
+      AllocationType allocation_type = AllocationType::kOld);
   Handle<SharedFunctionInfo> NewSharedFunctionInfo(
       MaybeHandle<String> maybe_name,
       MaybeHandle<HeapObject> maybe_function_data, int maybe_builtin_index,
-      FunctionKind kind = kNormalFunction);
+      FunctionKind kind = kNormalFunction,
+      AllocationType allocation_type = AllocationType::kOld);
 
  private:
   Impl* impl() { return static_cast<Impl*>(this); }
