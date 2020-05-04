@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5be8f51_68f06683",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2929,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-04T17:51:59Z",
+      "side": 1,
+      "message": "I preferred the old code here. It calls `IsSubTypeOf` under the hood, which should be exactly what we want? What was the bug that this is fixing?\n\nYou can keep the comment about skipping the nullness check when we know that the type is kRef; that\u0027s certainly something we should address eventually (once it\u0027s functionally correct).",
+      "range": {
+        "startLine": 2929,
+        "startChar": 26,
+        "endLine": 2929,
+        "endChar": 32
+      },
+      "revId": "54f2ad8aebdd1db6058859e2f146600258566b10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

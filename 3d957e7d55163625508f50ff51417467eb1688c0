@@ -66,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "2c757b86_81cb6c38",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5061,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-04T17:51:59Z",
+      "side": 1,
+      "message": "Nope, TrapIfTrue does it for us.",
+      "parentUuid": "db71c220_fe359a3b",
+      "revId": "3d957e7d55163625508f50ff51417467eb1688c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a066688c_eaddca29",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 6
@@ -113,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "5154ddba_029587ee",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5068,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-04T17:51:59Z",
+      "side": 1,
+      "message": "Oh, I see. OK.",
+      "parentUuid": "4b431d6b_c6727044",
+      "range": {
+        "startLine": 5068,
+        "startChar": 0,
+        "endLine": 5068,
+        "endChar": 5
+      },
+      "revId": "3d957e7d55163625508f50ff51417467eb1688c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3f8b02e_2292bbbc",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 6
@@ -127,6 +169,24 @@
       "revId": "3d957e7d55163625508f50ff51417467eb1688c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a67eed7b_69bcd33b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5079,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-04T17:51:59Z",
+      "side": 1,
+      "message": "Same",
+      "parentUuid": "b3f8b02e_2292bbbc",
+      "revId": "3d957e7d55163625508f50ff51417467eb1688c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -259,6 +319,30 @@
       "side": 1,
       "message": "Non-nullable ref types are not defaultable, so we are only missing eqref correct?",
       "parentUuid": "81e8c8e5_9247ad34",
+      "range": {
+        "startLine": 742,
+        "startChar": 6,
+        "endLine": 742,
+        "endChar": 13
+      },
+      "revId": "3d957e7d55163625508f50ff51417467eb1688c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a88dc78_313dc641",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-04T17:51:59Z",
+      "side": 1,
+      "message": "My main point is that I want the compiler to warn us when we add a new type and forget to update this. Having the case body be `UNREACHABLE()` for types that aren\u0027t defaultable is fine. And `UNIMPLEMENTED();  // TODO(...) ...` is fine for anything that needs more work, or more thinking, or more decisions, or more spec progress than we\u0027re able or willing to do right now.",
+      "parentUuid": "3a4a7131_3e260360",
       "range": {
         "startLine": 742,
         "startChar": 6,
