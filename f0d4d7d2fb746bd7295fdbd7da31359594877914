@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86782396_46bd9ab4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 10327,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-04T23:13:32Z",
+      "side": 1,
+      "message": "In a previous change that added this, I missed up the comparison, this is now fixed.",
+      "range": {
+        "startLine": 10325,
+        "startChar": 2,
+        "endLine": 10327,
+        "endChar": 0
+      },
+      "revId": "f0d4d7d2fb746bd7295fdbd7da31359594877914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08495ab6_629a4f6a",
+        "filename": "test/inspector/debugger/wasm-inspect-many-registers.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-04T23:13:32Z",
+      "side": 1,
+      "message": "This logic is repeated in multiple tests, any suggestions on where to put this?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 0
+      },
+      "revId": "f0d4d7d2fb746bd7295fdbd7da31359594877914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
