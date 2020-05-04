@@ -33,6 +33,24 @@
       "revId": "4dbed45a0353d4af95ce893e286834dab5d5d166",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cac74710_33f3ac69",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-04T14:36:35Z",
+      "side": 1,
+      "message": "Currently Torque formatting seems to be broken.",
+      "parentUuid": "6d04847f_4fcf91a7",
+      "revId": "4dbed45a0353d4af95ce893e286834dab5d5d166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

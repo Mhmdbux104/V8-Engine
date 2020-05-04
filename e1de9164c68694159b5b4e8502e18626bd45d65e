@@ -46,6 +46,30 @@
       "revId": "e1de9164c68694159b5b4e8502e18626bd45d65e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "257c29cf_c73c842b",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-04T14:36:35Z",
+      "side": 1,
+      "message": "WasmInstanceObject has an \"optimized\" layout to make referencing fields more efficient. The sticking point for me was a bit of padding that I couldn\u0027t express in Torque:\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/wasm/wasm-objects.h;drc\u003db98b4621631f7a5d4c5f0dfb54a5fa0fcafd3c2c;l\u003d430",
+      "parentUuid": "2751256f_fbaab908",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 38
+      },
+      "revId": "e1de9164c68694159b5b4e8502e18626bd45d65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
