@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92ed8bf8_c36ccfb8",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5050,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-04T14:51:24Z",
+      "side": 1,
+      "message": "If you pull out this code as `void StoreStructFieldUnchecked(WasmGraphAssembler* gasm, Node* struct_object, const wasm::StructType* type, uint32_t field_index, Node* value)`, then `StructSet` below becomes very easy :-)\nI\u0027d suggest to have it as a file-local function just above this function, like `FieldOffset`. If you put it on the WasmGraphBuilder class, you wouldn\u0027t need to pass the GraphAssembler as a parameter, but at the cost of  having to expose it in the header file, which would be nice to avoid.",
+      "range": {
+        "startLine": 5044,
+        "startChar": 4,
+        "endLine": 5050,
+        "endChar": 44
+      },
+      "revId": "3d957e7d55163625508f50ff51417467eb1688c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a066688c_eaddca29",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5068,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-04T14:51:24Z",
+      "side": 1,
+      "message": "The return value is never used, so this function can return `void`.",
+      "range": {
+        "startLine": 5068,
+        "startChar": 0,
+        "endLine": 5068,
+        "endChar": 5
+      },
+      "revId": "3d957e7d55163625508f50ff51417467eb1688c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd8f5f30_6d898497",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-04T14:51:24Z",
+      "side": 1,
+      "message": "nit: I\u0027d prefer to follow the order \"object - index - value - other\", so in this case: struct_object, type, field_index, value, position.",
+      "range": {
+        "startLine": 384,
+        "startChar": 39,
+        "endLine": 384,
+        "endChar": 51
+      },
+      "revId": "3d957e7d55163625508f50ff51417467eb1688c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7feb7054_81e285c0",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2939,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-04T14:51:24Z",
+      "side": 1,
+      "message": "nit: trailing punctuation please. (Or just drop the comment, it doesn\u0027t really say anything one couldn\u0027t see by looking at the code.)",
+      "range": {
+        "startLine": 2939,
+        "startChar": 26,
+        "endLine": 2939,
+        "endChar": 31
+      },
+      "revId": "3d957e7d55163625508f50ff51417467eb1688c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81e8c8e5_9247ad34",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-04T14:51:24Z",
+      "side": 1,
+      "message": "while you\u0027re here, please replace `default` with an explicit cases list, or at least `TODO(7748): Add other reference types here.`",
+      "range": {
+        "startLine": 742,
+        "startChar": 6,
+        "endLine": 742,
+        "endChar": 13
+      },
+      "revId": "3d957e7d55163625508f50ff51417467eb1688c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04c192ec_41165242",
+        "filename": "src/wasm/local-decl-encoder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-04T14:51:24Z",
+      "side": 1,
+      "message": "I like these comments! :-)",
+      "range": {
+        "startLine": 60,
+        "startChar": 43,
+        "endLine": 60,
+        "endChar": 62
+      },
+      "revId": "3d957e7d55163625508f50ff51417467eb1688c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae871c39_0bb7ea5b",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-04T14:51:24Z",
+      "side": 1,
+      "message": "Nice!",
+      "range": {
+        "startLine": 411,
+        "startChar": 11,
+        "endLine": 411,
+        "endChar": 26
+      },
+      "revId": "3d957e7d55163625508f50ff51417467eb1688c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17165d4c_98bc9f1c",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-04T14:51:24Z",
+      "side": 1,
+      "message": "nit: the function is called `j`, so this should be `j_code`. Or the function\u0027s name should be `i`.",
+      "range": {
+        "startLine": 73,
+        "startChar": 7,
+        "endLine": 73,
+        "endChar": 13
+      },
+      "revId": "3d957e7d55163625508f50ff51417467eb1688c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
