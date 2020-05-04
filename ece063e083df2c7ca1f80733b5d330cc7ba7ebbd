@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "07dcb89f_91e5c222",
+        "filename": "commit-queue.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-05-04T09:38:59Z",
+      "side": 0,
+      "message": "Ack\nI thought the intent was to remove both the triggering and triggered for the problematic builders. I will exclude it for now and add it when it is not experimental.",
+      "parentUuid": "c2096ee7_28fe9311",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 7
+      },
+      "revId": "ece063e083df2c7ca1f80733b5d330cc7ba7ebbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c939191_553b020d",
         "filename": "commit-queue.cfg",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "ece063e083df2c7ca1f80733b5d330cc7ba7ebbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cb3adeb_1eede792",
+        "filename": "commit-queue.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-05-04T09:38:59Z",
+      "side": 0,
+      "message": "I thought the intent was to remove both the triggering and triggered for the problematic builders. I will add it back.",
+      "parentUuid": "8c939191_553b020d",
+      "range": {
+        "startLine": 237,
+        "startChar": 6,
+        "endLine": 242,
+        "endChar": 7
+      },
+      "revId": "ece063e083df2c7ca1f80733b5d330cc7ba7ebbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
