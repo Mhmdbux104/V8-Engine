@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9343970e_3d055db3",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-04T15:28:30Z",
+      "side": 1,
+      "message": "Why would we need to prepare pages before invoking pre-finalizers? With the NoAllocationScope we are guaranteed that no such callback will allocate on pages.\n\nIf we need it for other reasons, we should have a comment why.\n\nIdeally, we could merge this into Start().",
+      "range": {
+        "startLine": 108,
+        "startChar": 11,
+        "endLine": 108,
+        "endChar": 18
+      },
+      "revId": "5921e8383a2103f07462753d30607c904c358abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01ccf3ac_536ea0e1",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-04T15:28:30Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 13
+      },
+      "revId": "5921e8383a2103f07462753d30607c904c358abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09a9d69d_0fa42286",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-04T15:28:30Z",
+      "side": 1,
+      "message": "I guess we can decide whether we want to allocate the essentials dynamically or just have them inlined.\n\nIMHO, Marker, Sweeper, PreFinalizerHandler, etc are essential and needed in any config, so inlining is probably the best here.\n\n(In V8 we wanted forward decls for most parts because v8::internal::Heap is also an interface.)",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 9
+      },
+      "revId": "5921e8383a2103f07462753d30607c904c358abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fb91fb9_2d2fab2a",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-04T15:28:30Z",
+      "side": 1,
+      "message": "For large objects we are not reusing any size classes. I don\u0027t think we need to wait for the sweeper (also no lazy sweeping) when allocating LO.",
+      "range": {
+        "startLine": 29,
+        "startChar": 30,
+        "endLine": 29,
+        "endChar": 36
+      },
+      "revId": "5921e8383a2103f07462753d30607c904c358abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13c19490_61dfb998",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-04T15:28:30Z",
+      "side": 1,
+      "message": "Do you want to add the SET_MEMORY_ACCESSIBLE macro as well, maybe even in a single place so that we just need to change the macros (poisoning) to make this work?",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 30
+      },
+      "revId": "5921e8383a2103f07462753d30607c904c358abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da3d9552_d11e5a1f",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-04T15:28:30Z",
+      "side": 1,
+      "message": "nit: static_assert / DCHECK somewhere for size",
+      "range": {
+        "startLine": 28,
+        "startChar": 43,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "5921e8383a2103f07462753d30607c904c358abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a8e5286_f96fa3ee",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-04T15:28:30Z",
+      "side": 1,
+      "message": "nit: MovePageToSweeper()?",
+      "range": {
+        "startLine": 94,
+        "startChar": 7,
+        "endLine": 94,
+        "endChar": 16
+      },
+      "revId": "5921e8383a2103f07462753d30607c904c358abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a6a18be_5ec473b1",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-04T15:28:30Z",
+      "side": 1,
+      "message": "nit: final",
+      "range": {
+        "startLine": 103,
+        "startChar": 6,
+        "endLine": 103,
+        "endChar": 25
+      },
+      "revId": "5921e8383a2103f07462753d30607c904c358abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7ffc4b5_ea9e69d5",
+        "filename": "src/heap/cppgc/sweeper.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-04T15:28:30Z",
+      "side": 1,
+      "message": "nit: kIncrementalAndConcurrent? Concurrent will also imply incremental.\n\nFor our testing purposes kAtomic and kIncrementalAndConcurrent is good enough although we can in theory support kIncremental only.",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "5921e8383a2103f07462753d30607c904c358abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
