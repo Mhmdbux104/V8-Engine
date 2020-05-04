@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "20490b35_196dc9d7",
+        "filename": "src/snapshot/context-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-05-04T08:56:22Z",
+      "side": 1,
+      "message": "These two are weak roots.\n\nGC uses them to find and clear dead entries in the linked lists. If GC can happen during this Scope, then this would lead to dangling pointers.\n\nWould it be possible to skip the field in the NativeContext visitor instead of mutating the native context?",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 57
+      },
+      "revId": "ae4c35849fe25366d18d475173f29d6af0dfd6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd6d45ac_ed391864",
         "filename": "src/snapshot/snapshot.h",
         "patchSetId": 2
