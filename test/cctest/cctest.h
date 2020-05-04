@@ -133,6 +133,24 @@ class CcTest {
     return reinterpret_cast<i::Isolate*>(isolate());
   }
 
+  // Allows setting a custom Isolate for the current test. Takes ownership of
+  // the given Isolate and disposes it when leaving the scope.
+  class CustomIsolateScope {
+   public:
+    explicit CustomIsolateScope(v8::Isolate* isolate) {
+      original_isolate_ = CcTest::isolate_;
+      CcTest::isolate_ = isolate;
+    }
+    ~CustomIsolateScope() {
+      CcTest::isolate_->Dispose();
+      CcTest::isolate_ = original_isolate_;
+    }
+
+   private:
+    v8::Isolate* original_isolate_;
+    DISALLOW_COPY_AND_ASSIGN(CustomIsolateScope);
+  };
+
   static i::Heap* heap();
   static i::ReadOnlyHeap* read_only_heap();
 

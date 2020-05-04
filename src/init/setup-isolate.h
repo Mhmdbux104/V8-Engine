@@ -6,6 +6,7 @@
 #define V8_INIT_SETUP_ISOLATE_H_
 
 #include "src/base/macros.h"
+#include "src/codegen/assembler.h"
 
 namespace v8 {
 namespace internal {
@@ -37,6 +38,9 @@ class V8_EXPORT_PRIVATE SetupIsolateDelegate {
   virtual void SetupBuiltins(Isolate* isolate);
 
   virtual bool SetupHeap(Heap* heap);
+
+  static AssemblerOptions BuiltinAssemblerOptions(Isolate* isolate,
+                                                  int32_t builtin_index);
 
  protected:
   static void SetupBuiltinsInternal(Isolate* isolate);

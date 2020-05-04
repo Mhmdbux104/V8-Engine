@@ -29,10 +29,8 @@ namespace internal {
 BUILTIN_LIST_C(FORWARD_DECLARE)
 #undef FORWARD_DECLARE
 
-namespace {
-
-AssemblerOptions BuiltinAssemblerOptions(Isolate* isolate,
-                                         int32_t builtin_index) {
+AssemblerOptions SetupIsolateDelegate::BuiltinAssemblerOptions(
+    Isolate* isolate, int32_t builtin_index) {
   AssemblerOptions options = AssemblerOptions::Default(isolate);
   CHECK(!options.isolate_independent_code);
   CHECK(!options.use_pc_relative_calls_and_jumps);
@@ -55,6 +53,8 @@ AssemblerOptions BuiltinAssemblerOptions(Isolate* isolate,
 
   return options;
 }
+
+namespace {
 
 using MacroAssemblerGenerator = void (*)(MacroAssembler*);
 using CodeAssemblerGenerator = void (*)(compiler::CodeAssemblerState*);
@@ -92,9 +92,10 @@ Code BuildWithMacroAssembler(Isolate* isolate, int32_t builtin_index,
   constexpr int kBufferSize = 32 * KB;
   byte buffer[kBufferSize];
 
-  MacroAssembler masm(isolate, BuiltinAssemblerOptions(isolate, builtin_index),
-                      CodeObjectRequired::kYes,
-                      ExternalAssemblerBuffer(buffer, kBufferSize));
+  MacroAssembler masm(
+      isolate,
+      SetupIsolateDelegate::BuiltinAssemblerOptions(isolate, builtin_index),
+      CodeObjectRequired::kYes, ExternalAssemblerBuffer(buffer, kBufferSize));
   masm.set_builtin_index(builtin_index);
   DCHECK(!masm.has_frame());
   masm.CodeEntry();
@@ -134,9 +135,10 @@ Code BuildAdaptor(Isolate* isolate, int32_t builtin_index,
   CanonicalHandleScope canonical(isolate);
   constexpr int kBufferSize = 32 * KB;
   byte buffer[kBufferSize];
-  MacroAssembler masm(isolate, BuiltinAssemblerOptions(isolate, builtin_index),
-                      CodeObjectRequired::kYes,
-                      ExternalAssemblerBuffer(buffer, kBufferSize));
+  MacroAssembler masm(
+      isolate,
+      SetupIsolateDelegate::BuiltinAssemblerOptions(isolate, builtin_index),
+      CodeObjectRequired::kYes, ExternalAssemblerBuffer(buffer, kBufferSize));
   masm.set_builtin_index(builtin_index);
   DCHECK(!masm.has_frame());
   Builtins::Generate_Adaptor(&masm, builtin_address);
@@ -166,7 +168,8 @@ Code BuildWithCodeStubAssemblerJS(Isolate* isolate, int32_t builtin_index,
       PoisoningMitigationLevel::kDontPoison, builtin_index);
   generator(&state);
   Handle<Code> code = compiler::CodeAssembler::GenerateCode(
-      &state, BuiltinAssemblerOptions(isolate, builtin_index));
+      &state,
+      SetupIsolateDelegate::BuiltinAssemblerOptions(isolate, builtin_index));
   return *code;
 }
 
@@ -190,7 +193,8 @@ Code BuildWithCodeStubAssemblerCS(Isolate* isolate, int32_t builtin_index,
       PoisoningMitigationLevel::kDontPoison, builtin_index);
   generator(&state);
   Handle<Code> code = compiler::CodeAssembler::GenerateCode(
-      &state, BuiltinAssemblerOptions(isolate, builtin_index));
+      &state,
+      SetupIsolateDelegate::BuiltinAssemblerOptions(isolate, builtin_index));
   return *code;
 }
 
@@ -270,7 +274,8 @@ Code GenerateBytecodeHandler(Isolate* isolate, int builtin_index,
   DCHECK(interpreter::Bytecodes::BytecodeHasHandler(bytecode, operand_scale));
   Handle<Code> code = interpreter::GenerateBytecodeHandler(
       isolate, Builtins::name(builtin_index), bytecode, operand_scale,
-      builtin_index, BuiltinAssemblerOptions(isolate, builtin_index));
+      builtin_index,
+      SetupIsolateDelegate::BuiltinAssemblerOptions(isolate, builtin_index));
   return *code;
 }
 
