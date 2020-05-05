@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "9843e168_9e99c7f9",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-05T11:57:18Z",
+      "side": 1,
+      "message": "It\u0027s src/heap/heap.h, nothing here leaks across the include/ API.\n\nWe can further tighten it down V8-internally but should at least maintain getters with fwd decls. If we hide too much unit testing becomes a pain.",
+      "parentUuid": "1819aa29_606001e4",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 9
+      },
+      "revId": "c264ec99689cf4196969a9a17f149cd26603f806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2dc9eb1_5d34a5d0",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 10
