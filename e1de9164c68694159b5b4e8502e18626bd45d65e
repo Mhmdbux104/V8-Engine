@@ -118,6 +118,30 @@
       "revId": "e1de9164c68694159b5b4e8502e18626bd45d65e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86cb421c_a368622f",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-05T15:29:28Z",
+      "side": 1,
+      "message": "Oh, yeah, removing this consecutive pointer field restriction is something I\u0027ve wanted to fix for a while. I guess then just don\u0027t bother with porting it for now, I\u0027ll fix this later.",
+      "parentUuid": "4fd3991b_8bed2ca2",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 38
+      },
+      "revId": "e1de9164c68694159b5b4e8502e18626bd45d65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
