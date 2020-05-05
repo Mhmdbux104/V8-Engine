@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2eb6a38_9b3d7730",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-05T13:25:57Z",
+      "side": 1,
+      "message": "I wonder in which situations this can actually happen. The LiftoffRegister constructors for gp and fp register already checks that the register code corresponds to an actual cache register.\nSo is this code path here only needed for fp register pairs? Or not at all?",
+      "revId": "f12bc59aa1ba38e2751c7d1835174e54c39736b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7923178d_74b51873",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-05T13:25:57Z",
+      "side": 1,
+      "message": "Can we rename this, to make it\u0027s use more clear? Note that we have a similar \"from_code\" implementation above, which contains much less magic.\nMaybe \"from_external_code\", or \"from_linkage_code\"?",
+      "range": {
+        "startLine": 188,
+        "startChar": 25,
+        "endLine": 188,
+        "endChar": 34
+      },
+      "revId": "f12bc59aa1ba38e2751c7d1835174e54c39736b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
