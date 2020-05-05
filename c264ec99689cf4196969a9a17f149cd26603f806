@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e98773ba_1c680886",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-05T11:24:09Z",
+      "side": 1,
+      "message": "Then it boils down again to whether or not Node and CSSValue really should have their own spaces. We should rethink that at a later time and maybe merge all spaces into a single space.",
+      "parentUuid": "7f6e7d3c_170f837e",
+      "range": {
+        "startLine": 38,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "c264ec99689cf4196969a9a17f149cd26603f806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2dc9eb1_5d34a5d0",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 10
@@ -119,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "2f7685cb_6b7a1705",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-05T11:24:09Z",
+      "side": 1,
+      "message": "In that case I would rather use MainThreadSweeper and ConcurrentThreadSweeper. If I\u0027m not mistaken, mutator thread is a blink term. As far s I know, main thread is the dominant term in literature and other implementations.",
+      "parentUuid": "061c05be_d278c669",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 25
+      },
+      "revId": "c264ec99689cf4196969a9a17f149cd26603f806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "129511e7_3004c447",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 10
@@ -177,6 +225,30 @@
       "side": 1,
       "message": "This way we don\u0027t store any state in Sweeper (like in classic pimpl, where all the state is stored in the impl object which makes its lifetime tied to the lifetime of the proxy object).",
       "parentUuid": "e1a35931_0c8ed9b7",
+      "range": {
+        "startLine": 168,
+        "startChar": 34,
+        "endLine": 168,
+        "endChar": 39
+      },
+      "revId": "c264ec99689cf4196969a9a17f149cd26603f806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a411b05c_2ce62584",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-05T11:24:09Z",
+      "side": 1,
+      "message": "I don\u0027t see why you would need to keep anything in the Sweeper either way. You only need SweeperImpl during sweeping, at which point it will be initialized. The only diff is that finish would check for null.",
+      "parentUuid": "77554b0f_da365be4",
       "range": {
         "startLine": 168,
         "startChar": 34,

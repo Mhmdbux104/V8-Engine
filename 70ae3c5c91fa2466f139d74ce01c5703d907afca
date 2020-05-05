@@ -141,6 +141,30 @@
       "revId": "70ae3c5c91fa2466f139d74ce01c5703d907afca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "041696f5_93111c6d",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-05T11:24:09Z",
+      "side": 1,
+      "message": "We still need objects_ for stack scanning until we have the object_start_bitmap.\nI don\u0027t think you should remove it yet.\nYou can replace it with a HashMap so it\u0027s easy to remove swept objects from it.",
+      "parentUuid": "4ce51a94_3064386a",
+      "range": {
+        "startLine": 119,
+        "startChar": 33,
+        "endLine": 119,
+        "endChar": 41
+      },
+      "revId": "70ae3c5c91fa2466f139d74ce01c5703d907afca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
