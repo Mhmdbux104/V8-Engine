@@ -46,6 +46,30 @@
       "revId": "8b6f294511884d15e56d93479ca249d81c76b11b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "129bc6a1_ce45bc30",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-05T17:52:08Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "ed4e2a8b_3c4790ba",
+      "range": {
+        "startLine": 74,
+        "startChar": 44,
+        "endLine": 74,
+        "endChar": 46
+      },
+      "revId": "8b6f294511884d15e56d93479ca249d81c76b11b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
