@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "d481ee8d_bc7c634f",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-05-05T13:40:31Z",
+      "side": 1,
+      "message": "SG! I can look at it as soon as I get back to working on the scope view since I\u0027ll need to change the tests anyway for that.\n\n(sorry for the late answer, I thought I sent it but this answer was only a draft!)",
+      "parentUuid": "f2ae2742_4b3fb668",
+      "revId": "ef29229946ace6cc263e54fb3aa438f81fb22b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "945e3b14_b23a6202",
         "filename": "test/inspector/debugger/wasm-scope-info.js",
         "patchSetId": 2

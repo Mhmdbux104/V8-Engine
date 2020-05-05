@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "dd923bc0_de923f56",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-05-05T13:40:31Z",
+      "side": 1,
+      "message": "-float, +double",
+      "revId": "f0d4d7d2fb746bd7295fdbd7da31359594877914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08495ab6_629a4f6a",
         "filename": "test/inspector/debugger/wasm-inspect-many-registers.js",
         "patchSetId": 4
@@ -36,6 +53,30 @@
       "writtenOn": "2020-05-04T23:13:32Z",
       "side": 1,
       "message": "This logic is repeated in multiple tests, any suggestions on where to put this?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 0
+      },
+      "revId": "f0d4d7d2fb746bd7295fdbd7da31359594877914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c50fea1_e61c585d",
+        "filename": "test/inspector/debugger/wasm-inspect-many-registers.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-05-05T13:40:31Z",
+      "side": 1,
+      "message": "Right now we don\u0027t have a centralized helper file (as Clemens mentioned), unfortunately. For now, you can leave it as is, I\u0027ll create one as soon as I get back to working on the scope view.",
+      "parentUuid": "08495ab6_629a4f6a",
       "range": {
         "startLine": 32,
         "startChar": 0,
