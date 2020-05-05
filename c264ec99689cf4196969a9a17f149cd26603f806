@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "460f7251_8678d8e1",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-05T09:39:13Z",
+      "side": 1,
+      "message": "nit: I\u0027m not sure the spaces enum and kMaxNumberOfSpaces need to be on the api.",
+      "range": {
+        "startLine": 38,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "c264ec99689cf4196969a9a17f149cd26603f806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2dc9eb1_5d34a5d0",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-05T09:39:13Z",
+      "side": 1,
+      "message": "Add class comment to explain what this visitor does.",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 28
+      },
+      "revId": "c264ec99689cf4196969a9a17f149cd26603f806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fc138ab_d59fa576",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-05T09:39:13Z",
+      "side": 1,
+      "message": "Can we use SweepVisitor and ConcurrentSweepVisitor as the visitor names? i.e. drop Mutator from the name? I think the Mutator part makes it more confusing.",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 25
+      },
+      "revId": "c264ec99689cf4196969a9a17f149cd26603f806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "129511e7_3004c447",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-05T09:39:13Z",
+      "side": 1,
+      "message": "At first I thought that this added level of indirection was redundant, but on second thought I think this is actually a nice idea as it allows Sweeper to have a very minimal api.",
+      "range": {
+        "startLine": 139,
+        "startChar": 15,
+        "endLine": 139,
+        "endChar": 26
+      },
+      "revId": "c264ec99689cf4196969a9a17f149cd26603f806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1a35931_0c8ed9b7",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-05T09:39:13Z",
+      "side": 1,
+      "message": "Why do we need to keep SweeperImpl alive all the time? I think it would suffice to initialize it in Sweeper::Start (and kill it in Sweeper::Finish).",
+      "range": {
+        "startLine": 168,
+        "startChar": 34,
+        "endLine": 168,
+        "endChar": 39
+      },
+      "revId": "c264ec99689cf4196969a9a17f149cd26603f806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

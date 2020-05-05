@@ -470,6 +470,30 @@
       "revId": "5921e8383a2103f07462753d30607c904c358abc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a256c04_40680c02",
+        "filename": "src/heap/cppgc/sweeper.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-05T09:39:13Z",
+      "side": 1,
+      "message": "Personally I think having the option for only incremental sweeping would be beneficial.",
+      "parentUuid": "e29179f6_d8915194",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "5921e8383a2103f07462753d30607c904c358abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
