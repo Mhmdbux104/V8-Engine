@@ -81,6 +81,30 @@
       "revId": "4cb60d6bf5084ceedb031546ba8bcf4c1405f0db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f53c013_c87343a5",
+        "filename": "src/d8/d8-platforms.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-05T17:11:14Z",
+      "side": 1,
+      "message": "The name is misleading, as it does not match the type. I liked Michael proposal better. Or if you like, just extend the name further, like \"kGlobalBackgroundIsolateForPredictablePlatform\".",
+      "parentUuid": "9cd7ddfb_28b2cf08",
+      "range": {
+        "startLine": 49,
+        "startChar": 28,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "4cb60d6bf5084ceedb031546ba8bcf4c1405f0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

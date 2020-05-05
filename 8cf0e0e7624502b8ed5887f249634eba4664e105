@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3de6190_c710d410",
+        "filename": "src/d8/d8-platforms.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-05T17:11:14Z",
+      "side": 1,
+      "message": "Can you add a line to say why calling GetForegroundTaskRunner from background is acceptable here?",
+      "revId": "8cf0e0e7624502b8ed5887f249634eba4664e105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "297e86fc_be23d5ee",
+        "filename": "src/d8/d8-platforms.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-05T17:11:14Z",
+      "side": 1,
+      "message": "nit: Newline before closing the namespace.",
+      "revId": "8cf0e0e7624502b8ed5887f249634eba4664e105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
