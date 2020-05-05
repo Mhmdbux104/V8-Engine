@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "68fb0d6e_84a1ee14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-05T15:59:15Z",
+      "side": 1,
+      "message": "Hmm, foreground tasks store the isolate in an internal field, they don\u0027t get information about the isolate from the platform. However, you are correct, foreground tasks are executed in an IsolateScope of their isolate.\n\nI changed the implementation now. Now we just use the task queue of the nullptr isolate for background tasks, and execute that task queue after any task of another task queue.\n\nThis is a hack, ideally we could just use the background task queue instead. However, the background task queue includes all the thread handling as well, so separating the background task queue from the thread handling seems more complicated than just using the task queue of the nullptr isolate.",
+      "parentUuid": "28a7c927_e306bda3",
+      "range": {
+        "startLine": 24,
+        "startChar": 55,
+        "endLine": 24,
+        "endChar": 62
+      },
+      "revId": "2bd3a12655d04cb23f7d620ac468742956d610e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "997a3909_dda8b84c",
         "filename": "src/d8/d8-platforms.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0d22ad22_18213939",
+        "filename": "src/d8/d8-platforms.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-05T15:59:15Z",
+      "side": 1,
+      "message": "I actually keep the isolate-specific task runner now, because actual foreground tasks are executed in an IsolateScope of their isolate. Instead I use the task queue of the nullptr isolate for background tasks, and execute them every time after a foreground task is executed.",
+      "parentUuid": "997a3909_dda8b84c",
+      "range": {
+        "startLine": 39,
+        "startChar": 19,
+        "endLine": 39,
+        "endChar": 26
+      },
+      "revId": "2bd3a12655d04cb23f7d620ac468742956d610e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7d8ef8e_0ce67baa",
         "filename": "src/d8/d8-platforms.cc",
         "patchSetId": 1
@@ -62,6 +110,24 @@
       "revId": "2bd3a12655d04cb23f7d620ac468742956d610e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7be09e60_e52d20b6",
+        "filename": "src/d8/d8-platforms.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-05T15:59:15Z",
+      "side": 1,
+      "message": "The reason why GetForegroundTaskRunner is only allowed to be called from a foreground task is that this guarantees that the isolate that is passed as a parameter exists. As we use {nullptr}, it does not make any difference anymore where we call GetForegroundTaskRunner from.",
+      "parentUuid": "b7d8ef8e_0ce67baa",
+      "revId": "2bd3a12655d04cb23f7d620ac468742956d610e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "5e61800a_bf4784db",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-05T15:59:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ea6654d_f6c45516",
+      "revId": "2bd3a12655d04cb23f7d620ac468742956d610e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba21adb5_2c4b0527",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 1
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "875edd17_f181b292",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-05T15:59:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba21adb5_2c4b0527",
+      "revId": "2bd3a12655d04cb23f7d620ac468742956d610e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2561fee_22b944d9",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 1
@@ -113,6 +215,24 @@
       "revId": "2bd3a12655d04cb23f7d620ac468742956d610e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a86e9946_96b6589e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-05T15:59:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2561fee_22b944d9",
+      "revId": "2bd3a12655d04cb23f7d620ac468742956d610e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
