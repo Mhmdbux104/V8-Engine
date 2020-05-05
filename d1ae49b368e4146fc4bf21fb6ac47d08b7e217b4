@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6c9e5d02_f925dd5e",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-05-05T16:55:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32f49c7b_a7c3c6a1",
+      "revId": "d1ae49b368e4146fc4bf21fb6ac47d08b7e217b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53e99ff0_a45a57c3",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "0e9721cb_b8a65288",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-05-05T16:55:12Z",
+      "side": 1,
+      "message": "I was thinking the same thing earlier today -- we\u0027d need to be careful around asm.js, but in principle it\u0027s feasible! I\u0027ve added a TODO.",
+      "parentUuid": "53e99ff0_a45a57c3",
+      "range": {
+        "startLine": 1155,
+        "startChar": 25,
+        "endLine": 1155,
+        "endChar": 69
+      },
+      "revId": "d1ae49b368e4146fc4bf21fb6ac47d08b7e217b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5068633_22bd08f6",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 2
@@ -56,6 +98,24 @@
       "revId": "d1ae49b368e4146fc4bf21fb6ac47d08b7e217b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "340e70bb_f27d6f3d",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1587,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-05-05T16:55:12Z",
+      "side": 1,
+      "message": "Done in another CL, which also moves all these Analyzes and Internalizes into the Parser (since, let\u0027s be fair, it should be responsible for them). The only remaining Internalize is for background compilation, since it\u0027s explicitly split over main-thread and off-thread finalization.",
+      "parentUuid": "d5068633_22bd08f6",
+      "revId": "d1ae49b368e4146fc4bf21fb6ac47d08b7e217b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
