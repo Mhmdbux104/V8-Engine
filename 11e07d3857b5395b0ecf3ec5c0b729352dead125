@@ -162,6 +162,24 @@
     },
     {
       "key": {
+        "uuid": "31d76828_85c4236c",
+        "filename": "src/compiler/js-intrinsic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-05T18:45:54Z",
+      "side": 1,
+      "message": "No. Here\u0027s what I\u0027m imagining:\n1. In IntrinsicLowering you replace the call with a new js-operator JSGetModuleImportMeta.\n2. In JSContextSpecialization, you define ReduceJSGetModuleImportMeta. outer() is either the module context or the function context. In the latter case you iterate the context chain to get to the module context. From the module context you get the module object and then the import meta object. (For this you need to extend SourceTextModule{Ref,Data} with a import_meta method/field and populate it in its Serialize method.) If that is not the hole, then you replace the JSGetModuleImportMeta with a Constant.\n3. In JSGenericLowering you turn JSGetModuleImportMeta back into a runtime call.\n4. Somewhere in SerializerForBackgroundCompilation you serialize enough for letting you do the stuff in (2). This is for making --concurrent-inlining work, you can ignore it until the rest is done.",
+      "parentUuid": "aaa1e633_a5596340",
+      "revId": "11e07d3857b5395b0ecf3ec5c0b729352dead125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9849cb2_79e42292",
         "filename": "src/compiler/js-intrinsic-lowering.cc",
         "patchSetId": 2
