@@ -310,6 +310,30 @@
     },
     {
       "key": {
+        "uuid": "25f9c41c_fa199b98",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-05T12:29:12Z",
+      "side": 1,
+      "message": "This visitor corresponds to the CompleteSweep() function, I think for incremental sweeping we will need something different (haven\u0027t thought about this yet).",
+      "parentUuid": "25034441_62491a2e",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 25
+      },
+      "revId": "c264ec99689cf4196969a9a17f149cd26603f806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b7d6ec2_e1810869",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 10
@@ -330,6 +354,30 @@
       "revId": "c264ec99689cf4196969a9a17f149cd26603f806",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "132ade9d_bbc4d020",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-05T12:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b7d6ec2_e1810869",
+      "range": {
+        "startLine": 129,
+        "startChar": 6,
+        "endLine": 129,
+        "endChar": 12
+      },
+      "revId": "c264ec99689cf4196969a9a17f149cd26603f806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
