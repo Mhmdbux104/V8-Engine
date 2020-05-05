@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "71db1029_779e3629",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2020-05-05T12:24:29Z",
+      "side": 1,
+      "message": "My concern is (not public API) that internally components may depend on many GC/heap internals if they leak over the heap API (looking at V8 GC). It would be good to disallow that from the get go.\n\nfriends for testing?",
+      "parentUuid": "9843e168_9e99c7f9",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 9
+      },
+      "revId": "c264ec99689cf4196969a9a17f149cd26603f806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2dc9eb1_5d34a5d0",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 10
