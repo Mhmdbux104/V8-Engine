@@ -145,6 +145,24 @@
     },
     {
       "key": {
+        "uuid": "0173efc4_38814c12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-05T15:01:08Z",
+      "side": 1,
+      "message": "\u003e The issue is that you need to build the isolate from scratch since there\u0027s no snapshot with --turbo-profiling available, right?\n\nSort of. Real builtins are big and complicated, can get their blocks rearranged due to compiler changes, and can change due to actual product changes. These tests are creating new tiny functions and compiling them in a simplistic way that can\u0027t reorder or remove any blocks, so that if they break it probably indicates a problem with this feature. My goals are:\n\n1. Compile these additional small test functions, with instrumentation enabled, with the ability to write stuff in the builtins constants table, and\n2. Have enough normal builtins present that Isolate initialization doesn\u0027t fail and you can call a function. Instrumentation is not required for these.\n\nSo far the only way I\u0027ve found to satisfy those goals involves compiling all of the builtins during the test itself.\n\nBacking up a level, the main goal is to verify that rewriting the marker worked and the instrumentation added to builtins is actually updating counters.\n\n\u003e How large are the addtl generated data structures?\n\nThe biggest part is disassembly, which could easily be regenerated later. The second biggest is a string representation of the schedule, which can\u0027t be regenerated on demand. However, it\u0027s not part of what gets tested, so we could omit it for purposes of the test. The function name is still important so we can tell which function is which, but it\u0027s only a handful of bytes. I think that we could pretty easily get rid of the rpo_numbers array by just using rpo numbers as counter indices instead of making up a different set of indices and having an extra table mapping them to rpo numbers. That leaves only the counters array, which is small for these test functions because the test functions are small. In total, the metadata could be on the order of 64 bytes per test function, including the intermediate objects that attach the metadata to a rooted array.",
+      "parentUuid": "1f170fb1_c00277c2",
+      "revId": "56989bdc7813623a9ad173303970c879d29bd954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73a8de19_35b35bfa",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
