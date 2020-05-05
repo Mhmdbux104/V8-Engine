@@ -93,6 +93,30 @@
       "revId": "70ae3c5c91fa2466f139d74ce01c5703d907afca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97062f5f_73ec8e75",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-05T09:33:20Z",
+      "side": 1,
+      "message": "Ack, then this CL is missing out on cleaning objects_ after sweeping for now, no?",
+      "parentUuid": "14be4c4c_2eef46b1",
+      "range": {
+        "startLine": 119,
+        "startChar": 33,
+        "endLine": 119,
+        "endChar": 41
+      },
+      "revId": "70ae3c5c91fa2466f139d74ce01c5703d907afca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
