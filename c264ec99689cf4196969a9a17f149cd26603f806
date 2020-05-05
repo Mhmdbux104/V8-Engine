@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "1fa2f133_422f87c1",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-05T12:29:09Z",
+      "side": 1,
+      "message": "Yes, let\u0027s think about a way as a follow up soonish as the API surface will just grow.\n\nI think we can also create something like\n\n  namespace testing {\n  class Heap {\n   public:\n    // Accessors, e.g.\n    Sweeper\u0026 sweeper() const { return heap_-\u003esweeper(); }\n   private:\n    internal::Heap* heap_;\n  };\n  }\n\nAnd have testing::Heap::From(heap) and only friend testing::Heap. Essentially, it\u0027s just a \"privileged view\" of the internal Heap.",
+      "parentUuid": "71db1029_779e3629",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 9
+      },
+      "revId": "c264ec99689cf4196969a9a17f149cd26603f806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2dc9eb1_5d34a5d0",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 10
