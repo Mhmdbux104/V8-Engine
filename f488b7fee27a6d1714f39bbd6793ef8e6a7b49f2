@@ -22,6 +22,30 @@
       "revId": "f488b7fee27a6d1714f39bbd6793ef8e6a7b49f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65ec40d0_9a7a7c7e",
+        "filename": "src/heap/cppgc/sanitizers.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-05T12:46:16Z",
+      "side": 1,
+      "message": "Because I apparently didn\u0027t want to think much and just copied it from Blink :) Thanks, changed to memset now :)",
+      "parentUuid": "1a178fdb_b1d6e5cb",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 3
+      },
+      "revId": "f488b7fee27a6d1714f39bbd6793ef8e6a7b49f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
