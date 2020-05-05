@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "1895102d_190678a8",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-05T11:35:07Z",
+      "side": 1,
+      "message": "The \"main thread\" is web specific and relevant to Chromium.\n\nMutator is the general term (also used in V8 sometimes) :)",
+      "parentUuid": "2f7685cb_6b7a1705",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 25
+      },
+      "revId": "c264ec99689cf4196969a9a17f149cd26603f806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "129511e7_3004c447",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 10
@@ -249,6 +273,30 @@
       "side": 1,
       "message": "I don\u0027t see why you would need to keep anything in the Sweeper either way. You only need SweeperImpl during sweeping, at which point it will be initialized. The only diff is that finish would check for null.",
       "parentUuid": "77554b0f_da365be4",
+      "range": {
+        "startLine": 168,
+        "startChar": 34,
+        "endLine": 168,
+        "endChar": 39
+      },
+      "revId": "c264ec99689cf4196969a9a17f149cd26603f806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87b44f4e_39f39059",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-05T11:35:07Z",
+      "side": 1,
+      "message": "I think we can keep Sweeper and basic components around at all times.\n\nThere\u0027s a middle ground between allocating nothing during GC (ideal, as GC may happen close to OOM), and allocating everything as needed.",
+      "parentUuid": "a411b05c_2ce62584",
       "range": {
         "startLine": 168,
         "startChar": 34,
