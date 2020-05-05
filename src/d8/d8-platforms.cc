@@ -43,9 +43,12 @@ class PredictablePlatform : public Platform {
   int NumberOfWorkerThreads() override { return 0; }
 
   void CallOnWorkerThread(std::unique_ptr<Task> task) override {
-    // It's not defined when background tasks are being executed, so we can just
-    // execute them right away.
-    task->Run();
+    // We post worker tasks on the foreground task runner of the
+    // {kPredictablePlatformWorkerTaskQueue} isolate. The task queue of the
+    // {kPredictablePlatformWorkerTaskQueue} isolate is then executed on the
+    // main thread to achieve predictable behavior.
+    GetForegroundTaskRunner(kPredictablePlatformWorkerTaskQueue)
+        ->PostTask(std::move(task));
   }
 
   void CallDelayedOnWorkerThread(std::unique_ptr<Task> task,
