@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6016d702_dde18772",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-05T08:57:39Z",
+      "side": 1,
+      "message": "nit: Please preserve the alpha-sort.",
+      "revId": "04ca0e80254cdd92e09339de5c75e9c3fc2dbeab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef3eb07e_5a50a385",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-05T08:57:39Z",
+      "side": 1,
+      "message": "nit: IMO we don\u0027t need to preserve the V8_NOINLINE annotation and weird SimpleX naming from bootstrapper ;)",
+      "revId": "04ca0e80254cdd92e09339de5c75e9c3fc2dbeab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5c17f89_e801d496",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-05T08:57:39Z",
+      "side": 1,
+      "message": "nit: Please end these comments with a period and spell out shared function infos.",
+      "revId": "04ca0e80254cdd92e09339de5c75e9c3fc2dbeab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "120e57e5_c4638089",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-05T08:57:39Z",
+      "side": 1,
+      "message": "Would it be possible to pass the root index into the SimpleCreate function? Then one doesn\u0027t need to store the SFI handle here and this section becomes much simpler. \n\nPossibly the function could be specialized further to async SFIs and we could skip passing in the name and length.",
+      "revId": "04ca0e80254cdd92e09339de5c75e9c3fc2dbeab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
