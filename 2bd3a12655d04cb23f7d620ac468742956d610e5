@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "997a3909_dda8b84c",
+        "filename": "src/d8/d8-platforms.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-05T13:54:09Z",
+      "side": 1,
+      "message": "Particularly in this case it is consensus to skip the name here IIUC.",
+      "range": {
+        "startLine": 39,
+        "startChar": 19,
+        "endLine": 39,
+        "endChar": 26
+      },
+      "revId": "2bd3a12655d04cb23f7d620ac468742956d610e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7d8ef8e_0ce67baa",
+        "filename": "src/d8/d8-platforms.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-05T13:54:09Z",
+      "side": 1,
+      "message": "The documentation of GetForegroundTaskRunner sais it\u0027s only allowed to call this from a foreground task.\nMaybe we could get the task runner in the constructor already, and put it in a field in the PredictablePlatform. But then not everything might be set up correctly at that point (e.g. the time_function_for_testing_, which is used by GetForegroundTaskRunner)...",
+      "revId": "2bd3a12655d04cb23f7d620ac468742956d610e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ea6654d_f6c45516",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-05T13:54:09Z",
+      "side": 1,
+      "message": "I think the implication should set single_threaded, as that\u0027s all we need. Predictable guarantees more things (like deterministic memory addresses), which might help additionally, but do not need to be implied here.",
+      "revId": "2bd3a12655d04cb23f7d620ac468742956d610e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba21adb5_2c4b0527",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-05T13:54:09Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "2bd3a12655d04cb23f7d620ac468742956d610e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2561fee_22b944d9",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-05T13:54:09Z",
+      "side": 1,
+      "message": "And this then should check the FLAG_single_threaded.",
+      "revId": "2bd3a12655d04cb23f7d620ac468742956d610e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

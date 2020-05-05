@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8e3447a_1a50183a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1374,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-05T13:54:09Z",
+      "side": 0,
+      "message": "Why is it OK to remove this now? Wouldn\u0027t we still get one background task, plus this foreground task, running concurrently?",
+      "revId": "5c7f87402c66d1aa516564652b34432f4820ca6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
