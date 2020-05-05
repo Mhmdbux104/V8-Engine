@@ -288,6 +288,7 @@ class AstValueFactory {
         empty_cons_string_(nullptr),
         zone_(zone),
         hash_seed_(hash_seed) {
+    DCHECK_NOT_NULL(zone_);
     DCHECK_EQ(hash_seed, string_constants->hash_seed());
     std::fill(one_character_strings_,
               one_character_strings_ + arraysize(one_character_strings_),
@@ -295,7 +296,10 @@ class AstValueFactory {
     empty_cons_string_ = NewConsString();
   }
 
-  Zone* zone() const { return zone_; }
+  Zone* zone() const {
+    DCHECK_NOT_NULL(zone_);
+    return zone_;
+  }
 
   const AstRawString* GetOneByteString(Vector<const uint8_t> literal) {
     return GetOneByteStringInternal(literal);
@@ -317,8 +321,20 @@ class AstValueFactory {
   V8_EXPORT_PRIVATE AstConsString* NewConsString(const AstRawString* str1,
                                                  const AstRawString* str2);
 
+  // Internalize the current strings in the factory, but allow more to be
+  // allocated later.
   template <typename LocalIsolate>
-  void Internalize(LocalIsolate* isolate);
+  void InternalizePartial(LocalIsolate* isolate);
+
+  // Internalize all the strings in the factory, and prevent any more from being
+  // allocated.
+  template <typename LocalIsolate>
+  void Internalize(LocalIsolate* isolate) {
+    // We may have already internalized, which is fine, so return early.
+    if (!zone_) return;
+    InternalizePartial(isolate);
+    zone_ = nullptr;
+  }
 
 #define F(name, str)                           \
   const AstRawString* name##_string() const {  \
@@ -365,12 +381,12 @@ class AstValueFactory {
 };
 
 extern template EXPORT_TEMPLATE_DECLARE(
-    V8_EXPORT_PRIVATE) void AstValueFactory::Internalize<Isolate>(Isolate*
-                                                                      isolate);
+    V8_EXPORT_PRIVATE) void AstValueFactory::
+    InternalizePartial<Isolate>(Isolate* isolate);
 
 extern template EXPORT_TEMPLATE_DECLARE(
     V8_EXPORT_PRIVATE) void AstValueFactory::
-    Internalize<OffThreadIsolate>(OffThreadIsolate* isolate);
+    InternalizePartial<OffThreadIsolate>(OffThreadIsolate* isolate);
 
 }  // namespace internal
 }  // namespace v8
