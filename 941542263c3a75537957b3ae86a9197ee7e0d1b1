@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cec6ee53_5a593435",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-05T21:10:40Z",
+      "side": 1,
+      "message": "I guess the alternative would be adding something like\n  cppgc::Heap::CollectGarbageForTesting(StackState)\n\nThen, we also need to have Heap::StackState in the public heap.h. I guess for practical reasons we anyways need to expose something like a stack state for the embedder to tinker with.",
+      "range": {
+        "startLine": 23,
+        "startChar": 7,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "941542263c3a75537957b3ae86a9197ee7e0d1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
