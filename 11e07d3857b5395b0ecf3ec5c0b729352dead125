@@ -180,6 +180,24 @@
     },
     {
       "key": {
+        "uuid": "0c613ecc_4b11f424",
+        "filename": "src/compiler/js-intrinsic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-05-05T21:10:15Z",
+      "side": 1,
+      "message": "Would it make sense to serialize `Context::module()` in ContextData instead of iterating over context refs?",
+      "parentUuid": "31d76828_85c4236c",
+      "revId": "11e07d3857b5395b0ecf3ec5c0b729352dead125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9849cb2_79e42292",
         "filename": "src/compiler/js-intrinsic-lowering.cc",
         "patchSetId": 2
