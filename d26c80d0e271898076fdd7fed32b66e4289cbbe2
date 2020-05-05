@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af7d6e77_93eedf5f",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-05-05T12:46:26Z",
+      "side": 1,
+      "message": "Why don\u0027t we already bail here? That seems to be the actual issue?",
+      "revId": "d26c80d0e271898076fdd7fed32b66e4289cbbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
