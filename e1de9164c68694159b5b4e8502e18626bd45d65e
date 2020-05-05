@@ -70,6 +70,30 @@
       "revId": "e1de9164c68694159b5b4e8502e18626bd45d65e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b3b9a80_5a66b0e4",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-05T10:16:44Z",
+      "side": 1,
+      "message": "This is possible, see for example: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/wasm/wasm-objects.tq?q\u003doptional_padding",
+      "parentUuid": "257c29cf_c73c842b",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 38
+      },
+      "revId": "e1de9164c68694159b5b4e8502e18626bd45d65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
