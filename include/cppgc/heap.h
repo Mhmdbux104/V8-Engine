@@ -35,7 +35,7 @@ class V8_EXPORT Heap {
     kUserDefined4,
   };
 
-  static std::unique_ptr<Heap> Create();
+  static std::shared_ptr<Heap> Create();
 
   virtual ~Heap() = default;
 

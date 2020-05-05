@@ -35,7 +35,7 @@ class TestWithHeap : public TestWithPlatform {
   Heap* GetHeap() const { return heap_.get(); }
 
  private:
-  std::unique_ptr<cppgc::Heap> heap_;
+  std::shared_ptr<cppgc::Heap> heap_;
 };
 
 // Restrictive test fixture that supports allocation but will make sure no

@@ -15,8 +15,8 @@
 
 namespace cppgc {
 
-std::unique_ptr<Heap> Heap::Create() {
-  return std::make_unique<internal::Heap>();
+std::shared_ptr<Heap> Heap::Create() {
+  return std::make_shared<internal::Heap>();
 }
 
 namespace internal {
