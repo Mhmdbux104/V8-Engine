@@ -3115,8 +3115,12 @@ bool ProcessMessages(
     i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
     i::SaveAndSwitchContext saved_context(i_isolate, i::Context());
     SealHandleScope shs(isolate);
-    while (v8::platform::PumpMessageLoop(g_default_platform, isolate,
-                                         behavior())) {
+    // In the {PredictablePlatform} implementation, {nullptr} is used instead of
+    // a pointer to an isolate. Therefore we also have to use {nullptr} here
+    // when we pump the message loop.
+    while (v8::platform::PumpMessageLoop(
+        g_default_platform, i::FLAG_verify_predictable ? nullptr : isolate,
+        behavior())) {
       MicrotasksScope::PerformCheckpoint(isolate);
     }
     if (g_default_platform->IdleTasksEnabled(isolate)) {

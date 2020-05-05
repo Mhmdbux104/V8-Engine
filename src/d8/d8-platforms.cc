@@ -37,15 +37,17 @@ class PredictablePlatform : public Platform {
 
   std::shared_ptr<TaskRunner> GetForegroundTaskRunner(
       v8::Isolate* isolate) override {
-    return platform_->GetForegroundTaskRunner(isolate);
+    // For the {PredictablePlatform} there only exists a single task queue, so
+    // we can ignore the isolate that is passed in.
+    return platform_->GetForegroundTaskRunner(nullptr);
   }
 
   int NumberOfWorkerThreads() override { return 0; }
 
   void CallOnWorkerThread(std::unique_ptr<Task> task) override {
-    // It's not defined when background tasks are being executed, so we can just
-    // execute them right away.
-    task->Run();
+    // We post worker tasks on the foreground task runner to get predictable
+    // behavior.
+    GetForegroundTaskRunner(nullptr)->PostTask(std::move(task));
   }
 
   void CallDelayedOnWorkerThread(std::unique_ptr<Task> task,
