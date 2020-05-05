@@ -22,6 +22,30 @@
       "revId": "8b6f294511884d15e56d93479ca249d81c76b11b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed4e2a8b_3c4790ba",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-05T16:56:15Z",
+      "side": 1,
+      "message": "This will happen automatically in SetThreadPoolSize, which is always called before the platform is used.\nActually, this leads to another cleanup that we should do. I uploaded a refactoring to remove the SetThreadPoolSize method, and rebased this on top of that.",
+      "parentUuid": "e080f9c4_81895151",
+      "range": {
+        "startLine": 74,
+        "startChar": 44,
+        "endLine": 74,
+        "endChar": 46
+      },
+      "revId": "8b6f294511884d15e56d93479ca249d81c76b11b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
