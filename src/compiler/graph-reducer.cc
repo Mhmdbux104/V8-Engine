@@ -27,7 +27,7 @@ enum class GraphReducer::State : uint8_t {
 void Reducer::Finalize() {}
 
 GraphReducer::GraphReducer(Zone* zone, Graph* graph, TickCounter* tick_counter,
-                           Node* dead)
+                           Node* dead, const char* phase_name)
     : graph_(graph),
       dead_(dead),
       state_(graph, 4),
@@ -38,6 +38,17 @@ GraphReducer::GraphReducer(Zone* zone, Graph* graph, TickCounter* tick_counter,
   if (dead != nullptr) {
     NodeProperties::SetType(dead_, Type::None());
   }
+
+  static int index = 0;
+  std::string filename("reducer-trace-");
+  filename += std::to_string(index++);
+  if(strlen(phase_name) > 0) {
+    filename += "_";
+    filename += phase_name;
+  }
+  filename += ".csv";
+
+  stream_.open(filename);
 }
 
 GraphReducer::~GraphReducer() = default;
@@ -77,16 +88,26 @@ void GraphReducer::ReduceNode(Node* node) {
   DCHECK(stack_.empty());
 }
 
-
 void GraphReducer::ReduceGraph() { ReduceNode(graph()->end()); }
 
+#define OBSERVE_REDUCE(reducer,node) \
+  [&]() { \
+    const auto start = std::chrono::high_resolution_clock::now(); \
+    Reduction red = (reducer)->Reduce(node); \
+    const auto end = std::chrono::high_resolution_clock::now(); \
+    stream_ << (reducer)->reducer_name() << "," << node->id() << "," \
+      << node->op()->mnemonic() << "," \
+      << (end-start).count() << (red.Changed() ? ",changed" : ",unchanged") \
+      << std::endl; \
+    return red; \
+  } ()
 
 Reduction GraphReducer::Reduce(Node* const node) {
   auto skip = reducers_.end();
   for (auto i = reducers_.begin(); i != reducers_.end();) {
     if (i != skip) {
       tick_counter_->DoTick();
-      Reduction reduction = (*i)->Reduce(node);
+      Reduction reduction = OBSERVE_REDUCE(*i, node);
       if (!reduction.Changed()) {
         // No change from this reducer.
       } else if (reduction.replacement() == node) {

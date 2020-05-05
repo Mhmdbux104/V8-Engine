@@ -10,6 +10,9 @@
 #include "src/compiler/node-marker.h"
 #include "src/zone/zone-containers.h"
 
+#include <chrono>
+#include <fstream>
+
 namespace v8 {
 namespace internal {
 
@@ -132,7 +135,7 @@ class V8_EXPORT_PRIVATE GraphReducer
     : public NON_EXPORTED_BASE(AdvancedReducer::Editor) {
  public:
   GraphReducer(Zone* zone, Graph* graph, TickCounter* tick_counter,
-               Node* dead = nullptr);
+               Node* dead = nullptr, const char* phase_name = "");
   ~GraphReducer() override;
 
   Graph* graph() const { return graph_; }
@@ -187,6 +190,8 @@ class V8_EXPORT_PRIVATE GraphReducer
   TickCounter* const tick_counter_;
 
   DISALLOW_COPY_AND_ASSIGN(GraphReducer);
+
+  std::ofstream stream_;
 };
 
 }  // namespace compiler
