@@ -123,7 +123,7 @@ class V8_EXPORT_PRIVATE StackGuard final {
 
   class ThreadLocal final {
    public:
-    ThreadLocal() {}
+    ThreadLocal() = default;
 
     void Initialize(Isolate* isolate, const ExecutionAccess& lock);
 
