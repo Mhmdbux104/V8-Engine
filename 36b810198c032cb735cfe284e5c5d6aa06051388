@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5356105_2b64f12c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5036,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-05T10:49:07Z",
+      "side": 1,
+      "message": "Clemens\u0027 comment to get the graph via `gasm-\u003emcgraph()` instead of passing it in still stands.",
+      "range": {
+        "startLine": 5036,
+        "startChar": 32,
+        "endLine": 5036,
+        "endChar": 51
+      },
+      "revId": "36b810198c032cb735cfe284e5c5d6aa06051388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
