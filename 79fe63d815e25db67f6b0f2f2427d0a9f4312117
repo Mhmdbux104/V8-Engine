@@ -22,6 +22,30 @@
       "revId": "79fe63d815e25db67f6b0f2f2427d0a9f4312117",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "379a4391_a7b0ed43",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-05T10:11:26Z",
+      "side": 1,
+      "message": "It\u0027s not needed, the HeapObjectIterator already contains a DisallowHeapAllocation scope.",
+      "parentUuid": "ff78fdf9_f0785aa2",
+      "range": {
+        "startLine": 780,
+        "startChar": 2,
+        "endLine": 780,
+        "endChar": 47
+      },
+      "revId": "79fe63d815e25db67f6b0f2f2427d0a9f4312117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
