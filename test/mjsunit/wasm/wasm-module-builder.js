@@ -477,11 +477,18 @@ let kExprF32x4Splat = 0x13;
 let kExprI8x16LtU = 0x26;
 let kExprI8x16LeU = 0x2a;
 let kExprI32x4Eq = 0x37;
+let kExprI32x4GtS = 0x3b;
+let kExprF64x2Eq = 0x47;
 let kExprS1x16AnyTrue = 0x62;
 let kExprS1x16AllTrue = 0x63;
 let kExprI8x16Add = 0x6e;
 let kExprI16x8ShrS = [0x8c, 01];
 let kExprF32x4Min = [0xe8, 01];
+
+// TODO(v8:10486): The following should be LEB encoded bytes.
+let kExprS1x8AnyTrue = 0x82;
+let kExprF32x4Sqrt = 0xe3;
+let kExprF64x2Sqrt = 0xef;
 
 // Compilation hint constants.
 let kCompilationHintStrategyDefault = 0x00;
