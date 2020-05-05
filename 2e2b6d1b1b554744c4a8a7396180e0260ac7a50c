@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e0cc69b_a56d73d7",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-05T12:53:55Z",
+      "side": 1,
+      "message": "This condition sais whether we *keep* the value on the stack, not whether it (fully) is on the stack, right? For pairs, it could happen that one half is in a register and the other half is on the stack. In that case, we load into a register, right?\nSo should we rename this variable to \"keep_on_stack\"?",
+      "revId": "2e2b6d1b1b554744c4a8a7396180e0260ac7a50c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ada734ca_021faffd",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2129,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-05T12:53:55Z",
+      "side": 1,
+      "message": "A bit simpler:\nfor (ValueType ret : imm.sig-\u003ereturns()) { [...]",
+      "revId": "2e2b6d1b1b554744c4a8a7396180e0260ac7a50c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f3c02ee_92a39557",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-05T12:53:55Z",
+      "side": 1,
+      "message": "Can we avoid else after return (i.e. just skip the \"else\")?",
+      "revId": "2e2b6d1b1b554744c4a8a7396180e0260ac7a50c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
