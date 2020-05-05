@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "bc8e000d_dbb45cf1",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-05T12:38:42Z",
+      "side": 1,
+      "message": "By the way, this only runs on the CQ bot. On purpose?",
+      "revId": "f03e27d70334aa8233334ef4d1761ef18f5dc541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7437b2c9_47a0813b",
         "filename": "infra/testing/builders.pyl",
         "patchSetId": 2
