@@ -16,6 +16,41 @@
       "revId": "d26c80d0e271898076fdd7fed32b66e4289cbbe2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39fe7d89_c90fbc6c",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-05-05T13:12:41Z",
+      "side": 1,
+      "message": "Nevermind, I got why we don\u0027t bail here.",
+      "parentUuid": "af7d6e77_93eedf5f",
+      "revId": "d26c80d0e271898076fdd7fed32b66e4289cbbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b80ca10f_f43016a2",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-05-05T13:12:41Z",
+      "side": 1,
+      "message": "I don\u0027t think this is enough. You need to use JSArray::HasReadOnlyLength:\n\nvar ar;\nObject.defineProperty(Array.prototype, 3,\n    { get() { Object.defineProperty(ar, \"length\", {value: 3, writable: false, configurable: false}); } });\n\nfunction foo() {\n  ar \u003d [1, 2, 3];\n  ar.length \u003d 4;\n  ar.pop();\n}",
+      "revId": "d26c80d0e271898076fdd7fed32b66e4289cbbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
