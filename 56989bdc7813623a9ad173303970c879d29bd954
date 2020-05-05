@@ -127,6 +127,24 @@
     },
     {
       "key": {
+        "uuid": "1f170fb1_c00277c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-05T05:55:50Z",
+      "side": 1,
+      "message": "\u003e How large are the addtl generated data structures?\n\nAnd how large would they be if they only contain the necessary metadata to construct the final structures on-demand at runtime? (So e.g. num_slots instead of allocating slots in advance.)",
+      "parentUuid": "bdafcde2_a9e8d9d8",
+      "revId": "56989bdc7813623a9ad173303970c879d29bd954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73a8de19_35b35bfa",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
