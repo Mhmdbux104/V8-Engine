@@ -22,6 +22,30 @@
       "revId": "36b810198c032cb735cfe284e5c5d6aa06051388",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3561986f_11f2e80b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5036,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-05T10:50:39Z",
+      "side": 1,
+      "message": "Saw your comment about it being protected; nvm then.",
+      "parentUuid": "c5356105_2b64f12c",
+      "range": {
+        "startLine": 5036,
+        "startChar": 32,
+        "endLine": 5036,
+        "endChar": 51
+      },
+      "revId": "36b810198c032cb735cfe284e5c5d6aa06051388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
