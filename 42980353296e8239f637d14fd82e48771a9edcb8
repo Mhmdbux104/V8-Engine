@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f976d9e9_df7fdffb",
+        "filename": "src/heap/cppgc/free-list.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-05T22:02:16Z",
+      "side": 1,
+      "message": "We still need it, if e.g. the linear allocation buffer has almost reached the limit (that was obvious, I don\u0027t know how I missed that :) )",
+      "revId": "42980353296e8239f637d14fd82e48771a9edcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d991da5_b8b9ac6c",
+        "filename": "src/heap/cppgc/object-start-bitmap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-05T22:02:16Z",
+      "side": 1,
+      "message": "This is almost a full copy of ObjectStartBitmap form Blink.",
+      "revId": "42980353296e8239f637d14fd82e48771a9edcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d03a0357_43b7881f",
+        "filename": "test/unittests/heap/cppgc/object-start-bitmap_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-05T22:02:16Z",
+      "side": 1,
+      "message": "This is also a complete copy of object-size-bitmap tests.",
+      "revId": "42980353296e8239f637d14fd82e48771a9edcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
