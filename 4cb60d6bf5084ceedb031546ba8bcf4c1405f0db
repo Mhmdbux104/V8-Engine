@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "34051ce3_24d58384",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-05T16:28:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3c38e65_747e5efe",
+      "revId": "4cb60d6bf5084ceedb031546ba8bcf4c1405f0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "198b122f_06f1e063",
         "filename": "src/d8/d8-platforms.cc",
         "patchSetId": 3
