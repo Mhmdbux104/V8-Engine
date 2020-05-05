@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ddc71411_4b6848d4",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-05T14:52:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "39fe7d89_c90fbc6c",
+      "revId": "d26c80d0e271898076fdd7fed32b66e4289cbbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b80ca10f_f43016a2",
         "filename": "src/builtins/builtins-array.cc",
         "patchSetId": 2
@@ -51,6 +69,24 @@
       "revId": "d26c80d0e271898076fdd7fed32b66e4289cbbe2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "341adb2b_55f48204",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-05T14:52:22Z",
+      "side": 1,
+      "message": "Good catch! Thanks!\nI added second regression test.",
+      "parentUuid": "b80ca10f_f43016a2",
+      "revId": "d26c80d0e271898076fdd7fed32b66e4289cbbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
