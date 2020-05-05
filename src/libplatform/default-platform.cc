@@ -65,16 +65,14 @@ void SetTracingController(
       std::unique_ptr<v8::TracingController>(tracing_controller));
 }
 
-const int DefaultPlatform::kMaxThreadPoolSize = 8;
+constexpr int DefaultPlatform::kMaxThreadPoolSize;
 
 DefaultPlatform::DefaultPlatform(
     IdleTaskSupport idle_task_support,
     std::unique_ptr<v8::TracingController> tracing_controller)
-    : thread_pool_size_(0),
-      idle_task_support_(idle_task_support),
+    : idle_task_support_(idle_task_support),
       tracing_controller_(std::move(tracing_controller)),
-      page_allocator_(new v8::base::PageAllocator()),
-      time_function_for_testing_(nullptr) {
+      page_allocator_(std::make_unique<v8::base::PageAllocator>()) {
   if (!tracing_controller_) {
     tracing::TracingController* controller = new tracing::TracingController();
 #if !defined(V8_USE_PERFETTO)

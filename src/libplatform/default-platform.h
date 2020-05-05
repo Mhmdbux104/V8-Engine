@@ -71,10 +71,10 @@ class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
   v8::PageAllocator* GetPageAllocator() override;
 
  private:
-  static const int kMaxThreadPoolSize;
+  static constexpr int kMaxThreadPoolSize = 16;
 
   base::Mutex lock_;
-  int thread_pool_size_;
+  int thread_pool_size_ = kMaxThreadPoolSize;
   IdleTaskSupport idle_task_support_;
   std::shared_ptr<DefaultWorkerThreadsTaskRunner> worker_threads_task_runner_;
   std::map<v8::Isolate*, std::shared_ptr<DefaultForegroundTaskRunner>>
@@ -83,7 +83,7 @@ class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
   std::unique_ptr<TracingController> tracing_controller_;
   std::unique_ptr<PageAllocator> page_allocator_;
 
-  TimeFunction time_function_for_testing_;
+  TimeFunction time_function_for_testing_ = nullptr;
   DISALLOW_COPY_AND_ASSIGN(DefaultPlatform);
 };
 
