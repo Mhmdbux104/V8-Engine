@@ -19,6 +19,93 @@
     },
     {
       "key": {
+        "uuid": "2a7ceea6_e075c38f",
+        "filename": "src/heap/cppgc/free-list.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-05T22:16:36Z",
+      "side": 1,
+      "message": "Ack, please create a comment stating that this happens when returning LAB ranges.\n\nSince it touches quite some lines on its own, maybe you can factor the change out in a separate CL?",
+      "parentUuid": "f976d9e9_df7fdffb",
+      "revId": "42980353296e8239f637d14fd82e48771a9edcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aad7ba27_b768d201",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-05T22:16:36Z",
+      "side": 1,
+      "message": "I see that we do add free list headers to the bitmap but do not filter out free spaces here but have a DCHECK below.\n\nI see two options:\n- Avoid Set/Clear for free space and add a PayloadEnd() check for containment.\n- Use Set/Clear for free space and filter header-\u003eIsFree() here.",
+      "range": {
+        "startLine": 42,
+        "startChar": 15,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "42980353296e8239f637d14fd82e48771a9edcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36d2e6b7_6557c6e9",
+        "filename": "src/heap/cppgc/heap-space.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-05T22:16:36Z",
+      "side": 1,
+      "message": "super-nit: I think we can only include the -inl.h file.",
+      "range": {
+        "startLine": 12,
+        "startChar": 44,
+        "endLine": 12,
+        "endChar": 45
+      },
+      "revId": "42980353296e8239f637d14fd82e48771a9edcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f21b60f4_c38a3eb0",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-05T22:16:36Z",
+      "side": 1,
+      "message": "I would move that into Sweeper::Start()",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 25
+      },
+      "revId": "42980353296e8239f637d14fd82e48771a9edcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d991da5_b8b9ac6c",
         "filename": "src/heap/cppgc/object-start-bitmap.h",
         "patchSetId": 2
@@ -30,6 +117,47 @@
       "writtenOn": "2020-05-05T22:02:16Z",
       "side": 1,
       "message": "This is almost a full copy of ObjectStartBitmap form Blink.",
+      "revId": "42980353296e8239f637d14fd82e48771a9edcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc9fa322_e864e6db",
+        "filename": "src/heap/cppgc/object-start-bitmap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-05T22:16:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9d991da5_b8b9ac6c",
+      "revId": "42980353296e8239f637d14fd82e48771a9edcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c3ff97e_1a2d7072",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-05T22:16:36Z",
+      "side": 1,
+      "message": "Is that a bug in Blink?",
+      "range": {
+        "startLine": 44,
+        "startChar": 42,
+        "endLine": 44,
+        "endChar": 45
+      },
       "revId": "42980353296e8239f637d14fd82e48771a9edcb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +178,24 @@
       "revId": "42980353296e8239f637d14fd82e48771a9edcb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "124bc2f4_147f3c07",
+        "filename": "test/unittests/heap/cppgc/object-start-bitmap_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-05T22:16:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d03a0357_43b7881f",
+      "revId": "42980353296e8239f637d14fd82e48771a9edcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
