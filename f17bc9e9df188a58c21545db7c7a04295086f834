@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "385d6373_a094b0ee",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-05T07:15:59Z",
+      "side": 1,
+      "message": "This looks like a runtime check. However, this value is already checked at compile time (i.e. when we compile the wasm code). Is there a way to do only a DCHECK here?",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 29
+      },
+      "revId": "f17bc9e9df188a58c21545db7c7a04295086f834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f7f56cd5_93d7cd22",
         "filename": "src/builtins/wasm.tq",
         "patchSetId": 7
@@ -13,6 +36,29 @@
       "writtenOn": "2020-05-05T05:39:14Z",
       "side": 1,
       "message": "A typeswitch may be the most natural way to write this, see\n\nhttps://cs.chromium.org/chromium/src/v8/src/builtins/array-map.tq?l\u003d151\u0026rcl\u003df753bc34286bbf31bd1345e20b8f60fa796372fd",
+      "revId": "f17bc9e9df188a58c21545db7c7a04295086f834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fefb2912_161fd622",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-05T07:15:59Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 85,
+        "startChar": 11,
+        "endLine": 85,
+        "endChar": 40
+      },
       "revId": "f17bc9e9df188a58c21545db7c7a04295086f834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
