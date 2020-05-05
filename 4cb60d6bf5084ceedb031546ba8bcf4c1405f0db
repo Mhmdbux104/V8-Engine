@@ -57,6 +57,30 @@
       "revId": "4cb60d6bf5084ceedb031546ba8bcf4c1405f0db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cd7ddfb_28b2cf08",
+        "filename": "src/d8/d8-platforms.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-05T16:59:20Z",
+      "side": 1,
+      "message": "done. I called it kPredictablePlatformWorkerTaskQueue.\n\nPredictablePlatform is not visible from d8.cc, so I added it as a global constant instead.",
+      "parentUuid": "198b122f_06f1e063",
+      "range": {
+        "startLine": 49,
+        "startChar": 28,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "4cb60d6bf5084ceedb031546ba8bcf4c1405f0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
