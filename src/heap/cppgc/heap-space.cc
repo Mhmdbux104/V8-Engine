@@ -8,6 +8,8 @@
 
 #include "src/base/logging.h"
 #include "src/heap/cppgc/heap-page.h"
+#include "src/heap/cppgc/object-start-bitmap-inl.h"
+#include "src/heap/cppgc/object-start-bitmap.h"
 
 namespace cppgc {
 namespace internal {
@@ -28,6 +30,13 @@ void BaseSpace::RemovePage(BasePage* page) {
 
 NormalPageSpace::NormalPageSpace(RawHeap* heap, size_t index)
     : BaseSpace(heap, index, PageType::kNormal) {}
+
+void NormalPageSpace::AddToFreeList(void* address, size_t size) {
+  free_list_.Add({address, size});
+  NormalPage::From(BasePage::FromPayload(address))
+      ->object_start_bitmap()
+      .SetBit(static_cast<Address>(address));
+}
 
 void NormalPageSpace::ResetLinearAllocationBuffer() {
   if (current_lab_.size()) {

@@ -15,7 +15,6 @@
 #include "src/heap/cppgc/heap-object-header.h"
 #include "src/heap/cppgc/page-memory-inl.h"
 #include "src/heap/cppgc/raw-heap.h"
-
 #include "test/unittests/heap/cppgc/tests.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
@@ -100,7 +99,7 @@ TEST_F(PageTest, PredefinedSpaces) {
 TEST_F(PageTest, NormalPageIndexing) {
   using SpaceType = RawHeap::SpaceType;
   constexpr size_t kExpectedNumberOfPages = 10u;
-  constexpr size_t kObjectSize = 8u;
+  constexpr size_t kObjectSize = 16u;
   using Type = GCed<kObjectSize>;
   static const size_t kNumberOfObjects =
       (kExpectedNumberOfPages * NormalPage::PayloadSize() /
@@ -112,7 +111,7 @@ TEST_F(PageTest, NormalPageIndexing) {
   }
 
   const RawHeap& heap = GetRawHeap();
-  const BaseSpace* space = heap.Space(SpaceType::kNormal1);
+  const BaseSpace* space = heap.Space(SpaceType::kNormal2);
   EXPECT_EQ(kExpectedNumberOfPages, space->size());
 
   size_t page_n = 0;
