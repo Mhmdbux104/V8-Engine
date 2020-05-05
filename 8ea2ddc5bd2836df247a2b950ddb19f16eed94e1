@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64f78bb4_4cf2e20c",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-05-05T18:52:11Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this be triggered with every module that is added? Consequently, this means that if a website has 3 modules, it will be counted three times as having 1, 2 and 3 modules respectively. This will skew the histogram. As I imagine it would be hard to get the maximum count because there is no event triggered to it, did you intend to correct this in the analysis, i.e. computing sth like N[i]_eff \u003d N[i] - \\sum_{j\u003di+1}^{i_max} N[j]?",
+      "revId": "8ea2ddc5bd2836df247a2b950ddb19f16eed94e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
