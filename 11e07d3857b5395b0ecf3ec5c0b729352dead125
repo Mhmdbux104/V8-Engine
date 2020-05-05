@@ -144,6 +144,24 @@
     },
     {
       "key": {
+        "uuid": "aaa1e633_a5596340",
+        "filename": "src/compiler/js-intrinsic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-05-05T18:01:08Z",
+      "side": 1,
+      "message": "That\u0027s very unfortunate.\n\nDoes using HeapObjectMatcher to iterate over context objects while checking context.map() \u003d\u003d module_context_map sound like the correct thing to do? (Basing this on the logic in csa::LoadModuleContext)",
+      "parentUuid": "c804215b_5dabe946",
+      "revId": "11e07d3857b5395b0ecf3ec5c0b729352dead125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9849cb2_79e42292",
         "filename": "src/compiler/js-intrinsic-lowering.cc",
         "patchSetId": 2
