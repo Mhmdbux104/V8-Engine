@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f9c3110f_b63f3bd1",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-05T14:14:39Z",
+      "side": 1,
+      "message": "The register code comes from the call descriptor, so we don\u0027t have the guarantee that it is a cache register, do we? Although it appears to be the case in practice since we would have hit the constructor\u0027s check otherwise.\nI moved the constructor after the condition to make sure it is called with a cache reg.\n(drive-by: renamed the variable from \"in_reg\" to \"reg\" since \"in_reg\" only made sense in the context of ProcessParameter.)",
+      "parentUuid": "d2eb6a38_9b3d7730",
+      "revId": "f12bc59aa1ba38e2751c7d1835174e54c39736b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7923178d_74b51873",
         "filename": "src/wasm/baseline/liftoff-register.h",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "f12bc59aa1ba38e2751c7d1835174e54c39736b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42bf43aa_8f591392",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-05T14:14:39Z",
+      "side": 1,
+      "message": "\"from_external_code\" sgtm, done.",
+      "parentUuid": "7923178d_74b51873",
+      "range": {
+        "startLine": 188,
+        "startChar": 25,
+        "endLine": 188,
+        "endChar": 34
+      },
+      "revId": "f12bc59aa1ba38e2751c7d1835174e54c39736b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
