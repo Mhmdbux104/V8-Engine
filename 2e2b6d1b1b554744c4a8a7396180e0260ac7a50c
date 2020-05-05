@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4599a55e_02a6b3b2",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-05T13:12:28Z",
+      "side": 1,
+      "message": "Right, we only keep it on the stack if both pairs are on the stack and reload it otherwise, so the answer to your first question would be \"both\". Renaming to \"keep_on_stack\" sgtm.",
+      "parentUuid": "8e0cc69b_a56d73d7",
+      "revId": "2e2b6d1b1b554744c4a8a7396180e0260ac7a50c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ada734ca_021faffd",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "7d94ba41_d93665c8",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2129,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-05T13:12:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ada734ca_021faffd",
+      "revId": "2e2b6d1b1b554744c4a8a7396180e0260ac7a50c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f3c02ee_92a39557",
         "filename": "src/wasm/baseline/liftoff-register.h",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "2e2b6d1b1b554744c4a8a7396180e0260ac7a50c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f673fc6_e39197d2",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-05T13:12:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f3c02ee_92a39557",
+      "revId": "2e2b6d1b1b554744c4a8a7396180e0260ac7a50c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
