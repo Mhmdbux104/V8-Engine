@@ -109,6 +109,24 @@
     },
     {
       "key": {
+        "uuid": "bdafcde2_a9e8d9d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-05T05:54:05Z",
+      "side": 1,
+      "message": "The issue is that you need to build the isolate from scratch since there\u0027s no snapshot with --turbo-profiling available, right?\n\nOne option would be the multi snapshot feature which I think is still used on some bots. Seems wasteful though since we only care about a small subset of tests https://cs.chromium.org/chromium/src/v8/BUILD.gn?l\u003d1498\u0026rcl\u003df753bc34286bbf31bd1345e20b8f60fa796372fd \n\nYou could also mark the tests as slow. +machenbach any recommendations for a small set of tests that either require a build-time flag or are very slow?\n\nHow large are the addtl generated data structures?",
+      "parentUuid": "8f894f76_daf4d2c6",
+      "revId": "56989bdc7813623a9ad173303970c879d29bd954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73a8de19_35b35bfa",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
