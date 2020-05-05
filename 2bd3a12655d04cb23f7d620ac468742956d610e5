@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "28a7c927_e306bda3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-05T14:45:14Z",
+      "side": 1,
+      "message": "Sorry, I cannot follow the problem ;)\n\nShouldn\u0027t tasks/workers always keep track which main isolate they belong to?",
+      "range": {
+        "startLine": 24,
+        "startChar": 55,
+        "endLine": 24,
+        "endChar": 62
+      },
+      "revId": "2bd3a12655d04cb23f7d620ac468742956d610e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "997a3909_dda8b84c",
         "filename": "src/d8/d8-platforms.cc",
         "patchSetId": 1
