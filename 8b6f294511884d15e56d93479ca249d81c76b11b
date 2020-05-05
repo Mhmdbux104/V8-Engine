@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e080f9c4_81895151",
+        "filename": "src/libplatform/default-platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-05T13:45:36Z",
+      "side": 1,
+      "message": "Can we adjust this a little to the environment, like `min(16, #cores)` ?",
+      "range": {
+        "startLine": 74,
+        "startChar": 44,
+        "endLine": 74,
+        "endChar": 46
+      },
+      "revId": "8b6f294511884d15e56d93479ca249d81c76b11b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
