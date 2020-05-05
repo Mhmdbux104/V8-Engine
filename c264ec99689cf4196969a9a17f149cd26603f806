@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7f6e7d3c_170f837e",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-05T10:55:59Z",
+      "side": 1,
+      "message": "I wish they weren\u0027t. The reason it\u0027s in the API is to allow embedders specify spaces for their types (as it\u0027s currently done for Blink::Node or Blink::CSSValue) without having id generation logic in Heap (which would either entail extra indirection or storing generated IDs on the user side). This way we don\u0027t regress performance on allocation path.",
+      "parentUuid": "460f7251_8678d8e1",
+      "range": {
+        "startLine": 38,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "c264ec99689cf4196969a9a17f149cd26603f806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2dc9eb1_5d34a5d0",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 10
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "061c05be_d278c669",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-05T10:55:59Z",
+      "side": 1,
+      "message": "Mutator helps me understand that it must be executed on the mutator thread, i.e. it can\u0027t be executed concurrently. Would MutatorThreadSweepVisitor/ConcurrentThreadSweepVisitor make it less confusing?",
+      "parentUuid": "4fc138ab_d59fa576",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 25
+      },
+      "revId": "c264ec99689cf4196969a9a17f149cd26603f806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "129511e7_3004c447",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 10
@@ -105,6 +153,30 @@
       "writtenOn": "2020-05-05T09:39:13Z",
       "side": 1,
       "message": "Why do we need to keep SweeperImpl alive all the time? I think it would suffice to initialize it in Sweeper::Start (and kill it in Sweeper::Finish).",
+      "range": {
+        "startLine": 168,
+        "startChar": 34,
+        "endLine": 168,
+        "endChar": 39
+      },
+      "revId": "c264ec99689cf4196969a9a17f149cd26603f806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77554b0f_da365be4",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-05T10:55:59Z",
+      "side": 1,
+      "message": "This way we don\u0027t store any state in Sweeper (like in classic pimpl, where all the state is stored in the impl object which makes its lifetime tied to the lifetime of the proxy object).",
+      "parentUuid": "e1a35931_0c8ed9b7",
       "range": {
         "startLine": 168,
         "startChar": 34,
