@@ -323,6 +323,14 @@ Maybe<bool> ApplyOptionsToTag(Isolate* isolate, Handle<String> tag,
   // i. Set tag to tag with the substring corresponding to the
   //    unicode_region_subtag production replaced by the string region.
   // 13.  Return CanonicalizeLanguageTag(tag).
+
+  // CanonicalizeUnicodeLocaleId ( locale )
+  // 2. Let localeId be the string localeId after performing the algorithm to
+  // transform it to canonical form. (The result is a Unicode BCP 47 locale
+  // identifier, in both canonical syntax and canonical form.)
+  icu::Locale locale = builder->build(status);
+  locale.canonicalize(status);
+  builder->setLocale(locale);
   return Just(true);
 }
 
