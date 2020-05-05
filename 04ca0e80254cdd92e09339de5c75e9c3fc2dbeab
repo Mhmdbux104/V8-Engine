@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "40d7073b_85902d47",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-05T14:02:19Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "ef3eb07e_5a50a385",
+      "revId": "04ca0e80254cdd92e09339de5c75e9c3fc2dbeab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c5c17f89_e801d496",
         "filename": "src/heap/setup-heap-internal.cc",
         "patchSetId": 3
@@ -100,6 +118,24 @@
       "side": 1,
       "message": "Right.. I don\u0027t have strong feelings here. For roots/native context members, I feel like I already have to search for all UPPER_CASE lower_case CamelCase variants already anyways 😊 Anyways, deferring to whatever the heap owner prefers.",
       "parentUuid": "f5d4a6dd_d215b976",
+      "revId": "04ca0e80254cdd92e09339de5c75e9c3fc2dbeab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3bc3593_20ad991e",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-05T14:02:19Z",
+      "side": 1,
+      "message": "No strong opinion here. I\u0027d try to not break other people\u0027s workflows if it doesn\u0027t cost anything.",
+      "parentUuid": "df45fede_2fd408da",
       "revId": "04ca0e80254cdd92e09339de5c75e9c3fc2dbeab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
