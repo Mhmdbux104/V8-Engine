@@ -42,6 +42,48 @@
     },
     {
       "key": {
+        "uuid": "68633b72_e0c41308",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5034,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-05T10:45:52Z",
+      "side": 1,
+      "message": "Unfortunately, it is a protected member.",
+      "parentUuid": "db1dcc5e_fa8fa6dc",
+      "range": {
+        "startLine": 5034,
+        "startChar": 32,
+        "endLine": 5034,
+        "endChar": 51
+      },
+      "revId": "d04736603a3c45169e775359f94cb178b66b2f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42dc101f_5c57d123",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5034,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-05T10:45:52Z",
+      "side": 1,
+      "message": "We don\u0027t check if the struct is null. This is a helper method for StructNew and StructSet. I added a comment that hopefully clears this up.",
+      "parentUuid": "bf162e6e_79121a5e",
+      "revId": "d04736603a3c45169e775359f94cb178b66b2f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2b049d0_8b70a4f4",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 9
@@ -56,6 +98,24 @@
       "revId": "d04736603a3c45169e775359f94cb178b66b2f29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d780904_42c11a01",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5035,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-05T10:45:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2b049d0_8b70a4f4",
+      "revId": "d04736603a3c45169e775359f94cb178b66b2f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "f358f9bc_ccacdbb6",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5070,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-05T10:45:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "506602af_b1874e94",
+      "revId": "d04736603a3c45169e775359f94cb178b66b2f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb79e735_5501d7e8",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 9
@@ -90,6 +168,24 @@
       "revId": "d04736603a3c45169e775359f94cb178b66b2f29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eee2c00d_15536917",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5081,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-05T10:45:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb79e735_5501d7e8",
+      "revId": "d04736603a3c45169e775359f94cb178b66b2f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "3a12013f_6633257d",
+        "filename": "src/wasm/local-decl-encoder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-05T10:45:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a410774_4b9b7414",
+      "revId": "d04736603a3c45169e775359f94cb178b66b2f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3328d000_7080d153",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 9
@@ -121,6 +235,24 @@
       "writtenOn": "2020-05-05T09:49:48Z",
       "side": 1,
       "message": "I don\u0027t get this new comment. What does it mean that \"for any struct type S, the type at the bottom is a subtype of the other type\"?\nBefore this change, this comment just helped to read the lattice below correctly. I am not sure what the intention of the change was.",
+      "revId": "d04736603a3c45169e775359f94cb178b66b2f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3d1f28a_6d3f2a58",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-05T10:45:52Z",
+      "side": 1,
+      "message": "My point is that, this lattice holds for any fixed struct type S: \"For any struct type S, *and* for any two types connected by a line, ...\". I changed it to make it cleaner, do you prefer it now?",
+      "parentUuid": "3328d000_7080d153",
       "revId": "d04736603a3c45169e775359f94cb178b66b2f29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
