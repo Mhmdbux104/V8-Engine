@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4ccca72e_61ab45d3",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-05T18:19:02Z",
+      "side": 1,
+      "message": "Changed to a Torque assert (\u0027check\u0027).",
+      "parentUuid": "385d6373_a094b0ee",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 29
+      },
+      "revId": "f17bc9e9df188a58c21545db7c7a04295086f834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f7f56cd5_93d7cd22",
         "filename": "src/builtins/wasm.tq",
         "patchSetId": 7
@@ -36,6 +60,24 @@
       "writtenOn": "2020-05-05T05:39:14Z",
       "side": 1,
       "message": "A typeswitch may be the most natural way to write this, see\n\nhttps://cs.chromium.org/chromium/src/v8/src/builtins/array-map.tq?l\u003d151\u0026rcl\u003df753bc34286bbf31bd1345e20b8f60fa796372fd",
+      "revId": "f17bc9e9df188a58c21545db7c7a04295086f834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3534e52e_9da16fe9",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-05T18:19:02Z",
+      "side": 1,
+      "message": "typeswitch didn\u0027t work here because it has an implicit cast which requires an implicit Context.\n\nI reworked this a bit to avoid the awkward extra return though.",
+      "parentUuid": "f7f56cd5_93d7cd22",
       "revId": "f17bc9e9df188a58c21545db7c7a04295086f834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -62,6 +104,30 @@
       "revId": "f17bc9e9df188a58c21545db7c7a04295086f834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "367e8560_ff261c96",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-05T18:19:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fefb2912_161fd622",
+      "range": {
+        "startLine": 85,
+        "startChar": 11,
+        "endLine": 85,
+        "endChar": 40
+      },
+      "revId": "f17bc9e9df188a58c21545db7c7a04295086f834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
