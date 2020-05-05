@@ -7,10 +7,14 @@
 #include <memory>
 
 #include "src/base/platform/platform.h"
+#include "src/heap/cppgc/globals.h"
 #include "src/heap/cppgc/heap-object-header-inl.h"
 #include "src/heap/cppgc/heap-object-header.h"
 #include "src/heap/cppgc/heap-page.h"
 #include "src/heap/cppgc/heap-visitor.h"
+#include "src/heap/cppgc/object-start-bitmap.h"
+#include "src/heap/cppgc/page-memory-inl.h"
+#include "src/heap/cppgc/page-memory.h"
 #include "src/heap/cppgc/stack.h"
 #include "src/heap/cppgc/sweeper.h"
 
@@ -28,7 +32,7 @@ constexpr bool NeedsConservativeStackScan(Heap::GCConfig config) {
   return config.stack_state == Heap::GCConfig::StackState::kNonEmpty;
 }
 
-class ObjectSizeCounter : public HeapVisitor<ObjectSizeCounter> {
+class ObjectSizeCounter : private HeapVisitor<ObjectSizeCounter> {
   friend class HeapVisitor<ObjectSizeCounter>;
 
  public:
@@ -64,24 +68,29 @@ cppgc::LivenessBroker LivenessBrokerFactory::Create() {
   return cppgc::LivenessBroker();
 }
 
-// TODO(chromium:1056170): Replace with fast stack scanning once
-// object are allocated actual arenas/spaces.
 class StackMarker final : public StackVisitor {
  public:
-  explicit StackMarker(const std::vector<HeapObjectHeader*>& objects)
-      : objects_(objects) {}
+  explicit StackMarker(const PageBackend& backend) : page_backend_(backend) {}
 
   void VisitPointer(const void* address) final {
-    for (auto* header : objects_) {
-      if (address >= header->Payload() &&
-          address < (header + header->GetSize())) {
-        header->TryMarkAtomic();
-      }
+    BasePage* page = reinterpret_cast<BasePage*>(
+        page_backend_.Lookup(static_cast<Address>(const_cast<void*>(address))));
+    if (!page) return;
+
+    if (page->is_large()) {
+      LargePage::From(page)->ObjectHeader()->TryMarkAtomic();
+      return;
     }
+
+    HeapObjectHeader* header =
+        NormalPage::From(page)->object_start_bitmap().FindHeader(
+            static_cast<ConstAddress>(address));
+    if (header->IsFree()) return;
+    header->TryMarkAtomic();
   }
 
  private:
-  const std::vector<HeapObjectHeader*>& objects_;
+  const PageBackend& page_backend_;
 };
 
 Heap::Heap()
@@ -104,7 +113,7 @@ void Heap::CollectGarbage(GCConfig config) {
   // TODO(chromium:1056170): Replace with proper mark-sweep algorithm.
   // "Marking".
   if (NeedsConservativeStackScan(config)) {
-    StackMarker marker(objects_);
+    StackMarker marker(*page_backend_);
     stack_->IteratePointers(&marker);
   }
   // "Sweeping and finalization".

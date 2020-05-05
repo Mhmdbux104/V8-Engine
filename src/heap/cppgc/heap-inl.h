@@ -5,9 +5,8 @@
 #ifndef V8_HEAP_CPPGC_HEAP_INL_H_
 #define V8_HEAP_CPPGC_HEAP_INL_H_
 
-#include "src/heap/cppgc/heap.h"
-
 #include "src/heap/cppgc/globals.h"
+#include "src/heap/cppgc/heap.h"
 #include "src/heap/cppgc/object-allocator-inl.h"
 
 namespace cppgc {
@@ -16,7 +15,6 @@ namespace internal {
 void* Heap::Allocate(size_t size, GCInfoIndex index) {
   DCHECK(is_allocation_allowed());
   void* result = object_allocator_.AllocateObject(size, index);
-  objects_.push_back(&HeapObjectHeader::FromPayload(result));
   return result;
 }
 
