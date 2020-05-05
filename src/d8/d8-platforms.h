@@ -10,6 +10,7 @@
 
 namespace v8 {
 
+class Isolate;
 class Platform;
 
 // Returns a predictable v8::Platform implementation.
@@ -24,6 +25,13 @@ std::unique_ptr<Platform> MakePredictablePlatform(
 std::unique_ptr<Platform> MakeDelayedTasksPlatform(
     std::unique_ptr<Platform> platform, int64_t random_seed);
 
+// We use the task queue of {kPredictablePlatformWorkerTaskQueue} for worker
+// tasks of the {PredictablePlatform}. At the moment, {nullptr} is a valid value
+// for the isolate. If this ever changes, we either have to allocate a core
+// isolate, or refactor the implementation of worker tasks in the
+// {PredictablePlatform}.
+constexpr Isolate* kPredictablePlatformWorkerTaskQueue = nullptr;
+  
 }  // namespace v8
 
 #endif  // V8_D8_D8_PLATFORMS_H_
