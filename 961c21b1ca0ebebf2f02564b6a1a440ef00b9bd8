@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eba612e9_eda6a374",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 11357,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-05T21:38:11Z",
+      "side": 1,
+      "message": "Drive-by: This always adds a full call for getting the Isolate, no? This method is used in (almost) every accessor and call on the bindings layer through ToScriptWrappable()-\u003eToImpl\u003cT\u003e() [1]. Any chance you run speedometer or a similar benchmark before landing?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:third_party/blink/renderer/platform/bindings/wrapper_type_info.h;bpv\u003d1;bpt\u003d1;l\u003d202",
+      "range": {
+        "startLine": 11357,
+        "startChar": 18,
+        "endLine": 11357,
+        "endChar": 53
+      },
+      "revId": "961c21b1ca0ebebf2f02564b6a1a440ef00b9bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
