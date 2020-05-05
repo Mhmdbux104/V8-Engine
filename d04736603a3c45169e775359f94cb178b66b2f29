@@ -274,6 +274,24 @@
       "revId": "d04736603a3c45169e775359f94cb178b66b2f29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1884a330_32a8fc51",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-05T11:54:06Z",
+      "side": 1,
+      "message": "How about the latest version?",
+      "parentUuid": "6728c524_b9130cdd",
+      "revId": "d04736603a3c45169e775359f94cb178b66b2f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
