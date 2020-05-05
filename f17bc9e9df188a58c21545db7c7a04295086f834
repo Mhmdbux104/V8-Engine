@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7f56cd5_93d7cd22",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-05T05:39:14Z",
+      "side": 1,
+      "message": "A typeswitch may be the most natural way to write this, see\n\nhttps://cs.chromium.org/chromium/src/v8/src/builtins/array-map.tq?l\u003d151\u0026rcl\u003df753bc34286bbf31bd1345e20b8f60fa796372fd",
+      "revId": "f17bc9e9df188a58c21545db7c7a04295086f834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
