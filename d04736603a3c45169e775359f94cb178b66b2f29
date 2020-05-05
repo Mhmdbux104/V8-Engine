@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf162e6e_79121a5e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5034,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-05T09:49:48Z",
+      "side": 1,
+      "message": "What does \"Unchecked\" refer to here?",
+      "revId": "d04736603a3c45169e775359f94cb178b66b2f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db1dcc5e_fa8fa6dc",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5034,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-05T09:49:48Z",
+      "side": 1,
+      "message": "The MachineGraph is a field on the GraphAssembler (accessed by \"GraphAssembler::mcgraph()\"), so you could skip that argument here.",
+      "range": {
+        "startLine": 5034,
+        "startChar": 32,
+        "endLine": 5034,
+        "endChar": 51
+      },
+      "revId": "d04736603a3c45169e775359f94cb178b66b2f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2b049d0_8b70a4f4",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5035,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-05T09:49:48Z",
+      "side": 1,
+      "message": "nit: The API would be cleaner if we would skip the unique_ptr here (this method does not care about this detail, so it should not enforce it via the signature). If this method would be called a lot you could argue that the code at call sites gets bigger with a raw pointer, but since it has only two call sites I think we should just make this a raw pointer.",
+      "revId": "d04736603a3c45169e775359f94cb178b66b2f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "506602af_b1874e94",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5070,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-05T09:49:48Z",
+      "side": 1,
+      "message": "The GraphAssembler makes this shorter:\ngasm_-\u003eWordEqual(struct_object, RefNull())",
+      "revId": "d04736603a3c45169e775359f94cb178b66b2f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb79e735_5501d7e8",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5081,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-05T09:49:48Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "d04736603a3c45169e775359f94cb178b66b2f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a410774_4b9b7414",
+        "filename": "src/wasm/local-decl-encoder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-05T09:49:48Z",
+      "side": 1,
+      "message": "The body needs braces now.",
+      "revId": "d04736603a3c45169e775359f94cb178b66b2f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3328d000_7080d153",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-05T09:49:48Z",
+      "side": 1,
+      "message": "I don\u0027t get this new comment. What does it mean that \"for any struct type S, the type at the bottom is a subtype of the other type\"?\nBefore this change, this comment just helped to read the lattice below correctly. I am not sure what the intention of the change was.",
+      "revId": "d04736603a3c45169e775359f94cb178b66b2f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
