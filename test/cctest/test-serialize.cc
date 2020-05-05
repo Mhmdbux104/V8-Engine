@@ -72,70 +72,60 @@ void DisableAlwaysOpt() {
   FLAG_always_opt = false;
 }
 
-// A convenience struct to simplify management of the blobs required to
-// deserialize an isolate.
-struct StartupBlobs {
-  Vector<const byte> startup;
-  Vector<const byte> read_only;
+v8::Isolate* TestSerializer::NewIsolateInitialized(
+    std::function<void(Isolate*)> setup_builtins_callback) {
+  const bool kEnableSerializer = true;
+  const bool kGenerateHeap = true;
+  DisableEmbeddedBlobRefcounting();
+  v8::Isolate* v8_isolate =
+      NewIsolate(kEnableSerializer, kGenerateHeap, setup_builtins_callback);
+  v8::Isolate::Scope isolate_scope(v8_isolate);
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  isolate->Init(nullptr, nullptr);
+  return v8_isolate;
+}
 
-  void Dispose() {
-    startup.Dispose();
-    read_only.Dispose();
-  }
-};
+v8::Isolate* TestSerializer::NewIsolateFromBlob(const StartupBlobs& blobs) {
+  SnapshotData startup_snapshot(blobs.startup);
+  SnapshotData read_only_snapshot(blobs.read_only);
+  ReadOnlyDeserializer read_only_deserializer(&read_only_snapshot);
+  StartupDeserializer startup_deserializer(&startup_snapshot);
+  const bool kEnableSerializer = false;
+  const bool kGenerateHeap = false;
+  v8::Isolate* v8_isolate = NewIsolate(kEnableSerializer, kGenerateHeap);
+  v8::Isolate::Scope isolate_scope(v8_isolate);
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  isolate->Init(&read_only_deserializer, &startup_deserializer);
+  return v8_isolate;
+}
 
-// TestSerializer is used for testing isolate serialization.
-class TestSerializer {
- public:
-  static v8::Isolate* NewIsolateInitialized() {
-    const bool kEnableSerializer = true;
-    const bool kGenerateHeap = true;
-    DisableEmbeddedBlobRefcounting();
-    v8::Isolate* v8_isolate = NewIsolate(kEnableSerializer, kGenerateHeap);
-    v8::Isolate::Scope isolate_scope(v8_isolate);
-    i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
-    isolate->Init(nullptr, nullptr);
-    return v8_isolate;
-  }
+// Wraps v8::Isolate::New, but with a test isolate under the hood.
+// Allows flexibility to bootstrap with or without snapshot even when
+// the production Isolate class has one or the other behavior baked in.
+v8::Isolate* TestSerializer::NewIsolate(
+    const v8::Isolate::CreateParams& params,
+    std::function<void(Isolate*)> setup_builtins_callback) {
+  const bool kEnableSerializer = false;
+  const bool kGenerateHeap = params.snapshot_blob == nullptr;
+  v8::Isolate* v8_isolate =
+      NewIsolate(kEnableSerializer, kGenerateHeap, setup_builtins_callback);
+  v8::Isolate::Initialize(v8_isolate, params);
+  return v8_isolate;
+}
 
-  static v8::Isolate* NewIsolateFromBlob(const StartupBlobs& blobs) {
-    SnapshotData startup_snapshot(blobs.startup);
-    SnapshotData read_only_snapshot(blobs.read_only);
-    ReadOnlyDeserializer read_only_deserializer(&read_only_snapshot);
-    StartupDeserializer startup_deserializer(&startup_snapshot);
-    const bool kEnableSerializer = false;
-    const bool kGenerateHeap = false;
-    v8::Isolate* v8_isolate = NewIsolate(kEnableSerializer, kGenerateHeap);
-    v8::Isolate::Scope isolate_scope(v8_isolate);
-    i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
-    isolate->Init(&read_only_deserializer, &startup_deserializer);
-    return v8_isolate;
-  }
+v8::Isolate* TestSerializer::NewIsolate(
+    bool with_serializer, bool generate_heap,
+    std::function<void(Isolate*)> setup_builtins_callback) {
+  i::Isolate* isolate = i::Isolate::New();
+  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
 
-  // Wraps v8::Isolate::New, but with a test isolate under the hood.
-  // Allows flexibility to bootstrap with or without snapshot even when
-  // the production Isolate class has one or the other behavior baked in.
-  static v8::Isolate* NewIsolate(const v8::Isolate::CreateParams& params) {
-    const bool kEnableSerializer = false;
-    const bool kGenerateHeap = params.snapshot_blob == nullptr;
-    v8::Isolate* v8_isolate = NewIsolate(kEnableSerializer, kGenerateHeap);
-    v8::Isolate::Initialize(v8_isolate, params);
-    return v8_isolate;
-  }
+  if (with_serializer) isolate->enable_serializer();
+  isolate->set_array_buffer_allocator(CcTest::array_buffer_allocator());
+  isolate->setup_delegate_ =
+      new SetupIsolateDelegateForTests(generate_heap, setup_builtins_callback);
 
- private:
-  // Creates an Isolate instance configured for testing.
-  static v8::Isolate* NewIsolate(bool with_serializer, bool generate_heap) {
-    i::Isolate* isolate = i::Isolate::New();
-    v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
-
-    if (with_serializer) isolate->enable_serializer();
-    isolate->set_array_buffer_allocator(CcTest::array_buffer_allocator());
-    isolate->setup_delegate_ = new SetupIsolateDelegateForTests(generate_heap);
-
-    return v8_isolate;
-  }
-};
+  return v8_isolate;
+}
 
 static Vector<const byte> WritePayload(const Vector<const byte>& payload) {
   int length = payload.length();
