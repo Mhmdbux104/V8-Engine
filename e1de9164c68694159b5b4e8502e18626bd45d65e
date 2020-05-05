@@ -94,6 +94,30 @@
       "revId": "e1de9164c68694159b5b4e8502e18626bd45d65e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fd3991b_8bed2ca2",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-05T15:14:58Z",
+      "side": 1,
+      "message": "I tried this but got the error:\n\nsrc/wasm/wasm-objects.tq:12:3: Torque Error: cannot declare field indirect_function_table_refs in class WasmInstanceObject, because section StrongFields to which it belongs has already been finished.\nsrc/wasm/wasm-objects.tq:24:3: Torque Error: cannot declare field module_object in class WasmInstanceObject, because section StrongFields to which it belongs has already been finished.\n\n\nextern class WasmInstanceObject extends JSObject {\n  memory_start: RawPtr;\n  memory_size: uintptr;\n  memory_mask: uintptr;\n  stack_limit_address: RawPtr;\n  imported_function_refs: FixedArray;\n  imported_function_targets: RawPtr;\n  indirect_function_table_refs: FixedArray|Undefined;\n  indirect_function_table_targets: RawPtr;\n  indirect_function_table_sig_ids: RawPtr;\n  indirect_function_table_size: uint32;\n\n  @if(TAGGED_SIZE_8_BYTES) optional_padding: uint32;\n  @ifnot(TAGGED_SIZE_8_BYTES) optional_padding: void;\n\n  globals_start: RawPtr;\n  imported_mutable_globals: RawPtr;\n  isolate_root: uintptr;\n  jump_table_start: uintptr;\n  module_object: WasmModuleObject;\n  exports_object: JSObject;\n  native_context: Context;\n  memory_object: WasmMemoryObject|Undefined;\n  untagged_globals_buffer: JSArrayBuffer|Undefined;\n  tagged_globals_buffer: FixedArray|Undefined;\n  imported_mutable_globals_buffers: FixedArray|Undefined;\n  debug_info: WasmDebugInfo|Undefined;\n  tables: FixedArray|Undefined;\n  indirect_function_tables: FixedArray|Undefined;\n  managed_native_allocations: Foreign|Undefined;\n  exceptions_table: FixedArray|Undefined;\n  wasm_external_functions: FixedArray|Undefined;\n  real_stack_limit_address: uintptr;\n  data_segment_starts: RawPtr;\n  data_segment_sizes: RawPtr;\n  dropped_elem_segments: RawPtr;\n  hook_on_function_call_address: uintptr;\n  header_size: void;\n}",
+      "parentUuid": "8b3b9a80_5a66b0e4",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 38
+      },
+      "revId": "e1de9164c68694159b5b4e8502e18626bd45d65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
