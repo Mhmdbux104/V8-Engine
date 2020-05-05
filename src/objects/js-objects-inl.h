@@ -831,6 +831,10 @@ DEF_GETTER(JSObject, HasSealedElements, bool) {
   return IsSealedElementsKind(GetElementsKind(isolate));
 }
 
+DEF_GETTER(JSObject, HasFrozenElements, bool) {
+  return IsFrozenElementsKind(GetElementsKind(isolate));
+}
+
 DEF_GETTER(JSObject, HasNonextensibleElements, bool) {
   return IsNonextensibleElementsKind(GetElementsKind(isolate));
 }
