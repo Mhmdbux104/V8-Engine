@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/base/logging.h"
 #include "src/builtins/builtins-utils-inl.h"
 #include "src/builtins/builtins.h"
 #include "src/codegen/code-factory.h"
@@ -471,6 +472,19 @@ BUILTIN(ArrayPop) {
     uint32_t new_length = len - 1;
     ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
         isolate, result, JSReceiver::GetElement(isolate, array, new_length));
+
+    // TODO(v8:6831): The code below is written with the assumption that the
+    // flag is enabled.
+    STATIC_ASSERT(FLAG_enable_sealed_frozen_elements_kind);
+    // Array's length is non-configurable, so the only way to make it read-only
+    // is to freeze the object, which can happen during the GetElement() call.
+    DCHECK_EQ(array->HasFrozenElements(), JSArray::HasReadOnlyLength(array));
+    if (array->HasFrozenElements()) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate, NewTypeError(MessageTemplate::kStrictReadOnlyProperty,
+                                isolate->factory()->length_string(),
+                                Object::TypeOf(isolate, array), array));
+    }
     JSArray::SetLength(array, new_length);
   }
 
