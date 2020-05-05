@@ -73,6 +73,29 @@
     },
     {
       "key": {
+        "uuid": "1819aa29_606001e4",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2020-05-05T11:50:10Z",
+      "side": 1,
+      "message": "Drive-by nit: We should make sure that the public part of heap stays minimal to not leak GC specifics to other components. Do we really need to expose Sweeper here? Only GC internal components should interact with it.\n\nMichael, the same is true for the other getters above.",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 9
+      },
+      "revId": "c264ec99689cf4196969a9a17f149cd26603f806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2dc9eb1_5d34a5d0",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 10
@@ -184,6 +207,53 @@
         "startChar": 6,
         "endLine": 102,
         "endChar": 25
+      },
+      "revId": "c264ec99689cf4196969a9a17f149cd26603f806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25034441_62491a2e",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2020-05-05T11:50:10Z",
+      "side": 1,
+      "message": "IncrementalSweepingVisitor mabye?",
+      "parentUuid": "1895102d_190678a8",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 25
+      },
+      "revId": "c264ec99689cf4196969a9a17f149cd26603f806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b7d6ec2_e1810869",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2020-05-05T11:50:10Z",
+      "side": 1,
+      "message": "Nit: To bring it in line with the visitor function above:\n\nif (page-\u003eObjectHeader()-\u003eIsMarked()) {\n  page-\u003espace()-\u003eAddPage(page);\n} else {\n  page-\u003eObjectHeader()-\u003eFinalize();\n  LargePage::Destroy(page);\n}\nreturn true;",
+      "range": {
+        "startLine": 129,
+        "startChar": 6,
+        "endLine": 129,
+        "endChar": 12
       },
       "revId": "c264ec99689cf4196969a9a17f149cd26603f806",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
