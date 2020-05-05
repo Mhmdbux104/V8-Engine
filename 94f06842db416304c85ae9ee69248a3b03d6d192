@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "26107114_70f732ac",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-05T18:58:00Z",
+      "side": 1,
+      "message": "Done (for std::make_unique)\n\nPersisting the marker means we need to explicitly manage the lifetimes of the visitor and worklists. I think keeping this as a unique_ptr makes things easier.",
+      "parentUuid": "c8f33b43_bcf451a1",
+      "range": {
+        "startLine": 81,
+        "startChar": 10,
+        "endLine": 81,
+        "endChar": 15
+      },
+      "revId": "94f06842db416304c85ae9ee69248a3b03d6d192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3bb65bd0_005104a3",
         "filename": "src/heap/cppgc/marker.cc",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2020-04-29T19:55:06Z",
       "side": 1,
       "message": "Why flush after advancing marking?",
+      "range": {
+        "startLine": 75,
+        "startChar": 20,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "94f06842db416304c85ae9ee69248a3b03d6d192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9c03914_b6097a97",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-05T18:58:00Z",
+      "side": 1,
+      "message": "This was in preparation for concurrent marking (to make the segments available to concurrent markers). We can drop it for now and re-add it later if you prefer.",
+      "parentUuid": "3bb65bd0_005104a3",
       "range": {
         "startLine": 75,
         "startChar": 20,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "63fdce8b_af63f16d",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-05T18:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "367fc29e_cb36913d",
+      "range": {
+        "startLine": 98,
+        "startChar": 13,
+        "endLine": 98,
+        "endChar": 29
+      },
+      "revId": "94f06842db416304c85ae9ee69248a3b03d6d192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5e9618e_bd8a5a8a",
         "filename": "src/heap/cppgc/marker.cc",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "94f06842db416304c85ae9ee69248a3b03d6d192",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37fb48ef_abbb39dd",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-05T18:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5e9618e_bd8a5a8a",
+      "range": {
+        "startLine": 102,
+        "startChar": 13,
+        "endLine": 102,
+        "endChar": 33
+      },
+      "revId": "94f06842db416304c85ae9ee69248a3b03d6d192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -141,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "40da14a7_d8f399f5",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-05T18:58:00Z",
+      "side": 1,
+      "message": "Yes, the idea is for the cppgc-js  version to override this method and return it\u0027s own visitor.\nI\u0027d rather avoid passing the visitor because it means that the heap needs to create it (and be involved in marking \"decisions\"). I think all of that should be encapsulated by the marker.\n\nAs for integration, what I had in mind was something similar to what Ulan suggested. I envisioned an additional api method (AdvanceTracing) that can be called either by v8 (for pitching in) or on allocation. My plan was to have it take no arguments and let it determine the appropriate deadline based on the schedule, but that is still flexible. I don\u0027t think we will need 2 different AdvanceTracing methods.",
+      "parentUuid": "756573b2_1481c9c5",
+      "range": {
+        "startLine": 95,
+        "startChar": 42,
+        "endLine": 95,
+        "endChar": 62
+      },
+      "revId": "94f06842db416304c85ae9ee69248a3b03d6d192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28085082_294f946b",
         "filename": "src/heap/cppgc/marking-visitor.cc",
         "patchSetId": 6
@@ -164,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "d1c54fd0_a52bcfa5",
+        "filename": "src/heap/cppgc/marking-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-05T18:58:00Z",
+      "side": 1,
+      "message": "Since StackMarkingVisitor will need to \"use\" MarkingVisitor (e.g. call MarkHeader), I thought it makes sense to merge them. This means that MarkingVisitor needs to implement VisitPointer, but saves as having interactions between the visitors. wdyt?",
+      "parentUuid": "28085082_294f946b",
+      "range": {
+        "startLine": 115,
+        "startChar": 21,
+        "endLine": 115,
+        "endChar": 33
+      },
+      "revId": "94f06842db416304c85ae9ee69248a3b03d6d192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f10615ac_a0bdc4c0",
         "filename": "src/heap/cppgc/marking-visitor.cc",
         "patchSetId": 6
@@ -175,6 +319,30 @@
       "writtenOn": "2020-04-29T19:55:06Z",
       "side": 1,
       "message": "There\u0027s no dependency on the bloom filter for correctness. We could already scan the body here.",
+      "range": {
+        "startLine": 123,
+        "startChar": 37,
+        "endLine": 123,
+        "endChar": 42
+      },
+      "revId": "94f06842db416304c85ae9ee69248a3b03d6d192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5071aac4_03d2dc0b",
+        "filename": "src/heap/cppgc/marking-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-05T18:58:00Z",
+      "side": 1,
+      "message": "We can skip the bloom filter but this also requires the object_start_bitmap so we can\u0027t fully implement it yet anyway.",
+      "parentUuid": "f10615ac_a0bdc4c0",
       "range": {
         "startLine": 123,
         "startChar": 37,
