@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff78fdf9_f0785aa2",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-05-05T10:06:16Z",
+      "side": 1,
+      "message": "Should this be also copied into the new function?",
+      "range": {
+        "startLine": 780,
+        "startChar": 2,
+        "endLine": 780,
+        "endChar": 47
+      },
+      "revId": "79fe63d815e25db67f6b0f2f2427d0a9f4312117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
