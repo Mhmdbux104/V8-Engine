@@ -126,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "c804215b_5dabe946",
+        "filename": "src/compiler/js-intrinsic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-05-05T16:47:08Z",
+      "side": 1,
+      "message": "You may have hit the limits of the alternate workarounds: https://mobile.twitter.com/ManishEarth/status/1252987585808396288",
+      "parentUuid": "9dfe01f8_95cfab1c",
+      "revId": "11e07d3857b5395b0ecf3ec5c0b729352dead125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9849cb2_79e42292",
         "filename": "src/compiler/js-intrinsic-lowering.cc",
         "patchSetId": 2
