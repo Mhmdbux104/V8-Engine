@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "aefba70d_323565b7",
+        "filename": "src/heap/cppgc/free-list.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-05T23:25:19Z",
+      "side": 1,
+      "message": "Done, moved to a separate CL",
+      "parentUuid": "2a7ceea6_e075c38f",
+      "revId": "42980353296e8239f637d14fd82e48771a9edcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aad7ba27_b768d201",
         "filename": "src/heap/cppgc/heap-object-header-inl.h",
         "patchSetId": 2
@@ -83,6 +101,30 @@
     },
     {
       "key": {
+        "uuid": "280051cc_0b49800f",
+        "filename": "src/heap/cppgc/heap-space.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-05T23:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36d2e6b7_6557c6e9",
+      "range": {
+        "startLine": 12,
+        "startChar": 44,
+        "endLine": 12,
+        "endChar": 45
+      },
+      "revId": "42980353296e8239f637d14fd82e48771a9edcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f21b60f4_c38a3eb0",
         "filename": "src/heap/cppgc/heap.cc",
         "patchSetId": 2
@@ -103,6 +145,30 @@
       "revId": "42980353296e8239f637d14fd82e48771a9edcb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb0ab95b_f45c2fa4",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-05T23:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f21b60f4_c38a3eb0",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 25
+      },
+      "revId": "42980353296e8239f637d14fd82e48771a9edcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -152,6 +218,30 @@
       "writtenOn": "2020-05-05T22:16:36Z",
       "side": 1,
       "message": "Is that a bug in Blink?",
+      "range": {
+        "startLine": 44,
+        "startChar": 42,
+        "endLine": 44,
+        "endChar": 45
+      },
+      "revId": "42980353296e8239f637d14fd82e48771a9edcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5311d0c1_672b5692",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-05T23:25:19Z",
+      "side": 1,
+      "message": "Hm, I guess no. The idea is that we want to make inaccessible only the header, which can be either FreeListEntry or HeapObjectHeader (if the entry was wasted).",
+      "parentUuid": "3c3ff97e_1a2d7072",
       "range": {
         "startLine": 44,
         "startChar": 42,
