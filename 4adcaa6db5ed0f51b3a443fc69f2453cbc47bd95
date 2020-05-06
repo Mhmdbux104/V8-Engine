@@ -34,6 +34,23 @@
       "revId": "4adcaa6db5ed0f51b3a443fc69f2453cbc47bd95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abae4ea5_e6701e1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-05-06T02:10:32Z",
+      "side": 1,
+      "message": "and I\u0027ve realized another similar problem with location_regepxs + triggered builders, which I tried to solve this way: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/2183227 WDYT?",
+      "revId": "4adcaa6db5ed0f51b3a443fc69f2453cbc47bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
