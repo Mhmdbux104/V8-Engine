@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "48c285b0_080abecc",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-06T09:33:46Z",
+      "side": 1,
+      "message": "Thanks, that looks better. Interesting that the check in the constructor did not trigger.",
+      "parentUuid": "f9c3110f_b63f3bd1",
+      "revId": "f12bc59aa1ba38e2751c7d1835174e54c39736b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a66ccaed_620e75a6",
         "filename": "src/wasm/baseline/liftoff-assembler.cc",
         "patchSetId": 2
@@ -175,6 +193,30 @@
       "revId": "f12bc59aa1ba38e2751c7d1835174e54c39736b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bdab6a99_7c665892",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-06T09:33:46Z",
+      "side": 1,
+      "message": "You could also just use iterators (rbegin to rend).\nI am also a bit worried that this loop might introduce performance regressions, since this method is called whenever a value is pushed onto the operand stack in Liftoff, so quite a lot.\n\nBut I guess the only alternative would be to not have this special logic for negative offsets, and copy the returned values to the stack (via positive offsets) instead. Would that be much more work?",
+      "parentUuid": "91beaa73_5e72daa7",
+      "range": {
+        "startLine": 318,
+        "startChar": 9,
+        "endLine": 318,
+        "endChar": 16
+      },
+      "revId": "f12bc59aa1ba38e2751c7d1835174e54c39736b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
