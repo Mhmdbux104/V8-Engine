@@ -163,6 +163,24 @@
     },
     {
       "key": {
+        "uuid": "67fdb217_7a999806",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-06T05:51:22Z",
+      "side": 1,
+      "message": "\u003e 1. Compile these additional small test functions, with instrumentation enabled, with the ability to write stuff in the builtins constants table, and\n\nIs writing into the builtins constants table important for the tests? AFAICT that is the only requirement forcing you to regenerate the isolate, right? Couldn\u0027t the tests do the same thing as other non-builtin profiled code and just embed the heap constants pointing at profiling data structures?\n \n\u003e \u003e How large are the addtl generated data structures?\n\u003e \u003csnip\u003e\n\nI see. The reason I asked was that I thought it was necessary for your tests to regenerate builtins. Unconditionally including profiling data structures could turn the build-time into a runtime flag, but that\u0027s only possible if they\u0027re small enough to not significantly increase binary/heap size.",
+      "parentUuid": "0173efc4_38814c12",
+      "revId": "56989bdc7813623a9ad173303970c879d29bd954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73a8de19_35b35bfa",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
