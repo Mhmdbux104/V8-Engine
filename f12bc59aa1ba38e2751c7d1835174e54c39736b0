@@ -102,6 +102,30 @@
     },
     {
       "key": {
+        "uuid": "3b73c229_4a634bca",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-06T09:42:24Z",
+      "side": 1,
+      "message": "Thanks! The register pair construction is indeed easier to understand now.",
+      "parentUuid": "8da627f6_bbf0762f",
+      "range": {
+        "startLine": 810,
+        "startChar": 23,
+        "endLine": 810,
+        "endChar": 33
+      },
+      "revId": "f12bc59aa1ba38e2751c7d1835174e54c39736b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34b3492c_5b500010",
         "filename": "src/wasm/baseline/liftoff-assembler.cc",
         "patchSetId": 2
