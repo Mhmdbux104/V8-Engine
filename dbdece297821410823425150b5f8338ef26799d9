@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79260bbc_b7dccf21",
+        "filename": "build_overrides/build.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-05-06T12:06:53Z",
+      "side": 1,
+      "message": "I think the name of the flag doesn\u0027t really capture the comment, it kind of sounds like a synonym for v8_use_perfetto. What about use_embedder_perfetto_library or something?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "dbdece297821410823425150b5f8338ef26799d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
