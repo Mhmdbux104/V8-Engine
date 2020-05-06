@@ -145,6 +145,24 @@
     },
     {
       "key": {
+        "uuid": "a7f3c5f0_ef47c50b",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-06T14:19:30Z",
+      "side": 1,
+      "message": "For multi-returns in TurboFan we have a fuzzer. However, it calls the TurboFan pipeline directly, so I don\u0027t know how easy it would be to extend it to Liftoff. The fuzzer is in test/fuzzer/multi-return.cc.",
+      "parentUuid": "7e13cf6e_398fe8ea",
+      "revId": "f12bc59aa1ba38e2751c7d1835174e54c39736b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a66ccaed_620e75a6",
         "filename": "src/wasm/baseline/liftoff-assembler.cc",
         "patchSetId": 2
