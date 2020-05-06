@@ -524,6 +524,33 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
         machine()->StackPointerGreaterThan(StackCheckKind::kCodeStubAssembler),
         value);
   }
+  Node* I32x4Add(Node* a, Node* b) {
+    return AddNode(machine()->I32x4Add(), a, b);
+  }
+  Node* I32x4Sub(Node* a, Node* b) {
+    return AddNode(machine()->I32x4Sub(), a, b);
+  }
+  Node* I32x4Mul(Node* a, Node* b) {
+    return AddNode(machine()->I32x4Mul(), a, b);
+  }
+  Node* I16x8Add(Node* a, Node* b) {
+    return AddNode(machine()->I16x8Add(), a, b);
+  }
+  Node* I16x8Sub(Node* a, Node* b) {
+    return AddNode(machine()->I16x8Sub(), a, b);
+  }
+  Node* I16x8Mul(Node* a, Node* b) {
+    return AddNode(machine()->I16x8Mul(), a, b);
+  }
+  Node* I8x16Add(Node* a, Node* b) {
+    return AddNode(machine()->I8x16Add(), a, b);
+  }
+  Node* I8x16Sub(Node* a, Node* b) {
+    return AddNode(machine()->I8x16Sub(), a, b);
+  }
+  Node* I8x16Mul(Node* a, Node* b) {
+    return AddNode(machine()->I8x16Mul(), a, b);
+  }
 
 #define INTPTR_BINOP(prefix, name)                           \
   Node* IntPtr##name(Node* a, Node* b) {                     \
