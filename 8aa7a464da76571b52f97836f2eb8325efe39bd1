@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "584cf684_5cf14cea",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-06T17:28:15Z",
+      "side": 0,
+      "message": "I realize we have talked about this in the past: For tests it would have been good to catch unexpected GC but once we have dynamic limits for GC it\u0027s hard to set up tests that do not run into this.\n\nIn addition, the soft bailout avoids introducing another scope.\n\nIn V8:\n- NoGCScope: AlwaysAllocateScope (will not trigger GC through limits)\n- NoAllocationScope: DisallowHeapAllocation (crash in debug)",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 7
+      },
+      "revId": "8aa7a464da76571b52f97836f2eb8325efe39bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edcad082_9400a9be",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-06T17:28:15Z",
+      "side": 0,
+      "message": "fyi: Let\u0027s try to avoid the macro: Chromium suggests manually declaring the deleted operators for copy/move.",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 28
+      },
+      "revId": "8aa7a464da76571b52f97836f2eb8325efe39bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
