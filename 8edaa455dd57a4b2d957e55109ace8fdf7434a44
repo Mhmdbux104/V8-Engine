@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afd0545a_b1064f68",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5122,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-06T18:27:59Z",
+      "side": 1,
+      "message": "I\u0027m thinking we should probably move the on-demand g-\u003eSetEnd(...) call to a more central bottleneck, either in GraphAssembler::MergeState, or into NodeProperties::MergeControlToEnd. I\u0027d prefer to do that in a follow-up CL. Opinions?",
+      "range": {
+        "startLine": 5122,
+        "startChar": 2,
+        "endLine": 5122,
+        "endChar": 68
+      },
+      "revId": "8edaa455dd57a4b2d957e55109ace8fdf7434a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
