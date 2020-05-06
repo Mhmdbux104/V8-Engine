@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f583854_71c4cc00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-06T15:58:58Z",
+      "side": 1,
+      "message": "I found this text very hard to understand. E.g. by \"the flag is forgotten at some point\" you presumably mean that the ordinary --allow-natives-syntax is used instead?",
+      "revId": "4da400a2791f31d56b81aba5fd5017abac45ba9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
