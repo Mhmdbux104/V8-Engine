@@ -22,6 +22,30 @@
       "revId": "1fd0f1c2e2c750483e0f04b2f2bc110ea72ed413",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3344f0c3_e4fae40e",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-06T22:11:10Z",
+      "side": 0,
+      "message": "I\u0027d remove it asap as we can preserve the same semantics without, even if that is not the complete handling. The logic in heap.cc is already part of the handling we need and is covered by tests.",
+      "parentUuid": "a3b9e5ea_48a81251",
+      "range": {
+        "startLine": 119,
+        "startChar": 33,
+        "endLine": 119,
+        "endChar": 41
+      },
+      "revId": "1fd0f1c2e2c750483e0f04b2f2bc110ea72ed413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

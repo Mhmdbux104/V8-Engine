@@ -91,6 +91,29 @@
       "revId": "deffde50bf74c733b1a6361a28af0f4a4d74ffdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5069d10f_04b093d2",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-06T22:11:10Z",
+      "side": 1,
+      "message": "The verifier does not handle LABs (and doesn\u0027t need to) so this has to move below PrepareForSweepVisitor.\n\n(This should catch Ulan\u0027s comment where we missed on setting the bit.)",
+      "range": {
+        "startLine": 187,
+        "startChar": 4,
+        "endLine": 187,
+        "endChar": 29
+      },
+      "revId": "deffde50bf74c733b1a6361a28af0f4a4d74ffdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
