@@ -296,6 +296,11 @@ class LiftoffAssembler : public TurboAssembler {
   // but discarded with {stack_state.pop_back(count)}.
   LiftoffRegister PeekToRegister(int index, LiftoffRegList pinned);
 
+  // Moves a register to a cache register. Spills a cache register if necessary.
+  // Returns the destination.
+  LiftoffRegister MoveToCacheReg(RegClass rc, ValueType type,
+                                 LiftoffRegList pinned, int reg_code);
+
   // Ensure that the loop inputs are either in a register or spilled to the
   // stack, so that we can merge different values on the back-edge.
   void PrepareLoopArgs(int num);
@@ -309,9 +314,13 @@ class LiftoffAssembler : public TurboAssembler {
   }
 
   int TopSpillOffset() const {
-    return cache_state_.stack_state.empty()
-               ? StaticStackFrameSize()
-               : cache_state_.stack_state.back().offset();
+    // Skip return slots.
+    for (int i = static_cast<int>(cache_state_.stack_state.size()) - 1; i >= 0;
+         --i) {
+      auto slot = cache_state_.stack_state[i];
+      if (slot.offset() > 0) return slot.offset();
+    }
+    return StaticStackFrameSize();
   }
 
   void PushRegister(ValueType type, LiftoffRegister reg) {
@@ -419,6 +428,7 @@ class LiftoffAssembler : public TurboAssembler {
   void PrepareCall(const FunctionSig*, compiler::CallDescriptor*,
                    Register* target = nullptr,
                    Register* target_instance = nullptr);
+
   // Process return values of the call.
   void FinishCall(const FunctionSig*, compiler::CallDescriptor*);
 
