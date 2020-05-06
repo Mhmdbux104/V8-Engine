@@ -376,6 +376,30 @@
     },
     {
       "key": {
+        "uuid": "068c0ab2_5359b752",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-06T14:42:35Z",
+      "side": 1,
+      "message": "I reverted it, I will come back to it when we have actual use cases of multi-value that we can benchmark. For now I think you are right and it makes sense to try to avoid impacting existing code as much as possible.",
+      "parentUuid": "c0a2c86f_ea71d7bd",
+      "range": {
+        "startLine": 318,
+        "startChar": 9,
+        "endLine": 318,
+        "endChar": 16
+      },
+      "revId": "f12bc59aa1ba38e2751c7d1835174e54c39736b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7923178d_74b51873",
         "filename": "src/wasm/baseline/liftoff-register.h",
         "patchSetId": 2
