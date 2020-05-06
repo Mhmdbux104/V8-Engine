@@ -46,6 +46,30 @@
       "revId": "1fd0f1c2e2c750483e0f04b2f2bc110ea72ed413",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79c1eb93_2e7f6528",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-06T22:26:28Z",
+      "side": 0,
+      "message": "I\u0027m not saying we should keep it indefinitely or even for a month. we should keep it just until we implement proper handling for stack scanning and in-construction objects. Removing it now will prevent us from submitting the marking prototype we have, and will hinder our progress.",
+      "parentUuid": "3344f0c3_e4fae40e",
+      "range": {
+        "startLine": 119,
+        "startChar": 33,
+        "endLine": 119,
+        "endChar": 41
+      },
+      "revId": "1fd0f1c2e2c750483e0f04b2f2bc110ea72ed413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
