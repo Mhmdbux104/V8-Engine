@@ -16,6 +16,24 @@
       "revId": "6b0bb5ad2ff26256a81962d1b5b2c97e24c72293",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "767d456a_160a9f9a",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-05-06T12:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bee8901a_50af39d3",
+      "revId": "6b0bb5ad2ff26256a81962d1b5b2c97e24c72293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
