@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a1c354b_fab6aae4",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-05-06T13:16:02Z",
+      "side": 1,
+      "message": "The length could have become read-only during...",
+      "revId": "a13390d46d72c0d189f58d182d2e75a14bb20818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
