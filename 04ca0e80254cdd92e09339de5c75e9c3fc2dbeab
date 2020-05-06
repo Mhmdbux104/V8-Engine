@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cb01b0e6_0f37285c",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-05-06T07:06:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6016d702_dde18772",
+      "revId": "04ca0e80254cdd92e09339de5c75e9c3fc2dbeab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef3eb07e_5a50a385",
         "filename": "src/heap/setup-heap-internal.cc",
         "patchSetId": 3
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "c88c7dcb_bc2ba218",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-05-06T07:06:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40d7073b_85902d47",
+      "revId": "04ca0e80254cdd92e09339de5c75e9c3fc2dbeab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5c17f89_e801d496",
         "filename": "src/heap/setup-heap-internal.cc",
         "patchSetId": 3
@@ -68,6 +104,24 @@
       "revId": "04ca0e80254cdd92e09339de5c75e9c3fc2dbeab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "858b6829_f092b632",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-05-06T07:06:18Z",
+      "side": 1,
+      "message": "I think it should end with a period if it\u0027s a sentence, like this:\n\n  // Evaluate the hash values which will then be cached in the strings.\n\nand otherwise not (also in this file: /* Canonical off-heap trampoline data */ )\n\nSpelled out SharedFunctionInfos though and added a colon to the top level one, so now the comments are:\n\n\n  // Internal SharedFunctionInfos:\n\n  // Async functions\n(etc)",
+      "parentUuid": "c5c17f89_e801d496",
+      "revId": "04ca0e80254cdd92e09339de5c75e9c3fc2dbeab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +193,24 @@
       "revId": "04ca0e80254cdd92e09339de5c75e9c3fc2dbeab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8996038_5f8277fd",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-05-06T07:06:18Z",
+      "side": 1,
+      "message": "Leaving this as is. It\u0027s also pretty orthogonal to the current CL.",
+      "parentUuid": "f3bc3593_20ad991e",
+      "revId": "04ca0e80254cdd92e09339de5c75e9c3fc2dbeab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
