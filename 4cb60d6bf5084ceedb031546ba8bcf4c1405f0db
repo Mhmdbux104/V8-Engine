@@ -105,6 +105,30 @@
       "revId": "4cb60d6bf5084ceedb031546ba8bcf4c1405f0db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "351993a3_0a2ee66a",
+        "filename": "src/d8/d8-platforms.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-06T07:46:00Z",
+      "side": 1,
+      "message": "I think the current name explains pretty well what this variable is meant to be: the task queue for worker tasks. When you read the code in d8.cc, {PumpMessageQueue(..., kPredictablePlatformWorkerTaskQueue, ...)} sounds self-explanatory, even without background knowledge. {kGlobalBackgroundIsolateForPredictablePlatform}, however, sounds weird to me, because the concept of a BackgroundIsolate does not make much sense.\n\nAnyways, this is a bikeshedding discussion. If you insist, I can use {kGlobalBackgroundIsolateForPredictablePlatform}. However, I think it\u0027s a bad name, and with how the variable is used, {kPredictablePlatformWorkerTaskQueue} is a better name.",
+      "parentUuid": "8f53c013_c87343a5",
+      "range": {
+        "startLine": 49,
+        "startChar": 28,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "4cb60d6bf5084ceedb031546ba8bcf4c1405f0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
