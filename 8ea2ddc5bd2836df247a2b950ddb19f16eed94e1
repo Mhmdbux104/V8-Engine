@@ -16,6 +16,24 @@
       "revId": "8ea2ddc5bd2836df247a2b950ddb19f16eed94e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a243f9f6_17693f3b",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-06T07:24:06Z",
+      "side": 1,
+      "message": "This is intended, and common practice in other counters as well. The histogram in UMA will say that this is recorded on each module creation, so this is just a matter of reading the histogram correctly later.\nSee e.g. V8.WasmModuleNumberOfCodeGCsTriggered and V8.WasmModuleNumberOfCodeSpaces, where we use the same logic and add one sample for every code GC / new code space.",
+      "parentUuid": "64f78bb4_4cf2e20c",
+      "revId": "8ea2ddc5bd2836df247a2b950ddb19f16eed94e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
