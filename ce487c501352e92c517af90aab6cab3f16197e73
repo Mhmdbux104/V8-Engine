@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "147d0e94_66e549e1",
+        "filename": "test/unittests/heap/cppgc/sweeper_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-06T20:45:49Z",
+      "side": 1,
+      "message": "saved_epoch?",
+      "range": {
+        "startLine": 211,
+        "startChar": 9,
+        "endLine": 211,
+        "endChar": 20
+      },
+      "revId": "ce487c501352e92c517af90aab6cab3f16197e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
