@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "a921ab4a_cfaabd97",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-05-06T16:18:30Z",
+      "side": 1,
+      "message": "That sounds absolutely acceptable.",
+      "parentUuid": "cfe0cc59_659ff57a",
+      "range": {
+        "startLine": 11,
+        "startChar": 12,
+        "endLine": 12,
+        "endChar": 15
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a760a5b_6fff1f4e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
