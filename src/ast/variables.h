@@ -60,6 +60,7 @@ class Variable final : public ZoneObject {
 
   Handle<String> name() const { return name_->string(); }
   const AstRawString* raw_name() const { return name_; }
+
   VariableMode mode() const { return VariableModeField::decode(bit_field_); }
   void set_mode(VariableMode mode) {
     bit_field_ = VariableModeField::update(bit_field_, mode);
@@ -90,7 +91,10 @@ class Variable final : public ZoneObject {
   }
   void SetMaybeAssigned() {
     if (mode() == VariableMode::kConst) return;
-
+    // It's a private name.
+    if (name_->length() > 0 && name_->FirstCharacter() == '#') {
+      return;
+    }
     // If this variable is dynamically shadowing another variable, then that
     // variable could also be assigned (in the non-shadowing case).
     if (has_local_if_not_shadowed()) {
