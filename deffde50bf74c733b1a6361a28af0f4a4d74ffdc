@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e087d71c_8f602982",
+        "filename": "src/heap/cppgc/heap-space.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-05-06T12:45:02Z",
+      "side": 1,
+      "message": "Should this be AddToFreeList as well?",
+      "range": {
+        "startLine": 43,
+        "startChar": 15,
+        "endLine": 43,
+        "endChar": 18
+      },
+      "revId": "deffde50bf74c733b1a6361a28af0f4a4d74ffdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6f51243_763ae716",
+        "filename": "src/heap/cppgc/object-start-bitmap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-05-06T12:45:02Z",
+      "side": 1,
+      "message": "Did you consider using uint32_t which would work on all platforms and make the scanning faster?\nA disadvantage is that you need to be more careful with overflows in expressions like 1 \u003c\u003c (bit + 1)",
+      "range": {
+        "startLine": 60,
+        "startChar": 45,
+        "endLine": 60,
+        "endChar": 52
+      },
+      "revId": "deffde50bf74c733b1a6361a28af0f4a4d74ffdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25cbee68_aa0943d4",
+        "filename": "src/heap/cppgc/object-start-bitmap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-05-06T12:45:02Z",
+      "side": 1,
+      "message": "Nit: usually \"size\" refers to the size in bytes. How about kBitsPerCell or kCellSizeInBits?",
+      "range": {
+        "startLine": 60,
+        "startChar": 26,
+        "endLine": 60,
+        "endChar": 35
+      },
+      "revId": "deffde50bf74c733b1a6361a28af0f4a4d74ffdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
