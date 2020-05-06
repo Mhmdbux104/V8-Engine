@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ab18c2ad_b01aec75",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2309,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-06T11:58:40Z",
+      "side": 1,
+      "message": "It still says \u0027referecing\u0027 ;)",
+      "parentUuid": "7391fe54_7f82b8dc",
+      "revId": "96f81fa6a8b5bb044bed0bc3371ad1088c818fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d8dc471_b7a80699",
         "filename": "src/objects/ordered-hash-table.cc",
         "patchSetId": 4
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "It looks like OrderedHashSet::kEntrySize is actually 2, because of this:\n\nhttps://github.com/v8/v8/blob/cf9eba0e3d573e9eb7c811f91f61447dc7208fd6/src/objects/ordered-hash-table.h#L140 \n\nSo I used kEntrySize - 1 instead.",
       "parentUuid": "6d8dc471_b7a80699",
+      "revId": "96f81fa6a8b5bb044bed0bc3371ad1088c818fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a88c29b_048eb093",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-06T11:58:40Z",
+      "side": 1,
+      "message": "Please add a kEntrySizeWithoutChain constant (or similar) in ordered-hash-table.h and use that instead of the - 1.",
+      "parentUuid": "cc8df1d7_90016dc8",
       "revId": "96f81fa6a8b5bb044bed0bc3371ad1088c818fe0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
