@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "216eec73_68183cc4",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-06T12:54:50Z",
+      "side": 1,
+      "message": "I think this is a more general problem that is outside of the scope of this CL, see for instance PrepareStackTransfers, which converts the input register code to a LiftoffRegister without checking that it is a cache register.\nI guess all of our call descriptors use cache registers which is why it was not caught by any tests, but I haven\u0027t looked into how linkage works exactly.",
+      "parentUuid": "7e13cf6e_398fe8ea",
+      "revId": "f12bc59aa1ba38e2751c7d1835174e54c39736b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a66ccaed_620e75a6",
         "filename": "src/wasm/baseline/liftoff-assembler.cc",
         "patchSetId": 2
