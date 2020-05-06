@@ -198,6 +198,24 @@
     },
     {
       "key": {
+        "uuid": "e847d60c_ba4e1599",
+        "filename": "src/compiler/js-intrinsic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-06T13:19:46Z",
+      "side": 1,
+      "message": "That would add a cost to every context, while we only care about the module for very few.",
+      "parentUuid": "0c613ecc_4b11f424",
+      "revId": "11e07d3857b5395b0ecf3ec5c0b729352dead125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9849cb2_79e42292",
         "filename": "src/compiler/js-intrinsic-lowering.cc",
         "patchSetId": 2
