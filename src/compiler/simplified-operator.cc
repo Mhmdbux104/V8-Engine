@@ -1286,8 +1286,8 @@ const Operator* SimplifiedOperatorBuilder::AssertType(Type type) {
 
 const Operator* SimplifiedOperatorBuilder::FastApiCall(
     const CFunctionInfo* signature, FeedbackSource const& feedback) {
-  // function, c args
-  int value_input_count = signature->ArgumentCount() + 1;
+  // function, c args, out_exception
+  int value_input_count = signature->ArgumentCount() + 2;
   return new (zone()) Operator1<FastApiCallParameters>(
       IrOpcode::kFastApiCall, Operator::kNoThrow, "FastApiCall",
       value_input_count, 1, 1, 1, 1, 0,

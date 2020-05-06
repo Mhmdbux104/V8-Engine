@@ -27012,10 +27012,12 @@ struct ApiNumberChecker {
 
   explicit ApiNumberChecker(T value) {}
 
-  static void CheckArgFast(ApiNumberChecker<T>* receiver, T argument) {
+  static void CheckArgFast(ApiNumberChecker<T>* receiver, T argument,
+                           int* has_exception) {
     CHECK_NE(receiver, nullptr);
     receiver->result = kFastCalled;
     receiver->fast_value = argument;
+    printf("Has exception: %p\n", has_exception);
   }
 
   static void CheckArgSlow(const v8::FunctionCallbackInfo<v8::Value>& info) {
@@ -27168,6 +27170,14 @@ void CallWithMoreArguments() {
 namespace v8 {
 template <typename T>
 class WrapperTraits<ApiNumberChecker<T>> {
+ public:
+  static const void* GetTypeInfo() {
+    static const int tag = 0;
+    return reinterpret_cast<const void*>(&tag);
+  }
+};
+template <>
+class WrapperTraits<int> {
  public:
   static const void* GetTypeInfo() {
     static const int tag = 0;
