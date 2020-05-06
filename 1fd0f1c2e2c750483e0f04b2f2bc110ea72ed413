@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3b9e5ea_48a81251",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-06T15:34:38Z",
+      "side": 0,
+      "message": "I think we should keep this until we implement proper handling of pointer on stack in marking.\nThe current prototype uses the objects_ vector as a temporary solution and I think proper stack scanning should be a separate CL.",
+      "range": {
+        "startLine": 119,
+        "startChar": 33,
+        "endLine": 119,
+        "endChar": 41
+      },
+      "revId": "1fd0f1c2e2c750483e0f04b2f2bc110ea72ed413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

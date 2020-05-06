@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "34bcd97f_8fab7234",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-06T15:34:38Z",
+      "side": 1,
+      "message": "We should have comment on ObjectStartBitmap that states the bitmap contains allocated objects and freelist entries but not LAB.",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 15
+      },
+      "revId": "deffde50bf74c733b1a6361a28af0f4a4d74ffdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6f51243_763ae716",
         "filename": "src/heap/cppgc/object-start-bitmap.h",
         "patchSetId": 5
