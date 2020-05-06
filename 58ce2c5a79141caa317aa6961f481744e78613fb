@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3ac0375_a4e7d370",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-06T14:06:37Z",
+      "side": 1,
+      "message": "Just reuse `WriteValueType` (see line 409).",
+      "range": {
+        "startLine": 527,
+        "startChar": 6,
+        "endLine": 527,
+        "endChar": 40
+      },
+      "revId": "58ce2c5a79141caa317aa6961f481744e78613fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24645e18_e8ee82c4",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-06T14:06:37Z",
+      "side": 1,
+      "message": "nit: All comments should have trailing punctuation, please.",
+      "range": {
+        "startLine": 47,
+        "startChar": 34,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "58ce2c5a79141caa317aa6961f481744e78613fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
