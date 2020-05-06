@@ -109,6 +109,24 @@
     },
     {
       "key": {
+        "uuid": "b8a6419c_ea6319bb",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-06T13:02:53Z",
+      "side": 1,
+      "message": "Right, comparing liftoff-assembler-defs.h and wasm-linkage.h, it seems to be the case that all linkage registers are also cache registers, on all platforms.\nI am pretty sure that this was not the case when I implemented Liftoff in 2018.\n\nIn this case though, I would say we should remove all code for handling non-cache linkage registers, since this code is dead and untested.",
+      "parentUuid": "216eec73_68183cc4",
+      "revId": "f12bc59aa1ba38e2751c7d1835174e54c39736b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a66ccaed_620e75a6",
         "filename": "src/wasm/baseline/liftoff-assembler.cc",
         "patchSetId": 2
