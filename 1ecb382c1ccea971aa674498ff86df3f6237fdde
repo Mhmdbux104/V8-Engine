@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4332c458_11da38db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-05-06T11:55:49Z",
+      "side": 1,
+      "message": "Is this an excessive amount? What happens if mksnapshot is run with --trace-turbo? Is it OK run-time wise? \n\nIn the past we used a separate flag that had be used to turn on recording such data, because often it is not required and just slows down everything (if that is possible here I would prefer it).",
+      "range": {
+        "startLine": 11,
+        "startChar": 12,
+        "endLine": 12,
+        "endChar": 15
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86dacf74_cf572573",
+        "filename": "tools/turbolizer/src/range-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-05-06T11:55:49Z",
+      "side": 1,
+      "message": "nit: 2020?",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 18
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c654cf1e_9573c6cd",
+        "filename": "tools/turbolizer/turbo-visualizer-ranges.css",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-05-06T11:55:49Z",
+      "side": 1,
+      "message": "I realize the other file doesn\u0027t have a header, but this one should need one.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 5
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
