@@ -28,14 +28,14 @@ class TestWithHeap : public TestWithPlatform {
   TestWithHeap();
 
   void PreciseGC() {
-    internal::Heap::From(GetHeap())->CollectGarbage(
-        {internal::Heap::GCConfig::StackState::kEmpty});
+    heap_->ForceGarbageCollectionSlow("TestWithHeap", "Testing",
+                                      Heap::StackState::kEmpty);
   }
 
   Heap* GetHeap() const { return heap_.get(); }
 
  private:
-  std::unique_ptr<cppgc::Heap> heap_;
+  std::shared_ptr<cppgc::Heap> heap_;
 };
 
 // Restrictive test fixture that supports allocation but will make sure no
