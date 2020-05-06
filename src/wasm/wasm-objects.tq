@@ -106,3 +106,8 @@ extern class AsmWasmData extends Struct {
 @generateCppClass
 extern class WasmStruct extends HeapObject {
 }
+
+@generateCppClass
+extern class WasmArray extends HeapObject {
+  length: uint32;
+}
