@@ -17,6 +17,12 @@ namespace runtime {
   extern runtime WasmStackGuard(Context): JSAny;
   extern runtime ThrowWasmStackOverflow(Context): JSAny;
   extern runtime WasmTraceMemory(Context, Smi): JSAny;
+  extern runtime WasmAtomicNotify(Context, WasmInstanceObject, Number, Number):
+      Smi;
+  extern runtime WasmI32AtomicWait(
+      Context, WasmInstanceObject, Number, Number, BigInt): Smi;
+  extern runtime WasmI64AtomicWait(
+      Context, WasmInstanceObject, Number, BigInt, BigInt): Smi;
 }
 
 namespace wasm {
@@ -33,6 +39,8 @@ namespace wasm {
   extern macro WasmBuiltinsAssembler::LoadTablesFromInstance(
       WasmInstanceObject): FixedArray;
   extern macro WasmBuiltinsAssembler::LoadExternalFunctionsFromInstance(
+      WasmInstanceObject): FixedArray;
+  extern macro WasmBuiltinsAssembler::LoadManagedObjectMapsFromInstance(
       WasmInstanceObject): FixedArray;
 
   macro LoadContextFromFrame(): NativeContext {
@@ -166,6 +174,49 @@ namespace wasm {
   builtin WasmAllocateJSArray(implicit context: Context)(size: Smi): JSArray {
     const map: Map = GetFastPackedElementsJSArrayMap();
     return AllocateJSArray(ElementsKind::PACKED_ELEMENTS, map, size, size);
+  }
+
+  builtin WasmAllocateStruct(mapIndex: Smi): JSAny {
+    const instance: WasmInstanceObject = LoadInstanceFromFrame();
+    const maps: FixedArray = LoadManagedObjectMapsFromInstance(instance);
+    const map: Map = %RawDownCast<Map>(LoadFixedArrayElement(maps, mapIndex));
+    return AllocateJSObjectFromMap(map);
+  }
+
+  builtin WasmAtomicNotify(address: uint32, count: uint32): uint32 {
+    const instance: WasmInstanceObject = LoadInstanceFromFrame();
+    const result: Smi = runtime::WasmAtomicNotify(
+        LoadContextFromInstance(instance), instance,
+        ChangeUint32ToTagged(address), ChangeUint32ToTagged(count));
+    return Unsigned(SmiToInt32(result));
+  }
+
+  builtin WasmI32AtomicWait64(
+      address: uint32, expectedValue: int32, timeout: uintptr): uint32 {
+    if constexpr (Is64()) {
+      const instance: WasmInstanceObject = LoadInstanceFromFrame();
+      const result: Smi = runtime::WasmI32AtomicWait(
+          LoadContextFromInstance(instance), instance,
+          ChangeUint32ToTagged(address), ChangeInt32ToTagged(expectedValue),
+          BigIntFromUint64(timeout));
+      return Unsigned(SmiToInt32(result));
+    } else {
+      unreachable;
+    }
+  }
+
+  builtin WasmI64AtomicWait64(
+      address: uint32, expectedValue: uintptr, timeout: uintptr): uint32 {
+    if constexpr (Is64()) {
+      const instance: WasmInstanceObject = LoadInstanceFromFrame();
+      const result: Smi = runtime::WasmI64AtomicWait(
+          LoadContextFromInstance(instance), instance,
+          ChangeUint32ToTagged(address), BigIntFromUint64(expectedValue),
+          BigIntFromUint64(timeout));
+      return Unsigned(SmiToInt32(result));
+    } else {
+      unreachable;
+    }
   }
 
   // Trap builtins.
