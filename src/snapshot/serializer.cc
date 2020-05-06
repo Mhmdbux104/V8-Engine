@@ -572,6 +572,8 @@ SnapshotSpace GetSnapshotSpace(HeapObject object) {
     // Young generation large objects are tenured.
     if (heap_space == NEW_LO_SPACE) {
       return SnapshotSpace::kLargeObject;
+    } else if (heap_space == NEW_SPACE) {
+      return SnapshotSpace::kOld;
     } else {
       return static_cast<SnapshotSpace>(heap_space);
     }
