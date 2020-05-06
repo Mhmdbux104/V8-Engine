@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7391fe54_7f82b8dc",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2309,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2020-05-06T11:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "920def4c_75307c5a",
+      "revId": "96f81fa6a8b5bb044bed0bc3371ad1088c818fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d8dc471_b7a80699",
         "filename": "src/objects/ordered-hash-table.cc",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2020-05-05T09:16:45Z",
       "side": 1,
       "message": "Please use kEntrySize constants instead of 1 here and 2 below.",
+      "revId": "96f81fa6a8b5bb044bed0bc3371ad1088c818fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc8df1d7_90016dc8",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2020-05-06T11:49:30Z",
+      "side": 1,
+      "message": "It looks like OrderedHashSet::kEntrySize is actually 2, because of this:\n\nhttps://github.com/v8/v8/blob/cf9eba0e3d573e9eb7c811f91f61447dc7208fd6/src/objects/ordered-hash-table.h#L140 \n\nSo I used kEntrySize - 1 instead.",
+      "parentUuid": "6d8dc471_b7a80699",
       "revId": "96f81fa6a8b5bb044bed0bc3371ad1088c818fe0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7da3cca9_84a9e158",
+        "filename": "src/snapshot/context-deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2020-05-06T11:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beac27e9_1cf2861e",
+      "revId": "96f81fa6a8b5bb044bed0bc3371ad1088c818fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98bff8d7_8efb2956",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "96f81fa6a8b5bb044bed0bc3371ad1088c818fe0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e005fd50_e894729a",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2020-05-06T11:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98bff8d7_8efb2956",
+      "revId": "96f81fa6a8b5bb044bed0bc3371ad1088c818fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "520bb6ed_5c79c080",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2020-05-06T11:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13d81d4c_d811b341",
+      "revId": "96f81fa6a8b5bb044bed0bc3371ad1088c818fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccc9623a_2700539a",
         "filename": "src/snapshot/deserializer.h",
         "patchSetId": 4
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "a7daba70_5d992800",
+        "filename": "src/snapshot/deserializer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2020-05-06T11:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccc9623a_2700539a",
+      "revId": "96f81fa6a8b5bb044bed0bc3371ad1088c818fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c709851_d1e98277",
         "filename": "test/cctest/test-serialize.cc",
         "patchSetId": 4
@@ -118,6 +226,24 @@
       "revId": "96f81fa6a8b5bb044bed0bc3371ad1088c818fe0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa5de635_bf21ef19",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3791,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2020-05-06T11:49:30Z",
+      "side": 1,
+      "message": "Updated to \"Check that rehashing has been performed.\"",
+      "parentUuid": "4c709851_d1e98277",
+      "revId": "96f81fa6a8b5bb044bed0bc3371ad1088c818fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
