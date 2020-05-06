@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "30fe0c49_63c3176c",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-05-06T07:29:35Z",
+      "side": 1,
+      "message": "Compromise:\n\n// Create internal SharedFunctionInfos.\n\n// Async generators:",
+      "parentUuid": "858b6829_f092b632",
+      "revId": "04ca0e80254cdd92e09339de5c75e9c3fc2dbeab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "120e57e5_c4638089",
         "filename": "src/heap/setup-heap-internal.cc",
         "patchSetId": 3
