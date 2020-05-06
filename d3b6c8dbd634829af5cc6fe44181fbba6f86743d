@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "75b78979_9c0469fa",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-06T09:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61076c0c_7e98fb62",
+      "revId": "d3b6c8dbd634829af5cc6fe44181fbba6f86743d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8b5aee3_9e395ca6",
         "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "d3b6c8dbd634829af5cc6fe44181fbba6f86743d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8702b80_3dbd03c8",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-06T09:32:53Z",
+      "side": 1,
+      "message": "Done.\n\nI did not factor out the code. I don\u0027t think it\u0027s worth it. I remembered this comment incorrectly though and factored out the implementation of I64AtomicCompareExchange.",
+      "parentUuid": "d8b5aee3_9e395ca6",
+      "revId": "d3b6c8dbd634829af5cc6fe44181fbba6f86743d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
