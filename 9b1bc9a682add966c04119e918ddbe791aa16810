@@ -16,6 +16,24 @@
       "revId": "9b1bc9a682add966c04119e918ddbe791aa16810",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71074677_c8ec6c0d",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-06T12:19:43Z",
+      "side": 1,
+      "message": "See the other comment. I will turn this into a function that just shifts the code, so that we can check whether the code is a cache register or not before converting to a LiftoffRegister.",
+      "parentUuid": "45557c43_fae514d1",
+      "revId": "9b1bc9a682add966c04119e918ddbe791aa16810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
