@@ -16,6 +16,24 @@
       "revId": "4da400a2791f31d56b81aba5fd5017abac45ba9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60dbe90c_c14f2025",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-05-06T16:18:41Z",
+      "side": 1,
+      "message": "Yes, if we\u0027d forget that one too, the sanity check just raises a syntax error. But on the other hand, then no fuzz tests would work, since they all use some natives.\n\nThis is just to prevent bug flooding caused by clusterfuzz when only this particular flag is forgotten and then multiple bugs with different hashes are found, which would be the case with GetOptimizationStatus in particular, since it\u0027s widely used and gives different results in the configs (turbofan vs. ignition) we compare.\n\nBesides \"forgetting\" I could also imagine somebody renaming the flag at some point and not updating foozzie.",
+      "parentUuid": "7f583854_71c4cc00",
+      "revId": "4da400a2791f31d56b81aba5fd5017abac45ba9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
