@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "d1ddabe7_5ae81fdd",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-06T16:46:33Z",
+      "side": 1,
+      "message": "Decided offline to leave marker as a dynamic allocation for now.",
+      "parentUuid": "0ab00646_a2f5f177",
+      "range": {
+        "startLine": 81,
+        "startChar": 10,
+        "endLine": 81,
+        "endChar": 15
+      },
+      "revId": "94f06842db416304c85ae9ee69248a3b03d6d192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bb65bd0_005104a3",
         "filename": "src/heap/cppgc/marker.cc",
         "patchSetId": 6
@@ -141,6 +165,30 @@
       "revId": "94f06842db416304c85ae9ee69248a3b03d6d192",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce210a99_373995ad",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-06T16:46:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41f9e051_7414ffa6",
+      "range": {
+        "startLine": 75,
+        "startChar": 20,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "94f06842db416304c85ae9ee69248a3b03d6d192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -333,6 +381,30 @@
     },
     {
       "key": {
+        "uuid": "c4b4cd9b_10485727",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-06T16:46:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84246f23_91d746ff",
+      "range": {
+        "startLine": 95,
+        "startChar": 42,
+        "endLine": 95,
+        "endChar": 62
+      },
+      "revId": "94f06842db416304c85ae9ee69248a3b03d6d192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28085082_294f946b",
         "filename": "src/heap/cppgc/marking-visitor.cc",
         "patchSetId": 6
@@ -472,6 +544,30 @@
       "revId": "94f06842db416304c85ae9ee69248a3b03d6d192",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53c112b0_82e567de",
+        "filename": "src/heap/cppgc/marking-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-06T16:46:33Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s what we have above as a temporary solution (or at least that\u0027s what the loop above was meant to be).",
+      "parentUuid": "798f434c_19128cef",
+      "range": {
+        "startLine": 123,
+        "startChar": 37,
+        "endLine": 123,
+        "endChar": 42
+      },
+      "revId": "94f06842db416304c85ae9ee69248a3b03d6d192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
