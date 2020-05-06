@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd4e01ce_8a3d6cc5",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-05-06T10:07:46Z",
+      "side": 1,
+      "message": "I am not sure what we decided on this, but just disabled inferring maps and only rely on feedback maps here. I think without inlining it shouldn\u0027t impact performance much. Let\u0027s see.",
+      "revId": "0652baae8f2c95060501a88b049ac8782b0eebcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "038f738b_c9a30c0e",
+        "filename": "src/compiler/property-access-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-05-06T10:07:46Z",
+      "side": 1,
+      "message": "It is crashing with this change and the below machine_type change. Looking into it still.",
+      "revId": "0652baae8f2c95060501a88b049ac8782b0eebcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
