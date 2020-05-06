@@ -872,6 +872,7 @@ class SourceTextModuleRef : public HeapObjectRef {
   void Serialize();
 
   base::Optional<CellRef> GetCell(int cell_index) const;
+  base::Optional<ObjectRef> GetImportMeta() const;
 };
 
 class TemplateObjectDescriptionRef : public HeapObjectRef {

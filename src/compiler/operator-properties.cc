@@ -74,6 +74,7 @@ bool OperatorProperties::NeedsExactContext(const Operator* op) {
     case IrOpcode::kJSDebugger:
     case IrOpcode::kJSDeleteProperty:
     case IrOpcode::kJSGeneratorStore:
+    case IrOpcode::kJSGetImportMeta:
     case IrOpcode::kJSHasProperty:
     case IrOpcode::kJSHasContextExtension:
     case IrOpcode::kJSLoadContext:
