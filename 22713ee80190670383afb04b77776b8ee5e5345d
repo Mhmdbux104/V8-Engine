@@ -22,6 +22,30 @@
       "revId": "22713ee80190670383afb04b77776b8ee5e5345d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "823ca60d_68518e15",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-06T21:56:29Z",
+      "side": 1,
+      "message": "I\u0027d like to have a single StackState type if possible. We have translations in Blink and they are verbose without getting any benefit.\n\nWe don\u0027t \"need\" kUnknown but for the implementation we anyways just special case kEmpty.",
+      "parentUuid": "47875067_4f60f745",
+      "range": {
+        "startLine": 62,
+        "startChar": 52,
+        "endLine": 62,
+        "endChar": 59
+      },
+      "revId": "22713ee80190670383afb04b77776b8ee5e5345d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
