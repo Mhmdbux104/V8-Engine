@@ -45,6 +45,30 @@
       "revId": "8aa7a464da76571b52f97836f2eb8325efe39bd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2fc6727_513405b7",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-06T19:50:57Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "edcad082_9400a9be",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 28
+      },
+      "revId": "8aa7a464da76571b52f97836f2eb8325efe39bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
