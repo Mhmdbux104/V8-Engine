@@ -254,6 +254,30 @@
     },
     {
       "key": {
+        "uuid": "c9dee9d8_c971ab4b",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-06T10:33:43Z",
+      "side": 1,
+      "message": "I understand the idea. I was not sure how the current code for this in Blink looks like.",
+      "parentUuid": "5311d0c1_672b5692",
+      "range": {
+        "startLine": 44,
+        "startChar": 42,
+        "endLine": 44,
+        "endChar": 45
+      },
+      "revId": "42980353296e8239f637d14fd82e48771a9edcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d03a0357_43b7881f",
         "filename": "test/unittests/heap/cppgc/object-start-bitmap_unittest.cc",
         "patchSetId": 2
