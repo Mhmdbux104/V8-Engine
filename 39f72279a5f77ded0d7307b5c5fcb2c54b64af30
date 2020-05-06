@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3864253a_f0e8aecc",
+        "filename": "src/inspector/search-util.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-05-06T18:10:49Z",
+      "side": 0,
+      "message": "The bug is in this logical and. If the expected position for the equal sign is out of bound, we simply fall through instead of continuing the while-loop.",
+      "range": {
+        "startLine": 39,
+        "startChar": 30,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "39f72279a5f77ded0d7307b5c5fcb2c54b64af30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
