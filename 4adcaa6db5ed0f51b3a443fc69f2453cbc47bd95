@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05577209_7f08c74d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-05-06T00:01:29Z",
+      "side": 1,
+      "message": "I\u0027ve figured what was the problem (apart from improvements in general error handling).\n\nI think what you expected is:\n  including `v8_linux64_perfetto_dbg_ng_triggered` implies transitively including every builder it triggers\n\nwhat CQ expected:\n  you must include everything you need.\n\nIt\u0027s sadly non-trivial to do what you expect, but i\u0027ll poke at it for 10 minutes.",
+      "revId": "4adcaa6db5ed0f51b3a443fc69f2453cbc47bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
