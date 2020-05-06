@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "da303119_b21906e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-06T14:31:48Z",
+      "side": 1,
+      "message": "remove dot",
+      "range": {
+        "startLine": 7,
+        "startChar": 47,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6fe97ad_cbc16d6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-06T14:31:48Z",
+      "side": 1,
+      "message": "Line between title and this sentence",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 0
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4332c458_11da38db",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -18,6 +64,52 @@
         "startChar": 12,
         "endLine": 12,
         "endChar": 15
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a760a5b_6fff1f4e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-06T14:31:48Z",
+      "side": 1,
+      "message": "Is it a life time position? or a lifetime position?",
+      "range": {
+        "startLine": 20,
+        "startChar": 35,
+        "endLine": 20,
+        "endChar": 51
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c812cb2_6fa20feb",
+        "filename": "src/compiler/graph-visualizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-06T14:31:48Z",
+      "side": 1,
+      "message": "We are doing this three times with three different ranges. Can we encapsulate it in PrintTopLevelRanges or similar?",
+      "range": {
+        "startLine": 1036,
+        "startChar": 0,
+        "endLine": 1042,
+        "endChar": 3
       },
       "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
