@@ -45,6 +45,30 @@
       "revId": "1fd0f1c2e2c750483e0f04b2f2bc110ea72ed413",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f4968e3_3c8951b9",
+        "filename": "test/unittests/heap/cppgc/heap-page_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-06T15:44:25Z",
+      "side": 1,
+      "message": "This is needed as a leeway because the last object may not fit in the page and memory will be put in wasted freelist entry (this was a problem when I changed NormalPage layout by adding ObjectStartBitmap)",
+      "parentUuid": "154a588b_c0300737",
+      "range": {
+        "startLine": 107,
+        "startChar": 6,
+        "endLine": 107,
+        "endChar": 28
+      },
+      "revId": "1fd0f1c2e2c750483e0f04b2f2bc110ea72ed413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
