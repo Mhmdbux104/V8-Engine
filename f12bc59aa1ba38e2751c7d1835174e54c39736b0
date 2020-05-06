@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "8da627f6_bbf0762f",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-06T09:28:35Z",
+      "side": 1,
+      "message": "I made the register pair construction easier to follow, plus some minor improvements and comments.",
+      "parentUuid": "a66ccaed_620e75a6",
+      "range": {
+        "startLine": 810,
+        "startChar": 23,
+        "endLine": 810,
+        "endChar": 33
+      },
+      "revId": "f12bc59aa1ba38e2751c7d1835174e54c39736b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34b3492c_5b500010",
         "filename": "src/wasm/baseline/liftoff-assembler.cc",
         "patchSetId": 2
@@ -83,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "7afa04a1_c27afd6b",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-06T09:28:35Z",
+      "side": 1,
+      "message": "Oh, good catch, that should be IsCallerFrameSlot. This caused the \"if\" branch to not be executed, which is still correct but less efficient.\nAnd the \"if\" branch actually uncovered some minor issue with half stack slots, see the changes in liftoff-assembler-ia32.h and liftoff-assembler-arm.h.",
+      "parentUuid": "34b3492c_5b500010",
+      "range": {
+        "startLine": 823,
+        "startChar": 13,
+        "endLine": 823,
+        "endChar": 30
+      },
+      "revId": "f12bc59aa1ba38e2751c7d1835174e54c39736b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91beaa73_5e72daa7",
         "filename": "src/wasm/baseline/liftoff-assembler.h",
         "patchSetId": 2
@@ -103,6 +151,30 @@
       "revId": "f12bc59aa1ba38e2751c7d1835174e54c39736b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "731fac5e_22e892c5",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-06T09:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91beaa73_5e72daa7",
+      "range": {
+        "startLine": 318,
+        "startChar": 9,
+        "endLine": 318,
+        "endChar": 16
+      },
+      "revId": "f12bc59aa1ba38e2751c7d1835174e54c39736b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -176,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "bd26b71e_0d8f0135",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-06T09:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a6ccb36_b4727096",
+      "range": {
+        "startLine": 195,
+        "startChar": 6,
+        "endLine": 195,
+        "endChar": 17
+      },
+      "revId": "f12bc59aa1ba38e2751c7d1835174e54c39736b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "541d9ff2_80683416",
         "filename": "src/wasm/baseline/liftoff-register.h",
         "patchSetId": 2
@@ -196,6 +292,30 @@
       "revId": "f12bc59aa1ba38e2751c7d1835174e54c39736b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d451c35_8961c7e8",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-06T09:28:35Z",
+      "side": 1,
+      "message": "I changed it too for consistency with the other line.",
+      "parentUuid": "541d9ff2_80683416",
+      "range": {
+        "startLine": 201,
+        "startChar": 6,
+        "endLine": 201,
+        "endChar": 17
+      },
+      "revId": "f12bc59aa1ba38e2751c7d1835174e54c39736b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
