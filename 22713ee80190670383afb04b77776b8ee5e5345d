@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47875067_4f60f745",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-06T21:09:31Z",
+      "side": 1,
+      "message": "I understand why kUnknown would be useful for users, but do we need it in the internal heap? kUnknown should be treated as kNonEmpty, so I suggest just having a small translation layer that maps the public StackState to the internal one we had before this CL.",
+      "range": {
+        "startLine": 62,
+        "startChar": 52,
+        "endLine": 62,
+        "endChar": 59
+      },
+      "revId": "22713ee80190670383afb04b77776b8ee5e5345d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
