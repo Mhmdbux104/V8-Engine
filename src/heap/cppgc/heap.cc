@@ -15,8 +15,13 @@
 
 namespace cppgc {
 
-std::unique_ptr<Heap> Heap::Create() {
-  return std::make_unique<internal::Heap>();
+std::shared_ptr<Heap> Heap::Create() {
+  return std::make_shared<internal::Heap>();
+}
+
+void Heap::ForceGarbageCollectionSlow(const char* source, const char* reason,
+                                      Heap::StackState stack_state) {
+  internal::Heap::From(this)->CollectGarbage({stack_state});
 }
 
 namespace internal {
