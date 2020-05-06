@@ -1053,7 +1053,11 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
 
   // Either infer maps from the graph or use the feedback.
   ZoneVector<Handle<Map>> receiver_maps(zone());
-  if (!InferReceiverMaps(receiver, effect, &receiver_maps)) {
+  // TODO(turboprop): Only use the information from the feedback maps. Don't
+  // infer the information from earlier nodes in the map. This is more stricter
+  // than required. We could relax this and try to not use this information only
+  // for data field accesses.
+  if (FLAG_turboprop || !InferReceiverMaps(receiver, effect, &receiver_maps)) {
     receiver_maps = feedback.maps();
   }
   RemoveImpossibleReceiverMaps(receiver, &receiver_maps);
@@ -1524,7 +1528,7 @@ JSNativeContextSpecialization::TryRefineElementAccessFeedback(
   AccessMode access_mode = feedback.keyed_mode().access_mode();
   bool use_inference =
       access_mode == AccessMode::kLoad || access_mode == AccessMode::kHas;
-  if (!use_inference) return feedback;
+  if (FLAG_turboprop || !use_inference) return feedback;
 
   ZoneVector<Handle<Map>> inferred_maps(zone());
   if (!InferReceiverMaps(receiver, effect, &inferred_maps)) return feedback;
