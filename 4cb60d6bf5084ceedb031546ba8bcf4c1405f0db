@@ -129,6 +129,30 @@
       "revId": "4cb60d6bf5084ceedb031546ba8bcf4c1405f0db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a57a6488_c15e619c",
+        "filename": "src/d8/d8-platforms.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-06T07:59:53Z",
+      "side": 1,
+      "message": "I agree that we should not spend too much time on this naming issue. And I agree that the code in d8.cc reads nice. But it is also highly misleading, since the reader thinks that we pass a task queue, where we actually pass an isolate pointer. That\u0027s why I proposed to put \"Isolate\" somewhere in the name.",
+      "parentUuid": "351993a3_0a2ee66a",
+      "range": {
+        "startLine": 49,
+        "startChar": 28,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "4cb60d6bf5084ceedb031546ba8bcf4c1405f0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
