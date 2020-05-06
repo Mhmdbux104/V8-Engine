@@ -22,6 +22,30 @@
       "revId": "961c21b1ca0ebebf2f02564b6a1a440ef00b9bd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60e5e2d0_2f4a0602",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 11357,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-06T20:00:49Z",
+      "side": 1,
+      "message": "Nice catch! Thank you, Michael!\nIn the mean time we should #ifdef V8_HEAP_SANDBOX this call and pass nullptr instead of isolate otherwise.",
+      "parentUuid": "eba612e9_eda6a374",
+      "range": {
+        "startLine": 11357,
+        "startChar": 18,
+        "endLine": 11357,
+        "endChar": 53
+      },
+      "revId": "961c21b1ca0ebebf2f02564b6a1a440ef00b9bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
