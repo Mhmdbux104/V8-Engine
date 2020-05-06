@@ -16,6 +16,24 @@
       "revId": "4adcaa6db5ed0f51b3a443fc69f2453cbc47bd95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7b2e9c6_308706fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-05-06T00:38:17Z",
+      "side": 1,
+      "message": "it was actually trivial, though it took me 30 minutes: https://chrome-internal-review.googlesource.com/c/infra/infra_internal/+/2967516",
+      "parentUuid": "05577209_7f08c74d",
+      "revId": "4adcaa6db5ed0f51b3a443fc69f2453cbc47bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
