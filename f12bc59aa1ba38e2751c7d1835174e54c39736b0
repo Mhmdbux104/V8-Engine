@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "7e13cf6e_398fe8ea",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-06T12:21:54Z",
+      "side": 1,
+      "message": "Hm, that makes we wonder again whether we have enough test coverage here. If such bugs are not found by current tests, can we add new ones?",
+      "parentUuid": "ad6cf4e2_76f20dc8",
+      "revId": "f12bc59aa1ba38e2751c7d1835174e54c39736b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a66ccaed_620e75a6",
         "filename": "src/wasm/baseline/liftoff-assembler.cc",
         "patchSetId": 2
