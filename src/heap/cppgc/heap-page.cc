@@ -2,15 +2,17 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include <algorithm>
-
 #include "src/heap/cppgc/heap-page.h"
+
+#include <algorithm>
 
 #include "include/cppgc/internal/api-constants.h"
 #include "src/base/logging.h"
 #include "src/heap/cppgc/globals.h"
 #include "src/heap/cppgc/heap-space.h"
 #include "src/heap/cppgc/heap.h"
+#include "src/heap/cppgc/object-start-bitmap-inl.h"
+#include "src/heap/cppgc/object-start-bitmap.h"
 #include "src/heap/cppgc/page-memory.h"
 #include "src/heap/cppgc/raw-heap.h"
 
@@ -59,8 +61,7 @@ NormalPage* NormalPage::Create(NormalPageSpace* space) {
   void* memory = heap->page_backend()->AllocateNormalPageMemory(space->index());
   auto* normal_page = new (memory) NormalPage(heap, space);
   space->AddPage(normal_page);
-  space->free_list().Add(
-      {normal_page->PayloadStart(), normal_page->PayloadSize()});
+  space->AddToFreeList(normal_page->PayloadStart(), normal_page->PayloadSize());
   return normal_page;
 }
 
@@ -76,7 +77,8 @@ void NormalPage::Destroy(NormalPage* page) {
 }
 
 NormalPage::NormalPage(Heap* heap, BaseSpace* space)
-    : BasePage(heap, space, PageType::kNormal) {
+    : BasePage(heap, space, PageType::kNormal),
+      object_start_bitmap_(PayloadStart()) {
   DCHECK_LT(kLargeObjectSizeThreshold,
             static_cast<size_t>(PayloadEnd() - PayloadStart()));
 }

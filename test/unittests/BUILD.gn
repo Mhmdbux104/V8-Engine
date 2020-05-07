@@ -55,6 +55,7 @@ v8_source_set("cppgc_unittests_sources") {
     "heap/cppgc/marker_unittest.cc",
     "heap/cppgc/marking-visitor_unittest.cc",
     "heap/cppgc/member_unittests.cc",
+    "heap/cppgc/object-start-bitmap_unittest.cc",
     "heap/cppgc/page-memory_unittest.cc",
     "heap/cppgc/persistent_unittests.cc",
     "heap/cppgc/prefinalizer_unittests.cc",

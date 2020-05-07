@@ -6,6 +6,7 @@
 #define V8_HEAP_CPPGC_HEAP_OBJECT_HEADER_H_
 
 #include <stdint.h>
+
 #include <atomic>
 
 #include "include/cppgc/internal/gc-info.h"
@@ -51,6 +52,11 @@ class HeapObjectHeader {
 
   inline static HeapObjectHeader& FromPayload(void* address);
   inline static const HeapObjectHeader& FromPayload(const void* address);
+
+  template <AccessMode mode = AccessMode::kNonAtomic>
+  inline static HeapObjectHeader& FromInnerAddress(void* address);
+  template <AccessMode mode = AccessMode::kNonAtomic>
+  inline static const HeapObjectHeader& FromInnerAddress(const void* address);
 
   inline HeapObjectHeader(size_t size, GCInfoIndex gc_info_index);
 
