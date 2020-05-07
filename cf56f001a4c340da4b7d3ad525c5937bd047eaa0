@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54efa8e7_619809a2",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-05-07T15:11:43Z",
+      "side": 1,
+      "message": "Instead of returning we could also break here and give local_tracer-\u003eTrace a chance to run for a short time (e.g. 10% of the expected_duration_ms).\n\nSo that it can kick off Oilpan concurrent markers if needed.",
+      "range": {
+        "startLine": 723,
+        "startChar": 10,
+        "endLine": 723,
+        "endChar": 48
+      },
+      "revId": "cf56f001a4c340da4b7d3ad525c5937bd047eaa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
