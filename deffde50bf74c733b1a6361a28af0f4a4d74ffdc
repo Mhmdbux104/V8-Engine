@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "17c823b9_89639862",
+        "filename": "src/heap/cppgc/heap-space.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-07T21:16:16Z",
+      "side": 1,
+      "message": "Thanks for noting that",
+      "parentUuid": "e087d71c_8f602982",
+      "range": {
+        "startLine": 43,
+        "startChar": 15,
+        "endLine": 43,
+        "endChar": 18
+      },
+      "revId": "deffde50bf74c733b1a6361a28af0f4a4d74ffdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34bcd97f_8fab7234",
         "filename": "src/heap/cppgc/object-allocator.cc",
         "patchSetId": 5
@@ -94,6 +118,54 @@
     },
     {
       "key": {
+        "uuid": "0cdbef00_1916988a",
+        "filename": "src/heap/cppgc/object-start-bitmap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-07T21:16:16Z",
+      "side": 1,
+      "message": "That\u0027s an interesting idea. I haven\u0027t considered it, since I just copied over ObjectStartBitmap. I would prefer experimenting with this in a followup.",
+      "parentUuid": "d6f51243_763ae716",
+      "range": {
+        "startLine": 60,
+        "startChar": 45,
+        "endLine": 60,
+        "endChar": 52
+      },
+      "revId": "deffde50bf74c733b1a6361a28af0f4a4d74ffdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3acac28f_37d3ab2b",
+        "filename": "src/heap/cppgc/object-start-bitmap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-07T21:16:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25cbee68_aa0943d4",
+      "range": {
+        "startLine": 60,
+        "startChar": 26,
+        "endLine": 60,
+        "endChar": 35
+      },
+      "revId": "deffde50bf74c733b1a6361a28af0f4a4d74ffdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5069d10f_04b093d2",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 5
@@ -105,6 +177,30 @@
       "writtenOn": "2020-05-06T22:11:10Z",
       "side": 1,
       "message": "The verifier does not handle LABs (and doesn\u0027t need to) so this has to move below PrepareForSweepVisitor.\n\n(This should catch Ulan\u0027s comment where we missed on setting the bit.)",
+      "range": {
+        "startLine": 187,
+        "startChar": 4,
+        "endLine": 187,
+        "endChar": 29
+      },
+      "revId": "deffde50bf74c733b1a6361a28af0f4a4d74ffdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "813a3378_cd2f846e",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-07T21:16:16Z",
+      "side": 1,
+      "message": "The verifier handles LABs by skipping them while traversing (BasePage::iterator does this).\n\nIf it\u0027s moved below, the visitor will not work, since all the pages are moved out from Heap.",
+      "parentUuid": "5069d10f_04b093d2",
       "range": {
         "startLine": 187,
         "startChar": 4,
