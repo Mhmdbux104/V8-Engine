@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57369fe7_0c9bb271",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-07T11:59:21Z",
+      "side": 1,
+      "message": "drive-by cleanup",
+      "range": {
+        "startLine": 102,
+        "startChar": 7,
+        "endLine": 102,
+        "endChar": 25
+      },
+      "revId": "6443304959d3efc08be619a7af6685ba6dc21089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
