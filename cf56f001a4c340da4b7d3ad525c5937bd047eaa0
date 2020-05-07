@@ -46,6 +46,30 @@
       "revId": "cf56f001a4c340da4b7d3ad525c5937bd047eaa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecffbdac_e2421161",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-07T15:20:17Z",
+      "side": 1,
+      "message": "Done.\nThat\u0027s a real good idea. We don\u0027t actually need to give local_tracer any time. If the deadline is 0 it will immediately bail out of processing worklists and restart incremental/concurrent marking instead. Thanks.",
+      "parentUuid": "54efa8e7_619809a2",
+      "range": {
+        "startLine": 723,
+        "startChar": 10,
+        "endLine": 723,
+        "endChar": 48
+      },
+      "revId": "cf56f001a4c340da4b7d3ad525c5937bd047eaa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
