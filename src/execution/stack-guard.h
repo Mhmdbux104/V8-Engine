@@ -123,7 +123,7 @@ class V8_EXPORT_PRIVATE StackGuard final {
 
   class ThreadLocal final {
    public:
-    ThreadLocal() {}
+    ThreadLocal() = default;
 
     void Initialize(Isolate* isolate, const ExecutionAccess& lock);
 
@@ -144,8 +144,8 @@ class V8_EXPORT_PRIVATE StackGuard final {
 
     // jslimit_ and climit_ can be read without any lock.
     // Writing requires the ExecutionAccess lock.
-    base::AtomicWord jslimit_ = kIllegalLimit;
-    base::AtomicWord climit_ = kIllegalLimit;
+    base::AtomicWord jslimit_ = bit_cast<base::AtomicWord>(kIllegalLimit);
+    base::AtomicWord climit_ = bit_cast<base::AtomicWord>(kIllegalLimit);
 
     uintptr_t jslimit() {
       return bit_cast<uintptr_t>(base::Relaxed_Load(&jslimit_));
