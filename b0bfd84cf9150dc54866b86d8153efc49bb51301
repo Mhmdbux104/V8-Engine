@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "788f6176_0f93668b",
+        "filename": "src/builtins/ic.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-07T10:30:12Z",
+      "side": 1,
+      "message": "Tobias, this turned out to easier than `StrongToWeak(target) \u003d\u003d feedback`, I think there\u0027s still equality operator overloads missing. I also think the current way is slightly more readable.",
+      "revId": "b0bfd84cf9150dc54866b86d8153efc49bb51301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "200ae655_745a372f",
+        "filename": "src/builtins/ic.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-07T10:30:12Z",
+      "side": 1,
+      "message": "Also operator\u003d\u003d overloads possibly missing here and similar spots below.",
+      "revId": "b0bfd84cf9150dc54866b86d8153efc49bb51301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
