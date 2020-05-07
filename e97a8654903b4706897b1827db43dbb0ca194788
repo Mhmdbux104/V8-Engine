@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "693bcf12_2546d0ba",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-07T11:31:50Z",
+      "side": 1,
+      "message": "Please call this import_meta().",
+      "range": {
+        "startLine": 875,
+        "startChar": 28,
+        "endLine": 875,
+        "endChar": 41
+      },
+      "revId": "e97a8654903b4706897b1827db43dbb0ca194788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "279b0def_fd74b484",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-07T11:31:50Z",
+      "side": 1,
+      "message": "Instead of inspecting each extension slot, just check if the context is a module context by looking at its instance type.",
+      "revId": "e97a8654903b4706897b1827db43dbb0ca194788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fdbe92e_143ae843",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-07T11:31:50Z",
+      "side": 1,
+      "message": "1",
+      "range": {
+        "startLine": 239,
+        "startChar": 21,
+        "endLine": 239,
+        "endChar": 22
+      },
+      "revId": "e97a8654903b4706897b1827db43dbb0ca194788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94801d7d_3847c577",
         "filename": "src/compiler/js-generic-lowering.cc",
         "patchSetId": 3
@@ -13,6 +76,115 @@
       "writtenOn": "2020-05-06T20:38:48Z",
       "side": 1,
       "message": "this is failing the verifier saying it has 0 inputs when it expects 3, but ReplaceWithRuntimeCall inserts 3 inputs so I\u0027m not sure what the problem is...",
+      "revId": "e97a8654903b4706897b1827db43dbb0ca194788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "921ff4a5_6e848e69",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-07T11:31:50Z",
+      "side": 1,
+      "message": "Verification is failing in intrinsic lowering.",
+      "parentUuid": "94801d7d_3847c577",
+      "revId": "e97a8654903b4706897b1827db43dbb0ca194788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcc5ef37_16970b51",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-07T11:31:50Z",
+      "side": 1,
+      "message": "Runtime::kGetImportMetaObject, for clarity.\n\nHowever, this function unconditionally invokes the embedder callback. I think this callback is supposed to get called only once. So the function should be changed to first check if the module already holds the import_meta object.",
+      "range": {
+        "startLine": 845,
+        "startChar": 40,
+        "endLine": 845,
+        "endChar": 66
+      },
+      "revId": "e97a8654903b4706897b1827db43dbb0ca194788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4c6ee62_e7af3ad6",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1903,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-07T11:31:50Z",
+      "side": 1,
+      "message": "I think there\u0027s no need for the optional return type of SourceTextModuleDataRef::GetImportMeta. Please change that there and then you can remove the \u0027if\u0027 above and do a CHECK(serialized_) instead.",
+      "revId": "e97a8654903b4706897b1827db43dbb0ca194788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c76c1c51_ed64cb9f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3955,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-07T11:31:50Z",
+      "side": 1,
+      "message": "Please add a branch for the should_access_heap case like the function above does. In that branch directly fetch import_meta from object().",
+      "revId": "e97a8654903b4706897b1827db43dbb0ca194788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86e9cd6b_aa0fe74c",
+        "filename": "src/compiler/js-intrinsic-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-07T11:31:50Z",
+      "side": 1,
+      "message": "NodeProperties::ChangeOp(node, javascript()-\u003eGetImportMeta());\nreturn Changed(node);\n\nYou\u0027ll also need to add the operator to OperatorProperties::HasFrameStateInput.",
+      "revId": "e97a8654903b4706897b1827db43dbb0ca194788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f903b51_fbb52df8",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-07T11:31:50Z",
+      "side": 1,
+      "message": "The operator needs to have a value output. Also, let\u0027s use Operator::kNoProperties for now (see my other comment).",
       "revId": "e97a8654903b4706897b1827db43dbb0ca194788",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
