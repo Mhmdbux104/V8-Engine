@@ -572,6 +572,17 @@ class Platform {
   V8_EXPORT static double SystemClockTimeMillis();
 };
 
+// Indicator for the stack state of the embedder.
+enum class EmbedderStackState {
+  kMayContainPointersToHeap,
+  kNoPointersToHeap,
+  kUnknown V8_ENUM_DEPRECATE_SOON("Use kMayContainPointersToHeap") =
+      kMayContainPointersToHeap,
+  kNonEmpty V8_ENUM_DEPRECATE_SOON("Use kMayContainPointersToHeap") =
+      kMayContainPointersToHeap,
+  kEmpty V8_ENUM_DEPRECATE_SOON("Use kNoPointersToHeap") = kNoPointersToHeap,
+};
+
 }  // namespace v8
 
 #endif  // V8_V8_PLATFORM_H_
