@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "002d5f9f_ed4024a5",
+        "filename": "src/builtins/ic.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-07T11:48:10Z",
+      "side": 1,
+      "message": "I think now might be a good time to add the array-part to the definition of FeedbackVector in feedback-vector.tq. It should just be:\n\n    feedback_slots[length]: MaybeObject;\n\nThen LoadFeedbackVectorSlot(feedback, i) becomes feedback.feedback_slots[i].",
+      "range": {
+        "startLine": 8,
+        "startChar": 15,
+        "endLine": 8,
+        "endChar": 37
+      },
+      "revId": "b0bfd84cf9150dc54866b86d8153efc49bb51301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "788f6176_0f93668b",
         "filename": "src/builtins/ic.tq",
         "patchSetId": 2
@@ -30,6 +53,47 @@
       "writtenOn": "2020-05-07T10:30:12Z",
       "side": 1,
       "message": "Also operator\u003d\u003d overloads possibly missing here and similar spots below.",
+      "revId": "b0bfd84cf9150dc54866b86d8153efc49bb51301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc2a225a_47d18478",
+        "filename": "src/builtins/ic.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-07T11:48:10Z",
+      "side": 1,
+      "message": "That was on purpose: Comparing a MaybeObject with a strong object could easily be confusing, since it might be false for the strong and weak version of the same object.\nThe reason this is safe is that we never use a weak pointer to kMegamorphicSymbol, but it\u0027s a bit hard to express that in the type system.",
+      "parentUuid": "200ae655_745a372f",
+      "revId": "b0bfd84cf9150dc54866b86d8153efc49bb51301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e0e151f_a7f4863b",
+        "filename": "src/builtins/ic.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-07T11:48:10Z",
+      "side": 1,
+      "message": "Context should be added to TaggedWithIdentity, then you can write \u003d\u003d.",
+      "range": {
+        "startLine": 28,
+        "startChar": 11,
+        "endLine": 28,
+        "endChar": 70
+      },
       "revId": "b0bfd84cf9150dc54866b86d8153efc49bb51301",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
