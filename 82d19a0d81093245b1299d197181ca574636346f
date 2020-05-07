@@ -34,6 +34,24 @@
       "revId": "82d19a0d81093245b1299d197181ca574636346f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4961bbb_a526da8b",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-07T19:22:16Z",
+      "side": 1,
+      "message": "This is only being used for prototyping GC in Wasm. We\u0027ll have to decide if it\u0027s premature to port to Torque right now.",
+      "parentUuid": "debd9a2a_348a6da5",
+      "revId": "82d19a0d81093245b1299d197181ca574636346f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
