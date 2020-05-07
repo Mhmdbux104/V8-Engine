@@ -217,6 +217,24 @@
     },
     {
       "key": {
+        "uuid": "dddfa3af_435de576",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-07T19:02:20Z",
+      "side": 1,
+      "message": "Okay, thanks. In patchset 12 I\u0027ve removed the complicated (and slow) test cases. This change is now ready for full review. Thanks again for the useful advice!",
+      "parentUuid": "f250d4e0_2358a2c5",
+      "revId": "56989bdc7813623a9ad173303970c879d29bd954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73a8de19_35b35bfa",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
@@ -287,6 +305,24 @@
     },
     {
       "key": {
+        "uuid": "cc1ba380_eb2858c0",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-07T19:02:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb4c0ad5_3d32457c",
+      "revId": "56989bdc7813623a9ad173303970c879d29bd954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aef846ec_8ee8f297",
         "filename": "src/codegen/optimized-compilation-info.h",
         "patchSetId": 5
@@ -301,6 +337,24 @@
       "revId": "56989bdc7813623a9ad173303970c879d29bd954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c446d4a1_30f7b65c",
+        "filename": "src/codegen/optimized-compilation-info.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-07T19:02:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aef846ec_8ee8f297",
+      "revId": "56989bdc7813623a9ad173303970c879d29bd954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -336,6 +390,24 @@
       "revId": "56989bdc7813623a9ad173303970c879d29bd954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f746b086_9312057f",
+        "filename": "src/codegen/optimized-compilation-info.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-07T19:02:20Z",
+      "side": 1,
+      "message": "The updated version does the allocation in Factory.",
+      "parentUuid": "7e0180ef_f654bd81",
+      "revId": "56989bdc7813623a9ad173303970c879d29bd954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
