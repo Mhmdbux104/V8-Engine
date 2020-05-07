@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdc7eb1a_2cbdd46a",
+        "filename": "test/mjsunit/compiler/abstract-equal-undetectable.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-07T11:39:01Z",
+      "side": 1,
+      "message": "Can you put an assertOptimized here before doing the deopt?",
+      "revId": "bcddb2075def380a668fd5c010d6db643b1742eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
