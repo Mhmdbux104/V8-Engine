@@ -102,6 +102,30 @@
     },
     {
       "key": {
+        "uuid": "582e844d_f6e1dc96",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-07T21:43:13Z",
+      "side": 1,
+      "message": "This method was copied from Blink, where it has a narrow contract that |payload| always refers to a real object\u0027s payload (not a freelist entry). Filtering out free spaces was done independently in StackVisitor in the previous PS.\n\nI will try the option to avoid adding freelist entries later.",
+      "parentUuid": "aad7ba27_b768d201",
+      "range": {
+        "startLine": 42,
+        "startChar": 15,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "42980353296e8239f637d14fd82e48771a9edcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "36d2e6b7_6557c6e9",
         "filename": "src/heap/cppgc/heap-space.cc",
         "patchSetId": 2
