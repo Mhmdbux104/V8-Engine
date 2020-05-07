@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b39504b0_f5683912",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-05-07T18:46:01Z",
+      "side": 1,
+      "message": "Moved the safepoint into FinalizeSweeping. Start() already has the safepoint from Heap::StartIncrementalMarking.",
+      "parentUuid": "6655b525_7ecbd5fd",
+      "range": {
+        "startLine": 1079,
+        "startChar": 1,
+        "endLine": 1079,
+        "endChar": 31
+      },
+      "revId": "df23efae6ab64f17326542a76bbed8559ce34d70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ecd30972_0101df51",
         "filename": "src/heap/spaces.h",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2020-05-07T12:27:17Z",
       "side": 1,
       "message": "Nit: make it private?",
+      "range": {
+        "startLine": 1741,
+        "startChar": 2,
+        "endLine": 1741,
+        "endChar": 22
+      },
+      "revId": "df23efae6ab64f17326542a76bbed8559ce34d70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06587a56_b20669d5",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-05-07T18:46:01Z",
+      "side": 1,
+      "message": "It is used in ConcurrentAllocator::MakeLinearAllocationAreaIterable, so I don\u0027t think it is possible. It is used to make the heap iterable but not give up the LABs in this VerifyCountersAfterSweeping method.",
+      "parentUuid": "ecd30972_0101df51",
       "range": {
         "startLine": 1741,
         "startChar": 2,
