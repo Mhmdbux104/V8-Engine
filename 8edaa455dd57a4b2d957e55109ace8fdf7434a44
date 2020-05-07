@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f67ad054_cff32215",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-07T14:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94e99b88_b2a84a3a",
+      "revId": "8edaa455dd57a4b2d957e55109ace8fdf7434a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1806c7b7_c2d3d4a8",
         "filename": "src/builtins/builtins-wasm-gen.cc",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "5789aa8b_b5927a67",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-07T14:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1806c7b7_c2d3d4a8",
+      "range": {
+        "startLine": 295,
+        "startChar": 31,
+        "endLine": 295,
+        "endChar": 46
+      },
+      "revId": "8edaa455dd57a4b2d957e55109ace8fdf7434a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cceab6b_6fc8f1ba",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 1
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "c7e6bf81_a58d8bb0",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5063,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-07T14:56:39Z",
+      "side": 1,
+      "message": "Well, since you\u0027re doing it already, I\u0027ll just let your CL take care of it (ref.: https://chromium-review.googlesource.com/c/v8/v8/+/2182377).",
+      "parentUuid": "0cceab6b_6fc8f1ba",
+      "revId": "8edaa455dd57a4b2d957e55109ace8fdf7434a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d96f7bf_e63ca833",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 1
@@ -73,6 +133,24 @@
       "revId": "8edaa455dd57a4b2d957e55109ace8fdf7434a44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8ab7b64_672e7f99",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5095,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-07T14:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d96f7bf_e63ca833",
+      "revId": "8edaa455dd57a4b2d957e55109ace8fdf7434a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -144,6 +222,30 @@
       "revId": "8edaa455dd57a4b2d957e55109ace8fdf7434a44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3a99c7a_014ad2f6",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5122,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-07T14:56:39Z",
+      "side": 1,
+      "message": "Looks like it creates the end node on demand, typically via WasmGraphBuilder::Return. I\u0027ll prepare a follow-up that creates it up front, and drop the code here.",
+      "parentUuid": "a9d33aeb_f82b77db",
+      "range": {
+        "startLine": 5122,
+        "startChar": 2,
+        "endLine": 5122,
+        "endChar": 68
+      },
+      "revId": "8edaa455dd57a4b2d957e55109ace8fdf7434a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
