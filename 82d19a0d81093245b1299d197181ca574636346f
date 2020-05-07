@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9c3f300_49c33d92",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-07T05:42:38Z",
+      "side": 1,
+      "message": "Two comments on this builtin:\n\n1. We should try to avoid exposing the low-level functions you added above. In this case I\u0027d suggest adding a new CSA method similar to AllocateJSObjectFromMap (the only difference is this would return a HeapObject and you\u0027d skip the Initialize call).\n\n2. It\u0027s a bit scary that this builtin returns a struct object that is not fully initialized. Could we at least zero the body or something? Would it be possible to pass in enough information to initialize it properly inside this builtin? Especially in torque we\u0027ve been careful to only expose fully initialized objects.\n\nComment two doesn\u0027t have to be addressed in this CL.",
+      "revId": "82d19a0d81093245b1299d197181ca574636346f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
