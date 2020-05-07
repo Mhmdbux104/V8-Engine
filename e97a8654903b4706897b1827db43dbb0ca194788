@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d21b0de8_5b147497",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-05-07T16:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "693bcf12_2546d0ba",
+      "range": {
+        "startLine": 875,
+        "startChar": 28,
+        "endLine": 875,
+        "endChar": 41
+      },
+      "revId": "e97a8654903b4706897b1827db43dbb0ca194788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "279b0def_fd74b484",
         "filename": "src/compiler/js-context-specialization.cc",
         "patchSetId": 3
@@ -123,6 +147,48 @@
     },
     {
       "key": {
+        "uuid": "28e13aa7_9ef8a0fd",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-05-07T16:57:53Z",
+      "side": 1,
+      "message": "kInlineGetImportMetaObject already does the check.",
+      "parentUuid": "dcc5ef37_16970b51",
+      "range": {
+        "startLine": 845,
+        "startChar": 40,
+        "endLine": 845,
+        "endChar": 66
+      },
+      "revId": "e97a8654903b4706897b1827db43dbb0ca194788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0665c442_2ded02bc",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-05-07T16:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "921ff4a5_6e848e69",
+      "revId": "e97a8654903b4706897b1827db43dbb0ca194788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4c6ee62_e7af3ad6",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 3
@@ -137,6 +203,24 @@
       "revId": "e97a8654903b4706897b1827db43dbb0ca194788",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab278986_da728817",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1903,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-05-07T16:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4c6ee62_e7af3ad6",
+      "revId": "e97a8654903b4706897b1827db43dbb0ca194788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "033c4808_ffee8f35",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3955,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-05-07T16:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c76c1c51_ed64cb9f",
+      "revId": "e97a8654903b4706897b1827db43dbb0ca194788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86e9cd6b_aa0fe74c",
         "filename": "src/compiler/js-intrinsic-lowering.cc",
         "patchSetId": 3
@@ -174,6 +276,24 @@
     },
     {
       "key": {
+        "uuid": "977ae20f_6513f510",
+        "filename": "src/compiler/js-intrinsic-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-05-07T16:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86e9cd6b_aa0fe74c",
+      "revId": "e97a8654903b4706897b1827db43dbb0ca194788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f903b51_fbb52df8",
         "filename": "src/compiler/js-operator.cc",
         "patchSetId": 3
@@ -188,6 +308,24 @@
       "revId": "e97a8654903b4706897b1827db43dbb0ca194788",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f8e15c2_382e2b02",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-05-07T16:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f903b51_fbb52df8",
+      "revId": "e97a8654903b4706897b1827db43dbb0ca194788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
