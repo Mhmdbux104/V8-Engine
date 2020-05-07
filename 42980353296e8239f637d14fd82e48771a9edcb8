@@ -78,6 +78,30 @@
     },
     {
       "key": {
+        "uuid": "efc86146_3b1e9749",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-07T21:40:28Z",
+      "side": 1,
+      "message": "This one is unresolved, no?\n\nI would assume that this method should be used to do something like\n  auto* header \u003d HeapObjectHeader::FromInnerAddress(adr);\n  if (!header) return;\n  // ...\n\nAt least that\u0027s needed for conservative stack scanning callsite.",
+      "parentUuid": "aad7ba27_b768d201",
+      "range": {
+        "startLine": 42,
+        "startChar": 15,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "42980353296e8239f637d14fd82e48771a9edcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "36d2e6b7_6557c6e9",
         "filename": "src/heap/cppgc/heap-space.cc",
         "patchSetId": 2
