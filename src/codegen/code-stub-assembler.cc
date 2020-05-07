@@ -3554,6 +3554,19 @@ CodeStubAssembler::AllocateOrderedHashTable<OrderedHashMap>();
 template TNode<OrderedHashSet>
 CodeStubAssembler::AllocateOrderedHashTable<OrderedHashSet>();
 
+TNode<HeapObject> CodeStubAssembler::AllocateRawHeapObjectFromMap(
+    TNode<Map> map, AllocationFlags flags) {
+  CSA_ASSERT(this, IsMap(map));
+  CSA_ASSERT(this, Word32BinaryNot(IsJSFunctionMap(map)));
+  CSA_ASSERT(this, Word32BinaryNot(InstanceTypeEqual(LoadMapInstanceType(map),
+                                                     JS_GLOBAL_OBJECT_TYPE)));
+  TNode<IntPtrT> instance_size =
+      TimesTaggedSize(LoadMapInstanceSizeInWords(map));
+  TNode<HeapObject> object = AllocateInNewSpace(instance_size, flags);
+  StoreMapNoWriteBarrier(object, map);
+  return object;
+}
+
 TNode<JSObject> CodeStubAssembler::AllocateJSObjectFromMap(
     TNode<Map> map, base::Optional<TNode<HeapObject>> properties,
     base::Optional<TNode<FixedArray>> elements, AllocationFlags flags,

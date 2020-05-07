@@ -1905,6 +1905,11 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   template <typename CollectionType>
   TNode<CollectionType> AllocateOrderedHashTable();
 
+  // Allocates a heap object with the given map, but does not initialize its
+  // fields.
+  TNode<HeapObject> AllocateRawHeapObjectFromMap(TNode<Map> map,
+                                                 AllocationFlags flags = kNone);
+
   TNode<JSObject> AllocateJSObjectFromMap(
       TNode<Map> map,
       base::Optional<TNode<HeapObject>> properties = base::nullopt,

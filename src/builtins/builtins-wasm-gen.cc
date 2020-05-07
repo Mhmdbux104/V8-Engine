@@ -38,6 +38,12 @@ TNode<FixedArray> WasmBuiltinsAssembler::LoadExternalFunctionsFromInstance(
       instance, WasmInstanceObject::kWasmExternalFunctionsOffset);
 }
 
+TNode<FixedArray> WasmBuiltinsAssembler::LoadManagedObjectMapsFromInstance(
+    TNode<WasmInstanceObject> instance) {
+  return LoadObjectField<FixedArray>(
+      instance, WasmInstanceObject::kManagedObjectMapsOffset);
+}
+
 TNode<Smi> WasmBuiltinsAssembler::SmiFromUint32WithSaturation(
     TNode<Uint32T> value, uint32_t max) {
   DCHECK_LE(max, static_cast<uint32_t>(Smi::kMaxValue));
@@ -54,53 +60,6 @@ TF_BUILTIN(WasmFloat32ToNumber, WasmBuiltinsAssembler) {
 TF_BUILTIN(WasmFloat64ToNumber, WasmBuiltinsAssembler) {
   TNode<Float64T> val = UncheckedCast<Float64T>(Parameter(Descriptor::kValue));
   Return(ChangeFloat64ToTagged(val));
-}
-
-TF_BUILTIN(WasmGetOwnProperty, CodeStubAssembler) {
-  TNode<Object> object = CAST(Parameter(Descriptor::kObject));
-  TNode<Name> unique_name = CAST(Parameter(Descriptor::kUniqueName));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TVariable<Object> var_value(this);
-
-  Label if_found(this), if_not_found(this), if_bailout(this);
-
-  GotoIf(TaggedIsSmi(object), &if_not_found);
-
-  GotoIf(IsUndefined(object), &if_not_found);
-
-  TNode<Map> map = LoadMap(CAST(object));
-  TNode<Uint16T> instance_type = LoadMapInstanceType(map);
-
-  GotoIfNot(IsJSReceiverInstanceType(instance_type), &if_not_found);
-
-  TryGetOwnProperty(context, CAST(object), CAST(object), map, instance_type,
-                    unique_name, &if_found, &var_value, &if_not_found,
-                    &if_bailout);
-
-  BIND(&if_found);
-  Return(var_value.value());
-
-  BIND(&if_not_found);
-  Return(UndefinedConstant());
-
-  BIND(&if_bailout);  // This shouldn't happen when called from wasm compiler
-  Unreachable();
-}
-
-TF_BUILTIN(WasmAtomicNotify, WasmBuiltinsAssembler) {
-  TNode<Uint32T> address =
-      UncheckedCast<Uint32T>(Parameter(Descriptor::kAddress));
-  TNode<Uint32T> count = UncheckedCast<Uint32T>(Parameter(Descriptor::kCount));
-
-  TNode<WasmInstanceObject> instance = LoadInstanceFromFrame();
-  TNode<Number> address_number = ChangeUint32ToTagged(address);
-  TNode<Number> count_number = ChangeUint32ToTagged(count);
-  TNode<Context> context = LoadContextFromInstance(instance);
-
-  TNode<Smi> result_smi =
-      CAST(CallRuntime(Runtime::kWasmAtomicNotify, context, instance,
-                       address_number, count_number));
-  Return(Unsigned(SmiToInt32(result_smi)));
 }
 
 TF_BUILTIN(WasmI32AtomicWait32, WasmBuiltinsAssembler) {
@@ -122,33 +81,6 @@ TF_BUILTIN(WasmI32AtomicWait32, WasmBuiltinsAssembler) {
   TNode<IntPtrT> timeout_high =
       UncheckedCast<IntPtrT>(Parameter(Descriptor::kTimeoutHigh));
   TNode<BigInt> timeout = BigIntFromInt32Pair(timeout_low, timeout_high);
-
-  TNode<WasmInstanceObject> instance = LoadInstanceFromFrame();
-  TNode<Context> context = LoadContextFromInstance(instance);
-
-  TNode<Smi> result_smi =
-      CAST(CallRuntime(Runtime::kWasmI32AtomicWait, context, instance,
-                       address_number, expected_value_number, timeout));
-  Return(Unsigned(SmiToInt32(result_smi)));
-}
-
-TF_BUILTIN(WasmI32AtomicWait64, WasmBuiltinsAssembler) {
-  if (!Is64()) {
-    Unreachable();
-    return;
-  }
-
-  TNode<Uint32T> address =
-      UncheckedCast<Uint32T>(Parameter(Descriptor::kAddress));
-  TNode<Number> address_number = ChangeUint32ToTagged(address);
-
-  TNode<Int32T> expected_value =
-      UncheckedCast<Int32T>(Parameter(Descriptor::kExpectedValue));
-  TNode<Number> expected_value_number = ChangeInt32ToTagged(expected_value);
-
-  TNode<IntPtrT> timeout_raw =
-      UncheckedCast<IntPtrT>(Parameter(Descriptor::kTimeout));
-  TNode<BigInt> timeout = BigIntFromInt64(timeout_raw);
 
   TNode<WasmInstanceObject> instance = LoadInstanceFromFrame();
   TNode<Context> context = LoadContextFromInstance(instance);
@@ -181,33 +113,6 @@ TF_BUILTIN(WasmI64AtomicWait32, WasmBuiltinsAssembler) {
   TNode<IntPtrT> timeout_high =
       UncheckedCast<IntPtrT>(Parameter(Descriptor::kTimeoutHigh));
   TNode<BigInt> timeout = BigIntFromInt32Pair(timeout_low, timeout_high);
-
-  TNode<WasmInstanceObject> instance = LoadInstanceFromFrame();
-  TNode<Context> context = LoadContextFromInstance(instance);
-
-  TNode<Smi> result_smi =
-      CAST(CallRuntime(Runtime::kWasmI64AtomicWait, context, instance,
-                       address_number, expected_value, timeout));
-  Return(Unsigned(SmiToInt32(result_smi)));
-}
-
-TF_BUILTIN(WasmI64AtomicWait64, WasmBuiltinsAssembler) {
-  if (!Is64()) {
-    Unreachable();
-    return;
-  }
-
-  TNode<Uint32T> address =
-      UncheckedCast<Uint32T>(Parameter(Descriptor::kAddress));
-  TNode<Number> address_number = ChangeUint32ToTagged(address);
-
-  TNode<IntPtrT> expected_value_raw =
-      UncheckedCast<IntPtrT>(Parameter(Descriptor::kExpectedValue));
-  TNode<BigInt> expected_value = BigIntFromInt64(expected_value_raw);
-
-  TNode<IntPtrT> timeout_raw =
-      UncheckedCast<IntPtrT>(Parameter(Descriptor::kTimeout));
-  TNode<BigInt> timeout = BigIntFromInt64(timeout_raw);
 
   TNode<WasmInstanceObject> instance = LoadInstanceFromFrame();
   TNode<Context> context = LoadContextFromInstance(instance);
@@ -276,19 +181,6 @@ TF_BUILTIN(WasmTableCopy, WasmBuiltinsAssembler) {
 
   TailCallRuntime(Runtime::kWasmTableCopy, context, instance, dst_table,
                   src_table, dst, src, size);
-}
-
-TF_BUILTIN(WasmAllocateStruct, WasmBuiltinsAssembler) {
-  TNode<WasmInstanceObject> instance = LoadInstanceFromFrame();
-  TNode<Smi> map_index = CAST(Parameter(Descriptor::kMapIndex));
-  TNode<FixedArray> maps_list = LoadObjectField<FixedArray>(
-      instance, WasmInstanceObject::kManagedObjectMapsOffset);
-  TNode<Map> map = CAST(LoadFixedArrayElement(maps_list, map_index));
-  TNode<IntPtrT> instance_size =
-      TimesTaggedSize(LoadMapInstanceSizeInWords(map));
-  TNode<WasmStruct> result = UncheckedCast<WasmStruct>(Allocate(instance_size));
-  StoreMap(result, map);
-  Return(result);
 }
 
 }  // namespace internal
