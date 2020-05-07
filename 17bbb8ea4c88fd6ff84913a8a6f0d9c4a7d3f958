@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b92bcf38_3a537990",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1368,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-05-07T07:52:56Z",
+      "side": 1,
+      "message": "Indeed, but the switch statement wants a complete enumeration. I\u0027ll leave it because I consider this kInvalid enum as temporary, and then I\u0027ll remove the statement when we discovered the bug.",
+      "parentUuid": "110e5baf_2254c32d",
+      "revId": "17bbb8ea4c88fd6ff84913a8a6f0d9c4a7d3f958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13033d11_05109efd",
         "filename": "src/compiler/backend/code-generator.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "17bbb8ea4c88fd6ff84913a8a6f0d9c4a7d3f958",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b640aaa_e1431dea",
+        "filename": "src/compiler/backend/code-generator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-05-07T07:52:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13033d11_05109efd",
+      "revId": "17bbb8ea4c88fd6ff84913a8a6f0d9c4a7d3f958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
