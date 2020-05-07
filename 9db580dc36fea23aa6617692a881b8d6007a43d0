@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdd46c68_91830016",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-07T10:41:33Z",
+      "side": 1,
+      "message": "nit: For the title it\u0027s more common to write \u0027Fix ...\u0027. I think there\u0027s a guideline for that somewhere but would have to look up the page.\n\nPlease add a short message body that gives at least some idea of what the problem was.",
+      "revId": "9db580dc36fea23aa6617692a881b8d6007a43d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
