@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b25e77db_3450fedb",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-07T05:09:52Z",
+      "side": 1,
+      "message": "Please DCHECK(!pair.first.IsFiller()) here, the assumption is that all objects that were previously fillers are now something else, right?",
+      "revId": "0387d286781f74fcfece9589df0885d7c60ad211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d655ea8_38cdc9f6",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-07T05:09:52Z",
+      "side": 1,
+      "message": "nit: please add this to one of the if-else chains below or add a `return obj` to clarify that nothing happens after adding the object to the fillers list.",
+      "revId": "0387d286781f74fcfece9589df0885d7c60ad211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
