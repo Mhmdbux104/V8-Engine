@@ -15,11 +15,12 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
-MapInference::MapInference(JSHeapBroker* broker, Node* object, Node* effect)
+MapInference::MapInference(JSHeapBroker* broker, Node* object, Node* effect,
+                           bool infer_check_maps)
     : broker_(broker), object_(object) {
   ZoneHandleSet<Map> maps;
-  auto result =
-      NodeProperties::InferReceiverMapsUnsafe(broker_, object_, effect, &maps);
+  auto result = NodeProperties::InferReceiverMapsUnsafe(
+      broker_, object_, effect, &maps, infer_check_maps);
   maps_.insert(maps_.end(), maps.begin(), maps.end());
   maps_state_ = (result == NodeProperties::kUnreliableReceiverMaps)
                     ? kUnreliableDontNeedGuard

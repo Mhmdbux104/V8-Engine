@@ -351,7 +351,7 @@ base::Optional<MapRef> NodeProperties::GetJSCreateMap(JSHeapBroker* broker,
 // static
 NodeProperties::InferReceiverMapsResult NodeProperties::InferReceiverMapsUnsafe(
     JSHeapBroker* broker, Node* receiver, Node* effect,
-    ZoneHandleSet<Map>* maps_return) {
+    ZoneHandleSet<Map>* maps_return, bool infer_check_maps) {
   HeapObjectMatcher m(receiver);
   if (m.HasValue()) {
     HeapObjectRef receiver = m.Ref(broker);
@@ -376,6 +376,11 @@ NodeProperties::InferReceiverMapsResult NodeProperties::InferReceiverMapsUnsafe(
   while (true) {
     switch (effect->opcode()) {
       case IrOpcode::kMapGuard: {
+        // TODO(turboprop): Don't use the maps information later in the graph.
+        // This is more stricter than required. If performance regresses we can
+        // let the information flow for all cases apart from the DataField
+        // loads.
+        if (FLAG_turboprop && !infer_check_maps) return kNoReceiverMaps;
         Node* const object = GetValueInput(effect, 0);
         if (IsSame(receiver, object)) {
           *maps_return = MapGuardMapsOf(effect->op());
@@ -384,6 +389,11 @@ NodeProperties::InferReceiverMapsResult NodeProperties::InferReceiverMapsUnsafe(
         break;
       }
       case IrOpcode::kCheckMaps: {
+        // TODO(turboprop): Don't use the maps information later in the graph.
+        // This is more stricter than required. If performance regresses we can
+        // let the information flow for all cases apart from the DataField
+        // loads.
+        if (FLAG_turboprop && !infer_check_maps) return kNoReceiverMaps;
         Node* const object = GetValueInput(effect, 0);
         if (IsSame(receiver, object)) {
           *maps_return = CheckMapsParametersOf(effect->op()).maps();
