@@ -1,0 +1,17 @@
+// Copyright 2020 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+namespace function {
+
+  extern builtin OrdinaryHasInstance(implicit context: Context)(Object, Object):
+      JSAny;
+
+  // ES6 section 19.2.3.6 Function.prototype[@@hasInstance]
+  javascript builtin FunctionPrototypeHasInstance(
+      js-implicit context: NativeContext,
+      receiver: JSAny)(value: JSAny): JSAny {
+    tail OrdinaryHasInstance(receiver, value);
+  }
+
+}  // namespace function

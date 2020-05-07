@@ -189,14 +189,5 @@ TF_BUILTIN(FastFunctionPrototypeBind, CodeStubAssembler) {
   }
 }
 
-// ES6 #sec-function.prototype-@@hasinstance
-TF_BUILTIN(FunctionPrototypeHasInstance, CodeStubAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> f = CAST(Parameter(Descriptor::kReceiver));
-  TNode<Object> v = CAST(Parameter(Descriptor::kV));
-  TNode<Oddball> result = OrdinaryHasInstance(context, f, v);
-  Return(result);
-}
-
 }  // namespace internal
 }  // namespace v8
