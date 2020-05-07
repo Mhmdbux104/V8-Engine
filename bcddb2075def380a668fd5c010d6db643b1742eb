@@ -16,6 +16,24 @@
       "revId": "bcddb2075def380a668fd5c010d6db643b1742eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb110c8c_e59adc77",
+        "filename": "test/mjsunit/compiler/abstract-equal-undetectable.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-05-07T11:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdc7eb1a_2cbdd46a",
+      "revId": "bcddb2075def380a668fd5c010d6db643b1742eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
