@@ -16,6 +16,24 @@
       "revId": "82d19a0d81093245b1299d197181ca574636346f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "debd9a2a_348a6da5",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-07T15:26:22Z",
+      "side": 1,
+      "message": "I added a AllocateRawHeapObjectWithMap function as you suggested.\n\nI admit I didn\u0027t look into how Wasm is using this builtin, I just ported it. I will follow up about initialization.",
+      "parentUuid": "f9c3f300_49c33d92",
+      "revId": "82d19a0d81093245b1299d197181ca574636346f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
