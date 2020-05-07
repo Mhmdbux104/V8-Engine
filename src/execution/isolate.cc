@@ -227,15 +227,17 @@ void Isolate::SetEmbeddedBlob(const uint8_t* blob, uint32_t blob_size) {
   current_embedded_blob_.store(blob, std::memory_order_relaxed);
   current_embedded_blob_size_.store(blob_size, std::memory_order_relaxed);
 
-#ifdef DEBUG
-  // Verify that the contents of the embedded blob are unchanged from
-  // serialization-time, just to ensure the compiler isn't messing with us.
-  EmbeddedData d = EmbeddedData::FromBlob();
-  if (d.EmbeddedBlobHash() != d.CreateEmbeddedBlobHash()) {
-    FATAL(
-        "Embedded blob checksum verification failed. This indicates that the "
-        "embedded blob has been modified since compilation time. A common "
-        "cause is a debugging breakpoint set within builtin code.");
+#ifdef ENABLE_SLOW_DCHECKS
+  if (FLAG_enable_slow_asserts) {
+    // Verify that the contents of the embedded blob are unchanged from
+    // serialization-time, just to ensure the compiler isn't messing with us.
+    EmbeddedData d = EmbeddedData::FromBlob();
+    if (d.EmbeddedBlobHash() != d.CreateEmbeddedBlobHash()) {
+      FATAL(
+          "Embedded blob checksum verification failed. This indicates that the "
+          "embedded blob has been modified since compilation time. A common "
+          "cause is a debugging breakpoint set within builtin code.");
+    }
   }
 #endif  // DEBUG
 }
