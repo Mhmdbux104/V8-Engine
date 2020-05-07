@@ -25,6 +25,8 @@ Reduction JSContextSpecialization::Reduce(Node* node) {
       return ReduceJSLoadContext(node);
     case IrOpcode::kJSStoreContext:
       return ReduceJSStoreContext(node);
+    case IrOpcode::kJSGetImportMeta:
+      return ReduceJSGetImportMeta(node);
     default:
       break;
   }
@@ -217,6 +219,28 @@ Reduction JSContextSpecialization::ReduceJSStoreContext(Node* node) {
   return SimplifyJSStoreContext(node, jsgraph()->Constant(concrete), depth);
 }
 
+Reduction JSContextSpecialization::ReduceJSGetImportMeta(Node* node) {
+  OuterContext outer_context;
+  if (outer().To(&outer_context)) {
+    ContextRef context = ContextRef(broker(), outer_context.context);
+    while (true) {
+      if (context.map().instance_type() == MODULE_CONTEXT_TYPE) {
+        SourceTextModuleRef module =
+            context.get(Context::EXTENSION_INDEX).value().AsSourceTextModule();
+        ObjectRef import_meta = module.import_meta();
+        if (!import_meta.IsTheHole()) {
+          Node* import_meta_const = jsgraph()->Constant(import_meta);
+          ReplaceWithValue(node, import_meta_const);
+          return Changed(import_meta_const);
+        }
+        break;
+      }
+      size_t depth = 1;
+      context = context.previous(&depth);
+    }
+  }
+  return NoChange();
+}
 
 Isolate* JSContextSpecialization::isolate() const {
   return jsgraph()->isolate();

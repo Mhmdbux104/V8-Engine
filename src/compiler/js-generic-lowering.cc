@@ -841,6 +841,10 @@ void JSGenericLowering::LowerJSStoreModule(Node* node) {
   UNREACHABLE();  // Eliminated in typed lowering.
 }
 
+void JSGenericLowering::LowerJSGetImportMeta(Node* node) {
+  ReplaceWithRuntimeCall(node, Runtime::kInlineGetImportMetaObject);
+}
+
 void JSGenericLowering::LowerJSGeneratorStore(Node* node) {
   UNREACHABLE();  // Eliminated in typed lowering.
 }
