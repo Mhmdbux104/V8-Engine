@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6655b525_7ecbd5fd",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-05-07T12:27:17Z",
+      "side": 1,
+      "message": "This seems problematic because there can be 100s of step in one GC cycle.\nBringing all threads to the safepoint will be slow.\n\nI think it is okay if Start() requests the safepoint.\n\nIt is needed because of FinalizeSweeping below? If so let\u0027s move it to Start()",
+      "range": {
+        "startLine": 1079,
+        "startChar": 1,
+        "endLine": 1079,
+        "endChar": 31
+      },
+      "revId": "df23efae6ab64f17326542a76bbed8559ce34d70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecd30972_0101df51",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-05-07T12:27:17Z",
+      "side": 1,
+      "message": "Nit: make it private?",
+      "range": {
+        "startLine": 1741,
+        "startChar": 2,
+        "endLine": 1741,
+        "endChar": 22
+      },
+      "revId": "df23efae6ab64f17326542a76bbed8559ce34d70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
