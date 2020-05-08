@@ -52,6 +52,24 @@
       "revId": "82d19a0d81093245b1299d197181ca574636346f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cceff723_275d9d55",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-08T12:45:02Z",
+      "side": 1,
+      "message": "Porting the new builtins (WasmAllocateStruct and the recently added WasmAllocateArray) to Torque was on my to-do list for non-time-critical cleanups, so I\u0027m happy to see that Bill is taking care of it :-)\n\nRegarding point (2), I\u0027m concerned about performance. The very next thing that Wasm code will do with the returned object is to initialize the fields, so an additional zero-initialization here would be wasteful. The design is what it is because inlining the allocation code would be bad for code size. If we wanted to move field initialization to the builtin too, we\u0027d have to specify a lot more information (values, types, and offsets for every field), and would probably pay a significant performance cost. (Yes it\u0027s just an experimental prototype at this point, but part of the reason we\u0027re building it is that we want to evaluate performance, so cutting too many corners would torpedo that goal.)\n\nMaybe we could address the situation by having clearer (naming? code organization?) conventions or documentation for this use case: to save code size for Wasm code, we like to factor out static snippets of functionality into generated builtins and call those as needed -- a bit like \"compiler intrinsics\". I can see that that\u0027s a different mindset from most of the rest of the Torque world, and mixups could lead to nasty bugs.",
+      "parentUuid": "d4961bbb_a526da8b",
+      "revId": "82d19a0d81093245b1299d197181ca574636346f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
