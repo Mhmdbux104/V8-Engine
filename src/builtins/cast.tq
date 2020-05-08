@@ -728,6 +728,21 @@ Cast<JSBoundFunction>(o: HeapObject): JSBoundFunction labels CastError {
   goto CastError;
 }
 
+Cast<JSFunction|JSBoundFunction>(implicit context: Context)(o: Object):
+    JSFunction|JSBoundFunction labels CastError {
+  typeswitch (o) {
+    case (o: JSFunction): {
+      return o;
+    }
+    case (o: JSBoundFunction): {
+      return o;
+    }
+    case (Object): {
+      goto CastError;
+    }
+  }
+}
+
 Cast<PromiseCapability>(o: HeapObject): PromiseCapability labels CastError {
   if (IsPromiseCapability(o)) return %RawDownCast<PromiseCapability>(o);
   goto CastError;
