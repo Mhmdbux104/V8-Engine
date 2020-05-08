@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cf571fc_cfdbbeda",
+        "filename": "test/unittests/heap/cppgc/gc-info_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-08T13:38:03Z",
+      "side": 1,
+      "message": "TraceTrait\u003cT\u003e requires that all types in GCInfoTrait have a trace method.",
+      "range": {
+        "startLine": 131,
+        "startChar": 7,
+        "endLine": 131,
+        "endChar": 12
+      },
+      "revId": "a568aa8f5ff683f6aa824a37aaaad92e65bd95cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
