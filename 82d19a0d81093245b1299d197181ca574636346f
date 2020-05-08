@@ -70,6 +70,47 @@
       "revId": "82d19a0d81093245b1299d197181ca574636346f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c42b89b9_196161dd",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-08T13:04:31Z",
+      "side": 1,
+      "message": "I agree that for this code it makes sense to return an uninitialized object, while for Torque code in general, this almost never makes sense. I don\u0027t think it\u0027s reasonable to keep such unsafe code in CSA just for the sake of it as long as it doesn\u0027t destroy basic Torque assumptions like the type system. This way, we get at least the improved readability of Torque code if not the safety. But at the same time it we have to avoid imitation of such unsafe patterns in general Torque code, or at least make people aware of it. So I\u0027d propose to declare unsafe CSA functions like Allocate in a namespace \"unsafe\". Something like this in base.tq:\n\n// Unsafe primitives, use with caution and only if necessary.\nnamespace unsafe {\nextern macro Allocate(intptr): HeapObject;\n}",
+      "parentUuid": "cceff723_275d9d55",
+      "revId": "82d19a0d81093245b1299d197181ca574636346f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2feeaae5_6ef92f07",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-08T13:04:31Z",
+      "side": 1,
+      "message": "This can be written as:\n*UnsafeConstCast(\u0026result.map) \u003d map;",
+      "range": {
+        "startLine": 191,
+        "startChar": 4,
+        "endLine": 191,
+        "endChar": 26
+      },
+      "revId": "82d19a0d81093245b1299d197181ca574636346f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
