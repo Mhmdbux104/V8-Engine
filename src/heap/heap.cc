@@ -2033,7 +2033,7 @@ bool Heap::PerformGarbageCollection(
     // own state on the stack and recursively trigger GC.
     EmbedderStackStateScope embedder_scope(
         local_embedder_heap_tracer(),
-        EmbedderHeapTracer::EmbedderStackState::kUnknown);
+        EmbedderStackState::kMayContainPointersToHeap);
     if (scope.CheckReenter()) {
       AllowHeapAllocation allow_allocation;
       AllowJavascriptExecution allow_js(isolate());

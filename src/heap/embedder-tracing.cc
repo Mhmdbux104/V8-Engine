@@ -50,7 +50,7 @@ void LocalEmbedderHeapTracer::EnterFinalPause() {
   remote_tracer_->EnterFinalPause(embedder_stack_state_);
   // Resetting to state unknown as there may be follow up garbage collections
   // triggered from callbacks that have a different stack state.
-  embedder_stack_state_ = EmbedderHeapTracer::kUnknown;
+  embedder_stack_state_ = EmbedderStackState::kMayContainPointersToHeap;
 }
 
 bool LocalEmbedderHeapTracer::Trace(double deadline) {
@@ -64,11 +64,11 @@ bool LocalEmbedderHeapTracer::IsRemoteTracingDone() {
 }
 
 void LocalEmbedderHeapTracer::SetEmbedderStackStateForNextFinalization(
-    EmbedderHeapTracer::EmbedderStackState stack_state) {
+    EmbedderStackState stack_state) {
   if (!InUse()) return;
 
   embedder_stack_state_ = stack_state;
-  if (EmbedderHeapTracer::EmbedderStackState::kEmpty == stack_state) {
+  if (EmbedderStackState::kNoPointersToHeap == stack_state) {
     remote_tracer()->NotifyEmptyEmbedderStack();
   }
 }

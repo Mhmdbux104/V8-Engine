@@ -104,8 +104,7 @@ class AsyncGC final : public CancelableTask {
 
   void RunInternal() final {
     v8::HandleScope scope(isolate_);
-    InvokeGC(isolate_, type_,
-             v8::EmbedderHeapTracer::EmbedderStackState::kEmpty);
+    InvokeGC(isolate_, type_, v8::EmbedderStackState::kNoPointersToHeap);
     auto resolver = v8::Local<v8::Promise::Resolver>::New(isolate_, resolver_);
     auto ctx = Local<v8::Context>::New(isolate_, ctx_);
     resolver->Resolve(ctx, v8::Undefined(isolate_)).ToChecked();
@@ -134,7 +133,7 @@ void GCExtension::GC(const v8::FunctionCallbackInfo<v8::Value>& args) {
   if (args.Length() == 0) {
     InvokeGC(isolate,
              v8::Isolate::GarbageCollectionType::kFullGarbageCollection,
-             v8::EmbedderHeapTracer::EmbedderStackState::kUnknown);
+             v8::EmbedderStackState::kMayContainPointersToHeap);
     return;
   }
 
@@ -144,7 +143,7 @@ void GCExtension::GC(const v8::FunctionCallbackInfo<v8::Value>& args) {
   switch (options.execution) {
     case ExecutionType::kSync:
       InvokeGC(isolate, options.type,
-               v8::EmbedderHeapTracer::EmbedderStackState::kUnknown);
+               v8::EmbedderStackState::kMayContainPointersToHeap);
       break;
     case ExecutionType::kAsync: {
       v8::HandleScope scope(isolate);
