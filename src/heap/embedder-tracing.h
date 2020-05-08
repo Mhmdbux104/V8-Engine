@@ -74,8 +74,7 @@ class V8_EXPORT_PRIVATE LocalEmbedderHeapTracer final {
            (IsRemoteTracingDone() && embedder_worklist_empty_);
   }
 
-  void SetEmbedderStackStateForNextFinalization(
-      EmbedderHeapTracer::EmbedderStackState stack_state);
+  void SetEmbedderStackStateForNextFinalization(EmbedderStackState stack_state);
 
   void SetEmbedderWorklistEmpty(bool is_empty) {
     embedder_worklist_empty_ = is_empty;
@@ -108,8 +107,8 @@ class V8_EXPORT_PRIVATE LocalEmbedderHeapTracer final {
   Isolate* const isolate_;
   EmbedderHeapTracer* remote_tracer_ = nullptr;
 
-  EmbedderHeapTracer::EmbedderStackState embedder_stack_state_ =
-      EmbedderHeapTracer::kUnknown;
+  EmbedderStackState embedder_stack_state_ =
+      EmbedderStackState::kMayContainPointersToHeap;
   // Indicates whether the embedder worklist was observed empty on the main
   // thread. This is opportunistic as concurrent marking tasks may hold local
   // segments of potential embedder fields to move to the main thread.
@@ -134,11 +133,11 @@ class V8_EXPORT_PRIVATE LocalEmbedderHeapTracer final {
 class V8_EXPORT_PRIVATE EmbedderStackStateScope final {
  public:
   EmbedderStackStateScope(LocalEmbedderHeapTracer* local_tracer,
-                          EmbedderHeapTracer::EmbedderStackState stack_state)
+                          EmbedderStackState stack_state)
       : local_tracer_(local_tracer),
         old_stack_state_(local_tracer_->embedder_stack_state_) {
     local_tracer_->embedder_stack_state_ = stack_state;
-    if (EmbedderHeapTracer::EmbedderStackState::kEmpty == stack_state) {
+    if (EmbedderStackState::kNoPointersToHeap == stack_state) {
       if (local_tracer->remote_tracer())
         local_tracer->remote_tracer()->NotifyEmptyEmbedderStack();
     }
@@ -150,7 +149,7 @@ class V8_EXPORT_PRIVATE EmbedderStackStateScope final {
 
  private:
   LocalEmbedderHeapTracer* const local_tracer_;
-  const EmbedderHeapTracer::EmbedderStackState old_stack_state_;
+  const EmbedderStackState old_stack_state_;
 };
 
 }  // namespace internal
