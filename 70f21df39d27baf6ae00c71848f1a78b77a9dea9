@@ -16,6 +16,24 @@
       "revId": "70f21df39d27baf6ae00c71848f1a78b77a9dea9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e909bc8b_d44dfaae",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-05-08T17:35:13Z",
+      "side": 1,
+      "message": "Yes, it is single-threaded. I am not sure the item parallel job supports restarting safely.\n\nSince we will take only the memory results, not performance. This shouldn\u0027t matter?",
+      "parentUuid": "bc6c8dd1_c48c727d",
+      "revId": "70f21df39d27baf6ae00c71848f1a78b77a9dea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
