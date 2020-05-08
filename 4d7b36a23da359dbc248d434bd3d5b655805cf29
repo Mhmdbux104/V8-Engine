@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa5b7f13_f27cd30a",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-05-08T07:58:29Z",
+      "side": 1,
+      "message": "Please add a comment why this has to be atomic.",
+      "range": {
+        "startLine": 320,
+        "startChar": 7,
+        "endLine": 320,
+        "endChar": 13
+      },
+      "revId": "4d7b36a23da359dbc248d434bd3d5b655805cf29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "114ea8d4_a82a51dc",
+        "filename": "src/heap/sweeper.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-05-08T07:58:29Z",
+      "side": 1,
+      "message": "Please add a comment why this has to be atomic.",
+      "range": {
+        "startLine": 207,
+        "startChar": 7,
+        "endLine": 207,
+        "endChar": 13
+      },
+      "revId": "4d7b36a23da359dbc248d434bd3d5b655805cf29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
