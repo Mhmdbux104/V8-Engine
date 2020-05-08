@@ -527,14 +527,21 @@ Vector<const byte> SnapshotImpl::ExtractContextData(const v8::StartupData* data,
   return Vector<const byte>(context_data, context_length);
 }
 
-void SnapshotImpl::CheckVersion(const v8::StartupData* data) {
+bool StartupData::IsValid() {
   char version[kVersionStringLength];
   memset(version, 0, kVersionStringLength);
   CHECK_LT(kVersionStringOffset + kVersionStringLength,
            static_cast<uint32_t>(data->raw_size));
-  Version::GetString(Vector<char>(version, kVersionStringLength));
+  internal::Version::GetString(Vector<char>(version, kVersionStringLength));
   if (strncmp(version, data->data + kVersionStringOffset,
               kVersionStringLength) != 0) {
+    return false;
+  }
+  return true;
+}
+
+void SnapshotImpl::CheckVersion(const v8::StartupData* data) {
+  if (!data.IsValid()) {
     FATAL(
         "Version mismatch between V8 binary and snapshot.\n"
         "#   V8 binary version: %.*s\n"
