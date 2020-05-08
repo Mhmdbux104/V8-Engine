@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ece70df_0384f7f5",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-08T14:56:43Z",
+      "side": 1,
+      "message": "All branches contain a return statement here, so you don\u0027t need `else` here.\nIf you handle the is_reg() case first, you can allocate the dst register once and use it for both remaining cases.",
+      "range": {
+        "startLine": 535,
+        "startChar": 2,
+        "endLine": 535,
+        "endChar": 24
+      },
+      "revId": "02960c4d562c44aa9f5946a94ccc364a09531bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
