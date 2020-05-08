@@ -59,6 +59,24 @@
     },
     {
       "key": {
+        "uuid": "05c08ed4_efd07847",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-08T15:57:16Z",
+      "side": 1,
+      "message": "Would we have benchmarks in place that would measure a regression here? I hope we do measure Liftoff performance somewhere.",
+      "parentUuid": "a216191e_f9417758",
+      "revId": "02960c4d562c44aa9f5946a94ccc364a09531bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6044d929_7fccfe27",
         "filename": "src/wasm/baseline/liftoff-assembler.cc",
         "patchSetId": 1
