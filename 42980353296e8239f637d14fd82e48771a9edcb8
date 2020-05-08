@@ -126,6 +126,30 @@
     },
     {
       "key": {
+        "uuid": "104f1854_472735d9",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-08T00:03:38Z",
+      "side": 1,
+      "message": "Stack scanning in Blink currently doesn\u0027t use this method. I think the main reason is that this method assumes payload points to an object, which isn\u0027t a valid assumption for stack scanning.\nThe Blink implementation currently uses NormalPage::ConservativelyFindHeaderFromAddress. There are a lot of similarities between ConservativelyFindHeaderFromAddress and FromInnerAddress, but they are not identical.\nThe new stack scanning implementation can either implement NormalPage::ConservativelyFindHeaderFromAddress or introduce a method like HeapObjectHeader::FromPossiblyInnerAddress (that will wrap FromInnerAddress with all the necessary checks). Either way, I don\u0027t think FindInnerAddress needs to check Header-\u003eIsFree.",
+      "parentUuid": "582e844d_f6e1dc96",
+      "range": {
+        "startLine": 42,
+        "startChar": 15,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "42980353296e8239f637d14fd82e48771a9edcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "36d2e6b7_6557c6e9",
         "filename": "src/heap/cppgc/heap-space.cc",
         "patchSetId": 2
