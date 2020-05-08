@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7b262d4d_f7684b65",
+        "filename": "src/parsing/expression-scope.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-05-08T11:23:07Z",
+      "side": 1,
+      "message": "We don\u0027t know anymore what the meaning of this reference is, and we need to avoid marking all references like this as assigned, since it breaks the maybe_assigned optimization. Here we know we\u0027re creating a reference for the initializer of a var declaration (due to IsVarDeclaration()).",
+      "parentUuid": "295f5c98_6306273c",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 44
+      },
+      "revId": "e6bb36fb13c66f8e006c56873e6ff4df7f9e72eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b717cad7_8a7cc43a",
         "filename": "src/parsing/expression-scope.h",
         "patchSetId": 1
