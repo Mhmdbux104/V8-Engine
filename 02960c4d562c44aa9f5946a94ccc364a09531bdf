@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ae560eaa_e8d3f9e7",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-08T15:22:05Z",
+      "side": 1,
+      "message": "This looks pretty identical to the Spill method. Can we merge them, or make them use the same helper method?\nSimilarly for Fill and LoadCallerFrameSlot.",
+      "revId": "02960c4d562c44aa9f5946a94ccc364a09531bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4ece70df_0384f7f5",
         "filename": "src/wasm/baseline/liftoff-assembler.cc",
         "patchSetId": 1
@@ -19,6 +36,57 @@
         "endLine": 535,
         "endChar": 24
       },
+      "revId": "02960c4d562c44aa9f5946a94ccc364a09531bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a216191e_f9417758",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-08T15:22:05Z",
+      "side": 1,
+      "message": "One more conditional on a hot path. In your next project you will have to identify those that cause slowness and refactor to avoid them ;)",
+      "revId": "02960c4d562c44aa9f5946a94ccc364a09531bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6044d929_7fccfe27",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-08T15:22:05Z",
+      "side": 1,
+      "message": "Note: performance-wise, it might be worth adding a fast path for a single return value again (or just keeping the old implementation, and only calling this new method for \u003e1 return value). Your choice whether you do that now, or potentially later as part of the \"tune Liftoff\" project.",
+      "revId": "02960c4d562c44aa9f5946a94ccc364a09531bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51ecb8ee_59897039",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-08T15:22:05Z",
+      "side": 1,
+      "message": "Nit: full stop instead of semicolon.",
       "revId": "02960c4d562c44aa9f5946a94ccc364a09531bdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
