@@ -150,6 +150,30 @@
     },
     {
       "key": {
+        "uuid": "53f6734c_a7bb1a19",
+        "filename": "src/heap/cppgc/heap-object-header-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-08T07:32:57Z",
+      "side": 1,
+      "message": "Thanks, keeping the same narrow contract is okay and good for performance for most uses.\n\nWe can use something else for conservative stack scanning then.",
+      "parentUuid": "104f1854_472735d9",
+      "range": {
+        "startLine": 42,
+        "startChar": 15,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "42980353296e8239f637d14fd82e48771a9edcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36d2e6b7_6557c6e9",
         "filename": "src/heap/cppgc/heap-space.cc",
         "patchSetId": 2
