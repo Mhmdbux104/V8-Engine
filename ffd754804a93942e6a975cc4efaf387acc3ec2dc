@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "73f3e4e2_958ae229",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1991,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-08T14:52:53Z",
+      "side": 1,
+      "message": "nit: auto*\n\n(Personally I don\u0027t like \"auto\" in general, because it hides too much important detail; here we\u0027re following existing style so that\u0027s okay; we do want to keep important annotations though, so even though \"auto\" alone can match anything, we write things like \"auto*\" or \"const auto\u0026\" so that readers of the code can see what\u0027s going on.)",
+      "range": {
+        "startLine": 1991,
+        "startChar": 16,
+        "endLine": 1991,
+        "endChar": 20
+      },
+      "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b1cd7f6_f0750ca5",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 1
@@ -19,6 +42,70 @@
     },
     {
       "key": {
+        "uuid": "37fc2694_4ad980a0",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-08T14:52:53Z",
+      "side": 1,
+      "message": "It looks like the assignment would overwrite result\u0027s type with ref_object\u0027s, so this probably isn\u0027t what you want. Since the type of result is templatized, I think we\u0027ll have to delegate to the instantiation here, e.g.:\n\n  CALL_INTERFACE_IF_REACHABLE(Passthrough, ref_object, result);\n\nAnd then the graph-builder-interface implementation of that can do:\n\n  result.node \u003d ref_object.node;",
+      "parentUuid": "3b1cd7f6_f0750ca5",
+      "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e3fe004_cd282cda",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1998,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-08T14:52:53Z",
+      "side": 1,
+      "message": "auto*",
+      "range": {
+        "startLine": 1998,
+        "startChar": 16,
+        "endLine": 1998,
+        "endChar": 20
+      },
+      "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e662f7f5_368df27b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-08T14:52:53Z",
+      "side": 1,
+      "message": "I think you need to set `len` on all branches, so just drop it here and make line 2017 unconditional.",
+      "range": {
+        "startLine": 2002,
+        "startChar": 16,
+        "endLine": 2002,
+        "endChar": 37
+      },
+      "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3dbc6fe1_38f9fef9",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 1
@@ -30,6 +117,93 @@
       "writtenOn": "2020-05-08T13:08:53Z",
       "side": 1,
       "message": "I had trouble implementing this. I went with\nCALL_INTERFACE_IF_REACHABLE(Br, imm.depth); EndControl();\nbut it didn\u0027t seem to work",
+      "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be949c5b_90f59fbe",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-08T14:52:53Z",
+      "side": 1,
+      "message": "I\u0027m not sure; my approach would be to model it after `kExprBr`, as that should be the same situation.",
+      "parentUuid": "3dbc6fe1_38f9fef9",
+      "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32390de8_e2933816",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2019,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-08T14:52:53Z",
+      "side": 1,
+      "message": "I think you only need this on the kNullRef case, where you definitely take the branch. (For comparison, the kExprBrIf case doesn\u0027t have an EndControl() statement.)",
+      "range": {
+        "startLine": 2019,
+        "startChar": 10,
+        "endLine": 2019,
+        "endChar": 20
+      },
+      "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c4b286d_c669fa69",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-08T14:52:53Z",
+      "side": 1,
+      "message": "nit: assuming this is short for \"false_env\"? Please spell it out. \"null_env\"/\"non_null_env\" would also be a good pair of names.",
+      "range": {
+        "startLine": 453,
+        "startChar": 12,
+        "endLine": 453,
+        "endChar": 16
+      },
+      "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c63cb7e_f1cdda1c",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-08T14:52:53Z",
+      "side": 1,
+      "message": "do you mean \"10\"?",
+      "range": {
+        "startLine": 111,
+        "startChar": 53,
+        "endLine": 111,
+        "endChar": 55
+      },
       "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
