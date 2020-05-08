@@ -16,6 +16,24 @@
       "revId": "88939e77015cf4390463491bdd904b410fcc7832",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da102191_77b57091",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-08T14:12:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43621168_1774a9ef",
+      "revId": "88939e77015cf4390463491bdd904b410fcc7832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
