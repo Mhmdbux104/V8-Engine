@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a68ef7cc_b1cc423b",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3391,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-05-08T16:10:26Z",
+      "side": 1,
+      "message": "Do minps/maxps have alignment restrictions? If not, maybe use an operant here instead of register.",
+      "revId": "b56afbc1bd306ba1f87ca726b646583b47b01deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d9c2abe_17a14e2a",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-05-08T16:10:26Z",
+      "side": 1,
+      "message": "What is the new header file needed for?",
+      "revId": "b56afbc1bd306ba1f87ca726b646583b47b01deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78c94365_f6caf04e",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-05-08T16:10:26Z",
+      "side": 1,
+      "message": "Thanks for adding the comment.",
+      "revId": "b56afbc1bd306ba1f87ca726b646583b47b01deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
