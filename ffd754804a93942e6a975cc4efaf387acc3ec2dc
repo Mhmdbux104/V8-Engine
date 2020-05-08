@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b1cd7f6_f0750ca5",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-08T13:08:53Z",
+      "side": 1,
+      "message": "Is this ok?",
+      "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dbc6fe1_38f9fef9",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-08T13:08:53Z",
+      "side": 1,
+      "message": "I had trouble implementing this. I went with\nCALL_INTERFACE_IF_REACHABLE(Br, imm.depth); EndControl();\nbut it didn\u0027t seem to work",
+      "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
