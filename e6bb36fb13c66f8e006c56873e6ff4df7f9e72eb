@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b717cad7_8a7cc43a",
+        "filename": "src/parsing/expression-scope.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-08T06:49:00Z",
+      "side": 1,
+      "message": "Maybe put a link to https://tc39.es/ecma262/#sec-variablestatements-in-catch-blocks here.",
+      "revId": "e6bb36fb13c66f8e006c56873e6ff4df7f9e72eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
