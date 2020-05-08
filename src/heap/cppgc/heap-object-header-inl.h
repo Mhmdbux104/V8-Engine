@@ -14,8 +14,11 @@
 #include "src/heap/cppgc/globals.h"
 #include "src/heap/cppgc/heap-object-header.h"
 #include "src/heap/cppgc/heap-page.h"
+#include "src/heap/cppgc/heap-space.h"
+#include "src/heap/cppgc/heap.h"
 #include "src/heap/cppgc/object-start-bitmap-inl.h"
 #include "src/heap/cppgc/object-start-bitmap.h"
+#include "src/heap/cppgc/page-memory-inl.h"
 
 namespace cppgc {
 namespace internal {
@@ -41,8 +44,8 @@ HeapObjectHeader& HeapObjectHeader::FromInnerAddress(void* payload) {
     ObjectStartBitmap& bitmap = NormalPage::From(page)->object_start_bitmap();
     HeapObjectHeader* header =
         bitmap.FindHeader(static_cast<ConstAddress>(payload));
-    DCHECK_LT(payload,
-              reinterpret_cast<ConstAddress>(header) + header->GetSize());
+    DCHECK_LT(payload, reinterpret_cast<ConstAddress>(header->Payload()) +
+                           header->GetSize());
     DCHECK_NE(kFreeListGCInfoIndex, header->GetGCInfoIndex<mode>());
     return *header;
   }
@@ -53,6 +56,46 @@ template <HeapObjectHeader::AccessMode mode>
 const HeapObjectHeader& HeapObjectHeader::FromInnerAddress(
     const void* payload) {
   return FromInnerAddress<mode>(const_cast<void*>(payload));
+}
+
+template <HeapObjectHeader::AccessMode mode>
+HeapObjectHeader* HeapObjectHeader::FromPossiblyInnerAddress(const Heap* heap,
+                                                             void* payload) {
+  // Check that |payload| is on given heap.
+  if (!heap->page_backend()->Lookup(static_cast<Address>(payload)))
+    return nullptr;
+
+  const BasePage* page = BasePage::FromPayload(payload);
+  DCHECK(page);
+
+  if (page->is_large()) {
+    DCHECK(LargePage::From(page)->PayloadContains(
+        static_cast<ConstAddress>(payload)));
+  } else {
+    const NormalPage* normal_page = NormalPage::From(page);
+    if (!normal_page->PayloadContains(static_cast<ConstAddress>(payload)))
+      return nullptr;
+    // Check if |payload| points to linear allocation buffer.
+    const NormalPageSpace::LinearAllocationBuffer& lab =
+        NormalPageSpace::From(normal_page->space())->linear_allocation_buffer();
+    if (lab.start() && (lab.start() <= payload) &&
+        (payload <= (lab.start() + lab.size())))
+      return nullptr;
+  }
+
+  // |payload| is on the heap, so we FromInnerAddress can get the header.
+  HeapObjectHeader& header = FromInnerAddress<mode>(payload);
+
+  if (header.IsFree()) return nullptr;
+
+  return &header;
+}
+
+// static
+template <HeapObjectHeader::AccessMode mode>
+const HeapObjectHeader* HeapObjectHeader::FromPossiblyInnerAddress(
+    const Heap* heap, const void* payload) {
+  return FromPossiblyInnerAddress<mode>(heap, const_cast<void*>(payload));
 }
 
 HeapObjectHeader::HeapObjectHeader(size_t size, GCInfoIndex gc_info_index) {
