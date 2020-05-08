@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a91b301_f9607296",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-05-08T16:19:41Z",
+      "side": 1,
+      "message": "It looks like these are only used in test code, and not elsewhere. That seems unfortunate, could the tests use the machine nodes directly, or could these be ported to Wasm tests? Seems unnecessary to me to define add these if we\u0027re not using them outside of tests.",
+      "revId": "5f5eb32b7ff1eda119dde3b79365498f34f9d167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
