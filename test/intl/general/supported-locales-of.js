@@ -32,6 +32,7 @@
 var services = [
   Intl.Collator,
   Intl.DateTimeFormat,
+  Intl.DisplayNames,
   Intl.NumberFormat,
   Intl.ListFormat,
   Intl.PluralRules,
@@ -55,7 +56,7 @@ for (const service of services) {
       locales, {localeMatcher: "lookup"});
   assertEquals("sr-Thai-RS", multiLocale[0]);
   assertEquals("de", multiLocale[1]);
-  assertEquals("zh-CN", multiLocale[2]);
+  assertEquals("zh-Hans-CN", multiLocale[2]);
 
   let numLocale = service.supportedLocalesOf(1);
   assertEquals([], numLocale);
@@ -75,7 +76,7 @@ for (const service of services) {
   lookupLocale = service.supportedLocalesOf("zh-CN", {
     localeMatcher: "lookup"
   });
-  assertEquals("zh-CN", lookupLocale[0]);
+  assertEquals("zh-Hans-CN", lookupLocale[0]);
 
   assertThrows(function() {
     service.supportedLocalesOf("id-u-co-pinyin", { localeMatcher: "xyz" });

@@ -14,7 +14,7 @@ assertEquals([], empty);
 var strLocale = Intl.DisplayNames.supportedLocalesOf('sr');
 assertEquals('sr', strLocale[0]);
 
-var multiLocale = ['sr-Thai-RS', 'de', 'zh-CN'];
+var multiLocale = ['sr-Thai-RS', 'de', 'zh-Hans-CN'];
 assertEquals(multiLocale,
     Intl.DisplayNames.supportedLocalesOf(multiLocale,
       {localeMatcher: "lookup"}));
