@@ -20,10 +20,10 @@ void BaseSpace::AddPage(BasePage* page) {
   pages_.push_back(page);
 }
 
-void BaseSpace::RemovePage(BasePage* page) {
-  auto it = std::find(pages_.cbegin(), pages_.cend(), page);
-  DCHECK_NE(pages_.cend(), it);
-  pages_.erase(it);
+BaseSpace::Pages BaseSpace::RemoveAllPages() {
+  Pages pages = std::move(pages_);
+  pages_.clear();
+  return pages;
 }
 
 NormalPageSpace::NormalPageSpace(RawHeap* heap, size_t index)

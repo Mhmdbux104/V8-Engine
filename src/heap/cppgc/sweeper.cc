@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "src/heap/cppgc/free-list.h"
+#include "src/heap/cppgc/globals.h"
 #include "src/heap/cppgc/heap-object-header-inl.h"
 #include "src/heap/cppgc/heap-object-header.h"
 #include "src/heap/cppgc/heap-page.h"
@@ -80,24 +81,21 @@ class PrepareForSweepVisitor final
   bool VisitNormalPageSpace(NormalPageSpace* space) {
     space->ResetLinearAllocationBuffer();
     space->free_list().Clear();
-    return false;
-  }
-
-  bool VisitNormalPage(NormalPage* page) {
-    MovePageToSweeper(page);
+    MovePagesToSweeper(space);
     return true;
   }
 
-  bool VisitLargePage(LargePage* page) {
-    MovePageToSweeper(page);
+  bool VisitLargePageSpace(LargePageSpace* space) {
+    MovePagesToSweeper(space);
     return true;
   }
 
  private:
-  void MovePageToSweeper(BasePage* page) {
-    BaseSpace* space = page->space();
-    space->RemovePage(page);
-    (*states_)[space->index()].unswept_pages.push_back(page);
+  void MovePagesToSweeper(BaseSpace* space) {
+    BaseSpace::Pages pages = space->RemoveAllPages();
+    SpaceState& state = (*states_)[space->index()];
+    state.unswept_pages.insert(state.unswept_pages.end(), pages.begin(),
+                               pages.end());
   }
 
   SpaceStates* states_;
