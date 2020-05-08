@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad894084_ec30854a",
+        "filename": "src/builtins/function.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-08T23:50:25Z",
+      "side": 1,
+      "message": "clang-format can\u0027t format this long literal.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 97
+      },
+      "revId": "3f6aab66627be605e17929220b61a8ca509c3ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
