@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "58d61d79_414fa49f",
+        "filename": "src/parsing/expression-scope.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-05-08T11:59:58Z",
+      "side": 1,
+      "message": "Ah right, of course. Thanks!",
+      "parentUuid": "7b262d4d_f7684b65",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 44
+      },
+      "revId": "e6bb36fb13c66f8e006c56873e6ff4df7f9e72eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b717cad7_8a7cc43a",
         "filename": "src/parsing/expression-scope.h",
         "patchSetId": 1
@@ -60,6 +84,29 @@
       "writtenOn": "2020-05-08T06:49:00Z",
       "side": 1,
       "message": "Maybe put a link to https://tc39.es/ecma262/#sec-variablestatements-in-catch-blocks here.",
+      "revId": "e6bb36fb13c66f8e006c56873e6ff4df7f9e72eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75c20601_d1784b7c",
+        "filename": "test/mjsunit/regress/regress-crbug-1074737.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-05-08T11:59:58Z",
+      "side": 1,
+      "message": "This could do with another test case or two, e.g a with in the catch.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
       "revId": "e6bb36fb13c66f8e006c56873e6ff4df7f9e72eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
