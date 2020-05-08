@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "74ce5fd8_0adf5ce7",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3391,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-08T16:47:34Z",
+      "side": 1,
+      "message": "I looked this up from the SDM Chapter 10.3:\n\nThe address of a 128-bit packed memory operand must be aligned on a 16-byte boundary, except in the following cases:\n• The MOVUPS instruction supports unaligned accesses.\n• Scalar instructions that use a 4-byte memory operand that is not subject to alignment requirements.\n\nFor minps/maxps it\u0027s a 16-byte memory operand, so it needs to be 16-byte aligned. (Lmk if my interpretation is incorrect.)",
+      "parentUuid": "a68ef7cc_b1cc423b",
+      "revId": "b56afbc1bd306ba1f87ca726b646583b47b01deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d9c2abe_17a14e2a",
         "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "b56afbc1bd306ba1f87ca726b646583b47b01deb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b2699bb_51f435d6",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-08T16:47:34Z",
+      "side": 1,
+      "message": "Yea left this behind by accident, I was including this for std::min, good catch!",
+      "parentUuid": "0d9c2abe_17a14e2a",
+      "revId": "b56afbc1bd306ba1f87ca726b646583b47b01deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
