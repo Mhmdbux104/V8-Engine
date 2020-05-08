@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "ce628e2c_2b3dec0f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2959,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-08T15:53:38Z",
+      "side": 1,
+      "message": "I think you can remove the return value here. I don\u0027t think it is used.\n\nI see now that BranchNoHint also has a return value that is not used. You could remove this return value as well next week on Cleanup Friday.",
+      "range": {
+        "startLine": 2959,
+        "startChar": 0,
+        "endLine": 2959,
+        "endChar": 5
+      },
+      "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48090ed8_fc95b0d7",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1981,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-08T15:53:38Z",
+      "side": 1,
+      "message": "I guess you should check for the gc proposal here. Or is this part of the anyref proposal?",
+      "range": {
+        "startLine": 1981,
+        "startChar": 10,
+        "endLine": 1981,
+        "endChar": 41
+      },
+      "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73f3e4e2_958ae229",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 1
@@ -13,6 +59,30 @@
       "writtenOn": "2020-05-08T14:52:53Z",
       "side": 1,
       "message": "nit: auto*\n\n(Personally I don\u0027t like \"auto\" in general, because it hides too much important detail; here we\u0027re following existing style so that\u0027s okay; we do want to keep important annotations though, so even though \"auto\" alone can match anything, we write things like \"auto*\" or \"const auto\u0026\" so that readers of the code can see what\u0027s going on.)",
+      "range": {
+        "startLine": 1991,
+        "startChar": 16,
+        "endLine": 1991,
+        "endChar": 20
+      },
+      "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37e73fc1_21820703",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1991,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-08T15:53:38Z",
+      "side": 1,
+      "message": "I admit, I also don\u0027t like the use of `auto` except when the type is super obvious, or super complex (like an iterator of an std::unordered_map of function pointers or so). Here, Value* is not much longer than auto*, so I would prefer Value*. Unfortunately someone else in the file already accepted auto*, so if you insist, I would have to accept your auto*.",
+      "parentUuid": "73f3e4e2_958ae229",
       "range": {
         "startLine": 1991,
         "startChar": 16,
@@ -54,6 +124,24 @@
       "side": 1,
       "message": "It looks like the assignment would overwrite result\u0027s type with ref_object\u0027s, so this probably isn\u0027t what you want. Since the type of result is templatized, I think we\u0027ll have to delegate to the instantiation here, e.g.:\n\n  CALL_INTERFACE_IF_REACHABLE(Passthrough, ref_object, result);\n\nAnd then the graph-builder-interface implementation of that can do:\n\n  result.node \u003d ref_object.node;",
       "parentUuid": "3b1cd7f6_f0750ca5",
+      "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "954a0c19_870ff624",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-08T15:53:38Z",
+      "side": 1,
+      "message": "I think the most similar code to this one is the implementation of kExprBrIf. There we call CALL_INTERFACE, and not CALL_INTERFACE_IF_REACHABLE. The reason is, I guess, that we check already above if we are in a reachable branch, see line 1988.\nAnyways, CALL_INTERFACE does not do anything else other than forwarding the parameters to the parameters, so what Manos does here should be fine.",
+      "parentUuid": "37fc2694_4ad980a0",
       "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -187,6 +275,98 @@
     },
     {
       "key": {
+        "uuid": "5761db9a_d40b2f43",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-08T15:53:38Z",
+      "side": 1,
+      "message": "This is not an instruction of the anyref proposal, or is it?",
+      "range": {
+        "startLine": 41,
+        "startChar": 26,
+        "endLine": 41,
+        "endChar": 33
+      },
+      "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2440f4c8_182ea708",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-08T15:53:38Z",
+      "side": 1,
+      "message": "Is there a reason why you didn\u0027t introduce a new test for br_on_null, like\nWASM_EXEC_TEST(BrOnNull)?\n\nAlso above, separate tests may be better, I didn\u0027t take a closer look though.",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 20
+      },
+      "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b98156ee_9d3d3456",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-08T15:53:38Z",
+      "side": 1,
+      "message": "What is the meaning of `l_`?\n\nUpdate: I see now where the \u0027l_\u0027 is coming from. I think it would be better to have a separate test, and avoid the \u0027l_\u0027.",
+      "range": {
+        "startLine": 104,
+        "startChar": 11,
+        "endLine": 104,
+        "endChar": 13
+      },
+      "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05bf595a_51a7cb21",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-08T15:53:38Z",
+      "side": 1,
+      "message": "This addition is not necessary, is it?",
+      "range": {
+        "startLine": 108,
+        "startChar": 19,
+        "endLine": 108,
+        "endChar": 31
+      },
+      "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c63cb7e_f1cdda1c",
         "filename": "test/cctest/wasm/test-gc.cc",
         "patchSetId": 1
@@ -203,6 +383,52 @@
         "startChar": 53,
         "endLine": 111,
         "endChar": 55
+      },
+      "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1c892a6_3375c3d9",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-08T15:53:38Z",
+      "side": 1,
+      "message": "Could you put this into a separate function, or is there a reason why you put two tests into the same function? In principle, smaller tests are easier to debug, and I don\u0027t see a reason why having two tests here in one function increases test coverage.",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 21
+      },
+      "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3488224_7225f36f",
+        "filename": "test/common/wasm/wasm-macro-gen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-08T15:53:38Z",
+      "side": 1,
+      "message": "I don\u0027t think WASM_DROPV is necessary. Are you aware of the WASM_SEQ macro? You can use it to emit a sequence of instructions. Here you could use\nWASM_SEQ(dropped, WASM_DROP, val).",
+      "range": {
+        "startLine": 380,
+        "startChar": 8,
+        "endLine": 380,
+        "endChar": 18
       },
       "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
