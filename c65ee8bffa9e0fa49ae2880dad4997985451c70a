@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7a4660da_fb3a7108",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1259,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-08T21:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a6d6506_7eaef761",
+      "revId": "c65ee8bffa9e0fa49ae2880dad4997985451c70a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97c1a083_ccc02d78",
         "filename": "test/fuzzer/wasm-compile.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "c65ee8bffa9e0fa49ae2880dad4997985451c70a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0245970f_d5e35950",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-08T21:09:53Z",
+      "side": 1,
+      "message": "These are binops, see\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/wasm/wasm-opcodes.h;l\u003d346;drc\u003d41fbbd12a35d4f7bb89859c91da4b7b88e9d2d74 or https://github.com/WebAssembly/simd/blob/master/proposals/simd/SIMD.md#integer-to-integer-narrowing.\n\nThey take 2 i16x8, then narrow each lane (sign or unsigned) into a i8x16.\n\nThe ones below (widening, with Low/High suffix, are unops).",
+      "parentUuid": "97c1a083_ccc02d78",
+      "revId": "c65ee8bffa9e0fa49ae2880dad4997985451c70a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
