@@ -67,6 +67,11 @@ void Marker::StartMarking(MarkingConfig config) {
   VisitRoots();
 }
 
+void Marker::FinishMarking(MarkingConfig config) {
+  config_ = config;
+  FinishMarking();
+}
+
 void Marker::FinishMarking() {
   if (config_.stack_state_ == MarkingConfig::StackState::kEmpty) {
     FlushNotFullyConstructedObjects();

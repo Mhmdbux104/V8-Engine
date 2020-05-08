@@ -78,7 +78,9 @@ class V8_EXPORT_PRIVATE Marker {
   // trigger incremental/concurrent marking if needed.
   void StartMarking(MarkingConfig config);
   // Finalize marking. This method stops incremental/concurrent marking
-  // if exsists and performs atomic pause marking.
+  // if exsists and performs atomic pause marking. FinishMarking may
+  // update the MarkingConfig, e.g. if the stack state has changed.
+  void FinishMarking(MarkingConfig config);
   void FinishMarking();
 
   void ProcessWeakness();
@@ -93,6 +95,10 @@ class V8_EXPORT_PRIVATE Marker {
   }
 
   void ClearAllWorklistsForTesting();
+
+  MutatorThreadMarkingVisitor* GetMarkingVisitorForTesting() {
+    return marking_visitor_.get();
+  }
 
  protected:
   virtual std::unique_ptr<MutatorThreadMarkingVisitor>

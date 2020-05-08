@@ -114,15 +114,15 @@ void MarkingVisitor::FlushWorklists() {
 }
 
 void MarkingVisitor::DynamicallyMarkAddress(ConstAddress address) {
-  for (auto* header : marker_->heap()->objects()) {
-    if (address >= header->Payload() &&
-        address < (header->Payload() + header->GetSize())) {
-      header->TryMarkAtomic();
-    }
+  HeapObjectHeader& header =
+      HeapObjectHeader::FromInnerAddress<HeapObjectHeader::AccessMode::kAtomic>(
+          const_cast<Address>(address));
+  DCHECK(!IsInConstruction(header));
+  if (MarkHeaderNoTracing(&header)) {
+    marking_worklist_.Push(
+        {reinterpret_cast<void*>(header.Payload()),
+         GlobalGCInfoTable::GCInfoFromIndex(header.GetGCInfoIndex()).trace});
   }
-  // TODO(chromium:1056170): Implement dynamically getting HeapObjectHeader
-  // for handling previously_not_fully_constructed objects. Requires object
-  // start bitmap.
 }
 
 void MarkingVisitor::VisitPointer(const void* address) {

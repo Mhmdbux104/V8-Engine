@@ -14,9 +14,7 @@ namespace internal {
 
 void* Heap::Allocate(size_t size, GCInfoIndex index) {
   DCHECK(is_allocation_allowed());
-  void* result = object_allocator_.AllocateObject(size, index);
-  objects_.push_back(&HeapObjectHeader::FromPayload(result));
-  return result;
+  return object_allocator_.AllocateObject(size, index);
 }
 
 }  // namespace internal
