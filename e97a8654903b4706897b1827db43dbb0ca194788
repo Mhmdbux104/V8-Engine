@@ -231,6 +231,30 @@
     },
     {
       "key": {
+        "uuid": "b48569c5_d3ed45dc",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-08T07:24:42Z",
+      "side": 1,
+      "message": "kInlineGetImportMetaObject and kGetImportMetaObject map to the same C++ function, which doesn\u0027t check it (but should).",
+      "parentUuid": "28e13aa7_9ef8a0fd",
+      "range": {
+        "startLine": 845,
+        "startChar": 40,
+        "endLine": 845,
+        "endChar": 66
+      },
+      "revId": "e97a8654903b4706897b1827db43dbb0ca194788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4c6ee62_e7af3ad6",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 3
