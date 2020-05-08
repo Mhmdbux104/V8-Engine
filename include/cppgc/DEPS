@@ -4,4 +4,5 @@ include_rules = [
   "+v8-platform.h",
   "+cppgc",
   "-src",
+  "+../v8config.h", # for common.h which is included from v8.h
 ]
