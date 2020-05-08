@@ -28,7 +28,7 @@
 // Make sure that zh locales map properly, i.e. don't map zh-TW to zh.
 
 var nf = Intl.NumberFormat(['zh-TW'], {localeMatcher: 'lookup'});
-assertEquals('zh-TW', nf.resolvedOptions().locale);
+assertEquals('zh-Hant-TW', nf.resolvedOptions().locale);
 
 var nf = Intl.NumberFormat(['zh-Hant-TW'], {localeMatcher: 'lookup'});
 assertEquals('zh-Hant-TW', nf.resolvedOptions().locale);
@@ -40,7 +40,7 @@ nf = Intl.NumberFormat(['zh'], {localeMatcher: 'lookup'});
 assertEquals('zh', nf.resolvedOptions().locale);
 
 nf = Intl.NumberFormat(['zh-CN'], {localeMatcher: 'lookup'});
-assertEquals('zh-CN', nf.resolvedOptions().locale);
+assertEquals('zh-Hans-CN', nf.resolvedOptions().locale);
 
 nf = Intl.NumberFormat(['zh-Hans-CN'], {localeMatcher: 'lookup'});
 assertEquals('zh-Hans-CN', nf.resolvedOptions().locale);
