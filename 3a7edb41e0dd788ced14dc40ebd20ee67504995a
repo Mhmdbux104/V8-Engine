@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a8f740f_667f7edd",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-08T12:19:59Z",
+      "side": 1,
+      "message": "OK I think the main thing missing now is the serializer change, I\u0027ll write more about that later.",
+      "revId": "3a7edb41e0dd788ced14dc40ebd20ee67504995a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "650b8a84_9fa5bed8",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3965,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-08T12:19:59Z",
+      "side": 1,
+      "message": "That\u0027s CHECK\u0027d by ObjectRef.",
+      "revId": "3a7edb41e0dd788ced14dc40ebd20ee67504995a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77651310_83d2f19b",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-08T12:19:59Z",
+      "side": 1,
+      "message": "I forgot: you also need a control output. But now that we can assume the callback doesn\u0027t throw, we can keep the 0 here and set the properties back to kNoThrow.",
+      "revId": "3a7edb41e0dd788ced14dc40ebd20ee67504995a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc79e5bf_483fee01",
+        "filename": "test/mjsunit/modules-import-meta-turbo.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-08T12:19:59Z",
+      "side": 1,
+      "message": "You need --opt here because of assertOptimized.",
+      "revId": "3a7edb41e0dd788ced14dc40ebd20ee67504995a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
