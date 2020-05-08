@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43621168_1774a9ef",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-08T14:06:33Z",
+      "side": 1,
+      "message": "I think it can technically be simply moved (since we are guaranteed to visit space only once):\n(*states_)[space-\u003eindex()].unswept_pages \u003d space-\u003eRemoveAllPages();\nBut insert(..) is also okay.",
+      "revId": "88939e77015cf4390463491bdd904b410fcc7832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
