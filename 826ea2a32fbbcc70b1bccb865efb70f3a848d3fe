@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25a3dbeb_672814ff",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-08T13:41:23Z",
+      "side": 1,
+      "message": "I think we will later remove this method and keep just the one above that updates the config, which will be needed for incremental/concurrent marking, but let\u0027s keep it around for now to make the tests simpler.",
+      "range": {
+        "startLine": 75,
+        "startChar": 13,
+        "endLine": 75,
+        "endChar": 26
+      },
+      "revId": "826ea2a32fbbcc70b1bccb865efb70f3a848d3fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
