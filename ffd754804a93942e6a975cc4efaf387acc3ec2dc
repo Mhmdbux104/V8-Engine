@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e422c97a_e2668fa2",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2959,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-08T16:50:23Z",
+      "side": 1,
+      "message": "Ah, interesting. In that case, could we return nullptr, and add a comment that the return value is not expected to be used, but needed for the macro?",
+      "parentUuid": "549bb734_2835d094",
+      "range": {
+        "startLine": 2959,
+        "startChar": 0,
+        "endLine": 2959,
+        "endChar": 5
+      },
+      "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "48090ed8_fc95b0d7",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Turns out it\u0027s part of the \"function references\" proposal, for which we don\u0027t have a feature flag yet. We should probably add a flag?\n\nRef: https://github.com/WebAssembly/function-references/blob/master/proposals/function-references/Overview.md",
       "parentUuid": "48090ed8_fc95b0d7",
+      "range": {
+        "startLine": 1981,
+        "startChar": 10,
+        "endLine": 1981,
+        "endChar": 41
+      },
+      "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3f7ef7c_bc5db2cb",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1981,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-08T16:50:23Z",
+      "side": 1,
+      "message": "If we want to support this proposal separately from the GC proposal, then we should add a flag. Otherwise we could just use the GC flag. The anyref flag is definitely wrong.",
+      "parentUuid": "8cf45a5f_4bf30dc4",
       "range": {
         "startLine": 1981,
         "startChar": 10,
@@ -381,6 +429,30 @@
       "side": 1,
       "message": "Yes, we\u0027ll have to improve and reorganize the tests, but I think that can wait for a later CL. (I\u0027d like to come up with some infrastructure that allow us to define new test cases with less boilerplate code than we currently need.)",
       "parentUuid": "2440f4c8_182ea708",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 20
+      },
+      "revId": "ffd754804a93942e6a975cc4efaf387acc3ec2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "903832cc_0b2ee097",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-08T16:50:23Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "ac06fc5c_7cfc9de8",
       "range": {
         "startLine": 102,
         "startChar": 2,
