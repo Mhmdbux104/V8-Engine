@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e5c953f_80a1ba76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-08T15:37:32Z",
+      "side": 1,
+      "message": "Maybe Torque?",
+      "range": {
+        "startLine": 7,
+        "startChar": 37,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "882bd490b6c16a0e17adfa7c2be0cbd99a6186f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfa34705_19211058",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-08T15:37:32Z",
+      "side": 1,
+      "message": "Probably it makes sense to move IC-specific constants to ic.tq.",
+      "revId": "882bd490b6c16a0e17adfa7c2be0cbd99a6186f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ee6f6a4_4ccd114a",
+        "filename": "src/builtins/ic.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-08T15:37:32Z",
+      "side": 1,
+      "message": "assert(IsWeakOrCleared(maybeObject));",
+      "revId": "882bd490b6c16a0e17adfa7c2be0cbd99a6186f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a523dfa_ff7f2460",
+        "filename": "src/builtins/ic.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-08T15:37:32Z",
+      "side": 1,
+      "message": "I guess there will be more stuff in ic namespace, how about\n  TryInitializeCallableFeedbackAsMonomorphic\nor putting these macros into ic::callable namespace to avoid potential clashes?\n\nAnd also, how about moving the code below to ic-callable.tq?",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 34
+      },
+      "revId": "882bd490b6c16a0e17adfa7c2be0cbd99a6186f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1bde3f3_93ba70ec",
+        "filename": "src/builtins/ic.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-08T15:37:32Z",
+      "side": 1,
+      "message": "FeedbackCell",
+      "range": {
+        "startLine": 97,
+        "startChar": 26,
+        "endLine": 97,
+        "endChar": 36
+      },
+      "revId": "882bd490b6c16a0e17adfa7c2be0cbd99a6186f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc488b96_ebfec3fa",
+        "filename": "src/builtins/ic.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-08T15:37:32Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem necessary anymore since feedback_cell field is FeedbackCell by definition.",
+      "revId": "882bd490b6c16a0e17adfa7c2be0cbd99a6186f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
