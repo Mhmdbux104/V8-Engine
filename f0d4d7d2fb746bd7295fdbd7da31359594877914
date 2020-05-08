@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "aa56b55e_0f9da2b5",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-08T17:18:31Z",
+      "side": 1,
+      "message": "Good catch, fixed!",
+      "parentUuid": "dd923bc0_de923f56",
+      "revId": "f0d4d7d2fb746bd7295fdbd7da31359594877914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08495ab6_629a4f6a",
         "filename": "test/inspector/debugger/wasm-inspect-many-registers.js",
         "patchSetId": 4
