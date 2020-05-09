@@ -5,6 +5,9 @@
 namespace runtime {
   extern transitioning runtime
   DoubleToStringWithRadix(implicit context: Context)(Number, Number): String;
+
+  extern runtime BigIntUnaryOp(Context, Numeric, Smi): BigInt;
+
 }  // namespace runtime
 
 namespace number {
@@ -72,4 +75,119 @@ namespace number {
 
     return runtime::DoubleToStringWithRadix(x, radixNumber);
   }
-}
+
+  extern enum Operation {
+    // Binary operations.
+    kAdd,
+    kSubtract,
+    kMultiply,
+    kDivide,
+    kModulus,
+    kExponentiate,
+    kBitwiseAnd,
+    kBitwiseOr,
+    kBitwiseXor,
+    kShiftLeft,
+    kShiftRight,
+    kShiftRightLogical,
+    // Unary operations.
+    kBitwiseNot,
+    kNegate,
+    kIncrement,
+    kDecrement,
+    // Compare operations.
+    kEqual,
+    kStrictEqual,
+    kLessThan,
+    kLessThanOrEqual,
+    kGreaterThan,
+    kGreaterThanOrEqual,
+    ...
+  }
+
+  extern macro SmiConstant(constexpr Operation): Smi;
+  extern builtin NonNumberToNumeric(implicit context: Context)(JSAny): Numeric;
+  extern builtin BitwiseXor(implicit context: Context)(Number, Number): Number;
+  extern builtin Subtract(implicit context: Context)(Number, Number): Number;
+  extern builtin Add(implicit context: Context)(Number, Number): Number;
+
+  builtin BitwiseNot(implicit context: Context)(value: JSAny): Numeric {
+    let x: JSAny = value;
+    while (true) {
+      typeswitch (x) {
+        case (o: Number): {
+          tail BitwiseXor(o, -1);
+        }
+        case (o: BigInt): {
+          return runtime::BigIntUnaryOp(
+              context, o, SmiConstant(Operation::kBitwiseNot));
+        }
+        case (HeapObject): {
+          x = NonNumberToNumeric(x);
+        }
+      }
+    }
+    unreachable;
+  }
+
+  builtin Decrement(implicit context: Context)(value: JSAny): Numeric {
+    let x: JSAny = value;
+    while (true) {
+      typeswitch (x) {
+        case (o: Number): {
+          tail Subtract(o, 1);
+        }
+        case (o: BigInt): {
+          return runtime::BigIntUnaryOp(
+              context, o, SmiConstant(Operation::kDecrement));
+        }
+        case (HeapObject): {
+          x = NonNumberToNumeric(x);
+        }
+      }
+    }
+    unreachable;
+  }
+
+  builtin Increment(implicit context: Context)(value: JSAny): Numeric {
+    let x: JSAny = value;
+    while (true) {
+      typeswitch (x) {
+        case (o: Number): {
+          tail Add(o, 1);
+        }
+        case (o: BigInt): {
+          return runtime::BigIntUnaryOp(
+              context, o, SmiConstant(Operation::kIncrement));
+        }
+        case (HeapObject): {
+          x = NonNumberToNumeric(x);
+        }
+      }
+    }
+    unreachable;
+  }
+
+  builtin Negate(implicit context: Context)(value: JSAny): Numeric {
+    let x: JSAny = value;
+    while (true) {
+      typeswitch (x) {
+        case (o: Smi): {
+          return SmiMul(o, -1);
+        }
+        case (o: HeapNumber): {
+          return AllocateHeapNumberWithValue(Convert<float64>(o) * -1);
+        }
+        case (o: BigInt): {
+          tail runtime::BigIntUnaryOp(
+              context, o, SmiConstant(Operation::kNegate));
+        }
+        case (HeapObject): {
+          x = NonNumberToNumeric(x);
+        }
+      }
+    }
+    unreachable;
+  }
+
+}  // namespace number
