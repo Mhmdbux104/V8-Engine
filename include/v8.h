@@ -9494,11 +9494,14 @@ class V8_EXPORT StartupData {
    * Only valid for StartupData returned by SnapshotCreator::CreateBlob().
    */
   bool CanBeRehashed() const;
+  /**
+   * Allows embedders to verify a given snapshot blob matches the V8 version.
+   */
+  bool IsValid(uint32_t kVersionStringLength, uint32_t kVersionStringOffset);
 
   const char* data;
   int raw_size;
 };
-
 
 /**
  * EntropySource is used as a callback function when v8 needs a source
