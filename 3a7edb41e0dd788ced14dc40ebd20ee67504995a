@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5e588495_b2cc69bd",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-05-09T23:17:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a8f740f_667f7edd",
+      "revId": "3a7edb41e0dd788ced14dc40ebd20ee67504995a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "650b8a84_9fa5bed8",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "3a7edb41e0dd788ced14dc40ebd20ee67504995a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b932e76c_f0ab95cb",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3965,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-05-09T23:17:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "650b8a84_9fa5bed8",
+      "revId": "3a7edb41e0dd788ced14dc40ebd20ee67504995a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ae2c9208_984a0921",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-05-09T23:17:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77651310_83d2f19b",
+      "revId": "3a7edb41e0dd788ced14dc40ebd20ee67504995a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc79e5bf_483fee01",
         "filename": "test/mjsunit/modules-import-meta-turbo.mjs",
         "patchSetId": 5
@@ -67,6 +121,24 @@
       "revId": "3a7edb41e0dd788ced14dc40ebd20ee67504995a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d463d13_12fe296d",
+        "filename": "test/mjsunit/modules-import-meta-turbo.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-05-09T23:17:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc79e5bf_483fee01",
+      "revId": "3a7edb41e0dd788ced14dc40ebd20ee67504995a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
