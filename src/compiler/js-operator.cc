@@ -1195,6 +1195,14 @@ const Operator* JSOperatorBuilder::LoadModule(int32_t cell_index) {
       cell_index);                              // parameter
 }
 
+const Operator* JSOperatorBuilder::GetImportMeta() {
+  return new (zone()) Operator(    // --
+      IrOpcode::kJSGetImportMeta,  // opcode
+      Operator::kNoThrow,          // flags
+      "JSGetImportMeta",           // name
+      0, 1, 1, 1, 1, 0);           // counts
+}
+
 const Operator* JSOperatorBuilder::StoreModule(int32_t cell_index) {
   return new (zone()) Operator1<int32_t>(      // --
       IrOpcode::kJSStoreModule,                // opcode
