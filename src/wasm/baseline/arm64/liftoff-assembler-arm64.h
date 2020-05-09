@@ -1302,6 +1302,16 @@ void LiftoffAssembler::emit_i32x4_neg(LiftoffRegister dst,
   Neg(dst.fp().V4S(), src.fp().V4S());
 }
 
+void LiftoffAssembler::emit_s1x4_any_true(LiftoffRegister dst,
+                                          LiftoffRegister src) {
+  bailout(kSimd, "s1x4_any_true");
+}
+
+void LiftoffAssembler::emit_s1x4_all_true(LiftoffRegister dst,
+                                          LiftoffRegister src) {
+  bailout(kSimd, "s1x4_all_true");
+}
+
 void LiftoffAssembler::emit_i32x4_add(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
   Add(dst.fp().V4S(), lhs.fp().V4S(), rhs.fp().V4S());
@@ -1371,6 +1381,16 @@ void LiftoffAssembler::emit_i16x8_replace_lane(LiftoffRegister dst,
 void LiftoffAssembler::emit_i16x8_neg(LiftoffRegister dst,
                                       LiftoffRegister src) {
   Neg(dst.fp().V8H(), src.fp().V8H());
+}
+
+void LiftoffAssembler::emit_s1x8_any_true(LiftoffRegister dst,
+                                          LiftoffRegister src) {
+  bailout(kSimd, "s1x8_any_true");
+}
+
+void LiftoffAssembler::emit_s1x8_all_true(LiftoffRegister dst,
+                                          LiftoffRegister src) {
+  bailout(kSimd, "s1x8_all_true");
 }
 
 void LiftoffAssembler::emit_i16x8_add(LiftoffRegister dst, LiftoffRegister lhs,
@@ -1466,6 +1486,16 @@ void LiftoffAssembler::emit_i8x16_replace_lane(LiftoffRegister dst,
 void LiftoffAssembler::emit_i8x16_neg(LiftoffRegister dst,
                                       LiftoffRegister src) {
   Neg(dst.fp().V16B(), src.fp().V16B());
+}
+
+void LiftoffAssembler::emit_s1x16_any_true(LiftoffRegister dst,
+                                           LiftoffRegister src) {
+  bailout(kSimd, "s1x16_any_true");
+}
+
+void LiftoffAssembler::emit_s1x16_all_true(LiftoffRegister dst,
+                                           LiftoffRegister src) {
+  bailout(kSimd, "s1x16_all_true");
 }
 
 void LiftoffAssembler::emit_i8x16_add(LiftoffRegister dst, LiftoffRegister lhs,

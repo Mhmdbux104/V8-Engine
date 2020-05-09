@@ -2263,6 +2263,22 @@ void LiftoffAssembler::emit_i8x16_neg(LiftoffRegister dst,
   }
 }
 
+void LiftoffAssembler::emit_s1x16_any_true(LiftoffRegister dst,
+                                           LiftoffRegister src) {
+  xorq(dst.gp(), dst.gp());
+  Ptest(src.fp(), src.fp());
+  setcc(not_equal, dst.gp());
+}
+
+void LiftoffAssembler::emit_s1x16_all_true(LiftoffRegister dst,
+                                           LiftoffRegister src) {
+  xorq(dst.gp(), dst.gp());
+  Pxor(kScratchDoubleReg, kScratchDoubleReg);
+  Pcmpeqb(kScratchDoubleReg, src.fp());
+  Ptest(kScratchDoubleReg, kScratchDoubleReg);
+  setcc(equal, dst.gp());
+}
+
 void LiftoffAssembler::emit_i8x16_add(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
   liftoff::EmitSimdCommutativeBinOp<&Assembler::vpaddb, &Assembler::paddb>(
@@ -2405,6 +2421,20 @@ void LiftoffAssembler::emit_i16x8_neg(LiftoffRegister dst,
   }
 }
 
+void LiftoffAssembler::emit_s1x8_any_true(LiftoffRegister dst,
+                                          LiftoffRegister src) {
+  emit_s1x16_any_true(dst, src);
+}
+
+void LiftoffAssembler::emit_s1x8_all_true(LiftoffRegister dst,
+                                          LiftoffRegister src) {
+  xorq(dst.gp(), dst.gp());
+  Pxor(kScratchDoubleReg, kScratchDoubleReg);
+  Pcmpeqw(kScratchDoubleReg, src.fp());
+  Ptest(kScratchDoubleReg, kScratchDoubleReg);
+  setcc(equal, dst.gp());
+}
+
 void LiftoffAssembler::emit_i16x8_add(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
   liftoff::EmitSimdCommutativeBinOp<&Assembler::vpaddw, &Assembler::paddw>(
@@ -2489,6 +2519,20 @@ void LiftoffAssembler::emit_i32x4_neg(LiftoffRegister dst,
     Pxor(dst.fp(), dst.fp());
     Psubd(dst.fp(), src.fp());
   }
+}
+
+void LiftoffAssembler::emit_s1x4_any_true(LiftoffRegister dst,
+                                          LiftoffRegister src) {
+  emit_s1x16_any_true(dst, src);
+}
+
+void LiftoffAssembler::emit_s1x4_all_true(LiftoffRegister dst,
+                                          LiftoffRegister src) {
+  xorq(dst.gp(), dst.gp());
+  Pxor(kScratchDoubleReg, kScratchDoubleReg);
+  Pcmpeqd(kScratchDoubleReg, src.fp());
+  Ptest(kScratchDoubleReg, kScratchDoubleReg);
+  setcc(equal, dst.gp());
 }
 
 void LiftoffAssembler::emit_i32x4_add(LiftoffRegister dst, LiftoffRegister lhs,

@@ -2307,6 +2307,28 @@ void LiftoffAssembler::emit_i8x16_neg(LiftoffRegister dst,
   }
 }
 
+void LiftoffAssembler::emit_s1x16_any_true(LiftoffRegister dst,
+                                           LiftoffRegister src) {
+  LiftoffRegList pinned = LiftoffRegList::ForRegs(dst);
+  Register tmp = GetUnusedRegister(kGpReg, pinned).gp();
+  xor_(tmp, tmp);
+  mov(dst.gp(), Immediate(1));
+  Ptest(src.fp(), src.fp());
+  cmov(zero, dst.gp(), tmp);
+}
+
+void LiftoffAssembler::emit_s1x16_all_true(LiftoffRegister dst,
+                                           LiftoffRegister src) {
+  LiftoffRegList pinned = LiftoffRegList::ForRegs(dst);
+  Register tmp = GetUnusedRegister(kGpReg, pinned).gp();
+  xor_(dst.gp(), dst.gp());
+  mov(tmp, Immediate(1));
+  Pxor(liftoff::kScratchDoubleReg, liftoff::kScratchDoubleReg);
+  Pcmpeqb(liftoff::kScratchDoubleReg, src.fp());
+  Ptest(liftoff::kScratchDoubleReg, liftoff::kScratchDoubleReg);
+  cmov(zero, dst.gp(), tmp);
+}
+
 void LiftoffAssembler::emit_i8x16_add(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
   liftoff::EmitSimdCommutativeBinOp<&Assembler::vpaddb, &Assembler::paddb>(
@@ -2449,6 +2471,23 @@ void LiftoffAssembler::emit_i16x8_neg(LiftoffRegister dst,
   }
 }
 
+void LiftoffAssembler::emit_s1x8_any_true(LiftoffRegister dst,
+                                          LiftoffRegister src) {
+  emit_s1x16_any_true(dst, src);
+}
+
+void LiftoffAssembler::emit_s1x8_all_true(LiftoffRegister dst,
+                                          LiftoffRegister src) {
+  LiftoffRegList pinned = LiftoffRegList::ForRegs(dst);
+  Register tmp = GetUnusedRegister(kGpReg, pinned).gp();
+  xor_(dst.gp(), dst.gp());
+  mov(tmp, Immediate(1));
+  Pxor(liftoff::kScratchDoubleReg, liftoff::kScratchDoubleReg);
+  Pcmpeqw(liftoff::kScratchDoubleReg, src.fp());
+  Ptest(liftoff::kScratchDoubleReg, liftoff::kScratchDoubleReg);
+  cmov(zero, dst.gp(), tmp);
+}
+
 void LiftoffAssembler::emit_i16x8_add(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
   liftoff::EmitSimdCommutativeBinOp<&Assembler::vpaddw, &Assembler::paddw>(
@@ -2533,6 +2572,23 @@ void LiftoffAssembler::emit_i32x4_neg(LiftoffRegister dst,
     Pxor(dst.fp(), dst.fp());
     Psubd(dst.fp(), src.fp());
   }
+}
+
+void LiftoffAssembler::emit_s1x4_any_true(LiftoffRegister dst,
+                                          LiftoffRegister src) {
+  emit_s1x16_any_true(dst, src);
+}
+
+void LiftoffAssembler::emit_s1x4_all_true(LiftoffRegister dst,
+                                          LiftoffRegister src) {
+  LiftoffRegList pinned = LiftoffRegList::ForRegs(dst);
+  Register tmp = GetUnusedRegister(kGpReg, pinned).gp();
+  xor_(dst.gp(), dst.gp());
+  mov(tmp, Immediate(1));
+  Pxor(liftoff::kScratchDoubleReg, liftoff::kScratchDoubleReg);
+  Pcmpeqd(liftoff::kScratchDoubleReg, src.fp());
+  Ptest(liftoff::kScratchDoubleReg, liftoff::kScratchDoubleReg);
+  cmov(zero, dst.gp(), tmp);
 }
 
 void LiftoffAssembler::emit_i32x4_add(LiftoffRegister dst, LiftoffRegister lhs,

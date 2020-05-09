@@ -2477,6 +2477,10 @@ class LiftoffCompiler {
         return EmitTerOp<kS128, kS128>(&LiftoffAssembler::emit_s128_select);
       case wasm::kExprI8x16Neg:
         return EmitUnOp<kS128, kS128>(&LiftoffAssembler::emit_i8x16_neg);
+      case wasm::kExprS1x16AnyTrue:
+        return EmitUnOp<kS128, kI32>(&LiftoffAssembler::emit_s1x16_any_true);
+      case wasm::kExprS1x16AllTrue:
+        return EmitUnOp<kS128, kI32>(&LiftoffAssembler::emit_s1x16_all_true);
       case wasm::kExprI8x16Add:
         return EmitBinOp<kS128, kS128>(&LiftoffAssembler::emit_i8x16_add);
       case wasm::kExprI8x16AddSaturateS:
@@ -2505,6 +2509,10 @@ class LiftoffCompiler {
         return EmitBinOp<kS128, kS128>(&LiftoffAssembler::emit_i8x16_max_u);
       case wasm::kExprI16x8Neg:
         return EmitUnOp<kS128, kS128>(&LiftoffAssembler::emit_i16x8_neg);
+      case wasm::kExprS1x8AnyTrue:
+        return EmitUnOp<kS128, kI32>(&LiftoffAssembler::emit_s1x8_any_true);
+      case wasm::kExprS1x8AllTrue:
+        return EmitUnOp<kS128, kI32>(&LiftoffAssembler::emit_s1x8_all_true);
       case wasm::kExprI16x8Add:
         return EmitBinOp<kS128, kS128>(&LiftoffAssembler::emit_i16x8_add);
       case wasm::kExprI16x8AddSaturateS:
@@ -2533,6 +2541,10 @@ class LiftoffCompiler {
         return EmitBinOp<kS128, kS128>(&LiftoffAssembler::emit_i16x8_max_u);
       case wasm::kExprI32x4Neg:
         return EmitUnOp<kS128, kS128>(&LiftoffAssembler::emit_i32x4_neg);
+      case wasm::kExprS1x4AnyTrue:
+        return EmitUnOp<kS128, kI32>(&LiftoffAssembler::emit_s1x4_any_true);
+      case wasm::kExprS1x4AllTrue:
+        return EmitUnOp<kS128, kI32>(&LiftoffAssembler::emit_s1x4_all_true);
       case wasm::kExprI32x4Add:
         return EmitBinOp<kS128, kS128>(&LiftoffAssembler::emit_i32x4_add);
       case wasm::kExprI32x4Sub:
