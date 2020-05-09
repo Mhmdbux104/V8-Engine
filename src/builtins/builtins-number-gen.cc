@@ -696,25 +696,26 @@ TF_BUILTIN(Subtract, NumberBuiltinsAssembler) {
   }
 }
 
-TF_BUILTIN(BitwiseNot, NumberBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TVARIABLE(Object, var_input);
-  Label do_number(this), do_bigint(this);
+// TF_BUILTIN(BitwiseNot, NumberBuiltinsAssembler) {
+//   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+//   TVARIABLE(Object, var_input);
+//   Label do_number(this), do_bigint(this);
 
-  UnaryOp<Descriptor>(&var_input, &do_number, &do_number, nullptr, &do_bigint);
+//   UnaryOp<Descriptor>(&var_input, &do_number, &do_number, nullptr,
+//   &do_bigint);
 
-  BIND(&do_number);
-  {
-    TailCallBuiltin(Builtins::kBitwiseXor, context, var_input.value(),
-                    SmiConstant(-1));
-  }
+//   BIND(&do_number);
+//   {
+//     TailCallBuiltin(Builtins::kBitwiseXor, context, var_input.value(),
+//                     SmiConstant(-1));
+//   }
 
-  BIND(&do_bigint);
-  {
-    Return(CallRuntime(Runtime::kBigIntUnaryOp, context, var_input.value(),
-                       SmiConstant(Operation::kBitwiseNot)));
-  }
-}
+//   BIND(&do_bigint);
+//   {
+//     Return(CallRuntime(Runtime::kBigIntUnaryOp, context, var_input.value(),
+//                        SmiConstant(Operation::kBitwiseNot)));
+//   }
+// }
 
 TF_BUILTIN(Decrement, NumberBuiltinsAssembler) {
   TNode<Context> context = CAST(Parameter(Descriptor::kContext));

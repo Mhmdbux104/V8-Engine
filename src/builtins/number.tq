@@ -5,6 +5,9 @@
 namespace runtime {
   extern transitioning runtime
   DoubleToStringWithRadix(implicit context: Context)(Number, Number): String;
+
+  extern runtime BigIntUnaryOp(Context, BigInt, Smi): BigInt;
+
 }  // namespace runtime
 
 namespace number {
@@ -72,4 +75,56 @@ namespace number {
 
     return runtime::DoubleToStringWithRadix(x, radixNumber);
   }
-}
+
+  extern enum Operation {
+    // Binary operations.
+    kAdd,
+    kSubtract,
+    kMultiply,
+    kDivide,
+    kModulus,
+    kExponentiate,
+    kBitwiseAnd,
+    kBitwiseOr,
+    kBitwiseXor,
+    kShiftLeft,
+    kShiftRight,
+    kShiftRightLogical,
+    // Unary operations.
+    kBitwiseNot,
+    kNegate,
+    kIncrement,
+    kDecrement,
+    // Compare operations.
+    kEqual,
+    kStrictEqual,
+    kLessThan,
+    kLessThanOrEqual,
+    kGreaterThan,
+    kGreaterThanOrEqual,
+    ...
+  }
+
+  extern builtin NonNumberToNumeric(implicit context: Context)(JSAny): Number;
+  extern builtin BitwiseXor(implicit context: Context)(Number, Number): Number;
+
+  builtin BitwiseNot(implicit context: Context)(value: JSAny): Numeric {
+    let x: JSAny = value;
+    while (true) {
+      typeswitch (x) {
+        case (n: Number): {
+          tail BitwiseXor(n, -1);
+        }
+        case (b: BigInt): {
+          return runtime::BigIntUnaryOp(
+              context, b, SmiConstant(12));  // kBitwiseNot
+        }
+        case (JSAny): {
+          x = NonNumberToNumeric(x);
+        }
+      }
+    }
+    unreachable;
+  }
+
+}  // namespace number

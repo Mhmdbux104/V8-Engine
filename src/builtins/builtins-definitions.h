@@ -648,7 +648,6 @@ namespace internal {
   TFC(SameValue, Compare)                                                      \
   TFC(SameValueNumbersOnly, Compare)                                           \
   TFC(StrictEqual, Compare)                                                    \
-  TFS(BitwiseNot, kValue)                                                      \
   TFS(Decrement, kValue)                                                       \
   TFS(Increment, kValue)                                                       \
   TFS(Negate, kValue)                                                          \
