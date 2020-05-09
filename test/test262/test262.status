@@ -494,15 +494,12 @@
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=9613
   'intl402/Intl/getCanonicalLocales/canonicalized-tags': [FAIL],
-  'intl402/Intl/getCanonicalLocales/grandfathered': [FAIL],
   'intl402/Intl/getCanonicalLocales/preferred-grandfathered': [FAIL],
   'intl402/Intl/getCanonicalLocales/preferred-variant': [FAIL],
-  'intl402/Locale/constructor-apply-options-canonicalizes-twice': [FAIL],
   'intl402/Locale/likely-subtags-grandfathered': [FAIL],
 
   # http://crbug/v8/10447
   'intl402/Intl/getCanonicalLocales/complex-language-subtag-replacement': [FAIL],
-  'intl402/Intl/getCanonicalLocales/complex-region-subtag-replacement': [FAIL],
   'intl402/Intl/getCanonicalLocales/transformed-ext-canonical': [FAIL],
   'intl402/Intl/getCanonicalLocales/transformed-ext-invalid': [FAIL],
   'intl402/Intl/getCanonicalLocales/unicode-ext-canonicalize-region': [FAIL],
@@ -520,8 +517,11 @@
   # https://bugs.chromium.org/p/v8/issues/detail?id=9742
   'intl402/Locale/getters': [FAIL],
 
-  # https://github.com/tc39/test262/pull/2349
-  'intl402/Locale/constructor-options-region-valid': [FAIL],
+  # https://github.com/tc39/test262/pull/2608
+  'intl402/Intl/getCanonicalLocales/non-iana-canon': [FAIL],
+  'intl402/Locale/constructor-non-iana-canon': [FAIL],
+  'intl402/Segmenter/constructor/supportedLocalesOf/locales-specific' : [FAIL],
+  'intl402/supportedLocalesOf-unicode-extensions-ignored': [FAIL],
 
   # http://crbug/v8/10443
   'intl402/RelativeTimeFormat/prototype/format/pl-pl-style-long': [FAIL],

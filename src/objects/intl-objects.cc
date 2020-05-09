@@ -770,8 +770,8 @@ bool IsStructurallyValidLanguageTag(const std::string& tag) {
 // Canonicalize the locale.
 // https://tc39.github.io/ecma402/#sec-canonicalizelanguagetag,
 // including type check and structural validity check.
-Maybe<std::string> CanonicalizeLanguageTag(Isolate* isolate,
-                                           const std::string& locale_in) {
+Maybe<std::string> CanonicalizeUnicodeLocaleId(Isolate* isolate,
+                                               const std::string& locale_in) {
   std::string locale = locale_in;
 
   if (locale.length() == 0 ||
@@ -818,6 +818,12 @@ Maybe<std::string> CanonicalizeLanguageTag(Isolate* isolate,
   // is structurally valid. Due to a couple of bugs, we can't use it
   // without Chromium patches or ICU 62 or earlier.
   icu::Locale icu_locale = icu::Locale::forLanguageTag(locale.c_str(), error);
+
+  // 2. Let localeId be the string localeId after performing the algorithm to
+  // transform it to canonical form. (The result is a Unicode BCP 47 locale
+  // identifier, in both canonical syntax and canonical form.)
+  icu_locale.canonicalize(error);
+
   if (U_FAILURE(error) || icu_locale.isBogus()) {
     THROW_NEW_ERROR_RETURN_VALUE(
         isolate,
@@ -839,8 +845,8 @@ Maybe<std::string> CanonicalizeLanguageTag(Isolate* isolate,
   return maybe_to_language_tag;
 }
 
-Maybe<std::string> CanonicalizeLanguageTag(Isolate* isolate,
-                                           Handle<Object> locale_in) {
+Maybe<std::string> CanonicalizeUnicodeLocaleId(Isolate* isolate,
+                                               Handle<Object> locale_in) {
   Handle<String> locale_str;
   // This does part of the validity checking spec'ed in CanonicalizeLocaleList:
   // 7c ii. If Type(kValue) is not String or Object, throw a TypeError
@@ -867,7 +873,7 @@ Maybe<std::string> CanonicalizeLanguageTag(Isolate* isolate,
         isolate, NewRangeError(MessageTemplate::kLocaleBadParameters),
         Nothing<std::string>());
   }
-  return CanonicalizeLanguageTag(isolate, locale);
+  return CanonicalizeUnicodeLocaleId(isolate, locale);
 }
 
 }  // anonymous namespace
@@ -885,8 +891,8 @@ Maybe<std::vector<std::string>> Intl::CanonicalizeLocaleList(
   // internal slot,  then
   if (locales->IsJSLocale()) {
     // Since this value came from JSLocale, which is already went though the
-    // CanonializeLanguageTag process once, therefore there are no need to
-    // call CanonializeLanguageTag again.
+    //  CanonicalizeUnicodeLocaleId process once, therefore there are no need to
+    // call  CanonicalizeUnicodeLocaleId again.
     seen.push_back(JSLocale::ToString(Handle<JSLocale>::cast(locales)));
     return Just(seen);
   }
@@ -895,7 +901,7 @@ Maybe<std::vector<std::string>> Intl::CanonicalizeLocaleList(
     // Instead of creating a one-element array and then iterating over it,
     // we inline the body of the iteration:
     std::string canonicalized_tag;
-    if (!CanonicalizeLanguageTag(isolate, locales).To(&canonicalized_tag)) {
+    if (!CanonicalizeUnicodeLocaleId(isolate, locales).To(&canonicalized_tag)) {
       return Nothing<std::vector<std::string>>();
     }
     seen.push_back(canonicalized_tag);
@@ -946,8 +952,9 @@ Maybe<std::vector<std::string>> Intl::CanonicalizeLocaleList(
       // 7c iv 1. Let tag be ? ToString(kValue).
       // 7c v. If IsStructurallyValidLanguageTag(tag) is false, throw a
       // RangeError exception.
-      // 7c vi. Let canonicalizedTag be CanonicalizeLanguageTag(tag).
-      if (!CanonicalizeLanguageTag(isolate, k_value).To(&canonicalized_tag)) {
+      // 7c vi. Let canonicalizedTag be CanonicalizeUnicodeLocaleId(tag).
+      if (!CanonicalizeUnicodeLocaleId(isolate, k_value)
+               .To(&canonicalized_tag)) {
         return Nothing<std::vector<std::string>>();
       }
     }
