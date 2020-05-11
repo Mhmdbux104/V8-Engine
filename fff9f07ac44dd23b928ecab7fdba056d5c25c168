@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb991a92_5f4f8aea",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-11T08:47:32Z",
+      "side": 1,
+      "message": "This doesn\u0027t always have a value, see line 781.",
+      "range": {
+        "startLine": 787,
+        "startChar": 33,
+        "endLine": 787,
+        "endChar": 55
+      },
+      "revId": "fff9f07ac44dd23b928ecab7fdba056d5c25c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "854fa8bc_91f78390",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-11T08:47:32Z",
+      "side": 1,
+      "message": "I would remove that condition, it\u0027s okay to print 0.",
+      "range": {
+        "startLine": 789,
+        "startChar": 12,
+        "endLine": 789,
+        "endChar": 56
+      },
+      "revId": "fff9f07ac44dd23b928ecab7fdba056d5c25c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf3edf38_af2f94ea",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-11T08:47:32Z",
+      "side": 1,
+      "message": "How about something like \"existing opt code\u0027s inlined bytecode size\" for clarity.",
+      "range": {
+        "startLine": 790,
+        "startChar": 19,
+        "endLine": 790,
+        "endChar": 40
+      },
+      "revId": "fff9f07ac44dd23b928ecab7fdba056d5c25c168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
