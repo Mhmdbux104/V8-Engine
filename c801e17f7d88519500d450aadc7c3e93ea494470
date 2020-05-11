@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4e01124_7d304d24",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 9500,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-11T05:59:06Z",
+      "side": 1,
+      "message": "This should take 0 args, and should be implemented in api.cc. The implementation should call the (new) internal function Snapshot::IsValid.",
+      "revId": "c801e17f7d88519500d450aadc7c3e93ea494470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

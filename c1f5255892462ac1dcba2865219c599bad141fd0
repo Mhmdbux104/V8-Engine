@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a0530d06_7e4a5578",
+        "filename": "AUTHORS",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-11T05:59:06Z",
+      "side": 1,
+      "message": "I meant only the whitespace change, your name should still stay in AUTHORS. You now reverted your name but kept the whitespace change ;)",
+      "parentUuid": "6ed7d165_1619f6d1",
+      "revId": "c1f5255892462ac1dcba2865219c599bad141fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "046435db_d4e2099e",
         "filename": "include/v8.h",
         "patchSetId": 2
