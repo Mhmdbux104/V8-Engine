@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "32c876c3_c3356a73",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-11T08:57:49Z",
+      "side": 1,
+      "message": "Suggestion for follow-up cleanup. \nDuring a review of other Torque CL I noticed this pattern of declaring constants which could make these huge names look nicer:\n  const kEmptyString: EmptyString \u003d EmptyStringConstant();\n\nsee https://source.chromium.org/chromium/chromium/src/+/master:v8/src/builtins/base.tq;l\u003d406?q\u003dfile:base.tq\u0026originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F\n\nGiven that we have namespaces in Torque, we could probably drop Promise prefix as well.",
+      "range": {
+        "startLine": 298,
+        "startChar": 24,
+        "endLine": 298,
+        "endChar": 72
+      },
+      "revId": "7a8de0e51dbd06e3362ff1eff9cf8b0757ded284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7bf4c0ec_48c6dbfb",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 5
