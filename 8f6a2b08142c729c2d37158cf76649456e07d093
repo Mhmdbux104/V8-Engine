@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "628ea24d_34fadba8",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-11T14:33:07Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem Wasm specific, I think base.tq would be a better place.",
+      "revId": "8f6a2b08142c729c2d37158cf76649456e07d093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acf83e45_4dda6e7e",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-11T14:33:07Z",
+      "side": 1,
+      "message": "TimesTaggedSize is not unsafe. However, you can just write x*kTaggedSize instead, so it\u0027s not necessary. The performance should be the same thanks to optimizations.",
+      "revId": "8f6a2b08142c729c2d37158cf76649456e07d093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f180394a_9bc966ac",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-11T14:33:07Z",
+      "side": 1,
+      "message": "UnsafeCast\u003cMap\u003e(maps.elements[mapIndex])",
+      "range": {
+        "startLine": 188,
+        "startChar": 21,
+        "endLine": 188,
+        "endChar": 77
+      },
+      "revId": "8f6a2b08142c729c2d37158cf76649456e07d093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8902e05b_77ad0a64",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 15
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-11T14:33:07Z",
+      "side": 1,
+      "message": "Convert\u003cintptr\u003e(map.instance_size_in_words)*kTaggedSize",
+      "revId": "8f6a2b08142c729c2d37158cf76649456e07d093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
