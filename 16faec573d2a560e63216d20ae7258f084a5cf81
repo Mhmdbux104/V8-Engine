@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1b74cf5_8c01da46",
+        "filename": "src/heap/cppgc/object-allocator-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-11T11:17:07Z",
+      "side": 1,
+      "message": "Here\u0027s probably also some single-digit-% allocation performance missing: If we would put space computation to the API, then it could be completely constexpr, as it only depends on sizeof(T), pow2 rounding, and constant size classes.",
+      "range": {
+        "startLine": 23,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 33
+      },
+      "revId": "16faec573d2a560e63216d20ae7258f084a5cf81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
