@@ -46,6 +46,53 @@
       "revId": "a5d6631bc8688b9bd127ef1042c06282431f8a0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c60dd920_a99d6727",
+        "filename": "src/heap/cppgc/heap-page.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-11T17:34:18Z",
+      "side": 1,
+      "message": "I think this api was nicer when it returned a reference instead of a pointer.\n(especially considering that we assume |address| is a valid object so we never need to return nullptr)",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 23
+      },
+      "revId": "a5d6631bc8688b9bd127ef1042c06282431f8a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96c82fea_1433e156",
+        "filename": "src/heap/cppgc/heap-page.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-11T17:34:18Z",
+      "side": 1,
+      "message": "Option 2 seems unpreferable to me. Moving DCHECKs to the caller feels too error prone.\n\nMy first choice would be to templatize ObjectHeaderFromInnerAddress with AccessMode and move the impl to heap-page.h.\nIf you\u0027re strongly against it, I would fallback to option 1.\n\n(Also, generally speaking, please make sure not to remove atomics from the implementation; we will need them for concurrent marking and removing them now just means we will need to work harder later.)",
+      "parentUuid": "57528135_b55795bb",
+      "range": {
+        "startLine": 53,
+        "startChar": 34,
+        "endLine": 53,
+        "endChar": 62
+      },
+      "revId": "a5d6631bc8688b9bd127ef1042c06282431f8a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
