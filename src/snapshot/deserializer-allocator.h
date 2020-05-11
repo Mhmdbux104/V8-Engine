@@ -8,20 +8,24 @@
 #include "src/common/globals.h"
 #include "src/heap/heap.h"
 #include "src/objects/heap-object.h"
+#include "src/roots/roots.h"
 #include "src/snapshot/references.h"
 #include "src/snapshot/snapshot-data.h"
 
 namespace v8 {
 namespace internal {
 
-class Deserializer;
+template <typename LocalIsolate>
+class DeserializerBase;
 class StartupDeserializer;
+class OffThreadHeap;
 
 class DeserializerAllocator final {
  public:
   DeserializerAllocator() = default;
 
-  void Initialize(Heap* heap) { heap_ = heap; }
+  void Initialize(Heap* heap);
+  void Initialize(OffThreadHeap* off_thread_heap);
 
   // ------- Allocation Methods -------
   // Methods related to memory allocation during deserialization.
@@ -99,7 +103,11 @@ class DeserializerAllocator final {
   // back-references.
   std::vector<HeapObject> deserialized_large_objects_;
 
-  Heap* heap_;
+  Heap* heap_ = nullptr;
+  OffThreadHeap* off_thread_heap_ = nullptr;
+
+  // ReadOnlyRoots is null until Initialize is called.
+  ReadOnlyRoots roots_ = ReadOnlyRoots(static_cast<Address*>(nullptr));
 
   DISALLOW_COPY_AND_ASSIGN(DeserializerAllocator);
 };

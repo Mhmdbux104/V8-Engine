@@ -36,9 +36,10 @@ class Object;
 #endif
 
 // A Deserializer reads a snapshot and reconstructs the Object graph it defines.
-class V8_EXPORT_PRIVATE Deserializer : public SerializerDeserializer {
+template <typename LocalIsolate>
+class V8_EXPORT_PRIVATE DeserializerBase : public SerializerDeserializer {
  public:
-  ~Deserializer() override;
+  ~DeserializerBase() override;
 
   void SetRehashability(bool v) { can_rehash_ = v; }
   uint32_t GetChecksum() const { return source_.GetChecksum(); }
@@ -46,7 +47,7 @@ class V8_EXPORT_PRIVATE Deserializer : public SerializerDeserializer {
  protected:
   // Create a deserializer from a snapshot byte source.
   template <class Data>
-  Deserializer(Data* data, bool deserializing_user_code)
+  DeserializerBase(Data* data, bool deserializing_user_code)
       : isolate_(nullptr),
         source_(data->Payload()),
         magic_number_(data->GetMagicNumber()),
@@ -58,7 +59,7 @@ class V8_EXPORT_PRIVATE Deserializer : public SerializerDeserializer {
     backing_stores_.push_back({});
   }
 
-  void Initialize(Isolate* isolate);
+  void Initialize(LocalIsolate* isolate);
   void DeserializeDeferredObjects();
 
   // Create Log events for newly deserialized objects.
@@ -80,7 +81,7 @@ class V8_EXPORT_PRIVATE Deserializer : public SerializerDeserializer {
     CHECK_EQ(new_off_heap_array_buffers().size(), 0);
   }
 
-  Isolate* isolate() const { return isolate_; }
+  LocalIsolate* isolate() const { return isolate_; }
   SnapshotByteSource* source() { return &source_; }
   const std::vector<AllocationSite>& new_allocation_sites() const {
     return new_allocation_sites_;
@@ -117,9 +118,6 @@ class V8_EXPORT_PRIVATE Deserializer : public SerializerDeserializer {
 
   void Rehash();
 
-  // Cached current isolate.
-  Isolate* isolate_;
-
  private:
   void VisitRootPointers(Root root, const char* description,
                          FullObjectSlot start, FullObjectSlot end) override;
@@ -148,7 +146,7 @@ class V8_EXPORT_PRIVATE Deserializer : public SerializerDeserializer {
   // Returns the new value of {current}.
   template <typename TSlot, Bytecode bytecode,
             SnapshotSpace space_number_if_any>
-  inline TSlot ReadDataCase(Isolate* isolate, TSlot current,
+  inline TSlot ReadDataCase(LocalIsolate* isolate, TSlot current,
                             Address current_object_address, byte data,
                             bool write_barrier_needed);
 
@@ -174,6 +172,9 @@ class V8_EXPORT_PRIVATE Deserializer : public SerializerDeserializer {
 
   // Special handling for serialized code like hooking up internalized strings.
   HeapObject PostProcessNewObject(HeapObject obj, SnapshotSpace space);
+
+  // Cached current isolate.
+  LocalIsolate* isolate_;
 
   // Objects from the attached object descriptions in the serialized user code.
   std::vector<Handle<HeapObject>> attached_objects_;
@@ -205,8 +206,13 @@ class V8_EXPORT_PRIVATE Deserializer : public SerializerDeserializer {
   // For source(), isolate(), and allocator().
   friend class DeserializerAllocator;
 
-  DISALLOW_COPY_AND_ASSIGN(Deserializer);
+  DISALLOW_COPY_AND_ASSIGN(DeserializerBase);
 };
+
+extern template class DeserializerBase<Isolate>;
+extern template class DeserializerBase<OffThreadIsolate>;
+
+using Deserializer = DeserializerBase<Isolate>;
 
 // Used to insert a deserialized internalized string into the string table.
 class StringTableInsertionKey final : public StringTableKey {

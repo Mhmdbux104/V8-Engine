@@ -72,8 +72,6 @@ ReadOnlyRoots::ReadOnlyRoots(Isolate* isolate)
 ReadOnlyRoots::ReadOnlyRoots(OffThreadIsolate* isolate)
     : ReadOnlyRoots(isolate->factory()->read_only_roots()) {}
 
-ReadOnlyRoots::ReadOnlyRoots(Address* ro_roots) : read_only_roots_(ro_roots) {}
-
 // We use unchecked_cast below because we trust our read-only roots to
 // have the right type, and to avoid the heavy #includes that would be
 // required for checked casts.
