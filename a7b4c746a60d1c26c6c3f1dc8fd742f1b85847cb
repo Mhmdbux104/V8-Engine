@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d102ba9a_9ca73bbf",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5162,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-11T11:42:53Z",
+      "side": 1,
+      "message": "Sorry if it is obvious: Does our compiler optimmize this multiplication to a shift in case the element size is a power of 2 (i.e., always)?",
+      "revId": "a7b4c746a60d1c26c6c3f1dc8fd742f1b85847cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
