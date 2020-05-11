@@ -545,6 +545,7 @@ class ReadOnlyRoots {
   Address* read_only_roots_;
 
   friend class ReadOnlyHeap;
+  friend class DeserializerAllocator;
 };
 
 }  // namespace internal

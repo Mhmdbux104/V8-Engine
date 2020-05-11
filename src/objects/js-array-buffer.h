@@ -283,8 +283,16 @@ class JSTypedArray : public JSArrayBufferView {
   inline void* DataPtr();
 
   inline void SetOffHeapDataPtr(Isolate* isolate, void* base, Address offset);
+  void SetOffHeapDataPtr(OffThreadIsolate* isolate, void* base,
+                         Address offset) {
+    UNREACHABLE();
+  }
   inline void SetOnHeapDataPtr(Isolate* isolate, HeapObject base,
                                Address offset);
+  void SetOnHeapDataPtr(OffThreadIsolate* isolate, HeapObject base,
+                        Address offset) {
+    UNREACHABLE();
+  }
 
   // Whether the buffer's backing store is on-heap or off-heap.
   inline bool is_on_heap() const;
@@ -354,7 +362,8 @@ class JSTypedArray : public JSArrayBufferView {
 #endif
 
  private:
-  friend class Deserializer;
+  template <typename LocalIsolate>
+  friend class DeserializerBase;
 
   // [base_pointer]: TODO(v8:4153)
   DECL_ACCESSORS(base_pointer, Object)
