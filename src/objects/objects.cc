@@ -2354,7 +2354,9 @@ bool HeapObject::CanBeRehashed() const {
   return false;
 }
 
-void HeapObject::RehashBasedOnMap(ReadOnlyRoots roots) {
+template <typename LocalIsolate>
+void HeapObject::RehashBasedOnMap(LocalIsolate* isolate) {
+  ReadOnlyRoots roots = ReadOnlyRoots(isolate);
   switch (map().instance_type()) {
     case HASH_TABLE_TYPE:
       UNREACHABLE();
@@ -2399,6 +2401,9 @@ void HeapObject::RehashBasedOnMap(ReadOnlyRoots roots) {
       UNREACHABLE();
   }
 }
+
+template void HeapObject::RehashBasedOnMap(Isolate* isolate);
+template void HeapObject::RehashBasedOnMap(OffThreadIsolate* isolate);
 
 bool HeapObject::IsExternal(Isolate* isolate) const {
   return map().FindRootMap(isolate) == isolate->heap()->external_map();

@@ -45,9 +45,12 @@ class EmbeddedData final {
   }
 
   static EmbeddedData FromBlob(Isolate* isolate) {
+    CHECK_NOT_NULL(isolate->embedded_blob());
     return EmbeddedData(isolate->embedded_blob(),
                         isolate->embedded_blob_size());
   }
+
+  static EmbeddedData FromBlob(OffThreadIsolate* isolate) { UNREACHABLE(); }
 
   const uint8_t* data() const { return data_; }
   uint32_t size() const { return size_; }
