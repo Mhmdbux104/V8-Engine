@@ -1,0 +1,51 @@
+# Copyright 2020 The V8 project authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("../../gni/v8.gni")
+
+v8_source_set("cppgc_perftests_sources") {
+  testonly = true
+
+  sources = [
+    "heap/cppgc/allocation-perftest.cc",
+    "heap/cppgc/utils.cc",
+    "heap/cppgc/utils.h",
+  ]
+
+  configs = [
+    "../..:external_config",
+    "../..:internal_config_base",
+    "../..:cppgc_base_config",
+  ]
+
+  deps = [
+    "../..:cppgc_for_testing",
+    "//testing/gmock",
+    "//testing/gtest",
+  ]
+}
+
+# Stand-alone target for C++ GC perftests.
+v8_executable("cppgc_perftests") {
+  testonly = true
+
+  configs = [
+    "../..:external_config",
+    "../..:internal_config_base",
+  ]
+
+  sources = [ "heap/cppgc/run-all-perftests.cc" ]
+
+  deps = [
+    ":cppgc_perftests_sources",
+    "//testing/gmock",
+    "//testing/gtest",
+  ]
+}
+
+group("cpp-perf-test") {
+  testonly = true
+
+  deps = [ ":cppgc_perftests" ]
+}
