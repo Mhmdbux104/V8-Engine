@@ -264,4 +264,8 @@ namespace wasm {
   builtin ThrowWasmTrapNullDereference(): JSAny {
     tail WasmTrap(SmiConstant(MessageTemplate::kWasmTrapNullDereference));
   }
+
+  builtin ThrowWasmTrapArrayOutOfBounds(): JSAny {
+    tail WasmTrap(SmiConstant(MessageTemplate::kWasmTrapArrayOutOfBounds));
+  }
 }
