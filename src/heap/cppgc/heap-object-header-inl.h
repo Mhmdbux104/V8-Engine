@@ -14,8 +14,11 @@
 #include "src/heap/cppgc/globals.h"
 #include "src/heap/cppgc/heap-object-header.h"
 #include "src/heap/cppgc/heap-page.h"
+#include "src/heap/cppgc/heap-space.h"
+#include "src/heap/cppgc/heap.h"
 #include "src/heap/cppgc/object-start-bitmap-inl.h"
 #include "src/heap/cppgc/object-start-bitmap.h"
+#include "src/heap/cppgc/page-memory-inl.h"
 
 namespace cppgc {
 namespace internal {
@@ -30,29 +33,6 @@ HeapObjectHeader& HeapObjectHeader::FromPayload(void* payload) {
 const HeapObjectHeader& HeapObjectHeader::FromPayload(const void* payload) {
   return *reinterpret_cast<const HeapObjectHeader*>(
       static_cast<ConstAddress>(payload) - sizeof(HeapObjectHeader));
-}
-
-template <HeapObjectHeader::AccessMode mode>
-HeapObjectHeader& HeapObjectHeader::FromInnerAddress(void* payload) {
-  BasePage* page = BasePage::FromPayload(payload);
-  if (page->is_large()) {
-    return *LargePage::From(page)->ObjectHeader();
-  } else {
-    ObjectStartBitmap& bitmap = NormalPage::From(page)->object_start_bitmap();
-    HeapObjectHeader* header =
-        bitmap.FindHeader(static_cast<ConstAddress>(payload));
-    DCHECK_LT(payload,
-              reinterpret_cast<ConstAddress>(header) + header->GetSize());
-    DCHECK_NE(kFreeListGCInfoIndex, header->GetGCInfoIndex<mode>());
-    return *header;
-  }
-}
-
-// static
-template <HeapObjectHeader::AccessMode mode>
-const HeapObjectHeader& HeapObjectHeader::FromInnerAddress(
-    const void* payload) {
-  return FromInnerAddress<mode>(const_cast<void*>(payload));
 }
 
 HeapObjectHeader::HeapObjectHeader(size_t size, GCInfoIndex gc_info_index) {

@@ -5,11 +5,24 @@
 #include "src/heap/cppgc/marker.h"
 
 #include "src/heap/cppgc/heap-object-header-inl.h"
+#include "src/heap/cppgc/heap-visitor.h"
 #include "src/heap/cppgc/heap.h"
 #include "src/heap/cppgc/marking-visitor.h"
 
 namespace cppgc {
 namespace internal {
+
+namespace {
+class ResetLocalAllocationBufferVisitor final
+    : public HeapVisitor<ResetLocalAllocationBufferVisitor> {
+ public:
+  bool VisitLargePageSpace(LargePageSpace*) { return true; }
+  bool VisitNormalPageSpace(NormalPageSpace* space) {
+    space->ResetLinearAllocationBuffer();
+    return true;
+  }
+};
+}  // namespace
 
 namespace {
 template <typename Worklist, typename Callback>
@@ -89,6 +102,12 @@ void Marker::ProcessWeakness() {
 }
 
 void Marker::VisitRoots() {
+  {
+    // reset linear allocation buffers before scanning roots.
+    ResetLocalAllocationBufferVisitor visitor;
+    visitor.Traverse(&heap_->raw_heap());
+  }
+
   heap_->GetStrongPersistentRegion().Trace(marking_visitor_.get());
   if (config_.stack_state_ != MarkingConfig::StackState::kEmpty)
     heap_->stack()->IteratePointers(marking_visitor_.get());

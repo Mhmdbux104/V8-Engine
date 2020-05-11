@@ -16,6 +16,8 @@
 namespace cppgc {
 namespace internal {
 
+class Heap;
+
 // HeapObjectHeader contains meta data per object and is prepended to each
 // object.
 //
@@ -52,11 +54,6 @@ class HeapObjectHeader {
 
   inline static HeapObjectHeader& FromPayload(void* address);
   inline static const HeapObjectHeader& FromPayload(const void* address);
-
-  template <AccessMode mode = AccessMode::kNonAtomic>
-  inline static HeapObjectHeader& FromInnerAddress(void* address);
-  template <AccessMode mode = AccessMode::kNonAtomic>
-  inline static const HeapObjectHeader& FromInnerAddress(const void* address);
 
   inline HeapObjectHeader(size_t size, GCInfoIndex gc_info_index);
 
