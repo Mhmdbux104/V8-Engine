@@ -633,7 +633,6 @@ namespace internal {
   TFC(Multiply, BinaryOp)                                                      \
   TFC(Divide, BinaryOp)                                                        \
   TFC(Modulus, BinaryOp)                                                       \
-  TFC(Exponentiate, BinaryOp)                                                  \
   TFC(BitwiseAnd, BinaryOp)                                                    \
   TFC(BitwiseOr, BinaryOp)                                                     \
   TFC(BitwiseXor, BinaryOp)                                                    \
@@ -648,10 +647,6 @@ namespace internal {
   TFC(SameValue, Compare)                                                      \
   TFC(SameValueNumbersOnly, Compare)                                           \
   TFC(StrictEqual, Compare)                                                    \
-  TFS(BitwiseNot, kValue)                                                      \
-  TFS(Decrement, kValue)                                                       \
-  TFS(Increment, kValue)                                                       \
-  TFS(Negate, kValue)                                                          \
                                                                                \
   /* Object */                                                                 \
   /* ES #sec-object-constructor */                                             \
