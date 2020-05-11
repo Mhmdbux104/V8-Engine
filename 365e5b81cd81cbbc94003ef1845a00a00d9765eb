@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0cf8902_369bc79c",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-11T13:11:35Z",
+      "side": 1,
+      "message": "I am wondering if we should do something similar in NativeModuleCache::Update(), since we can also end up reusing a conflicting module from a different isolate there.",
+      "revId": "365e5b81cd81cbbc94003ef1845a00a00d9765eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
