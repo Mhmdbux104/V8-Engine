@@ -25,6 +25,53 @@
     },
     {
       "key": {
+        "uuid": "b1cfbe4e_b181c637",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2963,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-11T13:08:02Z",
+      "side": 1,
+      "message": "And they should end with punctuation :-)",
+      "parentUuid": "cb473eac_b1769c7f",
+      "range": {
+        "startLine": 2963,
+        "startChar": 19,
+        "endLine": 2963,
+        "endChar": 66
+      },
+      "revId": "e78952d9733871c7835b6d0dfc2cd40cb2c81e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae294ce6_5fbc05bc",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-11T13:08:02Z",
+      "side": 1,
+      "message": "nit: trailing punctuation please.",
+      "range": {
+        "startLine": 266,
+        "startChar": 57,
+        "endLine": 266,
+        "endChar": 66
+      },
+      "revId": "e78952d9733871c7835b6d0dfc2cd40cb2c81e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d88f9468_b2270643",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 2
@@ -36,6 +83,30 @@
       "writtenOn": "2020-05-11T12:30:30Z",
       "side": 1,
       "message": "I think I wrote it not clearly in the last review: I don\u0027t agree here with Jakob that we need to call PassThrough here. I think going through an interface function is only needed when the interface function is called with CALL_INTERFACE_IF_REACHABLE.",
+      "range": {
+        "startLine": 1994,
+        "startChar": 16,
+        "endLine": 1994,
+        "endChar": 64
+      },
+      "revId": "e78952d9733871c7835b6d0dfc2cd40cb2c81e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "854c7ff9_23d46cf4",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1994,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-11T13:08:02Z",
+      "side": 1,
+      "message": "My reasoning was that the type `Value` is a template parameter, so we can\u0027t / shouldn\u0027t make assumptions about what `operator\u003d` for Value does. (On second thought, I realize that the other part of my reasoning was wrong: functionally, the simple assignment should be correct, at least given the graph-builder-interface template instantiation.)",
+      "parentUuid": "d88f9468_b2270643",
       "range": {
         "startLine": 1994,
         "startChar": 16,
