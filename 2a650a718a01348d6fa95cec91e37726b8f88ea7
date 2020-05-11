@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "614886a3_4f4b47fd",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-11T09:35:55Z",
+      "side": 1,
+      "message": "nit: please put \"no_reg\" here, to make it more obvious that this is either the {offset} reg, or {no_reg}.",
+      "range": {
+        "startLine": 948,
+        "startChar": 55,
+        "endLine": 948,
+        "endChar": 65
+      },
+      "revId": "2a650a718a01348d6fa95cec91e37726b8f88ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
