@@ -9,8 +9,8 @@ group("gn_all") {
 
   data_deps = [
     "benchmarks:v8_benchmarks",
-    "intl:v8_intl",
     "fuzzer:v8_fuzzer",
+    "intl:v8_intl",
     "message:v8_message",
     "mjsunit:v8_mjsunit",
     "mozilla:v8_mozilla",
@@ -44,8 +44,8 @@ group("v8_perf") {
   testonly = true
 
   data_deps = [
-    "..:v8_python_base",
     "..:d8",
+    "..:v8_python_base",
     "../tools:v8_android_test_runner_deps",
     "../tools:v8_testrunner",
   ]
@@ -66,6 +66,7 @@ group("v8_bot_default") {
 
   data_deps = [
     "cctest:cctest",
+    "cpp-perf-test:cpp-perf-test",
     "debugger:v8_debugger",
     "fuzzer:v8_fuzzer",
     "inspector:inspector-test",

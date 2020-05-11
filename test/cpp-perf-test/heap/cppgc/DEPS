@@ -1,0 +1,6 @@
+include_rules = [
+  "+src/base",
+  "+src/heap/cppgc",
+  "+include",
+  "+testing",
+]
