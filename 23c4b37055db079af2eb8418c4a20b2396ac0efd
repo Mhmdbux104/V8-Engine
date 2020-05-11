@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "076f268c_adb5efcf",
+        "filename": "src/heap/cppgc/heap-page.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-11T09:55:40Z",
+      "side": 1,
+      "message": "While that does work when we retrieve the page through the backend this does not work when we get BasePage through alignment.\n\nWe forbid LO mixins to actually avoid that use case and I don\u0027t see why we want arbitrary LO inner pointers. We could thus have\n  DCHECK(!is_large())",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 14
+      },
+      "revId": "23c4b37055db079af2eb8418c4a20b2396ac0efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
