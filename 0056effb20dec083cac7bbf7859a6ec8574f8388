@@ -22,6 +22,30 @@
       "revId": "0056effb20dec083cac7bbf7859a6ec8574f8388",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bff55091_2208c93e",
+        "filename": "src/tracing/trace-categories.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2020-05-11T12:34:30Z",
+      "side": 1,
+      "message": "Ah, I missed it. This will work but it\u0027s just a bit of extra overhead. Looks like Tamer is fixing this up already: https://chromium-review.googlesource.com/c/v8/v8/+/2182637",
+      "parentUuid": "c074e5da_ca4b4431",
+      "range": {
+        "startLine": 50,
+        "startChar": 31,
+        "endLine": 50,
+        "endChar": 51
+      },
+      "revId": "0056effb20dec083cac7bbf7859a6ec8574f8388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
