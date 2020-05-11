@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "d1031801_58522dd9",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 14
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-11T05:01:19Z",
+      "side": 1,
+      "message": "sgtm, +1 for the unsafe namespace.",
+      "parentUuid": "c42b89b9_196161dd",
+      "revId": "82d19a0d81093245b1299d197181ca574636346f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2feeaae5_6ef92f07",
         "filename": "src/builtins/wasm.tq",
         "patchSetId": 14
