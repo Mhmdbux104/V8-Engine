@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c2087c69_c772a294",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-11T10:12:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae560eaa_e8d3f9e7",
+      "revId": "02960c4d562c44aa9f5946a94ccc364a09531bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ece70df_0384f7f5",
         "filename": "src/wasm/baseline/liftoff-assembler.cc",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "02960c4d562c44aa9f5946a94ccc364a09531bdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77a3984c_a9f9161b",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-11T10:12:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ece70df_0384f7f5",
+      "range": {
+        "startLine": 535,
+        "startChar": 2,
+        "endLine": 535,
+        "endChar": 24
+      },
+      "revId": "02960c4d562c44aa9f5946a94ccc364a09531bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +137,24 @@
     },
     {
       "key": {
+        "uuid": "3e841eab_e2571ed8",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-11T10:12:30Z",
+      "side": 1,
+      "message": "Ack, let\u0027s see if this causes noticeable regressions. If so we could just have two versions of LoadRegister depending on whether we want to decrement the use count or not, or inline the register case here.",
+      "parentUuid": "65110554_f3e048ad",
+      "revId": "02960c4d562c44aa9f5946a94ccc364a09531bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6044d929_7fccfe27",
         "filename": "src/wasm/baseline/liftoff-assembler.cc",
         "patchSetId": 1
@@ -106,6 +166,24 @@
       "writtenOn": "2020-05-08T15:22:05Z",
       "side": 1,
       "message": "Note: performance-wise, it might be worth adding a fast path for a single return value again (or just keeping the old implementation, and only calling this new method for \u003e1 return value). Your choice whether you do that now, or potentially later as part of the \"tune Liftoff\" project.",
+      "revId": "02960c4d562c44aa9f5946a94ccc364a09531bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c147cc8_2cd3ab3f",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-11T10:12:30Z",
+      "side": 1,
+      "message": "I think it makes sense to wait for the \"tune Liftoff\" project. There might be lower hanging fruits that do not impact code readability as much.\nUnless we observe significant regressions of course, then I will address it immediately.",
+      "parentUuid": "6044d929_7fccfe27",
       "revId": "02960c4d562c44aa9f5946a94ccc364a09531bdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -126,6 +204,24 @@
       "revId": "02960c4d562c44aa9f5946a94ccc364a09531bdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e05f17e3_3cbee7d5",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-11T10:12:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51ecb8ee_59897039",
+      "revId": "02960c4d562c44aa9f5946a94ccc364a09531bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
