@@ -188,6 +188,420 @@
     },
     {
       "key": {
+        "uuid": "cd7a0296_9c9df940",
+        "filename": "tools/turbolizer/src/range-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-11T11:29:04Z",
+      "side": 1,
+      "message": "Did you mean showOnLoad? As in without El",
+      "range": {
+        "startLine": 174,
+        "startChar": 5,
+        "endLine": 174,
+        "endChar": 17
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbbf189b_248a9840",
+        "filename": "tools/turbolizer/src/range-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-11T11:29:04Z",
+      "side": 1,
+      "message": "What about using intervalPositionElements.length instead of j here? That way it is more declarative as well as we can insert the \"let j \u003d 0\" inside the for declaration above",
+      "range": {
+        "startLine": 307,
+        "startChar": 20,
+        "endLine": 307,
+        "endChar": 21
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83620e6f_657ff127",
+        "filename": "tools/turbolizer/src/range-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-11T11:29:04Z",
+      "side": 1,
+      "message": "Is this -1 here because we are going to do ++position at the end of the loop?",
+      "range": {
+        "startLine": 307,
+        "startChar": 22,
+        "endLine": 307,
+        "endChar": 25
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "546df1a6_dcc19330",
+        "filename": "tools/turbolizer/src/range-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-11T11:29:04Z",
+      "side": 1,
+      "message": "All ranges are appearing as 0:0",
+      "range": {
+        "startLine": 353,
+        "startChar": 18,
+        "endLine": 353,
+        "endChar": 62
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8ac7076_00fee789",
+        "filename": "tools/turbolizer/src/range-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-11T11:29:04Z",
+      "side": 1,
+      "message": "nit: align comment",
+      "range": {
+        "startLine": 741,
+        "startChar": 2,
+        "endLine": 741,
+        "endChar": 3
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b9d1473_6b35ff14",
+        "filename": "tools/turbolizer/src/range-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-11T11:29:04Z",
+      "side": 1,
+      "message": "Are min and max only used alongside with buffer (in line 772)? If so, what about having the +/- buffer already in max/min?",
+      "range": {
+        "startLine": 751,
+        "startChar": 0,
+        "endLine": 754,
+        "endChar": 47
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4412211f_e4f83495",
+        "filename": "tools/turbolizer/src/range-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-11T11:29:04Z",
+      "side": 1,
+      "message": "Is this a workaround? (here and in hide())\nI don\u0027t see why a dispatchEvent should be needed.",
+      "range": {
+        "startLine": 889,
+        "startChar": 0,
+        "endLine": 891,
+        "endChar": 48
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d46e2c15_93b7fe91",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-11T11:29:04Z",
+      "side": 1,
+      "message": "nit: This is 10 due to the resizers in the css having 10px width, right? Can we load it from the css (or the other resizers) instead of having another constant?",
+      "range": {
+        "startLine": 201,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 21
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60d639cd_e70ba02e",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-11T11:29:04Z",
+      "side": 1,
+      "message": "nit: multiview \u0026\u0026 multiview.style",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 28
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7a88e71_11d41e94",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-11T11:29:04Z",
+      "side": 1,
+      "message": "What does this mean? Like if the user overrides it with the console?\n\nWould this work if resizerSize is grabbed from the resizer as I suggested above?",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 78
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e0d25e3_c6a0973b",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-11T11:29:04Z",
+      "side": 1,
+      "message": "nit: live ranges\u0027 right scrollbar",
+      "range": {
+        "startLine": 227,
+        "startChar": 18,
+        "endLine": 227,
+        "endChar": 27
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cb135b6_703add68",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-11T11:29:04Z",
+      "side": 1,
+      "message": "Do we need to set the height every time? We are setting to 0 if we do not have a rangeGrid.\nShould it be better to hide/unhide?",
+      "range": {
+        "startLine": 230,
+        "startChar": 6,
+        "endLine": 230,
+        "endChar": 61
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6dfabb8_cdf4c913",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-11T11:29:04Z",
+      "side": 1,
+      "message": "nit: live ranges\u0027 bottom scrollbar",
+      "range": {
+        "startLine": 237,
+        "startChar": 18,
+        "endLine": 237,
+        "endChar": 27
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "959165db_50027b99",
+        "filename": "tools/turbolizer/src/sequence-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-11T11:29:04Z",
+      "side": 1,
+      "message": "nit: rangeViewCheckboxIsShown? rangeViewToggleIsShown?\n\nisShown here would mean \"sequenceViewIsShown\"",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 9
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ec42fba_d648a395",
+        "filename": "tools/turbolizer/src/sequence-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-11T11:29:04Z",
+      "side": 1,
+      "message": "WDYT about changing \"El\" for checkbox (or toggle or similar) here and in the rest of the file?",
+      "range": {
+        "startLine": 37,
+        "startChar": 9,
+        "endLine": 37,
+        "endChar": 26
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cfddd4e_036edfa5",
+        "filename": "tools/turbolizer/src/sequence-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-11T11:29:04Z",
+      "side": 1,
+      "message": "Shouldn\u0027t all of this be inside of \"if (this.showRangeView) \"? Similar below with hide()",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 5
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc84deb1_e3d47f8c",
+        "filename": "tools/turbolizer/src/sequence-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-11T11:29:04Z",
+      "side": 1,
+      "message": "two phases (i.e before and after register allocation)",
+      "range": {
+        "startLine": 67,
+        "startChar": 48,
+        "endLine": 67,
+        "endChar": 58
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90fdcd99_f00d89c6",
+        "filename": "tools/turbolizer/src/sequence-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-11T11:29:04Z",
+      "side": 1,
+      "message": "Same as in range-view, why is the dispatchEvent needed?",
+      "range": {
+        "startLine": 350,
+        "startChar": 4,
+        "endLine": 350,
+        "endChar": 42
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c654cf1e_9573c6cd",
         "filename": "tools/turbolizer/turbo-visualizer-ranges.css",
         "patchSetId": 2

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71a09bf3_34ef5b92",
+        "filename": "tools/turbolizer/src/graphmultiview.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-11T11:29:04Z",
+      "side": 0,
+      "message": "Is this removal on purpose?",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 16
+      },
+      "revId": "467c2062f25d4f4c99fba186457ca43bd544644a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
