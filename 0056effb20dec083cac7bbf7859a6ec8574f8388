@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c074e5da_ca4b4431",
+        "filename": "src/tracing/trace-categories.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-05-11T12:28:24Z",
+      "side": 1,
+      "message": "There\u0027s already a \"devtools.timeline,v8\" above, is it ok to have duplicates?",
+      "range": {
+        "startLine": 50,
+        "startChar": 31,
+        "endLine": 50,
+        "endChar": 51
+      },
+      "revId": "0056effb20dec083cac7bbf7859a6ec8574f8388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
