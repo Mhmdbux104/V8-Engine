@@ -238,6 +238,30 @@
     },
     {
       "key": {
+        "uuid": "7067520d_71e9dfed",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2022,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-11T14:44:52Z",
+      "side": 1,
+      "message": "len is the length in bytes that we want to proceed in the wasm byte code. If we don\u0027t set the length here accordingly, decoding the next instruction will fail. You can already change it in l.1985.\n\nI could imagine that in kInvalidStack it does not matter if it is set, because decoding ends there with a CompilationError. However, as a general pattern, it would be good to increase {len} there as well.",
+      "parentUuid": "e52b7ecf_821b8595",
+      "range": {
+        "startLine": 2022,
+        "startChar": 12,
+        "endLine": 2022,
+        "endChar": 33
+      },
+      "revId": "e78952d9733871c7835b6d0dfc2cd40cb2c81e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4eb275c_becbcc66",
         "filename": "test/cctest/wasm/test-gc.cc",
         "patchSetId": 2
