@@ -5,6 +5,9 @@
 namespace runtime {
   extern transitioning runtime
   DoubleToStringWithRadix(implicit context: Context)(Number, Number): String;
+
+  extern runtime BigIntUnaryOp(Context, Numeric, Smi): BigInt;
+  extern runtime BigIntBinaryOp(Context, JSAny, JSAny, Smi): BigInt;
 }  // namespace runtime
 
 namespace number {
@@ -72,4 +75,159 @@ namespace number {
 
     return runtime::DoubleToStringWithRadix(x, radixNumber);
   }
-}
+
+  extern enum Operation {
+    // Binary operations.
+    kAdd,
+    kSubtract,
+    kMultiply,
+    kDivide,
+    kModulus,
+    kExponentiate,
+    kBitwiseAnd,
+    kBitwiseOr,
+    kBitwiseXor,
+    kShiftLeft,
+    kShiftRight,
+    kShiftRightLogical,
+    // Unary operations.
+    kBitwiseNot,
+    kNegate,
+    kIncrement,
+    kDecrement,
+    // Compare operations.
+    kEqual,
+    kStrictEqual,
+    kLessThan,
+    kLessThanOrEqual,
+    kGreaterThan,
+    kGreaterThanOrEqual,
+    ...
+  }
+
+  extern macro SmiConstant(constexpr Operation): Smi;
+  extern builtin NonNumberToNumeric(implicit context: Context)(JSAny): Numeric;
+  extern builtin BitwiseXor(implicit context: Context)(Number, Number): Number;
+  extern builtin Subtract(implicit context: Context)(Number, Number): Number;
+  extern builtin Add(implicit context: Context)(Number, Number): Number;
+
+  // Type switch on Smi | HeapNumber | BigInt.
+  macro ToSmiOrHeapNumberOrBigInt(implicit context: Context)(value: JSAny):
+      JSAny labels Smi, HeapNumber, BigInt {
+    typeswitch (value) {
+      case (Smi): {
+        goto Smi;
+      }
+      case (HeapNumber): {
+        goto HeapNumber;
+      }
+      case (BigInt): {
+        goto BigInt;
+      }
+      case (HeapObject): {
+        return NonNumberToNumeric(value);
+      }
+    }
+  }
+
+  // Type switch on Number | BigInt.
+  macro ToNumberOrBigInt(implicit context: Context)(value: JSAny):
+      JSAny labels Number, BigInt {
+    typeswitch (value) {
+      case (Number): {
+        goto Number;
+      }
+      case (BigInt): {
+        goto BigInt;
+      }
+      case (HeapObject): {
+        return NonNumberToNumeric(value);
+      }
+    }
+  }
+
+  builtin Exponentiate(implicit context: Context)(left: JSAny, right: JSAny):
+      Numeric {
+    let x: JSAny = left;
+    let y: JSAny = right;
+    while (true) {
+      try {
+        x = ToNumberOrBigInt(x) otherwise LeftNumber, LeftBigInt;
+      } label LeftNumber {
+        y = ToNumberOrBigInt(y) otherwise Numbers, BigInts;
+      } label LeftBigInt {
+        y = ToNumberOrBigInt(y) otherwise Numbers, BigInts;
+      } label Numbers {
+        return math::MathPowImpl(x, y);
+      } label BigInts {
+        tail runtime::BigIntBinaryOp(
+            context, x, y, SmiConstant(Operation::kExponentiate));
+      }
+    }
+    unreachable;
+  }
+
+  builtin BitwiseNot(implicit context: Context)(value: JSAny): Numeric {
+    let x: JSAny = value;
+    try {
+      while (true) {
+        x = ToNumberOrBigInt(x) otherwise Numbers, BigInts;
+      }
+      unreachable;
+    } label Numbers {
+      tail BitwiseXor(UnsafeCast<Number>(x), -1);
+    } label BigInts {
+      return runtime::BigIntUnaryOp(
+          context, UnsafeCast<BigInt>(x), SmiConstant(Operation::kBitwiseNot));
+    }
+  }
+
+  builtin Decrement(implicit context: Context)(value: JSAny): Numeric {
+    let x: JSAny = value;
+    try {
+      while (true) {
+        x = ToNumberOrBigInt(x) otherwise Numbers, BigInts;
+      }
+      unreachable;
+    } label Numbers {
+      tail Subtract(UnsafeCast<Number>(x), 1);
+    } label BigInts {
+      return runtime::BigIntUnaryOp(
+          context, UnsafeCast<BigInt>(x), SmiConstant(Operation::kDecrement));
+    }
+  }
+
+  builtin Increment(implicit context: Context)(value: JSAny): Numeric {
+    let x: JSAny = value;
+    try {
+      while (true) {
+        x = ToNumberOrBigInt(x) otherwise Numbers, BigInts;
+      }
+      unreachable;
+    } label Numbers {
+      tail Add(UnsafeCast<Number>(x), 1);
+    } label BigInts {
+      return runtime::BigIntUnaryOp(
+          context, UnsafeCast<BigInt>(x), SmiConstant(Operation::kIncrement));
+    }
+  }
+
+  builtin Negate(implicit context: Context)(value: JSAny): Numeric {
+    let x: JSAny = value;
+    try {
+      while (true) {
+        x = ToSmiOrHeapNumberOrBigInt(x) otherwise Smis, HeapNumbers, BigInts;
+      }
+      unreachable;
+    } label Smis {
+      return SmiMul(UnsafeCast<Smi>(x), -1);
+    } label HeapNumbers {
+      return AllocateHeapNumberWithValue(
+          Convert<float64>(UnsafeCast<HeapNumber>(x)) * -1);
+    } label BigInts {
+      return runtime::BigIntUnaryOp(
+          context, UnsafeCast<BigInt>(x), SmiConstant(Operation::kNegate));
+    }
+  }
+
+}  // namespace number
