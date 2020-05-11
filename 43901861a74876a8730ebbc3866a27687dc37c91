@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d0d57bb_4427488f",
+        "filename": "src/heap/cppgc/raw-heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-11T14:09:44Z",
+      "side": 1,
+      "message": "nit: This is the same as the check you have in SpaceIndexForCustomSpace.",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 13
+      },
+      "revId": "43901861a74876a8730ebbc3866a27687dc37c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
