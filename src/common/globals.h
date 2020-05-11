@@ -1620,7 +1620,8 @@ enum class LoadSensitivity {
   V(TrapTableOutOfBounds)          \
   V(TrapBrOnExnNullRef)            \
   V(TrapRethrowNullRef)            \
-  V(TrapNullDereference)
+  V(TrapNullDereference)           \
+  V(TrapArrayOutOfBounds)
 
 enum KeyedAccessLoadMode {
   STANDARD_LOAD,
