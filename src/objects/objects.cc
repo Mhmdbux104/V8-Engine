@@ -2354,7 +2354,26 @@ bool HeapObject::CanBeRehashed() const {
   return false;
 }
 
-void HeapObject::RehashBasedOnMap(ReadOnlyRoots roots) {
+// namespace {
+//
+//   void Rehash(JSMap js_map, Isolate* isolate) {
+//     //js_map.Rehash(isolate);
+//   }
+//   void Rehash(JSMap js_map, OffThreadIsolate* isolate) {
+//     UNREACHABLE();
+//   }
+//   void Rehash(JSSet js_set, Isolate* isolate) {
+//     //js_set.Rehash(isolate);
+//   }
+//   void Rehash(JSSet js_set, OffThreadIsolate* isolate) {
+//     UNREACHABLE();
+//   }
+//
+// }
+
+template <typename LocalIsolate>
+void HeapObject::RehashBasedOnMap(LocalIsolate* isolate) {
+  ReadOnlyRoots roots = ReadOnlyRoots(isolate);
   switch (map().instance_type()) {
     case HASH_TABLE_TYPE:
       UNREACHABLE();
@@ -2386,6 +2405,15 @@ void HeapObject::RehashBasedOnMap(ReadOnlyRoots roots) {
     case SMALL_ORDERED_HASH_SET_TYPE:
       DCHECK_EQ(0, SmallOrderedHashSet::cast(*this).NumberOfElements());
       break;
+    // case ORDERED_HASH_MAP_TYPE:
+    // case ORDERED_HASH_SET_TYPE: {
+    //   Rehash(JSMap::cast(*this), isolate);
+    //   break;
+    // }
+    // case JS_SET_TYPE: {
+    //   Rehash(JSSet::cast(*this), isolate);
+    //   break;
+    // }
     case SMALL_ORDERED_NAME_DICTIONARY_TYPE:
       DCHECK_EQ(0, SmallOrderedNameDictionary::cast(*this).NumberOfElements());
       break;
@@ -2399,6 +2427,9 @@ void HeapObject::RehashBasedOnMap(ReadOnlyRoots roots) {
       UNREACHABLE();
   }
 }
+
+template void HeapObject::RehashBasedOnMap(Isolate* isolate);
+template void HeapObject::RehashBasedOnMap(OffThreadIsolate* isolate);
 
 bool HeapObject::IsExternal(Isolate* isolate) const {
   return map().FindRootMap(isolate) == isolate->heap()->external_map();

@@ -47,6 +47,12 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
                                                 size_t byte_length,
                                                 SharedFlag shared,
                                                 InitializedFlag initialized);
+  static std::unique_ptr<BackingStore> Allocate(OffThreadIsolate* isolate,
+                                                size_t byte_length,
+                                                SharedFlag shared,
+                                                InitializedFlag initialized) {
+    UNREACHABLE();
+  }
 
   // Allocate the backing store for a Wasm memory.
   static std::unique_ptr<BackingStore> AllocateWasmMemory(Isolate* isolate,

@@ -650,6 +650,8 @@ AlwaysAllocateScope::AlwaysAllocateScope(Heap* heap) : heap_(heap) {
   heap_->always_allocate_scope_count_++;
 }
 
+AlwaysAllocateScope::AlwaysAllocateScope(OffThreadHeap* heap) { UNREACHABLE(); }
+
 AlwaysAllocateScope::~AlwaysAllocateScope() {
   heap_->always_allocate_scope_count_--;
 }

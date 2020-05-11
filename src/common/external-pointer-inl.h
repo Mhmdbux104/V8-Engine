@@ -6,6 +6,7 @@
 #define V8_COMMON_EXTERNAL_POINTER_INL_H_
 
 #include "include/v8-internal.h"
+#include "src/base/logging.h"
 #include "src/common/external-pointer.h"
 #include "src/execution/isolate.h"
 
@@ -17,6 +18,11 @@ V8_INLINE ExternalPointer_t EncodeExternalPointer(Isolate* isolate,
   STATIC_ASSERT(kExternalPointerSize == kSystemPointerSize);
   if (!V8_HEAP_SANDBOX_BOOL) return external_pointer;
   return external_pointer ^ kExternalPointerSalt;
+}
+
+V8_INLINE ExternalPointer_t EncodeExternalPointer(OffThreadIsolate* isolate,
+                                                  Address external_pointer) {
+  UNREACHABLE();
 }
 
 V8_INLINE Address DecodeExternalPointer(const Isolate* isolate,
