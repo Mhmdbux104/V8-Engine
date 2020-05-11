@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "949da474_f09759a7",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-05-11T14:54:52Z",
+      "side": 1,
+      "message": "I guess this should also include interceptors. Can you use LAST_CUSTOM_ELEMENTS_RECEIVER instead of StringWrapper to be conservative?",
+      "revId": "70febe6fd121573c49d91d7ab1660a55f8ead7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
