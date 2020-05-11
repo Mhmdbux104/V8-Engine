@@ -16,6 +16,24 @@
       "revId": "5f5eb32b7ff1eda119dde3b79365498f34f9d167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95b5833a_c0f8c4bd",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1399068
+      },
+      "writtenOn": "2020-05-11T11:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a91b301_f9607296",
+      "revId": "5f5eb32b7ff1eda119dde3b79365498f34f9d167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
