@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1988415e_4655aa32",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-11T21:40:56Z",
+      "side": 1,
+      "message": "It\u0027s also present for runtime-generated functions. But you\u0027re right, we should pass it along regardless, so that the CodeBuilder can disassemble the function and save that string in the profiler data.",
+      "parentUuid": "3d45bf59_a5190c6d",
+      "revId": "17e6a1feb7ea77c1024f8b22a181442dda810e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64acb38f_c085820a",
         "filename": "src/diagnostics/basic-block-profiler.cc",
         "patchSetId": 12
@@ -33,6 +51,24 @@
       "revId": "17e6a1feb7ea77c1024f8b22a181442dda810e0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfc5543d_54660ad6",
+        "filename": "src/diagnostics/basic-block-profiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-11T21:40:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64acb38f_c085820a",
+      "revId": "17e6a1feb7ea77c1024f8b22a181442dda810e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "b61c9226_4a6da03f",
+        "filename": "src/diagnostics/basic-block-profiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-11T21:40:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4db3dce_0841d191",
+      "revId": "17e6a1feb7ea77c1024f8b22a181442dda810e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c28a75c0_8d619c7b",
         "filename": "src/heap/factory.h",
         "patchSetId": 12
@@ -67,6 +121,24 @@
       "revId": "17e6a1feb7ea77c1024f8b22a181442dda810e0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ece95e31_f29a5773",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-11T21:40:56Z",
+      "side": 1,
+      "message": "Great point, thanks! We can\u0027t forward declare a nested class so I had to move a few things around; BasicBlockProfiler::Data is now BasicBlockProfilerData.",
+      "parentUuid": "c28a75c0_8d619c7b",
+      "revId": "17e6a1feb7ea77c1024f8b22a181442dda810e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
