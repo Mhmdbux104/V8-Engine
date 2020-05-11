@@ -22,6 +22,30 @@
       "revId": "23c4b37055db079af2eb8418c4a20b2396ac0efd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "680269fa_78b73ebf",
+        "filename": "src/heap/cppgc/heap-page.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-11T14:25:21Z",
+      "side": 1,
+      "message": "You could get an in-construction large object, couldn\u0027t you?\nSince marking in-construction goes through FromInnerAddress (as it is currently implemented in Blink), I think this check makes sense.",
+      "parentUuid": "076f268c_adb5efcf",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 14
+      },
+      "revId": "23c4b37055db079af2eb8418c4a20b2396ac0efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
