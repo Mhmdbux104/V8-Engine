@@ -62,12 +62,10 @@ Marker::~Marker() {
     NotFullyConstructedWorklist::View view(&not_fully_constructed_worklist_,
                                            kMutatorThreadId);
     while (view.Pop(&item)) {
-      // TODO(chromium:1056170): uncomment following check after implementing
-      // FromInnerAddress.
-      //
-      // HeapObjectHeader* const header = HeapObjectHeader::FromInnerAddress(
-      //     reinterpret_cast<Address>(const_cast<void*>(item)));
-      // DCHECK(header->IsMarked())
+      const HeapObjectHeader& header =
+          BasePage::FromPayload(item)->ObjectHeaderFromInnerAddress(
+              static_cast<ConstAddress>(item));
+      DCHECK(header.IsMarked());
     }
 #else
     not_fully_constructed_worklist_.Clear();
@@ -78,6 +76,11 @@ Marker::~Marker() {
 void Marker::StartMarking(MarkingConfig config) {
   config_ = config;
   VisitRoots();
+}
+
+void Marker::FinishMarking(MarkingConfig config) {
+  config_ = config;
+  FinishMarking();
 }
 
 void Marker::FinishMarking() {
