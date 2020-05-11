@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f609bf3e_4b41ad53",
+        "filename": "src/builtins/function.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-11T05:52:10Z",
+      "side": 1,
+      "message": "q: would this make sense as a constant on JSFunction?",
+      "revId": "024497aae7f435519232acbe54741a52eced6f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1f0c55c_d534df31",
+        "filename": "src/builtins/function.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-11T05:52:10Z",
+      "side": 1,
+      "message": "nit: unless there\u0027s a convention i\u0027m not aware of, imo we should still wrap these non-1-liner if\u0027s in {}.",
+      "revId": "024497aae7f435519232acbe54741a52eced6f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36b90eab_4e251a74",
+        "filename": "src/builtins/function.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-11T05:52:10Z",
+      "side": 1,
+      "message": "nit: is this possible?\n\n const boundFunctionMap \u003d UnsafeCast\u003cMap\u003e(\n   IsConstructor(fn) ? context[...] : context[...])",
+      "revId": "024497aae7f435519232acbe54741a52eced6f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aa6d741_69a1b9e6",
+        "filename": "src/builtins/function.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-11T05:52:10Z",
+      "side": 1,
+      "message": "IIRC we need the write barrier if the fixed array is in LO space and --young-generation-large-objects is off.",
+      "revId": "024497aae7f435519232acbe54741a52eced6f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30980b87_40e962d7",
+        "filename": "src/builtins/function.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-11T05:52:10Z",
+      "side": 1,
+      "message": "nit: just `arguments[0]` is enough and already contains the bounds check.",
+      "revId": "024497aae7f435519232acbe54741a52eced6f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71a9bb7c_05385309",
+        "filename": "src/objects/fixed-array.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-11T05:52:10Z",
+      "side": 1,
+      "message": "This would also be a candidate for the unsafe:: namespace.",
+      "revId": "024497aae7f435519232acbe54741a52eced6f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
