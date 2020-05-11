@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d45bf59_a5190c6d",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-11T06:45:16Z",
+      "side": 1,
+      "message": "q: Isn\u0027t info()-\u003eprofiler_data() nullptr if we\u0027re not generating embedded builtins anyways?",
+      "revId": "17e6a1feb7ea77c1024f8b22a181442dda810e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64acb38f_c085820a",
+        "filename": "src/diagnostics/basic-block-profiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-11T06:45:16Z",
+      "side": 1,
+      "message": "nit: const here and below please.",
+      "revId": "17e6a1feb7ea77c1024f8b22a181442dda810e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4db3dce_0841d191",
+        "filename": "src/diagnostics/basic-block-profiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-11T06:45:16Z",
+      "side": 1,
+      "message": "Are all the kInt32Size references in this file? Let\u0027s please add a kBasicBlockSlotSize constant or so.",
+      "revId": "17e6a1feb7ea77c1024f8b22a181442dda810e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c28a75c0_8d619c7b",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-11T06:45:16Z",
+      "side": 1,
+      "message": "If possible please forward-declare BasicBlockProfiler::Data here and remove the include to minimize header deps.",
+      "revId": "17e6a1feb7ea77c1024f8b22a181442dda810e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
