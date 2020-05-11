@@ -157,6 +157,11 @@ Node* PropertyAccessBuilder::TryBuildLoadConstantDataField(
   Handle<JSObject> holder;
   // If {access_info} has a holder, just use it.
   if (!access_info.holder().ToHandle(&holder)) {
+    // TODO(turboprop): Don't use any information from the receiver map. May be
+    // safe in some cases but for a quick first step don't use any information.
+    // Getting holder from access_info should be still "safe" since holder
+    // should be a part of DataHandlers.
+    if (FLAG_turboprop) return nullptr;
     // Otherwise, try to match the {receiver} as a constant.
     HeapObjectMatcher m(receiver);
     if (!m.HasValue() || !m.Ref(broker()).IsJSObject()) return nullptr;
@@ -192,8 +197,10 @@ Node* PropertyAccessBuilder::BuildLoadDataField(
     return value;
   }
 
+  // TODO(turboprop): Don't use any information not available in handlers.
   FieldIndex const field_index = access_info.field_index();
-  Type const field_type = access_info.field_type();
+  Type const field_type =
+      FLAG_turboprop ? Type::Any() : access_info.field_type();
   MachineRepresentation const field_representation =
       ConvertRepresentation(access_info.field_representation());
   Node* storage = ResolveHolder(access_info, receiver);
@@ -203,16 +210,20 @@ Node* PropertyAccessBuilder::BuildLoadDataField(
             AccessBuilder::ForJSObjectPropertiesOrHashKnownPointer()),
         storage, *effect, *control);
   }
-  FieldAccess field_access = {
-      kTaggedBase,
-      field_index.offset(),
-      name.object(),
-      MaybeHandle<Map>(),
-      field_type,
-      MachineType::TypeForRepresentation(field_representation),
-      kFullWriteBarrier,
-      LoadSensitivity::kCritical,
-      access_info.GetConstFieldInfo()};
+  MachineType machine_type =
+      FLAG_turboprop ? MachineType::AnyTagged()
+                     : MachineType::TypeForRepresentation(field_representation);
+  FieldAccess field_access = {kTaggedBase,
+                              field_index.offset(),
+                              name.object(),
+                              MaybeHandle<Map>(),
+                              field_type,
+                              machine_type,
+                              kFullWriteBarrier,
+                              LoadSensitivity::kCritical,
+                              access_info.GetConstFieldInfo()};
+  // TODO(turboprop): This should be still safe to do since we do have
+  // information about Doubles.
   if (field_representation == MachineRepresentation::kFloat64) {
     if (!field_index.is_inobject() || !FLAG_unbox_double_fields) {
       FieldAccess const storage_access = {kTaggedBase,
@@ -226,20 +237,24 @@ Node* PropertyAccessBuilder::BuildLoadDataField(
                                           access_info.GetConstFieldInfo()};
       storage = *effect = graph()->NewNode(
           simplified()->LoadField(storage_access), storage, *effect, *control);
+      field_access.type = Type::Number();
+      field_access.machine_type = MachineType::Float64();
       field_access.offset = HeapNumber::kValueOffset;
       field_access.name = MaybeHandle<Name>();
     }
   } else if (field_representation == MachineRepresentation::kTaggedPointer ||
              field_representation ==
                  MachineRepresentation::kCompressedPointer) {
-    // Remember the map of the field value, if its map is stable. This is
-    // used by the LoadElimination to eliminate map checks on the result.
-    Handle<Map> field_map;
-    if (access_info.field_map().ToHandle(&field_map)) {
-      MapRef field_map_ref(broker(), field_map);
-      if (field_map_ref.is_stable()) {
-        dependencies()->DependOnStableMap(field_map_ref);
-        field_access.map = field_map;
+    if (!FLAG_turboprop) {
+      // Remember the map of the field value, if its map is stable. This is
+      // used by the LoadElimination to eliminate map checks on the result.
+      Handle<Map> field_map;
+      if (access_info.field_map().ToHandle(&field_map)) {
+        MapRef field_map_ref(broker(), field_map);
+        if (field_map_ref.is_stable()) {
+          dependencies()->DependOnStableMap(field_map_ref);
+          field_access.map = field_map;
+        }
       }
     }
   }

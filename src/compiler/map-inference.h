@@ -34,7 +34,8 @@ class Node;
 // reliable).
 class MapInference {
  public:
-  MapInference(JSHeapBroker* broker, Node* object, Node* effect);
+  MapInference(JSHeapBroker* broker, Node* object, Node* effect,
+               bool infer_check_maps = false);
 
   // The destructor checks that the information has been made reliable (if
   // necessary) and force-crashes if not.
