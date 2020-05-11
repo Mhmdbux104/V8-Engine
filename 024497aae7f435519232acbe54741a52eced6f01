@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "7a7dda19_18fd403f",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-11T14:21:24Z",
+      "side": 1,
+      "message": "All of these can now be expressesd in Torque easily. How about using the Torque version and/or porting the CSA function to Torque?\n\nmap.bit_field3.number_of_own_descriptors",
+      "range": {
+        "startLine": 1028,
+        "startChar": 13,
+        "endLine": 1028,
+        "endChar": 39
+      },
+      "revId": "024497aae7f435519232acbe54741a52eced6f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c69e856_6ac1456a",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-11T14:21:24Z",
+      "side": 1,
+      "message": "map.instance_descriptors",
+      "range": {
+        "startLine": 1029,
+        "startChar": 13,
+        "endLine": 1029,
+        "endChar": 31
+      },
+      "revId": "024497aae7f435519232acbe54741a52eced6f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db746617_556a745f",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-11T14:21:24Z",
+      "side": 1,
+      "message": "array.descriptors[i].key\n\nThe key has actually type Name|Undefined, but the CSA macro assumes it\u0027s not Undefined. I guess the Undefined is used for unused slots, so we should UnsafeCast here I think.",
+      "range": {
+        "startLine": 1030,
+        "startChar": 13,
+        "endLine": 1030,
+        "endChar": 37
+      },
+      "revId": "024497aae7f435519232acbe54741a52eced6f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d625cea5_6c4c59d0",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-11T14:21:24Z",
+      "side": 1,
+      "message": "array.descriptors[i].value",
+      "range": {
+        "startLine": 1031,
+        "startChar": 13,
+        "endLine": 1031,
+        "endChar": 39
+      },
+      "revId": "024497aae7f435519232acbe54741a52eced6f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f609bf3e_4b41ad53",
         "filename": "src/builtins/function.tq",
         "patchSetId": 9
@@ -13,6 +105,104 @@
       "writtenOn": "2020-05-11T05:52:10Z",
       "side": 1,
       "message": "q: would this make sense as a constant on JSFunction?",
+      "revId": "024497aae7f435519232acbe54741a52eced6f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e8d2264_df7d48bb",
+        "filename": "src/builtins/function.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-11T14:21:24Z",
+      "side": 1,
+      "message": "Yes, I don\u0027t think we should put interesting code in a generates clause.",
+      "parentUuid": "f609bf3e_4b41ad53",
+      "revId": "024497aae7f435519232acbe54741a52eced6f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95a5bbf8_1a886ec8",
+        "filename": "src/builtins/function.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-11T14:21:24Z",
+      "side": 1,
+      "message": ": void\ncan be omitted, it\u0027s the default.",
+      "revId": "024497aae7f435519232acbe54741a52eced6f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ace86d28_9b8db688",
+        "filename": "src/builtins/function.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-11T14:21:24Z",
+      "side": 1,
+      "message": "key !\u003d name",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 31
+      },
+      "revId": "024497aae7f435519232acbe54741a52eced6f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf6644ae_ddb66256",
+        "filename": "src/builtins/function.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-11T14:21:24Z",
+      "side": 1,
+      "message": "Cast\u003cHeapObject\u003e",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "024497aae7f435519232acbe54741a52eced6f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e72beea_fc0179df",
+        "filename": "src/builtins/function.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-11T14:21:24Z",
+      "side": 1,
+      "message": "Why convert it to a Smi? It seems to be used as an untagged value below.",
       "revId": "024497aae7f435519232acbe54741a52eced6f01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +243,29 @@
     },
     {
       "key": {
+        "uuid": "6954f6fc_43707276",
+        "filename": "src/builtins/function.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-11T14:21:24Z",
+      "side": 1,
+      "message": "if (fn.map.prototype !\u003d boundFunctionMap.prototype) goto Slow;",
+      "range": {
+        "startLine": 82,
+        "startChar": 10,
+        "endLine": 85,
+        "endChar": 0
+      },
+      "revId": "024497aae7f435519232acbe54741a52eced6f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5aa6d741_69a1b9e6",
         "filename": "src/builtins/function.tq",
         "patchSetId": 9
@@ -64,6 +277,29 @@
       "writtenOn": "2020-05-11T05:52:10Z",
       "side": 1,
       "message": "IIRC we need the write barrier if the fixed array is in LO space and --young-generation-large-objects is off.",
+      "revId": "024497aae7f435519232acbe54741a52eced6f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9ab02d6_d9a19bd4",
+        "filename": "src/builtins/function.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-11T14:21:24Z",
+      "side": 1,
+      "message": "All of this code can be replaced with:\n\nconst argumentsArray \u003d arguments.length \u003c\u003d 1 ? kEmptyFixedArray : NewFixedArray(arguments.length - 1, ArgumentsIterator{arguments, current: 1});",
+      "range": {
+        "startLine": 88,
+        "startChar": 10,
+        "endLine": 101,
+        "endChar": 0
+      },
       "revId": "024497aae7f435519232acbe54741a52eced6f01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +323,29 @@
     },
     {
       "key": {
+        "uuid": "992e61ed_068b1ec6",
+        "filename": "src/builtins/function.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-11T14:21:24Z",
+      "side": 1,
+      "message": "kEmptyFixedArray\nAlso below.",
+      "range": {
+        "startLine": 108,
+        "startChar": 32,
+        "endLine": 108,
+        "endChar": 57
+      },
+      "revId": "024497aae7f435519232acbe54741a52eced6f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71a9bb7c_05385309",
         "filename": "src/objects/fixed-array.tq",
         "patchSetId": 9
@@ -98,6 +357,24 @@
       "writtenOn": "2020-05-11T05:52:10Z",
       "side": 1,
       "message": "This would also be a candidate for the unsafe:: namespace.",
+      "revId": "024497aae7f435519232acbe54741a52eced6f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db794875_a09faaee",
+        "filename": "src/objects/fixed-array.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-11T14:21:24Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be imported to Torque at all if we can avoid it, since Torque offers nicer and safer allocation functionality. In this case, the stuff from fixed-array.tq was sufficient.",
+      "parentUuid": "71a9bb7c_05385309",
       "revId": "024497aae7f435519232acbe54741a52eced6f01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
