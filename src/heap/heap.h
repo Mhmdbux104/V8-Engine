@@ -2346,13 +2346,15 @@ class AlwaysAllocateScope {
 
  private:
   friend class AlwaysAllocateScopeForTesting;
-  friend class Deserializer;
+  template <typename LocalIsolate>
+  friend class DeserializerBase;
   friend class DeserializerAllocator;
   friend class Evacuator;
   friend class Heap;
   friend class Isolate;
 
   explicit inline AlwaysAllocateScope(Heap* heap);
+  explicit inline AlwaysAllocateScope(OffThreadHeap* heap);
   Heap* heap_;
 };
 
