@@ -46,6 +46,30 @@
       "revId": "16faec573d2a560e63216d20ae7258f084a5cf81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86727f56_978495c3",
+        "filename": "src/heap/cppgc/object-allocator-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-11T14:02:48Z",
+      "side": 1,
+      "message": "For Blink, last time I checked the disassembly of MakeGarbageCollected instantiations (when trying to reduce the binary size), the compiler anyway constant-propagated allocation_size and arena index. So I think that here we can regress in performance a bit, at least for developer release builds. I\u0027ll be interested to check if that changes with LTOs (and PGOs).",
+      "parentUuid": "99966ecc_1ee22049",
+      "range": {
+        "startLine": 23,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 33
+      },
+      "revId": "16faec573d2a560e63216d20ae7258f084a5cf81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
