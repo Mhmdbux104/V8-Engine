@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb473eac_b1769c7f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2963,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-11T12:30:30Z",
+      "side": 1,
+      "message": "Nit: I think in general comments should be in a separate line, even though short comments can be in the same line. However, multi-line comments should definitely be in separate lines.",
+      "range": {
+        "startLine": 2963,
+        "startChar": 19,
+        "endLine": 2963,
+        "endChar": 66
+      },
+      "revId": "e78952d9733871c7835b6d0dfc2cd40cb2c81e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d88f9468_b2270643",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1994,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-11T12:30:30Z",
+      "side": 1,
+      "message": "I think I wrote it not clearly in the last review: I don\u0027t agree here with Jakob that we need to call PassThrough here. I think going through an interface function is only needed when the interface function is called with CALL_INTERFACE_IF_REACHABLE.",
+      "range": {
+        "startLine": 1994,
+        "startChar": 16,
+        "endLine": 1994,
+        "endChar": 64
+      },
+      "revId": "e78952d9733871c7835b6d0dfc2cd40cb2c81e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dd692cd_f35c56ee",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2022,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-11T12:30:30Z",
+      "side": 1,
+      "message": "you can pull this {len} update out of the condition, then you can avoid the {else if} case below, can you not?",
+      "range": {
+        "startLine": 2022,
+        "startChar": 12,
+        "endLine": 2022,
+        "endChar": 33
+      },
+      "revId": "e78952d9733871c7835b6d0dfc2cd40cb2c81e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4eb275c_becbcc66",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-11T12:30:30Z",
+      "side": 1,
+      "message": "Even though all wasm-gc tests are in one test function at the moment, could you still split this wasm function into two? It would make the test significantly easier to understand, and easier to debug.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 29
+      },
+      "revId": "e78952d9733871c7835b6d0dfc2cd40cb2c81e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
