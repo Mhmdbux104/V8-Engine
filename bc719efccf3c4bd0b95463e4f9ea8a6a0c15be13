@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a02f3c0_abc1ffe7",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3062,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-05-12T08:52:03Z",
+      "side": 1,
+      "message": "Please add a comment above this that says something along the lines:\nIf we find a use for which spilling is detrimental, don\u0027t spill at the loop header.",
+      "range": {
+        "startLine": 3061,
+        "startChar": 10,
+        "endLine": 3062,
+        "endChar": 71
+      },
+      "revId": "bc719efccf3c4bd0b95463e4f9ea8a6a0c15be13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c14418cb_e1f3355b",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-05-12T08:52:03Z",
+      "side": 1,
+      "message": "Please rename the predicate \"not beneficial\" to \"detrimental\" (in the whole CL). The double negation makes things more complicated than they need to be. Make sure that you initialize the flag correctly.",
+      "range": {
+        "startLine": 462,
+        "startChar": 7,
+        "endLine": 462,
+        "endChar": 25
+      },
+      "revId": "bc719efccf3c4bd0b95463e4f9ea8a6a0c15be13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
