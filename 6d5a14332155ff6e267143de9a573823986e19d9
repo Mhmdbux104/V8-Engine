@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "2858811c_303038c7",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-12T18:03:28Z",
+      "side": 1,
+      "message": "I guess I can do (in each case below)\n\nuint8_t i32[4] \u003d {b[0], b[1], b[2], b[3]};\n\nthen\n\nbitcast\u003cint32_t\u003e(i32);",
+      "parentUuid": "da6f2ae4_0a8e31dc",
+      "revId": "6d5a14332155ff6e267143de9a573823986e19d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2a61d90_d798d2e7",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 5
