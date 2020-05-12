@@ -1,0 +1,126 @@
+// Copyright 2020 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+namespace function {
+
+  extern macro OrdinaryHasInstance(Context, Object, Object): JSAny;
+
+  // ES6 section 19.2.3.6 Function.prototype[@@hasInstance]
+  javascript builtin FunctionPrototypeHasInstance(
+      js-implicit context: NativeContext,
+      receiver: JSAny)(value: JSAny): JSAny {
+    return OrdinaryHasInstance(context, receiver, value);
+  }
+
+  extern transitioning builtin
+  FunctionPrototypeBind(implicit context: Context)(JSFunction, JSAny, int32):
+      JSAny;
+
+  const kLengthDescriptorIndex:
+      constexpr int32 generates 'JSFunction::kLengthDescriptorIndex';
+  const kNameDescriptorIndex:
+      constexpr int32 generates 'JSFunction::kNameDescriptorIndex';
+  const kMinNumberOfOwnDescriptors:
+      constexpr int31 generates 'JSFunction::kDescriptorsForFastBind';
+
+  macro CheckAccessor(
+      descriptors: DescriptorArray, index: constexpr int32,
+      name: String): void labels Slow {
+    const key: Name = LoadKeyByDescriptorEntry(descriptors, index);
+    if (!TaggedEqual(key, name)) goto Slow;
+
+    const value: HeapObject =
+        TaggedToHeapObject(LoadValueByDescriptorEntry(descriptors, index))
+        otherwise Slow;
+    if (!IsAccessorInfoMap(value.map)) goto Slow;
+  }
+
+  // ES6 section 19.2.3.2 Function.prototype.bind
+  transitioning javascript builtin
+  FastFunctionPrototypeBind(
+      js-implicit context: NativeContext, receiver: JSAny, newTarget: JSAny,
+      target: JSFunction)(...arguments): JSAny {
+    const argc: Smi = Convert<Smi>(arguments.length);
+    try {
+      typeswitch (receiver) {
+        case (fn: JSFunction|JSBoundFunction): {
+          // Disallow binding of slow-mode functions. We need to figure out
+          // whether the length and name property are in the original state.
+          Comment('Disallow binding of slow-mode functions');
+          if (IsDictionaryMap(fn.map)) goto Slow;
+
+          // Check whether the length and name properties are still present as
+          // AccessorInfo objects. If so, their value can be recomputed even if
+          // the actual value on the object changes.
+
+          if (LoadNumberOfOwnDescriptors(fn.map) < kMinNumberOfOwnDescriptors)
+            goto Slow;
+
+          const descriptors: DescriptorArray = LoadMapDescriptors(fn.map);
+          CheckAccessor(
+              descriptors, kLengthDescriptorIndex, LengthStringConstant())
+              otherwise Slow;
+          CheckAccessor(descriptors, kNameDescriptorIndex, NameStringConstant())
+              otherwise Slow;
+
+          // Choose the right bound function map based on whether the target is
+          // constructable.
+
+          let mapSlot: NativeContextSlot;
+          if (IsConstructor(fn)) {
+            mapSlot =
+                NativeContextSlot::BOUND_FUNCTION_WITH_CONSTRUCTOR_MAP_INDEX;
+          } else {
+            mapSlot =
+                NativeContextSlot::BOUND_FUNCTION_WITHOUT_CONSTRUCTOR_MAP_INDEX;
+          }
+          const boundFunctionMap: Map = UnsafeCast<Map>(context[mapSlot]);
+
+          // Verify that prototype matches that of a the target bound function.
+
+          const proto: HeapObject = LoadMapPrototype(fn.map);
+          const expectedProto: HeapObject = LoadMapPrototype(boundFunctionMap);
+          if (TaggedNotEqual(proto, expectedProto)) goto Slow;
+
+          // Allocate the arguments array.
+
+          let argumentArray: FixedArray;
+          if (argc <= 1) {
+            argumentArray = EmptyFixedArrayConstant();
+          } else {
+            const argsLength: intptr = Convert<intptr>(argc - 1);
+            argumentArray = UnsafeCast<FixedArray>(AllocateFixedArray(
+                ElementsKind::PACKED_ELEMENTS, Convert<intptr>(argsLength),
+                AllocationFlag::kAllowLargeObjectAllocation));
+            for (let i: intptr = 0; i < argsLength; ++i) {
+              StoreFixedArrayElement(
+                  argumentArray, i, arguments[i + 1], SKIP_WRITE_BARRIER);
+            }
+          }
+
+          // Determine bound receiver.
+
+          const boundReceiver: JSAny = (argc == 0) ? Undefined : arguments[0];
+
+          const result = new JSBoundFunction{
+            map: boundFunctionMap,
+            properties_or_hash: EmptyFixedArrayConstant(),
+            elements: EmptyFixedArrayConstant(),
+            bound_target_function: fn,
+            bound_this: boundReceiver,
+            bound_arguments: argumentArray
+          };
+          return result;
+        }
+
+        case (JSAny): {
+          goto Slow;
+        }
+      }
+    } label Slow {
+      tail FunctionPrototypeBind(
+          LoadTargetFromFrame(), newTarget, Convert<int32>(argc));
+    }
+  }
+}  // namespace function

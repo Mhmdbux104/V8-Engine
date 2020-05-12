@@ -394,6 +394,7 @@ extern macro LengthStringConstant(): String;
 extern macro MatchSymbolConstant(): Symbol;
 extern macro MessageStringConstant(): String;
 extern macro NanConstant(): NaN;
+extern macro NameStringConstant(): String;
 extern macro NullConstant(): Null;
 extern macro ReturnStringConstant(): String;
 extern macro TheHoleConstant(): TheHole;
@@ -1025,6 +1026,13 @@ operator '.length=' macro StoreFastJSArrayLength(
 extern macro GetNumberDictionaryNumberOfElements(NumberDictionary): Smi;
 
 extern macro LoadConstructorOrBackPointer(Map): Object;
+extern macro LoadNumberOfOwnDescriptors(Map): int32;
+extern macro LoadMapDescriptors(Map): DescriptorArray;
+extern macro LoadKeyByDescriptorEntry(DescriptorArray, constexpr int32): Name;
+extern macro LoadValueByDescriptorEntry(
+    DescriptorArray, constexpr int32): Object;
+
+extern macro IsAccessorInfoMap(Map): bool;
 
 extern macro BasicLoadNumberDictionaryElement(NumberDictionary, intptr): JSAny
     labels NotData, IfHole;
