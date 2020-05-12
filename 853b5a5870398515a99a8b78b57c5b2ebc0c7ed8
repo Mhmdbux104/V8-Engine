@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "df1799c1_6a4d3564",
+        "filename": "src/execution/off-thread-isolate-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-05-12T07:50:00Z",
+      "side": 1,
+      "message": "Yeah, you\u0027d think so, but unfortunately we have to be able to access AccessorInfos, which are technically mutable but in practice not actually mutated. There\u0027s an open bug for moving the AccessorInfo roots into RO space (https://crbug.com/v8/10218), but until then this has to allow mutable roots.",
+      "parentUuid": "02854b57_ba449330",
+      "revId": "853b5a5870398515a99a8b78b57c5b2ebc0c7ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afb5ed9a_7d7c47c2",
         "filename": "src/heap/off-thread-heap.cc",
         "patchSetId": 7
@@ -64,6 +82,24 @@
       "writtenOn": "2020-05-12T07:34:52Z",
       "side": 1,
       "message": "Leftover",
+      "revId": "853b5a5870398515a99a8b78b57c5b2ebc0c7ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b5f3bb1_c1702b04",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-05-12T07:50:00Z",
+      "side": 1,
+      "message": "Oh, good catch, actually I need to implement OffThreadHeap::Contains.",
+      "parentUuid": "a9f80754_b782dd91",
       "revId": "853b5a5870398515a99a8b78b57c5b2ebc0c7ed8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
