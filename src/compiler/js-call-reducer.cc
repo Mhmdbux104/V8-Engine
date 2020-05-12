@@ -896,16 +896,25 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
         inputs.emplace_back(UndefinedConstant());
       }
     }
+    // TODO(mslekova): Add a boolean has_exception on the stack
+    // which address will be passed below.
+    ExternalReference ref = ExternalReference::Create(
+        isolate()->fast_api_call_has_exception_address());
+    inputs.emplace_back(jsgraph()->ExternalConstant(ref));
     inputs.emplace_back(effect());
     inputs.emplace_back(control());
 
     return FastApiCall(inputs);
+    // TODO(mslekova): generate runtime code for
+    // if (has_exception) {
+    //   generate Call(default_api_function)
+    // }
   }
 
  private:
   static constexpr int kFunctionArgCount = 1;
   static constexpr int kExtraInputsCount =
-      kFunctionArgCount + 2;  // effect, control
+      kFunctionArgCount + 3;  // has_exception, effect, control
   static constexpr int kInlineSize = 10;
 
   TNode<Object> FastApiCall(
