@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7a5b2d59_942dbd0b",
+        "filename": "src/roots/roots-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-12T14:56:02Z",
+      "side": 1,
+      "message": "Ah yes obviously, the return types, makes sense.",
+      "parentUuid": "bedc89ca_8aa42c33",
+      "revId": "3e0b7c79f420cc5b579fe6ab736d07487a9627a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "464691d9_2baa2cb0",
         "filename": "src/snapshot/deserializer-allocator.cc",
         "patchSetId": 10
