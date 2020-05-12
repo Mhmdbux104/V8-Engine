@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "2e4f0e2c_16b47a90",
+        "filename": "src/snapshot/deserializer-allocator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-05-12T15:12:52Z",
+      "side": 1,
+      "message": "Most places where we access it via main_thread are part of an is_off_thread branch, I\u0027m not sure helpers make this clearer? Unless I added helpers for off_thread and is_off_thread too...",
+      "parentUuid": "464691d9_2baa2cb0",
+      "revId": "3e0b7c79f420cc5b579fe6ab736d07487a9627a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c8ae65a_89b0627c",
         "filename": "src/snapshot/deserializer.h",
         "patchSetId": 10
@@ -122,6 +140,24 @@
       "revId": "3e0b7c79f420cc5b579fe6ab736d07487a9627a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76076372_405a929f",
+        "filename": "src/snapshot/deserializer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-05-12T15:12:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5359eeb6_ba52d3d0",
+      "revId": "3e0b7c79f420cc5b579fe6ab736d07487a9627a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
