@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5956e0c_39c9f082",
+        "filename": "tools/torque/format-torque.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-12T13:02:38Z",
+      "side": 1,
+      "message": "q: not really familiar with this file, would this handle newlines correctly? For example, \n\n namespace xyz\n {",
+      "revId": "b67fec17f93d0112d2e802b965e856953766e53d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
