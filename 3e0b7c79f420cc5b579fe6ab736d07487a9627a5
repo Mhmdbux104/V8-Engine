@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bedc89ca_8aa42c33",
+        "filename": "src/roots/roots-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-05-12T14:42:16Z",
+      "side": 1,
+      "message": "this isn\u0027t a thread ID, it\u0027s an isolate, and it\u0027s named like this because the LocalWrapperBase doesn\u0027t know what the underlying types are. We can\u0027t do \u0027current_X\u0027 since the return types don\u0027t match -- that\u0027s also why I don\u0027t do \n\n    ReadOnlyRoots(heap.is_off_thread() ? heap.off_thread() : heap.main_thread())",
+      "parentUuid": "7c6541dd_5e07135b",
+      "revId": "3e0b7c79f420cc5b579fe6ab736d07487a9627a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "464691d9_2baa2cb0",
         "filename": "src/snapshot/deserializer-allocator.cc",
         "patchSetId": 10
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "4e237d92_8055fd44",
+        "filename": "src/snapshot/deserializer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-05-12T14:42:16Z",
+      "side": 1,
+      "message": "for the type or the field?",
+      "parentUuid": "1c8ae65a_89b0627c",
+      "revId": "3e0b7c79f420cc5b579fe6ab736d07487a9627a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "885cda14_194af37b",
         "filename": "src/snapshot/object-deserializer.h",
         "patchSetId": 10
@@ -64,6 +100,24 @@
       "writtenOn": "2020-05-12T14:37:24Z",
       "side": 1,
       "message": "Is this class still needed with the wrapper approach?",
+      "revId": "3e0b7c79f420cc5b579fe6ab736d07487a9627a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59b22fb2_ab4596bc",
+        "filename": "src/snapshot/object-deserializer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-05-12T14:42:16Z",
+      "side": 1,
+      "message": "Kinda, its deserialize does different things. The alternative is branching in the deserialize method.",
+      "parentUuid": "885cda14_194af37b",
       "revId": "3e0b7c79f420cc5b579fe6ab736d07487a9627a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
