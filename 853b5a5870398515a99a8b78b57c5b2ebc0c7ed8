@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02854b57_ba449330",
+        "filename": "src/execution/off-thread-isolate-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-12T07:34:52Z",
+      "side": 1,
+      "message": "q: Is this guarding that root is in RO space? If so, isn\u0027t the \u0027Immutable\u0027 part missing?",
+      "revId": "853b5a5870398515a99a8b78b57c5b2ebc0c7ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afb5ed9a_7d7c47c2",
+        "filename": "src/heap/off-thread-heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-12T07:34:52Z",
+      "side": 1,
+      "message": "Would ToObjectChecked work?",
+      "revId": "853b5a5870398515a99a8b78b57c5b2ebc0c7ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3b3330d_bff23547",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-12T07:34:52Z",
+      "side": 1,
+      "message": "nit: is i:: necessary?",
+      "revId": "853b5a5870398515a99a8b78b57c5b2ebc0c7ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9f80754_b782dd91",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-12T07:34:52Z",
+      "side": 1,
+      "message": "Leftover",
+      "revId": "853b5a5870398515a99a8b78b57c5b2ebc0c7ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
