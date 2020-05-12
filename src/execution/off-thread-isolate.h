@@ -84,8 +84,14 @@ class V8_EXPORT_PRIVATE OffThreadIsolate final
   }
 
   OffThreadHeap* heap() { return &heap_; }
+  Address* api_external_references() { return nullptr; }
+  class ExternalReferenceTable* external_reference_table() {
+    UNREACHABLE();
+  }
 
   inline Address isolate_root() const;
+  inline ReadOnlyHeap* read_only_heap();
+  inline Object root(RootIndex index);
 
   v8::internal::OffThreadFactory* factory() {
     // Upcast to the privately inherited base-class using c-style casts to avoid

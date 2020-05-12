@@ -2353,6 +2353,7 @@ class AlwaysAllocateScope {
   friend class Isolate;
 
   explicit inline AlwaysAllocateScope(Heap* heap);
+  explicit inline AlwaysAllocateScope(OffThreadHeap* heap);
   Heap* heap_;
 };
 
