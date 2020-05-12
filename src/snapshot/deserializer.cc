@@ -8,11 +8,13 @@
 #include "src/codegen/assembler-inl.h"
 #include "src/common/external-pointer.h"
 #include "src/execution/isolate.h"
+#include "src/execution/local-isolate-wrapper-inl.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/heap/read-only-heap.h"
 #include "src/interpreter/interpreter.h"
 #include "src/logging/log.h"
+#include "src/logging/off-thread-logger.h"
 #include "src/objects/api-callbacks.h"
 #include "src/objects/cell-inl.h"
 #include "src/objects/hash-table.h"
@@ -49,29 +51,32 @@ TSlot Deserializer::WriteAddress(TSlot dest, Address value) {
 
 template <typename TSlot>
 TSlot Deserializer::WriteExternalPointer(TSlot dest, Address value) {
-  value = EncodeExternalPointer(isolate(), value);
+  value = EncodeExternalPointer(isolate().main_thread(), value);
   DCHECK(!allocator()->next_reference_is_weak());
   memcpy(dest.ToVoidPtr(), &value, kExternalPointerSize);
   STATIC_ASSERT(IsAligned(kExternalPointerSize, TSlot::kSlotDataSize));
   return dest + (kExternalPointerSize / TSlot::kSlotDataSize);
 }
 
-void Deserializer::Initialize(Isolate* isolate) {
-  DCHECK_NULL(isolate_);
-  DCHECK_NOT_NULL(isolate);
-  isolate_ = isolate;
-  allocator()->Initialize(isolate->heap());
+void Deserializer::Initialize(LocalIsolateWrapper local_isolate) {
+  DCHECK(isolate_.is_null());
+  DCHECK(!local_isolate.is_null());
+  isolate_ = local_isolate;
+  allocator()->Initialize(local_isolate->heap());
 
 #ifdef DEBUG
-  // The read-only deserializer is run by read-only heap set-up before the heap
-  // is fully set up. External reference table relies on a few parts of this
-  // set-up (like old-space), so it may be uninitialized at this point.
-  if (isolate->isolate_data()->external_reference_table()->is_initialized()) {
-    // Count the number of external references registered through the API.
-    num_api_references_ = 0;
-    if (isolate_->api_external_references() != nullptr) {
-      while (isolate_->api_external_references()[num_api_references_] != 0) {
-        num_api_references_++;
+  num_api_references_ = 0;
+  if (!local_isolate.is_off_thread()) {
+    Isolate* isolate = local_isolate.main_thread();
+    // The read-only deserializer is run by read-only heap set-up before the
+    // heap is fully set up. External reference table relies on a few parts of
+    // this set-up (like old-space), so it may be uninitialized at this point.
+    if (isolate->isolate_data()->external_reference_table()->is_initialized()) {
+      // Count the number of external references registered through the API.
+      if (isolate->api_external_references() != nullptr) {
+        while (isolate->api_external_references()[num_api_references_] != 0) {
+          num_api_references_++;
+        }
       }
     }
   }
@@ -82,7 +87,7 @@ void Deserializer::Initialize(Isolate* isolate) {
 void Deserializer::Rehash() {
   DCHECK(can_rehash() || deserializing_user_code());
   for (HeapObject item : to_rehash_) {
-    item.RehashBasedOnMap(ReadOnlyRoots(isolate_));
+    item.RehashBasedOnMap(isolate_);
   }
 }
 
@@ -144,24 +149,14 @@ void Deserializer::DeserializeDeferredObjects() {
   }
 }
 
-void Deserializer::LogNewObjectEvents() {
-  {
-    // {new_maps_} and {new_code_objects_} are vectors containing raw
-    // pointers, hence there should be no GC happening.
-    DisallowHeapAllocation no_gc;
-    // Issue code events for newly deserialized code objects.
-    LOG_CODE_EVENT(isolate_, LogCodeObjects());
-  }
-  LOG_CODE_EVENT(isolate_, LogCompiledFunctions());
-  LogNewMapEvents();
-}
-
 void Deserializer::LogNewMapEvents() {
   DisallowHeapAllocation no_gc;
-  for (Map map : new_maps()) {
+  DCHECK(!isolate().is_off_thread());
+
+  for (Map map : new_maps_) {
     DCHECK(FLAG_trace_maps);
-    LOG(isolate_, MapCreate(map));
-    LOG(isolate_, MapDetails(map));
+    LOG(isolate_.main_thread(), MapCreate(map));
+    LOG(isolate_.main_thread(), MapDetails(map));
   }
 }
 
@@ -231,14 +226,17 @@ HeapObject Deserializer::PostProcessNewObject(HeapObject obj,
     if (obj.IsString()) {
       String string = String::cast(obj);
       if (string.IsInternalizedString()) {
+        if (isolate_.is_off_thread()) return string;
+
         // Canonicalize the internalized string. If it already exists in the
         // string table, set it to forward to the existing one.
         StringTableInsertionKey key(string);
-        String canonical = ForwardStringIfExists(isolate_, &key);
+        String canonical = ForwardStringIfExists(isolate_.main_thread(), &key);
 
         if (!canonical.is_null()) return canonical;
 
-        new_internalized_strings_.push_back(handle(string, isolate_));
+        new_internalized_strings_.push_back(
+            handle(string, isolate_.main_thread()));
         return string;
       }
     } else if (obj.IsScript()) {
@@ -277,12 +275,12 @@ HeapObject Deserializer::PostProcessNewObject(HeapObject obj,
   } else if (obj.IsExternalString()) {
     ExternalString string = ExternalString::cast(obj);
     uint32_t index = string.resource_as_uint32();
-    Address address =
-        static_cast<Address>(isolate_->api_external_references()[index]);
-    string.set_address_as_resource(isolate_, address);
-    isolate_->heap()->UpdateExternalString(string, 0,
-                                           string.ExternalPayloadSize());
-    isolate_->heap()->RegisterExternalString(String::cast(obj));
+    Address address = static_cast<Address>(
+        isolate_.main_thread()->api_external_references()[index]);
+    string.set_address_as_resource(isolate_.main_thread(), address);
+    isolate_.main_thread()->heap()->UpdateExternalString(
+        string, 0, string.ExternalPayloadSize());
+    isolate_.main_thread()->heap()->RegisterExternalString(String::cast(obj));
   } else if (obj.IsJSDataView()) {
     JSDataView data_view = JSDataView::cast(obj);
     JSArrayBuffer buffer = JSArrayBuffer::cast(data_view.buffer());
@@ -295,13 +293,13 @@ HeapObject Deserializer::PostProcessNewObject(HeapObject obj,
       backing_store = backing_stores_[store_index]->buffer_start();
     }
     data_view.set_data_pointer(
-        isolate_,
+        isolate_.main_thread(),
         reinterpret_cast<uint8_t*>(backing_store) + data_view.byte_offset());
   } else if (obj.IsJSTypedArray()) {
     JSTypedArray typed_array = JSTypedArray::cast(obj);
     // Fixup typed array pointers.
     if (typed_array.is_on_heap()) {
-      typed_array.SetOnHeapDataPtr(isolate(),
+      typed_array.SetOnHeapDataPtr(isolate().main_thread(),
                                    HeapObject::cast(typed_array.base_pointer()),
                                    typed_array.external_pointer());
     } else {
@@ -312,7 +310,7 @@ HeapObject Deserializer::PostProcessNewObject(HeapObject obj,
       auto start = backing_store
                        ? reinterpret_cast<byte*>(backing_store->buffer_start())
                        : nullptr;
-      typed_array.SetOffHeapDataPtr(isolate(), start,
+      typed_array.SetOffHeapDataPtr(isolate().main_thread(), start,
                                     typed_array.byte_offset());
     }
   } else if (obj.IsJSArrayBuffer()) {
@@ -352,8 +350,10 @@ HeapObject Deserializer::GetBackReferencedObject(SnapshotSpace space) {
     case SnapshotSpace::kReadOnlyHeap: {
       uint32_t chunk_index = source_.GetInt();
       uint32_t chunk_offset = source_.GetInt();
-      if (isolate()->heap()->deserialization_complete()) {
-        PagedSpace* read_only_space = isolate()->heap()->read_only_space();
+      if (isolate().is_off_thread() ||
+          isolate().main_thread()->heap()->deserialization_complete()) {
+        PagedSpace* read_only_space =
+            isolate().main_thread()->heap()->read_only_space();
         Page* page = read_only_space->first_page();
         for (uint32_t i = 0; i < chunk_index; ++i) {
           page = page->next_page();
@@ -449,7 +449,7 @@ void Deserializer::VisitCodeTarget(Code host, RelocInfo* rinfo) {
 void Deserializer::VisitEmbeddedPointer(Code host, RelocInfo* rinfo) {
   HeapObject object = ReadObject();
   // Embedded object reference must be a strong one.
-  rinfo->set_target_object(isolate_->heap(), object);
+  rinfo->set_target_object(isolate_.main_thread()->heap(), object);
 }
 
 void Deserializer::VisitRuntimeEntry(Code host, RelocInfo* rinfo) {
@@ -492,7 +492,7 @@ void Deserializer::VisitOffHeapTarget(Code host, RelocInfo* rinfo) {
   int builtin_index = source_.GetInt();
   DCHECK(Builtins::IsBuiltinId(builtin_index));
 
-  CHECK_NOT_NULL(isolate_->embedded_blob());
+  CHECK_NOT_NULL(isolate_.main_thread()->embedded_blob());
   EmbeddedData d = EmbeddedData::FromBlob();
   Address address = d.InstructionStartOfBuiltin(builtin_index);
   CHECK_NE(kNullAddress, address);
@@ -533,7 +533,6 @@ template <typename TSlot>
 bool Deserializer::ReadData(TSlot current, TSlot limit,
                             SnapshotSpace source_space,
                             Address current_object_address) {
-  Isolate* const isolate = isolate_;
   // Write barrier support costs around 1% in startup time.  In fact there
   // are no new space objects in current boot snapshots, so it's not needed,
   // but that may change.
@@ -548,9 +547,9 @@ bool Deserializer::ReadData(TSlot current, TSlot limit,
   case bytecode + static_cast<int>(snapshot_space): \
     STATIC_ASSERT((static_cast<int>(snapshot_space) & ~kSpaceMask) == 0);
 
-#define CASE_BODY(bytecode, space_number_if_any)                             \
-  current = ReadDataCase<TSlot, bytecode, space_number_if_any>(              \
-      isolate, current, current_object_address, data, write_barrier_needed); \
+#define CASE_BODY(bytecode, space_number_if_any)                              \
+  current = ReadDataCase<TSlot, bytecode, space_number_if_any>(               \
+      isolate_, current, current_object_address, data, write_barrier_needed); \
   break;
 
 // This generates a case and a body for the new space (which has to do extra
@@ -689,11 +688,11 @@ bool Deserializer::ReadData(TSlot current, TSlot limit,
       }
 
       case kOffHeapBackingStore: {
-        AlwaysAllocateScope scope(isolate->heap());
+        AlwaysAllocateScope scope(isolate_.main_thread()->heap());
         int byte_length = source_.GetInt();
-        std::unique_ptr<BackingStore> backing_store =
-            BackingStore::Allocate(isolate, byte_length, SharedFlag::kNotShared,
-                                   InitializedFlag::kUninitialized);
+        std::unique_ptr<BackingStore> backing_store = BackingStore::Allocate(
+            isolate_.main_thread(), byte_length, SharedFlag::kNotShared,
+            InitializedFlag::kUninitialized);
         CHECK_NOT_NULL(backing_store);
         source_.CopyRaw(backing_store->buffer_start(), byte_length);
         backing_stores_.push_back(std::move(backing_store));
@@ -704,12 +703,12 @@ bool Deserializer::ReadData(TSlot current, TSlot limit,
       case kApiReference: {
         uint32_t reference_id = static_cast<uint32_t>(source_.GetInt());
         Address address;
-        if (isolate->api_external_references()) {
+        if (isolate_.main_thread()->api_external_references()) {
           DCHECK_WITH_MSG(
               reference_id < num_api_references_,
               "too few external references provided through the API");
           address = static_cast<Address>(
-              isolate->api_external_references()[reference_id]);
+              isolate_.main_thread()->api_external_references()[reference_id]);
         } else {
           address = reinterpret_cast<Address>(NoExternalReferencesCallback);
         }
@@ -750,7 +749,8 @@ bool Deserializer::ReadData(TSlot current, TSlot limit,
       SIXTEEN_CASES(kRootArrayConstants + 16) {
         int id = data & kRootArrayConstantsMask;
         RootIndex root_index = static_cast<RootIndex>(id);
-        MaybeObject object = MaybeObject::FromObject(isolate->root(root_index));
+        MaybeObject object =
+            MaybeObject(ReadOnlyRoots(isolate_).at(root_index));
         DCHECK(!Heap::InYoungGeneration(object));
         current = Write(current, object);
         break;
@@ -819,12 +819,13 @@ bool Deserializer::ReadData(TSlot current, TSlot limit,
 
 Address Deserializer::ReadExternalReferenceCase() {
   uint32_t reference_id = static_cast<uint32_t>(source_.GetInt());
-  return isolate_->external_reference_table()->address(reference_id);
+  return isolate_.main_thread()->external_reference_table()->address(
+      reference_id);
 }
 
 template <typename TSlot, SerializerDeserializer::Bytecode bytecode,
           SnapshotSpace space_number_if_any>
-TSlot Deserializer::ReadDataCase(Isolate* isolate, TSlot current,
+TSlot Deserializer::ReadDataCase(LocalIsolateWrapper isolate, TSlot current,
                                  Address current_object_address, byte data,
                                  bool write_barrier_needed) {
   bool emit_write_barrier = false;
@@ -858,8 +859,8 @@ TSlot Deserializer::ReadDataCase(Isolate* isolate, TSlot current,
     emit_write_barrier = false;
   } else if (bytecode == kStartupObjectCache) {
     int cache_index = source_.GetInt();
-    heap_object =
-        HeapObject::cast(isolate->startup_object_cache()->at(cache_index));
+    heap_object = HeapObject::cast(
+        isolate.main_thread()->startup_object_cache()->at(cache_index));
     emit_write_barrier = Heap::InYoungGeneration(heap_object);
   } else {
     DCHECK_EQ(bytecode, kAttachedReference);
@@ -876,7 +877,7 @@ TSlot Deserializer::ReadDataCase(Isolate* isolate, TSlot current,
   if (emit_write_barrier && write_barrier_needed) {
     DCHECK_IMPLIES(FLAG_disable_write_barriers, !write_barrier_needed);
     HeapObject host_object = HeapObject::FromAddress(current_object_address);
-    SLOW_DCHECK(isolate->heap()->Contains(host_object));
+    // SLOW_DCHECK(isolate->heap()->Contains(host_object));
     GenerationalBarrier(host_object, MaybeObjectSlot(current.address()),
                         heap_object_ref);
   }

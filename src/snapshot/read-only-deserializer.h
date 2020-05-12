@@ -20,6 +20,8 @@ class ReadOnlyDeserializer final : public Deserializer {
 
   // Deserialize the snapshot into an empty heap.
   void DeserializeInto(Isolate* isolate);
+
+  Isolate* isolate() { return Deserializer::isolate().main_thread(); }
 };
 
 }  // namespace internal

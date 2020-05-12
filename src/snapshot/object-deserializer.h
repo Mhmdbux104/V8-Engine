@@ -19,6 +19,8 @@ class ObjectDeserializer final : public Deserializer {
   static MaybeHandle<SharedFunctionInfo> DeserializeSharedFunctionInfo(
       Isolate* isolate, const SerializedCodeData* data, Handle<String> source);
 
+  Isolate* isolate() { return Deserializer::isolate().main_thread(); }
+
  private:
   explicit ObjectDeserializer(const SerializedCodeData* data);
 
@@ -27,6 +29,24 @@ class ObjectDeserializer final : public Deserializer {
 
   void FlushICache();
   void LinkAllocationSites();
+  void CommitPostProcessedObjects();
+};
+
+// Deserializes the object graph rooted at a given object.
+class OffThreadObjectDeserializer final : public Deserializer {
+ public:
+  static MaybeHandle<SharedFunctionInfo> DeserializeSharedFunctionInfo(
+      OffThreadIsolate* isolate, const SerializedCodeData* data,
+      Handle<String> source);
+
+  OffThreadIsolate* isolate() { return Deserializer::isolate().off_thread(); }
+
+ private:
+  explicit OffThreadObjectDeserializer(const SerializedCodeData* data);
+
+  // Deserialize an object graph. Fail gracefully.
+  MaybeHandle<HeapObject> Deserialize(OffThreadIsolate* isolate);
+
   void CommitPostProcessedObjects();
 };
 
