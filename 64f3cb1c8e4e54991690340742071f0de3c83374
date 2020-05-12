@@ -22,6 +22,30 @@
       "revId": "64f3cb1c8e4e54991690340742071f0de3c83374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68c9b86a_bc27f077",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-12T19:01:28Z",
+      "side": 1,
+      "message": "PageFromObjet is safe as we are guaranteed to not have any mixin objects as LO objects. We only have LO that point to the object start.\n\nWe should use PageFromObject where possible and avoid the backend if not needed.",
+      "parentUuid": "1cb3137b_1fbb4fea",
+      "range": {
+        "startLine": 171,
+        "startChar": 13,
+        "endLine": 171,
+        "endChar": 43
+      },
+      "revId": "64f3cb1c8e4e54991690340742071f0de3c83374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
