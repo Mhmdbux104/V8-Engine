@@ -1681,6 +1681,52 @@ inline bool EmitTruncateFloatToInt(LiftoffAssembler* assm, Register dst,
   assm->j(not_equal, trap);
   return true;
 }
+
+template <typename dst_type, typename src_type>
+inline bool EmitSatTruncateFloatToInt(LiftoffAssembler* assm, Register dst,
+                                      DoubleRegister src) {
+  if (!CpuFeatures::IsSupported(SSE4_1)) {
+    assm->bailout(kMissingCPUFeature, "no SSE4.1");
+    return true;
+  }
+  CpuFeatureScope feature(assm, SSE4_1);
+
+  Label done;
+  Label not_nan;
+  Label src_pos;
+
+  DoubleRegister rounded = kScratchDoubleReg;
+  DoubleRegister converted_back = kScratchDoubleReg2;
+
+  assm->Roundss(rounded, src, kRoundToZero);
+
+  ConvertFloatToIntAndBack<dst_type, src_type>(assm, dst, rounded,
+                                               converted_back);
+  assm->Ucomiss(converted_back, rounded);
+
+  // Return 0 if PF is 0 (one of the operands was NaN)
+  assm->j(parity_odd, &not_nan);
+  assm->xorl(dst, dst);
+  assm->jmp(&done);
+
+  assm->bind(&not_nan);
+  // If rounding is as expected, return result
+  assm->j(equal, &done);
+
+  assm->xorpd(kScratchDoubleReg, kScratchDoubleReg);
+
+  assm->Ucomiss(src, kScratchDoubleReg);
+  assm->j(above, &src_pos);
+  assm->movl(dst, Immediate(kMinInt));
+  assm->jmp(&done);
+
+  assm->bind(&src_pos);
+
+  assm->movl(dst, Immediate(kMaxInt));
+
+  assm->bind(&done);
+  return true;
+}
 }  // namespace liftoff
 
 bool LiftoffAssembler::emit_type_conversion(WasmOpcode opcode,
@@ -1702,6 +1748,9 @@ bool LiftoffAssembler::emit_type_conversion(WasmOpcode opcode,
     case kExprI32UConvertF64:
       return liftoff::EmitTruncateFloatToInt<uint32_t, double>(this, dst.gp(),
                                                                src.fp(), trap);
+    case kExprI32SConvertSatF32:
+      return liftoff::EmitSatTruncateFloatToInt<int32_t, float>(this, dst.gp(),
+                                                                src.fp());
     case kExprI32ReinterpretF32:
       Movd(dst.gp(), src.fp());
       return true;
