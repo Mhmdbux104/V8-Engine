@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d25f8e4e_1bc5f634",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-05-12T07:18:28Z",
+      "side": 1,
+      "message": "Do we have the necessary alignment guaranties here to make the reinterpret_cast\u0027s below safe? How about using bit_cast\u003c\u003e instead to avoid the problem all together?",
+      "revId": "6d5a14332155ff6e267143de9a573823986e19d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2a61d90_d798d2e7",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-05-12T07:18:28Z",
+      "side": 1,
+      "message": "Can we have an enum instead of sprinkling the value_type integers everywhere? Feels like that would make the code more readable and less error prone (during refactorings)?",
+      "revId": "6d5a14332155ff6e267143de9a573823986e19d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
