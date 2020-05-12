@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "94219567_963226ce",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1631,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-12T18:07:57Z",
+      "side": 1,
+      "message": "Good point, this name is terrible.",
+      "parentUuid": "68a2da2d_551874e8",
+      "range": {
+        "startLine": 1631,
+        "startChar": 11,
+        "endLine": 1631,
+        "endChar": 24
+      },
+      "revId": "111b92e66a3e948775e98ba5b06ab4ee95921c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dea9b159_a5de5136",
         "filename": "src/compiler/machine-operator-reducer.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "111b92e66a3e948775e98ba5b06ab4ee95921c97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb824bbc_d3fff284",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-12T18:07:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dea9b159_a5de5136",
+      "range": {
+        "startLine": 1642,
+        "startChar": 8,
+        "endLine": 1642,
+        "endChar": 42
+      },
+      "revId": "111b92e66a3e948775e98ba5b06ab4ee95921c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8cbf7467_9312ce99",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1688,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-12T18:07:57Z",
+      "side": 1,
+      "message": "Oops, I definitely didn\u0027t mean to do that. Thanks!",
+      "parentUuid": "cf815c14_1ff8298c",
+      "range": {
+        "startLine": 1688,
+        "startChar": 33,
+        "endLine": 1688,
+        "endChar": 45
+      },
+      "revId": "111b92e66a3e948775e98ba5b06ab4ee95921c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c7d8411_5360eb61",
         "filename": "src/compiler/machine-operator-reducer.cc",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2020-05-11T20:05:50Z",
       "side": 1,
       "message": "The shift amount can be negative, thanks to the optimization in MachineOperatorReducer::ReduceWord32Shifts even with shifts coming from JS. This code triggers undefined behavior in C++ and is probably a functional bug when a negative number corresponding to a shift larger than 32 occurs.",
+      "range": {
+        "startLine": 1694,
+        "startChar": 42,
+        "endLine": 1694,
+        "endChar": 68
+      },
+      "revId": "111b92e66a3e948775e98ba5b06ab4ee95921c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4a21f05_6beabb0f",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-12T18:07:57Z",
+      "side": 1,
+      "message": "I thought that by using UintNBinopMatcher, this would be okay (any negative number would be interpreted as being much larger than 32). Should I instead use IntNBinopMatcher and explicitly check for shift.right().Value() \u003e\u003d 0?",
+      "parentUuid": "5c7d8411_5360eb61",
       "range": {
         "startLine": 1694,
         "startChar": 42,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "39edaa85_06dfc663",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-12T18:07:57Z",
+      "side": 1,
+      "message": "Great catch, thanks!",
+      "parentUuid": "ea2fe7b4_e6ab690e",
+      "range": {
+        "startLine": 1730,
+        "startChar": 15,
+        "endLine": 1730,
+        "endChar": 28
+      },
+      "revId": "111b92e66a3e948775e98ba5b06ab4ee95921c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f6749e0_4453a51e",
         "filename": "test/unittests/compiler/machine-operator-reducer-unittest.cc",
         "patchSetId": 3
@@ -128,6 +248,24 @@
       "writtenOn": "2020-05-11T20:05:50Z",
       "side": 1,
       "message": "This is nice. You might also/alternatively consider an end-to-end test in test-torque.tq using StaticAssert.",
+      "revId": "111b92e66a3e948775e98ba5b06ab4ee95921c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27823a59_f78d46a1",
+        "filename": "test/unittests/compiler/machine-operator-reducer-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-12T18:07:57Z",
+      "side": 1,
+      "message": "I like the idea, but I\u0027m not sure I really understand how to use StaticAssert for this reduction. Do you mean something like the following?\n\n  macro TestBitfieldUnpacking() {\n    const f \u003d SomeBitfield{a: true, b: 3, c: false};\n    StaticAssert(f.a \u0026 f.b \u003d\u003d 3 \u0026 !f.c);\n  }\n\nI think that this StaticAssert would already pass without this change, due to plain old constant folding.",
+      "parentUuid": "7f6749e0_4453a51e",
       "revId": "111b92e66a3e948775e98ba5b06ab4ee95921c97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
