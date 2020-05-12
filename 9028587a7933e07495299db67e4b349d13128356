@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c21bece8_f6733377",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1608,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-05-12T08:08:02Z",
+      "side": 1,
+      "message": "Could this go into the safepoint as well?",
+      "revId": "9028587a7933e07495299db67e4b349d13128356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
