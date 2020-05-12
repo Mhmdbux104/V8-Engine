@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "53e1af87_2693954d",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-12T05:05:16Z",
+      "side": 1,
+      "message": "One thought here: without the helper function one needs to know that number_of_own_descriptors is in `bit_field3`. (No strong pref either way from me.)",
+      "parentUuid": "7a7dda19_18fd403f",
+      "range": {
+        "startLine": 1028,
+        "startChar": 13,
+        "endLine": 1028,
+        "endChar": 39
+      },
+      "revId": "024497aae7f435519232acbe54741a52eced6f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c69e856_6ac1456a",
         "filename": "src/builtins/base.tq",
         "patchSetId": 9
