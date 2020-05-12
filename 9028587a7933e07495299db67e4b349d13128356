@@ -16,6 +16,24 @@
       "revId": "9028587a7933e07495299db67e4b349d13128356",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71b551e3_ab9961f4",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1608,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-05-12T08:18:29Z",
+      "side": 1,
+      "message": "I moved it back to the safepoint.\n\nIn the future we probably want a phase that is outside of the safepoint but still cannot trigger GC. This would be useful for ensuring that memory is committed and ensuring that previous GC operations are fully completed (e.g. sweeping).\n\nIt would minimize the time spent in the safepoint, which is good for background threads.",
+      "parentUuid": "c21bece8_f6733377",
+      "revId": "9028587a7933e07495299db67e4b349d13128356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
