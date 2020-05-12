@@ -43,6 +43,9 @@ class ConcurrentAllocator {
                                         AllocationAlignment alignment,
                                         AllocationOrigin origin);
 
+  V8_EXPORT_PRIVATE AllocationResult AllocateOutsideLab(
+      int object_size, AllocationAlignment alignment, AllocationOrigin origin);
+
   V8_EXPORT_PRIVATE Address PerformCollectionAndAllocateAgain(
       int object_size, AllocationAlignment alignment, AllocationOrigin origin);
 
