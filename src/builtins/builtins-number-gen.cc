@@ -38,9 +38,9 @@ class NumberBuiltinsAssembler : public CodeStubAssembler {
     Return(RelationalComparison(op, lhs, rhs, context));
   }
 
-  template <typename Descriptor>
-  void UnaryOp(TVariable<Object>* var_input, Label* do_smi, Label* do_double,
-               TVariable<Float64T>* var_input_double, Label* do_bigint);
+  // template <typename Descriptor>
+  // void UnaryOp(TVariable<Object>* var_input, Label* do_smi, Label* do_double,
+  //              TVariable<Float64T>* var_input_double, Label* do_bigint);
 
   template <typename Descriptor>
   void BinaryOp(Label* smis, TVariable<Object>* var_left,
@@ -538,34 +538,34 @@ TF_BUILTIN(Add, AddStubAssembler) {
   }
 }
 
-template <typename Descriptor>
-void NumberBuiltinsAssembler::UnaryOp(TVariable<Object>* var_input,
-                                      Label* do_smi, Label* do_double,
-                                      TVariable<Float64T>* var_input_double,
-                                      Label* do_bigint) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  *var_input = CAST(Parameter(Descriptor::kValue));
+// template <typename Descriptor>
+// void NumberBuiltinsAssembler::UnaryOp(TVariable<Object>* var_input,
+//                                       Label* do_smi, Label* do_double,
+//                                       TVariable<Float64T>* var_input_double,
+//                                       Label* do_bigint) {
+//   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+//   *var_input = CAST(Parameter(Descriptor::kValue));
 
-  // We might need to loop for ToNumeric conversion.
-  Label loop(this, {var_input});
-  Goto(&loop);
-  BIND(&loop);
-  TNode<Object> input = var_input->value();
+//   // We might need to loop for ToNumeric conversion.
+//   Label loop(this, {var_input});
+//   Goto(&loop);
+//   BIND(&loop);
+//   TNode<Object> input = var_input->value();
 
-  Label not_number(this);
-  GotoIf(TaggedIsSmi(input), do_smi);
-  TNode<HeapObject> input_heap_object = CAST(input);
-  GotoIfNot(IsHeapNumber(input_heap_object), &not_number);
-  if (var_input_double != nullptr) {
-    *var_input_double = LoadHeapNumberValue(input_heap_object);
-  }
-  Goto(do_double);
+//   Label not_number(this);
+//   GotoIf(TaggedIsSmi(input), do_smi);
+//   TNode<HeapObject> input_heap_object = CAST(input);
+//   GotoIfNot(IsHeapNumber(input_heap_object), &not_number);
+//   if (var_input_double != nullptr) {
+//     *var_input_double = LoadHeapNumberValue(input_heap_object);
+//   }
+//   Goto(do_double);
 
-  BIND(&not_number);
-  GotoIf(IsBigInt(input_heap_object), do_bigint);
-  *var_input = CallBuiltin(Builtins::kNonNumberToNumeric, context, input);
-  Goto(&loop);
-}
+//   BIND(&not_number);
+//   GotoIf(IsBigInt(input_heap_object), do_bigint);
+//   *var_input = CallBuiltin(Builtins::kNonNumberToNumeric, context, input);
+//   Goto(&loop);
+// }
 
 template <typename Descriptor>
 void NumberBuiltinsAssembler::BinaryOp(Label* smis, TVariable<Object>* var_left,
@@ -655,287 +655,294 @@ void NumberBuiltinsAssembler::BinaryOp(Label* smis, TVariable<Object>* var_left,
   }
 }
 
-TF_BUILTIN(Subtract, NumberBuiltinsAssembler) {
-  TVARIABLE(Object, var_left);
-  TVARIABLE(Object, var_right);
-  TVARIABLE(Float64T, var_left_double);
-  TVARIABLE(Float64T, var_right_double);
-  Label do_smi_sub(this), do_double_sub(this), do_bigint_sub(this);
+// TF_BUILTIN(Subtract, NumberBuiltinsAssembler) {
+//   TVARIABLE(Object, var_left);
+//   TVARIABLE(Object, var_right);
+//   TVARIABLE(Float64T, var_left_double);
+//   TVARIABLE(Float64T, var_right_double);
+//   Label do_smi_sub(this), do_double_sub(this), do_bigint_sub(this);
 
-  BinaryOp<Descriptor>(&do_smi_sub, &var_left, &var_right, &do_double_sub,
-                       &var_left_double, &var_right_double, &do_bigint_sub);
+//   BinaryOp<Descriptor>(&do_smi_sub, &var_left, &var_right, &do_double_sub,
+//                        &var_left_double, &var_right_double, &do_bigint_sub);
 
-  BIND(&do_smi_sub);
-  {
-    Label if_overflow(this);
-    TNode<Smi> var_left_smi = CAST(var_left.value());
-    TNode<Smi> var_right_smi = CAST(var_right.value());
-    TNode<Smi> result = TrySmiSub(var_left_smi, var_right_smi, &if_overflow);
-    Return(result);
+//   BIND(&do_smi_sub);
+//   {
+//     Label if_overflow(this);
+//     TNode<Smi> var_left_smi = CAST(var_left.value());
+//     TNode<Smi> var_right_smi = CAST(var_right.value());
+//     TNode<Smi> result = TrySmiSub(var_left_smi, var_right_smi, &if_overflow);
+//     Return(result);
 
-    BIND(&if_overflow);
-    {
-      var_left_double = SmiToFloat64(var_left_smi);
-      var_right_double = SmiToFloat64(var_right_smi);
-      Goto(&do_double_sub);
-    }
-  }
+//     BIND(&if_overflow);
+//     {
+//       var_left_double = SmiToFloat64(var_left_smi);
+//       var_right_double = SmiToFloat64(var_right_smi);
+//       Goto(&do_double_sub);
+//     }
+//   }
 
-  BIND(&do_double_sub);
-  {
-    TNode<Float64T> value =
-        Float64Sub(var_left_double.value(), var_right_double.value());
-    Return(AllocateHeapNumberWithValue(value));
-  }
+//   BIND(&do_double_sub);
+//   {
+//     TNode<Float64T> value =
+//         Float64Sub(var_left_double.value(), var_right_double.value());
+//     Return(AllocateHeapNumberWithValue(value));
+//   }
 
-  BIND(&do_bigint_sub);
-  {
-    TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-    TailCallBuiltin(Builtins::kBigIntSubtract, context, var_left.value(),
-                    var_right.value());
-  }
-}
+//   BIND(&do_bigint_sub);
+//   {
+//     TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+//     TailCallBuiltin(Builtins::kBigIntSubtract, context, var_left.value(),
+//                     var_right.value());
+//   }
+// }
 
-TF_BUILTIN(BitwiseNot, NumberBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TVARIABLE(Object, var_input);
-  Label do_number(this), do_bigint(this);
+// TF_BUILTIN(BitwiseNot, NumberBuiltinsAssembler) {
+//   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+//   TVARIABLE(Object, var_input);
+//   Label do_number(this), do_bigint(this);
 
-  UnaryOp<Descriptor>(&var_input, &do_number, &do_number, nullptr, &do_bigint);
+//   UnaryOp<Descriptor>(&var_input, &do_number, &do_number, nullptr,
+//   &do_bigint);
 
-  BIND(&do_number);
-  {
-    TailCallBuiltin(Builtins::kBitwiseXor, context, var_input.value(),
-                    SmiConstant(-1));
-  }
+//   BIND(&do_number);
+//   {
+//     TailCallBuiltin(Builtins::kBitwiseXor, context, var_input.value(),
+//                     SmiConstant(-1));
+//   }
 
-  BIND(&do_bigint);
-  {
-    Return(CallRuntime(Runtime::kBigIntUnaryOp, context, var_input.value(),
-                       SmiConstant(Operation::kBitwiseNot)));
-  }
-}
+//   BIND(&do_bigint);
+//   {
+//     Return(CallRuntime(Runtime::kBigIntUnaryOp, context, var_input.value(),
+//                        SmiConstant(Operation::kBitwiseNot)));
+//   }
+// }
 
-TF_BUILTIN(Decrement, NumberBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TVARIABLE(Object, var_input);
-  Label do_number(this), do_bigint(this);
+// TF_BUILTIN(Decrement, NumberBuiltinsAssembler) {
+//   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+//   TVARIABLE(Object, var_input);
+//   Label do_number(this), do_bigint(this);
 
-  UnaryOp<Descriptor>(&var_input, &do_number, &do_number, nullptr, &do_bigint);
+//   UnaryOp<Descriptor>(&var_input, &do_number, &do_number, nullptr,
+//   &do_bigint);
 
-  BIND(&do_number);
-  {
-    TailCallBuiltin(Builtins::kSubtract, context, var_input.value(),
-                    SmiConstant(1));
-  }
+//   BIND(&do_number);
+//   {
+//     TailCallBuiltin(Builtins::kSubtract, context, var_input.value(),
+//                     SmiConstant(1));
+//   }
 
-  BIND(&do_bigint);
-  {
-    Return(CallRuntime(Runtime::kBigIntUnaryOp, context, var_input.value(),
-                       SmiConstant(Operation::kDecrement)));
-  }
-}
+//   BIND(&do_bigint);
+//   {
+//     Return(CallRuntime(Runtime::kBigIntUnaryOp, context, var_input.value(),
+//                        SmiConstant(Operation::kDecrement)));
+//   }
+// }
 
-TF_BUILTIN(Increment, NumberBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TVARIABLE(Object, var_input);
-  Label do_number(this), do_bigint(this);
+// TF_BUILTIN(Increment, NumberBuiltinsAssembler) {
+//   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+//   TVARIABLE(Object, var_input);
+//   Label do_number(this), do_bigint(this);
 
-  UnaryOp<Descriptor>(&var_input, &do_number, &do_number, nullptr, &do_bigint);
+//   UnaryOp<Descriptor>(&var_input, &do_number, &do_number, nullptr,
+//   &do_bigint);
 
-  BIND(&do_number);
-  {
-    TailCallBuiltin(Builtins::kAdd, context, var_input.value(), SmiConstant(1));
-  }
+//   BIND(&do_number);
+//   {
+//     TailCallBuiltin(Builtins::kAdd, context, var_input.value(),
+//     SmiConstant(1));
+//   }
 
-  BIND(&do_bigint);
-  {
-    Return(CallRuntime(Runtime::kBigIntUnaryOp, context, var_input.value(),
-                       SmiConstant(Operation::kIncrement)));
-  }
-}
+//   BIND(&do_bigint);
+//   {
+//     Return(CallRuntime(Runtime::kBigIntUnaryOp, context, var_input.value(),
+//                        SmiConstant(Operation::kIncrement)));
+//   }
+// }
 
-TF_BUILTIN(Negate, NumberBuiltinsAssembler) {
-  TVARIABLE(Object, var_input);
-  TVARIABLE(Float64T, var_input_double);
-  Label do_smi(this), do_double(this), do_bigint(this);
+// TF_BUILTIN(Negate, NumberBuiltinsAssembler) {
+//   TVARIABLE(Object, var_input);
+//   TVARIABLE(Float64T, var_input_double);
+//   Label do_smi(this), do_double(this), do_bigint(this);
 
-  UnaryOp<Descriptor>(&var_input, &do_smi, &do_double, &var_input_double,
-                      &do_bigint);
+//   UnaryOp<Descriptor>(&var_input, &do_smi, &do_double, &var_input_double,
+//                       &do_bigint);
 
-  BIND(&do_smi);
-  { Return(SmiMul(CAST(var_input.value()), SmiConstant(-1))); }
+//   BIND(&do_smi);
+//   { Return(SmiMul(CAST(var_input.value()), SmiConstant(-1))); }
 
-  BIND(&do_double);
-  {
-    TNode<Float64T> value =
-        Float64Mul(var_input_double.value(), Float64Constant(-1));
-    Return(AllocateHeapNumberWithValue(value));
-  }
+//   BIND(&do_double);
+//   {
+//     TNode<Float64T> value =
+//         Float64Mul(var_input_double.value(), Float64Constant(-1));
+//     Return(AllocateHeapNumberWithValue(value));
+//   }
 
-  BIND(&do_bigint);
-  {
-    TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-    Return(CallRuntime(Runtime::kBigIntUnaryOp, context, var_input.value(),
-                       SmiConstant(Operation::kNegate)));
-  }
-}
+//   BIND(&do_bigint);
+//   {
+//     TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+//     Return(CallRuntime(Runtime::kBigIntUnaryOp, context, var_input.value(),
+//                        SmiConstant(Operation::kNegate)));
+//   }
+// }
 
-TF_BUILTIN(Multiply, NumberBuiltinsAssembler) {
-  TVARIABLE(Object, var_left);
-  TVARIABLE(Object, var_right);
-  TVARIABLE(Float64T, var_left_double);
-  TVARIABLE(Float64T, var_right_double);
-  Label do_smi_mul(this), do_double_mul(this), do_bigint_mul(this);
+// TF_BUILTIN(Multiply, NumberBuiltinsAssembler) {
+//   TVARIABLE(Object, var_left);
+//   TVARIABLE(Object, var_right);
+//   TVARIABLE(Float64T, var_left_double);
+//   TVARIABLE(Float64T, var_right_double);
+//   Label do_smi_mul(this), do_double_mul(this), do_bigint_mul(this);
 
-  BinaryOp<Descriptor>(&do_smi_mul, &var_left, &var_right, &do_double_mul,
-                       &var_left_double, &var_right_double, &do_bigint_mul);
+//   BinaryOp<Descriptor>(&do_smi_mul, &var_left, &var_right, &do_double_mul,
+//                        &var_left_double, &var_right_double, &do_bigint_mul);
 
-  BIND(&do_smi_mul);
-  // The result is not necessarily a smi, in case of overflow.
-  Return(SmiMul(CAST(var_left.value()), CAST(var_right.value())));
+//   BIND(&do_smi_mul);
+//   // The result is not necessarily a smi, in case of overflow.
+//   Return(SmiMul(CAST(var_left.value()), CAST(var_right.value())));
 
-  BIND(&do_double_mul);
-  TNode<Float64T> value =
-      Float64Mul(var_left_double.value(), var_right_double.value());
-  Return(AllocateHeapNumberWithValue(value));
+//   BIND(&do_double_mul);
+//   TNode<Float64T> value =
+//       Float64Mul(var_left_double.value(), var_right_double.value());
+//   Return(AllocateHeapNumberWithValue(value));
 
-  BIND(&do_bigint_mul);
-  {
-    TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-    Return(CallRuntime(Runtime::kBigIntBinaryOp, context, var_left.value(),
-                       var_right.value(), SmiConstant(Operation::kMultiply)));
-  }
-}
+//   BIND(&do_bigint_mul);
+//   {
+//     TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+//     Return(CallRuntime(Runtime::kBigIntBinaryOp, context, var_left.value(),
+//                        var_right.value(),
+//                        SmiConstant(Operation::kMultiply)));
+//   }
+// }
 
-TF_BUILTIN(Divide, NumberBuiltinsAssembler) {
-  TVARIABLE(Object, var_left);
-  TVARIABLE(Object, var_right);
-  TVARIABLE(Float64T, var_left_double);
-  TVARIABLE(Float64T, var_right_double);
-  Label do_smi_div(this), do_double_div(this), do_bigint_div(this);
+// TF_BUILTIN(Divide, NumberBuiltinsAssembler) {
+//   TVARIABLE(Object, var_left);
+//   TVARIABLE(Object, var_right);
+//   TVARIABLE(Float64T, var_left_double);
+//   TVARIABLE(Float64T, var_right_double);
+//   Label do_smi_div(this), do_double_div(this), do_bigint_div(this);
 
-  BinaryOp<Descriptor>(&do_smi_div, &var_left, &var_right, &do_double_div,
-                       &var_left_double, &var_right_double, &do_bigint_div);
+//   BinaryOp<Descriptor>(&do_smi_div, &var_left, &var_right, &do_double_div,
+//                        &var_left_double, &var_right_double, &do_bigint_div);
 
-  BIND(&do_smi_div);
-  {
-    // TODO(jkummerow): Consider just always doing a double division.
-    Label bailout(this);
-    TNode<Smi> dividend = CAST(var_left.value());
-    TNode<Smi> divisor = CAST(var_right.value());
+//   BIND(&do_smi_div);
+//   {
+//     // TODO(jkummerow): Consider just always doing a double division.
+//     Label bailout(this);
+//     TNode<Smi> dividend = CAST(var_left.value());
+//     TNode<Smi> divisor = CAST(var_right.value());
 
-    // Do floating point division if {divisor} is zero.
-    GotoIf(SmiEqual(divisor, SmiConstant(0)), &bailout);
+//     // Do floating point division if {divisor} is zero.
+//     GotoIf(SmiEqual(divisor, SmiConstant(0)), &bailout);
 
-    // Do floating point division if {dividend} is zero and {divisor} is
-    // negative.
-    Label dividend_is_zero(this), dividend_is_not_zero(this);
-    Branch(SmiEqual(dividend, SmiConstant(0)), &dividend_is_zero,
-           &dividend_is_not_zero);
+//     // Do floating point division if {dividend} is zero and {divisor} is
+//     // negative.
+//     Label dividend_is_zero(this), dividend_is_not_zero(this);
+//     Branch(SmiEqual(dividend, SmiConstant(0)), &dividend_is_zero,
+//            &dividend_is_not_zero);
 
-    BIND(&dividend_is_zero);
-    {
-      GotoIf(SmiLessThan(divisor, SmiConstant(0)), &bailout);
-      Goto(&dividend_is_not_zero);
-    }
-    BIND(&dividend_is_not_zero);
+//     BIND(&dividend_is_zero);
+//     {
+//       GotoIf(SmiLessThan(divisor, SmiConstant(0)), &bailout);
+//       Goto(&dividend_is_not_zero);
+//     }
+//     BIND(&dividend_is_not_zero);
 
-    TNode<Int32T> untagged_divisor = SmiToInt32(divisor);
-    TNode<Int32T> untagged_dividend = SmiToInt32(dividend);
+//     TNode<Int32T> untagged_divisor = SmiToInt32(divisor);
+//     TNode<Int32T> untagged_dividend = SmiToInt32(dividend);
 
-    // Do floating point division if {dividend} is kMinInt (or kMinInt - 1
-    // if the Smi size is 31) and {divisor} is -1.
-    Label divisor_is_minus_one(this), divisor_is_not_minus_one(this);
-    Branch(Word32Equal(untagged_divisor, Int32Constant(-1)),
-           &divisor_is_minus_one, &divisor_is_not_minus_one);
+//     // Do floating point division if {dividend} is kMinInt (or kMinInt - 1
+//     // if the Smi size is 31) and {divisor} is -1.
+//     Label divisor_is_minus_one(this), divisor_is_not_minus_one(this);
+//     Branch(Word32Equal(untagged_divisor, Int32Constant(-1)),
+//            &divisor_is_minus_one, &divisor_is_not_minus_one);
 
-    BIND(&divisor_is_minus_one);
-    {
-      GotoIf(Word32Equal(
-                 untagged_dividend,
-                 Int32Constant(kSmiValueSize == 32 ? kMinInt : (kMinInt >> 1))),
-             &bailout);
-      Goto(&divisor_is_not_minus_one);
-    }
-    BIND(&divisor_is_not_minus_one);
+//     BIND(&divisor_is_minus_one);
+//     {
+//       GotoIf(Word32Equal(
+//                  untagged_dividend,
+//                  Int32Constant(kSmiValueSize == 32 ? kMinInt : (kMinInt >>
+//                  1))),
+//              &bailout);
+//       Goto(&divisor_is_not_minus_one);
+//     }
+//     BIND(&divisor_is_not_minus_one);
 
-    // TODO(epertoso): consider adding a machine instruction that returns
-    // both the result and the remainder.
-    TNode<Int32T> untagged_result =
-        Int32Div(untagged_dividend, untagged_divisor);
-    TNode<Int32T> truncated = Int32Mul(untagged_result, untagged_divisor);
-    // Do floating point division if the remainder is not 0.
-    GotoIf(Word32NotEqual(untagged_dividend, truncated), &bailout);
-    Return(SmiFromInt32(untagged_result));
+//     // TODO(epertoso): consider adding a machine instruction that returns
+//     // both the result and the remainder.
+//     TNode<Int32T> untagged_result =
+//         Int32Div(untagged_dividend, untagged_divisor);
+//     TNode<Int32T> truncated = Int32Mul(untagged_result, untagged_divisor);
+//     // Do floating point division if the remainder is not 0.
+//     GotoIf(Word32NotEqual(untagged_dividend, truncated), &bailout);
+//     Return(SmiFromInt32(untagged_result));
 
-    // Bailout: convert {dividend} and {divisor} to double and do double
-    // division.
-    BIND(&bailout);
-    {
-      var_left_double = SmiToFloat64(dividend);
-      var_right_double = SmiToFloat64(divisor);
-      Goto(&do_double_div);
-    }
-  }
+//     // Bailout: convert {dividend} and {divisor} to double and do double
+//     // division.
+//     BIND(&bailout);
+//     {
+//       var_left_double = SmiToFloat64(dividend);
+//       var_right_double = SmiToFloat64(divisor);
+//       Goto(&do_double_div);
+//     }
+//   }
 
-  BIND(&do_double_div);
-  {
-    TNode<Float64T> value =
-        Float64Div(var_left_double.value(), var_right_double.value());
-    Return(AllocateHeapNumberWithValue(value));
-  }
+//   BIND(&do_double_div);
+//   {
+//     TNode<Float64T> value =
+//         Float64Div(var_left_double.value(), var_right_double.value());
+//     Return(AllocateHeapNumberWithValue(value));
+//   }
 
-  BIND(&do_bigint_div);
-  {
-    TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-    Return(CallRuntime(Runtime::kBigIntBinaryOp, context, var_left.value(),
-                       var_right.value(), SmiConstant(Operation::kDivide)));
-  }
-}
+//   BIND(&do_bigint_div);
+//   {
+//     TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+//     Return(CallRuntime(Runtime::kBigIntBinaryOp, context, var_left.value(),
+//                        var_right.value(), SmiConstant(Operation::kDivide)));
+//   }
+// }
 
-TF_BUILTIN(Modulus, NumberBuiltinsAssembler) {
-  TVARIABLE(Object, var_left);
-  TVARIABLE(Object, var_right);
-  TVARIABLE(Float64T, var_left_double);
-  TVARIABLE(Float64T, var_right_double);
-  Label do_smi_mod(this), do_double_mod(this), do_bigint_mod(this);
+// TF_BUILTIN(Modulus, NumberBuiltinsAssembler) {
+//   TVARIABLE(Object, var_left);
+//   TVARIABLE(Object, var_right);
+//   TVARIABLE(Float64T, var_left_double);
+//   TVARIABLE(Float64T, var_right_double);
+//   Label do_smi_mod(this), do_double_mod(this), do_bigint_mod(this);
 
-  BinaryOp<Descriptor>(&do_smi_mod, &var_left, &var_right, &do_double_mod,
-                       &var_left_double, &var_right_double, &do_bigint_mod);
+//   BinaryOp<Descriptor>(&do_smi_mod, &var_left, &var_right, &do_double_mod,
+//                        &var_left_double, &var_right_double, &do_bigint_mod);
 
-  BIND(&do_smi_mod);
-  Return(SmiMod(CAST(var_left.value()), CAST(var_right.value())));
+//   BIND(&do_smi_mod);
+//   Return(SmiMod(CAST(var_left.value()), CAST(var_right.value())));
 
-  BIND(&do_double_mod);
-  TNode<Float64T> value =
-      Float64Mod(var_left_double.value(), var_right_double.value());
-  Return(AllocateHeapNumberWithValue(value));
+//   BIND(&do_double_mod);
+//   TNode<Float64T> value =
+//       Float64Mod(var_left_double.value(), var_right_double.value());
+//   Return(AllocateHeapNumberWithValue(value));
 
-  BIND(&do_bigint_mod);
-  {
-    TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-    Return(CallRuntime(Runtime::kBigIntBinaryOp, context, var_left.value(),
-                       var_right.value(), SmiConstant(Operation::kModulus)));
-  }
-}
+//   BIND(&do_bigint_mod);
+//   {
+//     TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+//     Return(CallRuntime(Runtime::kBigIntBinaryOp, context, var_left.value(),
+//                        var_right.value(), SmiConstant(Operation::kModulus)));
+//   }
+// }
 
-TF_BUILTIN(Exponentiate, NumberBuiltinsAssembler) {
-  TVARIABLE(Object, var_left);
-  TVARIABLE(Object, var_right);
-  Label do_number_exp(this), do_bigint_exp(this);
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+// TF_BUILTIN(Exponentiate, NumberBuiltinsAssembler) {
+//   TVARIABLE(Object, var_left);
+//   TVARIABLE(Object, var_right);
+//   Label do_number_exp(this), do_bigint_exp(this);
+//   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
-  BinaryOp<Descriptor>(&do_number_exp, &var_left, &var_right, &do_number_exp,
-                       nullptr, nullptr, &do_bigint_exp);
+//   BinaryOp<Descriptor>(&do_number_exp, &var_left, &var_right, &do_number_exp,
+//                        nullptr, nullptr, &do_bigint_exp);
 
-  BIND(&do_number_exp);
-  { Return(MathPowImpl(context, var_left.value(), var_right.value())); }
+//   BIND(&do_number_exp);
+//   { Return(MathPowImpl(context, var_left.value(), var_right.value())); }
 
-  BIND(&do_bigint_exp);
-  Return(CallRuntime(Runtime::kBigIntBinaryOp, context, var_left.value(),
-                     var_right.value(), SmiConstant(Operation::kExponentiate)));
-}
+//   BIND(&do_bigint_exp);
+//   Return(CallRuntime(Runtime::kBigIntBinaryOp, context, var_left.value(),
+//                      var_right.value(),
+//                      SmiConstant(Operation::kExponentiate)));
+// }
 
 TF_BUILTIN(ShiftLeft, NumberBuiltinsAssembler) {
   EmitBitwiseOp<Descriptor>(Operation::kShiftLeft);
@@ -961,36 +968,36 @@ TF_BUILTIN(BitwiseXor, NumberBuiltinsAssembler) {
   EmitBitwiseOp<Descriptor>(Operation::kBitwiseXor);
 }
 
-TF_BUILTIN(LessThan, NumberBuiltinsAssembler) {
-  RelationalComparisonBuiltin<Descriptor>(Operation::kLessThan);
-}
+// TF_BUILTIN(LessThan, NumberBuiltinsAssembler) {
+//   RelationalComparisonBuiltin<Descriptor>(Operation::kLessThan);
+// }
 
-TF_BUILTIN(LessThanOrEqual, NumberBuiltinsAssembler) {
-  RelationalComparisonBuiltin<Descriptor>(Operation::kLessThanOrEqual);
-}
+// TF_BUILTIN(LessThanOrEqual, NumberBuiltinsAssembler) {
+//   RelationalComparisonBuiltin<Descriptor>(Operation::kLessThanOrEqual);
+// }
 
-TF_BUILTIN(GreaterThan, NumberBuiltinsAssembler) {
-  RelationalComparisonBuiltin<Descriptor>(Operation::kGreaterThan);
-}
+// TF_BUILTIN(GreaterThan, NumberBuiltinsAssembler) {
+//   RelationalComparisonBuiltin<Descriptor>(Operation::kGreaterThan);
+// }
 
-TF_BUILTIN(GreaterThanOrEqual, NumberBuiltinsAssembler) {
-  RelationalComparisonBuiltin<Descriptor>(Operation::kGreaterThanOrEqual);
-}
+// TF_BUILTIN(GreaterThanOrEqual, NumberBuiltinsAssembler) {
+//   RelationalComparisonBuiltin<Descriptor>(Operation::kGreaterThanOrEqual);
+// }
 
-TF_BUILTIN(Equal, CodeStubAssembler) {
-  TNode<Object> lhs = CAST(Parameter(Descriptor::kLeft));
-  TNode<Object> rhs = CAST(Parameter(Descriptor::kRight));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+// TF_BUILTIN(Equal, CodeStubAssembler) {
+//   TNode<Object> lhs = CAST(Parameter(Descriptor::kLeft));
+//   TNode<Object> rhs = CAST(Parameter(Descriptor::kRight));
+//   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
-  Return(Equal(lhs, rhs, context));
-}
+//   Return(Equal(lhs, rhs, context));
+// }
 
-TF_BUILTIN(StrictEqual, CodeStubAssembler) {
-  TNode<Object> lhs = CAST(Parameter(Descriptor::kLeft));
-  TNode<Object> rhs = CAST(Parameter(Descriptor::kRight));
+// TF_BUILTIN(StrictEqual, CodeStubAssembler) {
+//   TNode<Object> lhs = CAST(Parameter(Descriptor::kLeft));
+//   TNode<Object> rhs = CAST(Parameter(Descriptor::kRight));
 
-  Return(StrictEqual(lhs, rhs));
-}
+//   Return(StrictEqual(lhs, rhs));
+// }
 
 }  // namespace internal
 }  // namespace v8

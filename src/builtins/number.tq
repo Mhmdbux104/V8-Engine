@@ -5,7 +5,16 @@
 namespace runtime {
   extern transitioning runtime
   DoubleToStringWithRadix(implicit context: Context)(Number, Number): String;
+
+  extern runtime BigIntUnaryOp(Context, JSAny, Smi): BigInt;
+  extern runtime BigIntBinaryOp(Context, JSAny, JSAny, Smi): BigInt;
 }  // namespace runtime
+
+namespace disambiguate {
+  macro StrictEquality(left: JSAny, right: JSAny): Boolean {
+    return StrictEqual(left, right);
+  }
+}
 
 namespace number {
   extern macro NaNStringConstant(): String;
@@ -72,4 +81,370 @@ namespace number {
 
     return runtime::DoubleToStringWithRadix(x, radixNumber);
   }
-}
+
+  extern enum Operation {
+    // Binary operations.
+    kAdd,
+    kSubtract,
+    kMultiply,
+    kDivide,
+    kModulus,
+    kExponentiate,
+    kBitwiseAnd,
+    kBitwiseOr,
+    kBitwiseXor,
+    kShiftLeft,
+    kShiftRight,
+    kShiftRightLogical,
+    // Unary operations.
+    kBitwiseNot,
+    kNegate,
+    kIncrement,
+    kDecrement,
+    // Compare operations.
+    kEqual,
+    kStrictEqual,
+    kLessThan,
+    kLessThanOrEqual,
+    kGreaterThan,
+    kGreaterThanOrEqual,
+    ...
+  }
+
+  extern macro SmiConstant(constexpr Operation): Smi;
+
+  extern builtin NonNumberToNumeric(implicit context: Context)(JSAny): Numeric;
+  extern builtin BitwiseXor(implicit context: Context)(Number, Number): Number;
+  extern builtin Subtract(implicit context: Context)(Number, Number): Number;
+  extern builtin Add(implicit context: Context)(Number, Number): Number;
+
+  extern macro BitwiseOp(int32, int32, constexpr Operation): Number;
+  extern macro RelationalComparison(
+      constexpr Operation, Object, Object, Context): Oddball;
+
+  // Unary type switch on Number | BigInt.
+  macro UnaryOp1(implicit context: Context)(value: JSAny): never labels
+  Number(Number), Numeric(Numeric) {
+    let x: JSAny = value;
+    while (true) {
+      typeswitch (x) {
+        case (n: Number): {
+          goto Number(n);
+        }
+        case (b: BigInt): {
+          goto Numeric(b);
+        }
+        case (HeapObject): {
+          x = NonNumberToNumeric(x);
+        }
+      }
+    }
+    unreachable;
+  }
+
+  // Unary type switch on Smi | HeapNumber | BigInt.
+  macro UnaryOp2(implicit context: Context)(value: JSAny): never labels
+  Smi(Smi), HeapNumber(HeapNumber), Numeric(Numeric) {
+    let x: JSAny = value;
+    while (true) {
+      typeswitch (x) {
+        case (s: Smi): {
+          goto Smi(s);
+        }
+        case (h: HeapNumber): {
+          goto HeapNumber(h);
+        }
+        case (b: BigInt): {
+          goto Numeric(b);
+        }
+        case (HeapObject): {
+          x = NonNumberToNumeric(x);
+        }
+      }
+    }
+    unreachable;
+  }
+
+  // Binary type switch on Number | BigInt.
+  macro BinaryOp1(implicit context: Context)(leftVal: JSAny, rightVal: JSAny):
+      never labels
+  Number(Number, Number), Numeric(Numeric, Numeric) {
+    let left: JSAny = leftVal;
+    let right: JSAny = rightVal;
+    while (true) {
+      try {
+        typeswitch (left) {
+          case (left: Number): {
+            typeswitch (right) {
+              case (right: Number): {
+                goto Number(left, right);
+              }
+              case (right: BigInt): {
+                goto Numeric(left, right);
+              }
+              case (HeapObject): {
+                goto RightNotNumeric;
+              }
+            }
+          }
+          case (left: BigInt): {
+            typeswitch (right) {
+              case (right: Numeric): {
+                goto Numeric(left, right);
+              }
+              case (HeapObject): {
+                goto RightNotNumeric;
+              }
+            }
+          }
+          case (HeapObject): {
+            left = NonNumberToNumeric(left);
+          }
+        }
+      } label RightNotNumeric {
+        right = NonNumberToNumeric(right);
+      }
+    }
+    unreachable;
+  }
+
+  // Binary type switch on Number | BigInt.
+  macro BinaryOp2(implicit context: Context)(leftVal: JSAny, rightVal: JSAny):
+      never labels Smis(Smi, Smi), Float64s(float64, float64),
+      Numerics(Numeric, Numeric) {
+    let left: JSAny = leftVal;
+    let right: JSAny = rightVal;
+    while (true) {
+      try {
+        typeswitch (left) {
+          case (left: Smi): {
+            typeswitch (right) {
+              case (right: Smi): {
+                goto Smis(left, right);
+              }
+              case (right: HeapNumber): {
+                goto Float64s(SmiToFloat64(left), Convert<float64>(right));
+              }
+              case (right: BigInt): {
+                goto Numerics(left, right);
+              }
+              case (HeapObject): {
+                goto RightNotNumeric;
+              }
+            }
+          }
+          case (left: HeapNumber): {
+            typeswitch (right) {
+              case (right: Smi): {
+                goto Float64s(Convert<float64>(left), SmiToFloat64(right));
+              }
+              case (right: HeapNumber): {
+                goto Float64s(Convert<float64>(left), Convert<float64>(right));
+              }
+              case (right: BigInt): {
+                goto Numerics(left, right);
+              }
+              case (HeapObject): {
+                goto RightNotNumeric;
+              }
+            }
+          }
+          case (left: BigInt): {
+            typeswitch (right) {
+              case (right: Numeric): {
+                goto Numerics(left, right);
+              }
+              case (HeapObject): {
+                goto RightNotNumeric;
+              }
+            }
+          }
+          case (HeapObject): {
+            left = NonNumberToNumeric(left);
+          }
+        }
+      } label RightNotNumeric {
+        right = NonNumberToNumeric(right);
+      }
+    }
+    unreachable;
+  }
+
+  builtin Subtract(implicit context: Context)(left: JSAny, right: JSAny):
+      Numeric {
+    try {
+      BinaryOp2(left, right) otherwise Smis, Float64s, Numerics;
+    } label Smis(left: Smi, right: Smi) {
+      try {
+        return math::TrySmiSub(left, right) otherwise Overflow;
+      } label Overflow {
+        goto Float64s(SmiToFloat64(left), SmiToFloat64(right));
+      }
+    } label Float64s(left: float64, right: float64) {
+      return AllocateHeapNumberWithValue(left - right);
+    } label Numerics(left: Numeric, right: Numeric) {
+      tail bigint::BigIntSubtract(left, right);
+    }
+  }
+
+  builtin Multiply(implicit context: Context)(left: JSAny, right: JSAny):
+      Numeric {
+    try {
+      BinaryOp2(left, right) otherwise Smis, Float64s, Numerics;
+    } label Smis(left: Smi, right: Smi) {
+      // The result is not necessarily a smi, in case of overflow.
+      return SmiMul(left, right);
+    } label Float64s(left: float64, right: float64) {
+      return AllocateHeapNumberWithValue(left * right);
+    } label Numerics(left: Numeric, right: Numeric) {
+      tail runtime::BigIntBinaryOp(
+          context, left, right, SmiConstant(Operation::kMultiply));
+    }
+  }
+
+  const kSmiValueSize: constexpr int32 generates 'kSmiValueSize';
+  const kMinInt32: constexpr int32 generates 'kMinInt';
+  const kMinInt31: constexpr int32 generates 'kMinInt / 2';
+  const kMinimumDividend: int32 = (kSmiValueSize == 32) ? kMinInt32 : kMinInt31;
+
+  builtin Divide(implicit context: Context)(left: JSAny, right: JSAny):
+      Numeric {
+    try {
+      BinaryOp2(left, right) otherwise Smis, Float64s, Numerics;
+    } label Smis(left: Smi, right: Smi) {
+      // TODO(jkummerow): Consider just always doing a double division.
+      // Bail out if {divisor} is zero.
+      if (right == 0) goto SmiBailout(left, right);
+
+      // Bail out if dividend is zero and divisor is negative.
+      if (left == 0 && right < 0) goto SmiBailout(left, right);
+
+      const dividend: int32 = SmiToInt32(left);
+      const divisor: int32 = SmiToInt32(right);
+
+      // Bail out if dividend is kMinInt (or kMinInt / 2 if Smis are 32 bits)
+      // and divisor is -1.
+      if (divisor == -1 && dividend == kMinimumDividend)
+        goto SmiBailout(left, right);
+
+      // TODO(epertoso): consider adding a machine instruction that returns
+      // both the result and the remainder.
+      const result: int32 = dividend / divisor;
+      const truncated: int32 = result * divisor;
+      if (dividend != truncated) goto SmiBailout(left, right);
+      return SmiFromInt32(result);
+    } label SmiBailout(left: Smi, right: Smi) {
+      goto Float64s(SmiToFloat64(left), SmiToFloat64(right));
+    } label Float64s(left: float64, right: float64) {
+      return AllocateHeapNumberWithValue(left / right);
+    } label Numerics(left: Numeric, right: Numeric) {
+      tail runtime::BigIntBinaryOp(
+          context, left, right, SmiConstant(Operation::kDivide));
+    }
+  }
+
+  builtin Modulus(implicit context: Context)(left: JSAny, right: JSAny):
+      Numeric {
+    try {
+      BinaryOp2(left, right) otherwise Smis, Float64s, Numerics;
+    } label Smis(left: Smi, right: Smi) {
+      return SmiMod(left, right);
+    } label Float64s(left: float64, right: float64) {
+      return AllocateHeapNumberWithValue(left % right);
+    } label Numerics(left: Numeric, right: Numeric) {
+      tail runtime::BigIntBinaryOp(
+          context, left, right, SmiConstant(Operation::kModulus));
+    }
+  }
+
+  builtin Exponentiate(implicit context: Context)(left: JSAny, right: JSAny):
+      Numeric {
+    try {
+      BinaryOp1(left, right) otherwise Numbers, Numerics;
+    } label Numbers(left: Number, right: Number) {
+      return math::MathPowImpl(left, right);
+    } label Numerics(left: Numeric, right: Numeric) {
+      tail runtime::BigIntBinaryOp(
+          context, left, right, SmiConstant(Operation::kExponentiate));
+    }
+  }
+
+  builtin Negate(implicit context: Context)(value: JSAny): Numeric {
+    try {
+      UnaryOp2(value) otherwise Smis, HeapNumbers, Numerics;
+    } label Smis(s: Smi) {
+      return SmiMul(s, -1);
+    } label HeapNumbers(h: HeapNumber) {
+      return AllocateHeapNumberWithValue(Convert<float64>(h) * -1);
+    } label Numerics(n: Numeric) {
+      tail runtime::BigIntUnaryOp(context, n, SmiConstant(Operation::kNegate));
+    }
+  }
+
+  builtin BitwiseNot(implicit context: Context)(value: JSAny): Numeric {
+    try {
+      UnaryOp1(value) otherwise Numbers, Numerics;
+    } label Numbers(n: Number) {
+      tail BitwiseXor(n, -1);
+    } label Numerics(n: Numeric) {
+      return runtime::BigIntUnaryOp(
+          context, n, SmiConstant(Operation::kBitwiseNot));
+    }
+  }
+
+  builtin Decrement(implicit context: Context)(value: JSAny): Numeric {
+    try {
+      UnaryOp1(value) otherwise Numbers, Numerics;
+    } label Numbers(n: Number) {
+      tail Subtract(n, 1);
+    } label Numerics(n: Numeric) {
+      return runtime::BigIntUnaryOp(
+          context, n, SmiConstant(Operation::kDecrement));
+    }
+  }
+
+  builtin Increment(implicit context: Context)(value: JSAny): Numeric {
+    try {
+      UnaryOp1(value) otherwise Numbers, Numerics;
+    } label Numbers(n: Number) {
+      tail Add(n, 1);
+    } label Numerics(n: Numeric) {
+      return runtime::BigIntUnaryOp(
+          context, n, SmiConstant(Operation::kIncrement));
+    }
+  }
+
+  // Relational builtins.
+
+  builtin LessThan(implicit context: Context)(left: JSAny, right: JSAny):
+      Object {
+    return RelationalComparison(Operation::kLessThan, left, right, context);
+  }
+
+  builtin LessThanOrEqual(implicit context: Context)(left: JSAny, right: JSAny):
+      Object {
+    return RelationalComparison(
+        Operation::kLessThanOrEqual, left, right, context);
+  }
+
+  builtin GreaterThan(implicit context: Context)(left: JSAny, right: JSAny):
+      Object {
+    return RelationalComparison(Operation::kGreaterThan, left, right, context);
+  }
+
+  builtin GreaterThanOrEqual(implicit context:
+                                 Context)(left: JSAny, right: JSAny): Object {
+    return RelationalComparison(
+        Operation::kGreaterThanOrEqual, left, right, context);
+  }
+
+  builtin Equal(implicit context: Context)(left: JSAny, right: JSAny): Object {
+    return Equal(left, right, context);
+  }
+
+  builtin StrictEqual(implicit context: Context)(left: JSAny, right: JSAny):
+      Object {
+    return disambiguate::StrictEquality(left, right);
+  }
+
+}  // namespace number
