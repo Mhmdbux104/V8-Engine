@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c92e90c_7d741120",
+        "filename": "src/objects/descriptor-array-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-12T14:02:25Z",
+      "side": 1,
+      "message": "If GC currently assumes tagged/raw fields are contiguous, what is the plan to deal with relaxing this assumption?",
+      "revId": "b76465fad21b11b2a3e7b59b99c96761b21e552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f8c4db8_6b90ea36",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-12T14:02:25Z",
+      "side": 1,
+      "message": "Please keep the kStartOfStrongFieldsOffset even if we now have to manually define it in C++ (with your standard TODO used elsewhere).",
+      "revId": "b76465fad21b11b2a3e7b59b99c96761b21e552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7e457f7_a132176c",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-12T14:02:25Z",
+      "side": 1,
+      "message": "I guess you\u0027re planning to do this soon? How complicated is it? Otherwise this feels a bit risky, since tq definitions could diverge from what\u0027s stated here.\n\nA linked tracking bug would be useful for all these TODOs since it seems rather important for it to happen soon :)",
+      "revId": "b76465fad21b11b2a3e7b59b99c96761b21e552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
