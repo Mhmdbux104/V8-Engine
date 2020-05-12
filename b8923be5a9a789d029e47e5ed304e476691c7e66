@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f06b9d0_387ab805",
+        "filename": "src/heap/cppgc/gc-info-table.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-12T21:19:42Z",
+      "side": 1,
+      "message": "Why do we need it to be strictly power of 2?",
+      "revId": "b8923be5a9a789d029e47e5ed304e476691c7e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf4454b4_d5109bb0",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-12T21:19:42Z",
+      "side": 1,
+      "message": "is it really needed?",
+      "revId": "b8923be5a9a789d029e47e5ed304e476691c7e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0ec7368_e7374e7f",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-12T21:19:42Z",
+      "side": 1,
+      "message": "same as above",
+      "revId": "b8923be5a9a789d029e47e5ed304e476691c7e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
