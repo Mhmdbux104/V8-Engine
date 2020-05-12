@@ -4937,7 +4937,7 @@ Reduction JSCallReducer::ReduceArrayPrototypePush(Node* node) {
   Node* effect = NodeProperties::GetEffectInput(node);
   Node* control = NodeProperties::GetControlInput(node);
 
-  MapInference inference(broker(), receiver, effect);
+  MapInference inference(broker(), receiver, effect, true);
   if (!inference.HaveMaps()) return NoChange();
   MapHandles const& receiver_maps = inference.GetMaps();
 
@@ -5072,7 +5072,7 @@ Reduction JSCallReducer::ReduceArrayPrototypePop(Node* node) {
   Node* effect = NodeProperties::GetEffectInput(node);
   Node* control = NodeProperties::GetControlInput(node);
 
-  MapInference inference(broker(), receiver, effect);
+  MapInference inference(broker(), receiver, effect, true);
   if (!inference.HaveMaps()) return NoChange();
   MapHandles const& receiver_maps = inference.GetMaps();
 
@@ -5210,7 +5210,7 @@ Reduction JSCallReducer::ReduceArrayPrototypeShift(Node* node) {
   Node* effect = NodeProperties::GetEffectInput(node);
   Node* control = NodeProperties::GetControlInput(node);
 
-  MapInference inference(broker(), receiver, effect);
+  MapInference inference(broker(), receiver, effect, true);
   if (!inference.HaveMaps()) return NoChange();
   MapHandles const& receiver_maps = inference.GetMaps();
 
@@ -5441,7 +5441,7 @@ Reduction JSCallReducer::ReduceArrayPrototypeSlice(Node* node) {
     return NoChange();
   }
 
-  MapInference inference(broker(), receiver, effect);
+  MapInference inference(broker(), receiver, effect, true);
   if (!inference.HaveMaps()) return NoChange();
   MapHandles const& receiver_maps = inference.GetMaps();
 
@@ -5599,7 +5599,7 @@ Reduction JSCallReducer::ReduceArrayIteratorPrototypeNext(Node* node) {
   Node* iterated_object = NodeProperties::GetValueInput(iterator, 0);
   Node* iterator_effect = NodeProperties::GetEffectInput(iterator);
 
-  MapInference inference(broker(), iterated_object, iterator_effect);
+  MapInference inference(broker(), iterated_object, iterator_effect, true);
   if (!inference.HaveMaps()) return NoChange();
   MapHandles const& iterated_object_maps = inference.GetMaps();
 
