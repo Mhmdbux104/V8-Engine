@@ -3058,38 +3058,6 @@ void ImplementationVisitor::GenerateBuiltinDefinitionsAndInterfaceDescriptors(
 
 namespace {
 
-enum class FieldSectionType : uint32_t {
-  kNoSection = 0,
-  kWeakSection = 1 << 0,
-  kStrongSection = 2 << 0,
-  kScalarSection = 3 << 0
-};
-
-bool IsPointerSection(FieldSectionType type) {
-  return type == FieldSectionType::kWeakSection ||
-         type == FieldSectionType::kStrongSection;
-}
-
-using FieldSections = base::Flags<FieldSectionType>;
-
-std::string ToString(FieldSectionType type) {
-  switch (type) {
-    case FieldSectionType::kNoSection:
-      return "NoSection";
-      break;
-    case FieldSectionType::kWeakSection:
-      return "WeakFields";
-      break;
-    case FieldSectionType::kStrongSection:
-      return "StrongFields";
-      break;
-    case FieldSectionType::kScalarSection:
-      return "ScalarFields";
-      break;
-  }
-  UNREACHABLE();
-}
-
 class FieldOffsetsGenerator {
  public:
   explicit FieldOffsetsGenerator(const ClassType* type) : type_(type) {}
@@ -3101,7 +3069,6 @@ class FieldOffsetsGenerator {
 
   void RecordOffsetFor(const Field& f) {
     CHECK(!is_finished_);
-    UpdateSection(f);
 
     // Emit kHeaderSize before any indexed field.
     if (f.index.has_value() && !header_size_emitted_) {
@@ -3120,15 +3087,6 @@ class FieldOffsetsGenerator {
   }
 
   void Finish() {
-    End(current_section_);
-    if (!(completed_sections_ & FieldSectionType::kWeakSection)) {
-      Begin(FieldSectionType::kWeakSection);
-      End(FieldSectionType::kWeakSection);
-    }
-    if (!(completed_sections_ & FieldSectionType::kStrongSection)) {
-      Begin(FieldSectionType::kStrongSection);
-      End(FieldSectionType::kStrongSection);
-    }
     is_finished_ = true;
 
     // In the presence of indexed fields, we already emitted kHeaderSize before
@@ -3145,67 +3103,6 @@ class FieldOffsetsGenerator {
   const ClassType* type_;
 
  private:
-  FieldSectionType GetSectionFor(const Field& f) {
-    const Type* field_type = f.name_and_type.type;
-    if (field_type == TypeOracle::GetVoidType()) {
-      // Allow void type for marker constants of size zero.
-      return current_section_;
-    }
-    StructType::Classification struct_contents =
-        StructType::ClassificationFlag::kEmpty;
-    if (auto field_as_struct = field_type->StructSupertype()) {
-      struct_contents = (*field_as_struct)->ClassifyContents();
-    }
-    if (struct_contents == StructType::ClassificationFlag::kMixed) {
-      // We can't declare what section a struct goes in if it has multiple
-      // categories of data within.
-      Error(
-          "Classes do not support fields which are structs containing both "
-          "tagged and untagged data.")
-          .Position(f.pos);
-    }
-    // Currently struct-valued fields are only allowed to have tagged data; see
-    // TypeVisitor::VisitClassFieldsAndMethods.
-    if (field_type->IsSubtypeOf(TypeOracle::GetTaggedType()) ||
-        struct_contents == StructType::ClassificationFlag::kTagged) {
-      if (f.is_weak) {
-        return FieldSectionType::kWeakSection;
-      } else {
-        return FieldSectionType::kStrongSection;
-      }
-    } else {
-      return FieldSectionType::kScalarSection;
-    }
-  }
-  void UpdateSection(const Field& f) {
-    FieldSectionType type = GetSectionFor(f);
-    if (current_section_ == type) return;
-    if (IsPointerSection(type)) {
-      if (completed_sections_ & type) {
-        std::stringstream s;
-        s << "cannot declare field " << f.name_and_type.name << " in class "
-          << type_->name() << ", because section " << ToString(type)
-          << " to which it belongs has already been finished.";
-        Error(s.str()).Position(f.pos);
-      }
-    }
-    End(current_section_);
-    current_section_ = type;
-    Begin(current_section_);
-  }
-  void Begin(FieldSectionType type) {
-    DCHECK(type != FieldSectionType::kNoSection);
-    if (!IsPointerSection(type)) return;
-    WriteMarker("kStartOf" + ToString(type) + "Offset");
-  }
-  void End(FieldSectionType type) {
-    if (!IsPointerSection(type)) return;
-    completed_sections_ |= type;
-    WriteMarker("kEndOf" + ToString(type) + "Offset");
-  }
-
-  FieldSectionType current_section_ = FieldSectionType::kNoSection;
-  FieldSections completed_sections_ = FieldSectionType::kNoSection;
   bool is_finished_ = false;
   bool header_size_emitted_ = false;
 };

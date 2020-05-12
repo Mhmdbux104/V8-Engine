@@ -138,7 +138,9 @@ class DescriptorArray
   // Constant for denoting key was not found.
   static const int kNotFound = -1;
 
-  STATIC_ASSERT(IsAligned(kStartOfWeakFieldsOffset, kTaggedSize));
+  // TODO(tebbi): Remove once we Torque-generate the BodyDescriptor.
+  static constexpr int kStartOfPointerFieldsOffset = kEnumCacheOffset;
+
   STATIC_ASSERT(IsAligned(kHeaderSize, kTaggedSize));
 
   // Garbage collection support.
@@ -158,15 +160,12 @@ class DescriptorArray
   inline ObjectSlot GetFirstPointerSlot();
   inline ObjectSlot GetDescriptorSlot(int descriptor);
 
-  static_assert(kEndOfStrongFieldsOffset == kStartOfWeakFieldsOffset,
-                "Weak fields follow strong fields.");
-  static_assert(kEndOfWeakFieldsOffset == kHeaderSize,
-                "Weak fields extend up to the end of the header.");
   static_assert(kDescriptorsOffset == kHeaderSize,
                 "Variable-size array follows header.");
   // We use this visitor to also visitor to also visit the enum_cache, which is
   // the only tagged field in the header, and placed at the end of the header.
-  using BodyDescriptor = FlexibleWeakBodyDescriptor<kStartOfStrongFieldsOffset>;
+  using BodyDescriptor =
+      FlexibleWeakBodyDescriptor<kStartOfPointerFieldsOffset>;
 
   // Layout of descriptor.
   // Naming is consistent with Dictionary classes for easy templating.

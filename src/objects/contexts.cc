@@ -500,8 +500,6 @@ STATIC_ASSERT(NativeContext::kPreviousOffset ==
 STATIC_ASSERT(NativeContext::kExtensionOffset ==
               Context::OffsetOfElementAt(NativeContext::EXTENSION_INDEX));
 
-STATIC_ASSERT(NativeContext::kStartOfStrongFieldsOffset ==
-              Context::OffsetOfElementAt(-1));
 STATIC_ASSERT(NativeContext::kStartOfWeakFieldsOffset ==
               Context::OffsetOfElementAt(NativeContext::FIRST_WEAK_SLOT));
 STATIC_ASSERT(NativeContext::kMicrotaskQueueOffset ==

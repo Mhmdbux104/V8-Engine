@@ -734,7 +734,10 @@ class WasmIndirectFunctionTable : public Struct {
       HeapObject::kHeaderSize,
       TORQUE_GENERATED_WASM_INDIRECT_FUNCTION_TABLE_FIELDS)
 
-  STATIC_ASSERT(kStartOfStrongFieldsOffset == kManagedNativeAllocationsOffset);
+  // TODO(tebbi): Remove once we Torque-generate the BodyDescriptor.
+  static constexpr int kStartOfStrongFieldsOffset =
+      kManagedNativeAllocationsOffset;
+
   using BodyDescriptor = FlexibleBodyDescriptor<kStartOfStrongFieldsOffset>;
 
   OBJECT_CONSTRUCTORS(WasmIndirectFunctionTable, Struct);
@@ -755,7 +758,9 @@ class WasmCapiFunctionData : public Struct {
   DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize,
                                 TORQUE_GENERATED_WASM_CAPI_FUNCTION_DATA_FIELDS)
 
-  STATIC_ASSERT(kStartOfStrongFieldsOffset == kEmbedderDataOffset);
+  // TODO(tebbi): Remove once we Torque-generate the BodyDescriptor.
+  static constexpr int kStartOfStrongFieldsOffset = kEmbedderDataOffset;
+
   using BodyDescriptor = FlexibleBodyDescriptor<kStartOfStrongFieldsOffset>;
 
   OBJECT_CONSTRUCTORS(WasmCapiFunctionData, Struct);
