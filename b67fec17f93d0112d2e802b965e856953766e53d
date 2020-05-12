@@ -16,6 +16,24 @@
       "revId": "b67fec17f93d0112d2e802b965e856953766e53d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "177452f6_e5964163",
+        "filename": "tools/torque/format-torque.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-12T13:29:51Z",
+      "side": 1,
+      "message": "Good point, I guess I can make it a bit more robust by allowing any whitespace instead of just spaces.",
+      "parentUuid": "a5956e0c_39c9f082",
+      "revId": "b67fec17f93d0112d2e802b965e856953766e53d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
