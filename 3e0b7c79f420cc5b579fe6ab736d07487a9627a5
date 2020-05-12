@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c6541dd_5e07135b",
+        "filename": "src/roots/roots-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-12T14:37:24Z",
+      "side": 1,
+      "message": "Feels like this could also go inside the wrapper, something like\n\n RORoots(heap.current_thread())\n\nAlso, without much context it\u0027s not obvious why a function called \u0027thread\u0027 returns an isolate.",
+      "revId": "3e0b7c79f420cc5b579fe6ab736d07487a9627a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "464691d9_2baa2cb0",
+        "filename": "src/snapshot/deserializer-allocator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-12T14:37:24Z",
+      "side": 1,
+      "message": "It looks like the common way to access heap/isolate is through main_thread() - could we wrap that in main_heap() and main_isolate() or just heap()/isolate() helpers?",
+      "revId": "3e0b7c79f420cc5b579fe6ab736d07487a9627a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c8ae65a_89b0627c",
+        "filename": "src/snapshot/deserializer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-12T14:37:24Z",
+      "side": 1,
+      "message": "You were probably going to address this when cleaning up, mentioning nonetheless: we should find another name for the wrapper.",
+      "revId": "3e0b7c79f420cc5b579fe6ab736d07487a9627a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "885cda14_194af37b",
+        "filename": "src/snapshot/object-deserializer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-12T14:37:24Z",
+      "side": 1,
+      "message": "Is this class still needed with the wrapper approach?",
+      "revId": "3e0b7c79f420cc5b579fe6ab736d07487a9627a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
