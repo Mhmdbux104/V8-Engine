@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "619e6d36_e0566123",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1436,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-12T09:57:21Z",
+      "side": 0,
+      "message": "This for-loop didn\u0027t actually verify anything, since the kEndOfStrongFieldsOffset was from the super-class. So I\u0027m removing it for now.",
+      "revId": "d0dbee47724a43284c9d063dae0ea9571f3a551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
