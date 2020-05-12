@@ -224,7 +224,9 @@ class Logger : public CodeEventListener {
 
   void ICEvent(const char* type, bool keyed, Handle<Map> map,
                Handle<Object> key, char old_state, char new_state,
-               const char* modifier, const char* slow_stub_reason);
+               const char* modifier, const char* slow_stub_reason,
+               Handle<JSFunction> function, int slot_id, const char* handler,
+               int smi_handler);
 
   void MapEvent(const char* type, Handle<Map> from, Handle<Map> to,
                 const char* reason = nullptr,

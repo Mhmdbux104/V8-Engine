@@ -1641,7 +1641,9 @@ void Logger::TickEvent(TickSample* sample, bool overflow) {
 
 void Logger::ICEvent(const char* type, bool keyed, Handle<Map> map,
                      Handle<Object> key, char old_state, char new_state,
-                     const char* modifier, const char* slow_stub_reason) {
+                     const char* modifier, const char* slow_stub_reason,
+                     Handle<JSFunction> function, int slot_id,
+                     const char* handler, int smi_handler) {
   if (!log_->IsEnabled() || !FLAG_trace_ic) return;
   Log::MessageBuilder msg(log_.get());
   if (keyed) msg << "Keyed";
@@ -1650,7 +1652,9 @@ void Logger::ICEvent(const char* type, bool keyed, Handle<Map> map,
   Address pc = isolate_->GetAbstractPC(&line, &column);
   msg << type << kNext << reinterpret_cast<void*>(pc) << kNext << line << kNext
       << column << kNext << old_state << kNext << new_state << kNext
-      << AsHex::Address(map.is_null() ? kNullAddress : map->ptr()) << kNext;
+      << AsHex::Address(map.is_null() ? kNullAddress : map->ptr()) << kNext
+      << Brief(function->shared()) << kNext
+      << AsHex::Address(function->native_context().ptr()) << kNext;
   if (key->IsSmi()) {
     msg << Smi::ToInt(*key);
   } else if (key->IsNumber()) {
@@ -1660,8 +1664,12 @@ void Logger::ICEvent(const char* type, bool keyed, Handle<Map> map,
   }
   msg << kNext << modifier << kNext;
   if (slow_stub_reason != nullptr) {
-    msg << slow_stub_reason;
+    msg << slow_stub_reason << kNext;
+  } else {
+    msg << " " << kNext;
   }
+  msg << slot_id << kNext << handler << kNext << smi_handler << kNext;
+  if (!map.is_null()) msg << map->instance_type();
   msg.WriteToLogFile();
 }
 

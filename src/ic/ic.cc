@@ -82,6 +82,41 @@ const char* GetModifier(KeyedAccessStoreMode mode) {
   UNREACHABLE();
 }
 
+const char* GetLoadHandlerType(LoadHandler::Kind kind) {
+  switch (kind) {
+    case LoadHandler::Kind::kElement:
+      return "element";
+    case LoadHandler::Kind::kIndexedString:
+      return "indexed_string";
+    case LoadHandler::Kind::kNormal:
+      return "normal";
+    case LoadHandler::Kind::kGlobal:
+      return "global";
+    case LoadHandler::Kind::kField:
+      return "field";
+    case LoadHandler::Kind::kConstantFromPrototype:
+      return "const-proto";
+    case LoadHandler::Kind::kAccessor:
+      return "accessor";
+    case LoadHandler::Kind::kNativeDataProperty:
+      return "native_data_property";
+    case LoadHandler::Kind::kApiGetter:
+      return "apiGetter";
+    case LoadHandler::Kind::kApiGetterHolderIsPrototype:
+      return "apiGetterHolderIsProto";
+    case LoadHandler::Kind::kInterceptor:
+      return "interceptor";
+    case LoadHandler::Kind::kSlow:
+      return "slow";
+    case LoadHandler::Kind::kProxy:
+      return "proxy";
+    case LoadHandler::Kind::kNonExistent:
+      return "non-existent";
+    case LoadHandler::Kind::kModuleExport:
+      return "module";
+  }
+}
+
 }  // namespace
 
 void IC::TraceIC(const char* type, Handle<Object> name) {
@@ -110,17 +145,61 @@ void IC::TraceIC(const char* type, Handle<Object> name, State old_state,
 
   bool keyed_prefix = is_keyed() && !IsStoreInArrayLiteralICKind(kind());
 
-  if (!(TracingFlags::ic_stats.load(std::memory_order_relaxed) &
-        v8::tracing::TracingCategoryObserver::ENABLED_BY_TRACING)) {
-    LOG(isolate(), ICEvent(type, keyed_prefix, map, name,
-                           TransitionMarkFromState(old_state),
-                           TransitionMarkFromState(new_state), modifier,
-                           slow_stub_reason_));
-    return;
-  }
-
   JavaScriptFrameIterator it(isolate());
   JavaScriptFrame* frame = it.frame();
+
+  if (!(TracingFlags::ic_stats.load(std::memory_order_relaxed) &
+        v8::tracing::TracingCategoryObserver::ENABLED_BY_TRACING)) {
+    int slot_id = nexus()->slot().ToInt();
+    // TODO(mythria): Find a way to get handler for global IC kind. Similar
+    // logic to FindHandlerForMap would work.
+    MaybeObjectHandle maybe_handler;
+    if (state() != NO_FEEDBACK && !map.is_null() && !IsGlobalIC()) {
+      maybe_handler = nexus()->FindHandlerForMap(map);
+    }
+    std::stringstream msg;
+    HeapObject handler;
+    int smi_handler = -1;
+    if (IsGlobalIC()) {
+      msg << "global_handler";
+    } else if (maybe_handler.is_null()) {
+      msg << "null_handler";
+    } else if (maybe_handler->IsSmi()) {
+      smi_handler = maybe_handler->ToSmi().value();
+      if (IsAnyLoad()) {
+        msg << GetLoadHandlerType(LoadHandler::KindBits::decode(smi_handler));
+      } else if (IsAnyStore()) {
+        msg << "Store-" << StoreHandler::KindBits::decode(smi_handler);
+      } else {
+        msg << "unhandled-smi-handler";  // << smi_handler;
+      }
+    } else if (maybe_handler->GetHeapObject(&handler) &&
+               handler.IsDataHandler()) {
+      auto data_handler = DataHandler::cast(handler);
+      if (data_handler.smi_handler().IsSmi() &&
+          data_handler.validity_cell().IsCell()) {
+        msg << "prototype-";
+        int smi_handler = data_handler.smi_handler().ToSmi().value();
+        if (data_handler.IsLoadHandler()) {
+          msg << GetLoadHandlerType(LoadHandler::KindBits::decode(smi_handler));
+        } else {
+          DCHECK(data_handler.IsStoreHandler());
+          msg << StoreHandler::KindBits::decode(smi_handler);
+        }
+      } else {
+        msg << "unhandled-data-handler";
+      }
+    } else {
+      msg << "unhandled-handler";
+    }
+    LOG(isolate(),
+        ICEvent(type, keyed_prefix, map, name,
+                TransitionMarkFromState(old_state),
+                TransitionMarkFromState(new_state), modifier, slow_stub_reason_,
+                handle(frame->function(), isolate()), slot_id,
+                msg.str().c_str(), smi_handler));
+    return;
+  }
 
   DisallowHeapAllocation no_gc;
   JSFunction function = frame->function();
