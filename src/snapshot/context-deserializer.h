@@ -22,6 +22,8 @@ class V8_EXPORT_PRIVATE ContextDeserializer final : public Deserializer {
       Handle<JSGlobalProxy> global_proxy,
       v8::DeserializeEmbedderFieldsCallback embedder_fields_deserializer);
 
+  Isolate* isolate() { return local_isolate().main_thread(); }
+
  private:
   explicit ContextDeserializer(const SnapshotData* data)
       : Deserializer(data, false) {}
