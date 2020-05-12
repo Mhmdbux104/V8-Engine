@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5359eeb6_ba52d3d0",
+        "filename": "src/snapshot/deserializer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-12T14:48:42Z",
+      "side": 1,
+      "message": "For the field and all references to it `isolate_`, `isolate()`, ...",
+      "parentUuid": "4e237d92_8055fd44",
+      "revId": "3e0b7c79f420cc5b579fe6ab736d07487a9627a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "885cda14_194af37b",
         "filename": "src/snapshot/object-deserializer.h",
         "patchSetId": 10
