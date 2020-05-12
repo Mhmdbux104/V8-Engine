@@ -16,6 +16,24 @@
       "revId": "ce52def76238f3b50e132bfbe891ebbeb3bc2e16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fea8ab92_516c83ac",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-05-12T06:47:46Z",
+      "side": 1,
+      "message": "Oops, I sure did forget to take out the initialization part! Thanks for catching it :)",
+      "parentUuid": "d60fc4aa_9975a93c",
+      "revId": "ce52def76238f3b50e132bfbe891ebbeb3bc2e16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
