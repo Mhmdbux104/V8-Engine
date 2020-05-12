@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "19fc7752_f887e417",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-05-12T08:00:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "32c876c3_c3356a73",
+      "range": {
+        "startLine": 298,
+        "startChar": 24,
+        "endLine": 298,
+        "endChar": 72
+      },
+      "revId": "7a8de0e51dbd06e3362ff1eff9cf8b0757ded284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bf4c0ec_48c6dbfb",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 5
@@ -39,6 +63,24 @@
       "revId": "7a8de0e51dbd06e3362ff1eff9cf8b0757ded284",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e3e2206_85c5c3ec",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-05-12T08:00:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bf4c0ec_48c6dbfb",
+      "revId": "7a8de0e51dbd06e3362ff1eff9cf8b0757ded284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "7a8de0e51dbd06e3362ff1eff9cf8b0757ded284",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2351220_cb347ca4",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2109,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-05-12T08:00:44Z",
+      "side": 1,
+      "message": "This is not in JSCallReducer, this is in PromiseBuiltinReducerAssembler.",
+      "parentUuid": "2ecb4df1_9f1bdd8e",
+      "range": {
+        "startLine": 2108,
+        "startChar": 15,
+        "endLine": 2109,
+        "endChar": 30
+      },
+      "revId": "7a8de0e51dbd06e3362ff1eff9cf8b0757ded284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
