@@ -842,6 +842,15 @@ class Map : public HeapObject {
   DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize,
                                 TORQUE_GENERATED_MAP_FIELDS)
 
+  // TODO(tebbi): Remove once we Torque-generate the BodyDescriptor.
+  static constexpr int kStartOfStrongFieldsOffset = kPrototypeOffset;
+  static constexpr int kEndOfStrongFieldsOffset =
+      kPrototypeValidityCellOffset + kTaggedSize;
+  static constexpr int kStartOfWeakFieldsOffset =
+      kTransitionsOrPrototypeInfoOffset;
+  static constexpr int kEndOfWeakFieldsOffset =
+      kTransitionsOrPrototypeInfoOffset + kTaggedSize;
+
   STATIC_ASSERT(kInstanceTypeOffset == Internals::kMapInstanceTypeOffset);
 
   class BodyDescriptor;

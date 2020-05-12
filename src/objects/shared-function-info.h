@@ -9,6 +9,7 @@
 
 #include "src/base/bit-field.h"
 #include "src/codegen/bailout-reason.h"
+#include "src/common/globals.h"
 #include "src/objects/compressed-slots.h"
 #include "src/objects/function-kind.h"
 #include "src/objects/function-syntax-kind.h"
@@ -108,6 +109,10 @@ class UncompiledData
       std::function<void(HeapObject object, ObjectSlot slot, HeapObject target)>
           gc_notify_updated_slot);
 
+  // TODO(tebbi): Remove once we Torque-generate the BodyDescriptor.
+  static constexpr int kStartOfStrongFieldsOffset = kInferredNameOffset;
+  static constexpr int kEndOfStrongFieldsOffset =
+      kInferredNameOffset + kTaggedSize;
   using BodyDescriptor =
       FixedBodyDescriptor<kStartOfStrongFieldsOffset, kEndOfStrongFieldsOffset,
                           kHeaderSize>;
@@ -142,6 +147,11 @@ class UncompiledDataWithPreparseData
   inline void Init(LocalIsolate* isolate, String inferred_name,
                    int start_position, int end_position,
                    PreparseData scope_data);
+
+  // TODO(tebbi): Remove once we Torque-generate the BodyDescriptor.
+  static constexpr int kStartOfStrongFieldsOffset = kPreparseDataOffset;
+  static constexpr int kEndOfStrongFieldsOffset =
+      kPreparseDataOffset + kTaggedSize;
 
   using BodyDescriptor = SubclassBodyDescriptor<
       UncompiledData::BodyDescriptor,
@@ -627,6 +637,11 @@ class SharedFunctionInfo : public HeapObject {
 
   DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize,
                                 TORQUE_GENERATED_SHARED_FUNCTION_INFO_FIELDS)
+
+  // TODO(tebbi): Remove once we Torque-generate the BodyDescriptor.
+  static constexpr int kStartOfStrongFieldsOffset = kNameOrScopeInfoOffset;
+  static constexpr int kEndOfStrongFieldsOffset =
+      kScriptOrDebugInfoOffset + kTaggedSize;
 
   static const int kAlignedSize = POINTER_SIZE_ALIGN(kSize);
 
