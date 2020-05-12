@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd862276_64f0f2fd",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-05-12T21:25:58Z",
+      "side": 1,
+      "message": "Nit: \"Do nothing\" sounds more natural.",
+      "revId": "6f18bdc5799d7401e79fb1b70932bde22953b489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "642457e1_3f5274b6",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-05-12T21:25:58Z",
+      "side": 1,
+      "message": "Ditto on \"Do nothing\"",
+      "revId": "6f18bdc5799d7401e79fb1b70932bde22953b489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7e26707_99dca87b",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-05-12T21:25:58Z",
+      "side": 1,
+      "message": "This is the AggregateError that\u0027s thrown for an empty iterable, right?",
+      "revId": "6f18bdc5799d7401e79fb1b70932bde22953b489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
