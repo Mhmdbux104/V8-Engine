@@ -364,7 +364,9 @@ class WasmGenerator {
         // {i32, i64, f32, f64} -> f32
         kExprF32SConvertI32, kExprF32SConvertI64, kExprNop, kExprF32ConvertF64,
         // {i32, i64, f32, f64} -> f64
-        kExprF64SConvertI32, kExprF64SConvertI64, kExprF64ConvertF32, kExprNop};
+        kExprF64SConvertI32, kExprF64SConvertI64, kExprF64ConvertF32, kExprNop,
+        // {f32} -> i32
+        kExprI32SConvertSatF32};
     int arr_idx = idx(dst) << 2 | idx(src);
     builder_->Emit(kConvertOpcodes[arr_idx]);
   }
@@ -721,6 +723,8 @@ void WasmGenerator::Generate<ValueType::kI32>(DataRange* data) {
       &WasmGenerator::op<kExprI32SConvertF64, ValueType::kF64>,
       &WasmGenerator::op<kExprI32UConvertF64, ValueType::kF64>,
       &WasmGenerator::op<kExprI32ReinterpretF32, ValueType::kF32>,
+
+      &WasmGenerator::op<kExprI32SConvertSatF32, ValueType::kF32>,
 
       &WasmGenerator::block<ValueType::kI32>,
       &WasmGenerator::loop<ValueType::kI32>,
