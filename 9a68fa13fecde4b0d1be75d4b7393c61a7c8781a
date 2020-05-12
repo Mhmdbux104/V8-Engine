@@ -22,6 +22,30 @@
       "revId": "9a68fa13fecde4b0d1be75d4b7393c61a7c8781a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c767211_02870ce4",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2023,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-05-12T08:05:49Z",
+      "side": 0,
+      "message": "It is still verified before GC but now as part of Verify() in line 2059.",
+      "parentUuid": "07fd3c4e_c4ef6329",
+      "range": {
+        "startLine": 2023,
+        "startChar": 4,
+        "endLine": 2023,
+        "endChar": 21
+      },
+      "revId": "9a68fa13fecde4b0d1be75d4b7393c61a7c8781a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
