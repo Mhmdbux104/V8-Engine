@@ -72,13 +72,13 @@ class Ticker;
 #undef LOG
 #define LOG(isolate, Call)                  \
   do {                                      \
-    auto* logger = (isolate)->logger();     \
+    auto&& logger = (isolate)->logger();    \
     if (logger->is_logging()) logger->Call; \
   } while (false)
 
 #define LOG_CODE_EVENT(isolate, Call)                        \
   do {                                                       \
-    auto* logger = (isolate)->logger();                      \
+    auto&& logger = (isolate)->logger();                     \
     if (logger->is_listening_to_code_events()) logger->Call; \
   } while (false)
 
@@ -104,17 +104,17 @@ class ExistingCodeLogger {
 
 enum class LogSeparator;
 
+enum class ScriptEventType {
+  kReserveId,
+  kCreate,
+  kDeserialize,
+  kBackgroundCompile,
+  kStreamingCompile
+};
+
 class Logger : public CodeEventListener {
  public:
   enum StartEnd { START = 0, END = 1, STAMP = 2 };
-
-  enum class ScriptEventType {
-    kReserveId,
-    kCreate,
-    kDeserialize,
-    kBackgroundCompile,
-    kStreamingCompile
-  };
 
   explicit Logger(Isolate* isolate);
   ~Logger() override;

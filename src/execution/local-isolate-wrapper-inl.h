@@ -1,0 +1,92 @@
+// Copyright 2020 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef V8_EXECUTION_LOCAL_ISOLATE_WRAPPER_INL_H_
+#define V8_EXECUTION_LOCAL_ISOLATE_WRAPPER_INL_H_
+
+#include "src/execution/isolate.h"
+#include "src/execution/local-isolate-wrapper.h"
+#include "src/execution/off-thread-isolate.h"
+#include "src/heap/heap-inl.h"
+#include "src/heap/off-thread-heap.h"
+#include "src/logging/log.h"
+#include "src/logging/off-thread-logger.h"
+
+namespace v8 {
+namespace internal {
+
+class HeapMethodCaller {
+ public:
+  explicit HeapMethodCaller(LocalHeapWrapper* heap) : heap_(heap) {}
+
+  inline void OnAllocationEvent(HeapObject obj, int size) {
+    return heap_->is_off_thread()
+               ? heap_->off_thread()->OnAllocationEvent(obj, size)
+               : heap_->main_thread()->OnAllocationEvent(obj, size);
+  }
+
+ private:
+  LocalHeapWrapper* heap_;
+};
+
+class LoggerMethodCaller {
+ public:
+  explicit LoggerMethodCaller(LocalLoggerWrapper* logger) : logger_(logger) {}
+
+  bool is_logging() const {
+    return logger_->is_off_thread() ? logger_->off_thread()->is_logging()
+                                    : logger_->main_thread()->is_logging();
+  }
+
+  void ScriptEvent(ScriptEventType type, int script_id) {
+    return logger_->is_off_thread()
+               ? logger_->off_thread()->ScriptEvent(type, script_id)
+               : logger_->main_thread()->ScriptEvent(type, script_id);
+  }
+  void ScriptDetails(Script script) {
+    return logger_->is_off_thread()
+               ? logger_->off_thread()->ScriptDetails(script)
+               : logger_->main_thread()->ScriptDetails(script);
+  }
+
+ private:
+  LocalLoggerWrapper* logger_;
+};
+
+class IsolateMethodCaller {
+ public:
+  explicit IsolateMethodCaller(LocalIsolateWrapper* isolate)
+      : isolate_(isolate) {}
+
+  LocalLoggerWrapper logger() {
+    return isolate_->is_off_thread()
+               ? LocalLoggerWrapper(isolate_->off_thread()->logger())
+               : LocalLoggerWrapper(isolate_->main_thread()->logger());
+  }
+
+  LocalHeapWrapper heap() {
+    return isolate_->is_off_thread()
+               ? LocalHeapWrapper(isolate_->off_thread()->heap())
+               : LocalHeapWrapper(isolate_->main_thread()->heap());
+  }
+
+  ReadOnlyHeap* read_only_heap() {
+    return isolate_->is_off_thread()
+               ? isolate_->off_thread()->read_only_heap()
+               : isolate_->main_thread()->read_only_heap();
+  }
+
+  Object root(RootIndex index) {
+    return isolate_->is_off_thread() ? isolate_->off_thread()->root(index)
+                                     : isolate_->main_thread()->root(index);
+  }
+
+ private:
+  LocalIsolateWrapper* isolate_;
+};
+
+}  // namespace internal
+}  // namespace v8
+
+#endif  // V8_EXECUTION_LOCAL_ISOLATE_WRAPPER_INL_H_

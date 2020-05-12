@@ -16,9 +16,8 @@ class OffThreadLogger {
  public:
   bool is_logging() const { return false; }
   bool is_listening_to_code_events() const { return false; }
-  void ScriptEvent(Logger::ScriptEventType type, int script_id) {
-    UNREACHABLE();
-  }
+  void ScriptEvent(ScriptEventType type, int script_id) { UNREACHABLE(); }
+  void ScriptDetails(Script script) { UNREACHABLE(); }
   void CodeLinePosInfoRecordEvent(Address code_start,
                                   ByteArray source_position_table) {
     UNREACHABLE();

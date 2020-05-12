@@ -1186,7 +1186,7 @@ BackgroundCompileTask::BackgroundCompileTask(ScriptStreamingData* streamed_data,
   // Prepare the data for the internalization phase and compilation phase, which
   // will happen in the main thread after parsing.
 
-  LOG(isolate, ScriptEvent(Logger::ScriptEventType::kStreamingCompile,
+  LOG(isolate, ScriptEvent(ScriptEventType::kStreamingCompile,
                            info_->flags().script_id()));
 
   std::unique_ptr<Utf16CharacterStream> stream(ScannerStream::For(

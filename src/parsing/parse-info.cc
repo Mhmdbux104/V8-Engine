@@ -95,8 +95,7 @@ UnoptimizedCompileFlags UnoptimizedCompileFlags::ForToplevelCompile(
                                    is_user_javascript, language_mode,
                                    repl_mode);
 
-  LOG(isolate,
-      ScriptEvent(Logger::ScriptEventType::kReserveId, flags.script_id()));
+  LOG(isolate, ScriptEvent(ScriptEventType::kReserveId, flags.script_id()));
   return flags;
 }
 

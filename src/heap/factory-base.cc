@@ -233,7 +233,7 @@ Handle<Script> FactoryBase<Impl>::NewScriptWithId(Handle<String> source,
     impl()->AddToScriptList(script);
   }
 
-  LOG(isolate(), ScriptEvent(Logger::ScriptEventType::kCreate, script_id));
+  LOG(isolate(), ScriptEvent(ScriptEventType::kCreate, script_id));
   return script;
 }
 
