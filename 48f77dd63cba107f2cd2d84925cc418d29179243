@@ -16,6 +16,24 @@
       "revId": "48f77dd63cba107f2cd2d84925cc418d29179243",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f7e7718_ddfe4f62",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-12T15:01:41Z",
+      "side": 1,
+      "message": "There is a reason why the flag update has to happen within the lock for tier up, and this reason does not apply for tier down.\nThe reason is that when tiering down, we set the \"keep_tiered_down\" flag on the isolate (while holding the lock), so from that point on, no one will try to change back to tiered up. When tiering up on the other hand, it can happen that right after we release the lock, someone tiers down, and then we would override that by setting to tiered up afterwards.\n\nBut looking at it again, it\u0027s totally not necessary to implement it differently, so I just unified the implementation for both cases.",
+      "parentUuid": "75a6c31c_11de67cf",
+      "revId": "48f77dd63cba107f2cd2d84925cc418d29179243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
