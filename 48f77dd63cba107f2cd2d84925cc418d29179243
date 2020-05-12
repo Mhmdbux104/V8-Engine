@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75a6c31c_11de67cf",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-12T14:14:43Z",
+      "side": 1,
+      "message": "Is there a reason why SetTieringState and TriggerRecompilation are split for tier up, but for tier down both are done after releasing the lock?",
+      "revId": "48f77dd63cba107f2cd2d84925cc418d29179243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
