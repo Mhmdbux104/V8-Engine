@@ -141,6 +141,30 @@
       "revId": "a5d6631bc8688b9bd127ef1042c06282431f8a0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "098b607f_07674570",
+        "filename": "src/heap/cppgc/heap-page.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-12T07:20:09Z",
+      "side": 1,
+      "message": "Proceeding with the 1) option to not block followup CLs.",
+      "parentUuid": "ab2f5acc_53440a02",
+      "range": {
+        "startLine": 53,
+        "startChar": 34,
+        "endLine": 53,
+        "endChar": 62
+      },
+      "revId": "a5d6631bc8688b9bd127ef1042c06282431f8a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
