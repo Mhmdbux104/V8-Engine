@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "da6f2ae4_0a8e31dc",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-12T17:28:59Z",
+      "side": 1,
+      "message": "I\u0027m not sure how to use bit_cast here. The sizes of source and dest of a bit_cast has to be the same. Do I use memcpy directly?",
+      "parentUuid": "d25f8e4e_1bc5f634",
+      "revId": "6d5a14332155ff6e267143de9a573823986e19d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2a61d90_d798d2e7",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "6d5a14332155ff6e267143de9a573823986e19d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c643c776_2b763809",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-12T17:28:59Z",
+      "side": 1,
+      "message": "Agree, made a local enum to be used here (this is a partial list from src/wasm/value-type.h) because I don\u0027t think we want to include v8 internal headers here.",
+      "parentUuid": "b2a61d90_d798d2e7",
+      "revId": "6d5a14332155ff6e267143de9a573823986e19d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
