@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "df55e69b_ada1af20",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-13T17:44:22Z",
+      "side": 1,
+      "message": "Good suggestion, thanks!",
+      "parentUuid": "b16b0d50_020e79bf",
+      "range": {
+        "startLine": 46,
+        "startChar": 49,
+        "endLine": 46,
+        "endChar": 55
+      },
+      "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4167543_a6a801fa",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "67a37518_07424301",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-13T17:44:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4167543_a6a801fa",
+      "range": {
+        "startLine": 53,
+        "startChar": 55,
+        "endLine": 53,
+        "endChar": 62
+      },
+      "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51d4bd4c_07853486",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 6
@@ -62,6 +110,24 @@
       "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f9ce615_be766634",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-13T17:44:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51d4bd4c_07853486",
+      "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -85,6 +151,30 @@
       "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1a11cf9_d797be54",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-13T17:44:22Z",
+      "side": 1,
+      "message": "Good catch, this is redundant. (I suspect I left it here from a prior implementation where bytes was not a v8::Array...)",
+      "parentUuid": "1cd8b58d_c19ecac2",
+      "range": {
+        "startLine": 156,
+        "startChar": 52,
+        "endLine": 156,
+        "endChar": 68
+      },
+      "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -123,6 +213,24 @@
     },
     {
       "key": {
+        "uuid": "cac92e1f_47f7707b",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-13T17:44:22Z",
+      "side": 1,
+      "message": "Thanks for pointing this out, I changed it to use memcpy, it\u0027s easier to read.",
+      "parentUuid": "43323123_92ec9a51",
+      "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3884b87a_23f0b7c1",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 6
@@ -137,6 +245,24 @@
       "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cec06282_bf9cba5e",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-13T17:44:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3884b87a_23f0b7c1",
+      "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +289,30 @@
     },
     {
       "key": {
+        "uuid": "c812f03a_d1708eb6",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-13T17:44:22Z",
+      "side": 1,
+      "message": "I like this a lot, copied your suggestion and changed all call sites. It reads much better now. Thanks!",
+      "parentUuid": "ed707e26_800ecccc",
+      "range": {
+        "startLine": 541,
+        "startChar": 37,
+        "endLine": 541,
+        "endChar": 67
+      },
+      "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9f7c010_ba6b5627",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 6
@@ -183,6 +333,30 @@
       "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0f20990_aa3c5161",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-13T17:44:22Z",
+      "side": 1,
+      "message": "Done, changed in all places too.",
+      "parentUuid": "c9f7c010_ba6b5627",
+      "range": {
+        "startLine": 57,
+        "startChar": 47,
+        "endLine": 57,
+        "endChar": 48
+      },
+      "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -221,6 +395,24 @@
     },
     {
       "key": {
+        "uuid": "d2881424_163cbe11",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-13T17:44:22Z",
+      "side": 1,
+      "message": "Changed to memcpy.",
+      "parentUuid": "0df03cf0_784d0754",
+      "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a4c6c2d_d6a6e234",
         "filename": "test/inspector/debugger/wasm-inspect-many-registers.js",
         "patchSetId": 6
@@ -232,6 +424,24 @@
       "writtenOn": "2020-05-13T07:30:40Z",
       "side": 1,
       "message": "Would it work to just \"return value.value || value.unserializableValue;\"?",
+      "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb89d7c8_ffb92239",
+        "filename": "test/inspector/debugger/wasm-inspect-many-registers.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-13T17:44:22Z",
+      "side": 1,
+      "message": "It wouldn\u0027t work if value.value is 0, unfortunately. I guess we can do typeof(value.value) \u003d\u003d\u003d \"undefined\" ? value.unserializableValue : value.value.",
+      "parentUuid": "8a4c6c2d_d6a6e234",
       "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
