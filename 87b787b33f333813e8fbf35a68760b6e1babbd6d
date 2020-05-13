@@ -463,6 +463,24 @@
       "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "901fee97_204eee9e",
+        "filename": "test/inspector/debugger/wasm-inspect-many-registers.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-13T18:45:34Z",
+      "side": 1,
+      "message": "Done! Made this change in all other JS files too.",
+      "parentUuid": "0f51446b_4c33bf52",
+      "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
