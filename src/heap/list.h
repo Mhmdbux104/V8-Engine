@@ -82,6 +82,9 @@ class List {
   T* front() { return front_; }
   T* back() { return back_; }
 
+  const T* front() const { return front_; }
+  const T* back() const { return back_; }
+
  private:
   void AddFirstElement(T* element) {
     DCHECK(!back_);

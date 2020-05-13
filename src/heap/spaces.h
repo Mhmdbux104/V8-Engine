@@ -499,6 +499,9 @@ class V8_EXPORT_PRIVATE Space : public Malloced {
   MemoryChunk* first_page() { return memory_chunk_list_.front(); }
   MemoryChunk* last_page() { return memory_chunk_list_.back(); }
 
+  const MemoryChunk* first_page() const { return memory_chunk_list_.front(); }
+  const MemoryChunk* last_page() const { return memory_chunk_list_.back(); }
+
   heap::List<MemoryChunk>& memory_chunk_list() { return memory_chunk_list_; }
 
   FreeList* free_list() { return free_list_.get(); }
@@ -1107,6 +1110,7 @@ class PageIteratorImpl
 };
 
 using PageIterator = PageIteratorImpl<Page>;
+using ConstPageIterator = PageIteratorImpl<const Page>;
 using LargePageIterator = PageIteratorImpl<LargePage>;
 
 class PageRange {
@@ -1815,6 +1819,7 @@ class V8_EXPORT_PRIVATE PagedSpace
     : NON_EXPORTED_BASE(public SpaceWithLinearArea) {
  public:
   using iterator = PageIterator;
+  using const_iterator = ConstPageIterator;
 
   static const size_t kCompactionMemoryWanted = 500 * KB;
 
@@ -1826,9 +1831,9 @@ class V8_EXPORT_PRIVATE PagedSpace
   ~PagedSpace() override { TearDown(); }
 
   // Checks whether an object/address is in this space.
-  inline bool Contains(Address a);
-  inline bool Contains(Object o);
-  bool ContainsSlow(Address addr);
+  inline bool Contains(Address a) const;
+  inline bool Contains(Object o) const;
+  bool ContainsSlow(Address addr) const;
 
   // Does the space need executable memory?
   Executability executable() { return executable_; }
@@ -2034,9 +2039,15 @@ class V8_EXPORT_PRIVATE PagedSpace
   inline size_t RelinkFreeListCategories(Page* page);
 
   Page* first_page() { return reinterpret_cast<Page*>(Space::first_page()); }
+  const Page* first_page() const {
+    return reinterpret_cast<const Page*>(Space::first_page());
+  }
 
   iterator begin() { return iterator(first_page()); }
   iterator end() { return iterator(nullptr); }
+
+  const_iterator begin() const { return const_iterator(first_page()); }
+  const_iterator end() const { return const_iterator(nullptr); }
 
   // Shrink immortal immovable pages of the space to be exactly the size needed
   // using the high water mark.
@@ -2158,6 +2169,7 @@ enum SemiSpaceId { kFromSpace = 0, kToSpace = 1 };
 class SemiSpace : public Space {
  public:
   using iterator = PageIterator;
+  using const_iterator = ConstPageIterator;
 
   static void Swap(SemiSpace* from, SemiSpace* to);
 
@@ -2263,8 +2275,18 @@ class SemiSpace : public Space {
   Page* first_page() { return reinterpret_cast<Page*>(Space::first_page()); }
   Page* last_page() { return reinterpret_cast<Page*>(Space::last_page()); }
 
+  const Page* first_page() const {
+    return reinterpret_cast<const Page*>(Space::first_page());
+  }
+  const Page* last_page() const {
+    return reinterpret_cast<const Page*>(Space::last_page());
+  }
+
   iterator begin() { return iterator(first_page()); }
   iterator end() { return iterator(nullptr); }
+
+  const_iterator begin() const { return const_iterator(first_page()); }
+  const_iterator end() const { return const_iterator(nullptr); }
 
   std::unique_ptr<ObjectIterator> GetObjectIterator(Heap* heap) override;
 
@@ -2348,6 +2370,7 @@ class V8_EXPORT_PRIVATE NewSpace
     : NON_EXPORTED_BASE(public SpaceWithLinearArea) {
  public:
   using iterator = PageIterator;
+  using const_iterator = ConstPageIterator;
 
   NewSpace(Heap* heap, v8::PageAllocator* page_allocator,
            size_t initial_semispace_capacity, size_t max_semispace_capacity);
@@ -2571,6 +2594,9 @@ class V8_EXPORT_PRIVATE NewSpace
 
   iterator begin() { return to_space_.begin(); }
   iterator end() { return to_space_.end(); }
+
+  const_iterator begin() const { return to_space_.begin(); }
+  const_iterator end() const { return to_space_.end(); }
 
   std::unique_ptr<ObjectIterator> GetObjectIterator(Heap* heap) override;
 
