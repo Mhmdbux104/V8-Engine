@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6aaf2f7_66dd89c7",
+        "filename": "src/heap/off-thread-heap.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-13T05:32:01Z",
+      "side": 1,
+      "message": "q: can this be const?",
+      "revId": "1d8413f6ac0346212e9dbe44aa15e68b20f9f875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

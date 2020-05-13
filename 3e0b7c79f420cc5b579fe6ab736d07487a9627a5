@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "0533a803_e591dabe",
+        "filename": "src/snapshot/deserializer-allocator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-13T05:32:01Z",
+      "side": 1,
+      "message": "For example looking at deserializer.cc, many spots call `local_isolate().main_thread()`. These calls used to be just `isolate`, quite a bit less cumbersome. I was thinking of a helper on Deserializer to wrap the 2 calls, maybe called isolate() / main_isolate() / main_thread_isolate() or something.",
+      "parentUuid": "2e4f0e2c_16b47a90",
+      "revId": "3e0b7c79f420cc5b579fe6ab736d07487a9627a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c8ae65a_89b0627c",
         "filename": "src/snapshot/deserializer.h",
         "patchSetId": 10
@@ -193,6 +211,24 @@
       "revId": "3e0b7c79f420cc5b579fe6ab736d07487a9627a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd49bb07_b5a47200",
+        "filename": "src/snapshot/object-deserializer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-13T05:32:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "59b22fb2_ab4596bc",
+      "revId": "3e0b7c79f420cc5b579fe6ab736d07487a9627a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
