@@ -17,6 +17,7 @@
 #include "src/execution/protectors-inl.h"
 #include "src/execution/runtime-profiler.h"
 #include "src/handles/handles-inl.h"
+#include "src/heap/heap-inl.h"
 #include "src/ic/call-optimization.h"
 #include "src/ic/handler-configuration-inl.h"
 #include "src/ic/ic-inl.h"
@@ -1810,14 +1811,25 @@ MaybeObjectHandle StoreIC::ComputeHandler(LookupIterator* lookup) {
 
 void KeyedStoreIC::UpdateStoreElement(Handle<Map> receiver_map,
                                       KeyedAccessStoreMode store_mode,
-                                      Handle<Map> new_receiver_map) {
+                                      Handle<Map> new_receiver_map,
+                                      Handle<JSObject> receiver) {
   std::vector<MapAndHandler> target_maps_and_handlers;
   nexus()->ExtractMapsAndHandlers(&target_maps_and_handlers, true);
   if (target_maps_and_handlers.empty()) {
     Handle<Map> monomorphic_map = receiver_map;
     // If we transitioned to a map that is a more general map than incoming
-    // then use the new map.
+    // then store both maps if no AllocationMemento, else use the new map.
     if (IsTransitionOfMonomorphicTarget(*receiver_map, *new_receiver_map)) {
+      if (receiver->GetHeap()
+              ->FindAllocationMemento<Heap::kForRuntime>(*new_receiver_map,
+                                                         *receiver)
+              .is_null()) {
+        AddOneReceiverMapIfMissing(&target_maps_and_handlers, receiver_map);
+        AddOneReceiverMapIfMissing(&target_maps_and_handlers, new_receiver_map);
+        StoreElementPolymorphicHandlers(&target_maps_and_handlers, store_mode);
+        ConfigureVectorState(Handle<Name>(), target_maps_and_handlers);
+        return;
+      }
       monomorphic_map = new_receiver_map;
     }
     Handle<Object> handler = StoreElementHandler(monomorphic_map, store_mode);
@@ -2185,9 +2197,9 @@ MaybeHandle<Object> KeyedStoreIC::Store(Handle<Object> object,
           // prototype chain does have dictionary elements. This ensures that
           // other non-dictionary receivers in the polymorphic case benefit
           // from fast path keyed stores.
-          Handle<HeapObject> receiver = Handle<HeapObject>::cast(object);
+          Handle<JSObject> receiver = Handle<JSObject>::cast(object);
           UpdateStoreElement(old_receiver_map, store_mode,
-                             handle(receiver->map(), isolate()));
+                             handle(receiver->map(), isolate()), receiver);
         } else {
           set_slow_stub_reason("prototype with potentially read-only elements");
         }
@@ -2247,7 +2259,7 @@ void StoreInArrayLiteralIC::Store(Handle<JSArray> array, Handle<Object> index,
   if (index->IsSmi()) {
     DCHECK(!old_array_map->is_abandoned_prototype_map());
     UpdateStoreElement(old_array_map, store_mode,
-                       handle(array->map(), isolate()));
+                       handle(array->map(), isolate()), array);
   } else {
     set_slow_stub_reason("index out of Smi range");
   }
