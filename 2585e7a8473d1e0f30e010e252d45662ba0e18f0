@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab6d440b_fb612bd7",
+        "filename": "src/heap/cppgc/visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-13T09:56:18Z",
+      "side": 1,
+      "message": "What is the plan for this part?\nI assume Visitor shouldn\u0027t access HoH directly, so should this be a virtual call that MarkingVisitor ovverrides?",
+      "range": {
+        "startLine": 10,
+        "startChar": 14,
+        "endLine": 10,
+        "endChar": 42
+      },
+      "revId": "2585e7a8473d1e0f30e010e252d45662ba0e18f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
