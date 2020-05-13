@@ -22,6 +22,30 @@
       "revId": "2585e7a8473d1e0f30e010e252d45662ba0e18f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f828a97_1aec2a32",
+        "filename": "src/heap/cppgc/visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-13T10:14:29Z",
+      "side": 1,
+      "message": "The plan is in the TODO.\n\nThe marking visitor checks the construction state for the regular visit because we have a concept that could lead us there. For this dispatch, we do not offer anything that could lead us here because we cannot dispatch Trace() during in construction objects (because of C++ semantics), so I think the check makes sense on this level.\n\nI don\u0027t think we should introduce a virtual call for the dispatch if it\u0027s merely for the CHECK. Also the Visit dispatch would hav different semantics because in contrast to all other Visit methods we cannot assume that TraceDescriptor::base_object_payload points to the start where we can find a header.",
+      "parentUuid": "ab6d440b_fb612bd7",
+      "range": {
+        "startLine": 10,
+        "startChar": 14,
+        "endLine": 10,
+        "endChar": 42
+      },
+      "revId": "2585e7a8473d1e0f30e010e252d45662ba0e18f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
