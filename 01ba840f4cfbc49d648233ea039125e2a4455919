@@ -22,6 +22,30 @@
       "revId": "01ba840f4cfbc49d648233ea039125e2a4455919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a5ff782_361922e8",
+        "filename": "src/builtins/function.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-13T21:33:58Z",
+      "side": 1,
+      "message": "I think we could give the Cast overload in cast.tq:92 the following default implementation:\n\n macro Cast\u003cA: type extends Object\u003e(o: MaybeObject): A labels CastError {\n   typeswitch(o) {\n     case (WeakHeapObject): { goto CastError; }\n     case (o: Object): { return Cast\u003cA\u003e(o) otherwise CastError; }\n   }\n }\n\nThen you should be able to write:\n\n Cast\u003cAccessorInfo\u003e(descriptor.value) otherwise goto Slow;",
+      "parentUuid": "47e748c8_a4278e4c",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "01ba840f4cfbc49d648233ea039125e2a4455919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
