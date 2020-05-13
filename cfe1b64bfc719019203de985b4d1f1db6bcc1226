@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a64fa53_66642e15",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-05-13T06:02:53Z",
+      "side": 1,
+      "message": "GetStackScopeObject has the same code, so I assume it should be added there as well.",
+      "revId": "cfe1b64bfc719019203de985b4d1f1db6bcc1226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
