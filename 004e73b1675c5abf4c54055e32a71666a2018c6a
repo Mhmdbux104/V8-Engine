@@ -16,6 +16,24 @@
       "revId": "004e73b1675c5abf4c54055e32a71666a2018c6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e57661e3_2f00bd67",
+        "filename": "src/snapshot/object-deserializer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-05-13T13:03:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79735c51_7bb835a5",
+      "revId": "004e73b1675c5abf4c54055e32a71666a2018c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
