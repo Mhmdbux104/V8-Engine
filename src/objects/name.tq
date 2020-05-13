@@ -31,3 +31,5 @@ type PrivateSymbol extends Symbol;
 
 const kNameEmptyHashField:
     constexpr uint32 generates 'Name::kEmptyHashField';
+const kNameDoesNotContainCachedArrayIndexMask: constexpr uint32
+    generates 'Name::kDoesNotContainCachedArrayIndexMask';
