@@ -45,6 +45,30 @@
       "revId": "9d8bc228c19bf3d38124269f536c0c626ca9581e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd33b29f_7edec716",
+        "filename": "src/objects/name.tq",
+        "patchSetId": 22
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-13T14:39:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9e381c8_9dcacae6",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "9d8bc228c19bf3d38124269f536c0c626ca9581e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
