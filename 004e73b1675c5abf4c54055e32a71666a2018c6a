@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79735c51_7bb835a5",
+        "filename": "src/snapshot/object-deserializer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-13T12:51:37Z",
+      "side": 1,
+      "message": "unused?",
+      "revId": "004e73b1675c5abf4c54055e32a71666a2018c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
