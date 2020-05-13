@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "6eb5411a_9277ce9d",
+        "filename": "src/heap/cppgc/gc-info-table.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-13T07:04:18Z",
+      "side": 1,
+      "message": "Thanks for clarifying!",
+      "parentUuid": "42f52078_e0dd4eba",
+      "revId": "b8923be5a9a789d029e47e5ed304e476691c7e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf4454b4_d5109bb0",
         "filename": "src/heap/cppgc/heap.cc",
         "patchSetId": 5
