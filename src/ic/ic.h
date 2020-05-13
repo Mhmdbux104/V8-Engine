@@ -308,7 +308,7 @@ class KeyedStoreIC : public StoreIC {
  protected:
   void UpdateStoreElement(Handle<Map> receiver_map,
                           KeyedAccessStoreMode store_mode,
-                          Handle<Map> new_receiver_map);
+                          Handle<HeapObject> new_receiver);
 
  private:
   Handle<Map> ComputeTransitionedMap(Handle<Map> map,
