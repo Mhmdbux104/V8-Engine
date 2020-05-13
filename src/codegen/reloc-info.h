@@ -107,6 +107,7 @@ class RelocInfo {
   RelocInfo(Address pc, Mode rmode, intptr_t data, Code host,
             Address constant_pool = kNullAddress)
       : pc_(pc),
+        writable_pc_(pc),
         rmode_(rmode),
         data_(data),
         host_(host),
@@ -193,6 +194,7 @@ class RelocInfo {
 
   // Accessors
   Address pc() const { return pc_; }
+  Address writable_pc() const { return writable_pc_; }
   Mode rmode() const { return rmode_; }
   intptr_t data() const { return data_; }
   Code host() const { return host_; }
@@ -349,6 +351,11 @@ class RelocInfo {
   // On ARM/ARM64, note that pc_ is the address of the instruction referencing
   // the constant pool and not the address of the constant pool entry.
   Address pc_;
+  // For Wasm, we use a dual view of memory (RX and RW). When a single view of
+  // memory is used, pc_ == writable_pc_. The two different views only need to
+  // be used when we use RelocInfo to patch code and not, for example, for
+  // disassembling, when writable_pc_ would not be used.
+  Address writable_pc_;
   Mode rmode_;
   intptr_t data_ = 0;
   Code host_;
@@ -415,9 +422,11 @@ class V8_EXPORT_PRIVATE RelocIterator : public Malloced {
   explicit RelocIterator(const CodeDesc& desc, int mode_mask = -1);
   explicit RelocIterator(const CodeReference code_reference,
                          int mode_mask = -1);
-  explicit RelocIterator(Vector<byte> instructions,
+  explicit RelocIterator(Address rw_instructions, Address rx_instructions,
                          Vector<const byte> reloc_info, Address const_pool,
                          int mode_mask = -1);
+  explicit RelocIterator(Address instructions, Vector<const byte> reloc_info,
+                         Address const_pool, int mode_mask = -1);
   RelocIterator(RelocIterator&&) V8_NOEXCEPT = default;
 
   // Iteration
@@ -432,7 +441,8 @@ class V8_EXPORT_PRIVATE RelocIterator : public Malloced {
 
  private:
   RelocIterator(Code host, Address pc, Address constant_pool, const byte* pos,
-                const byte* end, int mode_mask);
+                const byte* end, int mode_mask,
+                Address writable_pc = kNullAddress);
 
   // Advance* moves the position before/after reading.
   // *Read* reads from current byte(s) into rinfo_.

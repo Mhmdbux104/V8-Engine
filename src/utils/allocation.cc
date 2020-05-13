@@ -4,7 +4,12 @@
 
 #include "src/utils/allocation.h"
 
+#include <linux/memfd.h>
 #include <stdlib.h>  // For free, malloc.
+#include <sys/mman.h>
+#include <sys/syscall.h>
+#include <unistd.h>
+
 #include "src/base/bits.h"
 #include "src/base/lazy-instance.h"
 #include "src/base/logging.h"
@@ -14,6 +19,7 @@
 #include "src/init/v8.h"
 #include "src/sanitizer/lsan-page-allocator.h"
 #include "src/utils/memcopy.h"
+#include "src/utils/utils.h"
 #include "src/utils/vector.h"
 
 #if V8_LIBC_BIONIC
@@ -274,6 +280,68 @@ void VirtualMemory::Free() {
   // ReleasePages may leave size at only commit granularity. Align it here.
   CHECK(FreePages(page_allocator, reinterpret_cast<void*>(region.begin()),
                   RoundUp(region.size(), page_allocator->AllocatePageSize())));
+}
+
+DualMappedMemory::DualMappedMemory() = default;
+
+DualMappedMemory::DualMappedMemory(v8::PageAllocator* page_allocator,
+                                   size_t size, void* rx_hint)
+    : page_allocator_(page_allocator) {
+  DCHECK_EQ(rx_hint,
+            AlignedAddress(rx_hint, page_allocator_->AllocatePageSize()));
+  DCHECK_NOT_NULL(page_allocator);
+  DCHECK(IsAligned(size, page_allocator_->CommitPageSize()));
+
+  // TODO(georgia): This all needs to be in per-platform code.
+  long ret;  // NOLINT(runtime/int)
+  ret = syscall(__NR_memfd_create, "v8-exec-mem", MFD_ALLOW_SEALING);
+  CHECK(is_int32(ret));
+  int fd = static_cast<int>(ret);
+  CHECK_GE(fd, 0);
+
+  int result = ftruncate(fd, size);
+  CHECK_EQ(0, result);
+
+  // PROT_NONE: Do not commit eagerly.
+  void* rx_mapping =
+      mmap(rx_hint, size, PROT_NONE, MAP_SHARED | MAP_NORESERVE, fd, 0);
+
+  // Use a random address as a hint for the RW mapping, to make it more
+  // unpredictable.
+  void* rw_hint = page_allocator->GetRandomMmapAddr();
+  // PROT_NONE: Do not commit eagerly.
+  void* rw_mapping =
+      mmap(rw_hint, size, PROT_NONE, MAP_SHARED | MAP_NORESERVE, fd, 0);
+
+  result = close(fd);
+  CHECK_EQ(0, result);
+
+  rw_region_ = base::AddressRegion(reinterpret_cast<Address>(rw_mapping), size);
+  rx_region_ = base::AddressRegion(reinterpret_cast<Address>(rx_mapping), size);
+  DCHECK(IsReserved());
+}
+
+DualMappedMemory::~DualMappedMemory() {
+  if (IsReserved()) {
+    Free();
+  }
+}
+
+void DualMappedMemory::Reset() {
+  page_allocator_ = nullptr;
+  rw_region_ = base::AddressRegion();
+  rx_region_ = base::AddressRegion();
+}
+
+void DualMappedMemory::Free() {
+  DCHECK(IsReserved());
+  size_t size = this->size();
+  DCHECK(IsAligned(size, page_allocator_->CommitPageSize()));
+  int ret = munmap(reinterpret_cast<void*>(rw_region_.begin()), size);
+  CHECK_EQ(ret, 0);
+  ret = munmap(reinterpret_cast<void*>(rx_region_.begin()), size);
+  CHECK_EQ(ret, 0);
+  Reset();
 }
 
 }  // namespace internal

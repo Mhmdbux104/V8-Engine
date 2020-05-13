@@ -239,6 +239,108 @@ class VirtualMemory final {
   DISALLOW_COPY_AND_ASSIGN(VirtualMemory);
 };
 
+// Represents and controls an area of reserved memory that has two mappings:
+// one for execution and one for modification.
+class DualMappedMemory final {
+ public:
+  // Empty DualMappedMemory object, controlling no reserved memory.
+  V8_EXPORT_PRIVATE DualMappedMemory();
+
+  // Reserves two mappings of virtual memory both pointing to the same physical
+  // memory of the given size that is rounded up to the |page_allocator|'s
+  // allocate page size. The |size| must be aligned with |page_allocator|'s
+  // commit page size.  {rx_hint} is used as a hint for the view that is meant
+  // to be executable, whereas a random address is picked as a hint for the
+  // writable view.
+  V8_EXPORT_PRIVATE DualMappedMemory(v8::PageAllocator* page_allocator,
+                                     size_t size, void* rx_hint);
+
+  // Releases the reserved memory, if any, controlled by this DualMappedMemory
+  // object.
+  V8_EXPORT_PRIVATE ~DualMappedMemory();
+
+  // Move constructor.
+  DualMappedMemory(DualMappedMemory&& other) V8_NOEXCEPT {
+    *this = std::move(other);
+  }
+
+  // Move assignment operator.
+  DualMappedMemory& operator=(DualMappedMemory&& other) V8_NOEXCEPT {
+    DCHECK(!IsReserved());
+    page_allocator_ = other.page_allocator_;
+    rw_region_ = other.rw_region_;
+    rx_region_ = other.rx_region_;
+    other.Reset();
+    return *this;
+  }
+
+  // Returns whether the memory has been reserved.
+  bool IsReserved() const {
+    DCHECK_IMPLIES(rw_region_.begin() != kNullAddress,
+                   rx_region_.begin() != kNullAddress);
+    return rw_region_.begin() != kNullAddress;
+  }
+
+  // Initialize or reset an embedded DualMappedMemory object to an empty
+  // region, so that it cannot be used.
+  V8_EXPORT_PRIVATE void Reset();
+
+  v8::PageAllocator* page_allocator() { return page_allocator_; }
+
+  // TODO(georgia): A class/struct that represents an address region with a
+  // dual mapping would probably be useful here and in WasmCodeManager.
+  base::AddressRegion rx_region() const { return rx_region_; }
+  base::AddressRegion rw_region() const { return rw_region_; }
+
+  // Returns the start address of the reserved memory.
+  Address rx_address() const {
+    DCHECK(IsReserved());
+    return rx_region_.begin();
+  }
+
+  Address rw_address() const {
+    DCHECK(IsReserved());
+    return rw_region_.begin();
+  }
+
+  Address rx_end() const {
+    DCHECK(IsReserved());
+    return rx_region_.end();
+  }
+
+  Address rw_end() const {
+    DCHECK(IsReserved());
+    return rw_region_.end();
+  }
+
+  Address RXAddressFromRWAddress(Address rw_addr) const {
+    DCHECK(rw_region_.contains(rw_addr));
+    size_t index = reinterpret_cast<size_t>(rw_addr - rw_region_.begin());
+    Address ret = rx_region_.begin() + index;
+    return ret;
+  }
+
+  // Returns the size of the reserved memory. The returned value is only
+  // meaningful when IsReserved() returns true.
+  // If the memory was reserved with an alignment, this size may be larger
+  // than the requested size.
+  size_t size() const {
+    DCHECK_EQ(rw_region_.size(), rx_region_.size());
+    return rw_region_.size();
+  }
+
+  // Frees all memory.
+  V8_EXPORT_PRIVATE void Free();
+
+ private:
+  // Page allocator that controls the virtual memory.
+  v8::PageAllocator* page_allocator_ = nullptr;
+  base::AddressRegion rx_region_;
+  base::AddressRegion rw_region_;
+
+  DISALLOW_COPY_AND_ASSIGN(DualMappedMemory);
+};
+
 }  // namespace internal
 }  // namespace v8
 

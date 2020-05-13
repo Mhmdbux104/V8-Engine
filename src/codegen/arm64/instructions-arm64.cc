@@ -252,9 +252,13 @@ void Instruction::SetPCRelImmTarget(const AssemblerOptions& options,
 }
 
 void Instruction::SetBranchImmTarget(Instruction* target) {
-  DCHECK(IsAligned(DistanceTo(target), kInstrSize));
-  DCHECK(IsValidImmPCOffset(BranchType(), DistanceTo(target)));
-  int offset = static_cast<int>(DistanceTo(target) >> kInstrSizeLog2);
+  SetBranchImmDistance(DistanceTo(target));
+}
+
+void Instruction::SetBranchImmDistance(ptrdiff_t target_distance) {
+  DCHECK(IsAligned(target_distance, kInstrSize));
+  DCHECK(IsValidImmPCOffset(BranchType(), target_distance));
+  int offset = static_cast<int>(target_distance >> kInstrSizeLog2);
   Instr branch_imm = 0;
   uint32_t imm_mask = 0;
   switch (BranchType()) {

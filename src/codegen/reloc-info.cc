@@ -182,10 +182,16 @@ inline RelocInfo::Mode RelocIterator::GetMode() {
 }
 
 inline void RelocIterator::ReadShortTaggedPC() {
-  rinfo_.pc_ += *pos_ >> kTagBits;
+  byte offset = *pos_ >> kTagBits;
+  rinfo_.pc_ += offset;
+  rinfo_.writable_pc_ += offset;
 }
 
-inline void RelocIterator::AdvanceReadPC() { rinfo_.pc_ += *--pos_; }
+inline void RelocIterator::AdvanceReadPC() {
+  byte offset = *--pos_;
+  rinfo_.pc_ += offset;
+  rinfo_.writable_pc_ += offset;
+}
 
 void RelocIterator::AdvanceReadInt() {
   int x = 0;
@@ -215,7 +221,9 @@ void RelocIterator::AdvanceReadLongPCJump() {
   }
   // The least significant kSmallPCDeltaBits bits will be added
   // later.
-  rinfo_.pc_ += pc_jump << kSmallPCDeltaBits;
+  uint32_t offset = pc_jump << kSmallPCDeltaBits;
+  rinfo_.pc_ += offset;
+  rinfo_.writable_pc_ += offset;
 }
 
 inline void RelocIterator::ReadShortData() {
@@ -301,20 +309,29 @@ RelocIterator::RelocIterator(const CodeDesc& desc, int mode_mask)
                     desc.buffer + desc.buffer_size - desc.reloc_size,
                     mode_mask) {}
 
-RelocIterator::RelocIterator(Vector<byte> instructions,
+RelocIterator::RelocIterator(Address rw_instructions, Address rx_instructions,
                              Vector<const byte> reloc_info, Address const_pool,
                              int mode_mask)
-    : RelocIterator(Code(), reinterpret_cast<Address>(instructions.begin()),
-                    const_pool, reloc_info.begin() + reloc_info.size(),
-                    reloc_info.begin(), mode_mask) {}
+    : RelocIterator(Code(), rx_instructions, const_pool,
+                    reloc_info.begin() + reloc_info.size(), reloc_info.begin(),
+                    mode_mask, rw_instructions) {}
+
+RelocIterator::RelocIterator(Address instructions,
+                             Vector<const byte> reloc_info, Address const_pool,
+                             int mode_mask)
+    : RelocIterator(Code(), instructions, const_pool,
+                    reloc_info.begin() + reloc_info.size(), reloc_info.begin(),
+                    mode_mask) {}
 
 RelocIterator::RelocIterator(Code host, Address pc, Address constant_pool,
-                             const byte* pos, const byte* end, int mode_mask)
+                             const byte* pos, const byte* end, int mode_mask,
+                             Address writable_pc)
     : pos_(pos), end_(end), mode_mask_(mode_mask) {
   // Relocation info is read backwards.
   DCHECK_GE(pos_, end_);
   rinfo_.host_ = host;
   rinfo_.pc_ = pc;
+  rinfo_.writable_pc_ = writable_pc == kNullAddress ? pc : writable_pc;
   rinfo_.constant_pool_ = constant_pool;
   if (mode_mask_ == 0) pos_ = end_;
   next();
@@ -335,6 +352,9 @@ bool RelocInfo::OffHeapTargetIsCodedSpecially() {
 #endif
 }
 
+// TODO(georgia): Here and in the architecture-specific code, I haven't
+// updated all RelocInfo methods, just the ones used by Wasm at the moment.
+// For robustness, they'd all have to be updated.
 Address RelocInfo::wasm_call_address() const {
   DCHECK_EQ(rmode_, WASM_CALL);
   return Assembler::target_address_at(pc_, constant_pool_);
@@ -343,7 +363,7 @@ Address RelocInfo::wasm_call_address() const {
 void RelocInfo::set_wasm_call_address(Address address,
                                       ICacheFlushMode icache_flush_mode) {
   DCHECK_EQ(rmode_, WASM_CALL);
-  Assembler::set_target_address_at(pc_, constant_pool_, address,
+  Assembler::set_target_address_at(writable_pc_, pc_, constant_pool_, address,
                                    icache_flush_mode);
 }
 
@@ -355,7 +375,7 @@ Address RelocInfo::wasm_stub_call_address() const {
 void RelocInfo::set_wasm_stub_call_address(Address address,
                                            ICacheFlushMode icache_flush_mode) {
   DCHECK_EQ(rmode_, WASM_STUB_CALL);
-  Assembler::set_target_address_at(pc_, constant_pool_, address,
+  Assembler::set_target_address_at(writable_pc_, pc_, constant_pool_, address,
                                    icache_flush_mode);
 }
 
@@ -364,7 +384,7 @@ void RelocInfo::set_target_address(Address target,
                                    ICacheFlushMode icache_flush_mode) {
   DCHECK(IsCodeTargetMode(rmode_) || IsRuntimeEntry(rmode_) ||
          IsWasmCall(rmode_));
-  Assembler::set_target_address_at(pc_, constant_pool_, target,
+  Assembler::set_target_address_at(writable_pc_, pc_, constant_pool_, target,
                                    icache_flush_mode);
   if (write_barrier_mode == UPDATE_WRITE_BARRIER && !host().is_null() &&
       IsCodeTargetMode(rmode_) && !FLAG_disable_write_barriers) {

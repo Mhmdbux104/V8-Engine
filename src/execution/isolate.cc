@@ -1679,8 +1679,9 @@ Object Isolate::UnwindAndFindHandler() {
         // again. It was cleared above assuming the frame would be unwound.
         trap_handler::SetThreadInWasm();
 
-        return FoundHandler(Context(), wasm_code->instruction_start(), offset,
-                            wasm_code->constant_pool(), return_sp, frame->fp());
+        return FoundHandler(Context(), wasm_code->rx_instruction_start(),
+                            offset, wasm_code->constant_pool(), return_sp,
+                            frame->fp());
       }
 
       case StackFrame::WASM_COMPILE_LAZY: {

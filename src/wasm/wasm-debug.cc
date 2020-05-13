@@ -290,7 +290,7 @@ Address FindNewPC(WasmCode* wasm_code, int byte_offset,
   if (return_location == kAfterBreakpoint) {
     while (!it.is_statement()) it.Advance();
     DCHECK_EQ(byte_offset, it.source_position().ScriptOffset());
-    return wasm_code->instruction_start() + it.code_offset();
+    return wasm_code->rx_instruction_start() + it.code_offset();
   }
 
   DCHECK_EQ(kAfterWasmCall, return_location);
@@ -299,7 +299,7 @@ Address FindNewPC(WasmCode* wasm_code, int byte_offset,
     code_offset = it.code_offset();
     it.Advance();
   } while (!it.done() && it.source_position().ScriptOffset() == byte_offset);
-  return wasm_code->instruction_start() + code_offset;
+  return wasm_code->rx_instruction_start() + code_offset;
 }
 
 }  // namespace
@@ -401,7 +401,7 @@ class DebugInfoImpl {
     auto* module = native_module_->module();
     auto* function = &module->functions[code->index()];
     auto* debug_side_table = GetDebugSideTable(code, isolate->allocator());
-    int pc_offset = static_cast<int>(pc - code->instruction_start());
+    int pc_offset = static_cast<int>(pc - code->rx_instruction_start());
     auto* debug_side_table_entry = debug_side_table->GetEntry(pc_offset);
     DCHECK_NOT_NULL(debug_side_table_entry);
 
@@ -451,7 +451,7 @@ class DebugInfoImpl {
     if (!code->is_liftoff()) return stack_scope_obj;
 
     auto* debug_side_table = GetDebugSideTable(code, isolate->allocator());
-    int pc_offset = static_cast<int>(pc - code->instruction_start());
+    int pc_offset = static_cast<int>(pc - code->rx_instruction_start());
     auto* debug_side_table_entry = debug_side_table->GetEntry(pc_offset);
     DCHECK_NOT_NULL(debug_side_table_entry);
 
@@ -637,7 +637,7 @@ class DebugInfoImpl {
     FrameInspectionScope(DebugInfoImpl* debug_info, Isolate* isolate,
                          Address pc)
         : code(isolate->wasm_engine()->code_manager()->LookupCode(pc)),
-          pc_offset(static_cast<int>(pc - code->instruction_start())),
+          pc_offset(static_cast<int>(pc - code->rx_instruction_start())),
           debug_side_table(code->is_liftoff() ? debug_info->GetDebugSideTable(
                                                     code, isolate->allocator())
                                               : nullptr),

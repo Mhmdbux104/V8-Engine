@@ -3982,7 +3982,7 @@ class ThreadImpl {
       }
     }
 
-    Address call_target = code->instruction_start();
+    Address call_target = code->rx_instruction_start();
     Execution::CallWasm(isolate, wasm_entry, call_target, object_ref,
                         packer.argv());
     TRACE("  => External wasm function returned%s\n",
@@ -4045,7 +4045,7 @@ class ThreadImpl {
 
       return native_module->GetCode(func_index);
     }
-    DCHECK_EQ(code->instruction_start(), target);
+    DCHECK_EQ(code->rx_instruction_start(), target);
     return code;
   }
 

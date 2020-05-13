@@ -251,8 +251,8 @@ void PerfJitLogger::LogRecordedBuffer(const wasm::WasmCode* code,
     LogWriteDebugInfo(code);
   }
 
-  WriteJitCodeLoadEntry(code->instructions().begin(),
-                        code->instructions().length(), name, length);
+  WriteJitCodeLoadEntry(reinterpret_cast<byte*>(code->rx_instruction_start()),
+                        code->instruction_size(), name, length);
 }
 
 void PerfJitLogger::WriteJitCodeLoadEntry(const uint8_t* code_pointer,
@@ -423,8 +423,7 @@ void PerfJitLogger::LogWriteDebugInfo(const wasm::WasmCode* code) {
 
   debug_info.event_ = PerfJitCodeLoad::kDebugInfo;
   debug_info.time_stamp_ = GetTimestamp();
-  debug_info.address_ =
-      reinterpret_cast<uintptr_t>(code->instructions().begin());
+  debug_info.address_ = code->rx_instruction_start();
   debug_info.entry_count_ = entry_count;
 
   size += sizeof(debug_info);
@@ -435,8 +434,7 @@ void PerfJitLogger::LogWriteDebugInfo(const wasm::WasmCode* code) {
   debug_info.size_ = size + padding;
   LogWriteBytes(reinterpret_cast<const char*>(&debug_info), sizeof(debug_info));
 
-  uintptr_t code_begin =
-      reinterpret_cast<uintptr_t>(code->instructions().begin());
+  uintptr_t code_begin = code->rx_instruction_start();
 
   for (SourcePositionTableIterator iterator(code->source_positions());
        !iterator.done(); iterator.Advance()) {

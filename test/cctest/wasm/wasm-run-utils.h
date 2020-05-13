@@ -218,8 +218,6 @@ class TestingModuleBuilder {
     return reinterpret_cast<Address>(globals_data_);
   }
 
-  void SetExecutable() { native_module_->SetExecutable(true); }
-
   void TierDown() {
     native_module_->TierDown(isolate_);
     execution_tier_ = ExecutionTier::kLiftoff;
@@ -282,7 +280,7 @@ class WasmFunctionWrapper : private compiler::GraphAndBuilders {
   }
 
   void SetInnerCode(WasmCode* code) {
-    intptr_t address = static_cast<intptr_t>(code->instruction_start());
+    intptr_t address = static_cast<intptr_t>(code->rx_instruction_start());
     compiler::NodeProperties::ChangeOp(
         inner_code_node_,
         common()->ExternalConstant(ExternalReference::FromRawAddress(address)));
@@ -489,7 +487,6 @@ class WasmRunner : public WasmRunnerBase {
 
     wrapper_.SetInnerCode(builder_.GetFunctionCode(main_fn_index_));
     wrapper_.SetInstance(builder_.instance_object());
-    builder_.SetExecutable();
     Handle<Code> wrapper_code = wrapper_.GetWrapperCode();
     compiler::CodeRunner<int32_t> runner(CcTest::InitIsolateOnce(),
                                          wrapper_code, wrapper_.signature());

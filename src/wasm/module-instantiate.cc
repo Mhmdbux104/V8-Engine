@@ -481,8 +481,6 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
     instance->set_indirect_function_tables(*tables);
   }
 
-  NativeModuleModificationScope native_modification_scope(native_module);
-
   //--------------------------------------------------------------------------
   // Process the imports for the module.
   //--------------------------------------------------------------------------
@@ -918,7 +916,7 @@ bool InstanceBuilder::ProcessImportedFunction(
       WasmCode* wasm_code = compiler::CompileWasmCapiCallWrapper(
           isolate_->wasm_engine(), native_module, expected_sig, host_address);
       isolate_->counters()->wasm_generated_code_size()->Increment(
-          wasm_code->instructions().length());
+          wasm_code->instruction_size());
       isolate_->counters()->wasm_reloc_size()->Increment(
           wasm_code->reloc_info().length());
 
@@ -942,7 +940,7 @@ bool InstanceBuilder::ProcessImportedFunction(
         // Wasm math intrinsics are compiled as regular Wasm functions.
         DCHECK(kind >= compiler::WasmImportCallKind::kFirstMathIntrinsic &&
                kind <= compiler::WasmImportCallKind::kLastMathIntrinsic);
-        entry.SetWasmToWasm(*instance, wasm_code->instruction_start());
+        entry.SetWasmToWasm(*instance, wasm_code->rx_instruction_start());
       }
       break;
     }
