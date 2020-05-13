@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "f965968f_3aa9b304",
+        "filename": "src/objects/map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-13T21:19:32Z",
+      "side": 1,
+      "message": "Does this mean we can also now remove the `weak` keyword from the Torque language?",
+      "revId": "b76465fad21b11b2a3e7b59b99c96761b21e552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f8c4db8_6b90ea36",
         "filename": "src/objects/objects-body-descriptors-inl.h",
         "patchSetId": 2

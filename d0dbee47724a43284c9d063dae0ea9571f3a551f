@@ -16,6 +16,29 @@
       "revId": "d0dbee47724a43284c9d063dae0ea9571f3a551f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "144cf0aa_067e6743",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3157,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-13T21:19:32Z",
+      "side": 0,
+      "message": "Looks like you could remove ClassifyContents too while you\u0027re at it.",
+      "range": {
+        "startLine": 3157,
+        "startChar": 44,
+        "endLine": 3157,
+        "endChar": 60
+      },
+      "revId": "d0dbee47724a43284c9d063dae0ea9571f3a551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
