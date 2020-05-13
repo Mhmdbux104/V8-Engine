@@ -445,6 +445,24 @@
       "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f51446b_4c33bf52",
+        "filename": "test/inspector/debugger/wasm-inspect-many-registers.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-13T18:02:37Z",
+      "side": 1,
+      "message": "I see. I think your suggestion is still slightly better than the existing code, since it avoids listing the supported types.",
+      "parentUuid": "cb89d7c8_ffb92239",
+      "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
