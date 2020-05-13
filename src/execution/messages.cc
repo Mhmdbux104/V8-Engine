@@ -878,6 +878,11 @@ MaybeHandle<Object> ErrorUtils::FormatStackTrace(Isolate* isolate,
 
   wasm::WasmCodeRefScope wasm_code_ref_scope;
 
+  if (elems->length() == 0) {
+    builder.AppendCString("\n    at <unknown>");
+    return builder.Finish();
+  }
+
   for (int i = 0; i < elems->length(); ++i) {
     builder.AppendCString("\n    at ");
 
