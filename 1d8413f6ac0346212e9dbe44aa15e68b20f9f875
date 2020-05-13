@@ -34,6 +34,74 @@
       "revId": "1d8413f6ac0346212e9dbe44aa15e68b20f9f875",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9807c490_b1824f4c",
+        "filename": "src/snapshot/deserializer-allocator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-13T07:24:11Z",
+      "side": 1,
+      "message": "nit: since this also applies to heap_ let\u0027s just group the two together and have one comment for both.",
+      "revId": "1d8413f6ac0346212e9dbe44aa15e68b20f9f875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5e47a83_32ba54df",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-13T07:24:11Z",
+      "side": 1,
+      "message": "Is there an interesting aspect why this doesn\u0027t happen off-thread / if it happens at some later time? Please add a short comment.",
+      "revId": "1d8413f6ac0346212e9dbe44aa15e68b20f9f875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d173c45_3ee1ddad",
+        "filename": "src/snapshot/object-deserializer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-13T07:24:11Z",
+      "side": 1,
+      "message": "Not related to your CL: we should rename the ObjectDeserializer to something more specific, and FlushICache doesn\u0027t make sense since no Code objects are being deserialized..",
+      "revId": "1d8413f6ac0346212e9dbe44aa15e68b20f9f875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7f0791e_69ea11f2",
+        "filename": "src/snapshot/object-deserializer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-13T07:24:11Z",
+      "side": 1,
+      "message": "Please slightly extend the comment with how this differs from ObjectDeserializer.",
+      "revId": "1d8413f6ac0346212e9dbe44aa15e68b20f9f875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -247,6 +247,24 @@
       "revId": "3e0b7c79f420cc5b579fe6ab736d07487a9627a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04e6787c_a2379472",
+        "filename": "src/snapshot/object-deserializer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-13T07:24:11Z",
+      "side": 1,
+      "message": "Looking at this again, isn\u0027t the off-thread version essentially a subset of ObjectDeserializer, and we could get by with a couple of `if (off_thread)` branches instead of a new class, just like in other serializer classes? Maybe I\u0027m missing something obvious :)",
+      "parentUuid": "fd49bb07_b5a47200",
+      "revId": "3e0b7c79f420cc5b579fe6ab736d07487a9627a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
