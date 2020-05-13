@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3ffbb374_73e08387",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1418217
+      },
+      "writtenOn": "2020-05-13T09:23:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b4cc668_a94cd420",
+      "revId": "bb8273051cc4ce7cb9b686d4133909d2c34a296a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb921dde_67820020",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "bb8273051cc4ce7cb9b686d4133909d2c34a296a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "583d840e_162dd128",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1418217
+      },
+      "writtenOn": "2020-05-13T09:23:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb921dde_67820020",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "bb8273051cc4ce7cb9b686d4133909d2c34a296a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "7aed709c_3b44cbf7",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1716,
+      "author": {
+        "id": 1418217
+      },
+      "writtenOn": "2020-05-13T09:23:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "910341ec_8e25a5e4",
+      "range": {
+        "startLine": 1716,
+        "startChar": 14,
+        "endLine": 1716,
+        "endChar": 31
+      },
+      "revId": "bb8273051cc4ce7cb9b686d4133909d2c34a296a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a2d2f9c_f44d9364",
         "filename": "test/fuzzer/wasm-compile.cc",
         "patchSetId": 1
@@ -85,6 +151,30 @@
       "revId": "bb8273051cc4ce7cb9b686d4133909d2c34a296a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41a091bf_12fb1a34",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1418217
+      },
+      "writtenOn": "2020-05-13T09:23:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a2d2f9c_f44d9364",
+      "range": {
+        "startLine": 368,
+        "startChar": 8,
+        "endLine": 369,
+        "endChar": 32
+      },
+      "revId": "bb8273051cc4ce7cb9b686d4133909d2c34a296a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
