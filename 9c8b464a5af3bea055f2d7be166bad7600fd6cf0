@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0985d614_eeae41ac",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-13T08:24:30Z",
+      "side": 1,
+      "message": "Blink: References (5169 occurrences, 2053 displayed, 3116 not loaded)\n\nIt\u0027s mostly used to directly embed HeapVector and friends without intermediate object.\n\n(We also never had problems with this part here but only with the composite objects in collections.)",
+      "range": {
+        "startLine": 85,
+        "startChar": 7,
+        "endLine": 85,
+        "endChar": 12
+      },
+      "revId": "9c8b464a5af3bea055f2d7be166bad7600fd6cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
