@@ -270,6 +270,12 @@ Address Assembler::runtime_entry_at(Address pc) {
   return ReadUnalignedValue<int32_t>(pc) + options().code_range_start;
 }
 
+void Assembler::get_modrm(byte rex, byte data, int* mod, int* regop, int* rm) {
+  *mod = (data >> 6) & 3;
+  *regop = ((data & 0x38) >> 3) | ((rex & 0x04) != 0 ? 8 : 0);
+  *rm = (data & 7) | ((rex & 0x01) != 0 ? 8 : 0);
+}
+
 // -----------------------------------------------------------------------------
 // Implementation of RelocInfo
 
