@@ -265,6 +265,24 @@
       "revId": "3e0b7c79f420cc5b579fe6ab736d07487a9627a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f450fc7_9cd0b774",
+        "filename": "src/snapshot/object-deserializer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-05-13T12:44:04Z",
+      "side": 1,
+      "message": "It was a bit tough with the handle scope, but done.",
+      "parentUuid": "04e6787c_a2379472",
+      "revId": "3e0b7c79f420cc5b579fe6ab736d07487a9627a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

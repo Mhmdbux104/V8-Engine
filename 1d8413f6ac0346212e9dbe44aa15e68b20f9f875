@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "20b934dd_14f74e73",
+        "filename": "src/snapshot/deserializer-allocator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-05-13T12:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9807c490_b1824f4c",
+      "revId": "1d8413f6ac0346212e9dbe44aa15e68b20f9f875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5e47a83_32ba54df",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 11
@@ -104,6 +122,24 @@
       "revId": "1d8413f6ac0346212e9dbe44aa15e68b20f9f875",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f88e15d1_ce9b4471",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-05-13T12:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5e47a83_32ba54df",
+      "revId": "1d8413f6ac0346212e9dbe44aa15e68b20f9f875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -124,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "de802c8c_64bd3298",
+        "filename": "src/snapshot/object-deserializer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-05-13T12:44:04Z",
+      "side": 1,
+      "message": "I just went ahead and removed FlushICache.",
+      "parentUuid": "6d173c45_3ee1ddad",
+      "revId": "1d8413f6ac0346212e9dbe44aa15e68b20f9f875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7f0791e_69ea11f2",
         "filename": "src/snapshot/object-deserializer.h",
         "patchSetId": 11
@@ -138,6 +192,24 @@
       "revId": "1d8413f6ac0346212e9dbe44aa15e68b20f9f875",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1f24cca_689382f5",
+        "filename": "src/snapshot/object-deserializer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-05-13T12:44:04Z",
+      "side": 1,
+      "message": "No more need.",
+      "parentUuid": "f7f0791e_69ea11f2",
+      "revId": "1d8413f6ac0346212e9dbe44aa15e68b20f9f875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
