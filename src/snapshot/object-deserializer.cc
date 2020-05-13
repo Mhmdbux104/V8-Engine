@@ -32,7 +32,7 @@ ObjectDeserializer::DeserializeSharedFunctionInfo(
 }
 
 MaybeHandle<HeapObject> ObjectDeserializer::Deserialize(Isolate* isolate) {
-  Initialize(isolate);
+  Initialize(LocalIsolateWrapper(isolate));
   if (!allocator()->ReserveSpace()) return MaybeHandle<HeapObject>();
 
   DCHECK(deserializing_user_code());
@@ -114,6 +114,57 @@ void ObjectDeserializer::LinkAllocationSites() {
       site.set_weak_next(heap->allocation_sites_list());
     }
     heap->set_allocation_sites_list(site);
+  }
+}
+
+OffThreadObjectDeserializer::OffThreadObjectDeserializer(
+    const SerializedCodeData* data)
+    : Deserializer(data, true) {}
+
+MaybeHandle<SharedFunctionInfo>
+OffThreadObjectDeserializer::DeserializeSharedFunctionInfo(
+    OffThreadIsolate* isolate, const SerializedCodeData* data,
+    Handle<String> source) {
+  OffThreadObjectDeserializer d(data);
+
+  d.AddAttachedObject(source);
+
+  Handle<HeapObject> result;
+  return d.Deserialize(isolate).ToHandle(&result)
+             ? Handle<SharedFunctionInfo>::cast(result)
+             : MaybeHandle<SharedFunctionInfo>();
+}
+
+MaybeHandle<HeapObject> OffThreadObjectDeserializer::Deserialize(
+    OffThreadIsolate* isolate) {
+  Initialize(LocalIsolateWrapper(isolate));
+  if (!allocator()->ReserveSpace()) return MaybeHandle<HeapObject>();
+
+  DCHECK(deserializing_user_code());
+  OffThreadHandleScope scope(isolate);
+  Handle<HeapObject> result;
+  {
+    DisallowHeapAllocation no_gc;
+    Object root;
+    VisitRootPointer(Root::kStartupObjectCache, nullptr, FullObjectSlot(&root));
+    DeserializeDeferredObjects();
+    result = handle(HeapObject::cast(root), isolate);
+    Rehash();
+  }
+  CommitPostProcessedObjects();
+  return scope.CloseAndEscape(result);
+}
+
+void OffThreadObjectDeserializer::CommitPostProcessedObjects() {
+  CHECK(new_off_heap_array_buffers().empty());
+
+  OffThreadHeap* heap = isolate()->heap();
+  for (Handle<Script> script : new_scripts()) {
+    // Assign a new script id to avoid collision.
+    script->set_id(isolate()->GetNextScriptId());
+    LogScriptEvents(*script);
+    // Add script to list.
+    heap->AddToScriptList(script);
   }
 }
 
