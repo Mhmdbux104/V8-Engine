@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "b16b0d50_020e79bf",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-13T14:07:20Z",
+      "side": 1,
+      "message": "You could just use .ToLocalChecked(), as it seems that you rely on the array being valid anyway (`value.As\u003cv8::Int32\u003e` would crash in a Debug build and behave randomly in a Release build if the value was not a valid Int32).",
+      "range": {
+        "startLine": 46,
+        "startChar": 49,
+        "endLine": 46,
+        "endChar": 55
+      },
+      "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4167543_a6a801fa",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-13T14:07:20Z",
+      "side": 1,
+      "message": "nit: implicit",
+      "range": {
+        "startLine": 53,
+        "startChar": 55,
+        "endLine": 53,
+        "endChar": 62
+      },
+      "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51d4bd4c_07853486",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 6
@@ -13,6 +59,29 @@
       "writtenOn": "2020-05-13T06:23:13Z",
       "side": 1,
       "message": "Can you add a note like \"keep in sync with enum Foo in foo.h\" please?",
+      "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cd8b58d_c19ecac2",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-13T14:07:20Z",
+      "side": 1,
+      "message": "Isn\u0027t wasmValue-\u003ebytes() a v8::Array already? Why is the cast necessary?",
+      "range": {
+        "startLine": 156,
+        "startChar": 52,
+        "endLine": 156,
+        "endChar": 68
+      },
       "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -36,6 +105,24 @@
     },
     {
       "key": {
+        "uuid": "43323123_92ec9a51",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-13T14:07:20Z",
+      "side": 1,
+      "message": "Yes, please use memcpy, either directly:\n\n  int32_t i;\n  memcpy(\u0026i, b, sizeof(i));\n  *result \u003d protocol::FundamentalValue::create(i);\n\nor with the wrapper, which in this case ends up being more verbose:\n\n  *result \u003d protocol::FundamentalValue::create(\n      v8::base::ReadUnalignedValue\u003cint32_t\u003e(\n          reinterpret_cast\u003cv8::internal::Address\u003e(b)));\n\nSame for the i64, f32, f64 cases below.",
+      "parentUuid": "c3958a5f_61b296d1",
+      "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3884b87a_23f0b7c1",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 6
@@ -53,6 +140,52 @@
     },
     {
       "key": {
+        "uuid": "ed707e26_800ecccc",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-13T14:07:20Z",
+      "side": 1,
+      "message": "Same here.\n\nYou could consider moving the extra logic into copyWasmBytes, reducing code duplication at the cost of a bit of binary size:\n\n  template \u003ctypename ResultType\u003e\n  ResultType unpackWasmValue(v8::Local\u003cv8::Context\u003e context,\n                             v8::Local\u003cv8::Array\u003e array) {\n    ResultType result;\n    uint8_t buffer[sizeof(result)];\n    for (int i \u003d 0; i \u003c n; i++) {\n      v8::Local\u003cv8::Value\u003e value \u003d array-\u003eGet(context, i).ToLocalChecked();\n      v8::Local\u003cv8::Int32\u003e i32 \u003d value.As\u003cv8::Int32\u003e();\n      buffer[i] \u003d static_cast\u003cuint8_t\u003e(i32-\u003eValue());\n    }\n    memcpy(\u0026result, buffer, sizeof(result)];\n    return result;\n  }\n\nThen the call sites would become:\n\n  return String16::fromInteger(unpackWasmValue\u003cint32_t\u003e(m_value-\u003ebytes()));",
+      "range": {
+        "startLine": 541,
+        "startChar": 37,
+        "endLine": 541,
+        "endChar": 67
+      },
+      "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9f7c010_ba6b5627",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-13T14:07:20Z",
+      "side": 1,
+      "message": "sizeof(val)",
+      "range": {
+        "startLine": 57,
+        "startChar": 47,
+        "endLine": 57,
+        "endChar": 48
+      },
+      "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2fa27db9_a802f1b6",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 6
@@ -64,6 +197,24 @@
       "writtenOn": "2020-05-13T07:30:40Z",
       "side": 1,
       "message": "Same problem here, unfortunately. You need to memcpy the int32_t into a uint8_t[4] first.",
+      "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0df03cf0_784d0754",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-13T14:07:20Z",
+      "side": 1,
+      "message": "It just so happens that copy_in uses memcpy under the hood, so this should be fine. You could also copy the data directly, to make it clear that it\u0027s well-defined behavior while keeping it very concise:\n\n  memcpy(bytes-\u003eGetDataStartAddress(), \u0026val, sizeof(val));",
+      "parentUuid": "2fa27db9_a802f1b6",
       "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
