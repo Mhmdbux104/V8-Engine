@@ -22,6 +22,30 @@
       "revId": "d39aed0c8a8f2d8de71613d8d693029566ee405d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "515bf870_e0235318",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-05-13T12:11:52Z",
+      "side": 1,
+      "message": "Yes, I think we moved it here because of BasicMemoryChunk.\nOk to leave it here.",
+      "parentUuid": "b3c43269_a846248c",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 53
+      },
+      "revId": "d39aed0c8a8f2d8de71613d8d693029566ee405d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
