@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3c43269_a846248c",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-05-13T11:55:29Z",
+      "side": 1,
+      "message": "Possibly this should go down next to the other slot sets below, but that requires a bit more work to calculate the offset.",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 53
+      },
+      "revId": "d39aed0c8a8f2d8de71613d8d693029566ee405d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
