@@ -2350,7 +2350,7 @@ class LiftoffCompiler {
   }
 
   template <typename EmitFn, typename EmitFnImm>
-  void EmitSimdShiftOp(EmitFn fn, EmitFnImm fnImm) {
+  void EmitSimdShiftOp(EmitFn fn, EmitFnImm fnImm, int32_t lane_width) {
     static constexpr RegClass result_rc = reg_class_for(ValueType::kS128);
 
     LiftoffAssembler::VarState rhs_slot = __ cache_state()->stack_state.back();
@@ -2359,10 +2359,19 @@ class LiftoffCompiler {
       __ cache_state()->stack_state.pop_back();
       int32_t imm = rhs_slot.i32_const();
 
+      int32_t shift = imm & (lane_width - 1);
+
       LiftoffRegister operand = __ PopToRegister();
       LiftoffRegister dst = __ GetUnusedRegister(result_rc, {operand});
 
-      CallEmitFn(fnImm, dst, operand, imm);
+      if (shift) {
+        CallEmitFn(fnImm, dst, operand, imm);
+      } else if (dst != operand) {
+        // If shift is a 0 or a multiple of lane_width, it's a no-op, so only
+        // need to move to dst registers if the registers are different.
+        __ Move(dst, operand, kWasmS128);
+      }
+
       __ PushRegister(kWasmS128, dst);
     } else {
       LiftoffRegister count = __ PopToRegister();
@@ -2502,7 +2511,7 @@ class LiftoffCompiler {
         return EmitUnOp<kS128, kS128>(&LiftoffAssembler::emit_i8x16_neg);
       case wasm::kExprI8x16Shl:
         return EmitSimdShiftOp(&LiftoffAssembler::emit_i8x16_shl,
-                               &LiftoffAssembler::emit_i8x16_shli);
+                               &LiftoffAssembler::emit_i8x16_shli, 8);
       case wasm::kExprI8x16Add:
         return EmitBinOp<kS128, kS128>(&LiftoffAssembler::emit_i8x16_add);
       case wasm::kExprI8x16AddSaturateS:
@@ -2533,7 +2542,7 @@ class LiftoffCompiler {
         return EmitUnOp<kS128, kS128>(&LiftoffAssembler::emit_i16x8_neg);
       case wasm::kExprI16x8Shl:
         return EmitSimdShiftOp(&LiftoffAssembler::emit_i16x8_shl,
-                               &LiftoffAssembler::emit_i16x8_shli);
+                               &LiftoffAssembler::emit_i16x8_shli, 16);
       case wasm::kExprI16x8Add:
         return EmitBinOp<kS128, kS128>(&LiftoffAssembler::emit_i16x8_add);
       case wasm::kExprI16x8AddSaturateS:
@@ -2564,7 +2573,7 @@ class LiftoffCompiler {
         return EmitUnOp<kS128, kS128>(&LiftoffAssembler::emit_i32x4_neg);
       case wasm::kExprI32x4Shl:
         return EmitSimdShiftOp(&LiftoffAssembler::emit_i32x4_shl,
-                               &LiftoffAssembler::emit_i32x4_shli);
+                               &LiftoffAssembler::emit_i32x4_shli, 32);
       case wasm::kExprI32x4Add:
         return EmitBinOp<kS128, kS128>(&LiftoffAssembler::emit_i32x4_add);
       case wasm::kExprI32x4Sub:
@@ -2583,7 +2592,7 @@ class LiftoffCompiler {
         return EmitUnOp<kS128, kS128>(&LiftoffAssembler::emit_i64x2_neg);
       case wasm::kExprI64x2Shl:
         return EmitSimdShiftOp(&LiftoffAssembler::emit_i64x2_shl,
-                               &LiftoffAssembler::emit_i64x2_shli);
+                               &LiftoffAssembler::emit_i64x2_shli, 64);
       case wasm::kExprI64x2Add:
         return EmitBinOp<kS128, kS128>(&LiftoffAssembler::emit_i64x2_add);
       case wasm::kExprI64x2Sub:
