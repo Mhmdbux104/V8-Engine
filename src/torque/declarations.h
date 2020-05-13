@@ -35,13 +35,9 @@ std::vector<T*> FilterDeclarables(const std::vector<Declarable*> list) {
 
 class Declarations {
  public:
-  static std::vector<Declarable*> TryLookup(const QualifiedName& name) {
-    return CurrentScope::Get()->Lookup(name);
-  }
+  static std::vector<Declarable*> TryLookup(const QualifiedName& name);
 
-  static std::vector<Declarable*> TryLookupShallow(const QualifiedName& name) {
-    return CurrentScope::Get()->LookupShallow(name);
-  }
+  static std::vector<Declarable*> TryLookupShallow(const QualifiedName& name);
 
   template <class T>
   static std::vector<T*> TryLookup(const QualifiedName& name) {

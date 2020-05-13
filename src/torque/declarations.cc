@@ -45,6 +45,21 @@ void CheckAlreadyDeclared(const std::string& name, const char* new_type) {
 
 }  // namespace
 
+std::vector<Declarable*> Declarations::TryLookup(const QualifiedName& name) {
+  Scope* scope = CurrentScope::HasScope()
+                     ? CurrentScope::Get()
+                     : GlobalContext::GetDefaultNamespace();
+  return scope->Lookup(name);
+}
+
+std::vector<Declarable*> Declarations::TryLookupShallow(
+    const QualifiedName& name) {
+  Scope* scope = CurrentScope::HasScope()
+                     ? CurrentScope::Get()
+                     : GlobalContext::GetDefaultNamespace();
+  return scope->LookupShallow(name);
+}
+
 std::vector<Declarable*> Declarations::LookupGlobalScope(
     const QualifiedName& name) {
   std::vector<Declarable*> d =
