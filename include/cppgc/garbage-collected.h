@@ -161,7 +161,7 @@ class GarbageCollectedMixin : public internal::GarbageCollectedBase {
   }                                                                          \
                                                                              \
  private:                                                                    \
-  friend class internal::__thisIsHereToForceASemicolonAfterThisMacro
+  static_assert(true, "Force semicolon.")
 
 /**
  * Merge two or more Mixins into one.
@@ -185,7 +185,7 @@ class GarbageCollectedMixin : public internal::GarbageCollectedBase {
   }                                                     \
                                                         \
  private:                                               \
-  friend class internal::__thisIsHereToForceASemicolonAfterThisMacro
+  static_assert(true, "Force semicolon.")
 
 }  // namespace cppgc
 

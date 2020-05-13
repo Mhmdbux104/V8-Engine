@@ -47,7 +47,7 @@ class PrefinalizerRegistration final {
  private:                                                                   \
   CPPGC_NO_UNIQUE_ADDRESS internal::PrefinalizerRegistration<Class>         \
       prefinalizer_dummy_{this};                                            \
-  friend class internal::__thisIsHereToForceASemicolonAfterThisMacro
+  static_assert(true, "Force semicolon.")
 
 }  // namespace cppgc
 
