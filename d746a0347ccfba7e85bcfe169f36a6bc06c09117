@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "559ef9ae_63f95aab",
+        "filename": "src/codegen/x64/interface-descriptors-x64.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-13T14:23:03Z",
+      "side": 0,
+      "message": "I\u0027m assuming Torque will generate the appropriate descriptor.",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 0
+      },
+      "revId": "d746a0347ccfba7e85bcfe169f36a6bc06c09117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b04d55f_bf2d7047",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-13T14:23:03Z",
+      "side": 0,
+      "message": "This assumes the CSA style builtin, so must be removed.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 42
+      },
+      "revId": "d746a0347ccfba7e85bcfe169f36a6bc06c09117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

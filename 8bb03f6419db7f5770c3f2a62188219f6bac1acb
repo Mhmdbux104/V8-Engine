@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9679b4bf_f72bf7a6",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-13T14:23:03Z",
+      "side": 1,
+      "message": "I wrestled with this for a while but couldn\u0027t find a way to express this with Torque. Ideas?",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 0
+      },
+      "revId": "8bb03f6419db7f5770c3f2a62188219f6bac1acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff0072fe_81f40fa5",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-13T14:23:03Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 0
+      },
+      "revId": "8bb03f6419db7f5770c3f2a62188219f6bac1acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

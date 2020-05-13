@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81ac9409_f0c64e92",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 22
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-13T14:23:03Z",
+      "side": 1,
+      "message": "This is the only way I could call macros in the global namespace when the JS builtin has the same name. There must be a better way.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "9d8bc228c19bf3d38124269f536c0c626ca9581e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9e381c8_9dcacae6",
+        "filename": "src/objects/name.tq",
+        "patchSetId": 22
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-13T14:23:03Z",
+      "side": 1,
+      "message": "This is part of my attempt to get at the hash_field bits.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "9d8bc228c19bf3d38124269f536c0c626ca9581e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
