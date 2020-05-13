@@ -22,6 +22,30 @@
       "revId": "fccf0c3a2e11bb549b0d86d4adc83ae13507213c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "646d632c_a1f36999",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2883,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-05-13T07:49:50Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "8cd819e7_d1894f66",
+      "range": {
+        "startLine": 2883,
+        "startChar": 34,
+        "endLine": 2883,
+        "endChar": 56
+      },
+      "revId": "fccf0c3a2e11bb549b0d86d4adc83ae13507213c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
