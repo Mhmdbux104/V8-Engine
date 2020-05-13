@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51d4bd4c_07853486",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-05-13T06:23:13Z",
+      "side": 1,
+      "message": "Can you add a note like \"keep in sync with enum Foo in foo.h\" please?",
+      "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
