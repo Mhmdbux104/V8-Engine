@@ -45,6 +45,30 @@
       "revId": "bc719efccf3c4bd0b95463e4f9ea8a6a0c15be13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44d4bbb3_76b4ec4e",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2020-05-13T06:03:25Z",
+      "side": 1,
+      "message": "Thank you for the suggestion. It is quite helpful to make things clearer.\nI checked the flag is default 0 when construct UsePosition. So we only need to set the bit to true when necessary.",
+      "parentUuid": "c14418cb_e1f3355b",
+      "range": {
+        "startLine": 462,
+        "startChar": 7,
+        "endLine": 462,
+        "endChar": 25
+      },
+      "revId": "bc719efccf3c4bd0b95463e4f9ea8a6a0c15be13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
