@@ -1201,6 +1201,14 @@ class LiftoffStackSlots {
   }
   void Add(const LiftoffAssembler::VarState& src) { slots_.emplace_back(src); }
 
+  void Reverse(LiftoffStackSlots* result) {
+    while (slots_.size() > 0) {
+      Slot slot = std::move(slots_.back());
+      result->Add(std::move(slot.src_), slot.src_offset_, slot.half_);
+      slots_.pop_back();
+    }
+  }
+
   inline void Construct();
 
  private:
