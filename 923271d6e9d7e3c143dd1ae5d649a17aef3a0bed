@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19c531c6_1b6da852",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-13T10:40:53Z",
+      "side": 1,
+      "message": "This is a strange interface, since it clears this object and fills the output parameter. Can\u0027t we do this in place, i.e. a {Reverse} method without arguments?\nIt looks like the only thing preventing std::swap from working is the const {src_} field. If you remove the \"const\", it might just work. Or maybe you need to declare some defaulted move constructor or move assignment operator somewhere. The compiler will tell you.",
+      "revId": "923271d6e9d7e3c143dd1ae5d649a17aef3a0bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
