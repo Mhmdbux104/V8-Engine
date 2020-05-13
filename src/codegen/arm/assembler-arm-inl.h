@@ -58,10 +58,10 @@ int DoubleRegister::NumRegisters() {
 void RelocInfo::apply(intptr_t delta) {
   if (RelocInfo::IsInternalReference(rmode_)) {
     // absolute code pointer inside code object moves with the code object.
-    int32_t* p = reinterpret_cast<int32_t*>(pc_);
+    int32_t* p = reinterpret_cast<int32_t*>(writable_pc_);
     *p += delta;  // relocate entry
   } else if (RelocInfo::IsRelativeCodeTarget(rmode_)) {
-    Instruction* branch = Instruction::At(pc_);
+    Instruction* branch = Instruction::At(writable_pc_);
     int32_t branch_offset = branch->GetBranchOffset() - delta;
     branch->SetBranchOffset(branch_offset);
   }
@@ -116,8 +116,8 @@ void RelocInfo::set_target_object(Heap* heap, HeapObject target,
                                   WriteBarrierMode write_barrier_mode,
                                   ICacheFlushMode icache_flush_mode) {
   DCHECK(IsCodeTarget(rmode_) || rmode_ == FULL_EMBEDDED_OBJECT);
-  Assembler::set_target_address_at(pc_, constant_pool_, target.ptr(),
-                                   icache_flush_mode);
+  Assembler::set_target_address_at(writable_pc_, pc_, constant_pool_,
+                                   target.ptr(), icache_flush_mode);
   if (write_barrier_mode == UPDATE_WRITE_BARRIER && !host().is_null() &&
       !FLAG_disable_write_barriers) {
     WriteBarrierForCode(host(), this, target);
@@ -132,7 +132,7 @@ Address RelocInfo::target_external_reference() {
 void RelocInfo::set_target_external_reference(
     Address target, ICacheFlushMode icache_flush_mode) {
   DCHECK(rmode_ == RelocInfo::EXTERNAL_REFERENCE);
-  Assembler::set_target_address_at(pc_, constant_pool_, target,
+  Assembler::set_target_address_at(writable_pc_, pc_, constant_pool_, target,
                                    icache_flush_mode);
 }
 
@@ -171,7 +171,8 @@ void RelocInfo::WipeOut() {
   if (IsInternalReference(rmode_)) {
     Memory<Address>(pc_) = kNullAddress;
   } else {
-    Assembler::set_target_address_at(pc_, constant_pool_, kNullAddress);
+    Assembler::set_target_address_at(writable_pc_, pc_, constant_pool_,
+                                     kNullAddress);
   }
 }
 
@@ -267,12 +268,13 @@ Address Assembler::target_address_at(Address pc, Address constant_pool) {
   }
 }
 
-void Assembler::set_target_address_at(Address pc, Address constant_pool,
-                                      Address target,
+void Assembler::set_target_address_at(Address writable_pc, Address pc,
+                                      Address constant_pool, Address target,
                                       ICacheFlushMode icache_flush_mode) {
   if (is_constant_pool_load(pc)) {
     // This is a constant pool lookup. Update the entry in the constant pool.
-    Memory<Address>(constant_pool_entry_address(pc, constant_pool)) = target;
+    Memory<Address>(constant_pool_entry_address(writable_pc, constant_pool)) =
+        target;
     // Intuitively, we would think it is necessary to always flush the
     // instruction cache after patching a target address in the code as follows:
     //   FlushInstructionCache(pc, sizeof(target));
@@ -286,7 +288,7 @@ void Assembler::set_target_address_at(Address pc, Address constant_pool,
     // the instructions.
     DCHECK(IsMovW(Memory<int32_t>(pc)));
     DCHECK(IsMovT(Memory<int32_t>(pc + kInstrSize)));
-    uint32_t* instr_ptr = reinterpret_cast<uint32_t*>(pc);
+    uint32_t* instr_ptr = reinterpret_cast<uint32_t*>(writable_pc);
     uint32_t immediate = static_cast<uint32_t>(target);
     instr_ptr[0] = PatchMovwImmediate(instr_ptr[0], immediate & 0xFFFF);
     instr_ptr[1] = PatchMovwImmediate(instr_ptr[1], immediate >> 16);
@@ -302,7 +304,7 @@ void Assembler::set_target_address_at(Address pc, Address constant_pool,
            IsOrrImmed(Memory<int32_t>(pc + kInstrSize)) &&
            IsOrrImmed(Memory<int32_t>(pc + 2 * kInstrSize)) &&
            IsOrrImmed(Memory<int32_t>(pc + 3 * kInstrSize)));
-    uint32_t* instr_ptr = reinterpret_cast<uint32_t*>(pc);
+    uint32_t* instr_ptr = reinterpret_cast<uint32_t*>(writable_pc);
     uint32_t immediate = static_cast<uint32_t>(target);
     instr_ptr[0] = PatchShiftImm(instr_ptr[0], immediate & kImm8Mask);
     instr_ptr[1] = PatchShiftImm(instr_ptr[1], immediate & (kImm8Mask << 8));
@@ -317,7 +319,7 @@ void Assembler::set_target_address_at(Address pc, Address constant_pool,
     }
   } else {
     intptr_t branch_offset = target - pc - Instruction::kPcLoadDelta;
-    Instruction* branch = Instruction::At(pc);
+    Instruction* branch = Instruction::At(writable_pc);
     branch->SetBranchOffset(branch_offset);
     if (icache_flush_mode != SKIP_ICACHE_FLUSH) {
       FlushInstructionCache(pc, kInstrSize);

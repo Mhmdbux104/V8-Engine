@@ -301,7 +301,7 @@ NativeModuleSerializer::NativeModuleSerializer(
 size_t NativeModuleSerializer::MeasureCode(const WasmCode* code) const {
   if (code == nullptr) return sizeof(bool);
   DCHECK_EQ(WasmCode::kFunction, code->kind());
-  return kCodeHeaderSize + code->instructions().size() +
+  return kCodeHeaderSize + code->instruction_size() +
          code->reloc_info().size() + code->source_positions().size() +
          code->protected_instructions_data().size();
 }
@@ -337,7 +337,7 @@ void NativeModuleSerializer::WriteCode(const WasmCode* code, Writer* writer) {
   writer->Write(code->unpadded_binary_size());
   writer->Write(code->stack_slots());
   writer->Write(code->tagged_parameter_slots());
-  writer->Write(code->instructions().length());
+  writer->Write(code->instruction_size());
   writer->Write(code->reloc_info().length());
   writer->Write(code->source_positions().length());
   writer->Write(code->protected_instructions_data().length());
@@ -347,7 +347,7 @@ void NativeModuleSerializer::WriteCode(const WasmCode* code, Writer* writer) {
   // Get a pointer to the destination buffer, to hold relocated code.
   byte* serialized_code_start = writer->current_buffer().begin();
   byte* code_start = serialized_code_start;
-  size_t code_size = code->instructions().size();
+  size_t code_size = code->instruction_size();
   writer->Skip(code_size);
   // Write the reloc info, source positions, and protected code.
   writer->WriteVector(code->reloc_info());
@@ -366,17 +366,18 @@ void NativeModuleSerializer::WriteCode(const WasmCode* code, Writer* writer) {
     code_start = aligned_buffer.get();
   }
 #endif
-  memcpy(code_start, code->instructions().begin(), code_size);
+  memcpy(code_start, reinterpret_cast<void*>(code->rx_instruction_start()),
+         code_size);
   // Relocate the code.
   int mask = RelocInfo::ModeMask(RelocInfo::WASM_CALL) |
              RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL) |
              RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE) |
              RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE) |
              RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE_ENCODED);
-  RelocIterator orig_iter(code->instructions(), code->reloc_info(),
+  RelocIterator orig_iter(code->rx_instruction_start(), code->reloc_info(),
                           code->constant_pool(), mask);
   for (RelocIterator iter(
-           {code_start, code->instructions().size()}, code->reloc_info(),
+           reinterpret_cast<Address>(code_start), code->reloc_info(),
            reinterpret_cast<Address>(code_start) + code->constant_pool_offset(),
            mask);
        !iter.done(); iter.next(), orig_iter.next()) {
@@ -403,9 +404,9 @@ void NativeModuleSerializer::WriteCode(const WasmCode* code, Writer* writer) {
       case RelocInfo::INTERNAL_REFERENCE:
       case RelocInfo::INTERNAL_REFERENCE_ENCODED: {
         Address orig_target = orig_iter.rinfo()->target_internal_reference();
-        Address offset = orig_target - code->instruction_start();
+        Address offset = orig_target - code->rx_instruction_start();
         Assembler::deserialization_set_target_internal_reference_at(
-            iter.rinfo()->pc(), offset, mode);
+            iter.rinfo()->writable_pc(), offset, mode);
       } break;
       default:
         UNREACHABLE();
@@ -532,9 +533,11 @@ bool NativeModuleDeserializer::ReadCode(int fn_index, Reader* reader) {
              RelocInfo::ModeMask(RelocInfo::EXTERNAL_REFERENCE) |
              RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE) |
              RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE_ENCODED);
-  auto jump_tables_ref = native_module_->FindJumpTablesForRegion(
-      base::AddressRegionOf(code->instructions()));
-  for (RelocIterator iter(code->instructions(), code->reloc_info(),
+  auto jump_tables_ref =
+      native_module_->FindJumpTablesForRegion(base::AddressRegion(
+          code->rx_instruction_start(), code->instruction_size()));
+  for (RelocIterator iter(code->rw_instruction_start(),
+                          code->rx_instruction_start(), code->reloc_info(),
                           code->constant_pool(), mask);
        !iter.done(); iter.next()) {
     RelocInfo::Mode mode = iter.rinfo()->rmode();
@@ -563,9 +566,9 @@ bool NativeModuleDeserializer::ReadCode(int fn_index, Reader* reader) {
       case RelocInfo::INTERNAL_REFERENCE:
       case RelocInfo::INTERNAL_REFERENCE_ENCODED: {
         Address offset = iter.rinfo()->target_internal_reference();
-        Address target = code->instruction_start() + offset;
+        Address target = code->rx_instruction_start() + offset;
         Assembler::deserialization_set_target_internal_reference_at(
-            iter.rinfo()->pc(), target, mode);
+            iter.rinfo()->writable_pc(), target, mode);
         break;
       }
       default:
@@ -576,9 +579,8 @@ bool NativeModuleDeserializer::ReadCode(int fn_index, Reader* reader) {
   code->MaybePrint();
   code->Validate();
 
-  // Finally, flush the icache for that code.
-  FlushInstructionCache(code->instructions().begin(),
-                        code->instructions().size());
+  // Finally, flush the icache for that code. Use RX mapping.
+  FlushInstructionCache(code->rx_instruction_start(), code->instruction_size());
 
   return true;
 }

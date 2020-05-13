@@ -195,12 +195,12 @@ void ProfilerListener::CodeCreateEvent(LogEventsAndTags tag,
                                        wasm::WasmName name) {
   CodeEventsContainer evt_rec(CodeEventRecord::CODE_CREATION);
   CodeCreateEventRecord* rec = &evt_rec.CodeCreateEventRecord_;
-  rec->instruction_start = code->instruction_start();
+  rec->instruction_start = code->rx_instruction_start();
   rec->entry =
       new CodeEntry(tag, GetName(name), CodeEntry::kWasmResourceNamePrefix,
                     CpuProfileNode::kNoLineNumberInfo,
                     CpuProfileNode::kNoColumnNumberInfo, nullptr, true);
-  rec->instruction_size = code->instructions().length();
+  rec->instruction_size = code->instruction_size();
   DispatchCodeEvent(evt_rec);
 }
 

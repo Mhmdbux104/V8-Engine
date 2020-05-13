@@ -188,7 +188,8 @@ class JumpTablePatcher : public v8::base::Thread {
       base::MutexGuard jump_table_guard(jump_table_mutex_);
       JumpTableAssembler::PatchJumpTableSlot(
           slot_start_ + JumpTableAssembler::JumpSlotIndexToOffset(slot_index_),
-          kNullAddress, thunks_[i % 2]);
+          slot_start_ + JumpTableAssembler::JumpSlotIndexToOffset(slot_index_),
+          kNullAddress, kNullAddress, thunks_[i % 2]);
     }
     TRACE("Patcher %p is stopping ...\n", this);
   }
@@ -244,7 +245,8 @@ TEST(JumpTablePatchingStress) {
     // by the patchers.
     Address slot_addr =
         slot_start + JumpTableAssembler::JumpSlotIndexToOffset(slot);
-    JumpTableAssembler::PatchJumpTableSlot(slot_addr, kNullAddress, slot_addr);
+    JumpTableAssembler::PatchJumpTableSlot(slot_addr, slot_addr, kNullAddress,
+                                           kNullAddress, slot_addr);
     // For each patcher, generate two thunks where this patcher can emit code
     // which finally jumps back to {slot} in the jump table.
     std::vector<Address> patcher_thunks;

@@ -3747,11 +3747,12 @@ TEST(Liftoff_tier_up) {
     CodeDesc desc;
     memset(&desc, 0, sizeof(CodeDesc));
     WasmCode* sub_code = native_module->GetCode(sub.function_index());
-    size_t sub_size = sub_code->instructions().size();
-    std::unique_ptr<byte[]> buffer(new byte[sub_code->instructions().size()]);
-    memcpy(buffer.get(), sub_code->instructions().begin(), sub_size);
+    int sub_size = sub_code->instruction_size();
+    std::unique_ptr<byte[]> buffer(new byte[sub_size]);
+    memcpy(buffer.get(),
+           reinterpret_cast<void*>(sub_code->rx_instruction_start()), sub_size);
     desc.buffer = buffer.get();
-    desc.instr_size = static_cast<int>(sub_size);
+    desc.instr_size = sub_size;
     std::unique_ptr<WasmCode> new_code = native_module->AddCode(
         add.function_index(), desc, 0, 0, {}, {}, WasmCode::kFunction,
         ExecutionTier::kTurbofan, kNoDebugging);

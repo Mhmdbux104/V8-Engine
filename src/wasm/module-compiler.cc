@@ -946,7 +946,6 @@ bool CompileLazy(Isolate* isolate, NativeModule* native_module,
   Counters* counters = isolate->counters();
 
   DCHECK(!native_module->lazy_compile_frozen());
-  NativeModuleModificationScope native_module_modification_scope(native_module);
 
   TRACE_LAZY("Compiling wasm-function#%d.\n", func_index);
 
@@ -3020,7 +3019,7 @@ WasmCode* CompileImportWrapper(
   (*cache_scope)[key] = published_code;
   published_code->IncRef();
   counters->wasm_generated_code_size()->Increment(
-      published_code->instructions().length());
+      published_code->instruction_size());
   counters->wasm_reloc_size()->Increment(published_code->reloc_info().length());
   return published_code;
 }

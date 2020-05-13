@@ -587,7 +587,7 @@ void WasmTableObject::UpdateDispatchTables(
     wasm::WasmCode* wasm_code = compiler::CompileWasmCapiCallWrapper(
         isolate->wasm_engine(), native_module, &sig, host_address);
     isolate->counters()->wasm_generated_code_size()->Increment(
-        wasm_code->instructions().length());
+        wasm_code->instruction_size());
     isolate->counters()->wasm_reloc_size()->Increment(
         wasm_code->reloc_info().length());
     Handle<Tuple2> tuple = isolate->factory()->NewTuple2(
@@ -596,7 +596,7 @@ void WasmTableObject::UpdateDispatchTables(
     // not found; it will simply never match any check.
     auto sig_id = instance->module()->signature_map.Find(sig);
     IndirectFunctionTableEntry(instance, table_index, entry_index)
-        .Set(sig_id, wasm_code->instruction_start(), *tuple);
+        .Set(sig_id, wasm_code->rx_instruction_start(), *tuple);
   }
 }
 
@@ -1066,17 +1066,18 @@ Address IndirectFunctionTableEntry::target() const {
 void ImportedFunctionEntry::SetWasmToJs(
     Isolate* isolate, Handle<JSReceiver> callable,
     const wasm::WasmCode* wasm_to_js_wrapper) {
-  TRACE_IFT("Import callable 0x%" PRIxPTR "[%d] = {callable=0x%" PRIxPTR
-            ", target=%p}\n",
-            instance_->ptr(), index_, callable->ptr(),
-            wasm_to_js_wrapper->instructions().begin());
+  TRACE_IFT(
+      "Import callable 0x%" PRIxPTR "[%d] = {callable=0x%" PRIxPTR
+      ", target=%p}\n",
+      instance_->ptr(), index_, callable->ptr(),
+      reinterpret_cast<byte*>(wasm_to_js_wrapper->rx_instruction_start()));
   DCHECK(wasm_to_js_wrapper->kind() == wasm::WasmCode::kWasmToJsWrapper ||
          wasm_to_js_wrapper->kind() == wasm::WasmCode::kWasmToCapiWrapper);
   Handle<Tuple2> tuple =
       isolate->factory()->NewTuple2(instance_, callable, AllocationType::kOld);
   instance_->imported_function_refs().set(index_, *tuple);
   instance_->imported_function_targets()[index_] =
-      wasm_to_js_wrapper->instruction_start();
+      wasm_to_js_wrapper->rx_instruction_start();
 }
 
 void ImportedFunctionEntry::SetWasmToWasm(WasmInstanceObject instance,
@@ -1467,10 +1468,10 @@ void WasmInstanceObject::ImportWasmJSFunctionIntoTable(
     wasm::WasmCode* published_code =
         native_module->PublishCode(std::move(wasm_code));
     isolate->counters()->wasm_generated_code_size()->Increment(
-        published_code->instructions().length());
+        published_code->instruction_size());
     isolate->counters()->wasm_reloc_size()->Increment(
         published_code->reloc_info().length());
-    call_target = published_code->instruction_start();
+    call_target = published_code->rx_instruction_start();
   }
 
   // Update the dispatch table.

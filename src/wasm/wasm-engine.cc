@@ -1191,7 +1191,7 @@ bool WasmEngine::AddPotentiallyDeadCode(WasmCode* code) {
   if (info->dead_code.count(code)) return false;  // Code is already dead.
   auto added = info->potentially_dead_code.insert(code);
   if (!added.second) return false;  // An entry already existed.
-  new_potentially_dead_code_size_ += code->instructions().size();
+  new_potentially_dead_code_size_ += code->instruction_size();
   if (FLAG_wasm_code_gc) {
     // Trigger a GC if 64kB plus 10% of committed code are potentially dead.
     size_t dead_code_limit =

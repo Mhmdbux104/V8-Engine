@@ -143,14 +143,14 @@ base::AddressRegion DisjointAllocationPool::AllocateInRegion(
 Address WasmCode::constant_pool() const {
   if (FLAG_enable_embedded_constant_pool) {
     if (constant_pool_offset_ < code_comments_offset_) {
-      return instruction_start() + constant_pool_offset_;
+      return rw_instruction_start() + constant_pool_offset_;
     }
   }
   return kNullAddress;
 }
 
 Address WasmCode::handler_table() const {
-  return instruction_start() + handler_table_offset_;
+  return rx_instruction_start() + handler_table_offset_;
 }
 
 int WasmCode::handler_table_size() const {
@@ -159,7 +159,7 @@ int WasmCode::handler_table_size() const {
 }
 
 Address WasmCode::code_comments() const {
-  return instruction_start() + code_comments_offset_;
+  return rx_instruction_start() + code_comments_offset_;
 }
 
 int WasmCode::code_comments_size() const {
@@ -187,9 +187,9 @@ void WasmCode::RegisterTrapHandlerData() {
   if (kind() != WasmCode::kFunction) return;
   if (protected_instructions_size_ == 0) return;
 
-  Address base = instruction_start();
+  Address base = rx_instruction_start();
 
-  size_t size = instructions().size();
+  size_t size = instruction_size();
   auto protected_instruction_data = this->protected_instructions();
   const int index =
       RegisterHandlerData(base, size, protected_instruction_data.size(),
@@ -265,7 +265,7 @@ void WasmCode::LogCode(Isolate* isolate) const {
           CodeCreateEvent(CodeEventListener::FUNCTION_TAG, this, name));
 
   if (!source_positions().empty()) {
-    LOG_CODE_EVENT(isolate, CodeLinePosInfoRecordEvent(instruction_start(),
+    LOG_CODE_EVENT(isolate, CodeLinePosInfoRecordEvent(rx_instruction_start(),
                                                        source_positions()));
   }
 }
@@ -277,7 +277,8 @@ void WasmCode::Validate() const {
   // We expect certain relocation info modes to never appear in {WasmCode}
   // objects or to be restricted to a small set of valid values. Hence the
   // iteration below does not use a mask, but visits all relocation data.
-  for (RelocIterator it(instructions(), reloc_info(), constant_pool());
+  for (RelocIterator it(rw_instruction_start(), rx_instruction_start(),
+                        reloc_info(), constant_pool());
        !it.done(); it.next()) {
     RelocInfo::Mode mode = it.rinfo()->rmode();
     switch (mode) {
@@ -286,7 +287,7 @@ void WasmCode::Validate() const {
         WasmCode* code = native_module_->Lookup(target);
         CHECK_NOT_NULL(code);
         CHECK_EQ(WasmCode::kJumpTable, code->kind());
-        CHECK(code->contains(target));
+        CHECK(code->contains_rx(target));
         break;
       }
       case RelocInfo::WASM_STUB_CALL: {
@@ -294,13 +295,13 @@ void WasmCode::Validate() const {
         WasmCode* code = native_module_->Lookup(target);
         CHECK_NOT_NULL(code);
         CHECK_EQ(WasmCode::kJumpTable, code->kind());
-        CHECK(code->contains(target));
+        CHECK(code->contains_rx(target));
         break;
       }
       case RelocInfo::INTERNAL_REFERENCE:
       case RelocInfo::INTERNAL_REFERENCE_ENCODED: {
         Address target = it.rinfo()->target_internal_reference();
-        CHECK(contains(target));
+        CHECK(contains_rx(target));
         break;
       }
       case RelocInfo::EXTERNAL_REFERENCE:
@@ -336,9 +337,9 @@ void WasmCode::Disassemble(const char* name, std::ostream& os,
   if (!IsAnonymous()) os << "index: " << index() << "\n";
   os << "kind: " << GetWasmCodeKindAsString(kind()) << "\n";
   os << "compiler: " << (is_liftoff() ? "Liftoff" : "TurboFan") << "\n";
-  size_t padding = instructions().size() - unpadded_binary_size_;
-  os << "Body (size = " << instructions().size() << " = "
-     << unpadded_binary_size_ << " + " << padding << " padding)\n";
+  size_t padding = instruction_size() - unpadded_binary_size_;
+  os << "Body (size = " << instruction_size() << " = " << unpadded_binary_size_
+     << " + " << padding << " padding)\n";
 
 #ifdef ENABLE_DISASSEMBLER
   int instruction_size = unpadded_binary_size_;
@@ -353,8 +354,8 @@ void WasmCode::Disassemble(const char* name, std::ostream& os,
   }
   DCHECK_LT(0, instruction_size);
   os << "Instructions (size = " << instruction_size << ")\n";
-  Disassembler::Decode(nullptr, &os, instructions().begin(),
-                       instructions().begin() + instruction_size,
+  byte* code_start = reinterpret_cast<byte*>(rx_instruction_start());
+  Disassembler::Decode(nullptr, &os, code_start, code_start + instruction_size,
                        CodeReference(this), current_pc);
   os << "\n";
 
@@ -388,12 +389,12 @@ void WasmCode::Disassemble(const char* name, std::ostream& os,
   }
 
   if (safepoint_table_offset_ > 0) {
-    SafepointTable table(instruction_start(), safepoint_table_offset_,
+    SafepointTable table(rx_instruction_start(), safepoint_table_offset_,
                          stack_slots_);
     os << "Safepoints (size = " << table.size() << ")\n";
     for (uint32_t i = 0; i < table.length(); i++) {
       uintptr_t pc_offset = table.GetPcOffset(i);
-      os << reinterpret_cast<const void*>(instruction_start() + pc_offset);
+      os << reinterpret_cast<const void*>(rx_instruction_start() + pc_offset);
       os << std::setw(6) << std::hex << pc_offset << "  " << std::dec;
       table.PrintEntry(i, os);
       os << " (sp -> fp)";
@@ -410,7 +411,8 @@ void WasmCode::Disassemble(const char* name, std::ostream& os,
   }
 
   os << "RelocInfo (size = " << reloc_info().size() << ")\n";
-  for (RelocIterator it(instructions(), reloc_info(), constant_pool());
+  for (RelocIterator it(rw_instruction_start(), rx_instruction_start(),
+                        reloc_info(), constant_pool());
        !it.done(); it.next()) {
     it.rinfo()->Print(nullptr, os);
   }
@@ -492,10 +494,10 @@ void WasmCodeAllocator::OptionalLock::Lock(WasmCodeAllocator* allocator) {
 }
 
 WasmCodeAllocator::WasmCodeAllocator(WasmCodeManager* code_manager,
-                                     VirtualMemory code_space,
+                                     DualMappedMemory code_space,
                                      std::shared_ptr<Counters> async_counters)
     : code_manager_(code_manager),
-      free_code_space_(code_space.region()),
+      free_code_space_(code_space.rw_region()),
       async_counters_(std::move(async_counters)) {
   owned_code_space_.reserve(4);
   owned_code_space_.emplace_back(std::move(code_space));
@@ -509,7 +511,7 @@ WasmCodeAllocator::~WasmCodeAllocator() {
 
 void WasmCodeAllocator::Init(NativeModule* native_module) {
   DCHECK_EQ(1, owned_code_space_.size());
-  native_module->AddCodeSpace(owned_code_space_[0].region(), {});
+  native_module->AddCodeSpace(owned_code_space_[0].rw_region(), {});
 }
 
 namespace {
@@ -526,15 +528,15 @@ constexpr bool kNeedsToSplitRangeByReservations = false;
 
 base::SmallVector<base::AddressRegion, 1> SplitRangeByReservationsIfNeeded(
     base::AddressRegion range,
-    const std::vector<VirtualMemory>& owned_code_space) {
+    const std::vector<DualMappedMemory>& owned_code_space) {
   if (!kNeedsToSplitRangeByReservations) return {range};
 
   base::SmallVector<base::AddressRegion, 1> split_ranges;
   size_t missing_begin = range.begin();
   size_t missing_end = range.end();
   for (auto& vmem : base::Reversed(owned_code_space)) {
-    Address overlap_begin = std::max(missing_begin, vmem.address());
-    Address overlap_end = std::min(missing_end, vmem.end());
+    Address overlap_begin = std::max(missing_begin, vmem.rw_address());
+    Address overlap_end = std::min(missing_end, vmem.rw_end());
     if (overlap_begin >= overlap_end) continue;
     split_ranges.emplace_back(overlap_begin, overlap_end - overlap_begin);
     // Opportunistically reduce the missing range. This might terminate the loop
@@ -599,14 +601,14 @@ size_t ReservationSize(size_t code_size_estimate, int num_declared_functions,
 
 }  // namespace
 
-Vector<byte> WasmCodeAllocator::AllocateForCode(NativeModule* native_module,
-                                                size_t size) {
+WasmCodeAllocator::CodeRegionRef WasmCodeAllocator::AllocateForCode(
+    NativeModule* native_module, size_t size) {
   return AllocateForCodeInRegion(
       native_module, size, {kNullAddress, std::numeric_limits<size_t>::max()},
       WasmCodeAllocator::OptionalLock{});
 }
 
-Vector<byte> WasmCodeAllocator::AllocateForCodeInRegion(
+WasmCodeAllocator::CodeRegionRef WasmCodeAllocator::AllocateForCodeInRegion(
     NativeModule* native_module, size_t size, base::AddressRegion region,
     const WasmCodeAllocator::OptionalLock& optional_lock) {
   OptionalLock new_lock;
@@ -616,7 +618,6 @@ Vector<byte> WasmCodeAllocator::AllocateForCodeInRegion(
   DCHECK(locked_lock.is_locked());
   DCHECK_EQ(code_manager_, native_module->engine()->code_manager());
   DCHECK_LT(0, size);
-  v8::PageAllocator* page_allocator = GetPlatformPageAllocator();
   size = RoundUp<kCodeAlignment>(size);
   base::AddressRegion code_space =
       free_code_space_.AllocateInRegion(size, region);
@@ -626,31 +627,34 @@ Vector<byte> WasmCodeAllocator::AllocateForCodeInRegion(
       UNREACHABLE();
     }
 
-    Address hint = owned_code_space_.empty() ? kNullAddress
-                                             : owned_code_space_.back().end();
+    Address hint = owned_code_space_.empty()
+                       ? kNullAddress
+                       : owned_code_space_.back().rx_end();
 
     size_t total_reserved = 0;
     for (auto& vmem : owned_code_space_) total_reserved += vmem.size();
     size_t reserve_size = ReservationSize(
         size, native_module->module()->num_declared_functions, total_reserved);
-    VirtualMemory new_mem =
+    DualMappedMemory new_mem =
         code_manager_->TryAllocate(reserve_size, reinterpret_cast<void*>(hint));
     if (!new_mem.IsReserved()) {
       V8::FatalProcessOutOfMemory(nullptr, "wasm code reservation");
       UNREACHABLE();
     }
 
-    base::AddressRegion new_region = new_mem.region();
-    code_manager_->AssignRange(new_region, native_module);
-    free_code_space_.Merge(new_region);
+    base::AddressRegion new_rx_region = new_mem.rx_region();
+    base::AddressRegion new_rw_region = new_mem.rw_region();
+    code_manager_->AssignRange(new_rx_region, native_module);
+    free_code_space_.Merge(new_rw_region);
     owned_code_space_.emplace_back(std::move(new_mem));
-    native_module->AddCodeSpace(new_region, locked_lock);
+    native_module->AddCodeSpace(new_rw_region, locked_lock);
 
     code_space = free_code_space_.Allocate(size);
     DCHECK(!code_space.is_empty());
     async_counters_->wasm_module_num_code_spaces()->AddSample(
         static_cast<int>(owned_code_space_.size()));
   }
+  v8::PageAllocator* page_allocator = GetPlatformPageAllocator();
   const Address commit_page_size = page_allocator->CommitPageSize();
   Address commit_start = RoundUp(code_space.begin(), commit_page_size);
   Address commit_end = RoundUp(code_space.end(), commit_page_size);
@@ -668,63 +672,21 @@ Vector<byte> WasmCodeAllocator::AllocateForCodeInRegion(
     DCHECK_LE(committed_code_space_.load(), kMaxWasmCodeMemory);
     for (base::AddressRegion split_range : SplitRangeByReservationsIfNeeded(
              {commit_start, commit_end - commit_start}, owned_code_space_)) {
-      if (!code_manager_->Commit(split_range)) {
+      Address rx_addr = RXAddressFromRWAddress(split_range.begin());
+      base::AddressRegion rx_range = {rx_addr, split_range.size()};
+      if (!code_manager_->Commit(split_range, rx_range)) {
         V8::FatalProcessOutOfMemory(nullptr, "wasm code commit");
         UNREACHABLE();
       }
     }
   }
   DCHECK(IsAligned(code_space.begin(), kCodeAlignment));
-  allocated_code_space_.Merge(code_space);
   generated_code_size_.fetch_add(code_space.size(), std::memory_order_relaxed);
 
   TRACE_HEAP("Code alloc for %p: 0x%" PRIxPTR ",+%zu\n", this,
              code_space.begin(), size);
-  return {reinterpret_cast<byte*>(code_space.begin()), code_space.size()};
-}
-
-bool WasmCodeAllocator::SetExecutable(bool executable) {
-  base::MutexGuard lock(&mutex_);
-  if (is_executable_ == executable) return true;
-  TRACE_HEAP("Setting module %p as executable: %d.\n", this, executable);
-
-  v8::PageAllocator* page_allocator = GetPlatformPageAllocator();
-
-  if (FLAG_wasm_write_protect_code_memory) {
-    PageAllocator::Permission permission =
-        executable ? PageAllocator::kReadExecute : PageAllocator::kReadWrite;
-#if V8_OS_WIN
-    // On windows, we need to switch permissions per separate virtual memory
-    // reservation.
-    // For now, in that case, we commit at reserved memory granularity.
-    // Technically, that may be a waste, because we may reserve more than we
-    // use. On 32-bit though, the scarce resource is the address space -
-    // committed or not.
-    for (auto& vmem : owned_code_space_) {
-      if (!SetPermissions(page_allocator, vmem.address(), vmem.size(),
-                          permission)) {
-        return false;
-      }
-      TRACE_HEAP("Set %p:%p to executable:%d\n", vmem.address(), vmem.end(),
-                 executable);
-    }
-#else   // V8_OS_WIN
-    size_t commit_page_size = page_allocator->CommitPageSize();
-    for (auto& region : allocated_code_space_.regions()) {
-      // allocated_code_space_ is fine-grained, so we need to
-      // page-align it.
-      size_t region_size = RoundUp(region.size(), commit_page_size);
-      if (!SetPermissions(page_allocator, region.begin(), region_size,
-                          permission)) {
-        return false;
-      }
-      TRACE_HEAP("Set 0x%" PRIxPTR ":0x%" PRIxPTR " to executable:%d\n",
-                 region.begin(), region.end(), executable);
-    }
-#endif  // V8_OS_WIN
-  }
-  is_executable_ = executable;
-  return true;
+  Address rx_code_start = RXAddressFromRWAddress(code_space.begin());
+  return {code_space.begin(), rx_code_start, code_space.size()};
 }
 
 void WasmCodeAllocator::FreeCode(Vector<WasmCode* const> codes) {
@@ -732,15 +694,14 @@ void WasmCodeAllocator::FreeCode(Vector<WasmCode* const> codes) {
   DisjointAllocationPool freed_regions;
   size_t code_size = 0;
   for (WasmCode* code : codes) {
-    ZapCode(code->instruction_start(), code->instructions().size());
-    FlushInstructionCache(code->instruction_start(),
-                          code->instructions().size());
-    code_size += code->instructions().size();
-    freed_regions.Merge(base::AddressRegion{code->instruction_start(),
-                                            code->instructions().size()});
+    ZapCode(code->rw_instruction_start(), code->instruction_size());
+    FlushInstructionCache(code->rx_instruction_start(),
+                          code->instruction_size());
+    code_size += code->instruction_size();
+    freed_regions.Merge(base::AddressRegion{code->rw_instruction_start(),
+                                            code->instruction_size()});
   }
   freed_code_size_.fetch_add(code_size);
-
   // Merge {freed_regions} into {freed_code_space_} and discard full pages.
   base::MutexGuard guard(&mutex_);
   PageAllocator* allocator = GetPlatformPageAllocator();
@@ -760,7 +721,9 @@ void WasmCodeAllocator::FreeCode(Vector<WasmCode* const> codes) {
     USE(old_committed);
     for (base::AddressRegion split_range : SplitRangeByReservationsIfNeeded(
              {discard_start, discard_size}, owned_code_space_)) {
-      code_manager_->Decommit(split_range);
+      Address rx_addr = RXAddressFromRWAddress(split_range.begin());
+      base::AddressRegion rx_range = {rx_addr, split_range.size()};
+      code_manager_->Decommit(split_range, rx_range);
     }
   }
 }
@@ -770,8 +733,17 @@ size_t WasmCodeAllocator::GetNumCodeSpaces() const {
   return owned_code_space_.size();
 }
 
+Address WasmCodeAllocator::RXAddressFromRWAddress(Address rw_addr) const {
+  for (auto& emem : owned_code_space_) {
+    if (emem.rw_region().contains(rw_addr)) {
+      return emem.RXAddressFromRWAddress(rw_addr);
+    }
+  }
+  UNREACHABLE();
+}
+
 NativeModule::NativeModule(WasmEngine* engine, const WasmFeatures& enabled,
-                           VirtualMemory code_space,
+                           DualMappedMemory code_space,
                            std::shared_ptr<const WasmModule> module,
                            std::shared_ptr<Counters> async_counters,
                            std::shared_ptr<NativeModule>* shared_this)
@@ -874,21 +846,23 @@ WasmCode* NativeModule::AddCodeForTesting(Handle<Code> code) {
   const int constant_pool_offset = code->constant_pool_offset();
   const int code_comments_offset = code->code_comments_offset();
 
-  Vector<uint8_t> dst_code_bytes =
+  WasmCodeAllocator::CodeRegionRef dst_region =
       code_allocator_.AllocateForCode(this, instructions.size());
-  memcpy(dst_code_bytes.begin(), instructions.begin(), instructions.size());
+  memcpy(reinterpret_cast<void*>(dst_region.rw_instruction_start),
+         instructions.begin(), instructions.size());
+
+  Address rx_code_start = dst_region.rx_instruction_start;
 
   // Apply the relocation delta by iterating over the RelocInfo.
-  intptr_t delta = reinterpret_cast<Address>(dst_code_bytes.begin()) -
-                   code->InstructionStart();
+  intptr_t delta = rx_code_start - code->InstructionStart();
   int mode_mask =
       RelocInfo::kApplyMask | RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL);
-  auto jump_tables_ref =
-      FindJumpTablesForRegion(base::AddressRegionOf(dst_code_bytes));
-  Address dst_code_addr = reinterpret_cast<Address>(dst_code_bytes.begin());
-  Address constant_pool_start = dst_code_addr + constant_pool_offset;
+  auto jump_tables_ref = FindJumpTablesForRegion(
+      base::AddressRegion(rx_code_start, dst_region.size));
   RelocIterator orig_it(*code, mode_mask);
-  for (RelocIterator it(dst_code_bytes, reloc_info.as_vector(),
+  Address rw_code_start = dst_region.rw_instruction_start;
+  Address constant_pool_start = rw_code_start + constant_pool_offset;
+  for (RelocIterator it(rw_code_start, rx_code_start, reloc_info.as_vector(),
                         constant_pool_start, mode_mask);
        !it.done(); it.next(), orig_it.next()) {
     RelocInfo::Mode mode = it.rinfo()->rmode();
@@ -904,12 +878,15 @@ WasmCode* NativeModule::AddCodeForTesting(Handle<Code> code) {
   }
 
   // Flush the i-cache after relocation.
-  FlushInstructionCache(dst_code_bytes.begin(), dst_code_bytes.size());
+  FlushInstructionCache(rx_code_start, dst_region.size);
 
+  Vector<uint8_t> dst_code_bytes(reinterpret_cast<uint8_t*>(rw_code_start),
+                                 dst_region.size);
   std::unique_ptr<WasmCode> new_code{
       new WasmCode{this,                    // native_module
                    kAnonymousFuncIndex,     // index
                    dst_code_bytes,          // instructions
+                   rx_code_start,           // rx_instructions
                    stack_slots,             // stack_slots
                    0,                       // tagged_parameter_slots
                    safepoint_table_offset,  // safepoint_table_offset
@@ -947,18 +924,20 @@ void NativeModule::UseLazyStub(uint32_t func_index) {
         JumpTableAssembler::SizeForNumberOfLazyFunctions(num_slots),
         single_code_space_region, WasmCodeAllocator::OptionalLock{});
     JumpTableAssembler::GenerateLazyCompileTable(
-        lazy_compile_table_->instruction_start(), num_slots,
+        lazy_compile_table_->rw_instruction_start(),
+        lazy_compile_table_->rx_instruction_start(), num_slots,
         module_->num_imported_functions,
         GetNearRuntimeStubEntry(WasmCode::kWasmCompileLazy,
-                                FindJumpTablesForRegion(base::AddressRegionOf(
-                                    lazy_compile_table_->instructions()))));
+                                FindJumpTablesForRegion(base::AddressRegion(
+                                    lazy_compile_table_->rx_instruction_start(),
+                                    lazy_compile_table_->instruction_size()))));
   }
 
   // Add jump table entry for jump to the lazy compile stub.
   uint32_t slot_index = declared_function_index(module(), func_index);
   DCHECK_NULL(code_table_[slot_index]);
   Address lazy_compile_target =
-      lazy_compile_table_->instruction_start() +
+      lazy_compile_table_->rx_instruction_start() +
       JumpTableAssembler::LazyCompileSlotIndexToOffset(slot_index);
   base::MutexGuard guard(&allocation_mutex_);
   PatchJumpTablesLocked(slot_index, lazy_compile_target);
@@ -969,14 +948,14 @@ std::unique_ptr<WasmCode> NativeModule::AddCode(
     int tagged_parameter_slots, Vector<const byte> protected_instructions_data,
     Vector<const byte> source_position_table, WasmCode::Kind kind,
     ExecutionTier tier, ForDebugging for_debugging) {
-  Vector<byte> code_space =
+  WasmCodeAllocator::CodeRegionRef code_region =
       code_allocator_.AllocateForCode(this, desc.instr_size);
-  auto jump_table_ref =
-      FindJumpTablesForRegion(base::AddressRegionOf(code_space));
+  auto jump_table_ref = FindJumpTablesForRegion(
+      base::AddressRegion(code_region.rx_instruction_start, code_region.size));
   return AddCodeWithCodeSpace(index, desc, stack_slots, tagged_parameter_slots,
                               protected_instructions_data,
                               source_position_table, kind, tier, for_debugging,
-                              code_space, jump_table_ref);
+                              code_region, jump_table_ref);
 }
 
 std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
@@ -984,7 +963,8 @@ std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
     int tagged_parameter_slots, Vector<const byte> protected_instructions_data,
     Vector<const byte> source_position_table, WasmCode::Kind kind,
     ExecutionTier tier, ForDebugging for_debugging,
-    Vector<uint8_t> dst_code_bytes, const JumpTablesRef& jump_tables) {
+    WasmCodeAllocator::CodeRegionRef dst_region,
+    const JumpTablesRef& jump_tables) {
   Vector<byte> reloc_info{desc.buffer + desc.buffer_size - desc.reloc_size,
                           static_cast<size_t>(desc.reloc_size)};
 
@@ -998,18 +978,19 @@ std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
   const int code_comments_offset = desc.code_comments_offset;
   const int instr_size = desc.instr_size;
 
-  memcpy(dst_code_bytes.begin(), desc.buffer,
+  Address rw_code_start = dst_region.rw_instruction_start;
+  memcpy(reinterpret_cast<void*>(rw_code_start), desc.buffer,
          static_cast<size_t>(desc.instr_size));
 
   // Apply the relocation delta by iterating over the RelocInfo.
-  intptr_t delta = dst_code_bytes.begin() - desc.buffer;
+  Address rx_code_start = dst_region.rx_instruction_start;
+  intptr_t delta = reinterpret_cast<byte*>(rx_code_start) - desc.buffer;
   int mode_mask = RelocInfo::kApplyMask |
                   RelocInfo::ModeMask(RelocInfo::WASM_CALL) |
                   RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL);
-  Address code_start = reinterpret_cast<Address>(dst_code_bytes.begin());
-  Address constant_pool_start = code_start + constant_pool_offset;
-  for (RelocIterator it(dst_code_bytes, reloc_info, constant_pool_start,
-                        mode_mask);
+  Address constant_pool_start = rw_code_start + constant_pool_offset;
+  for (RelocIterator it(rw_code_start, rx_code_start, reloc_info,
+                        constant_pool_start, mode_mask);
        !it.done(); it.next()) {
     RelocInfo::Mode mode = it.rinfo()->rmode();
     if (RelocInfo::IsWasmCall(mode)) {
@@ -1027,14 +1008,17 @@ std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
     }
   }
 
-  // Flush the i-cache after relocation.
-  FlushInstructionCache(dst_code_bytes.begin(), dst_code_bytes.size());
+  // Flush the i-cache after relocation. Use RX mapping.
+  FlushInstructionCache(rx_code_start, dst_region.size);
 
+  Vector<uint8_t> dst_code_bytes(reinterpret_cast<uint8_t*>(rw_code_start),
+                                 dst_region.size);
   std::unique_ptr<WasmCode> code{new WasmCode{
-      this, index, dst_code_bytes, stack_slots, tagged_parameter_slots,
-      safepoint_table_offset, handler_table_offset, constant_pool_offset,
-      code_comments_offset, instr_size, protected_instructions_data, reloc_info,
-      source_position_table, kind, tier, for_debugging}};
+      this, index, dst_code_bytes, rx_code_start, stack_slots,
+      tagged_parameter_slots, safepoint_table_offset, handler_table_offset,
+      constant_pool_offset, code_comments_offset, instr_size,
+      protected_instructions_data, reloc_info, source_position_table, kind,
+      tier, for_debugging}};
   code->MaybePrint();
   code->Validate();
 
@@ -1105,12 +1089,20 @@ WasmCode* NativeModule::PublishCodeLocked(std::unique_ptr<WasmCode> code) {
         CHECK(!prior_code->DecRef());
       }
 
-      PatchJumpTablesLocked(slot_idx, code->instruction_start());
+      PatchJumpTablesLocked(slot_idx, code->rx_instruction_start());
     }
+
+    WasmCodeRefScope::AddRef(code.get());
+    WasmCode* result = code.get();
+    Address rx_addr = result->rx_instruction_start();
+    owned_code_.emplace(rx_addr, std::move(code));
+    return result;
   }
+
   WasmCodeRefScope::AddRef(code.get());
   WasmCode* result = code.get();
-  owned_code_.emplace(result->instruction_start(), std::move(code));
+  Address rx_addr = result->rx_instruction_start();
+  owned_code_.emplace(rx_addr, std::move(code));
   return result;
 }
 
@@ -1122,15 +1114,21 @@ WasmCode* NativeModule::AddDeserializedCode(
     Vector<const byte> protected_instructions_data,
     Vector<const byte> reloc_info, Vector<const byte> source_position_table,
     WasmCode::Kind kind, ExecutionTier tier) {
-  Vector<uint8_t> dst_code_bytes =
+  WasmCodeAllocator::CodeRegionRef dst_region =
       code_allocator_.AllocateForCode(this, instructions.size());
-  memcpy(dst_code_bytes.begin(), instructions.begin(), instructions.size());
+  Address rw_code_start = dst_region.rw_instruction_start;
+  memcpy(reinterpret_cast<void*>(rw_code_start), instructions.begin(),
+         instructions.size());
 
+  Address rx_code_start = dst_region.rx_instruction_start;
+  Vector<uint8_t> dst_code_bytes(reinterpret_cast<uint8_t*>(rw_code_start),
+                                 dst_region.size);
   std::unique_ptr<WasmCode> code{new WasmCode{
-      this, index, dst_code_bytes, stack_slots, tagged_parameter_slots,
-      safepoint_table_offset, handler_table_offset, constant_pool_offset,
-      code_comments_offset, unpadded_binary_size, protected_instructions_data,
-      reloc_info, source_position_table, kind, tier, kNoDebugging}};
+      this, index, dst_code_bytes, rx_code_start, stack_slots,
+      tagged_parameter_slots, safepoint_table_offset, handler_table_offset,
+      constant_pool_offset, code_comments_offset, unpadded_binary_size,
+      protected_instructions_data, reloc_info, source_position_table, kind,
+      tier, kNoDebugging}};
 
   // Note: we do not flush the i-cache here, since the code needs to be
   // relocated anyway. The caller is responsible for flushing the i-cache later.
@@ -1177,14 +1175,20 @@ WasmCode* NativeModule::CreateEmptyJumpTableInRegion(
     const WasmCodeAllocator::OptionalLock& allocator_lock) {
   // Only call this if we really need a jump table.
   DCHECK_LT(0, jump_table_size);
-  Vector<uint8_t> code_space = code_allocator_.AllocateForCodeInRegion(
-      this, jump_table_size, region, allocator_lock);
-  DCHECK(!code_space.empty());
-  ZapCode(reinterpret_cast<Address>(code_space.begin()), code_space.size());
+  WasmCodeAllocator::CodeRegionRef code_region =
+      code_allocator_.AllocateForCodeInRegion(this, jump_table_size, region,
+                                              allocator_lock);
+  Address rw_code_start = code_region.rw_instruction_start;
+  ZapCode(rw_code_start, code_region.size);
+  Address rx_code_start = code_region.rx_instruction_start;
+
+  Vector<uint8_t> code_vector(reinterpret_cast<uint8_t*>(rw_code_start),
+                              code_region.size);
   std::unique_ptr<WasmCode> code{
       new WasmCode{this,                  // native_module
                    kAnonymousFuncIndex,   // index
-                   code_space,            // instructions
+                   code_vector,           // instructions
+                   rx_code_start,         // rx_instructions
                    0,                     // stack_slots
                    0,                     // tagged_parameter_slots
                    0,                     // safepoint_table_offset
@@ -1222,7 +1226,7 @@ void NativeModule::PatchJumpTableLocked(const CodeSpaceData& code_space_data,
 
   DCHECK_LT(slot_index, module_->num_declared_functions);
   Address jump_table_slot =
-      code_space_data.jump_table->instruction_start() +
+      code_space_data.jump_table->rw_instruction_start() +
       JumpTableAssembler::JumpSlotIndexToOffset(slot_index);
   uint32_t far_jump_table_offset = JumpTableAssembler::FarJumpSlotIndexToOffset(
       WasmCode::kRuntimeStubCount + slot_index);
@@ -1230,14 +1234,23 @@ void NativeModule::PatchJumpTableLocked(const CodeSpaceData& code_space_data,
   // slot for this function index (i.e. does not only contain runtime stubs).
   bool has_far_jump_slot =
       far_jump_table_offset <
-      code_space_data.far_jump_table->instructions().size();
+      static_cast<size_t>(code_space_data.far_jump_table->instruction_size());
   Address far_jump_table_start =
-      code_space_data.far_jump_table->instruction_start();
+      code_space_data.far_jump_table->rw_instruction_start();
   Address far_jump_table_slot =
       has_far_jump_slot ? far_jump_table_start + far_jump_table_offset
                         : kNullAddress;
-  JumpTableAssembler::PatchJumpTableSlot(jump_table_slot, far_jump_table_slot,
-                                         target);
+  Address rx_jump_table_slot =
+      code_space_data.jump_table->rx_instruction_start() +
+      JumpTableAssembler::JumpSlotIndexToOffset(slot_index);
+  Address rx_far_jump_table_start =
+      code_space_data.far_jump_table->rx_instruction_start();
+  Address rx_far_jump_table_slot =
+      has_far_jump_slot ? rx_far_jump_table_start + far_jump_table_offset
+                        : kNullAddress;
+  JumpTableAssembler::PatchJumpTableSlot(jump_table_slot, rx_jump_table_slot,
+                                         far_jump_table_slot,
+                                         rx_far_jump_table_slot, target);
 }
 
 void NativeModule::AddCodeSpace(
@@ -1258,9 +1271,10 @@ void NativeModule::AddCodeSpace(
           ->CanRegisterUnwindInfoForNonABICompliantCodeRange()) {
     size_t size = Heap::GetCodeRangeReservedAreaSize();
     DCHECK_LT(0, size);
-    Vector<byte> padding = code_allocator_.AllocateForCodeInRegion(
-        this, size, region, allocator_lock);
-    CHECK_EQ(reinterpret_cast<Address>(padding.begin()), region.begin());
+    WasmCodeAllocator::CodeRegionRef padding =
+        code_allocator_.AllocateForCodeInRegion(this, size, region,
+                                                allocator_lock);
+    CHECK_EQ(padding.rw_instruction_start, region.begin());
     win64_unwindinfo::RegisterNonABICompliantCodeRange(
         reinterpret_cast<void*>(region.begin()), region.size());
   }
@@ -1271,15 +1285,20 @@ void NativeModule::AddCodeSpace(
   WasmCode* far_jump_table = nullptr;
   const uint32_t num_wasm_functions = module_->num_declared_functions;
   const bool is_first_code_space = code_space_data_.empty();
+  // TODO(georgia): Do I need a lock here? RXAddressFromRWAddress accesses
+  // owned_code_space_.
+  base::AddressRegion rx_region(
+      code_allocator_.RXAddressFromRWAddress(region.begin()), region.size());
   // We always need a far jump table, because it contains the runtime stubs.
-  const bool needs_far_jump_table = !FindJumpTablesForRegion(region).is_valid();
+  const bool needs_far_jump_table =
+      !FindJumpTablesForRegion(rx_region).is_valid();
   const bool needs_jump_table = num_wasm_functions > 0 && needs_far_jump_table;
 
   if (needs_jump_table) {
     jump_table = CreateEmptyJumpTableInRegion(
         JumpTableAssembler::SizeForNumberOfSlots(num_wasm_functions), region,
         allocator_lock);
-    CHECK(region.contains(jump_table->instruction_start()));
+    CHECK(region.contains(jump_table->rw_instruction_start()));
   }
 
   if (needs_far_jump_table) {
@@ -1289,7 +1308,7 @@ void NativeModule::AddCodeSpace(
             WasmCode::kRuntimeStubCount,
             NumWasmFunctionsInFarJumpTable(num_function_slots)),
         region, allocator_lock);
-    CHECK(region.contains(far_jump_table->instruction_start()));
+    CHECK(region.contains(far_jump_table->rw_instruction_start()));
     EmbeddedData embedded_data = EmbeddedData::FromBlob();
 #define RUNTIME_STUB(Name) Builtins::k##Name,
 #define RUNTIME_STUB_TRAP(Name) RUNTIME_STUB(ThrowWasm##Name)
@@ -1304,7 +1323,8 @@ void NativeModule::AddCodeSpace(
       builtin_addresses[i] = embedded_data.InstructionStartOfBuiltin(builtin);
     }
     JumpTableAssembler::GenerateFarJumpTable(
-        far_jump_table->instruction_start(), builtin_addresses,
+        far_jump_table->rw_instruction_start(),
+        far_jump_table->rx_instruction_start(), builtin_addresses,
         WasmCode::kRuntimeStubCount, num_function_slots);
   }
 
@@ -1326,11 +1346,11 @@ void NativeModule::AddCodeSpace(
     for (uint32_t slot_index = 0; slot_index < num_wasm_functions;
          ++slot_index) {
       if (code_table_[slot_index]) {
-        PatchJumpTableLocked(new_code_space_data, slot_index,
-                             code_table_[slot_index]->instruction_start());
+        Address rx_addr = code_table_[slot_index]->rx_instruction_start();
+        PatchJumpTableLocked(new_code_space_data, slot_index, rx_addr);
       } else if (lazy_compile_table_) {
         Address lazy_compile_target =
-            lazy_compile_table_->instruction_start() +
+            lazy_compile_table_->rx_instruction_start() +
             JumpTableAssembler::LazyCompileSlotIndexToOffset(slot_index);
         PatchJumpTableLocked(new_code_space_data, slot_index,
                              lazy_compile_target);
@@ -1372,8 +1392,9 @@ WasmCode* NativeModule::Lookup(Address pc) const {
   if (iter == owned_code_.begin()) return nullptr;
   --iter;
   WasmCode* candidate = iter->second.get();
-  DCHECK_EQ(candidate->instruction_start(), iter->first);
-  if (!candidate->contains(pc)) return nullptr;
+  DCHECK_EQ(candidate->rx_instruction_start(), iter->first);
+  if (!candidate->contains_rx(pc)) return nullptr;
+
   WasmCodeRefScope::AddRef(candidate);
   return candidate;
 }
@@ -1387,20 +1408,23 @@ Address NativeModule::GetCallTargetForFunction(uint32_t func_index) const {
   // Return the jump table slot for that function index.
   DCHECK_NOT_NULL(main_jump_table_);
   uint32_t slot_offset = GetJumpTableOffset(func_index);
-  DCHECK_LT(slot_offset, main_jump_table_->instructions().size());
-  return main_jump_table_->instruction_start() + slot_offset;
+  DCHECK_LT(slot_offset, main_jump_table_->instruction_size());
+  return main_jump_table_->rx_instruction_start() + slot_offset;
 }
 
 NativeModule::JumpTablesRef NativeModule::FindJumpTablesForRegion(
     base::AddressRegion code_region) const {
-  auto jump_table_usable = [code_region](const WasmCode* jump_table) {
-    Address table_start = jump_table->instruction_start();
-    Address table_end = table_start + jump_table->instructions().size();
+  // The check needs to be performed based on the executable address.
+  Address code_start = code_region.begin();
+  Address code_end = code_start + code_region.size();
+  auto jump_table_usable = [code_start, code_end](const WasmCode* jump_table) {
+    Address table_start = jump_table->rx_instruction_start();
+    Address table_end = table_start + jump_table->instruction_size();
     // Compute the maximum distance from anywhere in the code region to anywhere
     // in the jump table, avoiding any underflow.
-    size_t max_distance = std::max(
-        code_region.end() > table_start ? code_region.end() - table_start : 0,
-        table_end > code_region.begin() ? table_end - code_region.begin() : 0);
+    size_t max_distance =
+        std::max(code_end > table_start ? code_end - table_start : 0,
+                 table_end > code_start ? table_end - code_start : 0);
     return max_distance < kMaxWasmCodeSpaceSize;
   };
 
@@ -1409,9 +1433,9 @@ NativeModule::JumpTablesRef NativeModule::FindJumpTablesForRegion(
   // initialized on construction of the {NativeModule}.
   if (main_far_jump_table_ && jump_table_usable(main_far_jump_table_) &&
       (main_jump_table_ == nullptr || jump_table_usable(main_jump_table_))) {
-    return {
-        main_jump_table_ ? main_jump_table_->instruction_start() : kNullAddress,
-        main_far_jump_table_->instruction_start()};
+    return {main_jump_table_ ? main_jump_table_->rx_instruction_start()
+                             : kNullAddress,
+            main_far_jump_table_->rx_instruction_start()};
   }
 
   // Otherwise, take the mutex and look for another suitable jump table.
@@ -1428,9 +1452,9 @@ NativeModule::JumpTablesRef NativeModule::FindJumpTablesForRegion(
       continue;
     }
     return {code_space_data.jump_table
-                ? code_space_data.jump_table->instruction_start()
+                ? code_space_data.jump_table->rx_instruction_start()
                 : kNullAddress,
-            code_space_data.far_jump_table->instruction_start()};
+            code_space_data.far_jump_table->rx_instruction_start()};
   }
   return {};
 }
@@ -1455,13 +1479,12 @@ uint32_t NativeModule::GetFunctionIndexFromJumpTableSlot(
   WasmCode* code = Lookup(slot_address);
   DCHECK_NOT_NULL(code);
   DCHECK_EQ(WasmCode::kJumpTable, code->kind());
-  uint32_t slot_offset =
-      static_cast<uint32_t>(slot_address - code->instruction_start());
+  Address table_start = code->rx_instruction_start();
+  uint32_t slot_offset = static_cast<uint32_t>(slot_address - table_start);
   uint32_t slot_idx = JumpTableAssembler::SlotOffsetToIndex(slot_offset);
   DCHECK_LT(slot_idx, module_->num_declared_functions);
   DCHECK_EQ(slot_address,
-            code->instruction_start() +
-                JumpTableAssembler::JumpSlotIndexToOffset(slot_idx));
+            table_start + JumpTableAssembler::JumpSlotIndexToOffset(slot_idx));
   return module_->num_imported_functions + slot_idx;
 }
 
@@ -1469,9 +1492,9 @@ WasmCode::RuntimeStubId NativeModule::GetRuntimeStubId(Address target) const {
   base::MutexGuard guard(&allocation_mutex_);
 
   for (auto& code_space_data : code_space_data_) {
-    if (code_space_data.far_jump_table->contains(target)) {
+    if (code_space_data.far_jump_table->contains_rx(target)) {
       uint32_t offset = static_cast<uint32_t>(
-          target - code_space_data.far_jump_table->instruction_start());
+          target - code_space_data.far_jump_table->rx_instruction_start());
       uint32_t index = JumpTableAssembler::FarJumpSlotOffsetToIndex(offset);
       if (index >= WasmCode::kRuntimeStubCount) continue;
       if (JumpTableAssembler::FarJumpSlotIndexToOffset(index) != offset) {
@@ -1510,52 +1533,67 @@ bool WasmCodeManager::CanRegisterUnwindInfoForNonABICompliantCodeRange() const {
 }
 #endif  // V8_OS_WIN64
 
-bool WasmCodeManager::Commit(base::AddressRegion region) {
-  // TODO(v8:8462): Remove eager commit once perf supports remapping.
-  if (FLAG_perf_prof) return true;
-  DCHECK(IsAligned(region.begin(), CommitPageSize()));
-  DCHECK(IsAligned(region.size(), CommitPageSize()));
+bool WasmCodeManager::Commit(base::AddressRegion rw_region,
+                             base::AddressRegion rx_region) {
+  DCHECK(IsAligned(rw_region.begin(), CommitPageSize()));
+  DCHECK(IsAligned(rw_region.size(), CommitPageSize()));
+  DCHECK(IsAligned(rx_region.begin(), CommitPageSize()));
+  DCHECK_EQ(rx_region.size(), rw_region.size());
   // Reserve the size. Use CAS loop to avoid overflow on
   // {total_committed_code_space_}.
   size_t old_value = total_committed_code_space_.load();
   while (true) {
     DCHECK_GE(max_committed_code_space_, old_value);
-    if (region.size() > max_committed_code_space_ - old_value) return false;
+    if (rw_region.size() > max_committed_code_space_ - old_value) return false;
     if (total_committed_code_space_.compare_exchange_weak(
-            old_value, old_value + region.size())) {
+            old_value, old_value + rw_region.size())) {
       break;
     }
   }
-  PageAllocator::Permission permission = FLAG_wasm_write_protect_code_memory
-                                             ? PageAllocator::kReadWrite
-                                             : PageAllocator::kReadWriteExecute;
-
-  bool ret = SetPermissions(GetPlatformPageAllocator(), region.begin(),
-                            region.size(), permission);
+  bool ret = SetPermissions(GetPlatformPageAllocator(), rw_region.begin(),
+                            rw_region.size(), PageAllocator::kReadWrite);
   TRACE_HEAP("Setting rw permissions for 0x%" PRIxPTR ":0x%" PRIxPTR "\n",
-             region.begin(), region.end());
+             rw_region.begin(), rw_region.end());
 
   if (!ret) {
     // Highly unlikely.
-    total_committed_code_space_.fetch_sub(region.size());
+    total_committed_code_space_.fetch_sub(rw_region.size());
     return false;
   }
+  // TODO(v8:8462): Remove eager commit once perf supports remapping.
+  if (FLAG_perf_prof) {
+    return true;
+  }
+  CHECK(SetPermissions(GetPlatformPageAllocator(),
+                       reinterpret_cast<void*>(rx_region.begin()),
+                       rx_region.size(), PageAllocator::kReadExecute));
+  TRACE_HEAP("Setting rx permissions for 0x%" PRIxPTR ":0x%" PRIxPTR "\n",
+             rx_region.begin(), rx_region.end());
   return true;
 }
 
-void WasmCodeManager::Decommit(base::AddressRegion region) {
-  // TODO(v8:8462): Remove this once perf supports remapping.
-  if (FLAG_perf_prof) return;
-  PageAllocator* allocator = GetPlatformPageAllocator();
-  DCHECK(IsAligned(region.begin(), allocator->CommitPageSize()));
-  DCHECK(IsAligned(region.size(), allocator->CommitPageSize()));
-  size_t old_committed = total_committed_code_space_.fetch_sub(region.size());
-  DCHECK_LE(region.size(), old_committed);
+void WasmCodeManager::Decommit(base::AddressRegion rw_region,
+                               base::AddressRegion rx_region) {
+  DCHECK(IsAligned(rw_region.begin(), CommitPageSize()));
+  DCHECK(IsAligned(rw_region.size(), CommitPageSize()));
+  DCHECK(IsAligned(rx_region.begin(), CommitPageSize()));
+  DCHECK_EQ(rx_region.size(), rw_region.size());
+  size_t old_committed =
+      total_committed_code_space_.fetch_sub(rw_region.size());
+  DCHECK_LE(rw_region.size(), old_committed);
   USE(old_committed);
   TRACE_HEAP("Discarding system pages 0x%" PRIxPTR ":0x%" PRIxPTR "\n",
-             region.begin(), region.end());
-  CHECK(allocator->SetPermissions(reinterpret_cast<void*>(region.begin()),
-                                  region.size(), PageAllocator::kNoAccess));
+             rw_region.begin(), rw_region.end());
+  CHECK(SetPermissions(GetPlatformPageAllocator(),
+                       reinterpret_cast<void*>(rw_region.begin()),
+                       rw_region.size(), PageAllocator::kNoAccess));
+  // TODO(v8:8462): Remove this once perf supports remapping.
+  if (FLAG_perf_prof) {
+    return;
+  }
+  CHECK(SetPermissions(GetPlatformPageAllocator(),
+                       reinterpret_cast<void*>(rx_region.begin()),
+                       rx_region.size(), PageAllocator::kNoAccess));
 }
 
 void WasmCodeManager::AssignRange(base::AddressRegion region,
@@ -1565,7 +1603,7 @@ void WasmCodeManager::AssignRange(base::AddressRegion region,
       region.begin(), std::make_pair(region.end(), native_module)));
 }
 
-VirtualMemory WasmCodeManager::TryAllocate(size_t size, void* hint) {
+DualMappedMemory WasmCodeManager::TryAllocate(size_t size, void* hint) {
   v8::PageAllocator* page_allocator = GetPlatformPageAllocator();
   DCHECK_GT(size, 0);
   size_t allocate_page_size = page_allocator->AllocatePageSize();
@@ -1573,18 +1611,18 @@ VirtualMemory WasmCodeManager::TryAllocate(size_t size, void* hint) {
   if (!BackingStore::ReserveAddressSpace(size)) return {};
   if (hint == nullptr) hint = page_allocator->GetRandomMmapAddr();
 
-  VirtualMemory mem(page_allocator, size, hint, allocate_page_size);
+  DualMappedMemory mem(page_allocator, size, hint);
   if (!mem.IsReserved()) {
     BackingStore::ReleaseReservation(size);
     return {};
   }
-  TRACE_HEAP("VMem alloc: 0x%" PRIxPTR ":0x%" PRIxPTR " (%zu)\n", mem.address(),
-             mem.end(), mem.size());
+  TRACE_HEAP("VMem alloc: 0x%" PRIxPTR ":0x%" PRIxPTR " (%zu)\n",
+             mem.rw_address(), mem.rw_end(), mem.size());
 
   // TODO(v8:8462): Remove eager commit once perf supports remapping.
   if (FLAG_perf_prof) {
-    SetPermissions(GetPlatformPageAllocator(), mem.address(), mem.size(),
-                   PageAllocator::kReadWriteExecute);
+    SetPermissions(GetPlatformPageAllocator(), mem.rx_address(), mem.size(),
+                   PageAllocator::kReadExecute);
   }
   return mem;
 }
@@ -1734,7 +1772,7 @@ std::shared_ptr<NativeModule> WasmCodeManager::NewNativeModule(
   // require two GCs because the first GC maybe incremental and may have
   // floating garbage.
   static constexpr int kAllocationRetries = 2;
-  VirtualMemory code_space;
+  DualMappedMemory code_space;
   for (int retries = 0;; ++retries) {
     code_space = TryAllocate(code_vmem_size);
     if (code_space.IsReserved()) break;
@@ -1747,19 +1785,16 @@ std::shared_ptr<NativeModule> WasmCodeManager::NewNativeModule(
                                                 true);
   }
 
-  Address start = code_space.address();
-  size_t size = code_space.size();
-  Address end = code_space.end();
+  base::AddressRegion region = code_space.rx_region();
   std::shared_ptr<NativeModule> ret;
   new NativeModule(engine, enabled, std::move(code_space), std::move(module),
                    isolate->async_counters(), &ret);
   // The constructor initialized the shared_ptr.
   DCHECK_NOT_NULL(ret);
-  TRACE_HEAP("New NativeModule %p: Mem: %" PRIuPTR ",+%zu\n", ret.get(), start,
-             size);
+  TRACE_HEAP("New NativeModule %p: Mem: %" PRIuPTR ",+%zu\n", ret.get(),
+             region.begin(), region.size());
 
-  base::MutexGuard lock(&native_modules_mutex_);
-  lookup_map_.insert(std::make_pair(start, std::make_pair(end, ret.get())));
+  AssignRange(region, ret.get());
   return ret;
 }
 
@@ -1811,10 +1846,12 @@ std::vector<std::unique_ptr<WasmCode>> NativeModule::AddCompiledCode(
     DCHECK(result.succeeded());
     total_code_space += RoundUp<kCodeAlignment>(result.code_desc.instr_size);
   }
-  Vector<byte> code_space =
+  WasmCodeAllocator::CodeRegionRef code_region =
       code_allocator_.AllocateForCode(this, total_code_space);
   // Lookup the jump tables to use once, then use for all code objects.
-  auto jump_tables = FindJumpTablesForRegion(base::AddressRegionOf(code_space));
+  Address rx_code_start = code_region.rx_instruction_start;
+  auto jump_tables = FindJumpTablesForRegion(
+      base::AddressRegion(rx_code_start, code_region.size));
 
   std::vector<std::unique_ptr<WasmCode>> generated_code;
   generated_code.reserve(results.size());
@@ -1823,17 +1860,20 @@ std::vector<std::unique_ptr<WasmCode>> NativeModule::AddCompiledCode(
   for (auto& result : results) {
     DCHECK_EQ(result.code_desc.buffer, result.instr_buffer.get());
     size_t code_size = RoundUp<kCodeAlignment>(result.code_desc.instr_size);
-    Vector<byte> this_code_space = code_space.SubVector(0, code_size);
-    code_space += code_size;
+    WasmCodeAllocator::CodeRegionRef this_region = {
+        code_region.rw_instruction_start, code_region.rx_instruction_start,
+        code_size};
+    code_region.rw_instruction_start += code_size;
+    code_region.rx_instruction_start += code_size;
+    code_region.size -= code_size;
     generated_code.emplace_back(AddCodeWithCodeSpace(
         result.func_index, result.code_desc, result.frame_slot_count,
         result.tagged_parameter_slots,
         result.protected_instructions_data.as_vector(),
         result.source_positions.as_vector(), GetCodeKind(result),
-        result.result_tier, result.for_debugging, this_code_space,
-        jump_tables));
+        result.result_tier, result.for_debugging, this_region, jump_tables));
   }
-  DCHECK_EQ(0, code_space.size());
+  DCHECK_EQ(0, code_region.size);
 
   return generated_code;
 }
@@ -1872,8 +1912,8 @@ void NativeModule::FreeCode(Vector<WasmCode* const> codes) {
   if (debug_info_) debug_info_->RemoveDebugSideTables(codes);
   // Free the {WasmCode} objects. This will also unregister trap handler data.
   for (WasmCode* code : codes) {
-    DCHECK_EQ(1, owned_code_.count(code->instruction_start()));
-    owned_code_.erase(code->instruction_start());
+    DCHECK_EQ(1, owned_code_.count(code->rx_instruction_start()));
+    owned_code_.erase(code->rx_instruction_start());
   }
 }
 
@@ -1887,13 +1927,13 @@ DebugInfo* NativeModule::GetDebugInfo() {
   return debug_info_.get();
 }
 
-void WasmCodeManager::FreeNativeModule(Vector<VirtualMemory> owned_code_space,
-                                       size_t committed_size) {
+void WasmCodeManager::FreeNativeModule(
+    Vector<DualMappedMemory> owned_code_space, size_t committed_size) {
   base::MutexGuard lock(&native_modules_mutex_);
   for (auto& code_space : owned_code_space) {
     DCHECK(code_space.IsReserved());
     TRACE_HEAP("VMem Release: 0x%" PRIxPTR ":0x%" PRIxPTR " (%zu)\n",
-               code_space.address(), code_space.end(), code_space.size());
+               code_space.rw_address(), code_space.rw_end(), code_space.size());
 
 #if defined(V8_OS_WIN64)
     if (CanRegisterUnwindInfoForNonABICompliantCodeRange()) {
@@ -1902,20 +1942,16 @@ void WasmCodeManager::FreeNativeModule(Vector<VirtualMemory> owned_code_space,
     }
 #endif  // V8_OS_WIN64
 
-    lookup_map_.erase(code_space.address());
+    lookup_map_.erase(code_space.rx_address());
     BackingStore::ReleaseReservation(code_space.size());
     code_space.Free();
     DCHECK(!code_space.IsReserved());
   }
 
   DCHECK(IsAligned(committed_size, CommitPageSize()));
-  // TODO(v8:8462): Remove this once perf supports remapping.
-  if (!FLAG_perf_prof) {
-    size_t old_committed =
-        total_committed_code_space_.fetch_sub(committed_size);
-    DCHECK_LE(committed_size, old_committed);
-    USE(old_committed);
-  }
+  size_t old_committed = total_committed_code_space_.fetch_sub(committed_size);
+  CHECK_LE(committed_size, old_committed);
+  USE(old_committed);
 }
 
 NativeModule* WasmCodeManager::LookupNativeModule(Address pc) const {
@@ -1936,26 +1972,6 @@ NativeModule* WasmCodeManager::LookupNativeModule(Address pc) const {
 WasmCode* WasmCodeManager::LookupCode(Address pc) const {
   NativeModule* candidate = LookupNativeModule(pc);
   return candidate ? candidate->Lookup(pc) : nullptr;
-}
-
-// TODO(v8:7424): Code protection scopes are not yet supported with shared code
-// enabled and need to be revisited.
-NativeModuleModificationScope::NativeModuleModificationScope(
-    NativeModule* native_module)
-    : native_module_(native_module) {
-  if (FLAG_wasm_write_protect_code_memory && native_module_ &&
-      (native_module_->modification_scope_depth_++) == 0) {
-    bool success = native_module_->SetExecutable(false);
-    CHECK(success);
-  }
-}
-
-NativeModuleModificationScope::~NativeModuleModificationScope() {
-  if (FLAG_wasm_write_protect_code_memory && native_module_ &&
-      (native_module_->modification_scope_depth_--) == 1) {
-    bool success = native_module_->SetExecutable(true);
-    CHECK(success);
-  }
 }
 
 namespace {

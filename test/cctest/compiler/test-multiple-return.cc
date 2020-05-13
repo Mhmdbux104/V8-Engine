@@ -188,13 +188,13 @@ void TestReturnMultipleValues(MachineType type) {
       std::shared_ptr<wasm::NativeModule> module = AllocateNativeModule(
           handles.main_isolate(), code->raw_instruction_size());
       wasm::WasmCodeRefScope wasm_code_ref_scope;
-      byte* code_start =
-          module->AddCodeForTesting(code)->instructions().begin();
+      Address code_start =
+          module->AddCodeForTesting(code)->rx_instruction_start();
 
       RawMachineAssemblerTester<int32_t> mt(Code::Kind::JS_TO_WASM_FUNCTION);
       const int input_count = 2 + param_count;
       Node* call_inputs[2 + kMaxParamCount];
-      call_inputs[0] = mt.PointerConstant(code_start);
+      call_inputs[0] = mt.PointerConstant(reinterpret_cast<void*>(code_start));
       // WasmContext dummy
       call_inputs[1] = mt.PointerConstant(nullptr);
       // Special inputs for the test.
@@ -278,12 +278,13 @@ void ReturnLastValue(MachineType type) {
     std::shared_ptr<wasm::NativeModule> module = AllocateNativeModule(
         handles.main_isolate(), code->raw_instruction_size());
     wasm::WasmCodeRefScope wasm_code_ref_scope;
-    byte* code_start = module->AddCodeForTesting(code)->instructions().begin();
+    Address code_start =
+        module->AddCodeForTesting(code)->rx_instruction_start();
 
     // Generate caller.
     int expect = return_count - 1;
     RawMachineAssemblerTester<int32_t> mt;
-    Node* inputs[] = {mt.PointerConstant(code_start),
+    Node* inputs[] = {mt.PointerConstant(reinterpret_cast<void*>(code_start)),
                       // WasmContext dummy
                       mt.PointerConstant(nullptr)};
 
@@ -341,13 +342,15 @@ void ReturnSumOfReturns(MachineType type) {
     std::shared_ptr<wasm::NativeModule> module = AllocateNativeModule(
         handles.main_isolate(), code->raw_instruction_size());
     wasm::WasmCodeRefScope wasm_code_ref_scope;
-    byte* code_start = module->AddCodeForTesting(code)->instructions().begin();
+    Address code_start =
+        module->AddCodeForTesting(code)->rx_instruction_start();
 
     // Generate caller.
     RawMachineAssemblerTester<int32_t> mt;
-    Node* call_inputs[] = {mt.PointerConstant(code_start),
-                           // WasmContext dummy
-                           mt.PointerConstant(nullptr)};
+    Node* call_inputs[] = {
+        mt.PointerConstant(reinterpret_cast<void*>(code_start)),
+        // WasmContext dummy
+        mt.PointerConstant(nullptr)};
 
     Node* call = mt.AddNode(mt.common()->Call(desc), 2, call_inputs);
 

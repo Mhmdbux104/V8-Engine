@@ -132,12 +132,12 @@ class V8_EXPORT_PRIVATE WasmCode final {
         kRuntimeStubCount
   };
 
-  Vector<byte> instructions() const {
-    return VectorOf(instructions_, static_cast<size_t>(instructions_size_));
-  }
-  Address instruction_start() const {
+  int instruction_size() const { return instructions_size_; }
+  Address rx_instruction_start() const { return rx_instructions_; }
+  Address rw_instruction_start() const {
     return reinterpret_cast<Address>(instructions_);
   }
+
   Vector<const byte> reloc_info() const {
     return {protected_instructions_data().end(),
             static_cast<size_t>(reloc_info_size_)};
@@ -169,9 +169,8 @@ class V8_EXPORT_PRIVATE WasmCode final {
   int stack_slots() const { return stack_slots_; }
   int tagged_parameter_slots() const { return tagged_parameter_slots_; }
   bool is_liftoff() const { return tier() == ExecutionTier::kLiftoff; }
-  bool contains(Address pc) const {
-    return reinterpret_cast<Address>(instructions_) <= pc &&
-           pc < reinterpret_cast<Address>(instructions_ + instructions_size_);
+  bool contains_rx(Address pc) const {
+    return rx_instructions_ <= pc && pc < rx_instructions_ + instructions_size_;
   }
 
   // Only Liftoff code that was generated for debugging can be inspected
@@ -248,7 +247,7 @@ class V8_EXPORT_PRIVATE WasmCode final {
   friend class NativeModule;
 
   WasmCode(NativeModule* native_module, int index, Vector<byte> instructions,
-           int stack_slots, int tagged_parameter_slots,
+           Address rx_instructions, int stack_slots, int tagged_parameter_slots,
            int safepoint_table_offset, int handler_table_offset,
            int constant_pool_offset, int code_comments_offset,
            int unpadded_binary_size,
@@ -258,6 +257,7 @@ class V8_EXPORT_PRIVATE WasmCode final {
            ExecutionTier tier, ForDebugging for_debugging)
       : native_module_(native_module),
         instructions_(instructions.begin()),
+        rx_instructions_(rx_instructions),
         flags_(KindField::encode(kind) | ExecutionTierField::encode(tier) |
                ForDebuggingField::encode(for_debugging)),
         meta_data_(ConcatenateBytes(
@@ -304,7 +304,9 @@ class V8_EXPORT_PRIVATE WasmCode final {
   V8_NOINLINE bool DecRefOnPotentiallyDeadCode();
 
   NativeModule* const native_module_ = nullptr;
+  // TODO(georgia): We should hide the RW mapping here from executing threads.
   byte* const instructions_;
+  Address rx_instructions_;
   const uint8_t flags_;  // Bit field, see below.
   // {meta_data_} contains several byte vectors concatenated into one:
   //  - protected instructions data of size {protected_instructions_size_}
@@ -354,7 +356,7 @@ class V8_EXPORT_PRIVATE WasmCode final {
 // often for rather small functions.
 // Increase the limit if needed, but first check if the size increase is
 // justified.
-STATIC_ASSERT(sizeof(WasmCode) <= 88);
+STATIC_ASSERT(sizeof(WasmCode) <= 96);
 
 WasmCode::Kind GetCodeKind(const WasmCompilationResult& result);
 
@@ -383,7 +385,7 @@ class WasmCodeAllocator {
     WasmCodeAllocator* allocator_ = nullptr;
   };
 
-  WasmCodeAllocator(WasmCodeManager*, VirtualMemory code_space,
+  WasmCodeAllocator(WasmCodeManager*, DualMappedMemory code_space,
                     std::shared_ptr<Counters> async_counters);
   ~WasmCodeAllocator();
 
@@ -400,24 +402,28 @@ class WasmCodeAllocator {
     return freed_code_size_.load(std::memory_order_acquire);
   }
 
+  struct CodeRegionRef {
+    Address rw_instruction_start;
+    Address rx_instruction_start;
+    size_t size;
+  };
+
   // Allocate code space. Returns a valid buffer or fails with OOM (crash).
-  Vector<byte> AllocateForCode(NativeModule*, size_t size);
+  CodeRegionRef AllocateForCode(NativeModule*, size_t size);
 
   // Allocate code space within a specific region. Returns a valid buffer or
   // fails with OOM (crash).
-  Vector<byte> AllocateForCodeInRegion(NativeModule*, size_t size,
-                                       base::AddressRegion,
-                                       const WasmCodeAllocator::OptionalLock&);
-
-  // Sets permissions of all owned code space to executable, or read-write (if
-  // {executable} is false). Returns true on success.
-  V8_EXPORT_PRIVATE bool SetExecutable(bool executable);
+  CodeRegionRef AllocateForCodeInRegion(NativeModule*, size_t size,
+                                        base::AddressRegion,
+                                        const WasmCodeAllocator::OptionalLock&);
 
   // Free memory pages of all given code objects. Used for wasm code GC.
   void FreeCode(Vector<WasmCode* const>);
 
   // Retrieve the number of separately reserved code spaces.
   size_t GetNumCodeSpaces() const;
+
+  Address RXAddressFromRWAddress(Address rw_addr) const;
 
  private:
   // The engine-wide wasm code manager.
@@ -428,15 +434,16 @@ class WasmCodeAllocator {
   //////////////////////////////////////////////////////////////////////////////
   // Protected by {mutex_}:
 
+  // TODO(georgia): {free_code_space_} and {freed_code_space_} currently use
+  // the RW mapping, but they don't have to.
   // Code space that was reserved and is available for allocations (subset of
   // {owned_code_space_}).
   DisjointAllocationPool free_code_space_;
-  // Code space that was allocated for code (subset of {owned_code_space_}).
-  DisjointAllocationPool allocated_code_space_;
   // Code space that was allocated before but is dead now. Full pages within
   // this region are discarded. It's still a subset of {owned_code_space_}.
   DisjointAllocationPool freed_code_space_;
-  std::vector<VirtualMemory> owned_code_space_;
+  // TODO(georgia): We should hide the RW mapping here from executing threads.
+  std::vector<DualMappedMemory> owned_code_space_;
 
   // End of fields protected by {mutex_}.
   //////////////////////////////////////////////////////////////////////////////
@@ -444,8 +451,6 @@ class WasmCodeAllocator {
   std::atomic<size_t> committed_code_space_{0};
   std::atomic<size_t> generated_code_size_{0};
   std::atomic<size_t> freed_code_size_{0};
-
-  bool is_executable_ = false;
 
   std::shared_ptr<Counters> async_counters_;
 };
@@ -503,8 +508,8 @@ class V8_EXPORT_PRIVATE NativeModule final {
   WasmModuleSourceMap* GetWasmSourceMap() const;
 
   Address jump_table_start() const {
-    return main_jump_table_ ? main_jump_table_->instruction_start()
-                            : kNullAddress;
+    if (!main_jump_table_) return kNullAddress;
+    return main_jump_table_->rx_instruction_start();
   }
 
   uint32_t GetJumpTableOffset(uint32_t func_index) const;
@@ -539,10 +544,6 @@ class V8_EXPORT_PRIVATE NativeModule final {
   // Reverse lookup from a given call target (which must be a jump table slot)
   // to a function index.
   uint32_t GetFunctionIndexFromJumpTableSlot(Address slot_address) const;
-
-  bool SetExecutable(bool executable) {
-    return code_allocator_.SetExecutable(executable);
-  }
 
   // For cctests, where we build both WasmModule and the runtime objects
   // on the fly, and bypass the instance builder pipeline.
@@ -630,7 +631,6 @@ class V8_EXPORT_PRIVATE NativeModule final {
   friend class WasmCode;
   friend class WasmCodeAllocator;
   friend class WasmCodeManager;
-  friend class NativeModuleModificationScope;
 
   struct CodeSpaceData {
     base::AddressRegion region;
@@ -640,7 +640,7 @@ class V8_EXPORT_PRIVATE NativeModule final {
 
   // Private constructor, called via {WasmCodeManager::NewNativeModule()}.
   NativeModule(WasmEngine* engine, const WasmFeatures& enabled_features,
-               VirtualMemory code_space,
+               DualMappedMemory code_space,
                std::shared_ptr<const WasmModule> module,
                std::shared_ptr<Counters> async_counters,
                std::shared_ptr<NativeModule>* shared_this);
@@ -651,7 +651,8 @@ class V8_EXPORT_PRIVATE NativeModule final {
       Vector<const byte> protected_instructions_data,
       Vector<const byte> source_position_table, WasmCode::Kind kind,
       ExecutionTier tier, ForDebugging for_debugging,
-      Vector<uint8_t> code_space, const JumpTablesRef& jump_tables_ref);
+      WasmCodeAllocator::CodeRegionRef code_space,
+      const JumpTablesRef& jump_tables_ref);
 
   WasmCode* CreateEmptyJumpTableInRegion(
       int jump_table_size, base::AddressRegion,
@@ -741,7 +742,6 @@ class V8_EXPORT_PRIVATE NativeModule final {
   //////////////////////////////////////////////////////////////////////////////
 
   WasmEngine* const engine_;
-  int modification_scope_depth_ = 0;
   UseTrapHandler use_trap_handler_ = kNoTrapHandler;
   bool lazy_compile_frozen_ = false;
 
@@ -794,12 +794,12 @@ class V8_EXPORT_PRIVATE WasmCodeManager final {
       const WasmFeatures& enabled_features, size_t code_size_estimate,
       std::shared_ptr<const WasmModule> module);
 
-  V8_WARN_UNUSED_RESULT VirtualMemory TryAllocate(size_t size,
-                                                  void* hint = nullptr);
-  bool Commit(base::AddressRegion);
-  void Decommit(base::AddressRegion);
+  V8_WARN_UNUSED_RESULT DualMappedMemory TryAllocate(size_t size,
+                                                     void* hint = nullptr);
+  bool Commit(base::AddressRegion, base::AddressRegion);
+  void Decommit(base::AddressRegion, base::AddressRegion);
 
-  void FreeNativeModule(Vector<VirtualMemory> owned_code,
+  void FreeNativeModule(Vector<DualMappedMemory> owned_code,
                         size_t committed_size);
 
   void AssignRange(base::AddressRegion, NativeModule*);
@@ -818,31 +818,13 @@ class V8_EXPORT_PRIVATE WasmCodeManager final {
   //////////////////////////////////////////////////////////////////////////////
   // Protected by {native_modules_mutex_}:
 
+  // Map of executable address to NativeModule*.
   std::map<Address, std::pair<Address, NativeModule*>> lookup_map_;
 
   // End of fields protected by {native_modules_mutex_}.
   //////////////////////////////////////////////////////////////////////////////
 
   DISALLOW_COPY_AND_ASSIGN(WasmCodeManager);
-};
-
-// Within the scope, the native_module is writable and not executable.
-// At the scope's destruction, the native_module is executable and not writable.
-// The states inside the scope and at the scope termination are irrespective of
-// native_module's state when entering the scope.
-// We currently mark the entire module's memory W^X:
-//  - for AOT, that's as efficient as it can be.
-//  - for Lazy, we don't have a heuristic for functions that may need patching,
-//    and even if we did, the resulting set of pages may be fragmented.
-//    Currently, we try and keep the number of syscalls low.
-// -  similar argument for debug time.
-class NativeModuleModificationScope final {
- public:
-  explicit NativeModuleModificationScope(NativeModule* native_module);
-  ~NativeModuleModificationScope();
-
- private:
-  NativeModule* native_module_;
 };
 
 // {WasmCodeRefScope}s form a perfect stack. New {WasmCode} pointers generated

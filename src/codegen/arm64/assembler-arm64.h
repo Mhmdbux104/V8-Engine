@@ -253,7 +253,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   inline static Tagged_t target_compressed_address_at(Address pc,
                                                       Address constant_pool);
   inline static void set_target_address_at(
-      Address pc, Address constant_pool, Address target,
+      Address writable_pc, Address pc, Address constant_pool, Address target,
       ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED);
 
   inline static void set_target_compressed_address_at(

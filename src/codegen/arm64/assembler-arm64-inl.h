@@ -27,14 +27,16 @@ void RelocInfo::apply(intptr_t delta) {
     // Absolute code pointer inside code object moves with the code object.
     intptr_t internal_ref = ReadUnalignedValue<intptr_t>(pc_);
     internal_ref += delta;  // Relocate entry.
-    WriteUnalignedValue<intptr_t>(pc_, internal_ref);
+    WriteUnalignedValue<intptr_t>(writable_pc_, internal_ref);
   } else {
     Instruction* instr = reinterpret_cast<Instruction*>(pc_);
     if (instr->IsBranchAndLink() || instr->IsUnconditionalBranch()) {
       Address old_target =
           reinterpret_cast<Address>(instr->ImmPCOffsetTarget());
       Address new_target = old_target - delta;
-      instr->SetBranchImmTarget(reinterpret_cast<Instruction*>(new_target));
+      Instruction* rw_instr = reinterpret_cast<Instruction*>(writable_pc_);
+      rw_instr->SetBranchImmDistance(
+          instr->DistanceTo(reinterpret_cast<Instruction*>(new_target)));
     }
   }
 }
@@ -580,12 +582,12 @@ void Assembler::deserialization_set_target_internal_reference_at(
   WriteUnalignedValue<Address>(pc, target);
 }
 
-void Assembler::set_target_address_at(Address pc, Address constant_pool,
-                                      Address target,
+void Assembler::set_target_address_at(Address writable_pc, Address pc,
+                                      Address constant_pool, Address target,
                                       ICacheFlushMode icache_flush_mode) {
-  Instruction* instr = reinterpret_cast<Instruction*>(pc);
+  Instruction* instr = reinterpret_cast<Instruction*>(writable_pc);
   if (instr->IsLdrLiteralX()) {
-    Memory<Address>(target_pointer_address_at(pc)) = target;
+    Memory<Address>(target_pointer_address_at(writable_pc)) = target;
     // Intuitively, we would think it is necessary to always flush the
     // instruction cache after patching a target address in the code. However,
     // in this case, only the constant pool contents change. The instruction
@@ -596,9 +598,11 @@ void Assembler::set_target_address_at(Address pc, Address constant_pool,
     if (target == 0) {
       // We are simply wiping the target out for serialization. Set the offset
       // to zero instead.
-      target = pc;
+      target = writable_pc;
     }
-    instr->SetBranchImmTarget(reinterpret_cast<Instruction*>(target));
+    Instruction* rx_instr = reinterpret_cast<Instruction*>(pc);
+    instr->SetBranchImmDistance(
+        rx_instr->DistanceTo(reinterpret_cast<Instruction*>(target)));
     if (icache_flush_mode != SKIP_ICACHE_FLUSH) {
       FlushInstructionCache(pc, kInstrSize);
     }
@@ -698,8 +702,8 @@ void RelocInfo::set_target_object(Heap* heap, HeapObject target,
         pc_, constant_pool_, CompressTagged(target.ptr()), icache_flush_mode);
   } else {
     DCHECK(IsFullEmbeddedObject(rmode_));
-    Assembler::set_target_address_at(pc_, constant_pool_, target.ptr(),
-                                     icache_flush_mode);
+    Assembler::set_target_address_at(writable_pc_, pc_, constant_pool_,
+                                     target.ptr(), icache_flush_mode);
   }
   if (write_barrier_mode == UPDATE_WRITE_BARRIER && !host().is_null() &&
       !FLAG_disable_write_barriers) {
@@ -715,7 +719,7 @@ Address RelocInfo::target_external_reference() {
 void RelocInfo::set_target_external_reference(
     Address target, ICacheFlushMode icache_flush_mode) {
   DCHECK(rmode_ == RelocInfo::EXTERNAL_REFERENCE);
-  Assembler::set_target_address_at(pc_, constant_pool_, target,
+  Assembler::set_target_address_at(writable_pc_, pc_, constant_pool_, target,
                                    icache_flush_mode);
 }
 
@@ -758,7 +762,8 @@ void RelocInfo::WipeOut() {
     Assembler::set_target_compressed_address_at(pc_, constant_pool_,
                                                 kNullAddress);
   } else {
-    Assembler::set_target_address_at(pc_, constant_pool_, kNullAddress);
+    Assembler::set_target_address_at(writable_pc_, pc_, constant_pool_,
+                                     kNullAddress);
   }
 }
 
