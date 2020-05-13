@@ -10,6 +10,7 @@
 
 #include "cppgc/common.h"
 #include "cppgc/custom-space.h"
+#include "cppgc/macros.h"
 #include "v8config.h"  // NOLINT(build/include_directory)
 
 namespace cppgc {
