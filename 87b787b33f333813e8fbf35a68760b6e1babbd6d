@@ -16,6 +16,74 @@
       "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3958a5f_61b296d1",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-13T07:30:40Z",
+      "side": 1,
+      "message": "Loading from the reinterpret_cast\u0027ed pointer is undefined behaviour in C++. There is a proposal to change that, so probably no compiler would stroke on this, but it would still be better to avoid this.\nYou can memcpy into a int32_t instead, e.g. via base::ReadUnalignedValue.",
+      "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3884b87a_23f0b7c1",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-13T07:30:40Z",
+      "side": 1,
+      "message": "nit: newline before this method.",
+      "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fa27db9_a802f1b6",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-13T07:30:40Z",
+      "side": 1,
+      "message": "Same problem here, unfortunately. You need to memcpy the int32_t into a uint8_t[4] first.",
+      "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a4c6c2d_d6a6e234",
+        "filename": "test/inspector/debugger/wasm-inspect-many-registers.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-13T07:30:40Z",
+      "side": 1,
+      "message": "Would it work to just \"return value.value || value.unserializableValue;\"?",
+      "revId": "87b787b33f333813e8fbf35a68760b6e1babbd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
