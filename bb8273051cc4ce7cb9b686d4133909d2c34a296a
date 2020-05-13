@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b4cc668_a94cd420",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-13T07:24:52Z",
+      "side": 1,
+      "message": "It is good practice to start CL titles with a component tag:\n\n[wasm] Added saturated conversion from i32 to f32 on x64\n\nThereby someone who just scans over CLs knows immediately if a CL is interesting for them or not. You can also add multiple tags, like\n[wasm][liftoff][x64] Add saturated conversion from ia32 to f32\n\nNit, staurated -\u003e saturated",
+      "revId": "bb8273051cc4ce7cb9b686d4133909d2c34a296a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb921dde_67820020",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-13T07:24:52Z",
+      "side": 1,
+      "message": "This has to be v8:10520, otherwise you refer to the chromium bug.\nFor chromium bugs you can also write chromium:10520",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "bb8273051cc4ce7cb9b686d4133909d2c34a296a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "910341ec_8e25a5e4",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1716,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-13T07:24:52Z",
+      "side": 1,
+      "message": "I like that you gave the scratch register a name above (i.e. rounded). I think you should do the same here as well, e.g. zero_reg.",
+      "range": {
+        "startLine": 1716,
+        "startChar": 14,
+        "endLine": 1716,
+        "endChar": 31
+      },
+      "revId": "bb8273051cc4ce7cb9b686d4133909d2c34a296a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a2d2f9c_f44d9364",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-13T07:24:52Z",
+      "side": 1,
+      "message": "I don\u0027t think we should make this change here. If you read the index calculation below, you see that this array has a special shape. Adding your instruction here actually does not make any difference, and it will never be indexed below. I think you should just leave this function unchanged.",
+      "range": {
+        "startLine": 368,
+        "startChar": 8,
+        "endLine": 369,
+        "endChar": 32
+      },
+      "revId": "bb8273051cc4ce7cb9b686d4133909d2c34a296a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
