@@ -70,6 +70,30 @@
       "revId": "2585e7a8473d1e0f30e010e252d45662ba0e18f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ded59f03_7bdff45d",
+        "filename": "src/heap/cppgc/visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-13T12:48:20Z",
+      "side": 1,
+      "message": "\u003e I didn\u0027t mean whether the check should be in Visit* or go through TraceDescriptor, etc...\n\u003e I meant to ask whether Visitor would implement the check on its own or would it delegate it to MarkingVisitor by making this method virtual.\n\u003e If it was my implementation, I think I would make CheckObjectNotInConstruction virtual to keep Visitor an aware of the heap and memory layout (and since the virtual dispatch wouldn\u0027t affect release builds without V8_ENABLE_CHECKS).\n\nWhy would we make a virtual method just for checking the HoH virtual when we can implement the check right away? It\u0027s an invariant of Visitor that we cannot dispatch during construction (as we won\u0027t catch all references); this is not bound to marking.",
+      "parentUuid": "10cee57f_d2b40956",
+      "range": {
+        "startLine": 10,
+        "startChar": 14,
+        "endLine": 10,
+        "endChar": 42
+      },
+      "revId": "2585e7a8473d1e0f30e010e252d45662ba0e18f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
