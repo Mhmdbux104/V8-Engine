@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0feac205_8dff2aa8",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-14T06:27:05Z",
+      "side": 1,
+      "message": "Could we flip this around somewhere to have an implicit Context? Either in CSA or with a wrapper here in torque.",
+      "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a94016bf_4be89f14",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-14T06:27:05Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "775970ab_7acfcd28",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-14T06:27:05Z",
+      "side": 1,
+      "message": "Does inlining the \u0027return true, return false\u0027 statements above work? Same below.",
+      "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c0382e9_a778ae4d",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-14T06:27:05Z",
+      "side": 1,
+      "message": "nit: {} for non one-liners please.",
+      "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "843f993f_b943c49c",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-14T06:27:05Z",
+      "side": 1,
+      "message": "q: Why `Numeric` instead of `BigInt`? Same below.\n\nEdit: Okay it makes more sense with the BinaryOp dispatches that may mix BigInts and Numbers.",
+      "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28c39a8a_0a7dc711",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-14T06:27:05Z",
+      "side": 1,
+      "message": "Would it simplify these helpers to have a \n\n JSAnyToNumeric(value: JSAny): never labels Number(Number), Numeric(Numeric)\n\nmacro that does nothing if value is already Numeric? Then we could omit the loop and many of the typeswitches here and below. Especially the BinaryOp helpers with nested typeswitches may become simpler.",
+      "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99be9267_976b7f40",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-14T06:27:05Z",
+      "side": 1,
+      "message": "nit: Please move the logic to C++.",
+      "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91631b52_a02b0615",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-14T06:27:05Z",
+      "side": 1,
+      "message": "nit: The latter part of the comment should be updated.",
+      "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbbc4667_3b8fe1a1",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-14T06:27:05Z",
+      "side": 1,
+      "message": "nit: {}",
+      "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
