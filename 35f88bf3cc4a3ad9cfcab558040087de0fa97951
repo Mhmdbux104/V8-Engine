@@ -52,6 +52,24 @@
       "revId": "35f88bf3cc4a3ad9cfcab558040087de0fa97951",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5c12ab4_54e2243f",
+        "filename": "src/base/bits.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-14T12:08:05Z",
+      "side": 0,
+      "message": "I\u0027m not convinced that it is, which is why I\u0027m asking why you think they are redundant.",
+      "parentUuid": "82343eff_7207f1b1",
+      "revId": "35f88bf3cc4a3ad9cfcab558040087de0fa97951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
