@@ -34,6 +34,24 @@
       "revId": "ece07bf816a0b7c9250af5fb29f0ecd03a494389",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3abd55f_16c95efb",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-05-14T14:00:18Z",
+      "side": 1,
+      "message": "Right indeed. You need to protect the bytecode through this function, you can use an IsCompiledScope to do that, e.g.: \n  IsCompliedScope is_compiled_scope(shared_info, isolate);\n  if (is_compiled_scope.is_compiled()) {\n    ...\n  }",
+      "parentUuid": "5ffbff6e_b8eb6256",
+      "revId": "ece07bf816a0b7c9250af5fb29f0ecd03a494389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
