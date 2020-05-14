@@ -16,7 +16,20 @@ class RawHeap;
 
 class V8_EXPORT_PRIVATE Sweeper final {
  public:
-  enum class Config { kAtomic, kIncrementalAndConcurrent };
+  struct SweepingConfig {
+    enum class OperatingMode { kAtomic, kIncrementalAndConcurrent };
+    enum class LABState { kNoLABs, kMayHaveLabs };
+
+    static SweepingConfig Default() {
+      return {OperatingMode::kAtomic, LABState::kNoLABs};
+    }
+
+    SweepingConfig(OperatingMode operating_mode, LABState lab_state)
+        : operating_mode_(operating_mode), lab_state_(lab_state) {}
+
+    OperatingMode operating_mode_;
+    LABState lab_state_;
+  };
 
   explicit Sweeper(RawHeap*);
   ~Sweeper();
@@ -24,7 +37,7 @@ class V8_EXPORT_PRIVATE Sweeper final {
   Sweeper(const Sweeper&) = delete;
   Sweeper& operator=(const Sweeper&) = delete;
 
-  void Start(Config);
+  void Start(SweepingConfig);
   void Finish();
 
  private:

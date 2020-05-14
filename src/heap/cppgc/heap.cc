@@ -103,8 +103,9 @@ void Heap::CollectGarbage(GCConfig config) {
   // TODO(chromium:1056170): Replace with proper mark-sweep algorithm.
   // "Marking".
   marker_ = std::make_unique<Marker>(this);
-  marker_->StartMarking(Marker::MarkingConfig(config.stack_state));
-  marker_->FinishMarking();
+  Marker::MarkingConfig marking_config(config.stack_state);
+  marker_->StartMarking(marking_config);
+  marker_->FinishMarking(marking_config);
   // "Sweeping and finalization".
   {
     // Pre finalizers are forbidden from allocating objects
@@ -115,7 +116,7 @@ void Heap::CollectGarbage(GCConfig config) {
   marker_.reset();
   {
     NoGCScope no_gc(this);
-    sweeper_.Start(Sweeper::Config::kAtomic);
+    sweeper_.Start(Sweeper::SweepingConfig::Default());
   }
 }
 

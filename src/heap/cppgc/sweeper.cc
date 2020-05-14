@@ -109,13 +109,17 @@ bool SweepNormalPage(NormalPage* page) {
 // This visitor:
 // - resets linear allocation buffers and clears free lists for all spaces;
 // - moves all Heap pages to local Sweeper's state (SpaceStates).
+template <bool assumes_no_labs>
 class PrepareForSweepVisitor final
-    : public HeapVisitor<PrepareForSweepVisitor> {
+    : public HeapVisitor<PrepareForSweepVisitor<assumes_no_labs>> {
  public:
   explicit PrepareForSweepVisitor(SpaceStates* states) : states_(states) {}
 
   bool VisitNormalPageSpace(NormalPageSpace* space) {
-    space->ResetLinearAllocationBuffer();
+    if (assumes_no_labs)
+      DCHECK(!space->linear_allocation_buffer().size());
+    else
+      space->ResetLinearAllocationBuffer();
     space->free_list().Clear();
     (*states_)[space->index()].unswept_pages = space->RemoveAllPages();
     return true;
@@ -175,16 +179,22 @@ class Sweeper::SweeperImpl final {
     space_states_.resize(heap_->size());
   }
 
-  void Start(Config config) {
+  void Start(const SweepingConfig config) {
     is_in_progress_ = true;
 #if DEBUG
     ObjectStartBitmapVerifier().Verify(heap_);
 #endif
-    PrepareForSweepVisitor(&space_states_).Traverse(heap_);
-    if (config == Config::kAtomic) {
+    if (config.lab_state_ == SweepingConfig::LABState::kNoLABs) {
+      PrepareForSweepVisitor<true>(&space_states_).Traverse(heap_);
+    } else {
+      DCHECK_EQ(SweepingConfig::LABState::kMayHaveLabs, config.lab_state_);
+      PrepareForSweepVisitor<false>(&space_states_).Traverse(heap_);
+    }
+    if (config.operating_mode_ == SweepingConfig::OperatingMode::kAtomic) {
       Finish();
     } else {
-      DCHECK_EQ(Config::kIncrementalAndConcurrent, config);
+      DCHECK_EQ(SweepingConfig::OperatingMode::kIncrementalAndConcurrent,
+                config.operating_mode_);
       // TODO(chromium:1056170): Schedule concurrent sweeping.
     }
   }
@@ -206,7 +216,7 @@ class Sweeper::SweeperImpl final {
 Sweeper::Sweeper(RawHeap* heap) : impl_(std::make_unique<SweeperImpl>(heap)) {}
 Sweeper::~Sweeper() = default;
 
-void Sweeper::Start(Config config) { impl_->Start(config); }
+void Sweeper::Start(SweepingConfig config) { impl_->Start(config); }
 void Sweeper::Finish() { impl_->Finish(); }
 
 }  // namespace internal

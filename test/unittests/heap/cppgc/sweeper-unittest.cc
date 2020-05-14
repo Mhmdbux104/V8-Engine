@@ -12,6 +12,7 @@
 #include "src/heap/cppgc/heap-object-header-inl.h"
 #include "src/heap/cppgc/heap-object-header.h"
 #include "src/heap/cppgc/heap-page.h"
+#include "src/heap/cppgc/heap-visitor.h"
 #include "src/heap/cppgc/heap.h"
 #include "src/heap/cppgc/page-memory-inl.h"
 #include "src/heap/cppgc/page-memory.h"
@@ -37,12 +38,16 @@ class GCed : public GarbageCollected<GCed<Size>> {
 };
 
 class SweeperTest : public testing::TestWithHeap {
+  using SweepingConfig = Sweeper::SweepingConfig;
+
  public:
   SweeperTest() { g_destructor_callcount = 0; }
 
   void Sweep() {
-    Sweeper& sweeper = Heap::From(GetHeap())->sweeper();
-    sweeper.Start(Sweeper::Config::kAtomic);
+    Heap* heap = Heap::From(GetHeap());
+    Sweeper& sweeper = heap->sweeper();
+    sweeper.Start({SweepingConfig::OperatingMode::kAtomic,
+                   SweepingConfig::LABState::kMayHaveLabs});
     sweeper.Finish();
   }
 
