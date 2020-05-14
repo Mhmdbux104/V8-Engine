@@ -134,6 +134,24 @@
       "revId": "e06450bb8b882ea1e1ec733d6c0f7598f02210e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ab20463_d65e1e82",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-14T18:03:46Z",
+      "side": 1,
+      "message": "Thanks for the example. I don\u0027t think I would put a burden on the user to know in which contexts LABs must be dropped. Ideally, the user of Sweeper shouldn\u0027t be aware of details like LABs. I would prefer two options:\n1) Having a comment on Sweeper::Start that would state the precondition. That would still keep Sweeper\u0027s internals tied to Marker\u0027s;\n2) IMO, better, not having the precondition on Sweeper::Start() and reset LABs anyway.",
+      "parentUuid": "a16041b2_1241b258",
+      "revId": "e06450bb8b882ea1e1ec733d6c0f7598f02210e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
