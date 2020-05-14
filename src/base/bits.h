@@ -32,23 +32,37 @@ constexpr inline
   return sizeof(T) == 8 ? __builtin_popcountll(static_cast<uint64_t>(value))
                         : __builtin_popcount(static_cast<uint32_t>(value));
 #else
+  // Fall back to divide-and-conquer popcount (see "Hacker's Delight" by Henry
+  // S. Warren, Jr.), chapter 5-1.
   constexpr uint64_t mask[] = {0x5555555555555555, 0x3333333333333333,
-                               0x0f0f0f0f0f0f0f0f};
+                               0x0f0f0f0f0f0f0f0f, 0x00ff00ff00ff00ff,
+                               0x0000ffff0000ffff, 0x00000000ffffffff};
   // Start with 1 bit wide buckets of [0,1].
   value = ((value >> 1) & mask[0]) + (value & mask[0]);
   // Having 2 bit wide buckets of [0,2] now.
   value = ((value >> 2) & mask[1]) + (value & mask[1]);
   // Having 4 bit wide buckets of [0,4] now.
-  value = (value >> 4) + value;
-  // Having 4 bit wide buckets of [0,8] now.
-  if (sizeof(T) > 1)
-    value = ((value >> (sizeof(T) > 1 ? 8 : 0)) & mask[2]) + (value & mask[2]);
-  // Having 8 bit wide buckets of [0,16] now.
-  if (sizeof(T) > 2) value = (value >> (sizeof(T) > 2 ? 16 : 0)) + value;
-  // Having 8 bit wide buckets of [0,32] now.
-  if (sizeof(T) > 4) value = (value >> (sizeof(T) > 4 ? 32 : 0)) + value;
-  // Having 8 bit wide buckets of [0,64] now.
-  return static_cast<unsigned>(value & 0xff);
+  {
+    T top_half = value >> 4;
+    value = (sizeof(T) > 1 ? top_half & mask[2] : top_half) + (value & mask[2]);
+  }
+  // Having 8 bit wide buckets of [0,8] now.
+  if (sizeof(T) > 1) {
+    uint64_t top_half = value >> (sizeof(T) > 1 ? 8 : 0);
+    value =
+        ((sizeof(T) > 2 ? top_half & mask[3] : top_half)) + (value & mask[3]);
+  }
+  // Having 16 bit wide buckets of [0,16] now.
+  if (sizeof(T) > 2) {
+    uint64_t top_half = value >> (sizeof(T) > 2 ? 16 : 0);
+    value =
+        ((sizeof(T) > 4 ? top_half & mask[4] : top_half)) + (value & mask[4]);
+  }
+  // Having 32 bit wide buckets of [0,32] now.
+  if (sizeof(T) > 4)
+    value = (value >> (sizeof(T) > 4 ? 32 : 0)) + (value & mask[5]);
+  // Having 64 bit wide buckets of [0,64] now.
+  return static_cast<unsigned>(value);
 #endif
 }
 
