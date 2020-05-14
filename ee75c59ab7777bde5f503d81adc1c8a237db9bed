@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbe6d0b3_bc2052f8",
+        "filename": "src/base/bits.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-14T08:53:02Z",
+      "side": 1,
+      "message": "Masking the top half is not needed for the last addition.",
+      "range": {
+        "startLine": 47,
+        "startChar": 50,
+        "endLine": 47,
+        "endChar": 58
+      },
+      "revId": "ee75c59ab7777bde5f503d81adc1c8a237db9bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "322ddaac_7195df90",
+        "filename": "src/base/bits.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-14T08:53:02Z",
+      "side": 1,
+      "message": "if sizeof(T)\u003d\u003d1, \u003e\u003e by 8 is flagged by the compiler as shifting by too many bits.",
+      "range": {
+        "startLine": 51,
+        "startChar": 33,
+        "endLine": 51,
+        "endChar": 56
+      },
+      "revId": "ee75c59ab7777bde5f503d81adc1c8a237db9bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
