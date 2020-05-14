@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "036623d0_bc7cbab3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-14T12:20:51Z",
+      "side": 1,
+      "message": "This CL aligns with tomorrow\u0027s cleanup Friday, so\n  Bug: v8:10506",
+      "revId": "6a6296d0832df41465fa668be8619b5ebad62512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
