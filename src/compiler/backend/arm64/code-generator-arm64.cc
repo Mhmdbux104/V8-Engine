@@ -1978,6 +1978,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       VRegister dst = i.OutputSimd128Register().V4S();
       VRegister lhs = i.InputSimd128Register(0).V4S();
       VRegister rhs = i.InputSimd128Register(1).V4S();
+
       // f32x4.pmin(lhs, rhs)
       // = v128.bitselect(rhs, lhs, f32x4.lt(rhs, lhs))
       // = v128.bitselect(rhs, lhs, f32x4.gt(lhs, rhs))
@@ -1989,6 +1990,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       VRegister dst = i.OutputSimd128Register().V4S();
       VRegister lhs = i.InputSimd128Register(0).V4S();
       VRegister rhs = i.InputSimd128Register(1).V4S();
+
       // f32x4.pmax(lhs, rhs)
       // = v128.bitselect(rhs, lhs, f32x4.gt(rhs, lhs))
       __ Fcmgt(dst, rhs, lhs);
