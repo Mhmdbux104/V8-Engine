@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "22392293_e5959590",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-14T16:30:45Z",
+      "side": 1,
+      "message": "As discussed offline, I added a check now that if async compilation is disabled, then no streaming compilation callback is set.",
+      "parentUuid": "ef6c8ce9_0b80ff81",
+      "revId": "aba2480fb774eee2309f93ca27003553b20aec34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da472b6d_8de664e2",
         "filename": "test/mjsunit/mjsunit.status",
         "patchSetId": 1
