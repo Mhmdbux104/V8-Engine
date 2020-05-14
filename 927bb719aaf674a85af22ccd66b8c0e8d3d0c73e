@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "706d1eae_c018035c",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-14T18:41:05Z",
+      "side": 1,
+      "message": "I added an implicit context version, though I can\u0027t call it from within the Equal builtin in number.tq since that is an ambiguous call for Torque.",
+      "parentUuid": "0feac205_8dff2aa8",
+      "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a94016bf_4be89f14",
         "filename": "src/builtins/number.tq",
         "patchSetId": 27
@@ -30,6 +48,24 @@
       "writtenOn": "2020-05-14T06:27:05Z",
       "side": 1,
       "message": "Why is this needed?",
+      "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bf91e9f_75672f84",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-14T18:41:05Z",
+      "side": 1,
+      "message": "This is a workaround when a JS builtin has the same signature as a Torque macro defined in the global namespace. In that case, Torque complains about an ambiguous call.\n\nIs there an equivalent in Torque to C++\u0027s :: operator?",
+      "parentUuid": "a94016bf_4be89f14",
       "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f561c429_ba86674f",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-14T18:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "775970ab_7acfcd28",
+      "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c0382e9_a778ae4d",
         "filename": "src/builtins/number.tq",
         "patchSetId": 27
@@ -67,6 +121,24 @@
       "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41ebfad1_87f49737",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-14T18:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c0382e9_a778ae4d",
+      "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "ae64ef93_17c96db5",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-14T18:41:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "843f993f_b943c49c",
+      "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28c39a8a_0a7dc711",
         "filename": "src/builtins/number.tq",
         "patchSetId": 27
@@ -98,6 +188,24 @@
       "writtenOn": "2020-05-14T06:27:05Z",
       "side": 1,
       "message": "Would it simplify these helpers to have a \n\n JSAnyToNumeric(value: JSAny): never labels Number(Number), Numeric(Numeric)\n\nmacro that does nothing if value is already Numeric? Then we could omit the loop and many of the typeswitches here and below. Especially the BinaryOp helpers with nested typeswitches may become simpler.",
+      "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f0f18c7_ff98c3f1",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-14T18:41:05Z",
+      "side": 1,
+      "message": "I think we need the loop, since if we call NonNumberToNumeric, we want to retry the typeswitch, rather than restructure the code to inline another typeswitch. In the binary case, I think the CSA version retries the left and right typeswitches for simplicity, even though the left operand hasn\u0027t changed type.\n\nI originally tried to use UnaryOp within BinaryOp, which is similar to your suggestion, but it was less clear. I think these macros exactly mirror the typeswitching in the CSA version.",
+      "parentUuid": "28c39a8a_0a7dc711",
       "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "fffc79f5_cb38c95b",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-14T18:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99be9267_976b7f40",
+      "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91631b52_a02b0615",
         "filename": "src/builtins/number.tq",
         "patchSetId": 27
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "c22608b6_a612b178",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-14T18:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91631b52_a02b0615",
+      "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbbc4667_3b8fe1a1",
         "filename": "src/builtins/number.tq",
         "patchSetId": 27
@@ -152,6 +296,24 @@
       "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4765930_c628b668",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-14T18:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbbc4667_3b8fe1a1",
+      "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
