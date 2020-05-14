@@ -330,6 +330,12 @@ void VerifyJSObjectElements(Isolate* isolate, JSObject object) {
     return;
   }
 
+  if (IsSloppyArgumentsElementsKind(object.GetElementsKind())) {
+    SloppyArgumentsElements::cast(object.elements(isolate))
+        .HeapObjectVerify(isolate);
+    return;
+  }
+
   FixedArray elements = FixedArray::cast(object.elements());
   if (object.HasSmiElements()) {
     // We might have a partially initialized backing store, in which case we
@@ -634,7 +640,7 @@ void JSArgumentsObject::JSArgumentsObjectVerify(Isolate* isolate) {
   TorqueGeneratedClassVerifiers::JSArgumentsObjectVerify(*this, isolate);
   if (IsSloppyArgumentsElementsKind(GetElementsKind())) {
     SloppyArgumentsElements::cast(elements())
-        .SloppyArgumentsElementsVerify(isolate, *this);
+        .SloppyArgumentsElementsVerify(isolate);
   }
   if (isolate->IsInAnyContext(map(), Context::SLOPPY_ARGUMENTS_MAP_INDEX) ||
       isolate->IsInAnyContext(map(),
@@ -647,60 +653,6 @@ void JSArgumentsObject::JSArgumentsObjectVerify(Isolate* isolate) {
                                      Context::STRICT_ARGUMENTS_MAP_INDEX)) {
     VerifyObjectField(isolate, JSStrictArgumentsObject::kLengthOffset);
   }
-}
-
-void SloppyArgumentsElements::SloppyArgumentsElementsVerify(Isolate* isolate,
-                                                            JSObject holder) {
-  FixedArrayVerify(isolate);
-  // Abort verification if only partially initialized (can't use arguments()
-  // getter because it does FixedArray::cast()).
-  if (get(kArgumentsIndex).IsUndefined(isolate)) return;
-
-  ElementsKind kind = holder.GetElementsKind();
-  bool is_fast = kind == FAST_SLOPPY_ARGUMENTS_ELEMENTS;
-  CHECK(IsFixedArray());
-  CHECK_GE(length(), 2);
-  CHECK_EQ(map(), ReadOnlyRoots(isolate).sloppy_arguments_elements_map());
-  Context context_object = context();
-  FixedArray arg_elements = FixedArray::cast(arguments());
-  if (arg_elements.length() == 0) {
-    CHECK(arg_elements == ReadOnlyRoots(isolate).empty_fixed_array());
-    return;
-  }
-  ElementsAccessor* accessor;
-  if (is_fast) {
-    accessor = ElementsAccessor::ForKind(HOLEY_ELEMENTS);
-  } else {
-    accessor = ElementsAccessor::ForKind(DICTIONARY_ELEMENTS);
-  }
-  int nofMappedParameters = 0;
-  int maxMappedIndex = 0;
-  for (int i = 0; i < nofMappedParameters; i++) {
-    // Verify that each context-mapped argument is either the hole or a valid
-    // Smi within context length range.
-    Object mapped = get_mapped_entry(i);
-    if (mapped.IsTheHole(isolate)) {
-      // Slow sloppy arguments can be holey.
-      if (!is_fast) continue;
-      // Fast sloppy arguments elements are never holey. Either the element is
-      // context-mapped or present in the arguments elements.
-      CHECK(accessor->HasElement(holder, i, arg_elements));
-      continue;
-    }
-    int mappedIndex = Smi::ToInt(mapped);
-    nofMappedParameters++;
-    CHECK_LE(maxMappedIndex, mappedIndex);
-    maxMappedIndex = mappedIndex;
-    Object value = context_object.get(mappedIndex);
-    CHECK(value.IsObject());
-    // None of the context-mapped entries should exist in the arguments
-    // elements.
-    CHECK(!accessor->HasElement(holder, i, arg_elements));
-  }
-  CHECK_LE(nofMappedParameters, context_object.length());
-  CHECK_LE(nofMappedParameters, arg_elements.length());
-  CHECK_LE(maxMappedIndex, context_object.length());
-  CHECK_LE(maxMappedIndex, arg_elements.length());
 }
 
 void JSAsyncFunctionObject::JSAsyncFunctionObjectVerify(Isolate* isolate) {
