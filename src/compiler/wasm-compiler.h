@@ -555,6 +555,9 @@ class WasmGraphBuilder {
   Node* BuildMultiReturnFixedArrayFromIterable(const wasm::FunctionSig* sig,
                                                Node* iterable, Node* context);
 
+  Node* BuildChangeInt64ToBigInt(Node* input);
+  Node* BuildChangeBigIntToInt64(Node* input, Node* context);
+
   //-----------------------------------------------------------------------
   // Operations involving the CEntry, a dependency we want to remove
   // to get off the GC heap.
@@ -570,8 +573,10 @@ class WasmGraphBuilder {
                                    CallDescriptor* replacement);
 
   CallDescriptor* GetI32AtomicWaitCallDescriptor();
-
   CallDescriptor* GetI64AtomicWaitCallDescriptor();
+
+  CallDescriptor* GetI64ToBigIntCallDescriptor();
+  CallDescriptor* GetBigIntToI64CallDescriptor();
 
   Node* StoreArgsInStackSlot(
       std::initializer_list<std::pair<MachineRepresentation, Node*>> args);
@@ -603,6 +608,8 @@ class WasmGraphBuilder {
   std::unique_ptr<Int64LoweringSpecialCase> lowering_special_case_;
   CallDescriptor* i32_atomic_wait_descriptor_ = nullptr;
   CallDescriptor* i64_atomic_wait_descriptor_ = nullptr;
+  CallDescriptor* bigint_to_i64_descriptor_ = nullptr;
+  CallDescriptor* i64_to_bigint_descriptor_ = nullptr;
 };
 
 enum WasmCallKind { kWasmFunction, kWasmImportWrapper, kWasmCapiFunction };
