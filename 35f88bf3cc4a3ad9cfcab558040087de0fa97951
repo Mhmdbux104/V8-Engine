@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1d89ed2_26d2ee6d",
+        "filename": "src/base/bits.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-14T10:50:48Z",
+      "side": 0,
+      "message": "I think this comment is wrong if {sizeof(T) \u003d\u003d 1} (in that case, we still have 4 bit wide buckets, not 8). So a fix should be to add an else case above:\n\n  if (sizeof(T) \u003e 1) {\n    value \u003d ((value \u003e\u003e (sizeof(T) \u003e 1 ? 8 : 0)) \u0026 mask[2]) + (value \u0026 mask[2]);\n  } else {\n    value \u003d value \u0026 0xf;\n  }\n\nAlternatively, do this at the return statement below (which leaves the comment above slightly incorrect):\n  return static_cast\u003cunsigned\u003e(value \u0026 (sizeof(T) \u003d\u003d 1 ? 0xf : 0xff));\n\nAll the other masking you are adding is redundant. The compiler might be able to optimize it out, but I think we should just not add it in the source code.",
+      "revId": "35f88bf3cc4a3ad9cfcab558040087de0fa97951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
