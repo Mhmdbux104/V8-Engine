@@ -106,6 +106,24 @@
       "revId": "35f88bf3cc4a3ad9cfcab558040087de0fa97951",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a9936e8_19a95eb5",
+        "filename": "src/base/bits.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-14T13:22:10Z",
+      "side": 0,
+      "message": "simplified the code and improved the comments",
+      "parentUuid": "edd2a7dd_f879aaf2",
+      "revId": "35f88bf3cc4a3ad9cfcab558040087de0fa97951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
