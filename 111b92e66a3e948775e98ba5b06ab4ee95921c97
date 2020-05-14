@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "54951112_eeb1f801",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-14T17:32:04Z",
+      "side": 1,
+      "message": "Good idea, updated.",
+      "parentUuid": "50f76a73_2a6129aa",
+      "range": {
+        "startLine": 1694,
+        "startChar": 42,
+        "endLine": 1694,
+        "endChar": 68
+      },
+      "revId": "111b92e66a3e948775e98ba5b06ab4ee95921c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea2fe7b4_e6ab690e",
         "filename": "src/compiler/machine-operator-reducer.cc",
         "patchSetId": 3
@@ -308,6 +332,24 @@
       "side": 1,
       "message": "If you turn the values stored in the bitfield into parameters, it should test this optimization.",
       "parentUuid": "27823a59_f78d46a1",
+      "revId": "111b92e66a3e948775e98ba5b06ab4ee95921c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "572848c4_7a3a3311",
+        "filename": "test/unittests/compiler/machine-operator-reducer-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-14T17:32:04Z",
+      "side": 1,
+      "message": "Sorry, I still don\u0027t get it. How can we statically assert things about values that arrive as parameters? More concretely, I tried the following code and it failed the assertion.\n\nIn test-torque.tq:\n\n  bitfield struct TestBitFieldStruct4 extends uint31 {\n    a: bool: 1 bit;\n    b: int32: 3 bit;\n    c: bool: 1 bit;\n  }\n\n  @export\n  macro TestBitFieldMultipleFlags(b: int32) {\n    const f \u003d TestBitFieldStruct4{a: true, b: b, c: false};\n    StaticAssert(f.a \u0026 f.b \u003d\u003d 3 \u0026 !f.c);\n  }\n\nIn test-torque.cc:\n\n  TEST(TestBitFieldMultipleFlags) {\n    CcTest::InitializeVM();\n    Isolate* isolate(CcTest::i_isolate());\n    i::HandleScope scope(isolate);\n    const int kNumParams \u003d 1;\n    CodeAssemblerTester asm_tester(isolate, kNumParams);\n    TestTorqueAssembler m(asm_tester.state());\n    {\n      TNode\u003cInt32T\u003e val \u003d m.SmiToInt32(m.Parameter(0));\n      m.TestBitFieldMultipleFlags(val);\n      m.Return(m.UndefinedConstant());\n    }\n    FunctionTester ft(asm_tester.GenerateCode(), 0);\n    ft.Call(ft.Val(3));\n  }",
+      "parentUuid": "a0a42adc_9986ddc1",
       "revId": "111b92e66a3e948775e98ba5b06ab4ee95921c97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
