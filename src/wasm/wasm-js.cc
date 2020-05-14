@@ -2064,7 +2064,8 @@ void WasmJs::Install(Isolate* isolate, bool exposed_on_global_object) {
     isolate->set_wasm_streaming_callback(WasmStreamingCallbackForTesting);
   }
 
-  if (isolate->wasm_streaming_callback() != nullptr) {
+  if (FLAG_wasm_async_compilation &&
+      isolate->wasm_streaming_callback() != nullptr) {
     InstallFunc(isolate, webassembly, "compileStreaming",
                 WebAssemblyCompileStreaming, 1);
     InstallFunc(isolate, webassembly, "instantiateStreaming",
