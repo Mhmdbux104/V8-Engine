@@ -199,8 +199,6 @@ builtin WasmUint32ToNumber(value: uint32): Number {
   return ChangeUint32ToTagged(value);
 }
 
-extern builtin I64ToBigInt(intptr): BigInt;
-
 builtin WasmAtomicNotify(address: uint32, count: uint32): uint32 {
   const instance: WasmInstanceObject = LoadInstanceFromFrame();
   const result: Smi = runtime::WasmAtomicNotify(
@@ -209,32 +207,22 @@ builtin WasmAtomicNotify(address: uint32, count: uint32): uint32 {
   return Unsigned(SmiToInt32(result));
 }
 
-builtin WasmI32AtomicWait64(
-    address: uint32, expectedValue: int32, timeout: intptr): uint32 {
-  if constexpr (Is64()) {
-    const instance: WasmInstanceObject = LoadInstanceFromFrame();
-    const result: Smi = runtime::WasmI32AtomicWait(
-        LoadContextFromInstance(instance), instance,
-        WasmUint32ToNumber(address), WasmInt32ToNumber(expectedValue),
-        I64ToBigInt(timeout));
-    return Unsigned(SmiToInt32(result));
-  } else {
-    unreachable;
-  }
+builtin WasmI32AtomicWait(
+    address: uint32, expectedValue: int32, timeout: BigInt): uint32 {
+  const instance: WasmInstanceObject = LoadInstanceFromFrame();
+  const result: Smi = runtime::WasmI32AtomicWait(
+      LoadContextFromInstance(instance), instance, WasmUint32ToNumber(address),
+      WasmInt32ToNumber(expectedValue), timeout);
+  return Unsigned(SmiToInt32(result));
 }
 
-builtin WasmI64AtomicWait64(
-    address: uint32, expectedValue: intptr, timeout: intptr): uint32 {
-  if constexpr (Is64()) {
-    const instance: WasmInstanceObject = LoadInstanceFromFrame();
-    const result: Smi = runtime::WasmI64AtomicWait(
-        LoadContextFromInstance(instance), instance,
-        WasmUint32ToNumber(address), I64ToBigInt(expectedValue),
-        I64ToBigInt(timeout));
-    return Unsigned(SmiToInt32(result));
-  } else {
-    unreachable;
-  }
+builtin WasmI64AtomicWait(
+    address: uint32, expectedValue: BigInt, timeout: BigInt): uint32 {
+  const instance: WasmInstanceObject = LoadInstanceFromFrame();
+  const result: Smi = runtime::WasmI64AtomicWait(
+      LoadContextFromInstance(instance), instance, WasmUint32ToNumber(address),
+      expectedValue, timeout);
+  return Unsigned(SmiToInt32(result));
 }
 
 extern macro TryHasOwnProperty(HeapObject, Map, InstanceType, Name): never
