@@ -1488,6 +1488,44 @@ Node* WasmGraphBuilder::BuildF64CopySign(Node* left, Node* right) {
   return gasm_->Float64InsertHighWord32(left, new_high_word);
 }
 
+Node* WasmGraphBuilder::BuildChangeInt64ToBigInt(Node* input) {
+  const Operator* call =
+      mcgraph()->common()->Call(GetI64ToBigIntCallDescriptor());
+
+  Node* target;
+  if (mcgraph()->machine()->Is64()) {
+    target = GetBuiltinPointerTarget(Builtins::kI64ToBigInt);
+  } else {
+    DCHECK(mcgraph()->machine()->Is32());
+    // On 32-bit platforms we already set the target to the
+    // I32PairToBigInt builtin here, so that we don't have to replace the
+    // target in the int64-lowering.
+    target = GetBuiltinPointerTarget(Builtins::kI32PairToBigInt);
+  }
+
+  return SetEffectControl(
+      graph()->NewNode(call, target, input, effect(), control()));
+}
+
+Node* WasmGraphBuilder::BuildChangeBigIntToInt64(Node* input, Node* context) {
+  const Operator* call =
+      mcgraph()->common()->Call(GetBigIntToI64CallDescriptor());
+
+  Node* target;
+  if (mcgraph()->machine()->Is64()) {
+    target = GetBuiltinPointerTarget(Builtins::kBigIntToI64);
+  } else {
+    DCHECK(mcgraph()->machine()->Is32());
+    // On 32-bit platforms we already set the target to the
+    // BigIntToI32Pair builtin here, so that we don't have to replace the
+    // target in the int64-lowering.
+    target = GetBuiltinPointerTarget(Builtins::kBigIntToI32Pair);
+  }
+
+  return SetEffectControl(
+      graph()->NewNode(call, target, input, context, effect(), control()));
+}
+
 namespace {
 
 MachineType IntConvertType(wasm::WasmOpcode opcode) {
@@ -4030,13 +4068,8 @@ CallDescriptor* WasmGraphBuilder::GetI32AtomicWaitCallDescriptor() {
   if (i32_atomic_wait_descriptor_) return i32_atomic_wait_descriptor_;
 
   i32_atomic_wait_descriptor_ =
-      GetBuiltinCallDescriptor<WasmI32AtomicWait64Descriptor>(
+      GetBuiltinCallDescriptor<WasmI32AtomicWaitDescriptor>(
           this, StubCallMode::kCallWasmRuntimeStub);
-
-  AddInt64LoweringReplacement(
-      i32_atomic_wait_descriptor_,
-      GetBuiltinCallDescriptor<WasmI32AtomicWait32Descriptor>(
-          this, StubCallMode::kCallWasmRuntimeStub));
 
   return i32_atomic_wait_descriptor_;
 }
@@ -4045,15 +4078,36 @@ CallDescriptor* WasmGraphBuilder::GetI64AtomicWaitCallDescriptor() {
   if (i64_atomic_wait_descriptor_) return i64_atomic_wait_descriptor_;
 
   i64_atomic_wait_descriptor_ =
-      GetBuiltinCallDescriptor<WasmI64AtomicWait64Descriptor>(
+      GetBuiltinCallDescriptor<WasmI64AtomicWaitDescriptor>(
           this, StubCallMode::kCallWasmRuntimeStub);
 
-  AddInt64LoweringReplacement(
-      i64_atomic_wait_descriptor_,
-      GetBuiltinCallDescriptor<WasmI64AtomicWait32Descriptor>(
-          this, StubCallMode::kCallWasmRuntimeStub));
-
   return i64_atomic_wait_descriptor_;
+}
+
+CallDescriptor* WasmGraphBuilder::GetI64ToBigIntCallDescriptor() {
+  if (i64_to_bigint_descriptor_) return i64_to_bigint_descriptor_;
+
+  i64_to_bigint_descriptor_ = GetBuiltinCallDescriptor<I64ToBigIntDescriptor>(
+      this, StubCallMode::kCallWasmRuntimeStub);
+
+  AddInt64LoweringReplacement(
+      i64_to_bigint_descriptor_,
+      GetBuiltinCallDescriptor<I32PairToBigIntDescriptor>(
+          this, StubCallMode::kCallWasmRuntimeStub));
+  return i64_to_bigint_descriptor_;
+}
+
+CallDescriptor* WasmGraphBuilder::GetBigIntToI64CallDescriptor() {
+  if (bigint_to_i64_descriptor_) return bigint_to_i64_descriptor_;
+
+  bigint_to_i64_descriptor_ = GetBuiltinCallDescriptor<BigIntToI64Descriptor>(
+      this, StubCallMode::kCallWasmRuntimeStub);
+
+  AddInt64LoweringReplacement(
+      bigint_to_i64_descriptor_,
+      GetBuiltinCallDescriptor<BigIntToI32PairDescriptor>(
+          this, StubCallMode::kCallWasmRuntimeStub));
+  return bigint_to_i64_descriptor_;
 }
 
 void WasmGraphBuilder::LowerInt64(CallOrigin origin) {
@@ -4811,15 +4865,12 @@ Node* WasmGraphBuilder::AtomicOp(wasm::WasmOpcode opcode, Node* const* inputs,
                                        Uint32Constant(offset), index);
 
       auto call_descriptor = GetI32AtomicWaitCallDescriptor();
-
-      intptr_t target = mcgraph()->machine()->Is64()
-                            ? wasm::WasmCode::kWasmI32AtomicWait64
-                            : wasm::WasmCode::kWasmI32AtomicWait32;
       Node* call_target = mcgraph()->RelocatableIntPtrConstant(
-          target, RelocInfo::WASM_STUB_CALL);
+          wasm::WasmCode::kWasmI32AtomicWait, RelocInfo::WASM_STUB_CALL);
 
+      Node* timeout = BuildChangeInt64ToBigInt(inputs[2]);
       node = graph()->NewNode(mcgraph()->common()->Call(call_descriptor),
-                              call_target, address, inputs[1], inputs[2],
+                              call_target, address, inputs[1], timeout,
                               effect(), control());
       break;
     }
@@ -4833,14 +4884,13 @@ Node* WasmGraphBuilder::AtomicOp(wasm::WasmOpcode opcode, Node* const* inputs,
 
       CallDescriptor* call_descriptor = GetI64AtomicWaitCallDescriptor();
 
-      intptr_t target = mcgraph()->machine()->Is64()
-                            ? wasm::WasmCode::kWasmI64AtomicWait64
-                            : wasm::WasmCode::kWasmI64AtomicWait32;
       Node* call_target = mcgraph()->RelocatableIntPtrConstant(
-          target, RelocInfo::WASM_STUB_CALL);
+          wasm::WasmCode::kWasmI64AtomicWait, RelocInfo::WASM_STUB_CALL);
 
+      Node* expected_value = BuildChangeInt64ToBigInt(inputs[1]);
+      Node* timeout = BuildChangeInt64ToBigInt(inputs[2]);
       node = graph()->NewNode(mcgraph()->common()->Call(call_descriptor),
-                              call_target, address, inputs[1], inputs[2],
+                              call_target, address, expected_value, timeout,
                               effect(), control());
       break;
     }
@@ -5269,30 +5319,6 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         stub_mode_(stub_mode),
         enabled_features_(features) {}
 
-  CallDescriptor* GetI64ToBigIntCallDescriptor() {
-    if (i64_to_bigint_descriptor_) return i64_to_bigint_descriptor_;
-
-    i64_to_bigint_descriptor_ =
-        GetBuiltinCallDescriptor<I64ToBigIntDescriptor>(this, stub_mode_);
-
-    AddInt64LoweringReplacement(
-        i64_to_bigint_descriptor_,
-        GetBuiltinCallDescriptor<I32PairToBigIntDescriptor>(this, stub_mode_));
-    return i64_to_bigint_descriptor_;
-  }
-
-  CallDescriptor* GetBigIntToI64CallDescriptor() {
-    if (bigint_to_i64_descriptor_) return bigint_to_i64_descriptor_;
-
-    bigint_to_i64_descriptor_ =
-        GetBuiltinCallDescriptor<BigIntToI64Descriptor>(this, stub_mode_);
-
-    AddInt64LoweringReplacement(
-        bigint_to_i64_descriptor_,
-        GetBuiltinCallDescriptor<BigIntToI32PairDescriptor>(this, stub_mode_));
-    return bigint_to_i64_descriptor_;
-  }
-
   Node* GetTargetForBuiltinCall(wasm::WasmCode::RuntimeStubId wasm_stub,
                                 Builtins::Name builtin_id) {
     return (stub_mode_ == StubCallMode::kCallWasmRuntimeStub)
@@ -5475,48 +5501,6 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
       case wasm::ValueType::kBottom:
         UNREACHABLE();
     }
-  }
-
-  Node* BuildChangeInt64ToBigInt(Node* input) {
-    const Operator* call =
-        mcgraph()->common()->Call(GetI64ToBigIntCallDescriptor());
-
-    Node* target;
-    if (mcgraph()->machine()->Is64()) {
-      target = GetTargetForBuiltinCall(wasm::WasmCode::kI64ToBigInt,
-                                       Builtins::kI64ToBigInt);
-    } else {
-      DCHECK(mcgraph()->machine()->Is32());
-      // On 32-bit platforms we already set the target to the
-      // I32PairToBigInt builtin here, so that we don't have to replace the
-      // target in the int64-lowering.
-      target = GetTargetForBuiltinCall(wasm::WasmCode::kI32PairToBigInt,
-                                       Builtins::kI32PairToBigInt);
-    }
-
-    return SetEffectControl(
-        graph()->NewNode(call, target, input, effect(), control()));
-  }
-
-  Node* BuildChangeBigIntToInt64(Node* input, Node* context) {
-    const Operator* call =
-        mcgraph()->common()->Call(GetBigIntToI64CallDescriptor());
-
-    Node* target;
-    if (mcgraph()->machine()->Is64()) {
-      target = GetTargetForBuiltinCall(wasm::WasmCode::kBigIntToI64,
-                                       Builtins::kBigIntToI64);
-    } else {
-      DCHECK(mcgraph()->machine()->Is32());
-      // On 32-bit platforms we already set the target to the
-      // BigIntToI32Pair builtin here, so that we don't have to replace the
-      // target in the int64-lowering.
-      target = GetTargetForBuiltinCall(wasm::WasmCode::kBigIntToI32Pair,
-                                       Builtins::kBigIntToI32Pair);
-    }
-
-    return SetEffectControl(
-        graph()->NewNode(call, target, input, context, effect(), control()));
   }
 
   Node* FromJS(Node* input, Node* js_context, wasm::ValueType type) {
@@ -6266,8 +6250,6 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
   SetOncePointer<const Operator> float64_to_number_operator_;
   SetOncePointer<const Operator> tagged_to_float64_operator_;
   wasm::WasmFeatures enabled_features_;
-  CallDescriptor* bigint_to_i64_descriptor_ = nullptr;
-  CallDescriptor* i64_to_bigint_descriptor_ = nullptr;
 };
 
 }  // namespace
