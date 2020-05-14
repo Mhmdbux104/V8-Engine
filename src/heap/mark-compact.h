@@ -303,7 +303,9 @@ class MajorMarkingState final
   // Concurrent marking uses local live bytes so we may do these accesses
   // non-atomically.
   void IncrementLiveBytes(MemoryChunk* chunk, intptr_t by) {
-    chunk->live_byte_count_ += by;
+    std::atomic_fetch_add_explicit(
+        reinterpret_cast<std::atomic<intptr_t>*>(&chunk->live_byte_count_), by,
+        std::memory_order_relaxed);
   }
 
   intptr_t live_bytes(MemoryChunk* chunk) const {
