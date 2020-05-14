@@ -46,6 +46,30 @@
       "revId": "01ba840f4cfbc49d648233ea039125e2a4455919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efdf8bd6_c4e0ab7f",
+        "filename": "src/builtins/function.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-14T22:30:10Z",
+      "side": 1,
+      "message": "I couldn\u0027t get this to work. Adding it as a new overload for Cast from MaybeObject makes an existing Cast\u003cUndefined\u003e overload ambiguous.\n\nModifying the existing generic Cast causes many things to break. Also, wouldn\u0027t this make casts more expensive (and I assume there are many many casts in our builtins)?\n\nInstead, I am writing the equivalent inline at this site. PTAL.",
+      "parentUuid": "6a5ff782_361922e8",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "01ba840f4cfbc49d648233ea039125e2a4455919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

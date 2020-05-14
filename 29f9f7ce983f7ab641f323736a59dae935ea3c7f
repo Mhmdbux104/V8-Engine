@@ -22,6 +22,30 @@
       "revId": "29f9f7ce983f7ab641f323736a59dae935ea3c7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4db5017_5c636ad0",
+        "filename": "src/builtins/function.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-14T22:30:10Z",
+      "side": 1,
+      "message": "Needs an overload for operator \u0027\u003d\u003d\u0027 for Name. Should I add it?",
+      "parentUuid": "37ebfdb3_a3936430",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 41
+      },
+      "revId": "29f9f7ce983f7ab641f323736a59dae935ea3c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
