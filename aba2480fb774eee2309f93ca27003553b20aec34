@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "ef6c8ce9_0b80ff81",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-14T14:19:59Z",
+      "side": 1,
+      "message": "Note that --single-threaded still implies --no-wasm-async-compilation, and --predictable implies --single-threaded. So you would loose the \"WebAssembly.compileStreaming\" API when you enable either --single-threaded or --predictable. That does not make sense to me.",
+      "parentUuid": "76afc58f_29340134",
+      "revId": "aba2480fb774eee2309f93ca27003553b20aec34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da472b6d_8de664e2",
         "filename": "test/mjsunit/mjsunit.status",
         "patchSetId": 1
