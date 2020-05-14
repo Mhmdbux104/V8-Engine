@@ -88,6 +88,24 @@
       "revId": "35f88bf3cc4a3ad9cfcab558040087de0fa97951",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edd2a7dd_f879aaf2",
+        "filename": "src/base/bits.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-14T12:51:42Z",
+      "side": 0,
+      "message": "Are you basin the no-masking claim on the buckets being bigger than the number of bits needed to represent the values? If that is the case, that\u0027s what the comments should say. Otherwise, I don\u0027t understand your claim.",
+      "parentUuid": "d0ca94ad_b52fe2d6",
+      "revId": "35f88bf3cc4a3ad9cfcab558040087de0fa97951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
