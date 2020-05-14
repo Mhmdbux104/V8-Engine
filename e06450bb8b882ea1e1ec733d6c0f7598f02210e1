@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "571c987f_511265e3",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-14T17:32:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25bcd9a8_2cd14fe8",
+      "revId": "e06450bb8b882ea1e1ec733d6c0f7598f02210e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03176835_39a5aee9",
         "filename": "src/heap/cppgc/marking-visitor.h",
         "patchSetId": 8
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "c35ec1a5_c20fbe10",
+        "filename": "src/heap/cppgc/marking-visitor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-14T17:32:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03176835_39a5aee9",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 37
+      },
+      "revId": "e06450bb8b882ea1e1ec733d6c0f7598f02210e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2d8c935_29b9e4b3",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 8
@@ -53,6 +95,24 @@
       "writtenOn": "2020-05-14T16:31:52Z",
       "side": 1,
       "message": "I\u0027m not sure I like it because it effectively adds a precondition to Sweeper thereby coupling internals of Marker and Sweeper. I think that calling ResetLinearAllocationBuffer here is safer and anyway very cheap.",
+      "revId": "e06450bb8b882ea1e1ec733d6c0f7598f02210e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "213e5d6a_991d7300",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-14T17:32:59Z",
+      "side": 1,
+      "message": "Right now it might seem weird since we explicitly call the reset in Marker::FinishMarking.\nWhen we move to incremental marking, we will anyway need to revisit roots in the atomic pause which means we will anyway need to reset the LABs during marking and before we start sweeping (or get to PrepareForSweep). The sweeper will anyway have nothing to reset.\nI don\u0027t think it\u0027s very bad for the sweeper to assume (and verify) there are no LABs, especially considering that will be the case anyway.\nAlternatively, we could give Sweeper an argument that tells it whether it should have LABs or not, and then it could reset if there might be LABs and DCHECK if now should exist.\nwdyt?",
+      "parentUuid": "d2d8c935_29b9e4b3",
       "revId": "e06450bb8b882ea1e1ec733d6c0f7598f02210e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
