@@ -97,8 +97,6 @@ namespace internal {
   V(Void)                             \
   V(WasmFloat32ToNumber)              \
   V(WasmFloat64ToNumber)              \
-  V(WasmI32AtomicWait32)              \
-  V(WasmI64AtomicWait32)              \
   V(WasmTableInit)                    \
   V(WasmTableCopy)                    \
   BUILTIN_LIST_TFS(V)                 \
@@ -1409,44 +1407,6 @@ class V8_EXPORT_PRIVATE BigIntToI32PairDescriptor final
                                     MachineType::Uint32(),     // result 2
                                     MachineType::AnyTagged())  // kArgument
   DECLARE_DESCRIPTOR(BigIntToI32PairDescriptor, CallInterfaceDescriptor)
-};
-
-class WasmI32AtomicWait32Descriptor final : public CallInterfaceDescriptor {
- public:
-  DEFINE_PARAMETERS_NO_CONTEXT(kAddress, kExpectedValue, kTimeoutLow,
-                               kTimeoutHigh)
-  DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::Uint32(),  // result 1
-                                    MachineType::Uint32(),  // kAddress
-                                    MachineType::Int32(),   // kExpectedValue
-                                    MachineType::Uint32(),  // kTimeoutLow
-                                    MachineType::Uint32())  // kTimeoutHigh
-  DECLARE_DESCRIPTOR(WasmI32AtomicWait32Descriptor, CallInterfaceDescriptor)
-};
-
-class WasmI64AtomicWait32Descriptor final : public CallInterfaceDescriptor {
- public:
-  DEFINE_PARAMETERS_NO_CONTEXT(kAddress, kExpectedValueLow, kExpectedValueHigh,
-                               kTimeoutLow, kTimeoutHigh)
-
-  DEFINE_RESULT_AND_PARAMETER_TYPES_WITH_FLAG(
-      CallInterfaceDescriptorData::kNoStackScan,  // allow untagged stack params
-      MachineType::Uint32(),                      // result 1
-      MachineType::Uint32(),                      // kAddress
-      MachineType::Uint32(),                      // kExpectedValueLow
-      MachineType::Uint32(),                      // kExpectedValueHigh
-      MachineType::Uint32(),                      // kTimeoutLow
-      MachineType::Uint32())                      // kTimeoutHigh
-
-#if V8_TARGET_ARCH_IA32
-  static constexpr bool kPassLastArgOnStack = true;
-#else
-  static constexpr bool kPassLastArgOnStack = false;
-#endif
-
-  // Pass the last parameter through the stack.
-  static constexpr int kStackArgumentsCount = kPassLastArgOnStack ? 1 : 0;
-
-  DECLARE_DESCRIPTOR(WasmI64AtomicWait32Descriptor, CallInterfaceDescriptor)
 };
 
 class CloneObjectWithVectorDescriptor final : public CallInterfaceDescriptor {

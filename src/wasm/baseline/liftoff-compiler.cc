@@ -2948,29 +2948,13 @@ class LiftoffCompiler {
     WasmCode::RuntimeStubId target;
     compiler::CallDescriptor* call_descriptor;
     if (type == kWasmI32) {
-      if (kNeedI64RegPair) {
-        target = WasmCode::kWasmI32AtomicWait32;
-        call_descriptor =
-            GetBuiltinCallDescriptor<WasmI32AtomicWait32Descriptor>(
-                compilation_zone_);
-      } else {
-        target = WasmCode::kWasmI32AtomicWait64;
-        call_descriptor =
-            GetBuiltinCallDescriptor<WasmI32AtomicWait64Descriptor>(
-                compilation_zone_);
-      }
+      target = WasmCode::kWasmI32AtomicWait;
+      call_descriptor = GetBuiltinCallDescriptor<WasmI32AtomicWaitDescriptor>(
+          compilation_zone_);
     } else {
-      if (kNeedI64RegPair) {
-        target = WasmCode::kWasmI64AtomicWait32;
-        call_descriptor =
-            GetBuiltinCallDescriptor<WasmI64AtomicWait32Descriptor>(
-                compilation_zone_);
-      } else {
-        target = WasmCode::kWasmI64AtomicWait64;
-        call_descriptor =
-            GetBuiltinCallDescriptor<WasmI64AtomicWait64Descriptor>(
-                compilation_zone_);
-      }
+      target = WasmCode::kWasmI64AtomicWait;
+      call_descriptor = GetBuiltinCallDescriptor<WasmI64AtomicWaitDescriptor>(
+          compilation_zone_);
     }
 
     ValueType sig_reps[] = {kWasmI32, type, kWasmI64};
