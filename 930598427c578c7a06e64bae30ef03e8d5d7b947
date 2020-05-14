@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11437146_7b35ac8d",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-14T15:31:24Z",
+      "side": 0,
+      "message": "It seems like some investigation went into this comment. Can we keep it as a static assertion that T is not bool in the generic implementation above?",
+      "revId": "930598427c578c7a06e64bae30ef03e8d5d7b947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
