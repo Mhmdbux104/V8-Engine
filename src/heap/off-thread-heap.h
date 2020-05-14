@@ -6,8 +6,10 @@
 #define V8_HEAP_OFF_THREAD_HEAP_H_
 
 #include <vector>
+
 #include "src/common/globals.h"
 #include "src/heap/large-spaces.h"
+#include "src/heap/paged-spaces.h"
 #include "src/heap/spaces.h"
 
 namespace v8 {
