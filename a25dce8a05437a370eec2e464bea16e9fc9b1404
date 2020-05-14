@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f9b08ac_636ef373",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-05-14T14:18:27Z",
+      "side": 0,
+      "message": "Hello,\n\nAfter removing this, we are getting the following error on GCC:\n\ntest/fuzzer/wasm-compile.cc:83:6: error: \u0027T v8::internal::wasm::fuzzer::{anonymous}::DataRange::get() [with T \u003d bool; long unsigned int max_bytes \u003d 1ul]\u0027 defined but not used [-Werror\u003dunused-function]\n bool DataRange::get\u003cbool\u003e() {\n      ^~~~~~~~~\n\nShould the specialized template on line 83 also be removed?",
+      "revId": "a25dce8a05437a370eec2e464bea16e9fc9b1404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
