@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "76afc58f_29340134",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-14T13:18:59Z",
+      "side": 1,
+      "message": "I\u0027m not convinced that we should introduce another compilation method which is barely tested and will most likely never be used, even though the complexity is not too high. We are talking of an API that is not even used by a \"full\" embedder like node.js. And again, the embedder said already that they don\u0027t want to have asynchronous compilation. It would be weird if they are even trying to run code that uses WebAssembly.compile, and even more weird if they use WebAssembly.compileStreaming.",
+      "parentUuid": "1b5d3a88_4f989459",
+      "revId": "aba2480fb774eee2309f93ca27003553b20aec34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da472b6d_8de664e2",
         "filename": "test/mjsunit/mjsunit.status",
         "patchSetId": 1
