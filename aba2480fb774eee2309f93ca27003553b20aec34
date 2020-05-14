@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f1dac32_81de8fe6",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-14T07:37:35Z",
+      "side": 1,
+      "message": "So far, we still provided the interface for async compilation even if --no-wasm-async-compilation was given. We just implemented it via sync compilation under the hood. Can we do something similar for streaming compilation, like waiting for the response to be complete, and then triggering sync compilation?",
+      "revId": "aba2480fb774eee2309f93ca27003553b20aec34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da472b6d_8de664e2",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-14T07:37:35Z",
+      "side": 1,
+      "message": "Why does this need skipping? Is this related to the change in this CL?\nCan we add a comment here?",
+      "revId": "aba2480fb774eee2309f93ca27003553b20aec34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
