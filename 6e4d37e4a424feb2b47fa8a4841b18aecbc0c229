@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9a8608d_8c1955d4",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 28
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-14T20:16:22Z",
+      "side": 1,
+      "message": "Strange, this didn\u0027t work. I added a kMinInt31 in globals.h.",
+      "range": {
+        "startLine": 476,
+        "startChar": 0,
+        "endLine": 478,
+        "endChar": 0
+      },
+      "revId": "6e4d37e4a424feb2b47fa8a4841b18aecbc0c229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
