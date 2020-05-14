@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f926e455_581d6c6f",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-05-14T13:25:02Z",
+      "side": 1,
+      "message": "This can\u0027t happen any longer with your change to hold them strongly, can it?",
+      "revId": "ece07bf816a0b7c9250af5fb29f0ecd03a494389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
