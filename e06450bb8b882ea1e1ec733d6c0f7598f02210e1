@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25bcd9a8_2cd14fe8",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-14T16:31:52Z",
+      "side": 1,
+      "message": "The overloads look a bit odd. Can we have a single\nvoid FinishMarking(MarkingConfig config);\n?",
+      "revId": "e06450bb8b882ea1e1ec733d6c0f7598f02210e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03176835_39a5aee9",
+        "filename": "src/heap/cppgc/marking-visitor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-14T16:31:52Z",
+      "side": 1,
+      "message": "nit: can we have fwds for BasePage and HeapObjectHeader instead of includes?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 37
+      },
+      "revId": "e06450bb8b882ea1e1ec733d6c0f7598f02210e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2d8c935_29b9e4b3",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-14T16:31:52Z",
+      "side": 1,
+      "message": "I\u0027m not sure I like it because it effectively adds a precondition to Sweeper thereby coupling internals of Marker and Sweeper. I think that calling ResetLinearAllocationBuffer here is safer and anyway very cheap.",
+      "revId": "e06450bb8b882ea1e1ec733d6c0f7598f02210e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
