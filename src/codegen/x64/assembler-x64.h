@@ -110,6 +110,44 @@ enum RoundingMode {
   kRoundToZero = 0x3
 };
 
+enum class FirstMacroFusionInstKind {
+  // TEST
+  Test,
+  // CMP
+  Cmp,
+  // AND
+  And,
+  // ADD, SUB
+  AddSub,
+  // INC, DEC
+  IncDec,
+  // Not valid as a first macro fusion instruction
+  Invalid
+};
+
+enum class SecondMacroFusionInstKind {
+  // JA, JB and variants.
+  AB,
+  // JE, JL, JG and variants.
+  ELG,
+  // JS, JP, JO and variants
+  SPO,
+  // Not a fusible jump.
+  Invalid,
+};
+
+enum Prefixes {
+  ESCAPE_PREFIX = 0x0F,
+  OPERAND_SIZE_OVERRIDE_PREFIX = 0x66,
+  ADDRESS_SIZE_OVERRIDE_PREFIX = 0x67,
+  VEX3_PREFIX = 0xC4,
+  VEX2_PREFIX = 0xC5,
+  LOCK_PREFIX = 0xF0,
+  REPNE_PREFIX = 0xF2,
+  REP_PREFIX = 0xF3,
+  REPEQ_PREFIX = REP_PREFIX
+};
+
 // -----------------------------------------------------------------------------
 // Machine instruction Immediates
 
@@ -2207,13 +2245,25 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void bmi2l(SIMDPrefix pp, byte op, Register reg, Register vreg, Operand rm);
 
   // record the position of jmp/jcc instruction
-  void record_farjmp_position(Label* L, int pos);
+  void record_farjmp_position(Label* L, int pos, int farjmp_num);
 
   bool is_optimizable_farjmp(int idx);
 
   void AllocateAndInstallRequestedHeapObjects(Isolate* isolate);
 
   int WriteCodeComments();
+
+  inline void get_modrm(byte rex, byte data, int* mod, int* regop, int* rm);
+  FirstMacroFusionInstKind ClassifyFirstOpcodeInMacroFusion(byte* pc);
+  SecondMacroFusionInstKind ClassifySecondCondCodeInMacroFusion(Condition cc);
+  bool IsMacroFused(FirstMacroFusionInstKind FirstKind,
+                    SecondMacroFusionInstKind SecondKind);
+  int CalculatePaddingFor32BAlign(int start, int instr_size);
+  int CalculatePaddingFor32BAlign(Condition cc, int instr_size,
+                                  bool* is_macrofused);
+  void InsertNopBeforePrevInstr(int n);
+  int JCCAlign32B(bool is_macrofused, int instr_size);
+  int JCCAlign32B(Condition cc, int instr_size);
 
   friend class EnsureSpace;
   friend class RegExpMacroAssemblerX64;
@@ -2229,7 +2279,10 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // Variables for this instance of assembler
   int farjmp_num_ = 0;
   std::deque<int> farjmp_positions_;
-  std::map<Label*, std::vector<int>> label_farjmp_maps_;
+  std::map<Label*, std::vector<std::pair<int, int>>> label_farjmp_maps_;
+
+  int start_pc_offset_ = 0;
+  int prev_pc_offset_ = 0;
 
   ConstPool constpool_;
 
@@ -2243,7 +2296,11 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 // Helper class that ensures that there is enough space for generating
 // instructions and relocation information.  The constructor makes
 // sure that there is enough space and (in debug mode) the destructor
-// checks that we did not generate too much.
+// checks that we did not generate too much. It also records pc_offset
+// before emiting an instruction. The information is used to locate
+// the pervious instruction and then determine whether it would be
+//  macrofused with the next jcc instruction.
+
 class EnsureSpace {
  public:
   explicit EnsureSpace(Assembler* assembler) : assembler_(assembler) {
@@ -2251,14 +2308,16 @@ class EnsureSpace {
 #ifdef DEBUG
     space_before_ = assembler_->available_space();
 #endif
+    assembler_->start_pc_offset_ = assembler_->pc_offset();
   }
 
-#ifdef DEBUG
   ~EnsureSpace() {
+#ifdef DEBUG
     int bytes_generated = space_before_ - assembler_->available_space();
     DCHECK(bytes_generated < assembler_->kGap);
-  }
 #endif
+    assembler_->prev_pc_offset_ = assembler_->start_pc_offset_;
+  }
 
  private:
   Assembler* assembler_;

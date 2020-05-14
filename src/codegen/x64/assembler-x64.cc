@@ -580,14 +580,22 @@ void Assembler::bind_to(Label* L, int pos) {
 
   // Optimization stage
   auto jump_opt = jump_optimization_info();
-  if (jump_opt && jump_opt->is_optimizing()) {
+  if (jump_opt && (jump_opt->is_optimizing() || jump_opt->is_relaxing())) {
     auto it = label_farjmp_maps_.find(L);
     if (it != label_farjmp_maps_.end()) {
       auto& pos_vector = it->second;
-      for (auto fixup_pos : pos_vector) {
+      for (auto pair : pos_vector) {
+        int fixup_pos = pair.first;
         int disp = pos - (fixup_pos + sizeof(int8_t));
-        CHECK(is_int8(disp));
-        set_byte_at(fixup_pos, disp);
+        if (is_int8(disp)) {
+          set_byte_at(fixup_pos, disp);
+        } else {
+          set_byte_at(fixup_pos, 0x00);
+          jump_opt->set_relaxing();
+          int farjmp_num = pair.second;
+          auto& bitmap = jump_opt->farjmp_bitmap();
+          bitmap[farjmp_num / 32] &= ~(1 << (farjmp_num & 31));
+        }
       }
       label_farjmp_maps_.erase(it);
     }
@@ -597,16 +605,16 @@ void Assembler::bind_to(Label* L, int pos) {
 
 void Assembler::bind(Label* L) { bind_to(L, pc_offset()); }
 
-void Assembler::record_farjmp_position(Label* L, int pos) {
+void Assembler::record_farjmp_position(Label* L, int pos, int farjmp_num) {
   auto& pos_vector = label_farjmp_maps_[L];
-  pos_vector.push_back(pos);
+  pos_vector.push_back(std::make_pair(pos, farjmp_num));
 }
 
 bool Assembler::is_optimizable_farjmp(int idx) {
   if (predictable_code_size()) return false;
 
   auto jump_opt = jump_optimization_info();
-  CHECK(jump_opt->is_optimizing());
+  CHECK(jump_opt->is_optimizing() || jump_opt->is_relaxing());
 
   auto& bitmap = jump_opt->farjmp_bitmap();
   CHECK(idx < static_cast<int>(bitmap.size() * 32));
@@ -1045,6 +1053,7 @@ void Assembler::palignr(XMMRegister dst, XMMRegister src, uint8_t mask) {
 
 void Assembler::call(Label* L) {
   EnsureSpace ensure_space(this);
+  JCCAlign32B(false, 5);
   // 1110 1000 #32-bit disp.
   emit(0xE8);
   if (L->is_bound()) {
@@ -1065,6 +1074,7 @@ void Assembler::call(Label* L) {
 void Assembler::call(Address entry, RelocInfo::Mode rmode) {
   DCHECK(RelocInfo::IsRuntimeEntry(rmode));
   EnsureSpace ensure_space(this);
+  JCCAlign32B(false, 5);
   // 1110 1000 #32-bit disp.
   emit(0xE8);
   emit_runtime_entry(entry, rmode);
@@ -1074,6 +1084,7 @@ void Assembler::call(Handle<Code> target, RelocInfo::Mode rmode) {
   DCHECK(RelocInfo::IsCodeTarget(rmode));
   DCHECK(target->IsExecutable());
   EnsureSpace ensure_space(this);
+  JCCAlign32B(false, 5);
   // 1110 1000 #32-bit disp.
   emit(0xE8);
   RecordRelocInfo(rmode);
@@ -1099,6 +1110,8 @@ void Assembler::near_jmp(intptr_t disp, RelocInfo::Mode rmode) {
 
 void Assembler::call(Register adr) {
   EnsureSpace ensure_space(this);
+  int instr_size = adr.high_bit() ? 3 : 2;
+  JCCAlign32B(false, instr_size);
   // Opcode: FF /2 r64.
   emit_optional_rex_32(adr);
   emit(0xFF);
@@ -1107,6 +1120,8 @@ void Assembler::call(Register adr) {
 
 void Assembler::call(Operand op) {
   EnsureSpace ensure_space(this);
+  int instr_size = (op.data().rex != 0) ? 3 : 2;
+  JCCAlign32B(false, instr_size);
   // Opcode: FF /2 m64.
   emit_optional_rex_32(op);
   emit(0xFF);
@@ -1425,6 +1440,228 @@ void Assembler::int3() {
   emit(0xCC);
 }
 
+FirstMacroFusionInstKind Assembler::ClassifyFirstOpcodeInMacroFusion(byte* pc) {
+  byte current;
+  byte* data = pc;
+  byte rex = 0x00;
+  // Handle instruction prefix
+  while (true) {
+    current = *data;
+    if (current == OPERAND_SIZE_OVERRIDE_PREFIX || current == LOCK_PREFIX ||
+        (current & 0xFE) == 0xF2) {
+    } else if ((current & 0xF0) == 0x40) {
+      rex = current;
+    } else if (current == VEX3_PREFIX || current == VEX2_PREFIX) {
+      return FirstMacroFusionInstKind::Invalid;
+    } else {
+      break;
+    }
+    data++;
+  }
+  byte modrm = *(data + 1);
+  int mod, regop, rm;
+  get_modrm(rex, modrm, &mod, &regop, &rm);
+  // No macrofusion for RIP relative addressing
+  if (mod == 0 && (rm & 7) == 5) return FirstMacroFusionInstKind::Invalid;
+  // F6 F7 can be TEST
+  if (current == 0xF6 || current == 0xF7) {
+    if (regop == 0)
+      return FirstMacroFusionInstKind::Test;
+    else
+      return FirstMacroFusionInstKind::Invalid;
+    // 81 83 can be multiple kinds of fusible instructions
+  } else if (current == 0x81 || current == 0x83) {
+    switch (regop) {
+      case 0:
+      case 5:
+        return FirstMacroFusionInstKind::AddSub;
+      case 4:
+        return FirstMacroFusionInstKind::And;
+      case 7:
+        return FirstMacroFusionInstKind::Cmp;
+      default:
+        return FirstMacroFusionInstKind::Invalid;
+    }
+  } else {
+    switch (current) {
+      // TEST
+      case 0xA8:
+      case 0xA9:
+      case 0x84:
+      case 0x85:
+        return FirstMacroFusionInstKind::Test;
+
+      // AND
+      case 0x24:
+      case 0x25:
+      case 0x20:
+      case 0x21:
+      case 0x22:
+      case 0x23:
+        return FirstMacroFusionInstKind::And;
+
+      // CMP
+      case 0x3C:
+      case 0x3D:
+      case 0x80:
+      case 0x38:
+      case 0x39:
+      case 0x3A:
+      case 0x3B:
+        return FirstMacroFusionInstKind::Cmp;
+
+      // ADD
+      case 0x05:
+      case 0x00:
+      case 0x01:
+      case 0x02:
+      case 0x03:
+
+      // SUB
+      case 0x2D:
+      case 0x28:
+      case 0x29:
+      case 0x2A:
+      case 0x2B:
+        return FirstMacroFusionInstKind::AddSub;
+
+      // INC
+      case 0xFE:
+      case 0xFF:
+        return FirstMacroFusionInstKind::IncDec;
+
+      default:
+        return FirstMacroFusionInstKind::Invalid;
+    }
+  }
+}
+
+SecondMacroFusionInstKind Assembler::ClassifySecondCondCodeInMacroFusion(
+    Condition cc) {
+  switch (cc) {
+    // JE,JZ
+    case equal:
+      // JNE,JNZ
+    case not_equal:
+    // JL,JNGE
+    case less:
+    // JLE,JNG
+    case less_equal:
+    // JG,JNLE
+    case greater:
+    // JGE,JNL
+    case greater_equal:
+      return SecondMacroFusionInstKind::ELG;
+    // JB,JC
+    case below:
+    // JNA,JBE
+    case below_equal:
+    // JA,JNBE
+    case above:
+    // JAE,JNC,JNB
+    case above_equal:
+      return SecondMacroFusionInstKind::AB;
+    // JS
+    case negative:
+    // JNS
+    case positive:
+    // JP,JPE
+    case parity_even:
+    // JNP,JPO
+    case parity_odd:
+    // JO
+    case overflow:
+    // JNO
+    case no_overflow:
+      return SecondMacroFusionInstKind::SPO;
+    default:
+      return SecondMacroFusionInstKind::Invalid;
+  }
+}
+
+bool Assembler::IsMacroFused(FirstMacroFusionInstKind FirstKind,
+                             SecondMacroFusionInstKind SecondKind) {
+  switch (FirstKind) {
+    case FirstMacroFusionInstKind::Test:
+    case FirstMacroFusionInstKind::And:
+      return true;
+    case FirstMacroFusionInstKind::Cmp:
+    case FirstMacroFusionInstKind::AddSub:
+      return SecondKind == SecondMacroFusionInstKind::AB ||
+             SecondKind == SecondMacroFusionInstKind::ELG;
+    case FirstMacroFusionInstKind::IncDec:
+      return SecondKind == SecondMacroFusionInstKind::ELG;
+    case FirstMacroFusionInstKind::Invalid:
+      return false;
+  }
+}
+
+int Assembler::CalculatePaddingFor32BAlign(int start, int fused_size) {
+  if (!FLAG_enable_branches_within_32B_boundaries) {
+    return 0;
+  }
+  int to_boundary = (32 - (start & (32 - 1))) & (32 - 1);
+  if (to_boundary <= fused_size) return to_boundary;
+  return 0;
+}
+
+int Assembler::CalculatePaddingFor32BAlign(Condition cc, int instr_size,
+                                           bool* is_macrofused) {
+  if (!FLAG_enable_branches_within_32B_boundaries) {
+    return 0;
+  }
+  int start = pc_offset();
+  int fused_size = instr_size;
+  if (cc != always) {
+    byte* prev_pc = buffer_start_ + prev_pc_offset_;
+    *is_macrofused = IsMacroFused(ClassifyFirstOpcodeInMacroFusion(prev_pc),
+                                  ClassifySecondCondCodeInMacroFusion(cc));
+    if (is_macrofused) {
+      start = prev_pc_offset_;
+      fused_size = pc_offset() - prev_pc_offset_ + instr_size;
+    }
+  }
+  return CalculatePaddingFor32BAlign(start, fused_size);
+}
+
+void Assembler::InsertNopBeforePrevInstr(int n) {
+  // GrowBuffer before adding padding to avoid buffer's location change in Nop()
+  pc_ += n;
+  if (buffer_overflow()) GrowBuffer();
+  pc_ -= n;
+
+  byte* prev_pc = buffer_start_ + prev_pc_offset_;
+  int prev_instr_size = static_cast<int>(pc_ - prev_pc);
+  MemMove(prev_pc + n, prev_pc, prev_instr_size);
+  pc_ = prev_pc;
+  Nop(n);
+  start_pc_offset_ = pc_offset();
+  pc_ += prev_instr_size;
+}
+
+int Assembler::JCCAlign32B(bool is_macrofused, int instr_size) {
+  int padding = 0;
+  if (is_macrofused) {
+    int fused_size = pc_offset() - prev_pc_offset_ + instr_size;
+    padding = CalculatePaddingFor32BAlign(prev_pc_offset_, fused_size);
+    if (padding) InsertNopBeforePrevInstr(padding);
+  } else {
+    padding = CalculatePaddingFor32BAlign(pc_offset(), instr_size);
+    if (padding) Nop(padding);
+  }
+  return padding;
+}
+
+int Assembler::JCCAlign32B(Condition cc, int instr_size) {
+  if (!FLAG_enable_branches_within_32B_boundaries) {
+    return 0;
+  }
+  byte* prev_pc = buffer_start_ + prev_pc_offset_;
+  bool is_macrofused = IsMacroFused(ClassifyFirstOpcodeInMacroFusion(prev_pc),
+                                    ClassifySecondCondCodeInMacroFusion(cc));
+  return JCCAlign32B(is_macrofused, instr_size);
+}
+
 void Assembler::j(Condition cc, Label* L, Label::Distance distance) {
   if (cc == always) {
     jmp(L, distance);
@@ -1448,17 +1685,24 @@ void Assembler::j(Condition cc, Label* L, Label::Distance distance) {
     // how often it did this so that it can adjust return addresses on the
     // stack, but if the size of jump instructions can also change, that's not
     // enough and the calculated offsets would be incorrect.
-    if (is_int8(offs - short_size) && !predictable_code_size()) {
+    bool is_macrofused = false;
+    int padding = CalculatePaddingFor32BAlign(cc, short_size, &is_macrofused);
+    if (is_int8(offs - short_size - padding) && !predictable_code_size()) {
+      if (padding) {
+        is_macrofused ? InsertNopBeforePrevInstr(padding) : Nop(padding);
+      }
       // 0111 tttn #8-bit disp.
       emit(0x70 | cc);
-      emit((offs - short_size) & 0xFF);
+      emit((offs - short_size - padding) & 0xFF);
     } else {
+      padding = JCCAlign32B(is_macrofused, long_size);
       // 0000 1111 1000 tttn #32-bit disp.
       emit(0x0F);
       emit(0x80 | cc);
-      emitl(offs - long_size);
+      emitl(offs - long_size - padding);
     }
   } else if (distance == Label::kNear) {
+    JCCAlign32B(cc, 2);
     // 0111 tttn #8-bit disp
     emit(0x70 | cc);
     byte disp = 0x00;
@@ -1472,16 +1716,25 @@ void Assembler::j(Condition cc, Label* L, Label::Distance distance) {
   } else {
     auto jump_opt = jump_optimization_info();
     if (V8_UNLIKELY(jump_opt)) {
-      if (jump_opt->is_optimizing() && is_optimizable_farjmp(farjmp_num_++)) {
-        // 0111 tttn #8-bit disp
-        emit(0x70 | cc);
-        record_farjmp_position(L, pc_offset());
-        emit(0);
-        return;
+      if (jump_opt->is_optimizing() || jump_opt->is_relaxing()) {
+        if (is_optimizable_farjmp(farjmp_num_++)) {
+          JCCAlign32B(cc, 2);
+          // 0111 tttn #8-bit disp
+          emit(0x70 | cc);
+          record_farjmp_position(L, pc_offset(), farjmp_num_ - 1);
+          emit(0);
+          return;
+        } else {
+          JCCAlign32B(cc, 6);
+        }
       }
       if (jump_opt->is_collecting()) {
+        // No need to add padding in collecting stage, since we don't
+        // know the actual size of the jump instructions
         farjmp_positions_.push_back(pc_offset() + 2);
       }
+    } else {
+      JCCAlign32B(cc, 6);
     }
     if (L->is_linked()) {
       // 0000 1111 1000 tttn #32-bit disp.
@@ -1504,6 +1757,7 @@ void Assembler::j(Condition cc, Address entry, RelocInfo::Mode rmode) {
   DCHECK(RelocInfo::IsRuntimeEntry(rmode));
   EnsureSpace ensure_space(this);
   DCHECK(is_uint4(cc));
+  JCCAlign32B(cc, 6);
   emit(0x0F);
   emit(0x80 | cc);
   emit_runtime_entry(entry, rmode);
@@ -1518,6 +1772,7 @@ void Assembler::j(Condition cc, Handle<Code> target, RelocInfo::Mode rmode) {
   }
   EnsureSpace ensure_space(this);
   DCHECK(is_uint4(cc));
+  JCCAlign32B(cc, 6);
   // 0000 1111 1000 tttn #32-bit disp.
   emit(0x0F);
   emit(0x80 | cc);
@@ -1533,14 +1788,18 @@ void Assembler::jmp_rel(int32_t offset) {
   constexpr int32_t kShortJmpDisplacement = 1 + sizeof(int8_t);
   constexpr int32_t kNearJmpDisplacement = 1 + sizeof(int32_t);
   DCHECK_LE(std::numeric_limits<int32_t>::min() + kNearJmpDisplacement, offset);
-  if (is_int8(offset - kShortJmpDisplacement) && !predictable_code_size()) {
+  int padding = CalculatePaddingFor32BAlign(pc_offset(), 2);
+  if (is_int8(offset - kShortJmpDisplacement - padding) &&
+      !predictable_code_size()) {
+    if (padding) Nop(padding);
     // 0xEB #8-bit disp.
     emit(0xEB);
-    emit(offset - kShortJmpDisplacement);
+    emit(offset - kShortJmpDisplacement - padding);
   } else {
+    padding = JCCAlign32B(false, 5);
     // 0xE9 #32-bit disp.
     emit(0xE9);
-    emitl(offset - kNearJmpDisplacement);
+    emitl(offset - kNearJmpDisplacement - padding);
   }
 }
 
@@ -1556,6 +1815,7 @@ void Assembler::jmp(Label* L, Label::Distance distance) {
 
   EnsureSpace ensure_space(this);
   if (distance == Label::kNear) {
+    JCCAlign32B(false, 2);
     emit(0xEB);
     byte disp = 0x00;
     if (L->is_near_linked()) {
@@ -1568,15 +1828,24 @@ void Assembler::jmp(Label* L, Label::Distance distance) {
   } else {
     auto jump_opt = jump_optimization_info();
     if (V8_UNLIKELY(jump_opt)) {
-      if (jump_opt->is_optimizing() && is_optimizable_farjmp(farjmp_num_++)) {
-        emit(0xEB);
-        record_farjmp_position(L, pc_offset());
-        emit(0);
-        return;
+      if (jump_opt->is_optimizing() || jump_opt->is_relaxing()) {
+        if (is_optimizable_farjmp(farjmp_num_++)) {
+          JCCAlign32B(false, 2);
+          emit(0xEB);
+          record_farjmp_position(L, pc_offset(), farjmp_num_ - 1);
+          emit(0);
+          return;
+        } else {
+          JCCAlign32B(false, 5);
+        }
       }
       if (jump_opt->is_collecting()) {
+        // No need to add padding in collecting stage, since we don't
+        // know the actual size of the jump instructions
         farjmp_positions_.push_back(pc_offset() + 1);
       }
+    } else {
+      JCCAlign32B(false, 5);
     }
     if (L->is_linked()) {
       // 1110 1001 #32-bit disp.
@@ -1597,6 +1866,7 @@ void Assembler::jmp(Label* L, Label::Distance distance) {
 void Assembler::jmp(Handle<Code> target, RelocInfo::Mode rmode) {
   DCHECK(RelocInfo::IsCodeTarget(rmode));
   EnsureSpace ensure_space(this);
+  JCCAlign32B(false, 5);
   // 1110 1001 #32-bit disp.
   emit(0xE9);
   RecordRelocInfo(rmode);
@@ -1606,6 +1876,8 @@ void Assembler::jmp(Handle<Code> target, RelocInfo::Mode rmode) {
 
 void Assembler::jmp(Register target) {
   EnsureSpace ensure_space(this);
+  int instr_size = target.high_bit() ? 3 : 2;
+  JCCAlign32B(false, instr_size);
   // Opcode FF/4 r64.
   emit_optional_rex_32(target);
   emit(0xFF);
@@ -1614,6 +1886,8 @@ void Assembler::jmp(Register target) {
 
 void Assembler::jmp(Operand src) {
   EnsureSpace ensure_space(this);
+  int instr_size = (src.data().rex != 0) ? 3 : 2;
+  JCCAlign32B(false, instr_size);
   // Opcode FF/4 m64.
   emit_optional_rex_32(src);
   emit(0xFF);
@@ -2181,8 +2455,10 @@ void Assembler::ret(int imm16) {
   EnsureSpace ensure_space(this);
   DCHECK(is_uint16(imm16));
   if (imm16 == 0) {
+    JCCAlign32B(false, 1);
     emit(0xC3);
   } else {
+    JCCAlign32B(false, 3);
     emit(0xC2);
     emit(imm16 & 0xFF);
     emit((imm16 >> 8) & 0xFF);
