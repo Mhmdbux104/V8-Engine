@@ -27002,19 +27002,34 @@ struct GetDeoptValue<bool> {
   }
 };
 
-template <typename T>
-struct ApiNumberChecker {
-  enum Result {
-    kNotCalled,
-    kSlowCalled,
-    kFastCalled,
-  };
+enum class ApiCheckerResult : uint8_t {
+  kNotCalled = 0,
+  kSlowCalled = 1 << 1,
+  kFastCalled = 1 << 2,
+};
 
+template <typename Value, typename Impl>
+struct BasicApiChecker {
+  static void CheckArgFast(BasicApiChecker<Value, Impl>* receiver,
+                           Value argument, bool* has_exception) {
+    Impl::CheckArgFast(static_cast<Impl*>(receiver), argument, has_exception);
+  }
+  static void CheckArgSlow(const v8::FunctionCallbackInfo<v8::Value>& info) {
+    Impl::CheckArgSlow(info);
+  }
+
+  bool DidCallFast() const { return static_cast<Impl*>(this)->DidCallFast(); }
+  bool DidCallSlow() const { return static_cast<Impl*>(this)->DidCallSlow(); }
+};
+
+template <typename T>
+struct ApiNumberChecker : BasicApiChecker<T, ApiNumberChecker<T>> {
   explicit ApiNumberChecker(T value) {}
 
-  static void CheckArgFast(ApiNumberChecker<T>* receiver, T argument) {
+  static void CheckArgFast(ApiNumberChecker<T>* receiver, T argument,
+                           bool* has_exception) {
     CHECK_NE(receiver, nullptr);
-    receiver->result = kFastCalled;
+    receiver->result = ApiCheckerResult::kFastCalled;
     receiver->fast_value = argument;
   }
 
@@ -27026,16 +27041,62 @@ struct ApiNumberChecker {
         receiver->GetAlignedPointerFromInternalField(kV8WrapperObjectIndex));
 
     CHECK_NOT_NULL(checker);
-    if (checker->result == kSlowCalled) return;
-    checker->result = kSlowCalled;
+    if (checker->result == ApiCheckerResult::kSlowCalled) return;
+    checker->result = ApiCheckerResult::kSlowCalled;
 
     LocalContext env;
     checker->slow_value = GetDeoptValue<T>::Get(info[0], env.local());
   }
 
+  bool DidCallFast() const { return result == ApiCheckerResult::kFastCalled; }
+  bool DidCallSlow() const { return result == ApiCheckerResult::kSlowCalled; }
+
   T fast_value = T();
   Maybe<T> slow_value = v8::Nothing<T>();
-  Result result = kNotCalled;
+  ApiCheckerResult result = ApiCheckerResult::kNotCalled;
+};
+
+struct FailureChecker : BasicApiChecker<int32_t, FailureChecker> {
+  using Value = int32_t;
+  static void CheckArgFast(FailureChecker* receiver, Value argument,
+                           bool* has_exception) {
+    CHECK_NE(receiver, nullptr);
+    receiver->fast_value = argument;
+    receiver->result |= static_cast<uint8_t>(ApiCheckerResult::kFastCalled);
+    printf("Has exception: %p\n", has_exception);
+    *has_exception = true;
+    printf("Has exception after: %d",
+           reinterpret_cast<i::Isolate*>(CcTest::isolate())
+               ->fast_api_call_has_exception());
+  }
+
+  static void CheckArgSlow(const v8::FunctionCallbackInfo<v8::Value>& info) {
+    CHECK_EQ(info.Length(), 1);
+
+    v8::Object* receiver = v8::Object::Cast(*info.Holder());
+    FailureChecker* checker = static_cast<FailureChecker*>(
+        receiver->GetAlignedPointerFromInternalField(kV8WrapperObjectIndex));
+
+    CHECK_NOT_NULL(checker);
+
+    LocalContext env;
+    checker->slow_value = GetDeoptValue<Value>::Get(info[0], env.local());
+    // Avoid setting the "slow" flag when the function is not optimized yet.
+    if (checker->DidCallFast()) {
+      checker->result |= static_cast<uint8_t>(ApiCheckerResult::kSlowCalled);
+    }
+  }
+
+  bool DidCallFast() const {
+    return (result & static_cast<uint8_t>(ApiCheckerResult::kFastCalled));
+  }
+  bool DidCallSlow() const {
+    return (result & static_cast<uint8_t>(ApiCheckerResult::kSlowCalled));
+  }
+
+  Value fast_value = Value();
+  Maybe<Value> slow_value = v8::Nothing<Value>();
+  uint8_t result = static_cast<uint8_t>(ApiCheckerResult::kNotCalled);
 };
 
 enum class Behavior {
@@ -27049,19 +27110,21 @@ enum class PathTaken {
   kSlow,  // The slow path is taken always.
 };
 
-template <typename T>
+template <typename Value, typename Impl>
 void SetupTest(v8::Local<v8::Value> initial_value, LocalContext* env,
-               ApiNumberChecker<T>* checker) {
+               BasicApiChecker<Value, Impl>* checker) {
   v8::Isolate* isolate = CcTest::isolate();
 
-  v8::CFunction c_func = v8::CFunction::Make(ApiNumberChecker<T>::CheckArgFast);
+  v8::CFunction c_func =
+      v8::CFunction::Make(BasicApiChecker<Value, Impl>::CheckArgFast);
   CHECK_EQ(c_func.ArgumentInfo(0).GetType(),
            v8::CTypeInfo::Type::kUnwrappedApiObject);
 
   Local<v8::FunctionTemplate> checker_templ = v8::FunctionTemplate::New(
-      isolate, ApiNumberChecker<T>::CheckArgSlow, v8::Local<v8::Value>(),
-      v8::Local<v8::Signature>(), 1, v8::ConstructorBehavior::kAllow,
-      v8::SideEffectType::kHasSideEffect, &c_func);
+      isolate, BasicApiChecker<Value, Impl>::CheckArgSlow,
+      v8::Local<v8::Value>(), v8::Local<v8::Signature>(), 1,
+      v8::ConstructorBehavior::kAllow, v8::SideEffectType::kHasSideEffect,
+      &c_func);
 
   v8::Local<v8::ObjectTemplate> object_template =
       v8::ObjectTemplate::New(isolate);
@@ -27096,25 +27159,25 @@ void CallAndCheck(T expected_value, Behavior expected_behavior,
   v8::TryCatch try_catch(CcTest::isolate());
   ApiNumberChecker<T> checker(expected_value);
 
-  SetupTest<T>(initial_value, &env, &checker);
+  SetupTest<T, ApiNumberChecker<T>>(initial_value, &env, &checker);
 
   if (expected_behavior == Behavior::kThrow) {
     CHECK(try_catch.HasCaught());
-    CHECK_NE(checker.result, ApiNumberChecker<T>::kFastCalled);
+    CHECK_NE(true, checker.DidCallFast());
   } else {
     CHECK_EQ(try_catch.HasCaught(), false);
   }
 
   if (expected_path == PathTaken::kSlow) {
     // The slow version callback should have been called twice.
-    CHECK_EQ(checker.result, ApiNumberChecker<T>::kSlowCalled);
+    CHECK(checker.DidCallSlow());
 
     if (expected_behavior != Behavior::kThrow) {
       T slow_value_typed = checker.slow_value.ToChecked();
       CHECK_EQ(slow_value_typed, expected_value);
     }
   } else if (expected_path == PathTaken::kFast) {
-    CHECK_EQ(checker.result, ApiNumberChecker<T>::kFastCalled);
+    CHECK(checker.DidCallFast());
     CHECK_EQ(checker.fast_value, expected_value);
   }
 }
@@ -27146,7 +27209,7 @@ void CallWithLessArguments() {
   CompileRun("func();");
 
   // Passing not enough arguments should go through the slow path.
-  CHECK_EQ(checker.result, ApiNumberChecker<int32_t>::kSlowCalled);
+  CHECK(checker.DidCallSlow());
 }
 
 void CallWithMoreArguments() {
@@ -27161,13 +27224,40 @@ void CallWithMoreArguments() {
       "func(value, value);");
 
   // Passing too many arguments should just ignore the extra ones.
-  CHECK_EQ(checker.result, ApiNumberChecker<int32_t>::kFastCalled);
+  CHECK(checker.DidCallFast());
+}
+
+void CallSimulateError() {
+  LocalContext env;
+  v8::Local<v8::Value> initial_value(v8_num(42));
+  FailureChecker failure;
+  SetupTest(initial_value, &env, &failure);
+  // Fast version should still be called.
+  CHECK(failure.DidCallFast());
+  // Slow version should be called too.
+  CHECK(failure.DidCallSlow());
 }
 }  // namespace
 
 namespace v8 {
 template <typename T>
-class WrapperTraits<ApiNumberChecker<T>> {
+class WrapperTraits<BasicApiChecker<T, ApiNumberChecker<T>>> {
+ public:
+  static const void* GetTypeInfo() {
+    static const int tag = 0;
+    return reinterpret_cast<const void*>(&tag);
+  }
+};
+template <typename T>
+class WrapperTraits<BasicApiChecker<T, FailureChecker>> {
+ public:
+  static const void* GetTypeInfo() {
+    static const int tag = 0;
+    return reinterpret_cast<const void*>(&tag);
+  }
+};
+template <>
+class WrapperTraits<bool> {
  public:
   static const void* GetTypeInfo() {
     static const int tag = 0;
@@ -27197,8 +27287,8 @@ TEST(FastApiCalls) {
   LocalContext env;
 
   // Main cases (the value fits in the type)
-  CallAndCheck<int32_t>(-42, Behavior::kSuccess, PathTaken::kFast, v8_num(-42));
-  CallAndCheck<uint32_t>(i::Smi::kMaxValue, Behavior::kSuccess,
+  /*CallAndCheck<int32_t>(-42, Behavior::kSuccess, PathTaken::kFast,
+v8_num(-42)); CallAndCheck<uint32_t>(i::Smi::kMaxValue, Behavior::kSuccess,
                          PathTaken::kFast, v8_num(i::Smi::kMaxValue));
 #ifdef V8_TARGET_ARCH_X64
   CallAndCheck<int64_t>(static_cast<int64_t>(i::Smi::kMaxValue) + 1,
@@ -27277,7 +27367,14 @@ TEST(FastApiCalls) {
 
   // Wrong number of arguments
   CallWithLessArguments();
-  CallWithMoreArguments();
+  CallWithMoreArguments();*/
+
+  USE(CallAndCheck<bool>);
+  USE(CallAndDeopt);
+  USE(CallWithLessArguments);
+  USE(CallWithMoreArguments);
+
+  CallSimulateError();
 
   // TODO(mslekova): Add corner cases for 64-bit values.
   // TODO(mslekova): Add main cases for float and double.

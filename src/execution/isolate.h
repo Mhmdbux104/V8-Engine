@@ -442,7 +442,8 @@ using DebugObjectCache = std::vector<Handle<HeapObject>>;
   V(bool, only_terminate_in_safe_scope, false)                                 \
   V(bool, detailed_source_positions_for_profiling, FLAG_detailed_line_info)    \
   V(int, embedder_wrapper_type_index, -1)                                      \
-  V(int, embedder_wrapper_object_index, -1)
+  V(int, embedder_wrapper_object_index, -1)                                    \
+  V(bool, fast_api_call_has_exception, false)
 
 #define THREAD_LOCAL_TOP_ACCESSOR(type, name)                         \
   inline void set_##name(type v) { thread_local_top()->name##_ = v; } \
@@ -682,6 +683,11 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   Address js_entry_sp() { return thread_local_top()->js_entry_sp_; }
   inline Address* js_entry_sp_address() {
     return &thread_local_top()->js_entry_sp_;
+  }
+
+  // Fast API calls.
+  inline Address fast_api_call_has_exception_address() {
+    return reinterpret_cast<Address>(&fast_api_call_has_exception_);
   }
 
   std::vector<MemoryRange>* GetCodePages() const;

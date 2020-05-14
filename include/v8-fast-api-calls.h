@@ -337,7 +337,7 @@ class CFunctionInfoImpl : public CFunctionInfo {
  public:
   CFunctionInfoImpl()
       : return_info_(internal::GetCType<R>::Get()),
-        arg_count_(sizeof...(Args)),
+        arg_count_(sizeof...(Args) - 1),
         arg_info_{internal::GetCType<Args>::Get()...} {
     static_assert(
         internal::GetCType<R>::Get().GetType() == CTypeInfo::Type::kVoid,

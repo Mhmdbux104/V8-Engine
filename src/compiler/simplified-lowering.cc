@@ -1710,8 +1710,8 @@ class RepresentationSelector {
     const CFunctionInfo* c_signature = params.signature();
     int c_arg_count = c_signature->ArgumentCount();
     int value_input_count = node->op()->ValueInputCount();
-    // function, ... C args
-    CHECK_EQ(c_arg_count + 1, value_input_count);
+    // function, ... C args, has_exception
+    CHECK_EQ(c_arg_count + 2, value_input_count);
 
     base::SmallVector<UseInfo, kInitialArgumentsCount> arg_use_info(
         c_arg_count);
@@ -1722,13 +1722,14 @@ class RepresentationSelector {
           c_signature->ArgumentInfo(i).GetType(), params.feedback());
       ProcessInput<T>(node, i + 1, arg_use_info[i]);
     }
+    ProcessInput<T>(node, c_arg_count + 1, UseInfo::Word());
 
     MachineType return_type =
         MachineTypeFor(c_signature->ReturnInfo().GetType());
     SetOutput<T>(node, return_type.representation());
 
     if (lower<T>()) {
-      MachineSignature::Builder builder(graph()->zone(), 1, c_arg_count);
+      MachineSignature::Builder builder(graph()->zone(), 1, c_arg_count + 1);
       builder.AddReturn(return_type);
       for (int i = 0; i < c_arg_count; ++i) {
         MachineType machine_type =
@@ -1739,6 +1740,7 @@ class RepresentationSelector {
                   machine_type.representation());
         builder.AddParam(machine_type);
       }
+      builder.AddParam(MachineType::Pointer());
 
       CallDescriptor* call_descriptor = Linkage::GetSimplifiedCDescriptor(
           graph()->zone(), builder.Build(), CallDescriptor::kNoFlags);

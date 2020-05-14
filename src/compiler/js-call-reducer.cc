@@ -896,16 +896,28 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
         inputs.emplace_back(UndefinedConstant());
       }
     }
+    // TODO(mslekova): Add a boolean has_exception on the stack
+    // which address will be passed below.
+    ExternalReference ref = ExternalReference::Create(
+        isolate()->fast_api_call_has_exception_address());
+    inputs.emplace_back(jsgraph()->ExternalConstant(ref));
     inputs.emplace_back(effect());
     inputs.emplace_back(control());
 
     return FastApiCall(inputs);
   }
 
+  void CheckForException() {
+    SloppyTNode<Boolean> has_exception =
+        jsgraph()->BooleanConstant(isolate()->fast_api_call_has_exception());
+    If(has_exception).Then(_ { return node_ptr(); }).ExpectFalse();
+    InitializeEffectControl(has_exception, has_exception);
+  }
+
  private:
   static constexpr int kFunctionArgCount = 1;
   static constexpr int kExtraInputsCount =
-      kFunctionArgCount + 2;  // effect, control
+      kFunctionArgCount + 3;  // has_exception, effect, control
   static constexpr int kInlineSize = 10;
 
   TNode<Object> FastApiCall(
@@ -3560,6 +3572,9 @@ Reduction JSCallReducer::ReduceCallApiFunction(
                                   c_signature);
     Node* c_call = a.ReduceFastApiCall();
     ReplaceWithSubgraph(&a, c_call);
+
+    a.CheckForException();
+
     return Replace(c_call);
   }
 
