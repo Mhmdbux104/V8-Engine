@@ -247,6 +247,24 @@
     },
     {
       "key": {
+        "uuid": "4c299a5b_48747be4",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-14T18:46:41Z",
+      "side": 1,
+      "message": "I defined these directly rather than generate since we know the minima for int32 and int31.",
+      "parentUuid": "fffc79f5_cb38c95b",
+      "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91631b52_a02b0615",
         "filename": "src/builtins/number.tq",
         "patchSetId": 27
