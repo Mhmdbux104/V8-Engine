@@ -1699,11 +1699,19 @@ inline bool EmitSatTruncateFloatToInt(LiftoffAssembler* assm, Register dst,
   DoubleRegister converted_back = kScratchDoubleReg2;
   DoubleRegister zero_reg = kScratchDoubleReg;
 
-  assm->Roundss(rounded, src, kRoundToZero);
+  if (std::is_same<double, src_type>::value) {  // f64
+    assm->Roundsd(rounded, src, kRoundToZero);
+  } else {  // f32
+    assm->Roundss(rounded, src, kRoundToZero);
+  }
 
   ConvertFloatToIntAndBack<dst_type, src_type>(assm, dst, rounded,
                                                converted_back);
-  assm->Ucomiss(converted_back, rounded);
+  if (std::is_same<double, src_type>::value) {  // f64
+    assm->Ucomisd(converted_back, rounded);
+  } else {  // f32
+    assm->Ucomiss(converted_back, rounded);
+  }
 
   // Return 0 if PF is 0 (one of the operands was NaN)
   assm->j(parity_odd, &not_nan);
@@ -1716,14 +1724,18 @@ inline bool EmitSatTruncateFloatToInt(LiftoffAssembler* assm, Register dst,
 
   assm->xorpd(zero_reg, zero_reg);
 
-  assm->Ucomiss(src, kScratchDoubleReg);
+  if (std::is_same<double, src_type>::value) {  // f64
+    assm->Ucomisd(src, kScratchDoubleReg);
+  } else {  // f32
+    assm->Ucomiss(src, kScratchDoubleReg);
+  }
   assm->j(above, &src_pos);
-  assm->movl(dst, Immediate(kMinInt));
+  assm->movl(dst, Immediate(std::numeric_limits<dst_type>::min()));
   assm->jmp(&done);
 
   assm->bind(&src_pos);
 
-  assm->movl(dst, Immediate(kMaxInt));
+  assm->movl(dst, Immediate(std::numeric_limits<dst_type>::max()));
 
   assm->bind(&done);
   return true;
@@ -1752,6 +1764,15 @@ bool LiftoffAssembler::emit_type_conversion(WasmOpcode opcode,
     case kExprI32SConvertSatF32:
       return liftoff::EmitSatTruncateFloatToInt<int32_t, float>(this, dst.gp(),
                                                                 src.fp());
+    case kExprI32UConvertSatF32:
+      return liftoff::EmitSatTruncateFloatToInt<uint32_t, float>(this, dst.gp(),
+                                                                 src.fp());
+    case kExprI32SConvertSatF64:
+      return liftoff::EmitSatTruncateFloatToInt<int32_t, double>(this, dst.gp(),
+                                                                 src.fp());
+    case kExprI32UConvertSatF64:
+      return liftoff::EmitSatTruncateFloatToInt<uint32_t, double>(
+          this, dst.gp(), src.fp());
     case kExprI32ReinterpretF32:
       Movd(dst.gp(), src.fp());
       return true;
