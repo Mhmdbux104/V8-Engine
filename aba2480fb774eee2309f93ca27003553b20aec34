@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c8ae0201_e9d64131",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-14T08:54:36Z",
+      "side": 1,
+      "message": "Do you think this is worth it? In d8 I don\u0027t think it would have any value. WebAssembly.compileStreaming already only exists in d8 in a reduced testing way where it takes a byte byffer instead of a response, just so that we can test the streaming decoder. If we by-pass the streaming decoder, I don\u0027t see any value in having WebAssembly.compileStreaming.\n\nFor other embedders, it would mean that we allow streaming compilation although they already disabled async compilation. Why would the embedder enable streaming compilation when they already disabled async compilation. I think chances for that are unlikely, so I would prefer to support it only when such an embedder exist.",
+      "parentUuid": "4f1dac32_81de8fe6",
+      "revId": "aba2480fb774eee2309f93ca27003553b20aec34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da472b6d_8de664e2",
         "filename": "test/mjsunit/mjsunit.status",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "aba2480fb774eee2309f93ca27003553b20aec34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71ae9970_0d30afd7",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-14T08:54:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da472b6d_8de664e2",
+      "revId": "aba2480fb774eee2309f93ca27003553b20aec34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
