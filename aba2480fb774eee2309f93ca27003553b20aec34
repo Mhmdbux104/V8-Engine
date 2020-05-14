@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1b5d3a88_4f989459",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-14T10:19:32Z",
+      "side": 1,
+      "message": "I am thinking of embedders that want to provide full JS and Wasm, but e.g. run single-threaded, like PLX. We would take away an API from them. We didn\u0027t do that before, we just emulated the async API using a single thread.",
+      "parentUuid": "c8ae0201_e9d64131",
+      "revId": "aba2480fb774eee2309f93ca27003553b20aec34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da472b6d_8de664e2",
         "filename": "test/mjsunit/mjsunit.status",
         "patchSetId": 1
