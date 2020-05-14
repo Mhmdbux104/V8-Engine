@@ -152,6 +152,24 @@
       "revId": "e06450bb8b882ea1e1ec733d6c0f7598f02210e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61c127ed_692a95c7",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-14T18:34:00Z",
+      "side": 1,
+      "message": "I agree the user should not bother with LABs. In practice I don\u0027t think it wouldn\u0027t since for real GCs there won\u0027t be any LABs. The only use case I can think of where I would use kMayHaveLABs is for testing.\nRegardless, I\u0027m happy to revert the template, it was just an illustration.\n\nPersonally I think it makes sense for the sweeper to assume no LABs, so I added a comment about it to sweeper.h, but we can keep discussing it offline.",
+      "parentUuid": "9ab20463_d65e1e82",
+      "revId": "e06450bb8b882ea1e1ec733d6c0f7598f02210e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
