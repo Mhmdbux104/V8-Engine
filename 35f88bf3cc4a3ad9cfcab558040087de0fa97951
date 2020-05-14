@@ -34,6 +34,24 @@
       "revId": "35f88bf3cc4a3ad9cfcab558040087de0fa97951",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82343eff_7207f1b1",
+        "filename": "src/base/bits.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-14T11:58:08Z",
+      "side": 0,
+      "message": "If you add any of the two fixes I proposed, it should be correct. I said that the *other* masks are redundant. Do you think that\u0027s not the case?",
+      "parentUuid": "fe0cbbb3_e739edfe",
+      "revId": "35f88bf3cc4a3ad9cfcab558040087de0fa97951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
