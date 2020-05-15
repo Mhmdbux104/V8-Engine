@@ -298,7 +298,18 @@ Reject(Object) {
   if (remainingElementsCount == 0) deferred {
       // 1. Let error be a newly created AggregateError object.
       // 2. Set error.[[AggregateErrors]] to errors.
-      const error = ConstructAggregateError(kEmptyFixedArray);
+
+      // We may already have elements in "errors" - this happens when the
+      // Thenable calls the reject callback immediately.
+      let errorsArray: FixedArray = kEmptyFixedArray;
+      const errorsArrayInContext =
+          rejectElementContext[PromiseAnyRejectElementContextSlots::
+                                   kPromiseAnyRejectElementErrorsArraySlot];
+      if (errorsArrayInContext != Undefined) {
+        errorsArray = UnsafeCast<FixedArray>(errorsArrayInContext);
+      }
+
+      const error = ConstructAggregateError(errorsArray);
       // 3. Return ThrowCompletion(error).
       goto Reject(error);
     }
