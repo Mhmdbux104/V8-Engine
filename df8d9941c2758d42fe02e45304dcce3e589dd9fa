@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "273651b3_0f0c3ae5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-15T15:12:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "009eef37_4b531878",
+      "revId": "df8d9941c2758d42fe02e45304dcce3e589dd9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5c1814a_5dcd844c",
         "filename": "src/wasm/graph-builder-interface.cc",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "df8d9941c2758d42fe02e45304dcce3e589dd9fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a7b0109_b6985e95",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-15T15:12:13Z",
+      "side": 1,
+      "message": "C++ Noobie mistake :)",
+      "parentUuid": "c5c1814a_5dcd844c",
+      "range": {
+        "startLine": 40,
+        "startChar": 32,
+        "endLine": 40,
+        "endChar": 65
+      },
+      "revId": "df8d9941c2758d42fe02e45304dcce3e589dd9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +118,42 @@
     },
     {
       "key": {
+        "uuid": "bad5df8e_920a00a6",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-15T15:12:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38af53b6_69954371",
+      "revId": "df8d9941c2758d42fe02e45304dcce3e589dd9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d782bed0_45626f08",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-15T15:12:13Z",
+      "side": 1,
+      "message": "Will come in another CL as suggested.",
+      "parentUuid": "30207af8_dba3aa0a",
+      "revId": "df8d9941c2758d42fe02e45304dcce3e589dd9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93b44099_dd096ae1",
         "filename": "src/wasm/graph-builder-interface.cc",
         "patchSetId": 2
@@ -90,6 +168,24 @@
       "revId": "df8d9941c2758d42fe02e45304dcce3e589dd9fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bc8256d_24694070",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-15T15:12:13Z",
+      "side": 1,
+      "message": "Would the whole vector be copied here?\nWhy can\u0027t I pass an SsaEnv** and do { result \u003d *from; *from \u003d new ... } ?",
+      "parentUuid": "93b44099_dd096ae1",
+      "revId": "df8d9941c2758d42fe02e45304dcce3e589dd9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
