@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7598850_daafeb6c",
+        "filename": "src/torque/declarations.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-15T19:02:24Z",
+      "side": 1,
+      "message": "Instead of doing this and exposing HasScope(), could we add another CurrentScope::Scope to CompileCurrentAst?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 1
+      },
+      "revId": "ac88518bf018f04edd235dab055d587eaf826b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
