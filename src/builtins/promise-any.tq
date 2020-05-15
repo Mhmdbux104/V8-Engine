@@ -35,6 +35,34 @@ transitioning macro CreatePromiseAnyRejectElementContext(
                     kPromiseAnyRejectElementRemainingSlot] = SmiConstant(1);
   rejectContext[PromiseAnyRejectElementContextSlots::
                     kPromiseAnyRejectElementCapabilitySlot] = capability;
+  // Will be set when handling the first rejection.
+  rejectContext[PromiseAnyRejectElementContextSlots::
+                    kPromiseAnyRejectElementErrorsArraySlot] = Undefined;
+  return rejectContext;
+}
+
+extern operator '[]=' macro StoreContextElement(
+    Context, constexpr PromiseAnyRejectElementContextSlots, Object): void;
+extern operator '[]' macro LoadContextElement(
+    Context, constexpr PromiseAnyRejectElementContextSlots): Object;
+
+// Creates the context used by all Promise.any reject element closures,
+// together with the errors array. Since all closures for a single Promise.any
+// call use the same context, we need to store the indices for the individual
+// closures somewhere else (we put them into the identity hash field of the
+// closures), and we also need to have a separate marker for when the closure
+// was called already (we slap the native context onto the closure in that
+// case to mark it's done). See Promise.all which uses the same approach.
+transitioning macro CreatePromiseAnyRejectElementContext(
+    implicit context: Context)(
+    capability: PromiseCapability, nativeContext: NativeContext): Context {
+  const rejectContext = AllocateSyntheticFunctionContext(
+      nativeContext,
+      PromiseAnyRejectElementContextSlots::kPromiseAnyRejectElementLength);
+  rejectContext[PromiseAnyRejectElementContextSlots::
+                    kPromiseAnyRejectElementRemainingSlot] = SmiConstant(1);
+  rejectContext[PromiseAnyRejectElementContextSlots::
+                    kPromiseAnyRejectElementCapabilitySlot] = capability;
   // Will be set later.
   rejectContext[PromiseAnyRejectElementContextSlots::
                     kPromiseAnyRejectElementErrorsArraySlot] = Undefined;
@@ -68,15 +96,6 @@ PromiseAnyRejectElementClosure(
 
   // 3. If alreadyCalled.[[Value]] is true, return undefined.
 
-  // We use the function's context as the marker to remember whether this
-  // reject element closure was already called. It points to the reject
-  // element context (which is a FunctionContext) until it was called the
-  // first time, in which case we make it point to the native context here
-  // to mark this reject element closure as done.
-  if (IsNativeContext(context)) deferred {
-      return Undefined;
-    }
-
   assert(
       context.length ==
       PromiseAnyRejectElementContextSlots::kPromiseAnyRejectElementLength);
@@ -91,25 +110,27 @@ PromiseAnyRejectElementClosure(
   assert(identityHash > 0);
   const index = identityHash - 1;
 
-  // 6. Let errors be F.[[Errors]].
-  if (context[PromiseAnyRejectElementContextSlots::
-                  kPromiseAnyRejectElementErrorsArraySlot] == Undefined) {
-    // We're going to reject the Promise with a more fundamental error (e.g.,
-    // something went wrong with iterating the Promises). We don't need to
-    // construct the "errors" array.
-    return Undefined;
-  }
-
-  const errorsArray = UnsafeCast<FixedArray>(
-      context[PromiseAnyRejectElementContextSlots::
-                  kPromiseAnyRejectElementErrorsArraySlot]);
-
   // 7. Let promiseCapability be F.[[Capability]].
-
   // 8. Let remainingElementsCount be F.[[RemainingElements]].
   let remainingElementsCount =
       UnsafeCast<Smi>(context[PromiseAnyRejectElementContextSlots::
                                   kPromiseAnyRejectElementRemainingSlot]);
+
+  // 6. Let errors be F.[[Errors]].
+  let errorsArray: FixedArray;
+  if (context[PromiseAnyRejectElementContextSlots::
+                  kPromiseAnyRejectElementErrorsArraySlot] == Undefined) {
+    // This is the first rejection function to be called.
+    errorsArray =
+        AllocateZeroedFixedArray(Convert<intptr>(remainingElementsCount));
+    context[PromiseAnyRejectElementContextSlots::
+                kPromiseAnyRejectElementErrorsArraySlot] = errorsArray;
+  } else {
+    errorsArray = UnsafeCast<FixedArray>(
+        context[PromiseAnyRejectElementContextSlots::
+                    kPromiseAnyRejectElementErrorsArraySlot]);
+  }
+
   // 9. Set errors[index] to x.
   errorsArray.objects[index] = value;
 
@@ -134,6 +155,42 @@ PromiseAnyRejectElementClosure(
 
   // 12. Return undefined.
   return Undefined;
+}
+
+const errorsArray = UnsafeCast<FixedArray>(
+    context[PromiseAnyRejectElementContextSlots::
+                kPromiseAnyRejectElementErrorsArraySlot]);
+
+// 7. Let promiseCapability be F.[[Capability]].
+
+// 8. Let remainingElementsCount be F.[[RemainingElements]].
+let remainingElementsCount =
+    UnsafeCast<Smi>(context[PromiseAnyRejectElementContextSlots::
+                                kPromiseAnyRejectElementRemainingSlot]);
+// 9. Set errors[index] to x.
+errorsArray.objects[index] = value;
+
+// 10. Set remainingElementsCount.[[Value]] to
+// remainingElementsCount.[[Value]] - 1.
+remainingElementsCount = remainingElementsCount - 1;
+context[PromiseAnyRejectElementContextSlots::
+            kPromiseAnyRejectElementRemainingSlot] = remainingElementsCount;
+
+// 11. If remainingElementsCount.[[Value]] is 0, then
+if (remainingElementsCount == 0) {
+  //   a. Let error be a newly created AggregateError object.
+
+  //   b. Set error.[[AggregateErrors]] to errors.
+  const error = ConstructAggregateError(errorsArray);
+  //   c. Return ? Call(promiseCapability.[[Reject]], undefined, « error »).
+  const capability = UnsafeCast<PromiseCapability>(
+      context[PromiseAnyRejectElementContextSlots::
+                  kPromiseAnyRejectElementCapabilitySlot]);
+  Call(context, UnsafeCast<Callable>(capability.reject), Undefined, error);
+}
+
+// 12. Return undefined.
+return Undefined;
 }
 
 transitioning macro PerformPromiseAny(implicit context: Context)(
