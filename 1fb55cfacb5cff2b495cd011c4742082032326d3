@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36e504be_dd12e63f",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-15T10:16:44Z",
+      "side": 1,
+      "message": "It wasn\u0027t clear to me what \"full feedback\" meant until you explained it to me. Please use a clearer name or at least explain it in the comment.\n\nSuggestions for clearer name: (Should)AlwaysCollectFeedback, (Should)CollectFeedbackForAllOperations.",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "1fb55cfacb5cff2b495cd011c4742082032326d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67fb4c3c_0285d5d4",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-15T10:16:44Z",
+      "side": 1,
+      "message": "Let\u0027s leave that out of the CL.",
+      "range": {
+        "startLine": 718,
+        "startChar": 46,
+        "endLine": 718,
+        "endChar": 76
+      },
+      "revId": "1fb55cfacb5cff2b495cd011c4742082032326d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
