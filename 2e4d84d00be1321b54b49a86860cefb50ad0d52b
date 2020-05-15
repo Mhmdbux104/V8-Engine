@@ -46,6 +46,75 @@
       "revId": "2e4d84d00be1321b54b49a86860cefb50ad0d52b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34813123_807e0b6e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-15T14:55:05Z",
+      "side": 1,
+      "message": "nit: function comments use third-person descriptive style, i.e. \"Decodes ...\", \"Returns true iff...\" etc.",
+      "range": {
+        "startLine": 968,
+        "startChar": 5,
+        "endLine": 968,
+        "endChar": 11
+      },
+      "revId": "2e4d84d00be1321b54b49a86860cefb50ad0d52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b3e9a7f_16c45f87",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-15T14:55:05Z",
+      "side": 1,
+      "message": "Does this intentionally not add *total_length, to point at the beginning rather than the end of the section that ended unexpectedly?",
+      "range": {
+        "startLine": 996,
+        "startChar": 14,
+        "endLine": 996,
+        "endChar": 16
+      },
+      "revId": "2e4d84d00be1321b54b49a86860cefb50ad0d52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be7b61ff_00167454",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-15T14:55:05Z",
+      "side": 1,
+      "message": "This is surprising: inserting at the end appends rather than prepending, no?",
+      "range": {
+        "startLine": 1020,
+        "startChar": 22,
+        "endLine": 1020,
+        "endChar": 48
+      },
+      "revId": "2e4d84d00be1321b54b49a86860cefb50ad0d52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
