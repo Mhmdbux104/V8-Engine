@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c1b772cf_8fa5c460",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3734,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-15T16:26:29Z",
+      "side": 1,
+      "message": "Deleted them.",
+      "parentUuid": "1b73f427_6afa51d1",
+      "range": {
+        "startLine": 3733,
+        "startChar": 23,
+        "endLine": 3734,
+        "endChar": 41
+      },
+      "revId": "64d6044e655253e9722f3fbf13fe7027aa5bab0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70d5c3f5_078237a8",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "64d6044e655253e9722f3fbf13fe7027aa5bab0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4a1d924_e14c0fa3",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2299,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-15T16:26:29Z",
+      "side": 1,
+      "message": "ExtractFastJSArray calls this one and it is optional.\nIn the non-TNodified ExtractFixedArray we have a\n  if (capacity \u003d\u003d nullptr)\nthat we will have to change to\n  if (capacity)\nwhen ExtractFixedArray is fully TNodified.\n\nThe TNodified versions call into the non-TNodified version for the time being.",
+      "parentUuid": "70d5c3f5_078237a8",
+      "range": {
+        "startLine": 2299,
+        "startChar": 6,
+        "endLine": 2299,
+        "endChar": 41
+      },
+      "revId": "64d6044e655253e9722f3fbf13fe7027aa5bab0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
