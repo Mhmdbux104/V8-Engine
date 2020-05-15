@@ -16,6 +16,24 @@
       "revId": "930598427c578c7a06e64bae30ef03e8d5d7b947",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54b30151_0c03f82c",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-15T08:29:55Z",
+      "side": 0,
+      "message": "Good point, I sent you the change.",
+      "parentUuid": "11437146_7b35ac8d",
+      "revId": "930598427c578c7a06e64bae30ef03e8d5d7b947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
