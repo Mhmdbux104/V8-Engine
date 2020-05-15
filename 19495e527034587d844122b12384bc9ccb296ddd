@@ -16,6 +16,24 @@
       "revId": "19495e527034587d844122b12384bc9ccb296ddd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc29f758_34004e7e",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-15T17:11:55Z",
+      "side": 1,
+      "message": "Yea, I find that a lot verbose.\n\nI didn\u0027t verify this but since this template argument is constant, I assumed that the compiler will be able to instantiate this template with the conditional removed, so there is no overhead.\n\nAlso, in some cases (see arm64), the difference between shift left and right is not only which assembler method to call - sometimes shift right requires an additional instruction, then this Assembler::vshl way won\u0027t work any more.\n\nSo for a bit of consistency, I chose this ShiftDirection thing.",
+      "parentUuid": "3df3e4c8_dc48a4cd",
+      "revId": "19495e527034587d844122b12384bc9ccb296ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
