@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "190042d9_a40c4aa1",
+        "filename": "src/wasm/baseline/mips64/liftoff-assembler-mips64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2020-05-15T09:31:28Z",
+      "side": 1,
+      "message": "df + m\ncheck srli encoding",
+      "range": {
+        "startLine": 1818,
+        "startChar": 40,
+        "endLine": 1818,
+        "endChar": 51
+      },
+      "revId": "4cb3073729db75289b83b9506e0886ceac4fbd53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
