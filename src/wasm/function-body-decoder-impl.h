@@ -325,10 +325,12 @@ uint32_t read_value_type(Decoder* decoder, const byte* pc, ValueType* result,
                      "invalid value type 'Simd128', enable with "
                      "--experimental-wasm-simd");
       return 0;
-    default:
-      *result = kWasmBottom;
-      return 0;
+    case kLocalVoid:
+      break;
   }
+  // Malformed modules specifying invalid types can get here.
+  *result = kWasmBottom;
+  return 0;
 }
 }  // namespace value_type_reader
 
@@ -1596,13 +1598,20 @@ class WasmDecoder : public Decoder {
           }
           case kExprRttGet:
           case kExprRttSub: {
-            // TODO(7748): Impelement.
-            decoder->error(pc, "rtt opcodes not impelemented yet");
+            // TODO(7748): Implement.
+            decoder->error(pc, "rtt opcodes not implemented yet");
             return 2;
           }
 
-          default:
+          case kExprI31New:
+          case kExprI31GetS:
+          case kExprI31GetU:
+          case kExprRefTest:
+          case kExprRefCast:
             return 2;
+
+          default:
+            UNREACHABLE();
         }
       }
       default:
@@ -2674,7 +2683,8 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             case kControlTry:
               TRACE_PART("T");
               break;
-            default:
+            case kControlIfElse:
+            case kControlTryCatch:
               break;
           }
           if (c.start_merge.arity) TRACE_PART("%u-", c.start_merge.arity);
