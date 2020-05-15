@@ -45,6 +45,30 @@
       "revId": "0927b66eb455fdc634547e97ee2ca4fbc1b653b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f259a69_41ed66f6",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-15T12:06:17Z",
+      "side": 1,
+      "message": "Answering myself: It does not matter too much. Jumping to the special cases needs two jumps, one for NaN, one for the out-of-bounds cases. The same is true here. In total it would not make the common case much faster, most likely.",
+      "parentUuid": "5105c487_31630d09",
+      "range": {
+        "startLine": 1715,
+        "startChar": 2,
+        "endLine": 1715,
+        "endChar": 24
+      },
+      "revId": "0927b66eb455fdc634547e97ee2ca4fbc1b653b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
