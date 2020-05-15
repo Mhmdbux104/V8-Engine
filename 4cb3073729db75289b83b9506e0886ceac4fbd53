@@ -22,6 +22,30 @@
       "revId": "4cb3073729db75289b83b9506e0886ceac4fbd53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96cd6bcd_cf568eb1",
+        "filename": "src/wasm/baseline/mips64/liftoff-assembler-mips64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-05-15T10:03:01Z",
+      "side": 1,
+      "message": "There are 7 bits for df(data format) + m （shift bit count).\nIn the case of srli_d, df\u003d0(1 bit), m takes 6 bits, so the rhs should only have 6 bits.",
+      "parentUuid": "190042d9_a40c4aa1",
+      "range": {
+        "startLine": 1818,
+        "startChar": 40,
+        "endLine": 1818,
+        "endChar": 51
+      },
+      "revId": "4cb3073729db75289b83b9506e0886ceac4fbd53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
