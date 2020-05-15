@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1982b3c6_2f48909c",
+        "filename": "src/utils/ostreams.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-15T13:04:52Z",
+      "side": 1,
+      "message": "Regarding longer life time: Yes, the assumption is that StdoutStream is only kept as long as output is being generated. I grepped the whole code, and all other occurrences are just local stack objects, so should be fine.\n\nRegarning for fine-grained locking: I think that wouldn\u0027t provide what we need. It would only synchronize individual write operations, but we actually want to make sure that the whole output of e.g. a code object is uninterrupted.",
+      "parentUuid": "3b24d03c_5a6c9c59",
+      "range": {
+        "startLine": 79,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 18
+      },
+      "revId": "e0483f5393bc99de86893437aaf5f609d55e7430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "54a51ed6_c9cdd4f6",
         "filename": "src/utils/ostreams.h",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-05-15T12:58:07Z",
       "side": 1,
       "message": "There\u0027s a few more streams: Do you think they would also benefit? E.g., we could create a LockedOutputStream (: public std::ostream) that we can reuse when needed.",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 27
+      },
+      "revId": "e0483f5393bc99de86893437aaf5f609d55e7430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd41c317_2e52b226",
+        "filename": "src/utils/ostreams.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-15T13:04:52Z",
+      "side": 1,
+      "message": "I think the most important case is output to the standard output, which should be via the {StdoutStream}. Output to files can be in parallel without issues.\nSome standard output still does not use the {StdoutStream}, but uses e.g. {printf} or {PrintF}. But I think these uses can be cleaned up case by case whenever they make problems.",
+      "parentUuid": "54a51ed6_c9cdd4f6",
       "range": {
         "startLine": 87,
         "startChar": 8,
