@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b716f6f_e7d1352e",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-15T16:26:13Z",
+      "side": 1,
+      "message": "Is this one even needed? Shouldn\u0027t the compiler be able to conclude that any code after the switch is dead, hence no return or UNREACHABLE is needed?",
+      "revId": "ed3af901ce022301faa02254917d50f5d44baa37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
