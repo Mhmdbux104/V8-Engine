@@ -5,6 +5,7 @@
 #ifndef V8_HEAP_INCREMENTAL_MARKING_H_
 #define V8_HEAP_INCREMENTAL_MARKING_H_
 
+#include "src/base/platform/mutex.h"
 #include "src/heap/heap.h"
 #include "src/heap/incremental-marking-job.h"
 #include "src/heap/mark-compact.h"
@@ -206,6 +207,8 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   // the concurrent marker.
   void MarkBlackAndVisitObjectDueToLayoutChange(HeapObject obj);
 
+  void MarkBlackBackground(HeapObject obj, int object_size);
+
   bool IsCompacting() { return IsMarking() && is_compacting_; }
 
   void ProcessBlackAllocatedObject(HeapObject obj);
@@ -235,6 +238,11 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   void EnsureBlackAllocated(Address allocated, size_t size);
 
   bool IsBelowActivationThresholds() const;
+
+  void IncrementBackgroundLiveBytes(MemoryChunk* chunk, intptr_t by) {
+    base::MutexGuard guard(&memory_chunk_data_mutex_);
+    memory_chunk_data_[chunk] += by;
+  }
 
  private:
   class Observer : public AllocationObserver {
@@ -337,6 +345,9 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   MarkingState marking_state_;
   AtomicMarkingState atomic_marking_state_;
   NonAtomicMarkingState non_atomic_marking_state_;
+
+  base::Mutex memory_chunk_data_mutex_;
+  std::unordered_map<MemoryChunk*, intptr_t> memory_chunk_data_;
 
   DISALLOW_IMPLICIT_CONSTRUCTORS(IncrementalMarking);
 };
