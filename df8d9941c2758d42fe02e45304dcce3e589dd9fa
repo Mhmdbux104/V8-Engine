@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30207af8_dba3aa0a",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-05-15T12:08:33Z",
+      "side": 1,
+      "message": "Could you initialize these in the constructor of SsaEnv instead of explicitly assigning the contents after construction? Given the number of different uses, you might need multiple constructors or do most of the construction in the default constructor and only overwrite selected fields afterwards.",
+      "revId": "df8d9941c2758d42fe02e45304dcce3e589dd9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
