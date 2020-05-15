@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ba29f88_cf3f4034",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4841,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-15T11:07:19Z",
+      "side": 1,
+      "message": "Just inline these two.",
+      "revId": "322649512c4ff8c67000c80a48fc77788e8ff983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "576bdf86_ab5297be",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-15T11:07:19Z",
+      "side": 1,
+      "message": "Let\u0027s at least understand this before landing. I think Benedikt might know.",
+      "revId": "322649512c4ff8c67000c80a48fc77788e8ff983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8025e5bb_6c16003b",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-15T11:07:19Z",
+      "side": 1,
+      "message": "Nit: move this up",
+      "revId": "322649512c4ff8c67000c80a48fc77788e8ff983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a5084ab_9fac87c2",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-15T11:07:19Z",
+      "side": 1,
+      "message": "Please update this comment.",
+      "revId": "322649512c4ff8c67000c80a48fc77788e8ff983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
