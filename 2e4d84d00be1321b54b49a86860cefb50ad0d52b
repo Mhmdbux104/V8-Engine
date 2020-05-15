@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "769bc194_433773b2",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-15T12:49:56Z",
+      "side": 1,
+      "message": "Do you think it would make sense to initialize the length to 1? We don\u0027t use the consumed bytes anymore to indicate an error, so we could just return the correct length in all cases. By initializing length with 1, we would not have to set 1 in many cases below.",
+      "range": {
+        "startLine": 215,
+        "startChar": 2,
+        "endLine": 215,
+        "endChar": 14
+      },
+      "revId": "2e4d84d00be1321b54b49a86860cefb50ad0d52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
