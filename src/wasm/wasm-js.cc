@@ -2065,7 +2065,12 @@ void WasmJs::Install(Isolate* isolate, bool exposed_on_global_object) {
   // should not be set.
   CHECK_IMPLIES(!FLAG_wasm_async_compilation,
                 isolate->wasm_streaming_callback() == nullptr);
-  if (FLAG_wasm_test_streaming) {
+  if (!FLAG_wasm_async_compilation && FLAG_wasm_test_streaming) {
+    printf(
+        "--wasm-test-streaming gets ignored because async compilation is "
+        "disabled.");
+  }
+  if (FLAG_wasm_test_streaming && FLAG_wasm_async_compilation) {
     isolate->set_wasm_streaming_callback(WasmStreamingCallbackForTesting);
   }
 
