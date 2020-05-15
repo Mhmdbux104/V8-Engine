@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a89b8b26_61f574c8",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-15T11:33:27Z",
+      "side": 1,
+      "message": "I think you don\u0027t need the return value here.",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 8
+      },
+      "revId": "a5a1eebf157a445b18e0648e00e0f64767c93bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b19776e_899fd6a0",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-15T11:33:27Z",
+      "side": 1,
+      "message": "You can use an early return here. Early returns are preferable, because they make the code easier to read. I think that\u0027s even mentioned in the coding style guide somewhere.\n\nThe same for the other cases below.",
+      "revId": "a5a1eebf157a445b18e0648e00e0f64767c93bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8bf508f_325b2108",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-15T11:33:27Z",
+      "side": 1,
+      "message": "This is just \u00270.0\u0027, I think we can use the directly.",
+      "range": {
+        "startLine": 259,
+        "startChar": 34,
+        "endLine": 259,
+        "endChar": 70
+      },
+      "revId": "a5a1eebf157a445b18e0648e00e0f64767c93bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ead3147_dbe0fa7f",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-15T11:33:27Z",
+      "side": 1,
+      "message": "We could handle the maximum case first here, and otherwise just return \u00270\u0027. NaN and \u003c 0.0 are the same result anyways.",
+      "revId": "a5a1eebf157a445b18e0648e00e0f64767c93bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
