@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99f974c8_9c185190",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-05-15T15:26:21Z",
+      "side": 1,
+      "message": "can\u0027t you just pass base::nullopt here?\n\nOr does it fail because of the ternary expression?",
+      "range": {
+        "startLine": 1870,
+        "startChar": 16,
+        "endLine": 1870,
+        "endChar": 68
+      },
+      "revId": "340654bad250f8991572ff1c9708a808276fdd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff260760_e6df5afb",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1893,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-05-15T15:26:21Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 1893,
+        "startChar": 12,
+        "endLine": 1893,
+        "endChar": 64
+      },
+      "revId": "340654bad250f8991572ff1c9708a808276fdd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eca58510_8ccde0e4",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1398,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-05-15T15:26:21Z",
+      "side": 1,
+      "message": "inline?",
+      "range": {
+        "startLine": 1398,
+        "startChar": 46,
+        "endLine": 1398,
+        "endChar": 77
+      },
+      "revId": "340654bad250f8991572ff1c9708a808276fdd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac3e451e_29a77705",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1573,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-05-15T15:26:21Z",
+      "side": 1,
+      "message": "inline?",
+      "range": {
+        "startLine": 1573,
+        "startChar": 4,
+        "endLine": 1573,
+        "endChar": 73
+      },
+      "revId": "340654bad250f8991572ff1c9708a808276fdd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
