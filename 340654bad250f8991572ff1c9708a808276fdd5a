@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "49b604bb_5e73c714",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-15T15:34:54Z",
+      "side": 1,
+      "message": "That was my first try. It fails because of the ternary expression.\n\nDo you know if there is an alternative that\u0027s less verbose?",
+      "parentUuid": "99f974c8_9c185190",
+      "range": {
+        "startLine": 1870,
+        "startChar": 16,
+        "endLine": 1870,
+        "endChar": 68
+      },
+      "revId": "340654bad250f8991572ff1c9708a808276fdd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff260760_e6df5afb",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 3
@@ -59,6 +83,30 @@
       "writtenOn": "2020-05-15T15:26:21Z",
       "side": 1,
       "message": "inline?",
+      "range": {
+        "startLine": 1398,
+        "startChar": 46,
+        "endLine": 1398,
+        "endChar": 77
+      },
+      "revId": "340654bad250f8991572ff1c9708a808276fdd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "563bb4f9_e1ec81f6",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1398,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-15T15:34:54Z",
+      "side": 1,
+      "message": "I kept it as a separate line since length and capacity were doing the same thing. Do you think we should we inline the three of them?",
+      "parentUuid": "eca58510_8ccde0e4",
       "range": {
         "startLine": 1398,
         "startChar": 46,
