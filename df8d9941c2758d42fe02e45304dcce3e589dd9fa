@@ -186,6 +186,24 @@
       "revId": "df8d9941c2758d42fe02e45304dcce3e589dd9fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "371733e1_e6eec7bd",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-15T15:18:35Z",
+      "side": 1,
+      "message": "In the old code (in PS2), the whole vector would have been copied.\nIf the question is why we allocate a new SsaEnv instead of reusing the old one, then I would have to read the code more to give a good answer. SsaEnvs are linked from several places, some things would probably break if we just reuse them. Instead, we create a new one, but reuse all data from the old one, and invalidate the old one. Pretty much what a move constructor does.\nThe difference is that everyone who still points at the old SsaEnv will now see the killed env.",
+      "parentUuid": "1bc8256d_24694070",
+      "revId": "df8d9941c2758d42fe02e45304dcce3e589dd9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
