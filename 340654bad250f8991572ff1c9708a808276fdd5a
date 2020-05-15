@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "30155b06_52041945",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-05-15T17:05:05Z",
+      "side": 1,
+      "message": "Ah I see it needs to find a type for the CAST to work. 3 options:\n\nbase::Optional\u003cTNode\u003cAllocationSite\u003e\u003e allocation_site;\nif (track_allocation_site)\n  allocation_site \u003d CAST(Parameter(Descriptor::kAllocationSite));\n\nor you can save a few chars by skipping the base::nullopt:\n\nbase::Optional\u003cTNode\u003cAllocationSite\u003e\u003e allocation_site \u003d\n      track_allocation_site\n          ? CAST(Parameter(Descriptor::kAllocationSite))\n          : base::Optional\u003cTNode\u003cAllocationSite\u003e\u003e{};\n\nor leave it as it is.",
+      "parentUuid": "49b604bb_5e73c714",
+      "range": {
+        "startLine": 1870,
+        "startChar": 16,
+        "endLine": 1870,
+        "endChar": 68
+      },
+      "revId": "340654bad250f8991572ff1c9708a808276fdd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff260760_e6df5afb",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 3
@@ -119,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "f095a919_ee59030a",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1398,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-05-15T17:05:05Z",
+      "side": 1,
+      "message": "Oh i see. fair point.",
+      "parentUuid": "563bb4f9_e1ec81f6",
+      "range": {
+        "startLine": 1398,
+        "startChar": 46,
+        "endLine": 1398,
+        "endChar": 77
+      },
+      "revId": "340654bad250f8991572ff1c9708a808276fdd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac3e451e_29a77705",
         "filename": "src/builtins/builtins-regexp-gen.cc",
         "patchSetId": 3
@@ -139,6 +187,30 @@
       "revId": "340654bad250f8991572ff1c9708a808276fdd5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec9be2f9_b8e1e3ab",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1573,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-05-15T17:05:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ac3e451e_29a77705",
+      "range": {
+        "startLine": 1573,
+        "startChar": 4,
+        "endLine": 1573,
+        "endChar": 73
+      },
+      "revId": "340654bad250f8991572ff1c9708a808276fdd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
