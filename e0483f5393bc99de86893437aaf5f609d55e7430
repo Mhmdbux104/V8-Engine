@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b24d03c_5a6c9c59",
+        "filename": "src/utils/ostreams.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-15T12:58:07Z",
+      "side": 1,
+      "message": "We assume StdoutStream is a temporary stream object here. Since you fixed one compiler use case with longer lifetime, do you expect to find this more in V8 code?\n\nI guess the alternative would be to lock write() and friends. Would that be to brittle?",
+      "range": {
+        "startLine": 79,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 18
+      },
+      "revId": "e0483f5393bc99de86893437aaf5f609d55e7430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54a51ed6_c9cdd4f6",
+        "filename": "src/utils/ostreams.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-15T12:58:07Z",
+      "side": 1,
+      "message": "There\u0027s a few more streams: Do you think they would also benefit? E.g., we could create a LockedOutputStream (: public std::ostream) that we can reuse when needed.",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 27
+      },
+      "revId": "e0483f5393bc99de86893437aaf5f609d55e7430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
