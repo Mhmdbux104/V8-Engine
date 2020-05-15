@@ -46,6 +46,30 @@
       "revId": "29f9f7ce983f7ab641f323736a59dae935ea3c7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c118b548_fe346789",
+        "filename": "src/builtins/function.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-15T12:51:40Z",
+      "side": 1,
+      "message": "Oh, you\u0027re right. But we shouldn\u0027t add such an overload becuase Name and String need content comparison for equality in general. I suspect that reference equality is sufficient here because we only compare internalized strings and symbols? If so, we could reflect that in the type system by adding InternalizedString and Symbol to TaggedWithIdentity. Then we could define a type\n\n type InternalizedName \u003d Symbol | InternalizedString\n\nand use it in place of Name.\nBut I wouldn\u0027t recommend doing this as part of this CL. Just in principle, we might do it at some point. So I\u0027d suggest to keep using TaggedEqual for now.",
+      "parentUuid": "b4db5017_5c636ad0",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 41
+      },
+      "revId": "29f9f7ce983f7ab641f323736a59dae935ea3c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

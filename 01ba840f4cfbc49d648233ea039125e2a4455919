@@ -70,6 +70,30 @@
       "revId": "01ba840f4cfbc49d648233ea039125e2a4455919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3850ebe_d2fcd037",
+        "filename": "src/builtins/function.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-15T12:51:40Z",
+      "side": 1,
+      "message": "It works, I tried it: https://chromium-review.googlesource.com/c/v8/v8/+/2204097 With this you can write\n  Cast\u003cAccessorInfo\u003e(descriptor.value) otherwise goto Slow;\n\nIt won\u0027t make casts more expensive, since the MaybeObject overload is only used when the argument is not a subtype of Object.",
+      "parentUuid": "efdf8bd6_c4e0ab7f",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "01ba840f4cfbc49d648233ea039125e2a4455919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
