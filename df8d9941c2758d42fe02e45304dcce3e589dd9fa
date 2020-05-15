@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "009eef37_4b531878",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-15T12:09:08Z",
+      "side": 1,
+      "message": "Please add a project prefix: \"v8:\u003cnr\u003e\". Otherwise the bugdroid bot will not know which issue to update.\nAlso, v8:7748 seems to be about something else, please check.",
+      "revId": "df8d9941c2758d42fe02e45304dcce3e589dd9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5c1814a_5dcd844c",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-15T12:09:08Z",
+      "side": 1,
+      "message": "Just \"locals(zone)\", to invoke the constructor directly. Otherwise you invoke the copy- or move-constructor with another temporary ZoneVector.",
+      "range": {
+        "startLine": 40,
+        "startChar": 32,
+        "endLine": 40,
+        "endChar": 65
+      },
+      "revId": "df8d9941c2758d42fe02e45304dcce3e589dd9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30207af8_dba3aa0a",
         "filename": "src/wasm/graph-builder-interface.cc",
         "patchSetId": 2
@@ -13,6 +53,40 @@
       "writtenOn": "2020-05-15T12:08:33Z",
       "side": 1,
       "message": "Could you initialize these in the constructor of SsaEnv instead of explicitly assigning the contents after construction? Given the number of different uses, you might need multiple constructors or do most of the construction in the default constructor and only overwrite selected fields afterwards.",
+      "revId": "df8d9941c2758d42fe02e45304dcce3e589dd9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38af53b6_69954371",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-15T12:09:08Z",
+      "side": 1,
+      "message": "This is another vector constructor followed by move assignment.\nTo avoid this, just do:\nssa_env-\u003elocals.resize(num_locals);",
+      "revId": "df8d9941c2758d42fe02e45304dcce3e589dd9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93b44099_dd096ae1",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-15T12:09:08Z",
+      "side": 1,
+      "message": "You should be able to do move assignment here, to avoid an additional copy of the vector:\nresult-\u003elocals \u003d std::move(from-\u003elocals);\nor alternatively:\nresult-\u003elocals.swap(from-\u003elocals);",
       "revId": "df8d9941c2758d42fe02e45304dcce3e589dd9fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
