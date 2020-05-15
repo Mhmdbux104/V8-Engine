@@ -118,6 +118,30 @@
       "revId": "01ba840f4cfbc49d648233ea039125e2a4455919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cbc88f6_681151b1",
+        "filename": "src/builtins/function.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-15T14:17:52Z",
+      "side": 1,
+      "message": "That\u0027s similar to defining a C++ template without a definition. There will be an error if you don\u0027t use one of the explicitly instantiated versions.",
+      "parentUuid": "85abe86f_a18c3dd3",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "01ba840f4cfbc49d648233ea039125e2a4455919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
