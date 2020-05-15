@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7653695_9cb8bbc6",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-15T11:12:09Z",
+      "side": 1,
+      "message": "This is still unsafe if people add jumps after the label has been bound.",
+      "range": {
+        "startLine": 629,
+        "startChar": 0,
+        "endLine": 635,
+        "endChar": 9
+      },
+      "revId": "d3fc0763a76c88c2edd6bf7e81b4da6e6be8f569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
