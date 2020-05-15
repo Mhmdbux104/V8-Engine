@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3df3e4c8_dc48a4cd",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-15T11:49:47Z",
+      "side": 1,
+      "message": "I just want to mention that an alternative would be to pass the {Assembler::vshl} / {Assembler::vshr} methods via template argument to avoid this dispatch. I guess you didn\u0027t like this at the call side (which gets a bit more verbose then)?",
+      "revId": "19495e527034587d844122b12384bc9ccb296ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
