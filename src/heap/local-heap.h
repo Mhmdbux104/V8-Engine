@@ -48,6 +48,8 @@ class LocalHeap {
 
   ConcurrentAllocator* old_space_allocator() { return &old_space_allocator_; }
 
+  void MarkLinearAllocationAreaBlack();
+
  private:
   enum class ThreadState {
     // Threads in this state need to be stopped in a safepoint.
