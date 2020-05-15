@@ -299,8 +299,6 @@ void LiftoffAssembler::Load(LiftoffRegister dst, Register src_addr,
     case LoadType::kS128Load:
       Ldr(dst.fp().Q(), src_op);
       break;
-    default:
-      UNREACHABLE();
   }
 }
 
@@ -337,8 +335,6 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
     case StoreType::kS128Store:
       Str(src.fp().Q(), dst_op);
       break;
-    default:
-      UNREACHABLE();
   }
 }
 
