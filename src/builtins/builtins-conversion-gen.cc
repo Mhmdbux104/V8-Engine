@@ -18,83 +18,9 @@ class ConversionBuiltinsAssembler : public CodeStubAssembler {
       : CodeStubAssembler(state) {}
 
  protected:
-  void Generate_NonPrimitiveToPrimitive(TNode<Context> context,
-                                        TNode<Object> input,
-                                        ToPrimitiveHint hint);
-
   void Generate_OrdinaryToPrimitive(TNode<Context> context, TNode<Object> input,
                                     OrdinaryToPrimitiveHint hint);
 };
-
-// ES6 section 7.1.1 ToPrimitive ( input [ , PreferredType ] )
-void ConversionBuiltinsAssembler::Generate_NonPrimitiveToPrimitive(
-    TNode<Context> context, TNode<Object> input, ToPrimitiveHint hint) {
-  // Lookup the @@toPrimitive property on the {input}.
-  TNode<Object> exotic_to_prim =
-      GetProperty(context, input, factory()->to_primitive_symbol());
-
-  // Check if {exotic_to_prim} is neither null nor undefined.
-  Label ordinary_to_primitive(this);
-  GotoIf(IsNullOrUndefined(exotic_to_prim), &ordinary_to_primitive);
-  {
-    // Invoke the {exotic_to_prim} method on the {input} with a string
-    // representation of the {hint}.
-    TNode<String> hint_string =
-        HeapConstant(factory()->ToPrimitiveHintString(hint));
-    TNode<Object> result = Call(context, exotic_to_prim, input, hint_string);
-
-    // Verify that the {result} is actually a primitive.
-    Label if_resultisprimitive(this),
-        if_resultisnotprimitive(this, Label::kDeferred);
-    GotoIf(TaggedIsSmi(result), &if_resultisprimitive);
-    TNode<Uint16T> result_instance_type = LoadInstanceType(CAST(result));
-    Branch(IsPrimitiveInstanceType(result_instance_type), &if_resultisprimitive,
-           &if_resultisnotprimitive);
-
-    BIND(&if_resultisprimitive);
-    {
-      // Just return the {result}.
-      Return(result);
-    }
-
-    BIND(&if_resultisnotprimitive);
-    {
-      // Somehow the @@toPrimitive method on {input} didn't yield a primitive.
-      ThrowTypeError(context, MessageTemplate::kCannotConvertToPrimitive);
-    }
-  }
-
-  // Convert using the OrdinaryToPrimitive algorithm instead.
-  BIND(&ordinary_to_primitive);
-  {
-    Callable callable = CodeFactory::OrdinaryToPrimitive(
-        isolate(), (hint == ToPrimitiveHint::kString)
-                       ? OrdinaryToPrimitiveHint::kString
-                       : OrdinaryToPrimitiveHint::kNumber);
-    TailCallStub(callable, context, input);
-  }
-}
-
-TF_BUILTIN(NonPrimitiveToPrimitive_Default, ConversionBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> input = CAST(Parameter(Descriptor::kArgument));
-
-  Generate_NonPrimitiveToPrimitive(context, input, ToPrimitiveHint::kDefault);
-}
-
-TF_BUILTIN(NonPrimitiveToPrimitive_Number, ConversionBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> input = CAST(Parameter(Descriptor::kArgument));
-
-  Generate_NonPrimitiveToPrimitive(context, input, ToPrimitiveHint::kNumber);
-}
-
-TF_BUILTIN(NonPrimitiveToPrimitive_String, ConversionBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> input = CAST(Parameter(Descriptor::kArgument));
-
-  Generate_NonPrimitiveToPrimitive(context, input, ToPrimitiveHint::kString);
-}
 
 TF_BUILTIN(StringToNumber, CodeStubAssembler) {
   TNode<String> input = CAST(Parameter(Descriptor::kArgument));
