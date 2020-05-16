@@ -1,0 +1,91 @@
+// Copyright 2020 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+namespace runtime {
+}
+
+namespace conversion {
+
+// extern enum ToPrimitiveHint {
+//  kDefault,
+//  kString,
+//  kNumber
+//}
+
+extern enum OrdinaryToPrimitiveHint { kString, kNumber }
+
+extern macro OrdinaryToPrimitive(
+    Context, JSAny, constexpr OrdinaryToPrimitiveHint): JSAny;
+
+transitioning macro TryGetExoticToPrimitive(implicit context: Context)(
+    input: JSAny): JSAny labels OrdinaryToPrimitive {
+  // Look up the @@toPrimitive property.
+  const exoticToPrimitive: JSAny =
+      GetProperty(input, ToPrimitiveSymbolConstant());
+  if (IsNullOrUndefined(exoticToPrimitive)) {
+    goto OrdinaryToPrimitive;
+  }
+  return exoticToPrimitive;
+}
+
+transitioning macro CallExoticToPrimitive(implicit context: Context)(
+    input: JSAny, exoticToPrimitive: JSAny, hint: String): JSAny {
+  // Invoke the exoticToPrimitive method on the input with a string
+  // representation of the hint.
+  const result: JSAny = Call(context, exoticToPrimitive, input, hint);
+
+  // Verify that the result is primitive.
+  typeswitch (result) {
+    case (JSPrimitive): {
+      return result;
+    }
+    case (JSReceiver): {
+      // Somehow the @@toPrimitive method on input didn't yield a primitive.
+      ThrowTypeError(MessageTemplate::kCannotConvertToPrimitive);
+    }
+  }
+}
+
+transitioning builtin NonPrimitiveToPrimitive_Default(
+    implicit context: Context)(input: JSAny): JSAny {
+  try {
+    const exoticToPrimitive: JSAny =
+        TryGetExoticToPrimitive(input) otherwise OrdinaryToPrimitive;
+    const result: JSAny = CallExoticToPrimitive(
+        input, exoticToPrimitive, DefaultStringConstant());
+    return result;
+  } label OrdinaryToPrimitive {
+    return OrdinaryToPrimitive(
+        context, input, OrdinaryToPrimitiveHint::kNumber);
+  }
+}
+
+transitioning builtin NonPrimitiveToPrimitive_Number(implicit context: Context)(
+    input: JSAny): JSAny {
+  try {
+    const exoticToPrimitive: JSAny =
+        TryGetExoticToPrimitive(input) otherwise OrdinaryToPrimitive;
+    const result: JSAny =
+        CallExoticToPrimitive(input, exoticToPrimitive, numberStringConstant());
+    return result;
+  } label OrdinaryToPrimitive {
+    return OrdinaryToPrimitive(
+        context, input, OrdinaryToPrimitiveHint::kNumber);
+  }
+}
+
+transitioning builtin NonPrimitiveToPrimitive_String(implicit context: Context)(
+    input: JSAny): JSAny {
+  try {
+    const exoticToPrimitive: JSAny =
+        TryGetExoticToPrimitive(input) otherwise OrdinaryToPrimitive;
+    const result: JSAny =
+        CallExoticToPrimitive(input, exoticToPrimitive, StringStringConstant());
+    return result;
+  } label OrdinaryToPrimitive {
+    return OrdinaryToPrimitive(
+        context, input, OrdinaryToPrimitiveHint::kString);
+  }
+}
+}

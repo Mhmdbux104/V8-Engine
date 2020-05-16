@@ -75,26 +75,27 @@ void ConversionBuiltinsAssembler::Generate_NonPrimitiveToPrimitive(
   }
 }
 
-TF_BUILTIN(NonPrimitiveToPrimitive_Default, ConversionBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> input = CAST(Parameter(Descriptor::kArgument));
+// TF_BUILTIN(NonPrimitiveToPrimitive_Default, ConversionBuiltinsAssembler) {
+//   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+//   TNode<Object> input = CAST(Parameter(Descriptor::kArgument));
 
-  Generate_NonPrimitiveToPrimitive(context, input, ToPrimitiveHint::kDefault);
-}
+//   Generate_NonPrimitiveToPrimitive(context, input,
+//   ToPrimitiveHint::kDefault);
+// }
 
-TF_BUILTIN(NonPrimitiveToPrimitive_Number, ConversionBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> input = CAST(Parameter(Descriptor::kArgument));
+// TF_BUILTIN(NonPrimitiveToPrimitive_Number, ConversionBuiltinsAssembler) {
+//   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+//   TNode<Object> input = CAST(Parameter(Descriptor::kArgument));
 
-  Generate_NonPrimitiveToPrimitive(context, input, ToPrimitiveHint::kNumber);
-}
+//   Generate_NonPrimitiveToPrimitive(context, input, ToPrimitiveHint::kNumber);
+// }
 
-TF_BUILTIN(NonPrimitiveToPrimitive_String, ConversionBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> input = CAST(Parameter(Descriptor::kArgument));
+// TF_BUILTIN(NonPrimitiveToPrimitive_String, ConversionBuiltinsAssembler) {
+//   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+//   TNode<Object> input = CAST(Parameter(Descriptor::kArgument));
 
-  Generate_NonPrimitiveToPrimitive(context, input, ToPrimitiveHint::kString);
-}
+//   Generate_NonPrimitiveToPrimitive(context, input, ToPrimitiveHint::kString);
+// }
 
 TF_BUILTIN(StringToNumber, CodeStubAssembler) {
   TNode<String> input = CAST(Parameter(Descriptor::kArgument));
