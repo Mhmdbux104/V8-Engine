@@ -189,9 +189,6 @@ namespace internal {
   TFC(ToBoolean, TypeConversion)                                               \
   TFC(OrdinaryToPrimitive_Number, TypeConversion)                              \
   TFC(OrdinaryToPrimitive_String, TypeConversion)                              \
-  TFC(NonPrimitiveToPrimitive_Default, TypeConversion)                         \
-  TFC(NonPrimitiveToPrimitive_Number, TypeConversion)                          \
-  TFC(NonPrimitiveToPrimitive_String, TypeConversion)                          \
   TFC(StringToNumber, TypeConversion)                                          \
   TFC(ToName, TypeConversion)                                                  \
   TFC(NonNumberToNumber, TypeConversion)                                       \
