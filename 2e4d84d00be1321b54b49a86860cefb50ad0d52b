@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d2b3a19e_a19692b9",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-16T05:17:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34813123_807e0b6e",
+      "range": {
+        "startLine": 968,
+        "startChar": 5,
+        "endLine": 968,
+        "endChar": 11
+      },
+      "revId": "2e4d84d00be1321b54b49a86860cefb50ad0d52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b3e9a7f_16c45f87",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 1
@@ -95,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bcff40ad_4a6b0496",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-16T05:17:59Z",
+      "side": 1,
+      "message": "This would point beyond the end of the code if we added total_length (since !more() is true). How about end();",
+      "parentUuid": "6b3e9a7f_16c45f87",
+      "range": {
+        "startLine": 996,
+        "startChar": 14,
+        "endLine": 996,
+        "endChar": 16
+      },
+      "revId": "2e4d84d00be1321b54b49a86860cefb50ad0d52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be7b61ff_00167454",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 1
@@ -115,6 +163,30 @@
       "revId": "2e4d84d00be1321b54b49a86860cefb50ad0d52b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6698211_7bf62314",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-16T05:17:59Z",
+      "side": 1,
+      "message": "Sorry, my naming is off. The correct name would be updateLocals vs. noUpdate. The individual locals should always be appended (but: when we implement let, the function should prepend to the already existing locals before the start of the loop. See later CL).",
+      "parentUuid": "be7b61ff_00167454",
+      "range": {
+        "startLine": 1020,
+        "startChar": 22,
+        "endLine": 1020,
+        "endChar": 48
+      },
+      "revId": "2e4d84d00be1321b54b49a86860cefb50ad0d52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
