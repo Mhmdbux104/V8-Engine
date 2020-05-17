@@ -506,7 +506,6 @@ transitioning javascript builtin DataViewPrototypeGetBigInt64(
       ElementsKind::BIGINT64_ELEMENTS);
 }
 
-extern macro ToNumber(Context, JSAny): Number;
 extern macro ToBigInt(Context, JSAny): BigInt;
 extern macro TruncateFloat64ToWord32(float64): uint32;
 
