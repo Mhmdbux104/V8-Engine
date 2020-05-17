@@ -823,6 +823,15 @@ bool StartupData::CanBeRehashed() const {
   return i::Snapshot::ExtractRehashability(this);
 }
 
+bool StartupData::IsValid() {
+  try {
+    i::Snapshot::CheckVersion(this);
+    return true;
+  } catch (...) {
+    return false;
+  }
+}
+
 void V8::SetDcheckErrorHandler(DcheckErrorCallback that) {
   v8::base::SetDcheckFunction(that);
 }

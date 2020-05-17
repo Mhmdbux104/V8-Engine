@@ -55,8 +55,6 @@ class SnapshotImpl : public AllStatic {
                                  value);
   }
 
-  static void CheckVersion(const v8::StartupData* data);
-
   // Snapshot blob layout:
   // [0] number of contexts N
   // [1] rehashability
@@ -136,7 +134,7 @@ bool Snapshot::Initialize(Isolate* isolate) {
   if (FLAG_profile_deserialization) timer.Start();
 
   const v8::StartupData* blob = isolate->snapshot_blob();
-  SnapshotImpl::CheckVersion(blob);
+  CheckVersion(blob);
   CHECK(VerifyChecksum(blob));
   Vector<const byte> startup_data = SnapshotImpl::ExtractStartupData(blob);
   Vector<const byte> read_only_data = SnapshotImpl::ExtractReadOnlyData(blob);
@@ -599,12 +597,12 @@ Vector<const byte> SnapshotImpl::ExtractContextData(const v8::StartupData* data,
   return Vector<const byte>(context_data, context_length);
 }
 
-void SnapshotImpl::CheckVersion(const v8::StartupData* data) {
+void Snapshot::CheckVersion(const v8::StartupData* data) {
   char version[kVersionStringLength];
   memset(version, 0, kVersionStringLength);
   CHECK_LT(kVersionStringOffset + kVersionStringLength,
            static_cast<uint32_t>(data->raw_size));
-  Version::GetString(Vector<char>(version, kVersionStringLength));
+  internal::Version::GetString(Vector<char>(version, kVersionStringLength));
   if (strncmp(version, data->data + kVersionStringOffset,
               kVersionStringLength) != 0) {
     FATAL(
