@@ -1,0 +1,328 @@
+// Copyright 2020 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+namespace runtime {
+extern runtime ToStringRT(Context, BigInt): String;
+}
+
+extern enum OrdinaryToPrimitiveHint { kString, kNumber }
+
+extern macro StringToNumber(String): Number;
+extern macro NonNumberToNumber(Context, HeapObject): Number;
+extern macro NonNumberToNumeric(Context, HeapObject): Numeric;
+extern macro OrdinaryToPrimitive(
+    Context, JSAny, constexpr OrdinaryToPrimitiveHint): JSAny;
+
+macro StringToNumberImpl(input: String): Number {
+  return StringToNumber(input);
+}
+
+macro NumberToStringImpl(implicit context: Context)(input: Number): String {
+  return NumberToString(input);
+}
+
+macro NonNumberToNumberImpl(implicit context: Context)(input: HeapObject):
+    Number {
+  return NonNumberToNumber(context, input);
+}
+
+macro NonNumberToNumericImpl(implicit context: Context)(input: HeapObject):
+    Numeric {
+  return NonNumberToNumeric(context, input);
+}
+
+namespace conversion {
+
+builtin StringToNumber(implicit context: Context)(input: String): Number {
+  return StringToNumberImpl(input);
+}
+
+// TODO(ToName)
+
+builtin NonNumberToNumber(implicit context: Context)(input: HeapObject):
+    Number {
+  return NonNumberToNumberImpl(input);
+}
+
+builtin NonNumberToNumeric(implicit context: Context)(input: HeapObject):
+    Numeric {
+  return NonNumberToNumericImpl(input);
+}
+
+builtin ToNumeric(implicit context: Context)(input: JSAny): Numeric {
+  typeswitch (input) {
+    case (n: Number): {
+      return n;
+    }
+    case (h: HeapObject): {
+      return NonNumberToNumeric(h);
+    }
+  }
+}
+
+// ES section #sec-tostring-applied-to-the-number-type
+builtin NumberToString(implicit context: Context)(input: Number): String {
+  return NumberToStringImpl(input);
+}
+
+// ES6 section 7.1.2 ToBoolean ( argument )
+builtin ToBoolean(implicit context: Context)(input: JSAny): Boolean {
+  BranchIfToBooleanIsTrue(input) otherwise return TrueConstant(),
+      return FalseConstant();
+}
+
+builtin ToLength(implicit context: Context)(input: JSAny): Number {
+  // We might need to loop once for ToNumber conversion.
+  let x: JSAny = input;
+  while (true) {
+    typeswitch (x) {
+      case (s: Smi): {
+        if (s < 0) return SmiConstant(0);
+        return s;
+      }
+      case (h: HeapNumber): {
+        let value: float64 = Convert<float64>(h);
+        // The sense of this test is important for the NaN and -0 cases.
+        if (!(value > 0)) return SmiConstant(0);
+        if (value > kMaxSafeInteger) return kMaxSafeInteger;
+        value = math::Float64Floor(value);
+        return ChangeFloat64ToTagged(value);
+      }
+      case (h: HeapObject): {
+        x = NonNumberToNumberImpl(h);
+      }
+    }
+  }
+  unreachable;
+}
+
+transitioning builtin ToName(implicit context: Context)(input: JSAny): Name {
+  // We might need to loop once for ToNumber conversion.
+  let x: JSAny = input;
+  while (true) {
+    typeswitch (x) {
+      case (n: Name): {
+        return n;
+      }
+      case (n: Number): {
+        return NumberToStringImpl(n);
+      }
+      case (b: BigInt): {
+        // We don't have a fast-path for BigInt currently, so just
+        // tail call to the %ToString runtime function here for now.
+        tail runtime::ToStringRT(context, b);
+      }
+      case (o: Oddball): {
+        return o.to_string;
+      }
+      case (HeapObject): {
+        x = NonPrimitiveToPrimitive_String(x);
+      }
+    }
+  }
+  unreachable;
+}
+
+const kNoConstructorFunctionIndex:
+    constexpr int31 generates 'Map::kNoConstructorFunctionIndex';
+
+// ES6 section 7.1.13 ToObject (argument)
+transitioning builtin ToObject(implicit context: Context)(input: JSAny):
+    JSReceiver {
+  try {
+    typeswitch (input) {
+      case (Smi): {
+        goto WrapPrimitive(
+            IntPtrConstant(NativeContextSlot::NUMBER_FUNCTION_INDEX));
+      }
+      case (o: JSReceiver): {
+        return o;
+      }
+      case (o: HeapObject): {
+        const index: intptr = Convert<intptr>(
+            o.map.in_object_properties_start_or_constructor_function_index);
+        if (index != kNoConstructorFunctionIndex) goto WrapPrimitive(index);
+        ThrowTypeError(MessageTemplate::kUndefinedOrNullToObject, 'ToObject');
+      }
+    }
+  } label WrapPrimitive(constructorIndex: intptr) {
+    const nativeContext = LoadNativeContext(context);
+    const constructor = UnsafeCast<JSFunction>(nativeContext[constructorIndex]);
+    const map: Map = UnsafeCast<Map>(constructor.prototype_or_initial_map);
+    const wrapper =
+        UnsafeCast<JSPrimitiveWrapper>(AllocateFastOrSlowJSObjectFromMap(map));
+    wrapper.value = input;
+    return wrapper;
+  }
+}
+
+// TF_BUILTIN(ToObject, CodeStubAssembler) {
+//  Label if_smi(this, Label::kDeferred), if_jsreceiver(this),
+//      if_noconstructor(this, Label::kDeferred),
+//      if_wrapjs_primitive_wrapper(this);
+//
+//  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+//  TNode<Object> object = CAST(Parameter(Descriptor::kArgument));
+//
+//  TVARIABLE(IntPtrT, constructor_function_index_var);
+//
+//  GotoIf(TaggedIsSmi(object), &if_smi);
+//
+//  TNode<Map> map = LoadMap(CAST(object));
+//  TNode<Uint16T> instance_type = LoadMapInstanceType(map);
+//  GotoIf(IsJSReceiverInstanceType(instance_type), &if_jsreceiver);
+//
+//  TNode<IntPtrT> constructor_function_index =
+//      LoadMapConstructorFunctionIndex(map);
+//  GotoIf(WordEqual(constructor_function_index,
+//                   IntPtrConstant(Map::kNoConstructorFunctionIndex)),
+//         &if_noconstructor);
+//  constructor_function_index_var = constructor_function_index;
+//  Goto(&if_wrapjs_primitive_wrapper);
+//
+//  BIND(&if_smi);
+//  constructor_function_index_var =
+//      IntPtrConstant(Context::NUMBER_FUNCTION_INDEX);
+//  Goto(&if_wrapjs_primitive_wrapper);
+//
+//  BIND(&if_wrapjs_primitive_wrapper);
+//  TNode<NativeContext> native_context = LoadNativeContext(context);
+//  TNode<JSFunction> constructor = CAST(LoadContextElement(
+//      native_context, constructor_function_index_var.value()));
+//  TNode<Map> initial_map = LoadObjectField<Map>(
+//      constructor, JSFunction::kPrototypeOrInitialMapOffset);
+//  TNode<HeapObject> js_primitive_wrapper =
+//      Allocate(JSPrimitiveWrapper::kHeaderSize);
+//  StoreMapNoWriteBarrier(js_primitive_wrapper, initial_map);
+//  StoreObjectFieldRoot(js_primitive_wrapper,
+//                       JSPrimitiveWrapper::kPropertiesOrHashOffset,
+//                       RootIndex::kEmptyFixedArray);
+//  StoreObjectFieldRoot(js_primitive_wrapper,
+//                       JSPrimitiveWrapper::kElementsOffset,
+//                       RootIndex::kEmptyFixedArray);
+//  StoreObjectField(js_primitive_wrapper, JSPrimitiveWrapper::kValueOffset,
+//                   object);
+//  Return(js_primitive_wrapper);
+//
+//  BIND(&if_noconstructor);
+//  ThrowTypeError(context, MessageTemplate::kUndefinedOrNullToObject,
+//                 "ToObject");
+//
+//  BIND(&if_jsreceiver);
+//  Return(object);
+//}
+
+// ES6 section 7.1.1 ToPrimitive ( input [ , PreferredType ] )
+
+transitioning macro TryGetExoticToPrimitive(implicit context: Context)(
+    input: JSAny): JSAny labels OrdinaryToPrimitive {
+  // Look up the @@toPrimitive property.
+  const exoticToPrimitive: JSAny =
+      GetProperty(input, ToPrimitiveSymbolConstant());
+  if (IsNullOrUndefined(exoticToPrimitive)) {
+    goto OrdinaryToPrimitive;
+  }
+  return exoticToPrimitive;
+}
+
+transitioning macro CallExoticToPrimitive(implicit context: Context)(
+    input: JSAny, exoticToPrimitive: JSAny, hint: String): JSAny {
+  // Invoke the exoticToPrimitive method on the input with a string
+  // representation of the hint.
+  const result: JSAny = Call(context, exoticToPrimitive, input, hint);
+
+  // Verify that the result is primitive.
+  typeswitch (result) {
+    case (JSPrimitive): {
+      return result;
+    }
+    case (JSReceiver): {
+      // Somehow the @@toPrimitive method on input didn't yield a primitive.
+      ThrowTypeError(MessageTemplate::kCannotConvertToPrimitive);
+    }
+  }
+}
+
+transitioning builtin NonPrimitiveToPrimitive_Default(
+    implicit context: Context)(input: JSAny): JSAny {
+  try {
+    const exoticToPrimitive: JSAny =
+        TryGetExoticToPrimitive(input) otherwise OrdinaryToPrimitive;
+    return CallExoticToPrimitive(
+        input, exoticToPrimitive, DefaultStringConstant());
+  } label OrdinaryToPrimitive {
+    return OrdinaryToPrimitive(
+        context, input, OrdinaryToPrimitiveHint::kNumber);
+  }
+}
+
+transitioning builtin NonPrimitiveToPrimitive_Number(implicit context: Context)(
+    input: JSAny): JSAny {
+  try {
+    const exoticToPrimitive: JSAny =
+        TryGetExoticToPrimitive(input) otherwise OrdinaryToPrimitive;
+    return CallExoticToPrimitive(
+        input, exoticToPrimitive, numberStringConstant());
+  } label OrdinaryToPrimitive {
+    return OrdinaryToPrimitive(
+        context, input, OrdinaryToPrimitiveHint::kNumber);
+  }
+}
+
+transitioning builtin NonPrimitiveToPrimitive_String(implicit context: Context)(
+    input: JSAny): JSAny {
+  try {
+    const exoticToPrimitive: JSAny =
+        TryGetExoticToPrimitive(input) otherwise OrdinaryToPrimitive;
+    return CallExoticToPrimitive(
+        input, exoticToPrimitive, StringStringConstant());
+  } label OrdinaryToPrimitive {
+    return OrdinaryToPrimitive(
+        context, input, OrdinaryToPrimitiveHint::kString);
+  }
+}
+
+// 7.1.1.1 OrdinaryToPrimitive ( O, hint )
+
+transitioning macro TryToPrimitiveMethod(implicit context: Context)(
+    input: JSAny, name: String): JSAny labels Continue {
+  const method: JSAny = GetProperty(input, name);
+  typeswitch (method) {
+    case (Callable): {
+      const value: JSAny = Call(context, method, input);
+      const result: JSPrimitive = Cast<JSPrimitive>(value) otherwise Continue;
+      return result;
+    }
+    case (Object): {
+      goto Continue;
+    }
+  }
+}
+
+transitioning builtin OrdinaryToPrimitive_Number(implicit context: Context)(
+    input: JSAny): JSAny {
+  try {
+    return TryToPrimitiveMethod(input, ValueOfStringConstant())
+        otherwise String;
+  } label String {
+    return TryToPrimitiveMethod(input, ToStringStringConstant())
+        otherwise Throw;
+  } label Throw {
+    ThrowTypeError(MessageTemplate::kCannotConvertToPrimitive);
+  }
+}
+
+transitioning builtin OrdinaryToPrimitive_String(implicit context: Context)(
+    input: JSAny): JSAny {
+  try {
+    return TryToPrimitiveMethod(input, ToStringStringConstant())
+        otherwise String;
+  } label String {
+    return TryToPrimitiveMethod(input, ValueOfStringConstant()) otherwise Throw;
+  } label Throw {
+    ThrowTypeError(MessageTemplate::kCannotConvertToPrimitive);
+  }
+}
+
+}  // namespace conversion
