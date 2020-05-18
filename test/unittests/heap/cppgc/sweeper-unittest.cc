@@ -42,7 +42,7 @@ class SweeperTest : public testing::TestWithHeap {
 
   void Sweep() {
     Sweeper& sweeper = Heap::From(GetHeap())->sweeper();
-    sweeper.Start(Sweeper::Config::kAtomic);
+    sweeper.Start(Sweeper::Config::kIncrementalAndConcurrent);
     sweeper.Finish();
   }
 
