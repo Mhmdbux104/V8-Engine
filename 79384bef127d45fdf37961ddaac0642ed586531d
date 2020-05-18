@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67ee92b5_384f6fe2",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1417885
+      },
+      "writtenOn": "2020-05-18T17:32:57Z",
+      "side": 1,
+      "message": "On second look - how should I handle printing the FATAL if the implementation is moved to Snapshot::VersionIsValid?",
+      "revId": "79384bef127d45fdf37961ddaac0642ed586531d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
