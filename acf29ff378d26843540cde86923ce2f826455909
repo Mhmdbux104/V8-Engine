@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8d80e2e_7f4c8fb7",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-18T09:33:04Z",
+      "side": 1,
+      "message": "I think you need to use movq for 64-bit values, and movl for 32-bit values.",
+      "range": {
+        "startLine": 1741,
+        "startChar": 5,
+        "endLine": 1741,
+        "endChar": 9
+      },
+      "revId": "acf29ff378d26843540cde86923ce2f826455909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
