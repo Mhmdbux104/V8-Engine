@@ -535,7 +535,7 @@ PagedSpace::SlowGetLinearAllocationAreaBackground(LocalHeap* local_heap,
                                                   AllocationOrigin origin) {
   DCHECK(!is_local_space() && identity() == OLD_SPACE);
   DCHECK_EQ(origin, AllocationOrigin::kRuntime);
-  base::MutexGuard lock(&allocation_mutex_);
+  // base::MutexGuard lock(&allocation_mutex_);
 
   auto result = TryAllocationFromFreeListBackground(
       min_size_in_bytes, max_size_in_bytes, alignment, origin);
@@ -546,7 +546,10 @@ PagedSpace::SlowGetLinearAllocationAreaBackground(LocalHeap* local_heap,
   if (collector->sweeping_in_progress()) {
     // First try to refill the free-list, concurrent sweeper threads
     // may have freed some objects in the meantime.
-    RefillFreeList();
+    {
+      base::MutexGuard lock(&allocation_mutex_);
+      RefillFreeList();
+    }
 
     // Retry the free list allocation.
     auto result = TryAllocationFromFreeListBackground(
@@ -561,7 +564,12 @@ PagedSpace::SlowGetLinearAllocationAreaBackground(LocalHeap* local_heap,
     int max_freed = collector->sweeper()->ParallelSweepSpace(
         identity(), static_cast<int>(min_size_in_bytes), kMaxPagesToSweep,
         invalidated_slots_in_free_space);
-    RefillFreeList();
+
+    {
+      base::MutexGuard lock(&allocation_mutex_);
+      RefillFreeList();
+    }
+
     if (static_cast<size_t>(max_freed) >= min_size_in_bytes)
       return TryAllocationFromFreeListBackground(
           min_size_in_bytes, max_size_in_bytes, alignment, origin);
@@ -585,6 +593,7 @@ PagedSpace::TryAllocationFromFreeListBackground(size_t min_size_in_bytes,
                                                 size_t max_size_in_bytes,
                                                 AllocationAlignment alignment,
                                                 AllocationOrigin origin) {
+  base::MutexGuard lock(&allocation_mutex_);
   DCHECK_LE(min_size_in_bytes, max_size_in_bytes);
   DCHECK_EQ(identity(), OLD_SPACE);
 
