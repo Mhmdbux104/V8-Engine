@@ -16,6 +16,24 @@
       "revId": "ed3af901ce022301faa02254917d50f5d44baa37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0aa1564_789edc01",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-18T07:57:50Z",
+      "side": 1,
+      "message": "I verified that this generates the same code as before: all valid cases are handled, but if a random integer value comes in that isn\u0027t a valid enum value, then the code will fall through, either to the \"default:\" case if there is one, or to after the switch.\nThis way, we get the best of both worlds: a compiler warning if we forget a valid case, and a safe crash (instead of undefined behavior) if an invalid value ever manages to come in.",
+      "parentUuid": "4b716f6f_e7d1352e",
+      "revId": "ed3af901ce022301faa02254917d50f5d44baa37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
