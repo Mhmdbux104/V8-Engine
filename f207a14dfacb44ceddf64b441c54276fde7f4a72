@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "79b06944_d23eedc0",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1981,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-18T22:20:50Z",
+      "side": 1,
+      "message": "Yea, arm64 implementation was already, this is just to keep consistent, but I realize it is a bit noisy, I\u0027ll remove this.",
+      "parentUuid": "6be9c8ac_0a9e4c58",
+      "revId": "f207a14dfacb44ceddf64b441c54276fde7f4a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e392ba7b_7b96070f",
         "filename": "src/compiler/backend/instruction-selector.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "f207a14dfacb44ceddf64b441c54276fde7f4a72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4772cee9_0db1124e",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2672,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-18T22:20:50Z",
+      "side": 1,
+      "message": "Good idea, thanks!",
+      "parentUuid": "e392ba7b_7b96070f",
+      "revId": "f207a14dfacb44ceddf64b441c54276fde7f4a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
