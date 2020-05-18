@@ -248,6 +248,24 @@
     },
     {
       "key": {
+        "uuid": "b93a5c44_a9b544e8",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-18T20:25:37Z",
+      "side": 1,
+      "message": "I was working under the assumption that looping reduces the size of the builtin, since the typeswitch requires more code than the infinite loop. So out of curiousity, I tried your suggestion and found that the code size increase isn\u0027t very much (I looked at Unary Negate, which grew from 436 bytes (this CL) to 464 bytes, an increase of 28 bytes.\n\nInterestingly this is exactly the same as the difference from the existing builtin size which is 408 bytes to this CL. Torque inserts a bit of code that CSA does not, and there is an open bug for that:\n\nhttps://bugs.chromium.org/p/v8/issues/detail?id\u003d10521\n\nSo I\u0027m wondering if this is a true bug, could your sequence be smaller? I\u0027ll leave a TODO to revisit this depending on the resolution of that bug, as your macro suggestion is so much simpler.",
+      "parentUuid": "714e76bf_765de291",
+      "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99be9267_976b7f40",
         "filename": "src/builtins/number.tq",
         "patchSetId": 27
