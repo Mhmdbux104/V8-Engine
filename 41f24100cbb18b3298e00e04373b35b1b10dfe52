@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62df41b2_99e00ba0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-18T12:29:22Z",
+      "side": 1,
+      "message": "Same as before, could you add a tag, so that people who scan over CL\u0027s know what area of code it touches?",
+      "revId": "41f24100cbb18b3298e00e04373b35b1b10dfe52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
