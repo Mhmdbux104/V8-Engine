@@ -16,6 +16,23 @@
       "revId": "79384bef127d45fdf37961ddaac0642ed586531d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80a4dcdf_601fe0fb",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1417885
+      },
+      "writtenOn": "2020-05-18T19:29:17Z",
+      "side": 1,
+      "message": "Note - named this Snapshot::VersionIsValid instead of IsValid to avoid confusion with Snapshot::SnapshotIsValid",
+      "revId": "79384bef127d45fdf37961ddaac0642ed586531d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
