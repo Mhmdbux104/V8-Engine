@@ -26,6 +26,7 @@ class SelectLowering final : public Reducer {
 
  private:
   Reduction LowerSelect(Node* node);
+  Reduction ReduceWord32Equal(Node* node);
 
   JSGraphAssembler* gasm() const { return graph_assembler_; }
   Node* start() const { return start_; }
