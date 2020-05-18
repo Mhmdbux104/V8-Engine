@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51d3ef63_8542be2b",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-05-18T23:28:35Z",
+      "side": 1,
+      "message": "let newCapacity \u003d IntPtrMax(remainingElementsCount, index + 1) seems clearer.",
+      "revId": "19e2332a308e51874796c3eb3428cd24a855423d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b87bd66_e2ecfa90",
+        "filename": "src/builtins/promise-any.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-05-18T23:28:35Z",
+      "side": 1,
+      "message": "Do you mean \u003e instead of \u003e\u003d? Seems odd to reallocate when the capacity is the same.",
+      "revId": "19e2332a308e51874796c3eb3428cd24a855423d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9099713a_5353e497",
+        "filename": "test/mjsunit/harmony/promise-any.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-05-18T23:28:35Z",
+      "side": 1,
+      "message": "Subclassing strikes again!",
+      "revId": "19e2332a308e51874796c3eb3428cd24a855423d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
