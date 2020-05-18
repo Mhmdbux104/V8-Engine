@@ -1618,6 +1618,12 @@ DEFINE_NEG_IMPLICATION(perf_prof, compact_code_space)
 DEFINE_NEG_IMPLICATION(perf_prof, write_protect_code_memory)
 DEFINE_NEG_IMPLICATION(perf_prof, wasm_write_protect_code_memory)
 
+DEFINE_PERF_PROF_BOOL(
+    perf_prof_use_cpu_timestamps,
+    "Use the CPU clock for JIT dump timestamps; this flag is necessary "
+    "when using perf with Intel PT events.")
+DEFINE_PERF_PROF_IMPLICATION(perf_prof_use_cpu_timestamps, perf_prof)
+
 // --perf-prof-unwinding-info is available only on selected architectures.
 #if !V8_TARGET_ARCH_ARM && !V8_TARGET_ARCH_ARM64 && !V8_TARGET_ARCH_X64 && \
     !V8_TARGET_ARCH_S390X && !V8_TARGET_ARCH_PPC64

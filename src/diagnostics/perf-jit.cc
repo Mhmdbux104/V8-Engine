@@ -191,12 +191,22 @@ PerfJitLogger::~PerfJitLogger() {
 }
 
 uint64_t PerfJitLogger::GetTimestamp() {
-  struct timespec ts;
-  int result = clock_gettime(CLOCK_MONOTONIC, &ts);
-  DCHECK_EQ(0, result);
-  USE(result);
-  static const uint64_t kNsecPerSec = 1000000000;
-  return (ts.tv_sec * kNsecPerSec) + ts.tv_nsec;
+  if (FLAG_perf_prof_use_cpu_timestamps) {
+#if V8_TARGET_ARCH_X64
+    unsigned int low, high;
+    asm volatile("rdtsc" : "=a"(low), "=d"(high));
+    return low | ((uint64_t)high) << 32;
+#else
+#error TODO unsure how to handle other architectures--please advise.
+#endif
+  } else {
+    struct timespec ts;
+    int result = clock_gettime(CLOCK_MONOTONIC, &ts);
+    DCHECK_EQ(0, result);
+    USE(result);
+    static const uint64_t kNsecPerSec = 1000000000;
+    return (ts.tv_sec * kNsecPerSec) + ts.tv_nsec;
+  }
 }
 
 void PerfJitLogger::LogRecordedBuffer(
@@ -520,7 +530,15 @@ void PerfJitLogger::LogWriteHeader() {
   header.time_stamp_ =
       static_cast<uint64_t>(V8::GetCurrentPlatform()->CurrentClockTimeMillis() *
                             base::Time::kMicrosecondsPerMillisecond);
-  header.flags_ = 0;
+
+  if (FLAG_perf_prof_use_cpu_timestamps) {
+    // Setting the first bit to 1 informs perf that V8 will be using
+    // architecture timestamps in the jitdump events; see
+    // https://github.com/torvalds/linux/blob/67e45621af060a2de53a1ba24d052bd33c3acaa3/tools/perf/util/jitdump.h#L28
+    header.flags_ = 1;
+  } else {
+    header.flags_ = 0;
+  }
 
   LogWriteBytes(reinterpret_cast<const char*>(&header), sizeof(header));
 }
