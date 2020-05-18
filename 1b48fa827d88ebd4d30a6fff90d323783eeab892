@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "cf22d556_87d8be67",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-18T14:09:00Z",
+      "side": 1,
+      "message": "I think it would be safer to {Kill} {other} implicitly. That requires to implement the whole move constructor by hand, but avoids problems if {other} is accidentally still used afterwards (without {Kill}ing it first).",
+      "revId": "1b48fa827d88ebd4d30a6fff90d323783eeab892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "45a9b0bf_d324db19",
         "filename": "src/wasm/graph-builder-interface.cc",
         "patchSetId": 2
@@ -31,6 +48,24 @@
       "side": 1,
       "message": "Looks alright. It will actually add std::move() for all members, but since those are not complex objects, it will still create a regular copy without invalidating them. So the behavior should be the same as before.",
       "parentUuid": "45a9b0bf_d324db19",
+      "revId": "1b48fa827d88ebd4d30a6fff90d323783eeab892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b68be5f_7ad421a2",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-18T14:09:00Z",
+      "side": 1,
+      "message": "Except for the vector, right? The storage is moved, hence the vector in {*from} will be empty afterwards.",
+      "parentUuid": "35098ff2_d1c0f067",
       "revId": "1b48fa827d88ebd4d30a6fff90d323783eeab892",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
