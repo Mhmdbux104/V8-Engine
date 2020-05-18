@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "65c34693_d0ed7ba4",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-05-18T14:37:20Z",
+      "side": 1,
+      "message": "Agree, it\u0027s safer. Then we could also get rid of the explicit kill in line 960.",
+      "parentUuid": "cf22d556_87d8be67",
+      "revId": "1b48fa827d88ebd4d30a6fff90d323783eeab892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "45a9b0bf_d324db19",
         "filename": "src/wasm/graph-builder-interface.cc",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Except for the vector, right? The storage is moved, hence the vector in {*from} will be empty afterwards.",
       "parentUuid": "35098ff2_d1c0f067",
+      "revId": "1b48fa827d88ebd4d30a6fff90d323783eeab892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07eb2d67_6152f33e",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-05-18T14:37:20Z",
+      "side": 1,
+      "message": "Yes, but that\u0027s intended. Sorry, wasn\u0027t clear about that.",
+      "parentUuid": "7b68be5f_7ad421a2",
       "revId": "1b48fa827d88ebd4d30a6fff90d323783eeab892",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
