@@ -2,6 +2,92 @@
   "comments": [
     {
       "key": {
+        "uuid": "66369c23_7000d48f",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-18T12:01:24Z",
+      "side": 1,
+      "message": "base.tq imports plenty of CSA functions that were never intended to be used in Torque directly, like this one. What would you think about putting those in a namespace \"csa\"? I\u0027m not asking you to refactor base.tq, just an idea that crossed my mind. :)",
+      "range": {
+        "startLine": 617,
+        "startChar": 0,
+        "endLine": 617,
+        "endChar": 51
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5a74f3d_0af22664",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-18T12:01:24Z",
+      "side": 1,
+      "message": "This is unsafe and unused in this CL.",
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e46c8c71_0f7e6db6",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-18T12:01:24Z",
+      "side": 1,
+      "message": "Perhaps these should be declared with an implicit context parameter?\n\nYou could use SmiTagged\u003cOperation\u003e instead of just Smi to make the type more expressive. This requires replacing SmiConstant(...) with SmiTag\u003cOperation\u003e(...).\n\nThe BigIntUnaryOp runtime functions can only handle BigInt arguments, not JSAny.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 66
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2b5e893_44886b35",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-18T12:01:24Z",
+      "side": 1,
+      "message": "I don\u0027t understand the purpose of these macros. Can\u0027t you just call the builtins directly? I guess in CSA it was convenient to have these macros as it was easier than to use CallBuiltin, but in Torque, there is no difference.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32bc8204_730ddaf4",
         "filename": "src/builtins/number.tq",
         "patchSetId": 31
@@ -19,6 +105,29 @@
     },
     {
       "key": {
+        "uuid": "e4ca92d0_5f6c26be",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-18T12:01:24Z",
+      "side": 1,
+      "message": "I wonder if we should have a Convert\u003cBoolean\u003e macro for this.",
+      "range": {
+        "startLine": 115,
+        "startChar": 9,
+        "endLine": 115,
+        "endChar": 30
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "76717a62_3b566055",
         "filename": "src/builtins/number.tq",
         "patchSetId": 31
@@ -30,6 +139,231 @@
       "writtenOn": "2020-05-18T07:16:35Z",
       "side": 1,
       "message": "What about:\n\n otherwise return True, return False;",
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9705f7d0_7cb787e2",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-18T12:01:24Z",
+      "side": 1,
+      "message": "I would recommend the following, as it\u0027s more readable and Torque will optimize the bool value away, so this should result in the same performance.\n\n  return Float64IsNaN(number - number) ? False : True;",
+      "parentUuid": "76717a62_3b566055",
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa66f738_6455e2c9",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-18T12:01:24Z",
+      "side": 1,
+      "message": "JSAnyNotNumber",
+      "range": {
+        "startLine": 130,
+        "startChar": 12,
+        "endLine": 130,
+        "endChar": 22
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "633c3e78_e6508193",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-18T12:01:24Z",
+      "side": 1,
+      "message": "These seem to be unused now.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 0
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d484dec_55e696de",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-18T12:01:24Z",
+      "side": 1,
+      "message": "radix !\u003d Undefined",
+      "range": {
+        "startLine": 199,
+        "startChar": 8,
+        "endLine": 199,
+        "endChar": 38
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4d55e0a_1cab7c3e",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-18T12:01:24Z",
+      "side": 1,
+      "message": "This enum seems complete, that is, it mentions all possible enum values from the C++ side, so the ... is not neeeded.",
+      "range": {
+        "startLine": 281,
+        "startChar": 2,
+        "endLine": 281,
+        "endChar": 5
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5a1b6d2_3a60d41a",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-18T12:01:24Z",
+      "side": 1,
+      "message": "As mentioned earlier, SmiTag\u003cOperation\u003e would be better. Then this is not needed anymore.",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 51
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a74a24e_f922d1bf",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-18T12:01:24Z",
+      "side": 1,
+      "message": "The signature could be a bit more precise:\n\nextern macro RelationalComparison(\n    constexpr Operation, JSAny, JSAny, Context): Boolean;",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 59
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c71752bb_805a7aba",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-18T12:01:24Z",
+      "side": 1,
+      "message": "BigInt(BigInt)\n\nAlso below in UnaryOp2.",
+      "range": {
+        "startLine": 297,
+        "startChar": 16,
+        "endLine": 297,
+        "endChar": 32
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c2afffe_796d033f",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-18T12:01:24Z",
+      "side": 1,
+      "message": "AtLeastOneBigInt(Numeric, Numeric)\n\nAlso below in BinaryOp2.",
+      "range": {
+        "startLine": 341,
+        "startChar": 24,
+        "endLine": 341,
+        "endChar": 49
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2abcb58_70e9bfed",
+        "filename": "src/objects/name.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-18T12:01:24Z",
+      "side": 1,
+      "message": "Torque also generates C++ bitfield definitions, which we should now use in name.h. See https://chromium-review.googlesource.com/c/v8/v8/+/2053769/7/src/objects/js-array-buffer.h for an example.",
+      "range": {
+        "startLine": 11,
+        "startChar": 16,
+        "endLine": 11,
+        "endChar": 24
+      },
       "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
