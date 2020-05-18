@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "5d18cc6c_6e05f2d7",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-18T08:32:05Z",
+      "side": 1,
+      "message": "Version 1 ended up being more verbose.\n\nVersion 2 felt odd since we are trying to remove the {} in favour of nullopt (I know in the end it\u0027s a nullopt but the {} remain in the code)\n\nUsed version 3, since the other versions didn\u0027t provide enough benefit in my opinion.",
+      "parentUuid": "30155b06_52041945",
+      "range": {
+        "startLine": 1870,
+        "startChar": 16,
+        "endLine": 1870,
+        "endChar": 68
+      },
+      "revId": "340654bad250f8991572ff1c9708a808276fdd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff260760_e6df5afb",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 3
@@ -93,6 +117,30 @@
       "revId": "340654bad250f8991572ff1c9708a808276fdd5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "740142b4_78f9917b",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1893,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-18T08:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff260760_e6df5afb",
+      "range": {
+        "startLine": 1893,
+        "startChar": 12,
+        "endLine": 1893,
+        "endChar": 64
+      },
+      "revId": "340654bad250f8991572ff1c9708a808276fdd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
