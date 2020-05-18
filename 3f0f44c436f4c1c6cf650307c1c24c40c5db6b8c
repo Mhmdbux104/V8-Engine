@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3176ff7_db8f019b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-05-18T10:51:10Z",
+      "side": 1,
+      "message": "Thanks a lot for looking into this! I am just trying to understand where this regression is coming from. Is it because we have more IC misses or is it because the optimized code doesn\u0027t have the right feedback?\n\nWith lazy feedback allocation, we may not have allocation mementoes for the arrays created from functions that don\u0027t have feedback vectors yet. So we might be missing cases in IC to handle this better. I am just trying to understand the problem here.",
+      "revId": "3f0f44c436f4c1c6cf650307c1c24c40c5db6b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4d66f96_cf611ed4",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1823,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-05-18T10:51:10Z",
+      "side": 1,
+      "message": "So, we want to add the current receiver map also to prevent IC miss happening later. Would this save us only save one additional IC miss? \nFor ex:\nwe have a[0] \u003d 0.5 where incoming a is Smi elements kind and we transition to double elements kind. So here, we want to use both maps if a doesn\u0027t have allocation memento because we might miss again with a Smi elements kind. So this would save us on that additional miss right? Or does it help in other ways too?",
+      "revId": "3f0f44c436f4c1c6cf650307c1c24c40c5db6b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
