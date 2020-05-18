@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d2d2c241_a9417533",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-18T08:25:34Z",
+      "side": 1,
+      "message": "Done. I\u0027ve renamed it to CollectFeedback() and clarified the comment.",
+      "parentUuid": "36e504be_dd12e63f",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "1fb55cfacb5cff2b495cd011c4742082032326d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67fb4c3c_0285d5d4",
         "filename": "src/compiler/js-generic-lowering.cc",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "1fb55cfacb5cff2b495cd011c4742082032326d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b74c7ad6_e45a8ff4",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-18T08:25:34Z",
+      "side": 1,
+      "message": "Done. I\u0027ve also updated the comment with my new understanding, which is: 1. args are inserted as inputs in ascending order, 2. the receiver is implicitly put on the stack before the first stack arg. That explains the order\n\n 0 ... code object\n   ... register args\n   ... receiver\n   ... stack args",
+      "parentUuid": "67fb4c3c_0285d5d4",
+      "range": {
+        "startLine": 718,
+        "startChar": 46,
+        "endLine": 718,
+        "endChar": 76
+      },
+      "revId": "1fb55cfacb5cff2b495cd011c4742082032326d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
