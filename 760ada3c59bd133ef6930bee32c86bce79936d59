@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "a3b22779_7d14178b",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-18T18:54:14Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "d5a74f3d_0af22664",
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e46c8c71_0f7e6db6",
         "filename": "src/builtins/number.tq",
         "patchSetId": 31
@@ -53,6 +71,30 @@
       "writtenOn": "2020-05-18T12:01:24Z",
       "side": 1,
       "message": "Perhaps these should be declared with an implicit context parameter?\n\nYou could use SmiTagged\u003cOperation\u003e instead of just Smi to make the type more expressive. This requires replacing SmiConstant(...) with SmiTag\u003cOperation\u003e(...).\n\nThe BigIntUnaryOp runtime functions can only handle BigInt arguments, not JSAny.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 66
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10614692_d05b11b6",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-18T18:54:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e46c8c71_0f7e6db6",
       "range": {
         "startLine": 10,
         "startChar": 0,
@@ -88,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "ac6b8bbb_a5ca9662",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-18T18:54:14Z",
+      "side": 1,
+      "message": "The JS builtin has the same name as the macro, so Torque complains about an ambiguous call.",
+      "parentUuid": "d2b5e893_44886b35",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32bc8204_730ddaf4",
         "filename": "src/builtins/number.tq",
         "patchSetId": 31
@@ -105,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "b8746ed5_50e00be0",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-18T18:54:14Z",
+      "side": 1,
+      "message": "Changed to use ternary expression as below.",
+      "parentUuid": "32bc8204_730ddaf4",
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4ca92d0_5f6c26be",
         "filename": "src/builtins/number.tq",
         "patchSetId": 31
@@ -116,6 +200,30 @@
       "writtenOn": "2020-05-18T12:01:24Z",
       "side": 1,
       "message": "I wonder if we should have a Convert\u003cBoolean\u003e macro for this.",
+      "range": {
+        "startLine": 115,
+        "startChar": 9,
+        "endLine": 115,
+        "endChar": 30
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b33d22f_d59634d1",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-18T18:54:14Z",
+      "side": 1,
+      "message": "That worked out nicely. Done.",
+      "parentUuid": "e4ca92d0_5f6c26be",
       "range": {
         "startLine": 115,
         "startChar": 9,
@@ -163,6 +271,24 @@
     },
     {
       "key": {
+        "uuid": "842d0b79_91a3717b",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-18T18:54:14Z",
+      "side": 1,
+      "message": "Changed to return value of ternary expression.",
+      "parentUuid": "9705f7d0_7cb787e2",
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa66f738_6455e2c9",
         "filename": "src/builtins/number.tq",
         "patchSetId": 31
@@ -174,6 +300,30 @@
       "writtenOn": "2020-05-18T12:01:24Z",
       "side": 1,
       "message": "JSAnyNotNumber",
+      "range": {
+        "startLine": 130,
+        "startChar": 12,
+        "endLine": 130,
+        "endChar": 22
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "581b7bf6_d185f109",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-18T18:54:14Z",
+      "side": 1,
+      "message": "Done. I also added a JSAnyNotNumeric since that happens a lot in this file. I redefined JSAnyNotNumber in terms of that. WDYT?",
+      "parentUuid": "fa66f738_6455e2c9",
       "range": {
         "startLine": 130,
         "startChar": 12,
@@ -209,6 +359,30 @@
     },
     {
       "key": {
+        "uuid": "fa667e4a_7bb4ac7d",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-18T18:54:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "633c3e78_e6508193",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 0
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d484dec_55e696de",
         "filename": "src/builtins/number.tq",
         "patchSetId": 31
@@ -229,6 +403,30 @@
       "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67d12815_d550566f",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-18T18:54:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d484dec_55e696de",
+      "range": {
+        "startLine": 199,
+        "startChar": 8,
+        "endLine": 199,
+        "endChar": 38
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +453,30 @@
     },
     {
       "key": {
+        "uuid": "da21ba1e_043eed36",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-18T18:54:14Z",
+      "side": 1,
+      "message": "Done (it moved to the top of the file to help with typing runtime functions.)",
+      "parentUuid": "a4d55e0a_1cab7c3e",
+      "range": {
+        "startLine": 281,
+        "startChar": 2,
+        "endLine": 281,
+        "endChar": 5
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5a1b6d2_3a60d41a",
         "filename": "src/builtins/number.tq",
         "patchSetId": 31
@@ -275,6 +497,30 @@
       "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ad67d8b_90dce1a5",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-18T18:54:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5a1b6d2_3a60d41a",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 51
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -301,6 +547,30 @@
     },
     {
       "key": {
+        "uuid": "fc750cb4_2109b7fa",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-18T18:54:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a74a24e_f922d1bf",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 59
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c71752bb_805a7aba",
         "filename": "src/builtins/number.tq",
         "patchSetId": 31
@@ -321,6 +591,30 @@
       "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c41e66cd_e6da8e59",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-18T18:54:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c71752bb_805a7aba",
+      "range": {
+        "startLine": 297,
+        "startChar": 16,
+        "endLine": 297,
+        "endChar": 32
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -347,6 +641,30 @@
     },
     {
       "key": {
+        "uuid": "0fd65bf1_a5cfb8ea",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-18T18:54:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c2afffe_796d033f",
+      "range": {
+        "startLine": 341,
+        "startChar": 24,
+        "endLine": 341,
+        "endChar": 49
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2abcb58_70e9bfed",
         "filename": "src/objects/name.tq",
         "patchSetId": 31
@@ -358,6 +676,30 @@
       "writtenOn": "2020-05-18T12:01:24Z",
       "side": 1,
       "message": "Torque also generates C++ bitfield definitions, which we should now use in name.h. See https://chromium-review.googlesource.com/c/v8/v8/+/2053769/7/src/objects/js-array-buffer.h for an example.",
+      "range": {
+        "startLine": 11,
+        "startChar": 16,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60fabfa5_f00d120e",
+        "filename": "src/objects/name.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-18T18:54:14Z",
+      "side": 1,
+      "message": "This might be a follow-on cleanup project, as name.h appears to be a bit of a tangle.",
+      "parentUuid": "c2abcb58_70e9bfed",
       "range": {
         "startLine": 11,
         "startChar": 16,
