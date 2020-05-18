@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bc3690b_2e9a9406",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-18T09:40:20Z",
+      "side": 1,
+      "message": "Thanks ;)",
+      "revId": "9ec97fb535810b251f21a134e3b348b58473a59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "612b2f63_26df5eda",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-18T09:40:20Z",
+      "side": 1,
+      "message": "Interesting.. from a quick look I don\u0027t see a reason for this not to follow  camel case naming. Could you rename in code-stub-assembler.h?",
+      "revId": "9ec97fb535810b251f21a134e3b348b58473a59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47507228_2e5822ac",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-18T09:40:20Z",
+      "side": 1,
+      "message": "Implicit doesn\u0027t work?",
+      "revId": "9ec97fb535810b251f21a134e3b348b58473a59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a731f801_dc43b7f8",
+        "filename": "src/builtins/conversion.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-18T09:40:20Z",
+      "side": 1,
+      "message": "nit: We could remove the RT suffix now that this is in the runtime ns. Not necessary in this CL though.",
+      "revId": "9ec97fb535810b251f21a134e3b348b58473a59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afda4ef6_23033005",
+        "filename": "src/builtins/conversion.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-18T09:40:20Z",
+      "side": 1,
+      "message": "All of these: implicit contexts?",
+      "revId": "9ec97fb535810b251f21a134e3b348b58473a59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e32b3ed2_293fa2ae",
+        "filename": "src/builtins/conversion.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-18T09:40:20Z",
+      "side": 1,
+      "message": "Why are these wrappers necessary? If it\u0027s not possible to address the \u0027extern macro\u0027 NumberToString from inside the \u0027macro\u0027 NumberToString, IMO using namespaces is nicer than these wrappers.",
+      "revId": "9ec97fb535810b251f21a134e3b348b58473a59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5f9bc82_f2c41e9b",
+        "filename": "src/builtins/conversion.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-18T09:40:20Z",
+      "side": 1,
+      "message": "Leftover?",
+      "revId": "9ec97fb535810b251f21a134e3b348b58473a59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fbf24c3_4e846dde",
+        "filename": "src/builtins/conversion.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-18T09:40:20Z",
+      "side": 1,
+      "message": "nit: could be inlined above, same below.",
+      "revId": "9ec97fb535810b251f21a134e3b348b58473a59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
