@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39c8c30d_8dcd0ed0",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-05-18T14:47:41Z",
+      "side": 1,
+      "message": "You have to use std::move for the locals here",
+      "revId": "34367841452917c813976ee22f071b85dd13853c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
