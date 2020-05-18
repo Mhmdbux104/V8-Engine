@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6be9c8ac_0a9e4c58",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1981,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-05-18T22:11:24Z",
+      "side": 1,
+      "message": "Format changes without code changes?",
+      "revId": "f207a14dfacb44ceddf64b441c54276fde7f4a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e392ba7b_7b96070f",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2672,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-05-18T22:11:24Z",
+      "side": 1,
+      "message": "Nit: Could you unify the macros for these and the bitmask instructiona above, but leave the prototyping comments as-is?",
+      "revId": "f207a14dfacb44ceddf64b441c54276fde7f4a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
