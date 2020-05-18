@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32bc8204_730ddaf4",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-18T07:16:35Z",
+      "side": 1,
+      "message": "You can remove these labels now, same below :)",
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76717a62_3b566055",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-18T07:16:35Z",
+      "side": 1,
+      "message": "What about:\n\n otherwise return True, return False;",
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

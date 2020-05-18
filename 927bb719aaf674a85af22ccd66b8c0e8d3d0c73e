@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "db1abe6f_902f3a01",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-18T07:16:35Z",
+      "side": 1,
+      "message": "Oh I see. I don\u0027t think so but tebbi may know more. Maybe (in the future) we could implicitly put all macros in a macro:: namespace, same with builtins and runtime functions. When necessary, one could use the fully qualified names.\n\nI think that would also be my preferred method of disambiguation, just putting them in manual ::macro namespaces. But Impl is also okay.",
+      "parentUuid": "7bf91e9f_75672f84",
+      "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "775970ab_7acfcd28",
         "filename": "src/builtins/number.tq",
         "patchSetId": 27
@@ -206,6 +224,24 @@
       "side": 1,
       "message": "I think we need the loop, since if we call NonNumberToNumeric, we want to retry the typeswitch, rather than restructure the code to inline another typeswitch. In the binary case, I think the CSA version retries the left and right typeswitches for simplicity, even though the left operand hasn\u0027t changed type.\n\nI originally tried to use UnaryOp within BinaryOp, which is similar to your suggestion, but it was less clear. I think these macros exactly mirror the typeswitching in the CSA version.",
       "parentUuid": "28c39a8a_0a7dc711",
+      "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "714e76bf_765de291",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-18T07:16:35Z",
+      "side": 1,
+      "message": "There\u0027s only one level of wrapping though, right? So JSAnyToNumeric could be implemented as\n\n typeswitch (x) {\n   case (n: Smi): goto Smi(n);\n   case (n: HeapNumber): goto HeapNumber(n);\n   case (b: BigInt): goto Numeric(b);\n   case (HeapObject): x \u003d NonNumberToNumeric(x);\n }\n typeswitch (x) {\n   case (n: Smi): goto Smi(n);\n   case (n: HeapNumber): goto HeapNumber(n);\n   case (b: BigInt): goto Numeric(b);\n }\n\nUnaryOp1 would be\n\n JSAnyToNumeric(x) otherwise Number, Number, Numeric;\n\nUnaryOp2:\n\n JSAnyToNumeric(x) otherwise Smi, Number, Numeric;\n\nBinaryOp1:\n\n JSAnyToNumeric(l) otherwise LeftIsNumber, LeftIsNumber, LeftIsNumeric;\n ...\n label LeftIsNumber(...) {\n   JSAnyToNumeric(r) otherwise Number, Number, Numeric;\n } label LeftIsNumeric(...) {\n   JSAnyToNumeric(r) otherwise Numeric, Numeric, Numeric;\n }\n\nWhich are imo way simpler implementations that the current type switches. Anyways, just a suggestion. I\u0027m also okay with the current impl!",
+      "parentUuid": "8f0f18c7_ff98c3f1",
       "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
