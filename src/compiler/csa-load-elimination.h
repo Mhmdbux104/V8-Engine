@@ -89,6 +89,7 @@ class V8_EXPORT_PRIVATE CsaLoadElimination final
   Reduction ReduceStart(Node* node);
   Reduction ReduceCall(Node* node);
   Reduction ReduceOtherNode(Node* node);
+  Reduction ReduceWord32Equal(Node* node);
 
   Reduction UpdateState(Node* node, AbstractState const* state);
   Reduction PropagateInputState(Node* node);

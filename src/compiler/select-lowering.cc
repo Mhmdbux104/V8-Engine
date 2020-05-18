@@ -4,6 +4,7 @@
 
 #include "src/compiler/select-lowering.h"
 
+#include "src/common/ptr-compr-inl.h"
 #include "src/compiler/common-operator.h"
 #include "src/compiler/diamond.h"
 #include "src/compiler/graph-assembler.h"
@@ -21,8 +22,14 @@ SelectLowering::SelectLowering(JSGraphAssembler* graph_assembler, Graph* graph)
 SelectLowering::~SelectLowering() = default;
 
 Reduction SelectLowering::Reduce(Node* node) {
-  if (node->opcode() != IrOpcode::kSelect) return NoChange();
-  return LowerSelect(node);
+  switch (node->opcode()) {
+    case IrOpcode::kSelect:
+      return LowerSelect(node);
+    case IrOpcode::kWord32Equal:
+      return ReduceWord32Equal(node);
+    default:
+      return NoChange();
+  }
 }
 
 #define __ gasm()->
@@ -46,6 +53,31 @@ Reduction SelectLowering::LowerSelect(Node* node) {
 }
 
 #undef __
+
+Reduction SelectLowering::ReduceWord32Equal(Node* node) {
+  // A common pattern is to check equality with a known value such as
+  // `undefined`. Since those objects can't move, we can easily replace that
+  // comparison with a 32-bit constant.
+  if (COMPRESS_POINTERS_BOOL) {
+    bool changed = false;
+    for (int i = 0; i < 2; ++i) {
+      Node* input = node->InputAt(i);
+      if (input->opcode() == IrOpcode::kHeapConstant) {
+        Handle<HeapObject> constant = HeapConstantOf(input->op());
+        RootIndex root_index;
+        if (gasm()->isolate()->roots_table().IsRootHandle(constant,
+                                                          &root_index) &&
+            RootsTable::IsImmortalImmovable(root_index)) {
+          changed = true;
+          node->ReplaceInput(
+              i, gasm()->jsgraph()->Int32Constant(
+                     static_cast<int32_t>(CompressTagged(constant->ptr()))));
+        }
+      }
+    }
+    return changed ? Changed(node) : NoChange();
+  }
+}
 
 }  // namespace compiler
 }  // namespace internal
