@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3be0315_c1853f61",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-18T07:20:25Z",
+      "side": 1,
+      "message": "nit: internal:: not needed here.",
+      "revId": "6e70f271d091860b70dfa65cc8c1a5bbbe0f0dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
