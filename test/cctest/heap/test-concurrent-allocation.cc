@@ -17,6 +17,7 @@
 #include "src/heap/local-heap.h"
 #include "src/heap/safepoint.h"
 #include "src/objects/heap-number.h"
+#include "src/objects/heap-object.h"
 #include "test/cctest/cctest.h"
 #include "test/cctest/heap/heap-utils.h"
 
@@ -24,8 +25,8 @@ namespace v8 {
 namespace internal {
 
 const int kNumIterations = 2000;
-const int kObjectSize = 10 * kTaggedSize;
-const int kLargeObjectSize = 8 * KB;
+const int kSmallObjectSize = 10 * kTaggedSize;
+const int kMediumObjectSize = 8 * KB;
 
 class ConcurrentAllocationThread final : public v8::base::Thread {
  public:
@@ -34,21 +35,30 @@ class ConcurrentAllocationThread final : public v8::base::Thread {
         heap_(heap),
         pending_(pending) {}
 
+  void CreateFixedArray(Address start, int size) {
+    HeapObject object = HeapObject::FromAddress(start);
+    object.set_map_after_allocation(ReadOnlyRoots(heap_).fixed_array_map(),
+                                    SKIP_WRITE_BARRIER);
+    FixedArray array = FixedArray::cast(object);
+    int length = (size - FixedArray::kHeaderSize) / kTaggedSize;
+    array.set_length(length);
+    MemsetTagged(array.data_start(), ReadOnlyRoots(heap_).undefined_value(),
+                 length);
+  }
+
   void Run() override {
     LocalHeap local_heap(heap_);
     ConcurrentAllocator* allocator = local_heap.old_space_allocator();
 
     for (int i = 0; i < kNumIterations; i++) {
       Address address = allocator->AllocateOrFail(
-          kObjectSize, AllocationAlignment::kWordAligned,
+          kSmallObjectSize, AllocationAlignment::kWordAligned,
           AllocationOrigin::kRuntime);
-      heap_->CreateFillerObjectAt(address, kObjectSize,
-                                  ClearRecordedSlots::kNo);
-      address = allocator->AllocateOrFail(kLargeObjectSize,
+      CreateFixedArray(address, kSmallObjectSize);
+      address = allocator->AllocateOrFail(kMediumObjectSize,
                                           AllocationAlignment::kWordAligned,
                                           AllocationOrigin::kRuntime);
-      heap_->CreateFillerObjectAt(address, kLargeObjectSize,
-                                  ClearRecordedSlots::kNo);
+      CreateFixedArray(address, kMediumObjectSize);
       if (i % 10 == 0) {
         local_heap.Safepoint();
       }
