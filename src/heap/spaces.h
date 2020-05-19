@@ -585,17 +585,6 @@ class Page : public MemoryChunk {
     }
   }
 
-  // Returns the offset of a given address to this page.
-  inline size_t Offset(Address a) { return static_cast<size_t>(a - address()); }
-
-  // Returns the address for a given offset to the this page.
-  Address OffsetToAddress(size_t offset) {
-    Address address_in_page = address() + offset;
-    DCHECK_GE(address_in_page, area_start());
-    DCHECK_LT(address_in_page, area_end());
-    return address_in_page;
-  }
-
   void AllocateLocalTracker();
   inline LocalArrayBufferTracker* local_tracker() { return local_tracker_; }
   bool contains_array_buffers();
@@ -611,9 +600,6 @@ class Page : public MemoryChunk {
     return categories_[type];
   }
 
-  size_t wasted_memory() { return wasted_memory_; }
-  void add_wasted_memory(size_t waste) { wasted_memory_ += waste; }
-  size_t allocated_bytes() { return allocated_bytes_; }
   void IncreaseAllocatedBytes(size_t bytes) {
     DCHECK_LE(bytes, area_size());
     allocated_bytes_ += bytes;
@@ -623,8 +609,6 @@ class Page : public MemoryChunk {
     DCHECK_GE(allocated_bytes(), bytes);
     allocated_bytes_ -= bytes;
   }
-
-  void ResetAllocationStatistics();
 
   size_t ShrinkToHighWaterMark();
 
@@ -743,100 +727,6 @@ class LinearAllocationArea {
   Address top_;
   // Current allocation limit.
   Address limit_;
-};
-
-// An abstraction of the accounting statistics of a page-structured space.
-//
-// The stats are only set by functions that ensure they stay balanced. These
-// functions increase or decrease one of the non-capacity stats in conjunction
-// with capacity, or else they always balance increases and decreases to the
-// non-capacity stats.
-class AllocationStats {
- public:
-  AllocationStats() { Clear(); }
-
-  AllocationStats& operator=(const AllocationStats& stats) V8_NOEXCEPT {
-    capacity_ = stats.capacity_.load();
-    max_capacity_ = stats.max_capacity_;
-    size_.store(stats.size_);
-#ifdef DEBUG
-    allocated_on_page_ = stats.allocated_on_page_;
-#endif
-    return *this;
-  }
-
-  // Zero out all the allocation statistics (i.e., no capacity).
-  void Clear() {
-    capacity_ = 0;
-    max_capacity_ = 0;
-    ClearSize();
-  }
-
-  void ClearSize() {
-    size_ = 0;
-#ifdef DEBUG
-    allocated_on_page_.clear();
-#endif
-  }
-
-  // Accessors for the allocation statistics.
-  size_t Capacity() { return capacity_; }
-  size_t MaxCapacity() { return max_capacity_; }
-  size_t Size() { return size_; }
-#ifdef DEBUG
-  size_t AllocatedOnPage(Page* page) { return allocated_on_page_[page]; }
-#endif
-
-  void IncreaseAllocatedBytes(size_t bytes, Page* page) {
-#ifdef DEBUG
-    size_t size = size_;
-    DCHECK_GE(size + bytes, size);
-#endif
-    size_.fetch_add(bytes);
-#ifdef DEBUG
-    allocated_on_page_[page] += bytes;
-#endif
-  }
-
-  void DecreaseAllocatedBytes(size_t bytes, Page* page) {
-    DCHECK_GE(size_, bytes);
-    size_.fetch_sub(bytes);
-#ifdef DEBUG
-    DCHECK_GE(allocated_on_page_[page], bytes);
-    allocated_on_page_[page] -= bytes;
-#endif
-  }
-
-  void DecreaseCapacity(size_t bytes) {
-    DCHECK_GE(capacity_, bytes);
-    DCHECK_GE(capacity_ - bytes, size_);
-    capacity_ -= bytes;
-  }
-
-  void IncreaseCapacity(size_t bytes) {
-    DCHECK_GE(capacity_ + bytes, capacity_);
-    capacity_ += bytes;
-    if (capacity_ > max_capacity_) {
-      max_capacity_ = capacity_;
-    }
-  }
-
- private:
-  // |capacity_|: The number of object-area bytes (i.e., not including page
-  // bookkeeping structures) currently in the space.
-  // During evacuation capacity of the main spaces is accessed from multiple
-  // threads to check the old generation hard limit.
-  std::atomic<size_t> capacity_;
-
-  // |max_capacity_|: The maximum capacity ever observed.
-  size_t max_capacity_;
-
-  // |size_|: The number of allocated bytes.
-  std::atomic<size_t> size_;
-
-#ifdef DEBUG
-  std::unordered_map<Page*, size_t, Page::Hasher> allocated_on_page_;
-#endif
 };
 
 // The free list is organized in categories as follows:

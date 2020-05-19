@@ -27,6 +27,7 @@ namespace internal {
 
 class Heap;
 class Isolate;
+class ReadOnlyPage;
 
 // The process-wide singleton that keeps track of code range regions with the
 // intention to reuse free code range regions as a workaround for CFG memory
@@ -192,6 +193,8 @@ class MemoryAllocator {
   LargePage* AllocateLargePage(size_t size, LargeObjectSpace* owner,
                                Executability executable);
 
+  ReadOnlyPage* AllocateReadOnlyPage(size_t size, ReadOnlySpace* owner);
+
   template <MemoryAllocator::FreeMode mode = kFull>
   EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
   void Free(MemoryChunk* chunk);
@@ -233,7 +236,7 @@ class MemoryAllocator {
   // internally memory is freed from |start_free| to the end of the reservation.
   // Additional memory beyond the page is not accounted though, so
   // |bytes_to_free| is computed by the caller.
-  void PartialFreeMemory(MemoryChunk* chunk, Address start_free,
+  void PartialFreeMemory(BasicMemoryChunk* chunk, Address start_free,
                          size_t bytes_to_free, Address new_area_end);
 
   // Checks if an allocated MemoryChunk was intended to be used for executable
