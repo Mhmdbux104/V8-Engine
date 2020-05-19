@@ -775,7 +775,7 @@ VisitResult ImplementationVisitor::Visit(AssignmentExpression* expr) {
 }
 
 VisitResult ImplementationVisitor::Visit(NumberLiteralExpression* expr) {
-  int32_t i = static_cast<int32_t>(expr->number);
+  int64_t i = static_cast<int64_t>(expr->number);
   const Type* result_type = TypeOracle::GetConstFloat64Type();
   if (i == expr->number) {
     if ((i >> 30) == (i >> 31)) {
