@@ -70,6 +70,24 @@
       "revId": "34367e154c52ab410b71952ba62259ec206aa1e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e1a3547_a716005a",
+        "filename": "src/heap/memory-measurement.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-05-19T13:01:11Z",
+      "side": 1,
+      "message": "Thanks for the suggestions!\n\nScopedTaskEnvironment looks really nice. Unfortunately we don\u0027t have it in V8. We should port it to V8 at some point.\n\nFor now I\u0027ll go with Dominik\u0027s suggesting of mocking the task runner.",
+      "parentUuid": "25910c50_f92fb972",
+      "revId": "34367e154c52ab410b71952ba62259ec206aa1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
