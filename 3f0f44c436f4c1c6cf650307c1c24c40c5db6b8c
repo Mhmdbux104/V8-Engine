@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "113de05a_24369309",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2020-05-19T02:27:14Z",
+      "side": 1,
+      "message": "It\u0027s because we have more DEOPTIMIZATIONS (function \"core_sha1\") which are caused by more IC misses (opcode \u0027\u003d\u0027 of line \"x[len \u003e\u003e 5] |\u003d 0x80 \u003c\u003c (24 - len % 32);\".\n\nI have a micro case for example.\nfunction foo(arr) {\n  arr[1] \u003d 1;\n}\nfunction run() {\n  var arr \u003d [];\n  foo(arr);\n}\n%OptimizeFunctionOnNextCall(foo);\nrun();\n%OptimizeFunctionOnNextCall(foo);\nrun();\n\n$ d8 --allow-natives-syntax --trace-ic --trace-deopt --print-opt-code --code-comments micro.js\n\nWithout this patch, two deoptimizations, two IC misses (IC state 0-\u003e1, 1-\u003eP)\nWith this patch, one deoptimization, one IC misses (IC state 0-\u003eP)",
+      "parentUuid": "e3176ff7_db8f019b",
+      "revId": "3f0f44c436f4c1c6cf650307c1c24c40c5db6b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4d66f96_cf611ed4",
         "filename": "src/ic/ic.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "3f0f44c436f4c1c6cf650307c1c24c40c5db6b8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "207cdafe_51ca4509",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1823,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2020-05-19T02:27:14Z",
+      "side": 1,
+      "message": "This also save deoptimization if IC miss happen in optimized function.",
+      "parentUuid": "b4d66f96_cf611ed4",
+      "revId": "3f0f44c436f4c1c6cf650307c1c24c40c5db6b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
