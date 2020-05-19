@@ -35,25 +35,43 @@ Handle<String> MakeString(const char* str) {
   return factory->InternalizeUtf8String(str);
 }
 
-// Returns true iff it can find {name} in {map}.
-// TODO(solanes): add the prototype chain walk
+// Returns true iff it can find {name} in {map}. It walks through the prototype
+// chain if it is not accessible in the current {map}.
 bool FindPropertyAccessInfo(Handle<Map> map, Handle<Name> name) {
   CHECK(name->IsUniqueName());
   Isolate* isolate = CcTest::i_isolate();
 
-  // Lookup the named property on the {map}.
-  Handle<DescriptorArray> descriptors(map->instance_descriptors(), isolate);
-  InternalIndex const number = descriptors->Search(*name, *map);
-  if (number.is_found()) {
-    PropertyDetails const details = descriptors->GetDetails(number);
-    if (details.location() == kField) {
-      DCHECK_EQ(details.kind(), kData);
-      return true;
-    } else {
-      DCHECK_EQ(kDescriptor, details.location());
-      DCHECK_EQ(kAccessor, details.kind());
-      return true;
+  while (true) {
+    // Lookup the named property on the {map}.
+    Handle<DescriptorArray> descriptors(map->instance_descriptors(), isolate);
+    InternalIndex const number = descriptors->Search(*name, *map);
+    if (number.is_found()) {
+      PropertyDetails const details = descriptors->GetDetails(number);
+      if (details.location() == kField) {
+        DCHECK_EQ(details.kind(), kData);
+        return true;
+      } else {
+        DCHECK_EQ(kDescriptor, details.location());
+        DCHECK_EQ(kAccessor, details.kind());
+        return true;
+      }
     }
+
+    // Walk up the prototype chain.
+
+    // TODO(solanes): Do I need this SerializePrototype?
+    // compiler::MapRef(&broker, map).SerializePrototype();
+
+    // TODO(solanes): Add functionality for non-JSObjects?
+    DCHECK(map->prototype().IsJSObject());
+    Handle<JSObject> map_prototype(JSObject::cast(map->prototype()), isolate);
+    CHECK(!map_prototype->map().is_deprecated());
+    map = handle(map_prototype->map(), isolate);
+
+    // Successful lookup on prototype chain needs to guarantee that all
+    // the prototypes up to the holder have stable maps. Let us make sure
+    // the prototype maps are stable here.
+    CHECK(map->is_stable());
   }
 
   // TODO(solanes): Add the prototype chain walk.
@@ -160,6 +178,65 @@ TEST(CreatePersistentHandlesFlatObject) {
   // get persistent handles back to main thread
   ph = std::move(thread->ph_);
   ph->NewHandle(js_object->ptr());
+}
+
+TEST(CreatePersistentHandlesParentObject) {
+  CcTest::InitializeVM();
+  FLAG_local_heaps = true;
+  Isolate* isolate = CcTest::i_isolate();
+
+  Address object = kNullAddress;
+  std::unique_ptr<PersistentHandles> ph = isolate->NewPersistentHandles();
+  std::vector<Handle<JSObject>> handles;
+
+  auto factory = isolate->factory();
+  HandleScope handle_scope(isolate);
+
+  Handle<JSFunction> function =
+      factory->NewFunctionForTest(factory->empty_string());
+
+  Handle<JSObject> child_js_object = factory->NewJSObject(function);
+  Handle<JSObject> parent_js_object = factory->NewJSObject(function);
+
+  // Define child's proto to be the parents proto.
+  Handle<String> name = MakeString("__proto__");
+  Handle<Object> value(parent_js_object->map().prototype(), isolate);
+  JSObject::DefinePropertyOrElementIgnoreAttributes(child_js_object, name,
+                                                    value, NONE)
+      .Check();
+
+  // Set property in the parent.
+  Handle<String> parent_name = MakeString("property");
+  Handle<Object> parent_value = MakeString("dummy_value");
+  JSObject::DefinePropertyOrElementIgnoreAttributes(
+      parent_js_object, parent_name, parent_value, NONE)
+      .Check();
+
+  object = child_js_object->ptr();
+
+  for (int i = 0; i < kNumHandles; i++) {
+    handles.push_back(Handle<JSObject>::cast(ph->NewHandle(object)));
+  }
+
+  base::Semaphore sema_started(0);
+  base::Semaphore sema_gc_finished(0);
+
+  // pass persistent handles to background thread
+  std::unique_ptr<PersistentHandlesThread> thread(new PersistentHandlesThread(
+      isolate->heap(), std::move(handles), std::move(ph), object, &sema_started,
+      &sema_gc_finished));
+  CHECK(thread->Start());
+
+  sema_started.Wait();
+
+  CcTest::CollectAllGarbage();
+  sema_gc_finished.Signal();
+
+  thread->Join();
+
+  // get persistent handles back to main thread
+  ph = std::move(thread->ph_);
+  ph->NewHandle(child_js_object->ptr());
 }
 
 }  // anonymous namespace
