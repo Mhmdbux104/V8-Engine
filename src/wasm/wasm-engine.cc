@@ -600,6 +600,10 @@ std::shared_ptr<StreamingDecoder> WasmEngine::StartStreamingCompilation(
     Isolate* isolate, const WasmFeatures& enabled, Handle<Context> context,
     const char* api_method_name,
     std::shared_ptr<CompilationResultResolver> resolver) {
+  if (FLAG_single_threaded) {
+    return StreamingDecoder::CreateSingleThreadedStreamingDecoder(
+        isolate, enabled, context, api_method_name, std::move(resolver));
+  }
   AsyncCompileJob* job =
       CreateAsyncCompileJob(isolate, enabled, std::unique_ptr<byte[]>(nullptr),
                             0, context, api_method_name, std::move(resolver));
