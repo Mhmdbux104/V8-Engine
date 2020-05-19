@@ -178,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "b00316da_04a96a66",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-19T18:03:02Z",
+      "side": 1,
+      "message": "Ah, now I understand, thanks. I think there is a better workaround: Put the JS builtin of the same name into it\u0027s own namespace, since we never want to call it from Torque anyway. I\u0027d propose a namespace called \"js\".",
+      "parentUuid": "ac6b8bbb_a5ca9662",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32bc8204_730ddaf4",
         "filename": "src/builtins/number.tq",
         "patchSetId": 31
@@ -733,6 +757,30 @@
       "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c9045db_c5edbec9",
+        "filename": "src/objects/name.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-19T18:03:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "60fabfa5_f00d120e",
+      "range": {
+        "startLine": 11,
+        "startChar": 16,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
