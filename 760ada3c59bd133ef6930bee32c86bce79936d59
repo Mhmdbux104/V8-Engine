@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b82d7881_b6f5e72c",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-19T06:11:32Z",
+      "side": 1,
+      "message": "Off-topic: With all these namespaces popping up recently, we should agree on some sort of style guidelines to keep the codebase consistent and predictable.",
+      "parentUuid": "66369c23_7000d48f",
+      "range": {
+        "startLine": 617,
+        "startChar": 0,
+        "endLine": 617,
+        "endChar": 51
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5a74f3d_0af22664",
         "filename": "src/builtins/base.tq",
         "patchSetId": 31
