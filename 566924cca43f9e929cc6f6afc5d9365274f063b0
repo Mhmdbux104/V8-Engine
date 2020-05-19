@@ -83,6 +83,24 @@
     },
     {
       "key": {
+        "uuid": "4f48f9f0_010d89fb",
+        "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-19T09:55:14Z",
+      "side": 1,
+      "message": "I see now that you call it first on the main thread. Still, it would be cleaner to just pass the string as a persistent handle from the main thread.",
+      "parentUuid": "e06c90e8_f1dfcb79",
+      "revId": "566924cca43f9e929cc6f6afc5d9365274f063b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1111fbbe_a923a694",
         "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
         "patchSetId": 3
