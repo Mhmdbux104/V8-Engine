@@ -202,6 +202,30 @@
     },
     {
       "key": {
+        "uuid": "2287d5eb_50f86a12",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 31
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-19T18:21:14Z",
+      "side": 1,
+      "message": "The problem is that I\u0027d like to call it from the JS function, and there, if it\u0027s not in a namespace, it is ambiguous.\n\nOne workaround is to put the macro into the \u0027number\u0027 namespace, and the JS functions into the JS namespace. I can do that in this CL. WDYT?",
+      "parentUuid": "b00316da_04a96a66",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "760ada3c59bd133ef6930bee32c86bce79936d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32bc8204_730ddaf4",
         "filename": "src/builtins/number.tq",
         "patchSetId": 31
