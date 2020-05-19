@@ -2048,6 +2048,11 @@ class LiftoffCompiler {
                      LoadTransformationKind transform,
                      const MemoryAccessImmediate<validate>& imm,
                      const Value& index_val, Value* result) {
+    // LoadTransform requires SIMD support, so check for it here. If
+    // unsupported, bailout and let TurboFan lower the code.
+    if (!CheckSupportedType(decoder, kSupportedTypes, kWasmS128,
+                            "LoadTransform"))
+      return;
     LiftoffRegList pinned;
     Register index = pinned.set(__ PopToRegister()).gp();
     // For load splats, LoadType is the size of the load, and for load
