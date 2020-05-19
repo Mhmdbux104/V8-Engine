@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "5034067b_f1b39e13",
+        "filename": "include/v8.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 9503,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-19T05:55:56Z",
+      "side": 1,
+      "message": "nit: \u0027Whether the data is valid for the current V8 instance.\u0027",
+      "revId": "79384bef127d45fdf37961ddaac0642ed586531d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3124cd46_946d3703",
+        "filename": "include/v8.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 9505,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-19T05:55:56Z",
+      "side": 1,
+      "message": "nit: Please make this const.",
+      "revId": "79384bef127d45fdf37961ddaac0642ed586531d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67ee92b5_384f6fe2",
         "filename": "src/snapshot/snapshot.cc",
         "patchSetId": 6
@@ -13,6 +47,24 @@
       "writtenOn": "2020-05-18T17:32:57Z",
       "side": 1,
       "message": "On second look - how should I handle printing the FATAL if the implementation is moved to Snapshot::VersionIsValid?",
+      "revId": "79384bef127d45fdf37961ddaac0642ed586531d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2554bcc9_b0d62ffc",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-19T05:55:56Z",
+      "side": 1,
+      "message": "Just fetch the current V8 version again, possibly with a helper function.",
+      "parentUuid": "67ee92b5_384f6fe2",
       "revId": "79384bef127d45fdf37961ddaac0642ed586531d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -33,6 +85,24 @@
       "revId": "79384bef127d45fdf37961ddaac0642ed586531d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dcef3bd_1fde0320",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-19T05:55:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "80a4dcdf_601fe0fb",
+      "revId": "79384bef127d45fdf37961ddaac0642ed586531d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
