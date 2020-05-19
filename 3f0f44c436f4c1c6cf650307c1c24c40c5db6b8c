@@ -69,6 +69,24 @@
       "revId": "3f0f44c436f4c1c6cf650307c1c24c40c5db6b8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ecedc3f4_304a24df",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1823,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-05-19T15:50:11Z",
+      "side": 1,
+      "message": "Thanks! Yes, they could save a deoptimization if IC miss happens but this also has the downside of generating less efficient code if the IC miss never happened. So I think it is a bit tricky one depending on the timing of the deoptimization. We try to stay Monomorphic whenever possible, so Turbofan can generate more efficient code. This one goes against that by eagerly moving to Polymorphic. I agree we are guarding it based on the presence of AllocationMemento but still I am not sure this is always a win. We try to avoid optimizations that help limited cases to keep the code simpler. I would avoid this optimization if its just for Jetstream. If this gives benefits on other real world pages too, then maybe we could do this.  \n\n+Toon, what do you think of this optimization?",
+      "parentUuid": "207cdafe_51ca4509",
+      "revId": "3f0f44c436f4c1c6cf650307c1c24c40c5db6b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
