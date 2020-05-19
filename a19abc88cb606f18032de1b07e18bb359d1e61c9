@@ -74,6 +74,24 @@
       "revId": "a19abc88cb606f18032de1b07e18bb359d1e61c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4479f6a_eff24e27",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-19T13:10:24Z",
+      "side": 1,
+      "message": "Ah I missed that. arity_without_implicit_args is still better than arity_without_extra_args imho.",
+      "parentUuid": "21d38fbd_0140ba25",
+      "revId": "a19abc88cb606f18032de1b07e18bb359d1e61c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
