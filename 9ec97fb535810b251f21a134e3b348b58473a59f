@@ -841,6 +841,24 @@
     },
     {
       "key": {
+        "uuid": "3cc3a64e_0cf19df0",
+        "filename": "src/builtins/conversion.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-19T00:33:51Z",
+      "side": 1,
+      "message": "My \"simplification\" ended up breaking NonPrimitivetoPrimitive badly.\n\nI think I understand your comment now though. You mean use the \"OrdinaryNonPrimitive\" builtins below?",
+      "parentUuid": "ec11842f_df4a1b2e",
+      "revId": "9ec97fb535810b251f21a134e3b348b58473a59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90a23f9d_f6d65cbc",
         "filename": "src/builtins/conversion.tq",
         "patchSetId": 5
