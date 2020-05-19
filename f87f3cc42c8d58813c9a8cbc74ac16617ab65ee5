@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "15d5b024_aecc4142",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-05-19T18:24:25Z",
+      "side": 1,
+      "message": "I was looking at https://github.com/WebAssembly/simd/pull/122 which says:\nv128.bitselect(b, a, f64x2.lt(b, a))\n\nand saw here: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/wasm/baseline/arm/liftoff-assembler-arm.h;l\u003d2995 so superficially thought it mapped to lt, without looking at F64x2Compare but it makes sense now, of course. Sorry!\n\nBy the way, could you make use of mi and ls (https://community.arm.com/developer/ip-products/processors/b/processors-ip-blog/posts/condition-codes-4-floating-point-comparisons-using-vfp) in the implementation of F64x2Compare for lt and le, respectively?",
+      "parentUuid": "c57d14c8_5c502515",
+      "revId": "f87f3cc42c8d58813c9a8cbc74ac16617ab65ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11f21f04_dd45eef8",
         "filename": "src/compiler/backend/arm/code-generator-arm.cc",
         "patchSetId": 5
@@ -69,6 +87,24 @@
       "revId": "f87f3cc42c8d58813c9a8cbc74ac16617ab65ee5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d38d5d0_2ad20943",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2008,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-05-19T18:24:25Z",
+      "side": 1,
+      "message": "It should do, sorry, I missed that!",
+      "parentUuid": "bec07efc_d380831c",
+      "revId": "f87f3cc42c8d58813c9a8cbc74ac16617ab65ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
