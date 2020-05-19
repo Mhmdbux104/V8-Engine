@@ -165,7 +165,12 @@ void MeasureMemoryDelegate::MeasurementComplete(
   JSPromise::Resolve(promise_, result).ToHandleChecked();
 }
 
-MemoryMeasurement::MemoryMeasurement(Isolate* isolate) : isolate_(isolate) {}
+MemoryMeasurement::MemoryMeasurement(Isolate* isolate)
+    : isolate_(isolate), random_number_generator_() {
+  if (FLAG_random_seed) {
+    random_number_generator_.SetSeed(FLAG_random_seed);
+  }
+}
 
 bool MemoryMeasurement::EnqueueRequest(
     std::unique_ptr<v8::MeasureMemoryDelegate> delegate,
@@ -288,6 +293,11 @@ void MemoryMeasurement::ScheduleGCTask(v8::MeasureMemoryExecution execution) {
   } else {
     taskrunner->PostDelayedTask(std::move(task), kGCTaskDelayInSeconds);
   }
+}
+
+int MemoryMeasurement::NextGCTaskDelayInSeconds() {
+  return kGCTaskDelayInSeconds +
+         random_number_generator_.NextInt(kGCTaskDelayInSeconds);
 }
 
 void MemoryMeasurement::ReportResults() {
