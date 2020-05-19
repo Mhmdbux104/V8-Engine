@@ -34,6 +34,24 @@
       "revId": "34367e154c52ab410b71952ba62259ec206aa1e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50429241_b15330c3",
+        "filename": "src/heap/memory-measurement.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-05-19T12:54:32Z",
+      "side": 1,
+      "message": "I guess, one could provide a test taskrunner and expect PostDelayedTask to be invoked on it with the timeout in [kGCTaskDelayInSeconds;2*kGCTaskDelayInSeconds]. Not sure it\u0027s worth the effort though.",
+      "parentUuid": "b8cbc72e_c06e2c20",
+      "revId": "34367e154c52ab410b71952ba62259ec206aa1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
