@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74cc0fc9_7df46f09",
+        "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-19T09:51:54Z",
+      "side": 1,
+      "message": "Do I need to serialize?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 59
+      },
+      "revId": "3682e3e11b8332e0d6f16e91db03c7c8a6a723a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba09e441_76179e7b",
+        "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-19T09:51:54Z",
+      "side": 1,
+      "message": "Would this be the correct way of walking through the chain?",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 48
+      },
+      "revId": "3682e3e11b8332e0d6f16e91db03c7c8a6a723a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49fb6ebb_f0a6a14a",
+        "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-19T09:51:54Z",
+      "side": 1,
+      "message": "Is this the correct way of proto chaining?\n\nCan we use CompileRun?",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 15
+      },
+      "revId": "3682e3e11b8332e0d6f16e91db03c7c8a6a723a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
