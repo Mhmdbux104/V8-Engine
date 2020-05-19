@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c57d14c8_5c502515",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-19T17:14:28Z",
+      "side": 1,
+      "message": "Note that this is \"pmin\", pseudo min, a newly suggested operation in https://github.com/WebAssembly/simd/pull/122 that we are prototyping. This is different from F64x2Min, and also Float64Min, both of which have already been accepted in the proposal.\n\nThe behavior of pmin is the same as cpp\u0027s std::min:\nreturn (b \u003c a) ? b : a\n\nSo, if they are unordered, we want to return return a (lhs).\nUsing LT will mean that we would move (and return) rhs if they are unordered.\n\nI hope this clarify things! Please lmk if I got the codegen wrong given what we want pmin to do, thanks!",
+      "parentUuid": "fafa9364_99b8bc40",
+      "revId": "f87f3cc42c8d58813c9a8cbc74ac16617ab65ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11f21f04_dd45eef8",
         "filename": "src/compiler/backend/arm/code-generator-arm.cc",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2020-05-19T12:00:28Z",
       "side": 1,
       "message": "A comment that dst has been allocated to be the same as lhs would be useful here!",
+      "revId": "f87f3cc42c8d58813c9a8cbc74ac16617ab65ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bec07efc_d380831c",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2008,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-19T17:14:28Z",
+      "side": 1,
+      "message": "There is a DCHECK_EQ(dst, lhs) above, is that sufficient?",
+      "parentUuid": "11f21f04_dd45eef8",
       "revId": "f87f3cc42c8d58813c9a8cbc74ac16617ab65ee5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
