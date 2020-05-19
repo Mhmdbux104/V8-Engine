@@ -1,0 +1,96 @@
+// Copyright 2020 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef V8_UNITTESTS_HEAP_CPPGC_TEST_PLATFORM_H_
+#define V8_UNITTESTS_HEAP_CPPGC_TEST_PLATFORM_H_
+
+#include <memory>
+#include <vector>
+
+#include "include/cppgc/platform.h"
+#include "src/base/page-allocator.h"
+#include "src/base/platform/platform.h"
+
+namespace cppgc {
+namespace internal {
+namespace testing {
+
+class TestTaskRunner : public v8::TaskRunner {
+ public:
+  void PostTask(std::unique_ptr<v8::Task> task) override;
+  void PostNonNestableTask(std::unique_ptr<v8::Task> task) override;
+  void PostDelayedTask(std::unique_ptr<v8::Task> task, double) override;
+  void PostNonNestableDelayedTask(std::unique_ptr<v8::Task> task,
+                                  double) override;
+
+  void PostIdleTask(std::unique_ptr<v8::IdleTask> task) override;
+  bool IdleTasksEnabled() override { return true; }
+
+  void RunUntilIdle();
+
+ private:
+  std::vector<std::unique_ptr<v8::Task>> tasks_;
+  std::vector<std::unique_ptr<v8::IdleTask>> idle_tasks_;
+};
+
+class TestPlatform : public Platform {
+ public:
+  TestPlatform();
+  ~TestPlatform() V8_NOEXCEPT override;
+
+  PageAllocator* GetPageAllocator() override { return &page_allocator_; }
+
+  int NumberOfWorkerThreads() override {
+    return static_cast<int>(threads_.size());
+  }
+
+  std::shared_ptr<v8::TaskRunner> GetForegroundTaskRunner(
+      v8::Isolate*) override {
+    return foreground_task_runner_;
+  }
+
+  void CallOnWorkerThread(std::unique_ptr<v8::Task> task) override;
+  void CallDelayedOnWorkerThread(std::unique_ptr<v8::Task> task,
+                                 double) override;
+
+  bool IdleTasksEnabled(v8::Isolate*) override { return true; }
+
+  std::unique_ptr<v8::JobHandle> PostJob(
+      v8::TaskPriority, std::unique_ptr<v8::JobTask> job_task) override;
+
+  double MonotonicallyIncreasingTime() override;
+  double CurrentClockTimeMillis() override;
+
+  v8::TracingController* GetTracingController() override {
+    return &tracing_controller_;
+  }
+
+  void WaitAllForegroundTasks();
+  void WaitAllBackgroundTasks();
+
+ private:
+  class WorkerThread : public v8::base::Thread {
+   public:
+    explicit WorkerThread(std::unique_ptr<v8::Task> task)
+        : Thread(Options("worker")), task_(std::move(task)) {}
+
+    void Run() override {
+      if (task_) std::move(task_)->Run();
+    }
+
+   private:
+    std::unique_ptr<v8::Task> task_;
+  };
+
+  v8::base::PageAllocator page_allocator_;
+  std::shared_ptr<TestTaskRunner> foreground_task_runner_;
+  std::vector<std::unique_ptr<WorkerThread>> threads_;
+  v8::TracingController tracing_controller_;
+};
+
+}  // namespace testing
+}  // namespace internal
+}  // namespace cppgc
+
+#endif  // V8_UNITTESTS_HEAP_CPPGC_TEST_PLATFORM_H_
