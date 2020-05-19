@@ -30,6 +30,7 @@ class TimeDelta;
 
 namespace internal {
 
+class BackingStore;
 template <typename T>
 class Handle;
 class Isolate;
@@ -52,7 +53,6 @@ class FutexWaitListNode {
   FutexWaitListNode()
       : prev_(nullptr),
         next_(nullptr),
-        backing_store_(nullptr),
         wait_addr_(0),
         waiting_(false),
         interrupted_(false) {}
@@ -68,7 +68,7 @@ class FutexWaitListNode {
   // prev_ and next_ are protected by FutexEmulation::mutex_.
   FutexWaitListNode* prev_;
   FutexWaitListNode* next_;
-  void* backing_store_;
+  std::weak_ptr<BackingStore> backing_store_;
   size_t wait_addr_;
   // waiting_ and interrupted_ are protected by FutexEmulation::mutex_
   // if this node is currently contained in FutexEmulation::wait_list_
@@ -108,6 +108,8 @@ class ResetWaitingOnScopeExit {
 
 class FutexEmulation : public AllStatic {
  public:
+  enum WaitMode { kSync = 0, kAsync };
+
   // Pass to Wake() to wake all waiters.
   static const uint32_t kWakeAll = UINT32_MAX;
 
@@ -117,12 +119,14 @@ class FutexEmulation : public AllStatic {
   // |rel_timeout_ms| can be Infinity.
   // If woken, return "ok", otherwise return "timed-out". The initial check and
   // the decision to wait happen atomically.
-  static Object WaitJs32(Isolate* isolate, Handle<JSArrayBuffer> array_buffer,
-                         size_t addr, int32_t value, double rel_timeout_ms);
+  static Object WaitJs32(Isolate* isolate, WaitMode mode,
+                         Handle<JSArrayBuffer> array_buffer, size_t addr,
+                         int32_t value, double rel_timeout_ms);
 
   // An version of WaitJs32 for int64_t values.
-  static Object WaitJs64(Isolate* isolate, Handle<JSArrayBuffer> array_buffer,
-                         size_t addr, int64_t value, double rel_timeout_ms);
+  static Object WaitJs64(Isolate* isolate, WaitMode mode,
+                         Handle<JSArrayBuffer> array_buffer, size_t addr,
+                         int64_t value, double rel_timeout_ms);
 
   // Same as WaitJs above except it returns 0 (ok), 1 (not equal) and 2 (timed
   // out) as expected by Wasm.
@@ -151,13 +155,14 @@ class FutexEmulation : public AllStatic {
   friend class AtomicsWaitWakeHandle;
 
   template <typename T>
-  static Object Wait(Isolate* isolate, Handle<JSArrayBuffer> array_buffer,
-                     size_t addr, T value, double rel_timeout_ms);
+  static Object Wait(Isolate* isolate, WaitMode mode,
+                     Handle<JSArrayBuffer> array_buffer, size_t addr, T value,
+                     double rel_timeout_ms);
 
   template <typename T>
-  static Object Wait(Isolate* isolate, Handle<JSArrayBuffer> array_buffer,
-                     size_t addr, T value, bool use_timeout,
-                     int64_t rel_timeout_ns);
+  static Object Wait(Isolate* isolate, WaitMode mode,
+                     Handle<JSArrayBuffer> array_buffer, size_t addr, T value,
+                     bool use_timeout, int64_t rel_timeout_ns);
 
   // `mutex_` protects the composition of `wait_list_` (i.e. no elements may be
   // added or removed without holding this mutex), as well as the `waiting_`
