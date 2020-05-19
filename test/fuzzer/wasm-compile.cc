@@ -369,6 +369,12 @@ class WasmGenerator {
     builder_->EmitWithPrefix(Op);
   }
 
+  template <WasmOpcode Op, ValueType::Kind... Args>
+  void convert_op(DataRange* data) {
+    Generate<Args...>(data);
+    builder_->EmitWithPrefix(Op);
+  }
+
   void simd_shuffle(DataRange* data) {
     Generate<ValueType::kS128, ValueType::kS128>(data);
     builder_->EmitWithPrefix(kExprS8x16Shuffle);
@@ -790,14 +796,14 @@ void WasmGenerator::Generate<ValueType::kI32>(DataRange* data) {
       &WasmGenerator::op<kExprI32UConvertF64, ValueType::kF64>,
       &WasmGenerator::op<kExprI32ReinterpretF32, ValueType::kF32>,
 
-      &WasmGenerator::op<kExprI32SConvertSatF32, ValueType::kF32>,
-      &WasmGenerator::op<kExprI32UConvertSatF32, ValueType::kF32>,
-      &WasmGenerator::op<kExprI32SConvertSatF64, ValueType::kF64>,
-      &WasmGenerator::op<kExprI32UConvertSatF64, ValueType::kF64>,
-      &WasmGenerator::op<kExprI64SConvertSatF32, ValueType::kF32>,
-      &WasmGenerator::op<kExprI64UConvertSatF32, ValueType::kF32>,
-      &WasmGenerator::op<kExprI64SConvertSatF64, ValueType::kF64>,
-      &WasmGenerator::op<kExprI64UConvertSatF64, ValueType::kF64>,
+      &WasmGenerator::convert_op<kExprI32SConvertSatF32, ValueType::kF32>,
+      &WasmGenerator::convert_op<kExprI32UConvertSatF32, ValueType::kF32>,
+      &WasmGenerator::convert_op<kExprI32SConvertSatF64, ValueType::kF64>,
+      &WasmGenerator::convert_op<kExprI32UConvertSatF64, ValueType::kF64>,
+      &WasmGenerator::convert_op<kExprI64SConvertSatF32, ValueType::kF32>,
+      &WasmGenerator::convert_op<kExprI64UConvertSatF32, ValueType::kF32>,
+      &WasmGenerator::convert_op<kExprI64SConvertSatF64, ValueType::kF64>,
+      &WasmGenerator::convert_op<kExprI64UConvertSatF64, ValueType::kF64>,
 
       &WasmGenerator::block<ValueType::kI32>,
       &WasmGenerator::loop<ValueType::kI32>,
