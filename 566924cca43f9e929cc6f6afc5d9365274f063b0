@@ -49,6 +49,23 @@
     },
     {
       "key": {
+        "uuid": "2907fdf0_f5461587",
+        "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-05-19T09:55:20Z",
+      "side": 1,
+      "message": "nit: this could be extracted to cctest.h.",
+      "revId": "566924cca43f9e929cc6f6afc5d9365274f063b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98b0b0f4_2641ff77",
         "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
         "patchSetId": 3
