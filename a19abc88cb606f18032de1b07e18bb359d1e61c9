@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5ce23ef_d42ae91a",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2213,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-19T11:27:33Z",
+      "side": 1,
+      "message": "Here and elsewhere: I like the use of a constant but I don\u0027t like the order reversal. Target and receiver are the first inputs so it makes sense to keep that on the left of the addition. Also for the array index it makes sense to have the constant on the left and the loop variable on the right (0, 1, 2 + 0, 2 + 1, ...).",
+      "revId": "a19abc88cb606f18032de1b07e18bb359d1e61c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "574056cb_f6666330",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2624,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-19T11:27:33Z",
+      "side": 1,
+      "message": "kContextEffectAndControl",
+      "range": {
+        "startLine": 2624,
+        "startChar": 64,
+        "endLine": 2624,
+        "endChar": 65
+      },
+      "revId": "a19abc88cb606f18032de1b07e18bb359d1e61c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf238c7b_39981fb9",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-19T11:27:33Z",
+      "side": 1,
+      "message": "How about calling this arity_without_targets? I find that much clearer.",
+      "revId": "a19abc88cb606f18032de1b07e18bb359d1e61c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
