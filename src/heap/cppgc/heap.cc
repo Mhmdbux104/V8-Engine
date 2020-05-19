@@ -85,7 +85,7 @@ Heap::Heap(size_t custom_spaces)
     : raw_heap_(this, custom_spaces),
       page_backend_(std::make_unique<PageBackend>(&system_allocator_)),
       object_allocator_(&raw_heap_),
-      sweeper_(&raw_heap_),
+      sweeper_(&raw_heap_, nullptr, nullptr),
       stack_(std::make_unique<Stack>(v8::base::Stack::GetStackStart())),
       prefinalizer_handler_(std::make_unique<PreFinalizerHandler>()) {}
 
@@ -116,7 +116,7 @@ void Heap::CollectGarbage(GCConfig config) {
   marker_.reset();
   {
     NoGCScope no_gc(this);
-    sweeper_.Start(Sweeper::Config::kAtomic);
+    sweeper_.Start(config.sweep_type);
   }
 }
 

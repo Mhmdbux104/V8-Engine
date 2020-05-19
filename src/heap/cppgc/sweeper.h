@@ -9,6 +9,11 @@
 
 #include "src/base/macros.h"
 
+namespace v8 {
+class Platform;
+class TaskRunner;
+}  // namespace v8
+
 namespace cppgc {
 namespace internal {
 
@@ -18,7 +23,10 @@ class V8_EXPORT_PRIVATE Sweeper final {
  public:
   enum class Config { kAtomic, kIncrementalAndConcurrent };
 
-  explicit Sweeper(RawHeap*);
+  explicit Sweeper(
+      RawHeap* heap, v8::Platform* platform = nullptr,
+      const std::shared_ptr<v8::TaskRunner>& foreground_task_runner = {});
+
   ~Sweeper();
 
   Sweeper(const Sweeper&) = delete;
