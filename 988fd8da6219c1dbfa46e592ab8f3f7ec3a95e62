@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c032efe_6a3f0134",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2408,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-19T11:07:10Z",
+      "side": 1,
+      "message": "Note: this is wrong (should read `receiver_input_index`), but that doesn\u0027t matter for purposes of discussing the approach.",
+      "revId": "988fd8da6219c1dbfa46e592ab8f3f7ec3a95e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
