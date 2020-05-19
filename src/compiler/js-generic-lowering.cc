@@ -716,11 +716,11 @@ void JSGenericLowering::LowerJSConstruct(Node* node) {
         zone(), callable.descriptor(), stack_argument_count, flags);
     Node* maybe_feedback_vector = jsgraph()->HeapConstant(p.feedback().vector);
     Node* stub_code = jsgraph()->HeapConstant(callable.code());
-    Node* new_target = node->InputAt(arg_count + 1);
+    Node* new_target = node->InputAt(p.new_target_input_index());
     Node* stub_arity = jsgraph()->Int32Constant(arg_count);
     Node* slot = jsgraph()->Int32Constant(p.feedback().index());
     Node* receiver = jsgraph()->UndefinedConstant();
-    node->RemoveInput(arg_count + 1);  // Drop new target.
+    node->RemoveInput(p.new_target_input_index());  // Drop new target.
     // Register argument inputs are followed by stack argument inputs (such as
     // maybe_feedback_vector). Both are listed in ascending order. Note that
     // the receiver is implicitly placed on the stack and is thus inserted
@@ -740,9 +740,9 @@ void JSGenericLowering::LowerJSConstruct(Node* node) {
         zone(), callable.descriptor(), stack_argument_count, flags);
     Node* stub_code = jsgraph()->HeapConstant(callable.code());
     Node* stub_arity = jsgraph()->Int32Constant(arg_count);
-    Node* new_target = node->InputAt(arg_count + 1);
+    Node* new_target = node->InputAt(p.new_target_input_index());
     Node* receiver = jsgraph()->UndefinedConstant();
-    node->RemoveInput(arg_count + 1);  // Drop new target.
+    node->RemoveInput(p.new_target_input_index());  // Drop new target.
     node->InsertInput(zone(), 0, stub_code);
     node->InsertInput(zone(), 2, new_target);
     node->InsertInput(zone(), 3, stub_arity);
@@ -770,8 +770,8 @@ void JSGenericLowering::LowerJSConstructWithArrayLike(Node* node) {
         zone(), callable.descriptor(), stack_argument_count, flags);
     Node* stub_code = jsgraph()->HeapConstant(callable.code());
     Node* receiver = jsgraph()->UndefinedConstant();
-    Node* arguments_list = node->InputAt(1);
-    Node* new_target = node->InputAt(2);
+    Node* arguments_list = node->InputAt(p.argument_input_index(0));
+    Node* new_target = node->InputAt(p.new_target_input_index());
     Node* maybe_feedback_vector = jsgraph()->HeapConstant(p.feedback().vector);
     Node* slot = jsgraph()->Int32Constant(p.feedback().index());
 
@@ -796,8 +796,8 @@ void JSGenericLowering::LowerJSConstructWithArrayLike(Node* node) {
         zone(), callable.descriptor(), stack_argument_count, flags);
     Node* stub_code = jsgraph()->HeapConstant(callable.code());
     Node* receiver = jsgraph()->UndefinedConstant();
-    Node* arguments_list = node->InputAt(1);
-    Node* new_target = node->InputAt(2);
+    Node* arguments_list = node->InputAt(p.argument_input_index(0));
+    Node* new_target = node->InputAt(p.new_target_input_index());
     node->InsertInput(zone(), 0, stub_code);
     node->ReplaceInput(2, new_target);
     node->ReplaceInput(3, arguments_list);
@@ -809,8 +809,8 @@ void JSGenericLowering::LowerJSConstructWithArrayLike(Node* node) {
 void JSGenericLowering::LowerJSConstructWithSpread(Node* node) {
   ConstructParameters const& p = ConstructParametersOf(node->op());
   int const arg_count = p.arity_without_extra_args();
-  int const spread_index = arg_count;
-  int const new_target_index = arg_count + 1;
+  int const spread_index = p.argument_input_index_from_end(0);
+  int const new_target_index = p.new_target_input_index();
   CallDescriptor::Flags flags = FrameStateFlagForCall(node);
 
   static constexpr int kReceiver = 1;
@@ -925,6 +925,9 @@ void JSGenericLowering::LowerJSCallWithArrayLike(Node* node) {
   const int arg_count = p.arity_without_extra_args();
   CallDescriptor::Flags flags = FrameStateFlagForCall(node);
 
+  // TODO(jgruber): For consistency the arg_count should be 1 (the
+  // arguments_list).
+
   DCHECK_EQ(arg_count, 0);
   static constexpr int kReceiver = 1;
 
@@ -934,8 +937,8 @@ void JSGenericLowering::LowerJSCallWithArrayLike(Node* node) {
     auto call_descriptor = Linkage::GetStubCallDescriptor(
         zone(), callable.descriptor(), arg_count + kReceiver, flags);
     Node* stub_code = jsgraph()->HeapConstant(callable.code());
-    Node* receiver = node->InputAt(1);
-    Node* arguments_list = node->InputAt(2);
+    Node* receiver = node->InputAt(p.receiver_input_index());
+    Node* arguments_list = node->InputAt(p.argument_input_index(0));
     Node* maybe_feedback_vector = jsgraph()->HeapConstant(p.feedback().vector);
     Node* slot = jsgraph()->Int32Constant(p.feedback().index());
     node->InsertInput(zone(), 0, stub_code);
@@ -949,8 +952,8 @@ void JSGenericLowering::LowerJSCallWithArrayLike(Node* node) {
     auto call_descriptor = Linkage::GetStubCallDescriptor(
         zone(), callable.descriptor(), arg_count + kReceiver, flags);
     Node* stub_code = jsgraph()->HeapConstant(callable.code());
-    Node* receiver = node->InputAt(1);
-    Node* arguments_list = node->InputAt(2);
+    Node* receiver = node->InputAt(p.receiver_input_index());
+    Node* arguments_list = node->InputAt(p.argument_input_index(0));
     node->InsertInput(zone(), 0, stub_code);
     node->ReplaceInput(2, arguments_list);
     node->ReplaceInput(3, receiver);
@@ -961,7 +964,7 @@ void JSGenericLowering::LowerJSCallWithArrayLike(Node* node) {
 void JSGenericLowering::LowerJSCallWithSpread(Node* node) {
   CallParameters const& p = CallParametersOf(node->op());
   int const arg_count = p.arity_without_extra_args();
-  int const spread_index = arg_count + 1;
+  int const spread_index = p.argument_input_index_from_end(0);
   CallDescriptor::Flags flags = FrameStateFlagForCall(node);
 
   static constexpr int kTheSpread = 1;

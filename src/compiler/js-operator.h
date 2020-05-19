@@ -121,6 +121,21 @@ class ConstructParameters final {
     return static_cast<int>(arity_ - kTargetAndNewTarget);
   }
 
+  int target_input_index() const { return 0; }
+  int new_target_input_index() const { return arity() - 1; }
+  int argument_input_index(int i) const {
+    DCHECK_GE(i, 0);
+    static constexpr int kReceiver = 1;
+    return kReceiver + i;
+  }
+  // Returns the input index for the i'th-last argument (e.g.: i=0 means the
+  // last argument, i=1 the second-last argument).
+  int argument_input_index_from_end(int i) const {
+    DCHECK_GE(i, 0);
+    static constexpr int kReceiver = 1;
+    return kReceiver + arity_without_extra_args() - 1 - i;
+  }
+
   CallFrequency const& frequency() const { return frequency_; }
   FeedbackSource const& feedback() const { return feedback_; }
 
@@ -206,6 +221,19 @@ class CallParameters final {
   size_t arity() const { return ArityField::decode(bit_field_); }
   int arity_without_extra_args() const {
     return static_cast<int>(arity() - kTargetAndReceiver);
+  }
+
+  int target_input_index() const { return 0; }
+  int receiver_input_index() const { return 1; }
+  int argument_input_index(int i) const {
+    DCHECK_GE(i, 0);
+    return kTargetAndReceiver + i;
+  }
+  // Returns the input index for the i'th-last argument (e.g.: i=0 means the
+  // last argument, i=1 the second-last argument).
+  int argument_input_index_from_end(int i) const {
+    DCHECK_GE(i, 0);
+    return kTargetAndReceiver + arity_without_extra_args() - 1 - i;
   }
 
   CallFrequency const& frequency() const { return frequency_; }

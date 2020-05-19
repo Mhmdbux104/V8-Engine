@@ -2352,9 +2352,10 @@ Reduction JSCallReducer::ReduceBooleanConstructor(Node* node) {
   CallParameters const& p = CallParametersOf(node->op());
 
   // Replace the {node} with a proper {ToBoolean} operator.
-  Node* value = (p.arity_without_extra_args() == 0)
-                    ? jsgraph()->UndefinedConstant()
-                    : NodeProperties::GetValueInput(node, 2);
+  Node* value =
+      (p.arity_without_extra_args() == 0)
+          ? jsgraph()->UndefinedConstant()
+          : NodeProperties::GetValueInput(node, p.argument_input_index(0));
   value = graph()->NewNode(simplified()->ToBoolean(), value);
   ReplaceWithValue(node, value);
   return Replace(value);
@@ -2365,7 +2366,7 @@ Reduction JSCallReducer::ReduceObjectConstructor(Node* node) {
   DCHECK_EQ(IrOpcode::kJSCall, node->opcode());
   CallParameters const& p = CallParametersOf(node->op());
   if (p.arity_without_extra_args() < 1) return NoChange();
-  Node* value = NodeProperties::GetValueInput(node, 2);
+  Node* value = NodeProperties::GetValueInput(node, p.argument_input_index(0));
   Node* effect = NodeProperties::GetEffectInput(node);
 
   // We can fold away the Object(x) call if |x| is definitely not a primitive.
@@ -2395,16 +2396,20 @@ Reduction JSCallReducer::ReduceFunctionPrototypeApply(Node* node) {
   if (arity == 0) {
     // Neither thisArg nor argArray was provided.
     convert_mode = ConvertReceiverMode::kNullOrUndefined;
-    node->ReplaceInput(0, node->InputAt(1));
-    node->ReplaceInput(1, jsgraph()->UndefinedConstant());
+    node->ReplaceInput(p.target_input_index(),
+                       node->InputAt(p.receiver_input_index()));
+    node->ReplaceInput(p.receiver_input_index(),
+                       jsgraph()->UndefinedConstant());
   } else if (arity == 1) {
     // The argArray was not provided, just remove the {target}.
-    node->RemoveInput(0);
+    node->RemoveInput(p.target_input_index());
     --arity;
   } else {
-    Node* target = NodeProperties::GetValueInput(node, 1);
-    Node* this_argument = NodeProperties::GetValueInput(node, 2);
-    Node* arguments_list = NodeProperties::GetValueInput(node, 3);
+    Node* target = NodeProperties::GetValueInput(node, p.target_input_index());
+    Node* this_argument =
+        NodeProperties::GetValueInput(node, p.argument_input_index(0));
+    Node* arguments_list =
+        NodeProperties::GetValueInput(node, p.argument_input_index(1));
     Node* context = NodeProperties::GetContextInput(node);
     Node* frame_state = NodeProperties::GetFrameStateInput(node);
     Node* effect = NodeProperties::GetEffectInput(node);
@@ -2415,10 +2420,10 @@ Reduction JSCallReducer::ReduceFunctionPrototypeApply(Node* node) {
     if (!NodeProperties::CanBeNullOrUndefined(broker(), arguments_list,
                                               effect)) {
       // Massage the value inputs appropriately.
-      node->ReplaceInput(0, target);
-      node->ReplaceInput(1, this_argument);
-      node->ReplaceInput(2, arguments_list);
-      while (arity-- > 1) node->RemoveInput(3);
+      node->ReplaceInput(p.target_input_index(), target);
+      node->ReplaceInput(p.receiver_input_index(), this_argument);
+      node->ReplaceInput(p.argument_input_index(0), arguments_list);
+      while (arity-- > 1) node->RemoveInput(p.argument_input_index(1));
 
       // Morph the {node} to a {JSCallWithArrayLike}.
       NodeProperties::ChangeOp(
