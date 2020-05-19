@@ -284,6 +284,24 @@
     },
     {
       "key": {
+        "uuid": "df2c7cb3_16864214",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-19T14:24:52Z",
+      "side": 1,
+      "message": "I tried this out today. The code is definitely prettier, but the code size increase is much larger for binary ops. With this CL Subtract is 424 bytes in release builds. I tried the unwound helper JSAnyToNumeric above and Subtract grew to 676 bytes. I also tried looping in JSAnyToNumeric and that helped, but it\u0027s still 512 bytes. Here is that version:\n\n  // Type switch on Number | BigInt.\n  macro ToNumberOrBigInt(implicit context: Context)(value: JSAny): never\n  labels Number(Number), BigInt(BigInt) {\n    let x: JSAny \u003d value;\n    while (true) {\n      typeswitch (x) {\n        case (n: Number): {\n          goto Number(n);\n        }\n        case (b: BigInt): {\n          goto BigInt(b);\n        }\n        case (o: JSAnyNotNumeric): {\n          x \u003d NonNumberToNumeric(o);\n        }\n      }\n    }\n    unreachable;\n  }\n\n  // Type switch on Smi | Float64 | BigInt.\n  macro ToSmiOrHeapNumberOrBigInt(implicit context: Context)(value: JSAny):\n  never labels Smi(Smi), HeapNumber(HeapNumber), BigInt(BigInt) {\n    let x: JSAny \u003d value;\n    while (true) {\n      typeswitch (x) {\n        case (s: Smi): {\n          goto Smi(s);\n        }\n        case (h: HeapNumber): {\n          goto HeapNumber(h);\n        }\n        case (b: BigInt): {\n          goto BigInt(b);\n        }\n        case (o: JSAnyNotNumeric): {\n          x \u003d NonNumberToNumeric(o);\n        }\n      }\n    }\n    unreachable;\n  }\n\n  // Unary type switch on Number | BigInt.\n  macro UnaryOp1(implicit context: Context)(value: JSAny): never\n  labels Number(Number), BigInt(BigInt) {\n    ToNumberOrBigInt(value) otherwise Number, BigInt;\n  }\n\n  macro UnaryOp2(implicit context: Context)(value: JSAny): never labels\n  Smi(Smi), HeapNumber(HeapNumber), BigInt(BigInt) {\n    ToSmiOrHeapNumberOrBigInt(value) otherwise Smi, HeapNumber, BigInt;\n  }\n\n  // Binary type switch on Number | BigInt.\n  macro BinaryOp1(implicit context: Context)(\n      left: JSAny, right: JSAny): never labels\n  Number(Number, Number), AtLeastOneBigInt(Numeric, Numeric) {\n    try {\n      ToNumberOrBigInt(left) otherwise LeftNumber, LeftBigInt;\n    } label LeftNumber(left: Number) {\n      try {\n        ToNumberOrBigInt(right) otherwise  RightNumber, RightBigInt;\n      } label RightNumber(right: Number) {\n        goto Number(left, right);\n      } label RightBigInt(right: BigInt) {\n        goto AtLeastOneBigInt(left, right);\n      }\n    } label LeftBigInt(left: BigInt) {\n      try {\n        ToNumberOrBigInt(right) otherwise RightConverted, RightConverted;\n      } label RightConverted(right: Numeric) {\n        goto AtLeastOneBigInt(left, right);\n      }\n    }\n  }\n\n  // Binary type switch on Smi | Float64 | BigInt.\n  macro BinaryOp2(implicit context: Context)(left: JSAny, right: JSAny):\n      never labels Smi(Smi, Smi), Float64(float64, float64),\n      AtLeastOneBigInt(Numeric, Numeric) {\n    try {\n      ToSmiOrHeapNumberOrBigInt(left) otherwise LeftSmi, LeftHeapNumber, LeftBigInt;\n    } label LeftSmi(left: Smi) {\n      try {\n        ToSmiOrHeapNumberOrBigInt(right) otherwise RightSmi, RightHeapNumber, RightBigInt;\n      } label RightSmi(right: Smi) {\n        goto Smi(left, right);\n      } label RightHeapNumber(right: HeapNumber) {\n        goto Float64(SmiToFloat64(left), Convert\u003cfloat64\u003e(right));\n      } label RightBigInt(right: BigInt) {\n        goto AtLeastOneBigInt(left, right);\n      }\n    } label LeftHeapNumber(left: HeapNumber) {\n      try {\n        ToSmiOrHeapNumberOrBigInt(right) otherwise RightSmi, RightHeapNumber, RightBigInt;\n      } label RightSmi(right: Smi) {\n        goto Float64(Convert\u003cfloat64\u003e(left), SmiToFloat64(right));\n      } label RightHeapNumber(right: HeapNumber) {\n        goto Float64(Convert\u003cfloat64\u003e(left), Convert\u003cfloat64\u003e(right));\n      } label RightBigInt(right: BigInt) {\n        goto AtLeastOneBigInt(left, right);\n      }\n    } label LeftBigInt(left: BigInt) {\n      try {\n        ToSmiOrHeapNumberOrBigInt(right) otherwise RightConverted, RightConverted, RightConverted;\n      } label RightConverted(right: Numeric) {\n        goto AtLeastOneBigInt(left, right);\n      }\n    }\n  }\n\nI think for now I\u0027ll leave this as-is.",
+      "parentUuid": "8cda709e_187802f6",
+      "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99be9267_976b7f40",
         "filename": "src/builtins/number.tq",
         "patchSetId": 27
