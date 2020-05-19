@@ -729,8 +729,19 @@ VisitResult ImplementationVisitor::Visit(LogicalAndExpression* expr) {
   VisitResult true_result;
   {
     StackScope true_block_scope(this);
+    VisitResult right_result = Visit(expr->right);
+    if (left_result.bitfield_accessed_from() != nullptr &&
+        right_result.bitfield_accessed_from() != nullptr &&
+        left_result.bitfield_accessed_from()->value ==
+            right_result.bitfield_accessed_from()->value &&
+        left_result.type() == TypeOracle::GetBoolType() &&
+        right_result.type() == TypeOracle::GetBoolType()) {
+      Lint(
+          "Please use & rather than && when checking multiple bitfield "
+          "values, to avoid complexity in generated code.");
+    }
     true_result = true_block_scope.Yield(
-        GenerateImplicitConvert(TypeOracle::GetBoolType(), Visit(expr->right)));
+        GenerateImplicitConvert(TypeOracle::GetBoolType(), right_result));
   }
   assembler().Goto(done_block);
 
@@ -823,6 +834,18 @@ VisitResult ImplementationVisitor::GetBuiltinCode(Builtin* builtin) {
 VisitResult ImplementationVisitor::Visit(LocationExpression* expr) {
   StackScope scope(this);
   return scope.Yield(GenerateFetchFromLocation(GetLocationReference(expr)));
+}
+
+VisitResult ImplementationVisitor::Visit(FieldAccessExpression* expr) {
+  StackScope scope(this);
+  LocationReference location = GetLocationReference(expr);
+  VisitResult result = GenerateFetchFromLocation(location);
+  if (location.IsBitFieldAccess()) {
+    if (auto* identifier = IdentifierExpression::DynamicCast(expr->object)) {
+      result.set_bitfield_accessed_from(identifier->name);
+    }
+  }
+  return scope.Yield(result);
 }
 
 const Type* ImplementationVisitor::Visit(GotoStatement* stmt) {
@@ -1874,7 +1897,7 @@ const Type* ImplementationVisitor::GetCommonType(const Type* left,
 
 VisitResult ImplementationVisitor::GenerateCopy(const VisitResult& to_copy) {
   if (to_copy.IsOnStack()) {
-    return VisitResult(to_copy.type(),
+    return VisitResult(to_copy,
                        assembler().Peek(to_copy.stack_range(), to_copy.type()));
   }
   return to_copy;
@@ -2674,8 +2697,22 @@ VisitResult ImplementationVisitor::Visit(CallExpression* expr,
       LanguageServerData::AddDefinition(expr->callee->name->pos,
                                         callable->IdentifierPosition());
     }
-    return scope.Yield(
-        GenerateCall(name, arguments, specialization_types, is_tailcall));
+    VisitResult result =
+        GenerateCall(name, arguments, specialization_types, is_tailcall);
+    if (expr->callee->name->value == "!" && arguments.parameters.size() == 1) {
+      result.set_bitfield_accessed_from(
+          arguments.parameters[0].bitfield_accessed_from());
+    }
+    if (expr->callee->name->value == "==" && arguments.parameters.size() == 2) {
+      if (arguments.parameters[0].type()->IsConstexpr()) {
+        result.set_bitfield_accessed_from(
+            arguments.parameters[1].bitfield_accessed_from());
+      } else if (arguments.parameters[1].type()->IsConstexpr()) {
+        result.set_bitfield_accessed_from(
+            arguments.parameters[0].bitfield_accessed_from());
+      }
+    }
+    return scope.Yield(result);
   }
 }
 

@@ -757,6 +757,12 @@ class VisitResult {
       : type_(type), stack_range_(stack_range) {
     DCHECK(!type->IsConstexpr());
   }
+  VisitResult(const VisitResult& other, StackRange stack_range)
+      : type_(other.type()),
+        stack_range_(stack_range),
+        bitfield_accessed_from_(other.bitfield_accessed_from()) {
+    DCHECK(!type()->IsConstexpr());
+  }
   const Type* type() const { return type_; }
   const std::string& constexpr_value() const { return *constexpr_value_; }
   const StackRange& stack_range() const { return *stack_range_; }
@@ -767,10 +773,24 @@ class VisitResult {
            stack_range_ == other.stack_range_;
   }
 
+  const Identifier* bitfield_accessed_from() const {
+    return bitfield_accessed_from_;
+  }
+  void set_bitfield_accessed_from(const Identifier* source) {
+    bitfield_accessed_from_ = source;
+  }
+
  private:
   const Type* type_ = nullptr;
   base::Optional<std::string> constexpr_value_;
   base::Optional<StackRange> stack_range_;
+
+  // Just for allowing us to emit warnings. If bitfield_accessed_from is
+  // non-null, then it indicates that this VisitResult represents an expression
+  // whose value is based on loading a bitfield from the bitfield struct
+  // represented by this Identifier, as well as possibly inverting it or
+  // checking whether it is equal to a constant.
+  const Identifier* bitfield_accessed_from_ = nullptr;
 };
 
 VisitResult ProjectStructField(VisitResult structure,

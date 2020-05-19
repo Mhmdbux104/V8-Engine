@@ -498,6 +498,7 @@ class ImplementationVisitor {
   VisitResult GetBuiltinCode(Builtin* builtin);
 
   VisitResult Visit(LocationExpression* expr);
+  VisitResult Visit(FieldAccessExpression* expr);
 
   void VisitAllDeclarables();
   void Visit(Declarable* delarable);
@@ -611,8 +612,8 @@ class ImplementationVisitor {
       visitor_->assembler().DeleteRange(
           StackRange{base_, result.stack_range().begin()});
       base_ = visitor_->assembler().CurrentStack().AboveTop();
-      return VisitResult(result.type(), visitor_->assembler().TopRange(
-                                            result.stack_range().Size()));
+      return VisitResult(
+          result, visitor_->assembler().TopRange(result.stack_range().Size()));
     }
 
     void Close() {
