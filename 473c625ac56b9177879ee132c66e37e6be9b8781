@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a42575b_ce6ae486",
+        "filename": "test/mjsunit/wasm/typed-funcref.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-19T12:53:17Z",
+      "side": 1,
+      "message": "Super tiny nit: \"id\" sounds like a misleading name, because it does not describe the purpose of this function here. I think \"foo\" describes the purpose of this function here quite well.",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "473c625ac56b9177879ee132c66e37e6be9b8781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c1a238d_e7e7242c",
+        "filename": "test/mjsunit/wasm/typed-funcref.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-19T12:53:17Z",
+      "side": 1,
+      "message": "You can use \"print(arguments.callee.name);\" here.",
+      "revId": "473c625ac56b9177879ee132c66e37e6be9b8781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
