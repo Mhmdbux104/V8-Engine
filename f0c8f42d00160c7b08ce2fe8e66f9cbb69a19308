@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11a0e289_43ed5ece",
+        "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-19T14:32:55Z",
+      "side": 1,
+      "message": "in access-info.cc we are checking this. In the test it fails.\nWould the map being stable be expected?",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 31
+      },
+      "revId": "f0c8f42d00160c7b08ce2fe8e66f9cbb69a19308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3a6a070_459ca2b0",
+        "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-19T14:32:55Z",
+      "side": 1,
+      "message": "Generalized it so that both tests can use it",
+      "range": {
+        "startLine": 100,
+        "startChar": 45,
+        "endLine": 100,
+        "endChar": 67
+      },
+      "revId": "f0c8f42d00160c7b08ce2fe8e66f9cbb69a19308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
