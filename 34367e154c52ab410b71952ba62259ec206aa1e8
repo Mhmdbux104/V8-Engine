@@ -52,6 +52,24 @@
       "revId": "34367e154c52ab410b71952ba62259ec206aa1e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25910c50_f92fb972",
+        "filename": "src/heap/memory-measurement.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1177549
+      },
+      "writtenOn": "2020-05-19T12:56:17Z",
+      "side": 1,
+      "message": "You could use MOCK_TIME to bound the delay and verify that it\u0027s variable over a few invocations? \n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/master:src/aosp/external/libchrome/base/test/scoped_task_environment.h;l\u003d76?q\u003dScopedTaskEnvironment",
+      "parentUuid": "50429241_b15330c3",
+      "revId": "34367e154c52ab410b71952ba62259ec206aa1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
