@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3e4271be_84b7c3ef",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4841,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-19T06:54:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ba29f88_cf3f4034",
+      "revId": "322649512c4ff8c67000c80a48fc77788e8ff983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "576bdf86_ab5297be",
         "filename": "src/compiler/js-generic-lowering.cc",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-05-15T11:07:19Z",
       "side": 1,
       "message": "Let\u0027s at least understand this before landing. I think Benedikt might know.",
+      "revId": "322649512c4ff8c67000c80a48fc77788e8ff983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7655e2b_e804c244",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-19T06:54:29Z",
+      "side": 1,
+      "message": "It\u0027s the target and new_target. I\u0027d like to document/clean this up in a follow-up (working on that right now). From what I\u0027ve seen, we always add +2 when creating ConstructParameters, and always subtract 2 when using ConstructParameters. If so we should consider scrapping the magic 2 completely...",
+      "parentUuid": "576bdf86_ab5297be",
       "revId": "322649512c4ff8c67000c80a48fc77788e8ff983",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1ff10140_a2554bbd",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-19T06:54:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8025e5bb_6c16003b",
+      "revId": "322649512c4ff8c67000c80a48fc77788e8ff983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a5084ab_9fac87c2",
         "filename": "src/compiler/js-operator.h",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "322649512c4ff8c67000c80a48fc77788e8ff983",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80822da3_6553f132",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-19T06:54:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a5084ab_9fac87c2",
+      "revId": "322649512c4ff8c67000c80a48fc77788e8ff983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
