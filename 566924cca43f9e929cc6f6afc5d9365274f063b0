@@ -83,6 +83,24 @@
     },
     {
       "key": {
+        "uuid": "4b6bd0c1_7bb22dbd",
+        "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-19T10:17:09Z",
+      "side": 1,
+      "message": "From what I can see, if we have up to 8 elements we would do a linear search (https://cs.chromium.org/chromium/src/v8/src/objects/fixed-array-inl.h?l\u003d298\u0026rcl\u003dd0f8881c8d92128bc8d59f4641afff8ff8c99f5a).\n\nDo we want to trigger the binary search?",
+      "parentUuid": "98b0b0f4_2641ff77",
+      "revId": "566924cca43f9e929cc6f6afc5d9365274f063b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e06c90e8_f1dfcb79",
         "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
         "patchSetId": 3
@@ -115,6 +133,24 @@
       "revId": "566924cca43f9e929cc6f6afc5d9365274f063b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58f2c6b5_46cbe5cf",
+        "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-19T10:17:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f48f9f0_010d89fb",
+      "revId": "566924cca43f9e929cc6f6afc5d9365274f063b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -162,6 +198,30 @@
       "revId": "566924cca43f9e929cc6f6afc5d9365274f063b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d728435_299f3602",
+        "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-19T10:17:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "092a2770_c2f73457",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 5
+      },
+      "revId": "566924cca43f9e929cc6f6afc5d9365274f063b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
