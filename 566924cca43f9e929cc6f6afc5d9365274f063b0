@@ -25,6 +25,64 @@
     },
     {
       "key": {
+        "uuid": "6876b56f_9151136c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-19T09:51:44Z",
+      "side": 1,
+      "message": "We have v8:7790 for concurrent TF in general.",
+      "parentUuid": "764be79b_31ef4ccf",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 6
+      },
+      "revId": "566924cca43f9e929cc6f6afc5d9365274f063b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98b0b0f4_2641ff77",
+        "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-19T09:51:44Z",
+      "side": 1,
+      "message": "The search implementation has two modes, linear and binary. If I remember correctly, we concluded that the binary mode is unsafe for being used in the background. So depending on what the main thread does at the same time, we should expect TSAN errors for this.",
+      "revId": "566924cca43f9e929cc6f6afc5d9365274f063b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e06c90e8_f1dfcb79",
+        "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-19T09:51:44Z",
+      "side": 1,
+      "message": "This isn\u0027t safe to call from a background thread. In general we can\u0027t call anything that might allocate, and there are no plans to change that.",
+      "revId": "566924cca43f9e929cc6f6afc5d9365274f063b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1111fbbe_a923a694",
         "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
         "patchSetId": 3
@@ -42,6 +100,47 @@
         "endLine": 99,
         "endChar": 5
       },
+      "revId": "566924cca43f9e929cc6f6afc5d9365274f063b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "092a2770_c2f73457",
+        "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-19T09:51:44Z",
+      "side": 1,
+      "message": "No.",
+      "parentUuid": "1111fbbe_a923a694",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 5
+      },
+      "revId": "566924cca43f9e929cc6f6afc5d9365274f063b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9c4da01_0cab21cc",
+        "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-19T09:51:44Z",
+      "side": 1,
+      "message": "We might want to do more here than just garbage collection, such as run JS code that changes the object in question. Maybe the goal should be to trigger the TSAN errors regarding Search mentioned above?",
       "revId": "566924cca43f9e929cc6f6afc5d9365274f063b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
