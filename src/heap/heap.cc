@@ -2069,9 +2069,6 @@ size_t Heap::PerformGarbageCollection(
   base::Optional<SafepointScope> optional_safepoint_scope;
   if (FLAG_local_heaps) {
     optional_safepoint_scope.emplace(this);
-    // Fill and reset all LABs
-    safepoint()->IterateLocalHeaps(
-        [](LocalHeap* local_heap) { local_heap->FreeLinearAllocationArea(); });
   }
 #ifdef VERIFY_HEAP
   if (FLAG_verify_heap) {

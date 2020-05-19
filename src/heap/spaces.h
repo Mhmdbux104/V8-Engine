@@ -629,6 +629,7 @@ class Page : public MemoryChunk {
   size_t ShrinkToHighWaterMark();
 
   V8_EXPORT_PRIVATE void CreateBlackArea(Address start, Address end);
+  V8_EXPORT_PRIVATE void CreateBlackAreaBackground(Address start, Address end);
   void DestroyBlackArea(Address start, Address end);
 
   void InitializeFreeListCategories();
@@ -1273,6 +1274,8 @@ class LocalAllocationBuffer {
   // Close a LAB, effectively invalidating it. Returns the unused area.
   V8_EXPORT_PRIVATE LinearAllocationArea CloseAndMakeIterable();
   void MakeIterable();
+  void MarkBlack();
+  void Unmark();
 
  private:
   V8_EXPORT_PRIVATE LocalAllocationBuffer(
