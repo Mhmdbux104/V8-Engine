@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1b19e77_4adabcc4",
+        "filename": "src/compiler/backend/arm/instruction-selector-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-05-19T12:58:05Z",
+      "side": 1,
+      "message": "This is not a nice way to write this. I wanted to write something along the lines:\nfor (PushParameter input : (... \u003d\u003d ... ? *arguments : base::Reversed(*arguments))) { ... }\n\nBut *arguments and base::Reversed(*arguments) don\u0027t have the same type. Do you know any nice way to write this?",
+      "range": {
+        "startLine": 1653,
+        "startChar": 0,
+        "endLine": 1668,
+        "endChar": 6
+      },
+      "revId": "ef2eae9b0d9fb434e7472ee9a9f98af2c6324f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
