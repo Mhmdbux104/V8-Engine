@@ -1820,6 +1820,10 @@ void InstructionSelector::VisitFloat64Ieee754Unop(Node* node,
       ->MarkAsCall();
 }
 
+void InstructionSelector::EmitPushParameter(Node* node, PushParameter input) {
+  UNREACHABLE();
+}
+
 void InstructionSelector::EmitPrepareArguments(
     ZoneVector<PushParameter>* arguments, const CallDescriptor* call_descriptor,
     Node* node) {
@@ -1837,33 +1841,66 @@ void InstructionSelector::EmitPrepareArguments(
     // TODO(titzer): it would be better to bump the sp here only
     //               and emit paired stores with increment for non c frames.
     Emit(kArm64Claim, g.NoOutput(), g.TempImmediate(claim_count));
+  }
 
+#ifdef V8_REVERSE_JSARGS
+  if (call_descriptor->kind() == CallDescriptor::kCallJSFunction ||
+      call_descriptor->kind() == CallDescriptor::kCallJSCodeObject) {
+    int i = 0;
+    while (i < slot) {
+      PushParameter input0 = (*arguments)[i];
+      PushParameter input1 =
+          i < slot - 1 ? (*arguments)[i + 1] : PushParameter();
+      // Emit a poke-pair if consecutive parameters have the same type.
+      // TODO(arm): Support consecutive Simd128 parameters.
+      if (input0.node != nullptr && input1.node != nullptr &&
+          input0.location.GetType() == input1.location.GetType()) {
+        Emit(kArm64PokePair, g.NoOutput(), g.UseRegister(input1.node),
+             g.UseRegister(input0.node), g.TempImmediate(i));
+        i += 2;
+      } else if (input0.node != nullptr) {
+        Emit(kArm64Poke, g.NoOutput(), g.UseRegister(input0.node),
+             g.TempImmediate(i));
+        i++;
+      } else {
+        // Skip any alignment holes in pushed nodes.
+        i++;
+      }
+    }
     if (needs_padding) {
       Emit(kArm64Poke, g.NoOutput(), g.UseImmediate(0),
            g.TempImmediate(claim_count - 1));
     }
-  }
-
-  // Poke the arguments into the stack.
-  while (slot >= 0) {
-    PushParameter input0 = (*arguments)[slot];
-    PushParameter input1 = slot > 0 ? (*arguments)[slot - 1] : PushParameter();
-    // Emit a poke-pair if consecutive parameters have the same type.
-    // TODO(arm): Support consecutive Simd128 parameters.
-    if (input0.node != nullptr && input1.node != nullptr &&
-        input0.location.GetType() == input1.location.GetType()) {
-      Emit(kArm64PokePair, g.NoOutput(), g.UseRegister(input0.node),
-           g.UseRegister(input1.node), g.TempImmediate(slot));
-      slot -= 2;
-    } else if (input0.node != nullptr) {
-      Emit(kArm64Poke, g.NoOutput(), g.UseRegister(input0.node),
-           g.TempImmediate(slot));
-      slot--;
-    } else {
-      // Skip any alignment holes in pushed nodes.
-      slot--;
+  } else {
+#endif
+    if (needs_padding) {
+      Emit(kArm64Poke, g.NoOutput(), g.UseImmediate(0),
+           g.TempImmediate(claim_count - 1));
     }
+    // Poke the arguments into the stack.
+    while (slot >= 0) {
+      PushParameter input0 = (*arguments)[slot];
+      PushParameter input1 =
+          slot > 0 ? (*arguments)[slot - 1] : PushParameter();
+      // Emit a poke-pair if consecutive parameters have the same type.
+      // TODO(arm): Support consecutive Simd128 parameters.
+      if (input0.node != nullptr && input1.node != nullptr &&
+          input0.location.GetType() == input1.location.GetType()) {
+        Emit(kArm64PokePair, g.NoOutput(), g.UseRegister(input0.node),
+             g.UseRegister(input1.node), g.TempImmediate(slot));
+        slot -= 2;
+      } else if (input0.node != nullptr) {
+        Emit(kArm64Poke, g.NoOutput(), g.UseRegister(input0.node),
+             g.TempImmediate(slot));
+        slot--;
+      } else {
+        // Skip any alignment holes in pushed nodes.
+        slot--;
+      }
+    }
+#ifdef V8_REVERSE_JSARGS
   }
+#endif
 }
 
 void InstructionSelector::EmitPrepareResults(

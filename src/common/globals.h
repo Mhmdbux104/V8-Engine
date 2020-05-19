@@ -1626,6 +1626,8 @@ enum IcCheckType { ELEMENT, PROPERTY };
 // Helper stubs can be called in different ways depending on where the target
 // code is located and how the call sequence is expected to look like:
 //  - CodeObject: Call on-heap {Code} object via {RelocInfo::CODE_TARGET}.
+//  - JSCodeObject: The same as CodeObject, but the arguments are in the
+//    same order as a JS stack frame.
 //  - WasmRuntimeStub: Call native {WasmCode} stub via
 //    {RelocInfo::WASM_STUB_CALL}.
 //  - BuiltinPointer: Call a builtin based on a builtin pointer with dynamic
@@ -1633,6 +1635,7 @@ enum IcCheckType { ELEMENT, PROPERTY };
 //    without going through the on-heap Code trampoline.
 enum class StubCallMode {
   kCallCodeObject,
+  kCallJSCodeObject,
   kCallWasmRuntimeStub,
   kCallBuiltinPointer,
 };

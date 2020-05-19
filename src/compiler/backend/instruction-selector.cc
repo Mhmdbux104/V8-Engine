@@ -922,6 +922,7 @@ void InstructionSelector::InitializeCallBuffer(Node* call, CallBuffer* buffer,
   bool call_use_fixed_target_reg = (flags & kCallFixedTargetRegister) != 0;
   switch (buffer->descriptor->kind()) {
     case CallDescriptor::kCallCodeObject:
+    case CallDescriptor::kCallJSCodeObject:
       // TODO(jgruber, v8:7449): The below is a hack to support tail-calls from
       // JS-linkage callers with a register code target. The problem is that the
       // code target register may be clobbered before the final jmp by
@@ -2819,6 +2820,7 @@ void InstructionSelector::VisitCall(Node* node, BasicBlock* handler) {
       break;
     }
     case CallDescriptor::kCallCodeObject:
+    case CallDescriptor::kCallJSCodeObject:
       opcode = kArchCallCodeObject | MiscField::encode(flags);
       break;
     case CallDescriptor::kCallJSFunction:
@@ -2895,6 +2897,7 @@ void InstructionSelector::VisitTailCall(Node* node) {
   } else {
     switch (call_descriptor->kind()) {
       case CallDescriptor::kCallCodeObject:
+      case CallDescriptor::kCallJSCodeObject:
         opcode = kArchTailCallCodeObject;
         break;
       case CallDescriptor::kCallAddress:

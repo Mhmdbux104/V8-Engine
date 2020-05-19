@@ -1621,6 +1621,13 @@ void InstructionSelector::VisitFloat64Ieee754Unop(Node* node,
       ->MarkAsCall();
 }
 
+void InstructionSelector::EmitPushParameter(Node* node, PushParameter input) {
+  ArmOperandGenerator g(this);
+  // Skip any alignment holes in pushed nodes.
+  if (input.node == nullptr) return;
+  Emit(kArmPush, g.NoOutput(), g.UseRegister(input.node));
+}
+
 void InstructionSelector::EmitPrepareArguments(
     ZoneVector<PushParameter>* arguments, const CallDescriptor* call_descriptor,
     Node* node) {
@@ -1643,11 +1650,22 @@ void InstructionSelector::EmitPrepareArguments(
     }
   } else {
     // Push any stack arguments.
-    for (PushParameter input : base::Reversed(*arguments)) {
-      // Skip any alignment holes in pushed nodes.
-      if (input.node == nullptr) continue;
-      Emit(kArmPush, g.NoOutput(), g.UseRegister(input.node));
+#ifdef V8_REVERSE_JSARGS
+    if (call_descriptor->kind() == CallDescriptor::kCallJSFunction ||
+        call_descriptor->kind() == CallDescriptor::kCallJSCodeObject) {
+      for (PushParameter input : *arguments) {
+        EmitPushParameter(node, input);
+      }
+    } else {
+      for (PushParameter input : base::Reversed(*arguments)) {
+        EmitPushParameter(node, input);
+      }
     }
+#else
+    for (PushParameter input : base::Reversed(*arguments)) {
+      EmitPushParameter(node, input);
+    }
+#endif
   }
 }
 

@@ -197,6 +197,7 @@ class V8_EXPORT_PRIVATE CallDescriptor final
   // Describes the kind of this call, which determines the target.
   enum Kind {
     kCallCodeObject,         // target is a Code object
+    kCallJSCodeObject,       // target is a Code object with JS stack order
     kCallJSFunction,         // target is a JSFunction object
     kCallAddress,            // target is a machine pointer
     kCallWasmCapiFunction,   // target is a Wasm C API function

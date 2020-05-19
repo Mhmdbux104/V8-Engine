@@ -1181,6 +1181,40 @@ void InstructionSelector::VisitFloat64Ieee754Unop(Node* node,
       ->MarkAsCall();
 }
 
+void InstructionSelector::EmitPushParameter(Node* node, PushParameter input) {
+  IA32OperandGenerator g(this);
+  int effect_level = GetEffectLevel(node);
+  // Skip any alignment holes in pushed nodes.
+  if (input.node == nullptr) return;
+  if (g.CanBeMemoryOperand(kIA32Push, node, input.node, effect_level)) {
+    InstructionOperand outputs[1];
+    InstructionOperand inputs[4];
+    size_t input_count = 0;
+    InstructionCode opcode = kIA32Push;
+    AddressingMode mode =
+        g.GetEffectiveAddressMemoryOperand(input.node, inputs, &input_count);
+    opcode |= AddressingModeField::encode(mode);
+    Emit(opcode, 0, outputs, input_count, inputs);
+  } else {
+    InstructionOperand value =
+        g.CanBeImmediate(input.node)
+            ? g.UseImmediate(input.node)
+            : IsSupported(ATOM) ||
+                      sequence()->IsFP(GetVirtualRegister(input.node))
+                  ? g.UseRegister(input.node)
+                  : g.Use(input.node);
+    if (input.location.GetType() == MachineType::Float32()) {
+      Emit(kIA32PushFloat32, g.NoOutput(), value);
+    } else if (input.location.GetType() == MachineType::Float64()) {
+      Emit(kIA32PushFloat64, g.NoOutput(), value);
+    } else if (input.location.GetType() == MachineType::Simd128()) {
+      Emit(kIA32PushSimd128, g.NoOutput(), value);
+    } else {
+      Emit(kIA32Push, g.NoOutput(), value);
+    }
+  }
+}
+
 void InstructionSelector::EmitPrepareArguments(
     ZoneVector<PushParameter>* arguments, const CallDescriptor* call_descriptor,
     Node* node) {
@@ -1207,38 +1241,22 @@ void InstructionSelector::EmitPrepareArguments(
     }
   } else {
     // Push any stack arguments.
-    int effect_level = GetEffectLevel(node);
-    for (PushParameter input : base::Reversed(*arguments)) {
-      // Skip any alignment holes in pushed nodes.
-      if (input.node == nullptr) continue;
-      if (g.CanBeMemoryOperand(kIA32Push, node, input.node, effect_level)) {
-        InstructionOperand outputs[1];
-        InstructionOperand inputs[4];
-        size_t input_count = 0;
-        InstructionCode opcode = kIA32Push;
-        AddressingMode mode = g.GetEffectiveAddressMemoryOperand(
-            input.node, inputs, &input_count);
-        opcode |= AddressingModeField::encode(mode);
-        Emit(opcode, 0, outputs, input_count, inputs);
-      } else {
-        InstructionOperand value =
-            g.CanBeImmediate(input.node)
-                ? g.UseImmediate(input.node)
-                : IsSupported(ATOM) ||
-                          sequence()->IsFP(GetVirtualRegister(input.node))
-                      ? g.UseRegister(input.node)
-                      : g.Use(input.node);
-        if (input.location.GetType() == MachineType::Float32()) {
-          Emit(kIA32PushFloat32, g.NoOutput(), value);
-        } else if (input.location.GetType() == MachineType::Float64()) {
-          Emit(kIA32PushFloat64, g.NoOutput(), value);
-        } else if (input.location.GetType() == MachineType::Simd128()) {
-          Emit(kIA32PushSimd128, g.NoOutput(), value);
-        } else {
-          Emit(kIA32Push, g.NoOutput(), value);
-        }
+#ifdef V8_REVERSE_JSARGS
+    if (call_descriptor->kind() == CallDescriptor::kCallJSFunction ||
+        call_descriptor->kind() == CallDescriptor::kCallJSCodeObject) {
+      for (PushParameter input : *arguments) {
+        EmitPushParameter(node, input);
+      }
+    } else {
+      for (PushParameter input : base::Reversed(*arguments)) {
+        EmitPushParameter(node, input);
       }
     }
+#else
+    for (PushParameter input : base::Reversed(*arguments)) {
+      EmitPushParameter(node, input);
+    }
+#endif
   }
 }
 
