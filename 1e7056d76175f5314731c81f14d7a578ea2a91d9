@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3deb1b65_8f3def9c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-19T12:36:32Z",
+      "side": 1,
+      "message": "Maybe we should not encode this condition into the insert_position parameter, but use a separate flag for it, like the DecodeLocalsMode we had before.",
+      "range": {
+        "startLine": 963,
+        "startChar": 8,
+        "endLine": 963,
+        "endChar": 27
+      },
+      "revId": "1e7056d76175f5314731c81f14d7a578ea2a91d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcdb7968_1d99227f",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-19T12:36:32Z",
+      "side": 1,
+      "message": "Do you mean \"this function\"?",
+      "range": {
+        "startLine": 964,
+        "startChar": 48,
+        "endLine": 964,
+        "endChar": 53
+      },
+      "revId": "1e7056d76175f5314731c81f14d7a578ea2a91d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d31d0a45_551c4347",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-19T12:36:32Z",
+      "side": 1,
+      "message": "validity",
+      "range": {
+        "startLine": 965,
+        "startChar": 5,
+        "endLine": 965,
+        "endChar": 14
+      },
+      "revId": "1e7056d76175f5314731c81f14d7a578ea2a91d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcca3190_035fe3c7",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-19T12:36:32Z",
+      "side": 1,
+      "message": "Maybe determine, or calculate the length?",
+      "range": {
+        "startLine": 965,
+        "startChar": 18,
+        "endLine": 965,
+        "endChar": 26
+      },
+      "revId": "1e7056d76175f5314731c81f14d7a578ea2a91d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40a0cace_b1bab2e4",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-19T12:36:32Z",
+      "side": 1,
+      "message": "Do you mean the other way around? You need to add the type_list into the local_types_?\n\nI guess we should add periods \".\" at the end of comments.",
+      "revId": "1e7056d76175f5314731c81f14d7a578ea2a91d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9261ce5_d3e1a501",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-19T12:36:32Z",
+      "side": 1,
+      "message": "Is it possible that decoder.local_types_ \u003d\u003d 0? Would that mean below that we would not insert the locals?",
+      "range": {
+        "startLine": 31,
+        "startChar": 44,
+        "endLine": 31,
+        "endChar": 72
+      },
+      "revId": "1e7056d76175f5314731c81f14d7a578ea2a91d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
