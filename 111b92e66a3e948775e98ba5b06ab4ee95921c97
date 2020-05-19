@@ -371,6 +371,24 @@
       "revId": "111b92e66a3e948775e98ba5b06ab4ee95921c97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "022f73a7_fc928dc7",
+        "filename": "test/unittests/compiler/machine-operator-reducer-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-19T18:00:10Z",
+      "side": 1,
+      "message": "Very clever, thanks for the explanation! I\u0027ve added a test. The new test also uncovered a bug in Torque\u0027s number literal formatting, so I\u0027ve included a fix for that too.",
+      "parentUuid": "320e70f0_33eed21d",
+      "revId": "111b92e66a3e948775e98ba5b06ab4ee95921c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
