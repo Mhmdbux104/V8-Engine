@@ -178,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "f586827e_2a773dfa",
+        "filename": "src/builtins/conversion.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-19T06:01:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e55403de_4a5395f8",
+      "revId": "9ec97fb535810b251f21a134e3b348b58473a59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afda4ef6_23033005",
         "filename": "src/builtins/conversion.tq",
         "patchSetId": 5
@@ -856,6 +874,24 @@
       "revId": "9ec97fb535810b251f21a134e3b348b58473a59f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "124fc675_fc6d52bf",
+        "filename": "src/builtins/conversion.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-19T06:01:12Z",
+      "side": 1,
+      "message": "I meant to change\n\n const exoticToPrimitive: JSAny \u003d\n        TryGetExoticToPrimitive(input) otherwise OrdinaryToPrimitive;\n\nto\n\n const exoticToPrimitive: JSAny \u003d\n        TryGetExoticToPrimitive(input) otherwise return OrdinaryToPrimitive(...);\n\nand remove the try/label. Does that not work?",
+      "parentUuid": "3cc3a64e_0cf19df0",
+      "revId": "9ec97fb535810b251f21a134e3b348b58473a59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
