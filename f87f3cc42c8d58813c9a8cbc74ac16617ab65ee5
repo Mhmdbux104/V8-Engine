@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fafa9364_99b8bc40",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-05-19T12:00:28Z",
+      "side": 1,
+      "message": "Why a strict comparison here? Shouldn\u0027t this use lt to match the spec and the rest of the implementations?",
+      "revId": "f87f3cc42c8d58813c9a8cbc74ac16617ab65ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11f21f04_dd45eef8",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2008,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-05-19T12:00:28Z",
+      "side": 1,
+      "message": "A comment that dst has been allocated to be the same as lhs would be useful here!",
+      "revId": "f87f3cc42c8d58813c9a8cbc74ac16617ab65ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
