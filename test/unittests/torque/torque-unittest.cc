@@ -787,6 +787,17 @@ TEST(Torque, CatchFirstHandler) {
           "catch handler always has to be first, before any label handler"));
 }
 
+TEST(Torque, FieldAccessOnNonClassType) {
+  ExpectFailingCompilation(
+      R"(
+    @export
+    macro Test(x: Number): Map {
+      return x.map;
+    }
+  )",
+      HasSubstr("map"));
+}
+
 }  // namespace torque
 }  // namespace internal
 }  // namespace v8
