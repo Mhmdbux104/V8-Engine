@@ -60,7 +60,7 @@ class SweeperTest : public testing::TestWithHeap {
     Heap* heap = Heap::From(GetHeap());
     ResetLocalAllocationBuffers(heap);
     Sweeper& sweeper = heap->sweeper();
-    sweeper.Start(Sweeper::Config::kAtomic);
+    sweeper.Start(Sweeper::Config::kIncrementalAndConcurrent);
     sweeper.Finish();
   }
 
