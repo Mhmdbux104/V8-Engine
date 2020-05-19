@@ -2924,7 +2924,8 @@ void CodeGenerator::AssembleConstructFrame() {
           __ Claim(required_slots);
         }
         break;
-      case CallDescriptor::kCallCodeObject: {
+      case CallDescriptor::kCallCodeObject:
+      case CallDescriptor::kCallJSCodeObject: {
         UseScratchRegisterScope temps(tasm());
         Register scratch = temps.AcquireX();
         __ Mov(scratch,

@@ -715,7 +715,8 @@ void JSGenericLowering::LowerJSConstruct(Node* node) {
     Callable callable =
         Builtins::CallableFor(isolate(), Builtins::kConstruct_WithFeedback);
     auto call_descriptor = Linkage::GetStubCallDescriptor(
-        zone(), callable.descriptor(), stack_argument_count, flags);
+        zone(), callable.descriptor(), stack_argument_count, flags,
+        Operator::kNoProperties, StubCallMode::kCallJSCodeObject);
     Node* maybe_feedback_vector = jsgraph()->HeapConstant(p.feedback().vector);
     Node* stub_code = jsgraph()->HeapConstant(callable.code());
     Node* new_target = node->InputAt(arg_count + 1);
@@ -739,7 +740,8 @@ void JSGenericLowering::LowerJSConstruct(Node* node) {
     const int stack_argument_count = arg_count + kReceiver;
     Callable callable = Builtins::CallableFor(isolate(), Builtins::kConstruct);
     auto call_descriptor = Linkage::GetStubCallDescriptor(
-        zone(), callable.descriptor(), stack_argument_count, flags);
+        zone(), callable.descriptor(), stack_argument_count, flags,
+        Operator::kNoProperties, StubCallMode::kCallJSCodeObject);
     Node* stub_code = jsgraph()->HeapConstant(callable.code());
     Node* stub_arity = jsgraph()->Int32Constant(arg_count);
     Node* new_target = node->InputAt(arg_count + 1);
@@ -899,7 +901,8 @@ void JSGenericLowering::LowerJSCall(Node* node) {
     Callable callable = CodeFactory::Call_WithFeedback(isolate(), mode);
     CallDescriptor::Flags flags = FrameStateFlagForCall(node);
     auto call_descriptor = Linkage::GetStubCallDescriptor(
-        zone(), callable.descriptor(), arg_count + 1, flags);
+        zone(), callable.descriptor(), arg_count + 1, flags,
+        Operator::kNoProperties, StubCallMode::kCallJSCodeObject);
     Node* stub_code = jsgraph()->HeapConstant(callable.code());
     Node* stub_arity = jsgraph()->Int32Constant(arg_count);
     Node* maybe_feedback_vector = jsgraph()->HeapConstant(p.feedback().vector);
@@ -913,7 +916,8 @@ void JSGenericLowering::LowerJSCall(Node* node) {
     Callable callable = CodeFactory::Call(isolate(), mode);
     CallDescriptor::Flags flags = FrameStateFlagForCall(node);
     auto call_descriptor = Linkage::GetStubCallDescriptor(
-        zone(), callable.descriptor(), arg_count + 1, flags);
+        zone(), callable.descriptor(), arg_count + 1, flags,
+        Operator::kNoProperties, StubCallMode::kCallJSCodeObject);
     Node* stub_code = jsgraph()->HeapConstant(callable.code());
     Node* stub_arity = jsgraph()->Int32Constant(arg_count);
     node->InsertInput(zone(), 0, stub_code);
