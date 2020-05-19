@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "7540293c_5fb758a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-19T14:51:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6876b56f_9151136c",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 6
+      },
+      "revId": "566924cca43f9e929cc6f6afc5d9365274f063b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2907fdf0_f5461587",
         "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
         "patchSetId": 3
@@ -98,6 +122,24 @@
       "revId": "566924cca43f9e929cc6f6afc5d9365274f063b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7621ad4_0a8a426a",
+        "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-19T14:51:44Z",
+      "side": 1,
+      "message": "Added more properties to trigger the binary search.",
+      "parentUuid": "4b6bd0c1_7bb22dbd",
+      "revId": "566924cca43f9e929cc6f6afc5d9365274f063b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -236,6 +278,24 @@
       "writtenOn": "2020-05-19T09:51:44Z",
       "side": 1,
       "message": "We might want to do more here than just garbage collection, such as run JS code that changes the object in question. Maybe the goal should be to trigger the TSAN errors regarding Search mentioned above?",
+      "revId": "566924cca43f9e929cc6f6afc5d9365274f063b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "699dfb87_75f080b8",
+        "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-19T14:51:44Z",
+      "side": 1,
+      "message": "Added more properties at the end of the test, but TSAN is still happy",
+      "parentUuid": "e9c4da01_0cab21cc",
       "revId": "566924cca43f9e929cc6f6afc5d9365274f063b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
