@@ -216,6 +216,11 @@ Reduction TypedOptimization::ReduceCheckNotTaggedHole(Node* node) {
 }
 
 Reduction TypedOptimization::ReduceCheckMaps(Node* node) {
+  // TODO(turboprop): Disabling this to be sure we don't use any map specific
+  // information that is  not in the handlers for minimorphic investigation. May
+  // be it doesn't use any, but disable anyway. If performance regresses, we can
+  // run another job without this change.
+  if (FLAG_turboprop) return NoChange();
   // The CheckMaps(o, ...map...) can be eliminated if map is stable,
   // o has type Constant(object) and map == object->map, and either
   //  (1) map cannot transition further, or
