@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7aafaa22_651abc28",
+        "filename": "src/d8/cov.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-20T15:26:59Z",
+      "side": 1,
+      "message": "Could we add a comment here in cov.h and in cov.cc that this is functionality required for Fuzzilli?",
+      "revId": "a04ce93b1aa6811ad2ff19265a24bed62fe7b1ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76fc76fa_8c0c5dd0",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-20T15:26:59Z",
+      "side": 1,
+      "message": "Could we also place these into #idfef V8_FUZZILLI to make it clear it belongs to a Fuzzilli feature?\nAlso, a comment that these are file descriptors would be good.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 22
+      },
+      "revId": "a04ce93b1aa6811ad2ff19265a24bed62fe7b1ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84fb6923_0d1a0559",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-20T15:26:59Z",
+      "side": 1,
+      "message": "Could we call this fuzzilli_reprl and add a comment that reprl stands for read-eval-print-loop?",
+      "range": {
+        "startLine": 103,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 15
+      },
+      "revId": "a04ce93b1aa6811ad2ff19265a24bed62fe7b1ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "944c4795_6830d9b6",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3726,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-20T15:26:59Z",
+      "side": 1,
+      "message": "Fuzzilli read-eval-print-loop",
+      "range": {
+        "startLine": 3726,
+        "startChar": 7,
+        "endLine": 3726,
+        "endChar": 12
+      },
+      "revId": "a04ce93b1aa6811ad2ff19265a24bed62fe7b1ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f71e9675_87a9f5b9",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3728,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-20T15:26:59Z",
+      "side": 1,
+      "message": "I think this comment no longer applies.",
+      "revId": "a04ce93b1aa6811ad2ff19265a24bed62fe7b1ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
