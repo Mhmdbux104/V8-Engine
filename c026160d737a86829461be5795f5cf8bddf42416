@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1740d6d1_4138b22c",
+        "filename": "test/wasm-js/wasm-js.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-20T17:31:09Z",
+      "side": 1,
+      "message": "Maybe it\u0027d be worth filing a bug for this?",
+      "range": {
+        "startLine": 8,
+        "startChar": 9,
+        "endLine": 8,
+        "endChar": 13
+      },
+      "revId": "c026160d737a86829461be5795f5cf8bddf42416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f54c4e2b_96772c24",
+        "filename": "test/wasm-js/wasm-js.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-20T17:31:09Z",
+      "side": 1,
+      "message": "nit: how about alpha-sorting this list?",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "c026160d737a86829461be5795f5cf8bddf42416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
