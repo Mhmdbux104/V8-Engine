@@ -26,6 +26,7 @@ namespace internal {
 namespace wasm {
 
 void StreamingDecoder::OnBytesReceived(Vector<const uint8_t> bytes) {
+  TRACE_EVENT0("v8.wasm", "StreamingDecoder::OnBytesReceived");
   if (deserializing()) {
     wire_bytes_for_deserializing_.insert(wire_bytes_for_deserializing_.end(),
                                          bytes.begin(), bytes.end());
@@ -61,6 +62,7 @@ size_t StreamingDecoder::DecodingState::ReadBytes(StreamingDecoder* streaming,
 }
 
 void StreamingDecoder::Finish() {
+  TRACE_EVENT0("v8.wasm", "StreamingDecoder::Finish");
   TRACE_STREAMING("Finish\n");
   if (!ok()) return;
 
@@ -100,6 +102,7 @@ void StreamingDecoder::Finish() {
 }
 
 void StreamingDecoder::Abort() {
+  TRACE_EVENT0("v8.wasm", "StreamingDecoder::Abort");
   TRACE_STREAMING("Abort\n");
   if (!ok()) return;  // Failed already.
   processor_->OnAbort();
@@ -108,12 +111,14 @@ void StreamingDecoder::Abort() {
 
 void StreamingDecoder::SetModuleCompiledCallback(
     ModuleCompiledCallback callback) {
+  TRACE_EVENT0("v8.wasm", "StreamingDecoder::SetModuleCompiledCallback");
   DCHECK_NULL(module_compiled_callback_);
   module_compiled_callback_ = callback;
 }
 
 bool StreamingDecoder::SetCompiledModuleBytes(
     Vector<const uint8_t> compiled_module_bytes) {
+  TRACE_EVENT0("v8.wasm", "StreamingDecoder::SetCompiledModuleBytes");
   compiled_module_bytes_ = compiled_module_bytes;
   return true;
 }
@@ -152,6 +157,7 @@ class TopTierCompiledCallback {
 
 void StreamingDecoder::NotifyNativeModuleCreated(
     const std::shared_ptr<NativeModule>& native_module) {
+  TRACE_EVENT0("v8.wasm", "StreamingDecoder::NotifyNativeModuleCreated");
   if (!module_compiled_callback_) return;
   auto* comp_state = native_module->compilation_state();
   comp_state->AddCallback(TopTierCompiledCallback{
@@ -494,7 +500,9 @@ StreamingDecoder::StreamingDecoder(
     std::unique_ptr<StreamingProcessor> processor)
     : processor_(std::move(processor)),
       // A module always starts with a module header.
-      state_(new DecodeModuleHeader()) {}
+      state_(new DecodeModuleHeader()) {
+  TRACE_EVENT0("v8.wasm", "StreamingDecoder::StreamingDecoder");
+}
 
 StreamingDecoder::SectionBuffer* StreamingDecoder::CreateNewBuffer(
     uint32_t module_offset, uint8_t section_id, size_t length,
