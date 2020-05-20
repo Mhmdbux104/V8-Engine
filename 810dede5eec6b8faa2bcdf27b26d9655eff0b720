@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "b4c4f4de_a21ae199",
+        "filename": "src/ic/unary-op-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-05-20T10:41:11Z",
+      "side": 1,
+      "message": "I know this is how it was before, but I\u0027m not keen on this dummy field member. Could we have a virtual IncDecAssembler that takes Operation in it\u0027s constructor, then real IncAssembler and DecAssembler subclass that pass the correct Operation to the super constructor?",
+      "range": {
+        "startLine": 181,
+        "startChar": 4,
+        "endLine": 181,
+        "endChar": 32
+      },
+      "revId": "810dede5eec6b8faa2bcdf27b26d9655eff0b720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3bc8b77c_a67824bf",
         "filename": "src/ic/unary-op-assembler.cc",
         "patchSetId": 2
@@ -59,6 +82,29 @@
     },
     {
       "key": {
+        "uuid": "7c2b3662_0ae334c4",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-05-20T10:41:11Z",
+      "side": 1,
+      "message": "nit - I\u0027d prefer these are called unary_op_asm for consistency with binop_asm elsewhere.",
+      "range": {
+        "startLine": 1092,
+        "startChar": 19,
+        "endLine": 1092,
+        "endChar": 20
+      },
+      "revId": "810dede5eec6b8faa2bcdf27b26d9655eff0b720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4bafb96e_342f5847",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 2
@@ -70,6 +116,24 @@
       "writtenOn": "2020-05-20T10:00:07Z",
       "side": 1,
       "message": "Idea for a follow-up experiment: there are three copies of each ignition handler (because of different operand scales) and in this CL you are adding a fourth copies. It\u0027s worth trying to call XxxWithFeedback() builtins from handlers instead of inlining, it will reduce the builtins size and might improve performance of --no-opt mode by better code cache utilization.",
+      "revId": "810dede5eec6b8faa2bcdf27b26d9655eff0b720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a030e45b_9f8ad673",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-05-20T10:41:11Z",
+      "side": 1,
+      "message": "We had this in the past and got performance improvements in Ignition with the inlining despite the code-cache overhead. In reality only the single scale handlers are commonly executed so the cache overhead doesn\u0027t cause much impact, while the extra call does. \n\nMaybe we could consider having the non-single size handlers call the builtin and keep inlining for the single-sized handler, that might give the best of all worlds.",
+      "parentUuid": "4bafb96e_342f5847",
       "revId": "810dede5eec6b8faa2bcdf27b26d9655eff0b720",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
