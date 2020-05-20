@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99680c74_8929add9",
+        "filename": "tools/heap-stats/details-selection.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-05-20T19:12:33Z",
+      "side": 1,
+      "message": "All these innerHTML stuff is scary",
+      "range": {
+        "startLine": 103,
+        "startChar": 14,
+        "endLine": 103,
+        "endChar": 23
+      },
+      "revId": "a440bf55d8029dfff58909651cbaa8ce093e62bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
