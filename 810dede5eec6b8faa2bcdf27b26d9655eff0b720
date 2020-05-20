@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e3857d0_046cf6df",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-20T10:00:07Z",
+      "side": 1,
+      "message": "Here and below: I think it might be nicer to pass slots as UintPtrT in the first place.",
+      "revId": "810dede5eec6b8faa2bcdf27b26d9655eff0b720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bc8b77c_a67824bf",
+        "filename": "src/ic/unary-op-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-20T10:00:07Z",
+      "side": 1,
+      "message": "It\u0027s already a private section.",
+      "revId": "810dede5eec6b8faa2bcdf27b26d9655eff0b720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01969fcb_d97be9b4",
+        "filename": "src/ic/unary-op-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-20T10:00:07Z",
+      "side": 1,
+      "message": "Bikeshedding: maybe just NegateAssembler?",
+      "range": {
+        "startLine": 288,
+        "startChar": 2,
+        "endLine": 288,
+        "endChar": 21
+      },
+      "revId": "810dede5eec6b8faa2bcdf27b26d9655eff0b720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bafb96e_342f5847",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-20T10:00:07Z",
+      "side": 1,
+      "message": "Idea for a follow-up experiment: there are three copies of each ignition handler (because of different operand scales) and in this CL you are adding a fourth copies. It\u0027s worth trying to call XxxWithFeedback() builtins from handlers instead of inlining, it will reduce the builtins size and might improve performance of --no-opt mode by better code cache utilization.",
+      "revId": "810dede5eec6b8faa2bcdf27b26d9655eff0b720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
