@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "165f61f9_c1fe9f8d",
+        "filename": "src/execution/stack-guard.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-05-20T15:57:11Z",
+      "side": 1,
+      "message": "What does this function do?",
+      "revId": "e892e924d1d0523d79fb8d0e4eaefee1e1f107bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7805f8b_e0d2a7cf",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-05-20T15:57:11Z",
+      "side": 1,
+      "message": "Do you really want to log every event here or only once all bytes have been received? I would expect this function to be triggered a lot of times and therefore creating quite some overhead.",
+      "revId": "e892e924d1d0523d79fb8d0e4eaefee1e1f107bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
