@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2659c1de_14796941",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-20T08:47:43Z",
+      "side": 0,
+      "message": "Sorry I just noticed another issue, these last four functions should be inside the WasmGenerator::Generate\u003cValueType::kI64\u003e specialization. The context is that each specialization emits code that generates exactly one value of the type specified by the template parameter, so here we only expect i32 values.",
+      "range": {
+        "startLine": 797,
+        "startChar": 0,
+        "endLine": 800,
+        "endChar": 66
+      },
+      "revId": "4e8efce9db717a1c4fe2ceeaf4c604f0909fd6ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
