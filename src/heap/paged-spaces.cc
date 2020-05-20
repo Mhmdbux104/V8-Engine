@@ -6,6 +6,7 @@
 
 #include "src/base/optional.h"
 #include "src/base/platform/mutex.h"
+#include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/heap/array-buffer-sweeper.h"
@@ -14,6 +15,7 @@
 #include "src/heap/incremental-marking.h"
 #include "src/heap/memory-allocator.h"
 #include "src/heap/memory-chunk-inl.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/paged-spaces-inl.h"
 #include "src/heap/read-only-heap.h"
 #include "src/logging/counters.h"
@@ -32,6 +34,7 @@ PagedSpaceObjectIterator::PagedSpaceObjectIterator(Heap* heap,
       space_(space),
       page_range_(space->first_page(), nullptr),
       current_page_(page_range_.begin()) {
+  space_->MakeLinearAllocationAreaIterable();
   heap->mark_compact_collector()->EnsureSweepingCompleted();
 }
 
@@ -43,6 +46,7 @@ PagedSpaceObjectIterator::PagedSpaceObjectIterator(Heap* heap,
       space_(space),
       page_range_(page),
       current_page_(page_range_.begin()) {
+  space_->MakeLinearAllocationAreaIterable();
   heap->mark_compact_collector()->EnsureSweepingCompleted();
 #ifdef DEBUG
   AllocationSpace owner = page->owner_identity();
@@ -56,7 +60,9 @@ PagedSpaceObjectIterator::PagedSpaceObjectIterator(OffThreadSpace* space)
       cur_end_(kNullAddress),
       space_(space),
       page_range_(space->first_page(), nullptr),
-      current_page_(page_range_.begin()) {}
+      current_page_(page_range_.begin()) {
+  space_->MakeLinearAllocationAreaIterable();
+}
 
 // We have hit the end of the page and should advance to the next block of
 // objects.  This happens at the end of the page.
@@ -394,6 +400,23 @@ void PagedSpace::UnmarkLinearAllocationArea() {
   }
 }
 
+void PagedSpace::MakeLinearAllocationAreaIterable() {
+  Address current_top = top();
+  Address current_limit = limit();
+  if (current_top != kNullAddress && current_top != current_limit) {
+    base::Optional<CodePageMemoryModificationScope> optional_scope;
+
+    if (identity() == CODE_SPACE) {
+      MemoryChunk* chunk = MemoryChunk::FromAddress(current_top);
+      optional_scope.emplace(chunk);
+    }
+
+    heap_->CreateFillerObjectAt(current_top,
+                                static_cast<int>(current_limit - current_top),
+                                ClearRecordedSlots::kNo);
+  }
+}
+
 void PagedSpace::FreeLinearAllocationArea() {
   // Mark the old linear allocation area with a free space map so it can be
   // skipped when scanning the heap.
@@ -652,6 +675,8 @@ void PagedSpace::Print() {}
 
 #ifdef VERIFY_HEAP
 void PagedSpace::Verify(Isolate* isolate, ObjectVisitor* visitor) {
+  MakeLinearAllocationAreaIterable();
+
   bool allocation_pointer_found_in_space =
       (allocation_info_.top() == allocation_info_.limit());
   size_t external_space_bytes[kNumTypes];
@@ -771,6 +796,7 @@ void PagedSpace::VerifyLiveBytes() {
 
 #ifdef DEBUG
 void PagedSpace::VerifyCountersAfterSweeping(Heap* heap) {
+  MakeLinearAllocationAreaIterable();
   size_t total_capacity = 0;
   size_t total_allocated = 0;
   for (Page* page : *this) {

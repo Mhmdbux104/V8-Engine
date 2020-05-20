@@ -3342,6 +3342,9 @@ void Heap::CreateFillerForArray(T object, int elements_to_trim,
 
 void Heap::MakeHeapIterable() {
   mark_compact_collector()->EnsureSweepingCompleted();
+  old_space_->MakeLinearAllocationAreaIterable();
+  map_space_->MakeLinearAllocationAreaIterable();
+  code_space_->MakeLinearAllocationAreaIterable();
 }
 
 namespace {
