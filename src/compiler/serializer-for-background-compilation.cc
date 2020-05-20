@@ -3454,11 +3454,12 @@ BINARY_OP_LIST(DEFINE_BINARY_OP)
 COMPARE_OP_LIST(DEFINE_COMPARE_OP)
 #undef DEFINE_COMPARE_OP
 
-#define DEFINE_UNARY_OP(name, ...)                      \
-  void SerializerForBackgroundCompilation::Visit##name( \
-      BytecodeArrayIterator* iterator) {                \
-    FeedbackSlot slot = iterator->GetSlotOperand(0);    \
-    ProcessUnaryOrBinaryOperation(slot, true);          \
+#define DEFINE_UNARY_OP(name, ...)                                             \
+  void SerializerForBackgroundCompilation::Visit##name(                        \
+      BytecodeArrayIterator* iterator) {                                       \
+    FeedbackSlot slot = iterator->GetSlotOperand(0);                           \
+    bool honor_bailout_on_uninitialized = !CollectFeedbackInGenericLowering(); \
+    ProcessUnaryOrBinaryOperation(slot, honor_bailout_on_uninitialized);       \
   }
 UNARY_OP_LIST(DEFINE_UNARY_OP)
 #undef DEFINE_UNARY_OP
