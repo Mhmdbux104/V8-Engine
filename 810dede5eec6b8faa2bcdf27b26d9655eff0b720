@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cabfd428_bc328de5",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-20T13:07:37Z",
+      "side": 1,
+      "message": "Good point. I also added TODOs to update the other _WithFeedback builtins.",
+      "parentUuid": "0e3857d0_046cf6df",
+      "revId": "810dede5eec6b8faa2bcdf27b26d9655eff0b720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4c4f4de_a21ae199",
         "filename": "src/ic/unary-op-assembler.cc",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "b2e96411_caf47276",
+        "filename": "src/ic/unary-op-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-20T13:07:37Z",
+      "side": 1,
+      "message": "Agreed the op_ field isn\u0027t nice. Changed to template args.",
+      "parentUuid": "b4c4f4de_a21ae199",
+      "range": {
+        "startLine": 181,
+        "startChar": 4,
+        "endLine": 181,
+        "endChar": 32
+      },
+      "revId": "810dede5eec6b8faa2bcdf27b26d9655eff0b720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bc8b77c_a67824bf",
         "filename": "src/ic/unary-op-assembler.cc",
         "patchSetId": 2
@@ -56,6 +98,24 @@
       "revId": "810dede5eec6b8faa2bcdf27b26d9655eff0b720",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3f3c117_4d9de509",
+        "filename": "src/ic/unary-op-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-20T13:07:37Z",
+      "side": 1,
+      "message": "I didn\u0027t add this, just copied from interpreter-generator.cc. I know some people, including me, follow a style that introduces separate private: sections for member vars and methods. Anyways, this was removed while addressing Ross\u0027 comment above.",
+      "parentUuid": "3bc8b77c_a67824bf",
+      "revId": "810dede5eec6b8faa2bcdf27b26d9655eff0b720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "0583a027_bc4fc8f2",
+        "filename": "src/ic/unary-op-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-20T13:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01969fcb_d97be9b4",
+      "range": {
+        "startLine": 288,
+        "startChar": 2,
+        "endLine": 288,
+        "endChar": 21
+      },
+      "revId": "810dede5eec6b8faa2bcdf27b26d9655eff0b720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c2b3662_0ae334c4",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 2
@@ -102,6 +186,30 @@
       "revId": "810dede5eec6b8faa2bcdf27b26d9655eff0b720",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3729d02d_2572a64e",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-20T13:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c2b3662_0ae334c4",
+      "range": {
+        "startLine": 1092,
+        "startChar": 19,
+        "endLine": 1092,
+        "endChar": 20
+      },
+      "revId": "810dede5eec6b8faa2bcdf27b26d9655eff0b720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -137,6 +245,24 @@
       "revId": "810dede5eec6b8faa2bcdf27b26d9655eff0b720",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aca7efa_2f64dbb0",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-20T13:07:37Z",
+      "side": 1,
+      "message": "Ack. For reference, here are current x64 release builtin sizes:\n\nTFC Builtin, Call_ReceiverIsNullOrUndefined_WithFeedback, 528\nTFC Builtin, Call_ReceiverIsNotNullOrUndefined_WithFeedback, 528\nTFC Builtin, Call_ReceiverIsAny_WithFeedback, 528\nTFC Builtin, CallWithSpread_WithFeedback, 1684\nTFC Builtin, CallWithArrayLike_WithFeedback, 1530\nTFC Builtin, ConstructWithSpread_WithFeedback, 1990\nTFC Builtin, ConstructWithArrayLike_WithFeedback, 1934\nTFC Builtin, Construct_WithFeedback, 905\nTFC Builtin, Add_WithFeedback, 861\nTFC Builtin, Subtract_WithFeedback, 937\nTFC Builtin, Multiply_WithFeedback, 921\nTFC Builtin, Divide_WithFeedback, 805\nTFC Builtin, Modulus_WithFeedback, 845\nTFC Builtin, Exponentiate_WithFeedback, 85\nTFC Builtin, BitwiseAnd_WithFeedback, 850\nTFC Builtin, BitwiseOr_WithFeedback, 850\nTFC Builtin, BitwiseXor_WithFeedback, 850\nTFC Builtin, ShiftLeft_WithFeedback, 878\nTFC Builtin, ShiftRight_WithFeedback, 878\nTFC Builtin, ShiftRightLogical_WithFeedback, 882\nTFC Builtin, Equal_WithFeedback, 1712\nTFC Builtin, StrictEqual_WithFeedback, 889\nTFC Builtin, LessThan_WithFeedback, 1532\nTFC Builtin, GreaterThan_WithFeedback, 1532\nTFC Builtin, LessThanOrEqual_WithFeedback, 1532\nTFC Builtin, GreaterThanOrEqual_WithFeedback, 1532\nTFC Builtin, BitwiseNot_WithFeedback, 547\nTFC Builtin, Decrement_WithFeedback, 495\nTFC Builtin, Increment_WithFeedback, 495\nTFC Builtin, Negate_WithFeedback, 519",
+      "parentUuid": "a030e45b_9f8ad673",
+      "revId": "810dede5eec6b8faa2bcdf27b26d9655eff0b720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
