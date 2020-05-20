@@ -66,6 +66,7 @@ void OffThreadHeap::FinishOffThread() {
   // First iterate all objects in the spaces to find string slots. At this point
   // all string slots have to point to off-thread strings or read-only strings.
   {
+    space_.MakeLinearAllocationAreaIterable();
     PagedSpaceObjectIterator it(&space_);
     for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
       obj.IterateBodyFast(&string_slot_collector);
