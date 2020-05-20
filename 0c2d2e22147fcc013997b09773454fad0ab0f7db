@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "781700c0_54056470",
+        "filename": "src/ic/unary-op-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-05-20T17:15:56Z",
+      "side": 1,
+      "message": "I\u0027m not super keen on kAddValue here as well as kOperation. Could we infer it internally (or just use the existing tertiary operators as before)?",
+      "range": {
+        "startLine": 169,
+        "startChar": 14,
+        "endLine": 169,
+        "endChar": 23
+      },
+      "revId": "0c2d2e22147fcc013997b09773454fad0ab0f7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1461b34e_8b3ee0b8",
+        "filename": "src/ic/unary-op-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-05-20T17:15:56Z",
+      "side": 1,
+      "message": "This structure all feels a bit strange to me, we have a superclass that defines a function (e.g., Generate_DecrementWithFeedback), which creates a subclass (DecAssembler), and then calls a function defined on the superclass but customized by the subclass (UnaryOpWithFeedback) to do the operation. \n\nCould we structure this more similarly to the BinaryOpAssembler, where we don\u0027t add any subclasses but instead pass the Smi/Float/etc operations as functions to the Generate_BinaryOpWithFeedback?",
+      "revId": "0c2d2e22147fcc013997b09773454fad0ab0f7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
