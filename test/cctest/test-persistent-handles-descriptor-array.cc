@@ -66,17 +66,19 @@ class PersistentHandlesThread final : public v8::base::Thread {
 
     sema_started_->Signal();
 
-    for (Handle<JSObject> handle : handles_) {
-      // Lookup the named property on the {map}.
-      CHECK(name_->IsUniqueName());
-      Handle<Map> map(handle->map(), isolate);
+    for (Handle<JSObject> js_obj : handles_) {
+      // Walk through the prototype chain.
+      Handle<Map> map(js_obj->map(), &local_heap);
 
-      // We need more than 8 to do a binary search.
-      CHECK_GT(map->NumberOfOwnDescriptors(), 8);
-      Handle<DescriptorArray> descriptors(map->instance_descriptors(), isolate);
-      InternalIndex const number = descriptors->Search(*name_, *map);
-      if (!number.is_found()) {
-        CHECK(false);
+      // Walk up the prototype chain all the way to the top.
+      while (!(map->prototype().IsNull(isolate))) {
+        if (!map->prototype().IsJSObject()) {
+          break;
+        }
+
+        Handle<JSObject> map_prototype(JSObject::cast(map->prototype()),
+                                       &local_heap);
+        map = handle(map_prototype->map(), &local_heap);
       }
     }
 
