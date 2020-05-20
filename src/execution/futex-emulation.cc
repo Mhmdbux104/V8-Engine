@@ -6,6 +6,7 @@
 
 #include <limits>
 
+#include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/base/platform/time.h"
 #include "src/execution/isolate.h"
@@ -103,19 +104,19 @@ Object WaitJsTranslateReturn(Isolate* isolate, Object res) {
 
 }  // namespace
 
-Object FutexEmulation::WaitJs32(Isolate* isolate,
+Object FutexEmulation::WaitJs32(Isolate* isolate, WaitMode mode,
                                 Handle<JSArrayBuffer> array_buffer, size_t addr,
                                 int32_t value, double rel_timeout_ms) {
   Object res =
-      Wait<int32_t>(isolate, array_buffer, addr, value, rel_timeout_ms);
+      Wait<int32_t>(isolate, mode, array_buffer, addr, value, rel_timeout_ms);
   return WaitJsTranslateReturn(isolate, res);
 }
 
-Object FutexEmulation::WaitJs64(Isolate* isolate,
+Object FutexEmulation::WaitJs64(Isolate* isolate, WaitMode mode,
                                 Handle<JSArrayBuffer> array_buffer, size_t addr,
                                 int64_t value, double rel_timeout_ms) {
   Object res =
-      Wait<int64_t>(isolate, array_buffer, addr, value, rel_timeout_ms);
+      Wait<int64_t>(isolate, mode, array_buffer, addr, value, rel_timeout_ms);
   return WaitJsTranslateReturn(isolate, res);
 }
 
@@ -123,20 +124,20 @@ Object FutexEmulation::WaitWasm32(Isolate* isolate,
                                   Handle<JSArrayBuffer> array_buffer,
                                   size_t addr, int32_t value,
                                   int64_t rel_timeout_ns) {
-  return Wait<int32_t>(isolate, array_buffer, addr, value, rel_timeout_ns >= 0,
-                       rel_timeout_ns);
+  return Wait<int32_t>(isolate, WaitMode::kSync, array_buffer, addr, value,
+                       rel_timeout_ns >= 0, rel_timeout_ns);
 }
 
 Object FutexEmulation::WaitWasm64(Isolate* isolate,
                                   Handle<JSArrayBuffer> array_buffer,
                                   size_t addr, int64_t value,
                                   int64_t rel_timeout_ns) {
-  return Wait<int64_t>(isolate, array_buffer, addr, value, rel_timeout_ns >= 0,
-                       rel_timeout_ns);
+  return Wait<int64_t>(isolate, WaitMode::kSync, array_buffer, addr, value,
+                       rel_timeout_ns >= 0, rel_timeout_ns);
 }
 
 template <typename T>
-Object FutexEmulation::Wait(Isolate* isolate,
+Object FutexEmulation::Wait(Isolate* isolate, WaitMode mode,
                             Handle<JSArrayBuffer> array_buffer, size_t addr,
                             T value, double rel_timeout_ms) {
   DCHECK_LT(addr, array_buffer->byte_length());
@@ -157,7 +158,8 @@ Object FutexEmulation::Wait(Isolate* isolate,
       rel_timeout_ns = static_cast<int64_t>(timeout_ns);
     }
   }
-  return Wait(isolate, array_buffer, addr, value, use_timeout, rel_timeout_ns);
+  return Wait(isolate, mode, array_buffer, addr, value, use_timeout,
+              rel_timeout_ns);
 }
 
 namespace {
@@ -170,15 +172,27 @@ double WaitTimeoutInMs(double timeout_ns) {
 }  // namespace
 
 template <typename T>
-Object FutexEmulation::Wait(Isolate* isolate,
+Object FutexEmulation::Wait(Isolate* isolate, WaitMode mode,
                             Handle<JSArrayBuffer> array_buffer, size_t addr,
                             T value, bool use_timeout, int64_t rel_timeout_ns) {
+  if (mode == WaitMode::kSync) {
+    return WaitSync(isolate, array_buffer, addr, value, use_timeout, rel_timeout_ns);
+  }
+  DCHECK_EQ(mode, WaitMode::kAsync);
+  return WaitAsync(isolate, array_buffer, addr, value, use_timeout, rel_timeout_ns);
+                            }
+
+template <typename T>
+Object FutexEmulation::WaitSync(Isolate* isolate, Handle<JSArrayBuffer> array_buffer, size_t addr,
+                            T value, bool use_timeout, int64_t rel_timeout_ns) {
   VMState<ATOMICS_WAIT> state(isolate);
+
   base::TimeDelta rel_timeout =
       base::TimeDelta::FromNanoseconds(rel_timeout_ns);
 
-  // We have to convert the timeout back to double for the AtomicsWaitCallback.
-  double rel_timeout_ms = WaitTimeoutInMs(static_cast<double>(rel_timeout_ns));
+    // We have to convert the timeout back to double for the AtomicsWaitCallback.
+    double rel_timeout_ms = WaitTimeoutInMs(static_cast<double>(rel_timeout_ns));
+
   AtomicsWaitWakeHandle stop_handle(isolate);
 
   isolate->RunAtomicsWaitCallback(AtomicsWaitEvent::kStartWait, array_buffer,
@@ -301,6 +315,127 @@ Object FutexEmulation::Wait(Isolate* isolate,
     CHECK_NE(callback_result, AtomicsWaitEvent::kTerminatedExecution);
     result = handle(isolate->PromoteScheduledException(), isolate);
   }
+
+  return *result;
+}
+
+// FIXME: remember to delete the async FutexWaitListNodes
+
+template <typename T>
+JSPromise FutexEmulation::WaitAsync(Isolate* isolate,
+                            Handle<JSArrayBuffer> array_buffer, size_t addr,
+                            T value, bool use_timeout, int64_t rel_timeout_ns) {
+  base::TimeDelta rel_timeout =
+      base::TimeDelta::FromNanoseconds(rel_timeout_ns);
+
+  Handle<JSPromise> result;
+  // FIXME: doesn't make sense
+  AtomicsWaitEvent callback_result = AtomicsWaitEvent::kWokenUp;
+
+  do {  // Not really a loop, just makes it easier to break out early.
+    base::MutexGuard lock_guard(mutex_.Pointer());
+    std::shared_ptr<BackingStore> backing_store =
+        array_buffer->GetBackingStore();
+    FutexWaitListNode* node = new FutexWaitListNode();
+    node->backing_store_ = backing_store;
+    node->wait_addr_ = addr;
+    node->waiting_ = true;
+    //node->promise = weak handle to the promise...
+    // FIXME: set other fields
+
+    // Reset node->waiting_ = false when leaving this scope (but while
+    // still holding the lock).
+    ResetWaitingOnScopeExit reset_waiting(node);
+
+    T* p = reinterpret_cast<T*>(
+        static_cast<int8_t*>(backing_store->buffer_start()) + addr);
+    if (*p != value) {
+      // result = handle(Smi::FromInt(WaitReturnValue::kNotEqual), isolate);
+      callback_result = AtomicsWaitEvent::kNotEqual;
+      break;
+    }
+
+    base::TimeTicks timeout_time;
+    base::TimeTicks current_time;
+
+    if (use_timeout) {
+      current_time = base::TimeTicks::Now();
+      timeout_time = current_time + rel_timeout;
+    }
+
+    wait_list_.Pointer()->AddNode(node);
+
+    // FIXME: handle timeout 0 here
+
+/*    while (true) {
+      bool interrupted = node->interrupted_;
+      node->interrupted_ = false;
+
+      // Unlock the mutex here to prevent deadlock from lock ordering between
+      // mutex_ and mutexes locked by HandleInterrupts.
+      mutex_.Pointer()->Unlock();
+
+      // Because the mutex is unlocked, we have to be careful about not dropping
+      // an interrupt. The notification can happen in three different places:
+      // 1) Before Wait is called: the notification will be dropped, but
+      //    interrupted_ will be set to 1. This will be checked below.
+      // 2) After interrupted has been checked here, but before mutex_ is
+      //    acquired: interrupted is checked again below, with mutex_ locked.
+      //    Because the wakeup signal also acquires mutex_, we know it will not
+      //    be able to notify until mutex_ is released below, when waiting on
+      //    the condition variable.
+      // 3) After the mutex is released in the call to WaitFor(): this
+      // notification will wake up the condition variable. node->waiting() will
+      // be false, so we'll loop and then check interrupts.
+      if (interrupted) {
+        Object interrupt_object = isolate->stack_guard()->HandleInterrupts();
+        if (interrupt_object.IsException(isolate)) {
+          result = handle(interrupt_object, isolate);
+          callback_result = AtomicsWaitEvent::kTerminatedExecution;
+          mutex_.Pointer()->Lock();
+          break;
+        }
+      }
+
+      mutex_.Pointer()->Lock();
+
+      if (node->interrupted_) {
+        // An interrupt occurred while the mutex_ was unlocked. Don't wait yet.
+        continue;
+      }
+
+      if (stop_handle.has_stopped()) {
+        node->waiting_ = false;
+        callback_result = AtomicsWaitEvent::kAPIStopped;
+      }
+
+      if (!node->waiting_) {
+        result = handle(Smi::FromInt(WaitReturnValue::kOk), isolate);
+        break;
+      }
+
+      // No interrupts, now wait.
+      if (use_timeout) {
+        current_time = base::TimeTicks::Now();
+        if (current_time >= timeout_time) {
+          result = handle(Smi::FromInt(WaitReturnValue::kTimedOut), isolate);
+          callback_result = AtomicsWaitEvent::kTimedOut;
+          break;
+        }
+
+        base::TimeDelta time_until_timeout = timeout_time - current_time;
+        DCHECK_GE(time_until_timeout.InMicroseconds(), 0);
+        bool wait_for_result =
+            node->cond_.WaitFor(mutex_.Pointer(), time_until_timeout);
+        USE(wait_for_result);
+      } else {
+        node->cond_.Wait(mutex_.Pointer());
+      }
+
+      // Spurious wakeup, interrupt or timeout.
+    }*/
+
+  } while (false);
 
   return *result;
 }
