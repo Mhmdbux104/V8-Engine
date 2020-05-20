@@ -1,0 +1,44 @@
+// Copyright 2015 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Flags: --allow-natives-syntax --harmony-sharedarraybuffer --harmony-atomics-waitasync
+
+(function testValueNotEquals() {
+    let sab = new SharedArrayBuffer(16);
+    let i32a = new Int32Array(sab);
+
+    let result = Atomics.waitAsync(i32a, 0, 1, 1000);
+    assertTrue(result instanceof Object);
+    assertEquals(false, result.async);
+})();
+
+
+/*if (this.Worker) {
+  print("got worker");
+
+    var TestWaitAsync = function(notify, timeout) {
+      let sab = new SharedArrayBuffer(16);
+      let i32a = new Int32Array(sab);
+
+      let workerScript =
+        `onmessage = function(msg) {
+           let i32a = new Int32Array(msg.sab, msg.offset);
+           // FIXME: how to pass infinity timeout
+           let p = Atomics.waitAsync(i32a, 0, 0, 1000);
+           postMessage(result);
+         };`;
+
+      var worker = new Worker(workerScript, {type: 'string'});
+      worker.postMessage({sab: sab, offset: offset});
+
+      // Spin until the worker is waiting.
+      while (%AtomicsNumWaitersForTesting(i32a, 0) != 1) {
+          print("spinning, waiting for the worker to wait");
+      }
+
+      notify(i32a, 0, 1);
+      assertEquals("ok", worker.getMessage());
+      worker.terminate();
+    };
+*/
