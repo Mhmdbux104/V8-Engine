@@ -1074,6 +1074,7 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
   ZoneVector<PropertyAccessInfo> access_infos(zone());
   {
     ZoneVector<PropertyAccessInfo> access_infos_for_feedback(zone());
+    bool all_data_field_accesses = true;
     for (Handle<Map> map_handle : receiver_maps) {
       MapRef map(broker(), map_handle);
       if (map.is_deprecated()) continue;
@@ -1082,8 +1083,13 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
           should_disallow_heap_access()
               ? SerializationPolicy::kAssumeSerialized
               : SerializationPolicy::kSerializeIfNeeded);
+      if (!access_info.IsDataField()) all_data_field_accesses = false;
       access_infos_for_feedback.push_back(access_info);
     }
+
+    // Don't use DataField access feedback if all the maps have DataField
+    // Handler.
+    if (all_data_field_accesses) access_infos_for_feedback.clear();
 
     AccessInfoFactory access_info_factory(broker(), dependencies(),
                                           graph()->zone());
