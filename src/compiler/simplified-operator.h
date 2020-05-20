@@ -905,6 +905,8 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* LoadMessage();
   const Operator* StoreMessage();
 
+  const Operator* LoadFastApiCallError();
+
   const Operator* LoadFieldByIndex();
   const Operator* LoadField(FieldAccess const&);
   const Operator* StoreField(FieldAccess const&);

@@ -879,7 +879,7 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
     CHECK_NOT_NULL(c_signature_);
   }
 
-  TNode<Object> ReduceFastApiCall() {
+  Node* ReduceFastApiCall() {
     int c_arg_count = c_signature_->ArgumentCount();
     Node* function_node =
         ExternalConstant(ExternalReference::Create(c_function_));
@@ -896,16 +896,35 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
         inputs.emplace_back(UndefinedConstant());
       }
     }
+    // TODO(mslekova): Add a boolean has_exception on the stack
+    // which address will be passed below.
+    ExternalReference ref =
+        ExternalReference::fast_api_call_has_exception_address(isolate());
+    Node* has_exception_addr = jsgraph()->ExternalConstant(ref);
+    inputs.emplace_back(has_exception_addr);
+
     inputs.emplace_back(effect());
     inputs.emplace_back(control());
 
-    return FastApiCall(inputs);
+    Node* fast_call = FastApiCall(inputs);
+
+    Node* call_effect = fast_call;
+    Node* has_exception =
+        graph()->NewNode(javascript()->LoadFastApiCallError(),
+                         has_exception_addr, call_effect, control());
+    TNode<Boolean> slow_path = TNode<Boolean>::UncheckedCast(
+        graph()->NewNode(simplified()->ReferenceEqual(), has_exception,
+                         jsgraph()->TrueConstant()));
+    Node* check =
+        graph()->NewNode(simplified()->CheckIf(DeoptimizeReason::kUnknown),
+                         slow_path, call_effect, control());
+    return check;
   }
 
  private:
   static constexpr int kFunctionArgCount = 1;
   static constexpr int kExtraInputsCount =
-      kFunctionArgCount + 2;  // effect, control
+      kFunctionArgCount + 3;  // has_exception, effect, control
   static constexpr int kInlineSize = 10;
 
   TNode<Object> FastApiCall(
@@ -3560,6 +3579,7 @@ Reduction JSCallReducer::ReduceCallApiFunction(
                                   c_signature);
     Node* c_call = a.ReduceFastApiCall();
     ReplaceWithSubgraph(&a, c_call);
+
     return Replace(c_call);
   }
 
