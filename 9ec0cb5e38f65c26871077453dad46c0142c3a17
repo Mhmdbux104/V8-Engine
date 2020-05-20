@@ -16,6 +16,41 @@
       "revId": "9ec0cb5e38f65c26871077453dad46c0142c3a17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6b92d4c_4a1d8b4b",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-20T12:27:32Z",
+      "side": 1,
+      "message": "base already has IsInRange but with that awkward inclusive higher_limit parameter that makes it impossible easily use IsInRange for cases where length \u003d\u003d 0.\n\nAdded the DCHECK.",
+      "parentUuid": "dac57bbd_7a294a29",
+      "revId": "9ec0cb5e38f65c26871077453dad46c0142c3a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eeeff37d_942074db",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-20T12:27:32Z",
+      "side": 1,
+      "message": "Also fixed this spot which was intended to call IsInRange. base awkwardness strikes again.",
+      "revId": "9ec0cb5e38f65c26871077453dad46c0142c3a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
