@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a7c19641_2ead5570",
+        "filename": "src/common/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-05-20T10:53:54Z",
+      "side": 1,
+      "message": "How would you re-phrase that?",
+      "parentUuid": "1baad253_f384c8bd",
+      "revId": "ef2eae9b0d9fb434e7472ee9a9f98af2c6324f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "075e9e97_36080751",
         "filename": "src/common/globals.h",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2020-05-20T08:51:37Z",
       "side": 1,
       "message": "Is the intent to keep this new mode permanently or only until the project is complete? I hope the latter, having Code objects expect different stack arg orders is pretty confusing.",
+      "revId": "ef2eae9b0d9fb434e7472ee9a9f98af2c6324f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc6bcb18_6cc14e6b",
+        "filename": "src/common/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-05-20T10:53:54Z",
+      "side": 1,
+      "message": "I must admit that this is beyond my full understanding of V8, but as I see it, we should keep this new mode. There is however a way that we can maybe get rid of it. Let me explain.\n\nSince the JS stack is reversed, every builtin that can be directly called by JS code will receive the arguments in the reversed order (API calls and TFNs in builtins-definitions.h). Anything with JS linkage. If we have a builtin that is called by another builtin (eg. ArraySomeLoopContinuation in array-some.tq), arguments are not reversed, they are first put in registers and then in the stack. In addition, arguments for runtime functions are not reversed, since it expects them in the same order put by the bytecode array builder. That\u0027s why we need 2 modes.\n\nArguments from a builtin to a callback also need to be reversed (this is easily done, since every builtin calls CSA::CallJS).\n\nThat being said, the only reason I\u0027ve created this mode is that the lowering of a JS call invokes GetSubCallDescriptor. I am now wondering if that\u0027s simply a mistake. We should actually call GetJSCallDescriptor, and it currently works because StubCall descriptor is actually very similar to JS when all the arguments are pushed to the stack. Any JSCall should actually have JS linkage. Is there really a reason why we use StubCall there?",
+      "parentUuid": "075e9e97_36080751",
       "revId": "ef2eae9b0d9fb434e7472ee9a9f98af2c6324f58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -83,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a457c7b3_2b41b13a",
+        "filename": "src/compiler/backend/arm/instruction-selector-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-05-20T10:53:54Z",
+      "side": 1,
+      "message": "Thanks! I will try that.",
+      "parentUuid": "af1fa0fd_74aa016d",
+      "range": {
+        "startLine": 1653,
+        "startChar": 0,
+        "endLine": 1668,
+        "endChar": 6
+      },
+      "revId": "ef2eae9b0d9fb434e7472ee9a9f98af2c6324f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e13ceb7c_5ce1df49",
         "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
         "patchSetId": 2
@@ -97,6 +157,24 @@
       "revId": "ef2eae9b0d9fb434e7472ee9a9f98af2c6324f58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ff77ece_d677cba3",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1664,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-05-20T10:53:54Z",
+      "side": 1,
+      "message": "Sure.",
+      "parentUuid": "e13ceb7c_5ce1df49",
+      "revId": "ef2eae9b0d9fb434e7472ee9a9f98af2c6324f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "175bff10_9e079d17",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-05-20T10:53:54Z",
+      "side": 1,
+      "message": "The guideline is that every call from a JS script will need to pick this mode. The reason other LowerJS* functions do not use it now, as I explained in the context, is that I will do it in a different CL. I wanted to see if this approach (adding this new StubCallMode) makes sense first.",
+      "parentUuid": "4655d4c0_6e4e59d1",
+      "revId": "ef2eae9b0d9fb434e7472ee9a9f98af2c6324f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8a4d665_35d89e21",
         "filename": "src/compiler/linkage.h",
         "patchSetId": 2
@@ -128,6 +224,24 @@
       "writtenOn": "2020-05-20T08:51:37Z",
       "side": 1,
       "message": "As above, IMO `JS stack order` is not clear enough.",
+      "revId": "ef2eae9b0d9fb434e7472ee9a9f98af2c6324f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25d1574f_569ee88d",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-05-20T10:53:54Z",
+      "side": 1,
+      "message": "\"target is a Code object that expects arguments in the same order as a JS function\"?\n\"target is a Code object that expects arguments in the reversed order when V8_REVERSE_JSARGS is set\"?",
+      "parentUuid": "f8a4d665_35d89e21",
       "revId": "ef2eae9b0d9fb434e7472ee9a9f98af2c6324f58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
