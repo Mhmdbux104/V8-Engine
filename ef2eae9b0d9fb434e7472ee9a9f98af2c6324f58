@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "1baad253_f384c8bd",
+        "filename": "src/common/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-20T08:51:37Z",
+      "side": 1,
+      "message": "Is there a better way to describe this? Without context on this project this comment will be hard to understand in the future.",
+      "revId": "ef2eae9b0d9fb434e7472ee9a9f98af2c6324f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "075e9e97_36080751",
+        "filename": "src/common/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-20T08:51:37Z",
+      "side": 1,
+      "message": "Is the intent to keep this new mode permanently or only until the project is complete? I hope the latter, having Code objects expect different stack arg orders is pretty confusing.",
+      "revId": "ef2eae9b0d9fb434e7472ee9a9f98af2c6324f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e1b19e77_4adabcc4",
         "filename": "src/compiler/backend/arm/instruction-selector-arm.cc",
         "patchSetId": 2
@@ -22,6 +56,81 @@
       "revId": "ef2eae9b0d9fb434e7472ee9a9f98af2c6324f58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af1fa0fd_74aa016d",
+        "filename": "src/compiler/backend/arm/instruction-selector-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-20T08:51:37Z",
+      "side": 1,
+      "message": "You could probably use make_iterator_range https://cs.chromium.org/chromium/src/v8/src/base/iterator.h?l\u003d76\u0026rcl\u003db072390cd31323aec324401a835bc319b94878d4.",
+      "parentUuid": "e1b19e77_4adabcc4",
+      "range": {
+        "startLine": 1653,
+        "startChar": 0,
+        "endLine": 1668,
+        "endChar": 6
+      },
+      "revId": "ef2eae9b0d9fb434e7472ee9a9f98af2c6324f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e13ceb7c_5ce1df49",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1664,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-20T08:51:37Z",
+      "side": 1,
+      "message": "Please add a predicate on CallDescriptor and rephrase this as part of the containing if-else.\n\n if (IsCFunctionCall) {\n  ...\n } else if (IsJsLinkageCall) {\n #ifdef V8_REVERSE_JSARGS\n #else\n #endif\n } else {\n  ...\n }",
+      "revId": "ef2eae9b0d9fb434e7472ee9a9f98af2c6324f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4655d4c0_6e4e59d1",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-20T08:51:37Z",
+      "side": 1,
+      "message": "I\u0027m worried this will lead to a lot of confusion. It\u0027s not obvious that we suddenly need to use this new stub call mode. Calls with 0 or 1 args will work even if the wrong mode is passed so we could easily miss bugs.\n\nWhat is the guideline for picking this new mode? For example, why is it used for LowerJSConstruct but not for LowerJSConstructWithArrayLike and LowerJSConstructWithSpread below?\n\nDo we have any verification that the correct mode is used? Instead of having every use-site specify the new mode, why not mark interface descriptors somehow?",
+      "revId": "ef2eae9b0d9fb434e7472ee9a9f98af2c6324f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8a4d665_35d89e21",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-20T08:51:37Z",
+      "side": 1,
+      "message": "As above, IMO `JS stack order` is not clear enough.",
+      "revId": "ef2eae9b0d9fb434e7472ee9a9f98af2c6324f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
