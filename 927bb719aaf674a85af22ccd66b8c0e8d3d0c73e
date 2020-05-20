@@ -302,6 +302,24 @@
     },
     {
       "key": {
+        "uuid": "3511223e_42209f89",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 27
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-20T05:48:38Z",
+      "side": 1,
+      "message": "\u003e I think for now I\u0027ll leave this as-is.\n\nOkay. Just for context, a 100-200 byte size difference in builtins has usually not been considered significant enough to have any impact on other decisions. Also the code above could be nicer still by removing the lowest level of label nesting ;) Anyways I\u0027ll mark this resolved for now.",
+      "parentUuid": "df2c7cb3_16864214",
+      "revId": "927bb719aaf674a85af22ccd66b8c0e8d3d0c73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99be9267_976b7f40",
         "filename": "src/builtins/number.tq",
         "patchSetId": 27
