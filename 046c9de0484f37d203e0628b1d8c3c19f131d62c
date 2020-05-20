@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0eb0c27a_4f8a6bdc",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2055,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-05-20T16:32:00Z",
+      "side": 1,
+      "message": "I thought I added this to the commit message, but I guess not... this is the difference from the reverted change.",
+      "range": {
+        "startLine": 2051,
+        "startChar": 4,
+        "endLine": 2055,
+        "endChar": 13
+      },
+      "revId": "046c9de0484f37d203e0628b1d8c3c19f131d62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
