@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f9f04ec1_ba55638f",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2213,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-20T09:22:46Z",
+      "side": 1,
+      "message": "Done in this file to stick with the existing convention. \n\nNote that \"... so it makes sense to keep that on the left ...\" isn\u0027t the case for kTargetAndNewTarget where target is the first and new_target is the last argument.",
+      "parentUuid": "d5ce23ef_d42ae91a",
+      "revId": "a19abc88cb606f18032de1b07e18bb359d1e61c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "574056cb_f6666330",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "a19abc88cb606f18032de1b07e18bb359d1e61c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cd9d0bc_227be6a7",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2624,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-20T09:22:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "574056cb_f6666330",
+      "range": {
+        "startLine": 2624,
+        "startChar": 64,
+        "endLine": 2624,
+        "endChar": 65
+      },
+      "revId": "a19abc88cb606f18032de1b07e18bb359d1e61c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -92,6 +134,24 @@
       "revId": "a19abc88cb606f18032de1b07e18bb359d1e61c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3916b8d_8b467cc4",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-20T09:22:46Z",
+      "side": 1,
+      "message": "Done, renamed to arity_without_implicit_args.",
+      "parentUuid": "c4479f6a_eff24e27",
+      "revId": "a19abc88cb606f18032de1b07e18bb359d1e61c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
