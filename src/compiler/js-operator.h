@@ -774,7 +774,7 @@ class V8_EXPORT_PRIVATE JSOperatorBuilder final
   const Operator* BitwiseNot();
   const Operator* Decrement();
   const Operator* Increment();
-  const Operator* Negate();
+  const Operator* Negate(FeedbackSource const& feedback);
 
   const Operator* ToLength();
   const Operator* ToName();
