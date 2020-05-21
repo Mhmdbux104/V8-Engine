@@ -648,6 +648,9 @@ class ClassType final : public AggregateType {
   std::string GetGeneratedTypeNameImpl() const override;
   std::string GetGeneratedTNodeTypeNameImpl() const override;
   bool IsExtern() const { return flags_ & ClassFlag::kExtern; }
+  bool HasCustomExportedClass() const {
+    return flags_ & ClassFlag::kCustomCppClassDefinition;
+  }
   bool ShouldGeneratePrint() const {
     return !IsExtern() ||
            ((flags_ & ClassFlag::kGeneratePrint) && !HasUndefinedLayout());
