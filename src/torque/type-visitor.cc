@@ -308,8 +308,8 @@ const ClassType* TypeVisitor::ComputeType(
         Error("non-external classes must have defined layouts");
       }
     }
-    flags = flags | ClassFlag::kGeneratePrint | ClassFlag::kGenerateVerify |
-            ClassFlag::kGenerateBodyDescriptor;
+    flags =
+        flags | ClassFlag::kGeneratePrint | ClassFlag::kGenerateBodyDescriptor;
   }
 
   return TypeOracle::GetClassType(super_type, decl->name->value, flags,
