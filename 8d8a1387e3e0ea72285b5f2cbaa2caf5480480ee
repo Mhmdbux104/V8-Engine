@@ -22,6 +22,30 @@
       "revId": "8d8a1387e3e0ea72285b5f2cbaa2caf5480480ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63a67a73_0bb27dcb",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-21T15:53:03Z",
+      "side": 1,
+      "message": "Great catch, thank you!",
+      "parentUuid": "a890c5dd_a94e18bf",
+      "range": {
+        "startLine": 245,
+        "startChar": 10,
+        "endLine": 246,
+        "endChar": 53
+      },
+      "revId": "8d8a1387e3e0ea72285b5f2cbaa2caf5480480ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
