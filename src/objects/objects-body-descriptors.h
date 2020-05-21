@@ -5,6 +5,7 @@
 #ifndef V8_OBJECTS_OBJECTS_BODY_DESCRIPTORS_H_
 #define V8_OBJECTS_OBJECTS_BODY_DESCRIPTORS_H_
 
+#include "src/objects/arguments-inl.h"
 #include "src/objects/map.h"
 #include "src/objects/objects.h"
 
