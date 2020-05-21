@@ -22,6 +22,30 @@
       "revId": "5ea1f70c3a6186957342210fe8ee7882b112c296",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4de4830b_c58e7d68",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2873,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-21T15:01:36Z",
+      "side": 1,
+      "message": "Yes, thanks for catching it!",
+      "parentUuid": "75117b54_cdc42746",
+      "range": {
+        "startLine": 2873,
+        "startChar": 2,
+        "endLine": 2873,
+        "endChar": 6
+      },
+      "revId": "5ea1f70c3a6186957342210fe8ee7882b112c296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
