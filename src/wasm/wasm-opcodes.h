@@ -421,6 +421,10 @@ bool IsJSCompatibleSignature(const FunctionSig* sig, const WasmFeatures&);
   V(F32x4Div, 0xfde7, s_ss)                  \
   V(F32x4Min, 0xfde8, s_ss)                  \
   V(F32x4Max, 0xfde9, s_ss)                  \
+  V(F32x4Ceil, 0xfdea, s_s)                  \
+  V(F32x4Floor, 0xfdeb, s_s)                 \
+  V(F32x4Trunc, 0xfdf6, s_s)                 \
+  V(F32x4NearestInt, 0xfdf7, s_s)            \
   V(F64x2Abs, 0xfdec, s_s)                   \
   V(F64x2Neg, 0xfded, s_s)                   \
   V(F64x2Sqrt, 0xfdef, s_s)                  \
