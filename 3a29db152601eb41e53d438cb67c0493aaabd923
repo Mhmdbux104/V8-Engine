@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60aa35e5_176e7dac",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-25T09:37:55Z",
+      "side": 1,
+      "message": "I think this check should be behind the VALIDATE macro. We don\u0027t have to do it if `validate \u003d\u003d false`.",
+      "range": {
+        "startLine": 268,
+        "startChar": 12,
+        "endLine": 268,
+        "endChar": 41
+      },
+      "revId": "3a29db152601eb41e53d438cb67c0493aaabd923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f5f5269_2cadbfcd",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-25T09:37:55Z",
+      "side": 1,
+      "message": "maybe\" %zu of type definitions supported in V8\", to clarify that it\u0027s about the number that is supported by V8, and not about some current state?",
+      "range": {
+        "startLine": 271,
+        "startChar": 34,
+        "endLine": 271,
+        "endChar": 56
+      },
+      "revId": "3a29db152601eb41e53d438cb67c0493aaabd923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
