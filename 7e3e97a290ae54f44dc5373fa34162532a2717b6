@@ -16,6 +16,24 @@
       "revId": "7e3e97a290ae54f44dc5373fa34162532a2717b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47b59350_585f14e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-25T16:19:25Z",
+      "side": 1,
+      "message": "The network must have dropped a packet while transmitting the CL description ;)",
+      "parentUuid": "35631acb_1575dc3c",
+      "revId": "7e3e97a290ae54f44dc5373fa34162532a2717b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
