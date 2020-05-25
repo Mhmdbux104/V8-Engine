@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f9fbb0e9_73fe68b5",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-25T11:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bbc0bd0_ef9d90b5",
+      "range": {
+        "startLine": 155,
+        "startChar": 12,
+        "endLine": 155,
+        "endChar": 33
+      },
+      "revId": "704c0e21336a640bc0addf119ec72f2c960c1730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92273e68_a8bc4c69",
         "filename": "src/compiler/js-generic-lowering.cc",
         "patchSetId": 6
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "68937814_1da95637",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-25T11:31:06Z",
+      "side": 1,
+      "message": "Done. I added one for just unary ops for now, perhaps we can generalize based on arg count for compare/binary ops when I get to those.",
+      "parentUuid": "92273e68_a8bc4c69",
+      "revId": "704c0e21336a640bc0addf119ec72f2c960c1730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66800a71_0bdfb2ef",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 6
@@ -56,6 +98,24 @@
       "revId": "704c0e21336a640bc0addf119ec72f2c960c1730",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "910dfd60_87d52d51",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3462,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-25T11:31:06Z",
+      "side": 1,
+      "message": "Agreed, done. I also extracted common logic to a separate function.",
+      "parentUuid": "66800a71_0bdfb2ef",
+      "revId": "704c0e21336a640bc0addf119ec72f2c960c1730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
