@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "c253f273_5af9dd3c",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-25T12:39:04Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "e0c17c1b_1e294cf9",
+      "range": {
+        "startLine": 168,
+        "startChar": 19,
+        "endLine": 168,
+        "endChar": 37
+      },
+      "revId": "d94cd6bf8020045f3005c81a8f2be60fe5d8c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "713400fb_0e809f38",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 16
@@ -237,6 +261,75 @@
     },
     {
       "key": {
+        "uuid": "8251b9f7_719ea06e",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-25T12:39:04Z",
+      "side": 1,
+      "message": "Was this a bug before?",
+      "range": {
+        "startLine": 198,
+        "startChar": 13,
+        "endLine": 198,
+        "endChar": 19
+      },
+      "revId": "d94cd6bf8020045f3005c81a8f2be60fe5d8c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "939c7a17_f6d6efd7",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-25T12:39:04Z",
+      "side": 1,
+      "message": "Please add a comment for what SweepFinalizer does.",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 5
+      },
+      "revId": "d94cd6bf8020045f3005c81a8f2be60fe5d8c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d53797e3_02b5d529",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-25T12:39:04Z",
+      "side": 1,
+      "message": "nit: Can this be a DCHECK? (I think we shouldn\u0027t get a null page)",
+      "range": {
+        "startLine": 231,
+        "startChar": 6,
+        "endLine": 231,
+        "endChar": 23
+      },
+      "revId": "d94cd6bf8020045f3005c81a8f2be60fe5d8c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7c1b22fc_70b22b19",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 16
@@ -253,6 +346,121 @@
         "startChar": 4,
         "endLine": 262,
         "endChar": 10
+      },
+      "revId": "d94cd6bf8020045f3005c81a8f2be60fe5d8c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcbf74cd_d7f6b9f5",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-25T12:39:04Z",
+      "side": 1,
+      "message": "Why do we need to keep these separate from cached_free_list? By the time we use them all finalizers have been called. Seems like they could be merged to a single freelist.",
+      "range": {
+        "startLine": 284,
+        "startChar": 34,
+        "endLine": 284,
+        "endChar": 55
+      },
+      "revId": "d94cd6bf8020045f3005c81a8f2be60fe5d8c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b9fb9de_15021941",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-25T12:39:04Z",
+      "side": 1,
+      "message": "I think our tasks should use base::TimeTicks and base::TimeDelta instead double for timings.\nI know that means we can\u0027t use platform_-\u003eMonotonicallyIncreasingTime() (we can use TimeTicks::Now() instead) but it seems more usable/readable to me.\n\nAlso, if you use base::TimeDelta, you can merge Sweep and SweepWithDeadline to a single method.\ni.e. Sweep() \u003d SweepWithDeadline(TimeDelta::Max()).",
+      "range": {
+        "startLine": 311,
+        "startChar": 25,
+        "endLine": 311,
+        "endChar": 31
+      },
+      "revId": "d94cd6bf8020045f3005c81a8f2be60fe5d8c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac1beb30_9f69e6e7",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-25T12:39:04Z",
+      "side": 1,
+      "message": "Please add comment that you first finalize pages that were swept concurrently and only if you have time left you also sweep.",
+      "range": {
+        "startLine": 323,
+        "startChar": 11,
+        "endLine": 323,
+        "endChar": 20
+      },
+      "revId": "d94cd6bf8020045f3005c81a8f2be60fe5d8c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "581ef86a_2eba44f8",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-25T12:39:04Z",
+      "side": 1,
+      "message": "I think you might need to finalize again here if the concurrent sweeper found anything after you finalized.",
+      "range": {
+        "startLine": 502,
+        "startChar": 0,
+        "endLine": 502,
+        "endChar": 0
+      },
+      "revId": "d94cd6bf8020045f3005c81a8f2be60fe5d8c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd4b9768_bbdbb92c",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-25T12:39:04Z",
+      "side": 1,
+      "message": "Since you have only one concurrent sweeper this is probably not an issue right now, but if you had more sweepers (maybe that could happen for the library) you could be blocked here for a while until they finish sweeping the entire heap. I would prefer not to optimize for a single sweeper.\n\nI recommend doing it similarly to what we have for concurrent marking in blink where we keep a counter of active markers (which the markers decrement when they finish) and instead of waiting for them to finish (as you do here) we check if any markers are still active. If not, you schedule another incremental task and check again (by then they will probably be done).",
+      "range": {
+        "startLine": 520,
+        "startChar": 18,
+        "endLine": 520,
+        "endChar": 56
       },
       "revId": "d94cd6bf8020045f3005c81a8f2be60fe5d8c2b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "10b8675f_578bbf72",
+        "filename": "include/cppgc/platform.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-25T12:39:04Z",
+      "side": 1,
+      "message": "Do you think there will be cases that different heaps on the same platform will use different task runners?\nIf not, I think that wrapping it in the platform (which I think we will need anyway) is a nicer interface.",
+      "parentUuid": "84c6a40f_efd9aac6",
+      "revId": "758cd9f7a6e7280a8dbd667390f63c0f59291354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9287ca17_dae27d8c",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 15
