@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "05c09564_f1424074",
+        "filename": "src/ic/unary-op-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-25T05:58:40Z",
+      "side": 1,
+      "message": ".. but look how pretty the implementation is now 😉\n\nHere\u0027s where I see the benefits: short smi/float/bint op implementations, a 30-line class definition overall, and the template args make it very clear where the behavioral differences are. Just to understand, why do you not like them? Because templates?",
+      "parentUuid": "781700c0_54056470",
+      "range": {
+        "startLine": 169,
+        "startChar": 14,
+        "endLine": 169,
+        "endChar": 23
+      },
+      "revId": "0c2d2e22147fcc013997b09773454fad0ab0f7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1461b34e_8b3ee0b8",
         "filename": "src/ic/unary-op-assembler.cc",
         "patchSetId": 4
@@ -36,6 +60,24 @@
       "writtenOn": "2020-05-20T17:15:56Z",
       "side": 1,
       "message": "This structure all feels a bit strange to me, we have a superclass that defines a function (e.g., Generate_DecrementWithFeedback), which creates a subclass (DecAssembler), and then calls a function defined on the superclass but customized by the subclass (UnaryOpWithFeedback) to do the operation. \n\nCould we structure this more similarly to the BinaryOpAssembler, where we don\u0027t add any subclasses but instead pass the Smi/Float/etc operations as functions to the Generate_BinaryOpWithFeedback?",
+      "revId": "0c2d2e22147fcc013997b09773454fad0ab0f7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3333579_9c5fe53b",
+        "filename": "src/ic/unary-op-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-25T05:58:40Z",
+      "side": 1,
+      "message": "\u003e This structure all feels a bit strange to me, we have a superclass that defines a function (e.g., Generate_DecrementWithFeedback), which creates a subclass (DecAssembler), and then calls a function defined on the superclass but customized by the subclass (UnaryOpWithFeedback) to do the operation. \n\nNote UnaryOpAssembler (defines Generate_DecrementWithFeedback) and UnaryNumericOpAssembler (the superclass) are two different classes and unrelated.\n\n - UnaryOpAssembler provides the public interface. [0]\n - UnaryNumericOpAssembler provides the generic UnaryOpWithFeedback impl.\n - Subclasses provide the actual smi/float/bigint ops.\n - IncDec uses (very simple) templates just to avoid writing the same thing twice. IMO it\u0027s both more concise and readable than what we had before with ternaries and the `op_` member (matter of taste though).\n - Exposing UnaryOpWithFeedback with \u0027using\u0027 is a simpler way to expose the method without restating its entire signature.\n\nI don\u0027t think it matters much for readability whether smi/float/bigint ops are passed as lambdas or using virtual methods, or something else. Given that this CL mostly moves existing code around, do we really want to revamp the architecture here? Wdyt about a follow-up for larger changes?\n\n[0] There\u0027s really no reason for UnaryOpAssembler to be a CSA subclass. I can change that. I could also merge it with UnaryNumericOpAssembler if you prefer.",
+      "parentUuid": "1461b34e_8b3ee0b8",
       "revId": "0c2d2e22147fcc013997b09773454fad0ab0f7db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
