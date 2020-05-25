@@ -1089,8 +1089,8 @@ IGNITION_HANDLER(BitwiseNot, InterpreterAssembler) {
   TNode<UintPtrT> slot_index = BytecodeOperandIdx(0);
   TNode<HeapObject> maybe_feedback_vector = LoadFeedbackVector();
 
-  UnaryOpAssembler unary_op_asm(state());
-  TNode<Object> result = unary_op_asm.Generate_BitwiseNotWithFeedback(
+  UnaryOpAssembler a(state());
+  TNode<Object> result = a.Generate_BitwiseNotWithFeedback(
       context, value, slot_index, maybe_feedback_vector);
 
   SetAccumulator(result);
@@ -1133,8 +1133,8 @@ IGNITION_HANDLER(Negate, InterpreterAssembler) {
   TNode<UintPtrT> slot_index = BytecodeOperandIdx(0);
   TNode<HeapObject> maybe_feedback_vector = LoadFeedbackVector();
 
-  UnaryOpAssembler unary_op_asm(state());
-  TNode<Object> result = unary_op_asm.Generate_NegateWithFeedback(
+  UnaryOpAssembler a(state());
+  TNode<Object> result = a.Generate_NegateWithFeedback(
       context, value, slot_index, maybe_feedback_vector);
 
   SetAccumulator(result);
@@ -1194,8 +1194,8 @@ IGNITION_HANDLER(Inc, InterpreterAssembler) {
   TNode<UintPtrT> slot_index = BytecodeOperandIdx(0);
   TNode<HeapObject> maybe_feedback_vector = LoadFeedbackVector();
 
-  UnaryOpAssembler unary_op_asm(state());
-  TNode<Object> result = unary_op_asm.Generate_IncrementWithFeedback(
+  UnaryOpAssembler a(state());
+  TNode<Object> result = a.Generate_IncrementWithFeedback(
       context, value, slot_index, maybe_feedback_vector);
 
   SetAccumulator(result);
@@ -1211,8 +1211,8 @@ IGNITION_HANDLER(Dec, InterpreterAssembler) {
   TNode<UintPtrT> slot_index = BytecodeOperandIdx(0);
   TNode<HeapObject> maybe_feedback_vector = LoadFeedbackVector();
 
-  UnaryOpAssembler unary_op_asm(state());
-  TNode<Object> result = unary_op_asm.Generate_DecrementWithFeedback(
+  UnaryOpAssembler a(state());
+  TNode<Object> result = a.Generate_DecrementWithFeedback(
       context, value, slot_index, maybe_feedback_vector);
 
   SetAccumulator(result);

@@ -118,12 +118,16 @@ class UnaryNumericOpAssembler : public CodeStubAssembler {
   }
 };
 
-class NegateAssembler : public UnaryNumericOpAssembler {
+class NegateAssemblerImpl : public UnaryNumericOpAssembler {
  public:
-  explicit NegateAssembler(compiler::CodeAssemblerState* state)
+  explicit NegateAssemblerImpl(compiler::CodeAssemblerState* state)
       : UnaryNumericOpAssembler(state) {}
 
-  using UnaryNumericOpAssembler::UnaryOpWithFeedback;
+  TNode<Object> Negate(TNode<Context> context, TNode<Object> value,
+                       TNode<UintPtrT> slot,
+                       TNode<HeapObject> maybe_feedback_vector) {
+    return UnaryOpWithFeedback(context, value, slot, maybe_feedback_vector);
+  }
 
  private:
   TNode<Number> SmiOp(TNode<Smi> smi_value, TVariable<Smi>* var_feedback,
@@ -166,42 +170,67 @@ class NegateAssembler : public UnaryNumericOpAssembler {
   }
 };
 
-template <int kAddValue, Operation kOperation>
 class IncDecAssembler : public UnaryNumericOpAssembler {
  public:
   explicit IncDecAssembler(compiler::CodeAssemblerState* state)
       : UnaryNumericOpAssembler(state) {}
 
-  using UnaryNumericOpAssembler::UnaryOpWithFeedback;
+  TNode<Object> Decrement(TNode<Context> context, TNode<Object> value,
+                          TNode<UintPtrT> slot,
+                          TNode<HeapObject> maybe_feedback_vector) {
+    op_ = Operation::kDecrement;
+    return UnaryOpWithFeedback(context, value, slot, maybe_feedback_vector);
+  }
+
+  TNode<Object> Increment(TNode<Context> context, TNode<Object> value,
+                          TNode<UintPtrT> slot,
+                          TNode<HeapObject> maybe_feedback_vector) {
+    op_ = Operation::kIncrement;
+    return UnaryOpWithFeedback(context, value, slot, maybe_feedback_vector);
+  }
 
  private:
+  Operation op() {
+    DCHECK(op_ == Operation::kIncrement || op_ == Operation::kDecrement);
+    return op_;
+  }
+
   TNode<Number> SmiOp(TNode<Smi> value, TVariable<Smi>* var_feedback,
                       Label* do_float_op,
                       TVariable<Float64T>* var_float) override {
-    Label if_overflow(this), out(this);
-    TNode<Smi> result = TrySmiAdd(value, SmiConstant(kAddValue), &if_overflow);
-    CombineFeedback(var_feedback, BinaryOperationFeedback::kSignedSmall);
-    Goto(&out);
+    TNode<Smi> one = SmiConstant(1);
+    Label if_overflow(this), if_notoverflow(this);
+    TNode<Smi> result = op() == Operation::kIncrement
+                            ? TrySmiAdd(value, one, &if_overflow)
+                            : TrySmiSub(value, one, &if_overflow);
+    Goto(&if_notoverflow);
 
     BIND(&if_overflow);
-    *var_float = SmiToFloat64(value);
-    Goto(do_float_op);
+    {
+      *var_float = SmiToFloat64(value);
+      Goto(do_float_op);
+    }
 
-    BIND(&out);
+    BIND(&if_notoverflow);
+    CombineFeedback(var_feedback, BinaryOperationFeedback::kSignedSmall);
     return result;
   }
+
   TNode<Float64T> FloatOp(TNode<Float64T> float_value) override {
-    return Float64Add(float_value, Float64Constant(kAddValue));
+    return op() == Operation::kIncrement
+               ? Float64Add(float_value, Float64Constant(1.0))
+               : Float64Sub(float_value, Float64Constant(1.0));
   }
+
   TNode<HeapObject> BigIntOp(TNode<Context> context,
                              TNode<HeapObject> bigint_value) override {
     return CAST(CallRuntime(Runtime::kBigIntUnaryOp, context, bigint_value,
-                            SmiConstant(kOperation)));
+                            SmiConstant(op())));
   }
-};
 
-using IncAssembler = IncDecAssembler<1, Operation::kIncrement>;
-using DecAssembler = IncDecAssembler<-1, Operation::kDecrement>;
+ private:
+  Operation op_ = Operation::kEqual;  // Dummy initialization.
+};
 
 }  // namespace
 
@@ -242,22 +271,22 @@ TNode<Object> UnaryOpAssembler::Generate_BitwiseNotWithFeedback(
 TNode<Object> UnaryOpAssembler::Generate_DecrementWithFeedback(
     TNode<Context> context, TNode<Object> value, TNode<UintPtrT> slot,
     TNode<HeapObject> maybe_feedback_vector) {
-  DecAssembler a(state());
-  return a.UnaryOpWithFeedback(context, value, slot, maybe_feedback_vector);
+  IncDecAssembler a(state());
+  return a.Decrement(context, value, slot, maybe_feedback_vector);
 }
 
 TNode<Object> UnaryOpAssembler::Generate_IncrementWithFeedback(
     TNode<Context> context, TNode<Object> value, TNode<UintPtrT> slot,
     TNode<HeapObject> maybe_feedback_vector) {
-  IncAssembler a(state());
-  return a.UnaryOpWithFeedback(context, value, slot, maybe_feedback_vector);
+  IncDecAssembler a(state());
+  return a.Increment(context, value, slot, maybe_feedback_vector);
 }
 
 TNode<Object> UnaryOpAssembler::Generate_NegateWithFeedback(
     TNode<Context> context, TNode<Object> value, TNode<UintPtrT> slot,
     TNode<HeapObject> maybe_feedback_vector) {
-  NegateAssembler a(state());
-  return a.UnaryOpWithFeedback(context, value, slot, maybe_feedback_vector);
+  NegateAssemblerImpl a(state());
+  return a.Negate(context, value, slot, maybe_feedback_vector);
 }
 
 }  // namespace internal
