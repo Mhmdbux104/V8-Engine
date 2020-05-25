@@ -242,6 +242,8 @@ class V8_EXPORT_PRIVATE AsyncStreamingDecoder : public StreamingDecoder {
 };
 
 void AsyncStreamingDecoder::OnBytesReceived(Vector<const uint8_t> bytes) {
+  TRACE_EVENT1("v8.wasm", "StreamingDecoder::OnBytesReceived", "num_bytes",
+               bytes.size());
   if (deserializing()) {
     wire_bytes_for_deserializing_.insert(wire_bytes_for_deserializing_.end(),
                                          bytes.begin(), bytes.end());
@@ -277,6 +279,7 @@ size_t AsyncStreamingDecoder::DecodingState::ReadBytes(
 }
 
 void AsyncStreamingDecoder::Finish() {
+  TRACE_EVENT0("v8.wasm", "StreamingDecoder::Finish");
   TRACE_STREAMING("Finish\n");
   if (!ok()) return;
 
@@ -316,6 +319,7 @@ void AsyncStreamingDecoder::Finish() {
 }
 
 void AsyncStreamingDecoder::Abort() {
+  TRACE_EVENT0("v8.wasm", "StreamingDecoder::Abort");
   TRACE_STREAMING("Abort\n");
   if (!ok()) return;  // Failed already.
   processor_->OnAbort();
@@ -324,12 +328,14 @@ void AsyncStreamingDecoder::Abort() {
 
 void AsyncStreamingDecoder::SetModuleCompiledCallback(
     ModuleCompiledCallback callback) {
+  TRACE_EVENT0("v8.wasm", "StreamingDecoder::SetModuleCompiledCallback");
   DCHECK_NULL(module_compiled_callback_);
   module_compiled_callback_ = callback;
 }
 
 bool AsyncStreamingDecoder::SetCompiledModuleBytes(
     Vector<const uint8_t> compiled_module_bytes) {
+  TRACE_EVENT0("v8.wasm", "StreamingDecoder::SetCompiledModuleBytes");
   compiled_module_bytes_ = compiled_module_bytes;
   return true;
 }
@@ -719,7 +725,9 @@ AsyncStreamingDecoder::AsyncStreamingDecoder(
     std::unique_ptr<StreamingProcessor> processor)
     : processor_(std::move(processor)),
       // A module always starts with a module header.
-      state_(new DecodeModuleHeader()) {}
+      state_(new DecodeModuleHeader()) {
+  TRACE_EVENT0("v8.wasm", "StreamingDecoder::Initialization");
+}
 
 AsyncStreamingDecoder::SectionBuffer* AsyncStreamingDecoder::CreateNewBuffer(
     uint32_t module_offset, uint8_t section_id, size_t length,
