@@ -16,6 +16,24 @@
       "revId": "50e8f0a3625cc1b13f859d6f5c18b8526e41336d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbde2784_6c792339",
+        "filename": "src/torque/types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-25T10:20:04Z",
+      "side": 1,
+      "message": "Did you consider global state instead? For example, we could have a global set of Expression* AST nodes that are bitfield computations and then we could just check when processing \u0026\u0026 if the operands are in this set.",
+      "parentUuid": "10238eef_7b0bc86c",
+      "revId": "50e8f0a3625cc1b13f859d6f5c18b8526e41336d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
