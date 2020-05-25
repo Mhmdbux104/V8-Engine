@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "269483a2_4d7f5e1d",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-25T05:25:56Z",
+      "side": 1,
+      "message": "Could be inlined above.",
+      "revId": "bf62b4f46ac129a6a9c47736d1a8409888b4fa13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
