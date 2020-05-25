@@ -543,6 +543,30 @@
     },
     {
       "key": {
+        "uuid": "3a7c2780_dca1b02e",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-25T18:05:59Z",
+      "side": 1,
+      "message": "Is it possible to use TimeTicks internally and only convert to double when dealing with platform, or do we create more clutter than we gain?",
+      "parentUuid": "4a8a0b08_cb40b38d",
+      "range": {
+        "startLine": 311,
+        "startChar": 25,
+        "endLine": 311,
+        "endChar": 31
+      },
+      "revId": "d94cd6bf8020045f3005c81a8f2be60fe5d8c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac1beb30_9f69e6e7",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 16
