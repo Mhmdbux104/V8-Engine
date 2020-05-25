@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27408708_d554e9e7",
+        "filename": "src/objects/ordered-hash-table-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-05-25T15:40:29Z",
+      "side": 1,
+      "message": "These methods should probably go back into the .cc file.\nAfter addressing leszek\u0027s comment you don\u0027t need the templatized version anymore.",
+      "revId": "7996806ddb8e95084d07d3e8fae9c737b8c987d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
