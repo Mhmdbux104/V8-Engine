@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3efd96ce_32b05f70",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2020-05-25T09:22:11Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "8504ea1b_30410ecf",
+      "revId": "6e11cfdc29b2df596bb3fab4c5f75567784843b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7eafb78_25865d72",
         "filename": "src/diagnostics/objects-printer.cc",
         "patchSetId": 42
@@ -33,6 +51,24 @@
       "revId": "6e11cfdc29b2df596bb3fab4c5f75567784843b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06bad63f_3c16f873",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2020-05-25T09:22:11Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "d7eafb78_25865d72",
+      "revId": "6e11cfdc29b2df596bb3fab4c5f75567784843b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
