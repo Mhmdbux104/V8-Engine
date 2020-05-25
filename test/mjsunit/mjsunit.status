@@ -130,7 +130,7 @@
   'ignition/regress-672027': [PASS, SLOW],
   'md5': [PASS, SLOW],
   'readonly': [PASS, SLOW],
-  'regress/regress-1122': [PASS, SLOW],
+  'regress/regress-1122': [FAIL],
   'regress/regress-605470': [PASS, SLOW],
   'regress/regress-655573': [PASS, SLOW],
   'regress/regress-1200351': [PASS, SLOW],

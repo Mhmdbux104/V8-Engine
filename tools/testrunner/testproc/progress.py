@@ -239,9 +239,11 @@ class CompactProgressIndicator(ProgressIndicator):
       output = result.output
       stdout = output.stdout.strip()
       stderr = output.stderr.strip()
+      print(output)
 
       self._clear_line(self._last_status_length)
       print_failure_header(test)
+      print(result)
       if len(stdout):
         print(self._templates['stdout'] % stdout)
       if len(stderr):
@@ -250,8 +252,10 @@ class CompactProgressIndicator(ProgressIndicator):
       if output.HasCrashed():
         print("exit code: %s" % output.exit_code_string)
         print("--- CRASHED ---")
-      if output.HasTimedOut():
+      elif output.HasTimedOut():
         print("--- TIMEOUT ---")
+      else:
+        print("--- UNEXPECTED PASS ---")
 
   def finished(self):
     self._print_progress('Done')
