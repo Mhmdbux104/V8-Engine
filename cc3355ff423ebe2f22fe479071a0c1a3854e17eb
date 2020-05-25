@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e5353adb_6e55db93",
+        "filename": "src/wasm/sync-streaming-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-25T09:36:54Z",
+      "side": 1,
+      "message": "Just realized you probably did mean create, which implies that we only need to clear it.",
+      "parentUuid": "c27fcfba_3db8be6f",
+      "range": {
+        "startLine": 79,
+        "startChar": 50,
+        "endLine": 79,
+        "endChar": 56
+      },
+      "revId": "cc3355ff423ebe2f22fe479071a0c1a3854e17eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54d0e695_3987ac33",
         "filename": "src/wasm/sync-streaming-decoder.cc",
         "patchSetId": 3
