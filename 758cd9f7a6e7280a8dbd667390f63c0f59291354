@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "997ace8a_77f403e4",
+        "filename": "include/cppgc/platform.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-25T14:52:41Z",
+      "side": 1,
+      "message": "GetForegroundTaskRunner takes an Isolate [1] because we have such cases: We have multiple Isolates that use different task runners when workers are involved. Each worker gets their own foreground task queue but they all share the same background pool\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:v8/include/v8-platform.h;l\u003d435?q\u003dv8::Platform\u0026ss\u003dchromium\u0026originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2Fsearch%2F",
+      "parentUuid": "10b8675f_578bbf72",
+      "revId": "758cd9f7a6e7280a8dbd667390f63c0f59291354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9287ca17_dae27d8c",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 15
