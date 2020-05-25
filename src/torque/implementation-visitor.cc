@@ -3543,7 +3543,7 @@ void CppClassGenerator::GenerateClass() {
 
   hdr_ << "};\n\n";
 
-  if (!type_->IsExtern()) {
+  if (!type_->IsExtern() && !type_->HasCustomExportedClass()) {
     GenerateClassExport(type_, hdr_, inl_);
   }
 }
@@ -3999,6 +3999,7 @@ void ImplementationVisitor::GenerateClassDefinitions(
     factory_impl << "#include \"src/heap/heap.h\"\n";
     factory_impl << "#include \"src/heap/heap-inl.h\"\n";
     factory_impl << "#include \"src/execution/isolate.h\"\n\n";
+    factory_impl << "#include \"src/objects/arguments.h\"\n";
     factory_impl
         << "#include "
            "\"torque-generated/internal-class-definitions-tq-inl.h\"\n\n";
