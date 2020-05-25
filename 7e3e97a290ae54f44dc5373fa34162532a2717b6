@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35631acb_1575dc3c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-25T14:27:00Z",
+      "side": 1,
+      "message": "I guess this should read \"the {SetBreakpoint} and {GetBreakpoint} methods\".",
+      "revId": "7e3e97a290ae54f44dc5373fa34162532a2717b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
