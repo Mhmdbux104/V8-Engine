@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c27fcfba_3db8be6f",
+        "filename": "src/wasm/sync-streaming-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-25T09:33:40Z",
+      "side": 1,
+      "message": "I guess you meant \"clear\" here.",
+      "range": {
+        "startLine": 79,
+        "startChar": 50,
+        "endLine": 79,
+        "endChar": 56
+      },
+      "revId": "cc3355ff423ebe2f22fe479071a0c1a3854e17eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54d0e695_3987ac33",
+        "filename": "src/wasm/sync-streaming-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-25T09:33:40Z",
+      "side": 1,
+      "message": "nit: Naming the variable is redundant here.",
+      "range": {
+        "startLine": 86,
+        "startChar": 43,
+        "endLine": 86,
+        "endChar": 56
+      },
+      "revId": "cc3355ff423ebe2f22fe479071a0c1a3854e17eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
