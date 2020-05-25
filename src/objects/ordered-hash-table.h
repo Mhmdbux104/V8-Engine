@@ -138,6 +138,7 @@ class OrderedHashTable : public FixedArray {
 
   // The extra +1 is for linking the bucket chains together.
   static const int kEntrySize = entrysize + 1;
+  static const int kEntrySizeWithoutChain = entrysize;
   static const int kChainOffset = entrysize;
 
   static const int kNotFound = -1;
@@ -197,11 +198,17 @@ class OrderedHashTable : public FixedArray {
 
  protected:
   // Returns an OrderedHashTable with a capacity of at least |capacity|.
+  template <typename LocalIsolate>
   static MaybeHandle<Derived> Allocate(
-      Isolate* isolate, int capacity,
+      LocalIsolate* isolate, int capacity,
       AllocationType allocation = AllocationType::kYoung);
-  static MaybeHandle<Derived> Rehash(Isolate* isolate, Handle<Derived> table,
-                                     int new_capacity);
+
+  template <typename LocalIsolate>
+  static MaybeHandle<Derived> Rehash(LocalIsolate* isolate,
+                                     Handle<Derived> table);
+  template <typename LocalIsolate>
+  static MaybeHandle<Derived> Rehash(LocalIsolate* isolate,
+                                     Handle<Derived> table, int new_capacity);
 
   void SetNumberOfBuckets(int num) {
     set(NumberOfBucketsIndex(), Smi::FromInt(num));
@@ -241,11 +248,16 @@ class V8_EXPORT_PRIVATE OrderedHashSet
   static Handle<FixedArray> ConvertToKeysArray(Isolate* isolate,
                                                Handle<OrderedHashSet> table,
                                                GetKeysConversion convert);
-  static MaybeHandle<OrderedHashSet> Rehash(Isolate* isolate,
+  template <typename LocalIsolate>
+  static MaybeHandle<OrderedHashSet> Rehash(LocalIsolate* isolate,
                                             Handle<OrderedHashSet> table,
                                             int new_capacity);
+  template <typename LocalIsolate>
+  static MaybeHandle<OrderedHashSet> Rehash(LocalIsolate* isolate,
+                                            Handle<OrderedHashSet> table);
+  template <typename LocalIsolate>
   static MaybeHandle<OrderedHashSet> Allocate(
-      Isolate* isolate, int capacity,
+      LocalIsolate* isolate, int capacity,
       AllocationType allocation = AllocationType::kYoung);
   static HeapObject GetEmpty(ReadOnlyRoots ro_roots);
   static inline Handle<Map> GetMap(ReadOnlyRoots roots);
@@ -267,12 +279,17 @@ class V8_EXPORT_PRIVATE OrderedHashMap
                                          Handle<Object> key,
                                          Handle<Object> value);
 
+  template <typename LocalIsolate>
   static MaybeHandle<OrderedHashMap> Allocate(
-      Isolate* isolate, int capacity,
+      LocalIsolate* isolate, int capacity,
       AllocationType allocation = AllocationType::kYoung);
-  static MaybeHandle<OrderedHashMap> Rehash(Isolate* isolate,
+  template <typename LocalIsolate>
+  static MaybeHandle<OrderedHashMap> Rehash(LocalIsolate* isolate,
                                             Handle<OrderedHashMap> table,
                                             int new_capacity);
+  template <typename LocalIsolate>
+  static MaybeHandle<OrderedHashMap> Rehash(LocalIsolate* isolate,
+                                            Handle<OrderedHashMap> table);
   Object ValueAt(int entry);
 
   // This takes and returns raw Address values containing tagged Object
