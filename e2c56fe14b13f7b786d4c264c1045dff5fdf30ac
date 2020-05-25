@@ -16,6 +16,24 @@
       "revId": "e2c56fe14b13f7b786d4c264c1045dff5fdf30ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04d49a8a_24e943fd",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3468,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-25T13:14:27Z",
+      "side": 1,
+      "message": "As discussed offline, reverting the changes in this file since they are not necessary. For NCI code, we\u0027ll unset the kBailoutOnUninitialized flag.",
+      "parentUuid": "0d8462a1_e5b385d7",
+      "revId": "e2c56fe14b13f7b786d4c264c1045dff5fdf30ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
