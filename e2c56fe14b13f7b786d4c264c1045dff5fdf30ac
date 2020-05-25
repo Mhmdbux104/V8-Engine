@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d8462a1_e5b385d7",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3468,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-25T11:40:38Z",
+      "side": 1,
+      "message": "Maybe there\u0027s a misunderstanding here. The flag says whether the TF code should respect the bailout-on-uninitialized flag, which means whether it should deopt on uninitialized feedback. It has to match what the graph builder does. Serialization of the feedback slot is not affected by this.",
+      "revId": "e2c56fe14b13f7b786d4c264c1045dff5fdf30ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
