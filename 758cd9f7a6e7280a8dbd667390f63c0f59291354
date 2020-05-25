@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "da031ca6_610a2ce6",
+        "filename": "include/cppgc/platform.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-25T17:06:45Z",
+      "side": 1,
+      "message": "\u003e Actually, I think we can fix this by requiring the embedder to specify a task runner when creating cppgc::Heap() as \"same-thread\" task runner for this particular heap instance.\nI\u0027m afraid that this will a bit unintuitive interface. Platform is IMHO a better place for such things as  executors, allocators, etc.",
+      "parentUuid": "997ace8a_77f403e4",
+      "revId": "758cd9f7a6e7280a8dbd667390f63c0f59291354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9287ca17_dae27d8c",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 15
