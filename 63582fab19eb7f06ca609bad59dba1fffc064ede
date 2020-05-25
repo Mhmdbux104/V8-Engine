@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e242cf9c_3820e1ce",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2402,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-05-25T15:20:55Z",
+      "side": 1,
+      "message": "you can leave the non-templated Isolate* versions, and simply DCHECK that isolate.is_main_thread() here -- we\u0027ll never deserialize JSMaps off-thread.",
+      "range": {
+        "startLine": 2398,
+        "startChar": 0,
+        "endLine": 2402,
+        "endChar": 7
+      },
+      "revId": "63582fab19eb7f06ca609bad59dba1fffc064ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
