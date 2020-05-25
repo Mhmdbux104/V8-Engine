@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bbc0bd0_ef9d90b5",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-25T07:41:37Z",
+      "side": 1,
+      "message": "Nit: Just \"feedback_vector\"",
+      "range": {
+        "startLine": 155,
+        "startChar": 12,
+        "endLine": 155,
+        "endChar": 33
+      },
+      "revId": "704c0e21336a640bc0addf119ec72f2c960c1730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92273e68_a8bc4c69",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-25T07:41:37Z",
+      "side": 1,
+      "message": "Please define a helper function taking two builtin names and then use a macro only for passing the right names to that.\n\nPerhaps this can be written such that it also works for binary ops, essentially becoming a generalization of ReplaceWithStubCall.",
+      "revId": "704c0e21336a640bc0addf119ec72f2c960c1730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66800a71_0bdfb2ef",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3462,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-25T07:41:37Z",
+      "side": 1,
+      "message": "An explaining comment here would be helpful.",
+      "revId": "704c0e21336a640bc0addf119ec72f2c960c1730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
