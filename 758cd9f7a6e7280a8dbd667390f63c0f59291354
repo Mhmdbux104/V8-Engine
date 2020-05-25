@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "516a5647_ec4a76af",
+        "filename": "include/cppgc/platform.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-25T07:06:12Z",
+      "side": 1,
+      "message": "Since v8::Platform is isolate aware, it seems to be too broad for cppgc. I think it would be better to have our own Platform abstraction in the future (cppgc-js would adapt libplatform to it).",
+      "revId": "758cd9f7a6e7280a8dbd667390f63c0f59291354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9287ca17_dae27d8c",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-25T07:06:12Z",
+      "side": 1,
+      "message": "I decided to simplify it a bit and not keep a separate stack of empty pages. We can return it if needed.",
+      "revId": "758cd9f7a6e7280a8dbd667390f63c0f59291354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
