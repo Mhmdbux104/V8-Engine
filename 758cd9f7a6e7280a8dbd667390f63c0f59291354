@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8692114c_0774c73a",
+        "filename": "include/cppgc/platform.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-25T07:42:17Z",
+      "side": 1,
+      "message": "Yes, that was always the plan.\n\nI think it\u0027s fine to keep as is for this CL but we should tackle this soon.\n\nI am currently writing up a doc with all the options we have wrt. sharing.",
+      "parentUuid": "516a5647_ec4a76af",
+      "revId": "758cd9f7a6e7280a8dbd667390f63c0f59291354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9287ca17_dae27d8c",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 15
@@ -33,6 +51,24 @@
       "revId": "758cd9f7a6e7280a8dbd667390f63c0f59291354",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3ad6d37_9d445e32",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-25T07:42:17Z",
+      "side": 1,
+      "message": "Ack, I think empty pages can be beneficial in the case where we sweep for allocation and want to find a slot as fast as possible. An empty page would guarantee us that.",
+      "parentUuid": "9287ca17_dae27d8c",
+      "revId": "758cd9f7a6e7280a8dbd667390f63c0f59291354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

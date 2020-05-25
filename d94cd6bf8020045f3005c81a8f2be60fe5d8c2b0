@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d9349c7_c0d41f7e",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-25T07:42:17Z",
+      "side": 1,
+      "message": "nit: include/cppgc/platform.h should be enough",
+      "range": {
+        "startLine": 12,
+        "startChar": 21,
+        "endLine": 12,
+        "endChar": 29
+      },
+      "revId": "d94cd6bf8020045f3005c81a8f2be60fe5d8c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25210cdb_4e567e38",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-25T07:42:17Z",
+      "side": 1,
+      "message": "nit: final",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 31
+      },
+      "revId": "d94cd6bf8020045f3005c81a8f2be60fe5d8c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39abbfb7_42982d49",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-25T07:42:17Z",
+      "side": 1,
+      "message": "nit: final",
+      "range": {
+        "startLine": 134,
+        "startChar": 6,
+        "endLine": 134,
+        "endChar": 32
+      },
+      "revId": "d94cd6bf8020045f3005c81a8f2be60fe5d8c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0c17c1b_1e294cf9",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-25T07:42:17Z",
+      "side": 1,
+      "message": "This is pretty cool :)",
+      "range": {
+        "startLine": 168,
+        "startChar": 19,
+        "endLine": 168,
+        "endChar": 37
+      },
+      "revId": "d94cd6bf8020045f3005c81a8f2be60fe5d8c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "713400fb_0e809f38",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-25T07:42:17Z",
+      "side": 1,
+      "message": "nit: policy?",
+      "range": {
+        "startLine": 171,
+        "startChar": 21,
+        "endLine": 171,
+        "endChar": 27
+      },
+      "revId": "d94cd6bf8020045f3005c81a8f2be60fe5d8c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c1b22fc_70b22b19",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-25T07:42:17Z",
+      "side": 1,
+      "message": "nit:\nDCHECK(page_state);\nDCHECK(page_state-\u003epage);",
+      "range": {
+        "startLine": 262,
+        "startChar": 4,
+        "endLine": 262,
+        "endChar": 10
+      },
+      "revId": "d94cd6bf8020045f3005c81a8f2be60fe5d8c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30d03db3_8ce63d39",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-25T07:42:17Z",
+      "side": 1,
+      "message": "This pattern is unfortunately prone to UAF as we may shutdown a heap at any time, potentially leaving behind an idle task.\n\nWe can solve this using a counter + semaphore + waiting on shutdown.\n\nWe can also think about porting a non-Isolate version of cancelable-task.h to v8\u0027s base. This should not be hard as it\u0027s already abstracted into manager/task.",
+      "range": {
+        "startLine": 534,
+        "startChar": 29,
+        "endLine": 534,
+        "endChar": 41
+      },
+      "revId": "d94cd6bf8020045f3005c81a8f2be60fe5d8c2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
