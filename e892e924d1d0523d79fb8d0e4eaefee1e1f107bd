@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "852daac2_bee69139",
+        "filename": "src/execution/stack-guard.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-05-25T15:48:26Z",
+      "side": 1,
+      "message": "Alright, I guess better log too many than too few functions and it does not seem to be called frequently enough to generate overhead.",
+      "parentUuid": "260fe605_aa34634f",
+      "revId": "e892e924d1d0523d79fb8d0e4eaefee1e1f107bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7805f8b_e0d2a7cf",
         "filename": "src/wasm/streaming-decoder.cc",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I don\u0027t expect this function to be called so many times that it would become relevant for tracing. If the tracing here creates overhead, then also the calls to OnBytesReceived cause overhead, and we should think about optimizing how the streaming infrastructure calls OnBytesReceived. \nIn essence I think this call here is useful information, both for determining module decoding times, but also to get a feeling of how big the chunks are that we get from the streaming infrastructure. If it becomes a problem, then we have to change it. If not, then I would really like to keep it.",
       "parentUuid": "b7805f8b_e0d2a7cf",
+      "revId": "e892e924d1d0523d79fb8d0e4eaefee1e1f107bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25c20dd2_9a163373",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-05-25T15:48:26Z",
+      "side": 1,
+      "message": "We can keep it then and see if there is an impact. I don\u0027t fully agree with the argument though that if the function were called too often that this would create a large overhead already. The function is rather small and does not lock central data structures while tracing might do that. But if there\u0027s an issue, we will soon notice it and can correct it in another CL. So, I\u0027m fine keeping it for now.",
+      "parentUuid": "fd8a18b7_d1a68542",
       "revId": "e892e924d1d0523d79fb8d0e4eaefee1e1f107bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
