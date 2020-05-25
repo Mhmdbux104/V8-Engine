@@ -22,6 +22,131 @@
       "revId": "0cae67489f96ff3b6bdd823e0f41981391b4d64d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "922789bf_e595b146",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-25T09:39:40Z",
+      "side": 1,
+      "message": "This comment only says what is obvious from the four lines below. Can you change it to explain what \"REPRL\" actually means, and that these numbers are file descriptors?",
+      "revId": "0cae67489f96ff3b6bdd823e0f41981391b4d64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53ac0862_d3c10d30",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-25T09:39:40Z",
+      "side": 1,
+      "message": "Is the expectation that this is guaranteed to crash? How is this guaranteed? Should we write to the nullptr instead (see V8_IMMEDIATE_CRASH)?",
+      "revId": "0cae67489f96ff3b6bdd823e0f41981391b4d64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3206d23_e725d723",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2104,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-25T09:39:40Z",
+      "side": 1,
+      "message": "nit: missing punctuation (see https://google.github.io/styleguide/cppguide.html#Punctuation,_Spelling_and_Grammar).",
+      "revId": "0cae67489f96ff3b6bdd823e0f41981391b4d64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "034f6a97_bb49ce9a",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2633,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-25T09:39:40Z",
+      "side": 1,
+      "message": "nit: just \"return false;\".",
+      "range": {
+        "startLine": 2632,
+        "startChar": 0,
+        "endLine": 2633,
+        "endChar": 19
+      },
+      "revId": "0cae67489f96ff3b6bdd823e0f41981391b4d64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74de62d6_1553e13c",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3726,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-25T09:39:40Z",
+      "side": 1,
+      "message": "It again would be nice to write out what this means.",
+      "revId": "0cae67489f96ff3b6bdd823e0f41981391b4d64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d586606d_1739000b",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3728,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-25T09:39:40Z",
+      "side": 1,
+      "message": "I don\u0027t get this comment. Does it still apply?",
+      "revId": "0cae67489f96ff3b6bdd823e0f41981391b4d64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d3940b2_a35a50ca",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3849,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-25T09:39:40Z",
+      "side": 1,
+      "message": "nit: missing punctuation.",
+      "revId": "0cae67489f96ff3b6bdd823e0f41981391b4d64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
