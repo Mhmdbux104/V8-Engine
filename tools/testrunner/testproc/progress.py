@@ -250,8 +250,10 @@ class CompactProgressIndicator(ProgressIndicator):
       if output.HasCrashed():
         print("exit code: %s" % output.exit_code_string)
         print("--- CRASHED ---")
-      if output.HasTimedOut():
+      elif output.HasTimedOut():
         print("--- TIMEOUT ---")
+      else:
+        print("--- UNEXPECTED PASS ---")
 
   def finished(self):
     self._print_progress('Done')
