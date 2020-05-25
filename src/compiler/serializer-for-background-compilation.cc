@@ -10,6 +10,7 @@
 #include "src/compiler/access-info.h"
 #include "src/compiler/bytecode-analysis.h"
 #include "src/compiler/compilation-dependencies.h"
+#include "src/compiler/globals.h"
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/serializer-hints.h"
 #include "src/compiler/zone-stats.h"
@@ -387,6 +388,8 @@ class SerializerForBackgroundCompilation {
   void Visit##name(interpreter::BytecodeArrayIterator* iterator);
   SUPPORTED_BYTECODE_LIST(DECLARE_VISIT_BYTECODE)
 #undef DECLARE_VISIT_BYTECODE
+
+  void VisitUnaryOp(interpreter::BytecodeArrayIterator* iterator);
 
   Hints& register_hints(interpreter::Register reg);
 
@@ -3454,11 +3457,21 @@ BINARY_OP_LIST(DEFINE_BINARY_OP)
 COMPARE_OP_LIST(DEFINE_COMPARE_OP)
 #undef DEFINE_COMPARE_OP
 
+void SerializerForBackgroundCompilation::VisitUnaryOp(
+    BytecodeArrayIterator* iterator) {
+  FeedbackSlot slot = iterator->GetSlotOperand(0);
+  // When collecting feedback in generic lowering, the feedback vector (attached
+  // to the operator) is required during generic lowering and should thus be
+  // serialized. When not collecting feedback (the default mode for now), it is
+  // fine to skip serialization if feedback is uninitialized.
+  bool honor_bailout_on_uninitialized = !CollectFeedbackInGenericLowering();
+  ProcessUnaryOrBinaryOperation(slot, honor_bailout_on_uninitialized);
+}
+
 #define DEFINE_UNARY_OP(name, ...)                      \
   void SerializerForBackgroundCompilation::Visit##name( \
       BytecodeArrayIterator* iterator) {                \
-    FeedbackSlot slot = iterator->GetSlotOperand(0);    \
-    ProcessUnaryOrBinaryOperation(slot, true);          \
+    VisitUnaryOp(iterator);                             \
   }
 UNARY_OP_LIST(DEFINE_UNARY_OP)
 #undef DEFINE_UNARY_OP
