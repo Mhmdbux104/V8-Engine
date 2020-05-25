@@ -1072,7 +1072,6 @@ static Object SearchRegExpMultiple(Isolate* isolate, Handle<String> subject,
                                    Handle<JSRegExp> regexp,
                                    Handle<RegExpMatchInfo> last_match_array,
                                    Handle<JSArray> result_array) {
-  DCHECK(RegExpUtils::IsUnmodifiedRegExp(isolate, regexp));
   DCHECK_NE(has_capture, regexp->CaptureCount() == 0);
   DCHECK(subject->IsFlat());
 
@@ -1254,7 +1253,6 @@ V8_WARN_UNUSED_RESULT MaybeHandle<String> RegExpReplace(
     Isolate* isolate, Handle<JSRegExp> regexp, Handle<String> string,
     Handle<String> replace) {
   // Functional fast-paths are dispatched directly by replace builtin.
-  DCHECK(RegExpUtils::IsUnmodifiedRegExp(isolate, regexp));
 
   Factory* factory = isolate->factory();
 
@@ -1376,7 +1374,6 @@ RUNTIME_FUNCTION(Runtime_RegExpExecMultiple) {
   CONVERT_ARG_HANDLE_CHECKED(RegExpMatchInfo, last_match_info, 2);
   CONVERT_ARG_HANDLE_CHECKED(JSArray, result_array, 3);
 
-  DCHECK(RegExpUtils::IsUnmodifiedRegExp(isolate, regexp));
   CHECK(result_array->HasObjectElements());
 
   subject = String::Flatten(isolate, subject);
@@ -1390,7 +1387,6 @@ RUNTIME_FUNCTION(Runtime_RegExpExecMultiple) {
     result = SearchRegExpMultiple<true>(isolate, subject, regexp,
                                         last_match_info, result_array);
   }
-  DCHECK(RegExpUtils::IsUnmodifiedRegExp(isolate, regexp));
   return result;
 }
 
@@ -1401,7 +1397,6 @@ RUNTIME_FUNCTION(Runtime_StringReplaceNonGlobalRegExpWithFunction) {
   CONVERT_ARG_HANDLE_CHECKED(JSRegExp, regexp, 1);
   CONVERT_ARG_HANDLE_CHECKED(JSReceiver, replace_obj, 2);
 
-  DCHECK(RegExpUtils::IsUnmodifiedRegExp(isolate, regexp));
   DCHECK(replace_obj->map().is_callable());
 
   Factory* factory = isolate->factory();
@@ -1410,6 +1405,7 @@ RUNTIME_FUNCTION(Runtime_StringReplaceNonGlobalRegExpWithFunction) {
   const int flags = regexp->GetFlags();
   DCHECK_EQ(flags & JSRegExp::kGlobal, 0);
 
+  // TODO: This could be simplified too.
   // TODO(jgruber): This should be an easy port to CSA with massive payback.
 
   const bool sticky = (flags & JSRegExp::kSticky) != 0;
@@ -1554,6 +1550,8 @@ RUNTIME_FUNCTION(Runtime_RegExpSplit) {
   CONVERT_ARG_HANDLE_CHECKED(Object, limit_obj, 2);
 
   Factory* factory = isolate->factory();
+
+  // TODO: This could be simplified too.
 
   Handle<JSFunction> regexp_fun = isolate->regexp_function();
   Handle<Object> ctor;
@@ -1707,195 +1705,20 @@ RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
   CONVERT_ARG_HANDLE_CHECKED(String, string, 1);
   Handle<Object> replace_obj = args.at(2);
 
-  Factory* factory = isolate->factory();
-
   string = String::Flatten(isolate, string);
 
-  const bool functional_replace = replace_obj->IsCallable();
-
+  CHECK(!replace_obj->IsCallable());
   Handle<String> replace;
-  if (!functional_replace) {
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, replace,
-                                       Object::ToString(isolate, replace_obj));
-  }
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, replace,
+                                     Object::ToString(isolate, replace_obj));
 
-  // Fast-path for unmodified JSRegExps (and non-functional replace).
-  if (RegExpUtils::IsUnmodifiedRegExp(isolate, recv)) {
-    // We should never get here with functional replace because unmodified
-    // regexp and functional replace should be fully handled in CSA code.
-    CHECK(!functional_replace);
-    Handle<Object> result;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, result,
-        RegExpReplace(isolate, Handle<JSRegExp>::cast(recv), string, replace));
-    DCHECK(RegExpUtils::IsUnmodifiedRegExp(isolate, recv));
-    return *result;
-  }
-
-  const uint32_t length = string->length();
-
-  Handle<Object> global_obj;
+  // We should never get here with functional replace because unmodified
+  // regexp and functional replace should be fully handled in CSA code.
+  Handle<Object> result;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, global_obj,
-      JSReceiver::GetProperty(isolate, recv, factory->global_string()));
-  const bool global = global_obj->BooleanValue(isolate);
-
-  bool unicode = false;
-  if (global) {
-    Handle<Object> unicode_obj;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, unicode_obj,
-        JSReceiver::GetProperty(isolate, recv, factory->unicode_string()));
-    unicode = unicode_obj->BooleanValue(isolate);
-
-    RETURN_FAILURE_ON_EXCEPTION(isolate,
-                                RegExpUtils::SetLastIndex(isolate, recv, 0));
-  }
-
-  Zone zone(isolate->allocator(), ZONE_NAME);
-  ZoneVector<Handle<Object>> results(&zone);
-
-  while (true) {
-    Handle<Object> result;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, result, RegExpUtils::RegExpExec(isolate, recv, string,
-                                                 factory->undefined_value()));
-
-    if (result->IsNull(isolate)) break;
-
-    results.push_back(result);
-    if (!global) break;
-
-    Handle<Object> match_obj;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, match_obj,
-                                       Object::GetElement(isolate, result, 0));
-
-    Handle<String> match;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, match,
-                                       Object::ToString(isolate, match_obj));
-
-    if (match->length() == 0) {
-      RETURN_FAILURE_ON_EXCEPTION(isolate, RegExpUtils::SetAdvancedStringIndex(
-                                               isolate, recv, string, unicode));
-    }
-  }
-
-  // TODO(jgruber): Look into ReplacementStringBuilder instead.
-  IncrementalStringBuilder builder(isolate);
-  uint32_t next_source_position = 0;
-
-  for (const auto& result : results) {
-    HandleScope handle_scope(isolate);
-    Handle<Object> captures_length_obj;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, captures_length_obj,
-        Object::GetProperty(isolate, result, factory->length_string()));
-
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, captures_length_obj,
-        Object::ToLength(isolate, captures_length_obj));
-    const uint32_t captures_length =
-        PositiveNumberToUint32(*captures_length_obj);
-
-    Handle<Object> match_obj;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, match_obj,
-                                       Object::GetElement(isolate, result, 0));
-
-    Handle<String> match;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, match,
-                                       Object::ToString(isolate, match_obj));
-
-    const int match_length = match->length();
-
-    Handle<Object> position_obj;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, position_obj,
-        Object::GetProperty(isolate, result, factory->index_string()));
-
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, position_obj, Object::ToInteger(isolate, position_obj));
-    const uint32_t position =
-        std::min(PositiveNumberToUint32(*position_obj), length);
-
-    // Do not reserve capacity since captures_length is user-controlled.
-    ZoneVector<Handle<Object>> captures(&zone);
-
-    for (uint32_t n = 0; n < captures_length; n++) {
-      Handle<Object> capture;
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-          isolate, capture, Object::GetElement(isolate, result, n));
-
-      if (!capture->IsUndefined(isolate)) {
-        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, capture,
-                                           Object::ToString(isolate, capture));
-      }
-      captures.push_back(capture);
-    }
-
-    Handle<Object> groups_obj = isolate->factory()->undefined_value();
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, groups_obj,
-        Object::GetProperty(isolate, result, factory->groups_string()));
-
-    const bool has_named_captures = !groups_obj->IsUndefined(isolate);
-
-    Handle<String> replacement;
-    if (functional_replace) {
-      const uint32_t argc =
-          GetArgcForReplaceCallable(captures_length, has_named_captures);
-      if (argc == static_cast<uint32_t>(-1)) {
-        THROW_NEW_ERROR_RETURN_FAILURE(
-            isolate, NewRangeError(MessageTemplate::kTooManyArguments));
-      }
-
-      ScopedVector<Handle<Object>> argv(argc);
-
-      int cursor = 0;
-      for (uint32_t j = 0; j < captures_length; j++) {
-        argv[cursor++] = captures[j];
-      }
-
-      argv[cursor++] = handle(Smi::FromInt(position), isolate);
-      argv[cursor++] = string;
-      if (has_named_captures) argv[cursor++] = groups_obj;
-
-      DCHECK_EQ(cursor, argc);
-
-      Handle<Object> replacement_obj;
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-          isolate, replacement_obj,
-          Execution::Call(isolate, replace_obj, factory->undefined_value(),
-                          argc, argv.begin()));
-
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-          isolate, replacement, Object::ToString(isolate, replacement_obj));
-    } else {
-      DCHECK(!functional_replace);
-      if (!groups_obj->IsUndefined(isolate)) {
-        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-            isolate, groups_obj, Object::ToObject(isolate, groups_obj));
-      }
-      VectorBackedMatch m(isolate, string, match, position, &captures,
-                          groups_obj);
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-          isolate, replacement, String::GetSubstitution(isolate, &m, replace));
-    }
-
-    if (position >= next_source_position) {
-      builder.AppendString(
-          factory->NewSubString(string, next_source_position, position));
-      builder.AppendString(replacement);
-
-      next_source_position = position + match_length;
-    }
-  }
-
-  if (next_source_position < length) {
-    builder.AppendString(
-        factory->NewSubString(string, next_source_position, length));
-  }
-
-  RETURN_RESULT_OR_FAILURE(isolate, builder.Finish());
+      isolate, result,
+      RegExpReplace(isolate, Handle<JSRegExp>::cast(recv), string, replace));
+  return *result;
 }
 
 RUNTIME_FUNCTION(Runtime_RegExpInitializeAndCompile) {

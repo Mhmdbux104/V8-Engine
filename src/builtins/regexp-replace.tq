@@ -80,7 +80,7 @@ RegExpReplaceCallableWithExplicitCaptures(implicit context: Context)(
 }
 
 transitioning macro RegExpReplaceFastGlobalCallable(implicit context: Context)(
-    regexp: FastJSRegExp, string: String, replaceFn: Callable): String {
+    regexp: JSRegExp, string: String, replaceFn: Callable): String {
   regexp.lastIndex = 0;
 
   const kInitialCapacity: intptr = 16;
@@ -127,12 +127,11 @@ transitioning macro RegExpReplaceFastString(implicit context: Context)(
   let lastMatchEnd: Smi = 0;
   let unicode: bool = false;
   const replaceLength: Smi = replaceString.length_smi;
-  const fastRegexp = UnsafeCast<FastJSRegExp>(regexp);
-  const global: bool = fastRegexp.global;
+  const global: bool = regexp.global;
 
   if (global) {
-    unicode = fastRegexp.unicode;
-    fastRegexp.lastIndex = 0;
+    unicode = regexp.unicode;
+    regexp.lastIndex = 0;
   }
 
   while (true) {
@@ -154,19 +153,8 @@ transitioning macro RegExpReplaceFastString(implicit context: Context)(
 
     // If match is the empty string, we have to increment lastIndex.
     if (matchEnd == matchStart) {
-      typeswitch (regexp) {
-        case (fastRegexp: FastJSRegExp): {
-          fastRegexp.lastIndex =
-              AdvanceStringIndexFast(string, fastRegexp.lastIndex, unicode);
-        }
-        case (Object): {
-          const lastIndex: JSAny = SlowLoadLastIndex(regexp);
-          const thisIndex: Number = ToLength_Inline(lastIndex);
-          const nextIndex: Number =
-              AdvanceStringIndexSlow(string, thisIndex, unicode);
-          SlowStoreLastIndex(regexp, nextIndex);
-        }
-      }
+      regexp.lastIndex =
+          AdvanceStringIndexFast(string, regexp.lastIndex, unicode);
     }
   }
 
@@ -174,11 +162,7 @@ transitioning macro RegExpReplaceFastString(implicit context: Context)(
 }
 
 transitioning builtin RegExpReplace(implicit context: Context)(
-    regexp: FastJSRegExp, string: String, replaceValue: JSAny): String {
-  // TODO(pwong): Remove assert when all callers (StringPrototypeReplace) are
-  // from Torque.
-  assert(Is<FastJSRegExp>(regexp));
-
+    regexp: JSRegExp, string: String, replaceValue: JSAny): String {
   // 2. Is {replace_value} callable?
   typeswitch (replaceValue) {
     case (replaceFn: Callable): {
@@ -194,13 +178,12 @@ transitioning builtin RegExpReplace(implicit context: Context)(
         // ToString(replaceValue) could potentially change the shape of the
         // RegExp object. Recheck that we are still on the fast path and bail
         // to runtime otherwise.
-        const fastRegexp = Cast<FastJSRegExp>(stableRegexp) otherwise Runtime;
         if (StringIndexOf(
                 replaceString, SingleCharacterStringConstant('$'), 0) != -1) {
           goto Runtime;
         }
 
-        return RegExpReplaceFastString(fastRegexp, string, replaceString);
+        return RegExpReplaceFastString(stableRegexp, string, replaceString);
       } label Runtime deferred {
         return RegExpReplaceRT(context, stableRegexp, string, replaceString);
       }
@@ -208,13 +191,8 @@ transitioning builtin RegExpReplace(implicit context: Context)(
   }
 }
 
-const kRegExpReplaceCalledOnSlowRegExp: constexpr int31
-    generates 'v8::Isolate::kRegExpReplaceCalledOnSlowRegExp';
-
 transitioning javascript builtin RegExpPrototypeReplace(
     js-implicit context: NativeContext, receiver: JSAny)(...arguments): JSAny {
-  const methodName: constexpr string = 'RegExp.prototype.@@replace';
-
   // RegExpPrototypeReplace is a bit of a beast - a summary of dispatch logic:
   //
   // if (!IsFastRegExp(receiver)) CallRuntime(RegExpReplace)
@@ -238,20 +216,14 @@ transitioning javascript builtin RegExpPrototypeReplace(
 
   // Let rx be the this value.
   // If Type(rx) is not Object, throw a TypeError exception.
-  const rx = Cast<JSReceiver>(receiver)
-      otherwise ThrowTypeError(
-      MessageTemplate::kIncompatibleMethodReceiver, methodName);
+  const rx = Cast<JSRegExp>(receiver) otherwise ThrowTypeError(
+      MessageTemplate::kIncompatibleMethodReceiver, 'RegExp.prototype.replace',
+      receiver);
 
   // Let S be ? ToString(string).
   const s = ToString_Inline(string);
 
   // Fast-path checks: 1. Is the {receiver} an unmodified JSRegExp instance?
-  try {
-    const fastRx: FastJSRegExp = Cast<FastJSRegExp>(rx) otherwise Runtime;
-    return RegExpReplace(fastRx, s, replaceValue);
-  } label Runtime deferred {
-    IncrementUseCounter(context, SmiConstant(kRegExpReplaceCalledOnSlowRegExp));
-    return RegExpReplaceRT(context, rx, s, replaceValue);
-  }
+  return RegExpReplace(rx, s, replaceValue);
 }
 }

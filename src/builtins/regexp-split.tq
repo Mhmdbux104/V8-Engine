@@ -20,7 +20,7 @@ extern transitioning macro RegExpBuiltinsAssembler::RegExpPrototypeSplitBody(
 // Helper that skips a few initial checks.
 transitioning builtin
 RegExpSplit(implicit context: Context)(
-    regexp: FastJSRegExp, string: String, limit: JSAny): JSAny {
+    regexp: JSRegExp, string: String, limit: JSAny): JSAny {
   let sanitizedLimit: Smi;
 
   // We need to be extra-strict and require the given limit to be either
@@ -55,18 +55,15 @@ RegExpSplit(implicit context: Context)(
 // RegExp.prototype [ @@split ] ( string, limit )
 transitioning javascript builtin RegExpPrototypeSplit(
     js-implicit context: NativeContext, receiver: JSAny)(...arguments): JSAny {
-  ThrowIfNotJSReceiver(
-      receiver, MessageTemplate::kIncompatibleMethodReceiver,
-      'RegExp.prototype.@@split');
-  const receiver = UnsafeCast<JSReceiver>(receiver);
+  const regexp = Cast<JSRegExp>(receiver) otherwise ThrowTypeError(
+      MessageTemplate::kIncompatibleMethodReceiver, 'RegExp.prototype.@@split',
+      receiver);
   const string: String = ToString_Inline(arguments[0]);
   const limit = arguments[1];
 
   // Strict: Reads the flags property.
   // TODO(jgruber): Handle slow flag accesses on the fast path and make this
   // permissive.
-  const fastRegExp = Cast<FastJSRegExp>(receiver)
-      otherwise return runtime::RegExpSplit(receiver, string, limit);
-  return RegExpSplit(fastRegExp, string, limit);
+  return RegExpSplit(regexp, string, limit);
 }
 }

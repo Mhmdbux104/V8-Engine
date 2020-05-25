@@ -6,48 +6,14 @@
 
 namespace regexp {
 
-extern macro RegExpBuiltinsAssembler::BranchIfFastRegExp_Strict(
-    implicit context: Context)(HeapObject): never labels IsFast,
-    IsSlow;
-macro IsFastRegExpStrict(implicit context: Context)(o: HeapObject): bool {
-  BranchIfFastRegExp_Strict(o) otherwise return true, return false;
-}
-
-extern macro RegExpBuiltinsAssembler::BranchIfFastRegExp_Permissive(
-    implicit context: Context)(HeapObject): never labels IsFast,
-    IsSlow;
-
-@export
-macro IsFastRegExpPermissive(implicit context: Context)(o: HeapObject): bool {
-  BranchIfFastRegExp_Permissive(o) otherwise return true, return false;
-}
-
 // ES#sec-regexpexec Runtime Semantics: RegExpExec ( R, S )
 @export
 transitioning macro RegExpExec(implicit context: Context)(
     receiver: JSReceiver, string: String): JSAny {
-  // Take the slow path of fetching the exec property, calling it, and
-  // verifying its return value.
-
-  const exec = GetProperty(receiver, 'exec');
-
-  // Is {exec} callable?
-  typeswitch (exec) {
-    case (execCallable: Callable): {
-      const result = Call(context, execCallable, receiver, string);
-      if (result != Null) {
-        ThrowIfNotJSReceiver(
-            result, MessageTemplate::kInvalidRegExpExecResult, '');
-      }
-      return result;
-    }
-    case (Object): {
-      const regexp = Cast<JSRegExp>(receiver) otherwise ThrowTypeError(
-          MessageTemplate::kIncompatibleMethodReceiver, 'RegExp.prototype.exec',
-          receiver);
-      return RegExpPrototypeExecSlow(regexp, string);
-    }
-  }
+  const regexp = Cast<JSRegExp>(receiver) otherwise ThrowTypeError(
+      MessageTemplate::kIncompatibleMethodReceiver, 'RegExp.prototype.exec',
+      receiver);
+  return RegExpPrototypeExecBodyFast(regexp, string);
 }
 
 extern macro RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
@@ -71,12 +37,6 @@ transitioning macro RegExpPrototypeExecBodyWithoutResult(
     implicit context: Context)(
     regexp: JSRegExp, string: String, regexpLastIndex: Number,
     isFastPath: constexpr bool): RegExpMatchInfo labels IfDidNotMatch {
-  if (isFastPath) {
-    assert(HasInitialRegExpMap(regexp));
-  } else {
-    IncrementUseCounter(context, SmiConstant(kRegExpExecCalledOnSlowRegExp));
-  }
-
   let lastIndex = regexpLastIndex;
 
   // Check whether the regexp is global or sticky, which determines whether we
@@ -139,15 +99,7 @@ transitioning macro RegExpPrototypeExecBodyWithoutResultFast(
 // ES#sec-regexp.prototype.exec
 // RegExp.prototype.exec ( string )
 transitioning macro RegExpPrototypeExecBody(implicit context: Context)(
-    receiver: JSReceiver, string: String, isFastPath: constexpr bool): JSAny {
-  let regexp: JSRegExp;
-  if constexpr (isFastPath) {
-    regexp = UnsafeCast<JSRegExp>(receiver);
-  } else {
-    regexp = Cast<JSRegExp>(receiver) otherwise ThrowTypeError(
-        MessageTemplate::kIncompatibleMethodReceiver, 'RegExp.prototype.exec',
-        receiver);
-  }
+    regexp: JSRegExp, string: String, isFastPath: constexpr bool): JSAny {
   const lastIndex = LoadLastIndexAsLength(regexp, isFastPath);
   const matchIndices: RegExpMatchInfo = RegExpPrototypeExecBodyWithoutResult(
       regexp, string, lastIndex, isFastPath) otherwise return Null;
@@ -159,15 +111,6 @@ macro LoadRegExpFunction(implicit context: Context)(
     nativeContext: NativeContext): JSFunction {
   return UnsafeCast<JSFunction>(
       nativeContext[NativeContextSlot::REGEXP_FUNCTION_INDEX]);
-}
-
-// Note this doesn't guarantee const-ness of object properties, just
-// unchanged object layout.
-macro HasInitialRegExpMap(implicit context: Context)(o: HeapObject): bool {
-  const nativeContext = LoadNativeContext(context);
-  const function = LoadRegExpFunction(nativeContext);
-  const initialMap = UnsafeCast<Map>(function.prototype_or_initial_map);
-  return initialMap == o.map;
 }
 
 macro IsReceiverInitialRegExpPrototype(implicit context: Context)(
@@ -278,43 +221,24 @@ RegExpBuiltinsAssembler::FlagsGetter(implicit context: Context)(
     Object, constexpr bool): String;
 
 transitioning macro
-FastFlagsGetter(implicit context: Context)(receiver: FastJSRegExp): String {
+FastFlagsGetter(implicit context: Context)(receiver: JSRegExp): String {
   return FlagsGetter(receiver, true);
-}
-
-transitioning macro SlowFlagsGetter(implicit context: Context)(receiver: JSAny):
-    String {
-  return FlagsGetter(receiver, false);
 }
 
 // ES #sec-get-regexp.prototype.flags
 // TFJ(RegExpPrototypeFlagsGetter, 0, kReceiver) \
 transitioning javascript builtin RegExpPrototypeFlagsGetter(
     js-implicit context: NativeContext, receiver: JSAny)(): String {
-  ThrowIfNotJSReceiver(
-      receiver, MessageTemplate::kRegExpNonObject, 'RegExp.prototype.flags');
-
-  // The check is strict because the following code relies on individual flag
-  // getters on the regexp prototype (e.g.: global, sticky, ...). We don't
-  // bother to check these individually.
-  const fastRegexp = Cast<FastJSRegExp>(receiver)
-      otherwise return SlowFlagsGetter(receiver);
-  return FastFlagsGetter(fastRegexp);
+  const regexp = Cast<JSRegExp>(receiver) otherwise ThrowTypeError(
+      MessageTemplate::kIncompatibleMethodReceiver, 'RegExp.prototype.flags',
+      receiver);
+  return FastFlagsGetter(regexp);
 }
-
-extern transitioning macro RegExpBuiltinsAssembler::SlowLoadLastIndex(
-    implicit context: Context)(JSAny): JSAny;
-extern transitioning macro RegExpBuiltinsAssembler::SlowStoreLastIndex(
-    implicit context: Context)(JSAny, JSAny): void;
-
-extern macro RegExpBuiltinsAssembler::FastLoadLastIndex(JSRegExp): Smi;
-extern macro RegExpBuiltinsAssembler::FastStoreLastIndex(JSRegExp, Smi): void;
 
 @export
 transitioning macro LoadLastIndex(implicit context: Context)(
-    regexp: JSAny, isFastPath: constexpr bool): JSAny {
-  return isFastPath ? FastLoadLastIndex(UnsafeCast<JSRegExp>(regexp)) :
-                      SlowLoadLastIndex(regexp);
+    regexp: JSAny, _isFastPath: constexpr bool): JSAny {
+  return FastLoadLastIndex(UnsafeCast<JSRegExp>(regexp));
 }
 
 @export
@@ -339,12 +263,8 @@ transitioning macro LoadLastIndexAsLength(implicit context: Context)(
 
 @export
 transitioning macro StoreLastIndex(implicit context: Context)(
-    regexp: JSAny, value: Number, isFastPath: constexpr bool): void {
-  if (isFastPath) {
-    FastStoreLastIndex(UnsafeCast<JSRegExp>(regexp), UnsafeCast<Smi>(value));
-  } else {
-    SlowStoreLastIndex(regexp, value);
-  }
+    regexp: JSAny, value: Number, _isFastPath: constexpr bool): void {
+  FastStoreLastIndex(UnsafeCast<JSRegExp>(regexp), UnsafeCast<Smi>(value));
 }
 
 extern builtin
@@ -376,25 +296,10 @@ transitioning macro IsRegExp(implicit context: Context)(obj: JSAny): bool {
   // Check @match.
   const value = GetProperty(receiver, MatchSymbolConstant());
   if (value == Undefined) {
-    return Is<JSRegExp>(receiver);
-  }
-
-  assert(value != Undefined);
-  // The common path. Symbol.match exists, equals the RegExpPrototypeMatch
-  // function (and is thus trueish), and the receiver is a JSRegExp.
-  if (ToBoolean(value)) {
-    if (!Is<JSRegExp>(receiver)) {
-      IncrementUseCounter(
-          context, SmiConstant(kRegExpMatchIsTrueishOnNonJSRegExp));
-    }
     return true;
   }
 
-  assert(!ToBoolean(value));
-  if (Is<JSRegExp>(receiver)) {
-    IncrementUseCounter(context, SmiConstant(kRegExpMatchIsFalseishOnJSRegExp));
-  }
-  return false;
+  return ToBoolean(value);
 }
 
 extern runtime RegExpInitializeAndCompile(

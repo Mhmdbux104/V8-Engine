@@ -21,15 +21,12 @@ extern macro UnsafeLoadFixedArrayElement(
 
 transitioning macro RegExpPrototypeMatchBody(implicit context: Context)(
     regexp: JSReceiver, string: String, isFastPath: constexpr bool): JSAny {
-  if constexpr (isFastPath) {
-    assert(Is<FastJSRegExp>(regexp));
-  }
-
   const isGlobal: bool = FlagGetter(regexp, Flag::kGlobal, isFastPath);
 
   if (!isGlobal) {
-    return isFastPath ? RegExpPrototypeExecBodyFast(regexp, string) :
-                        RegExpExec(regexp, string);
+    return isFastPath ?
+        RegExpPrototypeExecBodyFast(UnsafeCast<JSRegExp>(regexp), string) :
+        RegExpExec(regexp, string);
   }
 
   assert(isGlobal);
@@ -122,20 +119,15 @@ transitioning macro RegExpPrototypeMatchBody(implicit context: Context)(
 }
 
 transitioning macro FastRegExpPrototypeMatchBody(implicit context: Context)(
-    receiver: FastJSRegExp, string: String): JSAny {
+    receiver: JSRegExp, string: String): JSAny {
   return RegExpPrototypeMatchBody(receiver, string, true);
-}
-
-transitioning macro SlowRegExpPrototypeMatchBody(implicit context: Context)(
-    receiver: JSReceiver, string: String): JSAny {
-  return RegExpPrototypeMatchBody(receiver, string, false);
 }
 
 // Helper that skips a few initial checks. and assumes...
 // 1) receiver is a "fast" RegExp
 // 2) pattern is a string
 transitioning builtin RegExpMatchFast(implicit context: Context)(
-    receiver: FastJSRegExp, string: String): JSAny {
+    receiver: JSRegExp, string: String): JSAny {
   return FastRegExpPrototypeMatchBody(receiver, string);
 }
 
@@ -143,20 +135,10 @@ transitioning builtin RegExpMatchFast(implicit context: Context)(
 // RegExp.prototype [ @@match ] ( string )
 transitioning javascript builtin RegExpPrototypeMatch(
     js-implicit context: NativeContext, receiver: JSAny)(string: JSAny): JSAny {
-  ThrowIfNotJSReceiver(
-      receiver, MessageTemplate::kIncompatibleMethodReceiver,
-      'RegExp.prototype.@@match');
-  const receiver = UnsafeCast<JSReceiver>(receiver);
+  const regexp = Cast<JSRegExp>(receiver) otherwise ThrowTypeError(
+      MessageTemplate::kIncompatibleMethodReceiver, 'RegExp.prototype.@@match',
+      receiver);
   const string: String = ToString_Inline(string);
-
-  // Strict: Reads global and unicode properties.
-  // TODO(jgruber): Handle slow flag accesses on the fast path and make this
-  // permissive.
-  const fastRegExp = Cast<FastJSRegExp>(receiver)
-      otherwise return SlowRegExpPrototypeMatchBody(receiver, string);
-
-  // TODO(pwong): Could be optimized to remove the overhead of calling the
-  //              builtin (at the cost of a larger builtin).
-  return RegExpMatchFast(fastRegExp, string);
+  return RegExpMatchFast(regexp, string);
 }
 }

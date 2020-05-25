@@ -71,19 +71,7 @@ macro AbstractStringIndexOf(implicit context: Context)(
 
 transitioning macro
 ThrowIfNotGlobal(implicit context: Context)(searchValue: JSAny): void {
-  let shouldThrow: bool;
-  typeswitch (searchValue) {
-    case (fastRegExp: FastJSRegExp): {
-      shouldThrow = !fastRegExp.global;
-    }
-    case (Object): {
-      const flags = GetProperty(searchValue, 'flags');
-      RequireObjectCoercible(flags, 'String.prototype.replaceAll');
-      shouldThrow =
-          StringIndexOf(ToString_Inline(flags), StringConstant('g'), 0) == -1;
-    }
-  }
-  if (shouldThrow) {
+  if (!UnsafeCast<JSRegExp>(searchValue).global) {
     ThrowTypeError(
         MessageTemplate::kRegExpGlobalInvokedOnNonGlobal,
         'String.prototype.replaceAll');
@@ -105,7 +93,7 @@ transitioning javascript builtin StringPrototypeReplaceAll(
     //  ii. Perform ? RequireObjectCoercible(flags).
     // iii. If ? ToString(flags) does not contain "g", throw a
     //      TypeError exception.
-    if (regexp::IsRegExp(searchValue)) {
+    if (Is<JSRegExp>(searchValue)) {
       ThrowIfNotGlobal(searchValue);
     }
 

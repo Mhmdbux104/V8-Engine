@@ -502,7 +502,7 @@ Cast<JSRegExp>(o: HeapObject): JSRegExp
 
 Cast<JSRegExpResult>(implicit context: Context)(o: HeapObject): JSRegExpResult
     labels CastError {
-  if (regexp::IsRegExpResult(o)) return %RawDownCast<JSRegExpResult>(o);
+  if (IsJSArray(o)) return %RawDownCast<JSRegExpResult>(o);
   goto CastError;
 }
 
@@ -563,18 +563,6 @@ Cast<JSArgumentsObjectWithLength>(implicit context: Context)(o: HeapObject):
       goto CastError;
     }
   }
-}
-
-Cast<FastJSRegExp>(implicit context: Context)(o: HeapObject): FastJSRegExp
-    labels CastError {
-  // TODO(jgruber): Remove or redesign this. There is no single 'fast' regexp,
-  // the conditions to make a regexp object fast differ based on the callsite.
-  // For now, run the strict variant since replace (the only current callsite)
-  // accesses flag getters.
-  if (regexp::IsFastRegExpStrict(o)) {
-    return %RawDownCast<FastJSRegExp>(o);
-  }
-  goto CastError;
 }
 
 Cast<FastJSArray>(implicit context: Context)(o: HeapObject): FastJSArray

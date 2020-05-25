@@ -10,19 +10,13 @@ namespace regexp {
 // RegExp.prototype.test ( S )
 transitioning javascript builtin RegExpPrototypeTest(
     js-implicit context: NativeContext, receiver: JSAny)(string: JSAny): JSAny {
-  const methodName: constexpr string = 'RegExp.prototype.test';
-  const receiver = Cast<JSReceiver>(receiver)
-      otherwise ThrowTypeError(
-      MessageTemplate::kIncompatibleMethodReceiver, methodName);
+  const regexp = Cast<JSRegExp>(receiver) otherwise ThrowTypeError(
+      MessageTemplate::kIncompatibleMethodReceiver, 'RegExp.prototype.test',
+      receiver);
   const str: String = ToString_Inline(string);
-  if (IsFastRegExpPermissive(receiver)) {
-    RegExpPrototypeExecBodyWithoutResultFast(
-        UnsafeCast<JSRegExp>(receiver), str)
-        otherwise return False;
-    return True;
-  }
-  const matchIndices = RegExpExec(receiver, str);
-  return SelectBooleanConstant(matchIndices != Null);
+  RegExpPrototypeExecBodyWithoutResultFast(regexp, str)
+      otherwise return False;
+  return True;
 }
 
 transitioning builtin RegExpPrototypeTestFast(implicit context: Context)(

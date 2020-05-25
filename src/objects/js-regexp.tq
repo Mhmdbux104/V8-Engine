@@ -19,20 +19,14 @@ extern class JSRegExp extends JSObject {
   flags: SmiTagged<JSRegExpFlags>|Undefined;
 }
 
-// Note: Although a condition for a FastJSRegExp is having a positive smi
-// lastIndex (see RegExpBuiltinsAssembler::BranchIfFastRegExp), it is possible
-// for this to change without transitioning the transient type. As a precaution,
-// validate the lastIndex is positive smi when used in fast paths.
-transient type FastJSRegExp extends JSRegExp;
-
 extern operator '.global' macro
-RegExpBuiltinsAssembler::FastFlagGetterGlobal(FastJSRegExp): bool;
+RegExpBuiltinsAssembler::FastFlagGetterGlobal(JSRegExp): bool;
 extern operator '.unicode' macro
-RegExpBuiltinsAssembler::FastFlagGetterUnicode(FastJSRegExp): bool;
+RegExpBuiltinsAssembler::FastFlagGetterUnicode(JSRegExp): bool;
 extern operator '.lastIndex' macro
-RegExpBuiltinsAssembler::FastLoadLastIndex(FastJSRegExp): Smi;
+RegExpBuiltinsAssembler::FastLoadLastIndex(JSRegExp): Smi;
 extern operator '.lastIndex=' macro
-RegExpBuiltinsAssembler::FastStoreLastIndex(FastJSRegExp, Smi): void;
+RegExpBuiltinsAssembler::FastStoreLastIndex(JSRegExp, Smi): void;
 
 extern shape JSRegExpResult extends JSArray {
   // In-object properties:

@@ -149,11 +149,6 @@ TNode<Object> RegExpBuiltinsAssembler::FastLoadLastIndexBeforeSmiCheck(
   return LoadObjectField(regexp, field_offset);
 }
 
-TNode<Object> RegExpBuiltinsAssembler::SlowLoadLastIndex(TNode<Context> context,
-                                                         TNode<Object> regexp) {
-  return GetProperty(context, regexp, isolate()->factory()->lastIndex_string());
-}
-
 // The fast-path of StoreLastIndex when regexp is guaranteed to be an unmodified
 // JSRegExp instance.
 void RegExpBuiltinsAssembler::FastStoreLastIndex(TNode<JSRegExp> regexp,
@@ -162,13 +157,6 @@ void RegExpBuiltinsAssembler::FastStoreLastIndex(TNode<JSRegExp> regexp,
   static const int field_offset =
       JSRegExp::kHeaderSize + JSRegExp::kLastIndexFieldIndex * kTaggedSize;
   StoreObjectField(regexp, field_offset, value);
-}
-
-void RegExpBuiltinsAssembler::SlowStoreLastIndex(TNode<Context> context,
-                                                 TNode<Object> regexp,
-                                                 TNode<Object> value) {
-  TNode<String> name = HeapConstant(isolate()->factory()->lastIndex_string());
-  SetPropertyStrict(context, regexp, name, value);
 }
 
 TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
@@ -682,123 +670,6 @@ TNode<HeapObject> RegExpBuiltinsAssembler::RegExpExecInternal(
   return var_result.value();
 }
 
-TNode<BoolT> RegExpBuiltinsAssembler::IsFastRegExpNoPrototype(
-    TNode<Context> context, TNode<Object> object, TNode<Map> map) {
-  Label out(this);
-  TVARIABLE(BoolT, var_result);
-
-#ifdef V8_ENABLE_FORCE_SLOW_PATH
-  var_result = Int32FalseConstant();
-  GotoIfForceSlowPath(&out);
-#endif
-
-  const TNode<NativeContext> native_context = LoadNativeContext(context);
-  const TNode<HeapObject> regexp_fun =
-      CAST(LoadContextElement(native_context, Context::REGEXP_FUNCTION_INDEX));
-  const TNode<Object> initial_map =
-      LoadObjectField(regexp_fun, JSFunction::kPrototypeOrInitialMapOffset);
-  const TNode<BoolT> has_initialmap = TaggedEqual(map, initial_map);
-
-  var_result = has_initialmap;
-  GotoIfNot(has_initialmap, &out);
-
-  // The smi check is required to omit ToLength(lastIndex) calls with possible
-  // user-code execution on the fast path.
-  TNode<Object> last_index = FastLoadLastIndexBeforeSmiCheck(CAST(object));
-  var_result = TaggedIsPositiveSmi(last_index);
-  Goto(&out);
-
-  BIND(&out);
-  return var_result.value();
-}
-
-TNode<BoolT> RegExpBuiltinsAssembler::IsFastRegExpNoPrototype(
-    TNode<Context> context, TNode<Object> object) {
-  CSA_ASSERT(this, TaggedIsNotSmi(object));
-  return IsFastRegExpNoPrototype(context, object, LoadMap(CAST(object)));
-}
-
-void RegExpBuiltinsAssembler::BranchIfFastRegExp(
-    TNode<Context> context, TNode<HeapObject> object, TNode<Map> map,
-    PrototypeCheckAssembler::Flags prototype_check_flags,
-    base::Optional<DescriptorIndexNameValue> additional_property_to_check,
-    Label* if_isunmodified, Label* if_ismodified) {
-  CSA_ASSERT(this, TaggedEqual(LoadMap(object), map));
-
-  GotoIfForceSlowPath(if_ismodified);
-
-  // This should only be needed for String.p.(split||matchAll), but we are
-  // conservative here.
-  GotoIf(IsRegExpSpeciesProtectorCellInvalid(), if_ismodified);
-
-  TNode<NativeContext> native_context = LoadNativeContext(context);
-  TNode<JSFunction> regexp_fun =
-      CAST(LoadContextElement(native_context, Context::REGEXP_FUNCTION_INDEX));
-  TNode<Map> initial_map = CAST(
-      LoadObjectField(regexp_fun, JSFunction::kPrototypeOrInitialMapOffset));
-  TNode<BoolT> has_initialmap = TaggedEqual(map, initial_map);
-
-  GotoIfNot(has_initialmap, if_ismodified);
-
-  // The smi check is required to omit ToLength(lastIndex) calls with possible
-  // user-code execution on the fast path.
-  TNode<Object> last_index = FastLoadLastIndexBeforeSmiCheck(CAST(object));
-  GotoIfNot(TaggedIsPositiveSmi(last_index), if_ismodified);
-
-  // Verify the prototype.
-
-  TNode<Map> initial_proto_initial_map = CAST(
-      LoadContextElement(native_context, Context::REGEXP_PROTOTYPE_MAP_INDEX));
-
-  DescriptorIndexNameValue properties_to_check[2];
-  int property_count = 0;
-  properties_to_check[property_count++] = DescriptorIndexNameValue{
-      JSRegExp::kExecFunctionDescriptorIndex, RootIndex::kexec_string,
-      Context::REGEXP_EXEC_FUNCTION_INDEX};
-  if (additional_property_to_check) {
-    properties_to_check[property_count++] = *additional_property_to_check;
-  }
-
-  PrototypeCheckAssembler prototype_check_assembler(
-      state(), prototype_check_flags, native_context, initial_proto_initial_map,
-      Vector<DescriptorIndexNameValue>(properties_to_check, property_count));
-
-  TNode<HeapObject> prototype = LoadMapPrototype(map);
-  prototype_check_assembler.CheckAndBranch(prototype, if_isunmodified,
-                                           if_ismodified);
-}
-
-void RegExpBuiltinsAssembler::BranchIfFastRegExp_Strict(
-    TNode<Context> context, TNode<HeapObject> object, Label* if_isunmodified,
-    Label* if_ismodified) {
-  BranchIfFastRegExp(context, object, LoadMap(object),
-                     PrototypeCheckAssembler::kCheckPrototypePropertyConstness,
-                     base::nullopt, if_isunmodified, if_ismodified);
-}
-
-void RegExpBuiltinsAssembler::BranchIfFastRegExp_Permissive(
-    TNode<Context> context, TNode<HeapObject> object, Label* if_isunmodified,
-    Label* if_ismodified) {
-  BranchIfFastRegExp(context, object, LoadMap(object),
-                     PrototypeCheckAssembler::kCheckFull, base::nullopt,
-                     if_isunmodified, if_ismodified);
-}
-
-void RegExpBuiltinsAssembler::BranchIfRegExpResult(const TNode<Context> context,
-                                                   const TNode<Object> object,
-                                                   Label* if_isunmodified,
-                                                   Label* if_ismodified) {
-  // Could be a Smi.
-  const TNode<Map> map = LoadReceiverMap(object);
-
-  const TNode<NativeContext> native_context = LoadNativeContext(context);
-  const TNode<Object> initial_regexp_result_map =
-      LoadContextElement(native_context, Context::REGEXP_RESULT_MAP_INDEX);
-
-  Branch(TaggedEqual(map, initial_regexp_result_map), if_isunmodified,
-         if_ismodified);
-}
-
 // Fast path stub for ATOM regexps. String matching is done by StringIndexOf,
 // and {match_info} is updated on success.
 // The slow path is implemented in RegExp::AtomExec.
@@ -881,8 +752,6 @@ TF_BUILTIN(RegExpExecInternal, RegExpBuiltinsAssembler) {
 TNode<String> RegExpBuiltinsAssembler::FlagsGetter(TNode<Context> context,
                                                    TNode<Object> regexp,
                                                    bool is_fastpath) {
-  Isolate* isolate = this->isolate();
-
   const TNode<IntPtrT> int_one = IntPtrConstant(1);
   TVARIABLE(Uint32T, var_length, Uint32Constant(0));
   TVARIABLE(IntPtrT, var_flags);
@@ -890,12 +759,11 @@ TNode<String> RegExpBuiltinsAssembler::FlagsGetter(TNode<Context> context,
   // First, count the number of characters we will need and check which flags
   // are set.
 
-  if (is_fastpath) {
-    // Refer to JSRegExp's flag property on the fast-path.
-    CSA_ASSERT(this, IsJSRegExp(CAST(regexp)));
-    const TNode<Smi> flags_smi =
-        CAST(LoadObjectField(CAST(regexp), JSRegExp::kFlagsOffset));
-    var_flags = SmiUntag(flags_smi);
+  // Refer to JSRegExp's flag property on the fast-path.
+  CSA_ASSERT(this, IsJSRegExp(CAST(regexp)));
+  const TNode<Smi> flags_smi =
+      CAST(LoadObjectField(CAST(regexp), JSRegExp::kFlagsOffset));
+  var_flags = SmiUntag(flags_smi);
 
 #define CASE_FOR_FLAG(FLAG)                                        \
   do {                                                             \
@@ -906,41 +774,13 @@ TNode<String> RegExpBuiltinsAssembler::FlagsGetter(TNode<Context> context,
     BIND(&next);                                                   \
   } while (false)
 
-    CASE_FOR_FLAG(JSRegExp::kGlobal);
-    CASE_FOR_FLAG(JSRegExp::kIgnoreCase);
-    CASE_FOR_FLAG(JSRegExp::kMultiline);
-    CASE_FOR_FLAG(JSRegExp::kDotAll);
-    CASE_FOR_FLAG(JSRegExp::kUnicode);
-    CASE_FOR_FLAG(JSRegExp::kSticky);
+  CASE_FOR_FLAG(JSRegExp::kGlobal);
+  CASE_FOR_FLAG(JSRegExp::kIgnoreCase);
+  CASE_FOR_FLAG(JSRegExp::kMultiline);
+  CASE_FOR_FLAG(JSRegExp::kDotAll);
+  CASE_FOR_FLAG(JSRegExp::kUnicode);
+  CASE_FOR_FLAG(JSRegExp::kSticky);
 #undef CASE_FOR_FLAG
-  } else {
-    DCHECK(!is_fastpath);
-
-    // Fall back to GetProperty stub on the slow-path.
-    var_flags = IntPtrZero();
-
-#define CASE_FOR_FLAG(NAME, FLAG)                                          \
-  do {                                                                     \
-    Label next(this);                                                      \
-    const TNode<Object> flag = GetProperty(                                \
-        context, regexp, isolate->factory()->InternalizeUtf8String(NAME)); \
-    Label if_isflagset(this);                                              \
-    BranchIfToBooleanIsTrue(flag, &if_isflagset, &next);                   \
-    BIND(&if_isflagset);                                                   \
-    var_length = Uint32Add(var_length.value(), Uint32Constant(1));         \
-    var_flags = Signed(WordOr(var_flags.value(), IntPtrConstant(FLAG)));   \
-    Goto(&next);                                                           \
-    BIND(&next);                                                           \
-  } while (false)
-
-    CASE_FOR_FLAG("global", JSRegExp::kGlobal);
-    CASE_FOR_FLAG("ignoreCase", JSRegExp::kIgnoreCase);
-    CASE_FOR_FLAG("multiline", JSRegExp::kMultiline);
-    CASE_FOR_FLAG("dotAll", JSRegExp::kDotAll);
-    CASE_FOR_FLAG("unicode", JSRegExp::kUnicode);
-    CASE_FOR_FLAG("sticky", JSRegExp::kSticky);
-#undef CASE_FOR_FLAG
-  }
 
   // Allocate a string of the required length and fill it with the corresponding
   // char for each set flag.
@@ -1176,60 +1016,11 @@ TNode<BoolT> RegExpBuiltinsAssembler::FastFlagGetter(TNode<JSRegExp> regexp,
              base::bits::CountTrailingZeros(static_cast<int>(flag)))));
 }
 
-// Load through the GetProperty stub.
-TNode<BoolT> RegExpBuiltinsAssembler::SlowFlagGetter(TNode<Context> context,
-                                                     TNode<Object> regexp,
-                                                     JSRegExp::Flag flag) {
-  Label out(this);
-  TVARIABLE(BoolT, var_result);
-
-  Handle<String> name;
-  switch (flag) {
-    case JSRegExp::kGlobal:
-      name = isolate()->factory()->global_string();
-      break;
-    case JSRegExp::kIgnoreCase:
-      name = isolate()->factory()->ignoreCase_string();
-      break;
-    case JSRegExp::kMultiline:
-      name = isolate()->factory()->multiline_string();
-      break;
-    case JSRegExp::kDotAll:
-      UNREACHABLE();  // Never called for dotAll.
-      break;
-    case JSRegExp::kSticky:
-      name = isolate()->factory()->sticky_string();
-      break;
-    case JSRegExp::kUnicode:
-      name = isolate()->factory()->unicode_string();
-      break;
-    default:
-      UNREACHABLE();
-  }
-
-  TNode<Object> value = GetProperty(context, regexp, name);
-
-  Label if_true(this), if_false(this);
-  BranchIfToBooleanIsTrue(value, &if_true, &if_false);
-
-  BIND(&if_true);
-  var_result = BoolConstant(true);
-  Goto(&out);
-
-  BIND(&if_false);
-  var_result = BoolConstant(false);
-  Goto(&out);
-
-  BIND(&out);
-  return var_result.value();
-}
-
 TNode<BoolT> RegExpBuiltinsAssembler::FlagGetter(TNode<Context> context,
                                                  TNode<Object> regexp,
                                                  JSRegExp::Flag flag,
                                                  bool is_fastpath) {
-  return is_fastpath ? FastFlagGetter(CAST(regexp), flag)
-                     : SlowFlagGetter(context, regexp, flag);
+  return FastFlagGetter(CAST(regexp), flag);
 }
 
 TNode<Number> RegExpBuiltinsAssembler::AdvanceStringIndex(
@@ -1348,7 +1139,6 @@ TNode<Object> RegExpMatchAllAssembler::CreateRegExpStringIterator(
 TNode<JSArray> RegExpBuiltinsAssembler::RegExpPrototypeSplitBody(
     TNode<Context> context, TNode<JSRegExp> regexp, TNode<String> string,
     const TNode<Smi> limit) {
-  CSA_ASSERT(this, IsFastRegExpPermissive(context, regexp));
   CSA_ASSERT(this, Word32BinaryNot(FastFlagGetter(regexp, JSRegExp::kSticky)));
 
   const TNode<IntPtrT> int_limit = SmiUntag(limit);

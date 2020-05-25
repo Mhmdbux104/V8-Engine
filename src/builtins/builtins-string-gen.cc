@@ -1174,7 +1174,7 @@ void StringBuiltinsAssembler::MaybeCallFunctionAtSymbol(
   // {maybe_string} must be a string (we can't call ToString on the fast path
   // since it may mutate {object}).
   {
-    Label stub_call(this), slow_lookup(this);
+    Label slow_lookup(this);
 
     GotoIf(TaggedIsSmi(maybe_string), &slow_lookup);
     GotoIfNot(IsString(CAST(maybe_string)), &slow_lookup);
@@ -1185,14 +1185,7 @@ void StringBuiltinsAssembler::MaybeCallFunctionAtSymbol(
     // case though; e.g.: some of the target builtins access flag getters.
     // TODO(jgruber): Handle slow flag accesses on the fast path and make this
     // permissive.
-    RegExpBuiltinsAssembler regexp_asm(state());
-    regexp_asm.BranchIfFastRegExp(
-        context, heap_object, LoadMap(heap_object),
-        PrototypeCheckAssembler::kCheckPrototypePropertyConstness,
-        additional_property_to_check, &stub_call, &slow_lookup);
-
-    BIND(&stub_call);
-    // TODO(jgruber): Add a no-JS scope once it exists.
+    GotoIfNot(IsJSRegExp(heap_object), &slow_lookup);
     regexp_call();
 
     BIND(&slow_lookup);
@@ -1479,13 +1472,8 @@ class StringMatchSearchAssembler : public StringBuiltinsAssembler {
 
       // TODO(jgruber): Handle slow flag accesses on the fast path and make this
       // permissive.
-      Label fast_path(this), slow_path(this);
-      regexp_asm.BranchIfFastRegExp(
-          context, CAST(regexp), initial_map,
-          PrototypeCheckAssembler::kCheckPrototypePropertyConstness,
-          property_to_check, &fast_path, &slow_path);
-
-      BIND(&fast_path);
+      Label slow_path(this);
+      GotoIfNot(IsJSRegExp(CAST(regexp)), &slow_path);
       Return(CallBuiltin(builtin, context, regexp, receiver_string));
 
       BIND(&slow_path);
@@ -1520,8 +1508,7 @@ TF_BUILTIN(StringPrototypeMatchAll, StringBuiltinsAssembler) {
 
   RegExpMatchAllAssembler regexp_asm(state());
   {
-    Label fast(this), slow(this, Label::kDeferred),
-        throw_exception(this, Label::kDeferred),
+    Label slow(this, Label::kDeferred), throw_exception(this, Label::kDeferred),
         throw_flags_exception(this, Label::kDeferred), next(this);
 
     // 2. If regexp is neither undefined nor null, then
@@ -1533,15 +1520,11 @@ TF_BUILTIN(StringPrototypeMatchAll, StringBuiltinsAssembler) {
     //        TypeError exception.
     GotoIf(TaggedIsSmi(maybe_regexp), &next);
     TNode<HeapObject> heap_maybe_regexp = CAST(maybe_regexp);
-    regexp_asm.BranchIfFastRegExp_Strict(context, heap_maybe_regexp, &fast,
-                                         &slow);
+    GotoIfNot(IsJSRegExp(heap_maybe_regexp), &slow);
 
-    BIND(&fast);
-    {
-      TNode<BoolT> is_global = regexp_asm.FlagGetter(context, heap_maybe_regexp,
-                                                     JSRegExp::kGlobal, true);
-      Branch(is_global, &next, &throw_exception);
-    }
+    TNode<BoolT> is_global = regexp_asm.FlagGetter(context, heap_maybe_regexp,
+                                                   JSRegExp::kGlobal, true);
+    Branch(is_global, &next, &throw_exception);
 
     BIND(&slow);
     {

@@ -35,14 +35,6 @@ class RegExpUtils : public AllStatic {
   // Includes checking of the match property.
   static Maybe<bool> IsRegExp(Isolate* isolate, Handle<Object> object);
 
-  // Checks whether the given object is an unmodified JSRegExp instance.
-  // Neither the object's map, nor its prototype's map, nor any relevant
-  // method on the prototype may be modified.
-  //
-  // Note: This check is limited may only be used in situations where the only
-  // relevant property is 'exec'.
-  static bool IsUnmodifiedRegExp(Isolate* isolate, Handle<Object> obj);
-
   // ES#sec-advancestringindex
   // AdvanceStringIndex ( S, index, unicode )
   static uint64_t AdvanceStringIndex(Handle<String> string, uint64_t index,
