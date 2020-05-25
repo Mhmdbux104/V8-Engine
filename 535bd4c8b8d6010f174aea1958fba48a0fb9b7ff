@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7769c9c9_bd2b7708",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-25T10:10:12Z",
+      "side": 1,
+      "message": "Can\u0027t we just remove this line?",
+      "revId": "535bd4c8b8d6010f174aea1958fba48a0fb9b7ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
