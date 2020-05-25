@@ -36,39 +36,13 @@ transitioning javascript builtin AggregateErrorConstructor(
 
   // 4. Let errorsList be ? IterableToList(errors).
   const errors: JSAny = arguments[0];
-  const errorsArray =
-      iterator::IterableToFixedArrayWithSymbolLookupSlow(errors);
-  // errorsArray must be marked copy-on-write, since the "errors" getter
-  // creates a thin JSArray wrapper around it.
-  MakeFixedArrayCOW(errorsArray);
+  const errorsList = iterator::IterableToListWithSymbolLookup(errors);
 
-  // 5. Set O.[[AggregateErrors]] to errorsList.
-  obj.errors = errorsArray;
+  // 5. Perform ! CreateDataPropertyOrThrow(_O_, `"errors"`, _errorsList_).
+  CreateDataProperty(obj, ErrorsStringConstant(), errorsList);
 
   // 6. Return O.
   return obj;
-}
-
-transitioning javascript builtin AggregateErrorPrototypeErrorsGetter(
-    js-implicit context: NativeContext, receiver: JSAny)(): JSAny {
-  // 1. Let E be the this value.
-  // 2. If Type(E) is not Object, throw a TypeError exception.
-  // 3. If E does not have an [[ErrorData]] internal slot, throw a TypeError
-  // exception.
-  // 4. If E does not have an [[AggregateErrors]] internal slot, throw a
-  // TypeError exception.
-  // 5. Return ! CreateArrayFromList(E.[[AggregateErrors]]).
-  typeswitch (receiver) {
-    case (receiver: JSAggregateError): {
-      return array::CreateJSArrayWithElements(
-          UnsafeCast<FixedArray>(receiver.errors));
-    }
-    case (Object): {
-      ThrowTypeError(
-          MessageTemplate::kNotGeneric, 'JSAggregateError.prototype.errors.get',
-          'AggregateError');
-    }
-  }
 }
 
 extern runtime ConstructAggregateErrorHelper(
@@ -76,6 +50,4 @@ extern runtime ConstructAggregateErrorHelper(
 
 extern runtime ConstructInternalAggregateErrorHelper(
     Context, Object): JSAggregateError;
-
-extern macro MakeFixedArrayCOW(FixedArray);
 }
