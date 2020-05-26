@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4164de1b_672e90b1",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-26T08:57:55Z",
+      "side": 1,
+      "message": "Out of curiosity, have you checked whether this actually generates different code? I wouldn\u0027t be surprised if the compiler was able to perform the same optimization under the hood.",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 49
+      },
+      "revId": "8dff595c131d6f0250b9b76ec4919808eb4a9856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a623b20_6aeb105c",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-26T08:57:55Z",
+      "side": 1,
+      "message": "nit: \"kFoo\" is the naming scheme for constants, not for functions. I\u0027d suggest to simply drop this (and \"kWasmOptRef\" below), and continue to use its inlined body at any would-be call sites.\n\n(I\u0027d kind of like to get rid of this entire list of kWasm* definitions and just inline them everywhere; I\u0027m just not sure whether having fewer definitions is a sufficient improvement to code cleanliness to justify the code churn and the slight increase in verbosity.)",
+      "range": {
+        "startLine": 269,
+        "startChar": 20,
+        "endLine": 269,
+        "endChar": 28
+      },
+      "revId": "8dff595c131d6f0250b9b76ec4919808eb4a9856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
