@@ -10,6 +10,8 @@
 
 #include "include/v8-platform.h"
 #include "src/base/macros.h"
+#include "src/common/globals.h"
+#include "src/heap/basic-memory-chunk.h"
 #include "src/heap/list.h"
 #include "src/heap/memory-chunk.h"
 #include "src/heap/paged-spaces.h"
@@ -21,11 +23,13 @@ namespace internal {
 class MemoryAllocator;
 class ReadOnlyHeap;
 
-class ReadOnlyPage : public Page {
+class ReadOnlyPage : public BasicMemoryChunk {
  public:
   // Clears any pointers in the header that point out of the page that would
   // otherwise make the header non-relocatable.
   void MakeHeaderRelocatable();
+
+  size_t ShrinkToHighWaterMark();
 
  private:
   friend class ReadOnlySpace;
@@ -47,8 +51,8 @@ class ReadOnlyArtifacts {
     return shared_read_only_space_.get();
   }
 
-  heap::List<MemoryChunk>& pages() { return pages_; }
-  void TransferPages(heap::List<MemoryChunk>&& pages) {
+  std::vector<ReadOnlyPage*>& pages() { return pages_; }
+  void TransferPages(std::vector<ReadOnlyPage*>&& pages) {
     pages_ = std::move(pages);
   }
 
@@ -58,7 +62,7 @@ class ReadOnlyArtifacts {
   ReadOnlyHeap* read_only_heap() { return read_only_heap_.get(); }
 
  private:
-  heap::List<MemoryChunk> pages_;
+  std::vector<ReadOnlyPage*> pages_;
   AllocationStats stats_;
   std::unique_ptr<SharedReadOnlySpace> shared_read_only_space_;
   std::unique_ptr<ReadOnlyHeap> read_only_heap_;
@@ -66,7 +70,7 @@ class ReadOnlyArtifacts {
 
 // -----------------------------------------------------------------------------
 // Read Only space for all Immortal Immovable and Immutable objects
-class ReadOnlySpace : public PagedSpace {
+class ReadOnlySpace : public Space {
  public:
   explicit ReadOnlySpace(Heap* heap);
 
@@ -81,6 +85,10 @@ class ReadOnlySpace : public PagedSpace {
 
   bool Contains(Address a) = delete;
   bool Contains(Object o) = delete;
+
+  AllocationResult AllocateRaw(
+      size_t size_in_bytes, AllocationAlignment alignment,
+      AllocationOrigin origin = AllocationOrigin::kRuntime);
 
   V8_EXPORT_PRIVATE void ClearStringPaddingIfNeeded();
 
@@ -97,22 +105,66 @@ class ReadOnlySpace : public PagedSpace {
 
   size_t Available() override { return 0; }
 
+  // Inherited from Space
+  size_t Size() override { return area_size_; }
+  size_t CommittedPhysicalMemory() override;
+  std::unique_ptr<ObjectIterator> GetObjectIterator(Heap* heap) override;
+  void Print() override;
+
+  const std::vector<ReadOnlyPage*>& GetChunks() const { return chunks; }
+  Address top_address() const { return top_; }
+  Address limit() const { return limit_; }
+  size_t Capacity() const { return capacity_; }
+
+  bool ContainsSlow(Address addr);
+  void ShrinkPages();
+#ifdef VERIFY_HEAP
+  void Verify(Isolate* isolate, ObjectVisitor* visitor);
+#ifdef DEBUG
+  void VerifyCounters(Heap* heap);
+#endif  // DEBUG
+#endif  // VERIFY_HEAP
+
+  // Return size of allocatable area on a page in this space.
+  int AreaSize() { return static_cast<int>(area_size_); }
+
+  ReadOnlyPage* InitializePage(MemoryChunk* chunk);
+
  protected:
   void SetPermissionsForPages(MemoryAllocator* memory_allocator,
                               PageAllocator::Permission access);
 
   bool is_marked_read_only_ = false;
 
+  // Accounting information for this space.
+  AllocationStats accounting_stats_;
+
+  std::vector<ReadOnlyPage*> chunks;
+
+  Address top_;
+  Address limit_;
+
  private:
   // Unseal the space after is has been sealed, by making it writable.
   // TODO(v8:7464): Only possible if the space hasn't been detached.
   void Unseal();
 
-  //
-  // String padding must be cleared just before serialization and therefore the
-  // string padding in the space will already have been cleared if the space was
-  // deserialized.
+  void FreeLinearAllocationArea();
+
+  AllocationResult AllocateRawUnaligned(int size_in_bytes,
+                                        AllocationOrigin origin);
+
+  // TODO probably don't want this
+  bool EnsureLinearAllocationArea(int size_in_bytes, AllocationOrigin origin);
+  void Free(Address start, size_t size_in_bytes);
+
+  // String padding must be cleared just before serialization and therefore
+  // the string padding in the space will already have been cleared if the
+  // space was deserialized.
   bool is_string_padding_cleared_;
+
+  size_t capacity_;
+  size_t area_size_;
 };
 
 class SharedReadOnlySpace : public ReadOnlySpace {
