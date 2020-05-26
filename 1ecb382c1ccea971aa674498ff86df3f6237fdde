@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "0d92708b_c15339cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-26T15:18:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "51812ad0_b393d898",
+      "range": {
+        "startLine": 20,
+        "startChar": 35,
+        "endLine": 20,
+        "endChar": 51
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c812cb2_6fa20feb",
         "filename": "src/compiler/graph-visualizer.cc",
         "patchSetId": 2
@@ -545,6 +569,30 @@
     },
     {
       "key": {
+        "uuid": "8f7fe6bb_b8fb5ae5",
+        "filename": "tools/turbolizer/src/range-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-26T15:18:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "be5ea5f9_f2d46965",
+      "range": {
+        "startLine": 307,
+        "startChar": 22,
+        "endLine": 307,
+        "endChar": 25
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "546df1a6_dcc19330",
         "filename": "tools/turbolizer/src/range-view.ts",
         "patchSetId": 2
@@ -589,6 +637,30 @@
       "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "466e8cbb_1a2afd9e",
+        "filename": "tools/turbolizer/src/range-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-26T15:18:56Z",
+      "side": 1,
+      "message": "I could manage to see some 1:0, but the rest were 0:0.\nIf you see the feature working as intended I will take your word for it. I am not sure what those ranges mean since I haven\u0027t delved into register allocator myself.\n\nFor a future CL, WDYT about adding some text to the tooltip so that laymen not familiar with register allocator can make sense of everything? Nothing too detailed, but for example I would be surprised if anyone knows what 1:0 would mean while hovering on top of a register without knowing register allocator.",
+      "parentUuid": "185ec4d7_770bd297",
+      "range": {
+        "startLine": 353,
+        "startChar": 18,
+        "endLine": 353,
+        "endChar": 62
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -730,6 +802,30 @@
       "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53a2c15c_60586860",
+        "filename": "tools/turbolizer/src/range-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-26T15:18:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "72dbec37_2ee499bd",
+      "range": {
+        "startLine": 889,
+        "startChar": 0,
+        "endLine": 891,
+        "endChar": 48
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1013,6 +1109,30 @@
       "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7df7064_d5ef70f0",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-26T15:18:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aae1abd3_c9d8903b",
+      "range": {
+        "startLine": 230,
+        "startChar": 6,
+        "endLine": 230,
+        "endChar": 61
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
