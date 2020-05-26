@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6ba669a1_865c8333",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-26T09:27:19Z",
+      "side": 1,
+      "message": "Strong +1!",
+      "parentUuid": "a99e81f4_17e6a270",
+      "revId": "b95a600af3b26c56d6cd2d3170a4dca33b381471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77100bb4_53dd8866",
         "filename": "src/builtins/builtins-descriptors.h",
         "patchSetId": 3
@@ -188,6 +206,24 @@
       "side": 1,
       "message": "I actually don\u0027t know. When I wrote, I was uncertain about it, but since all the jitless test work, I now think they always use the default order.\n\nI will delete it. If I need in the future I can also add it again.\n\nThanks for spotting this.",
       "parentUuid": "1f7bb9c3_1b9bb75e",
+      "revId": "b95a600af3b26c56d6cd2d3170a4dca33b381471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17d89277_411a89aa",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-26T09:27:19Z",
+      "side": 1,
+      "message": "I think currently there\u0027s no need for such an argument. It might appear once we start porting ArrayXXArgumentsConstructor builtins to Torque, but anyway those builtins seem to be the only potential use case for stack_order parameter.\n\n+1 for not adding stack_order until we need it for real.",
+      "parentUuid": "aa037b97_fe996ebf",
       "revId": "b95a600af3b26c56d6cd2d3170a4dca33b381471",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
