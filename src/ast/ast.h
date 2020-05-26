@@ -88,7 +88,6 @@ namespace internal {
   V(CompoundAssignment)         \
   V(Conditional)                \
   V(CountOperation)             \
-  V(EmptyParentheses)           \
   V(FunctionLiteral)            \
   V(GetTemplateObject)          \
   V(ImportCallExpression)       \
@@ -262,28 +261,10 @@ class Expression : public AstNode {
     return base::IsInRange(node_type(), kObjectLiteral, kArrayLiteral);
   }
 
-  bool is_parenthesized() const {
-    return IsParenthesizedField::decode(bit_field_);
-  }
-
-  void mark_parenthesized() {
-    bit_field_ = IsParenthesizedField::update(bit_field_, true);
-  }
-
-  void clear_parenthesized() {
-    bit_field_ = IsParenthesizedField::update(bit_field_, false);
-  }
-
- private:
-  using IsParenthesizedField = AstNode::NextBitField<bool, 1>;
-
  protected:
   Expression(int pos, NodeType type) : AstNode(pos, type) {
     DCHECK(!is_parenthesized());
   }
-
-  template <class T, int size>
-  using NextBitField = IsParenthesizedField::Next<T, size>;
 };
 
 class FailureExpression : public Expression {
@@ -2524,17 +2505,6 @@ class ImportCallExpression final : public Expression {
   Expression* argument_;
 };
 
-// This class is produced when parsing the () in arrow functions without any
-// arguments and is not actually a valid expression.
-class EmptyParentheses final : public Expression {
- private:
-  friend class AstNodeFactory;
-
-  explicit EmptyParentheses(int pos) : Expression(pos, kEmptyParentheses) {
-    mark_parenthesized();
-  }
-};
-
 // Represents the spec operation `GetTemplateObject(templateLiteral)`
 // (defined at https://tc39.github.io/ecma262/#sec-gettemplateobject).
 class GetTemplateObject final : public Expression {
@@ -3169,10 +3139,6 @@ class AstNodeFactory final {
                                             int pos) {
     return new (zone_)
         SuperCallReference(new_target_var, this_function_var, pos);
-  }
-
-  EmptyParentheses* NewEmptyParentheses(int pos) {
-    return new (zone_) EmptyParentheses(pos);
   }
 
   GetTemplateObject* NewGetTemplateObject(

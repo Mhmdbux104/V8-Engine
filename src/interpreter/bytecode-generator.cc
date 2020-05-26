@@ -5569,10 +5569,6 @@ void BytecodeGenerator::VisitNaryArithmeticExpression(NaryOperation* expr) {
 // visitor.
 void BytecodeGenerator::VisitSpread(Spread* expr) { Visit(expr->expression()); }
 
-void BytecodeGenerator::VisitEmptyParentheses(EmptyParentheses* expr) {
-  UNREACHABLE();
-}
-
 void BytecodeGenerator::VisitImportCallExpression(ImportCallExpression* expr) {
   RegisterList args = register_allocator()->NewRegisterList(2);
   VisitForRegisterValue(expr->argument(), args[1]);
