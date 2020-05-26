@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dba99146_4243444c",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-26T11:57:17Z",
+      "side": 1,
+      "message": "Thanks, cool idea!",
+      "parentUuid": "37bdffc9_1e08b3d5",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "595a8990701bd8f5668a84351fed24d5cd3ac02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18399838_26b4364b",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 19
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "40f6c1dc_c536e519",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-26T11:57:17Z",
+      "side": 1,
+      "message": "Not sure I understood, why would it be more beneficial?",
+      "parentUuid": "18399838_26b4364b",
+      "range": {
+        "startLine": 245,
+        "startChar": 53,
+        "endLine": 245,
+        "endChar": 55
+      },
+      "revId": "595a8990701bd8f5668a84351fed24d5cd3ac02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f8e6fdd_dd5ea437",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 19
@@ -59,6 +107,30 @@
       "writtenOn": "2020-05-26T10:45:46Z",
       "side": 1,
       "message": "Nit: kSlackInSeconds\n\nWhy do we need it btw?",
+      "range": {
+        "startLine": 319,
+        "startChar": 28,
+        "endLine": 319,
+        "endChar": 33
+      },
+      "revId": "595a8990701bd8f5668a84351fed24d5cd3ac02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7bfac2e_929f014d",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-26T11:57:17Z",
+      "side": 1,
+      "message": "I think we need it for safety, because we check the deadline every 10th page (I guess to avoid expensive things like clock_gettime).",
+      "parentUuid": "2f8e6fdd_dd5ea437",
       "range": {
         "startLine": 319,
         "startChar": 28,
@@ -114,6 +186,30 @@
       "revId": "595a8990701bd8f5668a84351fed24d5cd3ac02c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c32ead8a_6d787541",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-26T11:57:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09a24c2e_3dd08ff5",
+      "range": {
+        "startLine": 593,
+        "startChar": 7,
+        "endLine": 593,
+        "endChar": 26
+      },
+      "revId": "595a8990701bd8f5668a84351fed24d5cd3ac02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
