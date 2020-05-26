@@ -104,6 +104,24 @@
     },
     {
       "key": {
+        "uuid": "2775d6d8_dcf2059a",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-26T11:38:57Z",
+      "side": 1,
+      "message": "+1, also let\u0027s keep this list sorted.",
+      "parentUuid": "31ae86f6_26af2d35",
+      "revId": "a532615fbec263709ff4a2c2080b696939e5d1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acd241d2_8ecee3de",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 1
@@ -115,6 +133,23 @@
       "writtenOn": "2020-05-26T10:43:12Z",
       "side": 1,
       "message": "The name of this method is too generic. What about \"TraceFunctionEntry\"?",
+      "revId": "a532615fbec263709ff4a2c2080b696939e5d1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aff340a6_3d591a04",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-05-26T11:38:57Z",
+      "side": 1,
+      "message": "Note that we already have a code comment for entering the frame. I would suggest removing this one, but if you think it might be useful for debugging tracing specifically then I would at least make it more precise (e.g. \"trace function entry\").",
       "revId": "a532615fbec263709ff4a2c2080b696939e5d1df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
