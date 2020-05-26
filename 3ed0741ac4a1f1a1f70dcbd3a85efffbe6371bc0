@@ -34,6 +34,24 @@
       "revId": "3ed0741ac4a1f1a1f70dcbd3a85efffbe6371bc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9903ca9b_e87f1010",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-05-26T11:22:35Z",
+      "side": 1,
+      "message": "I didn\u0027t see these functions. I think in general bit_cast should be avoided as much as possible. Given these functions I can\u0027t really argue against this use case but please define the UintPtrConstant analogous to IntPtrConstant in terms of the 32/64bit versions.\n\nAnyways, these values are as much uintptr as they are intptr, as they are in the range [0..2^31-1]. What\u0027s actually the reason for changing the original Int32 type?",
+      "parentUuid": "9c4c8162_62c5fa48",
+      "revId": "3ed0741ac4a1f1a1f70dcbd3a85efffbe6371bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
