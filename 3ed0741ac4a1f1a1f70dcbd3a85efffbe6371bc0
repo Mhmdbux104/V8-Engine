@@ -16,6 +16,24 @@
       "revId": "3ed0741ac4a1f1a1f70dcbd3a85efffbe6371bc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c4c8162_62c5fa48",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-26T10:56:44Z",
+      "side": 1,
+      "message": "The type is UintPtr and we already have similar unsigned helper functions in machine-graph.h for Uint32/Uint64. Why not be be as specific as possible?",
+      "parentUuid": "465c0d83_3f2aba86",
+      "revId": "3ed0741ac4a1f1a1f70dcbd3a85efffbe6371bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
