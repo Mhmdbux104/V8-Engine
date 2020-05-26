@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "d68accbf_6fb596ee",
+        "filename": "src/ic/unary-op-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-26T13:41:26Z",
+      "side": 1,
+      "message": "Replying here to close the loop before moving to the new CL. Done.",
+      "parentUuid": "e177e500_97f6da17",
+      "range": {
+        "startLine": 169,
+        "startChar": 14,
+        "endLine": 169,
+        "endChar": 23
+      },
+      "revId": "0c2d2e22147fcc013997b09773454fad0ab0f7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5a69f9_53c0960f",
         "filename": "src/ic/unary-op-assembler.cc",
         "patchSetId": 4
@@ -87,6 +111,24 @@
       "revId": "0c2d2e22147fcc013997b09773454fad0ab0f7db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68909d8c_1127d807",
+        "filename": "src/ic/unary-op-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-26T13:41:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5a69f9_53c0960f",
+      "revId": "0c2d2e22147fcc013997b09773454fad0ab0f7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +182,24 @@
       "revId": "0c2d2e22147fcc013997b09773454fad0ab0f7db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5882d995_c509aefd",
+        "filename": "src/ic/unary-op-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-26T13:41:26Z",
+      "side": 1,
+      "message": "Really the only reason why it\u0027s a different structure is that the Negate/IncDec/BitwiseNot assemblers were written completely separately from binary-op-assembler. I intended to do the minimal work to at least make them look similar to binary-op-asm from the outside (even if the impl diverges), which is what you see in this CL.\n\nThere\u0027s no reason for them not to be like binary-op-asm. I\u0027ll see what I can whip up.",
+      "parentUuid": "b3398aa1_0aa8712b",
+      "revId": "0c2d2e22147fcc013997b09773454fad0ab0f7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
