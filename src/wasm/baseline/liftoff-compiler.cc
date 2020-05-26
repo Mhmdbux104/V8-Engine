@@ -519,6 +519,14 @@ class LiftoffCompiler {
     return false;
   }
 
+  void GenerateFunCall(FullDecoder* decoder) {
+    DEBUG_CODE_COMMENT("Function call");
+    source_position_table_builder_.AddPosition(
+        __ pc_offset(), SourcePosition(decoder->position()), false);
+    __ CallRuntimeStub(WasmCode::kWasmTraceEnter);
+    safepoint_table_builder_.DefineSafepoint(&asm_, Safepoint::kNoLazyDeopt);
+  }
+
   void StartFunctionBody(FullDecoder* decoder, Control* block) {
     for (uint32_t i = 0; i < __ num_locals(); ++i) {
       if (!CheckSupportedType(decoder, kSupportedTypes, __ local_type(i),
@@ -616,6 +624,8 @@ class LiftoffCompiler {
         __ bind(&no_break);
       }
     }
+
+    if (FLAG_trace_wasm) GenerateFunCall(decoder);
   }
 
   void GenerateOutOfLineCode(OutOfLineCode* ool) {
