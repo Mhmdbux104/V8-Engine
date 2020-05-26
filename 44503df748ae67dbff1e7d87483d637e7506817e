@@ -16,6 +16,47 @@
       "revId": "44503df748ae67dbff1e7d87483d637e7506817e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30aa3562_3937899e",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1906,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-26T11:28:06Z",
+      "side": 1,
+      "message": "Back then I think I remember a doc where it said it was an x64 only optimization, but I don\u0027t remember exactly why. Based on the comments in Seth\u0027s doc, it looks like it will be possible in the future but not just yet.",
+      "parentUuid": "663bd1ef_ad4d4740",
+      "revId": "44503df748ae67dbff1e7d87483d637e7506817e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25f03fd0_aa8e36e3",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1926,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-26T11:28:06Z",
+      "side": 1,
+      "message": "The only reason this is safe it is because left is null iff right is null. Otherwise, left could be null here right?\nCan we DCHECK_NE(left, nullptr) on line 1920?",
+      "range": {
+        "startLine": 1926,
+        "startChar": 24,
+        "endLine": 1926,
+        "endChar": 28
+      },
+      "revId": "44503df748ae67dbff1e7d87483d637e7506817e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
