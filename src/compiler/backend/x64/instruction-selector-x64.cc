@@ -1609,6 +1609,33 @@ void InstructionSelector::VisitFloat64Ieee754Unop(Node* node,
       ->MarkAsCall();
 }
 
+void InstructionSelector::EmitPushParameter(Node* node, PushParameter input) {
+  X64OperandGenerator g(this);
+  int effect_level = GetEffectLevel(node);
+  // Skip any alignment holes in pushed nodes. We may have one in case of a
+  // Simd128 stack argument.
+  if (input.node == nullptr) return;
+  if (g.CanBeImmediate(input.node)) {
+    Emit(kX64Push, g.NoOutput(), g.UseImmediate(input.node));
+  } else if (IsSupported(ATOM) ||
+             sequence()->IsFP(GetVirtualRegister(input.node))) {
+    // TODO(titzer): X64Push cannot handle stack->stack double moves
+    // because there is no way to encode fixed double slots.
+    Emit(kX64Push, g.NoOutput(), g.UseRegister(input.node));
+  } else if (g.CanBeMemoryOperand(kX64Push, node, input.node, effect_level)) {
+    InstructionOperand outputs[1];
+    InstructionOperand inputs[4];
+    size_t input_count = 0;
+    InstructionCode opcode = kX64Push;
+    AddressingMode mode =
+        g.GetEffectiveAddressMemoryOperand(input.node, inputs, &input_count);
+    opcode |= AddressingModeField::encode(mode);
+    Emit(opcode, 0, outputs, input_count, inputs);
+  } else {
+    Emit(kX64Push, g.NoOutput(), g.UseAny(input.node));
+  }
+}
+
 void InstructionSelector::EmitPrepareArguments(
     ZoneVector<PushParameter>* arguments, const CallDescriptor* call_descriptor,
     Node* node) {
@@ -1632,33 +1659,24 @@ void InstructionSelector::EmitPrepareArguments(
       }
     }
   } else {
-    // Push any stack arguments.
-    int effect_level = GetEffectLevel(node);
-    for (PushParameter input : base::Reversed(*arguments)) {
-      // Skip any alignment holes in pushed nodes. We may have one in case of a
-      // Simd128 stack argument.
-      if (input.node == nullptr) continue;
-      if (g.CanBeImmediate(input.node)) {
-        Emit(kX64Push, g.NoOutput(), g.UseImmediate(input.node));
-      } else if (IsSupported(ATOM) ||
-                 sequence()->IsFP(GetVirtualRegister(input.node))) {
-        // TODO(titzer): X64Push cannot handle stack->stack double moves
-        // because there is no way to encode fixed double slots.
-        Emit(kX64Push, g.NoOutput(), g.UseRegister(input.node));
-      } else if (g.CanBeMemoryOperand(kX64Push, node, input.node,
-                                      effect_level)) {
-        InstructionOperand outputs[1];
-        InstructionOperand inputs[4];
-        size_t input_count = 0;
-        InstructionCode opcode = kX64Push;
-        AddressingMode mode = g.GetEffectiveAddressMemoryOperand(
-            input.node, inputs, &input_count);
-        opcode |= AddressingModeField::encode(mode);
-        Emit(opcode, 0, outputs, input_count, inputs);
-      } else {
-        Emit(kX64Push, g.NoOutput(), g.UseAny(input.node));
-      }
+#ifdef V8_REVERSE_JSARGS
+    switch (call_descriptor->GetStackArgumentOrder()) {
+      case StackArgumentOrder::kDefault:
+        for (PushParameter input : base::Reversed(*arguments)) {
+          EmitPushParameter(node, input);
+        }
+        break;
+      case StackArgumentOrder::kJS:
+        for (PushParameter input : *arguments) {
+          EmitPushParameter(node, input);
+        }
+        break;
     }
+#else
+    for (PushParameter input : base::Reversed(*arguments)) {
+      EmitPushParameter(node, input);
+    }
+#endif
   }
 }
 
