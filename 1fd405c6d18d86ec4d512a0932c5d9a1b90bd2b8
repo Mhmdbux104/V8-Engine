@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "142af9b1_0f8b4e8c",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-05-26T10:18:03Z",
+      "side": 1,
+      "message": "Nit: May SweepIncrementally or AdvanceConcurrentSweeping?",
+      "range": {
+        "startLine": 962,
+        "startChar": 3,
+        "endLine": 962,
+        "endChar": 29
+      },
+      "revId": "1fd405c6d18d86ec4d512a0932c5d9a1b90bd2b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c5b496c_49751ca8",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-05-26T10:18:03Z",
+      "side": 1,
+      "message": "Let\u0027s move this out of the function, so that the function is more generic and unconditionally does what its name says.?",
+      "range": {
+        "startLine": 982,
+        "startChar": 2,
+        "endLine": 982,
+        "endChar": 47
+      },
+      "revId": "1fd405c6d18d86ec4d512a0932c5d9a1b90bd2b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
