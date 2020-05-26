@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a99e81f4_17e6a270",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-26T05:31:58Z",
+      "side": 1,
+      "message": "Awesome :)",
+      "revId": "b95a600af3b26c56d6cd2d3170a4dca33b381471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77100bb4_53dd8866",
+        "filename": "src/builtins/builtins-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-26T05:31:58Z",
+      "side": 1,
+      "message": "Let\u0027s remove these too unless they\u0027re still needed.",
+      "revId": "b95a600af3b26c56d6cd2d3170a4dca33b381471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23f5deaa_2c9c339a",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-26T05:31:58Z",
+      "side": 1,
+      "message": "Suggestion: Wdyt of calling this StackArgumentOrder?",
+      "revId": "b95a600af3b26c56d6cd2d3170a4dca33b381471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d95af6c_adfc4345",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-26T05:31:58Z",
+      "side": 1,
+      "message": "nit: End these comments with a period please. Let\u0027s also provide some guidance in this comment on when default/reversed should be used.",
+      "revId": "b95a600af3b26c56d6cd2d3170a4dca33b381471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9b8fdef_7419f971",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-26T05:31:58Z",
+      "side": 1,
+      "message": "Suggestion: Instead of \u0027kJS\u0027 this could very explicitly decide between kDefault and kReversed. A helper function for initialization could contain the logic that checks V8_REVERSE_JSARGS. That\u0027d be slightly more specific and then other use-sites don\u0027t have to #ifdef for the kJS case. Wdyt, would this fit your remaining solution nicely?",
+      "revId": "b95a600af3b26c56d6cd2d3170a4dca33b381471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f7bb9c3_1b9bb75e",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-26T05:31:58Z",
+      "side": 1,
+      "message": "q: Does this currently ever have a non-default value? Will it in the future?",
+      "revId": "b95a600af3b26c56d6cd2d3170a4dca33b381471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6126effc_d6dcdd10",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-26T05:31:58Z",
+      "side": 1,
+      "message": "Leftover.",
+      "revId": "b95a600af3b26c56d6cd2d3170a4dca33b381471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24f53a3e_76564df6",
+        "filename": "src/compiler/linkage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-26T05:31:58Z",
+      "side": 1,
+      "message": "Please stick with the convention here and below (add \u0027// debug name\u0027 and \u0027// stack order\u0027 comments).",
+      "revId": "b95a600af3b26c56d6cd2d3170a4dca33b381471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
