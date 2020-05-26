@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d1e7ca14_407a30dd",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-26T20:46:15Z",
+      "side": 1,
+      "message": "Good point, I\u0027m not really sure what I expected to accomplish with this.",
+      "parentUuid": "037af1f7_d6bbe080",
+      "range": {
+        "startLine": 737,
+        "startChar": 8,
+        "endLine": 738,
+        "endChar": 56
+      },
+      "revId": "b01a5c0d98cba7c0e788f4076bb043ea06575e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05d1f204_24e41d5f",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "b01a5c0d98cba7c0e788f4076bb043ea06575e7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51d9860e_c5488889",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2700,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-26T20:46:15Z",
+      "side": 1,
+      "message": "Sounds good, thanks.",
+      "parentUuid": "05d1f204_24e41d5f",
+      "range": {
+        "startLine": 2700,
+        "startChar": 6,
+        "endLine": 2700,
+        "endChar": 37
+      },
+      "revId": "b01a5c0d98cba7c0e788f4076bb043ea06575e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
