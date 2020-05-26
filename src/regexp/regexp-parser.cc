@@ -517,9 +517,13 @@ RegExpTree* RegExpParser::ParseDisjunction() {
         V8_FALLTHROUGH;
       }
       case '}':
+        if (unicode()) {
+          return ReportError(RegExpError::kLoneClosingSquareBracket);
+        }
+        V8_FALLTHROUGH;
       case ']':
         if (unicode()) {
-          return ReportError(RegExpError::kLoneQuantifierBrackets);
+          return ReportError(RegExpError::kLoneClosingCurlyBracket);
         }
         V8_FALLTHROUGH;
       default:
