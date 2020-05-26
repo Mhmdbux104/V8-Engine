@@ -3108,7 +3108,8 @@ ParserBase<Impl>::ParseUnaryOrPrefixExpression() {
         return impl()->FailureExpression();
       }
 
-      if (impl()->IsPrivateReference(expression)) {
+      if (impl()->IsPrivateReference(expression) ||
+          impl()->IsPrivateOptionalReference(expression)) {
         ReportMessage(MessageTemplate::kDeletePrivateField);
         return impl()->FailureExpression();
       }

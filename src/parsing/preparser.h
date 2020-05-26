@@ -170,6 +170,12 @@ class PreParserExpression {
         ExpressionTypeField::encode(kPrivateReferenceExpression));
   }
 
+  static PreParserExpression PrivateOptionalReference() {
+    return PreParserExpression(
+        TypeField::encode(kExpression) |
+        ExpressionTypeField::encode(kPrivateOptionalReferenceExpression));
+  }
+
   static PreParserExpression Call() {
     return PreParserExpression(TypeField::encode(kExpression) |
                                ExpressionTypeField::encode(kCallExpression));
@@ -263,6 +269,12 @@ class PreParserExpression {
                 kThisPrivateReferenceExpression);
   }
 
+  bool IsPrivateOptionalReference() const {
+    return TypeField::decode(code_) == kExpression &&
+           ExpressionTypeField::decode(code_) ==
+               kPrivateOptionalReferenceExpression;
+  }
+
   bool IsCall() const {
     return TypeField::decode(code_) == kExpression &&
            (ExpressionTypeField::decode(code_) == kCallExpression ||
@@ -335,6 +347,7 @@ class PreParserExpression {
     kThisPrivateReferenceExpression,
     kPropertyExpression,
     kPrivateReferenceExpression,
+    kPrivateOptionalReferenceExpression,
     kCallExpression,
     kCallEvalExpression,
     kCallTaggedTemplateExpression,
@@ -575,6 +588,10 @@ class PreParserFactory {
   }
 
   PreParserExpression NewOptionalChain(const PreParserExpression& expr) {
+    // Only needs to track `delete a?.#b` early errors
+    if (expr.IsPrivateReference()) {
+      return PreParserExpression::PrivateOptionalReference();
+    }
     return PreParserExpression::Default();
   }
 
@@ -1031,6 +1048,10 @@ class PreParser : public ParserBase<PreParser> {
   }
   V8_INLINE bool IsPrivateReference(const PreParserExpression& expression) {
     return expression.IsPrivateReference();
+  }
+  V8_INLINE bool IsPrivateOptionalReference(
+      const PreParserExpression& expression) {
+    return expression.IsPrivateOptionalReference();
   }
   V8_INLINE void SetLanguageMode(Scope* scope, LanguageMode mode) {
     scope->SetLanguageMode(mode);

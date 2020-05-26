@@ -548,6 +548,14 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
     return property != nullptr && property->IsPrivateReference();
   }
 
+  // Returns true if the expression is of type "obj?.#foo" or "this?.#foo"
+  V8_INLINE static bool IsPrivateOptionalReference(Expression* expression) {
+    DCHECK_NOT_NULL(expression);
+    OptionalChain* optionalChain = expression->AsOptionalChain();
+    return optionalChain != nullptr &&
+           IsPrivateReference(optionalChain->expression());
+  }
+
   // This returns true if the expression is an indentifier (wrapped
   // inside a variable proxy).  We exclude the case of 'this', which
   // has been converted to a variable proxy.
