@@ -22,6 +22,30 @@
       "revId": "467c2062f25d4f4c99fba186457ca43bd544644a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0e103b9_52c7ef13",
+        "filename": "tools/turbolizer/src/graphmultiview.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2020-05-26T11:41:12Z",
+      "side": 0,
+      "message": "Yes, it is so that we can insert the multiview before the ranges div rather than after it. This is the only place that View\u0027s show is explicitly called by a subclass from show so it seems acceptable to remove it if not needed.\n\nThough there is probably another approach that keeps this.",
+      "parentUuid": "71a09bf3_34ef5b92",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 16
+      },
+      "revId": "467c2062f25d4f4c99fba186457ca43bd544644a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -211,6 +211,30 @@
     },
     {
       "key": {
+        "uuid": "233ecfb2_11003424",
+        "filename": "tools/turbolizer/src/range-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2020-05-26T11:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd7a0296_9c9df940",
+      "range": {
+        "startLine": 174,
+        "startChar": 5,
+        "endLine": 174,
+        "endChar": 17
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cbbf189b_248a9840",
         "filename": "tools/turbolizer/src/range-view.ts",
         "patchSetId": 2
@@ -257,6 +281,54 @@
     },
     {
       "key": {
+        "uuid": "769f6756_3db8c1f4",
+        "filename": "tools/turbolizer/src/range-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2020-05-26T11:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83620e6f_657ff127",
+      "range": {
+        "startLine": 307,
+        "startChar": 22,
+        "endLine": 307,
+        "endChar": 25
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7635c4e_accaa8e5",
+        "filename": "tools/turbolizer/src/range-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2020-05-26T11:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbbf189b_248a9840",
+      "range": {
+        "startLine": 307,
+        "startChar": 20,
+        "endLine": 307,
+        "endChar": 21
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "546df1a6_dcc19330",
         "filename": "tools/turbolizer/src/range-view.ts",
         "patchSetId": 2
@@ -268,6 +340,30 @@
       "writtenOn": "2020-05-11T11:29:04Z",
       "side": 1,
       "message": "All ranges are appearing as 0:0",
+      "range": {
+        "startLine": 353,
+        "startChar": 18,
+        "endLine": 353,
+        "endChar": 62
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "185ec4d7_770bd297",
+        "filename": "tools/turbolizer/src/range-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2020-05-26T11:41:12Z",
+      "side": 1,
+      "message": "I am seeing the different values. Most intervals are 0:0, the values change more as intervals are split up after register allocation. Are you sure you can\u0027t see any variation?",
+      "parentUuid": "546df1a6_dcc19330",
       "range": {
         "startLine": 353,
         "startChar": 18,
@@ -303,6 +399,30 @@
     },
     {
       "key": {
+        "uuid": "158969a6_e46350c6",
+        "filename": "tools/turbolizer/src/range-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2020-05-26T11:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8ac7076_00fee789",
+      "range": {
+        "startLine": 741,
+        "startChar": 2,
+        "endLine": 741,
+        "endChar": 3
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b9d1473_6b35ff14",
         "filename": "tools/turbolizer/src/range-view.ts",
         "patchSetId": 2
@@ -326,6 +446,30 @@
     },
     {
       "key": {
+        "uuid": "de083be0_c6eb21e9",
+        "filename": "tools/turbolizer/src/range-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2020-05-26T11:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b9d1473_6b35ff14",
+      "range": {
+        "startLine": 751,
+        "startChar": 0,
+        "endLine": 754,
+        "endChar": 47
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4412211f_e4f83495",
         "filename": "tools/turbolizer/src/range-view.ts",
         "patchSetId": 2
@@ -337,6 +481,30 @@
       "writtenOn": "2020-05-11T11:29:04Z",
       "side": 1,
       "message": "Is this a workaround? (here and in hide())\nI don\u0027t see why a dispatchEvent should be needed.",
+      "range": {
+        "startLine": 889,
+        "startChar": 0,
+        "endLine": 891,
+        "endChar": 48
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72dbec37_2ee499bd",
+        "filename": "tools/turbolizer/src/range-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2020-05-26T11:41:12Z",
+      "side": 1,
+      "message": "It was my method for calling updatePanes on the Resizer object. There is probably a way of getting hold of the object to call it but this seemed the simplest option.",
+      "parentUuid": "4412211f_e4f83495",
       "range": {
         "startLine": 889,
         "startChar": 0,
@@ -372,6 +540,30 @@
     },
     {
       "key": {
+        "uuid": "71e4e42d_6b520981",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2020-05-26T11:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d46e2c15_93b7fe91",
+      "range": {
+        "startLine": 201,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 21
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60d639cd_e70ba02e",
         "filename": "tools/turbolizer/src/resizer.ts",
         "patchSetId": 2
@@ -392,6 +584,30 @@
       "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96638337_d4e78926",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2020-05-26T11:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60d639cd_e70ba02e",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 28
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -418,6 +634,30 @@
     },
     {
       "key": {
+        "uuid": "a799ad7e_94514492",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2020-05-26T11:41:12Z",
+      "side": 1,
+      "message": "Ah this is a hangover from when the middle tab had a minimum size in the css somehow so that dragging beyond that meant the widths were all set below what was actually visible. I can remove this comment now.",
+      "parentUuid": "e7a88e71_11d41e94",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 78
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e0d25e3_c6a0973b",
         "filename": "tools/turbolizer/src/resizer.ts",
         "patchSetId": 2
@@ -438,6 +678,30 @@
       "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f0c7bed_53d528f7",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2020-05-26T11:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e0d25e3_c6a0973b",
+      "range": {
+        "startLine": 227,
+        "startChar": 18,
+        "endLine": 227,
+        "endChar": 27
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -464,6 +728,30 @@
     },
     {
       "key": {
+        "uuid": "dec25fdc_5ed842b5",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2020-05-26T11:41:12Z",
+      "side": 1,
+      "message": "This seems redundant in this patch, possibly required in a later patch.",
+      "parentUuid": "1cb135b6_703add68",
+      "range": {
+        "startLine": 230,
+        "startChar": 6,
+        "endLine": 230,
+        "endChar": 61
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6dfabb8_cdf4c913",
         "filename": "tools/turbolizer/src/resizer.ts",
         "patchSetId": 2
@@ -487,6 +775,30 @@
     },
     {
       "key": {
+        "uuid": "670e5f7b_dc143de7",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2020-05-26T11:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6dfabb8_cdf4c913",
+      "range": {
+        "startLine": 237,
+        "startChar": 18,
+        "endLine": 237,
+        "endChar": 27
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "959165db_50027b99",
         "filename": "tools/turbolizer/src/sequence-view.ts",
         "patchSetId": 2
@@ -498,6 +810,30 @@
       "writtenOn": "2020-05-11T11:29:04Z",
       "side": 1,
       "message": "nit: rangeViewCheckboxIsShown? rangeViewToggleIsShown?\n\nisShown here would mean \"sequenceViewIsShown\"",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 9
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7489837b_e3171787",
+        "filename": "tools/turbolizer/src/sequence-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2020-05-26T11:41:12Z",
+      "side": 1,
+      "message": "It does mean sequenceViewIsShown.",
+      "parentUuid": "959165db_50027b99",
       "range": {
         "startLine": 17,
         "startChar": 2,
@@ -533,6 +869,30 @@
     },
     {
       "key": {
+        "uuid": "9c569e22_0d99cdcc",
+        "filename": "tools/turbolizer/src/sequence-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2020-05-26T11:41:12Z",
+      "side": 1,
+      "message": "I agree with increasing the specificity, but naming it checkbox or toggle would suggest it was the input element itself. Is there a better term?",
+      "parentUuid": "9ec42fba_d648a395",
+      "range": {
+        "startLine": 37,
+        "startChar": 9,
+        "endLine": 37,
+        "endChar": 26
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0cfddd4e_036edfa5",
         "filename": "tools/turbolizer/src/sequence-view.ts",
         "patchSetId": 2
@@ -544,6 +904,30 @@
       "writtenOn": "2020-05-11T11:29:04Z",
       "side": 1,
       "message": "Shouldn\u0027t all of this be inside of \"if (this.showRangeView) \"? Similar below with hide()",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 5
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbf6e761_87907250",
+        "filename": "tools/turbolizer/src/sequence-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2020-05-26T11:41:12Z",
+      "side": 1,
+      "message": "Not really, as tracking the currentPhaseIndex allows the shows and hides to be skipped even when ranges isn\u0027t being shown. Also, the toggleRangeViewEl needs to be added when this.showRangeView is false or the user wouldn\u0027t be able to make it true.",
+      "parentUuid": "0cfddd4e_036edfa5",
       "range": {
         "startLine": 56,
         "startChar": 0,
@@ -579,6 +963,30 @@
     },
     {
       "key": {
+        "uuid": "18bbeafb_65c228f7",
+        "filename": "tools/turbolizer/src/sequence-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2020-05-26T11:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc84deb1_e3d47f8c",
+      "range": {
+        "startLine": 67,
+        "startChar": 48,
+        "endLine": 67,
+        "endChar": 58
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90fdcd99_f00d89c6",
         "filename": "tools/turbolizer/src/sequence-view.ts",
         "patchSetId": 2
@@ -599,6 +1007,30 @@
       "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15b75b5a_3f5c1c43",
+        "filename": "tools/turbolizer/src/sequence-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2020-05-26T11:41:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "90fdcd99_f00d89c6",
+      "range": {
+        "startLine": 350,
+        "startChar": 4,
+        "endLine": 350,
+        "endChar": 42
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
