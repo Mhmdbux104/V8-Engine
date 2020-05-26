@@ -145,6 +145,24 @@
     },
     {
       "key": {
+        "uuid": "04b552fd_280bcad5",
+        "filename": "include/cppgc/platform.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-05-26T11:01:49Z",
+      "side": 1,
+      "message": "It\u0027s the very same task runner (foreground), but the API to get it v8::Platform::GetForegroundTaskRunner(v8::Isolate*) does not fit for cppgc.\n\nWe need (a) a slightly different platform and an adaptor from V8-\u003ecppgc to make that work, or (b) pass it as argument. (a) may even be better and can also be done as a follow up.",
+      "parentUuid": "8a4c37d3_11c5a7d5",
+      "revId": "758cd9f7a6e7280a8dbd667390f63c0f59291354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9287ca17_dae27d8c",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 15
