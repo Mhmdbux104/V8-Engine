@@ -34,6 +34,24 @@
       "revId": "50e8f0a3625cc1b13f859d6f5c18b8526e41336d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a835ee13_86734287",
+        "filename": "src/torque/types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-05-26T16:56:55Z",
+      "side": 1,
+      "message": "Oh, that\u0027s an interesting option. I like that we wouldn\u0027t need to ensure we keep this data around when doing copy operations like StackScope::Yield or GenerateCopy. There is a slight risk of trying to access the data before visiting the relevant expression, but I think that the unit test is sufficient to mitigate this risk.",
+      "parentUuid": "fbde2784_6c792339",
+      "revId": "50e8f0a3625cc1b13f859d6f5c18b8526e41336d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
