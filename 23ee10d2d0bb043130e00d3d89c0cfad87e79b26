@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "374a1db9_31e1ad48",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-26T10:10:21Z",
+      "side": 1,
+      "message": "both hash and IntPtrSub are IntPtrT, so it is safe to have bucket as IntPtrT",
+      "range": {
+        "startLine": 764,
+        "startChar": 14,
+        "endLine": 764,
+        "endChar": 21
+      },
+      "revId": "23ee10d2d0bb043130e00d3d89c0cfad87e79b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6514004a_3897a1c6",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-26T10:10:21Z",
+      "side": 1,
+      "message": "Was always used as IntPtrT.",
+      "range": {
+        "startLine": 1416,
+        "startChar": 31,
+        "endLine": 1416,
+        "endChar": 52
+      },
+      "revId": "23ee10d2d0bb043130e00d3d89c0cfad87e79b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
