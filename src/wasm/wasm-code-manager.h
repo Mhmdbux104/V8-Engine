@@ -71,6 +71,7 @@ struct WasmModule;
   V(WasmStackOverflow)                   \
   V(WasmThrow)                           \
   V(WasmRethrow)                         \
+  V(WasmTraceEnter)                      \
   V(WasmTraceMemory)                     \
   V(AllocateHeapNumber)                  \
   V(ArgumentsAdaptorTrampoline)          \
