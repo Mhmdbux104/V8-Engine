@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0906ced6_3a575e7a",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-26T23:09:29Z",
+      "side": 1,
+      "message": "Changed the name to \"ToNumericOrPrimitive\". WDYT?",
+      "parentUuid": "7210d3e8_d5bc7eca",
+      "range": {
+        "startLine": 290,
+        "startChar": 20,
+        "endLine": 290,
+        "endChar": 27
+      },
+      "revId": "bf62b4f46ac129a6a9c47736d1a8409888b4fa13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "269483a2_4d7f5e1d",
         "filename": "src/builtins/number.tq",
         "patchSetId": 10
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "b0201ceb_56a8b7b6",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-26T23:09:29Z",
+      "side": 1,
+      "message": "Nice, done.",
+      "parentUuid": "269483a2_4d7f5e1d",
+      "revId": "bf62b4f46ac129a6a9c47736d1a8409888b4fa13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa85c046_5bfff0dd",
         "filename": "src/builtins/number.tq",
         "patchSetId": 10
@@ -53,6 +95,30 @@
       "writtenOn": "2020-05-26T12:18:04Z",
       "side": 1,
       "message": "To make this more clear, you could also use a continue statement.",
+      "range": {
+        "startLine": 328,
+        "startChar": 14,
+        "endLine": 328,
+        "endChar": 39
+      },
+      "revId": "bf62b4f46ac129a6a9c47736d1a8409888b4fa13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd1f05ea_39610b12",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-26T23:09:29Z",
+      "side": 1,
+      "message": "Done, here and below.",
+      "parentUuid": "fa85c046_5bfff0dd",
       "range": {
         "startLine": 328,
         "startChar": 14,
@@ -85,6 +151,30 @@
       "revId": "bf62b4f46ac129a6a9c47736d1a8409888b4fa13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9c69036_37b432c4",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-26T23:09:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37c72967_464fc620",
+      "range": {
+        "startLine": 402,
+        "startChar": 2,
+        "endLine": 402,
+        "endChar": 13
+      },
+      "revId": "bf62b4f46ac129a6a9c47736d1a8409888b4fa13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
