@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "289a41d5_a5f23938",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-26T16:00:52Z",
+      "side": 1,
+      "message": "I know that this list is totally not sorted, but the place where you add it seems pretty arbitrary. Can you add it before WasmTraceMemory maybe?",
+      "revId": "a8c320a1dd9b7bf0dd85f156602145391cdcb79a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90541af4_b7d2b946",
+        "filename": "test/message/wasm-trace.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-26T16:00:52Z",
+      "side": 1,
+      "message": "nit: Let\u0027s give this method another (arbitrary) name, and let\u0027s make it return something. That might be more interesting when tracing function exits (potentially with return values).\nWhat about the name \"ret_23\" with signature kSig_i_v, and body \"kExprI32Const, 23\".\nThe main function then has to drop that value, i.e. \"kExprCallFunction, kGrowFunction, kExprDrop\".",
+      "revId": "a8c320a1dd9b7bf0dd85f156602145391cdcb79a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
