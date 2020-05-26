@@ -177,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "aa8798ec_ac49f851",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-26T09:34:09Z",
+      "side": 1,
+      "message": "Ack. I don\u0027t have a strong opinion since kJS is well-documented now and the #ifdefs are not permanent. \n\n(That said, I like kReversed more. Interface descriptors describe the calling convention e.g. register assignments, types, number of stack args; and \u0027kJS\u0027 feels like an out of place abstraction to me whereas \u0027kReversed\u0027 is very clear. I\u0027m still explicitly okay with landing your current version though.)\n\nAn unrelated thought here: why not use reversed arg order everywhere except where C calling convention is required? Then we wouldn\u0027t need to distinguish between builtins, the only place where C order is necessary is when actually calling into C.",
+      "parentUuid": "98f34694_b2de5e83",
+      "revId": "b95a600af3b26c56d6cd2d3170a4dca33b381471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f7bb9c3_1b9bb75e",
         "filename": "src/codegen/interface-descriptors.h",
         "patchSetId": 3
@@ -227,6 +245,23 @@
       "revId": "b95a600af3b26c56d6cd2d3170a4dca33b381471",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f100fc1_f221f3de",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1662,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-26T09:34:09Z",
+      "side": 1,
+      "message": "Did you consider changing the order of `arguments` itself instead of changing arguments iteration order? Here: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/backend/instruction-selector.cc;l\u003d1056;drc\u003d6f4e7aeb6c436c4de504ee14b924be0cc1968aef?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F",
+      "revId": "b95a600af3b26c56d6cd2d3170a4dca33b381471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
