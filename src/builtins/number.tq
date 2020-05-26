@@ -183,6 +183,11 @@ transitioning javascript builtin NumberParseFloat(
       case (s: String): {
         goto String(s);
       }
+      case (Oddball): {
+        // These cases are important for some performance benchmarks; handle
+        // them here to the costly StringParseFloat call.
+        return NanConstant();
+      }
       case (HeapObject): {
         goto String(string::ToString(context, input));
       }
