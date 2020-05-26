@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "ade69cb4_fe50ab3a",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-26T12:15:07Z",
+      "side": 1,
+      "message": "fyi: Marking also checks the deadline every XX objects and we don\u0027t have slack there.\nhttps://osscs.corp.google.com/chromium/chromium/src/+/master:third_party/blink/renderer/platform/heap/heap.cc;bpv\u003d1;bpt\u003d1;l\u003d269?q\u003dDrainWorklistWithDeadline\u0026ss\u003dchromium\u0026gsn\u003dDrainWorklistWithDeadline\u0026gs\u003dkythe%3A%2F%2Fchromium.googlesource.com%2Fchromium%2Fsrc%3Flang%3Dc%252B%252B%3Fpath%3Dsrc%2Fthird_party%2Fblink%2Frenderer%2Fplatform%2Fheap%2Fheap.cc%23Q8HlWBBHMRp9ms2j_ZjYJLpzWtY0JTzbegwdkXKy_78",
+      "parentUuid": "e7bfac2e_929f014d",
+      "range": {
+        "startLine": 319,
+        "startChar": 28,
+        "endLine": 319,
+        "endChar": 33
+      },
+      "revId": "595a8990701bd8f5668a84351fed24d5cd3ac02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd77ee2c_dc9ec736",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 19
