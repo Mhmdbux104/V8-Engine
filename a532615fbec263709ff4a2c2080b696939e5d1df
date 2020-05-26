@@ -1,0 +1,231 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59e57d89_4817c963",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-26T10:43:12Z",
+      "side": 1,
+      "message": "As you can see in the title that Gerrit shows, this line needs to be separated by a newline.\n\nAlso add a newline before the \"R\u003d...\" line please.",
+      "revId": "a532615fbec263709ff4a2c2080b696939e5d1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b52bb70e_7fe9bfd3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-26T10:43:12Z",
+      "side": 1,
+      "message": "Please add proper punctuation to the description.\nSee http://go/chromium-commit-messages for more information on commit messages. Also the linked https://chris.beams.io/posts/git-commit/ has some interesting background.",
+      "revId": "a532615fbec263709ff4a2c2080b696939e5d1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97079e0e_0d7881b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-26T10:43:12Z",
+      "side": 1,
+      "message": "Above this line, you can add a \"Bug: v8:10559\" line. This issue will then get updated automatically once this CL lands.",
+      "revId": "a532615fbec263709ff4a2c2080b696939e5d1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "377f878b_0718babb",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-26T10:43:12Z",
+      "side": 1,
+      "message": "For consistency, please put \"javascript\" in this description.",
+      "revId": "a532615fbec263709ff4a2c2080b696939e5d1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c107f2da_4c98c81f",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-26T10:43:12Z",
+      "side": 1,
+      "message": "Please add a comment like this above this line:\n// TODO(10559): Print more useful information here.",
+      "revId": "a532615fbec263709ff4a2c2080b696939e5d1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31ae86f6_26af2d35",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-26T10:43:12Z",
+      "side": 1,
+      "message": "If this function is dead yet, I would propose dropping it from this CL.",
+      "revId": "a532615fbec263709ff4a2c2080b696939e5d1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acd241d2_8ecee3de",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-26T10:43:12Z",
+      "side": 1,
+      "message": "The name of this method is too generic. What about \"TraceFunctionEntry\"?",
+      "revId": "a532615fbec263709ff4a2c2080b696939e5d1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "283660bb_1948bd91",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-26T10:43:12Z",
+      "side": 1,
+      "message": "I think it would be slightly better to put this before the debugging stuff above, such that we get the output *before* hitting the breakpoint on function entry.",
+      "revId": "a532615fbec263709ff4a2c2080b696939e5d1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "444783a4_292f0c52",
+        "filename": "test/message/wasm-trace.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-26T10:43:12Z",
+      "side": 1,
+      "message": "Please change to 2020.",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "a532615fbec263709ff4a2c2080b696939e5d1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "289a61c0_40939fb8",
+        "filename": "test/message/wasm-trace.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-26T10:43:12Z",
+      "side": 1,
+      "message": "I think the code gets a bit easier if you skip this function, and just call the exported wasm function directly:\nlet instance \u003d builder.instantiate();\ninstance.exports.main();",
+      "revId": "a532615fbec263709ff4a2c2080b696939e5d1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f34b486_ea653720",
+        "filename": "test/message/wasm-trace.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-26T10:43:12Z",
+      "side": 1,
+      "message": "Please use \"let\" instead of \"var\", for consistency.",
+      "revId": "a532615fbec263709ff4a2c2080b696939e5d1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d059bb2_a4d41b69",
+        "filename": "test/message/wasm-trace.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-26T10:43:12Z",
+      "side": 1,
+      "message": "Indentation does not look right here. I don\u0027t know if VSCode has clang-format integration, but if it has, then running clang-format over this file would probably fix this (and also the double quotes versus single quotes inconsistency).",
+      "revId": "a532615fbec263709ff4a2c2080b696939e5d1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5ded737_b2a729a6",
+        "filename": "test/message/wasm-trace.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-26T10:43:12Z",
+      "side": 1,
+      "message": "The code above uses single quotes. Can we do the same here, and everywhere else in this file?",
+      "revId": "a532615fbec263709ff4a2c2080b696939e5d1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
