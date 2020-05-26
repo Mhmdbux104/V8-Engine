@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "6d3378f8_4a9cbaea",
+        "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-26T15:04:44Z",
+      "side": 1,
+      "message": "Created a separate CL for this https://chromium-review.googlesource.com/c/v8/v8/+/2215173/1",
+      "parentUuid": "2907fdf0_f5461587",
+      "revId": "566924cca43f9e929cc6f6afc5d9365274f063b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98b0b0f4_2641ff77",
         "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
         "patchSetId": 3
@@ -299,6 +317,24 @@
       "revId": "566924cca43f9e929cc6f6afc5d9365274f063b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd699347_3591559d",
+        "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-26T15:04:44Z",
+      "side": 1,
+      "message": "Marking as resolved since a passing test also helps us.",
+      "parentUuid": "699dfb87_75f080b8",
+      "revId": "566924cca43f9e929cc6f6afc5d9365274f063b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
