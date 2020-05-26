@@ -127,6 +127,24 @@
     },
     {
       "key": {
+        "uuid": "8a4c37d3_11c5a7d5",
+        "filename": "include/cppgc/platform.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-26T10:05:53Z",
+      "side": 1,
+      "message": "From what you write it seems to me that v8 has cases that need different task runner but I don\u0027t cppgc has those. Therefore I think it makes sense for cppgc to not take the task runner as an explicit argument for now.",
+      "parentUuid": "7838f65a_751ff704",
+      "revId": "758cd9f7a6e7280a8dbd667390f63c0f59291354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9287ca17_dae27d8c",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 15
