@@ -353,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "be5ea5f9_f2d46965",
+        "filename": "tools/turbolizer/src/range-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2020-05-26T12:37:08Z",
+      "side": 1,
+      "message": "Ah right, the common path will be interval being undefined so it seems reasonable to use the ++position yes.",
+      "parentUuid": "ac175106_2c88d625",
+      "range": {
+        "startLine": 307,
+        "startChar": 22,
+        "endLine": 307,
+        "endChar": 25
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "546df1a6_dcc19330",
         "filename": "tools/turbolizer/src/range-view.ts",
         "patchSetId": 2
@@ -788,6 +812,30 @@
       "side": 1,
       "message": "Let\u0027s remove it now, and add it when it is necessary. WDYT?",
       "parentUuid": "dec25fdc_5ed842b5",
+      "range": {
+        "startLine": 230,
+        "startChar": 6,
+        "endLine": 230,
+        "endChar": 61
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aae1abd3_c9d8903b",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2020-05-26T12:37:08Z",
+      "side": 1,
+      "message": "Yes, I have removed it on my local changes.",
+      "parentUuid": "62f0915b_7e03f745",
       "range": {
         "startLine": 230,
         "startChar": 6,
