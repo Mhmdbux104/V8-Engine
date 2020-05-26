@@ -329,6 +329,30 @@
     },
     {
       "key": {
+        "uuid": "ac175106_2c88d625",
+        "filename": "tools/turbolizer/src/range-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-26T12:26:46Z",
+      "side": 1,
+      "message": "It was an honest question. Like, do we need to keep the ++position and do -1 here because we have cases where interval \u003d\u003d undefined?",
+      "parentUuid": "769f6756_3db8c1f4",
+      "range": {
+        "startLine": 307,
+        "startChar": 22,
+        "endLine": 307,
+        "endChar": 25
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "546df1a6_dcc19330",
         "filename": "tools/turbolizer/src/range-view.ts",
         "patchSetId": 2
@@ -752,6 +776,30 @@
     },
     {
       "key": {
+        "uuid": "62f0915b_7e03f745",
+        "filename": "tools/turbolizer/src/resizer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-26T12:26:46Z",
+      "side": 1,
+      "message": "Let\u0027s remove it now, and add it when it is necessary. WDYT?",
+      "parentUuid": "dec25fdc_5ed842b5",
+      "range": {
+        "startLine": 230,
+        "startChar": 6,
+        "endLine": 230,
+        "endChar": 61
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c6dfabb8_cdf4c913",
         "filename": "tools/turbolizer/src/resizer.ts",
         "patchSetId": 2
@@ -846,6 +894,30 @@
     },
     {
       "key": {
+        "uuid": "6ac53055_6a380915",
+        "filename": "tools/turbolizer/src/sequence-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-26T12:26:46Z",
+      "side": 1,
+      "message": "Ack. For some reason I though it was talking about the checkbox at the top.",
+      "parentUuid": "7489837b_e3171787",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 9
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ec42fba_d648a395",
         "filename": "tools/turbolizer/src/sequence-view.ts",
         "patchSetId": 2
@@ -893,6 +965,30 @@
     },
     {
       "key": {
+        "uuid": "131c7dde_1d64677b",
+        "filename": "tools/turbolizer/src/sequence-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-26T12:26:46Z",
+      "side": 1,
+      "message": "Ack. I think we can keep it as ...El for now.\nMaybe later we realize that there is a better term and update this.",
+      "parentUuid": "9c569e22_0d99cdcc",
+      "range": {
+        "startLine": 37,
+        "startChar": 9,
+        "endLine": 37,
+        "endChar": 26
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cfddd4e_036edfa5",
         "filename": "tools/turbolizer/src/sequence-view.ts",
         "patchSetId": 2
@@ -937,6 +1033,30 @@
       "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a9a7bd6_e791f038",
+        "filename": "tools/turbolizer/src/sequence-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-26T12:26:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fbf6e761_87907250",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 5
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
