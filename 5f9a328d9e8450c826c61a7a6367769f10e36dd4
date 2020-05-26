@@ -16,6 +16,24 @@
       "revId": "5f9a328d9e8450c826c61a7a6367769f10e36dd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3da28145_a51a4f2d",
+        "filename": "test/inspector/debugger/wasm-memory-names.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-05-26T03:16:59Z",
+      "side": 1,
+      "message": "Yes, ofc, missed that!",
+      "parentUuid": "22eb3b57_ca818b7d",
+      "revId": "5f9a328d9e8450c826c61a7a6367769f10e36dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
