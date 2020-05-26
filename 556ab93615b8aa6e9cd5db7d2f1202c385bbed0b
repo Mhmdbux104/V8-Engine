@@ -22,6 +22,30 @@
       "revId": "556ab93615b8aa6e9cd5db7d2f1202c385bbed0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c67d6b36_855e1646",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-05-26T10:01:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5bc2e32_aa5f96a3",
+      "range": {
+        "startLine": 256,
+        "startChar": 15,
+        "endLine": 256,
+        "endChar": 38
+      },
+      "revId": "556ab93615b8aa6e9cd5db7d2f1202c385bbed0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
