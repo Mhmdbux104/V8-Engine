@@ -10,6 +10,7 @@
 
 #include "cppgc/common.h"
 #include "cppgc/custom-space.h"
+#include "cppgc/platform.h"
 #include "v8config.h"  // NOLINT(build/include_directory)
 
 namespace cppgc {
@@ -35,7 +36,8 @@ class V8_EXPORT Heap {
     std::vector<std::unique_ptr<CustomSpaceBase>> custom_spaces;
   };
 
-  static std::unique_ptr<Heap> Create(HeapOptions = HeapOptions::Default());
+  static std::unique_ptr<Heap> Create(std::shared_ptr<Platform>,
+                                      HeapOptions = HeapOptions::Default());
 
   virtual ~Heap() = default;
 
