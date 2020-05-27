@@ -1509,10 +1509,20 @@ void ReduceBuiltin(JSGraph* jsgraph, Node* node, int builtin_index, int arity,
 
   static const int kStubAndReceiver = 2;
   int cursor = arity + kStubAndReceiver;
+#ifdef V8_REVERSE_JSARGS
+  // When the stack is reversed, the extra builtin parameters are
+  // located before the function arguments.
+  node->InsertInput(zone, 1, jsgraph->PaddingConstant());
+  node->InsertInput(zone, 1, argc_node);
+  node->InsertInput(zone, 1, target);
+  node->InsertInput(zone, 1, new_target);
+  cursor += BuiltinArguments::kNumExtraArgs;
+#else
   node->InsertInput(zone, cursor++, jsgraph->PaddingConstant());
   node->InsertInput(zone, cursor++, argc_node);
   node->InsertInput(zone, cursor++, target);
   node->InsertInput(zone, cursor++, new_target);
+#endif
 
   Address entry = Builtins::CppEntryOf(builtin_index);
   ExternalReference entry_ref = ExternalReference::Create(entry);
@@ -1525,7 +1535,8 @@ void ReduceBuiltin(JSGraph* jsgraph, Node* node, int builtin_index, int arity,
   const char* debug_name = Builtins::name(builtin_index);
   Operator::Properties properties = node->op()->properties();
   auto call_descriptor = Linkage::GetCEntryStubCallDescriptor(
-      zone, kReturnCount, argc, debug_name, properties, flags);
+      zone, kReturnCount, argc, debug_name, properties, flags,
+      StackArgumentOrder::kJS);
 
   NodeProperties::ChangeOp(node, jsgraph->common()->Call(call_descriptor));
 }
