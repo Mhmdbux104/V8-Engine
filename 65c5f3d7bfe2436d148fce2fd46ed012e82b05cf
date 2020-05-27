@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b121545_00a2bfa6",
+        "filename": "test/cctest/wasm/test-run-wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-27T14:58:48Z",
+      "side": 1,
+      "message": "nit: end with punctuation please. Again for the other comments below.",
+      "range": {
+        "startLine": 986,
+        "startChar": 22,
+        "endLine": 986,
+        "endChar": 27
+      },
+      "revId": "65c5f3d7bfe2436d148fce2fd46ed012e82b05cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f21de46_8de168d7",
+        "filename": "test/cctest/wasm/test-run-wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-27T14:58:48Z",
+      "side": 1,
+      "message": "Well, at some point we\u0027ll have to support references to functions and delete this test; but for now I\u0027m fine with reflecting the status of the implementation here.",
+      "range": {
+        "startLine": 1027,
+        "startChar": 5,
+        "endLine": 1027,
+        "endChar": 28
+      },
+      "revId": "65c5f3d7bfe2436d148fce2fd46ed012e82b05cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
