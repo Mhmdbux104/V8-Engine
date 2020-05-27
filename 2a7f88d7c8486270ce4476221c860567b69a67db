@@ -154,6 +154,30 @@
       "revId": "2a7f88d7c8486270ce4476221c860567b69a67db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c8daafe_9a2ab86a",
+        "filename": "test/fuzzilli/libreprl.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1421572
+      },
+      "writtenOn": "2020-05-27T13:59:10Z",
+      "side": 1,
+      "message": "The file comes from https://github.com/googleprojectzero/fuzzilli/tree/master/Sources/libreprl I am not sure how this original copyright should be reflected here",
+      "parentUuid": "7d01cf15_90302e04",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 62
+      },
+      "revId": "2a7f88d7c8486270ce4476221c860567b69a67db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
