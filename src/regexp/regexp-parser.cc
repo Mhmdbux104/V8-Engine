@@ -519,7 +519,9 @@ RegExpTree* RegExpParser::ParseDisjunction() {
       case '}':
       case ']':
         if (unicode()) {
-          return ReportError(RegExpError::kLoneQuantifierBrackets);
+          return ReportError(current() == '}'
+                                 ? RegExpError::kLoneClosingCurlyBracket
+                                 : RegExpError::kLoneClosingSquareBracket);
         }
         V8_FALLTHROUGH;
       default:
