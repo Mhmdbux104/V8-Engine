@@ -1041,7 +1041,7 @@ bool ExecuteJSToWasmWrapperCompilationUnits(
   return true;
 }
 
-bool NeedsDeterministicCompile() { return FLAG_single_threaded; }
+bool NeedsDeterministicCompile() { return FLAG_predictable; }
 
 // Run by the main thread and background tasks to take part in compilation.
 // Returns whether any units were executed.
