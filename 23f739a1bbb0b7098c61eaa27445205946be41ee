@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d9cfed8_2c7ac996",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2134,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-27T08:02:04Z",
+      "side": 1,
+      "message": "Why can\u0027t we do the same as on x64 here (i.e. setcc instead of mov + cmov)?",
+      "revId": "23f739a1bbb0b7098c61eaa27445205946be41ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
