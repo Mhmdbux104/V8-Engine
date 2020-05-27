@@ -4204,6 +4204,17 @@ void Isolate::CountUsage(v8::Isolate::UseCounterFeature feature) {
 
 int Isolate::GetNextScriptId() { return heap()->NextScriptId(); }
 
+int Isolate::GetNextStackFrameInfoId() {
+  int id = last_stack_frame_info_id();
+  if (id == Smi::kMaxValue) {
+    id = 0;
+  } else {
+    id++;
+  }
+  set_last_stack_frame_info_id(id);
+  return id;
+}
+
 // static
 std::string Isolate::GetTurboCfgFileName(Isolate* isolate) {
   if (FLAG_trace_turbo_cfg_file == nullptr) {
