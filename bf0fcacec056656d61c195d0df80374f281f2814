@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "647f5b88_145209b5",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-05-27T21:31:35Z",
+      "side": 1,
+      "message": "Instead of encoding a new expression type in the preparser, I think it\u0027s simpler to have `a?.#b` to also be considered IsPrivateReference. Perhaps renamed to IsPrivateOrOptionalPrivateReference. WDYT?",
+      "revId": "bf0fcacec056656d61c195d0df80374f281f2814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c09c922_7a20a609",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-05-27T21:31:35Z",
+      "side": 1,
+      "message": "Nit: \"Needed to track `delete a?.#b` early errors.\"",
+      "revId": "bf0fcacec056656d61c195d0df80374f281f2814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ed13e20_7fb08f0f",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6180,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-05-27T21:31:35Z",
+      "side": 1,
+      "message": "Please also add tests where the private name is at the end of the optional chain, but itself isn\u0027t optional, e.g. `delete f?.x.#a`.\n\nI think the existing code already handles those cases correctly.",
+      "revId": "bf0fcacec056656d61c195d0df80374f281f2814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
