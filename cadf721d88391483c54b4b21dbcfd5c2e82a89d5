@@ -22,6 +22,30 @@
       "revId": "cadf721d88391483c54b4b21dbcfd5c2e82a89d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aba012a8_f66f1702",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-27T22:02:52Z",
+      "side": 1,
+      "message": "The benchmark uses 3 values, [undefined, 12, \"123\"]. This is good in that it exercises multiple paths in NumberParseFloat, in particular the Smi case and String case where the result is a cached array index. It\u0027s also bad, since \u0027undefined\u0027 is probably not an important case to optimize, which is what my added case for Oddball does. It improves the JSTests/Numbers/ParseFloat benchmark dramatically but likely has little or no benefit for real world programs.\n\nThere is a real performance regression of about 13%, when I modify the benchmark to use [\"3.14\", 12, \"123\"] which is probably a better set of values. However, I\u0027m wondering about the importance of this benchmark, since changing it to randomize the values more eliminates the regression. See the bug for details.",
+      "parentUuid": "5c34a12d_cc8f85d5",
+      "range": {
+        "startLine": 187,
+        "startChar": 58,
+        "endLine": 187,
+        "endChar": 68
+      },
+      "revId": "cadf721d88391483c54b4b21dbcfd5c2e82a89d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
