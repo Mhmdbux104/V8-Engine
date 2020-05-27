@@ -917,7 +917,8 @@ class ModuleDecoderImpl : public Decoder {
           errorf(pos, "out of bounds table index %u", table_index);
           break;
         }
-        if (!type.IsSubTypeOf(module_->tables[table_index].type)) {
+        if (!IsSubTypeOf(type, module_->tables[table_index].type,
+                         this->module_.get())) {
           errorf(pos,
                  "Invalid element segment. Table %u is not a super-type of %s",
                  table_index, type.type_name());
@@ -1439,7 +1440,7 @@ class ModuleDecoderImpl : public Decoder {
                module->globals[other_index].type.type_name());
       }
     } else {
-      if (!TypeOf(module, global->init).IsSubTypeOf(global->type)) {
+      if (!IsSubTypeOf(TypeOf(module, global->init), global->type, module)) {
         errorf(pos, "type error in global initialization, expected %s, got %s",
                global->type.type_name(),
                TypeOf(module, global->init).type_name());
