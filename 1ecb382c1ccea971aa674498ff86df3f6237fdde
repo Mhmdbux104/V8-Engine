@@ -664,6 +664,30 @@
     },
     {
       "key": {
+        "uuid": "4dcd309c_7daba15c",
+        "filename": "tools/turbolizer/src/range-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2020-05-27T11:21:48Z",
+      "side": 1,
+      "message": "I have added a little help on hover div beside the title attempting to explain as I could not figure out a neat way to get that information across in another way.",
+      "parentUuid": "466e8cbb_1a2afd9e",
+      "range": {
+        "startLine": 353,
+        "startChar": 18,
+        "endLine": 353,
+        "endChar": 62
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8ac7076_00fee789",
         "filename": "tools/turbolizer/src/range-view.ts",
         "patchSetId": 2
@@ -1510,6 +1534,30 @@
       "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de54dc3a_606c9650",
+        "filename": "tools/turbolizer/turbo-visualizer-ranges.css",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2020-05-27T11:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c654cf1e_9573c6cd",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 5
+      },
+      "revId": "1ecb382c1ccea971aa674498ff86df3f6237fdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

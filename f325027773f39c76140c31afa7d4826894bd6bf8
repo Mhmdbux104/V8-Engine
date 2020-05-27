@@ -22,6 +22,30 @@
       "revId": "f325027773f39c76140c31afa7d4826894bd6bf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b729461_525c7293",
+        "filename": "tools/turbolizer/src/range-view.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2020-05-27T11:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92bfc454_2c64cde2",
+      "range": {
+        "startLine": 770,
+        "startChar": 10,
+        "endLine": 770,
+        "endChar": 48
+      },
+      "revId": "f325027773f39c76140c31afa7d4826894bd6bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
