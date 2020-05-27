@@ -34,6 +34,24 @@
       "revId": "23f739a1bbb0b7098c61eaa27445205946be41ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "932e5775_30c93884",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2134,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-27T17:29:16Z",
+      "side": 1,
+      "message": "Oh, looks like there was indeed a reason for this :) \nia32 can only address four registers as byte registers, while x64 can address all of them. So we could special-case this for the four registers, but that\u0027s probably not worth it (given that ia32 is rarely used any more).",
+      "parentUuid": "f94c19d3_c319d49c",
+      "revId": "23f739a1bbb0b7098c61eaa27445205946be41ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
