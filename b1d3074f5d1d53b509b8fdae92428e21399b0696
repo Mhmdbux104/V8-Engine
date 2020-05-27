@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "5e97572b_300371f6",
+        "filename": "gni/v8.gni",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-27T12:53:29Z",
+      "side": 1,
+      "message": "Sorry, the full stop at the end of the comment is still missing. Feel free to also add it 6 lines above, where it\u0027s also missing.",
+      "parentUuid": "18a4a24d_f7269435",
+      "revId": "b1d3074f5d1d53b509b8fdae92428e21399b0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18642e25_5f5d382b",
         "filename": "src/d8/d8.cc",
         "patchSetId": 11
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "18642e25_5f5d382b",
+      "revId": "b1d3074f5d1d53b509b8fdae92428e21399b0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3e7c041_ae742dd1",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-27T12:53:29Z",
+      "side": 1,
+      "message": "Ah, thanks, now I understand this comment :)",
+      "parentUuid": "546c8a24_8492164e",
       "revId": "b1d3074f5d1d53b509b8fdae92428e21399b0696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +140,24 @@
       "revId": "b1d3074f5d1d53b509b8fdae92428e21399b0696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "126a80b3_3cbc496a",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2107,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-27T12:53:29Z",
+      "side": 1,
+      "message": "I needed to zoom in to make sure that it\u0027s not just dust on my screen, but I am pretty sure that you added a comma instead of a full stop ;)",
+      "parentUuid": "5c5747f4_61d085cc",
+      "revId": "b1d3074f5d1d53b509b8fdae92428e21399b0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
