@@ -185,6 +185,7 @@ class EffectControlLinearizer {
   void LowerTransitionElementsKind(Node* node);
   Node* LowerLoadFieldByIndex(Node* node);
   Node* LowerLoadMessage(Node* node);
+  Node* LowerLoadFastApiCallError(Node* node);
   Node* LowerLoadTypedElement(Node* node);
   Node* LowerLoadDataViewElement(Node* node);
   Node* LowerLoadStackArgument(Node* node);
@@ -1239,6 +1240,13 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
       break;
     case IrOpcode::kStoreMessage:
       LowerStoreMessage(node);
+      break;
+    case IrOpcode::kLoadFastApiCallError:
+      result = LowerLoadFastApiCallError(node);
+      printf("Node:\n");
+      node->Print();
+      printf("Result:\n");
+      result->Print();
       break;
     case IrOpcode::kLoadFieldByIndex:
       result = LowerLoadFieldByIndex(node);
@@ -4776,6 +4784,18 @@ void EffectControlLinearizer::LowerStoreMessage(Node* node) {
   Node* object = node->InputAt(1);
   Node* object_pattern = __ BitcastTaggedToWord(object);
   __ StoreField(AccessBuilder::ForExternalIntPtr(), offset, object_pattern);
+}
+
+Node* EffectControlLinearizer::LowerLoadFastApiCallError(Node* node) {
+  printf("EffectControlLinearizer::LowerLoadFastApiCallError\n");
+  printf("offset:\n");
+  Node* offset = node->InputAt(0);
+  offset->Print();
+  printf("object_pattern: \n");
+  Node* object_pattern =
+      __ LoadField(AccessBuilder::ForExternalIntPtr(), offset);
+  object_pattern->Print();
+  return __ BitcastWordToTagged(object_pattern);
 }
 
 Node* EffectControlLinearizer::LowerLoadFieldByIndex(Node* node) {
