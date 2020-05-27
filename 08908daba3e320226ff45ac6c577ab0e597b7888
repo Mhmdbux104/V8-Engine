@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81995987_ea0d1bd9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-27T15:14:56Z",
+      "side": 1,
+      "message": "Can you please add the following? Bug to keep track of this, and the notry is to skip the trybots (they are not needed here)\n\nBug: v8:7327\nNotry: true",
+      "revId": "08908daba3e320226ff45ac6c577ab0e597b7888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
