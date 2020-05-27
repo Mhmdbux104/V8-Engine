@@ -84,20 +84,6 @@ TestPlatform::TestPlatform()
 
 TestPlatform::~TestPlatform() V8_NOEXCEPT { WaitAllBackgroundTasks(); }
 
-void TestPlatform::CallOnWorkerThread(std::unique_ptr<v8::Task> task) {
-  if (AreBackgroundTasksDisabled()) return;
-
-  auto thread = std::make_unique<WorkerThread>(std::move(task));
-  if (thread->Start()) {
-    threads_.push_back(std::move(thread));
-  }
-}
-
-void TestPlatform::CallDelayedOnWorkerThread(std::unique_ptr<v8::Task> task,
-                                             double) {
-  CallOnWorkerThread(std::move(task));
-}
-
 std::unique_ptr<v8::JobHandle> TestPlatform::PostJob(
     v8::TaskPriority, std::unique_ptr<v8::JobTask> job_task) {
   if (AreBackgroundTasksDisabled()) return {};
@@ -110,10 +96,6 @@ std::unique_ptr<v8::JobHandle> TestPlatform::PostJob(
 double TestPlatform::MonotonicallyIncreasingTime() {
   return v8::base::TimeTicks::HighResolutionNow().ToInternalValue() /
          static_cast<double>(v8::base::Time::kMicrosecondsPerSecond);
-}
-
-double TestPlatform::CurrentClockTimeMillis() {
-  return v8::base::OS::TimeCurrentMillis();
 }
 
 void TestPlatform::WaitAllForegroundTasks() {
