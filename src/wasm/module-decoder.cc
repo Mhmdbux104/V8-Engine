@@ -123,7 +123,7 @@ ValueType TypeOf(const WasmModule* module, const WasmInitExpr& expr) {
     case WasmInitExpr::kF64Const:
       return kWasmF64;
     case WasmInitExpr::kRefNullConst:
-      return kWasmNullRef;
+      return ValueType(expr.val.ref_null_type);
     case WasmInitExpr::kRefFuncConst:
       return kWasmFuncRef;
   }
@@ -1675,8 +1675,16 @@ class ModuleDecoderImpl : public Decoder {
       }
       case kExprRefNull: {
         if (enabled_features_.has_anyref() || enabled_features_.has_eh()) {
+          RefNullImmediate<Decoder::kValidate> imm(WasmFeatures::All(), this,
+                                                   pc() - 1);
+          if (!imm.type.IsReferenceType()) {
+            errorf(pc() - 1, "ref.null is not supported for %s",
+                   imm.type.type_name());
+            break;
+          }
           expr.kind = WasmInitExpr::kRefNullConst;
-          len = 0;
+          expr.val.ref_null_type = imm.type.kind();
+          len = imm.length;
           break;
         }
         V8_FALLTHROUGH;
@@ -1998,9 +2006,13 @@ class ModuleDecoderImpl : public Decoder {
     uint8_t opcode = consume_u8("element opcode");
     if (failed()) return index;
     switch (opcode) {
-      case kExprRefNull:
+      case kExprRefNull: {
+        RefNullImmediate<kValidate> imm(WasmFeatures::All(), this,
+                                        this->pc() - 1);
+        consume_bytes(imm.length, "ref.null immediate");
         index = WasmElemSegment::kNullIndex;
         break;
+      }
       case kExprRefFunc:
         index = consume_element_func_index();
         if (failed()) return index;
