@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f41c506c_c75032d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-05-27T13:37:45Z",
+      "side": 1,
+      "message": "Let\u0027s add cleanup bug ID.\nBug: v8:10506",
+      "revId": "ffcb9fc03231692deb249d06060e0e4e1e022307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
