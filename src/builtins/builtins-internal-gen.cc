@@ -127,8 +127,16 @@ TF_BUILTIN(NewArgumentsElements, CodeStubAssembler) {
       }
       BIND(&done_loop1);
 
-      // Compute the effective {offset} into the {frame}.
-      TNode<IntPtrT> offset = IntPtrAdd(length, IntPtrConstant(1));
+      // Compute the effective {offset} into the {frame} to the first argument
+      // skipping the receiver.
+#ifdef V8_REVERSE_JSARGS
+      TNode<IntPtrT> offset =
+          IntPtrConstant(CommonFrameConstants::kFixedSlotCountAboveFp + 1);
+#else
+      TNode<IntPtrT> offset = IntPtrAdd(
+          length,
+          IntPtrConstant(CommonFrameConstants::kFixedSlotCountAboveFp - 1));
+#endif
 
       // Copy the parameters from {frame} (starting at {offset}) to {result}.
       Label loop2(this, &var_index), done_loop2(this);
@@ -142,9 +150,14 @@ TF_BUILTIN(NewArgumentsElements, CodeStubAssembler) {
         GotoIf(IntPtrEqual(index, length), &done_loop2);
 
         // Load the parameter at the given {index}.
-        TNode<Object> value = BitcastWordToTagged(
-            Load(MachineType::Pointer(), frame,
-                 TimesSystemPointerSize(IntPtrSub(offset, index))));
+#ifdef V8_REVERSE_JSARGS
+        TNode<IntPtrT> value_offset = IntPtrAdd(offset, index);
+#else
+        TNode<IntPtrT> value_offset = IntPtrSub(offset, index);
+#endif
+        TNode<Object> value =
+            BitcastWordToTagged(Load(MachineType::Pointer(), frame,
+                                     TimesSystemPointerSize(value_offset)));
 
         // Store the {value} into the {result}.
         StoreFixedArrayElement(result, index, value, SKIP_WRITE_BARRIER);
