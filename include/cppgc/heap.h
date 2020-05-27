@@ -24,6 +24,45 @@ class V8_EXPORT Heap {
    */
   using StackState = EmbedderStackState;
 
+  /**
+   * GC scheduling specifies when garbage collections are invoked.
+   */
+  enum class GCScheduling {
+    /**
+     * Default scheduling leaves it up to the garbage collector when to invoke
+     * a collection. Examples:
+     * - Allocation;
+     * - Task invocations through Platform;
+     */
+    kDefault,
+    /**
+     * Only schedules garbage collections through tasks via Platform. Garbage
+     * collections executed through non-nestable tasks (if supported) are
+     * executed with StackState::kNoHeapPointers.
+     */
+    kTasksOnly,
+  };
+
+  /**
+   * Constraints for a Heap setup.
+   */
+  struct ResourceConstraints {
+    /**
+     * Growing factor for heap sizing. The growing factor specifies how much
+     * the heap is allowed to grow before triggering a garbage collection.
+     *
+     * Default: GC internal growing heuristics.
+     */
+    double fixed_growing_factor = 0;
+    /**
+     * Allows the heap to grow to some initial size before triggering garbage
+     * collections. This is useful when it is known that applications need
+     * a certain minimum heap to run to avoid repeatedly invoking the garbage
+     * collector when growing the heap.
+     */
+    size_t initial_heap_size = 0;
+  };
+
   struct HeapOptions {
     static HeapOptions Default() { return {}; }
 
@@ -33,6 +72,17 @@ class V8_EXPORT Heap {
      * to the index they reside in the vector.
      */
     std::vector<std::unique_ptr<CustomSpaceBase>> custom_spaces;
+
+    /**
+     * GC scheduling strategy that should be used.
+     */
+    GCScheduling growing = GCScheduling::kDefault;
+
+    /**
+     * Resource constraints specifying various properties that the internal
+     * GC scheduler follows.
+     */
+    ResourceConstraints resource_constraints;
   };
 
   static std::unique_ptr<Heap> Create(HeapOptions = HeapOptions::Default());
