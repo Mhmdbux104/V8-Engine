@@ -183,6 +183,11 @@ transitioning javascript builtin NumberParseFloat(
       case (s: String): {
         goto String(s);
       }
+      case (Oddball): {
+        // These cases are important for some performance benchmarks; handle
+        // them here to avoid the costly StringParseFloat call.
+        return NanConstant();
+      }
       case (HeapObject): {
         goto String(string::ToString(context, input));
       }
@@ -196,7 +201,7 @@ transitioning javascript builtin NumberParseFloat(
       return SmiFromUint32(arrayIndex);
     }
     // Fall back to the runtime to convert string to a number.
-    return runtime::StringParseFloat(s);
+    tail runtime::StringParseFloat(s);
   }
 }
 
