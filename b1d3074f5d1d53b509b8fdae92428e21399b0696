@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d7b6c3b_37726140",
+        "filename": "gni/v8.gni",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-27T11:32:50Z",
+      "side": 1,
+      "message": "What does it mean to enable the fuzzer? Isn\u0027t it just adding support for the fuzzilli fuzzer, which still needs to be run \"externally\"?\nShould we change it to \"Add fuzzilli fuzzer support.\" (note the trailing full stop also)?",
+      "revId": "b1d3074f5d1d53b509b8fdae92428e21399b0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18642e25_5f5d382b",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-27T11:32:50Z",
+      "side": 1,
+      "message": "Is \"execv\" a typo?\nAlso, make this a full sentence, with proper capitalization and punctuation please.\n(style guide: https://google.github.io/styleguide/cppguide.html#Punctuation,_Spelling_and_Grammar).",
+      "revId": "b1d3074f5d1d53b509b8fdae92428e21399b0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc9d6e73_15e0bbcd",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2107,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-27T11:32:50Z",
+      "side": 1,
+      "message": "Again, capitalization and punctuation.",
+      "revId": "b1d3074f5d1d53b509b8fdae92428e21399b0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe411f15_b972dca9",
+        "filename": "test/fuzzilli/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-27T11:32:50Z",
+      "side": 1,
+      "message": "\"the\" (lower case)",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "b1d3074f5d1d53b509b8fdae92428e21399b0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c58b5d7b_10937f48",
+        "filename": "test/fuzzilli/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-27T11:32:50Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "b1d3074f5d1d53b509b8fdae92428e21399b0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64113ca0_f7a93d1d",
+        "filename": "test/fuzzilli/libreprl.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-27T11:32:50Z",
+      "side": 1,
+      "message": "nit: punctuation.",
+      "revId": "b1d3074f5d1d53b509b8fdae92428e21399b0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6564f9c0_b58a22e6",
+        "filename": "test/fuzzilli/libreprl.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-27T11:32:50Z",
+      "side": 1,
+      "message": "nit: punctuation.",
+      "revId": "b1d3074f5d1d53b509b8fdae92428e21399b0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
