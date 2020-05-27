@@ -809,6 +809,13 @@ Node* GraphAssembler::DeoptimizeIfNot(DeoptimizeReason reason,
                                       FeedbackSource const& feedback,
                                       Node* condition, Node* frame_state,
                                       IsSafetyCheck is_safety_check) {
+  AllowHandleDereference deref;
+  printf("condition:\n");
+  condition->Print();
+  if (frame_state) {
+    printf("frame_state:\n");
+    frame_state->Print();
+  }
   return AddNode(graph()->NewNode(
       common()->DeoptimizeUnless(DeoptimizeKind::kEager, reason, feedback,
                                  is_safety_check),
