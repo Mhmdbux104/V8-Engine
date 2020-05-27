@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bb25fe0_f1072341",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-27T06:01:22Z",
+      "side": 1,
+      "message": "What about this case? It looks like it could now report kLoneClosingCurlyBracket.",
+      "revId": "034a60181f000f771e09987059d80061cceddf57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e121e04d_1eda392f",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-05-27T06:01:22Z",
+      "side": 1,
+      "message": "Please slightly restructure:\n\n case \u0027}\u0027:\n case \u0027]\u0027:\n  if (unicode()) {\n    return ReportError(\n      current() \u003d\u003d \u0027}\u0027 ? RegExpError::kLoneClosingCurlyBracket\n                       : RegExpError::kLoneClosingSquareBracket);\n  }\n ...",
+      "revId": "034a60181f000f771e09987059d80061cceddf57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
