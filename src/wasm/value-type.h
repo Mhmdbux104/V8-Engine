@@ -120,36 +120,19 @@ class ValueType {
 
   // TODO(7748): Extend this with struct and function subtyping.
   //             Keep up to date with funcref vs. anyref subtyping.
-  constexpr bool IsSubTypeOf(ValueType other) const {
+  constexpr bool IsSubTypeOfNoImmediates(ValueType other) const {
+    CHECK(!has_immediate() && !other.has_immediate());
     return (*this == other) || (other.kind() == kAnyRef && IsReferenceType()) ||
            (kind() == kNullRef && other.kind() != kRef &&
             other.IsReferenceType()) ||
            (other.kind() == kEqRef &&
-            (kind() == kExnRef || kind() == kOptRef || kind() == kRef)) ||
-           (kind() == kRef && other.kind() == kOptRef &&
-            ref_index() == other.ref_index());
+            (kind() == kExnRef || kind() == kOptRef || kind() == kRef));
   }
 
   constexpr bool IsReferenceType() const {
     return kAnyRef <= kind() && kind() <= kEqRef;
   }
 
-  // TODO(7748): Extend this with struct and function subtyping.
-  //             Keep up to date with funcref vs. anyref subtyping.
-  static ValueType CommonSubType(ValueType a, ValueType b) {
-    if (a == b) return a;
-    // The only sub type of any value type is {bot}.
-    if (!a.IsReferenceType() || !b.IsReferenceType()) {
-      return ValueType(kBottom);
-    }
-    if (a.IsSubTypeOf(b)) return a;
-    if (b.IsSubTypeOf(a)) return b;
-    // {a} and {b} are not each other's subtype.
-    // If one of them is not nullable, their greatest subtype is bottom,
-    // otherwise null.
-    if (a.kind() == kRef || b.kind() == kRef) return ValueType(kBottom);
-    return ValueType(kNullRef);
-  }
 
   constexpr ValueTypeCode value_type_code() const {
 #if V8_HAS_CXX14_CONSTEXPR
