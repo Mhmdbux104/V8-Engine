@@ -6,6 +6,8 @@
 
 #include <limits>
 
+#include "src/api/api-inl.h"
+#include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/base/platform/time.h"
 #include "src/execution/isolate.h"
@@ -103,19 +105,19 @@ Object WaitJsTranslateReturn(Isolate* isolate, Object res) {
 
 }  // namespace
 
-Object FutexEmulation::WaitJs32(Isolate* isolate,
+Object FutexEmulation::WaitJs32(Isolate* isolate, WaitMode mode,
                                 Handle<JSArrayBuffer> array_buffer, size_t addr,
                                 int32_t value, double rel_timeout_ms) {
   Object res =
-      Wait<int32_t>(isolate, array_buffer, addr, value, rel_timeout_ms);
+      Wait<int32_t>(isolate, mode, array_buffer, addr, value, rel_timeout_ms);
   return WaitJsTranslateReturn(isolate, res);
 }
 
-Object FutexEmulation::WaitJs64(Isolate* isolate,
+Object FutexEmulation::WaitJs64(Isolate* isolate, WaitMode mode,
                                 Handle<JSArrayBuffer> array_buffer, size_t addr,
                                 int64_t value, double rel_timeout_ms) {
   Object res =
-      Wait<int64_t>(isolate, array_buffer, addr, value, rel_timeout_ms);
+      Wait<int64_t>(isolate, mode, array_buffer, addr, value, rel_timeout_ms);
   return WaitJsTranslateReturn(isolate, res);
 }
 
@@ -123,20 +125,20 @@ Object FutexEmulation::WaitWasm32(Isolate* isolate,
                                   Handle<JSArrayBuffer> array_buffer,
                                   size_t addr, int32_t value,
                                   int64_t rel_timeout_ns) {
-  return Wait<int32_t>(isolate, array_buffer, addr, value, rel_timeout_ns >= 0,
-                       rel_timeout_ns);
+  return Wait<int32_t>(isolate, WaitMode::kSync, array_buffer, addr, value,
+                       rel_timeout_ns >= 0, rel_timeout_ns);
 }
 
 Object FutexEmulation::WaitWasm64(Isolate* isolate,
                                   Handle<JSArrayBuffer> array_buffer,
                                   size_t addr, int64_t value,
                                   int64_t rel_timeout_ns) {
-  return Wait<int64_t>(isolate, array_buffer, addr, value, rel_timeout_ns >= 0,
-                       rel_timeout_ns);
+  return Wait<int64_t>(isolate, WaitMode::kSync, array_buffer, addr, value,
+                       rel_timeout_ns >= 0, rel_timeout_ns);
 }
 
 template <typename T>
-Object FutexEmulation::Wait(Isolate* isolate,
+Object FutexEmulation::Wait(Isolate* isolate, WaitMode mode,
                             Handle<JSArrayBuffer> array_buffer, size_t addr,
                             T value, double rel_timeout_ms) {
   DCHECK_LT(addr, array_buffer->byte_length());
@@ -157,7 +159,8 @@ Object FutexEmulation::Wait(Isolate* isolate,
       rel_timeout_ns = static_cast<int64_t>(timeout_ns);
     }
   }
-  return Wait(isolate, array_buffer, addr, value, use_timeout, rel_timeout_ns);
+  return Wait(isolate, mode, array_buffer, addr, value, use_timeout,
+              rel_timeout_ns);
 }
 
 namespace {
@@ -170,15 +173,31 @@ double WaitTimeoutInMs(double timeout_ns) {
 }  // namespace
 
 template <typename T>
-Object FutexEmulation::Wait(Isolate* isolate,
+Object FutexEmulation::Wait(Isolate* isolate, WaitMode mode,
                             Handle<JSArrayBuffer> array_buffer, size_t addr,
                             T value, bool use_timeout, int64_t rel_timeout_ns) {
+  if (mode == WaitMode::kSync) {
+    return WaitSync(isolate, array_buffer, addr, value, use_timeout,
+                    rel_timeout_ns);
+  }
+  DCHECK_EQ(mode, WaitMode::kAsync);
+  return WaitAsync(isolate, array_buffer, addr, value, use_timeout,
+                   rel_timeout_ns);
+}
+
+template <typename T>
+Object FutexEmulation::WaitSync(Isolate* isolate,
+                                Handle<JSArrayBuffer> array_buffer, size_t addr,
+                                T value, bool use_timeout,
+                                int64_t rel_timeout_ns) {
   VMState<ATOMICS_WAIT> state(isolate);
+
   base::TimeDelta rel_timeout =
       base::TimeDelta::FromNanoseconds(rel_timeout_ns);
 
   // We have to convert the timeout back to double for the AtomicsWaitCallback.
   double rel_timeout_ms = WaitTimeoutInMs(static_cast<double>(rel_timeout_ns));
+
   AtomicsWaitWakeHandle stop_handle(isolate);
 
   isolate->RunAtomicsWaitCallback(AtomicsWaitEvent::kStartWait, array_buffer,
@@ -305,6 +324,116 @@ Object FutexEmulation::Wait(Isolate* isolate,
   return *result;
 }
 
+// FIXME: remember to delete the async FutexWaitListNodes
+
+template <typename T>
+Object FutexEmulation::WaitAsync(Isolate* isolate,
+                                 Handle<JSArrayBuffer> array_buffer,
+                                 size_t addr, T value, bool use_timeout,
+                                 int64_t rel_timeout_ns) {
+  base::TimeDelta rel_timeout =
+      base::TimeDelta::FromNanoseconds(rel_timeout_ns);
+
+  Factory* factory = isolate->factory();
+  Handle<Object> result = factory->NewJSObject(isolate->object_function());
+
+  do {  // Not really a loop, just makes it easier to break out early.
+    base::MutexGuard lock_guard(mutex_.Pointer());
+    std::shared_ptr<BackingStore> backing_store =
+        array_buffer->GetBackingStore();
+
+    // FIXME: indexing into the array like this, what's guarding this?
+
+    // 17. Let w be ! AtomicLoad(typedArray, i).
+    T* p = reinterpret_cast<T*>(
+        static_cast<int8_t*>(backing_store->buffer_start()) + addr);
+    if (*p != value) {
+      // 18. If v is not equal to w, then
+      //   a. Perform LeaveCriticalSection(WL).
+      //   ...
+      //   c. Perform ! CreateDataPropertyOrThrow(resultObject, "async", false).
+      //   d. Perform ! CreateDataPropertyOrThrow(resultObject, "value",
+      //   "not-equal"). e. Return resultObject.
+      RETURN_FAILURE_ON_EXCEPTION(
+          isolate, Object::SetProperty(isolate, result, factory->async_string(),
+                                       factory->false_value()));
+      RETURN_FAILURE_ON_EXCEPTION(
+          isolate, Object::SetProperty(
+                       isolate, result, factory->value_string(),
+                       factory->NewStringFromAsciiChecked("not equals")));
+      break;
+    }
+
+    if (use_timeout && rel_timeout_ns == 0) {
+      // 19. If t is 0 and mode is async, then
+      //   ...
+      //   b. Perform LeaveCriticalSection(WL).
+      //   c. Perform ! CreateDataPropertyOrThrow(resultObject, "async", false).
+      //   d. Perform ! CreateDataPropertyOrThrow(resultObject, "value",
+      //   "timed-out"). e. Return resultObject.
+      RETURN_FAILURE_ON_EXCEPTION(
+          isolate, Object::SetProperty(isolate, result, factory->async_string(),
+                                       factory->false_value()));
+      RETURN_FAILURE_ON_EXCEPTION(
+          isolate, Object::SetProperty(
+                       isolate, result, factory->value_string(),
+                       factory->NewStringFromAsciiChecked("not equals")));
+      break;
+    }
+
+    Handle<JSObject> promise_capability = factory->NewJSPromise();
+    v8::Local<v8::Promise> local_promise_capability =
+        Utils::PromiseToLocal(promise_capability);
+    FutexWaitListNode* node = new FutexWaitListNode();
+    fprintf(stderr, "created node %p", node);
+    node->backing_store_ = backing_store;
+    node->wait_addr_ = addr;
+    node->waiting_ = true;
+    auto v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
+    node->promise_.Reset(v8_isolate, local_promise_capability);
+    node->promise_.SetWeak();
+
+    node->task_runner_ =
+        V8::GetCurrentPlatform()->GetForegroundTaskRunner(v8_isolate);
+
+    base::TimeTicks timeout_time;
+    base::TimeTicks current_time;
+
+    if (use_timeout) {
+      current_time = base::TimeTicks::Now();
+      timeout_time = current_time + rel_timeout;
+      // FIXME: add to the timeout list if needed
+    }
+
+    wait_list_.Pointer()->AddNode(node);
+
+    // 26. Perform ! CreateDataPropertyOrThrow(resultObject, "async", true).
+    // 27. Perform ! CreateDataPropertyOrThrow(resultObject, "value",
+    // promiseCapability.[[Promise]]).
+    // 28. Return resultObject.
+    RETURN_FAILURE_ON_EXCEPTION(
+        isolate, Object::SetProperty(isolate, result, factory->async_string(),
+                                     factory->true_value()));
+    RETURN_FAILURE_ON_EXCEPTION(
+        isolate, Object::SetProperty(isolate, result, factory->value_string(),
+                                     promise_capability));
+    break;
+  } while (false);
+
+  return *result;
+}
+
+// FIXME: do we need NON_EXPORTED_BASE?
+class ResolvePromiseTask : public v8::Task {
+  public:
+  virtual void Run() override {
+    fprintf(stderr, "resolve promise task\n");
+  }
+  private:
+// FIXME: needs a strong pointer to the Promise
+
+};
+
 Object FutexEmulation::Wake(Handle<JSArrayBuffer> array_buffer, size_t addr,
                             uint32_t num_waiters_to_wake) {
   DCHECK_LT(addr, array_buffer->byte_length());
@@ -315,20 +444,46 @@ Object FutexEmulation::Wake(Handle<JSArrayBuffer> array_buffer, size_t addr,
   base::MutexGuard lock_guard(mutex_.Pointer());
   FutexWaitListNode* node = wait_list_.Pointer()->head_;
   while (node && num_waiters_to_wake > 0) {
-    std::shared_ptr<BackingStore> node_backing_store =
+    fprintf(stderr, "node is %p\n", node);
+     std::shared_ptr<BackingStore> node_backing_store =
         node->backing_store_.lock();
     DCHECK(node_backing_store);
+    bool delete_this_node = false;
     if (backing_store.get() == node_backing_store.get() &&
         addr == node->wait_addr_ && node->waiting_) {
       node->waiting_ = false;
-      node->cond_.NotifyOne();
+      if (node->task_runner_) {
+        // async waiter
+        fprintf(stderr, "saw async waiter\n");
+        if (!node->promise_.IsEmpty()) {
+          fprintf(stderr, "nonempty promises...\n");
+          auto task =
+            std::make_unique<ResolvePromiseTask>();
+
+        // FIXME: what if the Promise is dead? I guess can't post a resolve task here or...? What will keep the Promise alive?
+          node->task_runner_->PostTask(std::move(task));
+        }
+        delete_this_node = true;
+      } else {
+        // sync waiter
+        node->cond_.NotifyOne();
+      }
+
       if (num_waiters_to_wake != kWakeAll) {
         --num_waiters_to_wake;
       }
       waiters_woken++;
     }
 
-    node = node->next_;
+    // FIXME: other cleanups might result in deleting the node
+    if (delete_this_node) {
+      FutexWaitListNode* next = node->next_;
+      wait_list_.Pointer()->RemoveNode(node);
+      delete node;
+      node = next;
+    } else {
+      node = node->next_;
+    }
   }
 
   return Smi::FromInt(waiters_woken);
