@@ -478,18 +478,16 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
     __ opcode(i.OutputSimd128Register(), i.InputOperand(1), imm);      \
   }
 
-#define ASSEMBLE_SIMD_ALL_TRUE(opcode)               \
-  do {                                               \
-    Register dst = i.OutputRegister();               \
-    Operand src = i.InputOperand(0);                 \
-    Register tmp = i.TempRegister(0);                \
-    XMMRegister tmp_simd = i.TempSimd128Register(1); \
-    __ mov(tmp, Immediate(1));                       \
-    __ xor_(dst, dst);                               \
-    __ Pxor(tmp_simd, tmp_simd);                     \
-    __ opcode(tmp_simd, src);                        \
-    __ Ptest(tmp_simd, tmp_simd);                    \
-    __ cmov(zero, dst, tmp);                         \
+#define ASSEMBLE_SIMD_ALL_TRUE(opcode)          \
+  do {                                          \
+    Register dst = i.OutputRegister();          \
+    Operand src = i.InputOperand(0);            \
+    XMMRegister tmp = i.TempSimd128Register(0); \
+    __ xor_(dst, dst);                          \
+    __ Pxor(tmp, tmp);                          \
+    __ opcode(tmp, src);                        \
+    __ Ptest(tmp, tmp);                         \
+    __ setcc(equal, dst);                       \
   } while (false)
 
 #define ASSEMBLE_SIMD_SHIFT(opcode, width)             \
@@ -4099,11 +4097,9 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kIA32V8x16AnyTrue: {
       Register dst = i.OutputRegister();
       XMMRegister src = i.InputSimd128Register(0);
-      Register tmp = i.TempRegister(0);
-      __ xor_(tmp, tmp);
-      __ mov(dst, Immediate(1));
+      __ xor_(dst, dst);
       __ Ptest(src, src);
-      __ cmov(zero, dst, tmp);
+      __ setcc(not_equal, dst);
       break;
     }
     // Need to split up all the different lane structures because the
