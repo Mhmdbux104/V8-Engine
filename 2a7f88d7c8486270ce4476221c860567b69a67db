@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ebef196_4beede2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-05-27T13:44:58Z",
+      "side": 1,
+      "message": "nit: Maybe add a tracker bug?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "2a7f88d7c8486270ce4476221c860567b69a67db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88b8fb4e_55d33cd6",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1714,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-05-27T13:44:58Z",
+      "side": 1,
+      "message": "Does all of the code need to be behind a compile-time flag? Since this is d8-only, couldn\u0027t the code be added permanently and the optional parts be guarded by a d8 runtime flag? This would make building and testing in V8 infra much easier.",
+      "range": {
+        "startLine": 1714,
+        "startChar": 7,
+        "endLine": 1714,
+        "endChar": 18
+      },
+      "revId": "2a7f88d7c8486270ce4476221c860567b69a67db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d8e1984_7e80ed79",
+        "filename": "test/fuzzilli/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-05-27T13:44:58Z",
+      "side": 1,
+      "message": "In order for this to run in our infra it would also need a minimal testcfg.py file and an empty fuzzilli.status. You can c/p this from e.g. inspector tests.",
+      "revId": "2a7f88d7c8486270ce4476221c860567b69a67db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "227ecebd_1fab3d67",
+        "filename": "test/fuzzilli/README.md",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-05-27T13:44:58Z",
+      "side": 1,
+      "message": "nit: receiving",
+      "range": {
+        "startLine": 7,
+        "startChar": 216,
+        "endLine": 7,
+        "endChar": 225
+      },
+      "revId": "2a7f88d7c8486270ce4476221c860567b69a67db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b31b2e9_14d611db",
+        "filename": "test/fuzzilli/README.md",
+        "patchSetId": 13
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-05-27T13:44:58Z",
+      "side": 1,
+      "message": "nit: one space",
+      "range": {
+        "startLine": 12,
+        "startChar": 43,
+        "endLine": 12,
+        "endChar": 45
+      },
+      "revId": "2a7f88d7c8486270ce4476221c860567b69a67db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2442c7d_a75883d2",
+        "filename": "test/fuzzilli/README.md",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-05-27T13:44:58Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "range": {
+        "startLine": 16,
+        "startChar": 379,
+        "endLine": 16,
+        "endChar": 380
+      },
+      "revId": "2a7f88d7c8486270ce4476221c860567b69a67db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d01cf15_90302e04",
+        "filename": "test/fuzzilli/libreprl.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-05-27T13:44:58Z",
+      "side": 1,
+      "message": "nit: Does this file by any chance have some other original copyright that needs to be reflected here? Where does it come from?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 62
+      },
+      "revId": "2a7f88d7c8486270ce4476221c860567b69a67db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
