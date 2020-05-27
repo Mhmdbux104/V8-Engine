@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8142cd29_63a417a3",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-27T04:39:39Z",
+      "side": 1,
+      "message": "I have not, but I think this is safer and more readable than having to parse 7 cases.",
+      "parentUuid": "4164de1b_672e90b1",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 49
+      },
+      "revId": "8dff595c131d6f0250b9b76ec4919808eb4a9856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a623b20_6aeb105c",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "8dff595c131d6f0250b9b76ec4919808eb4a9856",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2406571_2cc5e09f",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-27T04:39:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a623b20_6aeb105c",
+      "range": {
+        "startLine": 269,
+        "startChar": 20,
+        "endLine": 269,
+        "endChar": 28
+      },
+      "revId": "8dff595c131d6f0250b9b76ec4919808eb4a9856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
