@@ -12,7 +12,11 @@
 #include "cppgc/custom-space.h"
 #include "v8config.h"  // NOLINT(build/include_directory)
 
+/**
+ * cppgc - A C++ garbage collection library.
+ */
 namespace cppgc {
+
 namespace internal {
 class Heap;
 }  // namespace internal
@@ -24,6 +28,10 @@ class V8_EXPORT Heap {
    */
   using StackState = EmbedderStackState;
 
+  /**
+   * Options specifying Heap properties when initializing a heap through
+   * Heap::Create().
+   */
   struct HeapOptions {
     static HeapOptions Default() { return {}; }
 
