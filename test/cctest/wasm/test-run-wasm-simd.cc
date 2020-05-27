@@ -1621,7 +1621,7 @@ WASM_SIMD_TEST(I16x8ReplaceLane) {
   }
 }
 
-WASM_SIMD_TEST_NO_LOWERING(I8x16BitMask) {
+WASM_SIMD_TEST(I8x16BitMask) {
   WasmRunner<int32_t, int32_t> r(execution_tier, lower_simd);
   byte value1 = r.AllocateLocal(kWasmS128);
 
@@ -1640,7 +1640,7 @@ WASM_SIMD_TEST_NO_LOWERING(I8x16BitMask) {
   }
 }
 
-WASM_SIMD_TEST_NO_LOWERING(I16x8BitMask) {
+WASM_SIMD_TEST(I16x8BitMask) {
   WasmRunner<int32_t, int32_t> r(execution_tier, lower_simd);
   byte value1 = r.AllocateLocal(kWasmS128);
 
@@ -1659,7 +1659,7 @@ WASM_SIMD_TEST_NO_LOWERING(I16x8BitMask) {
   }
 }
 
-WASM_SIMD_TEST_NO_LOWERING(I32x4BitMask) {
+WASM_SIMD_TEST(I32x4BitMask) {
   WasmRunner<int32_t, int32_t> r(execution_tier, lower_simd);
   byte value1 = r.AllocateLocal(kWasmS128);
 
