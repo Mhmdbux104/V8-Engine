@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c34a12d_cc8f85d5",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-27T08:45:22Z",
+      "side": 1,
+      "message": "Is this only important for benchmarks? i.e are we overfitting?\n\nMaybe it\u0027s just the way the comment is phrased. This seems like a reasonable optimization.",
+      "range": {
+        "startLine": 187,
+        "startChar": 58,
+        "endLine": 187,
+        "endChar": 68
+      },
+      "revId": "cadf721d88391483c54b4b21dbcfd5c2e82a89d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
