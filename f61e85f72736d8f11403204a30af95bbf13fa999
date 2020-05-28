@@ -22,6 +22,30 @@
       "revId": "f61e85f72736d8f11403204a30af95bbf13fa999",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b567ff11_6ff091d8",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-05-28T16:20:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8578b569_d7c81467",
+      "range": {
+        "startLine": 242,
+        "startChar": 64,
+        "endLine": 248,
+        "endChar": 78
+      },
+      "revId": "f61e85f72736d8f11403204a30af95bbf13fa999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
