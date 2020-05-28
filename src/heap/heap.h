@@ -171,7 +171,8 @@ enum class SkipRoot {
   kOldGeneration,
   kStack,
   kUnserializable,
-  kWeak
+  kWeak,
+  kLocalHeaps,
 };
 
 class AllocationResult {

@@ -4611,7 +4611,7 @@ void Heap::IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options) {
     isolate_->handle_scope_implementer()->Iterate(&left_trim_visitor);
     isolate_->handle_scope_implementer()->Iterate(v);
 
-    if (FLAG_local_heaps) {
+    if (FLAG_local_heaps && !options.contains(SkipRoot::kLocalHeaps)) {
       safepoint_->Iterate(&left_trim_visitor);
       safepoint_->Iterate(v);
       isolate_->persistent_handles_list()->Iterate(&left_trim_visitor);
