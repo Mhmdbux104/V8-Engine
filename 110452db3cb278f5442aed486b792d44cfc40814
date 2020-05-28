@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12baa384_64b1777c",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-05-28T12:01:23Z",
+      "side": 1,
+      "message": "Hold on",
+      "range": {
+        "startLine": 241,
+        "startChar": 5,
+        "endLine": 241,
+        "endChar": 11
+      },
+      "revId": "110452db3cb278f5442aed486b792d44cfc40814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "687e82f8_de3435ff",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-05-28T12:01:23Z",
+      "side": 1,
+      "message": "metadata",
+      "range": {
+        "startLine": 241,
+        "startChar": 19,
+        "endLine": 241,
+        "endChar": 34
+      },
+      "revId": "110452db3cb278f5442aed486b792d44cfc40814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "840543b1_249d5492",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-05-28T12:01:23Z",
+      "side": 1,
+      "message": "example",
+      "range": {
+        "startLine": 246,
+        "startChar": 17,
+        "endLine": 246,
+        "endChar": 21
+      },
+      "revId": "110452db3cb278f5442aed486b792d44cfc40814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d88bf024_fa5fcd32",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-05-28T12:01:23Z",
+      "side": 1,
+      "message": "How about just holding on to the bytecode to prevent bytecode flushing entirely? The way I\u0027d do it is hold a IsCompiledScope across the function (or across the calling functions). E.g.:\n\nIsCompiledScope is_compiled_scope(shared, isolate);\nCHECK(is_compiled_scope.is_compiled);\n\nWDYT?",
+      "revId": "110452db3cb278f5442aed486b792d44cfc40814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
