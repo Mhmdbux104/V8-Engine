@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "6802a5ab_1bf280dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1424559
+      },
+      "writtenOn": "2020-05-28T14:05:47Z",
+      "side": 1,
+      "message": "ok thanks for help guys",
+      "parentUuid": "afa550e0_241fce00",
+      "revId": "a532615fbec263709ff4a2c2080b696939e5d1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b52bb70e_7fe9bfd3",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
