@@ -94,6 +94,30 @@
       "revId": "cadf721d88391483c54b4b21dbcfd5c2e82a89d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6978f5ea_26f436da",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-05-28T22:28:14Z",
+      "side": 1,
+      "message": "I found the true cause of the performance regression (unnecessary declaration of NumberParseFloat as variadic) so as tempting as this optimization is, I think we should opt for no special casing these Oddball values.\n\nI changed the signature for all javascript builtins in number.tq to be explicit.",
+      "parentUuid": "89735c5b_8cc4802a",
+      "range": {
+        "startLine": 187,
+        "startChar": 58,
+        "endLine": 187,
+        "endChar": 68
+      },
+      "revId": "cadf721d88391483c54b4b21dbcfd5c2e82a89d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
