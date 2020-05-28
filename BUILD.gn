@@ -130,10 +130,26 @@ declare_args() {
   # Sets -dV8_ARRAY_BUFFER_EXTENSION
   v8_enable_array_buffer_extension = true
 
-  # Runs mksnapshot with --turbo-profiling. After building in this
-  # configuration, any subsequent run of d8 with --turbo-profiling will output
-  # information about both runtime-generated code and builtins.
+  # Runs mksnapshot with --turbo-profiling-instrument. After building in this
+  # configuration, any subsequent run of d8 with --turbo-profiling-log will
+  # output information about usage of builtins.
   v8_enable_builtins_profiling = false
+
+  # Runs mksnapshot with --turbo-profiling-instrument-verbose. After building in
+  # this configuration, any subsequent run of d8 with --turbo-profiling-log will
+  # output information about usage of builtins.
+  v8_enable_builtins_profiling_verbose = false
+
+  # To do profile-guided optimizations of builtins:
+  # 1. Build with v8_enable_builtins_profiling = true
+  # 2. Run your tests with the --turbo-profiling-log flag, like this:
+  #    chrome --no-sandbox --disable-extensions
+  #      --js-flags="--turbo-profiling-log --logfile=path/to/v8.log"
+  #      "http://localhost/test-suite"
+  # 3. Build again with v8_builtins_profiling_log_file set to the file created
+  #    in step 2.
+  # TODO support multiple logfiles or a log directory
+  v8_builtins_profiling_log_file = ""
 
   # Enables various testing features.
   v8_enable_test_features = ""
@@ -1416,7 +1432,16 @@ template("run_mksnapshot") {
     ]
 
     if (v8_enable_builtins_profiling) {
-      args += [ "--turbo-profiling" ]
+      args += [ "--turbo-profiling-instrument" ]
+    }
+    if (v8_enable_builtins_profiling_verbose) {
+      args += [ "--turbo-profiling-instrument-verbose" ]
+    }
+    if (v8_builtins_profiling_log_file != "") {
+      args += [
+        "--turbo-profiling-log-file",
+        v8_builtins_profiling_log_file,
+      ]
     }
 
     # This is needed to distinguish between generating code for the simulator
@@ -1673,6 +1698,8 @@ v8_source_set("v8_initializers") {
     "src/builtins/builtins-wasm-gen.h",
     "src/builtins/growable-fixed-array-gen.cc",
     "src/builtins/growable-fixed-array-gen.h",
+    "src/builtins/profile-data-reader.cc",
+    "src/builtins/profile-data-reader.h",
     "src/builtins/setup-builtins-internal.cc",
     "src/codegen/code-stub-assembler.cc",
     "src/codegen/code-stub-assembler.h",
