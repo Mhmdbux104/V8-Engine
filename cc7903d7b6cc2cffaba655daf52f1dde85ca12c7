@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "426ac6b1_34245f8f",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-05-28T11:32:18Z",
+      "side": 1,
+      "message": "This doesn\u0027t handle recursive types yet, right? A recursive type should lead to a stack overflow.",
+      "revId": "cc7903d7b6cc2cffaba655daf52f1dde85ca12c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
