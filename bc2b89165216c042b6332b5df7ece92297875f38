@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f56f68e_2f80a1fd",
+        "filename": "test/cctest/test-persistent-handles-descriptor-array.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-28T10:32:17Z",
+      "side": 1,
+      "message": "Finalize here",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 3
+      },
+      "revId": "bc2b89165216c042b6332b5df7ece92297875f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
