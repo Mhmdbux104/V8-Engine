@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3c9b28d_705e98a2",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-05-28T07:55:36Z",
+      "side": 1,
+      "message": "I just figured out this is wrong. In case of Struct/Array, we have to check for type equivalence rather than just compare ValueTypes with \u003d\u003d.\nThere are two solutions I can think of:\n- Write a type equivalence function.\n- Normalize types during decoding so that every Struct/Array type is represented by a single ref. index.\nWhat do you think?\n(Same holds for arrays below)",
+      "revId": "00aaa437aef6ae6db43add4a2ed3322bd3288261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
