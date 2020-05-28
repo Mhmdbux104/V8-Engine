@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e13e3a78_effcf62f",
+        "filename": "tools/clusterfuzz/v8_foozzie_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-05-28T17:51:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12154be7_d42634a0",
+      "range": {
+        "startLine": 110,
+        "startChar": 36,
+        "endLine": 110,
+        "endChar": 64
+      },
+      "revId": "f4d68dda786a399b7ef4e083adc19907107402cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b180daf_fa125cd9",
         "filename": "tools/clusterfuzz/v8_foozzie_test.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2020-05-28T15:20:57Z",
       "side": 1,
       "message": "lol ^^",
+      "range": {
+        "startLine": 112,
+        "startChar": 9,
+        "endLine": 112,
+        "endChar": 14
+      },
+      "revId": "f4d68dda786a399b7ef4e083adc19907107402cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "600dbe23_eac001be",
+        "filename": "tools/clusterfuzz/v8_foozzie_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-05-28T17:51:03Z",
+      "side": 1,
+      "message": "Well, we can use whatever as key :)",
+      "parentUuid": "7b180daf_fa125cd9",
       "range": {
         "startLine": 112,
         "startChar": 9,
