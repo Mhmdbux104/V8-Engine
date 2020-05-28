@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "e1bc237f_1f69fc6b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-05-28T14:30:05Z",
+      "side": 1,
+      "message": "nit: Not sure how picky bugdroid is, but to stay safe add in the last paragraph without newlines, e.g. side-by-side with Change-Id below:\n\nBug: v8:10571",
+      "parentUuid": "d8bf32af_91ea4787",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "2a7f88d7c8486270ce4476221c860567b69a67db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "88b8fb4e_55d33cd6",
         "filename": "src/d8/d8.cc",
         "patchSetId": 13
