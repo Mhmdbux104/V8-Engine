@@ -54,6 +54,10 @@ class V8_EXPORT_PRIVATE FlagList {
   // Reset all flags to their default value.
   static void ResetAllFlags();
 
+  // Allow to overwrite flags again, as if the current values were their default
+  // values.
+  static void AllowOverwritingFlags();
+
   // Print help to stdout with flags, types, and default values.
   static void PrintHelp();
 

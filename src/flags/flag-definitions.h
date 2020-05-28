@@ -59,14 +59,16 @@
 
 // We produce the code to set flags when it is implied by another flag.
 #elif defined(FLAG_MODE_DEFINE_IMPLICATIONS)
-#define DEFINE_VALUE_IMPLICATION(whenflag, thenflag, value) \
-  if (FLAG_##whenflag) FLAG_##thenflag = value;
+#define DEFINE_VALUE_IMPLICATION(whenflag, thenflag, value)        \
+  changed |= TriggerImplication(FLAG_##whenflag, &FLAG_##whenflag, \
+                                &FLAG_##thenflag, value);
 
 #define DEFINE_GENERIC_IMPLICATION(whenflag, statement) \
   if (FLAG_##whenflag) statement;
 
-#define DEFINE_NEG_VALUE_IMPLICATION(whenflag, thenflag, value) \
-  if (!FLAG_##whenflag) FLAG_##thenflag = value;
+#define DEFINE_NEG_VALUE_IMPLICATION(whenflag, thenflag, value)     \
+  changed |= TriggerImplication(!FLAG_##whenflag, &FLAG_##whenflag, \
+                                &FLAG_##thenflag, value);
 
 // We apply a generic macro to the flags.
 #elif defined(FLAG_MODE_APPLY)
@@ -202,6 +204,16 @@ struct MaybeBoolFlag {
 // Flags in all modes.
 //
 #define FLAG FLAG_FULL
+
+// ATTENTION: This is set to true by default in d8. But For API compatibility,
+// it generally defaults to false.
+DEFINE_BOOL(
+    check_contradictory_flags, false,
+    "Allow running with flags that contradict each other: later flags override "
+    "earlier flags, and flag implications override user-provided flags.")
+// This implication is also hard-coded into the flags processing to make sure it
+// becomes active before we even process subsequent flags.
+DEFINE_NEG_IMPLICATION(fuzzing, check_contradictory_flags)
 
 // Flags for language modes and experimental language features.
 DEFINE_BOOL(use_strict, false, "enforce strict mode")

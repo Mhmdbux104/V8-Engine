@@ -368,17 +368,6 @@
   'regexp-tier-up-multiple': [SKIP],
   'regress/regress-996234': [SKIP],
 
-  # Tests that depend on optimization (beyond doing assertOptimized).
-  'compiler/is-being-interpreted-*': [SKIP],
-  'compiler/serializer-accessors': [SKIP],
-  'compiler/serializer-apply': [SKIP],
-  'compiler/serializer-call': [SKIP],
-  'compiler/serializer-dead-after-jump': [SKIP],
-  'compiler/serializer-dead-after-return': [SKIP],
-  'compiler/serializer-transition-propagation': [SKIP],
-  'regress/regress-1049982-1': [SKIP],
-  'regress/regress-1049982-2': [SKIP],
-
   # These tests check that we can trace the compiler.
   'tools/compiler-trace-flags': [SKIP],
   'tools/compiler-trace-flags-wasm': [SKIP],
@@ -388,10 +377,6 @@
 
   # Slow with pointer compression.
   'regress/regress-crbug-319860': [PASS, ['pointer_compression', SLOW]],
-
-  # Flag --interpreted-frames-native-stack incompatible with jitless
-  'regress/regress-10138': [SKIP],
-  'regress/regress-1078913': [SKIP],
 }],  # 'lite_mode or variant == jitless'
 
 ##############################################################################
@@ -1088,6 +1073,9 @@
   'math-*': [SKIP],
   'unicode-test': [SKIP],
   'whitespaces': [SKIP],
+
+  # Skip tests relying on wasm traps
+  'wasm/liftoff-trap-handler': [SKIP],
 }],  # variant == no_wasm_traps
 
 ##############################################################################
@@ -1150,10 +1138,6 @@
   'regress/regress-1049982-1': [SKIP],
   'regress/regress-1049982-2': [SKIP],
   'es6/iterator-eager-deopt': [SKIP],
-
-  # interrupt_budget overrides don't work with TurboProp.
-  'interrupt-budget-override': [SKIP],
-  'never-optimize': [SKIP],
 
   # In turboprop we reuse the optimized code on soft deopt. The following tests
   # test for a soft deopt and they won't work in TurboProp.
@@ -1253,5 +1237,13 @@
   # Investigate (segfault).
   'regress/regress-crbug-397662': [SKIP],
 }],  # variant == stress_snapshot
+
+
+##############################################################################
+['variant == future', {
+  # --write-protect-code-memory is currently staged behind future, but incompatible with --perf-prof.
+  'regress/wasm/regress-1032753': [FAIL]
+}],  # variant == future
+
 
 ]
