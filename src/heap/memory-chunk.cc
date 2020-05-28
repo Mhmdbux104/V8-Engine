@@ -169,7 +169,8 @@ PageAllocator::Permission DefaultWritableCodePermissions() {
 
 MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
                                      Address area_start, Address area_end,
-                                     Executability executable, Space* owner,
+                                     Executability executable,
+                                     SimpleSpace* owner,
                                      VirtualMemory reservation) {
   MemoryChunk* chunk = FromAddress(base);
   DCHECK_EQ(base, chunk->address());

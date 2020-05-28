@@ -7,11 +7,13 @@
 #include <cinttypes>
 
 #include "src/base/address-region.h"
+#include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/flags/flags.h"
 #include "src/heap/gc-tracer.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/memory-chunk.h"
+#include "src/heap/read-only-spaces.h"
 #include "src/logging/log.h"
 
 namespace v8 {
@@ -375,7 +377,7 @@ Address MemoryAllocator::AllocateAlignedMemory(
 MemoryChunk* MemoryAllocator::AllocateChunk(size_t reserve_area_size,
                                             size_t commit_area_size,
                                             Executability executable,
-                                            Space* owner) {
+                                            SimpleSpace* owner) {
   DCHECK_LE(commit_area_size, reserve_area_size);
 
   size_t chunk_size;
@@ -495,7 +497,8 @@ MemoryChunk* MemoryAllocator::AllocateChunk(size_t reserve_area_size,
   return chunk;
 }
 
-void MemoryAllocator::PartialFreeMemory(MemoryChunk* chunk, Address start_free,
+void MemoryAllocator::PartialFreeMemory(BasicMemoryChunk* chunk,
+                                        Address start_free,
                                         size_t bytes_to_free,
                                         Address new_area_end) {
   VirtualMemory* reservation = chunk->reserved_memory();
@@ -519,20 +522,40 @@ void MemoryAllocator::PartialFreeMemory(MemoryChunk* chunk, Address start_free,
   size_ -= released_bytes;
 }
 
-void MemoryAllocator::UnregisterMemory(MemoryChunk* chunk) {
+void MemoryAllocator::UnregisterMemory(BasicMemoryChunk* chunk,
+                                       Executability executable) {
   DCHECK(!chunk->IsFlagSet(MemoryChunk::UNREGISTERED));
   VirtualMemory* reservation = chunk->reserved_memory();
   const size_t size =
       reservation->IsReserved() ? reservation->size() : chunk->size();
   DCHECK_GE(size_, static_cast<size_t>(size));
   size_ -= size;
-  if (chunk->executable() == EXECUTABLE) {
+  if (executable == EXECUTABLE) {
     DCHECK_GE(size_executable_, size);
     size_executable_ -= size;
+    UnregisterExecutableMemoryChunk(static_cast<MemoryChunk*>(chunk));
   }
-
-  if (chunk->executable()) UnregisterExecutableMemoryChunk(chunk);
   chunk->SetFlag(MemoryChunk::UNREGISTERED);
+}
+
+void MemoryAllocator::UnregisterMemory(MemoryChunk* chunk) {
+  UnregisterMemory(chunk, chunk->executable());
+}
+
+void MemoryAllocator::FreeReadOnlyPage(ReadOnlyPage* chunk) {
+  DCHECK(!chunk->IsFlagSet(MemoryChunk::PRE_FREED));
+  LOG(isolate_, DeleteEvent("MemoryChunk", chunk));
+  UnregisterMemory(chunk);
+  chunk->SetFlag(MemoryChunk::PRE_FREED);
+  chunk->ReleaseMarkingBitmap();
+
+  VirtualMemory* reservation = chunk->reserved_memory();
+  if (reservation->IsReserved()) {
+    reservation->Free();
+  } else {
+    // Only read-only pages can have non-initialized reservation object.
+    FreeMemory(page_allocator(NOT_EXECUTABLE), chunk->address(), chunk->size());
+  }
 }
 
 void MemoryAllocator::PreFreeMemory(MemoryChunk* chunk) {
@@ -547,20 +570,15 @@ void MemoryAllocator::PreFreeMemory(MemoryChunk* chunk) {
 void MemoryAllocator::PerformFreeMemory(MemoryChunk* chunk) {
   DCHECK(chunk->IsFlagSet(MemoryChunk::UNREGISTERED));
   DCHECK(chunk->IsFlagSet(MemoryChunk::PRE_FREED));
+  DCHECK(!chunk->InReadOnlySpace());
   chunk->ReleaseAllAllocatedMemory();
 
   VirtualMemory* reservation = chunk->reserved_memory();
   if (chunk->IsFlagSet(MemoryChunk::POOLED)) {
     UncommitMemory(reservation);
   } else {
-    if (reservation->IsReserved()) {
-      reservation->Free();
-    } else {
-      // Only read-only pages can have non-initialized reservation object.
-      DCHECK_EQ(RO_SPACE, chunk->owner_identity());
-      FreeMemory(page_allocator(chunk->executable()), chunk->address(),
-                 chunk->size());
-    }
+    DCHECK(reservation->IsReserved());
+    reservation->Free();
   }
 }
 
@@ -629,6 +647,16 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
     Page* MemoryAllocator::AllocatePage<MemoryAllocator::kPooled, SemiSpace>(
         size_t size, SemiSpace* owner, Executability executable);
+
+ReadOnlyPage* MemoryAllocator::AllocateReadOnlyPage(size_t size,
+                                                    ReadOnlySpace* owner) {
+  MemoryChunk* chunk = nullptr;
+  if (chunk == nullptr) {
+    chunk = AllocateChunk(size, size, NOT_EXECUTABLE, owner);
+  }
+  if (chunk == nullptr) return nullptr;
+  return owner->InitializePage(chunk);
+}
 
 LargePage* MemoryAllocator::AllocateLargePage(size_t size,
                                               LargeObjectSpace* owner,

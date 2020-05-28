@@ -363,15 +363,62 @@ class NoFreeList final : public FreeList {
 };
 
 // ----------------------------------------------------------------------------
-// Space is the abstract superclass for all allocation spaces.
-class V8_EXPORT_PRIVATE Space : public Malloced {
+// SimpleSpace is the abstract superclass for all allocation spaces.
+class V8_EXPORT_PRIVATE SimpleSpace : public Malloced {
+ public:
+  Heap* heap() const {
+    DCHECK_NOT_NULL(heap_);
+    return heap_;
+  }
+
+  bool IsDetached() const { return heap_ == nullptr; }
+
+  AllocationSpace identity() { return id_; }
+
+  const char* name() { return Heap::GetSpaceName(id_); }
+
+  void AccountCommitted(size_t bytes) {
+    DCHECK_GE(committed_ + bytes, committed_);
+    committed_ += bytes;
+    if (committed_ > max_committed_) {
+      max_committed_ = committed_;
+    }
+  }
+
+  void AccountUncommitted(size_t bytes) {
+    DCHECK_GE(committed_, committed_ - bytes);
+    committed_ -= bytes;
+  }
+
+ protected:
+  SimpleSpace(Heap* heap, AllocationSpace id)
+      : heap_(heap), id_(id), committed_(0), max_committed_(0) {}
+
+  // Even though this has no virtual functions, this ensures that pointers are
+  // stable through casting.
+  virtual ~SimpleSpace() = default;
+
+ protected:
+  void DetachFromHeap() { heap_ = nullptr; }
+
+  Heap* heap_;
+  AllocationSpace id_;
+
+  // Keeps track of committed memory in a space.
+  std::atomic<size_t> committed_;
+  size_t max_committed_;
+
+  DISALLOW_COPY_AND_ASSIGN(SimpleSpace);
+};
+
+// ----------------------------------------------------------------------------
+// Space is the abstract superclass for all allocation spaces that are not
+// sealed after startup (i.e. not ReadOnlySpace).
+class V8_EXPORT_PRIVATE Space : public SimpleSpace {
  public:
   Space(Heap* heap, AllocationSpace id, FreeList* free_list)
-      : allocation_observers_paused_(false),
-        heap_(heap),
-        id_(id),
-        committed_(0),
-        max_committed_(0),
+      : SimpleSpace(heap, id),
+        allocation_observers_paused_(false),
         free_list_(std::unique_ptr<FreeList>(free_list)) {
     external_backing_store_bytes_ =
         new std::atomic<size_t>[ExternalBackingStoreType::kNumTypes];
@@ -383,21 +430,19 @@ class V8_EXPORT_PRIVATE Space : public Malloced {
   static inline void MoveExternalBackingStoreBytes(
       ExternalBackingStoreType type, Space* from, Space* to, size_t amount);
 
-  virtual ~Space() {
+  ~Space() override {
     delete[] external_backing_store_bytes_;
     external_backing_store_bytes_ = nullptr;
   }
 
-  Heap* heap() const {
-    DCHECK_NOT_NULL(heap_);
-    return heap_;
-  }
+  // Return the total amount committed memory for this space, i.e., allocatable
+  // memory and page headers.
+  virtual size_t CommittedMemory() { return committed_; }
 
-  bool IsDetached() const { return heap_ == nullptr; }
+  virtual size_t MaximumCommittedMemory() { return max_committed_; }
 
-  AllocationSpace identity() { return id_; }
-
-  const char* name() { return Heap::GetSpaceName(id_); }
+  // Returns allocated size.
+  virtual size_t Size() = 0;
 
   virtual void AddAllocationObserver(AllocationObserver* observer);
 
@@ -415,15 +460,6 @@ class V8_EXPORT_PRIVATE Space : public Malloced {
   // chunk of an off-thread space into this space. The chunk is treated as a
   // single allocation-folding group.
   void AllocationStepAfterMerge(Address first_object_in_chunk, int size);
-
-  // Return the total amount committed memory for this space, i.e., allocatable
-  // memory and page headers.
-  virtual size_t CommittedMemory() { return committed_; }
-
-  virtual size_t MaximumCommittedMemory() { return max_committed_; }
-
-  // Returns allocated size.
-  virtual size_t Size() = 0;
 
   // Returns size of objects. Can differ from the allocated size
   // (e.g. see OldLargeObjectSpace).
@@ -445,19 +481,6 @@ class V8_EXPORT_PRIVATE Space : public Malloced {
 
   virtual std::unique_ptr<ObjectIterator> GetObjectIterator(Heap* heap) = 0;
 
-  void AccountCommitted(size_t bytes) {
-    DCHECK_GE(committed_ + bytes, committed_);
-    committed_ += bytes;
-    if (committed_ > max_committed_) {
-      max_committed_ = committed_;
-    }
-  }
-
-  void AccountUncommitted(size_t bytes) {
-    DCHECK_GE(committed_, committed_ - bytes);
-    committed_ -= bytes;
-  }
-
   inline void IncrementExternalBackingStoreBytes(ExternalBackingStoreType type,
                                                  size_t amount);
 
@@ -469,8 +492,6 @@ class V8_EXPORT_PRIVATE Space : public Malloced {
       ExternalBackingStoreType type) const {
     return external_backing_store_bytes_[type];
   }
-
-  void* GetRandomMmapAddr();
 
   MemoryChunk* first_page() { return memory_chunk_list_.front(); }
   MemoryChunk* last_page() { return memory_chunk_list_.back(); }
@@ -492,8 +513,6 @@ class V8_EXPORT_PRIVATE Space : public Malloced {
     return !allocation_observers_paused_ && !allocation_observers_.empty();
   }
 
-  void DetachFromHeap() { heap_ = nullptr; }
-
   std::vector<AllocationObserver*> allocation_observers_;
 
   // The List manages the pages that belong to the given space.
@@ -503,12 +522,6 @@ class V8_EXPORT_PRIVATE Space : public Malloced {
   std::atomic<size_t>* external_backing_store_bytes_;
 
   bool allocation_observers_paused_;
-  Heap* heap_;
-  AllocationSpace id_;
-
-  // Keeps track of committed memory in a space.
-  std::atomic<size_t> committed_;
-  size_t max_committed_;
 
   std::unique_ptr<FreeList> free_list_;
 
@@ -585,17 +598,6 @@ class Page : public MemoryChunk {
     }
   }
 
-  // Returns the offset of a given address to this page.
-  inline size_t Offset(Address a) { return static_cast<size_t>(a - address()); }
-
-  // Returns the address for a given offset to the this page.
-  Address OffsetToAddress(size_t offset) {
-    Address address_in_page = address() + offset;
-    DCHECK_GE(address_in_page, area_start());
-    DCHECK_LT(address_in_page, area_end());
-    return address_in_page;
-  }
-
   void AllocateLocalTracker();
   inline LocalArrayBufferTracker* local_tracker() { return local_tracker_; }
   bool contains_array_buffers();
@@ -611,9 +613,6 @@ class Page : public MemoryChunk {
     return categories_[type];
   }
 
-  size_t wasted_memory() { return wasted_memory_; }
-  void add_wasted_memory(size_t waste) { wasted_memory_ += waste; }
-  size_t allocated_bytes() { return allocated_bytes_; }
   void IncreaseAllocatedBytes(size_t bytes) {
     DCHECK_LE(bytes, area_size());
     allocated_bytes_ += bytes;
@@ -623,8 +622,6 @@ class Page : public MemoryChunk {
     DCHECK_GE(allocated_bytes(), bytes);
     allocated_bytes_ -= bytes;
   }
-
-  void ResetAllocationStatistics();
 
   size_t ShrinkToHighWaterMark();
 
@@ -745,100 +742,6 @@ class LinearAllocationArea {
   Address top_;
   // Current allocation limit.
   Address limit_;
-};
-
-// An abstraction of the accounting statistics of a page-structured space.
-//
-// The stats are only set by functions that ensure they stay balanced. These
-// functions increase or decrease one of the non-capacity stats in conjunction
-// with capacity, or else they always balance increases and decreases to the
-// non-capacity stats.
-class AllocationStats {
- public:
-  AllocationStats() { Clear(); }
-
-  AllocationStats& operator=(const AllocationStats& stats) V8_NOEXCEPT {
-    capacity_ = stats.capacity_.load();
-    max_capacity_ = stats.max_capacity_;
-    size_.store(stats.size_);
-#ifdef DEBUG
-    allocated_on_page_ = stats.allocated_on_page_;
-#endif
-    return *this;
-  }
-
-  // Zero out all the allocation statistics (i.e., no capacity).
-  void Clear() {
-    capacity_ = 0;
-    max_capacity_ = 0;
-    ClearSize();
-  }
-
-  void ClearSize() {
-    size_ = 0;
-#ifdef DEBUG
-    allocated_on_page_.clear();
-#endif
-  }
-
-  // Accessors for the allocation statistics.
-  size_t Capacity() { return capacity_; }
-  size_t MaxCapacity() { return max_capacity_; }
-  size_t Size() { return size_; }
-#ifdef DEBUG
-  size_t AllocatedOnPage(Page* page) { return allocated_on_page_[page]; }
-#endif
-
-  void IncreaseAllocatedBytes(size_t bytes, Page* page) {
-#ifdef DEBUG
-    size_t size = size_;
-    DCHECK_GE(size + bytes, size);
-#endif
-    size_.fetch_add(bytes);
-#ifdef DEBUG
-    allocated_on_page_[page] += bytes;
-#endif
-  }
-
-  void DecreaseAllocatedBytes(size_t bytes, Page* page) {
-    DCHECK_GE(size_, bytes);
-    size_.fetch_sub(bytes);
-#ifdef DEBUG
-    DCHECK_GE(allocated_on_page_[page], bytes);
-    allocated_on_page_[page] -= bytes;
-#endif
-  }
-
-  void DecreaseCapacity(size_t bytes) {
-    DCHECK_GE(capacity_, bytes);
-    DCHECK_GE(capacity_ - bytes, size_);
-    capacity_ -= bytes;
-  }
-
-  void IncreaseCapacity(size_t bytes) {
-    DCHECK_GE(capacity_ + bytes, capacity_);
-    capacity_ += bytes;
-    if (capacity_ > max_capacity_) {
-      max_capacity_ = capacity_;
-    }
-  }
-
- private:
-  // |capacity_|: The number of object-area bytes (i.e., not including page
-  // bookkeeping structures) currently in the space.
-  // During evacuation capacity of the main spaces is accessed from multiple
-  // threads to check the old generation hard limit.
-  std::atomic<size_t> capacity_;
-
-  // |max_capacity_|: The maximum capacity ever observed.
-  size_t max_capacity_;
-
-  // |size_|: The number of allocated bytes.
-  std::atomic<size_t> size_;
-
-#ifdef DEBUG
-  std::unordered_map<Page*, size_t, Page::Hasher> allocated_on_page_;
-#endif
 };
 
 // The free list is organized in categories as follows:
