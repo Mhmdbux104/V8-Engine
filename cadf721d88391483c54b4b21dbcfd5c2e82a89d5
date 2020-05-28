@@ -70,6 +70,30 @@
       "revId": "cadf721d88391483c54b4b21dbcfd5c2e82a89d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89735c5b_8cc4802a",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-05-28T08:23:42Z",
+      "side": 1,
+      "message": "It sounds reasonable to me. I wouldn\u0027t expect someone to do ParseFloat(undefined) but they might do ParseFloat(...) where that is undefined.\n\nRegarding ParseInt, I think it might be a good idea to look into but I would leave it for a follow-up CL. If you want, you can add a TODO in this CL",
+      "parentUuid": "980c9cd7_c0c67d7d",
+      "range": {
+        "startLine": 187,
+        "startChar": 58,
+        "endLine": 187,
+        "endChar": 68
+      },
+      "revId": "cadf721d88391483c54b4b21dbcfd5c2e82a89d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
