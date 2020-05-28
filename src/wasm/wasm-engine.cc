@@ -986,10 +986,27 @@ void WasmEngine::LogOutstandingCodesForIsolate(Isolate* isolate) {
     code_to_log.swap(isolates_[isolate]->code_to_log);
   }
   if (code_to_log.empty()) return;
+  std::vector<WasmCode*> logged_code;
+  std::vector<WasmCode*> unlogged_code;
   for (WasmCode* code : code_to_log) {
-    code->LogCode(isolate);
+    DCHECK_NOT_NULL(code->native_module());
+    // Skip code for which the native module was not fully loaded yet as these
+    // cannot occur in stack traces. Compiled code segments will not be
+    // executed until all functions of that module are completely loaded.
+    if (code->native_module()->wire_bytes().empty()) {
+      unlogged_code.push_back(code);
+    } else {
+      code->LogCode(isolate);
+      logged_code.push_back(code);
+    }
   }
-  WasmCode::DecrementRefCount(VectorOf(code_to_log));
+  if (!unlogged_code.empty()) {
+    base::MutexGuard guard(&mutex_);
+    isolates_[isolate]->code_to_log.insert(
+        isolates_[isolate]->code_to_log.end(), unlogged_code.begin(),
+        unlogged_code.end());
+  }
+  WasmCode::DecrementRefCount(VectorOf(logged_code));
 }
 
 std::shared_ptr<NativeModule> WasmEngine::NewNativeModule(
