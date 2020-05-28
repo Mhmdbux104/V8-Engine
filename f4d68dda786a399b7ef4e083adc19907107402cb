@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12154be7_d42634a0",
+        "filename": "tools/clusterfuzz/v8_foozzie_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-05-28T15:20:57Z",
+      "side": 1,
+      "message": "Nit: Please add a constant for this.",
+      "range": {
+        "startLine": 110,
+        "startChar": 36,
+        "endLine": 110,
+        "endChar": 64
+      },
+      "revId": "f4d68dda786a399b7ef4e083adc19907107402cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b180daf_fa125cd9",
+        "filename": "tools/clusterfuzz/v8_foozzie_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-05-28T15:20:57Z",
+      "side": 1,
+      "message": "lol ^^",
+      "range": {
+        "startLine": 112,
+        "startChar": 9,
+        "endLine": 112,
+        "endChar": 14
+      },
+      "revId": "f4d68dda786a399b7ef4e083adc19907107402cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
