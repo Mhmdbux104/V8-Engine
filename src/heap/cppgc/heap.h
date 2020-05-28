@@ -67,15 +67,13 @@ class V8_EXPORT_PRIVATE Heap final : public cppgc::Heap {
   };
 
   struct GCConfig {
-    using StackState = Heap::StackState;
-    using SweepType = Sweeper::Config;
+    using MarkerConfig = Marker::MarkingConfig;
+    using SweeperConfig = Sweeper::Config;
 
-    static GCConfig Default() {
-      return {StackState::kMayContainHeapPointers, SweepType::kAtomic};
-    }
+    static constexpr GCConfig Default() { return {}; }
 
-    StackState stack_state = StackState::kMayContainHeapPointers;
-    SweepType sweep_type = SweepType::kAtomic;
+    MarkerConfig marker_config = MarkerConfig::Default();
+    SweeperConfig sweeper_config = SweeperConfig::kAtomic;
   };
 
   static Heap* From(cppgc::Heap* heap) { return static_cast<Heap*>(heap); }
@@ -88,6 +86,13 @@ class V8_EXPORT_PRIVATE Heap final : public cppgc::Heap {
                         CustomSpaceIndex space_index);
 
   void CollectGarbage(GCConfig config = GCConfig::Default());
+
+  bool is_incremental_or_concurrent_marking_in_progress() const {
+    return is_incremental_or_concurrent_marking_in_progress_;
+  }
+  void set_incremental_or_concurrent_marking_in_progress(bool value) {
+    is_incremental_or_concurrent_marking_in_progress_ = value;
+  }
 
   PreFinalizerHandler* prefinalizer_handler() {
     return prefinalizer_handler_.get();
@@ -142,6 +147,11 @@ class V8_EXPORT_PRIVATE Heap final : public cppgc::Heap {
 
   size_t no_gc_scope_ = 0;
   size_t no_allocation_scope_ = 0;
+
+  bool is_incremental_or_concurrent_marking_in_progress_ = false;
+
+  friend class WriteBarrier;
+  friend class WriteBarrierTest;
 };
 
 }  // namespace internal
