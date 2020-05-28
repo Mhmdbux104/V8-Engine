@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d8bf32af_91ea4787",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-05-28T13:04:43Z",
+      "side": 1,
+      "message": "Hi Peter, I just made one. https://bugs.chromium.org/p/v8/issues/detail?id\u003d10571\n\nYou could refer to it in the commit description with:\n\nBUG: v8:10571",
+      "parentUuid": "0611f330_a6c90943",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "2a7f88d7c8486270ce4476221c860567b69a67db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "88b8fb4e_55d33cd6",
         "filename": "src/d8/d8.cc",
         "patchSetId": 13
