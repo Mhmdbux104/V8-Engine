@@ -975,9 +975,12 @@ class Map : public HeapObject {
       MaybeHandle<Object> old_value, MaybeHandle<FieldType> new_field_type,
       MaybeHandle<Object> new_value);
 
+  // TODO(solanes): Make this work correctly.
+ public:
   // Use the high-level instance_descriptors/SetInstanceDescriptors instead.
   DECL_ACCESSORS(synchronized_instance_descriptors, DescriptorArray)
 
+ private:
   static const int kFastPropertiesSoftLimit = 12;
   static const int kMaxFastProperties = 128;
 
