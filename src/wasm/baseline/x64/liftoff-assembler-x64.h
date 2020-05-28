@@ -2174,6 +2174,45 @@ void EmitI64x2ShrS(LiftoffAssembler* assm, LiftoffRegister dst,
 
 }  // namespace liftoff
 
+void LiftoffAssembler::emit_s8x16_shuffle(LiftoffRegister dst,
+                                          LiftoffRegister lhs,
+                                          LiftoffRegister rhs,
+                                          const uint8_t shuffle[16]) {
+  static constexpr RegClass tmp_simd_rc = reg_class_for(ValueType::kS128);
+  LiftoffRegister tmp_simd =
+      GetUnusedRegister(tmp_simd_rc, LiftoffRegList::ForRegs(dst, lhs, rhs));
+  Movups(kScratchDoubleReg, lhs.fp());
+
+  uint64_t mask1[2] = {};
+  for (int i = 15; i >= 0; i--) {
+    uint8_t lane = shuffle[i];
+    int j = i >> 3;
+    mask1[j] <<= 8;
+    mask1[j] |= (lane < kSimd128Size ? lane : 0x80);
+  }
+  TurboAssembler::Move(tmp_simd.fp(), mask1[0]);
+  movq(kScratchRegister, mask1[1]);
+  Pinsrq(tmp_simd.fp(), kScratchRegister, int8_t{1});
+  Pshufb(kScratchDoubleReg, tmp_simd.fp());
+
+  uint64_t mask2[2] = {};
+  for (int i = 15; i >= 0; i--) {
+    uint8_t lane = shuffle[i];
+    int j = i >> 3;
+    mask2[j] <<= 8;
+    mask2[j] |= (lane >= kSimd128Size ? (lane & 0x0F) : 0x80);
+  }
+  TurboAssembler::Move(tmp_simd.fp(), mask2[0]);
+  movq(kScratchRegister, mask2[1]);
+  Pinsrq(tmp_simd.fp(), kScratchRegister, int8_t{1});
+
+  if (dst.fp() != rhs.fp()) {
+    movups(dst.fp(), rhs.fp());
+  }
+  Pshufb(dst.fp(), tmp_simd.fp());
+  Por(dst.fp(), kScratchDoubleReg);
+}
+
 void LiftoffAssembler::emit_i8x16_splat(LiftoffRegister dst,
                                         LiftoffRegister src) {
   Movd(dst.fp(), src.gp());
