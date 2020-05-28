@@ -238,7 +238,17 @@ Handle<FeedbackVector> FeedbackVector::New(
     Handle<ClosureFeedbackCellArray> closure_feedback_cell_array) {
   Factory* factory = isolate->factory();
 
-  const int slot_count = shared->feedback_metadata().slot_count();
+  // Holdon to the feedback_metada here. The allocation of a new feedback vector
+  // could trigger a GC and flush the bytecode and feedback metadata. With
+  // --stress-flush-bytecode flag, the bytecode gets flushed always leading to
+  // flaky test failures. Even without --stress-flush-bytecode flag, we could
+  // still flush bytecode if it is old. That should only happen when debugger is
+  // enabled for ex:  enabling precise coverage / live edit. In the other cases,
+  // we should either have a freshly allocated bytecode array or a bytecode
+  // whose age has been reset to 0 because it is currently executing.
+  Handle<FeedbackMetadata> feedback_metadata(shared->feedback_metadata(),
+                                             isolate);
+  const int slot_count = feedback_metadata->slot_count();
 
   Handle<FeedbackVector> vector =
       factory->NewFeedbackVector(shared, closure_feedback_cell_array);
@@ -260,7 +270,7 @@ Handle<FeedbackVector> FeedbackVector::New(
             *uninitialized_sentinel);
   for (int i = 0; i < slot_count;) {
     FeedbackSlot slot(i);
-    FeedbackSlotKind kind = shared->feedback_metadata().GetKind(slot);
+    FeedbackSlotKind kind = feedback_metadata->GetKind(slot);
     int index = FeedbackVector::GetIndex(slot);
     int entry_size = FeedbackMetadata::GetSlotSize(kind);
 
