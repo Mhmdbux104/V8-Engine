@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "957ade15_fab6c863",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1714,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-05-28T15:24:54Z",
+      "side": 1,
+      "message": "I was only thinking about the test you added in test/fuzzilli. If that one requires the coverage tooling to work, then for that we need a compile time flag anyways.\n\nFor fuzzilli fuzzing we need a compile time flag anyways for making a coverage build.",
+      "parentUuid": "b570ed33_d1a63397",
+      "range": {
+        "startLine": 1714,
+        "startChar": 7,
+        "endLine": 1714,
+        "endChar": 18
+      },
+      "revId": "2a7f88d7c8486270ce4476221c860567b69a67db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d8e1984_7e80ed79",
         "filename": "test/fuzzilli/BUILD.gn",
         "patchSetId": 13
