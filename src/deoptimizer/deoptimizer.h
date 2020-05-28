@@ -192,6 +192,8 @@ class TranslatedFrame {
 
   class iterator {
    public:
+    iterator() = default;
+
     iterator& operator++() {
       ++input_index_;
       AdvanceIterator(&position_);
