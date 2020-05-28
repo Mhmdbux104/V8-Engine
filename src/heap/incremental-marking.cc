@@ -431,8 +431,9 @@ void IncrementalMarking::MarkRoots() {
   DCHECK(IsMarking());
 
   IncrementalMarkingRootMarkingVisitor visitor(this);
-  heap_->IterateRoots(
-      &visitor, base::EnumSet<SkipRoot>{SkipRoot::kStack, SkipRoot::kWeak});
+  heap_->IterateRoots(&visitor,
+                      base::EnumSet<SkipRoot>{SkipRoot::kStack, SkipRoot::kWeak,
+                                              SkipRoot::kLocalHeaps});
 }
 
 bool IncrementalMarking::ShouldRetainMap(Map map, int age) {
