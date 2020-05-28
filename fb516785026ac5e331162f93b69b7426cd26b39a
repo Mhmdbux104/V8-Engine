@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c48ae81_666b5f75",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-28T11:06:43Z",
+      "side": 1,
+      "message": "This is an \"all-static\" class (not free functions) to make it friend to Heap (needs access to Marker\u0027s worklists).",
+      "revId": "fb516785026ac5e331162f93b69b7426cd26b39a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33fa991e_4c13dd87",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-28T11:06:43Z",
+      "side": 1,
+      "message": "Quite unfortunate that we need to break abstractions here.\nWriteBarrierTest needs access to Heap\u0027s marker (to set it up). In the future, it would make sense to have a single proxy for all tests.",
+      "revId": "fb516785026ac5e331162f93b69b7426cd26b39a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
