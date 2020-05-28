@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "b570ed33_d1a63397",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1714,
+      "author": {
+        "id": 1421572
+      },
+      "writtenOn": "2020-05-28T14:45:22Z",
+      "side": 1,
+      "message": "I started working on runtime flag, but then I realized that in cov.cc we are using Santizer coverage feature. (https://clang.llvm.org/docs/SanitizerCoverage.html#pc-table) I would assume that using this feature in normal run could have bad impact on performance, however I am not sure. (After each call we should write into coverage map). Also this feature is currently invoked by special compile time flag. Do you have any advice regarding this?\n+mvstanton +tebbi",
+      "parentUuid": "88b8fb4e_55d33cd6",
+      "range": {
+        "startLine": 1714,
+        "startChar": 7,
+        "endLine": 1714,
+        "endChar": 18
+      },
+      "revId": "2a7f88d7c8486270ce4476221c860567b69a67db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d8e1984_7e80ed79",
         "filename": "test/fuzzilli/BUILD.gn",
         "patchSetId": 13
