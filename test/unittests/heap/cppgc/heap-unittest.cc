@@ -21,12 +21,14 @@ namespace {
 class GCHeapTest : public testing::TestWithHeap {
  public:
   void ConservativeGC() {
-    internal::Heap::From(GetHeap())->CollectGarbage(
-        {Heap::GCConfig::StackState::kMayContainHeapPointers});
+    static constexpr Heap::GCConfig kConservativeConfig = {
+        Marker::MarkingConfig{Heap::StackState::kMayContainHeapPointers}};
+    internal::Heap::From(GetHeap())->CollectGarbage(kConservativeConfig);
   }
   void PreciseGC() {
-    internal::Heap::From(GetHeap())->CollectGarbage(
-        {Heap::GCConfig::StackState::kNoHeapPointers});
+    static constexpr Heap::GCConfig kPreciseConfig = {
+        Marker::MarkingConfig{Heap::StackState::kNoHeapPointers}};
+    internal::Heap::From(GetHeap())->CollectGarbage(kPreciseConfig);
   }
 };
 
@@ -65,8 +67,9 @@ namespace {
 
 const void* ConservativeGCReturningObject(cppgc::Heap* heap,
                                           const void* volatile object) {
-  internal::Heap::From(heap)->CollectGarbage(
-      {Heap::GCConfig::StackState::kMayContainHeapPointers});
+  static constexpr Heap::GCConfig kConservativeConfig = {
+      Marker::MarkingConfig{Heap::StackState::kMayContainHeapPointers}};
+  internal::Heap::From(heap)->CollectGarbage(kConservativeConfig);
   return object;
 }
 

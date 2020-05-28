@@ -38,7 +38,8 @@ std::unique_ptr<Heap> Heap::Create(cppgc::Heap::HeapOptions options) {
 
 void Heap::ForceGarbageCollectionSlow(const char* source, const char* reason,
                                       Heap::StackState stack_state) {
-  internal::Heap::From(this)->CollectGarbage({stack_state});
+  internal::Heap::From(this)->CollectGarbage(
+      {internal::Marker::MarkingConfig(stack_state)});
 }
 
 namespace internal {
@@ -100,10 +101,9 @@ void Heap::CollectGarbage(GCConfig config) {
 
   epoch_++;
 
-  // TODO(chromium:1056170): Replace with proper mark-sweep algorithm.
   // "Marking".
   marker_ = std::make_unique<Marker>(this);
-  Marker::MarkingConfig marking_config(config.stack_state);
+  Marker::MarkingConfig marking_config(config.marker_config);
   marker_->StartMarking(marking_config);
   marker_->FinishMarking(marking_config);
   // "Sweeping and finalization".
@@ -116,7 +116,7 @@ void Heap::CollectGarbage(GCConfig config) {
   marker_.reset();
   {
     NoGCScope no_gc(this);
-    sweeper_.Start(config.sweep_type);
+    sweeper_.Start(config.sweeper_config);
   }
 }
 
