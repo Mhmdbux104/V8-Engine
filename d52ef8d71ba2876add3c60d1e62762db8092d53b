@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "476f7797_39402a42",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-05-28T15:49:57Z",
+      "side": 1,
+      "message": "Why is this an interesting event? It\u0027s just a setter.",
+      "revId": "d52ef8d71ba2876add3c60d1e62762db8092d53b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
