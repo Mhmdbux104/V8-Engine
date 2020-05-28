@@ -70,6 +70,14 @@ unsigned OpcodeLength(const byte* pc, const byte* end) {
   return WasmDecoder<Decoder::kNoValidate>::OpcodeLength(&decoder, pc);
 }
 
+unsigned OpcodeLengthWithValidation(const byte* pc, const byte* end) {
+  WasmFeatures no_features = WasmFeatures::None();
+  WasmDecoder<Decoder::kValidate> decoder(nullptr, no_features, &no_features,
+                                          nullptr, pc, end, 0);
+  uint32_t result = WasmDecoder<Decoder::kValidate>::OpcodeLength(&decoder, pc);
+  return (decoder.failed() ? 0 : result);
+}
+
 std::pair<uint32_t, uint32_t> StackEffect(const WasmModule* module,
                                           const FunctionSig* sig,
                                           const byte* pc, const byte* end) {

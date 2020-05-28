@@ -76,6 +76,8 @@ V8_EXPORT_PRIVATE BitVector* AnalyzeLoopAssignmentForTesting(Zone* zone,
 
 // Computes the length of the opcode at the given address.
 V8_EXPORT_PRIVATE unsigned OpcodeLength(const byte* pc, const byte* end);
+V8_EXPORT_PRIVATE unsigned OpcodeLengthWithValidation(const byte* pc,
+                                                      const byte* end);
 
 // Computes the stack effect of the opcode at the given address.
 // Returns <pop count, push count>.
