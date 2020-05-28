@@ -983,7 +983,7 @@ TEST(GcStructIdsPass) {
 
     CompileAndInstantiateForTesting(
         isolate, &thrower, ModuleWireBytes(data, data + arraysize(data)));
-    // This module is valid.
+    // This module is valid
     if (thrower.error()) {
       FATAL("%s", thrower.error_msg());
     }
@@ -1015,7 +1015,7 @@ TEST(GcStructIdsUndefinedIndex) {
 
     CompileAndInstantiateForTesting(
         isolate, &thrower, ModuleWireBytes(data, data + arraysize(data)));
-    // There should be an error reflecting an undeclared index.
+    // There should be an error reflecting an undeclared index
     CHECK(thrower.error());
     CHECK_NE(std::string(thrower.error_msg())
                  .find("reference to undeclared struct/array"),
@@ -1052,7 +1052,7 @@ TEST(GcStructIdsIllegalIndex) {
     };
     CompileAndInstantiateForTesting(
         isolate, &thrower, ModuleWireBytes(data, data + arraysize(data)));
-    // There should be an error reflecting an invalid index.
+    // There should be an error reflecting an invalid index
     CHECK(thrower.error());
     CHECK_NE(std::string(thrower.error_msg())
                  .find("array element type or struct "
