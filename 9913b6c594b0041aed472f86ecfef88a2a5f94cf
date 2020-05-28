@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b2a52d86_586abbec",
+        "filename": "include/cppgc/internal/atomic-entry-flag.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-28T19:02:07Z",
+      "side": 1,
+      "message": "Oops, thanks.",
+      "parentUuid": "a58880dc_ae7110e0",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 8
+      },
+      "revId": "9913b6c594b0041aed472f86ecfef88a2a5f94cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b454d00d_fff7f16a",
         "filename": "include/cppgc/internal/process-heap.h",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "9913b6c594b0041aed472f86ecfef88a2a5f94cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80b5c53b_d8a2c87e",
+        "filename": "include/cppgc/internal/process-heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-28T19:02:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b454d00d_fff7f16a",
+      "range": {
+        "startLine": 14,
+        "startChar": 16,
+        "endLine": 14,
+        "endChar": 27
+      },
+      "revId": "9913b6c594b0041aed472f86ecfef88a2a5f94cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4bb443eb_49bb0b4b",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-28T19:02:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "081a26c6_11bdc4ac",
+      "range": {
+        "startLine": 29,
+        "startChar": 14,
+        "endLine": 29,
+        "endChar": 23
+      },
+      "revId": "9913b6c594b0041aed472f86ecfef88a2a5f94cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98ab4316_946f0e79",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 6
@@ -82,6 +154,30 @@
       "writtenOn": "2020-05-28T17:12:32Z",
       "side": 1,
       "message": "Not a really strong opinion but StackState is not just for marking but has also consequences on e.g. compaction. Not sure it fits best in MarkingConfig.",
+      "range": {
+        "startLine": 70,
+        "startChar": 10,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "9913b6c594b0041aed472f86ecfef88a2a5f94cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99d6c5a0_8afa69e4",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-28T19:02:07Z",
+      "side": 1,
+      "message": "Hm, the reason I removed it is to avoid option duplication of StackState (in GCConfig and MarkerConfig), because it would be unclear which one to choose if the user provides different states in the driver funciton. Another option could be to remove StackState from MarkingConfig.",
+      "parentUuid": "98ab4316_946f0e79",
       "range": {
         "startLine": 70,
         "startChar": 10,
@@ -114,6 +210,30 @@
       "revId": "9913b6c594b0041aed472f86ecfef88a2a5f94cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eff1d52_4f5e8eef",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-28T19:02:07Z",
+      "side": 1,
+      "message": "Yeah, I mentioned it in a comment before, which was hidden under a bunch of subsequent PSs. Changed it.",
+      "parentUuid": "f8ec8f7b_c127af67",
+      "range": {
+        "startLine": 154,
+        "startChar": 15,
+        "endLine": 154,
+        "endChar": 31
+      },
+      "revId": "9913b6c594b0041aed472f86ecfef88a2a5f94cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
