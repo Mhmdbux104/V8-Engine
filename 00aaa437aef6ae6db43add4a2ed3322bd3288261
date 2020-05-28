@@ -16,6 +16,24 @@
       "revId": "00aaa437aef6ae6db43add4a2ed3322bd3288261",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05d413f0_590fd227",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-28T13:00:21Z",
+      "side": 1,
+      "message": "I think we\u0027ll want a type equivalence function. Per the examples in https://github.com/WebAssembly/gc/blob/master/proposals/gc/Overview.md#type-equivalence, normalization isn\u0027t enough to cover all cases.\n\n(Of course there\u0027s also the possibility that any of that will change before the proposal is finalized...)",
+      "parentUuid": "b3c9b28d_705e98a2",
+      "revId": "00aaa437aef6ae6db43add4a2ed3322bd3288261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

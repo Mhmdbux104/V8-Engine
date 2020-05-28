@@ -2,6 +2,190 @@
   "comments": [
     {
       "key": {
+        "uuid": "91755f3d_97ceba9d",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-28T13:00:21Z",
+      "side": 1,
+      "message": "nit: outdated comment",
+      "range": {
+        "startLine": 121,
+        "startChar": 17,
+        "endLine": 121,
+        "endChar": 64
+      },
+      "revId": "cc7903d7b6cc2cffaba655daf52f1dde85ca12c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc64da44_cb15959d",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-28T13:00:21Z",
+      "side": 1,
+      "message": "drop this, it\u0027s ruled out by the DCHECK",
+      "range": {
+        "startLine": 126,
+        "startChar": 34,
+        "endLine": 126,
+        "endChar": 57
+      },
+      "revId": "cc7903d7b6cc2cffaba655daf52f1dde85ca12c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30d53403_d7d24dbe",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-28T13:00:21Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 129,
+        "startChar": 31,
+        "endLine": 129,
+        "endChar": 69
+      },
+      "revId": "cc7903d7b6cc2cffaba655daf52f1dde85ca12c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0df92fc9_efbf9bf6",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-28T13:00:21Z",
+      "side": 1,
+      "message": "To keep the validator as fast as possible, I think we might want to inline the fast (and hopefully most common) cases, i.e. split this function into a small version defined inline in the header file:\n\n  bool IsSubTypeOf(ValueType subtype, ValueType supertype,\n                   const WasmModule* module) {\n    if (*this \u003d\u003d supertype) return true;\n    bool both_...\n    if (!both_reference_types) return false;\n    return IsSubTypeOfSlow(subtype, supertype, module);\n  }\n\nand the rest defined here in the .cc file.\n\n(If you want, you could also keep it as a method of ValueType and add a file value-type.cc for the slow case as a private method... I don\u0027t have a strong preference there.)",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "cc7903d7b6cc2cffaba655daf52f1dde85ca12c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "920a8eff_e5cad3a0",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-28T13:00:21Z",
+      "side": 1,
+      "message": "The top-level `||` is a hint that we can split this for reduced cognitive load:\n\n  // Everything is a subtype of anyref.\n  if (supertype.kind() \u003d\u003d ValueType::kAnyRef) return true;\n  // Nullref is a subtype of all nullable references.\n  if (subtype.kind() \u003d\u003d ValueType::kNullRef \u0026\u0026\n      supertype.kind() !\u003d ValueType::kRef) {\n    return true;\n  }\n\n(ahaas@ is working on updating the latter part, it is getting more complicated.)",
+      "range": {
+        "startLine": 21,
+        "startChar": 78,
+        "endLine": 21,
+        "endChar": 80
+      },
+      "revId": "cc7903d7b6cc2cffaba655daf52f1dde85ca12c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d121760a_146fe9a2",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-28T13:00:21Z",
+      "side": 1,
+      "message": "I think we can make this simpler by inverting the condition:\n\n  if (subtype.kind() \u003d\u003d ValueType::kOptRef \u0026\u0026\n      supertype.kind() \u003d\u003d ValueType::kRef) {\n    return false;\n  }",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "cc7903d7b6cc2cffaba655daf52f1dde85ca12c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed5b3ae0_47f00a07",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-28T13:00:21Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be \u0027\u003c\u0027? Subtypes can add fields.",
+      "range": {
+        "startLine": 71,
+        "startChar": 32,
+        "endLine": 71,
+        "endChar": 33
+      },
+      "revId": "cc7903d7b6cc2cffaba655daf52f1dde85ca12c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fbf3f5c_a3d58dae",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-28T13:00:21Z",
+      "side": 1,
+      "message": "And this needs to use super_struct-\u003efield_count() then.",
+      "range": {
+        "startLine": 75,
+        "startChar": 27,
+        "endLine": 75,
+        "endChar": 37
+      },
+      "revId": "cc7903d7b6cc2cffaba655daf52f1dde85ca12c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "426ac6b1_34245f8f",
         "filename": "src/wasm/wasm-subtyping.cc",
         "patchSetId": 4
@@ -13,6 +197,208 @@
       "writtenOn": "2020-05-28T11:32:18Z",
       "side": 1,
       "message": "This doesn\u0027t handle recursive types yet, right? A recursive type should lead to a stack overflow.",
+      "revId": "cc7903d7b6cc2cffaba655daf52f1dde85ca12c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a18444d9_5f9a25b9",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-28T13:00:21Z",
+      "side": 1,
+      "message": "Yes, for handling recursive types we\u0027ll need a cache, I think.",
+      "parentUuid": "426ac6b1_34245f8f",
+      "revId": "cc7903d7b6cc2cffaba655daf52f1dde85ca12c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7c37ef4_bd7ef381",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-28T13:00:21Z",
+      "side": 1,
+      "message": "nit: {} around the body of multi-line `if`.",
+      "range": {
+        "startLine": 82,
+        "startChar": 6,
+        "endLine": 82,
+        "endChar": 19
+      },
+      "revId": "cc7903d7b6cc2cffaba655daf52f1dde85ca12c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ce50878_98143a59",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-28T13:00:21Z",
+      "side": 1,
+      "message": "nit: {} around this, and line 100, and line 102.",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 17
+      },
+      "revId": "cc7903d7b6cc2cffaba655daf52f1dde85ca12c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "698037e2_6f5f8788",
+        "filename": "src/wasm/wasm-subtyping.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-28T13:00:21Z",
+      "side": 1,
+      "message": "Please move this include to the .cc file, and use a forward declaration here. Just add:\n\n  class WasmModule;\n\ninside the \"namespace wasm\" region.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "cc7903d7b6cc2cffaba655daf52f1dde85ca12c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4506c7a_787026c5",
+        "filename": "src/wasm/wasm-subtyping.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-28T13:00:21Z",
+      "side": 1,
+      "message": "Since this isn\u0027t used outside wasm-subtyping.cc, it should be defined in an anonymous namespace in that file; it doesn\u0027t need a declaration in the header. (General rule of thumb: keep header files as lean as possible.)\n\nAnd a nit: let\u0027s call it \"IsStructSubtype\".\n\nSame for ArraySubtype.",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "cc7903d7b6cc2cffaba655daf52f1dde85ca12c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e322e74a_8f3b54ae",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-28T13:00:21Z",
+      "side": 1,
+      "message": "nit: drop the \"k\", this isn\u0027t a constant.\nYou can drop the \"inline\" keyword too; for a file-local function in a test it doesn\u0027t make a difference we\u0027d care about.",
+      "range": {
+        "startLine": 16,
+        "startChar": 17,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "cc7903d7b6cc2cffaba655daf52f1dde85ca12c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37fbd145_cb497b1a",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-28T13:00:21Z",
+      "side": 1,
+      "message": "StructType::Builder builder(module-\u003esignature_zone.get(), ...);",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 66
+      },
+      "revId": "cc7903d7b6cc2cffaba655daf52f1dde85ca12c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09d4d283_8c34900b",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-28T13:00:21Z",
+      "side": 1,
+      "message": "nit: End all comments with punctuation please. And begin them with capitalization (fine to skip for keywords like \"ref\").",
+      "range": {
+        "startLine": 62,
+        "startChar": 51,
+        "endLine": 62,
+        "endChar": 56
+      },
+      "revId": "cc7903d7b6cc2cffaba655daf52f1dde85ca12c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4c71c66_b0030210",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-05-28T13:00:21Z",
+      "side": 1,
+      "message": "Other way round: the prefix is the supertype. (4) is a subtype of (0).",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 61
+      },
       "revId": "cc7903d7b6cc2cffaba655daf52f1dde85ca12c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
