@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10870024_b3ffc620",
+        "filename": "gatekeeper/tree_closers.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-05-28T14:41:37Z",
+      "side": 1,
+      "message": "no alpha sort to remember removing them again with the others...",
+      "revId": "2787147e34985327e3f37a3594f5c845b0975db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
