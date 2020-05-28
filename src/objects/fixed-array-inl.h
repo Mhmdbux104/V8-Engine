@@ -268,7 +268,8 @@ int BinarySearch(T* array, Name name, int valid_entries,
 template <SearchMode search_mode, typename T>
 int LinearSearch(T* array, Name name, int valid_entries,
                  int* out_insertion_index) {
-  if (search_mode == ALL_ENTRIES && out_insertion_index != nullptr) {
+  DCHECK_IMPLIES(search_mode == VALID_ENTRIES, out_insertion_index == nullptr);
+  if (search_mode == ALL_ENTRIES) {
     uint32_t hash = name.hash_field();
     int len = array->number_of_entries();
     for (int number = 0; number < len; number++) {
@@ -276,16 +277,19 @@ int LinearSearch(T* array, Name name, int valid_entries,
       Name entry = array->GetKey(InternalIndex(sorted_index));
       uint32_t current_hash = entry.hash_field();
       if (current_hash > hash) {
-        *out_insertion_index = sorted_index;
+        if (out_insertion_index != nullptr) {
+          *out_insertion_index = sorted_index;
+        }
         return T::kNotFound;
       }
       if (entry == name) return sorted_index;
     }
-    *out_insertion_index = len;
+    if (out_insertion_index != nullptr) {
+      *out_insertion_index = len;
+    }
     return T::kNotFound;
   } else {
     DCHECK_LE(valid_entries, array->number_of_entries());
-    DCHECK_NULL(out_insertion_index);  // Not supported here.
     for (int number = 0; number < valid_entries; number++) {
       if (array->GetKey(InternalIndex(number)) == name) return number;
     }
