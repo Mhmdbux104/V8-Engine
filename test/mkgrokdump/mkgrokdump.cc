@@ -95,12 +95,23 @@ static void DumpKnownObject(FILE* out, i::Heap* heap, const char* space_name,
 #undef RO_ROOT_LIST_CASE
 }
 
-static void DumpSpaceFirstPageAddress(FILE* out, i::PagedSpace* space) {
+static void DumpSpaceFirstPageAddress(FILE* out, i::SimpleSpace* space,
+                                      i::Address first_page) {
   const char* name = space->name();
-  i::Address first_page = reinterpret_cast<i::Address>(space->first_page());
   i::Tagged_t compressed = i::CompressTagged(first_page);
   uintptr_t unsigned_compressed = static_cast<uint32_t>(compressed);
   i::PrintF(out, "  0x%08" V8PRIxPTR ": \"%s\",\n", unsigned_compressed, name);
+}
+
+static void DumpSpaceFirstPageAddress(FILE* out, i::Space* space) {
+  CHECK_NE(space->identity(), i::RO_SPACE);
+  i::Address first_page = reinterpret_cast<i::Address>(space->first_page());
+  DumpSpaceFirstPageAddress(out, space, first_page);
+}
+
+static void DumpSpaceFirstPageAddress(FILE* out, i::ReadOnlySpace* space) {
+  i::Address first_page = space->FirstPageAddress();
+  DumpSpaceFirstPageAddress(out, space, first_page);
 }
 
 static int DumpHeapConstants(FILE* out, const char* argv0) {
