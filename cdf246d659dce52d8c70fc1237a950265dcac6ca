@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23d17ca2_998f6923",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-05-29T12:56:33Z",
+      "side": 1,
+      "message": "It doesn\u0027t seem necessary to specify \"this?.\" here since the code only deals with optional and regular references where the property is a private reference. It doesn\u0027t care about the target.",
+      "revId": "cdf246d659dce52d8c70fc1237a950265dcac6ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
