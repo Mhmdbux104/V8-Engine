@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f267aca_274f3488",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3655,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-05-29T10:13:48Z",
+      "side": 1,
+      "message": "Could we just inline this function here? Alternatively, could you call this function \"OpcodeLengthWithValidationForTesting\", to indicate that the purpose of this function is for testing.",
+      "range": {
+        "startLine": 3655,
+        "startChar": 18,
+        "endLine": 3655,
+        "endChar": 44
+      },
+      "revId": "6cbe2b34f1af958d86ee7b2792a70f0300b3271b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
