@@ -16,6 +16,24 @@
       "revId": "cdf246d659dce52d8c70fc1237a950265dcac6ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4005a0b7_bbe8d035",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1390085
+      },
+      "writtenOn": "2020-05-29T18:47:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23d17ca2_998f6923",
+      "revId": "cdf246d659dce52d8c70fc1237a950265dcac6ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
