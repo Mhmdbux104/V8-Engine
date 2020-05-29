@@ -168,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "2c6d7012_2beae5c1",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1714,
+      "author": {
+        "id": 1421572
+      },
+      "writtenOn": "2020-05-29T08:01:06Z",
+      "side": 1,
+      "message": "Currently the test does not test coverage so the test does not need additional compile time flag.\n\nHowever, I was discussing this with +mvstanton, and we think that it might be better to leave it behind compile time flag. Although this requires additional bot, it might save us from additional runtime flag (which can make it for other develepors more difficult to use this feature). Also in this way the test might need to be extended to cover also coverage or tested with some small piece of javascript.",
+      "parentUuid": "957ade15_fab6c863",
+      "range": {
+        "startLine": 1714,
+        "startChar": 7,
+        "endLine": 1714,
+        "endChar": 18
+      },
+      "revId": "2a7f88d7c8486270ce4476221c860567b69a67db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d8e1984_7e80ed79",
         "filename": "test/fuzzilli/BUILD.gn",
         "patchSetId": 13
