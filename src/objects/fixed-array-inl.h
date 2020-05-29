@@ -211,7 +211,7 @@ int BinarySearch(T* array, Name name, int valid_entries,
                  int* out_insertion_index) {
   DCHECK(search_mode == ALL_ENTRIES || out_insertion_index == nullptr);
   int low = 0;
-  int high = array->number_of_entries() - 1;
+  int high = array->synchronized_number_of_entries() - 1;
   uint32_t hash = name.hash_field();
   int limit = high;
 

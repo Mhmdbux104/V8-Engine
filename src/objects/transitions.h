@@ -227,6 +227,7 @@ class TransitionArray : public WeakFixedArray {
   inline Name GetSortedKey(int transition_number);
   int GetSortedKeyIndex(int transition_number) { return transition_number; }
   inline int number_of_entries() const;
+  inline int synchronized_number_of_entries() const;
 #ifdef DEBUG
   V8_EXPORT_PRIVATE bool IsSortedNoDuplicates(int valid_entries = -1);
 #endif

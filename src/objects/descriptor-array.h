@@ -55,8 +55,12 @@ class DescriptorArray
  public:
   DECL_INT16_ACCESSORS(number_of_all_descriptors)
   DECL_INT16_ACCESSORS(number_of_descriptors)
+
+  DECL_SYNCHRONIZED_PRIMITIVE_ACCESSORS(number_of_descriptors, int16_t)
+
   inline int16_t number_of_slack_descriptors() const;
   inline int number_of_entries() const;
+  inline int synchronized_number_of_entries() const;
 
   void ClearEnumCache();
   inline void CopyEnumCacheFrom(DescriptorArray array);

@@ -31,6 +31,10 @@ RELAXED_INT16_ACCESSORS(DescriptorArray, number_of_all_descriptors,
                         kNumberOfAllDescriptorsOffset)
 RELAXED_INT16_ACCESSORS(DescriptorArray, number_of_descriptors,
                         kNumberOfDescriptorsOffset)
+
+SYNCHRONIZED_INT16_ACCESSORS(DescriptorArray, number_of_descriptors,
+                             kNumberOfDescriptorsOffset)
+
 RELAXED_INT16_ACCESSORS(DescriptorArray, raw_number_of_marked_descriptors,
                         kRawNumberOfMarkedDescriptorsOffset)
 RELAXED_INT16_ACCESSORS(DescriptorArray, filler16bits, kFiller16BitsOffset)
@@ -41,6 +45,10 @@ inline int16_t DescriptorArray::number_of_slack_descriptors() const {
 
 inline int DescriptorArray::number_of_entries() const {
   return number_of_descriptors();
+}
+
+inline int DescriptorArray::synchronized_number_of_entries() const {
+  return synchronized_number_of_descriptors();
 }
 
 inline int16_t DescriptorArray::CompareAndSwapRawNumberOfMarkedDescriptors(
@@ -215,9 +223,8 @@ void DescriptorArray::Set(InternalIndex descriptor_number, Descriptor* desc) {
 
 void DescriptorArray::Append(Descriptor* desc) {
   DisallowHeapAllocation no_gc;
-  int descriptor_number = number_of_descriptors();
+  int descriptor_number = synchronized_number_of_descriptors();
   DCHECK_LE(descriptor_number + 1, number_of_all_descriptors());
-  set_number_of_descriptors(descriptor_number + 1);
   Set(InternalIndex(descriptor_number), desc);
 
   uint32_t hash = desc->GetKey()->Hash();
@@ -231,6 +238,8 @@ void DescriptorArray::Append(Descriptor* desc) {
   }
 
   SetSortedKey(insertion, descriptor_number);
+
+  synchronized_set_number_of_descriptors(descriptor_number + 1);
 }
 
 void DescriptorArray::SwapSortedKeys(int first, int second) {
