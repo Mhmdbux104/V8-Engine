@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "31f895f8_e5966fcb",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-05-29T00:51:21Z",
+      "side": 1,
+      "message": "I think we can keep GCConfig::StackState so that it fits better with compaction. That makes sense to me.\nMarkingConfig however still needs it StackState, but we can make the using declaration private so that users don\u0027t see it (or even remove the using declaration entirely, just the field needs to stay).",
+      "parentUuid": "99d6c5a0_8afa69e4",
+      "range": {
+        "startLine": 70,
+        "startChar": 10,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "9913b6c594b0041aed472f86ecfef88a2a5f94cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8ec8f7b_c127af67",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 6
