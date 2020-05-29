@@ -2301,7 +2301,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           Value fval = Pop();
           Value tval = Pop(0, fval.type);
           ValueType type = tval.type == kWasmBottom ? fval.type : tval.type;
-          if (type.IsSubTypeOf(kWasmAnyRef)) {
+          if (type.IsReferenceType()) {
             this->error(
                 "select without type is only valid for value type inputs");
             break;
