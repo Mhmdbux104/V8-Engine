@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0dd16cd4_68774ead",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2020-05-29T10:18:17Z",
+      "side": 1,
+      "message": "+1 not sure which problem is being solved here",
+      "parentUuid": "05670ffe_e8255f4e",
+      "revId": "bd533aa40205e390cf850a29ee48d5d161aec3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e112c1a_cc2747f5",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 11
@@ -93,6 +111,46 @@
       "writtenOn": "2020-05-29T08:41:11Z",
       "side": 1,
       "message": "Is this more than a cosmetic change?",
+      "revId": "bd533aa40205e390cf850a29ee48d5d161aec3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0fab725_4ea4d084",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2020-05-29T10:18:17Z",
+      "side": 1,
+      "message": "nicely written! you can move these definitions up to make the main logic more readable, since it doesn\u0027t use any variable outside it\u0027s arguments (from the parent namespace)",
+      "revId": "bd533aa40205e390cf850a29ee48d5d161aec3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24e2efc1_1af34970",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2020-05-29T10:18:17Z",
+      "side": 1,
+      "message": "no need to parenthesize this expr",
+      "range": {
+        "startLine": 158,
+        "startChar": 13,
+        "endLine": 158,
+        "endChar": 14
+      },
       "revId": "bd533aa40205e390cf850a29ee48d5d161aec3a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
