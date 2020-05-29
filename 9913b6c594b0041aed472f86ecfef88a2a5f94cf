@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "a5bd05a4_dbcb1ac7",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-29T14:51:20Z",
+      "side": 1,
+      "message": "I split MarkerConfig into MarkingConfig::StackState and Marking::MarkingType. Removing the typedef would require some translation logic between Heap::GCConfig and Marker::MarkerConfig, which I would like to avoid.",
+      "parentUuid": "31f895f8_e5966fcb",
+      "range": {
+        "startLine": 70,
+        "startChar": 10,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "9913b6c594b0041aed472f86ecfef88a2a5f94cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8ec8f7b_c127af67",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 6

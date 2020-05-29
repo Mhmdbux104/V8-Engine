@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "557b1128_a06062de",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-29T14:51:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e4f656e_8494cac1",
+      "range": {
+        "startLine": 94,
+        "startChar": 7,
+        "endLine": 94,
+        "endChar": 55
+      },
+      "revId": "d99127e516d3ad3e59651e4496aa1df0b0f2d300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df09e9e4_cf71ce28",
         "filename": "src/heap/cppgc/marker.cc",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2020-05-29T00:51:21Z",
       "side": 1,
       "message": "This should be redundant since concurrent marking also implies incremental marking.\nWe can\u0027t enable concurrent marking without enabling incremental marking (this is also the case in Oilpan right now).",
+      "range": {
+        "startLine": 35,
+        "startChar": 13,
+        "endLine": 35,
+        "endChar": 37
+      },
+      "revId": "d99127e516d3ad3e59651e4496aa1df0b0f2d300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcac1e1b_cb8d3011",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-29T14:51:20Z",
+      "side": 1,
+      "message": "Changed flags a bit so that it\u0027s enforced by API.",
+      "parentUuid": "df09e9e4_cf71ce28",
       "range": {
         "startLine": 35,
         "startChar": 13,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ccd9df0f_0489c1a4",
+        "filename": "src/heap/cppgc/write-barrier.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-29T14:51:20Z",
+      "side": 1,
+      "message": "Do you mean:\n1) constructing a view here from not_fully_constructed_worklist(), e.g.:\n  Marker::NotFullyConstructedWorklist not_fully_constructed_worklist(marker-\u003enot_fully_constructed_worklist(), Marker::kMutatorThreadId);\n  not_fully_constructed_worklist.Push(header.Payload());\n\n2) using the view in MutatorThreadMarkingVisitor?\n\nIf 1), assuming that views are optimized out, I don\u0027t see much of benefit. For the 2), as you\u0027ve noted, another indirection is required, which is suboptimal for the write barrier as a hot path.",
+      "parentUuid": "f6f6103b_044a0070",
+      "range": {
+        "startLine": 29,
+        "startChar": 46,
+        "endLine": 29,
+        "endChar": 50
+      },
+      "revId": "d99127e516d3ad3e59651e4496aa1df0b0f2d300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a5c9c4f_0d677c9a",
         "filename": "src/heap/cppgc/write-barrier.cc",
         "patchSetId": 7
@@ -82,6 +154,30 @@
       "writtenOn": "2020-05-29T00:51:21Z",
       "side": 1,
       "message": "What happens if we write to a member in a large object? I suspect BasePage::FromPayload won\u0027t work in that case.",
+      "range": {
+        "startLine": 42,
+        "startChar": 35,
+        "endLine": 42,
+        "endChar": 46
+      },
+      "revId": "d99127e516d3ad3e59651e4496aa1df0b0f2d300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4173208_b0c39f5e",
+        "filename": "src/heap/cppgc/write-barrier.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-29T14:51:20Z",
+      "side": 1,
+      "message": "That\u0027s correct - we don\u0027t support interior pointers in large objects.\n\nI think it\u0027s important to state this requirement somewhere, since the question has brought up a few times already. It is also important to ensure it in the code (e.g. in CheckPointer).",
+      "parentUuid": "8a5c9c4f_0d677c9a",
       "range": {
         "startLine": 42,
         "startChar": 35,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "7516c4aa_a283dcbe",
+        "filename": "src/heap/cppgc/write-barrier.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-29T14:51:20Z",
+      "side": 1,
+      "message": "Hm, that\u0027s interesting. I think it should work. The downside is that this is less explicit than function, but the good thing is that will help us get rid of the function.",
+      "parentUuid": "be47a7d5_d0aa7eb4",
+      "range": {
+        "startLine": 45,
+        "startChar": 13,
+        "endLine": 45,
+        "endChar": 61
+      },
+      "revId": "d99127e516d3ad3e59651e4496aa1df0b0f2d300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "597704c0_bc2dbb2b",
         "filename": "src/heap/cppgc/write-barrier.cc",
         "patchSetId": 7
@@ -137,6 +257,30 @@
       "revId": "d99127e516d3ad3e59651e4496aa1df0b0f2d300",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "204e7db4_ae18fdaf",
+        "filename": "src/heap/cppgc/write-barrier.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-29T14:51:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "597704c0_bc2dbb2b",
+      "range": {
+        "startLine": 47,
+        "startChar": 39,
+        "endLine": 47,
+        "endChar": 49
+      },
+      "revId": "d99127e516d3ad3e59651e4496aa1df0b0f2d300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "b022794b_d5673fb9",
+        "filename": "test/unittests/heap/cppgc/write-barrier-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-29T14:51:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6782ff0e_99d720cd",
+      "range": {
+        "startLine": 84,
+        "startChar": 10,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "d99127e516d3ad3e59651e4496aa1df0b0f2d300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2667b1d_b4f5c4ff",
         "filename": "test/unittests/heap/cppgc/write-barrier-unittest.cc",
         "patchSetId": 7
@@ -183,6 +351,30 @@
       "revId": "d99127e516d3ad3e59651e4496aa1df0b0f2d300",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3b92c31_b8d033aa",
+        "filename": "test/unittests/heap/cppgc/write-barrier-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-29T14:51:20Z",
+      "side": 1,
+      "message": "Thanks, indeed it\u0027s not needed",
+      "parentUuid": "c2667b1d_b4f5c4ff",
+      "range": {
+        "startLine": 118,
+        "startChar": 21,
+        "endLine": 118,
+        "endChar": 29
+      },
+      "revId": "d99127e516d3ad3e59651e4496aa1df0b0f2d300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "4448c856_4d27576f",
+        "filename": "test/unittests/heap/cppgc/write-barrier-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-29T14:51:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40328ff2_ec32e797",
+      "range": {
+        "startLine": 210,
+        "startChar": 4,
+        "endLine": 210,
+        "endChar": 27
+      },
+      "revId": "d99127e516d3ad3e59651e4496aa1df0b0f2d300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cd3a611_cef10cfd",
         "filename": "test/unittests/heap/cppgc/write-barrier-unittest.cc",
         "patchSetId": 7
@@ -220,6 +436,30 @@
       "writtenOn": "2020-05-29T00:51:21Z",
       "side": 1,
       "message": "Are you using Foo and Bar to force instances of Mixin and Child to have different addresses?",
+      "range": {
+        "startLine": 260,
+        "startChar": 15,
+        "endLine": 260,
+        "endChar": 18
+      },
+      "revId": "d99127e516d3ad3e59651e4496aa1df0b0f2d300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2612c379_96e5cbbe",
+        "filename": "test/unittests/heap/cppgc/write-barrier-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-05-29T14:51:20Z",
+      "side": 1,
+      "message": "I assume so (this is a copy of the test from Blink).\nI think only Foo() will cause addresses to be different since GarbageCollectedMixing is already virtual (in Itanium ABI, not sure about windows).",
+      "parentUuid": "0cd3a611_cef10cfd",
       "range": {
         "startLine": 260,
         "startChar": 15,
