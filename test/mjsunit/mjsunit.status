@@ -104,6 +104,10 @@
   'verify-assert-false': [NO_VARIANTS, ['mode == release and dcheck_always_on == False', PASS], ['mode == debug', FAIL]],
 
   ##############################################################################
+  # Tests verifying that an OOM does happen.
+  'regress/regress-crbug-1086890': [FAIL],
+
+  ##############################################################################
   # Tests with different versions for release and debug.
   'compiler/alloc-number': [PASS, ['mode == debug', SKIP]],
   'compiler/alloc-number-debug': [PASS, ['mode == release', SKIP]],
