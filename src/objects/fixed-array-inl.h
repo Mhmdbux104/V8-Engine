@@ -268,6 +268,12 @@ int BinarySearch(T* array, Name name, int valid_entries,
 template <SearchMode search_mode, typename T>
 int LinearSearch(T* array, Name name, int valid_entries,
                  int* out_insertion_index) {
+  DCHECK_IMPLIES(search_mode == VALID_ENTRIES, out_insertion_index == nullptr);
+
+  // 'search_mode == ALL_ENTRIES' here is not needed since 'out_insertion_index
+  // != nullptr' implies 'search_mode == ALL_ENTRIES'. Having said that, when
+  // creating the template for <VALID_ENTRIES> this ifs can be elided by the C++
+  // compiler if we add 'search_mode == ALL_ENTRIES'.
   if (search_mode == ALL_ENTRIES && out_insertion_index != nullptr) {
     uint32_t hash = name.hash_field();
     int len = array->number_of_entries();
@@ -285,8 +291,9 @@ int LinearSearch(T* array, Name name, int valid_entries,
     return T::kNotFound;
   } else {
     DCHECK_LE(valid_entries, array->number_of_entries());
-    DCHECK_NULL(out_insertion_index);  // Not supported here.
-    for (int number = 0; number < valid_entries; number++) {
+    int len =
+        search_mode == ALL_ENTRIES ? array->number_of_entries() : valid_entries;
+    for (int number = 0; number < len; number++) {
       if (array->GetKey(InternalIndex(number)) == name) return number;
     }
     return T::kNotFound;
