@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8287090a_380c409a",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-01T05:27:58Z",
+      "side": 1,
+      "message": "We should still check for null vs. optref here, or eliminate nullref as a type completely.",
+      "revId": "037b66e784a75bfc336df394b64648f223e410a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
