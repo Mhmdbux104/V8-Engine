@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fbd5dc7_0eac6998",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-01T16:53:26Z",
+      "side": 1,
+      "message": "FYI, this needs a rebase, this was reverted in https://chromium-review.googlesource.com/c/v8/v8/+/2219339.",
+      "range": {
+        "startLine": 748,
+        "startChar": 4,
+        "endLine": 748,
+        "endChar": 44
+      },
+      "revId": "92ca74d43342bacd37dbd550145c05303363c56a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70eb3c75_f31ddcd8",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-01T16:53:26Z",
+      "side": 1,
+      "message": "Any reason why you chose to do this mov + pinsrd loop? This takes 6 + 1 instructions. The implementation in TurboFan takes 2 + 1, or 2 + 2 (if 64-bit shuffle mask cannot be moved using 1 instruction).",
+      "range": {
+        "startLine": 2216,
+        "startChar": 2,
+        "endLine": 2220,
+        "endChar": 3
+      },
+      "revId": "92ca74d43342bacd37dbd550145c05303363c56a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b1649af_27b7ce56",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2226,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-01T16:53:26Z",
+      "side": 1,
+      "message": "Can we create a Por that delegates to vpor or por? This makes it a bit more consistent with the rest of the assembler functions here, like Pshufb.",
+      "range": {
+        "startLine": 2226,
+        "startChar": 2,
+        "endLine": 2226,
+        "endChar": 5
+      },
+      "revId": "92ca74d43342bacd37dbd550145c05303363c56a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
