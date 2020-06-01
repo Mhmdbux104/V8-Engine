@@ -238,10 +238,6 @@ Handle<FeedbackVector> FeedbackVector::New(
     Handle<ClosureFeedbackCellArray> closure_feedback_cell_array) {
   Factory* factory = isolate->factory();
 
-  // Hold on to bytecode here. The allocation of a new feedback vector could
-  // trigger a GC and flush the bytecode and feedback metadata.
-  IsCompiledScope is_compiled_scope(*shared, isolate);
-  CHECK(is_compiled_scope.is_compiled());
   Handle<FeedbackMetadata> feedback_metadata(shared->feedback_metadata(),
                                              isolate);
   const int slot_count = feedback_metadata->slot_count();
