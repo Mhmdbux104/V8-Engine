@@ -24,8 +24,7 @@ ALL_VARIANT_FLAGS = {
   # independent of JS optimizations, so we can combine those configs.
   "nooptimization": [["--no-opt", "--liftoff", "--no-wasm-tier-up"]],
   "slow_path": [["--force-slow-path"]],
-  "stress": [["--stress-opt", "--always-opt", "--no-liftoff",
-              "--stress-lazy-source-positions"]],
+  "stress": [["--stress-opt", "--no-liftoff", "--stress-lazy-source-positions"]],
   "stress_js_bg_compile_wasm_code_gc": [["--stress-background-compile",
                                          "--stress-wasm-code-gc"]],
   "stress_incremental_marking": [["--stress-incremental-marking"]],
@@ -38,6 +37,18 @@ ALL_VARIANT_FLAGS = {
   "instruction_scheduling": [["--turbo-instruction-scheduling"]],
   "stress_instruction_scheduling": [["--turbo-stress-instruction-scheduling"]],
   "top_level_await": [["--harmony-top-level-await"]],
+}
+
+INCOMPATIBLE_FLAGS_PER_VARIANT = {
+  "jitless": [["--opt"], ["--liftoff"], ["--track-field-types"], ["--validate-asm"], ["--interpreted-frames-native-stack"]],
+  "nooptimization": [["--opt"], ["--no-liftoff"], ["--predictable"], ["--wasm-tier-up"]],
+  "stress": [["--always-opt"], ["--liftoff"]],
+  "no_wasm_traps": [["--wasm-trap-handler"]],
+  "turboprop": [["--turbo-inlining"], ["--interrupt-budget=*"], ["--no-turboprop"]],
+  "stress_js_bg_compile_wasm_code_gc": [["--no-stress-background-compile"]],
+  "assert_types": [["--no-assert-types"]],
+  "slow_path": [["--no-force-slow-path"]],
+  "stress_incremental_marking": [["--no-stress-incremental-marking"]],
 }
 
 SLOW_VARIANTS = set([
