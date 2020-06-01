@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eb2b7709_cd742751",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2189,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2020-06-01T14:47:33Z",
+      "side": 1,
+      "message": "It\u0027s much neat after using kGpReg and kFpReg. Revised accordingly. Thanks!",
+      "parentUuid": "021a89e9_9c941467",
+      "range": {
+        "startLine": 2188,
+        "startChar": 0,
+        "endLine": 2189,
+        "endChar": 74
+      },
+      "revId": "85767a8d64109c7f6fd973d179cf9271f0a91e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56a22ec3_32588b2f",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
         "patchSetId": 4
@@ -36,6 +60,24 @@
       "writtenOn": "2020-06-01T12:25:57Z",
       "side": 1,
       "message": "Nit: the outer pair of parentheses is redundant.",
+      "revId": "85767a8d64109c7f6fd973d179cf9271f0a91e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2da7137b_ea44ffb9",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2215,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2020-06-01T14:47:33Z",
+      "side": 1,
+      "message": "Revised. Thanks!",
+      "parentUuid": "56a22ec3_32588b2f",
       "revId": "85767a8d64109c7f6fd973d179cf9271f0a91e1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "ad1ddf80_a7c47d5c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2898,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2020-06-01T14:47:33Z",
+      "side": 1,
+      "message": "Revised accordingly.",
+      "parentUuid": "d9c4a8bc_e9aa24b4",
+      "revId": "85767a8d64109c7f6fd973d179cf9271f0a91e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08a83686_915f3fa0",
         "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
         "patchSetId": 4
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "8fa74b37_223bfca0",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2236,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2020-06-01T14:47:33Z",
+      "side": 1,
+      "message": "Revised accordingly.",
+      "parentUuid": "08a83686_915f3fa0",
+      "revId": "85767a8d64109c7f6fd973d179cf9271f0a91e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "742fc9d1_5159ddfa",
         "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
         "patchSetId": 4
@@ -87,6 +165,24 @@
       "writtenOn": "2020-06-01T12:25:57Z",
       "side": 1,
       "message": "Nit: the outer pair of parentheses is redundant.",
+      "revId": "85767a8d64109c7f6fd973d179cf9271f0a91e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ab9744e_69cdd355",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2258,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2020-06-01T14:47:33Z",
+      "side": 1,
+      "message": "Revised accordingly.",
+      "parentUuid": "742fc9d1_5159ddfa",
       "revId": "85767a8d64109c7f6fd973d179cf9271f0a91e1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
