@@ -5475,17 +5475,28 @@ HEAP_TEST(Regress589413) {
       // Add the array in root set.
       handle(array, isolate);
     }
+
+    auto fill_page_with_fixed_arrys = [&]() {
+      heap->set_force_oom(false);
+      while (
+          AllocateFixedArrayForTest(heap, N, AllocationType::kOld).To(&array)) {
+        arrays.push_back(array);
+        pages.insert(Page::FromHeapObject(array));
+        // Add the array in root set.
+        handle(array, isolate);
+        // Do not expand anymore.
+        heap->set_force_oom(true);
+      }
+    };
+
     // Expand and fill one complete page with fixed arrays.
-    heap->set_force_oom(false);
-    while (
-        AllocateFixedArrayForTest(heap, N, AllocationType::kOld).To(&array)) {
-      arrays.push_back(array);
-      pages.insert(Page::FromHeapObject(array));
-      // Add the array in root set.
-      handle(array, isolate);
-      // Do not expand anymore.
-      heap->set_force_oom(true);
-    }
+    fill_page_with_fixed_arrys();
+#ifdef V8_TARGET_ARCH_PPC64
+    // Expand and fill one more complete page with fixed arrays.
+    // PPC has 2x page size and therefore 2x more byte arrays
+    if (COMPRESS_POINTERS_BOOL) fill_page_with_fixed_arrys();
+#endif
+
     // Expand and mark the new page as evacuation candidate.
     heap->set_force_oom(false);
     {
