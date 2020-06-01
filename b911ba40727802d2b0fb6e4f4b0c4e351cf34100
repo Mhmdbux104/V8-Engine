@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b477abe_e98da9fd",
+        "filename": "src/base/cpu.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-06-01T13:10:40Z",
+      "side": 1,
+      "message": "Please make this #elif with the #ifdef V8_OS_WIN above",
+      "revId": "b911ba40727802d2b0fb6e4f4b0c4e351cf34100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbf2b0f4_c3c66482",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-06-01T13:10:40Z",
+      "side": 1,
+      "message": "I\u0027m not keen on this flag specifying either just all or none - none would imply we don\u0027t use any arm64 features when actually it means we don\u0027t use any extra after armv8. I\u0027d prefer we were explicit about features here, e.g., adding --arm64-arch and making the default \u0027armv8\u0027 and adding the ability to specify \u0027armv8.3\u0027 or \u0027armv8+jscvt\u0027 here.",
+      "range": {
+        "startLine": 52,
+        "startChar": 47,
+        "endLine": 52,
+        "endChar": 52
+      },
+      "revId": "b911ba40727802d2b0fb6e4f4b0c4e351cf34100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
