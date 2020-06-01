@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "021a89e9_9c941467",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2189,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-01T12:25:57Z",
+      "side": 1,
+      "message": "Since these are constants, they should be named kTmpRc and kTmpSimdRc. But I am wondering if they are worth having at all, I think we should just use kGpReg and kFpReg.",
+      "range": {
+        "startLine": 2188,
+        "startChar": 0,
+        "endLine": 2189,
+        "endChar": 74
+      },
+      "revId": "85767a8d64109c7f6fd973d179cf9271f0a91e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56a22ec3_32588b2f",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2215,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-01T12:25:57Z",
+      "side": 1,
+      "message": "Nit: the outer pair of parentheses is redundant.",
+      "revId": "85767a8d64109c7f6fd973d179cf9271f0a91e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9c4a8bc_e9aa24b4",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2898,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-01T12:25:57Z",
+      "side": 1,
+      "message": "Please add a newline before this method.",
+      "revId": "85767a8d64109c7f6fd973d179cf9271f0a91e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08a83686_915f3fa0",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2236,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-01T12:25:57Z",
+      "side": 1,
+      "message": "Same here: Just use kFpReg instead of tmp_simd_rc.",
+      "revId": "85767a8d64109c7f6fd973d179cf9271f0a91e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "742fc9d1_5159ddfa",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2258,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-01T12:25:57Z",
+      "side": 1,
+      "message": "Nit: the outer pair of parentheses is redundant.",
+      "revId": "85767a8d64109c7f6fd973d179cf9271f0a91e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
