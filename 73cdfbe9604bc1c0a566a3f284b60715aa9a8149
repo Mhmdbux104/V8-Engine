@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3332e9a9_03f3b4a2",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-06-01T13:29:12Z",
+      "side": 1,
+      "message": "To be safe I guess we should CHECK(is_compiled_scope.is_compiled()) here",
+      "revId": "73cdfbe9604bc1c0a566a3f284b60715aa9a8149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15960cab_637d0499",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-06-01T13:29:12Z",
+      "side": 1,
+      "message": "Should we pass a is_compiled_scope to this function too to ensure any callers also hold it?",
+      "revId": "73cdfbe9604bc1c0a566a3f284b60715aa9a8149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
