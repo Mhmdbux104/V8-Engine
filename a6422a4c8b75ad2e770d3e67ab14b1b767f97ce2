@@ -70,6 +70,30 @@
       "revId": "a6422a4c8b75ad2e770d3e67ab14b1b767f97ce2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2d85eec_531eb010",
+        "filename": "src/heap/cppgc/write-barrier.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-02T17:22:43Z",
+      "side": 1,
+      "message": "We generally have:\n- white: markbit cleared\n- gray: markbit set \u0026\u0026 worklist.contains(object)\n- black makbit set \u0026\u0026 !worklist.contains(object)\n\nThe not fully constructed worklist is the only exception here :)\n\nThe not fully constructed list is processed in two ways:\n1) Pushed to previously not fully constructed list\n2) Processed in the atomic pause.\n\nThe reason we leave them unmarked is that for processing 1) and 2) we have bailout when the object has been marked otherwise in the mean time, e.g., through precise trace methods because construction was done.\n\nIf we mark them black we loose that \"optimization\" but gain bounded # enqueues for in construction objects.\n\nIt seems now that the bounded # of enqueues is the better property to have :)",
+      "parentUuid": "d500894d_c80864ee",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "a6422a4c8b75ad2e770d3e67ab14b1b767f97ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
