@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83e7768a_8d47c247",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-06-02T20:54:28Z",
+      "side": 1,
+      "message": "I see that Exception is an Oddball. Do we need to worry about Exception.ToString ever being a parseable number? Also below.",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 0
+      },
+      "revId": "1e60550b4923daf9219bbc886a06adf4c958e425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
