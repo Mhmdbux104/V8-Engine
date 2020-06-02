@@ -377,7 +377,8 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   ~CodeAssembler();
 
   static Handle<Code> GenerateCode(CodeAssemblerState* state,
-                                   const AssemblerOptions& options);
+                                   const AssemblerOptions& options,
+                                   const std::vector<uint32_t>* profile_data);
 
   bool Is64() const;
   bool Is32() const;
