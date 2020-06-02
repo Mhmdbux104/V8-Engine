@@ -118,6 +118,30 @@
       "revId": "a6422a4c8b75ad2e770d3e67ab14b1b767f97ce2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63d44009_938e6852",
+        "filename": "src/heap/cppgc/write-barrier.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-02T17:45:47Z",
+      "side": 1,
+      "message": "\u003e We should measure how many not-fully-constructed objects we get and how many duplicates we get (the latter might be hard to measure). I know there are some cases where we write |this| to a collection, but I was under the impression that these are relatively few so duplicates shouldn\u0027t be a significant problem.\n\nMeasuring is good. The general idea is that unbounded approaches are bad because the corner cases are often not visible on benchmarks but happen in the wild because of the larger user population :/",
+      "parentUuid": "79d1f24f_e08f23df",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "a6422a4c8b75ad2e770d3e67ab14b1b767f97ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
