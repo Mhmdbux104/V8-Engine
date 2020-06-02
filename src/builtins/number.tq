@@ -180,6 +180,9 @@ transitioning javascript builtin NumberParseFloat(
       case (s: String): {
         goto String(s);
       }
+      case (Oddball): {
+        return NanConstant();
+      }
       case (HeapObject): {
         goto String(string::ToString(context, value));
       }
@@ -228,6 +231,9 @@ transitioning builtin ParseInt(implicit context: Context)(
       }
       case (s: String): {
         goto String(s);
+      }
+      case (Oddball): {
+        return NanConstant();
       }
       case (HeapObject): {
         goto CallRuntime;
