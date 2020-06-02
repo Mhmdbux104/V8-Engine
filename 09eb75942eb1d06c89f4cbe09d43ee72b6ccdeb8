@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "266cdb45_46e1422a",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-02T21:31:40Z",
+      "side": 1,
+      "message": "I\u0027m surprised this is the first time property attributes are used in Torque!",
+      "revId": "09eb75942eb1d06c89f4cbe09d43ee72b6ccdeb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
