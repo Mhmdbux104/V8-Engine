@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d61fadec_ba031795",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-02T13:41:34Z",
+      "side": 0,
+      "message": "Note formatting changes slightly, for example\n\n \u003cString[#3]: abc\u003e\n\nis now printed as\n\n \u003cString[3]: #abc\u003e",
+      "revId": "fcac59ad8a44639ce274076d15a7e65ddedf92a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
