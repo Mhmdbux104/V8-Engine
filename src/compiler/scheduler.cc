@@ -27,7 +27,8 @@ namespace compiler {
   } while (false)
 
 Scheduler::Scheduler(Zone* zone, Graph* graph, Schedule* schedule, Flags flags,
-                     size_t node_count_hint, TickCounter* tick_counter)
+                     size_t node_count_hint, TickCounter* tick_counter,
+                     const std::vector<uint32_t>* profile_data)
     : zone_(zone),
       graph_(graph),
       schedule_(schedule),
@@ -36,13 +37,15 @@ Scheduler::Scheduler(Zone* zone, Graph* graph, Schedule* schedule, Flags flags,
       schedule_root_nodes_(zone),
       schedule_queue_(zone),
       node_data_(zone),
-      tick_counter_(tick_counter) {
+      tick_counter_(tick_counter),
+      profile_data_(profile_data) {
   node_data_.reserve(node_count_hint);
   node_data_.resize(graph->NodeCount(), DefaultSchedulerData());
 }
 
-Schedule* Scheduler::ComputeSchedule(Zone* zone, Graph* graph, Flags flags,
-                                     TickCounter* tick_counter) {
+Schedule* Scheduler::ComputeSchedule(
+    Zone* zone, Graph* graph, Flags flags, TickCounter* tick_counter,
+    const std::vector<uint32_t>* profile_data) {
   Zone* schedule_zone =
       (flags & Scheduler::kTempSchedule) ? zone : graph->zone();
 
@@ -54,7 +57,7 @@ Schedule* Scheduler::ComputeSchedule(Zone* zone, Graph* graph, Flags flags,
   Schedule* schedule =
       new (schedule_zone) Schedule(schedule_zone, node_count_hint);
   Scheduler scheduler(zone, graph, schedule, flags, node_count_hint,
-                      tick_counter);
+                      tick_counter, profile_data);
 
   scheduler.BuildCFG();
   scheduler.ComputeSpecialRPONumbering();
@@ -472,9 +475,45 @@ class CFGBuilder : public ZoneObject {
     CollectSuccessorBlocks(branch, successor_blocks,
                            arraysize(successor_blocks));
 
+    BranchHint hint_from_profile = BranchHint::kNone;
+    if (const std::vector<uint32_t>* profile_data =
+            scheduler_->profile_data()) {
+      size_t block_zero_index = successor_blocks[0]->id().ToSize();
+      size_t block_one_index = successor_blocks[1]->id().ToSize();
+      // The profile data is allowed to omit blocks which were never hit, so be
+      // careful to avoid out-of-bounds access.
+      uint32_t block_zero_count = block_zero_index < profile_data->size()
+                                      ? (*profile_data)[block_zero_index]
+                                      : 0;
+      uint32_t block_one_count = block_one_index < profile_data->size()
+                                     ? (*profile_data)[block_one_index]
+                                     : 0;
+      // If a branch is visited a non-trivial number of times and substantially
+      // more often than its alternative, then mark it as likely.
+      constexpr uint32_t kMinimumCount = 100;
+      constexpr uint32_t kThresholdRatio = 4;
+      if (block_zero_count > kMinimumCount &&
+          block_zero_count / kThresholdRatio > block_one_count) {
+        hint_from_profile = BranchHint::kTrue;
+      } else if (block_one_count > kMinimumCount &&
+                 block_one_count / kThresholdRatio > block_zero_count) {
+        hint_from_profile = BranchHint::kFalse;
+      }
+    }
+
     // Consider branch hints.
-    switch (BranchHintOf(branch->op())) {
+    switch (hint_from_profile) {
       case BranchHint::kNone:
+        switch (BranchHintOf(branch->op())) {
+          case BranchHint::kNone:
+            break;
+          case BranchHint::kTrue:
+            successor_blocks[1]->set_deferred(true);
+            break;
+          case BranchHint::kFalse:
+            successor_blocks[0]->set_deferred(true);
+            break;
+        }
         break;
       case BranchHint::kTrue:
         successor_blocks[1]->set_deferred(true);
