@@ -449,6 +449,9 @@ class LiftoffAssembler : public TurboAssembler {
   void MoveToReturnLocations(const FunctionSig*,
                              compiler::CallDescriptor* descriptor);
 
+  void CopyReturnValue(const FunctionSig*, compiler::CallDescriptor* descriptor,
+                       LiftoffRegister dst);
+
 #ifdef ENABLE_SLOW_DCHECKS
   // Validate that the register use counts reflect the state of the cache.
   bool ValidateCacheState() const;

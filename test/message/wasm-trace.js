@@ -8,11 +8,29 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
 
 let builder = new WasmModuleBuilder();
 let kRet23Function = builder.addFunction('ret_23', kSig_i_v)
-                        .addBody([kExprI32Const, 23])
+                         .addBody([kExprI32Const, 23])
+                         .exportFunc()
+                         .index;
+let kRet57Function = builder.addFunction('ret_57', kSig_l_v)
+                         .addBody([kExprI64Const, 57])
+                         .exportFunc()
+                         .index;
+let kRet0Function = builder.addFunction('ret_0', kSig_f_v)
+                        .addBody([kExprF32Const, 0x00, 0x00, 0x00, 0x00])
                         .exportFunc()
                         .index;
+let kRet1Function =
+    builder.addFunction('ret_1', kSig_d_v)
+        .addBody(
+            [kExprF64Const, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xf0, 0x3f])
+        .exportFunc()
+        .index;
 builder.addFunction('main', kSig_v_v)
-    .addBody([kExprCallFunction, kRet23Function, kExprDrop])
+    .addBody([
+      kExprCallFunction, kRet23Function, kExprDrop, kExprCallFunction,
+      kRet57Function, kExprDrop, kExprCallFunction, kRet0Function, kExprDrop,
+      kExprCallFunction, kRet1Function, kExprDrop
+    ])
     .exportAs('main');
 
 let instance = builder.instantiate();
