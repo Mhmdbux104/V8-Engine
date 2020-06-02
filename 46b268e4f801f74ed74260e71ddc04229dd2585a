@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9225de85_371d598c",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-02T15:00:34Z",
+      "side": 1,
+      "message": "Please add a line explaining the return value and the change_flag argument.",
+      "revId": "46b268e4f801f74ed74260e71ddc04229dd2585a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
