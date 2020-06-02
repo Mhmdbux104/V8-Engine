@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8df817ef_0143f65c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-02T13:59:20Z",
+      "side": 1,
+      "message": "This is a very surprising comment. `bit_cast` is `memcpy` under the hood, and as the name implies is intended to be bit-preserving. This code totally could (and should?) use `value \u003d bit_cast\u003cfloat\u003e(tmp);`. Since you\u0027re just moving existing code around here, maybe add a `TODO(cleanup)` to at least fix the comment?",
+      "range": {
+        "startLine": 317,
+        "startChar": 4,
+        "endLine": 317,
+        "endChar": 80
+      },
+      "revId": "7f02ca01c0f9c8ee96acc1a3df7925e854e2c7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62b74ae0_86cea3ec",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 4
@@ -13,6 +36,24 @@
       "writtenOn": "2020-06-02T08:52:37Z",
       "side": 1,
       "message": "We could represent kOptRef only with the index of the underlying type, like BlockTypeImmediate does.",
+      "revId": "7f02ca01c0f9c8ee96acc1a3df7925e854e2c7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3400daef_45fd2864",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-02T13:59:20Z",
+      "side": 1,
+      "message": "Agreed; pretty sure we want the encoding to be \"ref.null typeidx\" rather than \"ref.null optref typeidx\".",
+      "parentUuid": "62b74ae0_86cea3ec",
       "revId": "7f02ca01c0f9c8ee96acc1a3df7925e854e2c7c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -47,6 +88,52 @@
       "writtenOn": "2020-06-02T12:13:17Z",
       "side": 1,
       "message": "Why is this unreachable? Can\u0027t we have null initializers for specific ref types?",
+      "revId": "7f02ca01c0f9c8ee96acc1a3df7925e854e2c7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deb62910_f0f37d0f",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-02T13:59:20Z",
+      "side": 1,
+      "message": "type_index",
+      "range": {
+        "startLine": 89,
+        "startChar": 67,
+        "endLine": 89,
+        "endChar": 68
+      },
+      "revId": "7f02ca01c0f9c8ee96acc1a3df7925e854e2c7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc0cc99f_040f77e3",
+        "filename": "test/common/wasm/wasm-macro-gen.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-02T13:59:20Z",
+      "side": 1,
+      "message": "Yeah, I don\u0027t think we want this byte here, which means we don\u0027t need WASM_REF_NULL_GC as a separate macro at all.",
+      "range": {
+        "startLine": 437,
+        "startChar": 16,
+        "endLine": 437,
+        "endChar": 29
+      },
       "revId": "7f02ca01c0f9c8ee96acc1a3df7925e854e2c7c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
