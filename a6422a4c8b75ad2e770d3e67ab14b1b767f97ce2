@@ -46,6 +46,30 @@
       "revId": "a6422a4c8b75ad2e770d3e67ab14b1b767f97ce2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d500894d_c80864ee",
+        "filename": "src/heap/cppgc/write-barrier.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-02T16:58:31Z",
+      "side": 1,
+      "message": "Write-barrier also pushes into the not-fully-constructor worklist. So any write of |this| into an existing data-structure in the constructor will create a new worklist entry.\n\nIt seems that currenty we have\nwhite \u003d markbit is cleared\ngray  \u003d markbit is cleared and the object is in a worklist\nblack \u003d markbit is set\n\nWhat I am trying to say is that it should be (in theory) possible shift the meaning of gray while preserving the invariant that each object is traced at most once and pushed at most once:\nwhite \u003d markbit is cleared\ngray \u003d markbit is set and the object is in a worklist\nblack \u003d markbit is set.\n\nThis would require that an object can be pushed into any worklist only if its markbit was successfully set by the current thread. This would also remove the need for \"unmarking\" ensuring that markbits are monotonic.\n\n(I remember discussing this a while ago and was under the impression that we have the latter color scheme. Maybe the former scheme applies only to the not-fully constructed objects?)",
+      "parentUuid": "d620fe4c_7ceb75f5",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "a6422a4c8b75ad2e770d3e67ab14b1b767f97ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
