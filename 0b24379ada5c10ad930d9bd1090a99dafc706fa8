@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd4b896b_3e2b31b6",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-02T07:30:44Z",
+      "side": 1,
+      "message": "nit: Since you\u0027re here, could you check if FUNCTION_REFERENCE could easily be used instead of FUNCTION_REFERENCE_WITH_ISOLATE?",
+      "revId": "0b24379ada5c10ad930d9bd1090a99dafc706fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dbb658c_30983ac7",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-02T07:30:44Z",
+      "side": 1,
+      "message": "NO_CASE_UNICODE",
+      "revId": "0b24379ada5c10ad930d9bd1090a99dafc706fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61ca799c_345ed05a",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-02T07:30:44Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "0b24379ada5c10ad930d9bd1090a99dafc706fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b53a6529_8e83fd23",
+        "filename": "src/regexp/regexp-macro-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-02T07:30:44Z",
+      "side": 1,
+      "message": "Please add a DisallowHeapAllocation scope here and in the new NonUnicode version above.",
+      "revId": "0b24379ada5c10ad930d9bd1090a99dafc706fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
