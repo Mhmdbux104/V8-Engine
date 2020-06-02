@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "113af873_298bfad1",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5488,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-02T16:24:03Z",
+      "side": 0,
+      "message": "Could you please if this works?\n\nheap-\u003eset_force_oom(false);\nsize_t initial_pages \u003d pages.size();\n// Expand and fill two pages with fixed array to ensure enough space both the young objects and the evacuation candidate pages.\nwhile (\n    AllocateFixedArrayForTest(heap, N, AllocationType::kOld).To(\u0026array)) {\n arrays.push_back(array);\n pages.insert(Page::FromHeapObject(array));\n // Add the array in root set.\n handle(array, isolate);\n if (pages.size() - initial_pages \u003d\u003d 2) {\n   heap-\u003eset_force_oom(true);\n }\n}",
+      "range": {
+        "startLine": 5479,
+        "startChar": 1,
+        "endLine": 5488,
+        "endChar": 5
+      },
+      "revId": "97ae101029626c1b832d3b6374e3e2b96bccce05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
