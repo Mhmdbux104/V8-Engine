@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c943f17a_072fff7a",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-06-02T16:27:27Z",
+      "side": 1,
+      "message": "Looking at the code, I\u0027m not sure what the difference is between FUNCTION_REFERENCE and FUNCTION_REFERENCE_WITH_ISOLATE. I don\u0027t see a reason for FUNCTION_REFERENCE_WITH_ISOLATE to exist at all; none of the uses do anything with the isolate.\n\nI\u0027m hesitant to do a drive-by removal of FUNCTION_REFERENCE_WITH_ISOLATE, though, since this is not my codebase and I could easily be missing something. Maybe it would be better in a separate CL?",
+      "parentUuid": "dd4b896b_3e2b31b6",
+      "revId": "0b24379ada5c10ad930d9bd1090a99dafc706fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3dbb658c_30983ac7",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "0b24379ada5c10ad930d9bd1090a99dafc706fa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a725bd6_289b77f4",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-06-02T16:27:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dbb658c_30983ac7",
+      "revId": "0b24379ada5c10ad930d9bd1090a99dafc706fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2ed5c493_bba732a4",
+        "filename": "src/regexp/regexp-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-06-02T16:27:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61ca799c_345ed05a",
+      "revId": "0b24379ada5c10ad930d9bd1090a99dafc706fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b53a6529_8e83fd23",
         "filename": "src/regexp/regexp-macro-assembler.cc",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "0b24379ada5c10ad930d9bd1090a99dafc706fa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a00a483a_44820c82",
+        "filename": "src/regexp/regexp-macro-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-06-02T16:27:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b53a6529_8e83fd23",
+      "revId": "0b24379ada5c10ad930d9bd1090a99dafc706fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
