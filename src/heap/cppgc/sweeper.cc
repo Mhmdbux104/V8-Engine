@@ -453,8 +453,8 @@ class PrepareForSweepVisitor final
   }
 
  private:
-  void ExtractPages(BaseSpace* space) {
-    BaseSpace::Pages space_pages = space->RemoveAllPages();
+  void ExtractPages(SpaceBase* space) {
+    SpaceBase::Pages space_pages = space->RemoveAllPages();
     (*states_)[space->index()].unswept_pages.Insert(space_pages.begin(),
                                                     space_pages.end());
   }

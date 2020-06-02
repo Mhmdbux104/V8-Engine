@@ -125,7 +125,7 @@ const HeapObjectHeader* BasePage::TryObjectHeaderFromInnerAddress(
   return header;
 }
 
-BasePage::BasePage(Heap* heap, BaseSpace* space, PageType type)
+BasePage::BasePage(Heap* heap, SpaceBase* space, PageType type)
     : heap_(heap), space_(space), type_(type) {
   DCHECK_EQ(0u, (reinterpret_cast<uintptr_t>(this) - kGuardPageSize) &
                     kPageOffsetMask);
@@ -149,7 +149,7 @@ NormalPage* NormalPage::Create(NormalPageSpace* space) {
 // static
 void NormalPage::Destroy(NormalPage* page) {
   DCHECK(page);
-  BaseSpace* space = page->space();
+  SpaceBase* space = page->space();
   DCHECK_EQ(space->end(), std::find(space->begin(), space->end(), page));
   page->~NormalPage();
   PageBackend* backend = page->heap()->page_backend();
@@ -157,7 +157,7 @@ void NormalPage::Destroy(NormalPage* page) {
                                 reinterpret_cast<Address>(page));
 }
 
-NormalPage::NormalPage(Heap* heap, BaseSpace* space)
+NormalPage::NormalPage(Heap* heap, SpaceBase* space)
     : BasePage(heap, space, PageType::kNormal),
       object_start_bitmap_(PayloadStart()) {
   DCHECK_LT(kLargeObjectSizeThreshold,
@@ -201,7 +201,7 @@ size_t NormalPage::PayloadSize() {
   return kPageSize - 2 * kGuardPageSize - header_size;
 }
 
-LargePage::LargePage(Heap* heap, BaseSpace* space, size_t size)
+LargePage::LargePage(Heap* heap, SpaceBase* space, size_t size)
     : BasePage(heap, space, PageType::kLarge), payload_size_(size) {}
 
 LargePage::~LargePage() = default;
@@ -225,7 +225,7 @@ LargePage* LargePage::Create(LargePageSpace* space, size_t size) {
 void LargePage::Destroy(LargePage* page) {
   DCHECK(page);
 #if DEBUG
-  BaseSpace* space = page->space();
+  SpaceBase* space = page->space();
   DCHECK_EQ(space->end(), std::find(space->begin(), space->end(), page));
 #endif
   page->~LargePage();

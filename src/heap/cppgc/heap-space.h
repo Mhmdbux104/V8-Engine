@@ -18,16 +18,16 @@ namespace internal {
 class RawHeap;
 class BasePage;
 
-// BaseSpace is responsible for page management.
-class V8_EXPORT_PRIVATE BaseSpace {
+// SpaceBase is responsible for page management.
+class V8_EXPORT_PRIVATE SpaceBase {
  public:
   using Pages = std::vector<BasePage*>;
 
   using iterator = Pages::iterator;
   using const_iterator = Pages::const_iterator;
 
-  BaseSpace(const BaseSpace&) = delete;
-  BaseSpace& operator=(const BaseSpace&) = delete;
+  SpaceBase(const SpaceBase&) = delete;
+  SpaceBase& operator=(const SpaceBase&) = delete;
 
   iterator begin() { return pages_.begin(); }
   const_iterator begin() const { return pages_.begin(); }
@@ -49,7 +49,7 @@ class V8_EXPORT_PRIVATE BaseSpace {
 
  protected:
   enum class PageType { kNormal, kLarge };
-  explicit BaseSpace(RawHeap* heap, size_t index, PageType type);
+  explicit SpaceBase(RawHeap* heap, size_t index, PageType type);
 
  private:
   RawHeap* heap_;
@@ -59,7 +59,7 @@ class V8_EXPORT_PRIVATE BaseSpace {
   const PageType type_;
 };
 
-class V8_EXPORT_PRIVATE NormalPageSpace final : public BaseSpace {
+class V8_EXPORT_PRIVATE NormalPageSpace final : public SpaceBase {
  public:
   class LinearAllocationBuffer {
    public:
@@ -84,12 +84,12 @@ class V8_EXPORT_PRIVATE NormalPageSpace final : public BaseSpace {
     size_t size_ = 0;
   };
 
-  static NormalPageSpace* From(BaseSpace* space) {
+  static NormalPageSpace* From(SpaceBase* space) {
     DCHECK(!space->is_large());
     return static_cast<NormalPageSpace*>(space);
   }
-  static const NormalPageSpace* From(const BaseSpace* space) {
-    return From(const_cast<BaseSpace*>(space));
+  static const NormalPageSpace* From(const SpaceBase* space) {
+    return From(const_cast<SpaceBase*>(space));
   }
 
   NormalPageSpace(RawHeap* heap, size_t index);
@@ -110,14 +110,14 @@ class V8_EXPORT_PRIVATE NormalPageSpace final : public BaseSpace {
   FreeList free_list_;
 };
 
-class V8_EXPORT_PRIVATE LargePageSpace final : public BaseSpace {
+class V8_EXPORT_PRIVATE LargePageSpace final : public SpaceBase {
  public:
-  static LargePageSpace* From(BaseSpace* space) {
+  static LargePageSpace* From(SpaceBase* space) {
     DCHECK(space->is_large());
     return static_cast<LargePageSpace*>(space);
   }
-  static const LargePageSpace* From(const BaseSpace* space) {
-    return From(const_cast<BaseSpace*>(space));
+  static const LargePageSpace* From(const SpaceBase* space) {
+    return From(const_cast<SpaceBase*>(space));
   }
 
   LargePageSpace(RawHeap* heap, size_t index);

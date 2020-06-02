@@ -14,7 +14,7 @@
 namespace cppgc {
 namespace internal {
 
-class BaseSpace;
+class SpaceBase;
 class NormalPageSpace;
 class LargePageSpace;
 class Heap;
@@ -36,9 +36,9 @@ class V8_EXPORT_PRIVATE BasePage {
   Heap* heap() { return heap_; }
   const Heap* heap() const { return heap_; }
 
-  BaseSpace* space() { return space_; }
-  const BaseSpace* space() const { return space_; }
-  void set_space(BaseSpace* space) { space_ = space; }
+  SpaceBase* space() { return space_; }
+  const SpaceBase* space() const { return space_; }
+  void set_space(SpaceBase* space) { space_ = space; }
 
   bool is_large() const { return type_ == PageType::kLarge; }
 
@@ -56,11 +56,11 @@ class V8_EXPORT_PRIVATE BasePage {
 
  protected:
   enum class PageType { kNormal, kLarge };
-  BasePage(Heap*, BaseSpace*, PageType);
+  BasePage(Heap*, SpaceBase*, PageType);
 
  private:
   Heap* heap_;
-  BaseSpace* space_;
+  SpaceBase* space_;
   PageType type_;
 };
 
@@ -153,7 +153,7 @@ class V8_EXPORT_PRIVATE NormalPage final : public BasePage {
   }
 
  private:
-  NormalPage(Heap* heap, BaseSpace* space);
+  NormalPage(Heap* heap, SpaceBase* space);
   ~NormalPage();
 
   ObjectStartBitmap object_start_bitmap_;
@@ -190,7 +190,7 @@ class V8_EXPORT_PRIVATE LargePage final : public BasePage {
   }
 
  private:
-  LargePage(Heap* heap, BaseSpace* space, size_t);
+  LargePage(Heap* heap, SpaceBase* space, size_t);
   ~LargePage();
 
   size_t payload_size_;

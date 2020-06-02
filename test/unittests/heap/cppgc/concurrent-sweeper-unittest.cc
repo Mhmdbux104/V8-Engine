@@ -119,7 +119,7 @@ class ConcurrentSweeperTest : public testing::TestWithHeap {
     EXPECT_EQ(nullptr, backend->Lookup(reinterpret_cast<ConstAddress>(page)));
   }
 
-  bool FreeListContains(const BaseSpace* space,
+  bool FreeListContains(const SpaceBase* space,
                         const std::vector<void*>& objects) {
     const Heap* heap = Heap::From(GetHeap());
     const PageBackend* backend = heap->page_backend();
@@ -212,7 +212,7 @@ TEST_F(ConcurrentSweeperTest, DeferredFinalizationOfNormalPage) {
   std::set<BasePage*> pages;
   std::vector<void*> objects;
 
-  BaseSpace* space = nullptr;
+  SpaceBase* space = nullptr;
   for (size_t i = 0; i < kNumberOfObjects; ++i) {
     auto* object = MakeGarbageCollected<GCedType>(GetHeap());
     objects.push_back(object);

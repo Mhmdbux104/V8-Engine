@@ -14,30 +14,30 @@
 namespace cppgc {
 namespace internal {
 
-BaseSpace::BaseSpace(RawHeap* heap, size_t index, PageType type)
+SpaceBase::SpaceBase(RawHeap* heap, size_t index, PageType type)
     : heap_(heap), index_(index), type_(type) {}
 
-void BaseSpace::AddPage(BasePage* page) {
+void SpaceBase::AddPage(BasePage* page) {
   v8::base::LockGuard<v8::base::Mutex> lock(&pages_mutex_);
   DCHECK_EQ(pages_.cend(), std::find(pages_.cbegin(), pages_.cend(), page));
   pages_.push_back(page);
 }
 
-void BaseSpace::RemovePage(BasePage* page) {
+void SpaceBase::RemovePage(BasePage* page) {
   v8::base::LockGuard<v8::base::Mutex> lock(&pages_mutex_);
   auto it = std::find(pages_.cbegin(), pages_.cend(), page);
   DCHECK_NE(pages_.cend(), it);
   pages_.erase(it);
 }
 
-BaseSpace::Pages BaseSpace::RemoveAllPages() {
+SpaceBase::Pages SpaceBase::RemoveAllPages() {
   Pages pages = std::move(pages_);
   pages_.clear();
   return pages;
 }
 
 NormalPageSpace::NormalPageSpace(RawHeap* heap, size_t index)
-    : BaseSpace(heap, index, PageType::kNormal) {}
+    : SpaceBase(heap, index, PageType::kNormal) {}
 
 void NormalPageSpace::AddToFreeList(void* address, size_t size) {
   free_list_.Add({address, size});
@@ -55,7 +55,7 @@ void NormalPageSpace::ResetLinearAllocationBuffer() {
 }
 
 LargePageSpace::LargePageSpace(RawHeap* heap, size_t index)
-    : BaseSpace(heap, index, PageType::kLarge) {}
+    : SpaceBase(heap, index, PageType::kLarge) {}
 
 }  // namespace internal
 }  // namespace cppgc

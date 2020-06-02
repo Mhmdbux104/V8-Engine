@@ -58,28 +58,28 @@ TEST_F(PageTest, PredefinedSpaces) {
   RawHeap& heap = GetRawHeap();
   {
     auto* gced = MakeGarbageCollected<GCed<1>>(GetHeap());
-    BaseSpace* space = NormalPage::FromPayload(gced)->space();
+    SpaceBase* space = NormalPage::FromPayload(gced)->space();
     EXPECT_EQ(heap.Space(SpaceType::kNormal1), space);
     EXPECT_EQ(0u, space->index());
     EXPECT_FALSE(space->is_large());
   }
   {
     auto* gced = MakeGarbageCollected<GCed<32>>(GetHeap());
-    BaseSpace* space = NormalPage::FromPayload(gced)->space();
+    SpaceBase* space = NormalPage::FromPayload(gced)->space();
     EXPECT_EQ(heap.Space(SpaceType::kNormal2), space);
     EXPECT_EQ(1u, space->index());
     EXPECT_FALSE(space->is_large());
   }
   {
     auto* gced = MakeGarbageCollected<GCed<64>>(GetHeap());
-    BaseSpace* space = NormalPage::FromPayload(gced)->space();
+    SpaceBase* space = NormalPage::FromPayload(gced)->space();
     EXPECT_EQ(heap.Space(SpaceType::kNormal3), space);
     EXPECT_EQ(2u, space->index());
     EXPECT_FALSE(space->is_large());
   }
   {
     auto* gced = MakeGarbageCollected<GCed<128>>(GetHeap());
-    BaseSpace* space = NormalPage::FromPayload(gced)->space();
+    SpaceBase* space = NormalPage::FromPayload(gced)->space();
     EXPECT_EQ(heap.Space(SpaceType::kNormal4), space);
     EXPECT_EQ(3u, space->index());
     EXPECT_FALSE(space->is_large());
@@ -87,7 +87,7 @@ TEST_F(PageTest, PredefinedSpaces) {
   {
     auto* gced =
         MakeGarbageCollected<GCed<2 * kLargeObjectSizeThreshold>>(GetHeap());
-    BaseSpace* space = NormalPage::FromPayload(gced)->space();
+    SpaceBase* space = NormalPage::FromPayload(gced)->space();
     EXPECT_EQ(heap.Space(SpaceType::kLarge), space);
     EXPECT_EQ(4u, space->index());
     EXPECT_TRUE(space->is_large());
@@ -110,7 +110,7 @@ TEST_F(PageTest, NormalPageIndexing) {
   }
 
   const RawHeap& heap = GetRawHeap();
-  const BaseSpace* space = heap.Space(SpaceType::kNormal1);
+  const SpaceBase* space = heap.Space(SpaceType::kNormal1);
   EXPECT_EQ(kExpectedNumberOfPages, space->size());
 
   size_t page_n = 0;
@@ -135,7 +135,7 @@ TEST_F(PageTest, LargePageIndexing) {
   }
 
   const RawHeap& heap = GetRawHeap();
-  const BaseSpace* space = heap.Space(SpaceType::kLarge);
+  const SpaceBase* space = heap.Space(SpaceType::kLarge);
   EXPECT_EQ(kExpectedNumberOfPages, space->size());
 
   size_t page_n = 0;

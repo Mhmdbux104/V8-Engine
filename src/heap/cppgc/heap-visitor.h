@@ -26,7 +26,7 @@ class HeapVisitor {
     }
   }
 
-  void Traverse(BaseSpace* space) {
+  void Traverse(SpaceBase* space) {
     const bool is_stopped =
         space->is_large()
             ? VisitLargePageSpaceImpl(LargePageSpace::From(space))

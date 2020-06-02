@@ -94,7 +94,7 @@ TEST_F(SweeperTest, DontSweepMarkedNormalObject) {
   auto* object = MakeGarbageCollected<Type>(GetHeap());
   MarkObject(object);
   BasePage* page = BasePage::FromPayload(object);
-  BaseSpace* space = page->space();
+  SpaceBase* space = page->space();
 
   EXPECT_EQ(0u, g_destructor_callcount);
 
@@ -112,7 +112,7 @@ TEST_F(SweeperTest, SweepUnmarkedLargeObject) {
 
   auto* object = MakeGarbageCollected<Type>(GetHeap());
   BasePage* page = BasePage::FromPayload(object);
-  BaseSpace* space = page->space();
+  SpaceBase* space = page->space();
 
   EXPECT_EQ(0u, g_destructor_callcount);
 
@@ -131,7 +131,7 @@ TEST_F(SweeperTest, DontSweepMarkedLargeObject) {
   auto* object = MakeGarbageCollected<Type>(GetHeap());
   MarkObject(object);
   BasePage* page = BasePage::FromPayload(object);
-  BaseSpace* space = page->space();
+  SpaceBase* space = page->space();
 
   EXPECT_EQ(0u, g_destructor_callcount);
 

@@ -17,7 +17,7 @@ namespace cppgc {
 namespace internal {
 
 class Heap;
-class BaseSpace;
+class SpaceBase;
 
 // RawHeap is responsible for space management.
 class V8_EXPORT_PRIVATE RawHeap final {
@@ -43,7 +43,7 @@ class V8_EXPORT_PRIVATE RawHeap final {
   static constexpr size_t kNumberOfRegularSpaces =
       static_cast<size_t>(RegularSpaceType::kLarge) + 1;
 
-  using Spaces = std::vector<std::unique_ptr<BaseSpace>>;
+  using Spaces = std::vector<std::unique_ptr<SpaceBase>>;
   using iterator = Spaces::iterator;
   using const_iterator = Spaces::const_iterator;
 
@@ -61,19 +61,19 @@ class V8_EXPORT_PRIVATE RawHeap final {
 
   size_t size() const { return spaces_.size(); }
 
-  BaseSpace* Space(RegularSpaceType type) {
+  SpaceBase* Space(RegularSpaceType type) {
     const size_t index = static_cast<size_t>(type);
     DCHECK_GT(kNumberOfRegularSpaces, index);
     return Space(index);
   }
-  const BaseSpace* Space(RegularSpaceType space) const {
+  const SpaceBase* Space(RegularSpaceType space) const {
     return const_cast<RawHeap&>(*this).Space(space);
   }
 
-  BaseSpace* CustomSpace(CustomSpaceIndex space_index) {
+  SpaceBase* CustomSpace(CustomSpaceIndex space_index) {
     return Space(SpaceIndexForCustomSpace(space_index));
   }
-  const BaseSpace* CustomSpace(CustomSpaceIndex space_index) const {
+  const SpaceBase* CustomSpace(CustomSpaceIndex space_index) const {
     return const_cast<RawHeap&>(*this).CustomSpace(space_index);
   }
 
@@ -86,13 +86,13 @@ class V8_EXPORT_PRIVATE RawHeap final {
     return kNumberOfRegularSpaces + space_index.value;
   }
 
-  BaseSpace* Space(size_t space_index) {
+  SpaceBase* Space(size_t space_index) {
     DCHECK_GT(spaces_.size(), space_index);
-    BaseSpace* space = spaces_[space_index].get();
+    SpaceBase* space = spaces_[space_index].get();
     DCHECK(space);
     return space;
   }
-  const BaseSpace* Space(size_t space_index) const {
+  const SpaceBase* Space(size_t space_index) const {
     return const_cast<RawHeap&>(*this).Space(space_index);
   }
 
