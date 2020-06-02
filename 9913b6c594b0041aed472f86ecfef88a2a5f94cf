@@ -238,6 +238,30 @@
     },
     {
       "key": {
+        "uuid": "eac734dd_d6e78925",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-02T13:47:13Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand why splitting to StackState and MarkingType solves the issue, but it\u0027s not critical.",
+      "parentUuid": "a5bd05a4_dbcb1ac7",
+      "range": {
+        "startLine": 70,
+        "startChar": 10,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "9913b6c594b0041aed472f86ecfef88a2a5f94cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8ec8f7b_c127af67",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 6

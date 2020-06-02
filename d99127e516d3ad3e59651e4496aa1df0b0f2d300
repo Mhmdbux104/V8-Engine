@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "3b084096_90add756",
+        "filename": "src/heap/cppgc/write-barrier.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-02T13:47:13Z",
+      "side": 1,
+      "message": "I mean 1.\nWhen we will want to have cppgc and v8 push directly to each other\u0027s worklists (instead of going through the mutator thread) I suspect we will need to make changes to the views (we can discuss what kind of changes offline). I belive that having everything go through views now will make things simpler later.",
+      "parentUuid": "ccd9df0f_0489c1a4",
+      "range": {
+        "startLine": 29,
+        "startChar": 46,
+        "endLine": 29,
+        "endChar": 50
+      },
+      "revId": "d99127e516d3ad3e59651e4496aa1df0b0f2d300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a5c9c4f_0d677c9a",
         "filename": "src/heap/cppgc/write-barrier.cc",
         "patchSetId": 7
@@ -211,6 +235,30 @@
       "revId": "d99127e516d3ad3e59651e4496aa1df0b0f2d300",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca05c99b_aa0d4430",
+        "filename": "src/heap/cppgc/write-barrier.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-02T13:47:13Z",
+      "side": 1,
+      "message": "I think my concern was that we were getting the page of the slot (\"What happens if we write to a member *in* a large object\"), not the value. I guess I misread.",
+      "parentUuid": "88b2c90a_6404fec2",
+      "range": {
+        "startLine": 42,
+        "startChar": 35,
+        "endLine": 42,
+        "endChar": 46
+      },
+      "revId": "d99127e516d3ad3e59651e4496aa1df0b0f2d300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

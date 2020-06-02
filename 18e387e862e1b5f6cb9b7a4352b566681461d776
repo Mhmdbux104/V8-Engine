@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f21f9f9_cf2fcffe",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-02T13:47:13Z",
+      "side": 1,
+      "message": "When I implemented atomic marking my intended design was that Heap doesn\u0027t need to know whether we have atomic, incremental or concurrent marking. I don\u0027t think it should care about these (maybe the confusion was in the api; I kept the config as a parameter mostly for testing purposes, usual operations should automatically get the defaults based on chrome\u0027s runtime flags and only the stack state should really be passed to the marker (which is why I had a constructor for the config from stack state)). I think the same should apply to sweeping as well.\nWhy do you think Heap should hold MarkingType and SweepingType?",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 15
+      },
+      "revId": "18e387e862e1b5f6cb9b7a4352b566681461d776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
