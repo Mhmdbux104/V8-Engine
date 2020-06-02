@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3d106d6a_8d7e8e14",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-02T18:29:18Z",
+      "side": 1,
+      "message": "No, this comment is correct. On ia32, bit_cast\u003cfloat\u003e flips a bit. It\u0027s not the memcpy that flips the bit. On ia32 it\u0027s just not possible to return a signalling NaN because pushing the signalling NaN on the floating point stack to return the value already flips the bit.\n\nI changed the comment now, as you recommended in chat.",
+      "parentUuid": "8df817ef_0143f65c",
+      "range": {
+        "startLine": 317,
+        "startChar": 4,
+        "endLine": 317,
+        "endChar": 80
+      },
+      "revId": "7f02ca01c0f9c8ee96acc1a3df7925e854e2c7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62b74ae0_86cea3ec",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 4
@@ -60,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "1b53109e_5ee85e23",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-02T18:29:18Z",
+      "side": 1,
+      "message": "Actually I copied the code from BlockTypeImmediate. Also there, the kOptRef is needed at the moment. Even though I think this will change eventually, I keep it the same as kOptRef for now. We can fix both BlockTypeImmediate and RefNullImmediate later. This will also depend a bit on the final spec.",
+      "parentUuid": "3400daef_45fd2864",
+      "revId": "7f02ca01c0f9c8ee96acc1a3df7925e854e2c7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2c62156_7b11e0a8",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 4
@@ -77,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "c87dda98_774a9614",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-02T18:29:18Z",
+      "side": 1,
+      "message": "Done. I added a new `IsNullable()` function to ValueType which returns true for anyref, funcref, exnref, and optref.",
+      "parentUuid": "b2c62156_7b11e0a8",
+      "revId": "7f02ca01c0f9c8ee96acc1a3df7925e854e2c7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8690223d_165a3dae",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 4
@@ -91,6 +151,24 @@
       "revId": "7f02ca01c0f9c8ee96acc1a3df7925e854e2c7c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eec4a71_96450fe8",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-02T18:29:18Z",
+      "side": 1,
+      "message": "I added a comment. The full ValueType cannot be retrieved from a Wasm InitExpr. It\u0027s only possible for primitive types.",
+      "parentUuid": "8690223d_165a3dae",
+      "revId": "7f02ca01c0f9c8ee96acc1a3df7925e854e2c7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +195,30 @@
     },
     {
       "key": {
+        "uuid": "fc423aa4_fe9afc09",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-02T18:29:18Z",
+      "side": 1,
+      "message": "Actually this constant is meaningless, it was just ignored. I introduced a new constructor now.",
+      "parentUuid": "deb62910_f0f37d0f",
+      "range": {
+        "startLine": 89,
+        "startChar": 67,
+        "endLine": 89,
+        "endChar": 68
+      },
+      "revId": "7f02ca01c0f9c8ee96acc1a3df7925e854e2c7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc0cc99f_040f77e3",
         "filename": "test/common/wasm/wasm-macro-gen.h",
         "patchSetId": 4
@@ -137,6 +239,30 @@
       "revId": "7f02ca01c0f9c8ee96acc1a3df7925e854e2c7c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47352485_defab825",
+        "filename": "test/common/wasm/wasm-macro-gen.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-02T18:29:18Z",
+      "side": 1,
+      "message": "As above, I keep the RefNullImmediate similar to the BlockTypeImmediate for now. We can fix both together later.",
+      "parentUuid": "dc0cc99f_040f77e3",
+      "range": {
+        "startLine": 437,
+        "startChar": 16,
+        "endLine": 437,
+        "endChar": 29
+      },
+      "revId": "7f02ca01c0f9c8ee96acc1a3df7925e854e2c7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
