@@ -142,6 +142,30 @@
       "revId": "a6422a4c8b75ad2e770d3e67ab14b1b767f97ce2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "363c7b38_2621bd78",
+        "filename": "src/heap/cppgc/write-barrier.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-02T18:50:48Z",
+      "side": 1,
+      "message": "Since the not-fully-constucted worklist is drained concurrently, I guess the \"optimization\" doesn\u0027t bring us much.\n\nTo add to the measurement discussion: optimizations should be measured, bad corner cases should be fixed :) \n\nThis seems to be more of a bad corner case rather than optimization.\n\nTo make it concrete, here is a valid program that will OOM for a large N, even though the program has O(1) memory usage:\n\nclass GCed : public GarbageCollected\u003cGCed\u003e {\n public:\n  GCed() {\n    for (int i \u003d 0; i \u003c N; i++) some_existing_object \u003d this;\n  }\n};\n\nIf the example seems contrived, imagine some program that does multiple writes per an object, e.g. bubble sort or some user-written benchmark.\n\nSince CPPGC is aiming to be a general-purpose library, IMO it shouldn\u0027t have such corner cases even if they are rare. (We had a similar discussion about relying purely on safepoints for publishing in-construction objects, where the corner case is a program that never goes to a safepoint)",
+      "parentUuid": "63d44009_938e6852",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "a6422a4c8b75ad2e770d3e67ab14b1b767f97ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
