@@ -22,6 +22,30 @@
       "revId": "18e387e862e1b5f6cb9b7a4352b566681461d776",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9f3f375_d806092e",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-02T14:51:20Z",
+      "side": 1,
+      "message": "1) We don\u0027t have a way to query Chrome\u0027s or V8\u0027s runtime command line flags from cppgc. I think it would be great to avoid this extra customization point in cppgc and instead have it on the Blink side (as we have today).\n\n2) I think there is a benefit of having these configuration flags even in the public API. This will allow for better flexibility for the user, compared to GN or runtime parameters (which would anyway be a part of the public API).",
+      "parentUuid": "6f21f9f9_cf2fcffe",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 15
+      },
+      "revId": "18e387e862e1b5f6cb9b7a4352b566681461d776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
