@@ -2839,6 +2839,14 @@ ParserBase<Impl>::ParseAssignmentExpressionCoverGrammar() {
 
     impl()->CheckAssigningFunctionLiteralToProperty(expression, right);
 
+  } else {
+    expression_scope()->RecordPatternError(
+        Scanner::Location(lhs_beg_pos, end_position()),
+        MessageTemplate::kInvalidDestructuringTarget);
+  }
+
+  if (op == Token::ASSIGN || op == Token::ASSIGN_NULLISH ||
+      op == Token::ASSIGN_OR || op == Token::ASSIGN_AND) {
     // Check if the right hand side is a call to avoid inferring a
     // name if we're dealing with "a = function(){...}();"-like
     // expression.
@@ -2850,9 +2858,6 @@ ParserBase<Impl>::ParseAssignmentExpressionCoverGrammar() {
 
     impl()->SetFunctionNameFromIdentifierRef(right, expression);
   } else {
-    expression_scope()->RecordPatternError(
-        Scanner::Location(lhs_beg_pos, end_position()),
-        MessageTemplate::kInvalidDestructuringTarget);
     fni_.RemoveLastFunction();
   }
 
