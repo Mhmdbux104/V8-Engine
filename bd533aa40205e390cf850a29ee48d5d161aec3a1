@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "029a557f_ceb133c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-02T14:35:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dd16cd4_68774ead",
+      "revId": "bd533aa40205e390cf850a29ee48d5d161aec3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e112c1a_cc2747f5",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 11
@@ -57,6 +75,30 @@
       "revId": "bd533aa40205e390cf850a29ee48d5d161aec3a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9922d0b3_d521983b",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-02T14:35:27Z",
+      "side": 1,
+      "message": "Good idea.",
+      "parentUuid": "5e112c1a_cc2747f5",
+      "range": {
+        "startLine": 210,
+        "startChar": 12,
+        "endLine": 210,
+        "endChar": 37
+      },
+      "revId": "bd533aa40205e390cf850a29ee48d5d161aec3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -83,6 +125,30 @@
     },
     {
       "key": {
+        "uuid": "6fa4a237_554fa8e5",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-02T14:35:27Z",
+      "side": 1,
+      "message": "That would give a better intuition I guess, even though it\u0027s not completely true, since the Api also allows and is sometimes used to set flags independently of the command line. But I\u0027ll rename it nevertheless.",
+      "parentUuid": "ba94df5c_eb3cd865",
+      "range": {
+        "startLine": 56,
+        "startChar": 41,
+        "endLine": 56,
+        "endChar": 53
+      },
+      "revId": "bd533aa40205e390cf850a29ee48d5d161aec3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "409d80a0_0309304a",
         "filename": "src/flags/flags.cc",
         "patchSetId": 11
@@ -94,6 +160,24 @@
       "writtenOn": "2020-05-29T08:41:11Z",
       "side": 1,
       "message": "Shouldn\u0027t you be checking the value of {changed} here?",
+      "revId": "bd533aa40205e390cf850a29ee48d5d161aec3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ada16758_1a52c02f",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-02T14:35:27Z",
+      "side": 1,
+      "message": "There is an \"if (changed) {\" in line 207 that makes sure that {changed} is true here. But I just noticed I could simplify the code by moving the ShouldCheckFlagContradictions() to this if-statement too.",
+      "parentUuid": "409d80a0_0309304a",
       "revId": "bd533aa40205e390cf850a29ee48d5d161aec3a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -117,6 +201,24 @@
     },
     {
       "key": {
+        "uuid": "ccca2f41_d87c252c",
+        "filename": "test/mjsunit/ensure-growing-store-learns.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-02T14:35:27Z",
+      "side": 1,
+      "message": "No, I\u0027ll revert this.",
+      "parentUuid": "116d04fa_7fc2eeac",
+      "revId": "bd533aa40205e390cf850a29ee48d5d161aec3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0fab725_4ea4d084",
         "filename": "tools/testrunner/objects/testcase.py",
         "patchSetId": 11
@@ -128,6 +230,24 @@
       "writtenOn": "2020-05-29T10:18:17Z",
       "side": 1,
       "message": "nicely written! you can move these definitions up to make the main logic more readable, since it doesn\u0027t use any variable outside it\u0027s arguments (from the parent namespace)",
+      "revId": "bd533aa40205e390cf850a29ee48d5d161aec3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61fbdeb4_b0209afb",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-02T14:35:27Z",
+      "side": 1,
+      "message": "But has_flag uses all_flags. Can I still hoist it?",
+      "parentUuid": "c0fab725_4ea4d084",
       "revId": "bd533aa40205e390cf850a29ee48d5d161aec3a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -154,6 +274,30 @@
       "revId": "bd533aa40205e390cf850a29ee48d5d161aec3a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f31ac84_3034c267",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-02T14:35:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24e2efc1_1af34970",
+      "range": {
+        "startLine": 158,
+        "startChar": 13,
+        "endLine": 158,
+        "endChar": 14
+      },
+      "revId": "bd533aa40205e390cf850a29ee48d5d161aec3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
