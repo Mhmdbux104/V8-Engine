@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0477f745_e603bef1",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2503,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-02T10:36:01Z",
+      "side": 1,
+      "message": "I wonder if if could happen that dst \u003d\u003d lhs \u003d\u003d rhs. I guess this could happen with something like:\nlocal.get 0\nlocal.get 0\nlocal.get 1\nlocal.set 0\ni64x2.mul\n\nThat would load the same register onto the operand stack twice, then reset the local 0 such that the register is not used otherwise any more, then to the i64x2.mul.\n\nSo do we have to handle that case here?\n\nYou might be able to make it a bit simpler by first constructing the reglist that has the used cache registers plus dst, and then use this for all the checks:\n\nLiftoffRegList used_plus_dst \u003d cache_state()-\u003eused_registers | LiftoffRegList::ForRegs(dst);\nif (used_plus_dst.has(lhs) \u0026\u0026 ...)",
+      "revId": "17b90f74d699bc27059aa41cdce4ad4c51f01932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "505fa642_30c5c1e4",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2509,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-02T10:36:01Z",
+      "side": 1,
+      "message": "nit: do you think the parenthesis around the equality check add to the readability? If not, I vote for removing them, in order to make the code more \"canonical\".",
+      "revId": "17b90f74d699bc27059aa41cdce4ad4c51f01932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7678d570_036d6948",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2511,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-02T10:36:01Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "17b90f74d699bc27059aa41cdce4ad4c51f01932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
