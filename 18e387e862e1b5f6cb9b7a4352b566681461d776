@@ -46,6 +46,30 @@
       "revId": "18e387e862e1b5f6cb9b7a4352b566681461d776",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b054687_604126a3",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-02T15:10:54Z",
+      "side": 1,
+      "message": "Let\u0027s take this offline.",
+      "parentUuid": "b9f3f375_d806092e",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 15
+      },
+      "revId": "18e387e862e1b5f6cb9b7a4352b566681461d776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
