@@ -49,6 +49,59 @@ Handle<String> PrintFToOneByteString(Isolate* isolate, const char* format,
              : isolate->factory()->NewStringFromOneByte(name).ToHandleChecked();
 }
 
+MaybeHandle<JSObject> CreateFunctionTablesObject(
+    Handle<WasmInstanceObject> instance) {
+  Isolate* isolate = instance->GetIsolate();
+  auto tables = instance->tables();
+  if (tables.length() == 0) return MaybeHandle<JSObject>();
+
+  const char* table_label = "table%d";
+  Handle<JSObject> tables_obj = isolate->factory()->NewJSObjectWithNullProto();
+  for (int table_index = 0; table_index < tables.length(); ++table_index) {
+    auto func_table =
+        handle(WasmTableObject::cast(tables.get(table_index)), isolate);
+    if (func_table->type() != kWasmFuncRef) continue;
+
+    Handle<String> table_name;
+    if (!WasmInstanceObject::GetTableNameOrNull(isolate, instance, table_index)
+             .ToHandle(&table_name)) {
+      table_name =
+          PrintFToOneByteString<true>(isolate, table_label, table_index);
+    }
+
+    Handle<JSObject> func_table_obj =
+        isolate->factory()->NewJSObjectWithNullProto();
+    JSObject::AddProperty(isolate, tables_obj, table_name, func_table_obj,
+                          NONE);
+    for (int i = 0; i < func_table->current_length(); ++i) {
+      Handle<Object> func = WasmTableObject::Get(isolate, func_table, i);
+      if (func->IsNull(isolate)) continue;
+
+      Handle<String> functionName;
+      Handle<JSObject> func_obj =
+          isolate->factory()->NewJSObjectWithNullProto();
+
+      if (WasmExportedFunction::IsWasmExportedFunction(*func)) {
+        auto target_func = Handle<WasmExportedFunction>::cast(func);
+        auto target_instance = handle(target_func->instance(), isolate);
+        auto module = handle(target_instance->module_object(), isolate);
+        functionName = WasmModuleObject::GetFunctionName(
+            isolate, module, target_func->function_index());
+      } else if (WasmJSFunction::IsWasmJSFunction(*func) ||
+                 WasmCapiFunction::IsWasmCapiFunction(*func)) {
+        auto target_func = Handle<JSFunction>::cast(func);
+        functionName = JSFunction::GetName(target_func);
+        if (functionName->length() == 0) {
+          functionName = isolate->factory()->InternalizeUtf8String("anonymous");
+        }
+      }
+      JSObject::AddProperty(isolate, func_obj, functionName, func, NONE);
+      JSObject::AddDataElement(func_table_obj, i, func_obj, NONE);
+    }
+  }
+  return MaybeHandle<JSObject>(tables_obj);
+}
+
 Handle<Object> WasmValueToValueObject(Isolate* isolate, WasmValue value) {
   Handle<ByteArray> bytes;
   switch (value.type().kind()) {
@@ -342,6 +395,16 @@ Handle<JSObject> GetModuleScopeObject(Handle<WasmInstanceObject> instance) {
         kExternalUint8Array, memory_buffer, 0, memory_buffer->byte_length());
     JSObject::AddProperty(isolate, module_scope_object, name, uint8_array,
                           NONE);
+  }
+
+  MaybeHandle<JSObject> maybe_function_tables_obj =
+      CreateFunctionTablesObject(instance);
+  Handle<JSObject> function_tables_obj;
+  if (maybe_function_tables_obj.ToHandle(&function_tables_obj)) {
+    Handle<String> tables_name = isolate->factory()->InternalizeString(
+        StaticCharVector("function tables"));
+    JSObject::AddProperty(isolate, module_scope_object, tables_name,
+                          function_tables_obj, NONE);
   }
 
   auto& globals = instance->module()->globals;
