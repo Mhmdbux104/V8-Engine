@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9857caf5_79670f67",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2503,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-02T20:15:11Z",
+      "side": 1,
+      "message": "Yea this is tricky, I guess we have to handle that case, good suggestion!",
+      "parentUuid": "0477f745_e603bef1",
+      "revId": "17b90f74d699bc27059aa41cdce4ad4c51f01932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "505fa642_30c5c1e4",
         "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "5d7dbcb7_54f85f50",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2509,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-02T20:15:11Z",
+      "side": 1,
+      "message": "Since we\u0027re doing the used_plus_dst now, we no longer need this check.",
+      "parentUuid": "505fa642_30c5c1e4",
+      "revId": "17b90f74d699bc27059aa41cdce4ad4c51f01932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7678d570_036d6948",
         "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "17b90f74d699bc27059aa41cdce4ad4c51f01932",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2f65fee_de8dea18",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2511,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-02T20:15:11Z",
+      "side": 1,
+      "message": "Same.",
+      "parentUuid": "7678d570_036d6948",
+      "revId": "17b90f74d699bc27059aa41cdce4ad4c51f01932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
