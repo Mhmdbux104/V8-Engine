@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2c9f555_d53f4dde",
+        "filename": "src/heap/basic-memory-chunk.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-02T08:56:43Z",
+      "side": 1,
+      "message": "Can this move to ReadOnlyPage?",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eeb1317_65f690cf",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-02T08:56:43Z",
+      "side": 1,
+      "message": "Leftover debug print",
+      "range": {
+        "startLine": 560,
+        "startChar": 2,
+        "endLine": 560,
+        "endChar": 40
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed06b3f9_e92cc787",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-02T08:56:43Z",
+      "side": 1,
+      "message": "Let\u0027s change executable_memory to keep track of the base memory chunk or its address?",
+      "range": {
+        "startLine": 547,
+        "startChar": 36,
+        "endLine": 547,
+        "endChar": 61
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42436302_589cd2b2",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-02T08:56:43Z",
+      "side": 1,
+      "message": "BasicMemoryChunk",
+      "range": {
+        "startLine": 173,
+        "startChar": 24,
+        "endLine": 173,
+        "endChar": 28
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c0a7c4b_fda16529",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-02T08:56:43Z",
+      "side": 1,
+      "message": "\"Simple\" is not very descriptive (the same holds for \"Basic\" in BasicMemoryChunk).\n\nWdyt if we change this to SpaceBase and BasicMemoryChunk to MemoryChunkBase?\n\nAn alternative would be to keep this as Space and rename Space to SpaceWithAllocationObservers.",
+      "range": {
+        "startLine": 367,
+        "startChar": 24,
+        "endLine": 367,
+        "endChar": 35
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9979730_7569a384",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-02T08:56:43Z",
+      "side": 1,
+      "message": "Can this go to ReadOnlySpace now?",
+      "range": {
+        "startLine": 374,
+        "startChar": 2,
+        "endLine": 374,
+        "endChar": 54
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a26739c0_32d329de",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-02T08:56:43Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 402,
+        "startChar": 2,
+        "endLine": 402,
+        "endChar": 44
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2565b1f_42cf12bb",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-02T08:56:43Z",
+      "side": 1,
+      "message": "Shouldn\u0027t these go to the base class? (since it owns the fields).",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 442,
+        "endChar": 68
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "475236a1_3bca0215",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-02T08:56:43Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 469,
+        "startChar": 17,
+        "endLine": 469,
+        "endChar": 40
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c8b3428_7671c067",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-02T08:56:43Z",
+      "side": 1,
+      "message": "I think we can remove this now as only read-only shrink.",
+      "range": {
+        "startLine": 616,
+        "startChar": 9,
+        "endLine": 616,
+        "endChar": 33
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ccb4da1_278bf75c",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-02T08:56:43Z",
+      "side": 1,
+      "message": "BasicMemoryChunk? Since we don\u0027t know whether it is Page or ReadOnlyPage",
+      "range": {
+        "startLine": 110,
+        "startChar": 15,
+        "endLine": 110,
+        "endChar": 19
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abbf0244_d2f6a0a8",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-02T08:56:43Z",
+      "side": 1,
+      "message": "ReadOnlyPage?",
+      "range": {
+        "startLine": 113,
+        "startChar": 7,
+        "endLine": 113,
+        "endChar": 23
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c69a5ae7_f3164486",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-02T08:56:43Z",
+      "side": 1,
+      "message": "ReadOnlyPage",
+      "range": {
+        "startLine": 369,
+        "startChar": 8,
+        "endLine": 369,
+        "endChar": 24
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "521ac98f_2b55a885",
+        "filename": "test/mkgrokdump/mkgrokdump.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-02T08:56:43Z",
+      "side": 1,
+      "message": "Nit: we could avoid this duplication by making FirstPageAddress virtual (not sure if worthwhile though)",
+      "range": {
+        "startLine": 113,
+        "startChar": 33,
+        "endLine": 113,
+        "endChar": 49
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
