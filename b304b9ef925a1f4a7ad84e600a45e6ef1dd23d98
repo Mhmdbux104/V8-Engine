@@ -46,6 +46,30 @@
       "revId": "b304b9ef925a1f4a7ad84e600a45e6ef1dd23d98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2948ea31_d90c91fb",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-06-02T14:50:04Z",
+      "side": 1,
+      "message": "I was thinking more verifying that the encoding matches the input, but if there\u0027s no guarantees then there\u0027s no guarantees.",
+      "parentUuid": "7fe44f0e_3760e19a",
+      "range": {
+        "startLine": 1639,
+        "startChar": 0,
+        "endLine": 1642,
+        "endChar": 29
+      },
+      "revId": "b304b9ef925a1f4a7ad84e600a45e6ef1dd23d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
