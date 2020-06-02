@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "93192030_96cc794a",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-06-02T13:34:29Z",
+      "side": 1,
+      "message": "as discussed renamed this now to BaseSpace.",
+      "parentUuid": "f626860d_dac2eefd",
+      "range": {
+        "startLine": 367,
+        "startChar": 24,
+        "endLine": 367,
+        "endChar": 35
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9979730_7569a384",
         "filename": "src/heap/spaces.h",
         "patchSetId": 12
