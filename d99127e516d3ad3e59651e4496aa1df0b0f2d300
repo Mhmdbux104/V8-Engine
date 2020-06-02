@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "88b2c90a_6404fec2",
+        "filename": "src/heap/cppgc/write-barrier.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-02T08:18:24Z",
+      "side": 1,
+      "message": "Not sure why this always comes up :)\n- We only allow Member to sub classes of a type\n- We have a static_assert that forbids LO mixins during allocation.\n\nYou can explicitly add a sentence to GarbageCollectedMixin but the checks should already be enough.",
+      "parentUuid": "f4173208_b0c39f5e",
+      "range": {
+        "startLine": 42,
+        "startChar": 35,
+        "endLine": 42,
+        "endChar": 46
+      },
+      "revId": "d99127e516d3ad3e59651e4496aa1df0b0f2d300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be47a7d5_d0aa7eb4",
         "filename": "src/heap/cppgc/write-barrier.cc",
         "patchSetId": 7
@@ -460,6 +484,30 @@
       "side": 1,
       "message": "I assume so (this is a copy of the test from Blink).\nI think only Foo() will cause addresses to be different since GarbageCollectedMixing is already virtual (in Itanium ABI, not sure about windows).",
       "parentUuid": "0cd3a611_cef10cfd",
+      "range": {
+        "startLine": 260,
+        "startChar": 15,
+        "endLine": 260,
+        "endChar": 18
+      },
+      "revId": "d99127e516d3ad3e59651e4496aa1df0b0f2d300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7f9e093_fa438de0",
+        "filename": "test/unittests/heap/cppgc/write-barrier-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-02T08:18:24Z",
+      "side": 1,
+      "message": "IIRC, the intention was to have different addresses.\n\nNot sure why Bar() is there though as I think Foo() should be enough.",
+      "parentUuid": "2612c379_96e5cbbe",
       "range": {
         "startLine": 260,
         "startChar": 15,
