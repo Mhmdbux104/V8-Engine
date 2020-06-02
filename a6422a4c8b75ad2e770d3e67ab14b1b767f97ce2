@@ -22,6 +22,30 @@
       "revId": "a6422a4c8b75ad2e770d3e67ab14b1b767f97ce2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d620fe4c_7ceb75f5",
+        "filename": "src/heap/cppgc/write-barrier.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-02T16:21:55Z",
+      "side": 1,
+      "message": "We use the mark bit to bail out of tracing so we don\u0027t trace the same objects multiple times.\nWith the current implementation, with the object is marked, we don\u0027t push it to the marking worklist.\n\nIn theory we could push the same object multiple times to the not-fully-constructed worklist.\nI don\u0027t think that\u0027s very likely in practice because in-construction objects shouldn\u0027t yet be widely reachable.\nAlso note that popping from the not-fully-constructed worklist (in all cases other than atomic pause with heap pointers on stack) doesn\u0027t immediately traces them (these objects are traced only if they weren\u0027t marked before) so we might waste memory by having more segments in the worklist but we the extra work we do is rather minimal (try marking).",
+      "parentUuid": "9cce2267_93d661fb",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "a6422a4c8b75ad2e770d3e67ab14b1b767f97ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
