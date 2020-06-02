@@ -264,6 +264,14 @@
     RELAXED_WRITE_INT16_FIELD(*this, offset, value);  \
   }
 
+#define SYNCHRONIZED_INT16_ACCESSORS(holder, name, offset) \
+  int16_t holder::synchronized_##name() const {            \
+    return SYNCHRONIZED_READ_INT16_FIELD(*this, offset);   \
+  }                                                        \
+  void holder::synchronized_set_##name(int16_t value) {    \
+    SYNCHRONIZED_WRITE_INT16_FIELD(*this, offset, value);  \
+  }
+
 #define FIELD_ADDR(p, offset) ((p).ptr() + offset - kHeapObjectTag)
 
 #define ACQUIRE_READ_FIELD(p, offset) \
@@ -383,11 +391,20 @@
       reinterpret_cast<const base::Atomic8*>(FIELD_ADDR(p, offset))))
 
 #define RELAXED_READ_INT16_FIELD(p, offset) \
-  static_cast<int16_t>(base::Relaxed_Load(  \
+  static_cast<int16_t>(base::Acquire_Load(  \
+      reinterpret_cast<const base::Atomic16*>(FIELD_ADDR(p, offset))))
+
+#define SYNCHRONIZED_READ_INT16_FIELD(p, offset) \
+  static_cast<int16_t>(base::Acquire_Load(       \
       reinterpret_cast<const base::Atomic16*>(FIELD_ADDR(p, offset))))
 
 #define RELAXED_WRITE_INT16_FIELD(p, offset, value)             \
-  base::Relaxed_Store(                                          \
+  base::Release_Store(                                          \
+      reinterpret_cast<base::Atomic16*>(FIELD_ADDR(p, offset)), \
+      static_cast<base::Atomic16>(value));
+
+#define SYNCHRONIZED_WRITE_INT16_FIELD(p, offset, value)        \
+  base::Release_Store(                                          \
       reinterpret_cast<base::Atomic16*>(FIELD_ADDR(p, offset)), \
       static_cast<base::Atomic16>(value));
 

@@ -277,6 +277,11 @@ int TransitionArray::number_of_entries() const {
   return number_of_transitions();
 }
 
+// TODO(solanes): make it work for transition arrays
+int TransitionArray::synchronized_number_of_entries() const {
+  return number_of_transitions();
+}
+
 int TransitionArray::Capacity() {
   if (length() <= kFirstIndex) return 0;
   return (length() - kFirstIndex) / kEntrySize;
