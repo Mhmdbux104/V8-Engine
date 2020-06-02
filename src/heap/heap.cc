@@ -3240,6 +3240,7 @@ FixedArrayBase Heap::LeftTrimFixedArray(FixedArrayBase object,
   if (FLAG_enable_slow_asserts) {
     // Make sure the stack or other roots (e.g., Handles) don't contain pointers
     // to the original FixedArray (which is now the filler object).
+    SafepointScope scope(this);
     LeftTrimmerVerifierRootVisitor root_visitor(object);
     ReadOnlyRoots(this).Iterate(&root_visitor);
     IterateRoots(&root_visitor, {});
@@ -4206,6 +4207,7 @@ class VerifyReadOnlyPointersVisitor : public VerifyPointersVisitor {
 
 void Heap::Verify() {
   CHECK(HasBeenSetUp());
+  SafepointScope safepoint_scope(this);
   HandleScope scope(isolate());
 
   if (FLAG_local_heaps) {
@@ -4618,7 +4620,7 @@ void Heap::IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options) {
     isolate_->handle_scope_implementer()->Iterate(&left_trim_visitor);
     isolate_->handle_scope_implementer()->Iterate(v);
 
-    if (FLAG_local_heaps) {
+    if (FLAG_local_heaps && !options.contains(SkipRoot::kLocalHeaps)) {
       safepoint_->Iterate(&left_trim_visitor);
       safepoint_->Iterate(v);
       isolate_->persistent_handles_list()->Iterate(&left_trim_visitor);
