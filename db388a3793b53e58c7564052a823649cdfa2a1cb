@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d89b055d_e173fc06",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-02T19:50:54Z",
+      "side": 1,
+      "message": "Let\u0027s move all other constructors *except* for this one also to the header file. They look all simple enough that they might be inlineable in specific places. Even if not, the assembler shouldn\u0027t be included in too many places, so it\u0027s not a big price to pay.",
+      "revId": "db388a3793b53e58c7564052a823649cdfa2a1cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
