@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d51d99cb_b615c20b",
+        "filename": "src/heap/basic-memory-chunk.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-06-02T12:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2c9f555_d53f4dde",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0eeb1317_65f690cf",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 12
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d7e01d10_33654d9a",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-06-02T12:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eeb1317_65f690cf",
+      "range": {
+        "startLine": 560,
+        "startChar": 2,
+        "endLine": 560,
+        "endChar": 40
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed06b3f9_e92cc787",
         "filename": "src/heap/memory-allocator.cc",
         "patchSetId": 12
@@ -59,6 +107,30 @@
       "writtenOn": "2020-06-02T08:56:43Z",
       "side": 1,
       "message": "Let\u0027s change executable_memory to keep track of the base memory chunk or its address?",
+      "range": {
+        "startLine": 547,
+        "startChar": 36,
+        "endLine": 547,
+        "endChar": 61
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a54e7ff8_578fe9a6",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-06-02T12:10:02Z",
+      "side": 1,
+      "message": "If it\u0027s executable it must be an actual MemoryChunk and not just a BasicMemoryChunk.\n\nPushing BasicMemoryChunk down results in Heap::unprotected_memory_chunks_ becoming a std::unordered_set\u003cBasicMemoryChunk*\u003e, which then results in either more methods being pulled into BasicMemoryChunk or further downcasting in the Heap methods.",
+      "parentUuid": "ed06b3f9_e92cc787",
       "range": {
         "startLine": 547,
         "startChar": 36,
@@ -91,6 +163,30 @@
       "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5ebaf5b_08cdf2d2",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-06-02T12:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42436302_589cd2b2",
+      "range": {
+        "startLine": 173,
+        "startChar": 24,
+        "endLine": 173,
+        "endChar": 28
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "24c2b320_7fcfca2b",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-06-02T12:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9979730_7569a384",
+      "range": {
+        "startLine": 374,
+        "startChar": 2,
+        "endLine": 374,
+        "endChar": 54
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a26739c0_32d329de",
         "filename": "src/heap/spaces.h",
         "patchSetId": 12
@@ -160,6 +280,30 @@
       "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "139fa3f7_475c8dba",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-06-02T12:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a26739c0_32d329de",
+      "range": {
+        "startLine": 402,
+        "startChar": 2,
+        "endLine": 402,
+        "endChar": 44
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "22df0a7b_e04be290",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-06-02T12:10:02Z",
+      "side": 1,
+      "message": "Yeah probably makes sense. Currently SimpleSpace has no virtual methods except the destructor. I tried avoiding that that one as well but it caused issues where static_cast\u003cSpace*\u003e(simple_space) !\u003d simple_space. Since it has a vtable anyway I guess it doesn\u0027t matter if we put these methods in it.",
+      "parentUuid": "b2565b1f_42cf12bb",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 442,
+        "endChar": 68
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "475236a1_3bca0215",
         "filename": "src/heap/spaces.h",
         "patchSetId": 12
@@ -209,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "6b04e403_16b94eb9",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-06-02T12:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "475236a1_3bca0215",
+      "range": {
+        "startLine": 469,
+        "startChar": 17,
+        "endLine": 469,
+        "endChar": 40
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c8b3428_7671c067",
         "filename": "src/heap/spaces.h",
         "patchSetId": 12
@@ -220,6 +412,30 @@
       "writtenOn": "2020-06-02T08:56:43Z",
       "side": 1,
       "message": "I think we can remove this now as only read-only shrink.",
+      "range": {
+        "startLine": 616,
+        "startChar": 9,
+        "endLine": 616,
+        "endChar": 33
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78e43160_9a8c11b2",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-06-02T12:10:02Z",
+      "side": 1,
+      "message": "We still have immortal immovable objects in other spaces:\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/heap/paged-spaces.cc;l\u003d324;drc\u003dbbc8f787f07a583a9ef24af602f69c7a0f24c207?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F\n\nI guess the question is if we want to keep these immovable, do we need to shrink the pages?",
+      "parentUuid": "3c8b3428_7671c067",
       "range": {
         "startLine": 616,
         "startChar": 9,
@@ -255,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "e170fd4b_c5780e5d",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-06-02T12:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ccb4da1_278bf75c",
+      "range": {
+        "startLine": 110,
+        "startChar": 15,
+        "endLine": 110,
+        "endChar": 19
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abbf0244_d2f6a0a8",
         "filename": "src/snapshot/code-serializer.cc",
         "patchSetId": 12
@@ -275,6 +515,30 @@
       "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b43c1933_eb97f3da",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-06-02T12:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abbf0244_d2f6a0a8",
+      "range": {
+        "startLine": 113,
+        "startChar": 7,
+        "endLine": 113,
+        "endChar": 23
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -301,6 +565,30 @@
     },
     {
       "key": {
+        "uuid": "1240657e_f85c179b",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-06-02T12:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c69a5ae7_f3164486",
+      "range": {
+        "startLine": 369,
+        "startChar": 8,
+        "endLine": 369,
+        "endChar": 24
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "521ac98f_2b55a885",
         "filename": "test/mkgrokdump/mkgrokdump.cc",
         "patchSetId": 12
@@ -321,6 +609,30 @@
       "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60d097f2_00de124b",
+        "filename": "test/mkgrokdump/mkgrokdump.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-06-02T12:10:02Z",
+      "side": 1,
+      "message": "This isn\u0027t shipped, so we avoid the vtable increase as it currently is.\n\nI\u0027ve added FirstPageAddress to Space as well and then made DumpSpaceFirstPageAddress templated which avoids the duplication with the same effect. This new method also allows removing some casts from isolate.cc.",
+      "parentUuid": "521ac98f_2b55a885",
+      "range": {
+        "startLine": 113,
+        "startChar": 33,
+        "endLine": 113,
+        "endChar": 49
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
