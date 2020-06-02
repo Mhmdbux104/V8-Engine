@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "097dbe7c_4648f95e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-02T08:43:48Z",
+      "side": 1,
+      "message": "nit: \u0027CPP builtins\u0027",
+      "revId": "5cc91d8778a9218c161aa5e5f1ac5a818eb97426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "031904c9_9992cff0",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-02T08:43:48Z",
+      "side": 1,
+      "message": "Please add a second version of this ascii diagram for reversed args.",
+      "revId": "5cc91d8778a9218c161aa5e5f1ac5a818eb97426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e34b8222_34df8422",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1510,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-02T08:43:48Z",
+      "side": 1,
+      "message": "q: Where is the receiver with reversed args? Still at index 1? Or at `1 + arity`? [0] suggests it\u0027s still at 1, at which point I\u0027m confused why you now insert extra args at index 1 below.\n\nSo given that the order currently is\n\n receiver\n js args\n extra args\n\n; what should the reversed order be?\n\n receiver\n reversed extra args\n reversed js args\n\n?\n\n[0] https://source.chromium.org/chromium/chromium/src/+/master:v8/src/builtins/builtins-utils-inl.h;l\u003d23;drc\u003d201e5b09a6a0c6c69a5f99f16ef76b83f76874b5?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F",
+      "revId": "5cc91d8778a9218c161aa5e5f1ac5a818eb97426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18702bc7_c2f9a999",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1515,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-02T08:43:48Z",
+      "side": 1,
+      "message": "nit: please use this style to pass the final index and make it clearer what\u0027s going on:\n\n InsertInput(1, new_target)\n InsertInput(2, target)\n ...",
+      "revId": "5cc91d8778a9218c161aa5e5f1ac5a818eb97426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "964680a7_155035ae",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-02T08:43:48Z",
+      "side": 1,
+      "message": "For my understanding: the final state is that CPP builtins follow JS order and all other CEntry uses (\u003d runtime functions afaik) follow Default order?\n\nWhy not reverse runtime function args as well and get rid of the distinction? This looks like the right spot for runtime args: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/execution/arguments.h;l\u003d34;drc\u003d2a1a7bf2c540149c8e83655e5ab6ac15043aeb47?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F",
+      "revId": "5cc91d8778a9218c161aa5e5f1ac5a818eb97426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
