@@ -166,6 +166,30 @@
       "revId": "a6422a4c8b75ad2e770d3e67ab14b1b767f97ce2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7d4f4f5_f8f07ac2",
+        "filename": "src/heap/cppgc/write-barrier.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-02T18:58:13Z",
+      "side": 1,
+      "message": "Actually the not-fully-constructed worklist is *not* drained concurrently.\nOnly the main marking worklist and the write barrier worklist are drained concurrently.\nMarking not-fully-constructed objects uses the object-start-bitmap which is not thread-safe (to allow for a faster main allocation path which requires setting a bit in the bitmap).",
+      "parentUuid": "363c7b38_2621bd78",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "a6422a4c8b75ad2e770d3e67ab14b1b767f97ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
