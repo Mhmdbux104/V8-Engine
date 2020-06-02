@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3e2f301_70a1d610",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-02T07:43:01Z",
+      "side": 1,
+      "message": "I haven\u0027t seen this vector initialization style before, is it used anywhere else in V8? Please just stick to the standard\n\n for (...) parameters.push_back(value_iterator++);\n\n(with a reserve() call if you like) and remove the added iterator() ctor in deoptimizer.h.",
+      "revId": "03c25ce113e2e11bd81c1fc43c2c912895869c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
