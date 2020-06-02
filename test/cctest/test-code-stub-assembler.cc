@@ -15,6 +15,7 @@
 #include "src/debug/debug.h"
 #include "src/execution/isolate.h"
 #include "src/heap/heap-inl.h"
+#include "src/heap/safepoint.h"
 #include "src/numbers/hash-seed-inl.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/heap-number-inl.h"
@@ -1880,7 +1881,7 @@ TEST(AllocateJSObjectFromMap) {
       CHECK_EQ(result->elements(), *empty_fixed_array);
       CHECK(result->HasFastProperties());
 #ifdef VERIFY_HEAP
-      isolate->heap()->Verify();
+      isolate->heap()->VerifyInSafepoint();
 #endif
     }
   }
@@ -1901,7 +1902,7 @@ TEST(AllocateJSObjectFromMap) {
     CHECK_EQ(result->property_dictionary(), object->property_dictionary());
     CHECK(!result->HasFastProperties());
 #ifdef VERIFY_HEAP
-    isolate->heap()->Verify();
+    isolate->heap()->VerifyInSafepoint();
 #endif
   }
 }
@@ -3450,7 +3451,7 @@ TEST(SmallOrderedHashMapAllocate) {
     capacity = capacity << 1;
   }
 #ifdef VERIFY_HEAP
-  isolate->heap()->Verify();
+  isolate->heap()->VerifyInSafepoint();
 #endif
 }
 
@@ -3488,7 +3489,7 @@ TEST(SmallOrderedHashSetAllocate) {
     capacity = capacity << 1;
   }
 #ifdef VERIFY_HEAP
-  isolate->heap()->Verify();
+  isolate->heap()->VerifyInSafepoint();
 #endif
 }
 
