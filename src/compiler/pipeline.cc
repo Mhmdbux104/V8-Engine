@@ -214,7 +214,8 @@ class PipelineData {
                JSGraph* jsgraph, Schedule* schedule,
                SourcePositionTable* source_positions,
                NodeOriginTable* node_origins, JumpOptimizationInfo* jump_opt,
-               const AssemblerOptions& assembler_options)
+               const AssemblerOptions& assembler_options,
+               const std::vector<uint32_t>* profile_data)
       : isolate_(isolate),
         wasm_engine_(isolate_->wasm_engine()),
         allocator_(allocator),
@@ -235,7 +236,8 @@ class PipelineData {
                                         kRegisterAllocationZoneName),
         register_allocation_zone_(register_allocation_zone_scope_.zone()),
         jump_optimization_info_(jump_opt),
-        assembler_options_(assembler_options) {
+        assembler_options_(assembler_options),
+        profile_data_(profile_data) {
     if (jsgraph) {
       jsgraph_ = jsgraph;
       simplified_ = jsgraph->simplified();
@@ -527,6 +529,8 @@ class PipelineData {
     return roots_relative_addressing_enabled_;
   }
 
+  const std::vector<uint32_t>* profile_data() const { return profile_data_; }
+
   // RuntimeCallStats that is only available during job execution but not
   // finalization.
   // TODO(delphick): Currently even during execution this can be nullptr, due to
@@ -608,6 +612,7 @@ class PipelineData {
   size_t max_pushed_argument_count_ = 0;
 
   RuntimeCallStats* runtime_call_stats_ = nullptr;
+  const std::vector<uint32_t>* profile_data_ = nullptr;
 
   DISALLOW_COPY_AND_ASSIGN(PipelineData);
 };
@@ -1214,7 +1219,8 @@ class WasmHeapStubCompilationJob final : public OptimizedCompilationJob {
         graph_(graph),
         data_(&zone_stats_, &info_, isolate, wasm_engine->allocator(), graph_,
               nullptr, nullptr, source_positions,
-              new (zone_.get()) NodeOriginTable(graph_), nullptr, options),
+              new (zone_.get()) NodeOriginTable(graph_), nullptr, options,
+              nullptr),
         pipeline_(&data_),
         wasm_engine_(wasm_engine) {}
 
@@ -1692,7 +1698,7 @@ struct EffectControlLinearizationPhase {
       // 'floating' allocation regions.)
       Schedule* schedule = Scheduler::ComputeSchedule(
           temp_zone, data->graph(), Scheduler::kTempSchedule,
-          &data->info()->tick_counter());
+          &data->info()->tick_counter(), data->profile_data());
       TraceScheduleAndVerify(data->info(), data, schedule,
                              "effect linearization schedule");
 
@@ -1992,7 +1998,7 @@ struct ComputeSchedulePhase {
         temp_zone, data->graph(),
         data->info()->is_splitting_enabled() ? Scheduler::kSplitNodes
                                              : Scheduler::kNoFlags,
-        &data->info()->tick_counter());
+        &data->info()->tick_counter(), data->profile_data());
     data->set_schedule(schedule);
   }
 };
@@ -2289,9 +2295,9 @@ struct PrintGraphPhase {
       AccountingAllocator allocator;
       Schedule* schedule = data->schedule();
       if (schedule == nullptr) {
-        schedule = Scheduler::ComputeSchedule(temp_zone, data->graph(),
-                                              Scheduler::kNoFlags,
-                                              &info->tick_counter());
+        schedule = Scheduler::ComputeSchedule(
+            temp_zone, data->graph(), Scheduler::kNoFlags,
+            &info->tick_counter(), data->profile_data());
       }
 
       AllowHandleDereference allow_deref;
@@ -2602,7 +2608,8 @@ MaybeHandle<Code> Pipeline::GenerateCodeForCodeStub(
     Isolate* isolate, CallDescriptor* call_descriptor, Graph* graph,
     JSGraph* jsgraph, SourcePositionTable* source_positions, Code::Kind kind,
     const char* debug_name, int32_t builtin_index,
-    PoisoningMitigationLevel poisoning_level, const AssemblerOptions& options) {
+    PoisoningMitigationLevel poisoning_level, const AssemblerOptions& options,
+    const std::vector<uint32_t>* profile_data) {
   OptimizedCompilationInfo info(CStrVector(debug_name), graph->zone(), kind);
   info.set_builtin_index(builtin_index);
 
@@ -2619,7 +2626,8 @@ MaybeHandle<Code> Pipeline::GenerateCodeForCodeStub(
                                !FLAG_turbo_profiling;
   PipelineData data(&zone_stats, &info, isolate, isolate->allocator(), graph,
                     jsgraph, nullptr, source_positions, &node_origins,
-                    should_optimize_jumps ? &jump_opt : nullptr, options);
+                    should_optimize_jumps ? &jump_opt : nullptr, options,
+                    profile_data);
   PipelineJobScope scope(&data, isolate->counters()->runtime_call_stats());
   RuntimeCallTimerScope timer_scope(isolate,
                                     RuntimeCallCounterId::kOptimizeCode);
@@ -2673,7 +2681,8 @@ MaybeHandle<Code> Pipeline::GenerateCodeForCodeStub(
   PipelineData second_data(&zone_stats, &info, isolate, isolate->allocator(),
                            data.graph(), data.jsgraph(), data.schedule(),
                            data.source_positions(), data.node_origins(),
-                           data.jump_optimization_info(), options);
+                           data.jump_optimization_info(), options,
+                           profile_data);
   PipelineJobScope second_scope(&second_data,
                                 isolate->counters()->runtime_call_stats());
   second_data.set_verify_graph(FLAG_verify_csa);
@@ -2846,7 +2855,7 @@ MaybeHandle<Code> Pipeline::GenerateCodeForTesting(
   NodeOriginTable* node_positions = new (info->zone()) NodeOriginTable(graph);
   PipelineData data(&zone_stats, info, isolate, isolate->allocator(), graph,
                     nullptr, schedule, nullptr, node_positions, nullptr,
-                    options);
+                    options, nullptr);
   std::unique_ptr<PipelineStatistics> pipeline_statistics;
   if (FLAG_turbo_stats || FLAG_turbo_stats_nvp) {
     pipeline_statistics.reset(new PipelineStatistics(
