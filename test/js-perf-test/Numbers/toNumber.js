@@ -23,3 +23,10 @@ function NumberParseFloat() {
   Number.isNaN(parseFloat(A[2]))
 }
 createSuite('ParseFloat', 1000, NumberParseFloat, ()=>{});
+
+function NumberParseInt() {
+  Number.isNaN(parseInt(A[0]))
+  Number.isNaN(parseInt(A[1]))
+  Number.isNaN(parseInt(A[2]))
+}
+createSuite('ParseInt', 1000, NumberParseInt, ()=>{});
