@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "22ff5a81_5206cbe2",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-02T15:17:06Z",
+      "side": 1,
+      "message": "Keeping as MemoryChunk sgtm.",
+      "parentUuid": "a54e7ff8_578fe9a6",
+      "range": {
+        "startLine": 547,
+        "startChar": 36,
+        "endLine": 547,
+        "endChar": 61
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42436302_589cd2b2",
         "filename": "src/heap/read-only-spaces.cc",
         "patchSetId": 12
@@ -493,6 +517,30 @@
       "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cee0753b_9a7a6839",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-02T15:17:06Z",
+      "side": 1,
+      "message": "Thanks, we have to keep shrinking then to avoid memory regressions for tiny web pages.",
+      "parentUuid": "78e43160_9a8c11b2",
+      "range": {
+        "startLine": 616,
+        "startChar": 9,
+        "endLine": 616,
+        "endChar": 33
+      },
+      "revId": "349954b974517abb97d9cc0c27a2f2568e76d91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

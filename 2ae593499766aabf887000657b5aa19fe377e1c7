@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a726c099_fe2015f2",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-02T15:17:06Z",
+      "side": 1,
+      "message": "Let\u0027s inline this function at call sites?",
+      "range": {
+        "startLine": 337,
+        "startChar": 5,
+        "endLine": 337,
+        "endChar": 9
+      },
+      "revId": "2ae593499766aabf887000657b5aa19fe377e1c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43325f35_9ef4f25e",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-02T15:17:06Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 341,
+        "startChar": 2,
+        "endLine": 342,
+        "endChar": 50
+      },
+      "revId": "2ae593499766aabf887000657b5aa19fe377e1c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ad9eddd_084fa96a",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-02T15:17:06Z",
+      "side": 1,
+      "message": "Nit: this is not needed because the function always returns true. Let\u0027s change the function to return void?\n\nSidenote: I personally view CHECK as a release mode assertion that documents an important, maybe even security-critical, condition. For that reason I like to keep the actual production code outside CHECK. If the function could fail and return false, I\u0027d prefer:\nbool success \u003d EnsureSpaceForAllocation(...);\nCHECK(success);",
+      "range": {
+        "startLine": 425,
+        "startChar": 4,
+        "endLine": 425,
+        "endChar": 9
+      },
+      "revId": "2ae593499766aabf887000657b5aa19fe377e1c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53fb339e_f205d407",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-02T15:17:06Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 438,
+        "startChar": 2,
+        "endLine": 438,
+        "endChar": 7
+      },
+      "revId": "2ae593499766aabf887000657b5aa19fe377e1c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "417f0881_100c6136",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-02T15:17:06Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 514,
+        "startChar": 4,
+        "endLine": 514,
+        "endChar": 63
+      },
+      "revId": "2ae593499766aabf887000657b5aa19fe377e1c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
