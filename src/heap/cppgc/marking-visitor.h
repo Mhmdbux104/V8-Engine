@@ -30,8 +30,10 @@ class MarkingVisitor : public VisitorBase, public StackVisitor {
 
   void FlushWorklists();
 
-  void DynamicallyMarkAddress(ConstAddress);
   void ConservativelyMarkAddress(const BasePage*, ConstAddress);
+
+  void ConservativelyTraceMarkedObject(const HeapObjectHeader&);
+  void TraceMarkedObject(const HeapObjectHeader&);
 
   void AccountMarkedBytes(const HeapObjectHeader&);
   size_t marked_bytes() const { return marked_bytes_; }
@@ -52,6 +54,8 @@ class MarkingVisitor : public VisitorBase, public StackVisitor {
   void MarkHeader(HeapObjectHeader*, TraceDescriptor);
   bool MarkHeaderNoTracing(HeapObjectHeader*);
   void RegisterWeakCallback(WeakCallback, const void*) override;
+
+  void TraceConservatively(const HeapObjectHeader&);
 
   Marker* const marker_;
   Marker::MarkingWorklist::View marking_worklist_;
