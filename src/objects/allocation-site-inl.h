@@ -32,7 +32,6 @@ INT32_ACCESSORS(AllocationSite, pretenure_create_count,
 ACCESSORS(AllocationSite, dependent_code, DependentCode, kDependentCodeOffset)
 ACCESSORS_CHECKED(AllocationSite, weak_next, Object, kWeakNextOffset,
                   HasWeakNext())
-ACCESSORS(AllocationMemento, allocation_site, Object, kAllocationSiteOffset)
 
 JSObject AllocationSite::boilerplate() const {
   DCHECK(PointsToLiteral());
@@ -189,8 +188,8 @@ AllocationSite AllocationMemento::GetAllocationSite() const {
   return AllocationSite::cast(allocation_site());
 }
 
-Address AllocationMemento::GetAllocationSiteUnchecked() const {
-  return allocation_site().ptr();
+DEF_GETTER(AllocationMemento, GetAllocationSiteUnchecked, Address) {
+  return TaggedField<Object, kAllocationSiteOffset>::load(isolate, *this).ptr();
 }
 
 template <AllocationSiteUpdateMode update_or_check>

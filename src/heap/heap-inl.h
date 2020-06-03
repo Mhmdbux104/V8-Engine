@@ -561,7 +561,7 @@ void Heap::UpdateAllocationSite(Map map, HeapObject object,
   // Entering cached feedback is used in the parallel case. We are not allowed
   // to dereference the allocation site and rather have to postpone all checks
   // till actually merging the data.
-  Address key = memento_candidate.GetAllocationSiteUnchecked();
+  Address key = memento_candidate.GetAllocationSiteUnchecked(isolate());
   (*pretenuring_feedback)[AllocationSite::unchecked_cast(Object(key))]++;
 }
 

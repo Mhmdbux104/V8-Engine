@@ -165,11 +165,9 @@ class AllocationSite : public Struct {
 class AllocationMemento
     : public TorqueGeneratedAllocationMemento<AllocationMemento, Struct> {
  public:
-  DECL_ACCESSORS(allocation_site, Object)
-
   inline bool IsValid() const;
   inline AllocationSite GetAllocationSite() const;
-  inline Address GetAllocationSiteUnchecked() const;
+  DECL_GETTER(GetAllocationSiteUnchecked, Address)
 
   DECL_PRINTER(AllocationMemento)
 
