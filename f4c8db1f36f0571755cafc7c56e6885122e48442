@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c7070376_46e64276",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-06-03T15:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad9eb419_ee5df200",
+      "revId": "f4c8db1f36f0571755cafc7c56e6885122e48442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fbe50c0_602cc88c",
         "filename": "src/wasm/baseline/liftoff-assembler.cc",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-06-03T15:08:33Z",
       "side": 1,
       "message": "Since the {idx} is only used to get the actual slot, I think this would read nicer if we use iterators. Something like:\n\nfor (auto it \u003d cache_state_.stack_state.rbegin() - num_params, end \u003d cache_state_.stack_state.rend(); it !\u003d end; ++it) {\n  ...\n}",
+      "revId": "f4c8db1f36f0571755cafc7c56e6885122e48442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56f4a701_d3c4514e",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-06-03T15:23:56Z",
+      "side": 1,
+      "message": "It looks like SmallVector does not have an \"rbegin\" and \"rend\" yet. Is it worth adding it for this use case in your opinion?",
+      "parentUuid": "9fbe50c0_602cc88c",
       "revId": "f4c8db1f36f0571755cafc7c56e6885122e48442",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "f4c8db1f36f0571755cafc7c56e6885122e48442",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9070f4c6_cc652bba",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-06-03T15:23:56Z",
+      "side": 1,
+      "message": "I found the for loop a bit too cluttered and split it on purpose, but it\u0027s a matter of taste I guess. Done.",
+      "parentUuid": "c8e41774_cd1e87aa",
+      "revId": "f4c8db1f36f0571755cafc7c56e6885122e48442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
