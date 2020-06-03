@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7beaaf87_8523a8dd",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-03T11:06:51Z",
+      "side": 1,
+      "message": "Sure the only concern I have is the assumption that the correct result for all future Oddballs is Nan. But if we have a similar optimization elsewhere then 👍",
+      "parentUuid": "e5824240_9417583f",
+      "revId": "1e60550b4923daf9219bbc886a06adf4c958e425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "83e7768a_8d47c247",
         "filename": "src/builtins/number.tq",
         "patchSetId": 2
