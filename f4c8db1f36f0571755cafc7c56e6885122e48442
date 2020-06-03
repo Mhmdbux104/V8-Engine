@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "324538a9_ceec2426",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-03T15:35:28Z",
+      "side": 1,
+      "message": "Oh, no, in that case not. You could implement it via standard iterators (or just pointers) though, computed from begin and end of the SmallVector. What worries me a bit is all the integer casting, just for iterating a data structure without actually needing the index at any point.\n\nLeaving this to you. I can also give this a try in a follow-up CL.",
+      "parentUuid": "56f4a701_d3c4514e",
+      "revId": "f4c8db1f36f0571755cafc7c56e6885122e48442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8e41774_cd1e87aa",
         "filename": "src/wasm/baseline/liftoff-assembler.cc",
         "patchSetId": 1
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "I found the for loop a bit too cluttered and split it on purpose, but it\u0027s a matter of taste I guess. Done.",
       "parentUuid": "c8e41774_cd1e87aa",
+      "revId": "f4c8db1f36f0571755cafc7c56e6885122e48442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f719a3d7_cb7bb62d",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-03T15:35:28Z",
+      "side": 1,
+      "message": "Agreed, it\u0027s already quite cluttered. Thanks for doing it anyway, I think I still prefer it this way. Maybe it gets a bit better if switching away from the index, but maybe it gets even worse ;)",
+      "parentUuid": "9070f4c6_cc652bba",
       "revId": "f4c8db1f36f0571755cafc7c56e6885122e48442",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
