@@ -44,6 +44,9 @@ class TranslatedValue {
   // to get the value.
   Object GetRawValue() const;
 
+  // Convenience wrapper around GetRawValue (checked).
+  int GetSmiValue() const;
+
   // Getter for the value, takes care of materializing the subgraph
   // reachable from this value.
   Handle<Object> GetValue();
@@ -392,6 +395,8 @@ class TranslatedState {
   TranslatedValue* ResolveCapturedObject(TranslatedValue* slot);
   TranslatedValue* GetValueByObjectIndex(int object_index);
   Handle<Object> GetValueAndAdvance(TranslatedFrame* frame, int* value_index);
+  Handle<Object> GetFieldValueAndAdvance(TranslatedFrame* frame,
+                                         int* value_index);
 
   static uint32_t GetUInt32Slot(Address fp, int slot_index);
   static uint64_t GetUInt64Slot(Address fp, int slot_index);
@@ -773,7 +778,7 @@ class FrameDescription {
   intptr_t continuation_;
 
   // This must be at the end of the object as the object is allocated larger
-  // than it's definition indicate to extend this array.
+  // than its definition indicates to extend this array.
   intptr_t frame_content_[1];
 
   intptr_t* GetFrameSlotPointer(unsigned offset) {
