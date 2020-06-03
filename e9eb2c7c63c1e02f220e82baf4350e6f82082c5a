@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65240787_f65de1e1",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-03T17:16:08Z",
+      "side": 1,
+      "message": "Is it allocated object size or live object size?\nYou can still have allocated dead objects until sweeping is done.\n(I think in blink you can also have LABs but cppgc resets them at the start of the atomic pause)",
+      "range": {
+        "startLine": 44,
+        "startChar": 37,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "e9eb2c7c63c1e02f220e82baf4350e6f82082c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
