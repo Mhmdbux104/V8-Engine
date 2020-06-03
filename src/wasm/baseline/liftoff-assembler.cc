@@ -949,6 +949,15 @@ void LiftoffAssembler::MoveToReturnLocations(
   }
 }
 
+void LiftoffAssembler::CopyReturnValue(const FunctionSig* sig,
+                                       compiler::CallDescriptor* descriptor,
+                                       LiftoffRegister dst) {
+  StackTransferRecipe stack_transfers(this);
+  VarState* slots = cache_state_.stack_state.end() - sig->return_count();
+  VarState& slot = slots[0];
+  stack_transfers.LoadIntoRegister(dst, slot, slot.offset());
+}
+
 #ifdef ENABLE_SLOW_DCHECKS
 bool LiftoffAssembler::ValidateCacheState() const {
   uint32_t register_use_count[kAfterMaxLiftoffRegCode] = {0};
