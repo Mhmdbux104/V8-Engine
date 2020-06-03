@@ -46,6 +46,30 @@
       "revId": "e9eb2c7c63c1e02f220e82baf4350e6f82082c5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b00d8227_88f7ae93",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-03T17:35:25Z",
+      "side": 1,
+      "message": "In V8 we seem to refer to it as \"used size\" [1].\n\n[1] https://cs.chromium.org/chromium/src/v8/include/v8.h?q\u003dHeapStatistics\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d7586",
+      "parentUuid": "56724071_833294ff",
+      "range": {
+        "startLine": 44,
+        "startChar": 37,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "e9eb2c7c63c1e02f220e82baf4350e6f82082c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
