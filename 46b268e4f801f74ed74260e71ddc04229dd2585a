@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3f4284e0_632a5b9e",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-03T13:12:44Z",
+      "side": 1,
+      "message": "Done. I also restructured the code a bit to make it more uniform by always using the change_flag argument, and I renamed NotifyChange to CheckFlagChange.",
+      "parentUuid": "9225de85_371d598c",
+      "revId": "46b268e4f801f74ed74260e71ddc04229dd2585a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8171409f_2aa361ac",
         "filename": "test/mjsunit/ensure-growing-store-learns.js",
         "patchSetId": 17
@@ -113,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "0435509a_13df6c58",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-03T13:12:44Z",
+      "side": 1,
+      "message": "I added a comment in variants.py and a hint when d8 has an incompatible flag error.",
+      "parentUuid": "59953bc1_5fcb786e",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 30
+      },
+      "revId": "46b268e4f801f74ed74260e71ddc04229dd2585a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "16190103_7c79b353",
         "filename": "tools/testrunner/local/variants.py",
         "patchSetId": 17
@@ -133,6 +175,30 @@
       "revId": "46b268e4f801f74ed74260e71ddc04229dd2585a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fb75977_4659faa3",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-03T13:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16190103_7c79b353",
+      "range": {
+        "startLine": 43,
+        "startChar": 3,
+        "endLine": 43,
+        "endChar": 10
+      },
+      "revId": "46b268e4f801f74ed74260e71ddc04229dd2585a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +246,30 @@
       "revId": "46b268e4f801f74ed74260e71ddc04229dd2585a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3127f638_77d15bdc",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-03T13:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ac14a32_44e987fe",
+      "range": {
+        "startLine": 166,
+        "startChar": 44,
+        "endLine": 166,
+        "endChar": 76
+      },
+      "revId": "46b268e4f801f74ed74260e71ddc04229dd2585a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
