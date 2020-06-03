@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5338627c_a5dc1e83",
+        "filename": "test/mjsunit/random-bit-correlations.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-03T11:49:09Z",
+      "side": 0,
+      "message": "Is this now colliding with the random-seed from the test framework? But it seems the 20 was there to make this deterministic. Though it was rather deterministic-bit-correlations. Now it will be really random again... wonder if that test was maybe flaky when it was random?\n\nRegarding all the regression tests: I guess either folks were lazy and just copied over all flags from clusterfuzz without really checking if the random seed was important. And if it was, it\u0027s probably pointless pinning it, as those cases won\u0027t repro anymore over time. In both cases it\u0027s fine to remove it and still keep the tests as food for clusterfuzz.",
+      "range": {
+        "startLine": 5,
+        "startChar": 10,
+        "endLine": 5,
+        "endChar": 27
+      },
+      "revId": "98438d861955492c2f870273f629be809c6652bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

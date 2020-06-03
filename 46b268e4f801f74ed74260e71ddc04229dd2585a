@@ -16,6 +16,98 @@
       "revId": "46b268e4f801f74ed74260e71ddc04229dd2585a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8171409f_2aa361ac",
+        "filename": "test/mjsunit/ensure-growing-store-learns.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-03T11:49:09Z",
+      "side": 1,
+      "message": "Could you help me understand what\u0027s happening here? Do we need the flag and the flag negated? And do we need it in this order?",
+      "range": {
+        "startLine": 5,
+        "startChar": 84,
+        "endLine": 5,
+        "endChar": 114
+      },
+      "revId": "46b268e4f801f74ed74260e71ddc04229dd2585a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44a30828_6f6f8127",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-03T11:49:09Z",
+      "side": 1,
+      "message": "Could you maybe add a comment about how to maintain this? How do we know which flags are incompatible? Who will maintain this? Is it possible that this changes over time, e.g. that a flag needs to be removed?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 30
+      },
+      "revId": "46b268e4f801f74ed74260e71ddc04229dd2585a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16190103_7c79b353",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-03T11:49:09Z",
+      "side": 1,
+      "message": "nit: Could you alpha sort the keys?",
+      "range": {
+        "startLine": 43,
+        "startChar": 3,
+        "endLine": 43,
+        "endChar": 10
+      },
+      "revId": "46b268e4f801f74ed74260e71ddc04229dd2585a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15d41b97_91c69a34",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-03T11:49:09Z",
+      "side": 1,
+      "message": "nit: I feel like we could drop one of these loops since all flags seem to appear as [[\u0027--flag\u0027]]? Maybe simplify and just have one list of flags per variant? Not a list of lists. The variants config has the same legacy problem. Those lists of lists made sense at some point, but now they don\u0027t.",
+      "range": {
+        "startLine": 166,
+        "startChar": 44,
+        "endLine": 166,
+        "endChar": 76
+      },
+      "revId": "46b268e4f801f74ed74260e71ddc04229dd2585a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
