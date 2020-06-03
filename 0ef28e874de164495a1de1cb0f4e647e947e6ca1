@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "9e059f2d_3e1ddf26",
+        "filename": "src/heap/cppgc/marking-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-03T15:25:00Z",
+      "side": 1,
+      "message": "Indeed, that seems like a fundamental restriction. Thanks for trying!",
+      "parentUuid": "6216cc57_35ca62ae",
+      "range": {
+        "startLine": 46,
+        "startChar": 39,
+        "endLine": 46,
+        "endChar": 67
+      },
+      "revId": "0ef28e874de164495a1de1cb0f4e647e947e6ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d4caed91_3e6c62e2",
         "filename": "src/heap/cppgc/marking-visitor.cc",
         "patchSetId": 6
