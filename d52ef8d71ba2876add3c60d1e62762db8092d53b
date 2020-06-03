@@ -16,6 +16,24 @@
       "revId": "d52ef8d71ba2876add3c60d1e62762db8092d53b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "084e4c95_8f086bc5",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-03T11:14:09Z",
+      "side": 1,
+      "message": "I added a trace event to all streaming API functions. I moved this events to the WasmStreaming class now though.",
+      "parentUuid": "476f7797_39402a42",
+      "revId": "d52ef8d71ba2876add3c60d1e62762db8092d53b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
