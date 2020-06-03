@@ -99,6 +99,30 @@
       "revId": "1e60550b4923daf9219bbc886a06adf4c958e425",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69c3b778_58c7cb7f",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-03T11:10:04Z",
+      "side": 1,
+      "message": "We could add a test enumerating all JavaScript-accessible Oddballs, convert them to string, and check that this function returns NaN.",
+      "parentUuid": "cc649c72_456f9fcc",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 0
+      },
+      "revId": "1e60550b4923daf9219bbc886a06adf4c958e425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
