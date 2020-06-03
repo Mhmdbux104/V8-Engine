@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bce9a008_c0cab91f",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-06-03T18:07:15Z",
+      "side": 1,
+      "message": "Why xmm0?",
+      "revId": "b13a9c791455bf70a7649ad485414d7f034624f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
