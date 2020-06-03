@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "87c7a8f4_15593485",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2020-06-03T14:04:57Z",
+      "side": 1,
+      "message": "Thanks for noticing this nit. I will rebase this CL.",
+      "parentUuid": "0fbd5dc7_0eac6998",
+      "range": {
+        "startLine": 748,
+        "startChar": 4,
+        "endLine": 748,
+        "endChar": 44
+      },
+      "revId": "92ca74d43342bacd37dbd550145c05303363c56a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70eb3c75_f31ddcd8",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b6244cd2_594086a1",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2020-06-03T14:04:57Z",
+      "side": 1,
+      "message": "I noticed that the implementation of S8x16Shuffle on ia32 is quite different from that on x64. On ia32, the masks (4 uint32_t integers) are pushed onto the stack firstly with 4 push instructions and are then consumed by a Pshufb instruction. When porting it to Liftoff, I selected the mov + pinsrd loop for saving some CPU cycles by replacing the stack-based approach with a register-based one, though at the cost of code size.\n\nAfter reconsidering your question, I tried to compare the performance of both methods by evaluating the latency of the instructions and conducting experiments on micro-bench. The result indicates that no obvious gain was brought by the register-based method. So I finally decided to implement it with the stack method, which generates less instructions.",
+      "parentUuid": "70eb3c75_f31ddcd8",
+      "range": {
+        "startLine": 2216,
+        "startChar": 2,
+        "endLine": 2220,
+        "endChar": 3
+      },
+      "revId": "92ca74d43342bacd37dbd550145c05303363c56a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b1649af_27b7ce56",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2020-06-01T16:53:26Z",
       "side": 1,
       "message": "Can we create a Por that delegates to vpor or por? This makes it a bit more consistent with the rest of the assembler functions here, like Pshufb.",
+      "range": {
+        "startLine": 2226,
+        "startChar": 2,
+        "endLine": 2226,
+        "endChar": 5
+      },
+      "revId": "92ca74d43342bacd37dbd550145c05303363c56a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc43c175_b2bf4cb3",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2226,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2020-06-03T14:04:57Z",
+      "side": 1,
+      "message": "Thanks for your suggestion. It would be better to be consistent with other functions.",
+      "parentUuid": "6b1649af_27b7ce56",
       "range": {
         "startLine": 2226,
         "startChar": 2,
