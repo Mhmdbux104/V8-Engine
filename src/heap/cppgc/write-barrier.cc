@@ -25,9 +25,6 @@ void MarkValue(const BasePage* page, Marker* marker, const void* value) {
   DCHECK(marker);
 
   if (V8_UNLIKELY(MutatorThreadMarkingVisitor::IsInConstruction(header))) {
-    // It is assumed that objects on not_fully_constructed_worklist_ are not
-    // marked.
-    header.Unmark();
     Marker::NotFullyConstructedWorklist::View not_fully_constructed_worklist(
         marker->not_fully_constructed_worklist(), Marker::kMutatorThreadId);
     not_fully_constructed_worklist.Push(header.Payload());
