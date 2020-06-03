@@ -22,6 +22,30 @@
       "revId": "629ae809ccd9c3f8e08c9dff37da435069bfe854",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d120c931_8b8616ea",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-03T12:50:14Z",
+      "side": 1,
+      "message": "My original idea was to just have the DCHECK, and remove the kRefNullConst case below. However, I was not able to remove the kRefNullConst case without introducing a default case, so I left it. With that the DCHECK did not make so much sense anymore. I removed it now again.",
+      "parentUuid": "1d416db5_2776bad0",
+      "range": {
+        "startLine": 111,
+        "startChar": 52,
+        "endLine": 111,
+        "endChar": 65
+      },
+      "revId": "629ae809ccd9c3f8e08c9dff37da435069bfe854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
