@@ -22,6 +22,30 @@
       "revId": "5fc80685f5d6ca4ef518122abba684da56ed2799",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1174c83f_5368db70",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 4706,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-03T13:45:13Z",
+      "side": 1,
+      "message": "Yeah, we do get the :external_config through :cppgc, so code itself is fine. Will upload a fix.",
+      "parentUuid": "9916a97e_c69e61c5",
+      "range": {
+        "startLine": 4706,
+        "startChar": 67,
+        "endLine": 4706,
+        "endChar": 71
+      },
+      "revId": "5fc80685f5d6ca4ef518122abba684da56ed2799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
