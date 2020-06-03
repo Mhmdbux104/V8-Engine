@@ -2429,6 +2429,11 @@ int TranslatedValue::object_index() const {
 Object TranslatedValue::GetRawValue() const {
   // If we have a value, return it.
   if (materialization_state() == kFinished) {
+    int smi;
+    if (storage_->IsHeapNumber() &&
+        DoubleToSmiInteger(storage_->Number(), &smi)) {
+      return Smi::FromInt(smi);
+    }
     return *storage_;
   }
 
@@ -2471,6 +2476,22 @@ Object TranslatedValue::GetRawValue() const {
       }
     }
 
+    case kFloat: {
+      int smi;
+      if (DoubleToSmiInteger(float_value().get_scalar(), &smi)) {
+        return Smi::FromInt(smi);
+      }
+      break;
+    }
+
+    case kDouble: {
+      int smi;
+      if (DoubleToSmiInteger(double_value().get_scalar(), &smi)) {
+        return Smi::FromInt(smi);
+      }
+      break;
+    }
+
     default:
       break;
   }
@@ -2482,13 +2503,21 @@ Object TranslatedValue::GetRawValue() const {
 
 void TranslatedValue::set_initialized_storage(Handle<Object> storage) {
   DCHECK_EQ(kUninitialized, materialization_state());
+  CHECK(!storage->IsSmi());
   storage_ = storage;
   materialization_state_ = kFinished;
 }
 
 Handle<Object> TranslatedValue::GetValue() {
   // If we already have a value, then get it.
-  if (materialization_state() == kFinished) return storage_;
+  if (materialization_state() == kFinished) {
+    int smi;
+    if (storage_->IsHeapNumber() &&
+        DoubleToSmiInteger(storage_->Number(), &smi)) {
+      return handle(Smi::FromInt(smi), isolate());
+    }
+    return storage_;
+  }
 
   // Otherwise we have to materialize.
   switch (kind()) {
@@ -2500,6 +2529,11 @@ Handle<Object> TranslatedValue::GetValue() {
     case TranslatedValue::kFloat:
     case TranslatedValue::kDouble: {
       MaterializeSimple();
+      int smi;
+      if (storage_->IsHeapNumber() &&
+          DoubleToSmiInteger(storage_->Number(), &smi)) {
+        return handle(Smi::FromInt(smi), isolate());
+      }
       return storage_;
     }
 
@@ -2522,13 +2556,9 @@ Handle<Object> TranslatedValue::GetValue() {
       return container_->InitializeObjectAt(this);
     }
 
-    case TranslatedValue::kInvalid:
-      FATAL("unexpected case");
-      return Handle<Object>::null();
+    default:
+      UNREACHABLE();
   }
-
-  FATAL("internal error: value missing");
-  return Handle<Object>::null();
 }
 
 void TranslatedValue::MaterializeSimple() {
@@ -2536,6 +2566,11 @@ void TranslatedValue::MaterializeSimple() {
   if (materialization_state() == kFinished) return;
 
   Object raw_value = GetRawValue();
+  if (raw_value.IsSmi()) {
+    set_initialized_storage(
+        isolate()->factory()->NewHeapNumber(Smi::cast(raw_value).value()));
+    return;
+  }
   if (raw_value != ReadOnlyRoots(isolate()).arguments_marker()) {
     // We can get the value without allocation, just return it here.
     set_initialized_storage(Handle<Object>(raw_value, isolate()));
@@ -2635,7 +2670,7 @@ Float64 TranslatedState::GetDoubleSlot(Address fp, int slot_offset) {
 }
 
 void TranslatedValue::Handlify() {
-  if (kind() == kTagged) {
+  if (kind() == kTagged && raw_literal().IsHeapObject()) {
     set_initialized_storage(Handle<Object>(raw_literal(), isolate()));
     raw_literal_ = Object();
   }
@@ -3544,7 +3579,8 @@ namespace {
 enum DoubleStorageKind : uint8_t {
   kStoreTagged,
   kStoreUnboxedDouble,
-  kStoreMutableHeapNumber,
+  kStoreHeapObject,
+  kStoreSmi
 };
 
 }  // namespace
@@ -3720,12 +3756,14 @@ void TranslatedState::EnsurePropertiesAllocatedAndMarked(
   Handle<DescriptorArray> descriptors(map->instance_descriptors(), isolate());
   for (InternalIndex i : map->IterateOwnDescriptors()) {
     FieldIndex index = FieldIndex::ForDescriptor(*map, i);
-    if (descriptors->GetDetails(i).representation().IsDouble() &&
-        !index.is_inobject()) {
+    Representation representation = descriptors->GetDetails(i).representation();
+    if (!index.is_inobject() && !representation.IsTagged()) {
+      CHECK(!representation.IsNone());
       CHECK(!map->IsUnboxedDoubleField(index));
       int outobject_index = index.outobject_array_index();
       int array_index = outobject_index * kTaggedSize;
-      object_storage->set(array_index, kStoreMutableHeapNumber);
+      object_storage->set(
+          array_index, representation.IsSmi() ? kStoreSmi : kStoreHeapObject);
     }
   }
 }
@@ -3754,17 +3792,29 @@ void TranslatedState::EnsureJSObjectAllocated(TranslatedValue* slot,
   // Set markers for the double properties.
   for (InternalIndex i : map->IterateOwnDescriptors()) {
     FieldIndex index = FieldIndex::ForDescriptor(*map, i);
-    if (descriptors->GetDetails(i).representation().IsDouble() &&
-        index.is_inobject()) {
+    Representation representation = descriptors->GetDetails(i).representation();
+    if (index.is_inobject() && !representation.IsTagged()) {
       CHECK_GE(index.index(), FixedArray::kHeaderSize / kTaggedSize);
       int array_index = index.index() * kTaggedSize - FixedArray::kHeaderSize;
-      uint8_t marker = map->IsUnboxedDoubleField(index)
-                           ? kStoreUnboxedDouble
-                           : kStoreMutableHeapNumber;
+      uint8_t marker =
+          map->IsUnboxedDoubleField(index)
+              ? kStoreUnboxedDouble
+              : (representation.IsSmi() ? kStoreSmi : kStoreHeapObject);
       object_storage->set(array_index, marker);
     }
   }
   slot->set_storage(object_storage);
+}
+
+Handle<Object> TranslatedState::GetFieldValueAndAdvance(TranslatedFrame* frame,
+                                                        int* value_index) {
+  TranslatedValue* slot = frame->ValueAt(*value_index);
+  SkipSlots(1, frame, value_index);
+  if (slot->kind() == TranslatedValue::kDuplicatedObject) {
+    slot = ResolveCapturedObject(slot);
+  }
+  CHECK_NE(TranslatedValue::kUninitialized, slot->materialization_state());
+  return slot->GetStorage();
 }
 
 Handle<Object> TranslatedState::GetValueAndAdvance(TranslatedFrame* frame,
@@ -3775,7 +3825,7 @@ Handle<Object> TranslatedState::GetValueAndAdvance(TranslatedFrame* frame,
     slot = ResolveCapturedObject(slot);
   }
   CHECK_NE(TranslatedValue::kUninitialized, slot->materialization_state());
-  return slot->GetStorage();
+  return slot->GetValue();
 }
 
 void TranslatedState::InitializeJSObjectAt(
@@ -3804,7 +3854,7 @@ void TranslatedState::InitializeJSObjectAt(
   DCHECK_EQ(kTaggedSize, JSObject::kPropertiesOrHashOffset);
   for (int i = 2; i < slot->GetChildrenCount(); i++) {
     // Initialize and extract the value from its slot.
-    Handle<Object> field_value = GetValueAndAdvance(frame, value_index);
+    Handle<Object> field_value = GetFieldValueAndAdvance(frame, value_index);
 
     // Read out the marker and ensure the field is consistent with
     // what the markers in the storage say (note that all heap numbers
@@ -3820,12 +3870,26 @@ void TranslatedState::InitializeJSObjectAt(
         double_field_value = HeapNumber::cast(*field_value).value();
       }
       object_storage->WriteField<double>(offset, double_field_value);
-    } else if (marker == kStoreMutableHeapNumber) {
-      CHECK(field_value->IsHeapNumber());
+    } else if (marker == kStoreHeapObject) {
+      CHECK(field_value->IsHeapObject());
+      WRITE_FIELD(*object_storage, offset, *field_value);
+      WRITE_BARRIER(*object_storage, offset, *field_value);
+    } else if (marker == kStoreSmi) {
+      int smi;
+      if (field_value->IsHeapNumber() &&
+          DoubleToSmiInteger(field_value->Number(), &smi)) {
+        field_value = handle(Smi::FromInt(smi), isolate());
+      }
+      CHECK(field_value->IsSmi());
       WRITE_FIELD(*object_storage, offset, *field_value);
       WRITE_BARRIER(*object_storage, offset, *field_value);
     } else {
       CHECK_EQ(kStoreTagged, marker);
+      int smi;
+      if (field_value->IsHeapNumber() &&
+          DoubleToSmiInteger(field_value->Number(), &smi)) {
+        field_value = handle(Smi::FromInt(smi), isolate());
+      }
       WRITE_FIELD(*object_storage, offset, *field_value);
       WRITE_BARRIER(*object_storage, offset, *field_value);
     }
@@ -3842,7 +3906,8 @@ void TranslatedState::InitializeObjectWithTaggedFieldsAt(
   if (*object_storage == ReadOnlyRoots(isolate()).empty_fixed_array()) {
     CHECK_EQ(2, slot->GetChildrenCount());
     Handle<Object> length_value = GetValueAndAdvance(frame, value_index);
-    CHECK_EQ(*length_value, Smi::FromInt(0));
+    CHECK(length_value->IsNumber());
+    CHECK_EQ(length_value->Number(), 0);
     return;
   }
 
@@ -3851,13 +3916,22 @@ void TranslatedState::InitializeObjectWithTaggedFieldsAt(
 
   // Write the fields to the object.
   for (int i = 1; i < slot->GetChildrenCount(); i++) {
-    Handle<Object> field_value = GetValueAndAdvance(frame, value_index);
+    Handle<Object> field_value = GetFieldValueAndAdvance(frame, value_index);
     int offset = i * kTaggedSize;
     uint8_t marker = object_storage->ReadField<uint8_t>(offset);
-    if (i > 1 && marker == kStoreMutableHeapNumber) {
-      CHECK(field_value->IsHeapNumber());
+    if (i > 1 && marker == kStoreHeapObject) {
+      CHECK(field_value->IsHeapObject());
+    } else if (marker == kStoreSmi) {
+      int smi;
+      if (field_value->IsHeapNumber() &&
+          DoubleToSmiInteger(field_value->Number(), &smi)) {
+        field_value = handle(Smi::FromInt(smi), isolate());
+      }
+      CHECK(field_value->IsSmi());
+    } else if (marker == kStoreTagged) {
+      // Nothing to do.
     } else {
-      CHECK(marker == kStoreTagged || i == 1);
+      CHECK_EQ(i, 1);
     }
 
     WRITE_FIELD(*object_storage, offset, *field_value);
