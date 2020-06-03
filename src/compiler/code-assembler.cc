@@ -1615,6 +1615,7 @@ ScopedExceptionHandler::~ScopedExceptionHandler() {
 
 }  // namespace compiler
 
+// Testing.
 Address CheckObjectType(Address raw_value, Address raw_type,
                         Address raw_location) {
 #ifdef DEBUG
