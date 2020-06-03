@@ -70,6 +70,30 @@
       "revId": "98438d861955492c2f870273f629be809c6652bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8c91a55_7cfe62a6",
+        "filename": "test/mjsunit/random-bit-correlations.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-03T13:52:45Z",
+      "side": 0,
+      "message": "Thanks, btw, when you say there was a flaky failure, you mean something that could get fixed? Or a false positive? Could you file a bug for it if there\u0027s something worth fixing?",
+      "parentUuid": "aec0cc6b_125d53b9",
+      "range": {
+        "startLine": 5,
+        "startChar": 10,
+        "endLine": 5,
+        "endChar": 27
+      },
+      "revId": "98438d861955492c2f870273f629be809c6652bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

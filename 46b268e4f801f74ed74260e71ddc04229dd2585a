@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "36714d67_8a4b29e5",
+        "filename": "test/mjsunit/ensure-growing-store-learns.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-03T13:52:45Z",
+      "side": 1,
+      "message": "Thanks. Could you add this text as comment?",
+      "parentUuid": "63e4cfd3_13ab3744",
+      "range": {
+        "startLine": 5,
+        "startChar": 84,
+        "endLine": 5,
+        "endChar": 114
+      },
+      "revId": "46b268e4f801f74ed74260e71ddc04229dd2585a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44a30828_6f6f8127",
         "filename": "tools/testrunner/local/variants.py",
         "patchSetId": 17
@@ -152,6 +176,30 @@
       "revId": "46b268e4f801f74ed74260e71ddc04229dd2585a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb17c8ad_19b5ea65",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-03T13:52:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0435509a_13df6c58",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 30
+      },
+      "revId": "46b268e4f801f74ed74260e71ddc04229dd2585a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
