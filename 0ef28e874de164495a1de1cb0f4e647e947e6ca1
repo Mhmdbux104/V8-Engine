@@ -118,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "fdf7c158_beddc212",
+        "filename": "src/heap/cppgc/marking-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-03T15:14:51Z",
+      "side": 1,
+      "message": "I used atomic accessors as we can process the previously_not_fully_constructed_worklist_ concurrently; I don\u0027t see anything that would prevent us from doing that.",
+      "parentUuid": "a24e0120_6cfc0c15",
+      "range": {
+        "startLine": 125,
+        "startChar": 64,
+        "endLine": 125,
+        "endChar": 71
+      },
+      "revId": "0ef28e874de164495a1de1cb0f4e647e947e6ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e1d90821_80c358d0",
         "filename": "src/heap/cppgc/marking-visitor.cc",
         "patchSetId": 6
