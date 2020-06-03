@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "000359df_9adba900",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-03T08:20:05Z",
+      "side": 1,
+      "message": "To clarify, I wasn\u0027t suggesting FUNCTION_REFERENCE_WITH_ISOLATE removal, just that we do not use it for the modified external references. A separate CL sounds good to me, but I understand if your interests are elsewhere.",
+      "parentUuid": "c943f17a_072fff7a",
+      "revId": "0b24379ada5c10ad930d9bd1090a99dafc706fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dbb658c_30983ac7",
         "filename": "src/regexp/regexp-interpreter.cc",
         "patchSetId": 1
