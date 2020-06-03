@@ -15,6 +15,7 @@ namespace cppgc {
 using JobHandle = v8::JobHandle;
 using JobTask = v8::JobTask;
 using PageAllocator = v8::PageAllocator;
+using Task = v8::Task;
 using TaskPriority = v8::TaskPriority;
 using TaskRunner = v8::TaskRunner;
 

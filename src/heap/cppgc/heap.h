@@ -14,6 +14,7 @@
 #include "include/cppgc/liveness-broker.h"
 #include "include/cppgc/macros.h"
 #include "src/base/page-allocator.h"
+#include "src/heap/cppgc/heap-growing.h"
 #include "src/heap/cppgc/heap-object-header.h"
 #include "src/heap/cppgc/marker.h"
 #include "src/heap/cppgc/object-allocator.h"
@@ -83,6 +84,11 @@ class V8_EXPORT_PRIVATE Heap final : public cppgc::Heap {
 
     static constexpr GCConfig Default() { return {}; }
 
+    static constexpr GCConfig PreciseAtomicConfig() {
+      return {StackState::kNoHeapPointers, MarkingType::kAtomic,
+              SweepingType::kAtomic};
+    }
+
     StackState stack_state = StackState::kMayContainHeapPointers;
     MarkingType marking_type = MarkingType::kAtomic;
     SweepingType sweeping_type = SweepingType::kAtomic;
@@ -90,8 +96,8 @@ class V8_EXPORT_PRIVATE Heap final : public cppgc::Heap {
 
   static Heap* From(cppgc::Heap* heap) { return static_cast<Heap*>(heap); }
 
-  explicit Heap(std::shared_ptr<cppgc::Platform> platform,
-                size_t custom_spaces);
+  Heap(std::shared_ptr<cppgc::Platform> platform,
+       cppgc::Heap::HeapOptions options);
   ~Heap() final;
 
   inline void* Allocate(size_t size, GCInfoIndex index);
@@ -130,6 +136,9 @@ class V8_EXPORT_PRIVATE Heap final : public cppgc::Heap {
   PageBackend* page_backend() { return page_backend_.get(); }
   const PageBackend* page_backend() const { return page_backend_.get(); }
 
+  cppgc::Platform* platform() { return platform_.get(); }
+  const cppgc::Platform* platform() const { return platform_.get(); }
+
   Sweeper& sweeper() { return sweeper_; }
 
   size_t epoch() const { return epoch_; }
@@ -153,6 +162,7 @@ class V8_EXPORT_PRIVATE Heap final : public cppgc::Heap {
   std::unique_ptr<StatsCollector> stats_collector_;
   ObjectAllocator object_allocator_;
   Sweeper sweeper_;
+  HeapGrowing growing_;
 
   std::unique_ptr<Stack> stack_;
   std::unique_ptr<PreFinalizerHandler> prefinalizer_handler_;
