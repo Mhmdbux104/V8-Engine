@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "a062acbc_9d7475e7",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-03T07:48:35Z",
+      "side": 1,
+      "message": "Does this noticeably affect more important cases? (I\u0027d assume not since String comes before the Oddball case.)\n\nI\u0027m undecided on this optimization since I don\u0027t know how often this happens in the real world. If infrequently, I tend towards not doing it (but keeping the new benchmarks you added).",
+      "revId": "1e60550b4923daf9219bbc886a06adf4c958e425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "83e7768a_8d47c247",
         "filename": "src/builtins/number.tq",
         "patchSetId": 2
@@ -13,6 +30,30 @@
       "writtenOn": "2020-06-02T20:54:28Z",
       "side": 1,
       "message": "I see that Exception is an Oddball. Do we need to worry about Exception.ToString ever being a parseable number? Also below.",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 0
+      },
+      "revId": "1e60550b4923daf9219bbc886a06adf4c958e425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc649c72_456f9fcc",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-03T07:48:35Z",
+      "side": 1,
+      "message": "AFAIK exception is a v8-internal marker object just like the hole and should never be exposed to user code.\n\nI worry a bit about (unlikely but possible) future additions though. We could assert that the HeapObject path would result in NanConstant(), although that seems a bit painful with the current code structure.",
+      "parentUuid": "83e7768a_8d47c247",
       "range": {
         "startLine": 183,
         "startChar": 0,
