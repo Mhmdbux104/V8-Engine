@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9916a97e_c69e61c5",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 4706,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-03T13:37:36Z",
+      "side": 1,
+      "message": "Was this a stale comment?",
+      "range": {
+        "startLine": 4706,
+        "startChar": 67,
+        "endLine": 4706,
+        "endChar": 71
+      },
+      "revId": "5fc80685f5d6ca4ef518122abba684da56ed2799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
