@@ -32,7 +32,6 @@ INT32_ACCESSORS(AllocationSite, pretenure_create_count,
 ACCESSORS(AllocationSite, dependent_code, DependentCode, kDependentCodeOffset)
 ACCESSORS_CHECKED(AllocationSite, weak_next, Object, kWeakNextOffset,
                   HasWeakNext())
-ACCESSORS(AllocationMemento, allocation_site, Object, kAllocationSiteOffset)
 
 JSObject AllocationSite::boilerplate() const {
   DCHECK(PointsToLiteral());
