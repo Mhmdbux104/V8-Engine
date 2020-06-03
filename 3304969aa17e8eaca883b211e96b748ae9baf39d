@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06056f55_1e73a1aa",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-06-03T09:08:30Z",
+      "side": 1,
+      "message": "DCHECK(is_compiled_scope.is_compiled());",
+      "revId": "3304969aa17e8eaca883b211e96b748ae9baf39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
