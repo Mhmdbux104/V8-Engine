@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "e6bd92b6_6ae95cf5",
+        "filename": "src/heap/cppgc/marking-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-03T15:33:27Z",
+      "side": 1,
+      "message": "I think concurrent bitmap might even allow us to completely remove the mixin virtual table since we don\u0027t need it to get the object start anymore (we might still need it to get the right Trace method without going through GCInfo, not sure yet).",
+      "parentUuid": "9e059f2d_3e1ddf26",
+      "range": {
+        "startLine": 46,
+        "startChar": 39,
+        "endLine": 46,
+        "endChar": 67
+      },
+      "revId": "0ef28e874de164495a1de1cb0f4e647e947e6ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d4caed91_3e6c62e2",
         "filename": "src/heap/cppgc/marking-visitor.cc",
         "patchSetId": 6
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "I used atomic accessors as we can process the previously_not_fully_constructed_worklist_ concurrently; I don\u0027t see anything that would prevent us from doing that.",
       "parentUuid": "a24e0120_6cfc0c15",
+      "range": {
+        "startLine": 125,
+        "startChar": 64,
+        "endLine": 125,
+        "endChar": 71
+      },
+      "revId": "0ef28e874de164495a1de1cb0f4e647e947e6ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "260df952_35af3732",
+        "filename": "src/heap/cppgc/marking-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-03T15:33:27Z",
+      "side": 1,
+      "message": "This depends on whether or not we make object_start_bitmap concurrent.\nRight now we don\u0027t process previously_not_fully_constructed_worklist_ concurrently since it needs the object_start_bitmap (https://osscs.corp.google.com/chromium/chromium/src/+/master:third_party/blink/renderer/platform/heap/heap.cc;drc\u003dfe0933da5a1e108a64442704e084ecfd0e20583a;l\u003d417).\nIf you make the bitmap concurrent then processing concurrently becomes possible and this check will need to be atomic.",
+      "parentUuid": "fdf7c158_beddc212",
       "range": {
         "startLine": 125,
         "startChar": 64,
