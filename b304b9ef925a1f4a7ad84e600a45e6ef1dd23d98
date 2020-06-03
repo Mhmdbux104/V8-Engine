@@ -70,6 +70,30 @@
       "revId": "b304b9ef925a1f4a7ad84e600a45e6ef1dd23d98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cec4ad25_39c11a04",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-03T04:52:01Z",
+      "side": 1,
+      "message": "I think there\u0027s also a \u0027good\u0027 case where a two-byte wrapping string may contain a one-byte wrapped string. Raw string handling in builtins is complex and narrow, I hope we can improve it at some point.",
+      "parentUuid": "2948ea31_d90c91fb",
+      "range": {
+        "startLine": 1639,
+        "startChar": 0,
+        "endLine": 1642,
+        "endChar": 29
+      },
+      "revId": "b304b9ef925a1f4a7ad84e600a45e6ef1dd23d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
