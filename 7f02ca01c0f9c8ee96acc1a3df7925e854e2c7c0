@@ -102,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "aa38d273_161393ea",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-03T04:10:37Z",
+      "side": 1,
+      "message": "I see now that my explanation was bad. BlockTypeImmediate has three cases to take into account: (1) statement (void -\u003e void), (2) value type (void -\u003e t), (3) function type index, which denotes a block with inputs and outputs. In this case, we do not need to account for the third case, so an index could stand for an optref of that type index. I agree to leave it as-is and decide about it later.",
+      "parentUuid": "1b53109e_5ee85e23",
+      "revId": "7f02ca01c0f9c8ee96acc1a3df7925e854e2c7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2c62156_7b11e0a8",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 4
@@ -169,6 +187,24 @@
       "revId": "7f02ca01c0f9c8ee96acc1a3df7925e854e2c7c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b3c4ecb_49d45a73",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-03T04:10:37Z",
+      "side": 1,
+      "message": "I see. However, I rebased your branch on top of master to work on top of it and some unittests reach this point, so if you don\u0027t mind am unresolving this comment.",
+      "parentUuid": "9eec4a71_96450fe8",
+      "revId": "7f02ca01c0f9c8ee96acc1a3df7925e854e2c7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
