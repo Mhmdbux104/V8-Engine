@@ -94,6 +94,30 @@
       "revId": "98438d861955492c2f870273f629be809c6652bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "370ad04e_1b65ecbb",
+        "filename": "test/mjsunit/random-bit-correlations.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-03T20:26:30Z",
+      "side": 0,
+      "message": "I mean for 1 out of 1000 seeds I tried, the test failed. I fixed the random seed now again as before, so this should pretty much never happen.",
+      "parentUuid": "e8c91a55_7cfe62a6",
+      "range": {
+        "startLine": 5,
+        "startChar": 10,
+        "endLine": 5,
+        "endChar": 27
+      },
+      "revId": "98438d861955492c2f870273f629be809c6652bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
