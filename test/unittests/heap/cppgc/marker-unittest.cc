@@ -213,7 +213,7 @@ TEST_F(MarkerTest, InConstructionObjectIsEventuallyMarkedEmptyStack) {
         Member<GCedWithCallback> member(obj);
         marker.GetMarkingVisitorForTesting()->Trace(member);
       });
-  EXPECT_FALSE(HeapObjectHeader::FromPayload(object).IsMarked());
+  EXPECT_TRUE(HeapObjectHeader::FromPayload(object).IsMarked());
   marker.FinishMarking({MarkingConfig::StackState::kNoHeapPointers});
   EXPECT_TRUE(HeapObjectHeader::FromPayload(object).IsMarked());
 }
@@ -225,7 +225,7 @@ TEST_F(MarkerTest, InConstructionObjectIsEventuallyMarkedNonEmptyStack) {
                                                         GCedWithCallback* obj) {
     Member<GCedWithCallback> member(obj);
     marker.GetMarkingVisitorForTesting()->Trace(member);
-    EXPECT_FALSE(HeapObjectHeader::FromPayload(obj).IsMarked());
+    EXPECT_TRUE(HeapObjectHeader::FromPayload(obj).IsMarked());
     marker.FinishMarking({MarkingConfig::StackState::kMayContainHeapPointers});
     EXPECT_TRUE(HeapObjectHeader::FromPayload(obj).IsMarked());
   });
