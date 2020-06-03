@@ -146,6 +146,17 @@ Marker::CreateMutatorThreadMarkingVisitor() {
   return std::make_unique<MutatorThreadMarkingVisitor>(this);
 }
 
+namespace {
+
+HeapObjectHeader& GetHeaderFromBitmap(
+    Marker::NotFullyConstructedItem& item) {  // NOLINT
+  ConstAddress address = reinterpret_cast<ConstAddress>(item);
+  return BasePage::FromPayload(address)->ObjectHeaderFromInnerAddress(
+      const_cast<Address>(address));
+}
+
+}  // namespace
+
 bool Marker::AdvanceMarkingWithDeadline(v8::base::TimeDelta duration) {
   MutatorThreadMarkingVisitor* visitor = marking_visitor_.get();
   v8::base::TimeTicks deadline = v8::base::TimeTicks::Now() + duration;
@@ -157,8 +168,9 @@ bool Marker::AdvanceMarkingWithDeadline(v8::base::TimeDelta duration) {
     if (!DrainWorklistWithDeadline(
             deadline, &previously_not_fully_constructed_worklist_,
             [visitor](NotFullyConstructedItem& item) {
-              visitor->DynamicallyMarkAddress(
-                  reinterpret_cast<ConstAddress>(item));
+              HeapObjectHeader& header = GetHeaderFromBitmap(item);
+              visitor->TraceMarkedObject(header);
+              visitor->AccountMarkedBytes(header);
             },
             kMutatorThreadId))
       return false;
@@ -206,8 +218,9 @@ void Marker::MarkNotFullyConstructedObjects() {
   NotFullyConstructedWorklist::View view(&not_fully_constructed_worklist_,
                                          kMutatorThreadId);
   while (view.Pop(&item)) {
-    marking_visitor_->ConservativelyMarkAddress(
-        BasePage::FromPayload(item), reinterpret_cast<ConstAddress>(item));
+    HeapObjectHeader& header = GetHeaderFromBitmap(item);
+    marking_visitor_->ConservativelyTraceMarkedObject(header);
+    marking_visitor_->AccountMarkedBytes(header);
   }
 }
 
