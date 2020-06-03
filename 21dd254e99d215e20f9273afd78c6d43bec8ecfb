@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "887375d5_40a228d1",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11761,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-03T01:07:48Z",
+      "side": 1,
+      "message": "These are escaped because of C++ trigraphs, lol.",
+      "revId": "21dd254e99d215e20f9273afd78c6d43bec8ecfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
