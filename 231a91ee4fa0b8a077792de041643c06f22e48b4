@@ -22,6 +22,30 @@
       "revId": "231a91ee4fa0b8a077792de041643c06f22e48b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72963ef2_265861a1",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 4686,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-03T11:57:14Z",
+      "side": 1,
+      "message": "Done, thanks: It should only depend on v8_libplatform as that\u0027s what is being reused by embedders and in particular helps embedders that already have a platform implementation to run V8.",
+      "parentUuid": "b6561d5f_aa821728",
+      "range": {
+        "startLine": 4686,
+        "startChar": 5,
+        "endLine": 4686,
+        "endChar": 10
+      },
+      "revId": "231a91ee4fa0b8a077792de041643c06f22e48b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
