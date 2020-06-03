@@ -1615,9 +1615,12 @@ ScopedExceptionHandler::~ScopedExceptionHandler() {
 
 }  // namespace compiler
 
+// Testing.
 Address CheckObjectType(Address raw_value, Address raw_type,
                         Address raw_location) {
 #ifdef DEBUG
+  return Smi::FromInt(0).ptr();
+  /*
   Object value(raw_value);
   Smi type(raw_type);
   String location = String::cast(Object(raw_location));
@@ -1650,6 +1653,7 @@ Address CheckObjectType(Address raw_value, Address raw_type,
       "Type cast failed in %s\n"
       "  Expected %s but found %s",
       location.ToAsciiArray(), expected, value_description.str().c_str());
+  */
 #else
   UNREACHABLE();
 #endif
