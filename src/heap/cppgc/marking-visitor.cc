@@ -116,16 +116,26 @@ void MarkingVisitor::FlushWorklists() {
   weak_callback_worklist_.FlushToGlobal();
 }
 
-void MarkingVisitor::DynamicallyMarkAddress(ConstAddress address) {
-  HeapObjectHeader& header =
-      BasePage::FromPayload(address)->ObjectHeaderFromInnerAddress(
-          const_cast<Address>(address));
-  DCHECK(!IsInConstruction(header));
-  if (MarkHeaderNoTracing(&header)) {
-    marking_worklist_.Push(
-        {reinterpret_cast<void*>(header.Payload()),
-         GlobalGCInfoTable::GCInfoFromIndex(header.GetGCInfoIndex()).trace});
+void MarkingVisitor::TraceMarkedObject(const HeapObjectHeader& header) {
+  DCHECK(!header.IsInConstruction<HeapObjectHeader::AccessMode::kAtomic>());
+  DCHECK(header.IsMarked<HeapObjectHeader::AccessMode::kAtomic>());
+  GlobalGCInfoTable::GCInfoFromIndex(
+      header.GetGCInfoIndex<HeapObjectHeader::AccessMode::kAtomic>())
+      .trace(this, header.Payload());
+}
+
+void MarkingVisitor::ConservativelyTraceMarkedObject(
+    const HeapObjectHeader& header) {
+  DCHECK(header.IsMarked());
+  // The object may vbe fully constructed at this point, allowing it to be
+  // processed through its trace method.
+  if (!IsInConstruction(header)) {
+    GlobalGCInfoTable::GCInfoFromIndex(header.GetGCInfoIndex())
+        .trace(this, header.Payload());
+  } else {
+    TraceConservatively(header);
   }
+  AccountMarkedBytes(header);
 }
 
 void MarkingVisitor::ConservativelyMarkAddress(const BasePage* page,
@@ -145,6 +155,12 @@ void MarkingVisitor::ConservativelyMarkAddress(const BasePage* page,
     return;
   }
 
+  MarkHeaderNoTracing(header);
+  TraceConservatively(*header);
+  AccountMarkedBytes(*header);
+}
+
+void MarkingVisitor::TraceConservatively(const HeapObjectHeader& header) {
   // This case is reached for not-fully-constructed objects with vtables.
   // We can differentiate multiple cases:
   // 1. No vtable set up. Example:
@@ -158,9 +174,8 @@ void MarkingVisitor::ConservativelyMarkAddress(const BasePage* page,
   //
   // We use a simple conservative approach for these cases as they are not
   // performance critical.
-  MarkHeaderNoTracing(header);
-  Address* payload = reinterpret_cast<Address*>(header->Payload());
-  const size_t payload_size = header->GetSize();
+  Address* payload = reinterpret_cast<Address*>(header.Payload());
+  const size_t payload_size = header.GetSize();
   for (size_t i = 0; i < (payload_size / sizeof(Address)); ++i) {
     Address maybe_ptr = payload[i];
 #if defined(MEMORY_SANITIZER)
@@ -171,7 +186,6 @@ void MarkingVisitor::ConservativelyMarkAddress(const BasePage* page,
 #endif
     if (maybe_ptr) VisitPointer(maybe_ptr);
   }
-  AccountMarkedBytes(*header);
 }
 
 void MarkingVisitor::VisitPointer(const void* address) {
