@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad9eb419_ee5df200",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-03T15:08:33Z",
+      "side": 1,
+      "message": "This comment does not apply any more.",
+      "revId": "f4c8db1f36f0571755cafc7c56e6885122e48442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fbe50c0_602cc88c",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-03T15:08:33Z",
+      "side": 1,
+      "message": "Since the {idx} is only used to get the actual slot, I think this would read nicer if we use iterators. Something like:\n\nfor (auto it \u003d cache_state_.stack_state.rbegin() - num_params, end \u003d cache_state_.stack_state.rend(); it !\u003d end; ++it) {\n  ...\n}",
+      "revId": "f4c8db1f36f0571755cafc7c56e6885122e48442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8e41774_cd1e87aa",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-03T15:08:33Z",
+      "side": 1,
+      "message": "Since this is an exit condition (and it\u0027s evaluated right at the start of each iteration), we should make it part of the actual condition of the for loop.",
+      "revId": "f4c8db1f36f0571755cafc7c56e6885122e48442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
