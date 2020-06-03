@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6561d5f_aa821728",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 4686,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-06-03T11:21:46Z",
+      "side": 1,
+      "message": "Should it depend on V8? Or is this temporary?",
+      "range": {
+        "startLine": 4686,
+        "startChar": 5,
+        "endLine": 4686,
+        "endChar": 10
+      },
+      "revId": "231a91ee4fa0b8a077792de041643c06f22e48b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
