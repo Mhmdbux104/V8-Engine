@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e5824240_9417583f",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-03T10:45:56Z",
+      "side": 1,
+      "message": "I could imagine people running into this by accidentially processing undefined or null values, but I have no idea how frequent that is. But given that the optimization is really not much code and if we have it for other similar functions, I do think it makes sense to add it.",
+      "parentUuid": "a062acbc_9d7475e7",
+      "revId": "1e60550b4923daf9219bbc886a06adf4c958e425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "83e7768a_8d47c247",
         "filename": "src/builtins/number.tq",
         "patchSetId": 2
