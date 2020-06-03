@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "338c7e66_c18a1930",
+        "filename": "src/heap/cppgc/marking-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-03T15:39:27Z",
+      "side": 1,
+      "message": "I think we could remove the virtual method fully as GCInfo::trace always points to the vtable Trace method entry which should contain the right one.\n\nLet\u0027s discuss that on VC.",
+      "parentUuid": "e6bd92b6_6ae95cf5",
+      "range": {
+        "startLine": 46,
+        "startChar": 39,
+        "endLine": 46,
+        "endChar": 67
+      },
+      "revId": "0ef28e874de164495a1de1cb0f4e647e947e6ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d4caed91_3e6c62e2",
         "filename": "src/heap/cppgc/marking-visitor.cc",
         "patchSetId": 6
@@ -274,6 +298,30 @@
       "side": 1,
       "message": "This depends on whether or not we make object_start_bitmap concurrent.\nRight now we don\u0027t process previously_not_fully_constructed_worklist_ concurrently since it needs the object_start_bitmap (https://osscs.corp.google.com/chromium/chromium/src/+/master:third_party/blink/renderer/platform/heap/heap.cc;drc\u003dfe0933da5a1e108a64442704e084ecfd0e20583a;l\u003d417).\nIf you make the bitmap concurrent then processing concurrently becomes possible and this check will need to be atomic.",
       "parentUuid": "fdf7c158_beddc212",
+      "range": {
+        "startLine": 125,
+        "startChar": 64,
+        "endLine": 125,
+        "endChar": 71
+      },
+      "revId": "0ef28e874de164495a1de1cb0f4e647e947e6ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7fee3a5_0b9528d0",
+        "filename": "src/heap/cppgc/marking-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-03T15:39:27Z",
+      "side": 1,
+      "message": "The whole CL depends on the bitmap to be atomic. If we decide to do that than this also should also work :)",
+      "parentUuid": "260df952_35af3732",
       "range": {
         "startLine": 125,
         "startChar": 64,
