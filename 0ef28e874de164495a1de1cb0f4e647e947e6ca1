@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "aee5d226_0d462e01",
+        "filename": "src/heap/cppgc/marking-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-03T15:24:00Z",
+      "side": 1,
+      "message": "Yes, IIUC, then we could just use the per-object bit again if the bitmap is thread-safe. We could only do that for mixins.",
+      "parentUuid": "f85657f6_b0eb5bc5",
+      "range": {
+        "startLine": 46,
+        "startChar": 39,
+        "endLine": 46,
+        "endChar": 67
+      },
+      "revId": "0ef28e874de164495a1de1cb0f4e647e947e6ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d4caed91_3e6c62e2",
         "filename": "src/heap/cppgc/marking-visitor.cc",
         "patchSetId": 6
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "f8f4ed88_706021e4",
+        "filename": "src/heap/cppgc/marking-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-03T15:24:00Z",
+      "side": 1,
+      "message": "Done for the snippet\n\nWe want live bytes on gray-\u003eblack I think because\na) we only want to account when actually processing an object (marking speed);\nb) we would like to keep the write barrier (white-\u003egray) slim;",
+      "parentUuid": "d4caed91_3e6c62e2",
+      "range": {
+        "startLine": 47,
+        "startChar": 15,
+        "endLine": 47,
+        "endChar": 28
+      },
+      "revId": "0ef28e874de164495a1de1cb0f4e647e947e6ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7351a15b_fe95eb08",
         "filename": "src/heap/cppgc/marking-visitor.cc",
         "patchSetId": 6
@@ -92,6 +140,30 @@
       "revId": "0ef28e874de164495a1de1cb0f4e647e947e6ca1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5eb2b1b1_89f4fab6",
+        "filename": "src/heap/cppgc/marking-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-03T15:24:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7351a15b_fe95eb08",
+      "range": {
+        "startLine": 95,
+        "startChar": 16,
+        "endLine": 95,
+        "endChar": 29
+      },
+      "revId": "0ef28e874de164495a1de1cb0f4e647e947e6ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -162,6 +234,30 @@
       "revId": "0ef28e874de164495a1de1cb0f4e647e947e6ca1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "438c8959_9be2ed0b",
+        "filename": "src/heap/cppgc/marking-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-03T15:24:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1d90821_80c358d0",
+      "range": {
+        "startLine": 143,
+        "startChar": 2,
+        "endLine": 143,
+        "endChar": 20
+      },
+      "revId": "0ef28e874de164495a1de1cb0f4e647e947e6ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
