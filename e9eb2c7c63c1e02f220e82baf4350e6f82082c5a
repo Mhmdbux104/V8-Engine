@@ -22,6 +22,30 @@
       "revId": "e9eb2c7c63c1e02f220e82baf4350e6f82082c5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56724071_833294ff",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-03T17:27:49Z",
+      "side": 1,
+      "message": "I saw that in a lot of tooling and Chromium public APIs we use \"allocated object size\" as \"what\u0027s live\" because that is the same for explicit allocation/free.\n\nWhen we call that method the allocated size in that sense (\u003d\u003d marked \u003d\u003d used) is exact.You are right that we may not have freed all dead objects which will be accounted in \"committed size\" at some point.\n\nI think all the methods here should have a similar name. Maybe \"used object size\" or \"live object size\" would be a better term.",
+      "parentUuid": "65240787_f65de1e1",
+      "range": {
+        "startLine": 44,
+        "startChar": 37,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "e9eb2c7c63c1e02f220e82baf4350e6f82082c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
