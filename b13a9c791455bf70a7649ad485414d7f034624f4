@@ -16,6 +16,24 @@
       "revId": "b13a9c791455bf70a7649ad485414d7f034624f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bddcba3_8c286637",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-03T19:14:14Z",
+      "side": 1,
+      "message": "vroundps throws #UD if it is not xmm0.\nSee https://www.felixcloutier.com/x86/roundps#other-exceptions\n\"#UD\tIf VEX.vvvv \u003d̸ 1111B.\"\nVEX.vvvv is encoded using 1\u0027s complement (Chapter 2.3.5 of Vol. 2A in SDM), so xmm0 is 1111B.",
+      "parentUuid": "bce9a008_c0cab91f",
+      "revId": "b13a9c791455bf70a7649ad485414d7f034624f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
