@@ -41,7 +41,7 @@ std::unique_ptr<Heap> Heap::Create(std::shared_ptr<cppgc::Platform> platform,
   DCHECK(platform.get());
   VerifyCustomSpaces(options.custom_spaces);
   return std::make_unique<internal::Heap>(std::move(platform),
-                                          options.custom_spaces.size());
+                                          std::move(options));
 }
 
 void Heap::ForceGarbageCollectionSlow(const char* source, const char* reason,
@@ -121,8 +121,9 @@ cppgc::LivenessBroker LivenessBrokerFactory::Create() {
   return cppgc::LivenessBroker();
 }
 
-Heap::Heap(std::shared_ptr<cppgc::Platform> platform, size_t custom_spaces)
-    : raw_heap_(this, custom_spaces),
+Heap::Heap(std::shared_ptr<cppgc::Platform> platform,
+           cppgc::Heap::HeapOptions options)
+    : raw_heap_(this, options.custom_spaces.size()),
       platform_(std::move(platform)),
 #if defined(CPPGC_CAGED_HEAP)
       reserved_area_(ReserveCagedHeap(platform_->GetPageAllocator())),
@@ -136,6 +137,8 @@ Heap::Heap(std::shared_ptr<cppgc::Platform> platform, size_t custom_spaces)
       stats_collector_(std::make_unique<StatsCollector>()),
       object_allocator_(&raw_heap_, stats_collector_.get()),
       sweeper_(&raw_heap_, platform_.get(), stats_collector_.get()),
+      growing_(this, stats_collector_.get(), platform_.get(),
+               options.resource_constraints, options.stack_support),
       stack_(std::make_unique<Stack>(v8::base::Stack::GetStackStart())),
       prefinalizer_handler_(std::make_unique<PreFinalizerHandler>()) {
 }
@@ -146,7 +149,7 @@ Heap::~Heap() {
   sweeper_.Finish();
 }
 
-void Heap::CollectGarbage(GCConfig config) {
+void Heap::CollectGarbage(Config config) {
   if (in_no_gc_scope()) return;
 
   epoch_++;
