@@ -758,11 +758,14 @@ void LiftoffAssembler::PrepareCall(const FunctionSig* sig,
 
   // Spill all cache slots which are not being used as parameters.
   // Don't update any register use counters, they will be reset later anyway.
-  for (uint32_t idx = 0, end = cache_state_.stack_height() - num_params;
-       idx < end; ++idx) {
+  for (int32_t idx =
+           static_cast<int32_t>(cache_state_.stack_height()) - 1 - num_params;
+       idx >= 0; --idx) {
+    if (cache_state_.used_registers.is_empty()) break;
     VarState& slot = cache_state_.stack_state[idx];
     if (!slot.is_reg()) continue;
     Spill(slot.offset(), slot.reg(), slot.type());
+    cache_state_.dec_used(slot.reg());
     slot.MakeStack();
   }
 
