@@ -13,7 +13,7 @@ namespace internal {
 
 AccountingAllocator::~AccountingAllocator() = default;
 
-Segment* AccountingAllocator::AllocateSegment(size_t bytes) {
+Segment* AccountingAllocator::AllocateSegment(Zone* zone, size_t bytes) {
   void* memory = AllocWithRetry(bytes);
   if (memory == nullptr) return nullptr;
 
@@ -25,7 +25,8 @@ Segment* AccountingAllocator::AllocateSegment(size_t bytes) {
     // {max} was updated by {compare_exchange_weak}; retry.
   }
   DCHECK_LE(sizeof(Segment), bytes);
-  return new (memory) Segment(bytes);
+  Segment* segment = new (memory) Segment(zone, bytes);
+  return segment;
 }
 
 void AccountingAllocator::ReturnSegment(Segment* segment) {

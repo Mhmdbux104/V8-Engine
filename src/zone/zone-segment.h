@@ -5,6 +5,7 @@
 #ifndef V8_ZONE_ZONE_SEGMENT_H_
 #define V8_ZONE_ZONE_SEGMENT_H_
 
+#include "src/base/logging.h"
 #include "src/init/v8.h"
 
 // Segments represent chunks of memory: They have starting address
@@ -22,7 +23,6 @@ class Zone;
 class Segment {
  public:
   Zone* zone() const { return zone_; }
-  void set_zone(Zone* const zone) { zone_ = zone; }
 
   Segment* next() const { return next_; }
   void set_next(Segment* const next) { next_ = next; }
@@ -47,7 +47,7 @@ class Segment {
   // Segments are only created by the AccountingAllocator.
   friend class AccountingAllocator;
 
-  explicit Segment(size_t size) : size_(size) {}
+  explicit Segment(Zone* zone, size_t size) : zone_(zone), size_(size) {}
 
 #ifdef DEBUG
   // Constant byte value used for zapping dead memory in debug mode.

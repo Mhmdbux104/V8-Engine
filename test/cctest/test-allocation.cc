@@ -99,8 +99,9 @@ TEST(AccountingAllocatorOOM) {
   AllocationPlatform platform;
   v8::internal::AccountingAllocator allocator;
   CHECK(!platform.oom_callback_called);
+  v8::internal::Zone* zone = nullptr;
   v8::internal::Segment* result =
-      allocator.AllocateSegment(GetHugeMemoryAmount());
+      allocator.AllocateSegment(zone, GetHugeMemoryAmount());
   // On a few systems, allocation somehow succeeds.
   CHECK_EQ(result == nullptr, platform.oom_callback_called);
 }
@@ -108,6 +109,7 @@ TEST(AccountingAllocatorOOM) {
 TEST(AccountingAllocatorCurrentAndMax) {
   AllocationPlatform platform;
   v8::internal::AccountingAllocator allocator;
+  v8::internal::Zone* zone = nullptr;
   static constexpr size_t kAllocationSizes[] = {51, 231, 27};
   std::vector<v8::internal::Segment*> segments;
   CHECK_EQ(0, allocator.GetCurrentMemoryUsage());
@@ -115,7 +117,7 @@ TEST(AccountingAllocatorCurrentAndMax) {
   size_t expected_current = 0;
   size_t expected_max = 0;
   for (size_t size : kAllocationSizes) {
-    segments.push_back(allocator.AllocateSegment(size));
+    segments.push_back(allocator.AllocateSegment(zone, size));
     CHECK_NOT_NULL(segments.back());
     CHECK_EQ(size, segments.back()->total_size());
     expected_current += size;
