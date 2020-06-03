@@ -22,6 +22,30 @@
       "revId": "98438d861955492c2f870273f629be809c6652bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e44894ee_bb74d708",
+        "filename": "test/mjsunit/random-bit-correlations.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-03T12:16:12Z",
+      "side": 0,
+      "message": "Yes, I tried and on the random seeds [1..1000] there was one flaky failure. I could use the hack from ensure-growing-store-learns.js to overwrite --random-seed here.",
+      "parentUuid": "5338627c_a5dc1e83",
+      "range": {
+        "startLine": 5,
+        "startChar": 10,
+        "endLine": 5,
+        "endChar": 27
+      },
+      "revId": "98438d861955492c2f870273f629be809c6652bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

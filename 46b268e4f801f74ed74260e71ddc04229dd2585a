@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "63e4cfd3_13ab3744",
+        "filename": "test/mjsunit/ensure-growing-store-learns.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-03T12:16:12Z",
+      "side": 1,
+      "message": "This is a hack, and I don\u0027t relly like it either. It\u0027s only used for this one test, which is why I didn\u0027t try to add more complex infrastructure just to handle this one case.\n\nThe flags are processed left to right. --no-abort-on-contradictory-flags disables the checking for conflicts, then we process --noverify-heap and --noenable-slow-asserts, which the test runner already set to true before. This causes the flags to be overwritten while silencing the error. Then we re-enable --abort-on-contradictory-flags to make sure that the processing of implications, which happens later, still produces errors.",
+      "parentUuid": "8171409f_2aa361ac",
+      "range": {
+        "startLine": 5,
+        "startChar": 84,
+        "endLine": 5,
+        "endChar": 114
+      },
+      "revId": "46b268e4f801f74ed74260e71ddc04229dd2585a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44a30828_6f6f8127",
         "filename": "tools/testrunner/local/variants.py",
         "patchSetId": 17
@@ -53,6 +77,30 @@
       "writtenOn": "2020-06-03T11:49:09Z",
       "side": 1,
       "message": "Could you maybe add a comment about how to maintain this? How do we know which flags are incompatible? Who will maintain this? Is it possible that this changes over time, e.g. that a flag needs to be removed?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 30
+      },
+      "revId": "46b268e4f801f74ed74260e71ddc04229dd2585a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59953bc1_5fcb786e",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-03T12:16:12Z",
+      "side": 1,
+      "message": "My idea of how to maintain this was to be guided by helpful error messages in build failures. There are 2 failure modes: We list too many or too little flags here, for example after changing flag implications. Both will fail the build. In the first case in the test runner, which expected a failure that didn\u0027t happen. In the second case with an flag conflict error from d8. To improve the error messages of the test runner, I thought we should point to this file if we expect a test to have contradictory flags but it doesn\u0027t. For d8, we should add a similar note to the error message when flags contradict each other.\n\nFor the test runner part, I tried but didn\u0027t understand the code enough to figure out how to do it. I thought we could add it in a follow-up change.",
+      "parentUuid": "44a30828_6f6f8127",
       "range": {
         "startLine": 42,
         "startChar": 0,
@@ -99,6 +147,30 @@
       "writtenOn": "2020-06-03T11:49:09Z",
       "side": 1,
       "message": "nit: I feel like we could drop one of these loops since all flags seem to appear as [[\u0027--flag\u0027]]? Maybe simplify and just have one list of flags per variant? Not a list of lists. The variants config has the same legacy problem. Those lists of lists made sense at some point, but now they don\u0027t.",
+      "range": {
+        "startLine": 166,
+        "startChar": 44,
+        "endLine": 166,
+        "endChar": 76
+      },
+      "revId": "46b268e4f801f74ed74260e71ddc04229dd2585a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ac14a32_44e987fe",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-03T12:16:12Z",
+      "side": 1,
+      "message": "Yeah, classic example of over-engineering, I thought maybe one day there is a conflict only if several flags are present... I will simplify it.",
+      "parentUuid": "15d41b97_91c69a34",
       "range": {
         "startLine": 166,
         "startChar": 44,
