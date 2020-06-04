@@ -431,6 +431,149 @@ inline Register CalculateActualAddress(LiftoffAssembler* lasm,
   return result_reg;
 }
 
+inline void AtomicOp(LiftoffAssembler* lasm, Register dst_addr,
+                     Register offset_reg, uint32_t offset_imm,
+                     LiftoffRegister value, LiftoffRegister result,
+                     LiftoffRegList pinned,
+                     void (*load)(LiftoffAssembler*, const Register&,
+                                  const Register&),
+                     void (*store)(LiftoffAssembler*, const Register&,
+                                   const Register&, const Register&),
+                     void (*op)(LiftoffAssembler*, const Register&,
+                                const Register&, const Register&)) {
+  Register store_result = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
+
+  // Allocate an additional {temp} register to hold the result that should be
+  // stored to memory. Note that {temp} and {store_result} are not allowed to be
+  // the same register.
+  Register temp = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
+
+  // Make sure that {result} is unique.
+  Register result_reg = result.gp();
+  if (result_reg == value.gp() || result_reg == dst_addr ||
+      result_reg == offset_reg) {
+    result_reg = __ GetUnusedRegister(kGpReg, pinned).gp();
+  }
+
+  UseScratchRegisterScope temps(lasm);
+  Register actual_addr = liftoff::CalculateActualAddress(
+      lasm, dst_addr, offset_reg, offset_imm, temps.AcquireX());
+
+  Label retry;
+  __ Bind(&retry);
+  load(lasm, result_reg, actual_addr);
+  op(lasm, temp, result_reg, value.gp());
+  store(lasm, store_result, temp, actual_addr);
+  __ Cbnz(store_result, &retry);
+
+  if (result_reg != result.gp()) {
+    __ mov(result.gp(), result_reg);
+  }
+}
+
+inline void Add(LiftoffAssembler* lasm, const Register& dst,
+                const Register& lhs, const Register& rhs) {
+  __ add(dst, lhs, rhs);
+}
+
+inline void Sub(LiftoffAssembler* lasm, const Register& dst,
+                const Register& lhs, const Register& rhs) {
+  __ sub(dst, lhs, rhs);
+}
+
+inline void And(LiftoffAssembler* lasm, const Register& dst,
+                const Register& lhs, const Register& rhs) {
+  __ and_(dst, lhs, rhs);
+}
+
+inline void Or(LiftoffAssembler* lasm, const Register& dst, const Register& lhs,
+               const Register& rhs) {
+  __ orr(dst, lhs, rhs);
+}
+
+inline void Xor(LiftoffAssembler* lasm, const Register& dst,
+                const Register& lhs, const Register& rhs) {
+  __ eor(dst, lhs, rhs);
+}
+
+inline void Exchange(LiftoffAssembler* lasm, const Register& dst,
+                     const Register& lhs, const Register& rhs) {
+  __ mov(dst, rhs);
+}
+
+inline void LoadU8(LiftoffAssembler* lasm, const Register& rt,
+                   const Register& rn) {
+  __ ldaxrb(rt.W(), rn);
+}
+
+inline void LoadU16(LiftoffAssembler* lasm, const Register& rt,
+                    const Register& rn) {
+  __ ldaxrh(rt.W(), rn);
+}
+
+inline void LoadU32(LiftoffAssembler* lasm, const Register& rt,
+                    const Register& rn) {
+  __ ldaxr(rt.W(), rn);
+}
+
+inline void LoadU64(LiftoffAssembler* lasm, const Register& rt,
+                    const Register& rn) {
+  __ ldaxr(rt.X(), rn);
+}
+
+inline void StoreU8(LiftoffAssembler* lasm, const Register& rs,
+                    const Register& rt, const Register& rn) {
+  __ stlxrb(rs.W(), rt.W(), rn);
+}
+
+inline void StoreU16(LiftoffAssembler* lasm, const Register& rs,
+                     const Register& rt, const Register& rn) {
+  __ stlxrh(rs.W(), rt.W(), rn);
+}
+
+inline void StoreU32(LiftoffAssembler* lasm, const Register& rs,
+                     const Register& rt, const Register& rn) {
+  __ stlxr(rs.W(), rt.W(), rn);
+}
+
+inline void StoreU64(LiftoffAssembler* lasm, const Register& rs,
+                     const Register& rt, const Register& rn) {
+  __ stlxr(rs.W(), rt.X(), rn);
+}
+
+inline void AtomicBinop(LiftoffAssembler* lasm, Register dst_addr,
+                        Register offset_reg, uint32_t offset_imm,
+                        LiftoffRegister value, LiftoffRegister result,
+                        StoreType type,
+                        void (*op)(LiftoffAssembler*, const Register&,
+                                   const Register&, const Register&)) {
+  LiftoffRegList pinned =
+      LiftoffRegList::ForRegs(dst_addr, offset_reg, value, result);
+  switch (type.value()) {
+    case StoreType::kI64Store8:
+    case StoreType::kI32Store8:
+      liftoff::AtomicOp(lasm, dst_addr, offset_reg, offset_imm, value, result,
+                        pinned, LoadU8, StoreU8, op);
+      return;
+    case StoreType::kI64Store16:
+    case StoreType::kI32Store16:
+      liftoff::AtomicOp(lasm, dst_addr, offset_reg, offset_imm, value, result,
+                        pinned, LoadU16, StoreU16, op);
+      return;
+    case StoreType::kI64Store32:
+    case StoreType::kI32Store:
+      liftoff::AtomicOp(lasm, dst_addr, offset_reg, offset_imm, value, result,
+                        pinned, LoadU32, StoreU32, op);
+      return;
+    case StoreType::kI64Store:
+      liftoff::AtomicOp(lasm, dst_addr, offset_reg, offset_imm, value, result,
+                        pinned, LoadU64, StoreU64, op);
+      return;
+    default:
+      UNREACHABLE();
+  }
+}
+
 #undef __
 }  // namespace liftoff
 
@@ -491,38 +634,44 @@ void LiftoffAssembler::AtomicStore(Register dst_addr, Register offset_reg,
 void LiftoffAssembler::AtomicAdd(Register dst_addr, Register offset_reg,
                                  uint32_t offset_imm, LiftoffRegister value,
                                  LiftoffRegister result, StoreType type) {
-  bailout(kAtomics, "AtomicAdd");
+  liftoff::AtomicBinop(this, dst_addr, offset_reg, offset_imm, value, result,
+                       type, &liftoff::Add);
 }
 
 void LiftoffAssembler::AtomicSub(Register dst_addr, Register offset_reg,
                                  uint32_t offset_imm, LiftoffRegister value,
                                  LiftoffRegister result, StoreType type) {
-  bailout(kAtomics, "AtomicSub");
+  liftoff::AtomicBinop(this, dst_addr, offset_reg, offset_imm, value, result,
+                       type, &liftoff::Sub);
 }
 
 void LiftoffAssembler::AtomicAnd(Register dst_addr, Register offset_reg,
                                  uint32_t offset_imm, LiftoffRegister value,
                                  LiftoffRegister result, StoreType type) {
-  bailout(kAtomics, "AtomicAnd");
+  liftoff::AtomicBinop(this, dst_addr, offset_reg, offset_imm, value, result,
+                       type, &liftoff::And);
 }
 
 void LiftoffAssembler::AtomicOr(Register dst_addr, Register offset_reg,
                                 uint32_t offset_imm, LiftoffRegister value,
                                 LiftoffRegister result, StoreType type) {
-  bailout(kAtomics, "AtomicOr");
+  liftoff::AtomicBinop(this, dst_addr, offset_reg, offset_imm, value, result,
+                       type, &liftoff::Or);
 }
 
 void LiftoffAssembler::AtomicXor(Register dst_addr, Register offset_reg,
                                  uint32_t offset_imm, LiftoffRegister value,
                                  LiftoffRegister result, StoreType type) {
-  bailout(kAtomics, "AtomicXor");
+  liftoff::AtomicBinop(this, dst_addr, offset_reg, offset_imm, value, result,
+                       type, &liftoff::Xor);
 }
 
 void LiftoffAssembler::AtomicExchange(Register dst_addr, Register offset_reg,
                                       uint32_t offset_imm,
                                       LiftoffRegister value,
                                       LiftoffRegister result, StoreType type) {
-  bailout(kAtomics, "AtomicExchange");
+  liftoff::AtomicBinop(this, dst_addr, offset_reg, offset_imm, value, result,
+                       type, &liftoff::Exchange);
 }
 
 void LiftoffAssembler::AtomicCompareExchange(
