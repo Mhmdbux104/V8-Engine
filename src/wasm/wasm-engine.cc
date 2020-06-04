@@ -957,6 +957,8 @@ void WasmEngine::LogCode(Vector<WasmCode*> code_vec) {
   base::MutexGuard guard(&mutex_);
   NativeModule* native_module = code_vec[0]->native_module();
   DCHECK_EQ(1, native_modules_.count(native_module));
+  if (native_module->wire_bytes().empty())
+    return;  // Defer logging code until wire bytes were fully received.
   for (Isolate* isolate : native_modules_[native_module]->isolates) {
     DCHECK_EQ(1, isolates_.count(isolate));
     IsolateInfo* info = isolates_[isolate].get();
