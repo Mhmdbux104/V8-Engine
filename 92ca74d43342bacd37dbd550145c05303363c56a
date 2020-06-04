@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "4ab49775_736218ad",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 1304487
+      },
+      "writtenOn": "2020-06-04T14:03:56Z",
+      "side": 1,
+      "message": "Indeed, I compared the push-onto-stack and mov-pinsrd-loop implementations with a micro-bench at https://github.com/ZhiguoZh/S8x16ShuffleBench, which indicated a humble performance gain of 5% (the execution time within 100M iterations reduces from 14570.371ms to 13770.491ms on i9-7900X). Meanwhile, the size of generated code increased by 40 bytes. Thus, I was not sure if it is worth utilizing the register-based approach at the cost of code size. \n\nAnd I also tried the sample you shared, but found it now couldn\u0027t work due to a compilation error.",
+      "parentUuid": "f5f16897_a6f68a23",
+      "range": {
+        "startLine": 2216,
+        "startChar": 2,
+        "endLine": 2220,
+        "endChar": 3
+      },
+      "revId": "92ca74d43342bacd37dbd550145c05303363c56a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b1649af_27b7ce56",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
         "patchSetId": 5
