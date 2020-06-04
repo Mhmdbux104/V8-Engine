@@ -2159,6 +2159,34 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ insert_w(dst, i.InputInt8(1) * 2 + 1, kScratchReg);
       break;
     }
+    case kMipsF64x2Pmin: {
+      CpuFeatureScope msa_scope(tasm(), MIPS_SIMD);
+      Simd128Register dst = i.OutputSimd128Register();
+      Simd128Register src0 = i.InputSimd128Register(0);
+      Simd128Register src1 = i.InputSimd128Register(1);
+      Simd128Register scratch = kSimd128ScratchReg;
+      DCHECK_NE(src0, scratch);
+      DCHECK_NE(src1, scratch);
+      // scratch = unordered(src0, src1) ? src0: src1
+      __ fcun_d(scratch, src0, src1);
+      __ bsel_v(scratch, src1, src0);
+      __ fmin_d(dst, src0, scratch);
+      break;
+    }
+    case kMipsF64x2Pmax: {
+      CpuFeatureScope msa_scope(tasm(), MIPS_SIMD);
+      Simd128Register dst = i.OutputSimd128Register();
+      Simd128Register src0 = i.InputSimd128Register(0);
+      Simd128Register src1 = i.InputSimd128Register(1);
+      Simd128Register scratch = kSimd128ScratchReg;
+      DCHECK_NE(src0, scratch);
+      DCHECK_NE(src1, scratch);
+      // scratch = unordered(src0, src1) ? src0: src1
+      __ fcun_d(scratch, src0, src1);
+      __ bsel_v(scratch, src1, src0);
+      __ fmax_d(dst, src0, scratch);
+      break;
+    }
     case kMipsI64x2Add: {
       CpuFeatureScope msa_scope(tasm(), MIPS_SIMD);
       __ addv_d(i.OutputSimd128Register(), i.InputSimd128Register(0),
@@ -2393,6 +2421,34 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       CpuFeatureScope msa_scope(tasm(), MIPS_SIMD);
       __ fcle_w(i.OutputSimd128Register(), i.InputSimd128Register(0),
                 i.InputSimd128Register(1));
+      break;
+    }
+    case kMipsF32x4Pmin: {
+      CpuFeatureScope msa_scope(tasm(), MIPS_SIMD);
+      Simd128Register dst = i.OutputSimd128Register();
+      Simd128Register src0 = i.InputSimd128Register(0);
+      Simd128Register src1 = i.InputSimd128Register(1);
+      Simd128Register scratch = kSimd128ScratchReg;
+      DCHECK_NE(src0, scratch);
+      DCHECK_NE(src1, scratch);
+      // scratch = unordered(src0, src1) ? src0: src1
+      __ fcun_w(scratch, src0, src1);
+      __ bsel_v(scratch, src1, src0);
+      __ fmin_w(dst, src0, scratch);
+      break;
+    }
+    case kMipsF32x4Pmax: {
+      CpuFeatureScope msa_scope(tasm(), MIPS_SIMD);
+      Simd128Register dst = i.OutputSimd128Register();
+      Simd128Register src0 = i.InputSimd128Register(0);
+      Simd128Register src1 = i.InputSimd128Register(1);
+      Simd128Register scratch = kSimd128ScratchReg;
+      DCHECK_NE(src0, scratch);
+      DCHECK_NE(src1, scratch);
+      // scratch = unordered(src0, src1) ? src0: src1
+      __ fcun_w(scratch, src0, src1);
+      __ bsel_v(scratch, src1, src0);
+      __ fmax_w(dst, src0, scratch);
       break;
     }
     case kMipsI32x4SConvertF32x4: {

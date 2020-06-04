@@ -2822,6 +2822,8 @@ void InstructionSelector::VisitInt64AbsWithOverflow(Node* node) {
   V(F64x2Ne, kMips64F64x2Ne)                             \
   V(F64x2Lt, kMips64F64x2Lt)                             \
   V(F64x2Le, kMips64F64x2Le)                             \
+  V(F64x2Pmin, kMips64F64x2Pmin)                         \
+  V(F64x2Pmax, kMips64F64x2Pmax)                         \
   V(I64x2Add, kMips64I64x2Add)                           \
   V(I64x2Sub, kMips64I64x2Sub)                           \
   V(I64x2Mul, kMips64I64x2Mul)                           \
@@ -2836,6 +2838,8 @@ void InstructionSelector::VisitInt64AbsWithOverflow(Node* node) {
   V(F32x4Ne, kMips64F32x4Ne)                             \
   V(F32x4Lt, kMips64F32x4Lt)                             \
   V(F32x4Le, kMips64F32x4Le)                             \
+  V(F32x4Pmin, kMips64F32x4Pmin)                         \
+  V(F32x4Pmax, kMips64F32x4Pmax)                         \
   V(I32x4Add, kMips64I32x4Add)                           \
   V(I32x4AddHoriz, kMips64I32x4AddHoriz)                 \
   V(I32x4Sub, kMips64I32x4Sub)                           \
