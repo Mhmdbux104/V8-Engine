@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9430d696_3f65fa39",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-04T15:58:00Z",
+      "side": 1,
+      "message": "It seems like this mov can be saved. You could just directly return {addr_reg} here.\n\nIt might also be nice then to not compute the {result_reg} externally, but just pass the UseScratchRegisterScope here, and only compute the {result_reg} after this if.",
+      "revId": "fdf383a9140b90091ad89e160d38c4f9d663eac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "111b5a42_7802cae9",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-04T15:58:00Z",
+      "side": 1,
+      "message": "nit: let\u0027s call this \"src_reg\".",
+      "range": {
+        "startLine": 441,
+        "startChar": 11,
+        "endLine": 441,
+        "endChar": 17
+      },
+      "revId": "fdf383a9140b90091ad89e160d38c4f9d663eac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a61e1e8_c373d7ca",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-04T15:58:00Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 468,
+        "startChar": 11,
+        "endLine": 468,
+        "endChar": 17
+      },
+      "revId": "fdf383a9140b90091ad89e160d38c4f9d663eac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
