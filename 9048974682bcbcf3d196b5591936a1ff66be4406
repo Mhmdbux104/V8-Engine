@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c77dada1_b2a663e6",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-06-04T17:19:47Z",
+      "side": 1,
+      "message": "Is this intended to only increase if the function is valid? Has this changed in the spec or is this a drive-by finding?",
+      "revId": "9048974682bcbcf3d196b5591936a1ff66be4406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
