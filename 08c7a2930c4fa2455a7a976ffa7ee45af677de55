@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66e8dccd_e075d160",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-04T12:06:33Z",
+      "side": 1,
+      "message": "nit: v8_enable_reverse_jsargs :) Yes the \u0027enable\u0027 is a bit useless but it\u0027s the convention.",
+      "revId": "08c7a2930c4fa2455a7a976ffa7ee45af677de55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
