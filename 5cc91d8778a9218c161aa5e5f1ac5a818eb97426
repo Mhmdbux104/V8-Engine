@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1f7b636b_a47699e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-06-04T08:31:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "097dbe7c_4648f95e",
+      "revId": "5cc91d8778a9218c161aa5e5f1ac5a818eb97426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "031904c9_9992cff0",
         "filename": "src/compiler/js-typed-lowering.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "5cc91d8778a9218c161aa5e5f1ac5a818eb97426",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "052cfafe_0ed59dad",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-06-04T08:31:54Z",
+      "side": 1,
+      "message": "Done. I\u0027ve also fixed the previous version. It was missing a `padding`.",
+      "parentUuid": "031904c9_9992cff0",
+      "revId": "5cc91d8778a9218c161aa5e5f1ac5a818eb97426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f77d5303_b3b62868",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1510,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-06-04T08:31:54Z",
+      "side": 1,
+      "message": "The correct order (for reversed) is:\n- builtin extra args\n- receiver\n- jsargs\n\nThe reason is that we can always access any argument without knowing the number of parameters. It is always `fp + 2 + kExtraArguments + i`. Therefore, we will not need the adaptor frame.\n\nIn the link you posted, the receiver is accessed by `at(0)`, the function `at` adds the kExtraArguments when V8_REVERSE_JARGS.\n\nI agree it\u0027s a bit confusing since I\u0027m relying on the semantics of InsertInput to push up all the remaining nodes. Therefore, I\u0027ve moved the `if(is_construct)` to the #ifdef branches to reflect the correct position of the receiver.",
+      "parentUuid": "e34b8222_34df8422",
+      "revId": "5cc91d8778a9218c161aa5e5f1ac5a818eb97426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18702bc7_c2f9a999",
         "filename": "src/compiler/js-typed-lowering.cc",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "40c9bae8_e658602f",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1515,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-06-04T08:31:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18702bc7_c2f9a999",
+      "revId": "5cc91d8778a9218c161aa5e5f1ac5a818eb97426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "964680a7_155035ae",
         "filename": "src/compiler/linkage.h",
         "patchSetId": 1
@@ -84,6 +156,24 @@
       "revId": "5cc91d8778a9218c161aa5e5f1ac5a818eb97426",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b74f5ab_56e7ca6a",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-06-04T08:31:54Z",
+      "side": 1,
+      "message": "Discussed privately. TL;DR: runtime functions access the register slots directly.",
+      "parentUuid": "964680a7_155035ae",
+      "revId": "5cc91d8778a9218c161aa5e5f1ac5a818eb97426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
