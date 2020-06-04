@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebd6569f_332fada8",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-04T10:31:48Z",
+      "side": 1,
+      "message": "final nit: please just define `cursor` at lines 1535 and 1544",
+      "revId": "20d30db4f5ea2077df888f51ddcad38d68d0649c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
