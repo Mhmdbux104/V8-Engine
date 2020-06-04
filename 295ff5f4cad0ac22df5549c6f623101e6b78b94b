@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bddd01af_98a2eafa",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-04T16:13:21Z",
+      "side": 1,
+      "message": "This body needs curly braces around it, according to our style guide.\nAlso, can you leave a \"TODO(wasm): Fix this for mixed JS/Wasm stacks with both --trace and --trace-wasm.\" somewhere in this method?",
+      "revId": "295ff5f4cad0ac22df5549c6f623101e6b78b94b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5692ae42_e936afcb",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-04T16:13:21Z",
+      "side": 1,
+      "message": "Instead of duplicating the logic, can you change the PrintIndentation method to receive the indentation level instead of the Isolate, and reuse it for both? The call would look like \"PrintIndentation(StackSize(isolate))\".",
+      "revId": "295ff5f4cad0ac22df5549c6f623101e6b78b94b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "127cf8bf_b02861fe",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-04T16:13:21Z",
+      "side": 1,
+      "message": "This again needs curly braces. But I would propose to rewrite it as:\nPrintF(code-\u003eis_liftoff() ? \"~\" : \"*\");",
+      "revId": "295ff5f4cad0ac22df5549c6f623101e6b78b94b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1b3e78a_907edf52",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-04T16:13:21Z",
+      "side": 1,
+      "message": "Curly braces missing again.",
+      "revId": "295ff5f4cad0ac22df5549c6f623101e6b78b94b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
