@@ -39,6 +39,30 @@
       "revId": "b911ba40727802d2b0fb6e4f4b0c4e351cf34100",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85aedc7f_bca743b6",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2020-06-04T13:16:17Z",
+      "side": 1,
+      "message": "Is it just the naming or the concept you don\u0027t like? For naming, we could go with \"baseline\" and \"all\", or \"armv8.0\" and \"all\".\n\nFor concept, we were trying to minimise the potential number of testing combinations. Later architectures introduce the idea of a feature being optional at version k and mandatory at version k + n, eg. optional Armv8.2 and mandatory Armv8.4.\n\nWhen generating code for a feature, we decided to stick to detecting the feature individually before use, rather than using architecture version. For the simulator-based testing, we thought it easiest to just enable all optional features, on the assumption that most generation will either have \"baseline\" or \"feature-enabled\" code paths.\n\nShould we need to later, this \"all\" simulator mode can be grouped into architecture versions, if particular optional features are not orthogonal to each other.",
+      "parentUuid": "fbf2b0f4_c3c66482",
+      "range": {
+        "startLine": 52,
+        "startChar": 47,
+        "endLine": 52,
+        "endChar": 52
+      },
+      "revId": "b911ba40727802d2b0fb6e4f4b0c4e351cf34100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
