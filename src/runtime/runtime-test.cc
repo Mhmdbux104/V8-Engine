@@ -947,11 +947,61 @@ RUNTIME_FUNCTION(Runtime_TraceExit) {
   return obj;  // return TOS
 }
 
+namespace {
+
+int WasmStackSize(Isolate* isolate) {
+  int n = 0;
+  for (StackTraceFrameIterator it(isolate); !it.done(); it.Advance())
+    if (it.is_wasm()) n++;
+  return n;
+}
+
+void WasmPrintIndentation(Isolate* isolate) {
+  const int nmax = 80;
+  int n = WasmStackSize(isolate);
+  if (n <= nmax) {
+    PrintF("%4d:%*s", n, n, "");
+  } else {
+    PrintF("%4d:%*s", n, nmax, "...");
+  }
+}
+
+}  // namespace
+
 RUNTIME_FUNCTION(Runtime_WasmTraceEnter) {
-  SealHandleScope shs(isolate);
+  HandleScope shs(isolate);
   DCHECK_EQ(0, args.length());
-  // TODO(10559): Print function name and indentation.
-  PrintF("Enter function\n");
+  WasmPrintIndentation(isolate);
+
+  // Find the caller wasm frame.
+  wasm::WasmCodeRefScope wasm_code_ref_scope;
+  StackTraceFrameIterator it(isolate);
+  DCHECK(!it.done());
+  DCHECK(it.is_wasm());
+  WasmFrame* frame = WasmFrame::cast(it.frame());
+
+  // Find the function name.
+  int func_index = frame->function_index();
+  const wasm::WasmModule* module = frame->wasm_instance().module();
+  wasm::ModuleWireBytes wire_bytes =
+      wasm::ModuleWireBytes(frame->native_module()->wire_bytes());
+  wasm::WireBytesRef name_ref =
+      module->lazily_generated_names.LookupFunctionName(
+          wire_bytes, func_index, VectorOf(module->export_table));
+  wasm::WasmName name = wire_bytes.GetNameOrNull(name_ref);
+
+  wasm::WasmCode* code = frame->wasm_code();
+  if (code->is_liftoff())
+    PrintF("~");
+  else
+    PrintF("*");
+
+  if (name.empty())
+    PrintF("wasm-function[%d] {\n", func_index);
+  else
+    PrintF("wasm-function[%d] \"%.*s\" {\n", func_index, name.length(),
+           name.begin());
+
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
@@ -960,8 +1010,8 @@ RUNTIME_FUNCTION(Runtime_WasmTraceExit) {
   DCHECK_EQ(1, args.length());
   CONVERT_ARG_CHECKED(Smi, value_addr_smi, 0);
 
-  // TODO(10559): Print function name and indentation.
-  PrintF("Exit function");
+  WasmPrintIndentation(isolate);
+  PrintF("}");
 
   // Find the caller wasm frame.
   wasm::WasmCodeRefScope wasm_code_ref_scope;
