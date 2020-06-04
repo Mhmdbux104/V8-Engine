@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "20803fb4_e0a9066e",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-04T19:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e235cf58_09117660",
+      "range": {
+        "startLine": 26,
+        "startChar": 16,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da6fe967_3e4c76fc",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ca5dbe6_c95df558",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-04T19:22:58Z",
+      "side": 1,
+      "message": "Actually function subtyping is something we do need in the future. I am fixing this comment in a later CL.",
+      "parentUuid": "da6fe967_3e4c76fc",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 64
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0238059c_4e0f0637",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-04T19:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86c16a36_2f5457cb",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 9
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4ab170f_790eba9e",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1f29533_0e57cd87",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-04T19:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4ab170f_790eba9e",
+      "range": {
+        "startLine": 120,
+        "startChar": 34,
+        "endLine": 120,
+        "endChar": 69
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "92a3c9f4_636cb812",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-04T19:22:58Z",
+      "side": 1,
+      "message": "I think this can happen only for tests that do not need the signature_zone at all and don\u0027t bother defining it. The tests ran fine with this.",
+      "parentUuid": "c2220bbc_9fe896e2",
+      "range": {
+        "startLine": 222,
+        "startChar": 22,
+        "endLine": 222,
+        "endChar": 59
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70653670_00cbdd0e",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 3
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "d19972c8_66db03cd",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-04T19:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70653670_00cbdd0e",
+      "range": {
+        "startLine": 343,
+        "startChar": 52,
+        "endLine": 343,
+        "endChar": 59
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63013ad2_ac919ba5",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 3
@@ -151,6 +295,30 @@
       "writtenOn": "2020-06-04T16:31:26Z",
       "side": 1,
       "message": "Hm, this potentially clears an unrelated existing subtyping relationship (for a sequence: cache_subtype(A, B), cache_type_equivalence(B, A), uncache_type_equivalence(B, A)), but given that having cache entries isn\u0027t required for correct behavior (as they can be recreated as needed), that should be fine. We can introduce a separate equality cache later if there\u0027s a need.",
+      "range": {
+        "startLine": 355,
+        "startChar": 4,
+        "endLine": 355,
+        "endChar": 19
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1e25e79_bf009238",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-04T19:22:58Z",
+      "side": 1,
+      "message": "Actually, this could create a problem if the subtyping relation is required to resolve a recursive subtyping decision. I introduced a separate cache. Good catch, thanks.",
+      "parentUuid": "63013ad2_ac919ba5",
       "range": {
         "startLine": 355,
         "startChar": 4,
@@ -183,6 +351,30 @@
       "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ea1518f_2b68e13c",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-04T19:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b144b842_be12e4ed",
+      "range": {
+        "startLine": 380,
+        "startChar": 26,
+        "endLine": 380,
+        "endChar": 35
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -232,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "a3634649_654a2e03",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-04T19:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "579b88bf_f31a25cc",
+      "range": {
+        "startLine": 15,
+        "startChar": 28,
+        "endLine": 15,
+        "endChar": 35
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14f46673_08c1ad57",
         "filename": "src/wasm/wasm-subtyping.cc",
         "patchSetId": 3
@@ -252,6 +468,30 @@
       "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75618636_2d2127c7",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-04T19:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14f46673_08c1ad57",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 17
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -278,6 +518,30 @@
     },
     {
       "key": {
+        "uuid": "b4d0ec45_969b2a7e",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-04T19:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3925a0f9_79759f6b",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 10
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a33af480_9096508a",
         "filename": "src/wasm/wasm-subtyping.cc",
         "patchSetId": 3
@@ -298,6 +562,30 @@
       "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a53f2adf_340bf7f5",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-04T19:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a33af480_9096508a",
+      "range": {
+        "startLine": 145,
+        "startChar": 59,
+        "endLine": 145,
+        "endChar": 65
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -324,6 +612,30 @@
     },
     {
       "key": {
+        "uuid": "f18b9fe6_8b660c2c",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-04T19:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8f755c2_2cf62816",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 23
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "958a4d6f_fae2cc85",
         "filename": "test/unittests/wasm/subtyping-unittest.cc",
         "patchSetId": 3
@@ -344,6 +656,30 @@
       "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9191050f_41b50d8b",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-04T19:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "958a4d6f_fae2cc85",
+      "range": {
+        "startLine": 16,
+        "startChar": 10,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -370,6 +706,30 @@
     },
     {
       "key": {
+        "uuid": "d08a1275_7729a7ec",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-04T19:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dbff623_be0eb0a2",
+      "range": {
+        "startLine": 57,
+        "startChar": 12,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1561384b_a52aa5f2",
         "filename": "test/unittests/wasm/subtyping-unittest.cc",
         "patchSetId": 3
@@ -393,6 +753,30 @@
     },
     {
       "key": {
+        "uuid": "69b693ba_b4248a4d",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-04T19:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1561384b_a52aa5f2",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 56
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc396265_216458ed",
         "filename": "test/unittests/wasm/subtyping-unittest.cc",
         "patchSetId": 3
@@ -413,6 +797,30 @@
       "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8756f78_c2f58489",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-04T19:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc396265_216458ed",
+      "range": {
+        "startLine": 114,
+        "startChar": 15,
+        "endLine": 114,
+        "endChar": 20
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
