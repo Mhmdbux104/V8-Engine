@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e438198_22e83224",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-06-04T21:45:35Z",
+      "side": 1,
+      "message": "This code looks problematic too. EmitAtomLetter is passing in a unibrow::uchar (which is 32-bit) and we seem to be truncating it here.",
+      "revId": "d0a457a19cd709816e6362ec823122bb8340618c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "368d61a2_f3bc9f94",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1498,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-06-04T21:45:35Z",
+      "side": 1,
+      "message": "Should this also change to uc32?",
+      "revId": "d0a457a19cd709816e6362ec823122bb8340618c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
