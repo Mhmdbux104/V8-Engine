@@ -16,6 +16,23 @@
       "revId": "115357cb11f8de39a889fdcef4206849e6bbfa36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5266be8_81640385",
+        "filename": "test/cctest/wasm/test-streaming-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-04T10:18:00Z",
+      "side": 1,
+      "message": "Does the profiler actually trigger code logging explicitly? I failed to find that call.",
+      "revId": "115357cb11f8de39a889fdcef4206849e6bbfa36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
