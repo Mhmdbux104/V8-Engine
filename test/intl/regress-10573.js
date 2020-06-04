@@ -15,7 +15,6 @@ function Canonicalize(ch) {
 
 function TestEquivalenceClass(eclass) {
   var backref = /(.)\1/i;
-  var backrefUnicode = /(.)\1/iu;
 
   for (var i = 0; i < eclass.length; i++) {
     for (var j = 0; j < eclass.length; j++) {
@@ -26,7 +25,6 @@ function TestEquivalenceClass(eclass) {
       var shouldMatch = Canonicalize(c1) === Canonicalize(c2);
 
       assertEquals(backref.test(cc), shouldMatch);
-      assertEquals(backrefUnicode.test(cc), true);
     }
   }
 }
