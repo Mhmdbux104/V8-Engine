@@ -51,6 +51,24 @@
       "revId": "115357cb11f8de39a889fdcef4206849e6bbfa36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76d99399_fc9106da",
+        "filename": "test/cctest/wasm/test-streaming-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-04T11:25:52Z",
+      "side": 1,
+      "message": "Yes, but then still someone has to set the interrupt. This happens inside WasmEngine::LogCode (isolate-\u003estack_guard()-\u003eRequestLogWasmCode()), but I don\u0027t think that the profiler itself will trigger it again.",
+      "parentUuid": "d3ad1806_e79cc0b6",
+      "revId": "115357cb11f8de39a889fdcef4206849e6bbfa36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
