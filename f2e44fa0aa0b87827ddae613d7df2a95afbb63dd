@@ -22,6 +22,29 @@
       "revId": "f2e44fa0aa0b87827ddae613d7df2a95afbb63dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab357729_411662fd",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-04T09:24:37Z",
+      "side": 0,
+      "message": "Implied by the new DCHECK in 271.\nI think it makes sense to do it at the top so it has consistency with BinarySearch.",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 61
+      },
+      "revId": "f2e44fa0aa0b87827ddae613d7df2a95afbb63dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
