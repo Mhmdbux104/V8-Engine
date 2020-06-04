@@ -1,0 +1,418 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e235cf58_09117660",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-04T16:31:26Z",
+      "side": 1,
+      "message": "nit: the spec uses the notation `\u003c:`, let\u0027s be consistent with that.",
+      "range": {
+        "startLine": 26,
+        "startChar": 16,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da6fe967_3e4c76fc",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-04T16:31:26Z",
+      "side": 1,
+      "message": "Outdated comment, let\u0027s drop it (both lines).",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 64
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86c16a36_2f5457cb",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-04T16:31:26Z",
+      "side": 1,
+      "message": "nit: a DCHECK should be enough here?",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 9
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4ab170f_790eba9e",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-04T16:31:26Z",
+      "side": 1,
+      "message": "These cases are ruled out by DCHECK(!has_immediate())",
+      "range": {
+        "startLine": 120,
+        "startChar": 34,
+        "endLine": 120,
+        "endChar": 69
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2220bbc_9fe896e2",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-04T16:31:26Z",
+      "side": 1,
+      "message": "Can this actually happen? How do we prevent crashing when attempting to cache a subtyping relationship in that case?",
+      "range": {
+        "startLine": 222,
+        "startChar": 22,
+        "endLine": 222,
+        "endChar": 59
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70653670_00cbdd0e",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-04T16:31:26Z",
+      "side": 1,
+      "message": "nit: \"subtype\" and \"supertype\" aren\u0027t quite right for equivalent types... how about \"type_a\" and \"type_b\"?",
+      "range": {
+        "startLine": 343,
+        "startChar": 52,
+        "endLine": 343,
+        "endChar": 59
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63013ad2_ac919ba5",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-04T16:31:26Z",
+      "side": 1,
+      "message": "Hm, this potentially clears an unrelated existing subtyping relationship (for a sequence: cache_subtype(A, B), cache_type_equivalence(B, A), uncache_type_equivalence(B, A)), but given that having cache entries isn\u0027t required for correct behavior (as they can be recreated as needed), that should be fine. We can introduce a separate equality cache later if there\u0027s a need.",
+      "range": {
+        "startLine": 355,
+        "startChar": 4,
+        "endLine": 355,
+        "endChar": 19
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b144b842_be12e4ed",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-04T16:31:26Z",
+      "side": 1,
+      "message": "nit: subtyping",
+      "range": {
+        "startLine": 380,
+        "startChar": 26,
+        "endLine": 380,
+        "endChar": 35
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aabccc96_af524e65",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-04T16:31:26Z",
+      "side": 1,
+      "message": "For the record: we may want to re-evaluate this choice in the future, e.g. if we decide that we want to clear or shrink the cache every now and then. For now this should be fine.",
+      "range": {
+        "startLine": 381,
+        "startChar": 18,
+        "endLine": 381,
+        "endChar": 34
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "579b88bf_f31a25cc",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-04T16:31:26Z",
+      "side": 1,
+      "message": "Here too: \"sub\" and \"super\" aren\u0027t meaningful for equivalence. You can call them \"type1\" and \"type2\" or \"a\" and \"b\" or somesuch. Again in lines 18, 40, 65.",
+      "range": {
+        "startLine": 15,
+        "startChar": 28,
+        "endLine": 15,
+        "endChar": 35
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14f46673_08c1ad57",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-04T16:31:26Z",
+      "side": 1,
+      "message": "In the future, we might want to cache negative results as well. Let\u0027s add a comment to document that, roughly:\n\n  // TODO(7748): Consider caching negative results as well.",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 17
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3925a0f9_79759f6b",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-04T16:31:26Z",
+      "side": 1,
+      "message": "nit: let\u0027s drop this `else`, it adds neither functionality nor clarity.",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 10
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a33af480_9096508a",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-04T16:31:26Z",
+      "side": 1,
+      "message": "nit: end with punctuation please.",
+      "range": {
+        "startLine": 145,
+        "startChar": 59,
+        "endLine": 145,
+        "endChar": 65
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8f755c2_2cf62816",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-04T16:31:26Z",
+      "side": 1,
+      "message": "nit: {} around the body of multi-line `if`.",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 23
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "958a4d6f_fae2cc85",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-04T16:31:26Z",
+      "side": 1,
+      "message": "nit: how about naming these two helpers \"ref\" and \"optref\" to fit the style of \"mut\"?",
+      "range": {
+        "startLine": 16,
+        "startChar": 10,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dbff623_be0eb0a2",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-04T16:31:26Z",
+      "side": 1,
+      "message": "nit: let\u0027s give this a more accurate name: primitive_types (or `number_types` if you prefer)",
+      "range": {
+        "startLine": 57,
+        "startChar": 12,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1561384b_a52aa5f2",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-04T16:31:26Z",
+      "side": 1,
+      "message": "Let\u0027s move this up before line 100 because it explains why the \"4 \u003c: 0\" test works.",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 56
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc396265_216458ed",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-04T16:31:26Z",
+      "side": 1,
+      "message": "nit: end with punctuation please.",
+      "range": {
+        "startLine": 114,
+        "startChar": 15,
+        "endLine": 114,
+        "endChar": 20
+      },
+      "revId": "bb31b4b5ac3321cf2d70b5da9089825969d7d9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
