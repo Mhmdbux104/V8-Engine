@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "53e5628d_6a9e1775",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-06-04T16:13:21Z",
+      "side": 1,
+      "message": "If using the lower-case `add`, I think this will fail if the immediate doesn\u0027t fit. We would get a crash in debug mode so hopefully the fuzzer should catch that, although I don\u0027t know what happens in release mode.\n\nI\u0027d suggest using the upper-case macro-assembler method just to be safe.",
+      "revId": "fdf383a9140b90091ad89e160d38c4f9d663eac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "111b5a42_7802cae9",
         "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
         "patchSetId": 2
