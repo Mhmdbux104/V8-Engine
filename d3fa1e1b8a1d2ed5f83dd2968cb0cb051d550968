@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1bcca13_eb69506b",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-04T16:47:05Z",
+      "side": 1,
+      "message": "This looks overly complex. Can\u0027t we merge the {AtomicOp} implementation into this method, and only put the load and store into switches? Or maybe the whole \"load/op/store\" package? That would save quite some indirection, and all the load/store function definitions above.",
+      "revId": "d3fa1e1b8a1d2ed5f83dd2968cb0cb051d550968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
