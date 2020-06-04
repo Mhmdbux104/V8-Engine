@@ -168,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "d8edd780_06268032",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-04T17:55:27Z",
+      "side": 1,
+      "message": "https://github.com/zeux/wasm-simd/issues/2#issuecomment-638987670 has the new benchmarks",
+      "parentUuid": "a7124b58_05ab2a31",
+      "range": {
+        "startLine": 2216,
+        "startChar": 2,
+        "endLine": 2220,
+        "endChar": 3
+      },
+      "revId": "92ca74d43342bacd37dbd550145c05303363c56a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b1649af_27b7ce56",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
         "patchSetId": 5
