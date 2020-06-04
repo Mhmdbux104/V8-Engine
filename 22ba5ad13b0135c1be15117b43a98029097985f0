@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6786c648_61c2a9e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-04T04:59:07Z",
+      "side": 1,
+      "message": "Please extend this message.. why are the checks in EmitHelper not needed? From a quick look, no other place uses the new pattern you introduce?",
+      "revId": "22ba5ad13b0135c1be15117b43a98029097985f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
