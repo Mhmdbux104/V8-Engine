@@ -33,6 +33,24 @@
       "revId": "115357cb11f8de39a889fdcef4206849e6bbfa36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3ad1806_e79cc0b6",
+        "filename": "test/cctest/wasm/test-streaming-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-06-04T11:20:16Z",
+      "side": 1,
+      "message": "It\u0027s called implicitly via the StackGuard::HandleInterrupts() when the interrupt is triggered. Here\u0027s the relevant stack trace from the original bug:\n  #7 0x7f4a88b47a56 v8::internal::wasm::ModuleWireBytes::GetNameOrNull()\n  #8 0x7f4a88a51f4d v8::internal::wasm::WasmCode::LogCode()\n  #9 0x7f4a88a960b1 v8::internal::wasm::WasmEngine::LogOutstandingCodesForIsolate()\n  #10 0x7f4a87f3a16b v8::internal::StackGuard::HandleInterrupts()\n  #11 0x7f4a8879c97b v8::internal::__RT_impl_Runtime_StackGuardWithGap()\n  #12 0x7f4a8879c428 v8::internal::Runtime_StackGuardWithGap()\n  #13 0x7f4a8771d2bf Builtins_CEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit\n  Received signal 4 ILL_ILLOPN 7f4a7659f8b1",
+      "parentUuid": "f5266be8_81640385",
+      "revId": "115357cb11f8de39a889fdcef4206849e6bbfa36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
