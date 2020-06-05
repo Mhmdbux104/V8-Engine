@@ -48,6 +48,109 @@
     },
     {
       "key": {
+        "uuid": "beb620f5_342907a6",
+        "filename": "src/heap/cppgc/garbage-collector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-05T15:04:27Z",
+      "side": 1,
+      "message": "nit: fake?",
+      "range": {
+        "startLine": 15,
+        "startChar": 18,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c2cb579_bfa4b02a",
+        "filename": "src/heap/cppgc/gc-invoker.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-05T15:04:27Z",
+      "side": 1,
+      "message": "nit: can we merge first two branches into a single one and avoid nesting returning from this branch?",
+      "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22c8f3d8_939b6d5b",
+        "filename": "src/heap/cppgc/gc-invoker.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-05T15:04:27Z",
+      "side": 1,
+      "message": "nit: seems to be redundant",
+      "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14735d8a_298355bd",
+        "filename": "src/heap/cppgc/heap-growing.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-05T15:04:27Z",
+      "side": 1,
+      "message": "nit: large",
+      "range": {
+        "startLine": 55,
+        "startChar": 61,
+        "endLine": 55,
+        "endChar": 65
+      },
+      "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3a26f73_18b3fa97",
+        "filename": "src/heap/cppgc/heap-growing.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-05T15:04:27Z",
+      "side": 1,
+      "message": "nit: maybe\ninitial_heap_size_ \u003d std::max(constraints.initial_heap_size, kPageSize);",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 55
+      },
+      "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a43a1759_716c2529",
         "filename": "src/heap/cppgc/heap-growing.cc",
         "patchSetId": 11
@@ -87,6 +190,52 @@
         "startChar": 13,
         "endLine": 95,
         "endChar": 31
+      },
+      "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17368f5d_e931b2b9",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-05T15:04:27Z",
+      "side": 1,
+      "message": "Can we do composition instead of inheritance (either by having a member or inheriting privately)? This doesn\u0027t seem to comply to the \"is a\" relationship, i.e. I would prefer such code to not compile:\n```\nauto* heap \u003d Heap::Create();\nGarbageCollector* collector \u003d heap;\n```",
+      "range": {
+        "startLine": 49,
+        "startChar": 44,
+        "endLine": 49,
+        "endChar": 60
+      },
+      "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcfd2e58_79c416f5",
+        "filename": "src/heap/cppgc/task-handle.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-05T15:04:27Z",
+      "side": 1,
+      "message": "I think this might have a surprising effect that a default constructed handle is not in empty state, i.e.\n```\nSingleThreadedHandle handle_;\n...\nif (handle_) {\n  // Unless handle_ was somehow moved from, the branch is always executed.\n  ...\n}\n```\nIn the initial implementation of IncrementalSweeping::Handle I allowed empty-state-on-construction for two reasons:\n- to align with JobTask (from Jobs API);\n- to avoid redundant allocation.",
+      "range": {
+        "startLine": 17,
+        "startChar": 41,
+        "endLine": 17,
+        "endChar": 69
       },
       "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
