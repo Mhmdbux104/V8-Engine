@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55c445fe_375a9145",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-05T11:27:17Z",
+      "side": 1,
+      "message": "This is dead code. Not sure if you left it intentionally, to make future changes easier, but if not, I would vote for dropping it (YAGNI).",
+      "revId": "6b79658e661f75853e6b25035fb2256453984bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
