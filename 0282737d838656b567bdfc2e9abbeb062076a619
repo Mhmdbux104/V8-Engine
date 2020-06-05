@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f67004d8_18e19ca3",
+        "filename": "src/codegen/machine-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-05T14:01:34Z",
+      "side": 0,
+      "message": "As you wish, comment.",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 59
+      },
+      "revId": "0282737d838656b567bdfc2e9abbeb062076a619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
