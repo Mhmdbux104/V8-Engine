@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c9e86e83_2305ac9b",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-05T16:47:40Z",
+      "side": 1,
+      "message": "Done: Removed it for now.\n\nI still think it\u0027s a valuable option and would have not seen it as parameter for more advances scheduling but rather as an alternative option: If users set this, then they get a simple constant-factor growing instead of something else we might cook up internally.",
+      "parentUuid": "41822594_6448c39a",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "441e208a_ff151117",
         "filename": "include/cppgc/heap.h",
         "patchSetId": 11
@@ -259,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "6f5c13f3_906d71c6",
+        "filename": "src/heap/cppgc/heap-growing.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-05T16:47:40Z",
+      "side": 1,
+      "message": "Just setting initiual_heap_size_ now. We then call ConfigureLimit() which will configure a limit on this size.",
+      "parentUuid": "a3a26f73_18b3fa97",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 55
+      },
+      "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a43a1759_716c2529",
         "filename": "src/heap/cppgc/heap-growing.cc",
         "patchSetId": 11
@@ -282,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "b428844d_c8992fd7",
+        "filename": "src/heap/cppgc/heap-growing.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-05T16:47:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a43a1759_716c2529",
+      "range": {
+        "startLine": 92,
+        "startChar": 13,
+        "endLine": 93,
+        "endChar": 49
+      },
+      "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "178b7deb_4cb724ef",
         "filename": "src/heap/cppgc/heap-growing.cc",
         "patchSetId": 11
@@ -302,6 +374,30 @@
       "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ebf6117_144f782c",
+        "filename": "src/heap/cppgc/heap-growing.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-05T16:47:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "178b7deb_4cb724ef",
+      "range": {
+        "startLine": 95,
+        "startChar": 13,
+        "endLine": 95,
+        "endChar": 31
+      },
+      "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -340,6 +436,30 @@
       "side": 1,
       "message": "We want \"is-a\" relationship as we want to either pass Heap, or a FakeGC in unit tests.\n\nWe can solve this using composition by introducing a HeapGarbageCollector that forwards to Heap.",
       "parentUuid": "17368f5d_e931b2b9",
+      "range": {
+        "startLine": 49,
+        "startChar": 44,
+        "endLine": 49,
+        "endChar": 60
+      },
+      "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59ff1ae0_4f285944",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-05T16:47:40Z",
+      "side": 1,
+      "message": "Actually left it as inheritance because composition would require us allocating a HeapGarbageCollector (and passing around in a unique_ptr).\n\nIt would also require us to work around problem s in the mock tests as std::unique_ptr\u003cGarbageCollected\u003e does not work with EXPECT_CALL() which expects MockAllocator.\n\nAny better idea? We want the \"is a\" relationship to pass Heap to GCInvoker.",
+      "parentUuid": "208a9aba_1978debc",
       "range": {
         "startLine": 49,
         "startChar": 44,
