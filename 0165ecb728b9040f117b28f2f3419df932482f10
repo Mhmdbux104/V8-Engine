@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5007246_4419b722",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-05T13:00:51Z",
+      "side": 1,
+      "message": "You could store {type_index.first} and {type_index.second} in helper variable. This would make it much easier to understand what is stored in these variables when reading the code.",
+      "range": {
+        "startLine": 601,
+        "startChar": 10,
+        "endLine": 601,
+        "endChar": 26
+      },
+      "revId": "0165ecb728b9040f117b28f2f3419df932482f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b51b68c8_3a07fbdb",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1358,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-05T13:00:51Z",
+      "side": 1,
+      "message": "Does this even have to be a member variable? Could it not just be in the scope of DecodeTypeSection?",
+      "range": {
+        "startLine": 1358,
+        "startChar": 36,
+        "endLine": 1358,
+        "endChar": 62
+      },
+      "revId": "0165ecb728b9040f117b28f2f3419df932482f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a3e62f5_c4a62bae",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1795,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-05T13:00:51Z",
+      "side": 1,
+      "message": "There are not so many calls to consume_sig. Could we avoid the default parameter?",
+      "range": {
+        "startLine": 1795,
+        "startChar": 21,
+        "endLine": 1795,
+        "endChar": 32
+      },
+      "revId": "0165ecb728b9040f117b28f2f3419df932482f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
