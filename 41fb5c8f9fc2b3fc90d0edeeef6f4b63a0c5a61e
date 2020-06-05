@@ -22,6 +22,30 @@
       "revId": "41fb5c8f9fc2b3fc90d0edeeef6f4b63a0c5a61e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44edcf5f_b965e7f1",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-06-05T17:53:58Z",
+      "side": 1,
+      "message": "Sorry, this was from before I added the second part of the condition when the compiler would complain about an ambiguity. In this context, just wire_bytes will be fine. I\u0027ll update it.",
+      "parentUuid": "a6e176e8_0e3b39ba",
+      "range": {
+        "startLine": 582,
+        "startChar": 11,
+        "endLine": 582,
+        "endChar": 37
+      },
+      "revId": "41fb5c8f9fc2b3fc90d0edeeef6f4b63a0c5a61e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
