@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "12bd5dc6_5ed10625",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-06-05T12:51:48Z",
+      "side": 1,
+      "message": "Fair enough. Let\u0027s rename the flag --sim-arm64-optional-cpu-features, then we can have none, all and can list individual features if necessary.",
+      "parentUuid": "85aedc7f_bca743b6",
+      "range": {
+        "startLine": 52,
+        "startChar": 47,
+        "endLine": 52,
+        "endChar": 52
+      },
+      "revId": "b911ba40727802d2b0fb6e4f4b0c4e351cf34100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b83505e2_fe04f7df",
         "filename": "src/execution/arm64/simulator-logic-arm64.cc",
         "patchSetId": 2
