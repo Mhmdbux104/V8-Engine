@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7088c852_2c1fba17",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-05T08:34:37Z",
+      "side": 1,
+      "message": "I did not use the UseScratchRegisterScope here intentionally. Using the UseScratchRegisterScope in the arm implementation causes problems and subtle bugs, because the macro-assembler needs these scratch registers sometimes, so we should not block them.\n\nAs for saving the mov: this would be an optimization for the case where we access the memory at index \u003d 0, which should be very unlikely. Actually we don\u0027t even ever pass no_reg, so I removed the special handling for this case now.",
+      "parentUuid": "9430d696_3f65fa39",
+      "revId": "fdf383a9140b90091ad89e160d38c4f9d663eac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53e5628d_6a9e1775",
         "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "fdf383a9140b90091ad89e160d38c4f9d663eac1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b805f40f_03e72715",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-05T08:34:37Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "53e5628d_6a9e1775",
+      "revId": "fdf383a9140b90091ad89e160d38c4f9d663eac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "07bd95da_320f54dd",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-05T08:34:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "111b5a42_7802cae9",
+      "range": {
+        "startLine": 441,
+        "startChar": 11,
+        "endLine": 441,
+        "endChar": 17
+      },
+      "revId": "fdf383a9140b90091ad89e160d38c4f9d663eac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a61e1e8_c373d7ca",
         "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
         "patchSetId": 2
@@ -79,6 +139,30 @@
       "revId": "fdf383a9140b90091ad89e160d38c4f9d663eac1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91b4bb23_eb4e1348",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-05T08:34:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a61e1e8_c373d7ca",
+      "range": {
+        "startLine": 468,
+        "startChar": 11,
+        "endLine": 468,
+        "endChar": 17
+      },
+      "revId": "fdf383a9140b90091ad89e160d38c4f9d663eac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
