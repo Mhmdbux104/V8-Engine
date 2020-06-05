@@ -63,6 +63,23 @@
       "revId": "b911ba40727802d2b0fb6e4f4b0c4e351cf34100",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b83505e2_fe04f7df",
+        "filename": "src/execution/arm64/simulator-logic-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3362,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-05T12:38:02Z",
+      "side": 1,
+      "message": "This seems superfluous.",
+      "revId": "b911ba40727802d2b0fb6e4f4b0c4e351cf34100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
