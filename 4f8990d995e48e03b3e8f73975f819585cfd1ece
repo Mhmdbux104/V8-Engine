@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce48a426_c4f18f05",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-05T15:00:21Z",
+      "side": 1,
+      "message": "Wow, {wire_bytes_} is now an atomic shared pointer. Never seen that before :) \nIf it solves the problem, it\u0027s fine I guess.",
+      "revId": "4f8990d995e48e03b3e8f73975f819585cfd1ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

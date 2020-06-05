@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6e176e8_0e3b39ba",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-05T15:00:21Z",
+      "side": 1,
+      "message": "Is this different to just \"wire_bytes\"? Or \"wire_bytes !\u003d nullptr\"? Both would read much nicer IMO.",
+      "range": {
+        "startLine": 582,
+        "startChar": 11,
+        "endLine": 582,
+        "endChar": 37
+      },
+      "revId": "41fb5c8f9fc2b3fc90d0edeeef6f4b63a0c5a61e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
