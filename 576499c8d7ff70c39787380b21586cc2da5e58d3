@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "65e99911_066f236b",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-05T16:18:00Z",
+      "side": 1,
+      "message": "Done. However, I also believe that sizes should always be size_t and always be bytes on API level, which would make the units not necessary.",
+      "parentUuid": "441e208a_ff151117",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 28
+      },
+      "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "beb620f5_342907a6",
         "filename": "src/heap/cppgc/garbage-collector.h",
         "patchSetId": 11
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "1143ad5d_88dd9be9",
+        "filename": "src/heap/cppgc/garbage-collector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-05T16:18:00Z",
+      "side": 1,
+      "message": "Done,... I really need to figure out how to enable spell check in vscode :)",
+      "parentUuid": "beb620f5_342907a6",
+      "range": {
+        "startLine": 15,
+        "startChar": 18,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c2cb579_bfa4b02a",
         "filename": "src/heap/cppgc/gc-invoker.cc",
         "patchSetId": 11
@@ -88,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "b37f1007_1b0574e7",
+        "filename": "src/heap/cppgc/gc-invoker.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-05T16:18:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c2cb579_bfa4b02a",
+      "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22c8f3d8_939b6d5b",
         "filename": "src/heap/cppgc/gc-invoker.h",
         "patchSetId": 11
@@ -102,6 +168,24 @@
       "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b6feea9_6f5f29df",
+        "filename": "src/heap/cppgc/gc-invoker.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-05T16:18:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22c8f3d8_939b6d5b",
+      "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -125,6 +209,30 @@
       "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f7e66d0_ce219b26",
+        "filename": "src/heap/cppgc/heap-growing.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-05T16:18:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14735d8a_298355bd",
+      "range": {
+        "startLine": 55,
+        "startChar": 61,
+        "endLine": 55,
+        "endChar": 65
+      },
+      "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -220,6 +328,30 @@
     },
     {
       "key": {
+        "uuid": "208a9aba_1978debc",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-05T16:18:00Z",
+      "side": 1,
+      "message": "We want \"is-a\" relationship as we want to either pass Heap, or a FakeGC in unit tests.\n\nWe can solve this using composition by introducing a HeapGarbageCollector that forwards to Heap.",
+      "parentUuid": "17368f5d_e931b2b9",
+      "range": {
+        "startLine": 49,
+        "startChar": 44,
+        "endLine": 49,
+        "endChar": 60
+      },
+      "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dcfd2e58_79c416f5",
         "filename": "src/heap/cppgc/task-handle.h",
         "patchSetId": 11
@@ -240,6 +372,30 @@
       "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "720b418e_fd4ceb72",
+        "filename": "src/heap/cppgc/task-handle.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-05T16:18:00Z",
+      "side": 1,
+      "message": "Done: I re-created the previous state with the explicit tag for non-empty construction.",
+      "parentUuid": "dcfd2e58_79c416f5",
+      "range": {
+        "startLine": 17,
+        "startChar": 41,
+        "endLine": 17,
+        "endChar": 69
+      },
+      "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
