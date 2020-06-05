@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d64ef108_80bf499c",
+        "filename": "src/heap/cppgc/free-list.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-05T11:49:20Z",
+      "side": 1,
+      "message": "This just preserves status quo. I see that we currently have the headers unpoisoned. Our options are:\n1. Poison and whitelist HoH methods (Blink approach, but does not feel right)\n2. Poison and add explicit unpoisoning when needed\n3. Keep unpoisoned.",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 31
+      },
+      "revId": "7af11eb4d9e793fe3cda3267a5a3a34ce62179f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
