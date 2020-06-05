@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84e3992e_7eccd3bb",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-06-05T09:49:55Z",
+      "side": 1,
+      "message": "You could use `UseScratchRegisterScope` here to acquire a scratch instead of allocating a liftoff register, it might be a little more efficient and that way you\u0027ll be sure it cannot overlap with `store_result`. WDYT?\n\nWe have two scratches on arm64, x16 and x17 so it should be safe to acquire two of them. And the rest of the function shouldn\u0027t need any.",
+      "revId": "b450f82a0bd71a8cc941f00c64abd33a9adbe9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7557f36_41e68686",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-06-05T09:49:55Z",
+      "side": 1,
+      "message": "I couldn\u0027t work it out, do we handle the sign/zero extension opcodes in liftoff? If not shouldn\u0027t we have an extra `sxt{b,h,w}` instruction like we have in TurboFan? (https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/backend/arm64/code-generator-arm64.cc;l\u003d1745;drc\u003d57c8f1dabceef74ea1a1cec13bc317c35210ddbc)",
+      "revId": "b450f82a0bd71a8cc941f00c64abd33a9adbe9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
