@@ -16,6 +16,24 @@
       "revId": "2d4e0dd4505dc3defeba0ffdadea673f0d496bf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9c640c0_908b0557",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-06-05T07:11:20Z",
+      "side": 1,
+      "message": "Yeah, AFAIK uc32 is \"unicode character 32\" not \"unsigned character 32\".",
+      "parentUuid": "82b88171_00769d13",
+      "revId": "2d4e0dd4505dc3defeba0ffdadea673f0d496bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
