@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2e8aa70_2c20afb8",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3329,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-05T11:48:09Z",
+      "side": 1,
+      "message": "nit: Ideally this would be called type_index",
+      "range": {
+        "startLine": 3329,
+        "startChar": 67,
+        "endLine": 3329,
+        "endChar": 72
+      },
+      "revId": "76b4eb7f95b0b4e2b35658e1bbfbd1d4aeab75f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84700472_cee59819",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3331,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-05T11:48:09Z",
+      "side": 1,
+      "message": "Why do you validate here a second time?",
+      "range": {
+        "startLine": 3331,
+        "startChar": 8,
+        "endLine": 3331,
+        "endChar": 50
+      },
+      "revId": "76b4eb7f95b0b4e2b35658e1bbfbd1d4aeab75f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a46b543f_4beb9b21",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-05T11:48:09Z",
+      "side": 1,
+      "message": "I think it would be better to do this here in a helper function instead of in a macro. Macros are inconvenient when it comes to editing the code and debugging, so I think it\u0027s preferable to use them only when there is really no good alternative.",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 18
+      },
+      "revId": "76b4eb7f95b0b4e2b35658e1bbfbd1d4aeab75f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b0975c8_829fb9a2",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-05T11:48:09Z",
+      "side": 1,
+      "message": "nit: you could store this value in a constant, e.g. constexpr uint32_t expected1 \u003d 0xffffffff, and later compare the result with static_cast\u003cuint16_t\u003e(expected1). The same for the other constant.",
+      "range": {
+        "startLine": 285,
+        "startChar": 48,
+        "endLine": 285,
+        "endChar": 51
+      },
+      "revId": "76b4eb7f95b0b4e2b35658e1bbfbd1d4aeab75f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c4e82e2_efb0cdaf",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-05T11:48:09Z",
+      "side": 1,
+      "message": "Same comments here as for the other test above.",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 4
+      },
+      "revId": "76b4eb7f95b0b4e2b35658e1bbfbd1d4aeab75f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e0e5711_53186393",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-05T11:48:09Z",
+      "side": 1,
+      "message": "Can you store these values in constants, and use these constants below in the check?",
+      "range": {
+        "startLine": 445,
+        "startChar": 32,
+        "endLine": 445,
+        "endChar": 35
+      },
+      "revId": "76b4eb7f95b0b4e2b35658e1bbfbd1d4aeab75f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dce6a6e_f47ee0d6",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-05T11:48:09Z",
+      "side": 1,
+      "message": "This is 258 above.",
+      "range": {
+        "startLine": 454,
+        "startChar": 25,
+        "endLine": 454,
+        "endChar": 29
+      },
+      "revId": "76b4eb7f95b0b4e2b35658e1bbfbd1d4aeab75f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7305927a_ea11296f",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-05T11:48:09Z",
+      "side": 1,
+      "message": "Can you calculate this value from the value above with a static_cast?",
+      "range": {
+        "startLine": 455,
+        "startChar": 26,
+        "endLine": 455,
+        "endChar": 27
+      },
+      "revId": "76b4eb7f95b0b4e2b35658e1bbfbd1d4aeab75f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b1f2ad6_39fdf357",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-05T11:48:09Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 458,
+        "startChar": 5,
+        "endLine": 458,
+        "endChar": 21
+      },
+      "revId": "76b4eb7f95b0b4e2b35658e1bbfbd1d4aeab75f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
