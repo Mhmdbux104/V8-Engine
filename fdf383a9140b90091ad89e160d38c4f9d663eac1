@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "11737af4_2d7a678c",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-05T09:57:11Z",
+      "side": 1,
+      "message": "Ah, that\u0027s a great simplification. Thanks, LGTM!",
+      "parentUuid": "7088c852_2c1fba17",
+      "revId": "fdf383a9140b90091ad89e160d38c4f9d663eac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53e5628d_6a9e1775",
         "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
         "patchSetId": 2
