@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "905e7263_1319e18c",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-06-05T13:14:24Z",
+      "side": 1,
+      "message": "nit: typo (recompile).",
+      "range": {
+        "startLine": 611,
+        "startChar": 11,
+        "endLine": 611,
+        "endChar": 22
+      },
+      "revId": "05f9876877cd13733709d95c7c1efae3e69a7c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
