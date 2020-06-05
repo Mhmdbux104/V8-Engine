@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aeb05d6_28c71a63",
+        "filename": "src/zone/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-05T08:32:44Z",
+      "side": 1,
+      "message": "Can we keep this list alpha-sorted?",
+      "revId": "0a6f81d49932c06acaff31e26f6809d8e6194b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
