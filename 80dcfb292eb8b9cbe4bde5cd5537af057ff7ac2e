@@ -34,6 +34,24 @@
       "revId": "80dcfb292eb8b9cbe4bde5cd5537af057ff7ac2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9d93c3d_0f41cfa4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-05T07:38:36Z",
+      "side": 1,
+      "message": "They were not unused. They allowed you to pass parameters of different type, which would then be used to initialize the fields of the iterator_range. This was important a while ago when we used references for these arguments. Now that they are passed by value, it\u0027s probably not needed any more.\n\nIn the future, it would be nice to send such potential fixes as separate CLs, in particular if you suspect that something was broken. We should also create a regression test then (we have existing tests in iterator-unittest.cc).\nIf this change creates issues in the future, it\u0027s now much harder to find the culprit (since it\u0027s hidden in this much bigger CL).",
+      "parentUuid": "85f8824e_da17474c",
+      "revId": "80dcfb292eb8b9cbe4bde5cd5537af057ff7ac2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
