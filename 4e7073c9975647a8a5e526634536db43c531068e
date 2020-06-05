@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0329ca0_3a44e8f5",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5025,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-06-05T06:59:07Z",
+      "side": 1,
+      "message": "I\u0027d rather make this return a MaybeHandle, and in case of a non-JSFunction, return that empty MaybeHandle.\n\nThere is a chance you *want* to set data to undefined, after all.",
+      "range": {
+        "startLine": 5025,
+        "startChar": 0,
+        "endLine": 5025,
+        "endChar": 20
+      },
+      "revId": "4e7073c9975647a8a5e526634536db43c531068e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
