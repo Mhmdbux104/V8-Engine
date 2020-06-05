@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02f621c0_a10bd64d",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-06-05T12:44:05Z",
+      "side": 1,
+      "message": "This move seems unnecessary, we could just name the vector \"all_breakpoints\" a few lines above and reuse it here.",
+      "revId": "28b8050fcf08209667de088f0e9a401a017dcf90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdd7dc87_57b04911",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-06-05T12:44:05Z",
+      "side": 1,
+      "message": "Can we do this before the condition, and check the offset at that position to decide if we need to insert? This seems simpler and would avoid doing the binary search twice.",
+      "range": {
+        "startLine": 583,
+        "startChar": 0,
+        "endLine": 584,
+        "endChar": 72
+      },
+      "revId": "28b8050fcf08209667de088f0e9a401a017dcf90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
