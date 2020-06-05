@@ -68,6 +68,10 @@ void FreeList::Add(FreeList::Block block) {
   if (block.size < sizeof(Entry)) {
     // Create wasted entry. This can happen when an almost emptied linear
     // allocation buffer is returned to the freelist.
+    // This could be SET_MEMORY_ACCESSIBLE. Since there's no payload, the next
+    // operating overwrites the memory completetly, and we can thus avoid
+    // zeroing it out.
+    ASAN_UNPOISON_MEMORY_REGION(block.address, sizeof(HeapObjectHeader));
     new (block.address) HeapObjectHeader(size, kFreeListGCInfoIndex);
     return;
   }
