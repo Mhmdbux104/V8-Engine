@@ -70,6 +70,30 @@
       "revId": "e9eb2c7c63c1e02f220e82baf4350e6f82082c5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "101b194e_ebd6f42d",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-05T11:52:37Z",
+      "side": 1,
+      "message": "I will consider renaming this as followup.",
+      "parentUuid": "b00d8227_88f7ae93",
+      "range": {
+        "startLine": 44,
+        "startChar": 37,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "e9eb2c7c63c1e02f220e82baf4350e6f82082c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
