@@ -153,10 +153,8 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kAVXF32x4Mul:
     case kSSEF32x4Div:
     case kAVXF32x4Div:
-    case kSSEF32x4Min:
-    case kAVXF32x4Min:
-    case kSSEF32x4Max:
-    case kAVXF32x4Max:
+    case kIA32F32x4Min:
+    case kIA32F32x4Max:
     case kSSEF32x4Eq:
     case kAVXF32x4Eq:
     case kSSEF32x4Ne:

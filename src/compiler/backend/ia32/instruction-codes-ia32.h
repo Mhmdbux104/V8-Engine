@@ -172,10 +172,8 @@ namespace compiler {
   V(AVXF32x4Mul)                   \
   V(SSEF32x4Div)                   \
   V(AVXF32x4Div)                   \
-  V(SSEF32x4Min)                   \
-  V(AVXF32x4Min)                   \
-  V(SSEF32x4Max)                   \
-  V(AVXF32x4Max)                   \
+  V(IA32F32x4Min)                  \
+  V(IA32F32x4Max)                  \
   V(SSEF32x4Eq)                    \
   V(AVXF32x4Eq)                    \
   V(SSEF32x4Ne)                    \

@@ -2037,8 +2037,6 @@ void InstructionSelector::VisitWord32AtomicPairCompareExchange(Node* node) {
   V(F32x4Sub)              \
   V(F32x4Mul)              \
   V(F32x4Div)              \
-  V(F32x4Min)              \
-  V(F32x4Max)              \
   V(F32x4Eq)               \
   V(F32x4Ne)               \
   V(F32x4Lt)               \
@@ -2100,6 +2098,8 @@ void InstructionSelector::VisitWord32AtomicPairCompareExchange(Node* node) {
 #define SIMD_BINOP_UNIFIED_SSE_AVX_LIST(V) \
   V(I64x2Add)                              \
   V(I64x2Sub)                              \
+  V(F32x4Min)                              \
+  V(F32x4Max)                              \
   V(I16x8RoundingAverageU)                 \
   V(I8x16RoundingAverageU)
 
