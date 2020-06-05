@@ -21,10 +21,9 @@
 #include "src/heap/cppgc/prefinalizer-handler.h"
 #include "src/heap/cppgc/raw-heap.h"
 #include "src/heap/cppgc/sweeper.h"
-#include "src/heap/cppgc/virtual-memory.h"
 
 #if defined(CPPGC_CAGED_HEAP)
-#include "src/base/bounded-page-allocator.h"
+#include "src/heap/cppgc/caged-heap.h"
 #endif
 
 namespace cppgc {
@@ -119,6 +118,11 @@ class V8_EXPORT_PRIVATE Heap final : public cppgc::Heap {
   RawHeap& raw_heap() { return raw_heap_; }
   const RawHeap& raw_heap() const { return raw_heap_; }
 
+#if defined(CPPGC_CAGED_HEAP)
+  CagedHeap& caged_heap() { return caged_heap_; }
+  const CagedHeap& caged_heap() const { return caged_heap_; }
+#endif
+
   Stack* stack() { return stack_.get(); }
 
   PageBackend* page_backend() { return page_backend_.get(); }
@@ -138,10 +142,7 @@ class V8_EXPORT_PRIVATE Heap final : public cppgc::Heap {
 
   std::shared_ptr<cppgc::Platform> platform_;
 #if defined(CPPGC_CAGED_HEAP)
-  // The order is important: page_backend_ must be destroyed before
-  // reserved_area_ is freed.
-  VirtualMemory reserved_area_;
-  std::unique_ptr<v8::base::BoundedPageAllocator> bounded_allocator_;
+  CagedHeap caged_heap_;
 #endif
   std::unique_ptr<PageBackend> page_backend_;
   ObjectAllocator object_allocator_;
