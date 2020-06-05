@@ -22,6 +22,30 @@
       "revId": "05f9876877cd13733709d95c7c1efae3e69a7c4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b7b95af_6bd11f7b",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-05T14:49:13Z",
+      "side": 1,
+      "message": "But a funny one :)",
+      "parentUuid": "905e7263_1319e18c",
+      "range": {
+        "startLine": 611,
+        "startChar": 11,
+        "endLine": 611,
+        "endChar": 22
+      },
+      "revId": "05f9876877cd13733709d95c7c1efae3e69a7c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
