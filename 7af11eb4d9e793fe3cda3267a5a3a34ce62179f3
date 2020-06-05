@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "66d20f0b_0659121c",
+        "filename": "src/heap/cppgc/free-list.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-05T12:06:23Z",
+      "side": 1,
+      "message": "nit: completely",
+      "range": {
+        "startLine": 72,
+        "startChar": 39,
+        "endLine": 72,
+        "endChar": 50
+      },
+      "revId": "7af11eb4d9e793fe3cda3267a5a3a34ce62179f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d64ef108_80bf499c",
         "filename": "src/heap/cppgc/free-list.cc",
         "patchSetId": 5
@@ -18,6 +41,29 @@
         "startChar": 4,
         "endLine": 74,
         "endChar": 31
+      },
+      "revId": "7af11eb4d9e793fe3cda3267a5a3a34ce62179f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6b783f2_cdf27625",
+        "filename": "src/heap/cppgc/free-list.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-05T12:06:23Z",
+      "side": 1,
+      "message": "nit: can we change this to ASAN_UNPOISON_MEMORY_REGION as well?",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 22
       },
       "revId": "7af11eb4d9e793fe3cda3267a5a3a34ce62179f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
