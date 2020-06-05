@@ -16,6 +16,24 @@
       "revId": "9048974682bcbcf3d196b5591936a1ff66be4406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6093d142_4f5f9938",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-05T05:50:07Z",
+      "side": 1,
+      "message": "Actually, func \u003d\u003d nullptr indicates a decoder error, and we can just stop immediately. I changed the code now to actually check for a decoder error, and only DCHECK for func !\u003d nullptr. This should be more clear.",
+      "parentUuid": "c77dada1_b2a663e6",
+      "revId": "9048974682bcbcf3d196b5591936a1ff66be4406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
