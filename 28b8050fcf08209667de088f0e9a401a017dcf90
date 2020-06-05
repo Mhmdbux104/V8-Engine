@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e3a618a9_8ca428ea",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-05T15:25:13Z",
+      "side": 1,
+      "message": "Yes, we could. I thought it\u0027s more clear if we move it into a new vector instead. But obviously not, so changed it according to your suggestion.",
+      "parentUuid": "02f621c0_a10bd64d",
+      "revId": "28b8050fcf08209667de088f0e9a401a017dcf90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdd7dc87_57b04911",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "28b8050fcf08209667de088f0e9a401a017dcf90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "046bfa75_bed53e0d",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-05T15:25:13Z",
+      "side": 1,
+      "message": "Ah, that\u0027s a very nice idea. Thanks, done.",
+      "parentUuid": "fdd7dc87_57b04911",
+      "range": {
+        "startLine": 583,
+        "startChar": 0,
+        "endLine": 584,
+        "endChar": 72
+      },
+      "revId": "28b8050fcf08209667de088f0e9a401a017dcf90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
