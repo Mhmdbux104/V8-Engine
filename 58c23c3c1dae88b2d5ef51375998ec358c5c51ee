@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6ed7b38_82e5454a",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2197,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-05T07:44:29Z",
+      "side": 1,
+      "message": "nit: missing newline before this method definition.",
+      "revId": "58c23c3c1dae88b2d5ef51375998ec358c5c51ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
