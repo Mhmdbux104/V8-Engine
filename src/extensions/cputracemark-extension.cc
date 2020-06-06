@@ -39,7 +39,7 @@ void CpuTraceMarkExtension::Mark(
 #else
   __asm__ __volatile__("cpuid"
                        : "=a"(magic_dummy)
-                       : "a"(0x4711 | ((unsigned)(param) << 16))
+                       : "a"(0x4711 | (static_cast<unsigned>(param) << 16))
                        : "ecx", "edx", "ebx");
 #endif  // defined(__i386__) && defined(__pic__)
 
