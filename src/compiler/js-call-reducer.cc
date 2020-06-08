@@ -89,11 +89,12 @@ class JSCallReducerAssembler : public JSGraphAssembler {
   // implementation.
   class IfBuilder0 final {
    public:
-    IfBuilder0(JSGraphAssembler* gasm, TNode<Boolean> cond, bool negate_cond)
+    IfBuilder0(JSGraphAssembler* gasm, TNode<Boolean> cond, bool negate_cond,
+               Node* effect_override = nullptr)
         : gasm_(gasm),
           cond_(cond),
           negate_cond_(negate_cond),
-          initial_effect_(gasm->effect()),
+          initial_effect_(effect_override ? effect_override : gasm->effect()),
           initial_control_(gasm->control()) {}
 
     IfBuilder0& ExpectTrue() {
@@ -159,7 +160,9 @@ class JSCallReducerAssembler : public JSGraphAssembler {
     DISALLOW_COPY_AND_ASSIGN(IfBuilder0);
   };
 
-  IfBuilder0 If(TNode<Boolean> cond) { return {this, cond, false}; }
+  IfBuilder0 If(TNode<Boolean> cond, Node* effect_override) {
+    return {this, cond, false, effect_override};
+  }
   IfBuilder0 IfNot(TNode<Boolean> cond) { return {this, cond, true}; }
 
   template <typename T>
@@ -879,7 +882,7 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
     CHECK_NOT_NULL(c_signature_);
   }
 
-  TNode<Object> ReduceFastApiCall() {
+  Node* ReduceFastApiCall() {
     int c_arg_count = c_signature_->ArgumentCount();
     Node* function_node =
         ExternalConstant(ExternalReference::Create(c_function_));
@@ -896,16 +899,38 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
         inputs.emplace_back(UndefinedConstant());
       }
     }
+    // TODO(mslekova): Add a boolean has_exception on the stack
+    // which address will be passed below.
+    ExternalReference ref =
+        ExternalReference::fast_api_call_has_exception_address(isolate());
+    Node* has_exception_addr = jsgraph()->ExternalConstant(ref);
+    inputs.emplace_back(has_exception_addr);
+
     inputs.emplace_back(effect());
     inputs.emplace_back(control());
 
-    return FastApiCall(inputs);
+    Node* fast_call = FastApiCall(inputs);
+    Node* has_exception =
+        graph()->NewNode(javascript()->LoadFastApiCallError(),
+                         has_exception_addr, fast_call, control());
+    TNode<Boolean> slow_path = TNode<Boolean>::UncheckedCast(
+        graph()->NewNode(simplified()->ReferenceEqual(), has_exception,
+                         jsgraph()->TrueConstant()));
+    InitializeEffectControl(has_exception, control());
+
+    Node* original_call = graph()->CloneNode(node_ptr());
+    NodeProperties::ReplaceEffectInput(original_call, has_exception);
+    If(slow_path, has_exception)
+        .Then(_ { return original_call; })
+        .ExpectFalse();
+    InitializeEffectControl(original_call, control());
+    return original_call;
   }
 
  private:
   static constexpr int kFunctionArgCount = 1;
   static constexpr int kExtraInputsCount =
-      kFunctionArgCount + 2;  // effect, control
+      kFunctionArgCount + 3;  // has_exception, effect, control
   static constexpr int kInlineSize = 10;
 
   TNode<Object> FastApiCall(
@@ -3555,12 +3580,17 @@ Reduction JSCallReducer::ReduceCallApiFunction(
   Address c_function = function_template_info.c_function();
 
   if (FLAG_turbo_fast_api_calls && c_function != kNullAddress) {
+    bool already_reduced = (NodeProperties::GetEffectInput(node)->opcode() ==
+                            IrOpcode::kJSLoadFastApiCallError);
+    if (already_reduced) return NoChange();
+
     const CFunctionInfo* c_signature = function_template_info.c_signature();
     FastApiCallReducerAssembler a(jsgraph(), graph()->zone(), node, c_function,
                                   c_signature);
     Node* c_call = a.ReduceFastApiCall();
     ReplaceWithSubgraph(&a, c_call);
-    return Replace(c_call);
+
+    return Changed(c_call);
   }
 
   CallHandlerInfoRef call_handler_info = *function_template_info.call_code();
