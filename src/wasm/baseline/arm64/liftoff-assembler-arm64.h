@@ -1886,7 +1886,46 @@ void LiftoffAssembler::emit_s8x16_shuffle(LiftoffRegister dst,
                                           LiftoffRegister lhs,
                                           LiftoffRegister rhs,
                                           const uint8_t shuffle[16]) {
-  bailout(kSimd, "s8x16_shuffle");
+  VRegister src1 = lhs.fp().V16B();
+  VRegister src2 = rhs.fp().V16B();
+
+  uint8_t mask = lhs == rhs ? 0x0F : 0x1F;
+  if (!AreConsecutive(lhs.fp().V16B(), rhs.fp().V16B())) {
+    // Tbl requires consecutive registers, so try the one after src1, and the
+    // one before src2. When neither works, we spill the one after src1.
+    LiftoffRegList used = LiftoffRegList::ForRegs(dst, lhs, rhs);
+    VRegister after_src1 =
+        VRegister::VRegFromCode(src1.code() + 1 % kNumberOfVRegisters);
+    VRegister before_src2 =
+        VRegister::VRegFromCode(src2.code() - 1 % kNumberOfVRegisters);
+
+    if (!used.has(after_src1)) {
+      src2 = after_src1;
+    } else if (!used.has(before_src2)) {
+      src1 = before_src2;
+    } else {
+      SpillRegister(LiftoffRegister(after_src1));
+      src2 = after_src1;
+    }
+  }
+
+  int64_t imms[2] = {0, 0};
+  for (int i = 7; i >= 0; i--) {
+    imms[0] <<= 8;
+    imms[0] |= shuffle[i] & mask;
+    imms[1] <<= 8;
+    imms[1] |= shuffle[i + 8] & mask;
+  }
+
+  UseScratchRegisterScope scope(this);
+  VRegister temp = scope.AcquireV(kFormat16B);
+  Movi(temp, imms[1], imms[0]);
+
+  if (src1 == src2) {
+    Tbl(dst.fp().V16B(), src1, temp.V16B());
+  } else {
+    Tbl(dst.fp().V16B(), src1, src2, temp.V16B());
+  }
 }
 
 void LiftoffAssembler::emit_i8x16_splat(LiftoffRegister dst,
