@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e6e8610c_63e22805",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-06-08T16:09:01Z",
+      "side": 1,
+      "message": "Digging a little further: there are alphabets outside the BMP that require case-folding (everything below Deseret here: http://www.unicode.org/Public/13.0.0/ucd/CaseFolding.txt), but they shouldn\u0027t get into ShortCutEmitCharacterPair, because EmitAtomLetter takes a uc16 as an input. \n\nI tried this out with \"\\ud83a\\udd00\" and \"\\ud83a\\udd22\" (ADLAM CAPITAL/SMALL LETTER ALIF). For characters outside the BMP, instead of calling EmitAtomLetter, we create character classes in AddNonBmpSurrogatePairs and end up in EmitCharClass instead.\n\nIn short: I believe there\u0027s no real issue here, because EmitAtomLetters and GetCaseIndependentLetters only work with 16-bit characters. This code is fine so long as no BMP character case-folds to a non-BMP character. It might be good to add a DCHECK in GetCaseIndependentLetters to assert that everything in `items` is 16-bit before returning.",
+      "parentUuid": "44bfef23_fdfd1e80",
+      "revId": "d0a457a19cd709816e6362ec823122bb8340618c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "368d61a2_f3bc9f94",
         "filename": "src/regexp/regexp-compiler.cc",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I guess you mean for consistency, not because signed is needed?  I went ahead and changed all these masks to be uint32_t.",
       "parentUuid": "368d61a2_f3bc9f94",
+      "revId": "d0a457a19cd709816e6362ec823122bb8340618c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bdb3d86e_1b27fdd2",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1498,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-06-08T16:09:01Z",
+      "side": 1,
+      "message": "Sorry, yes, this was just for consistency.",
+      "parentUuid": "a6adb121_36a78dc6",
       "revId": "d0a457a19cd709816e6362ec823122bb8340618c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
