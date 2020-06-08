@@ -273,3 +273,85 @@ macro EmitFastNewSloppyArguments(implicit context: Context)(f: JSFunction):
   const info = GetFrameWithArgumentsInfo();
   return arguments::NewSloppyArguments(info, f);
 }
+
+@export
+macro EmitFastNewSloppyArgumentsLoad(receiver: JSObject, keyObject: Object):
+    Object labels Bailout {
+  const key = Cast<Smi>(keyObject) otherwise Bailout;
+  const elements =
+      Cast<SloppyArgumentsElements>(receiver.elements) otherwise Bailout;
+
+  try {
+    if (OutOfBounds(key, elements.length)) goto Unmapped;
+    const mappedIndex = elements.mapped_entries[key];
+    typeswitch (mappedIndex) {
+      case (contextIndex: Smi): {
+        assert(elements.context[contextIndex] != TheHole);
+        return elements.context[contextIndex];
+      }
+      case (TheHole): {
+        goto Unmapped;
+      }
+    }
+  } label Unmapped {
+    const arguments = Cast<FixedArray>(elements.arguments) otherwise Bailout;
+    if (OutOfBounds(key, arguments.length)) goto Bailout;
+    if (arguments.objects[key] == TheHole) goto Bailout;
+    return arguments.objects[key];
+  }
+}
+
+@export
+macro EmitFastNewSloppyArgumentsHas(receiver: JSObject, keyObject: Object):
+    Boolean labels Bailout {
+  const key = Cast<Smi>(keyObject) otherwise Bailout;
+  const elements =
+      Cast<SloppyArgumentsElements>(receiver.elements) otherwise Bailout;
+
+  try {
+    if (OutOfBounds(key, elements.length)) goto Unmapped;
+    const mappedIndex = elements.mapped_entries[key];
+    typeswitch (mappedIndex) {
+      case (contextIndex: Smi): {
+        assert(elements.context[contextIndex] != TheHole);
+      }
+      case (TheHole): {
+        goto Unmapped;
+      }
+    }
+  } label Unmapped {
+    const arguments = Cast<FixedArray>(elements.arguments) otherwise Bailout;
+    if (OutOfBounds(key, arguments.length)) goto Bailout;
+    if (arguments.objects[key] == TheHole) goto Bailout;
+  }
+
+  return True;
+}
+
+@export
+macro EmitFastNewSloppyArgumentsStore(
+    receiver: JSObject, keyObject: Object, value: Object):
+    Object labels Bailout {
+  const key = Cast<Smi>(keyObject) otherwise Bailout;
+  const elements =
+      Cast<SloppyArgumentsElements>(receiver.elements) otherwise Bailout;
+
+  try {
+    if (OutOfBounds(key, elements.length)) goto Unmapped;
+    const mappedIndex = elements.mapped_entries[key];
+    typeswitch (mappedIndex) {
+      case (contextIndex: Smi): {
+        elements.context[Convert<intptr>(contextIndex)] = value;
+      }
+      case (TheHole): {
+        goto Unmapped;
+      }
+    }
+  } label Unmapped {
+    const arguments = Cast<FixedArray>(elements.arguments) otherwise Bailout;
+    if (OutOfBounds(key, arguments.length)) goto Bailout;
+    arguments.objects[key] = value;
+  }
+
+  return value;
+}
