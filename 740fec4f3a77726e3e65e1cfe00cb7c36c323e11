@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "92ad8291_b85b784e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-08T23:13:02Z",
+      "side": 1,
+      "message": "This should include Promise.any as well.",
+      "revId": "740fec4f3a77726e3e65e1cfe00cb7c36c323e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3071d6e6_73bccc6b",
         "filename": "src/builtins/promise-abstract-operations.tq",
         "patchSetId": 3
