@@ -472,6 +472,30 @@
     },
     {
       "key": {
+        "uuid": "265f59e2_32430e83",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-08T08:39:26Z",
+      "side": 1,
+      "message": "Would it be better if we renames GarbageCollector to GarbageCollectable?\nHeap is GarbageCollectable and then you would invoke CollectGarbage on types that are collectable.",
+      "parentUuid": "59ff1ae0_4f285944",
+      "range": {
+        "startLine": 49,
+        "startChar": 44,
+        "endLine": 49,
+        "endChar": 60
+      },
+      "revId": "576499c8d7ff70c39787380b21586cc2da5e58d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dcfd2e58_79c416f5",
         "filename": "src/heap/cppgc/task-handle.h",
         "patchSetId": 11
