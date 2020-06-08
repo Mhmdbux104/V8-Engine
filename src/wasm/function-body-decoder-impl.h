@@ -1199,6 +1199,9 @@ class WasmDecoder : public Decoder {
   inline bool Complete(const byte* pc, CallFunctionImmediate<validate>& imm) {
     if (!VALIDATE(imm.index < module_->functions.size())) return false;
     imm.sig = module_->functions[imm.index].sig;
+    if (imm.sig->return_count() > 1) {
+      this->detected_->Add(kFeature_mv);
+    }
     return true;
   }
 
@@ -1213,6 +1216,9 @@ class WasmDecoder : public Decoder {
   inline bool Complete(const byte* pc, CallIndirectImmediate<validate>& imm) {
     if (!VALIDATE(module_->has_signature(imm.sig_index))) return false;
     imm.sig = module_->signature(imm.sig_index);
+    if (imm.sig->return_count() > 1) {
+      this->detected_->Add(kFeature_mv);
+    }
     return true;
   }
 
@@ -1307,6 +1313,9 @@ class WasmDecoder : public Decoder {
     if (imm.type != kWasmBottom) return true;
     if (!VALIDATE(module_->has_signature(imm.sig_index))) return false;
     imm.sig = module_->signature(imm.sig_index);
+    if (imm.sig->return_count() > 1) {
+      this->detected_->Add(kFeature_mv);
+    }
     return true;
   }
 
@@ -2417,6 +2426,9 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             // Since we deal with unreachable code, we do not have to keep the
             // values.
             int num_returns = static_cast<int>(this->sig_->return_count());
+            if (num_returns > 1) {
+              this->detected_->Add(kFeature_mv);
+            }
             for (int i = num_returns - 1; i >= 0; --i) {
               Pop(i, this->sig_->GetReturn(i));
             }

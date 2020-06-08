@@ -640,6 +640,15 @@ void UpdateFeatureUseCounts(Isolate* isolate, const WasmFeatures& detected) {
   if (detected.has_simd()) {
     isolate->CountUsage(v8::Isolate::UseCounterFeature::kWasmSimdOpcodes);
   }
+  if (detected.has_mv()) {
+    isolate->CountUsage(v8::Isolate::UseCounterFeature::kWasmMultiValue);
+  }
+  if (detected.has_anyref()) {
+    isolate->CountUsage(v8::Isolate::UseCounterFeature::kWasmAnyRef);
+  }
+  if (detected.has_bulk_memory()) {
+    isolate->CountUsage(v8::Isolate::UseCounterFeature::kWasmBulkMemory);
+  }
 }
 
 }  // namespace
