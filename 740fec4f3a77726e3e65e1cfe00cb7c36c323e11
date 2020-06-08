@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3071d6e6_73bccc6b",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-06-08T11:44:15Z",
+      "side": 1,
+      "message": "nit: it seems that the context parameter is not used here.",
+      "range": {
+        "startLine": 516,
+        "startChar": 39,
+        "endLine": 516,
+        "endChar": 66
+      },
+      "revId": "740fec4f3a77726e3e65e1cfe00cb7c36c323e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
