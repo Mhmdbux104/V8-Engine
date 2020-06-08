@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "595578af_fef2c4a4",
+        "filename": "src/heap/cppgc/heap-growing.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-08T10:33:34Z",
+      "side": 1,
+      "message": "The case when we call CollectGarbage() directly is triggered from the growing strategy when we are over the limit which is when we should immediately do GC. There\u0027s no epoch involved here and we should just call GC. If incremental marking is running then we should immediately finalize (this is still missing).\n\nGrowing strategy: For incremental/concurrent marking we want to extend this by staring marking incrementally earlier depending on other heuristics, e.g., expected marking time (speed, live size) and so on.",
+      "parentUuid": "18b77962_44ce3d68",
+      "range": {
+        "startLine": 68,
+        "startChar": 16,
+        "endLine": 68,
+        "endChar": 30
+      },
+      "revId": "2ea073d25992049976431e30a814b3228867c84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "157ede05_e537e3e1",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 13
