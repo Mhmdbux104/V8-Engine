@@ -140,6 +140,30 @@
       "revId": "5cb9218132e739777f49f764180b938459290c8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95168950_eba671f4",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3864,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-06-08T09:37:14Z",
+      "side": 1,
+      "message": "I agree that this stuff is a bit confusing. The renaming sgtm.",
+      "parentUuid": "20eede8a_6c837e87",
+      "range": {
+        "startLine": 3864,
+        "startChar": 25,
+        "endLine": 3864,
+        "endChar": 36
+      },
+      "revId": "5cb9218132e739777f49f764180b938459290c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
