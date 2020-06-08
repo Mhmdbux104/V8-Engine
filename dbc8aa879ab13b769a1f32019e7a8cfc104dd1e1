@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a008f231_42ebbc8b",
+        "filename": "test/intl/regress-10573.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-08T06:27:11Z",
+      "side": 0,
+      "message": "It\u0027d be nice not to lose this coverage. What about keeping it for now, perhaps with a \n\n TODO(v8:10591): Update expectations once case folding is fixed.\n\ncomment (since it documents the current, buggy state)? Once that\u0027s fixed, we can explicitly test for `backrefUnicode.test(cc) \u003d\u003d false` for the classes you mention. Wdyt?",
+      "revId": "dbc8aa879ab13b769a1f32019e7a8cfc104dd1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
