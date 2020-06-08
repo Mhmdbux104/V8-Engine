@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c1460e1_d528b714",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-06-08T12:20:26Z",
+      "side": 1,
+      "message": "optional nit: I think it\u0027d be reasonable for the code unit function to return uc32 (as a representation of \"code point value\"), and the mask function to return uint32_t (as a representation of \"bits\").",
+      "range": {
+        "startLine": 179,
+        "startChar": 10,
+        "endLine": 179,
+        "endChar": 18
+      },
+      "revId": "a77a86eeb8077cdcfca1c0271c982de012b9ca55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
