@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69e87add_5b18d891",
+        "filename": "src/objects/map.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-08T12:48:55Z",
+      "side": 1,
+      "message": "Did you see that the SetInstanceDescriptors already does a synchronized set? Maybe it\u0027s enough to expose the synchronized getter here.",
+      "revId": "ad7cf836640ffc8719ddee4be16381dc7de15d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
