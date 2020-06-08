@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59863a92_354d3225",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-08T19:08:56Z",
+      "side": 1,
+      "message": "Since this list got a bit longer, you could implement it via a loop over an array instead. Not sure if it gets much shorter. But maybe more maintainable?\n\n  using Feature \u003d v8::Isolate::UseCounterFeature;\n  constexpr static std::pair\u003cWasmFeature, Feature\u003e kUseCounters[] \u003d { \n      {kFeature_anyref, Feature::kWasmAnyRef},\n      {kFeature_bulk_memory, Feature::kWasmBulkMemory},\n      {kFeature_mv, Feature::kWasmMultiValue},\n      {kFeature_simd, Feature::kWasmSimdOpcodes},\n      {kFeature_threads, Feature::kWasmThreadOpcodes}};\n\n  for (auto \u0026feature : kUseCounters) { \n    if (detected.contains(feature.first)) isolate-\u003eCountUsage(feature.second);\n  }",
+      "revId": "ba755e9477e8b26b631bd3e2c12115e12caabce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
