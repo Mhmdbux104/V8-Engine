@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3c3c41a0_e25f1a0e",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-08T09:59:43Z",
+      "side": 1,
+      "message": "I don\u0027t think this is about manual vs automatic. It\u0027s more about the restrictions we set on automatic invocations.",
+      "parentUuid": "bb72a68e_002a9fd0",
+      "range": {
+        "startLine": 85,
+        "startChar": 22,
+        "endLine": 85,
+        "endChar": 48
+      },
+      "revId": "2ea073d25992049976431e30a814b3228867c84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ffb7e5ac_ecfdb880",
         "filename": "src/heap/cppgc/gc-invoker.h",
         "patchSetId": 13
@@ -45,6 +69,30 @@
       "revId": "2ea073d25992049976431e30a814b3228867c84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85f67644_3e9cc3b1",
+        "filename": "src/heap/cppgc/gc-invoker.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-08T09:59:43Z",
+      "side": 1,
+      "message": "Done. There\u0027s no other choice than delay though which is a byproduct of scheduling a task.",
+      "parentUuid": "ffb7e5ac_ecfdb880",
+      "range": {
+        "startLine": 22,
+        "startChar": 51,
+        "endLine": 22,
+        "endChar": 60
+      },
+      "revId": "2ea073d25992049976431e30a814b3228867c84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e2454096_e82886c7",
+        "filename": "src/heap/cppgc/heap-growing.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-08T09:59:43Z",
+      "side": 1,
+      "message": "Good catch, yes, we need to handle the case of already having a GC scheduled somehow.\n\nFrom the growing strategy perspective this is fine though: we really should do a GC as we are over the limit. Since this will only trigger on LAB setup we can just do the right thing and let the GCInvoker handle that case.\n\nI added additional signaling to handle to the task handle and GCInvoker.",
+      "parentUuid": "130a0703_1d8bb0b5",
+      "range": {
+        "startLine": 68,
+        "startChar": 16,
+        "endLine": 68,
+        "endChar": 30
+      },
+      "revId": "2ea073d25992049976431e30a814b3228867c84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "157ede05_e537e3e1",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 13
@@ -91,6 +163,30 @@
       "revId": "2ea073d25992049976431e30a814b3228867c84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe7cd19f_697ce2b5",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-08T09:59:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "157ede05_e537e3e1",
+      "range": {
+        "startLine": 130,
+        "startChar": 9,
+        "endLine": 130,
+        "endChar": 14
+      },
+      "revId": "2ea073d25992049976431e30a814b3228867c84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
