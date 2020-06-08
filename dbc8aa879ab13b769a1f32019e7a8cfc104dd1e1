@@ -16,6 +16,24 @@
       "revId": "dbc8aa879ab13b769a1f32019e7a8cfc104dd1e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f535fe9b_11235fc2",
+        "filename": "test/intl/regress-10573.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1399096
+      },
+      "writtenOn": "2020-06-08T16:17:58Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "a008f231_42ebbc8b",
+      "revId": "dbc8aa879ab13b769a1f32019e7a8cfc104dd1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
