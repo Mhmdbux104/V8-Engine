@@ -78,7 +78,9 @@ class JumpOptimizationInfo {
  public:
   bool is_collecting() const { return stage_ == kCollection; }
   bool is_optimizing() const { return stage_ == kOptimization; }
+  bool is_relaxing() const { return stage_ == kRelaxation; }
   void set_optimizing() { stage_ = kOptimization; }
+  void set_relaxing() { stage_ = kRelaxation; }
 
   bool is_optimizable() const { return optimizable_; }
   void set_optimizable() { optimizable_ = true; }
@@ -90,7 +92,7 @@ class JumpOptimizationInfo {
   std::vector<uint32_t>& farjmp_bitmap() { return farjmp_bitmap_; }
 
  private:
-  enum { kCollection, kOptimization } stage_ = kCollection;
+  enum { kCollection, kOptimization, kRelaxation } stage_ = kCollection;
   bool optimizable_ = false;
   std::vector<uint32_t> farjmp_bitmap_;
   size_t hash_code_ = 0u;
