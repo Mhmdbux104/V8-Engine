@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "18b77962_44ce3d68",
+        "filename": "src/heap/cppgc/heap-growing.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-08T10:24:55Z",
+      "side": 1,
+      "message": "I think the problematic case was when gc-invoker called CollectGarbage directly (i.e. gc-invoker.cc:82 in patchset 14).\nIt\u0027s not clear to me how the new signaling changes that. Can you clarify?",
+      "parentUuid": "e2454096_e82886c7",
+      "range": {
+        "startLine": 68,
+        "startChar": 16,
+        "endLine": 68,
+        "endChar": 30
+      },
+      "revId": "2ea073d25992049976431e30a814b3228867c84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "157ede05_e537e3e1",
         "filename": "src/heap/cppgc/heap.h",
         "patchSetId": 13
