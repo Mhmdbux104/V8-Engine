@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f37beed_3afd8e5c",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-08T14:46:49Z",
+      "side": 1,
+      "message": "How about typing this as TNode\u003cRawPtrT\u003e?",
+      "range": {
+        "startLine": 632,
+        "startChar": 0,
+        "endLine": 632,
+        "endChar": 5
+      },
+      "revId": "4b02a7b2c8897b9a5a078d6a95ed1a43c7672f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
