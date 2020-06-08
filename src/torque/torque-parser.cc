@@ -934,9 +934,55 @@ base::Optional<ParseResult> MakeClassDeclaration(
         return true;
       });
 
-  Declaration* result = MakeNode<ClassDeclaration>(
+  std::vector<Declaration*> result;
+
+  result.push_back(MakeNode<ClassDeclaration>(
       name, flags, std::move(extends), std::move(generates), std::move(methods),
-      fields, MakeInstanceTypeConstraints(annotations));
+      fields, MakeInstanceTypeConstraints(annotations)));
+
+  if (flags & ClassFlag::kExport) {
+    ParameterList parameters;
+    parameters.names.push_back(MakeNode<Identifier>("o"));
+    parameters.types.push_back(
+        MakeNode<BasicTypeExpression>(std::vector<std::string>{}, "HeapObject",
+                                      std::vector<TypeExpression*>{}));
+    LabelAndTypesVector labels;
+    labels.push_back(LabelAndTypes{MakeNode<Identifier>("CastError"),
+                                   std::vector<TypeExpression*>{}});
+
+    TypeExpression* class_type =
+        MakeNode<BasicTypeExpression>(std::vector<std::string>{}, name->value,
+                                      std::vector<TypeExpression*>{});
+
+    std::vector<std::string> namespace_qualification{
+        TORQUE_INTERNAL_NAMESPACE_STRING};
+
+    IdentifierExpression* target = MakeNode<IdentifierExpression>(
+        namespace_qualification, MakeNode<Identifier>("SafeDownCast"),
+        std::vector<TypeExpression*>{class_type});
+    IdentifierExpression* otherwise = MakeNode<IdentifierExpression>(
+        std::vector<std::string>{}, MakeNode<Identifier>("CastError"));
+
+    Expression* argument = MakeNode<IdentifierExpression>(
+        std::vector<std::string>{}, MakeNode<Identifier>("o"));
+
+    auto value = MakeCall(
+        target, base::nullopt, std::vector<Expression*>{argument},
+        std::vector<Statement*>{MakeNode<ExpressionStatement>(otherwise)});
+
+    auto body = MakeNode<ReturnStatement>(value);
+
+    std::vector<TypeExpression*> generic_parameters;
+    generic_parameters.push_back(
+        MakeNode<BasicTypeExpression>(std::vector<std::string>{}, name->value,
+                                      std::vector<TypeExpression*>{}));
+
+    Declaration* specialization = MakeNode<SpecializationDeclaration>(
+        false, MakeNode<Identifier>("Cast"), std::move(generic_parameters),
+        std::move(parameters), class_type, std::move(labels), body);
+    result.push_back(specialization);
+  }
+
   return ParseResult{result};
 }
 
@@ -2385,7 +2431,7 @@ struct TorqueGrammar : Grammar {
             Optional<std::string>(
                 Sequence({Token("generates"), &externalString})),
             &optionalClassBody},
-           AsSingletonVector<Declaration*, MakeClassDeclaration>()),
+           MakeClassDeclaration),
       Rule({annotations, Token("struct"), &name,
             TryOrDefault<GenericParameters>(&genericParameters), Token("{"),
             List<Declaration*>(&method),

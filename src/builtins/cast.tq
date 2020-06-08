@@ -79,9 +79,6 @@ extern macro HeapObjectToJSFunctionWithPrototypeSlot(HeapObject):
     labels CastError;
 extern macro HeapObjectToHeapNumber(HeapObject): HeapNumber
     labels CastError;
-extern macro HeapObjectToSloppyArgumentsElements(HeapObject):
-    SloppyArgumentsElements
-    labels CastError;
 extern macro TaggedToNumber(Object): Number
     labels CastError;
 
@@ -333,11 +330,6 @@ Cast<(FixedDoubleArray | EmptyFixedArray)>(o: HeapObject): FixedDoubleArray|
       goto CastError;
     }
   }
-}
-
-Cast<SloppyArgumentsElements>(o: HeapObject): SloppyArgumentsElements
-    labels CastError {
-  return HeapObjectToSloppyArgumentsElements(o) otherwise CastError;
 }
 
 Cast<JSDataView>(o: HeapObject): JSDataView

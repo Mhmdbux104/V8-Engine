@@ -2629,6 +2629,44 @@ VisitResult ImplementationVisitor::GenerateCall(
         Error("size of ", *type, " is not known.");
       }
       return VisitResult(return_type, size_string);
+    } else if (intrinsic->ExternalName() == "%MinInstanceType") {
+      if (specialization_types.size() != 1) {
+        ReportError("%MinInstanceType must take a single type parameter");
+      }
+      const Type* type = specialization_types[0];
+      const ClassType* class_type = ClassType::DynamicCast(type);
+      if (!class_type) {
+        ReportError("%MinInstanceType must take a class type parameter");
+      }
+      if (!class_type->InstanceTypeRange()) {
+        ReportError(
+            "%MinInstanceType must take a class type with an instance type "
+            "range");
+      }
+      auto instance_type_range = *class_type->InstanceTypeRange();
+      std::string instance_type_string =
+          "static_cast<InstanceType>(" +
+          std::to_string(instance_type_range.first) + ")";
+      return VisitResult(return_type, instance_type_string);
+    } else if (intrinsic->ExternalName() == "%MaxInstanceType") {
+      if (specialization_types.size() != 1) {
+        ReportError("%MaxInstanceType must take a single type parameter");
+      }
+      const Type* type = specialization_types[0];
+      const ClassType* class_type = ClassType::DynamicCast(type);
+      if (!class_type) {
+        ReportError("%MaxInstanceType must take a class type parameter");
+      }
+      if (!class_type->InstanceTypeRange()) {
+        ReportError(
+            "%MaxInstanceType must take a class type with an instance type "
+            "range");
+      }
+      auto instance_type_range = *class_type->InstanceTypeRange();
+      std::string instance_type_string =
+          "static_cast<InstanceType>(" +
+          std::to_string(instance_type_range.second) + ")";
+      return VisitResult(return_type, instance_type_string);
     } else if (intrinsic->ExternalName() == "%RawConstexprCast") {
       if (intrinsic->signature().parameter_types.types.size() != 1 ||
           constexpr_arguments.size() != 1) {
