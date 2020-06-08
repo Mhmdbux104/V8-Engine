@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9156159_33e9cf92",
+        "filename": "src/asmjs/asm-scanner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-06-08T13:15:41Z",
+      "side": 1,
+      "message": "could we just make this uc32?",
+      "range": {
+        "startLine": 357,
+        "startChar": 32,
+        "endLine": 357,
+        "endChar": 43
+      },
+      "revId": "533499213232e70e129cabda20f150328ad75c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "628211a7_931029d3",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-06-08T13:15:41Z",
+      "side": 1,
+      "message": "maybe worth adding an IsInvalid, to avoid this problem in the future? That could also check for IsInRange(c, 0, kMaxUnicode) or similar, to catch other negative values.",
+      "range": {
+        "startLine": 389,
+        "startChar": 10,
+        "endLine": 389,
+        "endChar": 31
+      },
+      "revId": "533499213232e70e129cabda20f150328ad75c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c4e4125_5529ec9f",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-06-08T13:15:41Z",
+      "side": 1,
+      "message": "should this be uc32 to avoid the cast below?",
+      "range": {
+        "startLine": 1070,
+        "startChar": 66,
+        "endLine": 1070,
+        "endChar": 69
+      },
+      "revId": "533499213232e70e129cabda20f150328ad75c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
