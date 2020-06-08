@@ -112,7 +112,9 @@ class CharacterRange {
   }
   bool Contains(uc32 i) { return from_ <= i && i <= to_; }
   uc32 from() const { return from_; }
+  uint32_t from_unsigned() const { return static_cast<uint32_t>(from()); }
   void set_from(uc32 value) { from_ = value; }
+  uint32_t to_unsigned() const { return static_cast<uint32_t>(to()); }
   uc32 to() const { return to_; }
   void set_to(uc32 value) { to_ = value; }
   bool is_valid() { return from_ <= to_; }
