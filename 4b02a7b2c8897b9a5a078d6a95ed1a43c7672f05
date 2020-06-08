@@ -22,6 +22,30 @@
       "revId": "4b02a7b2c8897b9a5a078d6a95ed1a43c7672f05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46c26cbc_5ec77bbc",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-08T16:48:59Z",
+      "side": 1,
+      "message": "Ack, done. Even though this typed function feels pretty lonely now between all the untyped others :)",
+      "parentUuid": "2f37beed_3afd8e5c",
+      "range": {
+        "startLine": 632,
+        "startChar": 0,
+        "endLine": 632,
+        "endChar": 5
+      },
+      "revId": "4b02a7b2c8897b9a5a078d6a95ed1a43c7672f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
