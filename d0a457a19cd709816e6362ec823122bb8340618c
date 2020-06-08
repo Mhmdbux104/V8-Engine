@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "44bfef23_fdfd1e80",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-08T09:49:03Z",
+      "side": 1,
+      "message": "Not sure about this spot. If truncation occurs here, there\u0027s a larger issue since the macro assembler calls below also take uc16. At least in our test suite we always remain in 16-bit range.\n\nYou touched related code last - wdyt, is there a real issue? If so I\u0027ll handle it in a follow-up. Until then, leaving a TODO and a DCHECK here.",
+      "parentUuid": "0e438198_22e83224",
+      "revId": "d0a457a19cd709816e6362ec823122bb8340618c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "368d61a2_f3bc9f94",
         "filename": "src/regexp/regexp-compiler.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "d0a457a19cd709816e6362ec823122bb8340618c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6adb121_36a78dc6",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1498,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-08T09:49:03Z",
+      "side": 1,
+      "message": "I guess you mean for consistency, not because signed is needed?  I went ahead and changed all these masks to be uint32_t.",
+      "parentUuid": "368d61a2_f3bc9f94",
+      "revId": "d0a457a19cd709816e6362ec823122bb8340618c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "d0a457a19cd709816e6362ec823122bb8340618c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e46c153d_02b54958",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-08T09:49:03Z",
+      "side": 1,
+      "message": "Should be correct without but the signed/unsigned mix and implicit conversion is confusing. I changed all these variables to be unsigned in the first place.",
+      "parentUuid": "1b3b9ef0_2d1d2cf8",
+      "range": {
+        "startLine": 1657,
+        "startChar": 12,
+        "endLine": 1657,
+        "endChar": 16
+      },
+      "revId": "d0a457a19cd709816e6362ec823122bb8340618c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
