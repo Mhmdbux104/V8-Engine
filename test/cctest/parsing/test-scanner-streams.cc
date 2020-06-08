@@ -448,17 +448,17 @@ void TestCharacterStream(const char* reference, i::Utf16CharacterStream* stream,
     CHECK_EQU(reference[i], stream->Advance());
   }
   CHECK_EQU(i, stream->pos());
-  CHECK_LT(stream->Advance(), 0);
+  CHECK_EQ(stream->Advance(), i::Scanner::kInvalidSequence);
 
   // Seek back, then seek beyond end of stream.
   stream->Seek(start);
   if (start < length) {
     CHECK_EQU(stream->Advance(), reference[start]);
   } else {
-    CHECK_LT(stream->Advance(), 0);
+    CHECK_EQ(stream->Advance(), i::Scanner::kInvalidSequence);
   }
   stream->Seek(length + 5);
-  CHECK_LT(stream->Advance(), 0);
+  CHECK_EQ(stream->Advance(), i::Scanner::kInvalidSequence);
 }
 
 void TestCloneCharacterStream(const char* reference,
