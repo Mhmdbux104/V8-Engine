@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f5aed73_0c76dc15",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-08T13:03:50Z",
+      "side": 1,
+      "message": "kError? kFail? Bikeshed welcome.",
+      "revId": "097b0abd130d4bef94a6a135bdcf4c68a5aa1db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
