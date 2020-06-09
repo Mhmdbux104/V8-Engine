@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a7b66224_f4582afe",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-09T10:07:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5007246_4419b722",
+      "range": {
+        "startLine": 601,
+        "startChar": 10,
+        "endLine": 601,
+        "endChar": 26
+      },
+      "revId": "0165ecb728b9040f117b28f2f3419df932482f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b51b68c8_3a07fbdb",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9c4ec6a4_2f624400",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1358,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-09T10:07:57Z",
+      "side": 1,
+      "message": "We would have to pass it to called functions consume_sig, consume_struct, consume_array, so I think this is the better solution.",
+      "parentUuid": "b51b68c8_3a07fbdb",
+      "range": {
+        "startLine": 1358,
+        "startChar": 36,
+        "endLine": 1358,
+        "endChar": 62
+      },
+      "revId": "0165ecb728b9040f117b28f2f3419df932482f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a3e62f5_c4a62bae",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "0165ecb728b9040f117b28f2f3419df932482f10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f09e477_a38e0c28",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1795,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-09T10:07:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a3e62f5_c4a62bae",
+      "range": {
+        "startLine": 1795,
+        "startChar": 21,
+        "endLine": 1795,
+        "endChar": 32
+      },
+      "revId": "0165ecb728b9040f117b28f2f3419df932482f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
