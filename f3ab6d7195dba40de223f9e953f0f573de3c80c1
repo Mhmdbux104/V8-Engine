@@ -52,6 +52,24 @@
       "revId": "f3ab6d7195dba40de223f9e953f0f573de3c80c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff15db98_5c9c0f16",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-09T11:45:48Z",
+      "side": 1,
+      "message": "That\u0027s true. But I\u0027m confused, I thought the problem was that there were uses of the wrong parameter accessor (BinaryOperationHintOf), and you\u0027re not actually changing that accessor here. These accessors are unfortunately all unsafe and we should at some point rewrite them.\n\nIn any case this place here feels like the wrong place to DCHECK the hint. Whenever we get a value of type Foo from a function call, we shouldn\u0027t have to question whether that is really a Foo. Can you move the DCHECK into GetFeedbackForBinaryOperation or even deeper, where the value is generated? BinaryOperationHint is an enum class so either the DCHECK is trivially true or there must be a cast somewhere and that somewhere should then be the place for the DCHECK.",
+      "parentUuid": "77c0596d_87e1388c",
+      "revId": "f3ab6d7195dba40de223f9e953f0f573de3c80c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
