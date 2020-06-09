@@ -52,6 +52,7 @@ bool OperatorProperties::NeedsExactContext(const Operator* op) {
     case IrOpcode::kJSGetSuperConstructor:
     case IrOpcode::kJSLoadGlobal:
     case IrOpcode::kJSLoadMessage:
+    case IrOpcode::kJSLoadFastApiCallError:
     case IrOpcode::kJSStackCheck:
     case IrOpcode::kJSStoreMessage:
     case IrOpcode::kJSGetIterator:

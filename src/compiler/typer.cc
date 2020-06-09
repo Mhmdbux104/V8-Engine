@@ -1907,6 +1907,10 @@ Type Typer::Visitor::TypeJSLoadMessage(Node* node) { return Type::Any(); }
 
 Type Typer::Visitor::TypeJSStoreMessage(Node* node) { UNREACHABLE(); }
 
+Type Typer::Visitor::TypeJSLoadFastApiCallError(Node* node) {
+  return Type::Boolean();
+}
+
 Type Typer::Visitor::TypeJSLoadModule(Node* node) { return Type::Any(); }
 
 Type Typer::Visitor::TypeJSStoreModule(Node* node) { UNREACHABLE(); }
@@ -2211,6 +2215,10 @@ Type Typer::Visitor::TypeLoadField(Node* node) {
 }
 
 Type Typer::Visitor::TypeLoadMessage(Node* node) { return Type::Any(); }
+
+Type Typer::Visitor::TypeLoadFastApiCallError(Node* node) {
+  return Type::Boolean();
+}
 
 Type Typer::Visitor::TypeLoadElement(Node* node) {
   return ElementAccessOf(node->op()).type;
