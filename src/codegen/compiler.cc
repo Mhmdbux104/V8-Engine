@@ -1091,6 +1091,8 @@ MaybeHandle<SharedFunctionInfo> CompileToplevel(
   if (parse_info->literal() == nullptr &&
       !parsing::ParseProgram(parse_info, script, maybe_outer_scope_info,
                              isolate)) {
+    // ParseProgram will have already reported any errors, so we can just return
+    // here.
     return MaybeHandle<SharedFunctionInfo>();
   }
   // Measure how long it takes to do the compilation; only take the
@@ -1548,7 +1550,9 @@ bool Compiler::Compile(Handle<SharedFunctionInfo> shared_info,
   }
 
   // Parse and update ParseInfo with the results.
-  if (!parsing::ParseAny(&parse_info, shared_info, isolate)) {
+  if (!parsing::ParseAny(
+          &parse_info, shared_info, isolate,
+          parsing::ReportErrorsAndStatisticsMode::kOnlyStatistics)) {
     return FailWithPendingException(isolate, script, &parse_info, flag);
   }
 

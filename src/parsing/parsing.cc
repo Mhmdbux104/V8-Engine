@@ -7,6 +7,7 @@
 #include <memory>
 
 #include "src/ast/ast.h"
+#include "src/base/v8-fallthrough.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/handles/maybe-handles.h"
 #include "src/objects/objects-inl.h"
@@ -25,13 +26,19 @@ namespace {
 void MaybeReportErrorsAndStatistics(ParseInfo* info, Handle<Script> script,
                                     Isolate* isolate, Parser* parser,
                                     ReportErrorsAndStatisticsMode mode) {
-  if (mode == ReportErrorsAndStatisticsMode::kYes) {
-    if (info->literal() == nullptr) {
-      info->pending_error_handler()->PrepareErrors(isolate,
-                                                   info->ast_value_factory());
-      info->pending_error_handler()->ReportErrors(isolate, script);
-    }
-    parser->UpdateStatistics(isolate, script);
+  switch (mode) {
+    case ReportErrorsAndStatisticsMode::kYes:
+      if (info->literal() == nullptr) {
+        info->pending_error_handler()->PrepareErrors(isolate,
+                                                     info->ast_value_factory());
+        info->pending_error_handler()->ReportErrors(isolate, script);
+      }
+      V8_FALLTHROUGH;
+    case ReportErrorsAndStatisticsMode::kOnlyStatistics:
+      parser->UpdateStatistics(isolate, script);
+      break;
+    case ReportErrorsAndStatisticsMode::kNo:
+      break;
   }
 }
 
