@@ -24,6 +24,11 @@ enum class BinaryOperationHint : uint8_t {
   kAny
 };
 
+static constexpr BinaryOperationHint kFirstBinaryOperationHint =
+    BinaryOperationHint::kNone;
+static constexpr BinaryOperationHint kLastBinaryOperationHint =
+    BinaryOperationHint::kAny;
+
 inline size_t hash_value(BinaryOperationHint hint) {
   return static_cast<unsigned>(hint);
 }
@@ -45,6 +50,11 @@ enum class CompareOperationHint : uint8_t {
   kReceiverOrNullOrUndefined,
   kAny
 };
+
+static constexpr CompareOperationHint kFirstCompareOperationHint =
+    CompareOperationHint::kNone;
+static constexpr CompareOperationHint kLastCompareOperationHint =
+    CompareOperationHint::kAny;
 
 inline size_t hash_value(CompareOperationHint hint) {
   return static_cast<unsigned>(hint);
