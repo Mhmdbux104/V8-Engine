@@ -4,6 +4,7 @@
 
 #include "src/heap/cppgc/raw-heap.h"
 
+#include "src/heap/cppgc/heap-data.h"
 #include "src/heap/cppgc/heap-space.h"
 
 namespace cppgc {
@@ -12,7 +13,8 @@ namespace internal {
 // static
 constexpr size_t RawHeap::kNumberOfRegularSpaces;
 
-RawHeap::RawHeap(Heap* heap, size_t custom_spaces) : main_heap_(heap) {
+RawHeap::RawHeap(Heap* heap, HeapData& heap_data, size_t custom_spaces)
+    : main_heap_(heap), heap_data_(heap_data) {
   size_t i = 0;
   for (; i < static_cast<size_t>(RegularSpaceType::kLarge); ++i) {
     spaces_.push_back(std::make_unique<NormalPageSpace>(this, i));

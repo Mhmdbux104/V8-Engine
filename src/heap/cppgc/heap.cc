@@ -124,7 +124,7 @@ cppgc::LivenessBroker LivenessBrokerFactory::Create() {
 
 Heap::Heap(std::shared_ptr<cppgc::Platform> platform,
            cppgc::Heap::HeapOptions options)
-    : raw_heap_(this, options.custom_spaces.size()),
+    : raw_heap_(this, heap_data_, options.custom_spaces.size()),
       platform_(std::move(platform)),
 #if defined(CPPGC_CAGED_HEAP)
       reserved_area_(ReserveCagedHeap(platform_->GetPageAllocator())),
@@ -141,8 +141,7 @@ Heap::Heap(std::shared_ptr<cppgc::Platform> platform,
       gc_invoker_(this, platform_.get(), options.stack_support),
       growing_(&gc_invoker_, stats_collector_.get(),
                options.resource_constraints),
-      stack_(std::make_unique<Stack>(v8::base::Stack::GetStackStart())),
-      prefinalizer_handler_(std::make_unique<PreFinalizerHandler>()) {
+      stack_(std::make_unique<Stack>(v8::base::Stack::GetStackStart())) {
 }
 
 Heap::~Heap() {
@@ -167,7 +166,7 @@ void Heap::CollectGarbage(Config config) {
     // Pre finalizers are forbidden from allocating objects
     NoAllocationScope no_allocation_scope_(this);
     marker_->ProcessWeakness();
-    prefinalizer_handler_->InvokePreFinalizers();
+    heap_data().prefinalizer_handler()->InvokePreFinalizers();
   }
   marker_.reset();
   {

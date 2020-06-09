@@ -17,6 +17,7 @@ namespace cppgc {
 namespace internal {
 
 class Heap;
+class HeapData;
 class BaseSpace;
 
 // RawHeap is responsible for space management.
@@ -47,7 +48,9 @@ class V8_EXPORT_PRIVATE RawHeap final {
   using iterator = Spaces::iterator;
   using const_iterator = Spaces::const_iterator;
 
-  explicit RawHeap(Heap* heap, size_t custom_spaces);
+  explicit RawHeap(Heap* heap,
+                   HeapData& heap_data,  // NOLINT(runtime/references)
+                   size_t custom_spaces);
   ~RawHeap();
 
   // Space iteration support.
@@ -80,6 +83,9 @@ class V8_EXPORT_PRIVATE RawHeap final {
   Heap* heap() { return main_heap_; }
   const Heap* heap() const { return main_heap_; }
 
+  HeapData& heap_data() { return heap_data_; }
+  const HeapData& heap_data() const { return heap_data_; }
+
  private:
   size_t SpaceIndexForCustomSpace(CustomSpaceIndex space_index) const {
     DCHECK_LT(space_index.value, spaces_.size() - kNumberOfRegularSpaces);
@@ -97,6 +103,7 @@ class V8_EXPORT_PRIVATE RawHeap final {
   }
 
   Heap* main_heap_;
+  HeapData& heap_data_;
   Spaces spaces_;
 };
 

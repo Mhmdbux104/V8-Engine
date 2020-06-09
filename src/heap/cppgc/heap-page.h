@@ -15,6 +15,7 @@ namespace cppgc {
 namespace internal {
 
 class BaseSpace;
+class HeapData;
 class NormalPageSpace;
 class LargePageSpace;
 class Heap;
@@ -35,6 +36,9 @@ class V8_EXPORT_PRIVATE BasePage {
 
   Heap* heap() { return heap_; }
   const Heap* heap() const { return heap_; }
+
+  HeapData& heap_data() { return heap_data_; }
+  const HeapData& heap_data() const { return heap_data_; }
 
   BaseSpace* space() { return space_; }
   const BaseSpace* space() const { return space_; }
@@ -60,6 +64,7 @@ class V8_EXPORT_PRIVATE BasePage {
 
  private:
   Heap* heap_;
+  HeapData& heap_data_;
   BaseSpace* space_;
   PageType type_;
 };

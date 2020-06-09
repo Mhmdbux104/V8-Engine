@@ -124,7 +124,7 @@ void Marker::FinishMarking(MarkingConfig config) {
 }
 
 void Marker::ProcessWeakness() {
-  heap_->GetWeakPersistentRegion().Trace(marking_visitor_.get());
+  heap_->heap_data().GetWeakPersistentRegion().Trace(marking_visitor_.get());
 
   // Call weak callbacks on objects that may now be pointing to dead objects.
   WeakCallbackItem item;
@@ -142,7 +142,7 @@ void Marker::VisitRoots() {
   // ObjectStartBitmap handling without considering LABs.
   ResetLocalAllocationBuffers(heap_);
 
-  heap_->GetStrongPersistentRegion().Trace(marking_visitor_.get());
+  heap_->heap_data().GetStrongPersistentRegion().Trace(marking_visitor_.get());
   if (config_.stack_state != MarkingConfig::StackState::kNoHeapPointers)
     heap_->stack()->IteratePointers(marking_visitor_.get());
 }

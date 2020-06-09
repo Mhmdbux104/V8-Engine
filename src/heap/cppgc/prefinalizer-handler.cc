@@ -8,6 +8,8 @@
 #include <memory>
 
 #include "src/base/platform/platform.h"
+#include "src/heap/cppgc/heap-data.h"
+#include "src/heap/cppgc/heap-page.h"
 #include "src/heap/cppgc/heap.h"
 
 namespace cppgc {
@@ -15,14 +17,14 @@ namespace internal {
 
 // static
 void PreFinalizerRegistrationDispatcher::RegisterPrefinalizer(
-    cppgc::Heap* heap, PreFinalizer prefinalzier) {
-  internal::Heap::From(heap)->prefinalizer_handler()->RegisterPrefinalizer(
-      prefinalzier);
+    PreFinalizer prefinalizer) {
+  auto& heap_data = BasePage::FromPayload(prefinalizer.object)->heap_data();
+  heap_data.prefinalizer_handler()->RegisterPrefinalizer(prefinalizer);
 }
 
 bool PreFinalizerRegistrationDispatcher::PreFinalizer::operator==(
     const PreFinalizer& other) {
-  return (object_ == other.object_) && (callback_ == other.callback_);
+  return (object == other.object) && (callback == other.callback);
 }
 
 PreFinalizerHandler::PreFinalizerHandler()
@@ -48,7 +50,7 @@ void PreFinalizerHandler::InvokePreFinalizers() {
       std::remove_if(ordered_pre_finalizers_.rbegin(),
                      ordered_pre_finalizers_.rend(),
                      [liveness_broker](const PreFinalizer& pf) {
-                       return (pf.callback_)(liveness_broker, pf.object_);
+                       return (pf.callback)(liveness_broker, pf.object);
                      })
           .base());
   ordered_pre_finalizers_.shrink_to_fit();

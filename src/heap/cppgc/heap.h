@@ -16,12 +16,12 @@
 #include "src/base/page-allocator.h"
 #include "src/heap/cppgc/garbage-collector.h"
 #include "src/heap/cppgc/gc-invoker.h"
+#include "src/heap/cppgc/heap-data.h"
 #include "src/heap/cppgc/heap-growing.h"
 #include "src/heap/cppgc/heap-object-header.h"
 #include "src/heap/cppgc/marker.h"
 #include "src/heap/cppgc/object-allocator.h"
 #include "src/heap/cppgc/page-memory.h"
-#include "src/heap/cppgc/prefinalizer-handler.h"
 #include "src/heap/cppgc/raw-heap.h"
 #include "src/heap/cppgc/sweeper.h"
 #include "src/heap/cppgc/virtual-memory.h"
@@ -37,6 +37,7 @@ namespace testing {
 class TestWithHeap;
 }
 
+class HeapData;
 class StatsCollector;
 class Stack;
 
@@ -92,23 +93,6 @@ class V8_EXPORT_PRIVATE Heap final : public cppgc::Heap,
 
   void CollectGarbage(Config config) final;
 
-  PreFinalizerHandler* prefinalizer_handler() {
-    return prefinalizer_handler_.get();
-  }
-
-  PersistentRegion& GetStrongPersistentRegion() {
-    return strong_persistent_region_;
-  }
-  const PersistentRegion& GetStrongPersistentRegion() const {
-    return strong_persistent_region_;
-  }
-  PersistentRegion& GetWeakPersistentRegion() {
-    return weak_persistent_region_;
-  }
-  const PersistentRegion& GetWeakPersistentRegion() const {
-    return weak_persistent_region_;
-  }
-
   RawHeap& raw_heap() { return raw_heap_; }
   const RawHeap& raw_heap() const { return raw_heap_; }
 
@@ -131,11 +115,15 @@ class V8_EXPORT_PRIVATE Heap final : public cppgc::Heap,
 
   size_t ObjectPayloadSize() const;
 
+  HeapData& heap_data() { return heap_data_; }
+  const HeapData& heap_data() const { return heap_data_; }
+
  private:
   bool in_no_gc_scope() const { return no_gc_scope_ > 0; }
   bool is_allocation_allowed() const { return no_allocation_scope_ == 0; }
 
   RawHeap raw_heap_;
+  HeapData heap_data_;
 
   std::shared_ptr<cppgc::Platform> platform_;
 #if defined(CPPGC_CAGED_HEAP)
@@ -152,11 +140,7 @@ class V8_EXPORT_PRIVATE Heap final : public cppgc::Heap,
   HeapGrowing growing_;
 
   std::unique_ptr<Stack> stack_;
-  std::unique_ptr<PreFinalizerHandler> prefinalizer_handler_;
   std::unique_ptr<Marker> marker_;
-
-  PersistentRegion strong_persistent_region_;
-  PersistentRegion weak_persistent_region_;
 
   size_t epoch_ = 0;
 
