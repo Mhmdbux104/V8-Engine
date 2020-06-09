@@ -2122,6 +2122,19 @@ Reduction JSTypedLowering::ReduceJSLoadMessage(Node* node) {
   return Changed(node);
 }
 
+Reduction JSTypedLowering::ReduceJSLoadFastApiCallError(Node* node) {
+  DCHECK_EQ(IrOpcode::kJSLoadFastApiCallError, node->opcode());
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+  ExternalReference const ref =
+      ExternalReference::fast_api_call_has_exception_address(isolate());
+  Node* load = effect =
+      graph()->NewNode(simplified()->LoadFastApiCallError(),
+                       jsgraph()->ExternalConstant(ref), effect, control);
+  ReplaceWithValue(node, load, effect, control);
+  return Changed(load);
+}
+
 Reduction JSTypedLowering::ReduceJSStoreMessage(Node* node) {
   DCHECK_EQ(IrOpcode::kJSStoreMessage, node->opcode());
   ExternalReference const ref =
@@ -2468,6 +2481,8 @@ Reduction JSTypedLowering::Reduce(Node* node) {
       return ReduceJSLoadMessage(node);
     case IrOpcode::kJSStoreMessage:
       return ReduceJSStoreMessage(node);
+    case IrOpcode::kJSLoadFastApiCallError:
+      return ReduceJSLoadFastApiCallError(node);
     case IrOpcode::kJSGeneratorStore:
       return ReduceJSGeneratorStore(node);
     case IrOpcode::kJSGeneratorRestoreContinuation:
