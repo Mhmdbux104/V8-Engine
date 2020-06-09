@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5560e513_73e1e506",
+        "filename": "src/asmjs/asm-scanner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-09T06:00:40Z",
+      "side": 1,
+      "message": "It\u0027s part of this enum\n https://source.chromium.org/chromium/chromium/src/+/master:v8/src/asmjs/asm-scanner.h;l\u003d132;drc\u003dc77ccde5b729af314595e528d89837d2c890f94f?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F\n\nI added an extra kEndOfInputU constant.",
+      "parentUuid": "a9156159_33e9cf92",
+      "range": {
+        "startLine": 357,
+        "startChar": 32,
+        "endLine": 357,
+        "endChar": 43
+      },
+      "revId": "533499213232e70e129cabda20f150328ad75c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "628211a7_931029d3",
         "filename": "src/parsing/scanner.cc",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "fb1418cc_b30a384c",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-09T06:00:40Z",
+      "side": 1,
+      "message": "Done, added Invalid() and IsInvalid().",
+      "parentUuid": "628211a7_931029d3",
+      "range": {
+        "startLine": 389,
+        "startChar": 10,
+        "endLine": 389,
+        "endChar": 31
+      },
+      "revId": "533499213232e70e129cabda20f150328ad75c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c4e4125_5529ec9f",
         "filename": "src/regexp/regexp-compiler.cc",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "533499213232e70e129cabda20f150328ad75c32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86335bfc_2ea019f0",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-09T06:00:40Z",
+      "side": 1,
+      "message": "I started doing this but it opened a can of worms. IMO worth a separate CL. I left a TODO at the callsite.",
+      "parentUuid": "3c4e4125_5529ec9f",
+      "range": {
+        "startLine": 1070,
+        "startChar": 66,
+        "endLine": 1070,
+        "endChar": 69
+      },
+      "revId": "533499213232e70e129cabda20f150328ad75c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
