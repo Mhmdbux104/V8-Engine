@@ -65,6 +65,7 @@ FEATURE_FLAGS = {
   'AggregateError': '--harmony-promise-any',
   'logical-assignment-operators': '--harmony-logical-assignment',
   'Promise.any': '--harmony-promise-any',
+  'Atomics.waitAsync': '--harmony-atomics-waitasync --d8-process-worker-tasks'
 }
 
 SKIPPED_FEATURES = set([])
