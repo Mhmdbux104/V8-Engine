@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05cd2fcb_96547d2a",
+        "filename": "test/unittests/heap/cppgc/heap-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-09T23:17:12Z",
+      "side": 1,
+      "message": "Are you sure this is needed here? It\u0027s a bit odd to have a NoGCScope right before calling GC.",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 17
+      },
+      "revId": "cd97131ef9bbabf96cb31c2c087b81bb9bb4722c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
