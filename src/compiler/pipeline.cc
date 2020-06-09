@@ -60,6 +60,7 @@
 #include "src/compiler/machine-operator-reducer.h"
 #include "src/compiler/memory-optimizer.h"
 #include "src/compiler/node-origin-table.h"
+#include "src/compiler/number-type-narrowing-reducer.h"
 #include "src/compiler/osr.h"
 #include "src/compiler/pipeline-statistics.h"
 #include "src/compiler/redundancy-elimination.h"
@@ -76,6 +77,7 @@
 #include "src/compiler/typed-optimization.h"
 #include "src/compiler/typer.h"
 #include "src/compiler/value-numbering-reducer.h"
+#include "src/compiler/variable-limit-optimizer.h"
 #include "src/compiler/verifier.h"
 #include "src/compiler/wasm-compiler.h"
 #include "src/compiler/zone-stats.h"
@@ -1428,6 +1430,37 @@ struct TyperPhase {
   }
 };
 
+struct VariableLimitPhase {
+  DECL_PIPELINE_PHASE_CONSTANTS(VariableLimit)
+
+  void Run(PipelineData* data, Zone* temp_zone) {
+    VariableLimitOptimizer range_vars(data->jsgraph()->graph(), data->common(),
+                                      temp_zone);
+    range_vars.Run();
+
+    GraphReducer graph_reducer(temp_zone, data->graph(),
+                               &data->info()->tick_counter(),
+                               data->jsgraph()->Dead());
+
+    DeadCodeElimination dead_code_elimination(&graph_reducer, data->graph(),
+                                              data->common(), temp_zone);
+    CommonOperatorReducer common_reducer(&graph_reducer, data->graph(),
+                                         data->broker(), data->common(),
+                                         data->machine(), temp_zone);
+    ConstantFoldingReducer constant_folding_reducer(
+        &graph_reducer, data->jsgraph(), data->broker());
+
+    NumberTypeNarrowingReducer number_type_narrowing_reducer(
+        &graph_reducer, data->jsgraph(), data->broker(), &range_vars);
+
+    AddReducer(data, &graph_reducer, &dead_code_elimination);
+    AddReducer(data, &graph_reducer, &constant_folding_reducer);
+    AddReducer(data, &graph_reducer, &common_reducer);
+    AddReducer(data, &graph_reducer, &number_type_narrowing_reducer);
+    graph_reducer.ReduceGraph();
+  }
+};
+
 struct UntyperPhase {
   DECL_PIPELINE_PHASE_CONSTANTS(Untyper)
 
@@ -2434,6 +2467,10 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
   RunPrintAndVerify(TyperPhase::phase_name());
   Run<TypedLoweringPhase>();
   RunPrintAndVerify(TypedLoweringPhase::phase_name());
+  if (FLAG_turbo_variable_limit) {
+    Run<VariableLimitPhase>();
+    RunPrintAndVerify(VariableLimitPhase::phase_name());
+  }
 
   if (data->info()->is_loop_peeling_enabled()) {
     Run<LoopPeelingPhase>();

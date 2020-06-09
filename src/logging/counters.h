@@ -939,6 +939,7 @@ class RuntimeCallTimer final {
   ADD_THREAD_SPECIFIC_COUNTER(V, Optimize, TypedLowering)               \
   ADD_THREAD_SPECIFIC_COUNTER(V, Optimize, Typer)                       \
   ADD_THREAD_SPECIFIC_COUNTER(V, Optimize, Untyper)                     \
+  ADD_THREAD_SPECIFIC_COUNTER(V, Optimize, VariableLimit)               \
   ADD_THREAD_SPECIFIC_COUNTER(V, Optimize, VerifyGraph)                 \
   ADD_THREAD_SPECIFIC_COUNTER(V, Optimize, WasmBaseOptimization)        \
   ADD_THREAD_SPECIFIC_COUNTER(V, Optimize, WasmFullOptimization)        \
