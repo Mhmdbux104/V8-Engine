@@ -150,20 +150,13 @@ void TransitionsAccessor::Insert(Handle<Name> name, Handle<Map> target,
     DCHECK(array.number_of_transitions() < number_of_transitions);
 
     number_of_transitions = array.number_of_transitions();
-    new_nof = number_of_transitions;
+    new_nof = number_of_transitions + 1;
 
-    insertion_index = kNotFound;
     int index = is_special_transition
                     ? array.SearchSpecial(Symbol::cast(*name), &insertion_index)
                     : array.Search(details.kind(), *name, details.attributes(),
                                    &insertion_index);
-    if (index == kNotFound) {
-      ++new_nof;
-    } else {
-      insertion_index = index;
-    }
-    DCHECK(insertion_index >= 0 && insertion_index <= number_of_transitions);
-
+    DCHECK_EQ(index, kNotFound);
     result->SetNumberOfTransitions(new_nof);
   }
 
