@@ -811,6 +811,7 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
 
     case IrOpcode::kJSLoadMessage:
     case IrOpcode::kJSStoreMessage:
+    case IrOpcode::kJSLoadFastApiCallError:
       break;
 
     case IrOpcode::kJSLoadModule:
@@ -1523,6 +1524,7 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       break;
     case IrOpcode::kLoadField:
     case IrOpcode::kLoadMessage:
+    case IrOpcode::kLoadFastApiCallError:
       // Object -> fieldtype
       // TODO(rossberg): activate once machine ops are typed.
       // CheckValueInputIs(node, 0, Type::Object());
