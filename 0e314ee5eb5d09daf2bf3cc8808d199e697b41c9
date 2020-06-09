@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f9dbac2a_4c870561",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-09T14:41:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0501a469_d9570b72",
+      "revId": "0e314ee5eb5d09daf2bf3cc8808d199e697b41c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1ad36e9_d938fbbf",
         "filename": "src/execution/isolate.h",
         "patchSetId": 15
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "6bb393d4_1379e636",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-09T14:41:24Z",
+      "side": 1,
+      "message": "This field is an Object so that it can easily be read during Inlining. Let\u0027s discuss this offline if necessary.\n\nRegarding initialization, I attempted to initialize it to ReadOnlyRoots(this)-\u003efalse_value(), but the initialization is triggered from the Isolate\u0027s consturctor and `this` is not fully initialized, causing a crash.",
+      "parentUuid": "a1ad36e9_d938fbbf",
+      "revId": "0e314ee5eb5d09daf2bf3cc8808d199e697b41c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "84ff245c_f367f0ad",
         "filename": "src/execution/isolate.h",
         "patchSetId": 15
@@ -47,6 +83,24 @@
       "writtenOn": "2020-06-09T12:55:34Z",
       "side": 1,
       "message": "Second q, regarding API design: IIRC the embedder is responsible for signaling exception/no exception once their call concludes, right? If so we should not expose implementation details (such as the type and contents of this field) to them. I guess you have ideas how to do this and this is just an intermediate state?",
+      "revId": "0e314ee5eb5d09daf2bf3cc8808d199e697b41c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e09ee3e9_6f67f5df",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-09T14:41:24Z",
+      "side": 1,
+      "message": "Having this field on the Isolate is intermediate, yes. In the final implementation, it will be a stack-allocated variable that will be passed as an output parameter to the callback.",
+      "parentUuid": "84ff245c_f367f0ad",
       "revId": "0e314ee5eb5d09daf2bf3cc8808d199e697b41c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5235ad08_38e40dc5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-09T14:41:24Z",
+      "side": 1,
+      "message": "As you see here: https://chromium-review.googlesource.com/c/v8/v8/+/2183929/5/src/compiler/js-call-reducer.cc#906, when I attempted to do a Load with an IntPtrConstant, it produced a typer error, as none of those operators is supposed to be introduced at such an early phase as Inlining. There was the following error:\n```\n#\n# Fatal error in ../../src/compiler/typer.cc, line 771\n# unreachable code\n#\n````",
+      "parentUuid": "f48980ce_bd141c32",
+      "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a95ccc07_09469948",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 17
@@ -33,6 +51,24 @@
       "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d53fe551_41d54681",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-09T14:41:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a95ccc07_09469948",
+      "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1eed9b29_69a93ad6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-09T14:41:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f53cc4d2_67702ce0",
+      "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33f252fa_7321c4ce",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 17
@@ -64,6 +118,24 @@
       "writtenOn": "2020-06-09T12:55:34Z",
       "side": 1,
       "message": "For my understanding: the intended sequence is \n\n 1. fast call\n 2. check for exception\n 3. if exists, slow call\n\nand the slow call knows that the fast call has already been (partially) executed?",
+      "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ede178f1_28504998",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-09T14:41:24Z",
+      "side": 1,
+      "message": "Yes, exactly.",
+      "parentUuid": "33f252fa_7321c4ce",
       "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "73f1ee62_d4a4fbea",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-09T14:41:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19610483_0105acfb",
+      "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cae939d_10e34616",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 17
@@ -101,6 +191,24 @@
       "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c54fa24_5611013e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-09T14:41:24Z",
+      "side": 1,
+      "message": "Yeah, right. Thanks!",
+      "parentUuid": "4cae939d_10e34616",
+      "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "1c62ffdf_b105c667",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-09T14:41:24Z",
+      "side": 1,
+      "message": "Regarding moving and renaming - done.\nRegarding throwing, the slow call can throw, that\u0027s the point. As you mentioned before:\n 1. fast call - this one can only signal through the Isolate field\n 2. check for exception\n 3. if exists, slow call - this one can already throw a proper JS exception",
+      "parentUuid": "140cf78e_bf7cc47b",
+      "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9595ae7_b710d6c9",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 17
@@ -132,6 +258,24 @@
       "writtenOn": "2020-06-09T12:55:34Z",
       "side": 1,
       "message": "This feels a bit hacky - could we do it some other way? Why do we need to protect against repeated reduces?",
+      "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c055f401_730c84d7",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3603,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-09T14:41:24Z",
+      "side": 1,
+      "message": "Because when we create the clone of the original call, the next reduction will apply the same action again, thus creating an endless reduction loop.\nThere was another way - to set some parameter on the node, but I preferred to do graph matching. Let me know if the parameter approach looks cleaner to you.",
+      "parentUuid": "d9595ae7_b710d6c9",
       "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
