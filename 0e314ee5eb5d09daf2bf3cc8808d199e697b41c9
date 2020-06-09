@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0501a469_d9570b72",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-09T12:55:34Z",
+      "side": 1,
+      "message": "What\u0027s the 1? Please use a named constant.",
+      "revId": "0e314ee5eb5d09daf2bf3cc8808d199e697b41c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1ad36e9_d938fbbf",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-09T12:55:34Z",
+      "side": 1,
+      "message": "This still feels weird to me. If we cannot easily use a bool field, why not make this a Smi? That should be readable without issues inside the compiler.\n\nAlso, we initialize it to the nullptr Object here, I\u0027d prefer initializing to a reasonable default value.",
+      "revId": "0e314ee5eb5d09daf2bf3cc8808d199e697b41c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84ff245c_f367f0ad",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-09T12:55:34Z",
+      "side": 1,
+      "message": "Second q, regarding API design: IIRC the embedder is responsible for signaling exception/no exception once their call concludes, right? If so we should not expose implementation details (such as the type and contents of this field) to them. I guess you have ideas how to do this and this is just an intermediate state?",
+      "revId": "0e314ee5eb5d09daf2bf3cc8808d199e697b41c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

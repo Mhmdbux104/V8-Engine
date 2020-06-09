@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f48980ce_bd141c32",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-09T12:55:34Z",
+      "side": 1,
+      "message": "I still don\u0027t understand why we go through the trouble of all the boilerplate involved in threading this through the compiler layers. Why not avoid all these new operators and just use LoadField here?",
+      "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a95ccc07_09469948",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-09T12:55:34Z",
+      "side": 1,
+      "message": "I\u0027d inline this below as\n\n If(IsTrue(has_exception)).Then(...",
+      "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f53cc4d2_67702ce0",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-09T12:55:34Z",
+      "side": 1,
+      "message": "Should no longer be needed, right?",
+      "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33f252fa_7321c4ce",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-09T12:55:34Z",
+      "side": 1,
+      "message": "For my understanding: the intended sequence is \n\n 1. fast call\n 2. check for exception\n 3. if exists, slow call\n\nand the slow call knows that the fast call has already been (partially) executed?",
+      "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19610483_0105acfb",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-09T12:55:34Z",
+      "side": 1,
+      "message": "I think you\u0027re still missing a merge here. The easiest way to implement it is by using SelectIf (which wraps IfBuilder1, where the \u00271\u0027 stands for \u00271 value is returned\u0027):\n\n return SelectIf\u003cObject\u003e(IsTrue(has_exception))\n  .Then(_ { return JSCallClone(); })\n  .Else(_ { return fast_call; })\n  .ExpectFalse()\n  .Value();",
+      "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cae939d_10e34616",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-09T12:55:34Z",
+      "side": 1,
+      "message": "I think what you are passing in as `fast_call` is actually just effect(), right? If so please just call effect() and remove the arg in line 942.",
+      "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "140cf78e_bf7cc47b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-09T12:55:34Z",
+      "side": 1,
+      "message": "Since this is specific to fast api calls, please \n\n - move it to FastApiCallReducerAssembler\n - call it \u0027CloneApiCallNode\u0027 or something specific\n - pass in the node instead of using node_ptr()\n - use AddNode\u003cObject\u003e\n\nAre you sure this can throw? I thought the point of this CL is to *not* throw and instead use the Isolate field to signal exceptions? If not, the MayThrow isn\u0027t needed.",
+      "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9595ae7_b710d6c9",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3603,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-09T12:55:34Z",
+      "side": 1,
+      "message": "This feels a bit hacky - could we do it some other way? Why do we need to protect against repeated reduces?",
+      "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
