@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcdf1d20_5acb4e73",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 4808,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-09T14:49:01Z",
+      "side": 1,
+      "message": "Please note: the current implementation has an issue that once this field is set to True, it\u0027s never set back to False, unless the callback does it manually. I see two options here, please let me know which one you prefer:\n1) The callback *should* set the value to true/false based on failure/success in the execution (as the tests currently do).\n2) The value is set back to false once it\u0027s read here. That would mean creating a new FalseConstant here for example.",
+      "range": {
+        "startLine": 4808,
+        "startChar": 9,
+        "endLine": 4808,
+        "endChar": 18
+      },
+      "revId": "cb43b04b825662f8978ec9cc7c9f40f16ff84f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
