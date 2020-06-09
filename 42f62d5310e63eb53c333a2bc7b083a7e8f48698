@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2828089e_ef869e49",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-09T18:29:41Z",
+      "side": 1,
+      "message": "Is this Goto necessary, since it falls through to that label anyways?",
+      "revId": "42f62d5310e63eb53c333a2bc7b083a7e8f48698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
