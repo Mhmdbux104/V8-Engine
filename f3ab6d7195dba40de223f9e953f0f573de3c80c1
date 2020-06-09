@@ -70,6 +70,24 @@
       "revId": "f3ab6d7195dba40de223f9e953f0f573de3c80c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0251eb4_a5514238",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-09T11:51:35Z",
+      "side": 1,
+      "message": "The obvious place to DCHECK now would be \n\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/objects/feedback-vector-inl.h;l\u003d229;drc\u003dc77ccde5b729af314595e528d89837d2c890f94f?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F\n\nwhich seems more permissive than expected (it converts unknown values into kAny). Is that on purpose? Or should it only expect real enum values?\n\nIn any case, I\u0027ll remove the DCHECK from this CL.",
+      "parentUuid": "ff15db98_5c9c0f16",
+      "revId": "f3ab6d7195dba40de223f9e953f0f573de3c80c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
