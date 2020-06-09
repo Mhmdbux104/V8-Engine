@@ -46,6 +46,7 @@ class BigIntObject;
 class Boolean;
 class BooleanObject;
 class Context;
+class CppHeap;
 class Data;
 class Date;
 class External;
@@ -8144,7 +8145,8 @@ class V8_EXPORT Isolate {
           allow_atomics_wait(true),
           only_terminate_in_safe_scope(false),
           embedder_wrapper_type_index(-1),
-          embedder_wrapper_object_index(-1) {}
+          embedder_wrapper_object_index(-1),
+          provide_unified_cpp_heap(false) {}
 
     /**
      * Allows the host application to provide the address of a function that is
@@ -8216,6 +8218,13 @@ class V8_EXPORT Isolate {
      */
     int embedder_wrapper_type_index;
     int embedder_wrapper_object_index;
+
+    /**
+     * Provide a C++ heap that is integrated with V8 to enable unified heap
+     * garbage collections where the object graph can span across JavaScript and
+     * C++. The C++ heap's lifetime is bound by the Isolate.
+     */
+    bool provide_unified_cpp_heap;
   };
 
 
@@ -8820,6 +8829,15 @@ class V8_EXPORT Isolate {
    * Gets the currently active heap tracer for the isolate.
    */
   EmbedderHeapTracer* GetEmbedderHeapTracer();
+
+  /**
+   * Gets the C++ heap if unified heap integration is used by V8, see
+   * CreateParams. The lifetime of the CppHeap is bound to the Isolate.
+   *
+   * \returns the instance of the C++ heap, or null if unified C++ heap is not
+   *   enabled.
+   */
+  CppHeap* GetCppHeap();
 
   /**
    * Use for |AtomicsWaitCallback| to indicate the type of event it receives.
