@@ -208,6 +208,7 @@
   V(JSGetIterator)                     \
   V(JSLoadMessage)                     \
   V(JSStoreMessage)                    \
+  V(JSLoadFastApiCallError)            \
   V(JSLoadModule)                      \
   V(JSStoreModule)                     \
   V(JSGeneratorStore)                  \
@@ -419,6 +420,7 @@
   V(TypeOf)                             \
   V(Allocate)                           \
   V(AllocateRaw)                        \
+  V(LoadFastApiCallError)               \
   V(LoadFieldByIndex)                   \
   V(LoadField)                          \
   V(LoadElement)                        \
