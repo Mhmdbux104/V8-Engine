@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68bf7082_e13849b0",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-09T12:36:30Z",
+      "side": 1,
+      "message": "please use type_index here.",
+      "range": {
+        "startLine": 603,
+        "startChar": 10,
+        "endLine": 603,
+        "endChar": 27
+      },
+      "revId": "46cfbfc66286a3462f3422a25b802d43acfa17c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "948f3ed2_358de845",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1789,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-09T12:36:30Z",
+      "side": 1,
+      "message": "In the kNoDeferCheck, you do not check at all, do you? Maybe you could call it \"kNoCheck\"?",
+      "range": {
+        "startLine": 1789,
+        "startChar": 29,
+        "endLine": 1789,
+        "endChar": 42
+      },
+      "revId": "46cfbfc66286a3462f3422a25b802d43acfa17c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
