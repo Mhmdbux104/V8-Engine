@@ -16,6 +16,24 @@
       "revId": "f3ab6d7195dba40de223f9e953f0f573de3c80c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77c0596d_87e1388c",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-09T11:31:03Z",
+      "side": 1,
+      "message": "There\u0027s a difference. int can\u0027t hold values outside kMinInt and kMaxInt. But `hint` can hold any uint8_t values, not just valid enum members. \n\nThis range check would\u0027ve caught the wrong cast I\u0027m fixing in this CL.",
+      "parentUuid": "5d4c23be_4c497380",
+      "revId": "f3ab6d7195dba40de223f9e953f0f573de3c80c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
