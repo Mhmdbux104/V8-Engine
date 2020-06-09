@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ff981730_5a512a22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-09T18:21:12Z",
+      "side": 1,
+      "message": "Right, fixed.",
+      "parentUuid": "0500c7e6_0093d99f",
+      "range": {
+        "startLine": 7,
+        "startChar": 43,
+        "endLine": 7,
+        "endChar": 57
+      },
+      "revId": "c410edcd3e7a46ece38122ea1677f02db5e57afb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b0c71e6_96617d56",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "c410edcd3e7a46ece38122ea1677f02db5e57afb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5342ee9_e5e68b40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-09T18:21:12Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "4b0c71e6_96617d56",
+      "revId": "c410edcd3e7a46ece38122ea1677f02db5e57afb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
