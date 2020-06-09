@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "133f83e0_1e81f99e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-09T12:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92ad8291_b85b784e",
+      "revId": "740fec4f3a77726e3e65e1cfe00cb7c36c323e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3071d6e6_73bccc6b",
         "filename": "src/builtins/promise-abstract-operations.tq",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "740fec4f3a77726e3e65e1cfe00cb7c36c323e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6da392e4_b70b2d8a",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-09T12:18:30Z",
+      "side": 1,
+      "message": "Looks like (or, actually, doesn\u0027t look like, because it\u0027s all implicit :P ) it\u0027s used by UnsafeCast\u003cclass JSFunction\u003e.\n\nIf I remove it, I get this error:\n\nTorque Error: implicit parameter \u0027context\u0027 required for call to \u0027UnsafeCast\u003cclass JSFunction\u003e\u0027 is not defined",
+      "parentUuid": "3071d6e6_73bccc6b",
+      "range": {
+        "startLine": 516,
+        "startChar": 39,
+        "endLine": 516,
+        "endChar": 66
+      },
+      "revId": "740fec4f3a77726e3e65e1cfe00cb7c36c323e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
