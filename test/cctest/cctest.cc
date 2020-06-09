@@ -258,7 +258,7 @@ i::Handle<i::JSFunction> Optimize(
   i::OptimizedCompilationInfo info(zone, isolate, shared, function);
 
   if (flags & i::OptimizedCompilationInfo::kInliningEnabled) {
-    info.MarkAsInliningEnabled();
+    info.SetInliningEnabled();
   }
 
   CHECK(info.shared_info()->HasBytecodeArray());

@@ -32,7 +32,7 @@ OptimizedCompilationInfo::OptimizedCompilationInfo(
   // is active, to be able to get more precise source positions at the price of
   // more memory consumption.
   if (isolate->NeedsDetailedOptimizedCodeLineInfo()) {
-    MarkAsSourcePositionsEnabled();
+    SetSourcePositionsEnabled();
   }
 
   SetTracingFlags(shared->PassesFilter(FLAG_trace_turbo_filter));
@@ -53,59 +53,82 @@ OptimizedCompilationInfo::OptimizedCompilationInfo(Code::Kind code_kind,
   ConfigureFlags();
 }
 
+#ifdef DEBUG
+bool OptimizedCompilationInfo::FlagSetIsValid(Flag flag) const {
+  switch (flag) {
+    case kPoisonRegisterArguments:
+      return untrusted_code_mitigations();
+    default:
+      return true;
+  }
+  UNREACHABLE();
+}
+
+bool OptimizedCompilationInfo::FlagReadIsValid(Flag flag) const {
+  switch (flag) {
+    case kPoisonRegisterArguments:
+      if (!GetFlag(kPoisonRegisterArguments)) return true;
+      return untrusted_code_mitigations() && called_with_code_start_register();
+    default:
+      return true;
+  }
+  UNREACHABLE();
+}
+#endif  // DEBUG
+
 void OptimizedCompilationInfo::ConfigureFlags() {
-  if (FLAG_untrusted_code_mitigations) SetFlag(kUntrustedCodeMitigations);
+  if (FLAG_untrusted_code_mitigations) SetUntrustedCodeMitigations();
 
   switch (code_kind_) {
     case Code::OPTIMIZED_FUNCTION:
-      SetFlag(kCalledWithCodeStartRegister);
-      SetFlag(kSwitchJumpTableEnabled);
+      SetCalledWithCodeStartRegister();
+      SetSwitchJumpTableEnabled();
       if (FLAG_function_context_specialization) {
-        MarkAsFunctionContextSpecializing();
+        SetFunctionContextSpecializing();
       }
       if (FLAG_turbo_splitting) {
-        MarkAsSplittingEnabled();
+        SetSplittingEnabled();
       }
       if (FLAG_untrusted_code_mitigations) {
-        MarkAsPoisoningRegisterArguments();
+        SetPoisonRegisterArguments();
       }
       if (FLAG_analyze_environment_liveness) {
         // TODO(yangguo): Disable this in case of debugging for crbug.com/826613
-        MarkAsAnalyzeEnvironmentLiveness();
+        SetAnalyzeEnvironmentLiveness();
       }
       break;
     case Code::BYTECODE_HANDLER:
-      SetFlag(kCalledWithCodeStartRegister);
+      SetCalledWithCodeStartRegister();
       if (FLAG_turbo_splitting) {
-        MarkAsSplittingEnabled();
+        SetSplittingEnabled();
       }
       break;
     case Code::BUILTIN:
     case Code::STUB:
       if (FLAG_turbo_splitting) {
-        MarkAsSplittingEnabled();
+        SetSplittingEnabled();
       }
 #if ENABLE_GDB_JIT_INTERFACE && DEBUG
-      MarkAsSourcePositionsEnabled();
+      SetSourcePositionsEnabled();
 #endif  // ENABLE_GDB_JIT_INTERFACE && DEBUG
       break;
     case Code::WASM_FUNCTION:
     case Code::WASM_TO_CAPI_FUNCTION:
-      SetFlag(kSwitchJumpTableEnabled);
+      SetSwitchJumpTableEnabled();
       break;
     default:
       break;
   }
 
   if (FLAG_turbo_control_flow_aware_allocation) {
-    MarkAsTurboControlFlowAwareAllocation();
+    SetTurboControlFlowAwareAllocation();
   } else {
-    MarkAsTurboPreprocessRanges();
+    SetTurboPreprocessRanges();
   }
 }
 
 OptimizedCompilationInfo::~OptimizedCompilationInfo() {
-  if (GetFlag(kDisableFutureOptimization) && has_shared_info()) {
+  if (disable_future_optimization() && has_shared_info()) {
     shared_info()->DisableOptimization(bailout_reason());
   }
 }
@@ -134,12 +157,12 @@ void OptimizedCompilationInfo::AbortOptimization(BailoutReason reason) {
   if (bailout_reason_ == BailoutReason::kNoReason) {
     bailout_reason_ = reason;
   }
-  SetFlag(kDisableFutureOptimization);
+  SetDisableFutureOptimization();
 }
 
 void OptimizedCompilationInfo::RetryOptimization(BailoutReason reason) {
   DCHECK_NE(reason, BailoutReason::kNoReason);
-  if (GetFlag(kDisableFutureOptimization)) return;
+  if (disable_future_optimization()) return;
   bailout_reason_ = reason;
 }
 
@@ -225,11 +248,11 @@ int OptimizedCompilationInfo::AddInlinedFunction(
 
 void OptimizedCompilationInfo::SetTracingFlags(bool passes_filter) {
   if (!passes_filter) return;
-  if (FLAG_trace_turbo) SetFlag(kTraceTurboJson);
-  if (FLAG_trace_turbo_graph) SetFlag(kTraceTurboGraph);
-  if (FLAG_trace_turbo_scheduled) SetFlag(kTraceTurboScheduled);
-  if (FLAG_trace_turbo_alloc) SetFlag(kTraceTurboAllocation);
-  if (FLAG_trace_heap_broker) SetFlag(kTraceHeapBroker);
+  if (FLAG_trace_turbo) SetTraceTurboJson();
+  if (FLAG_trace_turbo_graph) SetTraceTurboGraph();
+  if (FLAG_trace_turbo_scheduled) SetTraceTurboScheduled();
+  if (FLAG_trace_turbo_alloc) SetTraceTurboAllocation();
+  if (FLAG_trace_heap_broker) SetTraceHeapBroker();
 }
 
 OptimizedCompilationInfo::InlinedFunctionHolder::InlinedFunctionHolder(
