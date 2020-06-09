@@ -4,9 +4,6 @@
 
 namespace math {
 
-extern transitioning builtin
-NonNumberToNumber(implicit context: Context)(HeapObject): Number;
-
 transitioning macro ReduceToSmiOrFloat64(implicit context: Context)(x: JSAny):
     never
     labels SmiResult(Smi), Float64Result(float64) {
@@ -19,8 +16,8 @@ transitioning macro ReduceToSmiOrFloat64(implicit context: Context)(x: JSAny):
       case (h: HeapNumber): {
         goto Float64Result(Convert<float64>(h));
       }
-      case (a: JSAnyNotNumber): {
-        x1 = NonNumberToNumber(a);
+      case (o: JSAnyNotNumber): {
+        x1 = conversion::NonNumberToNumber(o);
       }
     }
   }
