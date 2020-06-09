@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c60ba92a_a1c732c3",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3063,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-09T10:54:28Z",
+      "side": 1,
+      "message": "This body needs to be wrapped in braces now.",
+      "revId": "4651f413b4556e64da30d398844fc6326a935abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22f96d37_5b638ec6",
+        "filename": "test/inspector/debugger/wasm-externref-global-expected.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-09T10:54:28Z",
+      "side": 1,
+      "message": "Huh? Does it work to have copyright information in the expected output?",
+      "revId": "4651f413b4556e64da30d398844fc6326a935abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
