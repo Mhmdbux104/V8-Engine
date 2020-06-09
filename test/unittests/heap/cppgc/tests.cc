@@ -27,7 +27,9 @@ void TestWithPlatform::TearDownTestSuite() {
   platform_.reset();
 }
 
-TestWithHeap::TestWithHeap() : heap_(Heap::Create(platform_)) {}
+TestWithHeap::TestWithHeap()
+    : heap_(Heap::Create(platform_)),
+      allocation_handle_(heap_->GetAllocationHandle()) {}
 
 TestSupportingAllocationOnly::TestSupportingAllocationOnly()
     : no_gc_scope_(internal::Heap::From(GetHeap())) {}

@@ -5,7 +5,9 @@
 #ifndef V8_HEAP_CPPGC_OBJECT_ALLOCATOR_H_
 #define V8_HEAP_CPPGC_OBJECT_ALLOCATOR_H_
 
+#include "include/cppgc/allocation.h"
 #include "include/cppgc/internal/gc-info.h"
+#include "include/cppgc/macros.h"
 #include "src/heap/cppgc/heap-space.h"
 #include "src/heap/cppgc/raw-heap.h"
 
@@ -14,13 +16,31 @@ namespace internal {
 
 class StatsCollector;
 
-class V8_EXPORT_PRIVATE ObjectAllocator final {
+class V8_EXPORT_PRIVATE ObjectAllocator final : public cppgc::AllocationHandle {
  public:
+  // NoAllocationScope is used in debug mode to catch unwanted allocations. E.g.
+  // allocations during GC.
+  class V8_EXPORT_PRIVATE NoAllocationScope final {
+    CPPGC_STACK_ALLOCATED();
+
+   public:
+    explicit NoAllocationScope(ObjectAllocator&);
+    ~NoAllocationScope();
+
+    NoAllocationScope(const NoAllocationScope&) = delete;
+    NoAllocationScope& operator=(const NoAllocationScope&) = delete;
+
+   private:
+    ObjectAllocator& allocator_;
+  };
+
   ObjectAllocator(RawHeap* heap, StatsCollector* stats_collector);
 
   inline void* AllocateObject(size_t size, GCInfoIndex gcinfo);
   inline void* AllocateObject(size_t size, GCInfoIndex gcinfo,
                               CustomSpaceIndex space_index);
+
+  bool is_allocation_allowed() const { return no_allocation_scope_ == 0; }
 
  private:
   // Returns the initially tried SpaceType to allocate an object of |size| bytes
@@ -36,6 +56,7 @@ class V8_EXPORT_PRIVATE ObjectAllocator final {
 
   RawHeap* raw_heap_;
   StatsCollector* stats_collector_;
+  size_t no_allocation_scope_ = 0;
 };
 
 }  // namespace internal
