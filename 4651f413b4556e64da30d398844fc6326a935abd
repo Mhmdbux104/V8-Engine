@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "52fbac5e_c329762c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10344,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-09T11:06:00Z",
+      "side": 1,
+      "message": "I think this was done to avoid including another wasm header here (in https://crrev.com/c/2168026, without further discussion).\nInterestingly, value \"6\" does not even represent anyref any more, but the newly introduce \"i8\" type. So this definitely needs to be fixed.\nLet\u0027s do this in a follow-up CL though.\n\nAlso, it seems like we should add a test for this :)",
+      "parentUuid": "924b7614_fc82a7b3",
+      "range": {
+        "startLine": 10344,
+        "startChar": 12,
+        "endLine": 10344,
+        "endChar": 13
+      },
+      "revId": "4651f413b4556e64da30d398844fc6326a935abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c60ba92a_a1c732c3",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 3
