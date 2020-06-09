@@ -1294,8 +1294,8 @@ const Operator* SimplifiedOperatorBuilder::AssertType(Type type) {
 
 const Operator* SimplifiedOperatorBuilder::FastApiCall(
     const CFunctionInfo* signature, FeedbackSource const& feedback) {
-  // function, c args
-  int value_input_count = signature->ArgumentCount() + 1;
+  // function, c args, has_exception
+  int value_input_count = signature->ArgumentCount() + 2;
   return new (zone()) Operator1<FastApiCallParameters>(
       IrOpcode::kFastApiCall, Operator::kNoThrow, "FastApiCall",
       value_input_count, 1, 1, 1, 1, 0,
@@ -1860,6 +1860,12 @@ const Operator* SimplifiedOperatorBuilder::StoreMessage() {
       Operator(IrOpcode::kStoreMessage,
                Operator::kNoDeopt | Operator::kNoThrow | Operator::kNoRead,
                "StoreMessage", 2, 1, 1, 0, 1, 0);
+}
+
+const Operator* SimplifiedOperatorBuilder::LoadFastApiCallError() {
+  return new (zone())
+      Operator(IrOpcode::kLoadFastApiCallError, Operator::kEliminatable,
+               "LoadFastApiCallError", 1, 1, 1, 1, 1, 0);
 }
 
 const Operator* SimplifiedOperatorBuilder::LoadStackArgument() {
