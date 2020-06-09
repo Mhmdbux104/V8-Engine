@@ -22,6 +22,8 @@ class V8_EXPORT_PRIVATE ObjectAllocator final {
   inline void* AllocateObject(size_t size, GCInfoIndex gcinfo,
                               CustomSpaceIndex space_index);
 
+  void ResetLinearAllocationBuffers();
+
  private:
   // Returns the initially tried SpaceType to allocate an object of |size| bytes
   // on. Returns the largest regular object size bucket for large objects.

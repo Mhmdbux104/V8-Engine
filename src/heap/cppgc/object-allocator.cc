@@ -4,11 +4,14 @@
 
 #include "src/heap/cppgc/object-allocator.h"
 
+#include "src/base/macros.h"
+#include "src/heap/cppgc/free-list.h"
 #include "src/heap/cppgc/globals.h"
 #include "src/heap/cppgc/heap-object-header-inl.h"
 #include "src/heap/cppgc/heap-object-header.h"
 #include "src/heap/cppgc/heap-page.h"
 #include "src/heap/cppgc/heap-space.h"
+#include "src/heap/cppgc/heap-visitor.h"
 #include "src/heap/cppgc/heap.h"
 #include "src/heap/cppgc/object-allocator-inl.h"
 #include "src/heap/cppgc/object-start-bitmap.h"
@@ -20,11 +23,26 @@ namespace cppgc {
 namespace internal {
 namespace {
 
-void* AllocateLargeObject(RawHeap* raw_heap, LargePageSpace* space, size_t size,
+void DropLinearAllocationBuffer(
+    const NormalPageSpace::LinearAllocationBuffer& lab, FreeList* free_list,
+    StatsCollector* stats_collector) {
+  DCHECK_NOT_NULL(lab.start());
+  DCHECK_LT(0u, lab.size());
+  free_list->Add({lab.start(), lab.size()});
+  NormalPage::From(BasePage::FromPayload(lab.start()))
+      ->object_start_bitmap()
+      .SetBit(lab.start());
+  stats_collector->NotifyExplicitFree(lab.size());
+}
+
+void* AllocateLargeObject(RawHeap* raw_heap, LargePageSpace* space,
+                          StatsCollector* stats_collector, size_t size,
                           GCInfoIndex gcinfo) {
   LargePage* page = LargePage::Create(space, size);
   auto* header = new (page->ObjectHeader())
       HeapObjectHeader(HeapObjectHeader::kLargeObjectSizeInHeader, gcinfo);
+
+  stats_collector->NotifyAllocation(size);
 
   return header->Payload();
 }
@@ -50,7 +68,8 @@ void* ObjectAllocator::OutOfLineAllocateImpl(NormalPageSpace* space,
   if (size >= kLargeObjectSizeThreshold) {
     auto* large_space = LargePageSpace::From(
         raw_heap_->Space(RawHeap::RegularSpaceType::kLarge));
-    return AllocateLargeObject(raw_heap_, large_space, size, gcinfo);
+    return AllocateLargeObject(raw_heap_, large_space, stats_collector_, size,
+                               gcinfo);
   }
 
   // 2. Try to allocate from the freelist.
@@ -82,8 +101,8 @@ void* ObjectAllocator::AllocateFromFreeList(NormalPageSpace* space, size_t size,
 
   auto& current_lab = space->linear_allocation_buffer();
   if (current_lab.size()) {
-    space->AddToFreeList(current_lab.start(), current_lab.size());
-    stats_collector_->NotifyExplicitFree(current_lab.size());
+    DropLinearAllocationBuffer(current_lab, &space->free_list(),
+                               stats_collector_);
   }
 
   current_lab.Set(static_cast<Address>(entry.address), entry.size);
@@ -92,6 +111,30 @@ void* ObjectAllocator::AllocateFromFreeList(NormalPageSpace* space, size_t size,
       ->object_start_bitmap()
       .ClearBit(current_lab.start());
   return AllocateObjectOnSpace(space, size, gcinfo);
+}
+
+void ObjectAllocator::ResetLinearAllocationBuffers() {
+  class Resetter : public HeapVisitor<Resetter> {
+   public:
+    explicit Resetter(StatsCollector* stats) : stats_collector_(stats) {}
+
+    bool VisitLargePageSpace(LargePageSpace*) { return true; }
+
+    bool VisitNormalPageSpace(NormalPageSpace* space) {
+      auto& current_lab = space->linear_allocation_buffer();
+      if (current_lab.size()) {
+        DropLinearAllocationBuffer(current_lab, &space->free_list(),
+                                   stats_collector_);
+        current_lab.Set(nullptr, 0);
+      }
+      return true;
+    }
+
+   private:
+    StatsCollector* stats_collector_;
+  } visitor(stats_collector_);
+
+  visitor.Traverse(raw_heap_);
 }
 
 }  // namespace internal

@@ -142,7 +142,8 @@ NormalPage* NormalPage::Create(NormalPageSpace* space) {
   void* memory = heap->page_backend()->AllocateNormalPageMemory(space->index());
   auto* normal_page = new (memory) NormalPage(heap, space);
   space->AddPage(normal_page);
-  space->AddToFreeList(normal_page->PayloadStart(), normal_page->PayloadSize());
+  space->free_list().Add(
+      {normal_page->PayloadStart(), normal_page->PayloadSize()});
   return normal_page;
 }
 
