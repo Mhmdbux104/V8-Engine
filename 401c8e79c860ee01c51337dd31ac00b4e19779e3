@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d581e3cb_b59c23f0",
+        "filename": "src/heap/cppgc/heap-page.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-09T14:08:38Z",
+      "side": 1,
+      "message": "This is now missing the object start bitmap entry, no?\n\nI thought it\u0027s good to have the bottleneck on space that also sets the bit.",
+      "range": {
+        "startLine": 145,
+        "startChar": 21,
+        "endLine": 145,
+        "endChar": 24
+      },
+      "revId": "401c8e79c860ee01c51337dd31ac00b4e19779e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67f898e8_a80ce5de",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-09T14:08:38Z",
+      "side": 1,
+      "message": "Food for thought:\n\nCurrently, we must have\n  DropLAB();\n  lab_.Set();\nor we end up in a broken state.\n\nWe could also have\n\n  void ReplaceLAB(LAB\u0026 lab, void* new_buffer, size_t new_size) {\n    if (lab.size()) {\n      // drop\n    }\n    lab.Set(new_buffer, new_size);\n  }\n\nwdyt?",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 31
+      },
+      "revId": "401c8e79c860ee01c51337dd31ac00b4e19779e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
