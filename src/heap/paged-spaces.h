@@ -15,6 +15,7 @@
 #include "src/common/globals.h"
 #include "src/flags/flags.h"
 #include "src/heap/allocation-stats.h"
+#include "src/heap/heap.h"
 #include "src/heap/memory-chunk.h"
 #include "src/heap/spaces.h"
 
@@ -405,9 +406,11 @@ class V8_EXPORT_PRIVATE PagedSpace
   // Mutex guarding any concurrent access to the space.
   base::Mutex space_mutex_;
 
+ public:
   // Mutex guarding concurrent allocation.
   base::Mutex allocation_mutex_;
 
+ protected:
   friend class IncrementalMarking;
   friend class MarkCompactCollector;
 

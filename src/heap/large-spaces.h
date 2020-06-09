@@ -117,7 +117,7 @@ class V8_EXPORT_PRIVATE LargeObjectSpace : public Space {
 
   size_t size_;          // allocated bytes
   int page_count_;       // number of chunks
-  size_t objects_size_;  // size of objects
+  std::atomic<size_t> objects_size_;  // size of objects
 
  private:
   friend class LargeObjectSpaceObjectIterator;

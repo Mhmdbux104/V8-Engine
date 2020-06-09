@@ -240,7 +240,8 @@ bool IncrementalMarking::CanBeActivated() {
 }
 
 bool IncrementalMarking::IsBelowActivationThresholds() const {
-  return heap_->OldGenerationSizeOfObjects() <= kV8ActivationThreshold &&
+  return heap_->OldGenerationSizeOfObjectsBackground() <=
+             kV8ActivationThreshold &&
          heap_->GlobalSizeOfObjects() <= kGlobalActivationThreshold;
 }
 

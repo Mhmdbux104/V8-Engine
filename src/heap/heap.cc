@@ -4,6 +4,7 @@
 
 #include "src/heap/heap.h"
 
+#include <atomic>
 #include <cinttypes>
 #include <iomanip>
 #include <memory>
@@ -469,7 +470,7 @@ GarbageCollector Heap::SelectGarbageCollector(AllocationSpace space,
 }
 
 void Heap::SetGCState(HeapState state) {
-  gc_state_ = state;
+  gc_state_.store(state, std::memory_order_relaxed);
 }
 
 void Heap::PrintShortHeapStatistics() {
@@ -862,7 +863,6 @@ void Heap::GarbageCollectionPrologue() {
   } else {
     maximum_size_scavenges_ = 0;
   }
-  CheckNewSpaceExpansionCriteria();
   UpdateNewSpaceAllocationCounter();
   if (FLAG_track_retaining_path) {
     retainer_.clear();
@@ -870,6 +870,10 @@ void Heap::GarbageCollectionPrologue() {
     retaining_root_.clear();
   }
   memory_allocator()->unmapper()->PrepareForGC();
+}
+
+void Heap::GarbageCollectionPrologueInSafepoint() {
+  CheckNewSpaceExpansionCriteria();
 }
 
 size_t Heap::SizeOfObjects() {
@@ -2096,6 +2100,8 @@ size_t Heap::PerformGarbageCollection(
   }
 #endif
   tracer()->StartInSafepoint();
+
+  GarbageCollectionPrologueInSafepoint();
 
   EnsureFromSpaceIsCommitted();
 
@@ -4939,8 +4945,18 @@ size_t Heap::OldGenerationSizeOfObjects() {
   return total + lo_space_->SizeOfObjects();
 }
 
+size_t Heap::OldGenerationSizeOfObjectsBackground() {
+  PagedSpaceIterator spaces(this);
+  size_t total = 0;
+  for (PagedSpace* space = spaces.Next(); space != nullptr;
+       space = spaces.Next()) {
+    total += space->Size();
+  }
+  return total + lo_space_->SizeOfObjects();
+}
+
 size_t Heap::GlobalSizeOfObjects() {
-  const size_t on_heap_size = OldGenerationSizeOfObjects();
+  const size_t on_heap_size = OldGenerationSizeOfObjectsBackground();
   const size_t embedder_size = local_embedder_heap_tracer()
                                    ? local_embedder_heap_tracer()->used_size()
                                    : 0;
@@ -4965,8 +4981,8 @@ bool Heap::AllocationLimitOvershotByLargeMargin() {
 
   const size_t v8_overshoot =
       old_generation_allocation_limit_ <
-              OldGenerationObjectsAndPromotedExternalMemorySize()
-          ? OldGenerationObjectsAndPromotedExternalMemorySize() -
+              OldGenerationObjectsAndPromotedExternalMemorySizeBackground()
+          ? OldGenerationObjectsAndPromotedExternalMemorySizeBackground() -
                 old_generation_allocation_limit_
           : 0;
   const size_t global_overshoot =
@@ -5188,6 +5204,7 @@ void Heap::DisableInlineAllocation() {
   CodeSpaceMemoryModificationScope modification_scope(this);
   for (PagedSpace* space = spaces.Next(); space != nullptr;
        space = spaces.Next()) {
+    base::MutexGuard guard(&space->allocation_mutex_);
     space->FreeLinearAllocationArea();
   }
 }

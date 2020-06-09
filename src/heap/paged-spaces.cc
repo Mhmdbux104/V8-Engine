@@ -379,8 +379,11 @@ void PagedSpace::DecreaseLimit(Address new_limit) {
   DCHECK_GE(old_limit, new_limit);
   if (new_limit != old_limit) {
     SetTopAndLimit(top(), new_limit);
-    Free(new_limit, old_limit - new_limit,
-         SpaceAccountingMode::kSpaceAccounted);
+    {
+      base::MutexGuard guard(&allocation_mutex_);
+      Free(new_limit, old_limit - new_limit,
+           SpaceAccountingMode::kSpaceAccounted);
+    }
     if (heap()->incremental_marking()->black_allocation()) {
       Page::FromAllocationAreaAddress(new_limit)->DestroyBlackArea(new_limit,
                                                                    old_limit);

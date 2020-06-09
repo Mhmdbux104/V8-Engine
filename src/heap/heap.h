@@ -5,6 +5,7 @@
 #ifndef V8_HEAP_HEAP_H_
 #define V8_HEAP_HEAP_H_
 
+#include <atomic>
 #include <cmath>
 #include <map>
 #include <memory>
@@ -596,9 +597,13 @@ class Heap {
     return unprotected_memory_chunks_registry_enabled_;
   }
 
-  inline HeapState gc_state() { return gc_state_; }
+  inline HeapState gc_state() {
+    return gc_state_.load(std::memory_order_relaxed);
+  }
   void SetGCState(HeapState state);
-  bool IsTearingDown() const { return gc_state_ == TEAR_DOWN; }
+  bool IsTearingDown() const {
+    return gc_state_.load(std::memory_order_relaxed) == TEAR_DOWN;
+  }
 
   inline bool IsInGCPostProcessing() { return gc_post_processing_depth_ > 0; }
 
@@ -1265,6 +1270,12 @@ class Heap {
     return OldGenerationSizeOfObjects() + PromotedExternalMemorySize();
   }
 
+  inline uint64_t
+  OldGenerationObjectsAndPromotedExternalMemorySizeBackground() {
+    /* + PromotedExternalMemorySize() */
+    return OldGenerationSizeOfObjectsBackground();
+  }
+
   inline void UpdateNewSpaceAllocationCounter();
 
   inline size_t NewSpaceAllocationCounter();
@@ -1317,6 +1328,7 @@ class Heap {
   // Returns the size of objects residing in non-new spaces.
   // Excludes external memory held by those objects.
   V8_EXPORT_PRIVATE size_t OldGenerationSizeOfObjects();
+  V8_EXPORT_PRIVATE size_t OldGenerationSizeOfObjectsBackground();
 
   V8_EXPORT_PRIVATE size_t GlobalSizeOfObjects();
 
@@ -1786,6 +1798,7 @@ class Heap {
   // Code that should be run before and after each GC.  Includes some
   // reporting/verification activities when compiled with DEBUG set.
   void GarbageCollectionPrologue();
+  void GarbageCollectionPrologueInSafepoint();
   void GarbageCollectionEpilogue();
   void GarbageCollectionEpilogueInSafepoint();
 
@@ -1821,11 +1834,11 @@ class Heap {
 
   inline size_t OldGenerationSpaceAvailable() {
     if (old_generation_allocation_limit_ <=
-        OldGenerationObjectsAndPromotedExternalMemorySize())
+        OldGenerationObjectsAndPromotedExternalMemorySizeBackground())
       return 0;
     return old_generation_allocation_limit_ -
            static_cast<size_t>(
-               OldGenerationObjectsAndPromotedExternalMemorySize());
+               OldGenerationObjectsAndPromotedExternalMemorySizeBackground());
   }
 
   void UpdateTotalGCTime(double duration);
@@ -2063,7 +2076,7 @@ class Heap {
   // Holds the number of open CodeSpaceMemoryModificationScopes.
   uintptr_t code_space_memory_modification_scope_depth_ = 0;
 
-  HeapState gc_state_ = NOT_IN_GC;
+  std::atomic<HeapState> gc_state_{NOT_IN_GC};
 
   int gc_post_processing_depth_ = 0;
 

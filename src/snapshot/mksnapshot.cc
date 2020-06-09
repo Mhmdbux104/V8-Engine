@@ -214,6 +214,7 @@ int main(int argc, char** argv) {
 
   // Make mksnapshot runs predictable to create reproducible snapshots.
   i::FLAG_predictable = true;
+  i::FLAG_stress_concurrent_allocation = false;
 
   // Print the usage if an error occurs when parsing the command line
   // flags or if the help flag is set.
