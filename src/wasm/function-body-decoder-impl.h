@@ -340,10 +340,22 @@ template <Decoder::ValidateFlag validate>
 struct RefNullImmediate {
   ValueType type;
   uint32_t length = 1;
+  uint32_t sig_index = 0;
   inline RefNullImmediate(const WasmFeatures& enabled, Decoder* decoder,
                           const byte* pc) {
+    // Try to parse a reference type without immediate.
     type = value_type_reader::read_value_type<validate>(decoder, pc + 1,
                                                         &length, enabled);
+    // If we failed, it has to be an index for a defined type.
+    if (type == kWasmBottom) {
+      int32_t index =
+          decoder->read_i32v<validate>(pc + 1, &length, "block type index");
+      if (!VALIDATE(length > 0 && index >= 0)) {
+        decoder->error(pc + 1, "invalid immediate for ref.null");
+        return;
+      }
+      sig_index = static_cast<uint32_t>(index);
+    }
   }
 };
 
@@ -1123,9 +1135,23 @@ class WasmDecoder : public Decoder {
     return true;
   }
 
+  inline bool Complete(RefNullImmediate<validate>& imm) {
+    if (imm.type == kWasmBottom) {
+      // TODO(7748): Change this condition once we allow refs to functions.
+      if (VALIDATE(module_->has_array(imm.sig_index) ||
+                   module_->has_struct(imm.sig_index))) {
+        imm.type = ValueType(ValueType::kOptRef, imm.sig_index);
+        return true;
+      } else {
+        return false;
+      }
+    } else {
+      return VALIDATE(imm.type.IsReferenceType() && !imm.type.has_immediate());
+    }
+  }
   inline bool Validate(const byte* pc, RefNullImmediate<validate>& imm) {
-    if (!VALIDATE(imm.type.IsNullable())) {
-      errorf(pc + 1, "ref.null does not exist for %s", imm.type.type_name());
+    if (!Complete(imm)) {
+      error(pc + 1, "invalid immediate for ref.null");
       return false;
     }
     return true;
