@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea3eb7cb_78ee0729",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 8450,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-09T10:55:42Z",
+      "side": 1,
+      "message": "Manos is just renaming \"anyref\" to \"externref\" (as a type) and \"reftypes\" (as the proposal): https://crrev.com/c/2232941\nI think we should also use \"kWasmRefTypes\" here then.",
+      "revId": "dbc1d06235ec94f90f07fb9df30e47e8b5ce5adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
