@@ -44,27 +44,28 @@ from testrunner.outproc import test262
 
 # TODO(littledan): move the flag mapping into the status file
 FEATURE_FLAGS = {
-  'Intl.Segmenter': '--harmony-intl-segmenter',
-  'Intl.DateTimeFormat-dayPeriod': '--harmony-intl-dateformat-day-period',
-  'Intl.DateTimeFormat-quarter': '--harmony-intl-dateformat-quarter',
-  'Intl.DateTimeFormat-fractionalSecondDigits': '--harmony-intl-dateformat-fractional-second-digits',
-  'String.prototype.replaceAll': '--harmony_string_replaceall',
-  'Symbol.prototype.description': '--harmony-symbol-description',
-  'export-star-as-namespace-from-module': '--harmony-namespace-exports',
-  'Promise.allSettled': '--harmony-promise-all-settled',
-  'FinalizationRegistry': '--harmony-weak-refs-with-cleanup-some',
-  'WeakRef': '--harmony-weak-refs-with-cleanup-some',
-  'host-gc-required': '--expose-gc-as=v8GC',
-  'IsHTMLDDA': '--allow-natives-syntax',
-  'top-level-await': '--harmony-top-level-await',
-  'regexp-match-indices': '--harmony-regexp-match-indices',
+  'Intl.Segmenter': ['--harmony-intl-segmenter'],
+  'Intl.DateTimeFormat-dayPeriod': ['--harmony-intl-dateformat-day-period'],
+  'Intl.DateTimeFormat-quarter': ['--harmony-intl-dateformat-quarter'],
+  'Intl.DateTimeFormat-fractionalSecondDigits': ['--harmony-intl-dateformat-fractional-second-digits'],
+  'String.prototype.replaceAll': ['--harmony_string_replaceall'],
+  'Symbol.prototype.description': ['--harmony-symbol-description'],
+  'export-star-as-namespace-from-module': ['--harmony-namespace-exports'],
+  'Promise.allSettled': ['--harmony-promise-all-settled'],
+  'FinalizationRegistry': ['--harmony-weak-refs-with-cleanup-some'],
+  'WeakRef': ['--harmony-weak-refs-with-cleanup-some'],
+  'host-gc-required': ['--expose-gc-as=v8GC'],
+  'IsHTMLDDA': ['--allow-natives-syntax'],
+  'top-level-await': ['--harmony-top-level-await'],
+  'regexp-match-indices': ['--harmony-regexp-match-indices'],
   # https://github.com/tc39/test262/pull/2395
-  'regexp-named-groups': '--harmony-regexp-match-indices',
-  'class-methods-private': '--harmony-private-methods',
-  'class-static-methods-private': '--harmony-private-methods',
-  'AggregateError': '--harmony-promise-any',
-  'logical-assignment-operators': '--harmony-logical-assignment',
-  'Promise.any': '--harmony-promise-any',
+  'regexp-named-groups': ['--harmony-regexp-match-indices'],
+  'class-methods-private': ['--harmony-private-methods'],
+  'class-static-methods-private': ['--harmony-private-methods'],
+  'AggregateError': ['--harmony-promise-any'],
+  'logical-assignment-operators': ['--harmony-logical-assignment'],
+  'Promise.any': ['--harmony-promise-any'],
+  'Atomics.waitAsync': ['--harmony-atomics-waitasync', '--d8-process-worker-tasks'],
 }
 
 SKIPPED_FEATURES = set([])
@@ -217,13 +218,19 @@ class TestCase(testcase.D8TestCase):
     )
 
   def _get_suite_flags(self):
+    def _get_feature_flags(features):
+      all_flags = []
+      for (feature, flags) in FEATURE_FLAGS.items():
+        if feature in features:
+          all_flags.extend(flags)
+      return all_flags
+
     return (
         (["--throws"] if "negative" in self.test_record else []) +
         (["--allow-natives-syntax"]
          if "detachArrayBuffer.js" in self.test_record.get("includes", [])
          else []) +
-        [flag for (feature, flag) in FEATURE_FLAGS.items()
-          if feature in self.test_record.get("features", [])] +
+        _get_feature_flags(self.test_record.get("features", [])) +
         ["--no-arguments"]  # disable top-level arguments in d8
     )
 
