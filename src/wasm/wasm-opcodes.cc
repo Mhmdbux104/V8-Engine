@@ -331,6 +331,8 @@ const char* WasmOpcodes::OpcodeName(WasmOpcode opcode) {
     CASE_F32x4_OP(Trunc, "trunc")
     CASE_F32x4_OP(NearestInt, "nearest")
 
+    CASE_I32x4_OP(DotI16x8S, "dot_i16x8_s")
+
     // Atomic operations.
     CASE_OP(AtomicNotify, "atomic.notify")
     CASE_INT_OP(AtomicWait, "atomic.wait")
