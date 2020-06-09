@@ -32,10 +32,10 @@ struct DerivedGCed : GCed {
 
 template <template <typename> class PersistentType>
 PersistentRegion& GetRegion(cppgc::Heap* heap) {
-  auto* heap_impl = internal::Heap::From(heap);
+  auto& heap_data = internal::Heap::From(heap)->heap_data();
   return IsWeak<PersistentType<GCed>>::value
-             ? heap_impl->GetWeakPersistentRegion()
-             : heap_impl->GetStrongPersistentRegion();
+             ? heap_data.GetWeakPersistentRegion()
+             : heap_data.GetStrongPersistentRegion();
 }
 
 template <typename T>

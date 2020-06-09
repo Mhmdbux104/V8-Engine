@@ -3,9 +3,10 @@
 // found in the LICENSE file.
 
 #include "include/cppgc/internal/pointer-policies.h"
-#include "include/cppgc/internal/persistent-node.h"
 
+#include "include/cppgc/internal/persistent-node.h"
 #include "src/base/macros.h"
+#include "src/heap/cppgc/heap-data.h"
 #include "src/heap/cppgc/heap-page.h"
 #include "src/heap/cppgc/heap.h"
 
@@ -22,13 +23,13 @@ void EnabledCheckingPolicy::CheckPointer(const void* ptr) {
 }
 
 PersistentRegion& StrongPersistentPolicy::GetPersistentRegion(void* object) {
-  auto* heap = BasePage::FromPayload(object)->heap();
-  return heap->GetStrongPersistentRegion();
+  auto& heap_data = BasePage::FromPayload(object)->heap_data();
+  return heap_data.GetStrongPersistentRegion();
 }
 
 PersistentRegion& WeakPersistentPolicy::GetPersistentRegion(void* object) {
-  auto* heap = BasePage::FromPayload(object)->heap();
-  return heap->GetWeakPersistentRegion();
+  auto& heap_data = BasePage::FromPayload(object)->heap_data();
+  return heap_data.GetWeakPersistentRegion();
 }
 
 }  // namespace internal

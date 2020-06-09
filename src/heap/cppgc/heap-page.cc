@@ -44,8 +44,6 @@ const HeapObjectHeader* ObjectHeaderFromInnerAddressImpl(const BasePage* page,
 
 }  // namespace
 
-STATIC_ASSERT(kPageSize == api_constants::kPageAlignment);
-
 // static
 BasePage* BasePage::FromPayload(void* payload) {
   return reinterpret_cast<BasePage*>(
@@ -126,11 +124,9 @@ const HeapObjectHeader* BasePage::TryObjectHeaderFromInnerAddress(
 }
 
 BasePage::BasePage(Heap* heap, BaseSpace* space, PageType type)
-    : heap_(heap), space_(space), type_(type) {
+    : heap_(heap), heap_data_(heap->heap_data()), space_(space), type_(type) {
   DCHECK_EQ(0u, (reinterpret_cast<uintptr_t>(this) - kGuardPageSize) &
                     kPageOffsetMask);
-  DCHECK_EQ(reinterpret_cast<void*>(&heap_),
-            FromPayload(this) + api_constants::kHeapOffset);
   DCHECK_EQ(&heap_->raw_heap(), space_->raw_heap());
 }
 
