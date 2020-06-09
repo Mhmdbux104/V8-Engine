@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "e674c1af_2107c452",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10344,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-09T12:55:45Z",
+      "side": 1,
+      "message": "No, it\u0027s fine. Nothing to do in the context of this CL. That\u0027s why I was wondering about the \"Done\" :) \nNote that there\u0027s also the \"Ack\" button, but in this case it would probably have been best to just write a few words (like you did not), and manually set the \"Resolved\" status.",
+      "parentUuid": "4eb9e652_69cfa54c",
+      "range": {
+        "startLine": 10344,
+        "startChar": 12,
+        "endLine": 10344,
+        "endChar": 13
+      },
+      "revId": "4651f413b4556e64da30d398844fc6326a935abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c60ba92a_a1c732c3",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 3
