@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "143f8c38_e4d57b92",
+        "filename": "src/heap/cppgc/heap-page.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-09T20:47:56Z",
+      "side": 1,
+      "message": "That was indeed missing, thanks.\n\nI moved AddToFreeList to object-allocator.cc, since it was the only file that used it (sweeper differentiates freelists for concurrent and main thread sweeping, it didn\u0027t call the function directly). That required me to change NormalPage::Create() and LargePage::Create() functions so that they don\u0027t automatically add themselves to their parent spaces, they just merely allocate and call constructors (which addressed your comment that you made a couple of months ago). That makes Create and Destroy more symmetrical.\n\nAlso, I made PageBackend injected to *Page::Create(). This is currently redundant, but it will allow to avoid the pointer to Heap in BasePage in followup CLs.",
+      "parentUuid": "d581e3cb_b59c23f0",
+      "range": {
+        "startLine": 145,
+        "startChar": 21,
+        "endLine": 145,
+        "endChar": 24
+      },
+      "revId": "401c8e79c860ee01c51337dd31ac00b4e19779e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67f898e8_a80ce5de",
         "filename": "src/heap/cppgc/object-allocator.cc",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "side": 1,
       "message": "I think we can also inline the \"if (lab.size())\" check into DropLinearAllocationBuffer (i.e. so the caller doesn\u0027t care about the current state, only the desired outcome).",
       "parentUuid": "67f898e8_a80ce5de",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 31
+      },
+      "revId": "401c8e79c860ee01c51337dd31ac00b4e19779e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "002419c6_c178a43b",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-09T20:47:56Z",
+      "side": 1,
+      "message": "Thanks for the suggestions! Moved everything to this function :)",
+      "parentUuid": "76666aa9_68471779",
       "range": {
         "startLine": 26,
         "startChar": 5,
