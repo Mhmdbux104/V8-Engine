@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4995259e_eb30b4d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-06-09T12:34:30Z",
+      "side": 1,
+      "message": "nit: references",
+      "revId": "ca0d9307adfd1443bb57197ff3744589b4765cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
