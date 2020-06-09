@@ -94,5 +94,14 @@ void* ObjectAllocator::AllocateFromFreeList(NormalPageSpace* space, size_t size,
   return AllocateObjectOnSpace(space, size, gcinfo);
 }
 
+ObjectAllocator::NoAllocationScope::NoAllocationScope(
+    ObjectAllocator& allocator)
+    : allocator_(allocator) {
+  allocator.no_allocation_scope_++;
+}
+ObjectAllocator::NoAllocationScope::~NoAllocationScope() {
+  allocator_.no_allocation_scope_--;
+}
+
 }  // namespace internal
 }  // namespace cppgc
