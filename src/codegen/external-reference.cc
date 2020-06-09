@@ -393,6 +393,11 @@ ExternalReference ExternalReference::address_of_pending_message_obj(
   return ExternalReference(isolate->pending_message_obj_address());
 }
 
+ExternalReference ExternalReference::fast_api_call_has_exception_address(
+    Isolate* isolate) {
+  return ExternalReference(isolate->fast_api_call_has_exception_address());
+}
+
 FUNCTION_REFERENCE(abort_with_reason, i::abort_with_reason)
 
 ExternalReference ExternalReference::address_of_min_int() {
