@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b988c2e_20aa8b99",
+        "filename": "test/inspector/debugger/wasm-scope-info-liftoff.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-09T18:09:51Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "2ebd5dd4e8fd301122ba7a33c1dff0180ae856e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1185231e_67edf74d",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-09T18:09:51Z",
+      "side": 1,
+      "message": "Is it important that the file is only loaded here, inside the test? Otherwise I would propose to move this up, maybe as first line in this file (after the copyright stuff).",
+      "revId": "2ebd5dd4e8fd301122ba7a33c1dff0180ae856e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "163a0bf7_2ed7bf08",
+        "filename": "test/inspector/wasm-inspector-test.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-09T18:09:51Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "2ebd5dd4e8fd301122ba7a33c1dff0180ae856e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
