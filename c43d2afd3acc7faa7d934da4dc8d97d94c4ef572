@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bd357e9_672ca368",
+        "filename": "test/intl/regress-7982.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-09T18:36:26Z",
+      "side": 1,
+      "message": "This is a change in CLDR? ICU?",
+      "revId": "c43d2afd3acc7faa7d934da4dc8d97d94c4ef572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
