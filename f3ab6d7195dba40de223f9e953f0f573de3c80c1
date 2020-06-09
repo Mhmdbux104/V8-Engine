@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d4c23be_4c497380",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-09T11:27:47Z",
+      "side": 1,
+      "message": "I don\u0027t see the need for these DCHECKs. This is like testing that the value of an int variable is between kMinInt and kMaxInt.",
+      "revId": "f3ab6d7195dba40de223f9e953f0f573de3c80c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
