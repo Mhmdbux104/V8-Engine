@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c83e0f04_80178226",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-10T10:49:07Z",
+      "side": 1,
+      "message": "I thought you wanted to call this has_error or error or errored.",
+      "range": {
+        "startLine": 338,
+        "startChar": 18,
+        "endLine": 338,
+        "endChar": 31
+      },
+      "revId": "cb43b04b825662f8978ec9cc7c9f40f16ff84f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fcdf1d20_5acb4e73",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 18
@@ -43,6 +66,132 @@
         "endLine": 4808,
         "endChar": 18
       },
+      "revId": "cb43b04b825662f8978ec9cc7c9f40f16ff84f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc08096b_592c6eb1",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 4808,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-10T10:49:07Z",
+      "side": 1,
+      "message": "I think we should guarantee that if the callback doesn\u0027t touch it at all, success is indicated. Once we use a stack slot that means that we initialize the stack slot appropriately before passing its address to the callback.",
+      "parentUuid": "7befd7fb_31c9a4d7",
+      "range": {
+        "startLine": 4808,
+        "startChar": 9,
+        "endLine": 4808,
+        "endChar": 18
+      },
+      "revId": "cb43b04b825662f8978ec9cc7c9f40f16ff84f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5962258_892adbad",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2134,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-10T10:49:07Z",
+      "side": 1,
+      "message": "Why not do the same as ReduceJSLoadMessage (i.e. replace the operator).",
+      "revId": "cb43b04b825662f8978ec9cc7c9f40f16ff84f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "964b034e_3a84927c",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1777,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-10T10:49:07Z",
+      "side": 1,
+      "message": "Please add a comment at the end:  // function",
+      "revId": "cb43b04b825662f8978ec9cc7c9f40f16ff84f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7664355_c09cdfb5",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1784,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-10T10:49:07Z",
+      "side": 1,
+      "message": "And here:  // has_exception",
+      "revId": "cb43b04b825662f8978ec9cc7c9f40f16ff84f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbb81e5c_d49ff87b",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-10T10:49:07Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "cb43b04b825662f8978ec9cc7c9f40f16ff84f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c51d5e8a_4ca406c2",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-10T10:49:07Z",
+      "side": 1,
+      "message": "Should this be in thread-local-top like the field for the message object?",
+      "revId": "cb43b04b825662f8978ec9cc7c9f40f16ff84f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15991d0c_7017aabf",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-10T10:49:07Z",
+      "side": 1,
+      "message": "Address of error signal for Fast API calls.",
       "revId": "cb43b04b825662f8978ec9cc7c9f40f16ff84f22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
