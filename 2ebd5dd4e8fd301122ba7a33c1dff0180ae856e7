@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "054fa169_fa730c4f",
+        "filename": "test/inspector/debugger/wasm-scope-info-liftoff.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-06-10T04:01:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b988c2e_20aa8b99",
+      "revId": "2ebd5dd4e8fd301122ba7a33c1dff0180ae856e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1185231e_67edf74d",
         "filename": "test/inspector/debugger/wasm-scope-info.js",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "2ebd5dd4e8fd301122ba7a33c1dff0180ae856e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f6ab101_87522900",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-06-10T04:01:58Z",
+      "side": 1,
+      "message": "No, it\u0027s not important. The initial motivation to do so was because the wasm-module-builder.js is only included in the test where it is required; and I did the same with this one. Since the WasmInspectorTest is a helper specifically for the wasm debugging tests, I can see your point of moving it up. Moved it up now!",
+      "parentUuid": "1185231e_67edf74d",
+      "revId": "2ebd5dd4e8fd301122ba7a33c1dff0180ae856e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "2ebd5dd4e8fd301122ba7a33c1dff0180ae856e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26dbe7ca_cfc1acd5",
+        "filename": "test/inspector/wasm-inspector-test.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-06-10T04:01:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "163a0bf7_2ed7bf08",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "2ebd5dd4e8fd301122ba7a33c1dff0180ae856e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
