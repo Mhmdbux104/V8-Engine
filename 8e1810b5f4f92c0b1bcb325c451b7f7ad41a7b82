@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d8e1927_d341e309",
+        "filename": "src/extensions/cputracemark-extension.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-10T17:49:23Z",
+      "side": 1,
+      "message": "What about this cast? Why the inconsistency?",
+      "range": {
+        "startLine": 37,
+        "startChar": 39,
+        "endLine": 37,
+        "endChar": 56
+      },
+      "revId": "8e1810b5f4f92c0b1bcb325c451b7f7ad41a7b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
