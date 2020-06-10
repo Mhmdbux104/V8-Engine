@@ -1,0 +1,6 @@
+Promise rejection was not handled.
+Failure: expected <"foo"> found <"bar">
+
+Stack: MjsUnitAssertionError
+    at assertEquals test/mjsunit/mjsunit.js {NUMBER}:{NUMBER}
+    at              *%(basename)s:8:3

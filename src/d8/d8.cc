@@ -464,6 +464,7 @@ std::map<v8::Isolate*, int> Shell::isolate_running_streaming_tasks_;
 base::LazyMutex Shell::cached_code_mutex_;
 std::map<std::string, std::unique_ptr<ScriptCompiler::CachedData>>
     Shell::cached_code_map_;
+std::atomic<bool> Shell::unhandled_rejected_promise_{false};
 
 Global<Context> Shell::evaluation_context_;
 ArrayBuffer::Allocator* Shell::array_buffer_allocator;
@@ -1979,6 +1980,11 @@ void Shell::AddHistogramSample(void* histogram, int sample) {
 Local<String> Shell::Stringify(Isolate* isolate, Local<Value> value) {
   v8::Local<v8::Context> context =
       v8::Local<v8::Context>::New(isolate, evaluation_context_);
+  return Stringify(isolate, value, context);
+}
+
+Local<String> Shell::Stringify(Isolate* isolate, Local<Value> value,
+                               Local<Context> context) {
   if (stringify_function_.IsEmpty()) {
     Local<String> source =
         String::NewFromUtf8(isolate, stringify_source_).ToLocalChecked();
@@ -2152,8 +2158,24 @@ static void PrintMessageCallback(Local<Message> message, Local<Value> error) {
   printf("%s:%i: %s\n", filename_string, linenum, msg_string);
 }
 
+void Shell::PromiseRejectCallback(v8::PromiseRejectMessage reject_message) {
+  if (reject_message.GetEvent() == v8::kPromiseRejectWithNoHandler) {
+    v8::Isolate* isolate = reject_message.GetPromise()->GetIsolate();
+    v8::HandleScope handle_scope(isolate);
+    isolate->SetCaptureStackTraceForUncaughtExceptions(true);
+    fprintf(stderr, "Promise rejection was not handled.\n");
+    v8::String::Utf8Value str(isolate,
+                              Stringify(isolate, reject_message.GetValue(),
+                                        isolate->GetCurrentContext()));
+    fwrite(*str, sizeof(**str), str.length(), stderr);
+    fprintf(stderr, "\n");
+    Shell::set_unhandled_rejected_promise();
+  }
+}
+
 void Shell::Initialize(Isolate* isolate, D8Console* console,
                        bool isOnMainThread) {
+  isolate->SetPromiseRejectCallback(PromiseRejectCallback);
   if (isOnMainThread) {
     // Set up counters
     if (i::FLAG_map_counters[0] != '\0') {
@@ -3260,6 +3282,7 @@ int Shell::RunMain(Isolate* isolate, bool last_run) {
     }
   }
   WaitForRunningWorkers();
+  success &= !unhandled_rejected_promise_;
   // In order to finish successfully, success must be != expected_to_throw.
   return success == Shell::options.expected_to_throw ? 1 : 0;
 }
