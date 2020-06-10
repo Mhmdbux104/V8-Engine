@@ -16,6 +16,24 @@
       "revId": "4cdcc5cbaa01fd5f33bc35f7459d625ddd5c6a9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db75dcf2_fd133953",
+        "filename": "src/heap/cppgc/heap-page-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-10T09:51:33Z",
+      "side": 1,
+      "message": "In the past we have not been relying on lto when considering inlining. We generally move then to -inl.h headers when we think it\u0027s important and necessary.\n\nFor FromPayload() this is the case which is why I moved them. There may be more methods benefiting which we could move once we know more.",
+      "parentUuid": "b13736b0_57f4bb4a",
+      "revId": "4cdcc5cbaa01fd5f33bc35f7459d625ddd5c6a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
