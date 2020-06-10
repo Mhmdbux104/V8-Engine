@@ -656,7 +656,7 @@ DEFINE_INT(reuse_opt_code_count, 0,
            "don't discard optimized code for the specified number of deopts.")
 
 // Native context independent (NCI) code.
-DEFINE_BOOL(turbo_nci, false,
+DEFINE_BOOL(turbo_nci, true,
             "enable experimental native context independent code.")
 DEFINE_BOOL(turbo_nci_as_highest_tier, false,
             "replace default TF with NCI code as the highest tier for testing "
