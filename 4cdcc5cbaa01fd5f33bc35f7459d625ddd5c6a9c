@@ -52,6 +52,24 @@
       "revId": "4cdcc5cbaa01fd5f33bc35f7459d625ddd5c6a9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07805384_5fa8bd57",
+        "filename": "src/heap/cppgc/heap-page-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-10T11:55:17Z",
+      "side": 1,
+      "message": "Thanks for checking!\n\nMy mental model currently is: We should \"manually\" inline what we know/think is important and take general LTO (and PGO) as a bonus.\n\nIn some ideal future it would be nice to not need the manual step anymore :)",
+      "parentUuid": "68c491d9_15ee89c5",
+      "revId": "4cdcc5cbaa01fd5f33bc35f7459d625ddd5c6a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
