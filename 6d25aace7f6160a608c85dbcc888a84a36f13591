@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7e06601_b9369985",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-10T15:17:33Z",
+      "side": 1,
+      "message": "nit: no?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "6d25aace7f6160a608c85dbcc888a84a36f13591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dec60b2_f7882f1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-10T15:17:33Z",
+      "side": 1,
+      "message": "nit: which",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 4
+      },
+      "revId": "6d25aace7f6160a608c85dbcc888a84a36f13591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1a17c48_cf64f1e9",
+        "filename": "include/cppgc/allocation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-10T15:17:33Z",
+      "side": 1,
+      "message": "Would it be enough to just have a forward declaration on the api?\nThe actual declaration can then move to object-allocator.h.\n\nThe cast to ObjectAllocator in allocation.cc is the only part of this CL that troubles me, since it assumes AllocationHandle is an ObjectAllocator. The private ctor should make it so no one else can inherit from it (thus making the cast safe), but I\u0027m still looking to see if we can make it safer.",
+      "range": {
+        "startLine": 26,
+        "startChar": 16,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "6d25aace7f6160a608c85dbcc888a84a36f13591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
