@@ -22,6 +22,30 @@
       "revId": "76a0bf94bdb80179184de2a592f45d755adad29c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "659b0ef5_a809f20b",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-10T13:10:38Z",
+      "side": 1,
+      "message": "Yep I considered leaving them out, but then kept them for consistency with string prints. I agree they don\u0027t really matter one way or another.",
+      "parentUuid": "654c3d98_fe3f1fb7",
+      "range": {
+        "startLine": 1011,
+        "startChar": 2,
+        "endLine": 1011,
+        "endChar": 32
+      },
+      "revId": "76a0bf94bdb80179184de2a592f45d755adad29c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
