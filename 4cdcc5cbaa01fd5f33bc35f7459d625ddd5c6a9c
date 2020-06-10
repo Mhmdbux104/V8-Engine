@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b13736b0_57f4bb4a",
+        "filename": "src/heap/cppgc/heap-page-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-10T09:39:02Z",
+      "side": 1,
+      "message": "Food for thought.\n\nWe want this header so that these functions can be inlinable? If so, I think there are some other functions in *Page classes that may benefit from this too (not suggesting it for this CL).\n\nOn the other hand, do we have an evidence that these functions are not inlinable with -flto\u003dthin? The functions have negative cost of inlining, so I would expect they would be easily inlinable with ltos.",
+      "revId": "4cdcc5cbaa01fd5f33bc35f7459d625ddd5c6a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
