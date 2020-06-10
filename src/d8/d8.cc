@@ -2958,7 +2958,19 @@ void Worker::ExecuteInThread() {
             SealHandleScope shs(isolate);
             // Now wait for messages
             while (true) {
-              in_semaphore_.Wait();
+              if (i::FLAG_d8_process_worker_tasks) {
+                bool got_message =
+                    in_semaphore_.WaitFor(base::TimeDelta::FromMilliseconds(1));
+                if (!got_message) {
+                  platform::PumpMessageLoop(
+                      i::V8::GetCurrentPlatform(),
+                      reinterpret_cast<v8::Isolate*>(isolate));
+                  isolate->PerformMicrotaskCheckpoint();
+                  continue;
+                }
+              } else {
+                in_semaphore_.Wait();
+              }
               std::unique_ptr<SerializationData> data;
               if (!in_queue_.Dequeue(&data)) continue;
               if (!data) {
