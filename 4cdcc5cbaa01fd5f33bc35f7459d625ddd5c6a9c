@@ -70,6 +70,24 @@
       "revId": "4cdcc5cbaa01fd5f33bc35f7459d625ddd5c6a9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a57b72ae_a3e609f2",
+        "filename": "src/heap/cppgc/heap-page-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-10T12:02:01Z",
+      "side": 1,
+      "message": "Yeah, totally agree with your model",
+      "parentUuid": "07805384_5fa8bd57",
+      "revId": "4cdcc5cbaa01fd5f33bc35f7459d625ddd5c6a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
