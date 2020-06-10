@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "d65cb563_6a39a740",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-06-10T08:27:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a292f27a_54e34402",
+      "revId": "42f62d5310e63eb53c333a2bc7b083a7e8f48698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de3d5207_b1ea289d",
         "filename": "test/mjsunit/regress/regress-1092896.js",
         "patchSetId": 1
@@ -51,6 +69,24 @@
       "revId": "42f62d5310e63eb53c333a2bc7b083a7e8f48698",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "789d878a_be304197",
+        "filename": "test/mjsunit/regress/regress-1092896.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-06-10T08:27:41Z",
+      "side": 1,
+      "message": "Oops, done.",
+      "parentUuid": "de3d5207_b1ea289d",
+      "revId": "42f62d5310e63eb53c333a2bc7b083a7e8f48698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
