@@ -46,6 +46,30 @@
       "revId": "8e1810b5f4f92c0b1bcb325c451b7f7ad41a7b82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bebb5162_d0630f85",
+        "filename": "src/extensions/cputracemark-extension.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-10T18:01:57Z",
+      "side": 1,
+      "message": "I just added a static_assert in ia32.debug to check. We can remove this.",
+      "parentUuid": "4830ffcd_c2f60190",
+      "range": {
+        "startLine": 37,
+        "startChar": 39,
+        "endLine": 37,
+        "endChar": 56
+      },
+      "revId": "8e1810b5f4f92c0b1bcb325c451b7f7ad41a7b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
