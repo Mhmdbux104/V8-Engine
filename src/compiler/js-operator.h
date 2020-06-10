@@ -930,6 +930,8 @@ class V8_EXPORT_PRIVATE JSOperatorBuilder final
   const Operator* LoadMessage();
   const Operator* StoreMessage();
 
+  const Operator* LoadFastApiCallError();
+
   // Used to implement Ignition's SuspendGenerator bytecode.
   const Operator* GeneratorStore(int value_count);
 

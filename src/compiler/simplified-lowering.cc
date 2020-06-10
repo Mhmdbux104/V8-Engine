@@ -1769,25 +1769,27 @@ class RepresentationSelector {
     const CFunctionInfo* c_signature = params.signature();
     int c_arg_count = c_signature->ArgumentCount();
     int value_input_count = node->op()->ValueInputCount();
-    // function, ... C args
-    CHECK_EQ(c_arg_count + 1, value_input_count);
+    // function, ... C args, has_exception
+    CHECK_EQ(c_arg_count + 2, value_input_count);
 
     base::SmallVector<UseInfo, kInitialArgumentsCount> arg_use_info(
         c_arg_count);
-    ProcessInput<T>(node, 0, UseInfo::Word());
+    ProcessInput<T>(node, 0, UseInfo::Word());  // function
     // Propagate representation information from TypeInfo.
     for (int i = 0; i < c_arg_count; i++) {
       arg_use_info[i] = UseInfoForFastApiCallArgument(
           c_signature->ArgumentInfo(i).GetType(), params.feedback());
       ProcessInput<T>(node, i + 1, arg_use_info[i]);
     }
+    ProcessInput<T>(node, c_arg_count + 1, UseInfo::Word());  // has_exception
 
     MachineType return_type =
         MachineTypeFor(c_signature->ReturnInfo().GetType());
     SetOutput<T>(node, return_type.representation());
 
     if (lower<T>()) {
-      MachineSignature::Builder builder(graph()->zone(), 1, c_arg_count);
+      // `c_arg_count + 1` accounts for { ... C args, has_exception }
+      MachineSignature::Builder builder(graph()->zone(), 1, c_arg_count + 1);
       builder.AddReturn(return_type);
       for (int i = 0; i < c_arg_count; ++i) {
         MachineType machine_type =
@@ -1798,6 +1800,7 @@ class RepresentationSelector {
                   machine_type.representation());
         builder.AddParam(machine_type);
       }
+      builder.AddParam(MachineType::Pointer());  // has_exception
 
       CallDescriptor* call_descriptor = Linkage::GetSimplifiedCDescriptor(
           graph()->zone(), builder.Build(), CallDescriptor::kNoFlags);
@@ -3066,6 +3069,11 @@ class RepresentationSelector {
         ProcessInput<T>(node, 1, UseInfo::AnyTagged());
         ProcessRemainingInputs<T>(node, 2);
         SetOutput<T>(node, MachineRepresentation::kNone);
+        return;
+      }
+      case IrOpcode::kLoadFastApiCallError: {
+        if (truncation.IsUnused()) return VisitUnused<T>(node);
+        VisitUnop<T>(node, UseInfo::Word(), MachineRepresentation::kTagged);
         return;
       }
       case IrOpcode::kLoadFieldByIndex: {
