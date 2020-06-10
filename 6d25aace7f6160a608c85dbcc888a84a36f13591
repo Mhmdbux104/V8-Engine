@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "15435d56_ff5e4f16",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-10T22:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7e06601_b9369985",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "6d25aace7f6160a608c85dbcc888a84a36f13591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0dec60b2_f7882f1d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "6d25aace7f6160a608c85dbcc888a84a36f13591",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "164cf742_4e6231ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-10T22:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dec60b2_f7882f1d",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 4
+      },
+      "revId": "6d25aace7f6160a608c85dbcc888a84a36f13591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8b7f88ad_f9913e6d",
+        "filename": "include/cppgc/allocation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-10T22:29:41Z",
+      "side": 1,
+      "message": "Done. There\u0027s no way to mingle with AllocationHandle but we can still move the class as suggested.",
+      "parentUuid": "f1a17c48_cf64f1e9",
+      "range": {
+        "startLine": 26,
+        "startChar": 16,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "6d25aace7f6160a608c85dbcc888a84a36f13591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62d5df2d_39f98b51",
         "filename": "samples/cppgc/cppgc-for-v8-embedders.cc",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "3716df25_dcbf53ce",
+        "filename": "samples/cppgc/cppgc-for-v8-embedders.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-10T22:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62d5df2d_39f98b51",
+      "range": {
+        "startLine": 97,
+        "startChar": 10,
+        "endLine": 97,
+        "endChar": 16
+      },
+      "revId": "6d25aace7f6160a608c85dbcc888a84a36f13591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc3987af_6f73d87d",
         "filename": "samples/cppgc/cppgc-for-v8-embedders.cc",
         "patchSetId": 4
@@ -114,6 +210,30 @@
       "revId": "6d25aace7f6160a608c85dbcc888a84a36f13591",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd10e812_96d9c828",
+        "filename": "samples/cppgc/cppgc-for-v8-embedders.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-10T22:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc3987af_6f73d87d",
+      "range": {
+        "startLine": 98,
+        "startChar": 44,
+        "endLine": 98,
+        "endChar": 50
+      },
+      "revId": "6d25aace7f6160a608c85dbcc888a84a36f13591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
