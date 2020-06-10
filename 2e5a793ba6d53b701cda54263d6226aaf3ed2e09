@@ -22,6 +22,30 @@
       "revId": "2e5a793ba6d53b701cda54263d6226aaf3ed2e09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9167911f_4a0af631",
+        "filename": "src/extensions/cputracemark-extension.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-10T17:53:19Z",
+      "side": 1,
+      "message": "Nice, thanks!",
+      "parentUuid": "03782712_8294f766",
+      "range": {
+        "startLine": 37,
+        "startChar": 39,
+        "endLine": 37,
+        "endChar": 49
+      },
+      "revId": "2e5a793ba6d53b701cda54263d6226aaf3ed2e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

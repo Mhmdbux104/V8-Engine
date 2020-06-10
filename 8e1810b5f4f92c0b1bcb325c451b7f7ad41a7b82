@@ -22,6 +22,30 @@
       "revId": "8e1810b5f4f92c0b1bcb325c451b7f7ad41a7b82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4830ffcd_c2f60190",
+        "filename": "src/extensions/cputracemark-extension.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-10T17:53:19Z",
+      "side": 1,
+      "message": "Oh, I didn\u0027t look at this at all, guess the build I ran clang-tidy with ignored this (ran an x64 build). For __i386__ can unsigned be different from uint32_t?\nhttps://en.cppreference.com/w/cpp/language/types\nsays that LP32 can have a 16bit unsigned. But I guess we don\u0027t support anything like that?",
+      "parentUuid": "7d8e1927_d341e309",
+      "range": {
+        "startLine": 37,
+        "startChar": 39,
+        "endLine": 37,
+        "endChar": 56
+      },
+      "revId": "8e1810b5f4f92c0b1bcb325c451b7f7ad41a7b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
