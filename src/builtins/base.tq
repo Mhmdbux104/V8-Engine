@@ -788,6 +788,8 @@ extern operator '+' macro ConstexprInt31Add(
     constexpr int31, constexpr int31): constexpr int31;
 extern operator '*' macro ConstexprInt31Mul(
     constexpr int31, constexpr int31): constexpr int31;
+extern operator '-' macro Int32Sub(int16, int16): int32;
+extern operator '-' macro Int32Sub(uint16, uint16): int32;
 extern operator '-' macro Int32Sub(int32, int32): int32;
 extern operator '*' macro Int32Mul(int32, int32): int32;
 extern operator '/' macro Int32Div(int32, int32): int32;
@@ -860,6 +862,12 @@ extern macro UintPtrMin(uintptr, uintptr): uintptr;
 extern operator '!' macro ConstexprBoolNot(constexpr bool): constexpr bool;
 extern operator '!' macro Word32BinaryNot(bool): bool;
 extern operator '!' macro IsFalse(Boolean): bool;
+
+extern operator '==' macro
+ConstexprInt31Equal(
+    constexpr InstanceType, constexpr InstanceType): constexpr bool;
+extern operator '-' macro ConstexprUint32Sub(
+    constexpr InstanceType, constexpr InstanceType): constexpr int32;
 
 extern operator '.instanceType' macro LoadInstanceType(HeapObject):
     InstanceType;
@@ -952,6 +960,7 @@ extern macro NumberConstant(constexpr int32): Number;
 extern macro NumberConstant(constexpr uint32): Number;
 extern macro IntPtrConstant(constexpr int31): intptr;
 extern macro IntPtrConstant(constexpr int32): intptr;
+extern macro Uint16Constant(constexpr uint16): uint16;
 extern macro Int32Constant(constexpr int31): int31;
 extern macro Int32Constant(constexpr int32): int32;
 extern macro Float64Constant(constexpr int31): float64;
@@ -1011,6 +1020,12 @@ const kPromiseCapabilityMap: Map = PromiseCapabilityMapConstant();
 const kOneByteStringMap: Map = OneByteStringMapConstant();
 // The map of a non-internalized internal SeqTwoByteString.
 const kStringMap: Map = StringMapConstant();
+
+macro OutOfBounds<T: type, X: type>(index: T, length: X): bool {
+  return UintPtrGreaterThanOrEqual(
+      Convert<uintptr>(Convert<intptr>(index)),
+      Convert<uintptr>(Convert<intptr>(length)));
+}
 
 extern macro IsPrototypeInitialArrayPrototype(implicit context: Context)(Map):
     bool;

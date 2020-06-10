@@ -6,6 +6,7 @@
 
 #include "src/common/globals.h"
 #include "src/torque/declarable.h"
+#include "src/torque/declaration-visitor.h"
 #include "src/torque/global-context.h"
 #include "src/torque/server-data.h"
 #include "src/torque/type-inference.h"
