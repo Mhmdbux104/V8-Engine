@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fdeffc09_862de370",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-10T11:19:05Z",
+      "side": 1,
+      "message": "Yeah, right. Will rename it, thanks!",
+      "parentUuid": "c83e0f04_80178226",
+      "range": {
+        "startLine": 338,
+        "startChar": 18,
+        "endLine": 338,
+        "endChar": 31
+      },
+      "revId": "cb43b04b825662f8978ec9cc7c9f40f16ff84f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcdf1d20_5acb4e73",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 18
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "aec1edc6_b00ff445",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 4808,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-10T11:19:05Z",
+      "side": 1,
+      "message": "Ack, good point. Will work on having a success default value if nothing is set.",
+      "parentUuid": "bc08096b_592c6eb1",
+      "range": {
+        "startLine": 4808,
+        "startChar": 9,
+        "endLine": 4808,
+        "endChar": 18
+      },
+      "revId": "cb43b04b825662f8978ec9cc7c9f40f16ff84f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f5962258_892adbad",
         "filename": "src/compiler/js-typed-lowering.cc",
         "patchSetId": 18
@@ -110,6 +158,24 @@
       "revId": "cb43b04b825662f8978ec9cc7c9f40f16ff84f22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a07dcce_90e46d86",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2134,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-10T11:19:05Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "f5962258_892adbad",
+      "revId": "cb43b04b825662f8978ec9cc7c9f40f16ff84f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -130,6 +196,24 @@
     },
     {
       "key": {
+        "uuid": "b3c6b1a7_702415d8",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1777,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-10T11:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "964b034e_3a84927c",
+      "revId": "cb43b04b825662f8978ec9cc7c9f40f16ff84f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7664355_c09cdfb5",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 18
@@ -144,6 +228,24 @@
       "revId": "cb43b04b825662f8978ec9cc7c9f40f16ff84f22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe9bd054_3cdb6927",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1784,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-10T11:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7664355_c09cdfb5",
+      "revId": "cb43b04b825662f8978ec9cc7c9f40f16ff84f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -164,6 +266,24 @@
     },
     {
       "key": {
+        "uuid": "bf34ca4f_79b5a5c9",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-10T11:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbb81e5c_d49ff87b",
+      "revId": "cb43b04b825662f8978ec9cc7c9f40f16ff84f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c51d5e8a_4ca406c2",
         "filename": "src/execution/isolate.h",
         "patchSetId": 18
@@ -175,6 +295,24 @@
       "writtenOn": "2020-06-10T10:49:07Z",
       "side": 1,
       "message": "Should this be in thread-local-top like the field for the message object?",
+      "revId": "cb43b04b825662f8978ec9cc7c9f40f16ff84f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73aaf337_7f350c46",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-10T11:19:05Z",
+      "side": 1,
+      "message": "Not sure what would be the difference in this case, but I\u0027ll move it to thread-local-top.",
+      "parentUuid": "c51d5e8a_4ca406c2",
       "revId": "cb43b04b825662f8978ec9cc7c9f40f16ff84f22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -195,6 +333,24 @@
       "revId": "cb43b04b825662f8978ec9cc7c9f40f16ff84f22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39768084_2a283c88",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-10T11:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15991d0c_7017aabf",
+      "revId": "cb43b04b825662f8978ec9cc7c9f40f16ff84f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
