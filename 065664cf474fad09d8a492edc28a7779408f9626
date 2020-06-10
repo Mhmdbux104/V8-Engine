@@ -22,6 +22,30 @@
       "revId": "065664cf474fad09d8a492edc28a7779408f9626",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17d7ae8d_ee79a761",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-10T10:41:44Z",
+      "side": 1,
+      "message": "Changed the CL description to describe what we do in the CL which does not include this public v8::CppHeap anymore.",
+      "parentUuid": "e248d14b_d3a4e5d3",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 13
+      },
+      "revId": "065664cf474fad09d8a492edc28a7779408f9626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
