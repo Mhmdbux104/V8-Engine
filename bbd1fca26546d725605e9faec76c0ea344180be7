@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ecf4b90_d9d2ba69",
+        "filename": "src/codegen/optimized-compilation-info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-10T14:06:57Z",
+      "side": 1,
+      "message": "Nit: I\u0027d drop the \"is_\" (the code doesn\u0027t exist yet).",
+      "revId": "bbd1fca26546d725605e9faec76c0ea344180be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dcebb08_b4ead83f",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-10T14:06:57Z",
+      "side": 1,
+      "message": "This is the bottleneck for --turbo-inlining. Please make --turbo-nci imply --no-turbo-inlining instead of ignoring --turbo-inlining in the NCI case.",
+      "range": {
+        "startLine": 1061,
+        "startChar": 6,
+        "endLine": 1061,
+        "endChar": 25
+      },
+      "revId": "bbd1fca26546d725605e9faec76c0ea344180be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05fedbf8_ce7da292",
+        "filename": "test/cctest/cctest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-10T14:06:57Z",
+      "side": 1,
+      "message": "Nit: NativeContextDependent?",
+      "range": {
+        "startLine": 247,
+        "startChar": 22,
+        "endLine": 247,
+        "endChar": 50
+      },
+      "revId": "bbd1fca26546d725605e9faec76c0ea344180be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
