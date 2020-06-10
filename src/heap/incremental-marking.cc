@@ -1218,6 +1218,9 @@ StepResult IncrementalMarking::Step(double max_step_size_in_ms,
         v8_bytes_processed / KB, bytes_to_process / KB, embedder_duration,
         embedder_deadline, heap_->MonotonicallyIncreasingTimeInMs() - start);
   }
+  while (heap()->MonotonicallyIncreasingTimeInMs() - start < 60) {
+    // Busy waiting.
+  }
   return combined_result;
 }
 
