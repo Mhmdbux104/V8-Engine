@@ -11,6 +11,7 @@ extern class FixedArrayBase extends HeapObject {
 
 @generateBodyDescriptor
 @generateCppClass
+@noCast
 extern class FixedArray extends FixedArrayBase {
   objects[length]: Object;
 }

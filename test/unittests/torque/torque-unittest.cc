@@ -29,6 +29,10 @@ namespace torque_internal {
   type MutableReference<T : type> extends ConstReference<T>;
 
   type UninitializedHeapObject extends HeapObject;
+  macro SafeDownCast<T : type extends HeapObject>(o: HeapObject):
+      T labels _CastError {
+    return %RawDownCast<T>(o);
+  }
 }
 
 type Tagged generates 'TNode<MaybeObject>' constexpr 'MaybeObject';
@@ -128,6 +132,8 @@ macro Cast<A : type extends Object>(implicit context: Context)(o: Object): A
   return Cast<A>(TaggedToHeapObject(o) otherwise CastError)
       otherwise CastError;
 }
+macro Cast<A : type extends HeapObject>(o: HeapObject): A
+    labels CastError;
 Cast<Smi>(o: Object): Smi
     labels CastError {
   return TaggedToSmi(o) otherwise CastError;
