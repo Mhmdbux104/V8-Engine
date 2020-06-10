@@ -15,11 +15,14 @@ namespace compiler {
 
 // Forward declarations.
 class JSGraph;
+class VariableLimitOptimizer;
 
 class V8_EXPORT_PRIVATE TypeNarrowingReducer final
     : public NON_EXPORTED_BASE(AdvancedReducer) {
  public:
-  TypeNarrowingReducer(Editor* editor, JSGraph* jsgraph, JSHeapBroker* broker);
+  TypeNarrowingReducer(
+      Editor* editor, JSGraph* jsgraph, JSHeapBroker* broker,
+      VariableLimitOptimizer* variable_limit_optimizer = nullptr);
   ~TypeNarrowingReducer() final;
 
   const char* reducer_name() const override { return "TypeNarrowingReducer"; }
@@ -33,6 +36,9 @@ class V8_EXPORT_PRIVATE TypeNarrowingReducer final
 
   JSGraph* const jsgraph_;
   OperationTyper op_typer_;
+
+  VariableLimitOptimizer* const variable_limit_optimizer_;
+  Type TryVariableLimitOptimizer(Node*, Node*);
 
   DISALLOW_COPY_AND_ASSIGN(TypeNarrowingReducer);
 };
