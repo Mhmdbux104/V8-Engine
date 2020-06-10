@@ -473,12 +473,21 @@ RegisterKind LiveRange::kind() const {
   return IsFloatingPoint(representation()) ? FP_REGISTERS : GENERAL_REGISTERS;
 }
 
-UsePosition* LiveRange::FirstHintPosition(int* register_index) const {
-  if (!TopLevel()->current_hint_position()) return nullptr;
-  for (UsePosition* pos = first_pos_; pos != nullptr; pos = pos->next()) {
-    if (pos->HintRegister(register_index)) return pos;
+UsePosition* LiveRange::FirstHintPosition(int* register_index) {
+  if (IsTopLevel()) {
+    current_hint_position_ = first_pos_;
   }
-  return nullptr;
+  if (current_hint_position_ && first_pos_ &&
+      current_hint_position_->pos() < first_pos_->pos()) {
+    current_hint_position_ = first_pos_;
+  }
+  for (; current_hint_position_ != nullptr;
+       current_hint_position_ = current_hint_position_->next()) {
+    if (current_hint_position_->HintRegister(register_index)) {
+      break;
+    }
+  }
+  return current_hint_position_;
 }
 
 UsePosition* LiveRange::NextUsePosition(LifetimePosition start) const {
@@ -685,6 +694,7 @@ UsePosition* LiveRange::DetachAt(LifetimePosition position, LiveRange* result,
     first_pos_ = nullptr;
   }
   result->first_pos_ = use_after;
+  result->current_hint_position_ = current_hint_position_;
 
   // Discard cached iteration state. It might be pointing
   // to the use that no longer belongs to this live range.
