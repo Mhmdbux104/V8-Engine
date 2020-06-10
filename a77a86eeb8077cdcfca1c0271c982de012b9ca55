@@ -22,6 +22,30 @@
       "revId": "a77a86eeb8077cdcfca1c0271c982de012b9ca55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1b2eeac_0f8f03e8",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-10T11:08:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c1460e1_d528b714",
+      "range": {
+        "startLine": 179,
+        "startChar": 10,
+        "endLine": 179,
+        "endChar": 18
+      },
+      "revId": "a77a86eeb8077cdcfca1c0271c982de012b9ca55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
