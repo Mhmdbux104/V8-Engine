@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03782712_8294f766",
+        "filename": "src/extensions/cputracemark-extension.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-10T09:42:25Z",
+      "side": 1,
+      "message": "While you\u0027re at it...\n\n...you could also just drop both casts entirely. `param` is a `uint32_t`, casting it to `unsigned` doesn\u0027t make a difference.",
+      "range": {
+        "startLine": 37,
+        "startChar": 39,
+        "endLine": 37,
+        "endChar": 49
+      },
+      "revId": "2e5a793ba6d53b701cda54263d6226aaf3ed2e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
