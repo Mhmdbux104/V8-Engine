@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e253736e_56d0f6b3",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-10T05:39:20Z",
+      "side": 1,
+      "message": "Did you try a LoadField? That is also used elsewhere in this file.",
+      "parentUuid": "5235ad08_38e40dc5",
+      "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a95ccc07_09469948",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 17
@@ -139,6 +157,24 @@
       "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c956c39b_e22ef32e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-10T05:39:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ede178f1_28504998",
+      "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -247,6 +283,24 @@
     },
     {
       "key": {
+        "uuid": "daa69e03_ce015b9e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-10T05:39:20Z",
+      "side": 1,
+      "message": "Oh, sorry it appears I was confused :) Makes sense now, thanks.",
+      "parentUuid": "1c62ffdf_b105c667",
+      "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9595ae7_b710d6c9",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 17
@@ -276,6 +330,24 @@
       "side": 1,
       "message": "Because when we create the clone of the original call, the next reduction will apply the same action again, thus creating an endless reduction loop.\nThere was another way - to set some parameter on the node, but I preferred to do graph matching. Let me know if the parameter approach looks cleaner to you.",
       "parentUuid": "d9595ae7_b710d6c9",
+      "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b76db31_fd0c7602",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3603,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-10T05:39:20Z",
+      "side": 1,
+      "message": "Hm.. I don\u0027t like how it depends on the internal logic of the reduction; we should look for a better alternative but currently I don\u0027t have any great ideas.\n\nTaking a step back, without ReduceFastApiCall, would the (slow-path) Call node be reduced to some other node kind? Couldn\u0027t we do that reduction as part of ReduceFastApiCall to avoid running into the repeated reduction?",
+      "parentUuid": "c055f401_730c84d7",
       "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

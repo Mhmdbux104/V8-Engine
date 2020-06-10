@@ -22,6 +22,30 @@
       "revId": "cb43b04b825662f8978ec9cc7c9f40f16ff84f22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7befd7fb_31c9a4d7",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 4808,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-10T05:39:20Z",
+      "side": 1,
+      "message": "IMO having V8 reset the value is better.",
+      "parentUuid": "fcdf1d20_5acb4e73",
+      "range": {
+        "startLine": 4808,
+        "startChar": 9,
+        "endLine": 4808,
+        "endChar": 18
+      },
+      "revId": "cb43b04b825662f8978ec9cc7c9f40f16ff84f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

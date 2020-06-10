@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "29d5fc61_c3a9f73d",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-10T05:39:20Z",
+      "side": 1,
+      "message": "Part of my point was that Smi is also an object and would imo be less problematic than using a HeapObject. Heap objects need to have the heap set up as you\u0027ve seen, and usually they can be moved by GC (True/False are probably immovable but that is a special case that would have to be guarded by asserts in the right spot).",
+      "parentUuid": "6bb393d4_1379e636",
+      "revId": "0e314ee5eb5d09daf2bf3cc8808d199e697b41c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "84ff245c_f367f0ad",
         "filename": "src/execution/isolate.h",
         "patchSetId": 15
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "Having this field on the Isolate is intermediate, yes. In the final implementation, it will be a stack-allocated variable that will be passed as an output parameter to the callback.",
       "parentUuid": "84ff245c_f367f0ad",
+      "revId": "0e314ee5eb5d09daf2bf3cc8808d199e697b41c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5a5de70_6f740afd",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-10T05:39:20Z",
+      "side": 1,
+      "message": "Indeed. The embedder would still have to know to write True/FalseConstant into the stack-allocated variable, right? What if they decide to write something else in there?",
+      "parentUuid": "e09ee3e9_6f67f5df",
       "revId": "0e314ee5eb5d09daf2bf3cc8808d199e697b41c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
