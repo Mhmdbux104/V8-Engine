@@ -16,6 +16,24 @@
       "revId": "71263da6abf0f07fb453fb6055897adadc484a6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "832dd2b8_52fa54b5",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10321,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-10T17:31:31Z",
+      "side": 1,
+      "message": "Makes sense. I think I will convert this to check for individual cases, since we really only support these 4 types. I\u0027m not sure if IsNumeric would want to include i8 and i16, and since it is not supported in devtools yet, we probably won\u0027t want to include them. Thanks!",
+      "parentUuid": "8999f205_a267c405",
+      "revId": "71263da6abf0f07fb453fb6055897adadc484a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
