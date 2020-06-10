@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53b0ef01_f9615353",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-06-10T20:52:00Z",
+      "side": 1,
+      "message": "Good catch!",
+      "revId": "bdae3cdd167ae28fdd7b1b2fd0d80ebc344f2189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
