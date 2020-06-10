@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24aaa8b0_31ec5659",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1752,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-06-10T11:11:54Z",
+      "side": 1,
+      "message": "nit: uint32_t for consistency with mask in TextNode::GetQuickCheckDetails?",
+      "range": {
+        "startLine": 1752,
+        "startChar": 4,
+        "endLine": 1752,
+        "endChar": 8
+      },
+      "revId": "7bca501a296070e64c206967ccc372f5a67594bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
