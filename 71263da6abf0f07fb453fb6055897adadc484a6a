@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8999f205_a267c405",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10321,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-10T07:29:48Z",
+      "side": 1,
+      "message": "This assumes that the numeric types will remain continuous and in the same order. Maybe it\u0027s best to define a helper function \u0027IsNumeric\u0027 in ValueType.",
+      "revId": "71263da6abf0f07fb453fb6055897adadc484a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
