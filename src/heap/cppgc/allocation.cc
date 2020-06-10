@@ -6,7 +6,8 @@
 
 #include "src/base/logging.h"
 #include "src/base/macros.h"
-#include "src/heap/cppgc/heap-inl.h"
+#include "src/heap/cppgc/heap-base-inl.h"
+#include "src/heap/cppgc/heap.h"
 
 namespace cppgc {
 namespace internal {
