@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3967945e_d2a8adac",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 4093,
+      "author": {
+        "id": 1366119
+      },
+      "writtenOn": "2020-06-10T23:02:54Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this should be a v8_component or v8_source_set. Let me know if the name could be better too.",
+      "revId": "0fbcf0d64f42e6fdc3c0cfae8461343db3124dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0339af46_ad3b4654",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1366119
+      },
+      "writtenOn": "2020-06-10T23:02:54Z",
+      "side": 1,
+      "message": "This may need discussion. I\u0027m not sure what the most appropriate namespace for this is.",
+      "revId": "0fbcf0d64f42e6fdc3c0cfae8461343db3124dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
