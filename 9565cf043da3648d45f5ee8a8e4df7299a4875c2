@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b762cc0f_06a821f5",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2963,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-10T00:34:40Z",
+      "side": 1,
+      "message": "This flag is just for testing, right? I wonder if the 1ms will ever turn out to be a problem...",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4946841_baae7a6e",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-10T00:34:40Z",
+      "side": 1,
+      "message": "This should be a CancelableTask. Ulan has told me before that even non-explicitly cancelable tasks should be CancelableTasks so that they can be canceled during shutdown, IIRC.",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff83dd1f_df7b6e07",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-10T00:34:40Z",
+      "side": 1,
+      "message": "Ditto for CancelableTask.",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8fb2ad1_35210867",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-10T00:34:40Z",
+      "side": 1,
+      "message": "See above comment about stashing TaskRunners directly.",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29f47040_693ebdd2",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-10T00:34:40Z",
+      "side": 1,
+      "message": "If we can\u0027t dereference the isolates directly here, I\u0027m not sure how we check for this state... It can be kept in a std::map or something in the futex emulation code itself, but that seems kind of gross.",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "824134d7_0918f822",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-10T00:34:40Z",
+      "side": 1,
+      "message": "This should be PostNonNestableTask, since we don\u0027t want to interrupt synchronous JS execution.",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae16bd8b_5e67cad4",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-10T00:34:40Z",
+      "side": 1,
+      "message": "This should be PostNonNestableDelayedTask, since promise resolution shouldn\u0027t interrupt synchronous JS execution.",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed8318bb_6dbd26a5",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-10T00:34:40Z",
+      "side": 1,
+      "message": "I think we also need to check for the Promise or NativeContext having been GCed. An SAB backing store can be kept alive by multiple isolates, all waiting on the same location. One isolate could die before the location is notified.",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c3336a2_7ccd4d4a",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-10T00:34:40Z",
+      "side": 1,
+      "message": "One problem I noticed with using v8::Global instead of v8::Persistent is that Utils::OpenPersistent doesn\u0027t compile. ISTM OpenPersistent should take PersistentBase\u0026 instead of Persistent\u0026, in which case Global works fine.",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "903a1763_e9434701",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-10T00:34:40Z",
+      "side": 1,
+      "message": "If we switch the Persistents to Globals, this can stay as is. Otherwise ~FutexWaitListNode need to do `promise_.Reset(); native_context_.Reset();`",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c4967be_689f8acd",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-10T00:34:40Z",
+      "side": 1,
+      "message": "In the current implementation, is the pathological case a series of N waitAsync calls in descending timeout would post N tasks?\n\nAn easier mental model would be that for each isolate, there\u0027d be at most a single timeout task posted at any time. It\u0027d involve explicitly canceling already posted tasks, so it would have additional complexity. Do you think that\u0027s too much work for the initial CL?",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6436e8e_218f1aca",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-10T00:34:40Z",
+      "side": 1,
+      "message": "ahaas@ pointed out in the design doc that we can\u0027t stash an Isolate* to get at the ForegroundTaskRunner, because the embedder might dereference the Isolate itself to get at the task runner (blink does this), and we have no guarantee that the Isolate is still alive.\n\nHe recommended that we stash a shared_ptr\u003cTaskRunner\u003e directly.",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49003b45_199389b8",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-10T00:34:40Z",
+      "side": 1,
+      "message": "While I wasn\u0027t able to reproduce the malloc errors, I was able to reproduce to ASAN errors locally, which I imagine are ultimately caused by the same thing.\n\nThe bug is that v8::Persistent, by default, doesn\u0027t call Reset() in ~Persistent(): https://source.chromium.org/chromium/chromium/src/+/master:v8/include/v8.h;l\u003d623?q\u003dkResetInDestructor\u0026ss\u003dchromium\u0026originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F\n\nSo even when you delete the FutexWaitListNode below, ~Persistent leaks its storage, which is now freed, which sometimes results in UAF when the GC processes Persistents.\n\nI think these should be Globals, because Globals explicitly use the C++ destructor to manage the handle\u0027s lifetime.",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb65f789_1dbc7ec7",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-10T00:34:40Z",
+      "side": 1,
+      "message": "Ditto for Global.",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
