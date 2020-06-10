@@ -351,6 +351,24 @@
       "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4728ca14_b700939c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3603,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-10T08:48:15Z",
+      "side": 1,
+      "message": "It will be reduced, yes. I \u0026 Georg decided to not do the reduction because it will have marginal impact on the performance, but would complicate the code. Maybe Georg can double me on that.",
+      "parentUuid": "5b76db31_fd0c7602",
+      "revId": "b37bac9872dfcb338cddcf2d9de22b24ccf489e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

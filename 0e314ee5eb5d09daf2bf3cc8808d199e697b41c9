@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "3f7e6f1b_373ee372",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-10T08:48:15Z",
+      "side": 1,
+      "message": "Good point. I\u0027ll attempt to turn this into a Smi, if Georg doesn\u0027t have a particular motivation for the Oddball.",
+      "parentUuid": "29d5fc61_c3a9f73d",
+      "revId": "0e314ee5eb5d09daf2bf3cc8808d199e697b41c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "84ff245c_f367f0ad",
         "filename": "src/execution/isolate.h",
         "patchSetId": 15
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "Indeed. The embedder would still have to know to write True/FalseConstant into the stack-allocated variable, right? What if they decide to write something else in there?",
       "parentUuid": "e09ee3e9_6f67f5df",
+      "revId": "0e314ee5eb5d09daf2bf3cc8808d199e697b41c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0093d16_864f241e",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-10T08:48:15Z",
+      "side": 1,
+      "message": "Well.. I guess I\u0027ll have to guard somehow that the type of the variable stays Oddball. Is there a way to do this from the graph? Something like a MapCheck, but for the instance type?",
+      "parentUuid": "a5a5de70_6f740afd",
       "revId": "0e314ee5eb5d09daf2bf3cc8808d199e697b41c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
