@@ -30,6 +30,14 @@
 #include "src/base/bounded-page-allocator.h"
 #endif
 
+namespace v8 {
+namespace internal {
+namespace base {
+class Stack;
+}
+}  // namespace internal
+}  // namespace v8
+
 namespace cppgc {
 namespace internal {
 
@@ -38,7 +46,6 @@ class TestWithHeap;
 }
 
 class StatsCollector;
-class Stack;
 
 class V8_EXPORT_PRIVATE LivenessBrokerFactory {
  public:
@@ -117,7 +124,7 @@ class V8_EXPORT_PRIVATE Heap final : public cppgc::Heap,
     return stats_collector_.get();
   }
 
-  Stack* stack() { return stack_.get(); }
+  v8::internal::base::Stack* stack() { return stack_.get(); }
 
   PageBackend* page_backend() { return page_backend_.get(); }
   const PageBackend* page_backend() const { return page_backend_.get(); }
@@ -151,7 +158,7 @@ class V8_EXPORT_PRIVATE Heap final : public cppgc::Heap,
   GCInvoker gc_invoker_;
   HeapGrowing growing_;
 
-  std::unique_ptr<Stack> stack_;
+  std::unique_ptr<v8::internal::base::Stack> stack_;
   std::unique_ptr<PreFinalizerHandler> prefinalizer_handler_;
   std::unique_ptr<Marker> marker_;
 

@@ -9,13 +9,13 @@
 #include "src/base/bounded-page-allocator.h"
 #include "src/base/page-allocator.h"
 #include "src/base/platform/platform.h"
+#include "src/heap/base/stack.h"
 #include "src/heap/cppgc/gc-invoker.h"
 #include "src/heap/cppgc/heap-object-header-inl.h"
 #include "src/heap/cppgc/heap-object-header.h"
 #include "src/heap/cppgc/heap-page.h"
 #include "src/heap/cppgc/heap-visitor.h"
 #include "src/heap/cppgc/page-memory.h"
-#include "src/heap/cppgc/stack.h"
 #include "src/heap/cppgc/stats-collector.h"
 #include "src/heap/cppgc/sweeper.h"
 #include "src/heap/cppgc/virtual-memory.h"
@@ -141,7 +141,8 @@ Heap::Heap(std::shared_ptr<cppgc::Platform> platform,
       gc_invoker_(this, platform_.get(), options.stack_support),
       growing_(&gc_invoker_, stats_collector_.get(),
                options.resource_constraints),
-      stack_(std::make_unique<Stack>(v8::base::Stack::GetStackStart())),
+      stack_(std::make_unique<v8::internal::base::Stack>(
+          v8::base::Stack::GetStackStart())),
       prefinalizer_handler_(std::make_unique<PreFinalizerHandler>()) {
 }
 

@@ -8,10 +8,10 @@
 #include "include/cppgc/source-location.h"
 #include "include/cppgc/trace-trait.h"
 #include "include/v8config.h"
+#include "src/heap/base/stack.h"
 #include "src/heap/cppgc/globals.h"
 #include "src/heap/cppgc/heap.h"
 #include "src/heap/cppgc/marker.h"
-#include "src/heap/cppgc/stack.h"
 #include "src/heap/cppgc/visitor.h"
 
 namespace cppgc {
@@ -19,6 +19,8 @@ namespace internal {
 
 class BasePage;
 class HeapObjectHeader;
+
+using v8::internal::base::StackVisitor;
 
 class MarkingVisitor : public VisitorBase, public StackVisitor {
  public:
