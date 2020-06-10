@@ -22,6 +22,30 @@
       "revId": "cd97131ef9bbabf96cb31c2c087b81bb9bb4722c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0d453cd_805ae36e",
+        "filename": "test/unittests/heap/cppgc/heap-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-10T07:11:26Z",
+      "side": 1,
+      "message": "Ah, thanks, moved it after the GC call. Yes, it\u0027s needed because this test heavily allocates and GCInvoker::CollectGarbage gets called and the test\nEXPECT_LE(expected_size, Heap::From(GetHeap())-\u003eObjectPayloadSize());\nfails.",
+      "parentUuid": "05cd2fcb_96547d2a",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 17
+      },
+      "revId": "cd97131ef9bbabf96cb31c2c087b81bb9bb4722c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
