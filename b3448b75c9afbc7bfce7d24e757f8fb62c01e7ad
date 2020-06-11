@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6c2fbe2d_7c8bb204",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1892,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-11T16:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17805091_f12681a3",
+      "revId": "b3448b75c9afbc7bfce7d24e757f8fb62c01e7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82220776_c62dc162",
         "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "b3448b75c9afbc7bfce7d24e757f8fb62c01e7ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2322bd9_6d35732f",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1898,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-11T16:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82220776_c62dc162",
+      "revId": "b3448b75c9afbc7bfce7d24e757f8fb62c01e7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "da40bfa1_62b88167",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1902,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-11T16:48:55Z",
+      "side": 1,
+      "message": "\u003e Regardless of that, is this check enough? I don\u0027t understand the liftoff CacheState entirely, but don\u0027t we need a check that `after_src1` is not used in it?\n\noops, I messed up the call here. I meant to create a combine `used` with the existing cache state.\nI realize I don\u0027t have to construct `used` myself. A call to `!cache_state()-\u003eis_used(LiftoffRegister(after_src1))` will be sufficient.\n\nAnd, I\u0027ll need the moves :)",
+      "parentUuid": "1627dbbe_b78b60b6",
+      "revId": "b3448b75c9afbc7bfce7d24e757f8fb62c01e7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "602d7576_01673b2c",
         "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "b3448b75c9afbc7bfce7d24e757f8fb62c01e7ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2875d75_a374f9b6",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1924,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-11T16:48:55Z",
+      "side": 1,
+      "message": "You\u0027re right, I\u0027m missing the src1 \u003d\u003d src2 check above, added it.",
+      "parentUuid": "602d7576_01673b2c",
+      "revId": "b3448b75c9afbc7bfce7d24e757f8fb62c01e7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
