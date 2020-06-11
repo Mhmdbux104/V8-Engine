@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17805091_f12681a3",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1892,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-06-11T16:10:54Z",
+      "side": 1,
+      "message": "Could this be defined closer to where it is used?",
+      "revId": "b3448b75c9afbc7bfce7d24e757f8fb62c01e7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82220776_c62dc162",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1898,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-06-11T16:10:54Z",
+      "side": 1,
+      "message": "I think you\u0027re missing brackets around `src1.code() + 1` here, similarly below.",
+      "revId": "b3448b75c9afbc7bfce7d24e757f8fb62c01e7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1627dbbe_b78b60b6",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1902,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-06-11T16:10:54Z",
+      "side": 1,
+      "message": "Why do we not want to reuse dst here? This is the only register from {dst, src1, src2} that could possibly clash with after_src1, since after_src1 !\u003d src1 and also after_src1 !\u003d src2 (otherwise src1 and src2 would be consecutive), is that right?\n\nRegardless of that, is this check enough? I don\u0027t understand the liftoff CacheState entirely, but don\u0027t we need a check that `after_src1` is not used in it?\n\nAlso, don\u0027t we need to move `rhs` into the updated `src2`?\n\nSimilar questions apply to the other cases below.",
+      "revId": "b3448b75c9afbc7bfce7d24e757f8fb62c01e7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "602d7576_01673b2c",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1924,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-06-11T16:10:54Z",
+      "side": 1,
+      "message": "Can this ever be true? Should you add `src1 \u003d\u003d src2` to the `AreConsecutive` check above?",
+      "revId": "b3448b75c9afbc7bfce7d24e757f8fb62c01e7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
