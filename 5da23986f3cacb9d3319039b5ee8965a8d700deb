@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4fccde7_134bd4e2",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2800,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-06-11T22:57:08Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right as the instruction selector and the code generator are out of sync - i.e. instruction selector assumes this can be either a register or an operand, and the code generator assumes this only to be a register which might lead to an incorrect operand coercion + crash.",
+      "revId": "5da23986f3cacb9d3319039b5ee8965a8d700deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
