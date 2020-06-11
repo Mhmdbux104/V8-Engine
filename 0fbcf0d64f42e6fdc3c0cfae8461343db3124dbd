@@ -19,6 +19,41 @@
     },
     {
       "key": {
+        "uuid": "a62f098a_a781df12",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 4093,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-11T08:53:22Z",
+      "side": 1,
+      "message": "It seems that v8_component will create a shared lib when is_component_build\u003dtrue. I don\u0027t think we want that since the library is pretty small and wouldn\u0027t affect link-time for release builds. Let\u0027s try v8_source_set instead (if it works).\n\nThe name looks good to me.",
+      "parentUuid": "3967945e_d2a8adac",
+      "revId": "0fbcf0d64f42e6fdc3c0cfae8461343db3124dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "802f71e3_976d3893",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 4129,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-11T08:53:22Z",
+      "side": 1,
+      "message": "nit: do we need to depend on it? It looks like the macros defined in cppgc_base_config are not used for stack scanning routines.",
+      "revId": "0fbcf0d64f42e6fdc3c0cfae8461343db3124dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0339af46_ad3b4654",
         "filename": "src/heap/base/stack.h",
         "patchSetId": 1
@@ -30,6 +65,24 @@
       "writtenOn": "2020-06-10T23:02:54Z",
       "side": 1,
       "message": "This may need discussion. I\u0027m not sure what the most appropriate namespace for this is.",
+      "revId": "0fbcf0d64f42e6fdc3c0cfae8461343db3124dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7d20d83_53d1d4a4",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-11T08:53:22Z",
+      "side": 1,
+      "message": "lgtm, but let\u0027s see what folks say",
+      "parentUuid": "0339af46_ad3b4654",
       "revId": "0fbcf0d64f42e6fdc3c0cfae8461343db3124dbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
