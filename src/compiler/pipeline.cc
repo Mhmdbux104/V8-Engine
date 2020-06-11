@@ -76,6 +76,7 @@
 #include "src/compiler/typed-optimization.h"
 #include "src/compiler/typer.h"
 #include "src/compiler/value-numbering-reducer.h"
+#include "src/compiler/variable-limit-optimizer.h"
 #include "src/compiler/verifier.h"
 #include "src/compiler/wasm-compiler.h"
 #include "src/compiler/zone-stats.h"
@@ -1749,6 +1750,11 @@ struct LoadEliminationPhase {
   DECL_PIPELINE_PHASE_CONSTANTS(LoadElimination)
 
   void Run(PipelineData* data, Zone* temp_zone) {
+    VariableLimitOptimizer variable_limit_optimizer(data->graph(), temp_zone);
+    if (FLAG_turbo_variable_limit) {
+      variable_limit_optimizer.Run();
+    }
+
     GraphReducer graph_reducer(temp_zone, data->graph(),
                                &data->info()->tick_counter(),
                                data->jsgraph()->Dead());
@@ -1769,8 +1775,9 @@ struct LoadEliminationPhase {
                                          data->jsgraph(), data->broker());
     ConstantFoldingReducer constant_folding_reducer(
         &graph_reducer, data->jsgraph(), data->broker());
-    TypeNarrowingReducer type_narrowing_reducer(&graph_reducer, data->jsgraph(),
-                                                data->broker());
+    TypeNarrowingReducer type_narrowing_reducer(
+        &graph_reducer, data->jsgraph(), data->broker(),
+        FLAG_turbo_variable_limit ? &variable_limit_optimizer : nullptr);
     AddReducer(data, &graph_reducer, &branch_condition_elimination);
     AddReducer(data, &graph_reducer, &dead_code_elimination);
     AddReducer(data, &graph_reducer, &redundancy_elimination);
