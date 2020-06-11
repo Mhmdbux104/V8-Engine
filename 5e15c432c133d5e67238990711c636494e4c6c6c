@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6650f1e_f80fa08c",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1892,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-06-11T17:05:18Z",
+      "side": 1,
+      "message": "I think you need to use \u0026\u0026 here - otherwise this condition will always be true (src1 and src2 will never be the same and consecutive at the same time).",
+      "revId": "5e15c432c133d5e67238990711c636494e4c6c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
