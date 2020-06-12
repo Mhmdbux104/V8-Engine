@@ -16,6 +16,24 @@
       "revId": "d1db056c1c0e130bf5712ce10fdafe209cd83e2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e59436cd_9aadd03b",
+        "filename": "test/cctest/test-concurrent-descriptor-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-12T09:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f27a9387_b9a980f5",
+      "revId": "d1db056c1c0e130bf5712ce10fdafe209cd83e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
