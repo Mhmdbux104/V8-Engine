@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8eb3c313_f1cd3deb",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-12T12:12:13Z",
+      "side": 1,
+      "message": "nit: maybe_datestyle_undefined. Again for timestyle below.\n\n(I know it\u0027s confusing that we have different variable name styling conventions for different languages... sometimes that trips me up too.)",
+      "range": {
+        "startLine": 911,
+        "startChar": 14,
+        "endLine": 911,
+        "endChar": 38
+      },
+      "revId": "1451c30e4e867d8c9befa672f1c29620b73d015f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
