@@ -1277,30 +1277,37 @@ bool Isolate::MayAccess(Handle<Context> accessing_context,
                         Handle<JSObject> receiver) {
   DCHECK(receiver->IsJSGlobalProxy() || receiver->IsAccessCheckNeeded());
 
-  // Check for compatibility between the security tokens in the
-  // current lexical context and the accessed object.
-
   // During bootstrapping, callback functions are not enabled yet.
   if (bootstrapper()->IsActive()) return true;
+
+  // Check for compatibility between the security tokens in the
+  // current lexical context and the accessed object.
+  // See https://v8.dev/docs/embed#security-model
   {
     DisallowHeapAllocation no_gc;
 
     if (receiver->IsJSGlobalProxy()) {
       Object receiver_context = JSGlobalProxy::cast(*receiver).native_context();
-      if (!receiver_context.IsContext()) return false;
 
       // Get the native context of current top context.
       // avoid using Isolate::native_context() because it uses Handle.
       Context native_context =
           accessing_context->global_object().native_context();
+
+      // 1. Identical Context or not?
+      //    A context is always allowed to access itself.
       if (receiver_context == native_context) return true;
 
-      if (Context::cast(receiver_context).security_token() ==
-          native_context.security_token())
+      // 2. Fast check (security token).
+      if (receiver_context.IsContext() &&
+          Context::cast(receiver_context).security_token() ==
+              native_context.security_token()) {
         return true;
+      }
     }
   }
 
+  // 3. Slow check. Call the provided callback function (if any).
   HandleScope scope(this);
   Handle<Object> data;
   v8::AccessCheckCallback callback = nullptr;
