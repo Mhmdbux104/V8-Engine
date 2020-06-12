@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5493b32_72313622",
+        "filename": "src/codegen/ia32/assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2280,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-06-12T06:48:48Z",
+      "side": 1,
+      "message": "Mostly just a note, masking the precision exception makes me thing about inexact results, and if they are always deterministic across platforms - I suspect they are, or otherwise the tests should fail, but something to keep an eye on anyway.",
+      "revId": "2d5b1f0d6fc1f77cc57eac785df3e1f3331ff8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
