@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b282ecc_60b3dd28",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2901,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-12T22:02:52Z",
+      "side": 1,
+      "message": "This should probably be PostNonNestableTask. Basically, I think all JS-running tasks must be non-nestable because of JS\u0027s run-to-completion model.",
+      "revId": "16f39ee204e8ed10c85050685df6ecffa3a87463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66e8104e_e96ffb4e",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2975,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-12T22:02:52Z",
+      "side": 1,
+      "message": "Should we check for running_ again before performing the checkpoint?",
+      "revId": "16f39ee204e8ed10c85050685df6ecffa3a87463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c949631c_ef89659e",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2976,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-12T22:02:52Z",
+      "side": 0,
+      "message": "Oh wow. The current implementation of workers in d8 doesn\u0027t pump the message loop at all. It just listens for postMessage calls to dispatch to onMessage?",
+      "revId": "ccba3aa8ec03659a0a1e984864f6e58a6393cb3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
