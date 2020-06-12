@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c3993a00_955adc10",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-12T08:38:13Z",
+      "side": 1,
+      "message": "I was under the impression that the current dependency on v8 is temporary.",
+      "parentUuid": "37a7d703_1cf59540",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 12
+      },
+      "revId": "0fbcf0d64f42e6fdc3c0cfae8461343db3124dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0339af46_ad3b4654",
         "filename": "src/heap/base/stack.h",
         "patchSetId": 1
