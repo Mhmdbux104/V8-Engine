@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "bd6f7896_4e781fe3",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-12T10:19:32Z",
+      "side": 1,
+      "message": "We said that we want a neutral namespace for src/heap/base/*. Also the dependency on the name v8 in V8\u0027s base is historical and ideally we would refactor it out.",
+      "parentUuid": "c3993a00_955adc10",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 12
+      },
+      "revId": "0fbcf0d64f42e6fdc3c0cfae8461343db3124dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0339af46_ad3b4654",
         "filename": "src/heap/base/stack.h",
         "patchSetId": 1
