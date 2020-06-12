@@ -158,14 +158,22 @@ class ElementAccessFeedback : public ProcessedFeedback {
 class NamedAccessFeedback : public ProcessedFeedback {
  public:
   NamedAccessFeedback(NameRef const& name, ZoneVector<Handle<Map>> const& maps,
-                      FeedbackSlotKind slot_kind);
+                      FeedbackSlotKind slot_kind, bool is_minimorphic, int slot,
+                      int handler);
 
   NameRef const& name() const { return name_; }
   ZoneVector<Handle<Map>> const& maps() const { return maps_; }
+  bool is_minimorphic() const { return is_minimorphic_; }
+  int slot_id() const { return slot_id_; }
+  int handler() const { return handler_; }
 
  private:
   NameRef const name_;
   ZoneVector<Handle<Map>> const maps_;
+  // TODO(mythria): Later integrate it with feedback slot kind.
+  bool is_minimorphic_;
+  int slot_id_;
+  int handler_;
 };
 
 class CallFeedback : public ProcessedFeedback {
