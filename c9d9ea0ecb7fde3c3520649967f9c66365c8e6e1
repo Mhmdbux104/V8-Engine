@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f4cfe92_f107218c",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-12T09:51:13Z",
+      "side": 1,
+      "message": "These ones I\u0027m a bit hesitant. They do simplify the RunXXXPhase() methods, but not sure if they are worth it.",
+      "range": {
+        "startLine": 569,
+        "startChar": 0,
+        "endLine": 602,
+        "endChar": 0
+      },
+      "revId": "c9d9ea0ecb7fde3c3520649967f9c66365c8e6e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
