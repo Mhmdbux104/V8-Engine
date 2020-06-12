@@ -16,6 +16,24 @@
       "revId": "5da23986f3cacb9d3319039b5ee8965a8d700deb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d82d5a47_f3acfb40",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2800,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-12T00:06:14Z",
+      "side": 1,
+      "message": "Yea, good catch, the instruction-selector is wrong I think, the SIMD ops cannot have an operand, since we don\u0027t have alignment yet.",
+      "parentUuid": "e4fccde7_134bd4e2",
+      "revId": "5da23986f3cacb9d3319039b5ee8965a8d700deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
