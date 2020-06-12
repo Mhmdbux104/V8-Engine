@@ -157,15 +157,37 @@ class ElementAccessFeedback : public ProcessedFeedback {
 
 class NamedAccessFeedback : public ProcessedFeedback {
  public:
+  enum FeedbackKind {
+    kMonomorphicWithDynamicCheck,
+    kPolymorphicWithDynamicCheck,
+    kOther
+  };
+
   NamedAccessFeedback(NameRef const& name, ZoneVector<Handle<Map>> const& maps,
-                      FeedbackSlotKind slot_kind);
+                      FeedbackSlotKind slot_kind, FeedbackKind feedback_kind,
+                      int slot, int handler);
 
   NameRef const& name() const { return name_; }
   ZoneVector<Handle<Map>> const& maps() const { return maps_; }
+  bool is_monomorphic() const {
+    return feedback_kind_ == kMonomorphicWithDynamicCheck;
+  }
+  bool is_polymorphic() const {
+    return feedback_kind_ == kPolymorphicWithDynamicCheck;
+  }
+  bool is_minimorphic() const {
+    return feedback_kind_ == kPolymorphicWithDynamicCheck ||
+           feedback_kind_ == kMonomorphicWithDynamicCheck;
+  }
+  int slot_id() const { return slot_id_; }
+  int handler() const { return handler_; }
 
  private:
   NameRef const name_;
   ZoneVector<Handle<Map>> const maps_;
+  FeedbackKind feedback_kind_;
+  int slot_id_;
+  int handler_;
 };
 
 class CallFeedback : public ProcessedFeedback {
