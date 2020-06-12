@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "04093ca1_284a1c3a",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 4093,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-12T07:50:41Z",
+      "side": 1,
+      "message": "+1 to v8_source_set",
+      "parentUuid": "a62f098a_a781df12",
+      "revId": "0fbcf0d64f42e6fdc3c0cfae8461343db3124dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "802f71e3_976d3893",
         "filename": "BUILD.gn",
         "patchSetId": 1
@@ -48,6 +66,29 @@
       "writtenOn": "2020-06-11T08:53:22Z",
       "side": 1,
       "message": "nit: do we need to depend on it? It looks like the macros defined in cppgc_base_config are not used for stack scanning routines.",
+      "revId": "0fbcf0d64f42e6fdc3c0cfae8461343db3124dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad888bde_61df7326",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-12T07:50:41Z",
+      "side": 1,
+      "message": "Would it be better to move the file to heap/cppgc/base and the namespace as cppgc?\n\nOtherwise the standalone library would have to depend on the v8 namespace and files.",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 12
+      },
       "revId": "0fbcf0d64f42e6fdc3c0cfae8461343db3124dbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
