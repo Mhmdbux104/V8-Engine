@@ -1521,6 +1521,14 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   bool RequiresCodeRange() const;
 
+  void set_atomics_waitasync_resolve_task_scheduled(bool scheduled) {
+    atomics_waitasync_resolve_task_scheduled_ = scheduled;
+  }
+
+  bool atomics_waitasync_resolve_task_scheduled() const {
+    return atomics_waitasync_resolve_task_scheduled_;
+  }
+
  private:
   explicit Isolate(std::unique_ptr<IsolateAllocator> isolate_allocator);
   ~Isolate();
@@ -1675,6 +1683,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   std::atomic<RAILMode> rail_mode_;
   v8::Isolate::AtomicsWaitCallback atomics_wait_callback_ = nullptr;
   void* atomics_wait_callback_data_ = nullptr;
+  std::atomic<bool> atomics_waitasync_resolve_task_scheduled_;
   PromiseHook promise_hook_ = nullptr;
   HostImportModuleDynamicallyCallback host_import_module_dynamically_callback_ =
       nullptr;
