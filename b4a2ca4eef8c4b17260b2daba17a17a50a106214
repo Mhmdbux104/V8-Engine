@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0885e94_d39f56d5",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-06-12T08:45:15Z",
+      "side": 1,
+      "message": "nit: can we reflect that these two functions will modify current_hint_position_ maybe in the name, but definitely in the comment above?",
+      "range": {
+        "startLine": 621,
+        "startChar": 15,
+        "endLine": 621,
+        "endChar": 32
+      },
+      "revId": "b4a2ca4eef8c4b17260b2daba17a17a50a106214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
