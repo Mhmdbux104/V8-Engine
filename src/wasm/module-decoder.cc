@@ -1714,7 +1714,7 @@ class ModuleDecoderImpl : public Decoder {
 
     // The type check of ref.null is special, and already done above.
     if (expected != kWasmStmt && opcode != kExprRefNull &&
-        TypeOf(module, expr) != expected) {
+        !IsSubtypeOf(TypeOf(module, expr), expected, module_.get())) {
       errorf(pos, "type error in init expression, expected %s, got %s",
              expected.type_name(), TypeOf(module, expr).type_name());
     }
