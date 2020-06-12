@@ -412,9 +412,10 @@ enum class BranchTargetIdentifier {
   // Emit a "BTI jc" instruction, which is a combination of "BTI j" and "BTI c".
   kBtiJumpCall,
 
-  // Emit a PACIASP instruction, which acts like a "BTI c" or a "BTI jc", based
-  // on the value of SCTLR_EL1.BT0.
-  kPaciasp
+  // Emit a PACIASP or PACIBSP instruction, which acts like a "BTI c" or a
+  // "BTI jc", based on the value of SCTLR_EL1.BT0.
+  kPaciasp,
+  kPacibsp
 };
 
 enum BarrierDomain {
@@ -794,9 +795,13 @@ enum SystemPAuthOp : uint32_t {
   SystemPAuthFMask = 0xFFFFFD1F,
   SystemPAuthMask = 0xFFFFFFFF,
   PACIA1716 = SystemPAuthFixed | 0x00000100,
+  PACIB1716 = SystemPAuthFixed | 0x00000140,
   AUTIA1716 = SystemPAuthFixed | 0x00000180,
+  AUTIB1716 = SystemPAuthFixed | 0x000001C0,
   PACIASP = SystemPAuthFixed | 0x00000320,
-  AUTIASP = SystemPAuthFixed | 0x000003A0
+  PACIBSP = SystemPAuthFixed | 0x00000360,
+  AUTIASP = SystemPAuthFixed | 0x000003A0,
+  AUTIBSP = SystemPAuthFixed | 0x000003E0
 };
 
 // Any load or store (including pair).

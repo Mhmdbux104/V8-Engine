@@ -1163,9 +1163,13 @@ void Assembler::cls(const Register& rd, const Register& rn) {
 }
 
 void Assembler::pacia1716() { Emit(PACIA1716); }
+void Assembler::pacib1716() { Emit(PACIB1716); }
 void Assembler::autia1716() { Emit(AUTIA1716); }
+void Assembler::autib1716() { Emit(AUTIB1716); }
 void Assembler::paciasp() { Emit(PACIASP); }
+void Assembler::pacibsp() { Emit(PACIBSP); }
 void Assembler::autiasp() { Emit(AUTIASP); }
+void Assembler::autibsp() { Emit(AUTIBSP); }
 
 void Assembler::bti(BranchTargetIdentifier id) {
   SystemHint op;
@@ -1184,8 +1188,9 @@ void Assembler::bti(BranchTargetIdentifier id) {
       break;
     case BranchTargetIdentifier::kNone:
     case BranchTargetIdentifier::kPaciasp:
+    case BranchTargetIdentifier::kPacibsp:
       // We always want to generate a BTI instruction here, so disallow
-      // skipping its generation or generating a PACIASP instead.
+      // skipping its generation or generating a PACI[A|B]SP instead.
       UNREACHABLE();
   }
   hint(op);

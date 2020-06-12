@@ -507,9 +507,17 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
     DCHECK(allow_macro_instructions_);
     paciasp();
   }
+  void Pacibsp() {
+    DCHECK(allow_macro_instructions_);
+    pacibsp();
+  }
   void Autiasp() {
     DCHECK(allow_macro_instructions_);
     autiasp();
+  }
+  void Autibsp() {
+    DCHECK(allow_macro_instructions_);
+    autibsp();
   }
 
   // The 1716 pac and aut instructions encourage people to use x16 and x17
@@ -536,11 +544,23 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
     DCHECK(!TmpList()->IncludesAliasOf(x17));
     pacia1716();
   }
+  void Pacib1716() {
+    DCHECK(allow_macro_instructions_);
+    DCHECK(!TmpList()->IncludesAliasOf(x16));
+    DCHECK(!TmpList()->IncludesAliasOf(x17));
+    pacib1716();
+  }
   void Autia1716() {
     DCHECK(allow_macro_instructions_);
     DCHECK(!TmpList()->IncludesAliasOf(x16));
     DCHECK(!TmpList()->IncludesAliasOf(x17));
     autia1716();
+  }
+  void Autib1716() {
+    DCHECK(allow_macro_instructions_);
+    DCHECK(!TmpList()->IncludesAliasOf(x16));
+    DCHECK(!TmpList()->IncludesAliasOf(x17));
+    autib1716();
   }
 
   inline void Dmb(BarrierDomain domain, BarrierType type);

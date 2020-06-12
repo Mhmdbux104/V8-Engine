@@ -784,17 +784,33 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // address in x17 and modifier in x16 [Armv8.3].
   void pacia1716();
 
+  // Pointer Authentication Code for Instruction address, using key B, with
+  // address in x17 and modifier in x16 [Armv8.3].
+  void pacib1716();
+
   // Pointer Authentication Code for Instruction address, using key A, with
   // address in LR and modifier in SP [Armv8.3].
   void paciasp();
+
+  // Pointer Authentication Code for Instruction address, using key B, with
+  // address in LR and modifier in SP [Armv8.3].
+  void pacibsp();
 
   // Authenticate Instruction address, using key A, with address in x17 and
   // modifier in x16 [Armv8.3].
   void autia1716();
 
+  // Authenticate Instruction address, using key B, with address in x17 and
+  // modifier in x16 [Armv8.3].
+  void autib1716();
+
   // Authenticate Instruction address, using key A, with address in LR and
   // modifier in SP [Armv8.3].
   void autiasp();
+
+  // Authenticate Instruction address, using key B, with address in LR and
+  // modifier in SP [Armv8.3].
+  void autibsp();
 
   // Memory instructions.
 

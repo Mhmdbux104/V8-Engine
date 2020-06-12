@@ -1920,9 +1920,13 @@ TEST(system_pauth) {
   SET_UP_ASM();
 
   COMPARE(pacia1716(), "pacia1716");
+  COMPARE(pacib1716(), "pacib1716");
   COMPARE(paciasp(), "paciasp");
+  COMPARE(pacibsp(), "pacibsp");
   COMPARE(autia1716(), "autia1716");
+  COMPARE(autib1716(), "autib1716");
   COMPARE(autiasp(), "autiasp");
+  COMPARE(autibsp(), "autibsp");
 
   CLEANUP();
 }

@@ -3129,7 +3129,9 @@ bool Simulator::FPProcessNaNs(Instruction* instr) {
 // clang-format off
 #define PAUTH_SYSTEM_MODES(V)                            \
   V(A1716, 17, xreg(16),                      kPACKeyIA) \
-  V(ASP,   30, xreg(31, Reg31IsStackPointer), kPACKeyIA)
+  V(B1716, 17, xreg(16),                      kPACKeyIB) \
+  V(ASP,   30, xreg(31, Reg31IsStackPointer), kPACKeyIA) \
+  V(BSP,   30, xreg(31, Reg31IsStackPointer), kPACKeyIB)
 // clang-format on
 
 void Simulator::VisitSystem(Instruction* instr) {
