@@ -46,6 +46,7 @@ class V8_EXPORT_PRIVATE Marker {
       Worklist<HeapObjectHeader*, 64 /*local entries */, kNumMarkers>;
 
   struct MarkingConfig {
+    using CollectionType = cppgc::Heap::CollectionType;
     using StackState = cppgc::Heap::StackState;
     enum MarkingType : uint8_t {
       kAtomic,
@@ -55,6 +56,7 @@ class V8_EXPORT_PRIVATE Marker {
 
     static constexpr MarkingConfig Default() { return {}; }
 
+    CollectionType collection_type = CollectionType::kMajor;
     StackState stack_state = StackState::kMayContainHeapPointers;
     MarkingType marking_type = MarkingType::kAtomic;
   };
