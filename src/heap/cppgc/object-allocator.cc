@@ -24,6 +24,29 @@ namespace cppgc {
 namespace internal {
 namespace {
 
+void MarkRangeAsYoung(BaseSpace* space, Address start, size_t size,
+                      bool on_page_creation) {
+#if defined(CPPGC_YOUNG_GENERATION)
+  static constexpr auto kFTEntrySize = FilterTable::kEntrySizeInBytes;
+
+  uintptr_t offset_begin =
+      reinterpret_cast<uintptr_t>(start) & (kCagedHeapReservationAlignment - 1);
+  uintptr_t offset_end = offset_begin + size;
+
+  offset_begin = on_page_creation ? RoundDown(offset_begin, kFTEntrySize)
+                                  : RoundUp(offset_begin, kFTEntrySize);
+  offset_end = on_page_creation ? RoundUp(offset_end, kFTEntrySize)
+                                : RoundDown(offset_end, kFTEntrySize);
+
+  FilterTable& filter_table =
+      space->raw_heap()->heap()->caged_heap().local_data().filter_table;
+  for (; offset_begin < offset_end;
+       offset_begin += FilterTable::kEntrySizeInBytes) {
+    filter_table.SetYoung(offset_begin);
+  }
+#endif
+}
+
 void AddToFreeList(NormalPageSpace* space, Address start, size_t size) {
   auto& free_list = space->free_list();
   free_list.Add({start, size});
@@ -34,7 +57,8 @@ void AddToFreeList(NormalPageSpace* space, Address start, size_t size) {
 
 void ReplaceLinearAllocationBuffer(NormalPageSpace* space,
                                    StatsCollector* stats_collector,
-                                   Address new_buffer, size_t new_size) {
+                                   Address new_buffer, size_t new_size,
+                                   bool on_page_creation) {
   DCHECK_NOT_NULL(space);
   DCHECK_NOT_NULL(stats_collector);
 
@@ -48,6 +72,7 @@ void ReplaceLinearAllocationBuffer(NormalPageSpace* space,
   if (new_size) {
     DCHECK_NOT_NULL(new_buffer);
     stats_collector->NotifyAllocation(new_size);
+    MarkRangeAsYoung(space, new_buffer, new_size, on_page_creation);
     NormalPage::From(BasePage::FromPayload(new_buffer))
         ->object_start_bitmap()
         .ClearBit(new_buffer);
@@ -64,6 +89,9 @@ void* AllocateLargeObject(PageBackend* page_backend, LargePageSpace* space,
       HeapObjectHeader(HeapObjectHeader::kLargeObjectSizeInHeader, gcinfo);
 
   stats_collector->NotifyAllocation(size);
+  MarkRangeAsYoung(space, page->PayloadStart(), page->PayloadSize(),
+                   true /* on_page_creation */);
+
   return header->Payload();
 }
 
@@ -110,11 +138,15 @@ void* ObjectAllocator::OutOfLineAllocateImpl(NormalPageSpace* space,
   // 5. Add a new page to this heap.
   auto* new_page = NormalPage::Create(page_backend_, space);
   space->AddPage(new_page);
-  AddToFreeList(space, new_page->PayloadStart(), new_page->PayloadSize());
 
-  // 6. Try to allocate from the freelist. This allocation must succeed.
-  void* result = AllocateFromFreeList(space, size, gcinfo);
-  CPPGC_CHECK(result);
+  // 6. Set linear allocation buffer to new page.
+  ReplaceLinearAllocationBuffer(
+      space, stats_collector_, new_page->PayloadStart(),
+      new_page->PayloadSize(), true /* on_page_creation */);
+
+  // 7. Allocate from it. The allocation must succeed.
+  void* result = AllocateObjectOnSpace(space, size, gcinfo);
+  CHECK(result);
 
   return result;
 }
@@ -124,8 +156,9 @@ void* ObjectAllocator::AllocateFromFreeList(NormalPageSpace* space, size_t size,
   const FreeList::Block entry = space->free_list().Allocate(size);
   if (!entry.address) return nullptr;
 
-  ReplaceLinearAllocationBuffer(
-      space, stats_collector_, static_cast<Address>(entry.address), entry.size);
+  ReplaceLinearAllocationBuffer(space, stats_collector_,
+                                static_cast<Address>(entry.address), entry.size,
+                                false /* on_page_creation */);
 
   return AllocateObjectOnSpace(space, size, gcinfo);
 }
@@ -138,7 +171,8 @@ void ObjectAllocator::ResetLinearAllocationBuffers() {
     bool VisitLargePageSpace(LargePageSpace*) { return true; }
 
     bool VisitNormalPageSpace(NormalPageSpace* space) {
-      ReplaceLinearAllocationBuffer(space, stats_collector_, nullptr, 0);
+      ReplaceLinearAllocationBuffer(space, stats_collector_, nullptr, 0,
+                                    false /* on_page_creation */);
       return true;
     }
 
