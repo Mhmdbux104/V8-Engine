@@ -27119,10 +27119,11 @@ struct ApiNumberChecker {
 
   explicit ApiNumberChecker(T value) {}
 
-  static void CheckArgFast(ApiNumberChecker<T>* receiver, T argument) {
+  static T CheckArgFast(ApiNumberChecker<T>* receiver, T argument) {
     CHECK_NE(receiver, nullptr);
     receiver->result = kFastCalled;
     receiver->fast_value = argument;
+    return argument;
   }
 
   static void CheckArgSlow(const v8::FunctionCallbackInfo<v8::Value>& info) {
@@ -27138,6 +27139,9 @@ struct ApiNumberChecker {
 
     LocalContext env;
     checker->slow_value = GetDeoptValue<T>::Get(info[0], env.local());
+    if (checker->slow_value.IsJust()) {
+      info.GetReturnValue().Set(checker->slow_value.ToChecked());
+    }
   }
 
   T fast_value = T();
@@ -27190,10 +27194,11 @@ void SetupTest(v8::Local<v8::Value> initial_value, LocalContext* env,
             .FromJust());
   CompileRun(
       "function func(arg) { receiver.api_func(arg); }"
+      "function test(v) { if (v !== value) { throw new Error(); } }"
       "%PrepareFunctionForOptimization(func);"
-      "func(value);"
+      "test(func(value));"
       "%OptimizeFunctionOnNextCall(func);"
-      "func(value);");
+      "test(func(value));");
 }
 
 template <typename T>
@@ -27265,7 +27270,7 @@ void CallWithMoreArguments() {
   CompileRun(
       "%PrepareFunctionForOptimization(func);"
       "%OptimizeFunctionOnNextCall(func);"
-      "func(value, value);");
+      "test(func(value, value));");
 
   // Passing too many arguments should just ignore the extra ones.
   CHECK_EQ(checker.result, ApiNumberChecker<int32_t>::kFastCalled);
