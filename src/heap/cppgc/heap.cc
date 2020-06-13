@@ -18,7 +18,6 @@
 #include "src/heap/cppgc/stack.h"
 #include "src/heap/cppgc/stats-collector.h"
 #include "src/heap/cppgc/sweeper.h"
-#include "src/heap/cppgc/virtual-memory.h"
 
 namespace cppgc {
 
@@ -47,7 +46,8 @@ std::unique_ptr<Heap> Heap::Create(std::shared_ptr<cppgc::Platform> platform,
 
 void Heap::ForceGarbageCollectionSlow(const char* source, const char* reason,
                                       Heap::StackState stack_state) {
-  internal::Heap::From(this)->CollectGarbage({stack_state});
+  internal::Heap::From(this)->CollectGarbage(
+      {CollectionType::kMajor, stack_state});
 }
 
 namespace internal {
@@ -83,37 +83,25 @@ class ObjectSizeCounter : private HeapVisitor<ObjectSizeCounter> {
   size_t accumulated_size_ = 0;
 };
 
-#if defined(CPPGC_CAGED_HEAP)
-VirtualMemory ReserveCagedHeap(v8::PageAllocator* platform_allocator) {
-  DCHECK_EQ(0u,
-            kCagedHeapReservationSize % platform_allocator->AllocatePageSize());
+class Unmarker final : private HeapVisitor<Unmarker> {
+  friend class HeapVisitor<Unmarker>;
 
-  static constexpr size_t kAllocationTries = 4;
-  for (size_t i = 0; i < kAllocationTries; ++i) {
-    void* hint = reinterpret_cast<void*>(RoundDown(
-        reinterpret_cast<uintptr_t>(platform_allocator->GetRandomMmapAddr()),
-        kCagedHeapReservationAlignment));
+ public:
+  explicit Unmarker(RawHeap* heap) { Traverse(heap); }
 
-    VirtualMemory memory(platform_allocator, kCagedHeapReservationSize,
-                         kCagedHeapReservationAlignment, hint);
-    if (memory.IsReserved()) return memory;
+ private:
+  bool VisitHeapObjectHeader(HeapObjectHeader* header) {
+    if (header->IsMarked()) header->Unmark();
+    return true;
   }
+};
 
-  FATAL("Fatal process out of memory: Failed to reserve memory for caged heap");
-  UNREACHABLE();
+void CheckConfig(Heap::Config config) {
+  CHECK_WITH_MSG(
+      (config.collection_type != Heap::Config::CollectionType::kMinor) ||
+          (config.stack_state == Heap::Config::StackState::kNoHeapPointers),
+      "Minor GCs with stack is currently not supported");
 }
-
-std::unique_ptr<v8::base::BoundedPageAllocator> CreateBoundedAllocator(
-    v8::PageAllocator* platform_allocator, void* caged_heap_start) {
-  DCHECK(caged_heap_start);
-
-  auto start = reinterpret_cast<v8::base::BoundedPageAllocator::Address>(
-      caged_heap_start);
-
-  return std::make_unique<v8::base::BoundedPageAllocator>(
-      platform_allocator, start, kCagedHeapReservationSize, kPageSize);
-}
-#endif
 
 }  // namespace
 
@@ -127,10 +115,8 @@ Heap::Heap(std::shared_ptr<cppgc::Platform> platform,
     : raw_heap_(this, options.custom_spaces.size()),
       platform_(std::move(platform)),
 #if defined(CPPGC_CAGED_HEAP)
-      reserved_area_(ReserveCagedHeap(platform_->GetPageAllocator())),
-      bounded_allocator_(CreateBoundedAllocator(platform_->GetPageAllocator(),
-                                                reserved_area_.address())),
-      page_backend_(std::make_unique<PageBackend>(bounded_allocator_.get())),
+      caged_heap_(platform_->GetPageAllocator()),
+      page_backend_(std::make_unique<PageBackend>(caged_heap_.allocator())),
 #else
       page_backend_(
           std::make_unique<PageBackend>(platform_->GetPageAllocator())),
@@ -153,14 +139,21 @@ Heap::~Heap() {
 }
 
 void Heap::CollectGarbage(Config config) {
+  CheckConfig(config);
+
   if (in_no_gc_scope()) return;
 
   epoch_++;
 
+#if defined(CPPGC_YOUNG_GENERATION)
+  if (config.collection_type == Config::CollectionType::kMajor)
+    Unmarker unmarker(&raw_heap());
+#endif
+
   // "Marking".
   marker_ = std::make_unique<Marker>(this);
-  const Marker::MarkingConfig marking_config{config.stack_state,
-                                             config.marking_type};
+  const Marker::MarkingConfig marking_config{
+      config.collection_type, config.stack_state, config.marking_type};
   marker_->StartMarking(marking_config);
   marker_->FinishMarking(marking_config);
   // "Sweeping and finalization".
