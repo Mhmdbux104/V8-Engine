@@ -514,12 +514,14 @@ RegExpTree* RegExpParser::ParseDisjunction() {
         int dummy;
         bool parsed = ParseIntervalQuantifier(&dummy, &dummy CHECK_FAILED);
         if (parsed) return ReportError(RegExpError::kNothingToRepeat);
-        V8_FALLTHROUGH;
+        break;
       }
       case '}':
       case ']':
         if (unicode()) {
-          return ReportError(RegExpError::kLoneQuantifierBrackets);
+          return ReportError(current() == '}'
+                                 ? RegExpError::kLoneClosingCurlyBracket
+                                 : RegExpError::kLoneClosingSquareBracket);
         }
         V8_FALLTHROUGH;
       default:

@@ -24,7 +24,8 @@ namespace internal {
   T(InvalidDecimalEscape, "Invalid decimal escape")                       \
   T(InvalidUnicodeEscape, "Invalid Unicode escape")                       \
   T(NothingToRepeat, "Nothing to repeat")                                 \
-  T(LoneQuantifierBrackets, "Lone quantifier brackets")                   \
+  T(LoneClosingSquareBracket, "Lone closing square bracket")              \
+  T(LoneClosingCurlyBracket, "Lone closing curly bracket")                \
   T(RangeOutOfOrder, "numbers out of order in {} quantifier")             \
   T(IncompleteQuantifier, "Incomplete quantifier")                        \
   T(InvalidQuantifier, "Invalid quantifier")                              \
