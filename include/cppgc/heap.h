@@ -27,6 +27,20 @@ class Heap;
 class V8_EXPORT Heap {
  public:
   /**
+   * Specifies type of collection to perform.
+   */
+  enum class CollectionType : uint8_t {
+    /**
+     * Collect only young objects.
+     */
+    kMinor,
+    /**
+     * Collect entire heap.
+     */
+    kMajor,
+  };
+
+  /**
    * Specifies the stack state the embedder is in.
    */
   using StackState = EmbedderStackState;
