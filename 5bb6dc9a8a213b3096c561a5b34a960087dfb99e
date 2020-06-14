@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "668811bb_efd833e0",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1417885
+      },
+      "writtenOn": "2020-06-14T21:37:58Z",
+      "side": 1,
+      "message": "Not sure if this addresses preventing the false reporting of kLoneClosingCurlyBracket, let me know if this isn\u0027t what you\u0027re looking for.",
+      "revId": "5bb6dc9a8a213b3096c561a5b34a960087dfb99e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
