@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af958043_739489aa",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4423,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-06-15T09:05:27Z",
+      "side": 1,
+      "message": "This logic is pretty hard to follow, took me a while to convince myself that it works.\n\nWe could simplify a bit by hoisting this map setting out of the loop, iterating from `PrototypeUsers::kFirstIndex + 1`, and returning out of while loop on prototype_users.length() \u003d 0 (then we don\u0027t need the `loop` variable either, we can just while(true))",
+      "range": {
+        "startLine": 4420,
+        "startChar": 8,
+        "endLine": 4423,
+        "endChar": 9
+      },
+      "revId": "623d779362f236c5a267e8ea80dc2bc22a064047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
