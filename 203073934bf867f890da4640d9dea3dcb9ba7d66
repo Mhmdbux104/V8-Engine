@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6c2c238_4920d7a6",
+        "filename": "test/mjsunit/modules-import-meta-turbo.mjs",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-15T09:30:03Z",
+      "side": 1,
+      "message": "You need to run this function to collect (call) feedback before it can be optimized. You got away without that in the previous examples because they didn\u0027t contain any feedback-dependent operations.",
+      "revId": "203073934bf867f890da4640d9dea3dcb9ba7d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
