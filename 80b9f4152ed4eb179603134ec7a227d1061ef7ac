@@ -96,6 +96,24 @@
     },
     {
       "key": {
+        "uuid": "27ee3190_ad810221",
+        "filename": "include/cppgc/internal/caged-heap-local-data.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-15T19:05:12Z",
+      "side": 1,
+      "message": "Since you measured the impact on Speedometer already with the caged heap in Blink and didn\u0027t see a difference anymore I think we can just rely on the caged version.\n\nIf you want to measure what\u0027s going on you could use WriteBarrierPerfTest.MemberWritePerformance with and without starting incremental marking and compare against master.",
+      "parentUuid": "ca36fff3_98c5df46",
+      "revId": "80b9f4152ed4eb179603134ec7a227d1061ef7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20bcebee_46984ac2",
         "filename": "src/heap/cppgc/caged-heap.h",
         "patchSetId": 5
