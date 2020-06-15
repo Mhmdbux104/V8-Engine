@@ -72,6 +72,29 @@
     },
     {
       "key": {
+        "uuid": "6ab46849_fb32e658",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 4100,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-15T21:35:36Z",
+      "side": 1,
+      "message": "fyi: I\u0027ve just encountered an issue when V8 depends on this part (transitively through v8_base_without_compiler which is where src/heap/* lives). It will break on Android arm cross compile because the snapshot generator uses target_cpu\u003d\u003darm even though it builds the host binary for e.g. x86. (Snapshot generator runs on the host but generates the snapshot for the target.)\n\nWhat worked for me in all circumstances was \"current_cpu\".",
+      "range": {
+        "startLine": 4100,
+        "startChar": 8,
+        "endLine": 4100,
+        "endChar": 18
+      },
+      "revId": "0fbcf0d64f42e6fdc3c0cfae8461343db3124dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "802f71e3_976d3893",
         "filename": "BUILD.gn",
         "patchSetId": 1
