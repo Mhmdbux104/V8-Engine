@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6f73803d_1ddff528",
+        "filename": "include/cppgc/internal/caged-heap-local-data.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-15T19:05:55Z",
+      "side": 1,
+      "message": "CagedHeapLocalData must live in the beginning of the reserved region. CageHeap is responsible for maintaining this reserved region, but not be part of it.",
+      "parentUuid": "cac94184_32c20fb3",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "80b9f4152ed4eb179603134ec7a227d1061ef7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5ce0ac45_ac5764e6",
         "filename": "include/cppgc/internal/caged-heap-local-data.h",
         "patchSetId": 5
@@ -107,6 +131,24 @@
       "writtenOn": "2020-06-15T19:05:12Z",
       "side": 1,
       "message": "Since you measured the impact on Speedometer already with the caged heap in Blink and didn\u0027t see a difference anymore I think we can just rely on the caged version.\n\nIf you want to measure what\u0027s going on you could use WriteBarrierPerfTest.MemberWritePerformance with and without starting incremental marking and compare against master.",
+      "parentUuid": "ca36fff3_98c5df46",
+      "revId": "80b9f4152ed4eb179603134ec7a227d1061ef7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22b6dc98_c2337f82",
+        "filename": "include/cppgc/internal/caged-heap-local-data.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-15T19:05:55Z",
+      "side": 1,
+      "message": "\u003e I\u0027m actually wondering why need this at all. We already check whether heap-\u003emarker() is null. The existing check seems to me as precise as this one and I suspect it will be cheaper (1 dereference less). Can you clarify why this is needed?\n\nThe question is whether we want to have it in the hot path. The check \"heap-\u003emarker() \u003d\u003d nullptr\"\nis in the slow path and may be expensive when we get false positives in the hot path.",
       "parentUuid": "ca36fff3_98c5df46",
       "revId": "80b9f4152ed4eb179603134ec7a227d1061ef7ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
