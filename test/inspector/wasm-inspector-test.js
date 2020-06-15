@@ -4,6 +4,26 @@
 
 WasmInspectorTest = {}
 
+WasmInspectorTest.evalWithUrl = (code, url) =>
+    Protocol.Runtime
+        .evaluate({'expression': code + '\n//# sourceURL=v8://test/' + url})
+        .then(printIfFailure);
+
+WasmInspectorTest.instantiateFromBuffer = function (bytes) {
+  var buffer = new ArrayBuffer(bytes.length);
+  var view = new Uint8Array(buffer);
+  for (var i = 0; i < bytes.length; ++i) {
+    view[i] = bytes[i] | 0;
+  }
+  const module = new WebAssembly.Module(buffer);
+  return new WebAssembly.Instance(module);
+}
+
+WasmInspectorTest.instantiate = async function(bytes, instance_name = 'instance') {
+  const instantiate_code = `var ${instance_name} = (${WasmInspectorTest.instantiateFromBuffer})(${JSON.stringify(bytes)});`;
+  await WasmInspectorTest.evalWithUrl(instantiate_code, 'instantiate');
+}
+
 WasmInspectorTest.dumpScopeProperties = async function(message) {
   printIfFailure(message);
   for (var value of message.result.result) {
