@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3b5f852a_16c9136c",
+        "filename": "include/cppgc/internal/caged-heap-local-data.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-15T19:10:54Z",
+      "side": 1,
+      "message": "\"CagedHeapLocalData must live in the beginning of the reserved region\". Why? Why can\u0027t it be outside the region?",
+      "parentUuid": "6f73803d_1ddff528",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "80b9f4152ed4eb179603134ec7a227d1061ef7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5ce0ac45_ac5764e6",
         "filename": "include/cppgc/internal/caged-heap-local-data.h",
         "patchSetId": 5
@@ -150,6 +174,24 @@
       "side": 1,
       "message": "\u003e I\u0027m actually wondering why need this at all. We already check whether heap-\u003emarker() is null. The existing check seems to me as precise as this one and I suspect it will be cheaper (1 dereference less). Can you clarify why this is needed?\n\nThe question is whether we want to have it in the hot path. The check \"heap-\u003emarker() \u003d\u003d nullptr\"\nis in the slow path and may be expensive when we get false positives in the hot path.",
       "parentUuid": "ca36fff3_98c5df46",
+      "revId": "80b9f4152ed4eb179603134ec7a227d1061ef7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dbd5daa_00f2b5ee",
+        "filename": "include/cppgc/internal/caged-heap-local-data.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-15T19:10:54Z",
+      "side": 1,
+      "message": "Why would this check be cheaper? It seems to me that it would be more expensive since you need to dereference local_data from caged_heap and then check is_marking, while the existing check only checks marker in heap.",
+      "parentUuid": "22b6dc98_c2337f82",
       "revId": "80b9f4152ed4eb179603134ec7a227d1061ef7ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
