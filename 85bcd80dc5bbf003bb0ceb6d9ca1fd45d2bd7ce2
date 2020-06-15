@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b81dcf62_ee42f958",
+        "filename": "include/cppgc/heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-15T06:55:44Z",
+      "side": 1,
+      "message": "Can we move this to src/ for now? We don\u0027t use it on the API surface and I am not sure we want to expose it.",
+      "range": {
+        "startLine": 32,
+        "startChar": 13,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "revId": "85bcd80dc5bbf003bb0ceb6d9ca1fd45d2bd7ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "359e5320_41f48afb",
         "filename": "include/cppgc/internal/write-barrier.h",
         "patchSetId": 8
@@ -13,6 +36,75 @@
       "writtenOn": "2020-06-15T05:06:40Z",
       "side": 1,
       "message": "This can be improved, e.g. we can encode\n0 - old objects\n1 - young objects\n2 - mixed",
+      "revId": "85bcd80dc5bbf003bb0ceb6d9ca1fd45d2bd7ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2dbe046_dd84034a",
+        "filename": "src/heap/cppgc/caged-heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-15T06:55:44Z",
+      "side": 1,
+      "message": "Can we split off a CL that adds CagedHeap + CagedHeapLocalData?\n\nI think we could also generally switch the marking check to CagedHeapLocalData if CPPGC_CAGED_HEAP.",
+      "range": {
+        "startLine": 35,
+        "startChar": 12,
+        "endLine": 35,
+        "endChar": 34
+      },
+      "revId": "85bcd80dc5bbf003bb0ceb6d9ca1fd45d2bd7ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "423185ac_f675f46c",
+        "filename": "test/unittests/heap/cppgc/heap-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-15T06:55:44Z",
+      "side": 1,
+      "message": "Separate CL?",
+      "range": {
+        "startLine": 25,
+        "startChar": 22,
+        "endLine": 25,
+        "endChar": 46
+      },
+      "revId": "85bcd80dc5bbf003bb0ceb6d9ca1fd45d2bd7ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a594140_eba21b1e",
+        "filename": "test/unittests/heap/cppgc/prefinalizer-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-15T06:55:44Z",
+      "side": 1,
+      "message": "Separate CL?",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 14
+      },
       "revId": "85bcd80dc5bbf003bb0ceb6d9ca1fd45d2bd7ce2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
