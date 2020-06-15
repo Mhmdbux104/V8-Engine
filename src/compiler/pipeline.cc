@@ -76,6 +76,7 @@
 #include "src/compiler/typed-optimization.h"
 #include "src/compiler/typer.h"
 #include "src/compiler/value-numbering-reducer.h"
+#include "src/compiler/variable-limit-reducer.h"
 #include "src/compiler/verifier.h"
 #include "src/compiler/wasm-compiler.h"
 #include "src/compiler/zone-stats.h"
@@ -1780,6 +1781,11 @@ struct LoadEliminationPhase {
         &graph_reducer, data->jsgraph(), data->broker());
     TypeNarrowingReducer type_narrowing_reducer(&graph_reducer, data->jsgraph(),
                                                 data->broker());
+    if (FLAG_turbo_variable_limit) {
+      VariableLimitReducer variable_limit_reducer(&graph_reducer, data->graph(),
+                                                  data->broker(), temp_zone);
+      AddReducer(data, &graph_reducer, &variable_limit_reducer);
+    }
     AddReducer(data, &graph_reducer, &branch_condition_elimination);
     AddReducer(data, &graph_reducer, &dead_code_elimination);
     AddReducer(data, &graph_reducer, &redundancy_elimination);
