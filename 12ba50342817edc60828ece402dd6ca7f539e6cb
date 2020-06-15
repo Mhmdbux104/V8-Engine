@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f016c1ed_6ae4202a",
+        "filename": "test/inspector/debugger/wasm-breakpoint-reset-on-debugger-restart.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-15T12:00:46Z",
+      "side": 1,
+      "message": "I wonder if wasm-inspector-test.js should just load wasm-module-builder.js. Is there any reason to keep them separately loadable?",
+      "revId": "12ba50342817edc60828ece402dd6ca7f539e6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "284351e6_6f5e480f",
+        "filename": "test/inspector/debugger/wasm-remove-breakpoint-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-15T12:00:46Z",
+      "side": 1,
+      "message": "We probably shouldn\u0027t print this id at all, since it\u0027s quite unstable. Can we just remove it?",
+      "revId": "12ba50342817edc60828ece402dd6ca7f539e6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c1d0b70_4ec94073",
+        "filename": "test/inspector/debugger/wasm-reset-context-group.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-15T12:00:46Z",
+      "side": 1,
+      "message": "nit: the \".toString()\" part should be redundant (same below).",
+      "range": {
+        "startLine": 39,
+        "startChar": 75,
+        "endLine": 39,
+        "endChar": 83
+      },
+      "revId": "12ba50342817edc60828ece402dd6ca7f539e6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
