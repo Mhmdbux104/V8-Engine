@@ -108,6 +108,30 @@
     },
     {
       "key": {
+        "uuid": "0320b9f2_77db3c62",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-15T07:49:05Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you mean by \"in the same process\". Let\u0027s go with the flag implication for now. We can change it later if that really becomes necessary.",
+      "parentUuid": "1cbd87f1_30a611f7",
+      "range": {
+        "startLine": 1061,
+        "startChar": 6,
+        "endLine": 1061,
+        "endChar": 25
+      },
+      "revId": "bbd1fca26546d725605e9faec76c0ea344180be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05fedbf8_ce7da292",
         "filename": "test/cctest/cctest.cc",
         "patchSetId": 1
