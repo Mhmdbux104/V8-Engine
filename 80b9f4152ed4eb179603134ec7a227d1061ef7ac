@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ce0ac45_ac5764e6",
+        "filename": "include/cppgc/internal/caged-heap-local-data.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-15T17:01:15Z",
+      "side": 1,
+      "message": "We could probably change the existing write barrier implementation to use this (instead of the global var and sentinel checks), which would allow us to be more precise, but I\u0027m afraid it might be slightly more expensive and might put more pressure on icache.",
+      "revId": "80b9f4152ed4eb179603134ec7a227d1061ef7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
