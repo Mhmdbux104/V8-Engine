@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "cac94184_32c20fb3",
+        "filename": "include/cppgc/internal/caged-heap-local-data.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-15T18:41:30Z",
+      "side": 1,
+      "message": "Why shouldn\u0027t we inline CagedHeapLocalData into CagedHeap? It\u0027s unclear to me why this a separate class.",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "80b9f4152ed4eb179603134ec7a227d1061ef7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5ce0ac45_ac5764e6",
         "filename": "include/cppgc/internal/caged-heap-local-data.h",
         "patchSetId": 5
@@ -31,6 +54,24 @@
       "side": 1,
       "message": "I was wondering the same. Ultimately, we will use the cage though, so I wonder if we should move to the cage-based implementation right away.",
       "parentUuid": "5ce0ac45_ac5764e6",
+      "revId": "80b9f4152ed4eb179603134ec7a227d1061ef7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a690891_475c26f3",
+        "filename": "include/cppgc/internal/caged-heap-local-data.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-15T18:41:30Z",
+      "side": 1,
+      "message": "I\u0027m actually wondering why need this at all. We already check whether heap-\u003emarker() is null. The existing check seems to me as precise as this one and I suspect it will be cheaper (1 dereference less). Can you clarify why this is needed?",
+      "parentUuid": "c558b0c5_49495eb4",
       "revId": "80b9f4152ed4eb179603134ec7a227d1061ef7ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
