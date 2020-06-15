@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e463ca0d_e4e34e94",
+        "filename": "src/heap/cppgc/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-15T09:20:34Z",
+      "side": 1,
+      "message": "nit: maybe redundant now?",
+      "revId": "781e31b51049885829e44a8952ddcddca4737fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3248618e_74ec59df",
+        "filename": "src/heap/cppgc/write-barrier.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-15T09:20:34Z",
+      "side": 1,
+      "message": "thanks 😊",
+      "revId": "781e31b51049885829e44a8952ddcddca4737fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
