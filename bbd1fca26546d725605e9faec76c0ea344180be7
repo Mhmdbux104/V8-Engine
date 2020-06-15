@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "1cbd87f1_30a611f7",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-15T07:30:47Z",
+      "side": 1,
+      "message": "On second thought: the flag implication is fine for this early stage of NCI (without caching etc). But once we generate both NCI and full TF code in the same process, we\u0027ll have to re-enable this logic here. For that reason IMO it\u0027d be better to keep it instead of the flag implication, wdyt?",
+      "parentUuid": "ea6734b2_3cfa99f7",
+      "range": {
+        "startLine": 1061,
+        "startChar": 6,
+        "endLine": 1061,
+        "endChar": 25
+      },
+      "revId": "bbd1fca26546d725605e9faec76c0ea344180be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05fedbf8_ce7da292",
         "filename": "test/cctest/cctest.cc",
         "patchSetId": 1
