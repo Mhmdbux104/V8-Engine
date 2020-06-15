@@ -15,6 +15,11 @@
 namespace cppgc {
 namespace internal {
 
+STATIC_ASSERT(api_constants::kCagedHeapReservationSize ==
+              kCagedHeapReservationSize);
+STATIC_ASSERT(api_constants::kCagedHeapReservationAlignment ==
+              kCagedHeapReservationAlignment);
+
 namespace {
 
 VirtualMemory ReserveCagedHeap(PageAllocator* platform_allocator) {
@@ -57,7 +62,12 @@ CagedHeap::CagedHeap(PageAllocator* platform_allocator)
       RoundUp(sizeof(CagedHeapLocalData), platform_allocator->CommitPageSize()),
       PageAllocator::kReadWrite));
 
-  new (reserved_area_.address()) CagedHeapLocalData;
+  auto* local_data = new (reserved_area_.address()) CagedHeapLocalData;
+#if defined(CPPGC_YOUNG_GENERATION)
+  local_data->age_table.Reset(platform_allocator);
+#endif
+  USE(local_data);
+
   caged_heap_start = reinterpret_cast<void*>(
       RoundUp(reinterpret_cast<uintptr_t>(caged_heap_start) +
                   sizeof(CagedHeapLocalData),
