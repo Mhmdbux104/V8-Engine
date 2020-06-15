@@ -282,6 +282,24 @@
     },
     {
       "key": {
+        "uuid": "58b093e9_9a148531",
+        "filename": "include/cppgc/internal/caged-heap-local-data.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-15T20:38:26Z",
+      "side": 1,
+      "message": "\u003e Since you measured the impact on Speedometer already with the caged heap in Blink and didn\u0027t see a difference anymore I think we can just rely on the caged version.\n\nCool, let\u0027s proceed with the caged version.",
+      "parentUuid": "817abdd4_1161e64c",
+      "revId": "80b9f4152ed4eb179603134ec7a227d1061ef7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20bcebee_46984ac2",
         "filename": "src/heap/cppgc/caged-heap.h",
         "patchSetId": 5
@@ -302,6 +320,30 @@
       "revId": "80b9f4152ed4eb179603134ec7a227d1061ef7ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a082ba16_89557d76",
+        "filename": "src/heap/cppgc/caged-heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-15T20:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20bcebee_46984ac2",
+      "range": {
+        "startLine": 29,
+        "startChar": 15,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "80b9f4152ed4eb179603134ec7a227d1061ef7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
