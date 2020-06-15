@@ -34,6 +34,24 @@
       "revId": "a44ef804f01a7555a7da9d90a0ed4784d32e2f59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31450957_025ad1a4",
+        "filename": "src/builtins/conversion.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-15T09:30:47Z",
+      "side": 1,
+      "message": "So marking both the ToNumeric and ToNumber builtins and macros as transitioning is correct. Please also update the macro defs :)\n\nTo fix the builtin/macro confusion, reference the conversion:: namespace I guess?",
+      "parentUuid": "cda28f0b_27806262",
+      "revId": "a44ef804f01a7555a7da9d90a0ed4784d32e2f59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
