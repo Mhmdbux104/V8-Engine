@@ -185,6 +185,11 @@ class Worker {
   static bool StartWorkerThread(std::shared_ptr<Worker> worker);
 
  private:
+  friend class ProcessMessageTask;
+
+  void ProcessMessage();
+  void ProcessMessages();
+
   class WorkerThread : public base::Thread {
    public:
     explicit WorkerThread(std::shared_ptr<Worker> worker)
@@ -200,13 +205,16 @@ class Worker {
   void ExecuteInThread();
   static void PostMessageOut(const v8::FunctionCallbackInfo<v8::Value>& args);
 
-  base::Semaphore in_semaphore_;
   base::Semaphore out_semaphore_;
   SerializationDataQueue in_queue_;
   SerializationDataQueue out_queue_;
   base::Thread* thread_;
   char* script_;
   base::Atomic32 running_;
+  Isolate* isolate_ = nullptr;
+  // For signalling that the worker has stared.
+  base::Semaphore started_semaphore_;
+  v8::Persistent<v8::Context> context_;
 };
 
 class PerIsolateData {
