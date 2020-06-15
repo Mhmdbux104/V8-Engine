@@ -16,6 +16,47 @@
       "revId": "80b9f4152ed4eb179603134ec7a227d1061ef7ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c558b0c5_49495eb4",
+        "filename": "include/cppgc/internal/caged-heap-local-data.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-15T17:15:14Z",
+      "side": 1,
+      "message": "I was wondering the same. Ultimately, we will use the cage though, so I wonder if we should move to the cage-based implementation right away.",
+      "parentUuid": "5ce0ac45_ac5764e6",
+      "revId": "80b9f4152ed4eb179603134ec7a227d1061ef7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20bcebee_46984ac2",
+        "filename": "src/heap/cppgc/caged-heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-15T17:15:14Z",
+      "side": 1,
+      "message": "Should we do reference here as it\u0027s guaranteed to be non-null?",
+      "range": {
+        "startLine": 29,
+        "startChar": 15,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "80b9f4152ed4eb179603134ec7a227d1061ef7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
