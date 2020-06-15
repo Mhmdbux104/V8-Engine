@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "359e5320_41f48afb",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-15T05:06:40Z",
+      "side": 1,
+      "message": "This can be improved, e.g. we can encode\n0 - old objects\n1 - young objects\n2 - mixed",
+      "revId": "85bcd80dc5bbf003bb0ceb6d9ca1fd45d2bd7ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
