@@ -658,6 +658,7 @@ DEFINE_INT(reuse_opt_code_count, 0,
 // Native context independent (NCI) code.
 DEFINE_BOOL(turbo_nci, false,
             "enable experimental native context independent code.")
+DEFINE_NEG_IMPLICATION(turbo_nci, turbo_inlining)
 DEFINE_BOOL(turbo_nci_as_highest_tier, false,
             "replace default TF with NCI code as the highest tier for testing "
             "purposes.")
