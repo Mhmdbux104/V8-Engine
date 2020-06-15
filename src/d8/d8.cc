@@ -2847,13 +2847,19 @@ void SerializationDataQueue::Clear() {
 }
 
 Worker::Worker(const char* script)
-    : in_semaphore_(0),
-      out_semaphore_(0),
+    : out_semaphore_(0),
       thread_(nullptr),
       script_(i::StrDup(script)),
-      running_(false) {}
+      running_(false),
+      started_semaphore_(0),
+      task_loop_done_semaphore_(0) {
+        fprintf(stderr, "Worker ctor %p\n", this);
+      }
 
 Worker::~Worker() {
+  fprintf(stderr, "Worker dtor %p\n", this);
+  DCHECK_NULL(isolate_);
+
   delete thread_;
   thread_ = nullptr;
   delete[] script_;
@@ -2865,6 +2871,8 @@ bool Worker::StartWorkerThread(std::shared_ptr<Worker> worker) {
   auto thread = new WorkerThread(worker);
   worker->thread_ = thread;
   if (thread->Start()) {
+    // Wait until the worker is ready to receive messages.
+    worker->started_semaphore_.Wait();
     Shell::AddRunningWorker(std::move(worker));
     return true;
   }
@@ -2878,14 +2886,30 @@ void Worker::WorkerThread::Run() {
   // and removes itself from the running set. Thereafter the only
   // remaining reference can be from a JavaScript object via a Managed.
   auto worker = std::move(worker_);
+  fprintf(stderr, "WorkerThread::Run w/ worker %p\n", worker.get());
   worker_ = nullptr;
   worker->ExecuteInThread();
+  fprintf(stderr, "WorkerThread::Run w/ worker %p exiting\n", worker.get());
   Shell::RemoveRunningWorker(worker);
 }
 
+class ProcessMessageTask : public v8::Task {
+ public:
+  explicit ProcessMessageTask(Worker* worker) : worker_(worker) {}
+
+  void Run() override { worker_->ProcessMessage(); }
+
+ private:
+  Worker* worker_;
+};
+
 void Worker::PostMessage(std::unique_ptr<SerializationData> data) {
   in_queue_.Enqueue(std::move(data));
-  in_semaphore_.Signal();
+  auto task = std::make_unique<ProcessMessageTask>(this);
+  auto v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
+
+  g_default_platform->GetForegroundTaskRunner(v8_isolate)
+      ->PostTask(std::move(task));
 }
 
 std::unique_ptr<SerializationData> Worker::GetMessage() {
@@ -2900,10 +2924,15 @@ std::unique_ptr<SerializationData> Worker::GetMessage() {
 }
 
 void Worker::Terminate() {
+  if (!base::Relaxed_Load(&running_)) {
+    return;
+  }
   base::Relaxed_Store(&running_, false);
   // Post nullptr to wake the Worker thread message loop, and tell it to stop
   // running.
   PostMessage(nullptr);
+  // Wait until the worker thread has processed the message.
+  task_loop_done_semaphore_.Wait();
 }
 
 void Worker::WaitForThread() {
@@ -2911,26 +2940,79 @@ void Worker::WaitForThread() {
   thread_->Join();
 }
 
+void Worker::ProcessMessage() {
+  fprintf(stderr, "WorkerThread::ProcessMessage %p\n", this);
+
+  std::unique_ptr<SerializationData> data;
+  in_queue_.Dequeue(&data);
+  if (!data) {
+    // Nullptr message is sent when the main thread wants the worker to
+    // terminate.
+    return;
+  }
+
+  HandleScope scope(isolate_);
+  Local<Context> context = context_.Get(isolate_);
+  Context::Scope cscope(context);
+  Local<Object> global = context->Global();
+
+  // Get the message handler.
+  Local<Value> onmessage = global
+                               ->Get(context, String::NewFromUtf8Literal(
+                                                  isolate_, "onmessage",
+                                                  NewStringType::kInternalized))
+                               .ToLocalChecked();
+  if (!onmessage->IsFunction()) {
+    return;
+  }
+  Local<Function> onmessage_fun = Local<Function>::Cast(onmessage);
+
+  v8::TryCatch try_catch(isolate_);
+  try_catch.SetVerbose(true);
+  Local<Value> value;
+  if (Shell::DeserializeValue(isolate_, std::move(data)).ToLocal(&value)) {
+    Local<Value> argv[] = {value};
+    MaybeLocal<Value> result = onmessage_fun->Call(context, global, 1, argv);
+    USE(result);
+  }
+}
+
+void Worker::ProcessMessages() {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate_);
+  i::SaveAndSwitchContext saved_context(i_isolate, i::Context());
+  SealHandleScope shs(isolate_);
+  while (base::Relaxed_Load(&running_) &&
+         v8::platform::PumpMessageLoop(
+             g_default_platform, isolate_,
+             platform::MessageLoopBehavior::kWaitForWork)) {
+    MicrotasksScope::PerformCheckpoint(isolate_);
+  }
+}
+
 void Worker::ExecuteInThread() {
   Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = Shell::array_buffer_allocator;
-  Isolate* isolate = Isolate::New(create_params);
-  D8Console console(isolate);
-  Shell::Initialize(isolate, &console, false);
+  isolate_ = Isolate::New(create_params);
+  // The Worker is now ready to receive messages.
+  started_semaphore_.Signal();
+
+  D8Console console(isolate_);
+  Shell::Initialize(isolate_, &console, false);
   {
-    Isolate::Scope iscope(isolate);
+    Isolate::Scope iscope(isolate_);
     {
-      HandleScope scope(isolate);
-      PerIsolateData data(isolate);
-      Local<Context> context = Shell::CreateEvaluationContext(isolate);
+      HandleScope scope(isolate_);
+      PerIsolateData data(isolate_);
+      Local<Context> context = Shell::CreateEvaluationContext(isolate_);
+      context_.Reset(isolate_, context);
       {
         Context::Scope cscope(context);
-        PerIsolateData::RealmScope realm_scope(PerIsolateData::Get(isolate));
+        PerIsolateData::RealmScope realm_scope(PerIsolateData::Get(isolate_));
 
         Local<Object> global = context->Global();
-        Local<Value> this_value = External::New(isolate, this);
+        Local<Value> this_value = External::New(isolate_, this);
         Local<FunctionTemplate> postmessage_fun_template =
-            FunctionTemplate::New(isolate, PostMessageOut, this_value);
+            FunctionTemplate::New(isolate_, PostMessageOut, this_value);
 
         Local<Function> postmessage_fun;
         if (postmessage_fun_template->GetFunction(context).ToLocal(
@@ -2938,57 +3020,40 @@ void Worker::ExecuteInThread() {
           global
               ->Set(context,
                     v8::String::NewFromUtf8Literal(
-                        isolate, "postMessage", NewStringType::kInternalized),
+                        isolate_, "postMessage", NewStringType::kInternalized),
                     postmessage_fun)
               .FromJust();
         }
 
         // First run the script
         Local<String> file_name =
-            String::NewFromUtf8Literal(isolate, "unnamed");
+            String::NewFromUtf8Literal(isolate_, "unnamed");
         Local<String> source =
-            String::NewFromUtf8(isolate, script_).ToLocalChecked();
+            String::NewFromUtf8(isolate_, script_).ToLocalChecked();
         if (Shell::ExecuteString(
-                isolate, source, file_name, Shell::kNoPrintResult,
+                isolate_, source, file_name, Shell::kNoPrintResult,
                 Shell::kReportExceptions, Shell::kProcessMessageQueue)) {
-          // Get the message handler
+          // Check that there's a message handler
           Local<Value> onmessage =
               global
-                  ->Get(context,
-                        String::NewFromUtf8Literal(
-                            isolate, "onmessage", NewStringType::kInternalized))
+                  ->Get(context, String::NewFromUtf8Literal(
+                                     isolate_, "onmessage",
+                                     NewStringType::kInternalized))
                   .ToLocalChecked();
           if (onmessage->IsFunction()) {
-            Local<Function> onmessage_fun = Local<Function>::Cast(onmessage);
-            SealHandleScope shs(isolate);
             // Now wait for messages
-            while (true) {
-              in_semaphore_.Wait();
-              std::unique_ptr<SerializationData> data;
-              if (!in_queue_.Dequeue(&data)) continue;
-              if (!data) {
-                break;
-              }
-              v8::TryCatch try_catch(isolate);
-              try_catch.SetVerbose(true);
-              HandleScope scope(isolate);
-              Local<Value> value;
-              if (Shell::DeserializeValue(isolate, std::move(data))
-                      .ToLocal(&value)) {
-                Local<Value> argv[] = {value};
-                MaybeLocal<Value> result =
-                    onmessage_fun->Call(context, global, 1, argv);
-                USE(result);
-              }
-            }
+            ProcessMessages();
           }
         }
       }
       DisposeModuleEmbedderData(context);
     }
-    Shell::CollectGarbage(isolate);
+    Shell::CollectGarbage(isolate_);
   }
-  isolate->Dispose();
+  task_loop_done_semaphore_.Signal();
+  context_.Reset();
+  isolate_->Dispose();
+  isolate_ = nullptr;
 
   // Post nullptr to wake the thread waiting on GetMessage() if there is one.
   out_queue_.Enqueue(nullptr);
