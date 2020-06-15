@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aae45a88_d49b1581",
+        "filename": "src/builtins/profile-data-reader.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-15T14:57:40Z",
+      "side": 1,
+      "message": "nit: Why not put these as static local variables into EnsureInitProfileData() and make it return a reference to data? I think this is more readable and also the Google C++ style guide (and therefore the Chromium style guide) disallows non-constexpr constructors for global variables that are not local static variables. https://google.github.io/styleguide/cppguide.html#Static_and_Global_Variables",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "ed14c0214424f7f749d61a55a579b9769834658c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74eb4e81_a867d19d",
+        "filename": "src/builtins/profile-data-reader.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-15T14:57:40Z",
+      "side": 1,
+      "message": "How about sharing a constant for \"block\" with Logger::BasicBlockCounterEvent, also for \"builtin_hash\".",
+      "range": {
+        "startLine": 38,
+        "startChar": 17,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "ed14c0214424f7f749d61a55a579b9769834658c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0baac386_16d0fd3a",
+        "filename": "src/builtins/profile-data-reader.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-15T14:57:40Z",
+      "side": 1,
+      "message": "How about std::stoi? I think that performs all the checks you do automatically.",
+      "range": {
+        "startLine": 46,
+        "startChar": 42,
+        "endLine": 46,
+        "endChar": 49
+      },
+      "revId": "ed14c0214424f7f749d61a55a579b9769834658c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fa8724e_158bf06c",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2756,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-15T14:57:40Z",
+      "side": 1,
+      "message": "We generally don\u0027t use std::cout, because it doesn\u0027t work properly on Android. Therefore PrintF would be better.",
+      "range": {
+        "startLine": 2755,
+        "startChar": 4,
+        "endLine": 2756,
+        "endChar": 45
+      },
+      "revId": "ed14c0214424f7f749d61a55a579b9769834658c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2100ae88_a85d8de8",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-15T14:57:40Z",
+      "side": 1,
+      "message": "How about putting this logic into a getter of ProfileDataFromFile to hide this implementation detail?",
+      "range": {
+        "startLine": 487,
+        "startChar": 10,
+        "endLine": 487,
+        "endChar": 77
+      },
+      "revId": "ed14c0214424f7f749d61a55a579b9769834658c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23a7d4c8_48076c85",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-15T14:57:40Z",
+      "side": 1,
+      "message": "Intuitively, 4 seems like a bit low, since the deferred branch should add significantly more overhead to the unlikely branch (bad register allocation decisions for all registers) than the overhead it removes from the likely branch. The ratio between these two should be reflected in this number.",
+      "range": {
+        "startLine": 493,
+        "startChar": 43,
+        "endLine": 493,
+        "endChar": 44
+      },
+      "revId": "ed14c0214424f7f749d61a55a579b9769834658c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
