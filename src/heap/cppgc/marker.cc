@@ -4,6 +4,7 @@
 
 #include "src/heap/cppgc/marker.h"
 
+#include "include/cppgc/internal/caged-heap-local-data.h"
 #include "include/cppgc/internal/process-heap.h"
 #include "src/heap/cppgc/heap-object-header-inl.h"
 #include "src/heap/cppgc/heap-page-inl.h"
@@ -17,20 +18,26 @@ namespace internal {
 
 namespace {
 
-void EnterIncrementalMarkingIfNeeded(Marker::MarkingConfig config) {
+void EnterIncrementalMarkingIfNeeded(Marker::MarkingConfig config, Heap* heap) {
   if (config.marking_type == Marker::MarkingConfig::MarkingType::kIncremental ||
       config.marking_type ==
           Marker::MarkingConfig::MarkingType::kIncrementalAndConcurrent) {
     ProcessHeap::EnterIncrementalOrConcurrentMarking();
   }
+#if defined(CPPGC_CAGED_HEAP)
+  heap->caged_heap().local_data().is_marking_in_progress = true;
+#endif
 }
 
-void ExitIncrementalMarkingIfNeeded(Marker::MarkingConfig config) {
+void ExitIncrementalMarkingIfNeeded(Marker::MarkingConfig config, Heap* heap) {
   if (config.marking_type == Marker::MarkingConfig::MarkingType::kIncremental ||
       config.marking_type ==
           Marker::MarkingConfig::MarkingType::kIncrementalAndConcurrent) {
     ProcessHeap::ExitIncrementalOrConcurrentMarking();
   }
+#if defined(CPPGC_CAGED_HEAP)
+  heap->caged_heap().local_data().is_marking_in_progress = false;
+#endif
 }
 
 }  // namespace
@@ -89,11 +96,11 @@ void Marker::StartMarking(MarkingConfig config) {
 
   config_ = config;
   VisitRoots();
-  EnterIncrementalMarkingIfNeeded(config);
+  EnterIncrementalMarkingIfNeeded(config, heap());
 }
 
 void Marker::FinishMarking(MarkingConfig config) {
-  ExitIncrementalMarkingIfNeeded(config_);
+  ExitIncrementalMarkingIfNeeded(config_, heap());
   config_ = config;
 
   // Reset LABs before trying to conservatively mark in-construction objects.
