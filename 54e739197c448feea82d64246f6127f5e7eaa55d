@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8759d32_4b785d70",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-06-15T11:00:35Z",
+      "side": 1,
+      "message": "Hmm, the only time this should be tos_location is if we have already checked that it is IsInterpreterFramePc, and so should be \"type \u003d\u003d StackFrame::INTERPRETED\". Could we just rework this logic so we don\u0027t ComputeType in these situations at all? I.e., something like:\n\n  bool is_no_frame_bytecode_handler \u003d false;\n  if (IsNoFrameBytecodeHandlerPc(isolate, pc, fp)) {\n    Address* tos_location ...\n\n    if (IsInterpreterFramePc(isolate, *tos_location, \u0026state)) {\n      state.pc_address \u003d tos_location;\n      is_no_frame_bytecode_handler \u003d true;\n    }\n  }\n\n  if (IsValidStackAddress(frame_marker)) {\n    if (is_no_frame_bytecode_handler) {\n      type \u003d StackFrame::INTERPRETED;\n    } else {\n      type \u003d StackFrame::ComputeType(this, \u0026state);\n    } \n    // We only keep the top frame if we believe it to be interpreted frame.\n    advance_frame \u003d type !\u003d StackFrame::INTERPRETED;\n    ...\n  }",
+      "revId": "54e739197c448feea82d64246f6127f5e7eaa55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
