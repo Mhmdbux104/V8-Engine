@@ -78,6 +78,24 @@
     },
     {
       "key": {
+        "uuid": "ca36fff3_98c5df46",
+        "filename": "include/cppgc/internal/caged-heap-local-data.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-15T18:58:10Z",
+      "side": 1,
+      "message": "There are 2 problems I currently see:\n1) For x86 we don\u0027t have caged heap, i.e. we will still need to keep the code with the global variable;\n2) There will be an extra check for the value being valid before querying is_marking_in_progress. On the other hand we will have it anyway if we enable young generation.\nI\u0027ve added another patch set so that it\u0027s clearer. Let me know what you think.",
+      "parentUuid": "c558b0c5_49495eb4",
+      "revId": "80b9f4152ed4eb179603134ec7a227d1061ef7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20bcebee_46984ac2",
         "filename": "src/heap/cppgc/caged-heap.h",
         "patchSetId": 5
