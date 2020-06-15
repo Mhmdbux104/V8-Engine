@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b1a4b76_baf7f6a4",
+        "filename": "test/unittests/heap/cppgc/prefinalizer-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-15T16:56:58Z",
+      "side": 0,
+      "message": "The story: this breaks with minor GC, since PreciseGC unmarks objects (due to sticky bits).",
+      "revId": "80b9f4152ed4eb179603134ec7a227d1061ef7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
