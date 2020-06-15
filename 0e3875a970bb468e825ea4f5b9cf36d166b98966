@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4dfd4bfd_8cf1686a",
+        "filename": "test/mjsunit/wasm/simd-errors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-15T22:32:00Z",
+      "side": 1,
+      "message": "nit: test functions should start with Test (at least based on what other test files do). And same for other test cases.",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 31
+      },
+      "revId": "0e3875a970bb468e825ea4f5b9cf36d166b98966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d21c2fb_2a845111",
+        "filename": "test/mjsunit/wasm/simd-errors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-15T22:32:00Z",
+      "side": 1,
+      "message": "What is this line for? It is for better test messages?",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "0e3875a970bb468e825ea4f5b9cf36d166b98966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddf1664a_3c30c6d2",
+        "filename": "test/mjsunit/wasm/simd-errors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-15T22:32:00Z",
+      "side": 1,
+      "message": "I don\u0027t see any usage of memory, maybe we can remove all this? (same for other test cases below).",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 32
+      },
+      "revId": "0e3875a970bb468e825ea4f5b9cf36d166b98966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "596554d6_9962b136",
+        "filename": "test/mjsunit/wasm/simd-errors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-15T22:32:00Z",
+      "side": 1,
+      "message": "Wrong function name? Should this be \"foo\"?",
+      "range": {
+        "startLine": 34,
+        "startChar": 38,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "0e3875a970bb468e825ea4f5b9cf36d166b98966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
