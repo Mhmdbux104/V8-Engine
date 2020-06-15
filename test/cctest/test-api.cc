@@ -27119,10 +27119,11 @@ struct ApiNumberChecker {
 
   explicit ApiNumberChecker(T value) {}
 
-  static void CheckArgFast(ApiNumberChecker<T>* receiver, T argument) {
+  static T CheckArgFast(ApiNumberChecker<T>* receiver, T argument) {
     CHECK_NE(receiver, nullptr);
     receiver->result = kFastCalled;
     receiver->fast_value = argument;
+    return argument;
   }
 
   static void CheckArgSlow(const v8::FunctionCallbackInfo<v8::Value>& info) {
@@ -27138,6 +27139,7 @@ struct ApiNumberChecker {
 
     LocalContext env;
     checker->slow_value = GetDeoptValue<T>::Get(info[0], env.local());
+    info.GetReturnValue().Set(info[0]);
   }
 
   T fast_value = T();
@@ -27188,12 +27190,27 @@ void SetupTest(v8::Local<v8::Value> initial_value, LocalContext* env,
             ->Global()
             ->Set(env->local(), v8_str("value"), initial_value)
             .FromJust());
-  CompileRun(
-      "function func(arg) { receiver.api_func(arg); }"
-      "%PrepareFunctionForOptimization(func);"
-      "func(value);"
-      "%OptimizeFunctionOnNextCall(func);"
-      "func(value);");
+  CompileRun(R"javascript(
+    function func(arg) {
+      return receiver.api_func(arg);
+    }
+    function test(v) {
+      if (typeof v === 'bigint') {
+        v = Number(v);
+      }
+      if (v === value) {
+        return;
+      }
+      if (Object.is(v, value)) { // NaN
+        return;
+      }
+      throw new Error(`${v} is not equal to ${value}`);
+    }
+    %PrepareFunctionForOptimization(func);
+    test(func(value));
+    %OptimizeFunctionOnNextCall(func);
+    test(func(value));
+  )javascript");
 }
 
 template <typename T>
@@ -27209,6 +27226,10 @@ void CallAndCheck(T expected_value, Behavior expected_behavior,
     CHECK(try_catch.HasCaught());
     CHECK_NE(checker.result, ApiNumberChecker<T>::kFastCalled);
   } else {
+    if (try_catch.HasCaught()) {
+      v8::String::Utf8Value utf8(CcTest::isolate(), try_catch.Exception());
+      printf("bad: %s\n", *utf8);
+    }
     CHECK_EQ(try_catch.HasCaught(), false);
   }
 
@@ -27265,7 +27286,7 @@ void CallWithMoreArguments() {
   CompileRun(
       "%PrepareFunctionForOptimization(func);"
       "%OptimizeFunctionOnNextCall(func);"
-      "func(value, value);");
+      "test(func(value, value));");
 
   // Passing too many arguments should just ignore the extra ones.
   CHECK_EQ(checker.result, ApiNumberChecker<int32_t>::kFastCalled);

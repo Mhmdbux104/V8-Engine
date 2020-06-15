@@ -3694,10 +3694,9 @@ class RepresentationSelector {
         return;
       }
 
-      case IrOpcode::kFastApiCall: {
+      case IrOpcode::kFastApiCall:
         VisitFastApiCall<T>(node);
         return;
-      }
 
       // Operators with all inputs tagged and no or tagged output have uniform
       // handling.
