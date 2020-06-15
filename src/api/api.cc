@@ -8267,11 +8267,13 @@ void Isolate::Initialize(Isolate* isolate,
 
 Isolate* Isolate::New(const Isolate::CreateParams& params) {
   Isolate* isolate = Allocate();
+  fprintf(stderr, "Isolate::New %p\n", isolate);
   Initialize(isolate, params);
   return isolate;
 }
 
 void Isolate::Dispose() {
+  fprintf(stderr, "Isolate::Dispose %p\n", this);
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
   if (!Utils::ApiCheck(!isolate->IsInUse(), "v8::Isolate::Dispose()",
                        "Disposing the isolate that is entered by a thread.")) {
