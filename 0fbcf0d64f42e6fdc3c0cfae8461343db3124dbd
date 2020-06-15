@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "6436a5e9_7b0f69ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-15T08:24:05Z",
+      "side": 1,
+      "message": "Please also attach the bug:\nBug: 10614",
+      "revId": "0fbcf0d64f42e6fdc3c0cfae8461343db3124dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3967945e_d2a8adac",
         "filename": "BUILD.gn",
         "patchSetId": 1
