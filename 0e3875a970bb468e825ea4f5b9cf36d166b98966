@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c967ab25_38b3520f",
+        "filename": "test/mjsunit/wasm/simd-errors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-06-15T23:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dfd4bfd_8cf1686a",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 31
+      },
+      "revId": "0e3875a970bb468e825ea4f5b9cf36d166b98966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d21c2fb_2a845111",
         "filename": "test/mjsunit/wasm/simd-errors.js",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-06-15T22:32:00Z",
       "side": 1,
       "message": "What is this line for? It is for better test messages?",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "0e3875a970bb468e825ea4f5b9cf36d166b98966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca0c184d_9a0fdc23",
+        "filename": "test/mjsunit/wasm/simd-errors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-06-15T23:35:47Z",
+      "side": 1,
+      "message": "Yeah, usually these js tests end up having a whole list of tests in the same file, so it\u0027s easier to figure out which tests have passed - a few other test files use this convention too.",
+      "parentUuid": "0d21c2fb_2a845111",
       "range": {
         "startLine": 10,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9ff3bf50_e46facda",
+        "filename": "test/mjsunit/wasm/simd-errors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-06-15T23:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddf1664a_3c30c6d2",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 32
+      },
+      "revId": "0e3875a970bb468e825ea4f5b9cf36d166b98966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "596554d6_9962b136",
         "filename": "test/mjsunit/wasm/simd-errors.js",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2020-06-15T22:32:00Z",
       "side": 1,
       "message": "Wrong function name? Should this be \"foo\"?",
+      "range": {
+        "startLine": 34,
+        "startChar": 38,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "0e3875a970bb468e825ea4f5b9cf36d166b98966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecafa8a5_2213724f",
+        "filename": "test/mjsunit/wasm/simd-errors.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-06-15T23:35:47Z",
+      "side": 1,
+      "message": "Good catch, fixed.",
+      "parentUuid": "596554d6_9962b136",
       "range": {
         "startLine": 34,
         "startChar": 38,
