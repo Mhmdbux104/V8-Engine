@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd260021_4345d420",
+        "filename": "test/mjsunit/wasm/externref.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-16T13:52:49Z",
+      "side": 1,
+      "message": "nit: weird formatting. Maybe just drop both `// --` to get the entire body on one line?",
+      "range": {
+        "startLine": 201,
+        "startChar": 22,
+        "endLine": 201,
+        "endChar": 27
+      },
+      "revId": "999ffd75714355834d70ba9c92f18f675c2d0910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
