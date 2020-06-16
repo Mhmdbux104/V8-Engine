@@ -138,7 +138,10 @@ class BasicMember : private CheckingPolicy {
                                          static_cast<const void*>(raw_));
   }
 
-  T* raw_ = nullptr;
+  // GC-internal clearing.
+  void ClearInternal() const { raw_ = nullptr; }
+
+  mutable T* raw_ = nullptr;
 
   friend class cppgc::Visitor;
 };

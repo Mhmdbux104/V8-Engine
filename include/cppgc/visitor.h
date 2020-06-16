@@ -136,12 +136,10 @@ class Visitor {
   template <typename PointerType>
   static void HandleWeak(const LivenessBroker& info, const void* object) {
     const PointerType* weak = static_cast<const PointerType*>(object);
-    const auto* raw = weak->Get();
-    if (raw && !info.IsHeapObjectAlive(raw)) {
-      // Object is passed down through the marker as const. Alternatives are
-      // - non-const Trace method;
-      // - mutable pointer in MemberBase;
-      const_cast<PointerType*>(weak)->Clear();
+    if (*weak == kSentinelPointer) return;
+    typename PointerType::PointeeType* raw = weak->Get();
+    if (!info.IsHeapObjectAlive(raw)) {
+      weak->ClearInternal();
     }
   }
 
