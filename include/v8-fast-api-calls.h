@@ -338,9 +338,21 @@ class CFunctionInfoImpl : public CFunctionInfo {
       : return_info_(internal::GetCType<R>::Get()),
         arg_count_(sizeof...(Args)),
         arg_info_{internal::GetCType<Args>::Get()...} {
-    static_assert(
-        internal::GetCType<R>::Get().GetType() == CTypeInfo::Type::kVoid,
-        "Only void return types are currently supported.");
+    /*
+    // Not yet supported, see Linkage::GetSimplifiedCDescriptor
+    static_assert(GetCType<R>::Get().GetType() != CTypeInfo::Type::kFloat32,
+                  "float32 is not yet supported");
+    static_assert(GetCType<R>::Get().GetType() != CTypeInfo::Type::kFloat64,
+                  "float64 is not yet supported");
+    static_assert(disjunction<std::integral_constant<
+                      bool, GetCType<Args>::Get().GetType() !=
+                                CTypeInfo::Type::kFloat32...>>::value,
+                  "float32 is not supported");
+    static_assert(disjunction<std::integral_constant<
+                      bool, GetCType<Args>::Get().GetType() !=
+                                CTypeInfo::Type::kFloat64...>>::value,
+                  "float64 is not supported");
+    */
   }
 
   const CTypeInfo& ReturnInfo() const override { return return_info_; }

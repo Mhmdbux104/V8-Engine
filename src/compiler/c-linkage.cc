@@ -146,7 +146,8 @@ CallDescriptor* Linkage::GetSimplifiedCDescriptor(Zone* zone,
 
   LocationSignature::Builder locations(zone, msig->return_count(),
                                        msig->parameter_count());
-  // Check the types of the signature.
+
+#ifdef V8_TARGET_ARCH_IA32
   // Currently no floating point parameters or returns are allowed because
   // on ia32, the FP top of stack is involved.
   for (size_t i = 0; i < msig->return_count(); i++) {
@@ -159,6 +160,7 @@ CallDescriptor* Linkage::GetSimplifiedCDescriptor(Zone* zone,
     CHECK_NE(MachineRepresentation::kFloat32, rep);
     CHECK_NE(MachineRepresentation::kFloat64, rep);
   }
+#endif  // V8_TARGET_ARCH_IA32
 
 #ifdef UNSUPPORTED_C_LINKAGE
   // This method should not be called on unknown architectures.
