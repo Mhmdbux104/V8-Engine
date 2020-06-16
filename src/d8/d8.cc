@@ -464,6 +464,7 @@ std::map<v8::Isolate*, int> Shell::isolate_running_streaming_tasks_;
 base::LazyMutex Shell::cached_code_mutex_;
 std::map<std::string, std::unique_ptr<ScriptCompiler::CachedData>>
     Shell::cached_code_map_;
+std::atomic<bool> Shell::unhandled_rejected_promise_{false};
 
 Global<Context> Shell::evaluation_context_;
 ArrayBuffer::Allocator* Shell::array_buffer_allocator;
@@ -2157,8 +2158,22 @@ static void PrintMessageCallback(Local<Message> message, Local<Value> error) {
   printf("%s:%i: %s\n", filename_string, linenum, msg_string);
 }
 
+void Shell::PromiseRejectCallback(v8::PromiseRejectMessage reject_message) {
+  static int unhandled_counter = 0;
+  if (reject_message.GetEvent() == v8::kPromiseRejectWithNoHandler) {
+    if (++unhandled_counter == 1) {
+      Shell::set_unhandled_rejected_promise();
+    }
+  } else if (reject_message.GetEvent() == v8::kPromiseHandlerAddedAfterReject) {
+    if (--unhandled_counter == 0) {
+      Shell::set_unhandled_rejected_promise();
+    }
+  }
+}
+
 void Shell::Initialize(Isolate* isolate, D8Console* console,
                        bool isOnMainThread) {
+  isolate->SetPromiseRejectCallback(PromiseRejectCallback);
   if (isOnMainThread) {
     // Set up counters
     if (i::FLAG_map_counters[0] != '\0') {
@@ -3265,6 +3280,10 @@ int Shell::RunMain(Isolate* isolate, bool last_run) {
     }
   }
   WaitForRunningWorkers();
+  if (unhandled_rejected_promise_.load()) {
+    fprintf(stderr, "Promise rejection was not handled.\n");
+    success = false;
+  }
   // In order to finish successfully, success must be != expected_to_throw.
   return success == Shell::options.expected_to_throw ? 1 : 0;
 }

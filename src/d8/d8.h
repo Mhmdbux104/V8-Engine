@@ -472,6 +472,16 @@ class Shell : public i::AllStatic {
   static void Initialize(Isolate* isolate, D8Console* console,
                          bool isOnMainThread = true);
 
+  static void PromiseRejectCallback(v8::PromiseRejectMessage reject_message);
+
+  static void set_unhandled_rejected_promise() {
+    unhandled_rejected_promise_.store(true);
+  }
+
+  static void reset_unhandled_rejected_promise() {
+    unhandled_rejected_promise_.store(false);
+  }
+
  private:
   static Global<Context> evaluation_context_;
   static base::OnceType quit_once_;
@@ -521,6 +531,8 @@ class Shell : public i::AllStatic {
   static base::LazyMutex cached_code_mutex_;
   static std::map<std::string, std::unique_ptr<ScriptCompiler::CachedData>>
       cached_code_map_;
+
+  static std::atomic<bool> unhandled_rejected_promise_;
 };
 
 }  // namespace v8
