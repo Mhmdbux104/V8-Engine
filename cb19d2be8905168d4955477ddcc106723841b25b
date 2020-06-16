@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14c19a35_6bed02ed",
+        "filename": "src/builtins/math.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-16T14:38:01Z",
+      "side": 1,
+      "message": "I don\u0027t understand how this can be the same. Or is the goal to inline the macro instead of calling the builtin from the conversion namespace?",
+      "revId": "cb19d2be8905168d4955477ddcc106723841b25b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
