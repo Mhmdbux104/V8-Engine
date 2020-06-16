@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "0040b648_c22e8ad5",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-06-16T10:31:32Z",
+      "side": 1,
+      "message": "Is this for NCI code? IIUC, when we compile a function we check if we have an NCI code in the cache and install it on the JSFunction right i.e. we start executing the function with NCI code? In that case, it is possible that the JSFunction doesn\u0027t have a feedback vector yet. \n\nThough I think it would be good to allocate a feedback vector if we are choosing to use NCI code. Two reasons why I think we should do it is:\n1. Currently, the mechanism for allocating feedback vector lazily gets triggered only when we execute bytecode. If we start using NCI code instead of bytecode, that would never get triggered and we miss out on collecting feedback. \n2. We could change NCI code to allocate feedback vector lazily but I don\u0027t think we should do that. We already knew this function was hot in another native context, so it is likely it would be hot in this native context as well, so eagerly allocating feedback vector would be better than adding a new mechanism in NCI to lazily allocate FV.\n\n\nSo my suggestion:\n1. This code is fine as is. Maybe we could add a debug assert that feedback_cell.value is feedback vector\n2. Call JSFunction::EnsureFeedbackVector when we install NCI code on JSFunction. I am assuming the SFI still has bytecode here. EnsureFeedbackVector needs FeedbackMetadata which will be installed only if SFI was compiled and gets flushed if bytecode gets flushed.",
+      "parentUuid": "bf3e4b4c_8ac770a2",
+      "revId": "95bfeca2e70469c159b6432de424523a040bfbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6a90a7fa_73eaa4ac",
         "filename": "src/compiler/js-operator.h",
         "patchSetId": 1
