@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "4bd9a461_94da8881",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-16T21:26:34Z",
+      "side": 1,
+      "message": "I would personally avoid having a duplicate/similar comment, because the original one is only 8 lines above. I think that it\u0027s not easy to see when reviewing code in gerrit (one needs to expand the lines above). It\u0027s probably easier to see when reading the code from top to bottom.",
+      "parentUuid": "b1af7e34_a0c26b6b",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "e76115c7ead29e0b2a1a09c831e95f72ba0f49f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "833686e8_df262c01",
         "filename": "src/heap/cppgc/heap.cc",
         "patchSetId": 11
