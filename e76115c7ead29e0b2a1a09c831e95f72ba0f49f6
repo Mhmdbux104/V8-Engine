@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b1af7e34_a0c26b6b",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-16T21:18:37Z",
+      "side": 1,
+      "message": "Ack\nHopefully I\u0027ll remember that next time I look at this code.\n(nit: Maybe add a comment directly above the call to MarkingBarrierSlow that directs to the branch above)",
+      "parentUuid": "34f5e534_6a832b23",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "e76115c7ead29e0b2a1a09c831e95f72ba0f49f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "833686e8_df262c01",
         "filename": "src/heap/cppgc/heap.cc",
         "patchSetId": 11
@@ -93,6 +117,30 @@
       "revId": "e76115c7ead29e0b2a1a09c831e95f72ba0f49f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae034abc_61910932",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-16T21:18:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dff77272_e0722809",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 12
+      },
+      "revId": "e76115c7ead29e0b2a1a09c831e95f72ba0f49f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
