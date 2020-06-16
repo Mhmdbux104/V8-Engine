@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "149ef5ae_1e544713",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-16T10:52:13Z",
+      "side": 1,
+      "message": "Thanks! Offline discussion: bytecode flushing would also remove the feedback vector, we\u0027d have to ensure this doesn\u0027t happen when nci code exists.",
+      "parentUuid": "0040b648_c22e8ad5",
+      "revId": "95bfeca2e70469c159b6432de424523a040bfbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6a90a7fa_73eaa4ac",
         "filename": "src/compiler/js-operator.h",
         "patchSetId": 1
