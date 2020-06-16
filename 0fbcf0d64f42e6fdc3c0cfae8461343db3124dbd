@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "e066dd49_fe2b493c",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 4093,
+      "author": {
+        "id": 1366119
+      },
+      "writtenOn": "2020-06-16T19:42:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "04093ca1_284a1c3a",
+      "revId": "0fbcf0d64f42e6fdc3c0cfae8461343db3124dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ab46849_fb32e658",
         "filename": "BUILD.gn",
         "patchSetId": 1
@@ -83,6 +101,30 @@
       "writtenOn": "2020-06-15T21:35:36Z",
       "side": 1,
       "message": "fyi: I\u0027ve just encountered an issue when V8 depends on this part (transitively through v8_base_without_compiler which is where src/heap/* lives). It will break on Android arm cross compile because the snapshot generator uses target_cpu\u003d\u003darm even though it builds the host binary for e.g. x86. (Snapshot generator runs on the host but generates the snapshot for the target.)\n\nWhat worked for me in all circumstances was \"current_cpu\".",
+      "range": {
+        "startLine": 4100,
+        "startChar": 8,
+        "endLine": 4100,
+        "endChar": 18
+      },
+      "revId": "0fbcf0d64f42e6fdc3c0cfae8461343db3124dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18c55b1b_9322add8",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 4100,
+      "author": {
+        "id": 1366119
+      },
+      "writtenOn": "2020-06-16T19:42:59Z",
+      "side": 1,
+      "message": "Ouch. I\u0027ve replaced all uses of \"target_cpu\" here with \"current_cpu\". Is that what you meant?",
+      "parentUuid": "6ab46849_fb32e658",
       "range": {
         "startLine": 4100,
         "startChar": 8,
@@ -109,6 +151,24 @@
       "revId": "0fbcf0d64f42e6fdc3c0cfae8461343db3124dbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89271237_da82a572",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 4129,
+      "author": {
+        "id": 1366119
+      },
+      "writtenOn": "2020-06-16T19:42:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "802f71e3_976d3893",
+      "revId": "0fbcf0d64f42e6fdc3c0cfae8461343db3124dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -231,6 +291,30 @@
     },
     {
       "key": {
+        "uuid": "5edb9cf6_d9356e2f",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1366119
+      },
+      "writtenOn": "2020-06-16T19:42:59Z",
+      "side": 1,
+      "message": "Now using heap::base as the namespace as discussed offline",
+      "parentUuid": "c1c23797_98d7f693",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 12
+      },
+      "revId": "0fbcf0d64f42e6fdc3c0cfae8461343db3124dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0339af46_ad3b4654",
         "filename": "src/heap/base/stack.h",
         "patchSetId": 1
@@ -263,6 +347,24 @@
       "revId": "0fbcf0d64f42e6fdc3c0cfae8461343db3124dbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "615e52f9_1b6a62b9",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1366119
+      },
+      "writtenOn": "2020-06-16T19:42:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b7d20d83_53d1d4a4",
+      "revId": "0fbcf0d64f42e6fdc3c0cfae8461343db3124dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
