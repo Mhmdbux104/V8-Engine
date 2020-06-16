@@ -265,6 +265,12 @@ class UseInfo {
                    Truncation::Any(identify_zeros), TypeCheckKind::kNumber,
                    feedback);
   }
+  static UseInfo CheckedNumberAsFloat32(IdentifyZeros identify_zeros,
+                                        const FeedbackSource& feedback) {
+    return UseInfo(MachineRepresentation::kFloat32,
+                   Truncation::Any(identify_zeros), TypeCheckKind::kNumber,
+                   feedback);
+  }
   static UseInfo CheckedNumberAsWord32(const FeedbackSource& feedback) {
     return UseInfo(MachineRepresentation::kWord32, Truncation::Word32(),
                    TypeCheckKind::kNumber, feedback);
