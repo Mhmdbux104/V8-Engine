@@ -17,7 +17,7 @@ transitioning macro ReduceToSmiOrFloat64(implicit context: Context)(x: JSAny):
         goto Float64Result(Convert<float64>(h));
       }
       case (a: JSAnyNotNumber): {
-        x1 = conversion::NonNumberToNumber(a);
+        x1 = NonNumberToNumber(a);
       }
     }
   }
