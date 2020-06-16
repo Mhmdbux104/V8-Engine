@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ee9c2ee_5c472e94",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-16T18:43:57Z",
+      "side": 1,
+      "message": "Please remind me why we don\u0027t need a sentinel check here?",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "e76115c7ead29e0b2a1a09c831e95f72ba0f49f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "833686e8_df262c01",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-16T18:43:57Z",
+      "side": 1,
+      "message": "What is the obstacle to supporting conservative minor GC?\nI think it should work if we treat the stack similarly to the remembered set.\nI thought the challenge would be with in-construction objects, but I\u0027m not sure why existing handling of in-construction objects would work for minor GCs as well.",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 12
+      },
+      "revId": "e76115c7ead29e0b2a1a09c831e95f72ba0f49f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f8a7d6a_0fe82c2a",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-16T18:43:57Z",
+      "side": 1,
+      "message": "Would it be better to push the objects to the worklist and let the marker pick them up from there?\nI don\u0027t think we currently have significant obstacles to an incremental/concurrent minor (non-moving) gc. Pushing objects to the worklist instead of tracing them here would work better with incremental/concurrent minor gc.",
+      "range": {
+        "startLine": 70,
+        "startChar": 13,
+        "endLine": 70,
+        "endChar": 18
+      },
+      "revId": "e76115c7ead29e0b2a1a09c831e95f72ba0f49f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76df3bc4_90144dd1",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-16T18:43:57Z",
+      "side": 1,
+      "message": "nit: We should document that this assumes there are no LABs (otherwise the current is marked as Old which would be wrong)",
+      "range": {
+        "startLine": 79,
+        "startChar": 23,
+        "endLine": 79,
+        "endChar": 28
+      },
+      "revId": "e76115c7ead29e0b2a1a09c831e95f72ba0f49f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3048f7af_b38851de",
+        "filename": "test/unittests/heap/cppgc/minor-gc-unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-16T18:43:57Z",
+      "side": 1,
+      "message": "Good tests! 😊",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 17
+      },
+      "revId": "e76115c7ead29e0b2a1a09c831e95f72ba0f49f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
