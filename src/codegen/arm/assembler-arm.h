@@ -829,6 +829,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void vrintm(const DwVfpRegister dst, const DwVfpRegister src);
   void vrintp(const SwVfpRegister dst, const SwVfpRegister src);
   void vrintp(const DwVfpRegister dst, const DwVfpRegister src);
+  void vrintp(const QwNeonRegister dst, const QwNeonRegister src);
   void vrintz(const SwVfpRegister dst, const SwVfpRegister src,
               const Condition cond = al);
   void vrintz(const DwVfpRegister dst, const DwVfpRegister src,
