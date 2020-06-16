@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "66a7d971_1921e1fa",
+        "filename": "include/cppgc/internal/caged-heap-local-data.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-16T11:22:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2b8e6df3_6d9133f8",
+      "range": {
+        "startLine": 36,
+        "startChar": 26,
+        "endLine": 36,
+        "endChar": 39
+      },
+      "revId": "3a1aa43cd1edd52a39f13eb271ff0281686e14ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d14cb996_0f813a60",
         "filename": "include/cppgc/internal/caged-heap-local-data.h",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "3a1aa43cd1edd52a39f13eb271ff0281686e14ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "776ecb9b_353f71cd",
+        "filename": "include/cppgc/internal/caged-heap-local-data.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-16T11:22:39Z",
+      "side": 1,
+      "message": "Ack, will try that",
+      "parentUuid": "d14cb996_0f813a60",
+      "range": {
+        "startLine": 53,
+        "startChar": 18,
+        "endLine": 53,
+        "endChar": 34
+      },
+      "revId": "3a1aa43cd1edd52a39f13eb271ff0281686e14ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -83,6 +131,30 @@
       "side": 1,
       "message": "Actually, why do we need DiscardSystemPages() at all below? We didn\u0027t touch the space in the allocator, so it will (a) not be mapped in, and (b) come in as zeroes, no?",
       "parentUuid": "cd82e0d6_1b3ab4cd",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 12
+      },
+      "revId": "3a1aa43cd1edd52a39f13eb271ff0281686e14ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "966c6bc4_c8fe665b",
+        "filename": "src/heap/cppgc/caged-heap-local-data.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-16T11:22:39Z",
+      "side": 1,
+      "message": "We commit the space when creating a caged heap (in CagedHeap\u0027s ctor). The table is reset every time at the end of marking (to mark the whole space as old).\n\nThe problem with madvise(MADV_FREE) is that we potentially perform the double job of zeroing out some of the pages. With MADV_DONTNEED we can faster reduce memory footprint and eliminate the memset. I\u0027m not sure how we can nicely extend the PageAllocator API to support it.",
+      "parentUuid": "afd59114_4b3b7c42",
       "range": {
         "startLine": 24,
         "startChar": 5,
@@ -142,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "328e50e2_f4a96eb2",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-16T11:22:39Z",
+      "side": 1,
+      "message": "Initially I used this approach (4K aligned starts of pages) in Blink. For new Oilpan that would mean that we would waste 2K for each Oilpan page. I was not sure if this is negligible and decided to put extra code here. This is a slow path of allocation, so I assumed it\u0027s fine to have it here. Do you think we can ignore 2K waste and favour code simplicity?",
+      "parentUuid": "400a164e_a5a421da",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "3a1aa43cd1edd52a39f13eb271ff0281686e14ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "834005d3_54420073",
         "filename": "src/heap/cppgc/object-allocator.cc",
         "patchSetId": 6
@@ -162,6 +258,30 @@
       "revId": "3a1aa43cd1edd52a39f13eb271ff0281686e14ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66ac1d82_81d33a1a",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-16T11:22:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "834005d3_54420073",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 79
+      },
+      "revId": "3a1aa43cd1edd52a39f13eb271ff0281686e14ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
