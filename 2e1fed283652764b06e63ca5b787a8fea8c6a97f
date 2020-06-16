@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f89d55c3_c78211a7",
+        "filename": "src/objects/transitions.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-16T14:33:41Z",
+      "side": 1,
+      "message": "To keep it the same as before, it should be a CHECK_EQ here. It should be a DCHECK in my opinion since GetSimpleTransition only returns non null for kWeakRef (https://cs.chromium.org/chromium/src/v8/src/objects/transitions.cc?l\u003d14\u0026rcl\u003d9912e35d594bf00cd78697889beff6b238ebe66d)",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 81,
+        "endChar": 15
+      },
+      "revId": "2e1fed283652764b06e63ca5b787a8fea8c6a97f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
