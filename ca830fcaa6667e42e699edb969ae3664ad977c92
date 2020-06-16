@@ -56,6 +56,30 @@
       "revId": "ca830fcaa6667e42e699edb969ae3664ad977c92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98e3f275_89d171f3",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-16T07:20:00Z",
+      "side": 1,
+      "message": "Intrinsics in parser-speak are these https://source.chromium.org/chromium/chromium/src/+/master:v8/src/objects/contexts.h;l\u003d41;drc\u003d151d835e9f1cdd57ca46e372bf127f74316dd4c8?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F functions stored on the native context. The fuzzers don\u0027t use them, so the comment afaik is correct.",
+      "parentUuid": "1dec98d4_f1ac2976",
+      "range": {
+        "startLine": 360,
+        "startChar": 38,
+        "endLine": 360,
+        "endChar": 67
+      },
+      "revId": "ca830fcaa6667e42e699edb969ae3664ad977c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
