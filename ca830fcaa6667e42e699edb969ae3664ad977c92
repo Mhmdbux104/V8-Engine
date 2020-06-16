@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5ce24c8e_504d04a8",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-16T07:01:41Z",
+      "side": 1,
+      "message": "Don\u0027t you want \u0027fuzzing -\u003e allow_natives_syntax\u0027?",
+      "revId": "ca830fcaa6667e42e699edb969ae3664ad977c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db244e2e_1828efb6",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 4
@@ -13,6 +30,29 @@
       "writtenOn": "2020-06-16T05:27:08Z",
       "side": 1,
       "message": "nit: permissive :)",
+      "revId": "ca830fcaa6667e42e699edb969ae3664ad977c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dec98d4_f1ac2976",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-16T07:01:41Z",
+      "side": 1,
+      "message": "This doesn\u0027t sound right.",
+      "range": {
+        "startLine": 360,
+        "startChar": 38,
+        "endLine": 360,
+        "endChar": 67
+      },
       "revId": "ca830fcaa6667e42e699edb969ae3664ad977c92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
