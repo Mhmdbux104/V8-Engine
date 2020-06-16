@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "2b8e6df3_6d9133f8",
+        "filename": "include/cppgc/internal/caged-heap-local-data.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-16T10:55:08Z",
+      "side": 1,
+      "message": "Can we have a static_assert for the table size as documentation?",
+      "range": {
+        "startLine": 36,
+        "startChar": 26,
+        "endLine": 36,
+        "endChar": 39
+      },
+      "revId": "3a1aa43cd1edd52a39f13eb271ff0281686e14ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d14cb996_0f813a60",
+        "filename": "include/cppgc/internal/caged-heap-local-data.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-16T10:55:08Z",
+      "side": 1,
+      "message": "nit: Personally, I\u0027d put the remembered set into HeapBase and just have a pointer/ref here. The barrier slow path needs one more deref but the details of the remembered set don\u0027t really belong here.",
+      "range": {
+        "startLine": 53,
+        "startChar": 18,
+        "endLine": 53,
+        "endChar": 34
+      },
+      "revId": "3a1aa43cd1edd52a39f13eb271ff0281686e14ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd82e0d6_1b3ab4cd",
+        "filename": "src/heap/cppgc/caged-heap-local-data.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-16T10:55:08Z",
+      "side": 1,
+      "message": "I think this TODO needs to go. We should use the PageAllocator API because that\u0027s consistently supported across all platforms. If we need something more then this should be added to PageAllocator and then forwarded to PA and/or libplatform in V8.",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 12
+      },
+      "revId": "3a1aa43cd1edd52a39f13eb271ff0281686e14ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb92bc2b_26a17dca",
         "filename": "src/heap/cppgc/object-allocator.cc",
         "patchSetId": 6
@@ -13,6 +82,30 @@
       "writtenOn": "2020-06-16T10:23:41Z",
       "side": 1,
       "message": "Nit: the style guide recommends to use enums to improve the readability of the call site.\n\nI don\u0027t think we need to distinguish whether we are creating a fresh page or not here.\n\nInstead we can make use of the property that |start| and |size| are guaranteed to be 4KB aligned for a new page. (It would be good to assert that).\n\nSo this function could unconditionally mark [RoundUp(start), RoundDown(start + size)] as kYoung. And then mark the boundaries as kUnknown only if start and start + size are not 4KB aligned.\n\nAs a bonus: it also removes unnecessary kUnknown for existing LABs that are 4KB aligned.",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "3a1aa43cd1edd52a39f13eb271ff0281686e14ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "400a164e_a5a421da",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-16T10:55:08Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "fb92bc2b_26a17dca",
       "range": {
         "startLine": 28,
         "startChar": 22,
