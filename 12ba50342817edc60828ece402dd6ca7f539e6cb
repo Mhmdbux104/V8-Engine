@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2ecffc0f_d1c272ea",
+        "filename": "test/inspector/debugger/wasm-breakpoint-reset-on-debugger-restart.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-06-16T05:14:56Z",
+      "side": 1,
+      "message": "Makes sense; some tests do not use the functionality in wasm-inspector-test (yet), so I kept it separate. However, as more and more common functions are taken out they will eventually all use it; so I have imported wasm-module-builder.js in wasm-inspector-test.js as suggested.",
+      "parentUuid": "f016c1ed_6ae4202a",
+      "revId": "12ba50342817edc60828ece402dd6ca7f539e6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "284351e6_6f5e480f",
         "filename": "test/inspector/debugger/wasm-remove-breakpoint-expected.txt",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "12ba50342817edc60828ece402dd6ca7f539e6cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39186fe2_896cd219",
+        "filename": "test/inspector/debugger/wasm-remove-breakpoint-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-06-16T05:14:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "284351e6_6f5e480f",
+      "revId": "12ba50342817edc60828ece402dd6ca7f539e6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "12ba50342817edc60828ece402dd6ca7f539e6cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f4660c8_950d9752",
+        "filename": "test/inspector/debugger/wasm-reset-context-group.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-06-16T05:14:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c1d0b70_4ec94073",
+      "range": {
+        "startLine": 39,
+        "startChar": 75,
+        "endLine": 39,
+        "endChar": 83
+      },
+      "revId": "12ba50342817edc60828ece402dd6ca7f539e6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
