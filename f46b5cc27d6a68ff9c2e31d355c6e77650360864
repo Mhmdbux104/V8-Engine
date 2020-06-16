@@ -16,6 +16,24 @@
       "revId": "f46b5cc27d6a68ff9c2e31d355c6e77650360864",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b7687e0_163c58c2",
+        "filename": "src/compiler/js-generic-lowering.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-06-16T12:33:00Z",
+      "side": 1,
+      "message": "Yeah, let\u0027s do it. \"Stubs\" are all builtins these days. Let\u0027s eliminate an unnecessary word.",
+      "parentUuid": "94e852b2_5f1c7569",
+      "revId": "f46b5cc27d6a68ff9c2e31d355c6e77650360864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
