@@ -4,6 +4,7 @@ mlippautz@chromium.org
 ulan@chromium.org
 verwaest@chromium.org
 yangguo@chromium.org
+cbruni@chromium.org
 
 per-file *DEPS=file:../COMMON_OWNERS
 per-file v8-internal.h=file:../COMMON_OWNERS
