@@ -123,53 +123,28 @@ void JSGenericLowering::ReplaceUnaryOpWithBuiltinCall(
     Builtins::Name builtin_with_feedback) {
   DCHECK(node->opcode() == IrOpcode::kJSBitwiseNot ||
          node->opcode() == IrOpcode::kJSDecrement ||
+         node->opcode() == IrOpcode::kJSIncrement ||
          node->opcode() == IrOpcode::kJSNegate);
   const FeedbackParameter& p = FeedbackParameterOf(node->op());
   CallDescriptor::Flags flags = FrameStateFlagForCall(node);
   if (CollectFeedbackInGenericLowering() && p.feedback().IsValid()) {
     Callable callable = Builtins::CallableFor(isolate(), builtin_with_feedback);
-    Node* feedback_vector = jsgraph()->HeapConstant(p.feedback().vector);
     Node* slot = jsgraph()->UintPtrConstant(p.feedback().slot.ToInt());
     const CallInterfaceDescriptor& descriptor = callable.descriptor();
     auto call_descriptor = Linkage::GetStubCallDescriptor(
         zone(), descriptor, descriptor.GetStackParameterCount(), flags,
         node->op()->properties());
     Node* stub_code = jsgraph()->HeapConstant(callable.code());
-    node->InsertInput(zone(), 0, stub_code);
-    node->InsertInput(zone(), 2, slot);
-    node->InsertInput(zone(), 3, feedback_vector);
-    NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
-  } else {
-    Callable callable =
-        Builtins::CallableFor(isolate(), builtin_without_feedback);
-    ReplaceWithStubCall(node, callable, flags);
-  }
-}
-
-void JSGenericLowering::ReplaceUnaryOpWithBuiltinCall1(
-    Node* node, Builtins::Name builtin_without_feedback,
-    Builtins::Name builtin_with_feedback) {
-  DCHECK(node->opcode() == IrOpcode::kJSIncrement);
-  const FeedbackParameter& p = FeedbackParameterOf(node->op());
-  CallDescriptor::Flags flags = FrameStateFlagForCall(node);
-  if (CollectFeedbackInGenericLowering() && p.feedback().IsValid()) {
-    Callable callable = Builtins::CallableFor(isolate(), builtin_with_feedback);
-    Node* slot = jsgraph()->UintPtrConstant(p.feedback().slot.ToInt());
-    const CallInterfaceDescriptor& descriptor = callable.descriptor();
-    auto call_descriptor = Linkage::GetStubCallDescriptor(
-        zone(), descriptor, descriptor.GetStackParameterCount(), flags,
-        node->op()->properties());
-    Node* stub_code = jsgraph()->HeapConstant(callable.code());
-    STATIC_ASSERT(JSIncrementNode::ValueInput() == 0);
-    STATIC_ASSERT(JSIncrementNode::FeedbackVectorInput() == 1);
-    STATIC_ASSERT(JSIncrementNode::InputCount() == 2);
+    STATIC_ASSERT(JSUnaryOpNode::ValueInput() == 0);
+    STATIC_ASSERT(JSUnaryOpNode::FeedbackVectorInput() == 1);
+    STATIC_ASSERT(JSUnaryOpNode::InputCount() == 2);
     node->InsertInput(zone(), 0, stub_code);
     node->InsertInput(zone(), 2, slot);
     NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
   } else {
     Callable callable =
         Builtins::CallableFor(isolate(), builtin_without_feedback);
-    node->RemoveInput(JSIncrementNode::FeedbackVectorInput());
+    node->RemoveInput(JSUnaryOpNode::FeedbackVectorInput());
     ReplaceWithStubCall(node, callable, flags);
   }
 }
@@ -181,16 +156,9 @@ void JSGenericLowering::ReplaceUnaryOpWithBuiltinCall1(
   }
 DEF_UNARY_LOWERING(BitwiseNot)
 DEF_UNARY_LOWERING(Decrement)
+DEF_UNARY_LOWERING(Increment)
 DEF_UNARY_LOWERING(Negate)
 #undef DEF_UNARY_LOWERING
-
-#define DEF_UNARY_LOWERING1(Name)                                     \
-  void JSGenericLowering::LowerJS##Name(Node* node) {                 \
-    ReplaceUnaryOpWithBuiltinCall1(node, Builtins::k##Name,           \
-                                   Builtins::k##Name##_WithFeedback); \
-  }
-DEF_UNARY_LOWERING1(Increment)
-#undef DEF_UNARY_LOWERING1
 
 void JSGenericLowering::ReplaceBinaryOrCompareOpWithBuiltinCall(
     Node* node, Builtins::Name builtin_without_feedback,

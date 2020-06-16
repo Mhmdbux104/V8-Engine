@@ -205,7 +205,6 @@ class BytecodeGraphBuilder {
     BuildCall(receiver_mode, args.begin(), args.size(), slot_id);
   }
   void BuildUnaryOp(const Operator* op);
-  void BuildUnaryOp1(const Operator* op);
   void BuildBinaryOp(const Operator* op);
   void BuildBinaryOpWithImmediate(const Operator* op);
   void BuildCompareOp(const Operator* op);
@@ -2772,27 +2771,6 @@ void BytecodeGraphBuilder::BuildUnaryOp(const Operator* op) {
     node = lowering.value();
   } else {
     DCHECK(!lowering.Changed());
-    node = NewNode(op, operand);
-  }
-
-  environment()->BindAccumulator(node, Environment::kAttachFrameState);
-}
-
-void BytecodeGraphBuilder::BuildUnaryOp1(const Operator* op) {
-  PrepareEagerCheckpoint();
-  Node* operand = environment()->LookupAccumulator();
-
-  FeedbackSlot slot =
-      bytecode_iterator().GetSlotOperand(kUnaryOperationHintIndex);
-  JSTypeHintLowering::LoweringResult lowering =
-      TryBuildSimplifiedUnaryOp(op, operand, slot);
-  if (lowering.IsExit()) return;
-
-  Node* node = nullptr;
-  if (lowering.IsSideEffectFree()) {
-    node = lowering.value();
-  } else {
-    DCHECK(!lowering.Changed());
     node = NewNode(op, operand, feedback_vector_node());
   }
 
@@ -2875,7 +2853,7 @@ void BytecodeGraphBuilder::VisitDec() {
 void BytecodeGraphBuilder::VisitInc() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kUnaryOperationHintIndex));
-  BuildUnaryOp1(javascript()->Increment(feedback));
+  BuildUnaryOp(javascript()->Increment(feedback));
 }
 
 void BytecodeGraphBuilder::VisitNegate() {
