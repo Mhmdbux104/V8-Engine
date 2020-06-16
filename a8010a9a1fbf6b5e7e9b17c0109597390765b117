@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b4514ce_33a85030",
+        "filename": "test/mjsunit/modules-import-meta-turbo.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-16T12:06:28Z",
+      "side": 1,
+      "message": "Please add a test bar() \u003d\u003d\u003d import.meta here.",
+      "revId": "a8010a9a1fbf6b5e7e9b17c0109597390765b117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
