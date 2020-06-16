@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "afd59114_4b3b7c42",
+        "filename": "src/heap/cppgc/caged-heap-local-data.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-16T10:57:41Z",
+      "side": 1,
+      "message": "Actually, why do we need DiscardSystemPages() at all below? We didn\u0027t touch the space in the allocator, so it will (a) not be mapped in, and (b) come in as zeroes, no?",
+      "parentUuid": "cd82e0d6_1b3ab4cd",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 12
+      },
+      "revId": "3a1aa43cd1edd52a39f13eb271ff0281686e14ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb92bc2b_26a17dca",
         "filename": "src/heap/cppgc/object-allocator.cc",
         "patchSetId": 6
