@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ae17935_d0a52557",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-16T12:21:37Z",
+      "side": 1,
+      "message": "This will get nicer in the follow-up CL.",
+      "revId": "571836da10cc5be148debb8c5795a81d567406e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
