@@ -137,6 +137,30 @@
     },
     {
       "key": {
+        "uuid": "5f2dcc1f_ab8efaf6",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 4100,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-16T19:48:48Z",
+      "side": 1,
+      "message": "Yes, you will probably get one more conflict on this one as the CL here will be faster: https://chromium-review.googlesource.com/c/v8/v8/+/2245610",
+      "parentUuid": "18c55b1b_9322add8",
+      "range": {
+        "startLine": 4100,
+        "startChar": 8,
+        "endLine": 4100,
+        "endChar": 18
+      },
+      "revId": "0fbcf0d64f42e6fdc3c0cfae8461343db3124dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "802f71e3_976d3893",
         "filename": "BUILD.gn",
         "patchSetId": 1

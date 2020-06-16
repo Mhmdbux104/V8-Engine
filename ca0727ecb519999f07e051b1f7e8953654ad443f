@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a363ba8f_200382fb",
+        "filename": "src/heap/cppgc/marking-visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-16T19:48:48Z",
+      "side": 1,
+      "message": "Can we just inherit from heap::base::StackVisitor below and remove this using directive?",
+      "range": {
+        "startLine": 24,
+        "startChar": 18,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "ca0727ecb519999f07e051b1f7e8953654ad443f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
