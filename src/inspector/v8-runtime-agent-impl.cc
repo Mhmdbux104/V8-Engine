@@ -140,7 +140,7 @@ void innerCallFunctionOn(
   if (userGesture) scope.pretendUserGesture();
 
   // Temporarily enable allow evals for inspector.
-  scope.allowCodeGenerationFromStrings();
+  // scope.allowCodeGenerationFromStrings();
 
   v8::MaybeLocal<v8::Value> maybeFunctionValue;
   v8::Local<v8::Script> functionScript;
@@ -263,7 +263,7 @@ void V8RuntimeAgentImpl::evaluate(
   const bool replMode = maybeReplMode.fromMaybe(false);
 
   // Temporarily enable allow evals for inspector.
-  scope.allowCodeGenerationFromStrings();
+  // scope.allowCodeGenerationFromStrings();
   v8::MaybeLocal<v8::Value> maybeResultValue;
   {
     V8InspectorImpl::EvaluateScope evaluateScope(scope);
