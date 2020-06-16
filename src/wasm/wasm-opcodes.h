@@ -646,48 +646,49 @@ bool IsJSCompatibleSignature(const FunctionSig* sig, const WasmFeatures&);
   FOREACH_GC_OPCODE(V)
 
 // All signatures.
-#define FOREACH_SIGNATURE(V)                        \
-  FOREACH_SIMD_SIGNATURE(V)                         \
-  V(v_v, kWasmStmt)                                 \
-  V(i_ii, kWasmI32, kWasmI32, kWasmI32)             \
-  V(i_i, kWasmI32, kWasmI32)                        \
-  V(i_v, kWasmI32)                                  \
-  V(i_ff, kWasmI32, kWasmF32, kWasmF32)             \
-  V(i_f, kWasmI32, kWasmF32)                        \
-  V(i_dd, kWasmI32, kWasmF64, kWasmF64)             \
-  V(i_d, kWasmI32, kWasmF64)                        \
-  V(i_l, kWasmI32, kWasmI64)                        \
-  V(l_ll, kWasmI64, kWasmI64, kWasmI64)             \
-  V(i_ll, kWasmI32, kWasmI64, kWasmI64)             \
-  V(l_l, kWasmI64, kWasmI64)                        \
-  V(l_i, kWasmI64, kWasmI32)                        \
-  V(l_f, kWasmI64, kWasmF32)                        \
-  V(l_d, kWasmI64, kWasmF64)                        \
-  V(f_ff, kWasmF32, kWasmF32, kWasmF32)             \
-  V(f_f, kWasmF32, kWasmF32)                        \
-  V(f_d, kWasmF32, kWasmF64)                        \
-  V(f_i, kWasmF32, kWasmI32)                        \
-  V(f_l, kWasmF32, kWasmI64)                        \
-  V(d_dd, kWasmF64, kWasmF64, kWasmF64)             \
-  V(d_d, kWasmF64, kWasmF64)                        \
-  V(d_f, kWasmF64, kWasmF32)                        \
-  V(d_i, kWasmF64, kWasmI32)                        \
-  V(d_l, kWasmF64, kWasmI64)                        \
-  V(v_ii, kWasmStmt, kWasmI32, kWasmI32)            \
-  V(v_id, kWasmStmt, kWasmI32, kWasmF64)            \
-  V(d_id, kWasmF64, kWasmI32, kWasmF64)             \
-  V(v_if, kWasmStmt, kWasmI32, kWasmF32)            \
-  V(f_if, kWasmF32, kWasmI32, kWasmF32)             \
-  V(v_il, kWasmStmt, kWasmI32, kWasmI64)            \
-  V(l_il, kWasmI64, kWasmI32, kWasmI64)             \
-  V(v_iii, kWasmStmt, kWasmI32, kWasmI32, kWasmI32) \
-  V(i_iii, kWasmI32, kWasmI32, kWasmI32, kWasmI32)  \
-  V(l_ill, kWasmI64, kWasmI32, kWasmI64, kWasmI64)  \
-  V(i_iil, kWasmI32, kWasmI32, kWasmI32, kWasmI64)  \
-  V(i_ill, kWasmI32, kWasmI32, kWasmI64, kWasmI64)  \
-  V(i_r, kWasmI32, kWasmExternRef)                  \
-  V(i_ai, kWasmI32, kWasmFuncRef, kWasmI32)         \
-  V(i_rr, kWasmI32, kWasmEqRef, kWasmEqRef)
+#define FOREACH_SIGNATURE(V)                            \
+  FOREACH_SIMD_SIGNATURE(V)                             \
+  V(v_v, kWasmStmt)                                     \
+  V(i_ii, kWasmI32, kWasmI32, kWasmI32)                 \
+  V(i_i, kWasmI32, kWasmI32)                            \
+  V(i_v, kWasmI32)                                      \
+  V(i_ff, kWasmI32, kWasmF32, kWasmF32)                 \
+  V(i_f, kWasmI32, kWasmF32)                            \
+  V(i_dd, kWasmI32, kWasmF64, kWasmF64)                 \
+  V(i_d, kWasmI32, kWasmF64)                            \
+  V(i_l, kWasmI32, kWasmI64)                            \
+  V(l_ll, kWasmI64, kWasmI64, kWasmI64)                 \
+  V(i_ll, kWasmI32, kWasmI64, kWasmI64)                 \
+  V(l_l, kWasmI64, kWasmI64)                            \
+  V(l_i, kWasmI64, kWasmI32)                            \
+  V(l_f, kWasmI64, kWasmF32)                            \
+  V(l_d, kWasmI64, kWasmF64)                            \
+  V(f_ff, kWasmF32, kWasmF32, kWasmF32)                 \
+  V(f_f, kWasmF32, kWasmF32)                            \
+  V(f_d, kWasmF32, kWasmF64)                            \
+  V(f_i, kWasmF32, kWasmI32)                            \
+  V(f_l, kWasmF32, kWasmI64)                            \
+  V(d_dd, kWasmF64, kWasmF64, kWasmF64)                 \
+  V(d_d, kWasmF64, kWasmF64)                            \
+  V(d_f, kWasmF64, kWasmF32)                            \
+  V(d_i, kWasmF64, kWasmI32)                            \
+  V(d_l, kWasmF64, kWasmI64)                            \
+  V(v_ii, kWasmStmt, kWasmI32, kWasmI32)                \
+  V(v_id, kWasmStmt, kWasmI32, kWasmF64)                \
+  V(d_id, kWasmF64, kWasmI32, kWasmF64)                 \
+  V(v_if, kWasmStmt, kWasmI32, kWasmF32)                \
+  V(f_if, kWasmF32, kWasmI32, kWasmF32)                 \
+  V(v_il, kWasmStmt, kWasmI32, kWasmI64)                \
+  V(l_il, kWasmI64, kWasmI32, kWasmI64)                 \
+  V(v_iii, kWasmStmt, kWasmI32, kWasmI32, kWasmI32)     \
+  V(i_iii, kWasmI32, kWasmI32, kWasmI32, kWasmI32)      \
+  V(l_ill, kWasmI64, kWasmI32, kWasmI64, kWasmI64)      \
+  V(i_iil, kWasmI32, kWasmI32, kWasmI32, kWasmI64)      \
+  V(i_ill, kWasmI32, kWasmI32, kWasmI64, kWasmI64)      \
+  V(i_r, kWasmI32, kWasmExternRef)                      \
+  V(i_ai, kWasmI32, kWasmFuncRef, kWasmI32)             \
+  V(i_rr, kWasmI32, ValueType::Ref(kHeapEq, kNullable), \
+    ValueType::Ref(kHeapEq, kNullable))
 
 #define FOREACH_SIMD_SIGNATURE(V)          \
   V(s_s, kWasmS128, kWasmS128)             \
