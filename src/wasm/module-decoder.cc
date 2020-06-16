@@ -123,7 +123,7 @@ ValueType TypeOf(const WasmModule* module, const WasmInitExpr& expr) {
     case WasmInitExpr::kF64Const:
       return kWasmF64;
     case WasmInitExpr::kRefFuncConst:
-      return kWasmFuncRef;
+      return ValueType::Ref(kHeapFunc, kNonNullable);
     case WasmInitExpr::kRefNullConst:
       // It is not possible to retrieve the full {ValueType} of a {WasmInitExpr}
       // of kind {kRefNullConst}. As WasmInitExpr of kind {krefNullConst} is
@@ -1708,7 +1708,7 @@ class ModuleDecoderImpl : public Decoder {
 
     // The type check of ref.null is special, and already done above.
     if (expected != kWasmStmt && opcode != kExprRefNull &&
-        TypeOf(module, expr) != expected) {
+        !IsSubtypeOf(TypeOf(module, expr), expected, module_.get())) {
       errorf(pos, "type error in init expression, expected %s, got %s",
              expected.type_name().c_str(),
              TypeOf(module, expr).type_name().c_str());
@@ -1772,7 +1772,7 @@ class ModuleDecoderImpl : public Decoder {
   enum DeferIndexCheckMode { kNoCheck, kDeferCheck };
 
   void defer_index_check(ValueType type) {
-    if (type.has_immediate()) {
+    if (type.HasIndex()) {
       deferred_check_type_index_.emplace(type.ref_index(), pc_offset());
     }
   }

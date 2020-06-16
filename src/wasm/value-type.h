@@ -32,23 +32,27 @@ class Simd128;
 // Some of these types are from proposals that are not standardized yet:
 // - "ref" types per https://github.com/WebAssembly/function-references
 // - "optref"/"eqref" per https://github.com/WebAssembly/gc
-#define FOREACH_VALUE_TYPE(V)                                                \
-  V(Stmt, -1, Void, None, 'v', "<stmt>")                                     \
-  V(I32, 2, I32, Int32, 'i', "i32")                                          \
-  V(I64, 3, I64, Int64, 'l', "i64")                                          \
-  V(F32, 2, F32, Float32, 'f', "f32")                                        \
-  V(F64, 3, F64, Float64, 'd', "f64")                                        \
-  V(S128, 4, S128, Simd128, 's', "s128")                                     \
-  V(I8, 0, I8, Int8, 'b', "i8")                                              \
-  V(I16, 1, I16, Int16, 'h', "i16")                                          \
-  V(ExternRef, kSystemPointerSizeLog2, ExternRef, TaggedPointer, 'r',        \
-    "externref")                                                             \
-  V(FuncRef, kSystemPointerSizeLog2, FuncRef, TaggedPointer, 'a', "funcref") \
-  V(ExnRef, kSystemPointerSizeLog2, ExnRef, TaggedPointer, 'e', "exnref")    \
-  V(Ref, kSystemPointerSizeLog2, Ref, TaggedPointer, '*', "ref")             \
-  V(OptRef, kSystemPointerSizeLog2, OptRef, TaggedPointer, 'o', "optref")    \
-  V(EqRef, kSystemPointerSizeLog2, EqRef, TaggedPointer, 'q', "eqref")       \
+#define FOREACH_VALUE_TYPE(V)                                               \
+  V(Stmt, -1, Void, None, 'v', "<stmt>")                                    \
+  V(I32, 2, I32, Int32, 'i', "i32")                                         \
+  V(I64, 3, I64, Int64, 'l', "i64")                                         \
+  V(F32, 2, F32, Float32, 'f', "f32")                                       \
+  V(F64, 3, F64, Float64, 'd', "f64")                                       \
+  V(S128, 4, S128, Simd128, 's', "s128")                                    \
+  V(I8, 0, I8, Int8, 'b', "i8")                                             \
+  V(I16, 1, I16, Int16, 'h', "i16")                                         \
+  V(Rtt, kSystemPointerSizeLog2, Rtt, TaggedPointer, 't', "rtt")            \
+  V(Ref, kSystemPointerSizeLog2, Ref, TaggedPointer, 'r', "ref")            \
+  V(OptRef, kSystemPointerSizeLog2, OptRef, TaggedPointer, 'n', "ref null") \
   V(Bottom, -1, Void, None, '*', "<bot>")
+
+enum HeapType : uint32_t {
+  kHeapFunc = kV8MaxWasmTypes,
+  kHeapExtern,
+  kHeapEq,
+  kHeapExn
+};
+enum Nullability : bool { kNonNullable, kNullable };
 
 class ValueType {
  public:
@@ -58,31 +62,73 @@ class ValueType {
 #undef DEF_ENUM
   };
 
-  constexpr bool has_immediate() const {
-    return kind() == kRef || kind() == kOptRef;
+  constexpr bool IsNumeric() const { return kI32 <= kind() && kind() <= kS128; }
+  constexpr bool IsReferenceType() const {
+    return kind() == kRef || kind() == kOptRef || kind() == kRtt;
   }
 
-  constexpr ValueType() : bit_field_(KindField::encode(kStmt)) {}
-  explicit constexpr ValueType(Kind kind)
-      : bit_field_(KindField::encode(kind)) {
-#if V8_HAS_CXX14_CONSTEXPR
-    DCHECK(!has_immediate());
-#endif
+  constexpr bool IsPacked() const { return kind() == kI8 || kind() == kI16; }
+
+  constexpr bool IsNullable() const { return kind() == kOptRef; }
+
+  constexpr bool IsReferenceTo(HeapType htype) const {
+    return (kind() == kRef || kind() == kOptRef) && heap_type() == htype;
   }
-  constexpr ValueType(Kind kind, uint32_t ref_index)
-      : bit_field_(KindField::encode(kind) | RefIndexField::encode(ref_index)) {
+
+  constexpr ValueType Unpack() const {
+    return IsPacked() ? Primitive(kI32) : *this;
+  }
+
+  constexpr bool HasIndex() const {
+    return IsReferenceType() && heap_type() < kV8MaxWasmTypes;
+  }
+  constexpr bool HasHeapType() const { return IsReferenceType(); }
+  constexpr bool HasDepth() const { return kind() == kRtt; }
+
+  constexpr ValueType() : bit_field_(KindField::encode(kStmt)) {}
+  static constexpr ValueType Primitive(Kind kind) {
 #if V8_HAS_CXX14_CONSTEXPR
-    DCHECK(has_immediate());
+    DCHECK(kind == kBottom || kind <= kI16);
 #endif
+    return ValueType(KindField::encode(kind));
+  }
+  static constexpr ValueType Ref(HeapType heap_type, Nullability nullability) {
+    return ValueType(KindField::encode(nullability ? kOptRef : kRef) |
+                     HeapTypeField::encode(heap_type));
+  }
+
+  static constexpr ValueType Rtt(HeapType heap_type,
+                                 uint8_t inheritance_depth) {
+    return ValueType(KindField::encode(kRtt) |
+                     HeapTypeField::encode(heap_type) |
+                     DepthField::encode(inheritance_depth));
+  }
+
+  static constexpr ValueType Raw(uint32_t bit_field) {
+    return ValueType(bit_field);
   }
 
   constexpr Kind kind() const { return KindField::decode(bit_field_); }
+  constexpr HeapType heap_type() const {
+#if V8_HAS_CXX14_CONSTEXPR
+    DCHECK(IsReferenceType());
+#endif
+    return HeapTypeField::decode(bit_field_);
+  }
+  constexpr uint8_t depth() const {
+#if V8_HAS_CXX14_CONSTEXPR
+    DCHECK(HasDepth());
+#endif
+    return DepthField::decode(bit_field_);
+  }
   constexpr uint32_t ref_index() const {
 #if V8_HAS_CXX14_CONSTEXPR
-    DCHECK(has_immediate());
+    DCHECK(HasIndex());
 #endif
-    return RefIndexField::decode(bit_field_);
+    return static_cast<uint32_t>(heap_type());
   }
+
+  constexpr uint32_t raw_bit_field() const { return bit_field_; }
 
   constexpr int element_size_log2() const {
 #if V8_HAS_CXX14_CONSTEXPR
@@ -108,30 +154,6 @@ class ValueType {
     return bit_field_ != other.bit_field_;
   }
 
-
-  constexpr bool IsReferenceType() const {
-    return kExternRef <= kind() && kind() <= kEqRef;
-  }
-
-  constexpr bool IsNullable() const {
-    return kind() == kExternRef || kind() == kFuncRef || kind() == kExnRef ||
-           kind() == kOptRef;
-  }
-
-  constexpr ValueTypeCode value_type_code() const {
-#if V8_HAS_CXX14_CONSTEXPR
-    DCHECK_NE(kBottom, kind());
-#endif
-
-    constexpr ValueTypeCode kValueTypeCode[] = {
-#define TYPE_CODE(kind, log2Size, code, ...) kLocal##code,
-        FOREACH_VALUE_TYPE(TYPE_CODE)
-#undef TYPE_CODE
-    };
-
-    return kValueTypeCode[kind()];
-  }
-
   constexpr MachineType machine_type() const {
 #if V8_HAS_CXX14_CONSTEXPR
     DCHECK_NE(kBottom, kind());
@@ -151,22 +173,60 @@ class ValueType {
     return machine_type().representation();
   }
 
+  constexpr ValueTypeCode value_type_code() const {
+#if V8_HAS_CXX14_CONSTEXPR
+    DCHECK_NE(kBottom, kind());
+#endif
+    switch (kind()) {
+      case kOptRef:
+        switch (heap_type()) {
+          case kHeapFunc:
+            return kLocalFuncRef;
+          case kHeapExtern:
+            return kLocalExternRef;
+          case kHeapEq:
+            return kLocalEqRef;
+          case kHeapExn:
+            return kLocalExnRef;
+          default:
+            return kLocalIndexedRef;
+        }
+      case kRef:
+        switch (heap_type()) {
+          case kHeapFunc:
+            return kLocalFuncStrictRef;
+          case kHeapExtern:
+            return kLocalExternStrictRef;
+          case kHeapEq:
+            return kLocalEqStrictRef;
+          case kHeapExn:
+            return kLocalExnStrictRef;
+          default:
+            return kLocalIndexedStrictRef;
+        }
+      case kStmt:
+        return kLocalVoid;
+      default:
+        return static_cast<ValueTypeCode>(kLocalI32 - (kind() - kI32));
+    }
+  }
+
   static ValueType For(MachineType type) {
     switch (type.representation()) {
       case MachineRepresentation::kWord8:
       case MachineRepresentation::kWord16:
       case MachineRepresentation::kWord32:
-        return ValueType(kI32);
+        return Primitive(kI32);
       case MachineRepresentation::kWord64:
-        return ValueType(kI64);
+        return Primitive(kI64);
       case MachineRepresentation::kFloat32:
-        return ValueType(kF32);
+        return Primitive(kF32);
       case MachineRepresentation::kFloat64:
-        return ValueType(kF64);
+        return Primitive(kF64);
       case MachineRepresentation::kTaggedPointer:
-        return ValueType(kExternRef);
+        return Ref(kHeapExtern, kNullable);
       case MachineRepresentation::kSimd128:
-        return ValueType(kS128);
+        return Primitive(kS128);
       default:
         UNREACHABLE();
     }
@@ -183,25 +243,57 @@ class ValueType {
   }
 
   const std::string type_name() const {
-    constexpr const char* kTypeName[] = {
-#define TYPE_NAME(kind, log2Size, code, machineType, shortName, typeName, ...) \
-  typeName,
-        FOREACH_VALUE_TYPE(TYPE_NAME)
-#undef TYPE_NAME
-    };
-
-    return std::string(kTypeName[kind()]);
-  }
-
-  constexpr bool IsPacked() const { return kind() == kI8 || kind() == kI16; }
-
-  constexpr ValueType Unpack() const {
-    return IsPacked() ? ValueType(kI32) : *this;
+    switch (kind()) {
+      case kRef:
+        return std::string("(ref ") + heap_name() + ")";
+      case kOptRef:
+        if (heap_type() >= kHeapFunc) {
+          // We prefer the shorthand to be backwards-compatible with previous
+          // proposals.
+          return heap_name() + "ref";
+        } else {
+          return std::string("(ref null ") + heap_name() + ")";
+        }
+      case kRtt:
+        return std::string("(rtt ") + std::to_string(depth()) + " " +
+               heap_name() + ")";
+      default:
+        return kind_name();
+    }
   }
 
  private:
-  using KindField = base::BitField<Kind, 0, 8>;
-  using RefIndexField = base::BitField<uint32_t, 8, 24>;
+  using KindField = base::BitField<Kind, 0, 5>;
+  using HeapTypeField = base::BitField<HeapType, 5, 20>;
+  using DepthField = base::BitField<uint8_t, 25, 7>;
+
+  constexpr explicit ValueType(uint32_t bit_field) : bit_field_(bit_field) {}
+
+  constexpr const char* kind_name() const {
+    constexpr const char* kTypeName[] = {
+#define KIND_NAME(kind, log2Size, code, machineType, shortName, typeName, ...) \
+  typeName,
+        FOREACH_VALUE_TYPE(KIND_NAME)
+#undef TYPE_NAME
+    };
+
+    return kTypeName[kind()];
+  }
+
+  const std::string heap_name() const {
+    switch (heap_type()) {
+      case kHeapFunc:
+        return std::string("func");
+      case kHeapExtern:
+        return std::string("extern");
+      case kHeapEq:
+        return std::string("eq");
+      case kHeapExn:
+        return std::string("exn");
+      default:
+        return std::to_string(static_cast<uint32_t>(heap_type()));
+    }
+  }
 
   uint32_t bit_field_;
 };
@@ -218,19 +310,20 @@ inline std::ostream& operator<<(std::ostream& oss, ValueType type) {
   return oss << type.type_name();
 }
 
-constexpr ValueType kWasmI32 = ValueType(ValueType::kI32);
-constexpr ValueType kWasmI64 = ValueType(ValueType::kI64);
-constexpr ValueType kWasmF32 = ValueType(ValueType::kF32);
-constexpr ValueType kWasmF64 = ValueType(ValueType::kF64);
-constexpr ValueType kWasmExternRef = ValueType(ValueType::kExternRef);
-constexpr ValueType kWasmEqRef = ValueType(ValueType::kEqRef);
-constexpr ValueType kWasmExnRef = ValueType(ValueType::kExnRef);
-constexpr ValueType kWasmFuncRef = ValueType(ValueType::kFuncRef);
-constexpr ValueType kWasmS128 = ValueType(ValueType::kS128);
-constexpr ValueType kWasmI8 = ValueType(ValueType::kI8);
-constexpr ValueType kWasmI16 = ValueType(ValueType::kI16);
-constexpr ValueType kWasmStmt = ValueType(ValueType::kStmt);
-constexpr ValueType kWasmBottom = ValueType(ValueType::kBottom);
+constexpr ValueType kWasmI32 = ValueType::Primitive(ValueType::kI32);
+constexpr ValueType kWasmI64 = ValueType::Primitive(ValueType::kI64);
+constexpr ValueType kWasmF32 = ValueType::Primitive(ValueType::kF32);
+constexpr ValueType kWasmF64 = ValueType::Primitive(ValueType::kF64);
+constexpr ValueType kWasmS128 = ValueType::Primitive(ValueType::kS128);
+constexpr ValueType kWasmI8 = ValueType::Primitive(ValueType::kI8);
+constexpr ValueType kWasmI16 = ValueType::Primitive(ValueType::kI16);
+constexpr ValueType kWasmStmt = ValueType::Primitive(ValueType::kStmt);
+constexpr ValueType kWasmBottom = ValueType::Primitive(ValueType::kBottom);
+// Established wasm shorthands:
+constexpr ValueType kWasmFuncRef = ValueType::Ref(kHeapFunc, kNullable);
+constexpr ValueType kWasmExnRef = ValueType::Ref(kHeapExn, kNullable);
+constexpr ValueType kWasmExternRef = ValueType::Ref(kHeapExtern, kNullable);
+constexpr ValueType kWasmEqRef = ValueType::Ref(kHeapEq, kNullable);
 
 #define FOREACH_WASMVALUE_CTYPES(V) \
   V(kI32, int32_t)                  \
@@ -306,7 +399,7 @@ class LoadType {
   };
 
   static constexpr ValueType kValueType[] = {
-#define VALUE_TYPE(type, ...) ValueType(ValueType::k##type),
+#define VALUE_TYPE(type, ...) ValueType::Primitive(ValueType::k##type),
       FOREACH_LOAD_TYPE(VALUE_TYPE)
 #undef VALUE_TYPE
   };
@@ -377,7 +470,7 @@ class StoreType {
   };
 
   static constexpr ValueType kValueType[] = {
-#define VALUE_TYPE(type, ...) ValueType(ValueType::k##type),
+#define VALUE_TYPE(type, ...) ValueType::Primitive(ValueType::k##type),
       FOREACH_STORE_TYPE(VALUE_TYPE)
 #undef VALUE_TYPE
   };
