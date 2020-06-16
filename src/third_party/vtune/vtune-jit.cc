@@ -139,7 +139,8 @@ static JITCodeLineInfo* UntagLineInfo(void* ptr) {
 // function name and some other info. It comes from all the
 // Logger::CodeCreateEvent(...) function. This function get the
 // pure function name from the input parameter.
-static std::string GetFunctionNameFromMixedName(const char* str, int length) {
+static std::string GetFunctionNameFromMixedName(const char* str, int length,
+                                                bool is_wasm) {
   int index = 0;
   int count = 0;
   char* start_ptr = NULL;
@@ -151,7 +152,8 @@ static std::string GetFunctionNameFromMixedName(const char* str, int length) {
 
   start_ptr = const_cast<char*>(str + index);
 
-  while (index < length && str[index++] != ' ') {
+  while (index < length && ((is_wasm && str[index++] != '\0') ||
+                            (!is_wasm && str[index++] != ' '))) {
     count++;
   }
 
@@ -165,7 +167,8 @@ void VTUNEJITInterface::event_handler(const v8::JitCodeEvent* event) {
       case v8::JitCodeEvent::CODE_ADDED: {
         std::unique_ptr<char[]> temp_file_name;
         std::string temp_method_name = GetFunctionNameFromMixedName(
-            event->name.str, static_cast<int>(event->name.len));
+            event->name.str, static_cast<int>(event->name.len),
+            (event->wasm_source_info != nullptr));
         std::vector<LineNumberInfo> jmethod_line_number_table;
         iJIT_Method_Load jmethod;
         memset(&jmethod, 0, sizeof jmethod);
