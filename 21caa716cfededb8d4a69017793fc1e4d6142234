@@ -22,6 +22,30 @@
       "revId": "21caa716cfededb8d4a69017793fc1e4d6142234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64efbbca_70aba93a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-06-16T09:56:06Z",
+      "side": 1,
+      "message": "Good point, it\u0027s now actually configurable in GCC too but defaults to the A key for both Clang and GCC. I\u0027ve updated the commit message, hope it makes sense.",
+      "parentUuid": "f6922b72_fc247fbe",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 67
+      },
+      "revId": "21caa716cfededb8d4a69017793fc1e4d6142234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
