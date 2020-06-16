@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2e62234_9ec9614b",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 27421,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-06-16T19:00:01Z",
+      "side": 1,
+      "message": "double works but float does not. I assume this is because my code in representation-change.cc is wrong.",
+      "revId": "07b58bfb03b26e6a96aa4411f38abb42a2b4c53f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45660f46_ef5c15ce",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 27426,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-06-16T19:00:01Z",
+      "side": 1,
+      "message": "This test is failing on v8_win_rel_ng_triggered, false is expected but true is returned.",
+      "revId": "07b58bfb03b26e6a96aa4411f38abb42a2b4c53f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
