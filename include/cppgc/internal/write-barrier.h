@@ -16,6 +16,8 @@
 namespace cppgc {
 namespace internal {
 
+class AgeTable;
+
 class V8_EXPORT WriteBarrier final {
  public:
   static V8_INLINE void MarkingBarrier(const void* slot, const void* value) {
@@ -31,9 +33,12 @@ class V8_EXPORT WriteBarrier final {
 
     CagedHeapLocalData* local_data =
         reinterpret_cast<CagedHeapLocalData*>(start);
-    if (V8_LIKELY(!local_data->is_marking_in_progress)) return;
-
-    MarkingBarrierSlow(value);
+    if (V8_UNLIKELY(local_data->is_marking_in_progress)) {
+      MarkingBarrierSlow(value);
+    } else {
+      GenerationalBarrier(local_data, slot, slot_offset,
+                          reinterpret_cast<uintptr_t>(value) - start);
+    }
 #else
     if (V8_LIKELY(!ProcessHeap::IsAnyIncrementalOrConcurrentMarking())) return;
 
@@ -46,6 +51,24 @@ class V8_EXPORT WriteBarrier final {
 
   static void MarkingBarrierSlow(const void* value);
   static void MarkingBarrierSlowWithSentinelCheck(const void* value);
+
+  static V8_INLINE void GenerationalBarrier(CagedHeapLocalData* local_data,
+                                            const void* slot,
+                                            uintptr_t slot_offset,
+                                            uintptr_t value_offset) {
+#if defined(CPPGC_YOUNG_GENERATION)
+    const AgeTable& age_table = local_data->age_table;
+
+    // Bail out if the slot is in young generation.
+    if (V8_LIKELY(age_table[slot_offset] == AgeTable::Age::kYoung)) return;
+
+    GenerationalBarrierSlow(local_data, age_table, slot, value_offset);
+#endif
+  }
+
+  static void GenerationalBarrierSlow(CagedHeapLocalData* local_data,
+                                      const AgeTable& ageTable,
+                                      const void* slot, uintptr_t value_offset);
 };
 
 }  // namespace internal
