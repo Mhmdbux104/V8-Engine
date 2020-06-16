@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "48b52bc3_8d0a27d8",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-16T11:12:27Z",
+      "side": 1,
+      "message": "These must be converted to Number, not BigInt.",
+      "revId": "b14790ff0537a22112ac078da6909a93131f597e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "448f533f_44b46096",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 3
@@ -59,6 +76,23 @@
         "endLine": 27385,
         "endChar": 49
       },
+      "revId": "b14790ff0537a22112ac078da6909a93131f597e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc1d4d63_a7c3451e",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27484,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-16T11:12:27Z",
+      "side": 1,
+      "message": "Please add extensive tests for all return types.",
       "revId": "b14790ff0537a22112ac078da6909a93131f597e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
