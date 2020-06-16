@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "448c4aa0_7337baca",
+        "filename": "src/api/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-06-16T17:03:09Z",
+      "side": 1,
+      "message": "Not really necessary since we have this line :)",
+      "range": {
+        "startLine": 1,
+        "startChar": 5,
+        "endLine": 1,
+        "endChar": 25
+      },
+      "revId": "9219b3fd333e66ae3e9ff1e223e32aea51c66eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
