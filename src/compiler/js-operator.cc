@@ -228,8 +228,9 @@ std::ostream& operator<<(std::ostream& os, FeedbackParameter const& p) {
 #define UNARY_OP_LIST(V) \
   V(BitwiseNot)          \
   V(Decrement)           \
-  V(Increment)           \
   V(Negate)
+
+#define UNARY_OP_LIST1(V) V(Increment)
 
 #define BINARY_OP_LIST(V) \
   V(Add)                  \
@@ -257,6 +258,7 @@ FeedbackParameter const& FeedbackParameterOf(const Operator* op) {
 #define V(Name, ...) op->opcode() == IrOpcode::kJS##Name ||
   // clang-format off
   DCHECK(UNARY_OP_LIST(V)
+         UNARY_OP_LIST1(V)
          BINARY_OP_LIST(V)
          COMPARE_OP_LIST(V)
          op->opcode() == IrOpcode::kJSCreateEmptyLiteralArray ||
@@ -741,6 +743,17 @@ CACHED_OP_LIST(CACHED_OP)
         1, 2, parameters);                                                    \
   }
 UNARY_OP_LIST(UNARY_OP)
+#undef UNARY_OP
+
+// In this variant, the node takes both value and feedback vector as inputs.
+#define UNARY_OP(Name)                                                        \
+  const Operator* JSOperatorBuilder::Name(FeedbackSource const& feedback) {   \
+    FeedbackParameter parameters(feedback);                                   \
+    return new (zone()) Operator1<FeedbackParameter>(                         \
+        IrOpcode::kJS##Name, Operator::kNoProperties, "JS" #Name, 2, 1, 1, 1, \
+        1, 2, parameters);                                                    \
+  }
+UNARY_OP_LIST1(UNARY_OP)
 #undef UNARY_OP
 
 #define BINARY_OP(Name)                                                       \
@@ -1335,6 +1348,7 @@ Handle<ScopeInfo> ScopeInfoOf(const Operator* op) {
 }
 
 #undef UNARY_OP_LIST
+#undef UNARY_OP_LIST1
 #undef BINARY_OP_LIST
 #undef CACHED_OP_LIST
 #undef COMPARE_OP_LIST

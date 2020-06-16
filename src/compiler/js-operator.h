@@ -27,6 +27,13 @@ namespace compiler {
 class Operator;
 struct JSOperatorGlobalCache;
 
+class JSIncrementNode final : public AllStatic {
+ public:
+  static constexpr int ValueInput() { return 0; }
+  static constexpr int FeedbackVectorInput() { return 1; }
+  static constexpr int InputCount() { return 2; }
+};
+
 // Defines the frequency a given Call/Construct site was executed. For some
 // call sites the frequency is not known.
 class CallFrequency final {
