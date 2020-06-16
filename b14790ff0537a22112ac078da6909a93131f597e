@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c4d977f3_8c2ca45c",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-16T15:58:04Z",
+      "side": 1,
+      "message": "You\u0027ll return double or float if your C++ function does so. Internally Type::Number should be the type for those two cases, as far as the typer is concerned, I think (as Georg mentioned).",
+      "parentUuid": "23a63e9b_fc61188b",
+      "revId": "b14790ff0537a22112ac078da6909a93131f597e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "448f533f_44b46096",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 3
