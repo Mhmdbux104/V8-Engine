@@ -334,6 +334,30 @@
     },
     {
       "key": {
+        "uuid": "0d186ece_edee6c66",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-16T11:51:03Z",
+      "side": 1,
+      "message": "Ok, how about special casing the initial block: if start \u003d\u003d page_area_start then round down the start?\n\nIt seems strange that we can have the first block as kUnkown even if it is completely empty.",
+      "parentUuid": "3c906e58_1d10ddbc",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "3a1aa43cd1edd52a39f13eb271ff0281686e14ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "834005d3_54420073",
         "filename": "src/heap/cppgc/object-allocator.cc",
         "patchSetId": 6
