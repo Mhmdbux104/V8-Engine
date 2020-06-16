@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "e452f6cb_36fdb816",
+        "filename": "src/heap/cppgc/caged-heap-local-data.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-16T16:21:52Z",
+      "side": 1,
+      "message": "I decided to leave the relaxed comment, so that we don\u0027t forget to revisit it",
+      "parentUuid": "8d2d2101_67d8db49",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 12
+      },
+      "revId": "3a1aa43cd1edd52a39f13eb271ff0281686e14ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb92bc2b_26a17dca",
         "filename": "src/heap/cppgc/object-allocator.cc",
         "patchSetId": 6
@@ -379,6 +403,30 @@
       "revId": "3a1aa43cd1edd52a39f13eb271ff0281686e14ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d141a2b1_2497a81a",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-16T16:21:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb4e1c78_a1f79ab9",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "3a1aa43cd1edd52a39f13eb271ff0281686e14ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
