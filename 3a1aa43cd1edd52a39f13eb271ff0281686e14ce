@@ -358,6 +358,30 @@
     },
     {
       "key": {
+        "uuid": "cb4e1c78_a1f79ab9",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-16T11:57:37Z",
+      "side": 1,
+      "message": "Yeah, I had this idea after your previous comment :) Thanks, will try that!",
+      "parentUuid": "0d186ece_edee6c66",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "3a1aa43cd1edd52a39f13eb271ff0281686e14ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "834005d3_54420073",
         "filename": "src/heap/cppgc/object-allocator.cc",
         "patchSetId": 6
