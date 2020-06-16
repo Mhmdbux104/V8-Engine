@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "b41f7d9f_6a068e0a",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-06-16T16:10:13Z",
+      "side": 1,
+      "message": "It seems like a lot of precision would be lost, how is one intended to return a 64 bit number to JS?",
+      "parentUuid": "c4d977f3_8c2ca45c",
+      "revId": "b14790ff0537a22112ac078da6909a93131f597e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "448f533f_44b46096",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 3
