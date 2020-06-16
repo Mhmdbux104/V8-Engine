@@ -99,6 +99,7 @@ void CppHeap::RegisterV8References(
 void CppHeap::TracePrologue(TraceFlags flags) {
   marker_ = std::make_unique<UnifiedHeapMarker>(AsBase());
   const UnifiedHeapMarker::MarkingConfig marking_config{
+      UnifiedHeapMarker::MarkingConfig::CollectionType::kMajor,
       cppgc::Heap::StackState::kNoHeapPointers,
       UnifiedHeapMarker::MarkingConfig::MarkingType::kAtomic};
   marker_->StartMarking(marking_config);
@@ -115,6 +116,7 @@ bool CppHeap::IsTracingDone() { return marking_done_; }
 
 void CppHeap::EnterFinalPause(EmbedderStackState stack_state) {
   const UnifiedHeapMarker::MarkingConfig marking_config{
+      UnifiedHeapMarker::MarkingConfig::CollectionType::kMajor,
       cppgc::Heap::StackState::kNoHeapPointers,
       UnifiedHeapMarker::MarkingConfig::MarkingType::kAtomic};
   marker_->EnterAtomicPause(marking_config);
