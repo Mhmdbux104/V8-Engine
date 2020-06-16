@@ -137,6 +137,23 @@
       "revId": "ed14c0214424f7f749d61a55a579b9769834658c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ab3d106_69d2c787",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-16T06:03:32Z",
+      "side": 1,
+      "message": "Should there be some warning if profile-hints disagree with manual branch hints?",
+      "revId": "ed14c0214424f7f749d61a55a579b9769834658c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
