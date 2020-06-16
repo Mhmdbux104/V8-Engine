@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb92bc2b_26a17dca",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-16T10:23:41Z",
+      "side": 1,
+      "message": "Nit: the style guide recommends to use enums to improve the readability of the call site.\n\nI don\u0027t think we need to distinguish whether we are creating a fresh page or not here.\n\nInstead we can make use of the property that |start| and |size| are guaranteed to be 4KB aligned for a new page. (It would be good to assert that).\n\nSo this function could unconditionally mark [RoundUp(start), RoundDown(start + size)] as kYoung. And then mark the boundaries as kUnknown only if start and start + size are not 4KB aligned.\n\nAs a bonus: it also removes unnecessary kUnknown for existing LABs that are 4KB aligned.",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "3a1aa43cd1edd52a39f13eb271ff0281686e14ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "834005d3_54420073",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-16T10:23:41Z",
+      "side": 1,
+      "message": "Can this be a helper of CagedHeap?",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 79
+      },
+      "revId": "3a1aa43cd1edd52a39f13eb271ff0281686e14ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
