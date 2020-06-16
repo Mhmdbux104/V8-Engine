@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2244f6b4_97f1e9ce",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-16T08:31:43Z",
+      "side": 1,
+      "message": "Note: all of these 1-suffixed helpers are temporary until all unary ops have been updated.",
+      "revId": "95bfeca2e70469c159b6432de424523a040bfbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf3e4b4c_8ac770a2",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-16T08:31:43Z",
+      "side": 1,
+      "message": "Mythri: is the below access sufficient or can we also see states in which\n\n JSFunction.feedback_cell.value\n\ndoes not give us a valid feedback vector?",
+      "revId": "95bfeca2e70469c159b6432de424523a040bfbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a90a7fa_73eaa4ac",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-16T08:31:43Z",
+      "side": 1,
+      "message": "Georg: sort of a drive-by change, but I think something like this (similar to interface descriptors for callables) may be a good starting point to improve node ergonomics. Probably JSIncrementNode should even wrap the Node*.",
+      "revId": "95bfeca2e70469c159b6432de424523a040bfbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
