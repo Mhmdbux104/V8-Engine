@@ -25,33 +25,38 @@ class AsyncFromSyncBuiltinsAssembler : public AsyncBuiltinsAssembler {
                                        TVariable<Object>* var_exception,
                                        const char* method_name);
 
-  using UndefinedMethodHandler =
-      std::function<void(const TNode<NativeContext> native_context,
-                         const TNode<JSPromise> promise, Label* if_exception)>;
-  using SyncIteratorNodeGenerator =
-      std::function<TNode<Object>(TNode<JSReceiver>)>;
+  using UndefinedMethodHandler = std::function<void(
+      const TNode<NativeContext> native_context, const TNode<JSPromise> promise,
+      const TNode<Object> sent_value, Label* if_exception)>;
+  using SyncIteratorNodeGenerator = std::function<TNode<Object>(
+      TNode<JSAsyncFromSyncIterator>, TNode<JSReceiver>)>;
+  enum InitialExceptionValueOption {
+    kInitialExceptionValueIsUndefined,
+    kInitialExceptionValueIsSentValue
+  };
   void Generate_AsyncFromSyncIteratorMethod(
-      const TNode<Context> context, const TNode<Object> iterator,
-      const TNode<Object> sent_value,
+      const TNode<IntPtrT> argc, const TNode<Context> context,
       const SyncIteratorNodeGenerator& get_method,
       const UndefinedMethodHandler& if_method_undefined,
       const char* operation_name,
       Label::Type reject_label_type = Label::kDeferred,
-      base::Optional<TNode<Object>> initial_exception_value = base::nullopt);
+      InitialExceptionValueOption initial_exception_option =
+          kInitialExceptionValueIsUndefined);
 
   void Generate_AsyncFromSyncIteratorMethod(
-      const TNode<Context> context, const TNode<Object> iterator,
-      const TNode<Object> sent_value, Handle<String> name,
-      const UndefinedMethodHandler& if_method_undefined,
+      const TNode<IntPtrT> argc, const TNode<Context> context,
+      Handle<String> name, const UndefinedMethodHandler& if_method_undefined,
       const char* operation_name,
       Label::Type reject_label_type = Label::kDeferred,
-      base::Optional<TNode<Object>> initial_exception_value = base::nullopt) {
-    auto get_method = [=](const TNode<JSReceiver> sync_iterator) {
+      InitialExceptionValueOption initial_exception_option =
+          kInitialExceptionValueIsUndefined) {
+    auto get_method = [=](const TNode<JSAsyncFromSyncIterator> async_iterator,
+                          const TNode<JSReceiver> sync_iterator) {
       return GetProperty(context, sync_iterator, name);
     };
     return Generate_AsyncFromSyncIteratorMethod(
-        context, iterator, sent_value, get_method, if_method_undefined,
-        operation_name, reject_label_type, initial_exception_value);
+        argc, context, get_method, if_method_undefined, operation_name,
+        reject_label_type, initial_exception_option);
   }
 
   // Load "value" and "done" from an iterator result object. If an exception
@@ -97,17 +102,26 @@ void AsyncFromSyncBuiltinsAssembler::ThrowIfNotAsyncFromSyncIterator(
 }
 
 void AsyncFromSyncBuiltinsAssembler::Generate_AsyncFromSyncIteratorMethod(
-    const TNode<Context> context, const TNode<Object> iterator,
-    const TNode<Object> sent_value, const SyncIteratorNodeGenerator& get_method,
+    const TNode<IntPtrT> argc, const TNode<Context> context,
+    const SyncIteratorNodeGenerator& get_method,
     const UndefinedMethodHandler& if_method_undefined,
     const char* operation_name, Label::Type reject_label_type,
-    base::Optional<TNode<Object>> initial_exception_value) {
+    InitialExceptionValueOption initial_exception_option) {
+  const int kSentValueArg = 0;
+
+  CodeStubArguments args(this, argc);
+
+  TNode<Object> iterator = args.GetReceiver();
+  TNode<Object> sent_value = args.GetOptionalArgumentValue(kSentValueArg);
+
   const TNode<NativeContext> native_context = LoadNativeContext(context);
   const TNode<JSPromise> promise = NewJSPromise(context);
 
-  TVARIABLE(
-      Object, var_exception,
-      initial_exception_value ? *initial_exception_value : UndefinedConstant());
+  TVARIABLE(Object, var_exception,
+            initial_exception_option == kInitialExceptionValueIsSentValue
+                ? sent_value
+                : UndefinedConstant());
+
   Label reject_promise(this, reject_label_type);
 
   ThrowIfNotAsyncFromSyncIterator(context, iterator, &reject_promise,
@@ -117,27 +131,42 @@ void AsyncFromSyncBuiltinsAssembler::Generate_AsyncFromSyncIteratorMethod(
   const TNode<JSReceiver> sync_iterator = LoadObjectField<JSReceiver>(
       async_iterator, JSAsyncFromSyncIterator::kSyncIteratorOffset);
 
-  TNode<Object> method = get_method(sync_iterator);
+  TNode<Object> method = get_method(async_iterator, sync_iterator);
 
   if (if_method_undefined) {
     Label if_isnotundefined(this);
 
     GotoIfNot(IsUndefined(method), &if_isnotundefined);
-    if_method_undefined(native_context, promise, &reject_promise);
+    if_method_undefined(native_context, promise, sent_value, &reject_promise);
 
     BIND(&if_isnotundefined);
   }
 
-  TNode<Object> iter_result;
+  TVARIABLE(Object, iter_result);
   {
+    Label has_sent_value(this), no_sent_value(this), done(this);
     ScopedExceptionHandler handler(this, &reject_promise, &var_exception);
-    iter_result = Call(context, method, sync_iterator, sent_value);
+    // Do not forward an `undefined` if no argument was present.
+    Branch(IntPtrGreaterThan(argc, IntPtrConstant(kSentValueArg)),
+           &has_sent_value, &no_sent_value);
+    BIND(&has_sent_value);
+    {
+      iter_result = Call(context, method, sync_iterator, sent_value);
+      Goto(&done);
+    }
+    BIND(&no_sent_value);
+    {
+      iter_result = Call(context, method, sync_iterator);
+      Goto(&done);
+    }
+    BIND(&done);
   }
 
   TNode<Object> value;
   TNode<Oddball> done;
-  std::tie(value, done) = LoadIteratorResult(
-      context, native_context, iter_result, &reject_promise, &var_exception);
+  std::tie(value, done) =
+      LoadIteratorResult(context, native_context, iter_result.value(),
+                         &reject_promise, &var_exception);
 
   const TNode<JSFunction> promise_fun =
       CAST(LoadContextElement(native_context, Context::PROMISE_FUNCTION_INDEX));
@@ -160,15 +189,16 @@ void AsyncFromSyncBuiltinsAssembler::Generate_AsyncFromSyncIteratorMethod(
 
   // Perform ! PerformPromiseThen(valueWrapper,
   //     onFulfilled, undefined, promiseCapability).
-  Return(CallBuiltin(Builtins::kPerformPromiseThen, context, value_wrapper,
-                     on_fulfilled, UndefinedConstant(), promise));
+  args.PopAndReturn(CallBuiltin(Builtins::kPerformPromiseThen, context,
+                                value_wrapper, on_fulfilled,
+                                UndefinedConstant(), promise));
 
   BIND(&reject_promise);
   {
     const TNode<Object> exception = var_exception.value();
     CallBuiltin(Builtins::kRejectPromise, context, promise, exception,
                 TrueConstant());
-    Return(promise);
+    args.PopAndReturn(promise);
   }
 }
 
@@ -252,16 +282,16 @@ AsyncFromSyncBuiltinsAssembler::LoadIteratorResult(
 // https://tc39.github.io/proposal-async-iteration/
 // Section #sec-%asyncfromsynciteratorprototype%.next
 TF_BUILTIN(AsyncFromSyncIteratorPrototypeNext, AsyncFromSyncBuiltinsAssembler) {
-  const TNode<Object> iterator = CAST(Parameter(Descriptor::kReceiver));
-  const TNode<Object> value = CAST(Parameter(Descriptor::kValue));
+  const TNode<IntPtrT> argc = ChangeInt32ToIntPtr(
+      UncheckedCast<Int32T>(Parameter(Descriptor::kJSActualArgumentsCount)));
   const TNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
-  auto get_method = [=](const TNode<JSReceiver> unused) {
-    return LoadObjectField(CAST(iterator),
-                           JSAsyncFromSyncIterator::kNextOffset);
+  auto get_method = [=](const TNode<JSAsyncFromSyncIterator> iterator,
+                        const TNode<JSReceiver> unused) {
+    return LoadObjectField(iterator, JSAsyncFromSyncIterator::kNextOffset);
   };
   Generate_AsyncFromSyncIteratorMethod(
-      context, iterator, value, get_method, UndefinedMethodHandler(),
+      argc, context, get_method, UndefinedMethodHandler(),
       "[Async-from-Sync Iterator].prototype.next");
 }
 
@@ -269,17 +299,18 @@ TF_BUILTIN(AsyncFromSyncIteratorPrototypeNext, AsyncFromSyncBuiltinsAssembler) {
 // Section #sec-%asyncfromsynciteratorprototype%.return
 TF_BUILTIN(AsyncFromSyncIteratorPrototypeReturn,
            AsyncFromSyncBuiltinsAssembler) {
-  const TNode<Object> iterator = CAST(Parameter(Descriptor::kReceiver));
-  const TNode<Object> value = CAST(Parameter(Descriptor::kValue));
+  const TNode<IntPtrT> argc = ChangeInt32ToIntPtr(
+      UncheckedCast<Int32T>(Parameter(Descriptor::kJSActualArgumentsCount)));
   const TNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
   auto if_return_undefined = [=](const TNode<NativeContext> native_context,
                                  const TNode<JSPromise> promise,
+                                 const TNode<Object> sent_value,
                                  Label* if_exception) {
     // If return is undefined, then
     // Let iterResult be ! CreateIterResultObject(value, true)
     const TNode<Object> iter_result = CallBuiltin(
-        Builtins::kCreateIterResultObject, context, value, TrueConstant());
+        Builtins::kCreateIterResultObject, context, sent_value, TrueConstant());
 
     // Perform ! Call(promiseCapability.[[Resolve]], undefined, « iterResult »).
     // IfAbruptRejectPromise(nextDone, promiseCapability).
@@ -289,7 +320,7 @@ TF_BUILTIN(AsyncFromSyncIteratorPrototypeReturn,
   };
 
   Generate_AsyncFromSyncIteratorMethod(
-      context, iterator, value, factory()->return_string(), if_return_undefined,
+      argc, context, factory()->return_string(), if_return_undefined,
       "[Async-from-Sync Iterator].prototype.return");
 }
 
@@ -297,18 +328,19 @@ TF_BUILTIN(AsyncFromSyncIteratorPrototypeReturn,
 // Section #sec-%asyncfromsynciteratorprototype%.throw
 TF_BUILTIN(AsyncFromSyncIteratorPrototypeThrow,
            AsyncFromSyncBuiltinsAssembler) {
-  const TNode<Object> iterator = CAST(Parameter(Descriptor::kReceiver));
-  const TNode<Object> reason = CAST(Parameter(Descriptor::kReason));
+  const TNode<IntPtrT> argc = ChangeInt32ToIntPtr(
+      UncheckedCast<Int32T>(Parameter(Descriptor::kJSActualArgumentsCount)));
   const TNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
   auto if_throw_undefined = [=](const TNode<NativeContext> native_context,
                                 const TNode<JSPromise> promise,
+                                const TNode<Object> sent_value,
                                 Label* if_exception) { Goto(if_exception); };
 
   Generate_AsyncFromSyncIteratorMethod(
-      context, iterator, reason, factory()->throw_string(), if_throw_undefined,
+      argc, context, factory()->throw_string(), if_throw_undefined,
       "[Async-from-Sync Iterator].prototype.throw", Label::kNonDeferred,
-      reason);
+      kInitialExceptionValueIsSentValue);
 }
 
 }  // namespace internal
