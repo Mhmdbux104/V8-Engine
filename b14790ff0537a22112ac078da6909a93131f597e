@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "23a63e9b_fc61188b",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-06-16T14:16:51Z",
+      "side": 1,
+      "message": "Shouldn\u0027t you explicitly return `double` or `float` if you want a number?",
+      "parentUuid": "48b52bc3_8d0a27d8",
+      "revId": "b14790ff0537a22112ac078da6909a93131f597e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "448f533f_44b46096",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "b14790ff0537a22112ac078da6909a93131f597e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaa76c0b_ad0cd5d6",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27161,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-06-16T14:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "448f533f_44b46096",
+      "revId": "b14790ff0537a22112ac078da6909a93131f597e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "b14790ff0537a22112ac078da6909a93131f597e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78e76d47_189fc0a8",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27217,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-06-16T14:16:51Z",
+      "side": 1,
+      "message": "Yeah it\u0027s already used elsewhere. I guess this change isn\u0027t really needed anymore (my older patches had a bunch of code added here).",
+      "parentUuid": "461e44b7_5ba9f082",
+      "range": {
+        "startLine": 27217,
+        "startChar": 13,
+        "endLine": 27217,
+        "endChar": 14
+      },
+      "revId": "b14790ff0537a22112ac078da6909a93131f597e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
