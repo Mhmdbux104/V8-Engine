@@ -15,12 +15,40 @@
 #include "v8config.h"  // NOLINT(build/include_directory)
 
 namespace cppgc {
+
+class Visitor;
+
 namespace internal {
+
+// Persistent base class that allows for shallow clearing of references.
+class PersistentBase {
+ protected:
+  PersistentBase() = default;
+  explicit PersistentBase(void* raw) : raw_(raw) {}
+
+  // Move ctor.
+  PersistentBase(PersistentBase&& other)
+      : raw_(std::move(other.raw_)), node_(std::move(other.node_)) {}
+
+  mutable void* raw_ = nullptr;
+  mutable PersistentNode* node_ = nullptr;
+
+ private:
+  // Performs a shallow clear which assumes that internal persistent nodes are
+  // destroyed elsewhere.
+  void ClearFields() const {
+    raw_ = nullptr;
+    node_ = nullptr;
+  }
+
+  friend class PersistentRegion;
+};
 
 // The basic class from which all Persistent classes are generated.
 template <typename T, typename WeaknessPolicy, typename LocationPolicy,
           typename CheckingPolicy>
-class BasicPersistent : public LocationPolicy,
+class BasicPersistent : public PersistentBase,
+                        public LocationPolicy,
                         private WeaknessPolicy,
                         private CheckingPolicy {
  public:
@@ -38,12 +66,12 @@ class BasicPersistent : public LocationPolicy,
 
   BasicPersistent(  // NOLINT
       SentinelPointer s, const SourceLocation& loc = SourceLocation::Current())
-      : LocationPolicy(loc), raw_(s) {}
+      : PersistentBase(s), LocationPolicy(loc) {}
 
   // Raw value contstructors.
   BasicPersistent(T* raw,  // NOLINT
                   const SourceLocation& loc = SourceLocation::Current())
-      : LocationPolicy(loc), raw_(raw) {
+      : PersistentBase(raw), LocationPolicy(loc) {
     if (!IsValid()) return;
     node_ = WeaknessPolicy::GetPersistentRegion(raw_).AllocateNode(
         this, &BasicPersistent::Trace);
@@ -74,9 +102,7 @@ class BasicPersistent : public LocationPolicy,
   BasicPersistent(
       BasicPersistent&& other,
       const SourceLocation& loc = SourceLocation::Current()) noexcept
-      : LocationPolicy(std::move(other)),
-        raw_(std::move(other.raw_)),
-        node_(std::move(other.node_)) {
+      : PersistentBase(std::move(other)), LocationPolicy(std::move(other)) {
     if (!IsValid()) return;
     node_->UpdateOwner(this);
     other.raw_ = nullptr;
@@ -156,7 +182,7 @@ class BasicPersistent : public LocationPolicy,
   T* operator->() const { return Get(); }
   T& operator*() const { return *Get(); }
 
-  T* Get() const { return raw_; }
+  T* Get() const { return static_cast<T*>(raw_); }
 
   void Clear() { Assign(nullptr); }
 
@@ -197,8 +223,16 @@ class BasicPersistent : public LocationPolicy,
     this->CheckPointer(Get());
   }
 
-  T* raw_ = nullptr;
-  PersistentNode* node_ = nullptr;
+  // GC-internal clearing.
+  void ClearInternal() const {
+    if (IsValid()) {
+      WeaknessPolicy::GetPersistentRegion(raw_).FreeNode(node_);
+      node_ = nullptr;
+      raw_ = nullptr;
+    }
+  }
+
+  friend class cppgc::Visitor;
 };
 
 template <typename T1, typename WeaknessPolicy1, typename LocationPolicy1,
