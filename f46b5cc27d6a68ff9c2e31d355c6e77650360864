@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94e852b2_5f1c7569",
+        "filename": "src/compiler/js-generic-lowering.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-16T12:24:30Z",
+      "side": 1,
+      "message": "Bikeshed: ReplaceWithBuiltinCall?",
+      "revId": "f46b5cc27d6a68ff9c2e31d355c6e77650360864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
