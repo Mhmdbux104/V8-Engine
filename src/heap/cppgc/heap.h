@@ -13,6 +13,12 @@
 #include "src/heap/cppgc/heap-base.h"
 #include "src/heap/cppgc/heap-growing.h"
 
+namespace heap {
+namespace base {
+class Stack;
+}  // namespace base
+}  // namespace heap
+
 namespace cppgc {
 namespace internal {
 
