@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c4265718_158b0151",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10346,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-17T14:02:09Z",
+      "side": 1,
+      "message": "This is a weird name now. Please put a TODO somewhere (e.g. debug-objects.tq around line 77) to rename it.",
+      "range": {
+        "startLine": 10346,
+        "startChar": 39,
+        "endLine": 10346,
+        "endChar": 49
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38bbfd82_74e68eed",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 3
@@ -41,6 +64,29 @@
         "startChar": 35,
         "endLine": 2275,
         "endChar": 48
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74e70834_1b6c5d8f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5649,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-17T14:02:09Z",
+      "side": 1,
+      "message": "Nit: no code needed after UNREACHABLE.\n\nException: if some (old) compiler is specifically complaining, in which case a short comment would be good to document the reason for the existence of otherwise-useless code. Modern compilers should understand the `[[noreturn]]` annotation of `V8_Fatal`, which is what UNREACHABLE expands to.",
+      "range": {
+        "startLine": 5649,
+        "startChar": 12,
+        "endLine": 5649,
+        "endChar": 27
       },
       "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -88,6 +134,52 @@
     },
     {
       "key": {
+        "uuid": "79d34426_6d249d24",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-17T14:02:09Z",
+      "side": 1,
+      "message": "nit: trailing period please.",
+      "range": {
+        "startLine": 81,
+        "startChar": 13,
+        "endLine": 81,
+        "endChar": 20
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d122b23_b5b0a6df",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-17T14:02:09Z",
+      "side": 1,
+      "message": "nit: I see that the old code was inconsistent, but since apparently no tool complains when the `break` isn\u0027t there after UNIMPLEMENTED, let\u0027s standardize on not having it.",
+      "range": {
+        "startLine": 1459,
+        "startChar": 12,
+        "endLine": 1459,
+        "endChar": 18
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "419c91f6_90fd6faa",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 3
@@ -104,6 +196,29 @@
         "startChar": 7,
         "endLine": 167,
         "endChar": 36
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dbb0325_df78498d",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-17T14:02:09Z",
+      "side": 1,
+      "message": "Have you checked the C++ spec whether these static_casts are well-defined behavior? I suspect we might have to change related signatures to just use uint32_t types -- or a wrapper class with a single uint32_t member field, if we want the extra compile-time type safety.",
+      "range": {
+        "startLine": 203,
+        "startChar": 32,
+        "endLine": 203,
+        "endChar": 53
       },
       "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -157,6 +272,52 @@
     },
     {
       "key": {
+        "uuid": "178ee9c0_43003968",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3226,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-17T14:02:09Z",
+      "side": 1,
+      "message": "These repeated occurrences are making me think: as a future cleanup, we could consider introducing ValueType::OptRef, and either drop the Nullability parameter from ::Ref or give it a default value of kNonNullable. Let\u0027s postpone that though, it shouldn\u0027t block this CL from landing.",
+      "range": {
+        "startLine": 3226,
+        "startChar": 61,
+        "endLine": 3226,
+        "endChar": 73
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe366b53_d21a5758",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-17T14:02:09Z",
+      "side": 1,
+      "message": "Future cleanup idea: this would read a little nicer if we could write:\n\n  ...heap_type() \u003d\u003d HeapType::kFunc\n\nBut I\u0027m not sure whether the extra verbosity would be annoying in other places, so let\u0027s leave it as-is for now.",
+      "range": {
+        "startLine": 477,
+        "startChar": 36,
+        "endLine": 477,
+        "endChar": 45
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cab4d619_f92b456b",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 3
@@ -191,6 +352,24 @@
     },
     {
       "key": {
+        "uuid": "a881f448_a89b8881",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-17T14:02:09Z",
+      "side": 1,
+      "message": "Because that\u0027s the language that the proposals use these days. See https://github.com/WebAssembly/function-references/pull/14. So if anything, we should rename `OptRef`, but I can\u0027t think of an alternative that I\u0027d actually like better (\"RefNull\" sounds like a null reference, as opposed to a nullable reference).",
+      "parentUuid": "c9717162_e507ef39",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3602054_e5e64c6c",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 3
@@ -202,6 +381,24 @@
       "writtenOn": "2020-06-17T07:31:01Z",
       "side": 1,
       "message": "Shouldn\u0027t all these be named like accessors, i.e. \"is_numeric\" etc?",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58175d5f_60ea0b1a",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-17T14:02:09Z",
+      "side": 1,
+      "message": "Agreed. All these accessors (from here down to \"has_depth\", except for \"Unpack\") can use snake_case to indicate that they are cheap predicates. Uppercase visually indicates that it\u0027s a non-trivial function.",
+      "parentUuid": "d3602054_e5e64c6c",
       "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -225,6 +422,29 @@
     },
     {
       "key": {
+        "uuid": "63d95656_fcd7c25f",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-17T14:02:09Z",
+      "side": 1,
+      "message": "Let\u0027s spell it out: `nullability \u003d\u003d kNullable` (to make it obvious, and to make the enum robust towards reordering of the entries).",
+      "range": {
+        "startLine": 96,
+        "startChar": 39,
+        "endLine": 96,
+        "endChar": 50
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f2f8806_a1c2e277",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 3
@@ -242,6 +462,29 @@
     },
     {
       "key": {
+        "uuid": "c48d46cd_43b32ff3",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-17T14:02:09Z",
+      "side": 1,
+      "message": "has_heap_type",
+      "range": {
+        "startLine": 114,
+        "startChar": 11,
+        "endLine": 114,
+        "endChar": 26
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "626c284d_98303b8e",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 3
@@ -253,6 +496,52 @@
       "writtenOn": "2020-06-17T07:31:01Z",
       "side": 1,
       "message": "To avoid repeated copying, these strings should be built via std::ostringstream.",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc6db468_0751a096",
+        "filename": "src/wasm/wasm-constants.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-17T14:02:09Z",
+      "side": 1,
+      "message": "The values in this list are officially spec\u0027ed, not just V8-internal markers. See our prototype spec doc, section \"Type definitions\". Please make sure all values match that document (e.g. rtt is 0x69, ref is 0x6b), and we don\u0027t define anything here that isn\u0027t in the doc.",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 54
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9efd1f6_aaab6fe6",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-17T14:02:09Z",
+      "side": 1,
+      "message": "Unneeded.\n\n(Old code that has these defensive return statements is probably a relic from the past: UNIMPLEMENTED used to be a Debug-mode-only thing. But a while ago we decided that crashing in Release mode too was a safer default than having to remember to manually specify well-defined behavior even in unimplemented code paths, so nowadays we don\u0027t need this code.)",
+      "range": {
+        "startLine": 139,
+        "startChar": 8,
+        "endLine": 139,
+        "endChar": 53
+      },
       "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -448,6 +737,24 @@
     },
     {
       "key": {
+        "uuid": "638402db_1c03e558",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-17T14:02:09Z",
+      "side": 1,
+      "message": "Indeed, this needs improvement (later CL is fine): a Smi can\u0027t hold an entire `int`, so `set_raw_type` below is implicitly truncating. We\u0027ll probably have to define a custom re-encoding scheme that safely preserves \"ref_index\" and \"depth\" from a ValueType, and adds the \"mutability\" bit, and fits all that into a Smi (30 unsigned bits).",
+      "parentUuid": "ef408c0a_21f8c934",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4784017a_e270b3bf",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 3
@@ -516,6 +823,52 @@
     },
     {
       "key": {
+        "uuid": "d0a454e9_287c7d2d",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-17T14:02:09Z",
+      "side": 1,
+      "message": "Please add:\n\n  if (subtype \u003c kHeapFunc) {\n    return module-\u003etype_kinds[subtype] !\u003d kWasmFunctionTypeCode);\n  }\n\nas we\u0027ll want to support structs with fields that are typed function references.",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 32
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eec5f264_a5f9a1d5",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-17T14:02:09Z",
+      "side": 1,
+      "message": "To make it more locally obvious what\u0027s going on here, two options:\n\n(1) introduce `constexpr bool is_generic_heaptype(HeapType ht) { return ht \u003e\u003d kHeapFunc; }` in value-type.h, and use that here.\n\n(2) add `STATIC_ASSERT(kHeapExtern \u003e\u003d kHeapFunc \u0026\u0026 kHeapEq \u003e\u003d kHeapFunc \u0026\u0026 kHeapExn \u003e\u003d kHeapFunc);` here.\n\nAlso, a comment would be nice, roughly: \"// (func|extern|exn) references are not subtypes of each other.\"",
+      "range": {
+        "startLine": 138,
+        "startChar": 17,
+        "endLine": 138,
+        "endChar": 26
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2c39e90_e545e180",
         "filename": "src/wasm/wasm-subtyping.h",
         "patchSetId": 3
@@ -527,6 +880,52 @@
       "writtenOn": "2020-06-17T07:31:01Z",
       "side": 1,
       "message": "Add action.",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b36d5d36_0d3617b2",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-17T14:02:09Z",
+      "side": 1,
+      "message": "nit: optref (no lowerCamelCase, and \"opt_ref\" seems unnecessarily verbose)",
+      "range": {
+        "startLine": 145,
+        "startChar": 10,
+        "endLine": 145,
+        "endChar": 16
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e23238c_77c8d6ce",
+        "filename": "test/cctest/wasm/test-run-wasm-module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-17T14:02:09Z",
+      "side": 1,
+      "message": "I think it\u0027d be good to stick with the name \"kLocalRef\" (see my comment on wasm-constants.h), and then the changes in this file aren\u0027t necessary.",
+      "range": {
+        "startLine": 964,
+        "startChar": 8,
+        "endLine": 964,
+        "endChar": 24
+      },
       "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
