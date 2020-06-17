@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dfa6a951_eae1b543",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 27421,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-17T08:33:31Z",
+      "side": 1,
+      "message": "It\u0027s nice that double works. Regarding float, I don\u0027t see any apparent issues with what you implemented in representation-changer. I think though that some back-end changes would also be necessary, similar to what is described here: https://docs.google.com/document/d/1SAHn7d8M7CoazTd1laVF8gduFC_ikZWiYuytrR9c4Oc/edit?ts\u003d5ed7d67f#bookmark\u003dkix.203ke8ydwiqh\n\nWhat is exactly the failure with the float test?",
+      "parentUuid": "a2e62234_9ec9614b",
+      "revId": "07b58bfb03b26e6a96aa4411f38abb42a2b4c53f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "45660f46_ef5c15ce",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2020-06-16T19:00:01Z",
       "side": 1,
       "message": "This test is failing on v8_win_rel_ng_triggered, false is expected but true is returned.",
+      "revId": "07b58bfb03b26e6a96aa4411f38abb42a2b4c53f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9333a46d_dc48f3a7",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 27426,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-17T08:33:31Z",
+      "side": 1,
+      "message": "This seems to fail on v8_linux_rel_ng_triggered too. No idea why, though..",
+      "parentUuid": "45660f46_ef5c15ce",
       "revId": "07b58bfb03b26e6a96aa4411f38abb42a2b4c53f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
