@@ -159,6 +159,8 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
         effect_edges++;
       }
     }
+    AllowHandleDereference allow_deref;
+    if (effect_edges == 0) node->Print();
     DCHECK_GT(effect_edges, 0);
   }
 
@@ -1605,6 +1607,9 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       CheckTypeIs(node, Type::BigInt());
       break;
     case IrOpcode::kFastApiCall:
+      CHECK_GE(value_count, 1);
+      break;
+    case IrOpcode::kJSFastApiCall:
       CHECK_GE(value_count, 1);
       CheckValueInputIs(node, 0, Type::ExternalPointer());
       break;
