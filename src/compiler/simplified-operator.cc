@@ -1292,14 +1292,14 @@ const Operator* SimplifiedOperatorBuilder::AssertType(Type type) {
                                       "AssertType", 1, 0, 0, 1, 0, 0, type);
 }
 
-const Operator* SimplifiedOperatorBuilder::FastApiCall(
+const Operator* SimplifiedOperatorBuilder::JSFastApiCall(
     const CFunctionInfo* signature, FeedbackSource const& feedback) {
-  // function, c args
-  int value_input_count = signature->ArgumentCount() + 1;
-  return new (zone()) Operator1<FastApiCallParameters>(
-      IrOpcode::kFastApiCall, Operator::kNoThrow, "FastApiCall",
+  // function, c args, has_error
+  int value_input_count = signature->ArgumentCount() + 2;
+  return new (zone()) Operator1<JSFastApiCallParameters>(
+      IrOpcode::kJSFastApiCall, Operator::kNoThrow, "JSFastApiCall",
       value_input_count, 1, 1, 1, 1, 0,
-      FastApiCallParameters(signature, feedback));
+      JSFastApiCallParameters(signature, feedback));
 }
 
 const Operator* SimplifiedOperatorBuilder::CheckIf(
@@ -1743,22 +1743,22 @@ int NewArgumentsElementsMappedCountOf(const Operator* op) {
   return OpParameter<int>(op);
 }
 
-FastApiCallParameters const& FastApiCallParametersOf(const Operator* op) {
-  DCHECK_EQ(IrOpcode::kFastApiCall, op->opcode());
-  return OpParameter<FastApiCallParameters>(op);
+JSFastApiCallParameters const& JSFastApiCallParametersOf(const Operator* op) {
+  DCHECK_EQ(IrOpcode::kJSFastApiCall, op->opcode());
+  return OpParameter<JSFastApiCallParameters>(op);
 }
 
-std::ostream& operator<<(std::ostream& os, FastApiCallParameters const& p) {
+std::ostream& operator<<(std::ostream& os, JSFastApiCallParameters const& p) {
   return os << p.signature() << ", " << p.feedback();
 }
 
-size_t hash_value(FastApiCallParameters const& p) {
+size_t hash_value(JSFastApiCallParameters const& p) {
   return base::hash_combine(p.signature(),
                             FeedbackSource::Hash()(p.feedback()));
 }
 
-bool operator==(FastApiCallParameters const& lhs,
-                FastApiCallParameters const& rhs) {
+bool operator==(JSFastApiCallParameters const& lhs,
+                JSFastApiCallParameters const& rhs) {
   return lhs.signature() == rhs.signature() && lhs.feedback() == rhs.feedback();
 }
 
