@@ -635,6 +635,24 @@
     },
     {
       "key": {
+        "uuid": "3d00b4b1_c66c713b",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-17T21:39:52Z",
+      "side": 1,
+      "message": "Sounds good. The subtyping paragraph can move to wasm-subtyping.h (now that that file exists).\nPlease keep the \"// Format:\" line here.\nAnd the last two lines should become:\n\n// - \"ref\"/\"optref\" (a.k.a. \"ref null\") per\n//   https://github.com/WebAssembly/function-references\n// - \"rtt\" per https://github.com/WebAssembly/gc",
+      "parentUuid": "3a2c106c_2cb677db",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c9717162_e507ef39",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 3
@@ -773,6 +791,24 @@
       "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83531d16_b3fd1c74",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-17T21:39:52Z",
+      "side": 1,
+      "message": "I\u0027d keep it capitalized, because of the principle: lowercase snake_case names indicate particular cheapness of a function, so capitalization should propagate: if it calls capitalized \"Primitive()\", it should be capitalized itself. OTOH one could argue that Primitive is only capitalized because it\u0027s a constructor-style function, and we actually hope that it compiles to  a single machine instruction, so it\u0027s not entirely clear here -- which means it also doesn\u0027t matter all that much.",
+      "parentUuid": "f1af1b65_126d9292",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -984,6 +1020,30 @@
       "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5bee692_e5510ae9",
+        "filename": "src/wasm/wasm-constants.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-17T21:39:52Z",
+      "side": 1,
+      "message": "OK, if the follow-up lands soon, I\u0027m fine with this temporary state.",
+      "parentUuid": "ac3ac9f7_ad73b342",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 54
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1544,6 +1604,24 @@
     },
     {
       "key": {
+        "uuid": "3dd19af4_63c44096",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-17T21:39:52Z",
+      "side": 1,
+      "message": "Interesting problem. I don\u0027t see a better way (for the part in -inl.h). I\u0027m fine with keeping this as is for now; in the follow-up that improves the encoding, this should revert to being a BOOLEAN_ACCESSOR. Maybe leave a TODO to make that clear?",
+      "parentUuid": "55b842a5_8ece0dd6",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70512825_36a0b4ac",
         "filename": "src/wasm/wasm-objects.tq",
         "patchSetId": 3
@@ -1614,6 +1692,30 @@
       "side": 1,
       "message": "This is not enough, as function types will have subtyping among them as well. I think we should postpone it until we properly implement typed function references.",
       "parentUuid": "d0a454e9_287c7d2d",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 32
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccf62e48_722fc020",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-17T21:39:52Z",
+      "side": 1,
+      "message": "We\u0027re in the \"if supertype \u003d\u003d kHeapEq\" case here. With your code, if subtype \u003d\u003d 0 and type_kinds[0] \u003d\u003d kWasmFunctionTypeCode, we\u0027d return \"true\", which would be incorrect. I think that my suggestion would correctly handle that case. Proper subtyping between two typed functions will need to be implemented elsewhere, later.\n\nIf you prefer not to write any code for typed function references yet (because we can\u0027t create such references yet, I think?), then please add a DCHECK(is_generic_heap_type(subtype) || module-\u003etype_kinds[subtype] !\u003d kWasmFunctionTypeCode). I want this to fail loudly when it sees a function reference, so we don\u0027t forget to update it when the time comes.",
+      "parentUuid": "cc2201e5_1c21e272",
       "range": {
         "startLine": 136,
         "startChar": 4,
@@ -1799,6 +1901,30 @@
       "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "839439c2_7058d645",
+        "filename": "test/cctest/wasm/test-run-wasm-module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-17T21:39:52Z",
+      "side": 1,
+      "message": "OK, changing it back later is fine.",
+      "parentUuid": "0ae1260a_b882239a",
+      "range": {
+        "startLine": 964,
+        "startChar": 8,
+        "endLine": 964,
+        "endChar": 24
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
