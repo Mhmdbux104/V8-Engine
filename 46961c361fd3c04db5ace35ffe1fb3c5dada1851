@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b3f7406_171459bc",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-17T22:05:31Z",
+      "side": 1,
+      "message": "IIRC gcc doesn\u0027t have cfi, so probably needs to be under a conditional macro.",
+      "revId": "46961c361fd3c04db5ace35ffe1fb3c5dada1851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
