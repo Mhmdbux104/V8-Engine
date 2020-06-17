@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5c1a8d2_2badd328",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-17T14:37:10Z",
+      "side": 1,
+      "message": "The mkgrokdump failure is harmless. Take a look at test/mkgrokdump/README.\n\nThere are a few unittest failures here (perhaps expected):\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8877258333340835488/+/steps/Check/0/logs/HeapWithPointerCompressionTest.H.../0\n\nAnd CSA verification failures when building the snapshot here:\nhttps://ci.chromium.org/p/v8/builders/try/v8_linux64_verify_csa_rel_ng/b8877258777580509680?\n\nAnd failures when running V8 with --minor-mc (perhaps expected):\nhttps://ci.chromium.org/p/v8/builders/try.triggered/v8_linux64_dbg_ng_triggered/b8877258425580411904?",
+      "revId": "ae52e458c5b13ebddb3dc54baa097426f97cbbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
