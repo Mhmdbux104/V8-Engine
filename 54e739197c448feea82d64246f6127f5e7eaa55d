@@ -16,6 +16,24 @@
       "revId": "54e739197c448feea82d64246f6127f5e7eaa55d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b5e3e7d_736cfb3c",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-06-17T10:33:56Z",
+      "side": 1,
+      "message": "I like this version better too, thanks for the suggestion!\n\n`advance_frame` actually starts off as true (at the top of the function) and only gets set to false in the `is_no_frame_bytecode_handler` path, so the change to how it\u0027s updated you included above didn\u0027t preserve the original semantics (and made a test fail for x64). The comment is misleading, as we don\u0027t actually keep the frame when type \u003d\u003d StackFrame::INTERPRETED currently, apart from the special case `is_no_frame_bytecode_handler`.\n\nI\u0027ve removed both the comment and the update (which was not actually changing the value of `advance_frame`, so the behaviour is preserved) in the latest version, but this might be something you\u0027d like to look into, as the code disagrees with what the comment suggested, and perhaps there are some frames that get skipped when they shouldn\u0027t.",
+      "parentUuid": "b8759d32_4b785d70",
+      "revId": "54e739197c448feea82d64246f6127f5e7eaa55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
