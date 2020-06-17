@@ -22,6 +22,30 @@
       "revId": "75cb6c0c3a195c6d054ba0b55ec509821d7fef60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82690dc8_4ca1b7b3",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3876,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-17T15:19:59Z",
+      "side": 0,
+      "message": "Before my changes into SimplifiedLowering it was needed because this was the way of creating the traversal in PROPAGATE.\n\nNow that we create the traversal in a previous phase, we are guaranteed to visit all nodes. It is not needed to queue them if they are unvisited since we will know for sure they will be visited in the future.\n\nAlso, it simplified quite a bit the state machine for PROPAGATE as the nodes now only transition from Unvisited to Visited (instead of also being able to go from Unvisited to Queued, skipping Visited).",
+      "parentUuid": "6c1d39bc_998182dd",
+      "range": {
+        "startLine": 3876,
+        "startChar": 4,
+        "endLine": 3876,
+        "endChar": 23
+      },
+      "revId": "75cb6c0c3a195c6d054ba0b55ec509821d7fef60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
