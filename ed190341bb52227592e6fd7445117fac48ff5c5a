@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7dfa1277_e4d4fe87",
+        "filename": "src/codegen/arm/assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-17T18:17:16Z",
+      "side": 1,
+      "message": "Good idea, done!\nI moved this further below after the comment \"// Support for NEON\", and tried to put it alphabetically sorted.",
+      "parentUuid": "4078dc19_f6cf361c",
+      "revId": "ed190341bb52227592e6fd7445117fac48ff5c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "952be2e1_3b394200",
         "filename": "src/execution/arm/simulator-arm.cc",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-06-17T11:04:08Z",
       "side": 1,
       "message": "Which document is this section from? I couldn\u0027t find it in the latest revision (https://developer.arm.com/docs/ddi0487/latest)",
+      "revId": "ed190341bb52227592e6fd7445117fac48ff5c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78b2ca68_42562c69",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5448,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-17T18:17:16Z",
+      "side": 1,
+      "message": "Woops, I downloaded a pdf and it looks like I have a old one: ARM DDI 0487A.a (ID090413) (Copyright 2013). Let me refresh my copy and update these comments :)",
+      "parentUuid": "952be2e1_3b394200",
       "revId": "ed190341bb52227592e6fd7445117fac48ff5c5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
