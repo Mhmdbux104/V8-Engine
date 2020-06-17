@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db4496c3_272781d4",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 25933,
+      "author": {
+        "id": 1363998
+      },
+      "writtenOn": "2020-06-17T19:39:54Z",
+      "side": 1,
+      "message": "It appears the tests are failing here because the script can\u0027t be cast to a JsFunction, but I\u0027m not really sure why, as it seems scripts are just JsFunctions internally (https://cs.chromium.org/chromium/src/v8/src/api/api.cc?rcl\u003d50097bb2ee7a2c17728af053df950ca4fe23398a\u0026l\u003d1974).",
+      "revId": "bc77ae35b7df5b399df9fe2916f65f92afaf97d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

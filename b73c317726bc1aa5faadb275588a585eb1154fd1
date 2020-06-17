@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c3ef8b31_5516a454",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2251,
+      "author": {
+        "id": 1363998
+      },
+      "writtenOn": "2020-06-17T19:39:54Z",
+      "side": 1,
+      "message": "Ah, I was copying the structure of GetUnboundModuleScript() etc. I went with adding IsSourceTextModule()/IsSyntheticModule() so we keep the structures similar and hopefully help callers of those other functions too.",
+      "parentUuid": "b4c344c5_a0988881",
+      "revId": "b73c317726bc1aa5faadb275588a585eb1154fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fad4ac3_88cfdfb3",
         "filename": "src/api/api.cc",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "side": 1,
       "message": "Sure! Just checking, should the test maybe go in test-api.cc instead?",
       "parentUuid": "0fad4ac3_88cfdfb3",
+      "revId": "b73c317726bc1aa5faadb275588a585eb1154fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85d78162_7666cb94",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2255,
+      "author": {
+        "id": 1363998
+      },
+      "writtenOn": "2020-06-17T19:39:54Z",
+      "side": 1,
+      "message": "I went with test-api.cc, but let me know if I should move it",
+      "parentUuid": "95b5eeb2_189f25f7",
       "revId": "b73c317726bc1aa5faadb275588a585eb1154fd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
