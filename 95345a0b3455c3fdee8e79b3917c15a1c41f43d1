@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d070942c_ffe8b539",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-17T14:36:27Z",
+      "side": 1,
+      "message": "This was \"git cl format\"ed.",
+      "revId": "95345a0b3455c3fdee8e79b3917c15a1c41f43d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "996971dc_14d8639e",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1717,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-17T14:36:27Z",
+      "side": 1,
+      "message": "We now use the return value.",
+      "range": {
+        "startLine": 1717,
+        "startChar": 28,
+        "endLine": 1717,
+        "endChar": 37
+      },
+      "revId": "95345a0b3455c3fdee8e79b3917c15a1c41f43d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
