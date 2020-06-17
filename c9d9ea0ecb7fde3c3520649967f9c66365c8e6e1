@@ -22,6 +22,53 @@
       "revId": "c9d9ea0ecb7fde3c3520649967f9c66365c8e6e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd4ba446_e399fd95",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-06-17T15:02:22Z",
+      "side": 1,
+      "message": "I think this change is worth it. Makes the loops more expressive and easier to understand what\u0027s going on.",
+      "parentUuid": "7f4cfe92_f107218c",
+      "range": {
+        "startLine": 569,
+        "startChar": 0,
+        "endLine": 602,
+        "endChar": 0
+      },
+      "revId": "c9d9ea0ecb7fde3c3520649967f9c66365c8e6e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "735b1ef4_248955a6",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-06-17T15:02:22Z",
+      "side": 1,
+      "message": "nit: What do you think about changing this one and the if(RetypeNode(...)) below to if(!RetypeNode(...)) continue; ? This would flatten the loop by two levels and makes it a bit easier to recognize when we actually get where",
+      "range": {
+        "startLine": 631,
+        "startChar": 6,
+        "endLine": 631,
+        "endChar": 29
+      },
+      "revId": "c9d9ea0ecb7fde3c3520649967f9c66365c8e6e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

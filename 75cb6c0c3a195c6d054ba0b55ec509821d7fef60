@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c1d39bc_998182dd",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3876,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-06-17T15:02:22Z",
+      "side": 0,
+      "message": "Why is this not required anymore?",
+      "range": {
+        "startLine": 3876,
+        "startChar": 4,
+        "endLine": 3876,
+        "endChar": 23
+      },
+      "revId": "75cb6c0c3a195c6d054ba0b55ec509821d7fef60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
