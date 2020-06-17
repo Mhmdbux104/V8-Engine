@@ -1254,7 +1254,7 @@ void Context::SetEmbedderData(int index, v8::Local<Value> value) {
 
 void* Context::SlowGetAlignedPointerFromEmbedderData(int index) {
   const char* location = "v8::Context::GetAlignedPointerFromEmbedderData()";
-  i::Isolate* isolate = Utils::OpenHandle(this)->GetIsolate();
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(GetIsolate());
   i::HandleScope handle_scope(isolate);
   i::Handle<i::EmbedderDataArray> data =
       EmbedderDataFor(this, index, false, location);
@@ -1268,7 +1268,9 @@ void* Context::SlowGetAlignedPointerFromEmbedderData(int index) {
 
 void Context::SetAlignedPointerInEmbedderData(int index, void* value) {
   const char* location = "v8::Context::SetAlignedPointerInEmbedderData()";
-  i::Isolate* isolate = Utils::OpenHandle(this)->GetIsolate();
+  using I = internal::Internals;
+  i::Isolate* isolate =
+      I::GetIsolateForHeapSandbox(*reinterpret_cast<i::Address*>(this));
   i::Handle<i::EmbedderDataArray> data =
       EmbedderDataFor(this, index, true, location);
   bool ok =
@@ -5562,32 +5564,41 @@ void v8::Object::SetInternalField(int index, v8::Local<Value> value) {
 }
 
 void* v8::Object::SlowGetAlignedPointerFromInternalField(int index) {
+  using I = internal::Internals;
   i::Handle<i::JSReceiver> obj = Utils::OpenHandle(this);
   const char* location = "v8::Object::GetAlignedPointerFromInternalField()";
   if (!InternalFieldOK(obj, index, location)) return nullptr;
+  i::Isolate* isolate =
+      I::GetIsolateForHeapSandbox(*reinterpret_cast<i::Address*>(this));
   void* result;
   Utils::ApiCheck(i::EmbedderDataSlot(i::JSObject::cast(*obj), index)
-                      .ToAlignedPointer(obj->GetIsolate(), &result),
+                      .ToAlignedPointer(isolate, &result),
                   location, "Unaligned pointer");
   return result;
 }
 
 void v8::Object::SetAlignedPointerInInternalField(int index, void* value) {
+  using I = internal::Internals;
   i::Handle<i::JSReceiver> obj = Utils::OpenHandle(this);
   const char* location = "v8::Object::SetAlignedPointerInInternalField()";
   if (!InternalFieldOK(obj, index, location)) return;
+  i::Isolate* isolate =
+      I::GetIsolateForHeapSandbox(*reinterpret_cast<i::Address*>(this));
   Utils::ApiCheck(i::EmbedderDataSlot(i::JSObject::cast(*obj), index)
-                      .store_aligned_pointer(obj->GetIsolate(), value),
+                      .store_aligned_pointer(isolate, value),
                   location, "Unaligned pointer");
   DCHECK_EQ(value, GetAlignedPointerFromInternalField(index));
 }
 
 void v8::Object::SetAlignedPointerInInternalFields(int argc, int indices[],
                                                    void* values[]) {
+  using I = internal::Internals;
   i::Handle<i::JSReceiver> obj = Utils::OpenHandle(this);
   const char* location = "v8::Object::SetAlignedPointerInInternalFields()";
   i::DisallowHeapAllocation no_gc;
   i::JSObject js_obj = i::JSObject::cast(*obj);
+  i::Isolate* isolate =
+      I::GetIsolateForHeapSandbox(*reinterpret_cast<i::Address*>(this));
   int nof_embedder_fields = js_obj.GetEmbedderFieldCount();
   for (int i = 0; i < argc; i++) {
     int index = indices[i];
@@ -5597,7 +5608,7 @@ void v8::Object::SetAlignedPointerInInternalFields(int argc, int indices[],
     }
     void* value = values[i];
     Utils::ApiCheck(i::EmbedderDataSlot(js_obj, index)
-                        .store_aligned_pointer(obj->GetIsolate(), value),
+                        .store_aligned_pointer(isolate, value),
                     location, "Unaligned pointer");
     DCHECK_EQ(value, GetAlignedPointerFromInternalField(index));
   }

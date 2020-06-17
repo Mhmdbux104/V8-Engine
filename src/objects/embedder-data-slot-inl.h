@@ -79,8 +79,10 @@ bool EmbedderDataSlot::ToAlignedPointer(const Isolate* isolate,
   // aligned so we have to use unaligned pointer friendly way of accessing them
   // in order to avoid undefined behavior in C++ code.
   Address raw_value = base::ReadUnalignedValue<Address>(address());
+#ifdef V8_HEAP_SANDBOX
   // We currently have to treat zero as nullptr in embedder slots.
   if (raw_value) raw_value = DecodeExternalPointer(isolate, raw_value);
+#endif
 #else
   Address raw_value = *location();
 #endif
@@ -91,8 +93,10 @@ bool EmbedderDataSlot::ToAlignedPointer(const Isolate* isolate,
 bool EmbedderDataSlot::store_aligned_pointer(Isolate* isolate, void* ptr) {
   Address value = reinterpret_cast<Address>(ptr);
   if (!HAS_SMI_TAG(value)) return false;
+#ifdef V8_HEAP_SANDBOX
   // We currently have to treat zero as nullptr in embedder slots.
   if (value) value = EncodeExternalPointer(isolate, value);
+#endif
   DCHECK(HAS_SMI_TAG(value));
   gc_safe_store(value);
   return true;
@@ -110,8 +114,10 @@ EmbedderDataSlot::RawData EmbedderDataSlot::load_raw(
   // aligned so we have to use unaligned pointer friendly way of accessing them
   // in order to avoid undefined behavior in C++ code.
   Address value = base::ReadUnalignedValue<Address>(address());
+#ifdef V8_HEAP_SANDBOX
   // We currently have to treat zero as nullptr in embedder slots.
   if (value) return DecodeExternalPointer(isolate, value);
+#endif
   return value;
 #else
   return *location();
