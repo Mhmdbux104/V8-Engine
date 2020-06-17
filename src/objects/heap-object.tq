@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 @abstract
+@noCast
 extern class HeapObject extends StrongTagged {
   const map: Map;
 }
