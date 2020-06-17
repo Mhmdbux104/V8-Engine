@@ -159,6 +159,8 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
         effect_edges++;
       }
     }
+    AllowHandleDereference allow_deref;
+    if (effect_edges == 0) node->Print();
     DCHECK_GT(effect_edges, 0);
   }
 
@@ -811,6 +813,7 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
 
     case IrOpcode::kJSLoadMessage:
     case IrOpcode::kJSStoreMessage:
+    case IrOpcode::kJSLoadFastApiCallError:
       break;
 
     case IrOpcode::kJSLoadModule:
@@ -1523,6 +1526,7 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       break;
     case IrOpcode::kLoadField:
     case IrOpcode::kLoadMessage:
+    case IrOpcode::kLoadFastApiCallError:
       // Object -> fieldtype
       // TODO(rossberg): activate once machine ops are typed.
       // CheckValueInputIs(node, 0, Type::Object());
@@ -1605,6 +1609,9 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       CheckTypeIs(node, Type::BigInt());
       break;
     case IrOpcode::kFastApiCall:
+      CHECK_GE(value_count, 1);
+      break;
+    case IrOpcode::kJSFastApiCall:
       CHECK_GE(value_count, 1);
       CheckValueInputIs(node, 0, Type::ExternalPointer());
       break;
