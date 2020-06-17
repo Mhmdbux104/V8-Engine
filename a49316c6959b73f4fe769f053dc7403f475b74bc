@@ -1,0 +1,535 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38bbfd82_74e68eed",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2124,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "Please add at least one word of action to this TODO (i.e. \"TODO(7748): Implement.\").\nThe action could also be \"Remove\" or \"Rename\" or \"Fix\", so it\u0027s not obvious if omitted.",
+      "range": {
+        "startLine": 2124,
+        "startChar": 35,
+        "endLine": 2124,
+        "endChar": 48
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3133e80_775184ce",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2275,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 2275,
+        "startChar": 35,
+        "endLine": 2275,
+        "endChar": 48
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f708efd_f75dcc4d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5668,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 5668,
+        "startChar": 35,
+        "endLine": 5668,
+        "endChar": 48
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71b66612_60ba6163",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "This belongs to the return above, right? Can we move it before that then?",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "419c91f6_90fd6faa",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "This is a mix of hard-coding strings (in \"#feature\") and computing it from the argument (for \"result.type_name().c_str()\"). Can we make this more consistent? I.e. either use:\n\"invalid value type \" #heap_type \", enable with --experimental-wasm-\" #feature\nor\n\"invalid value type \u0027%s\u0027, enable with --experimental-wasm-%s\", result.type_name().c_str(), #feature\n\nThe latter has the advantage that the format string can be shared by all cases.",
+      "range": {
+        "startLine": 166,
+        "startChar": 7,
+        "endLine": 167,
+        "endChar": 36
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ff05537_c8a57345",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "Looks like this string would fit in one line?",
+      "range": {
+        "startLine": 207,
+        "startChar": 21,
+        "endLine": 208,
+        "endChar": 47
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91dc1e1c_12ad71a9",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "Same here: One line.",
+      "range": {
+        "startLine": 218,
+        "startChar": 21,
+        "endLine": 219,
+        "endChar": 45
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cab4d619_f92b456b",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "Looks like this comment needs to be updated.",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9717162_e507ef39",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "Why is the name of OptRef not \"optref\" but \"ref null\"?",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3602054_e5e64c6c",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "Shouldn\u0027t all these be named like accessors, i.e. \"is_numeric\" etc?",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78161868_662667ca",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "The name sounds active (like it would modify this object). Making it passive makes it easier to see that it only computes something. I would propose \"unpacked\".",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f2f8806_a1c2e277",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "The name is not very intuitive. Can we call it \"FromRawBitField\"?",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "626c284d_98303b8e",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "To avoid repeated copying, these strings should be built via std::ostringstream.",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3032656_58dc8ef0",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "Add action.",
+      "range": {
+        "startLine": 1346,
+        "startChar": 31,
+        "endLine": 1346,
+        "endChar": 44
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3034dd7_6ce252e0",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2819,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "Does this serve any purpose?",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "851f676c_00971a7c",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2824,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "Add action.",
+      "range": {
+        "startLine": 2824,
+        "startChar": 31,
+        "endLine": 2824,
+        "endChar": 44
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3894fc21_13215d80",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2941,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "Add action.",
+      "range": {
+        "startLine": 2941,
+        "startChar": 31,
+        "endLine": 2941,
+        "endChar": 44
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f82a31b_c1470a57",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3318,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "Add action.",
+      "range": {
+        "startLine": 3318,
+        "startChar": 34,
+        "endLine": 3318,
+        "endChar": 48
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "175756ef_d5685c4b",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3728,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "Add action.",
+      "range": {
+        "startLine": 3728,
+        "startChar": 10,
+        "endLine": 3728,
+        "endChar": 23
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28ccfce0_f46b3507",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1834,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "nit: This newline does not match the surrounding style.",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "406f07fb_61a8c917",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1934,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "Please reformat in \u003c\u003d 2 lines.",
+      "range": {
+        "startLine": 1932,
+        "startChar": 16,
+        "endLine": 1934,
+        "endChar": 35
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef408c0a_21f8c934",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "Please be more concrete. Also, add punctuation.",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4784017a_e270b3bf",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "Should the field be named \"heap_type\" instead of \"raw_type\"?",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d8af9a0_7ab5b93a",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "This is overwritten three lines below.",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83163e6e_c4c96974",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "Why did this switch to int?",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70512825_36a0b4ac",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "Please follow the naming conventions from above.",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2c39e90_e545e180",
+        "filename": "src/wasm/wasm-subtyping.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-17T07:31:01Z",
+      "side": 1,
+      "message": "Add action.",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
