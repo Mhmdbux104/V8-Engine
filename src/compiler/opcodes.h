@@ -208,6 +208,7 @@
   V(JSGetIterator)                     \
   V(JSLoadMessage)                     \
   V(JSStoreMessage)                    \
+  V(JSLoadFastApiCallError)            \
   V(JSLoadModule)                      \
   V(JSStoreModule)                     \
   V(JSGeneratorStore)                  \
@@ -419,6 +420,7 @@
   V(TypeOf)                             \
   V(Allocate)                           \
   V(AllocateRaw)                        \
+  V(LoadFastApiCallError)               \
   V(LoadFieldByIndex)                   \
   V(LoadField)                          \
   V(LoadElement)                        \
@@ -477,7 +479,7 @@
   V(RuntimeAbort)                       \
   V(AssertType)                         \
   V(DateNow)                            \
-  V(FastApiCall)
+  V(JSFastApiCall)
 
 #define SIMPLIFIED_SPECULATIVE_BIGINT_BINOP_LIST(V) \
   V(SpeculativeBigIntAdd)                           \
@@ -742,7 +744,8 @@
   V(SignExtendWord16ToInt64)             \
   V(SignExtendWord32ToInt64)             \
   V(UnsafePointerAdd)                    \
-  V(StackPointerGreaterThan)
+  V(StackPointerGreaterThan)             \
+  V(FastApiCall)
 
 #define MACHINE_SIMD_OP_LIST(V) \
   V(F64x2Splat)                 \

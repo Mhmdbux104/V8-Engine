@@ -985,7 +985,7 @@ Type Typer::Visitor::TypeTypedObjectState(Node* node) {
 
 Type Typer::Visitor::TypeCall(Node* node) { return Type::Any(); }
 
-Type Typer::Visitor::TypeFastApiCall(Node* node) { return Type::Any(); }
+Type Typer::Visitor::TypeJSFastApiCall(Node* node) { return Type::Any(); }
 
 Type Typer::Visitor::TypeProjection(Node* node) {
   Type const type = Operand(node, 0);
@@ -1853,6 +1853,10 @@ Type Typer::Visitor::TypeJSLoadMessage(Node* node) { return Type::Any(); }
 
 Type Typer::Visitor::TypeJSStoreMessage(Node* node) { UNREACHABLE(); }
 
+Type Typer::Visitor::TypeJSLoadFastApiCallError(Node* node) {
+  return Type::Boolean();
+}
+
 Type Typer::Visitor::TypeJSLoadModule(Node* node) { return Type::Any(); }
 
 Type Typer::Visitor::TypeJSStoreModule(Node* node) { UNREACHABLE(); }
@@ -2157,6 +2161,10 @@ Type Typer::Visitor::TypeLoadField(Node* node) {
 }
 
 Type Typer::Visitor::TypeLoadMessage(Node* node) { return Type::Any(); }
+
+Type Typer::Visitor::TypeLoadFastApiCallError(Node* node) {
+  return Type::Boolean();
+}
 
 Type Typer::Visitor::TypeLoadElement(Node* node) {
   return ElementAccessOf(node->op()).type;

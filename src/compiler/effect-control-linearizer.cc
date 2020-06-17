@@ -4,6 +4,7 @@
 
 #include "src/compiler/effect-control-linearizer.h"
 
+#include "include/v8-fast-api-calls.h"
 #include "src/base/bits.h"
 #include "src/codegen/code-factory.h"
 #include "src/codegen/machine-type.h"
@@ -185,6 +186,8 @@ class EffectControlLinearizer {
   void LowerTransitionElementsKind(Node* node);
   Node* LowerLoadFieldByIndex(Node* node);
   Node* LowerLoadMessage(Node* node);
+  Node* LowerLoadFastApiCallError(Node* node);
+  Node* LowerFastApiCall(Node* node);
   Node* LowerLoadTypedElement(Node* node);
   Node* LowerLoadDataViewElement(Node* node);
   Node* LowerLoadStackArgument(Node* node);
@@ -1245,6 +1248,12 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
       break;
     case IrOpcode::kStoreMessage:
       LowerStoreMessage(node);
+      break;
+    case IrOpcode::kLoadFastApiCallError:
+      result = LowerLoadFastApiCallError(node);
+      break;
+    case IrOpcode::kFastApiCall:
+      result = LowerFastApiCall(node);
       break;
     case IrOpcode::kLoadFieldByIndex:
       result = LowerLoadFieldByIndex(node);
@@ -4796,6 +4805,80 @@ void EffectControlLinearizer::LowerStoreMessage(Node* node) {
   Node* object = node->InputAt(1);
   Node* object_pattern = __ BitcastTaggedToWord(object);
   __ StoreField(AccessBuilder::ForExternalIntPtr(), offset, object_pattern);
+}
+
+Node* EffectControlLinearizer::LowerLoadFastApiCallError(Node* node) {
+  Node* offset = node->InputAt(0);
+  Node* object_pattern =
+      __ LoadField(AccessBuilder::ForExternalIntPtr(), offset);
+  return __ BitcastWordToTagged(object_pattern);
+}
+
+// TODO(mslekova): Avoid code duplication with simplified lowering.
+static MachineType MachineTypeFor(CTypeInfo::Type type) {
+  switch (type) {
+    case CTypeInfo::Type::kVoid:
+      return MachineType::AnyTagged();
+    case CTypeInfo::Type::kBool:
+      return MachineType::Bool();
+    case CTypeInfo::Type::kInt32:
+      return MachineType::Int32();
+    case CTypeInfo::Type::kUint32:
+      return MachineType::Uint32();
+    case CTypeInfo::Type::kInt64:
+      return MachineType::Int64();
+    case CTypeInfo::Type::kUint64:
+      return MachineType::Uint64();
+    case CTypeInfo::Type::kFloat32:
+      return MachineType::Float32();
+    case CTypeInfo::Type::kFloat64:
+      return MachineType::Float64();
+    case CTypeInfo::Type::kUnwrappedApiObject:
+      return MachineType::Pointer();
+  }
+}
+
+Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
+  FastApiCallParameters const& params = FastApiCallParametersOf(node->op());
+  const CFunctionInfo* c_signature = params.signature();
+  int c_arg_count = c_signature->ArgumentCount();
+  int value_input_count = node->op()->ValueInputCount();
+  // function, ... C args, has_error
+  CHECK_EQ(c_arg_count + 2, value_input_count);
+
+  // Add the { has_error } output parameter.
+  Node* effect = NodeProperties::GetEffectInput(node);
+  int kAlign = 4;
+  int kSize = 8;
+  Node* has_error = effect = __ StackSlot(kSize, kAlign);
+  Node* zero = __ Int64Constant(0);
+  // Generate the error store and load
+  effect = __ Store(
+      StoreRepresentation(MachineRepresentation::kWord64, kNoWriteBarrier),
+      has_error, zero, zero);
+  NodeProperties::ReplaceValueInput(node, has_error, value_input_count - 1);
+
+  // `c_arg_count + 1` accounts for { ... C args, has_error }
+  MachineSignature::Builder builder(graph()->zone(), 1, c_arg_count + 1);
+  MachineType return_type = MachineTypeFor(c_signature->ReturnInfo().GetType());
+  builder.AddReturn(return_type);
+  for (int i = 0; i < c_arg_count; ++i) {
+    MachineType machine_type =
+        MachineTypeFor(c_signature->ArgumentInfo(i).GetType());
+    builder.AddParam(machine_type);
+  }
+  builder.AddParam(MachineType::Pointer());  // has_error
+
+  CallDescriptor* call_descriptor = Linkage::GetSimplifiedCDescriptor(
+      graph()->zone(), builder.Build(), CallDescriptor::kNoFlags);
+
+  call_descriptor->SetCFunctionInfo(c_signature);
+
+  NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
+
+  Node* load_error = effect = __ Load(MachineType::Uint64(), has_error, zero);
+  NodeProperties::ReplaceEffectInput(load_error, node);
+  return node;
 }
 
 Node* EffectControlLinearizer::LowerLoadFieldByIndex(Node* node) {
