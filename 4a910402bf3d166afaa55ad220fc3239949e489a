@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d328be5_4a1d821d",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-17T15:55:22Z",
+      "side": 1,
+      "message": "What if we had a FP return and xmm0/d0/etc. is already taken?",
+      "range": {
+        "startLine": 231,
+        "startChar": 12,
+        "endLine": 231,
+        "endChar": 51
+      },
+      "revId": "4a910402bf3d166afaa55ad220fc3239949e489a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89d54e71_889ef666",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-17T15:55:22Z",
+      "side": 1,
+      "message": "Cool, does this work out-of-the-box for float frame slots too?",
+      "range": {
+        "startLine": 235,
+        "startChar": 29,
+        "endLine": 235,
+        "endChar": 47
+      },
+      "revId": "4a910402bf3d166afaa55ad220fc3239949e489a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2d134c7_f537ff7f",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27421,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-17T15:55:22Z",
+      "side": 1,
+      "message": "Please correct me if I\u0027m wrong, but this already tests a float parameter + float return value, right? What if they are different, will the test still succeed?",
+      "range": {
+        "startLine": 27421,
+        "startChar": 2,
+        "endLine": 27421,
+        "endChar": 21
+      },
+      "revId": "4a910402bf3d166afaa55ad220fc3239949e489a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
