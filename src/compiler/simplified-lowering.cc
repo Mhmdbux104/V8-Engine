@@ -1746,10 +1746,11 @@ class RepresentationSelector {
         return UseInfo::Bool();
       case CTypeInfo::Type::kInt32:
       case CTypeInfo::Type::kUint32:
-      case CTypeInfo::Type::kFloat32:
         return UseInfo::CheckedNumberAsWord32(feedback);
       case CTypeInfo::Type::kInt64:
         return UseInfo::CheckedSigned64AsWord64(kIdentifyZeros, feedback);
+      case CTypeInfo::Type::kFloat32:
+        return UseInfo::CheckedNumberAsFloat32(kIdentifyZeros, feedback);
       case CTypeInfo::Type::kFloat64:
         return UseInfo::CheckedNumberAsFloat64(kIdentifyZeros, feedback);
       // UseInfo::Word64 does not propagate any TypeCheckKind, so it relies

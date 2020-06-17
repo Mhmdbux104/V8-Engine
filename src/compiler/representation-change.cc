@@ -207,7 +207,8 @@ Node* RepresentationChanger::GetRepresentationFor(
       return GetTaggedRepresentationFor(node, output_rep, output_type,
                                         use_info.truncation());
     case MachineRepresentation::kFloat32:
-      DCHECK_EQ(TypeCheckKind::kNone, use_info.type_check());
+      DCHECK(use_info.type_check() == TypeCheckKind::kNone ||
+             use_info.type_check() == TypeCheckKind::kNumber);
       return GetFloat32RepresentationFor(node, output_rep, output_type,
                                          use_info.truncation());
     case MachineRepresentation::kFloat64:
@@ -651,6 +652,11 @@ Node* RepresentationChanger::GetFloat32RepresentationFor(
         op = simplified()->TruncateTaggedToFloat64();
       }
       node = jsgraph()->graph()->NewNode(op, node);
+      op = machine()->TruncateFloat64ToFloat32();
+    } else if (output_type.Is(Type::NonInternal())) {
+      // tagged -> float64 -> float32
+      node = jsgraph()->graph()->NewNode(simplified()->ChangeTaggedToFloat64(),
+                                         node);
       op = machine()->TruncateFloat64ToFloat32();
     }
   } else if (output_rep == MachineRepresentation::kFloat64) {
