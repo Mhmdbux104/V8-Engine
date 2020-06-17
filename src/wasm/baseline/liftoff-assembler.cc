@@ -82,13 +82,14 @@ class StackTransferRecipe {
     DCHECK(load_dst_regs_.is_empty());
   }
 
-  void TransferStackSlot(const VarState& dst, const VarState& src) {
+  V8_INLINE void TransferStackSlot(const VarState& dst, const VarState& src) {
     DCHECK_EQ(dst.type(), src.type());
+    if (dst == src) return;
     switch (dst.loc()) {
       case VarState::kStack:
         switch (src.loc()) {
           case VarState::kStack:
-            if (src.offset() == dst.offset()) break;
+            DCHECK_NE(src.offset(), dst.offset());
             asm_->MoveStackValue(dst.offset(), src.offset(), src.type());
             break;
           case VarState::kRegister:
@@ -103,14 +104,13 @@ class StackTransferRecipe {
         LoadIntoRegister(dst.reg(), src, src.offset());
         break;
       case VarState::kIntConst:
-        DCHECK_EQ(dst, src);
-        break;
+        UNREACHABLE();
     }
   }
 
-  void LoadIntoRegister(LiftoffRegister dst,
-                        const LiftoffAssembler::VarState& src,
-                        uint32_t src_offset) {
+  V8_INLINE void LoadIntoRegister(LiftoffRegister dst,
+                                  const LiftoffAssembler::VarState& src,
+                                  uint32_t src_offset) {
     switch (src.loc()) {
       case VarState::kStack:
         LoadStackSlot(dst, src_offset, src.type());
