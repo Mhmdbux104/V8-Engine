@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2b5f23da_f2837f57",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-17T16:22:43Z",
+      "side": 1,
+      "message": "Please ignore that, of course you can reuse it for the return value. Also, your comment in the design doc about xmm0-4 is absolutely valid.",
+      "parentUuid": "2d328be5_4a1d821d",
+      "range": {
+        "startLine": 231,
+        "startChar": 12,
+        "endLine": 231,
+        "endChar": 51
+      },
+      "revId": "4a910402bf3d166afaa55ad220fc3239949e489a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "89d54e71_889ef666",
         "filename": "src/compiler/c-linkage.cc",
         "patchSetId": 7
