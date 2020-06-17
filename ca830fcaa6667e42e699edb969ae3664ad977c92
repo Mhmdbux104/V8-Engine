@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "185e3298_e4273094",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-17T16:53:41Z",
+      "side": 1,
+      "message": "Not necessarily. Though also those are used redundantly these days.",
+      "parentUuid": "5ce24c8e_504d04a8",
+      "revId": "ca830fcaa6667e42e699edb969ae3664ad977c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db244e2e_1828efb6",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 4
