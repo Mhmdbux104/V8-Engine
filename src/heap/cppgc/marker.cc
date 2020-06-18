@@ -49,7 +49,8 @@ void ExitIncrementalMarkingIfNeeded(
 
 // Visit remembered set that was recorded in the generational barrier.
 void VisitRememberedSlots(
-    HeapBase& heap, MarkingVisitor* visitor) {  // NOLINT(runtime/references)
+    HeapBase& heap,                          // NOLINT(runtime/references)
+    MutatorThreadMarkingVisitor* visitor) {  // NOLINT(runtime/references)
 #if defined(CPPGC_YOUNG_GENERATION)
   for (void* slot : heap.remembered_slots()) {
     auto& slot_header = BasePage::FromInnerAddress(&heap, slot)

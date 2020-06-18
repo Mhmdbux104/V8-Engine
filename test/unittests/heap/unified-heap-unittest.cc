@@ -96,5 +96,7 @@ TEST_F(UnifiedHeapTest, FindingV8ToBlinkReference) {
   EXPECT_EQ(1u, Wrappable::destructor_callcount);
 }
 
+TEST_F(UnifiedHeapTest, Visitor) {}
+
 }  // namespace internal
 }  // namespace v8

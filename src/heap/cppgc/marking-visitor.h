@@ -21,15 +21,17 @@ namespace internal {
 class BasePage;
 class HeapObjectHeader;
 
-class MarkingVisitor : public ConservativeTracingVisitor, public StackVisitor {
+// Mixin for providing marking visitation for on-heap as well as on-stack
+// objects.
+class MarkingVisitorImpl : public StackVisitor {
  public:
-  MarkingVisitor(HeapBase&, Marker::MarkingWorklist*,
-                 Marker::NotFullyConstructedWorklist*,
-                 Marker::WeakCallbackWorklist*, int);
-  virtual ~MarkingVisitor() = default;
+  static bool IsInConstruction(const HeapObjectHeader&);
 
-  MarkingVisitor(const MarkingVisitor&) = delete;
-  MarkingVisitor& operator=(const MarkingVisitor&) = delete;
+  MarkingVisitorImpl(HeapBase&, ConservativeTracingVisitor&,
+                     Marker::MarkingWorklist*,
+                     Marker::NotFullyConstructedWorklist*,
+                     Marker::WeakCallbackWorklist*, int);
+  virtual ~MarkingVisitorImpl() = default;
 
   void FlushWorklists();
 
@@ -39,17 +41,16 @@ class MarkingVisitor : public ConservativeTracingVisitor, public StackVisitor {
   void AccountMarkedBytes(const HeapObjectHeader&);
   size_t marked_bytes() const { return marked_bytes_; }
 
-  static bool IsInConstruction(const HeapObjectHeader&);
-
  protected:
-  void Visit(const void*, TraceDescriptor) override;
-  void VisitWeak(const void*, TraceDescriptor, WeakCallback,
-                 const void*) override;
-  void VisitRoot(const void*, TraceDescriptor) override;
-  void VisitWeakRoot(const void*, TraceDescriptor, WeakCallback,
-                     const void*) override;
-  void VisitConservatively(HeapObjectHeader&,
-                           TraceConservativelyCallback) override;
+  void VisitImpl(const void*, TraceDescriptor);
+  void VisitWeakImpl(const void*, TraceDescriptor, WeakCallback, const void*);
+  void VisitRootImpl(const void*, TraceDescriptor);
+  void VisitWeakRootImpl(const void*, TraceDescriptor, WeakCallback,
+                         const void*);
+  void VisitConservativelyImpl(
+      HeapObjectHeader&,
+      ConservativeTracingVisitor::TraceConservativelyCallback);
+  void RegisterWeakCallbackImpl(WeakCallback, const void*);
 
   // StackMarker interface.
   void VisitPointer(const void*) override;
@@ -57,17 +58,23 @@ class MarkingVisitor : public ConservativeTracingVisitor, public StackVisitor {
  private:
   void MarkHeader(HeapObjectHeader*, TraceDescriptor);
   bool MarkHeaderNoTracing(HeapObjectHeader*);
-  void RegisterWeakCallback(WeakCallback, const void*) override;
 
   Marker::MarkingWorklist::View marking_worklist_;
   Marker::NotFullyConstructedWorklist::View not_fully_constructed_worklist_;
   Marker::WeakCallbackWorklist::View weak_callback_worklist_;
 
+  ConservativeTracingVisitor& conservative_visitor_;
   size_t marked_bytes_ = 0;
 };
 
-class V8_EXPORT_PRIVATE MutatorThreadMarkingVisitor : public MarkingVisitor {
+class V8_EXPORT_PRIVATE MutatorThreadMarkingVisitor
+    : public WithVisitorImpl<
+          BasicVisitorWithConservativeStackHandling<cppgc::Visitor>,
+          MarkingVisitorImpl> {
  public:
+  using MarkingVisitor =
+      WithVisitorImpl<BasicVisitorWithConservativeStackHandling<cppgc::Visitor>,
+                      MarkingVisitorImpl>;
   explicit MutatorThreadMarkingVisitor(Marker*);
 };
 
