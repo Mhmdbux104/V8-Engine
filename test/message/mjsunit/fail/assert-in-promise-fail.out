@@ -1,0 +1,11 @@
+undefined:0: Failure: expected <"foo"> found <"bar">
+
+Stack: MjsUnitAssertionError
+    at assertEquals test/mjsunit/mjsunit.js 405:7
+    at              test/message/mjsunit/fail/assert-in-promise-fail.js 8:3
+
+
+MjsUnitAssertionError
+    at assertEquals test/mjsunit/mjsunit.js 405:7
+    at              test/message/mjsunit/fail/assert-in-promise-fail.js 8:3
+
