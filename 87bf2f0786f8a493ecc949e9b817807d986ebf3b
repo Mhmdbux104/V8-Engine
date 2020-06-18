@@ -16,6 +16,24 @@
       "revId": "87bf2f0786f8a493ecc949e9b817807d986ebf3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ece73a6f_2b912782",
+        "filename": "src/base/logging.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-06-18T07:05:41Z",
+      "side": 1,
+      "message": "I like it!",
+      "parentUuid": "05795f6d_1b2d770f",
+      "revId": "87bf2f0786f8a493ecc949e9b817807d986ebf3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
