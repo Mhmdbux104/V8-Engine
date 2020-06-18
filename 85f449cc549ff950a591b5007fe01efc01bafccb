@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64b28196_6bc0fa24",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-06-18T17:50:52Z",
+      "side": 1,
+      "message": "Seems like just a different helper function here would be less confusing instead of allocating where not required and setting to nullptr later. Wdyt?",
+      "revId": "85f449cc549ff950a591b5007fe01efc01bafccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
