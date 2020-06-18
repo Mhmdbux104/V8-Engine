@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f254e574_481e65ee",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1427,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-06-18T21:41:41Z",
+      "side": 1,
+      "message": "Hi Eric and Clemens, \nThere still seems to an endianness problem with this implementation. \nF32 and F64 values on BE machines are in BE order and on LE machine in LE order.\n\nEndianness is fixed on BE machines if I reverse the bytes as such:\n..kExprF32Const, byte_view[3], byte_view[2], byte_view[1], byte_view[0]\n\nDo we need a \"if (BE)\" statement here?",
+      "revId": "d67a44bf74cf34174321d44f48d2fc3ac44b252f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
