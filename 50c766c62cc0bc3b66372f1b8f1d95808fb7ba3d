@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ce43ac9_74f5f618",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2697,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-06-18T18:06:02Z",
+      "side": 1,
+      "message": "Nit: I\u0027d prefer if these had their own separate #if statements instead of nested ones like this for readability. That way as long as the link to the prototyping bug is just above the #if statements these can all be grouped together anyway.",
+      "revId": "50c766c62cc0bc3b66372f1b8f1d95808fb7ba3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
