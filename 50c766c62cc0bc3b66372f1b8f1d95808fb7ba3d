@@ -16,6 +16,24 @@
       "revId": "50c766c62cc0bc3b66372f1b8f1d95808fb7ba3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9383a629_57c55181",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2697,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-18T18:10:05Z",
+      "side": 1,
+      "message": "For this to be separated I would need to duplicate \"#if !V8_TARGET_ARCH_X64 \u0026\u0026 !V8_TARGET_ARCH_ARM64 \u0026\u0026 !V8_TARGET_ARCH_S390X \u0026\u0026 \\\n    !V8_TARGET_ARCH_IA32\".\nI was thinking if we implement these operations one by one, we can move it into this nested #if, and once we are done we can merge it with the outer if. This nested #if should existing for a long time, only while implementing for ARM.\nDoes that sound okay?",
+      "parentUuid": "9ce43ac9_74f5f618",
+      "revId": "50c766c62cc0bc3b66372f1b8f1d95808fb7ba3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
