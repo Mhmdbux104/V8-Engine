@@ -337,6 +337,8 @@ class V8_EXPORT_PRIVATE GraphAssembler {
       DeoptimizeReason reason, FeedbackSource const& feedback, Node* condition,
       Node* frame_state,
       IsSafetyCheck is_safety_check = IsSafetyCheck::kSafetyCheck);
+  Node* CallWithArray(const CallDescriptor* call_descriptor, int input_count,
+                      Node* const* inputs);
   template <typename... Args>
   Node* Call(const CallDescriptor* call_descriptor, Args... args);
   template <typename... Args>

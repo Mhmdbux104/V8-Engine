@@ -3,8 +3,10 @@
 // found in the LICENSE file.
 
 #include "src/compiler/machine-operator.h"
+
 #include <type_traits>
 
+#include "include/v8-fast-api-calls.h"
 #include "src/compiler/opcodes.h"
 #include "src/compiler/operator.h"
 
@@ -163,6 +165,24 @@ ShiftKind ShiftKindOf(Operator const* op) {
   DCHECK(IrOpcode::kWord32Sar == op->opcode() ||
          IrOpcode::kWord64Sar == op->opcode());
   return OpParameter<ShiftKind>(op);
+}
+
+FastApiCallParameters const& FastApiCallParametersOf(const Operator* op) {
+  DCHECK_EQ(IrOpcode::kFastApiCall, op->opcode());
+  return OpParameter<FastApiCallParameters>(op);
+}
+
+std::ostream& operator<<(std::ostream& os, FastApiCallParameters const& p) {
+  return os << p.signature();
+}
+
+size_t hash_value(FastApiCallParameters const& p) {
+  return base::hash_value(p.signature());
+}
+
+bool operator==(FastApiCallParameters const& lhs,
+                FastApiCallParameters const& rhs) {
+  return lhs.signature() == rhs.signature();
 }
 
 // The format is:
@@ -957,6 +977,15 @@ struct StackPointerGreaterThanOperator : public Operator1<StackCheckKind> {
       : Operator1(IrOpcode::kStackPointerGreaterThan, Operator::kEliminatable,
                   "StackPointerGreaterThan", 1, 1, 0, 1, 1, 0, kind) {}
 };
+
+const Operator* MachineOperatorBuilder::FastApiCall(
+    const CFunctionInfo* signature) {
+  // function, c args
+  int value_input_count = signature->ArgumentCount() + 1;
+  return new (zone_) Operator1<FastApiCallParameters>(
+      IrOpcode::kFastApiCall, Operator::kNoThrow, "FastApiCall",
+      value_input_count, 1, 1, 1, 1, 0, FastApiCallParameters(signature));
+}
 
 struct CommentOperator : public Operator1<const char*> {
   explicit CommentOperator(const char* msg)
