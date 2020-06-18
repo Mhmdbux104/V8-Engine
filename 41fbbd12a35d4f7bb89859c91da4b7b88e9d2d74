@@ -45,6 +45,30 @@
       "revId": "41fbbd12a35d4f7bb89859c91da4b7b88e9d2d74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26d9d23d_6b478c0d",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-18T19:11:32Z",
+      "side": 1,
+      "message": "Sent https://crrev.com/c/2252540",
+      "parentUuid": "b96399bf_41947283",
+      "range": {
+        "startLine": 483,
+        "startChar": 28,
+        "endLine": 483,
+        "endChar": 30
+      },
+      "revId": "41fbbd12a35d4f7bb89859c91da4b7b88e9d2d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
