@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0e83d4b3_560d6fac",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T10:44:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cd5f560_0b4a902d",
+      "range": {
+        "startLine": 1175,
+        "startChar": 55,
+        "endLine": 1175,
+        "endChar": 64
+      },
+      "revId": "837942aba9c15562fa8039aef73e3d498ed76ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a68bb05d_59e10fc9",
         "filename": "src/compiler/access-builder.h",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "15aeea0e_cfd423af",
+        "filename": "src/compiler/access-builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T10:44:37Z",
+      "side": 1,
+      "message": "Done. TBH I don\u0027t think find any of the comments in this file very helpful, I also considered removing them all. They just state the obvious..",
+      "parentUuid": "a68bb05d_59e10fc9",
+      "range": {
+        "startLine": 330,
+        "startChar": 22,
+        "endLine": 330,
+        "endChar": 44
+      },
+      "revId": "837942aba9c15562fa8039aef73e3d498ed76ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75aff293_75fd0ac0",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "837942aba9c15562fa8039aef73e3d498ed76ae6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fcd073f_531c33c4",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T10:44:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75aff293_75fd0ac0",
+      "range": {
+        "startLine": 75,
+        "startChar": 45,
+        "endLine": 75,
+        "endChar": 47
+      },
+      "revId": "837942aba9c15562fa8039aef73e3d498ed76ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -106,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "761f66c6_07b82d01",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T10:44:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7dabbd5_3cf53fc0",
+      "revId": "837942aba9c15562fa8039aef73e3d498ed76ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22775552_7a3b848f",
         "filename": "src/compiler/js-operator.cc",
         "patchSetId": 6
@@ -120,6 +210,24 @@
       "revId": "837942aba9c15562fa8039aef73e3d498ed76ae6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fef1392b_005cd77e",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T10:44:37Z",
+      "side": 1,
+      "message": "Yes I\u0027ll remove it in a follow-up to avoid churn on this CL",
+      "parentUuid": "22775552_7a3b848f",
+      "revId": "837942aba9c15562fa8039aef73e3d498ed76ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
