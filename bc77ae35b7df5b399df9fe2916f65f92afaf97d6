@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "dae5d74c_a9ec4d4f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2249,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-06-18T14:15:13Z",
+      "side": 1,
+      "message": "Right, then let\u0027s start with a ScriptId() getter v8::Function::ScriptId(), where we already have  v8::UnboundScript::kNoScriptId sentinel.",
+      "parentUuid": "2bab8057_cdbb8187",
+      "revId": "bc77ae35b7df5b399df9fe2916f65f92afaf97d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db4496c3_272781d4",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 9
