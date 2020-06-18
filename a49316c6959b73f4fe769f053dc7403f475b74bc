@@ -653,6 +653,24 @@
     },
     {
       "key": {
+        "uuid": "8b1f5474_ad139121",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-18T08:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d00b4b1_c66c713b",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9717162_e507ef39",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 3
@@ -1534,6 +1552,24 @@
     },
     {
       "key": {
+        "uuid": "d8c8021b_6feaab2b",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-18T08:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0323af0_b297d9a3",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d8af9a0_7ab5b93a",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 3
@@ -1619,6 +1655,24 @@
       "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6286015d_058efd48",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-18T08:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dd19af4_63c44096",
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1725,6 +1779,30 @@
       "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a15235fd_a0d20f4e",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-18T08:30:50Z",
+      "side": 1,
+      "message": "There is a TODO at the beginning of the function also :) I added\nDCHECK(!module-\u003ehas_signature(subtype) \u0026\u0026 !module-\u003ehas_signature(supertype));",
+      "parentUuid": "ccf62e48_722fc020",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 32
+      },
+      "revId": "a49316c6959b73f4fe769f053dc7403f475b74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
