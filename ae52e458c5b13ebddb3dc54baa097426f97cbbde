@@ -16,6 +16,91 @@
       "revId": "ae52e458c5b13ebddb3dc54baa097426f97cbbde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "756fd515_78c45368",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T10:18:56Z",
+      "side": 1,
+      "message": "nit: Full sentence-style with capitalized first word and a period at the end please. Same for other comments.",
+      "revId": "ae52e458c5b13ebddb3dc54baa097426f97cbbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9af692f_d636e989",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T10:18:56Z",
+      "side": 1,
+      "message": "AFAIK we don\u0027t usually keep TODOs for non-project members. Do you have a bug you could link instead? In the format // TODO(v8:bugnr)\n\nAlso is there a way to DCHECK this instead of the comment? Same below.",
+      "revId": "ae52e458c5b13ebddb3dc54baa097426f97cbbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62ae6543_83dd5931",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T10:18:56Z",
+      "side": 1,
+      "message": "nit: {} around multi-line if\u0027s.\n\nIs \u0027map word \u003d\u003d first word\u0027 an implicit assumption elsewhere in V8? Could we at least pack these assumptions in a named predicate? Same below.",
+      "revId": "ae52e458c5b13ebddb3dc54baa097426f97cbbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e70fa76_03134989",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T10:18:56Z",
+      "side": 1,
+      "message": "?",
+      "revId": "ae52e458c5b13ebddb3dc54baa097426f97cbbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3838f095_8c260bb1",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T10:18:56Z",
+      "side": 1,
+      "message": "Why? Also please use the predicate mentioned in a previous comment here.",
+      "revId": "ae52e458c5b13ebddb3dc54baa097426f97cbbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
