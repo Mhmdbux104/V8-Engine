@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cd5f560_0b4a902d",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-18T09:30:26Z",
+      "side": 1,
+      "message": "This can be TaggedPointer.",
+      "range": {
+        "startLine": 1175,
+        "startChar": 55,
+        "endLine": 1175,
+        "endChar": 64
+      },
+      "revId": "837942aba9c15562fa8039aef73e3d498ed76ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a68bb05d_59e10fc9",
+        "filename": "src/compiler/access-builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-18T09:30:26Z",
+      "side": 1,
+      "message": "to a FeedbackCell\u0027s value",
+      "range": {
+        "startLine": 330,
+        "startChar": 22,
+        "endLine": 330,
+        "endChar": 44
+      },
+      "revId": "837942aba9c15562fa8039aef73e3d498ed76ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75aff293_75fd0ac0",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-18T09:30:26Z",
+      "side": 1,
+      "message": "DCHECK_NULL(feedback_vector_node) to make it obvious that we only set it once.",
+      "range": {
+        "startLine": 75,
+        "startChar": 45,
+        "endLine": 75,
+        "endChar": 47
+      },
+      "revId": "837942aba9c15562fa8039aef73e3d498ed76ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91140183_4309bab0",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-18T09:30:26Z",
+      "side": 1,
+      "message": "How about combining the setting and the getting into a CreateFeedbackVectorNode function? Then you can even remove the setter.",
+      "revId": "837942aba9c15562fa8039aef73e3d498ed76ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22775552_7a3b848f",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-18T09:30:26Z",
+      "side": 1,
+      "message": "Didn\u0027t you want to remove the vector from the parameter?",
+      "revId": "837942aba9c15562fa8039aef73e3d498ed76ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
