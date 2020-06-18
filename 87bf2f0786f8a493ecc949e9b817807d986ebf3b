@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05795f6d_1b2d770f",
+        "filename": "src/base/logging.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T06:41:01Z",
+      "side": 1,
+      "message": "Just a suggestion. But something more convenient than the current ifdef\u0027d pattern seems useful. Wdyt? If we land this I can update all other uses.",
+      "revId": "87bf2f0786f8a493ecc949e9b817807d986ebf3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
