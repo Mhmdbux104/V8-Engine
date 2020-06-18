@@ -232,7 +232,7 @@ bool IsJSCompatibleSignature(const FunctionSig* sig, const WasmFeatures&);
   V(I64SExtendI32, 0xc4, l_l)
 
 #define FOREACH_SIMPLE_PROTOTYPE_OPCODE(V) \
-  V(RefEq, 0xd5, i_rr)  // made-up opcode, guessing future spec (GC)
+  V(RefEq, 0xd5, i_qq)  // made-up opcode, guessing future spec (GC)
 
 // For compatibility with Asm.js.
 // These opcodes are not spec'ed (or visible) externally; the idea is
@@ -521,7 +521,7 @@ bool IsJSCompatibleSignature(const FunctionSig* sig, const WasmFeatures&);
   V(TableInit, 0xfc0c, v_iii)                           \
   V(ElemDrop, 0xfc0d, v_v)                              \
   V(TableCopy, 0xfc0e, v_iii)                           \
-  V(TableGrow, 0xfc0f, i_ai)                            \
+  V(TableGrow, 0xfc0f, i_ci)                            \
   V(TableSize, 0xfc10, i_v)                             \
   /* TableFill is polymorph in the second parameter. */ \
   /* It's externref or funcref. */                      \
@@ -685,9 +685,9 @@ bool IsJSCompatibleSignature(const FunctionSig* sig, const WasmFeatures&);
   V(l_ill, kWasmI64, kWasmI32, kWasmI64, kWasmI64)  \
   V(i_iil, kWasmI32, kWasmI32, kWasmI32, kWasmI64)  \
   V(i_ill, kWasmI32, kWasmI32, kWasmI64, kWasmI64)  \
-  V(i_r, kWasmI32, kWasmExternRef)                  \
-  V(i_ai, kWasmI32, kWasmFuncRef, kWasmI32)         \
-  V(i_rr, kWasmI32, kWasmEqRef, kWasmEqRef)
+  V(i_x, kWasmI32, kWasmExternRef)                  \
+  V(i_ci, kWasmI32, kWasmFuncRef, kWasmI32)         \
+  V(i_qq, kWasmI32, kWasmEqRef, kWasmEqRef)
 
 #define FOREACH_SIMD_SIGNATURE(V)          \
   V(s_s, kWasmS128, kWasmS128)             \
