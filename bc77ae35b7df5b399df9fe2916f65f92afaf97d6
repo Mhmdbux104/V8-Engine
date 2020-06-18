@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "960dd20d_4d8e6bb9",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2249,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-06-18T09:55:32Z",
+      "side": 1,
+      "message": "This should be GetUnboundScript and use the internal i::SourceTextModule::GetSharedFunctionInfo",
+      "revId": "bc77ae35b7df5b399df9fe2916f65f92afaf97d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db4496c3_272781d4",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 9
