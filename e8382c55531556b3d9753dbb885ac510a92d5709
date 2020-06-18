@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e1946163_919d52dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 26
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-18T09:27:50Z",
+      "side": 1,
+      "message": "Pff, I fixed this locally, but forgot to reflect it in the review. Thanks!",
+      "parentUuid": "804ed3f6_33407b9a",
+      "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35d4af2f_a1e20be1",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 26
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "ee8baf49_40f80672",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-18T09:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35d4af2f_a1e20be1",
+      "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e03fcc60_fe3c6c5c",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 26
@@ -47,6 +83,24 @@
       "writtenOn": "2020-06-18T07:11:03Z",
       "side": 1,
       "message": "nit: Do we need these member vars? Seems like the initialization code could just be moved to the getters, e.g.:\n\n unsigned int ArgumentCount() const override { \n  static constexpr int kImplicitArgsCount \u003d 1;\n  STATIC_ASSERT(sizeof...(Args) \u003e\u003d kImplicitArgsCount)\n  return sizeof...(Args) - kImplicitArgsCount; \n }",
+      "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c03d5af0_ea21f8a9",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-18T09:27:50Z",
+      "side": 1,
+      "message": "We could implement it this way. I\u0027m not particularly keen on it though, because for instance debugging gets harder when you drop the member variables. Are there any specific upsides of this solution besides saving some memory?",
+      "parentUuid": "e03fcc60_fe3c6c5c",
       "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "45109a44_59d04a6c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4833,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-18T09:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a1d68a9_5d5f2935",
+      "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40f08809_690e1b83",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 26
@@ -84,6 +156,24 @@
       "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de7f6ac9_20e53828",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4846,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-18T09:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40f08809_690e1b83",
+      "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "89f8d28b_c06e2a46",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4867,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-18T09:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c7d77d0_ba1e5ee7",
+      "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6786c77_8cbffff8",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 26
@@ -118,6 +226,24 @@
       "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a84605b_55a57246",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4870,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-18T09:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6786c77_8cbffff8",
+      "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "a3b83213_32e673f6",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4872,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-18T09:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8674e9fd_939f02eb",
+      "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b141369_e4342cd0",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 26
@@ -152,6 +296,24 @@
       "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed4a9f21_a986e79e",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4877,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-18T09:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b141369_e4342cd0",
+      "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -172,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "1ab7aa56_f68a30f5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-18T09:27:50Z",
+      "side": 1,
+      "message": "Will test once more, it was necessary in the WIP version when we were still doing the whole reduction during SimplifiedLowering.",
+      "parentUuid": "ba43a87c_99b1071b",
+      "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6fa21f68_cc2cd8c2",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 26
@@ -183,6 +363,24 @@
       "writtenOn": "2020-06-18T07:11:03Z",
       "side": 1,
       "message": "I still think this detection could be improved. If at some point we change the reduction, and this detection breaks, it will not be clear what\u0027s going on and we\u0027ll waste time debugging.",
+      "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7eaefcd_401cad8b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3582,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-18T09:27:50Z",
+      "side": 1,
+      "message": "I agree that this approach is quite brittle. The question with the other approach is when do we reset the already_reduced flag - IIRC it was set to \"false\" once, when the JSCallReducer is constructed. Which, if I get it correctly, happens once per optimization unit. E.g. if we have\n\n    function foo() {\n      // WebGL call\n      // another WebGL call\n    }\n\nwe\u0027ll miss on optimizing the second call. Or is there a good place to reset this flag?",
+      "parentUuid": "6fa21f68_cc2cd8c2",
       "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
