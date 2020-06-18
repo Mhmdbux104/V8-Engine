@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0719971_3eebff3e",
+        "filename": "src/objects/transitions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-18T09:25:01Z",
+      "side": 1,
+      "message": "Since new_details is only used when \"flag \u003d\u003d SIMPLE_PROPERTY_TRANSITION\", it means that is_special_transition will be false (i.e !\u003d SPECIAL_TRANSITION)",
+      "range": {
+        "startLine": 64,
+        "startChar": 22,
+        "endLine": 64,
+        "endChar": 33
+      },
+      "revId": "db4334cadcecdb0431d4c60b80316ddbc923cc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54691224_b606964c",
+        "filename": "src/objects/transitions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-18T09:25:01Z",
+      "side": 1,
+      "message": "Moved downward and made const.",
+      "range": {
+        "startLine": 97,
+        "startChar": 13,
+        "endLine": 97,
+        "endChar": 34
+      },
+      "revId": "db4334cadcecdb0431d4c60b80316ddbc923cc1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
