@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f3d5c334_09cbd3d2",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2433,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-18T20:50:30Z",
+      "side": 1,
+      "message": "I\u0027m looking at section 11.3 of the SDM \"SSE2 Data Types\", there is a paragraph that says:\n\nThe address of a 128-bit packed memory operand must be aligned on a 16-byte boundary, except in the following\ncases:\n• a MOVUPD instruction which supports unaligned accesses\n• scalar instructions that use an 8-byte memory operand that is not subject to alignment requirements\n\nAFAICT the list SIMD_BINOP_LIST all result in 16-byte memory operands (they are all for SIMD), and so probably need alignment in the SSE case.\n\nPerhaps the fix here is to change VisitRRRSimd to only choose Register for the SSE case, and allow for a general Operand in the AVX case. Wdyt?",
+      "parentUuid": "3660bb6f_52bb47d8",
+      "revId": "d61b9df102f4e6b87d26771ab33b7badd0f80f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a4a999c7_d3676039",
         "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2020-06-18T19:05:38Z",
       "side": 1,
       "message": "Note: AVX operations sometimes even require higher alignment - i.e. 32-bit alignment in some cases, though I haven\u0027t quite looked into the AVX ops as much as the ones for pre-AVX. The requirement is possible more of a performance penalty, and not a fault, but still useful to keep in mind.",
+      "revId": "d61b9df102f4e6b87d26771ab33b7badd0f80f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12cbd678_7458dd44",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2441,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-18T20:50:30Z",
+      "side": 1,
+      "message": "Most arithmetic ops in AVX have no issues with alignment, the tricky ones are movapd and movupd, and this unfortunately is buried in the codegen, so we might have to audit this one by one. Nevertheless I think it\u0027s safe to make everything RRR, which is more restrictive, but will give us the correct result. \nThis change might even help us catch some bugs like F32x4Min:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/backend/ia32/code-generator-ia32.cc;l\u003d2325?q\u003df:code-generator-ia32.cc%20f32x4min\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F\nalways uses Register for \"src1 \u003d i.InputSimd128Register(1)\"\nbut with the current instruction-selector it calls \"g.Use(node-\u003eInputAt(1));\"",
+      "parentUuid": "a4a999c7_d3676039",
       "revId": "d61b9df102f4e6b87d26771ab33b7badd0f80f7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
