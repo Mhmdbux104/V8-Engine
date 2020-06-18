@@ -16,6 +16,24 @@
       "revId": "85f449cc549ff950a591b5007fe01efc01bafccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "080eedf8_c11ce2f2",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-18T23:38:42Z",
+      "side": 1,
+      "message": "Sg, I made DefaultLowering do a check on the number of replacements instead of create a different helper.",
+      "parentUuid": "64b28196_6bc0fa24",
+      "revId": "85f449cc549ff950a591b5007fe01efc01bafccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
