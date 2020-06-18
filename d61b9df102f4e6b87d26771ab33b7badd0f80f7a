@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3660bb6f_52bb47d8",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2433,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-06-18T19:05:38Z",
+      "side": 1,
+      "message": "This is probably too strict to apply across the board for binops because not all of them actually have a strict alignment requirement. pmaddwd though, I think does need it, it may be worth fixing just for pmaddwd here and looking into which ones actually need it as a follow up and only restrict the ones that need it.\n\nThe SDM has some guidelines for when memory alignment is needed in section 14.9 - it looks like legacy SSE instructions do need memory alignment, but it\u0027s not clear that some of the older MMX instructions need them as well. The wording there is also somewhat vague. Looks like the Vex encoded instructions though, may not actuallly have any strict alignment requirements at all.",
+      "revId": "d61b9df102f4e6b87d26771ab33b7badd0f80f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4a999c7_d3676039",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2441,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-06-18T19:05:38Z",
+      "side": 1,
+      "message": "Note: AVX operations sometimes even require higher alignment - i.e. 32-bit alignment in some cases, though I haven\u0027t quite looked into the AVX ops as much as the ones for pre-AVX. The requirement is possible more of a performance penalty, and not a fault, but still useful to keep in mind.",
+      "revId": "d61b9df102f4e6b87d26771ab33b7badd0f80f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
