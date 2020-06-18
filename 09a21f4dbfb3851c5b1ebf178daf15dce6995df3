@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e66fdfc_2b5735a2",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-18T15:56:20Z",
+      "side": 1,
+      "message": "We have to inherit from cppgc::Visitor here. If we use composition for JSVisitor, we add another indirection to tracing each C++-\u003eJS reference.",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 39
+      },
+      "revId": "09a21f4dbfb3851c5b1ebf178daf15dce6995df3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8c49028_560cf1d4",
+        "filename": "src/heap/cppgc/marking-visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-18T15:56:20Z",
+      "side": 1,
+      "message": "For unified heap we can reuse all the mixins with a different base class (v8::JSVisitor) here.",
+      "range": {
+        "startLine": 70,
+        "startChar": 24,
+        "endLine": 70,
+        "endChar": 51
+      },
+      "revId": "09a21f4dbfb3851c5b1ebf178daf15dce6995df3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b42a1ef0_49fb3d4b",
+        "filename": "src/heap/cppgc/visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-18T15:56:20Z",
+      "side": 1,
+      "message": "This one is modelled as mixin referring back to the main visitor.",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 32
+      },
+      "revId": "09a21f4dbfb3851c5b1ebf178daf15dce6995df3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ea13cc9_21c754a1",
+        "filename": "src/heap/cppgc/visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-18T15:56:20Z",
+      "side": 1,
+      "message": "We need to support two BaseVisitor interfaces:\n- cppgc::Visitor\n- v8::JSVisitor (which inherits from cppgc::Visitor)\n\nThis is a bit annoying as we need to templatize the base class which forces us to put everything in headers if we don\u0027t use mixins.",
+      "range": {
+        "startLine": 61,
+        "startChar": 19,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "09a21f4dbfb3851c5b1ebf178daf15dce6995df3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d36eeaa4_dc0e469c",
+        "filename": "src/heap/cppgc/visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-18T15:56:20Z",
+      "side": 1,
+      "message": "Visitor implementations are provided using mixins.",
+      "range": {
+        "startLine": 104,
+        "startChar": 11,
+        "endLine": 104,
+        "endChar": 26
+      },
+      "revId": "09a21f4dbfb3851c5b1ebf178daf15dce6995df3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c37e3eea_e6738bab",
+        "filename": "src/heap/cppgc/visitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-18T15:56:20Z",
+      "side": 1,
+      "message": "I double-checked that in release mode we do inline (probably LTO) the Delegate calls.",
+      "range": {
+        "startLine": 109,
+        "startChar": 14,
+        "endLine": 109,
+        "endChar": 23
+      },
+      "revId": "09a21f4dbfb3851c5b1ebf178daf15dce6995df3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
