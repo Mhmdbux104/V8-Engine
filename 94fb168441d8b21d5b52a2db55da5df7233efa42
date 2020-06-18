@@ -16,6 +16,24 @@
       "revId": "94fb168441d8b21d5b52a2db55da5df7233efa42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9a8da4e_8c0cfa11",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-18T16:56:35Z",
+      "side": 1,
+      "message": "Yeah, except it\u0027s the first parameter that\u0027s polymorphic ;-)\n(You can check function-body-decoder-impl.h, or the spec, to verify.)",
+      "parentUuid": "672d4561_7cabd6e5",
+      "revId": "94fb168441d8b21d5b52a2db55da5df7233efa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
