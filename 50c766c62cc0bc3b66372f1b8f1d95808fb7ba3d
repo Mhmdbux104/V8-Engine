@@ -34,6 +34,24 @@
       "revId": "50c766c62cc0bc3b66372f1b8f1d95808fb7ba3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c45ff8b1_6e853bd6",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2697,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-06-18T18:13:37Z",
+      "side": 1,
+      "message": "Both of these work, I prefer one way over the other i.e. duplicating #if statements I don\u0027t see as problematic - but as it\u0027s a nit and temporary I don\u0027t have very strong opinions one way or another.",
+      "parentUuid": "9383a629_57c55181",
+      "revId": "50c766c62cc0bc3b66372f1b8f1d95808fb7ba3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
