@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "804ed3f6_33407b9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 26
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T07:11:03Z",
+      "side": 1,
+      "message": "It\u0027s now {0/not 0}, right?",
+      "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35d4af2f_a1e20be1",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T07:11:03Z",
+      "side": 1,
+      "message": "Please STATIC_ASSERT(sizeof...(Args) \u003e\u003d kImplicitArgsCount)",
+      "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e03fcc60_fe3c6c5c",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T07:11:03Z",
+      "side": 1,
+      "message": "nit: Do we need these member vars? Seems like the initialization code could just be moved to the getters, e.g.:\n\n unsigned int ArgumentCount() const override { \n  static constexpr int kImplicitArgsCount \u003d 1;\n  STATIC_ASSERT(sizeof...(Args) \u003e\u003d kImplicitArgsCount)\n  return sizeof...(Args) - kImplicitArgsCount; \n }",
+      "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a1d68a9_5d5f2935",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4833,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T07:11:03Z",
+      "side": 1,
+      "message": "const, also the next line?",
+      "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40f08809_690e1b83",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4846,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T07:11:03Z",
+      "side": 1,
+      "message": "For clarity you could pass the offset as literal 0.",
+      "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c7d77d0_ba1e5ee7",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4867,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T07:11:03Z",
+      "side": 1,
+      "message": "So this copies C args plus the function (node input 0)? Maybe worth clarifying that +1.",
+      "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6786c77_8cbffff8",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4870,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T07:11:03Z",
+      "side": 1,
+      "message": "Please call this `effect` for clarity (if in fact it is effect). Even better, ask gasm for effect(), control() instead of tracking it manually.",
+      "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8674e9fd_939f02eb",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4872,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T07:11:03Z",
+      "side": 1,
+      "message": "Instead of AddNode please add a new Call method to graph assembler that takes a variable # of args.",
+      "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b141369_e4342cd0",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4877,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T07:11:03Z",
+      "side": 1,
+      "message": "Why not __ Load?",
+      "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba43a87c_99b1071b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T07:11:03Z",
+      "side": 1,
+      "message": "Why do we need a placeholder? Can\u0027t we just not pass it and insert the stack slot address in effect-control-linearizer?",
+      "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fa21f68_cc2cd8c2",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3582,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T07:11:03Z",
+      "side": 1,
+      "message": "I still think this detection could be improved. If at some point we change the reduction, and this detection breaks, it will not be clear what\u0027s going on and we\u0027ll waste time debugging.",
+      "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
