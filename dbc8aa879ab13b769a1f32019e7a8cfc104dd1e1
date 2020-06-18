@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "126d0263_fc75cb34",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-06-18T00:05:10Z",
+      "side": 1,
+      "message": "Hi Andreas,\n\nAfter https://chromium-review.googlesource.com/c/v8/v8/+/2235116 was landed and `constructor/multi-value` was enabled, we are are hitting 4 endianness related failures on those tests.\n\nThese 2 lines set a value:\n...wasmF64Const(4.2),\n...wasmI32Const(7),\n\nand later assert their value again:\nassert_equals(f32, 4.2);\nassert_equals(i32, 7);\n\nThe i32 assertion passes however The f32 assertion fails. \nIt seems like the `FP` value this line reads with *read_u64* is *not* stored in LE format originally (on a BE machine). FP values is in BE format in memory and *read_u64* flips the bytes as expected which results in an incorrect value. The original i32 value however matches LE byte order.\n\nMy question is, how are the wasm values like above generated before they are read? Is there a *wasm-to-js* function that reverses all the parameters on BE machines before jumping to wasm execution?",
+      "revId": "dbc8aa879ab13b769a1f32019e7a8cfc104dd1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
