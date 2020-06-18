@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "95d28ec2_b832f843",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T14:58:46Z",
+      "side": 1,
+      "message": "Ack the CallDescriptor vs. Operator arg makes this a bit cumbersome. Fine to leave as-is, thanks for checking.",
+      "parentUuid": "86c12bb3_e0f0a82c",
+      "revId": "aff014bd4de5acb2d521fe6dcdf59c3b2e0ac6f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9576c32b_17801782",
         "filename": "src/compiler/machine-operator.cc",
         "patchSetId": 29
