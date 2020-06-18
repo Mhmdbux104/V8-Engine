@@ -16,6 +16,24 @@
       "revId": "dbc8aa879ab13b769a1f32019e7a8cfc104dd1e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e2806e5_84cf2c4d",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-18T17:34:19Z",
+      "side": 1,
+      "message": "Hi. Andreas is on holiday, so let me try to help you.\nFirstly, above you declare an f64 constant but afterwards you write \u0027assert_equals(f32, 4.2)\u0027. I don\u0027t know it if is important.\nSecondly, this line reads from a buffer that contains a wasm module in binary format. According to the wasm spec (https://webassembly.github.io/spec/core/binary/values.html#floating-point), this fp number needs to be stored in LE format. So the error must lie in the code that generates the module binary.\nHope this helps.",
+      "parentUuid": "126d0263_fc75cb34",
+      "revId": "dbc8aa879ab13b769a1f32019e7a8cfc104dd1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
