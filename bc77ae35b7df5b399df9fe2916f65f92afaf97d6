@@ -16,6 +16,24 @@
       "revId": "bc77ae35b7df5b399df9fe2916f65f92afaf97d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "906f8add_b7ab9131",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 25933,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-06-18T09:52:33Z",
+      "side": 1,
+      "message": "We both just confused ourself with the internal vs. external naming 😊.\n\nv8::Script corresponds to v8::internal::JSFunction. And the thing you return in v8::Module::GetScript is actual the internal v8::internal::Script.",
+      "parentUuid": "db4496c3_272781d4",
+      "revId": "bc77ae35b7df5b399df9fe2916f65f92afaf97d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

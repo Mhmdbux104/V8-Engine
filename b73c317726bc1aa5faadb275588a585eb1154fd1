@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "0b1158d6_bc3874ec",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2251,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-06-18T09:52:33Z",
+      "side": 1,
+      "message": "Would it make sense to introduce specific subclasses for JSModule and SyntheticModule at some point?",
+      "parentUuid": "b4c344c5_a0988881",
+      "revId": "b73c317726bc1aa5faadb275588a585eb1154fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0fad4ac3_88cfdfb3",
         "filename": "src/api/api.cc",
         "patchSetId": 1
