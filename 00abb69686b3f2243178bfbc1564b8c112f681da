@@ -22,6 +22,30 @@
       "revId": "00abb69686b3f2243178bfbc1564b8c112f681da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74836e07_cf6363bf",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-06-18T14:27:58Z",
+      "side": 1,
+      "message": "I still don\u0027t understand the motivation for wanting to implicitly cast 64bit ints to doubles. Is there going to be some other type for explicitly using non-floats?",
+      "parentUuid": "f9bc5cdd_7af3070d",
+      "range": {
+        "startLine": 1003,
+        "startChar": 19,
+        "endLine": 1003,
+        "endChar": 25
+      },
+      "revId": "00abb69686b3f2243178bfbc1564b8c112f681da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
