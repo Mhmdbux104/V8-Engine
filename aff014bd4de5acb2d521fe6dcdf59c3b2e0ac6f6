@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "437764f7_62d2d0a7",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T10:10:37Z",
+      "side": 1,
+      "message": "I wish we could call this just \u0027Call\u0027. With some trickery it\u0027d work but not sure it\u0027s worth the complexity.\n\nnit: Please call this from GraphAssembler::Call (in the header, line 765).",
+      "revId": "aff014bd4de5acb2d521fe6dcdf59c3b2e0ac6f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9576c32b_17801782",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T10:10:37Z",
+      "side": 1,
+      "message": "I don\u0027t think you can cache it with the CFunctionInfo parameter.",
+      "revId": "aff014bd4de5acb2d521fe6dcdf59c3b2e0ac6f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23dc4b5b_d38f6862",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 1297,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T10:10:37Z",
+      "side": 1,
+      "message": "Just a suggestion: personally I\u0027d use a `kFunction \u003d 1` constant rather than adding literal 1 and having a separate `// function` comment.",
+      "revId": "aff014bd4de5acb2d521fe6dcdf59c3b2e0ac6f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

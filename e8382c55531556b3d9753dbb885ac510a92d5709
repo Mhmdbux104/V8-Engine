@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "aa451439_e9846bf6",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T10:10:37Z",
+      "side": 1,
+      "message": "Nope, that\u0027s it. True, debugging improves with the vars, fine by me. Could you make them all const though? :)",
+      "parentUuid": "c03d5af0_ea21f8a9",
+      "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a1d68a9_5d5f2935",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 26
@@ -381,6 +399,24 @@
       "side": 1,
       "message": "I agree that this approach is quite brittle. The question with the other approach is when do we reset the already_reduced flag - IIRC it was set to \"false\" once, when the JSCallReducer is constructed. Which, if I get it correctly, happens once per optimization unit. E.g. if we have\n\n    function foo() {\n      // WebGL call\n      // another WebGL call\n    }\n\nwe\u0027ll miss on optimizing the second call. Or is there a good place to reset this flag?",
       "parentUuid": "6fa21f68_cc2cd8c2",
+      "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0439ca5_24d91c95",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3582,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T10:10:37Z",
+      "side": 1,
+      "message": "I guess you mean the pastebin diff I posted? That was just a local hack and not meant for production. But I think either a side-table or perhaps marking the node somehow would work.",
+      "parentUuid": "f7eaefcd_401cad8b",
       "revId": "e8382c55531556b3d9753dbb885ac510a92d5709",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
