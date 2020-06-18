@@ -129,20 +129,22 @@ void JSGenericLowering::ReplaceUnaryOpWithBuiltinCall(
   CallDescriptor::Flags flags = FrameStateFlagForCall(node);
   if (CollectFeedbackInGenericLowering() && p.feedback().IsValid()) {
     Callable callable = Builtins::CallableFor(isolate(), builtin_with_feedback);
-    Node* feedback_vector = jsgraph()->HeapConstant(p.feedback().vector);
     Node* slot = jsgraph()->UintPtrConstant(p.feedback().slot.ToInt());
     const CallInterfaceDescriptor& descriptor = callable.descriptor();
     auto call_descriptor = Linkage::GetStubCallDescriptor(
         zone(), descriptor, descriptor.GetStackParameterCount(), flags,
         node->op()->properties());
     Node* stub_code = jsgraph()->HeapConstant(callable.code());
+    STATIC_ASSERT(JSUnaryOpNode::ValueInput() == 0);
+    STATIC_ASSERT(JSUnaryOpNode::FeedbackVectorInput() == 1);
+    STATIC_ASSERT(JSUnaryOpNode::InputCount() == 2);
     node->InsertInput(zone(), 0, stub_code);
     node->InsertInput(zone(), 2, slot);
-    node->InsertInput(zone(), 3, feedback_vector);
     NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
   } else {
     Callable callable =
         Builtins::CallableFor(isolate(), builtin_without_feedback);
+    node->RemoveInput(JSUnaryOpNode::FeedbackVectorInput());
     ReplaceWithStubCall(node, callable, flags);
   }
 }
@@ -337,13 +339,12 @@ void JSGenericLowering::LowerJSLoadGlobal(Node* node) {
 void JSGenericLowering::LowerJSGetIterator(Node* node) {
   // TODO(v8:9625): Currently, the GetIterator operator is desugared in the
   // native context specialization phase. Thus, the following generic lowering
-  // is not reachable unless that phase is disabled (e.g. for
-  // native-context-independent code).
-  // We can add a check in native context specialization to avoid desugaring
-  // the GetIterator operator when feedback is megamorphic. This would reduce
-  // the size of the compiled code as it would insert 1 call to the builtin
-  // instead of 2 calls resulting from the generic lowering of the LoadNamed
-  // and Call operators.
+  // would never be reachable. We can add a check in native context
+  // specialization to avoid desugaring the GetIterator operator when in the
+  // case of megamorphic feedback and here, add a call to the
+  // 'GetIteratorWithFeedback' builtin. This would reduce the size of the
+  // compiled code as it would insert 1 call to the builtin instead of 2 calls
+  // resulting from the generic lowering of the LoadNamed and Call operators.
 
   GetIteratorParameters const& p = GetIteratorParametersOf(node->op());
   Node* load_slot =
@@ -695,8 +696,8 @@ void JSGenericLowering::LowerJSGetTemplateObject(Node* node) {
   SharedFunctionInfoRef shared(broker(), p.shared());
   TemplateObjectDescriptionRef description(broker(), p.description());
 
-  node->InsertInput(zone(), 0, jsgraph()->Constant(shared));
-  node->InsertInput(zone(), 1, jsgraph()->Constant(description));
+  node->InsertInput(zone(), 0, jsgraph()->HeapConstant(shared.object()));
+  node->InsertInput(zone(), 1, jsgraph()->HeapConstant(description.object()));
   node->InsertInput(zone(), 2,
                     jsgraph()->UintPtrConstant(p.feedback().index()));
   node->InsertInput(zone(), 3, jsgraph()->HeapConstant(p.feedback().vector));

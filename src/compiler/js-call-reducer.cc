@@ -4571,6 +4571,10 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
           break;
         }
         case Builtins::kPromiseConstructor:
+          // TODO(jgruber): We could reduce here when generating native context
+          // independent code, if LowerJSCreatePromise were implemented in
+          // generic lowering.
+          if (broker()->is_native_context_independent()) break;
           return ReducePromiseConstructor(node);
         case Builtins::kTypedArrayConstructor:
           return ReduceTypedArrayConstructor(node, function.shared());
@@ -6222,11 +6226,6 @@ Reduction JSCallReducer::ReduceStringPrototypeConcat(Node* node) {
 }
 
 Reduction JSCallReducer::ReducePromiseConstructor(Node* node) {
-  // TODO(jgruber): We could reduce here when generating native context
-  // independent code, if LowerJSCreatePromise were implemented in generic
-  // lowering.
-  if (broker()->is_native_context_independent()) return NoChange();
-
   DisallowHeapAccessIf no_heap_access(should_disallow_heap_access());
   PromiseBuiltinReducerAssembler a(jsgraph(), temp_zone(), node, broker());
 
