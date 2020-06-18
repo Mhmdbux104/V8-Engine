@@ -228,6 +228,24 @@
       "revId": "837942aba9c15562fa8039aef73e3d498ed76ae6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b02fee5f_6270063c",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T12:42:18Z",
+      "side": 1,
+      "message": "Here\u0027s what that would look like: https://crrev.com/c/2251921\n\nDue to the connection between binary and unary ops (unary ops are lowered to binary ops in typed lowering) I think it\u0027s better to wait with removal until binary ops also take the FV as an input.",
+      "parentUuid": "fef1392b_005cd77e",
+      "revId": "837942aba9c15562fa8039aef73e3d498ed76ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
