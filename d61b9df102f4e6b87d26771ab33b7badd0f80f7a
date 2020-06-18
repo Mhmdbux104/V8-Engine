@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "6c8bb374_ed10948d",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2433,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-06-18T22:00:09Z",
+      "side": 1,
+      "message": "Yeah, allowing the operand in the AVX case sgtm.",
+      "parentUuid": "f3d5c334_09cbd3d2",
+      "revId": "d61b9df102f4e6b87d26771ab33b7badd0f80f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a4a999c7_d3676039",
         "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
         "patchSetId": 4
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Most arithmetic ops in AVX have no issues with alignment, the tricky ones are movapd and movupd, and this unfortunately is buried in the codegen, so we might have to audit this one by one. Nevertheless I think it\u0027s safe to make everything RRR, which is more restrictive, but will give us the correct result. \nThis change might even help us catch some bugs like F32x4Min:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/backend/ia32/code-generator-ia32.cc;l\u003d2325?q\u003df:code-generator-ia32.cc%20f32x4min\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F\nalways uses Register for \"src1 \u003d i.InputSimd128Register(1)\"\nbut with the current instruction-selector it calls \"g.Use(node-\u003eInputAt(1));\"",
       "parentUuid": "a4a999c7_d3676039",
+      "revId": "d61b9df102f4e6b87d26771ab33b7badd0f80f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27271417_c60e2cbf",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2441,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-06-18T22:00:09Z",
+      "side": 1,
+      "message": "Restricting this to begin with, and then changing based on auditing code makes sense to me, the Mov cases may be simpler than expected though, because unless I\u0027m missing something it looks like only F64x2Min/Max, and F64x2ExtractLane currently use them for ia32.\n\nAlso, sorry I wasn\u0027t clear here, but wanted to highlight in my note that the performance tradeoffs when using memory operands for AVX aren\u0027t very clear because in a lot of cases if the operand isn\u0027t 32-bit aligned, the application takes a significant performance hit, so mostly highlighting that this isn\u0027t necessarily a clear cut performance win.",
+      "parentUuid": "12cbd678_7458dd44",
       "revId": "d61b9df102f4e6b87d26771ab33b7badd0f80f7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
