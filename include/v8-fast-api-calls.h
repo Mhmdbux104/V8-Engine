@@ -335,10 +335,15 @@ struct GetCType<T*> : public GetCTypePointerImpl<T> {};
 template <typename R, typename... Args>
 class CFunctionInfoImpl : public CFunctionInfo {
  public:
+  // Contains the has_exception output parameter.
+  static constexpr int kImplicitArgsCount = 1;
   CFunctionInfoImpl()
       : return_info_(internal::GetCType<R>::Get()),
-        arg_count_(sizeof...(Args)),
+        arg_count_(sizeof...(Args) - kImplicitArgsCount),
         arg_info_{internal::GetCType<Args>::Get()...} {
+    static_assert(
+        sizeof...(Args) >= kImplicitArgsCount,
+        "At least 1 argument should be provided to the API callback.");
     static_assert(
         internal::GetCType<R>::Get().GetType() == CTypeInfo::Type::kVoid,
         "Only void return types are currently supported.");
