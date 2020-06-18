@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49e7f8d0_52ed8eb5",
+        "filename": "tools/ic-explorer.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-06-18T09:31:08Z",
+      "side": 1,
+      "message": "can this just be select.length \u003d 0?",
+      "revId": "616487594111f6f604a1e88f75b0310417407b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
