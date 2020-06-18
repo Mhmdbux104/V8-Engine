@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9bc5cdd_7af3070d",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-18T13:17:14Z",
+      "side": 1,
+      "message": "We discussed this within the whole Compiler team and we agreed that this should be a Type::Number. Basically what we need to do is to cast the value to double, but then a few questions remain open:\n- What happens for unsafe numbers? (out of the double range)\n- The RepresentationChanger will run into a TypeError here: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/representation-change.cc;l\u003d568?q\u003drepresentation-change.cc\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F\u0026originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F\n- We could introduce new explicit nodes during SimplifiedLowering, e.g. ChangeInt64ToTagged and if they are unnecessary, SimplifiedLowering would remove them.",
+      "range": {
+        "startLine": 1003,
+        "startChar": 19,
+        "endLine": 1003,
+        "endChar": 25
+      },
+      "revId": "00abb69686b3f2243178bfbc1564b8c112f681da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
