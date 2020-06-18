@@ -52,6 +52,24 @@
       "revId": "50c766c62cc0bc3b66372f1b8f1d95808fb7ba3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32b8cd23_a2bc7f16",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2697,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-18T18:21:57Z",
+      "side": 1,
+      "message": "Make sense, thanks for sharing your point of view! I\u0027ll try to get rid of it as soon as possible :)",
+      "parentUuid": "c45ff8b1_6e853bd6",
+      "revId": "50c766c62cc0bc3b66372f1b8f1d95808fb7ba3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
