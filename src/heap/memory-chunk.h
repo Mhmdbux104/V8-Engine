@@ -233,6 +233,10 @@ class MemoryChunk : public BasicMemoryChunk {
     return external_backing_store_bytes_[type];
   }
 
+  Space* owner() const {
+    return reinterpret_cast<Space*>(BasicMemoryChunk::owner());
+  }
+
   // Gets the chunk's allocation space, potentially dealing with a null owner_
   // (like read-only chunks have).
   inline AllocationSpace owner_identity() const;
