@@ -105,6 +105,24 @@
       "revId": "d61b9df102f4e6b87d26771ab33b7badd0f80f7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0267765c_899237ba",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2441,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-18T22:34:14Z",
+      "side": 1,
+      "message": "Ack, regarding the performance, thanks for clarifying! So to consolidate both comment threads:\n\n- SSE should be RRR, since RRO will fault if unaligned\n- AVX can be RRO, but if the operand isn\u0027t aligned, performance can take a hit, however this is status quo anyway, so we can keep it\n\nDoes that sg?",
+      "parentUuid": "27271417_c60e2cbf",
+      "revId": "d61b9df102f4e6b87d26771ab33b7badd0f80f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
