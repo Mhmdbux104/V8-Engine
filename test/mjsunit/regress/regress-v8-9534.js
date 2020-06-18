@@ -12,7 +12,7 @@ function f() {
     %OptimizeFunctionOnNextCall(f);
   }
 
-  new Promise(f);
+  new Promise(f).then(() => assertUnreachable(), () => { /* ignore */});
   return f.x;
 }
 f();
