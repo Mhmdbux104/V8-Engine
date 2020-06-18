@@ -13,20 +13,22 @@ namespace cppgc {
 namespace internal {
 
 // static
-bool MarkingVisitor::IsInConstruction(const HeapObjectHeader& header) {
+bool MarkingVisitorImpl::IsInConstruction(const HeapObjectHeader& header) {
   return header.IsInConstruction<HeapObjectHeader::AccessMode::kNonAtomic>();
 }
 
-MarkingVisitor::MarkingVisitor(
-    HeapBase& heap, Marker::MarkingWorklist* marking_worklist,
+MarkingVisitorImpl::MarkingVisitorImpl(
+    HeapBase& heap, ConservativeTracingVisitor& conservative_visitor,
+    Marker::MarkingWorklist* marking_worklist,
     Marker::NotFullyConstructedWorklist* not_fully_constructed_worklist,
     Marker::WeakCallbackWorklist* weak_callback_worklist, int task_id)
-    : ConservativeTracingVisitor(heap, *heap.page_backend()),
+    :  // ConservativeTracingVisitor(heap, *heap.page_backend()),
       marking_worklist_(marking_worklist, task_id),
       not_fully_constructed_worklist_(not_fully_constructed_worklist, task_id),
-      weak_callback_worklist_(weak_callback_worklist, task_id) {}
+      weak_callback_worklist_(weak_callback_worklist, task_id),
+      conservative_visitor_(conservative_visitor) {}
 
-void MarkingVisitor::AccountMarkedBytes(const HeapObjectHeader& header) {
+void MarkingVisitorImpl::AccountMarkedBytes(const HeapObjectHeader& header) {
   marked_bytes_ +=
       header.IsLargeObject()
           ? reinterpret_cast<const LargePage*>(BasePage::FromPayload(&header))
@@ -34,7 +36,7 @@ void MarkingVisitor::AccountMarkedBytes(const HeapObjectHeader& header) {
           : header.GetSize();
 }
 
-void MarkingVisitor::Visit(const void* object, TraceDescriptor desc) {
+void MarkingVisitorImpl::VisitImpl(const void* object, TraceDescriptor desc) {
   DCHECK_NOT_NULL(object);
   if (desc.base_object_payload ==
       cppgc::GarbageCollectedMixin::kNotFullyConstructedObject) {
@@ -48,9 +50,9 @@ void MarkingVisitor::Visit(const void* object, TraceDescriptor desc) {
              desc);
 }
 
-void MarkingVisitor::VisitWeak(const void* object, TraceDescriptor desc,
-                               WeakCallback weak_callback,
-                               const void* weak_member) {
+void MarkingVisitorImpl::VisitWeakImpl(const void* object, TraceDescriptor desc,
+                                       WeakCallback weak_callback,
+                                       const void* weak_member) {
   // Filter out already marked values. The write barrier for WeakMember
   // ensures that any newly set value after this point is kept alive and does
   // not require the callback.
@@ -59,16 +61,18 @@ void MarkingVisitor::VisitWeak(const void* object, TraceDescriptor desc,
       HeapObjectHeader::FromPayload(desc.base_object_payload)
           .IsMarked<HeapObjectHeader::AccessMode::kAtomic>())
     return;
-  RegisterWeakCallback(weak_callback, weak_member);
+  RegisterWeakCallbackImpl(weak_callback, weak_member);
 }
 
-void MarkingVisitor::VisitRoot(const void* object, TraceDescriptor desc) {
-  Visit(object, desc);
+void MarkingVisitorImpl::VisitRootImpl(const void* object,
+                                       TraceDescriptor desc) {
+  VisitImpl(object, desc);
 }
 
-void MarkingVisitor::VisitWeakRoot(const void* object, TraceDescriptor desc,
-                                   WeakCallback weak_callback,
-                                   const void* weak_root) {
+void MarkingVisitorImpl::VisitWeakRootImpl(const void* object,
+                                           TraceDescriptor desc,
+                                           WeakCallback weak_callback,
+                                           const void* weak_root) {
   if (desc.base_object_payload ==
       cppgc::GarbageCollectedMixin::kNotFullyConstructedObject) {
     // This method is only called at the end of marking. If the object is in
@@ -80,19 +84,20 @@ void MarkingVisitor::VisitWeakRoot(const void* object, TraceDescriptor desc,
   weak_callback(LivenessBrokerFactory::Create(), weak_root);
 }
 
-void MarkingVisitor::VisitPointer(const void* address) {
-  TraceConservativelyIfNeeded(address);
+void MarkingVisitorImpl::VisitPointer(const void* address) {
+  conservative_visitor_.TraceConservativelyIfNeeded(address);
 }
 
-void MarkingVisitor::VisitConservatively(HeapObjectHeader& header,
-                                         TraceConservativelyCallback callback) {
+void MarkingVisitorImpl::VisitConservativelyImpl(
+    HeapObjectHeader& header,
+    ConservativeTracingVisitor::TraceConservativelyCallback callback) {
   MarkHeaderNoTracing(&header);
-  callback(this, header);
+  callback(&conservative_visitor_, header);
   AccountMarkedBytes(header);
 }
 
-void MarkingVisitor::MarkHeader(HeapObjectHeader* header,
-                                TraceDescriptor desc) {
+void MarkingVisitorImpl::MarkHeader(HeapObjectHeader* header,
+                                    TraceDescriptor desc) {
   DCHECK(header);
   DCHECK_NOT_NULL(desc.callback);
 
@@ -103,10 +108,10 @@ void MarkingVisitor::MarkHeader(HeapObjectHeader* header,
   }
 }
 
-bool MarkingVisitor::MarkHeaderNoTracing(HeapObjectHeader* header) {
+bool MarkingVisitorImpl::MarkHeaderNoTracing(HeapObjectHeader* header) {
   DCHECK(header);
   // A GC should only mark the objects that belong in its heap.
-  DCHECK_EQ(&heap_, BasePage::FromPayload(header)->heap());
+  // DCHECK_EQ(&heap_, BasePage::FromPayload(header)->heap());
   // Never mark free space objects. This would e.g. hint to marking a promptly
   // freed backing store.
   DCHECK(!header->IsFree());
@@ -114,18 +119,18 @@ bool MarkingVisitor::MarkHeaderNoTracing(HeapObjectHeader* header) {
   return header->TryMarkAtomic();
 }
 
-void MarkingVisitor::RegisterWeakCallback(WeakCallback callback,
-                                          const void* object) {
+void MarkingVisitorImpl::RegisterWeakCallbackImpl(WeakCallback callback,
+                                                  const void* object) {
   weak_callback_worklist_.Push({callback, object});
 }
 
-void MarkingVisitor::FlushWorklists() {
+void MarkingVisitorImpl::FlushWorklists() {
   marking_worklist_.FlushToGlobal();
   not_fully_constructed_worklist_.FlushToGlobal();
   weak_callback_worklist_.FlushToGlobal();
 }
 
-void MarkingVisitor::DynamicallyMarkAddress(ConstAddress address) {
+void MarkingVisitorImpl::DynamicallyMarkAddress(ConstAddress address) {
   HeapObjectHeader& header =
       BasePage::FromPayload(address)->ObjectHeaderFromInnerAddress(
           const_cast<Address>(address));
@@ -137,7 +142,7 @@ void MarkingVisitor::DynamicallyMarkAddress(ConstAddress address) {
   }
 }
 
-void MarkingVisitor::MarkObject(HeapObjectHeader& header) {
+void MarkingVisitorImpl::MarkObject(HeapObjectHeader& header) {
   MarkHeader(
       &header,
       {header.Payload(),
@@ -145,10 +150,11 @@ void MarkingVisitor::MarkObject(HeapObjectHeader& header) {
 }
 
 MutatorThreadMarkingVisitor::MutatorThreadMarkingVisitor(Marker* marker)
-    : MarkingVisitor(marker->heap(), marker->marking_worklist(),
-                     marker->not_fully_constructed_worklist(),
-                     marker->weak_callback_worklist(),
-                     Marker::kMutatorThreadId) {}
+    : MarkingVisitor(
+          marker->heap(), marker->heap(),
+          static_cast<ConservativeTracingVisitor&>(*this),
+          marker->marking_worklist(), marker->not_fully_constructed_worklist(),
+          marker->weak_callback_worklist(), Marker::kMutatorThreadId) {}
 
 }  // namespace internal
 }  // namespace cppgc

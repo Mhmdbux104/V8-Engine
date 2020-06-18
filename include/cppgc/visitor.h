@@ -16,10 +16,17 @@
 namespace cppgc {
 
 namespace internal {
+
 template <typename T, typename WeaknessPolicy, typename LocationPolicy,
           typename CheckingPolicy>
 class BasicPersistent;
-class VisitorBase;
+template <typename BaseVisitor>
+class BasicVisitor;
+class ConservativeTracingVisitor;
+template <typename T>
+struct ExtendedVisitorTrait {};
+class VisitorFactory;
+
 }  // namespace internal
 
 using WeakCallback = void (*)(const LivenessBroker&, const void*);
@@ -43,6 +50,14 @@ using WeakCallback = void (*)(const LivenessBroker&, const void*);
  */
 class Visitor {
  public:
+  class Key {
+   private:
+    Key() = default;
+    friend class internal::VisitorFactory;
+  };
+
+  explicit Visitor(Key) {}
+
   /**
    * Trace method for Member.
    *
@@ -116,6 +131,20 @@ class Visitor {
    */
   virtual void RegisterWeakCallback(WeakCallback callback, const void* data) {}
 
+  template <typename T>
+  typename std::enable_if<std::is_same<
+      void(Visitor*, T&),
+      decltype(internal::ExtendedVisitorTrait<T>::Trace)>::value>::type
+  Trace(T& t) {  // NOLINT(runtime/references)
+    internal::ExtendedVisitorTrait<T>::Trace(this, t);
+  }
+
+  template <typename T>
+  typename std::enable_if<internal::ExtendedVisitorTrait<T>::kSupported>::type
+  Trace(T* t) {
+    internal::ExtendedVisitorTrait<T>::Trace(this, t);
+  }
+
  protected:
   virtual void Visit(const void* self, TraceDescriptor) {}
   virtual void VisitWeak(const void* self, TraceDescriptor, WeakCallback,
@@ -143,8 +172,6 @@ class Visitor {
       weak->ClearFromGC();
     }
   }
-
-  Visitor() = default;
 
   template <typename Persistent,
             std::enable_if_t<Persistent::IsStrongPersistent::value>* = nullptr>
@@ -190,10 +217,12 @@ class Visitor {
   V8_EXPORT void CheckObjectNotInConstruction(const void* address);
 #endif  // V8_ENABLE_CHECKS
 
-  friend class internal::VisitorBase;
+  template <typename BaseVisitor>
+  friend class internal::BasicVisitor;
   template <typename T, typename WeaknessPolicy, typename LocationPolicy,
             typename CheckingPolicy>
   friend class internal::BasicPersistent;
+  friend class internal::ConservativeTracingVisitor;
 };
 
 }  // namespace cppgc
