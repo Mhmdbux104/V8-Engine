@@ -33,7 +33,7 @@ constexpr char kNameString[] = "name";
 constexpr char kSourceMappingURLString[] = "sourceMappingURL";
 constexpr char kCompilationHintsString[] = "compilationHints";
 constexpr char kDebugInfoString[] = ".debug_info";
-constexpr char kExternalDebugInfoString[] = ".external_debug_info";
+constexpr char kExternalDebugInfoString[] = "external_debug_info";
 
 const char* ExternalKindName(ImportExportKindCode kind) {
   switch (kind) {
@@ -448,7 +448,7 @@ class ModuleDecoderImpl : public Decoder {
         // if produced by compiler. Its presence likely means that Wasm was
         // built in a debug mode.
       case kExternalDebugInfoSectionCode:
-        // .external_debug_info is a custom section containing a reference to an
+        // external_debug_info is a custom section containing a reference to an
         // external symbol file.
       case kCompilationHintsSectionCode:
         // TODO(frgossen): report out of place compilation hints section as a
@@ -660,12 +660,6 @@ class ModuleDecoderImpl : public Decoder {
           WasmTable* table = &module_->tables.back();
           table->imported = true;
           ValueType type = consume_reference_type();
-          if (!enabled_features_.has_reftypes()) {
-            if (type != kWasmFuncRef) {
-              error(pc_ - 1, "invalid table type");
-              break;
-            }
-          }
           table->type = type;
           uint8_t flags = validate_table_flags("element count");
           consume_resizable_limits(
@@ -932,7 +926,7 @@ class ModuleDecoderImpl : public Decoder {
                          this->module_.get())) {
           errorf(pos,
                  "Invalid element segment. Table %u is not a super-type of %s",
-                 table_index, type.type_name());
+                 table_index, type.type_name().c_str());
           break;
         }
       }
@@ -1410,8 +1404,8 @@ class ModuleDecoderImpl : public Decoder {
         errorf(pos,
                "type mismatch in global initialization "
                "(from global #%u), expected %s, got %s",
-               other_index, global->type.type_name(),
-               module->globals[other_index].type.type_name());
+               other_index, global->type.type_name().c_str(),
+               module->globals[other_index].type.type_name().c_str());
       }
     }
   }
@@ -1671,7 +1665,7 @@ class ModuleDecoderImpl : public Decoder {
                                                    pc() - 1);
           if (!imm.type.IsReferenceType()) {
             errorf(pc() - 1, "ref.null is not supported for %s",
-                   imm.type.type_name());
+                   imm.type.type_name().c_str());
             break;
           }
           expr.kind = WasmInitExpr::kRefNullConst;
@@ -1679,7 +1673,7 @@ class ModuleDecoderImpl : public Decoder {
           if (expected != kWasmStmt &&
               !IsSubtypeOf(imm.type, expected, module_.get())) {
             errorf(pos, "type error in init expression, expected %s, got %s",
-                   expected.type_name(), imm.type.type_name());
+                   expected.type_name().c_str(), imm.type.type_name().c_str());
           }
           break;
         }
@@ -1716,7 +1710,8 @@ class ModuleDecoderImpl : public Decoder {
     if (expected != kWasmStmt && opcode != kExprRefNull &&
         TypeOf(module, expr) != expected) {
       errorf(pos, "type error in init expression, expected %s, got %s",
-             expected.type_name(), TypeOf(module, expr).type_name());
+             expected.type_name().c_str(),
+             TypeOf(module, expr).type_name().c_str());
     }
     return expr;
   }
@@ -1753,31 +1748,25 @@ class ModuleDecoderImpl : public Decoder {
     }
   }
 
-  // Reads a single 8-bit integer, interpreting it as a reference type.
+  // Reads a reference type for tables and element segment headers.
+  // Note that, unless extensions are enabled, only funcref is allowed.
   ValueType consume_reference_type() {
-    byte val = consume_u8("reference type");
-    ValueTypeCode t = static_cast<ValueTypeCode>(val);
-    switch (t) {
-      case kLocalFuncRef:
-        return kWasmFuncRef;
-      case kLocalExternRef:
-        if (!enabled_features_.has_reftypes()) {
-          error(pc_ - 1,
-                "Invalid type. Set --experimental-wasm-reftypes to use "
-                "'ExternRef'");
-        }
-        return kWasmExternRef;
-      case kLocalExnRef:
-        if (!enabled_features_.has_eh()) {
-          error(pc_ - 1,
-                "Invalid type. Set --experimental-wasm-eh to use 'ExnRef'");
-        }
-        return kWasmExnRef;
-      default:
-        break;
+    if (!enabled_features_.has_reftypes()) {
+      uint8_t ref_type = consume_u8("reference type");
+      if (ref_type != kLocalFuncRef) {
+        error(pc_ - 1,
+              "invalid table type. Consider using experimental flags.");
+        return kWasmBottom;
+      }
+      return kWasmFuncRef;
+    } else {
+      const byte* position = pc();
+      ValueType result = consume_value_type();
+      if (!result.IsReferenceType()) {
+        error(position, "expected reference type");
+      }
+      return result;
     }
-    error(pc_ - 1, "invalid reference type");
-    return kWasmStmt;
   }
 
   enum DeferIndexCheckMode { kNoCheck, kDeferCheck };

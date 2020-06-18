@@ -12,30 +12,70 @@
 #include "src/heap/cppgc/marking-visitor.h"
 #include "src/heap/cppgc/stats-collector.h"
 
+#if defined(CPPGC_CAGED_HEAP)
+#include "include/cppgc/internal/caged-heap-local-data.h"
+#endif
+
 namespace cppgc {
 namespace internal {
 
 namespace {
 
-void EnterIncrementalMarkingIfNeeded(Marker::MarkingConfig config) {
+void EnterIncrementalMarkingIfNeeded(
+    Marker::MarkingConfig config,
+    HeapBase& heap) {  // NOLINT(runtime/references)
   if (config.marking_type == Marker::MarkingConfig::MarkingType::kIncremental ||
       config.marking_type ==
           Marker::MarkingConfig::MarkingType::kIncrementalAndConcurrent) {
     ProcessHeap::EnterIncrementalOrConcurrentMarking();
   }
+#if defined(CPPGC_CAGED_HEAP)
+  heap.caged_heap().local_data().is_marking_in_progress = true;
+#endif
 }
 
-void ExitIncrementalMarkingIfNeeded(Marker::MarkingConfig config) {
+void ExitIncrementalMarkingIfNeeded(
+    Marker::MarkingConfig config,
+    HeapBase& heap) {  // NOLINT(runtime/references)
   if (config.marking_type == Marker::MarkingConfig::MarkingType::kIncremental ||
       config.marking_type ==
           Marker::MarkingConfig::MarkingType::kIncrementalAndConcurrent) {
     ProcessHeap::ExitIncrementalOrConcurrentMarking();
   }
+#if defined(CPPGC_CAGED_HEAP)
+  heap.caged_heap().local_data().is_marking_in_progress = false;
+#endif
 }
 
-}  // namespace
+// Visit remembered set that was recorded in the generational barrier.
+void VisitRememberedSlots(
+    HeapBase& heap, MarkingVisitor* visitor) {  // NOLINT(runtime/references)
+#if defined(CPPGC_YOUNG_GENERATION)
+  for (void* slot : heap.remembered_slots()) {
+    auto& slot_header = BasePage::FromInnerAddress(&heap, slot)
+                            ->ObjectHeaderFromInnerAddress(slot);
+    if (slot_header.IsYoung()) continue;
+    // The design of young generation requires collections to be executed at the
+    // top level (with the guarantee that no objects are currently being in
+    // construction). This can be ensured by running young GCs from safe points
+    // or by reintroducing nested allocation scopes that avoid finalization.
+    DCHECK(!MarkingVisitor::IsInConstruction(slot_header));
 
-namespace {
+    void* value = *reinterpret_cast<void**>(slot);
+    visitor->DynamicallyMarkAddress(static_cast<Address>(value));
+  }
+#endif
+}
+
+// Assumes that all spaces have their LABs reset.
+void ResetRememberedSet(HeapBase& heap) {  // NOLINT(runtime/references)
+#if defined(CPPGC_YOUNG_GENERATION)
+  auto& local_data = heap.caged_heap().local_data();
+  local_data.age_table.Reset(&heap.caged_heap().allocator());
+  heap.remembered_slots().clear();
+#endif
+}
+
 template <typename Worklist, typename Callback>
 bool DrainWorklistWithDeadline(v8::base::TimeTicks deadline, Worklist* worklist,
                                Callback callback, int task_id) {
@@ -55,11 +95,12 @@ bool DrainWorklistWithDeadline(v8::base::TimeTicks deadline, Worklist* worklist,
   }
   return true;
 }
+
 }  // namespace
 
 constexpr int Marker::kMutatorThreadId;
 
-Marker::Marker(Heap* heap)
+Marker::Marker(HeapBase& heap)
     : heap_(heap), marking_visitor_(CreateMutatorThreadMarkingVisitor()) {}
 
 Marker::~Marker() {
@@ -85,33 +126,40 @@ Marker::~Marker() {
 }
 
 void Marker::StartMarking(MarkingConfig config) {
-  heap()->stats_collector()->NotifyMarkingStarted();
+  heap().stats_collector()->NotifyMarkingStarted();
 
   config_ = config;
   VisitRoots();
-  EnterIncrementalMarkingIfNeeded(config);
+  EnterIncrementalMarkingIfNeeded(config, heap());
 }
 
-void Marker::FinishMarking(MarkingConfig config) {
-  ExitIncrementalMarkingIfNeeded(config_);
+void Marker::EnterAtomicPause(MarkingConfig config) {
+  ExitIncrementalMarkingIfNeeded(config_, heap());
   config_ = config;
 
-  // Reset LABs before trying to conservatively mark in-construction objects.
-  // This is also needed in preparation for sweeping.
-  heap_->object_allocator().ResetLinearAllocationBuffers();
+  // VisitRoots also resets the LABs.
+  VisitRoots();
   if (config_.stack_state == MarkingConfig::StackState::kNoHeapPointers) {
     FlushNotFullyConstructedObjects();
   } else {
     MarkNotFullyConstructedObjects();
   }
-  AdvanceMarkingWithDeadline(v8::base::TimeDelta::Max());
+}
 
-  heap()->stats_collector()->NotifyMarkingCompleted(
+void Marker::LeaveAtomicPause() {
+  ResetRememberedSet(heap());
+  heap().stats_collector()->NotifyMarkingCompleted(
       marking_visitor_->marked_bytes());
 }
 
+void Marker::FinishMarking(MarkingConfig config) {
+  EnterAtomicPause(config);
+  AdvanceMarkingWithDeadline(v8::base::TimeDelta::Max());
+  LeaveAtomicPause();
+}
+
 void Marker::ProcessWeakness() {
-  heap_->GetWeakPersistentRegion().Trace(marking_visitor_.get());
+  heap().GetWeakPersistentRegion().Trace(marking_visitor_.get());
 
   // Call weak callbacks on objects that may now be pointing to dead objects.
   WeakCallbackItem item;
@@ -127,11 +175,15 @@ void Marker::ProcessWeakness() {
 void Marker::VisitRoots() {
   // Reset LABs before scanning roots. LABs are cleared to allow
   // ObjectStartBitmap handling without considering LABs.
-  heap_->object_allocator().ResetLinearAllocationBuffers();
+  heap().object_allocator().ResetLinearAllocationBuffers();
 
-  heap_->GetStrongPersistentRegion().Trace(marking_visitor_.get());
-  if (config_.stack_state != MarkingConfig::StackState::kNoHeapPointers)
-    heap_->stack()->IteratePointers(marking_visitor_.get());
+  heap().GetStrongPersistentRegion().Trace(marking_visitor_.get());
+  if (config_.stack_state != MarkingConfig::StackState::kNoHeapPointers) {
+    heap().stack()->IteratePointers(marking_visitor_.get());
+  }
+  if (config_.collection_type == MarkingConfig::CollectionType::kMinor) {
+    VisitRememberedSlots(heap(), marking_visitor_.get());
+  }
 }
 
 std::unique_ptr<MutatorThreadMarkingVisitor>
@@ -199,8 +251,7 @@ void Marker::MarkNotFullyConstructedObjects() {
   NotFullyConstructedWorklist::View view(&not_fully_constructed_worklist_,
                                          kMutatorThreadId);
   while (view.Pop(&item)) {
-    marking_visitor_->ConservativelyMarkAddress(
-        BasePage::FromPayload(item), reinterpret_cast<ConstAddress>(item));
+    marking_visitor_->TraceConservativelyIfNeeded(item);
   }
 }
 
