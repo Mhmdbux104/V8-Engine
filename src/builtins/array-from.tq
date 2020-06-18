@@ -32,7 +32,7 @@ ArrayFrom(js-implicit context: NativeContext, receiver: JSAny)(...arguments):
     mapping = false;
   } else {
     // a. If IsCallable(mapfn) is false, throw a TypeError exception.
-    if (!Is<Callable>(mapfn)) deferred {
+    if (!Is<Callable>(context, mapfn)) deferred {
         ThrowTypeError(MessageTemplate::kCalledNonCallable, mapfn);
       }
     // b. Let mapping be true.

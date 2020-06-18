@@ -274,6 +274,22 @@ void CSAGenerator::EmitInstruction(const CallIntrinsicInstruction& instruction,
               << return_type->GetGeneratedTNodeTypeName() << ">";
       }
     }
+  } else if (instruction.intrinsic->ExternalName() == "%GetClassMapConstant") {
+    if (parameter_types.size() != 0) {
+      ReportError("%GetClassMapConstant must not take parameters");
+    }
+    if (instruction.specialization_types.size() != 1) {
+      ReportError(
+          "%GetClassMapConstant must take a single class as specialization "
+          "parameter");
+    }
+    const ClassType* class_type =
+        ClassType::DynamicCast(instruction.specialization_types[0]);
+    if (!class_type) {
+      ReportError("%GetClassMapConstant must take a class type parameter");
+    }
+    out() << std::string("CodeStubAssembler(state_).GetClassMapConstant<") +
+                 class_type->name() + ">";
   } else if (instruction.intrinsic->ExternalName() == "%FromConstexpr") {
     if (parameter_types.size() != 1 || !parameter_types[0]->IsConstexpr()) {
       ReportError(

@@ -12,7 +12,7 @@ type JSArgumentsObjectWithLength =
 @export
 macro IsJSArgumentsObjectWithLength(implicit context: Context)(o: Object):
     bool {
-  return Is<JSArgumentsObjectWithLength>(o);
+  return Is<JSArgumentsObjectWithLength>(context, o);
 }
 
 // Just a starting shape for JSObject; properties can move after initialization.
