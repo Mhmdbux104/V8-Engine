@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2a23c74_b7d43e04",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-06-18T23:19:36Z",
+      "side": 1,
+      "message": "Nit: Can you mention that the alignment for AVX should be 32-bits?",
+      "revId": "0bb3c9977fe2b6bd3b1fe07cb6971d6e76858218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
