@@ -352,8 +352,10 @@ void TurboAssembler::LoadExternalPointerField(Register destination,
          Operand(kScratchRegister,
                  Internals::kExternalPointerTableBufferOffset));
     movl(destination, field_operand);
-    sarq(destination, Immediate(1));
-    // TODO(saelo) just make this times_4 and remove the right shift above?
+    // The ExternalPointerTableEntries are 16 bytes large. The index is stored
+    // as Smi, and so is already left shifted by one. As such, it only has to be
+    // multiplied by 8.
+    STATIC_ASSERT(sizeof(ExternalPointerTableEntry) == 16);
     movq(destination, Operand(kScratchRegister, destination, times_8, 0));
     return;
   }

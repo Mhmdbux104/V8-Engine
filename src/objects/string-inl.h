@@ -616,6 +616,15 @@ void ExternalString::allocate_external_pointer_entries(Isolate* isolate) {
 #endif
 }
 
+inline void ExternalString::MarkExternalPointerTableEntries(Isolate* isolate) {
+#ifdef V8_HEAP_SANDBOX
+  isolate->external_pointer_table().mark(ReadField<uint32_t>(kResourceOffset));
+  if (is_uncached()) return;
+  isolate->external_pointer_table().mark(
+      ReadField<uint32_t>(kResourceDataOffset));
+#endif
+}
+
 void ExternalString::set_address_as_resource(Isolate* isolate,
                                              Address address) {
   WriteExternalPointerField(kResourceOffset,

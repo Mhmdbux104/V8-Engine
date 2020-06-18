@@ -33,13 +33,24 @@ EmbedderDataSlot::EmbedderDataSlot(JSObject object, int embedder_field_index)
 
 void EmbedderDataSlot::allocate_external_pointer_entry(Isolate* isolate) {
 #ifdef V8_HEAP_SANDBOX
-  size_t index = isolate->external_pointer_table().allocate();
+  uint32_t index = isolate->external_pointer_table().allocate();
   DCHECK(HAS_SMI_TAG(index));
   // TODO(saelo) this one should really contain the table index, but that
   // might require changes to the JIT compiler to load from an offset?
   ObjectSlot(address() + kRawPayloadOffset).Relaxed_Store(Smi::zero());
   // TODO(saelo) this one should just be zero then
   ObjectSlot(address() + kTaggedPayloadOffset).Relaxed_Store(Smi(index));
+#endif
+}
+
+void EmbedderDataSlot::MarkExternalPointerTableEntry(Isolate* isolate) {
+#ifdef V8_HEAP_SANDBOX
+  Address raw_value = base::ReadUnalignedValue<uint32_t>(address());
+  uint32_t index = static_cast<uint32_t>(raw_value);
+  if (index && HAS_SMI_TAG(index) &&
+      (index >> 1) < isolate->external_pointer_table().size()) {
+    isolate->external_pointer_table().mark(index);
+  }
 #endif
 }
 

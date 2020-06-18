@@ -53,6 +53,7 @@ class EmbedderDataSlot
   using RawData = Address;
 
   V8_INLINE void allocate_external_pointer_entry(Isolate* isolate);
+  V8_INLINE void MarkExternalPointerTableEntry(Isolate* isolate);
 
   V8_INLINE Object load_tagged() const;
   V8_INLINE void store_smi(Smi value);

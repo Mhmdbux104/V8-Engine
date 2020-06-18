@@ -38,6 +38,13 @@ void Foreign::allocate_external_pointer_entries(Isolate* isolate) {
 #endif
 }
 
+void Foreign::MarkExternalPointerTableEntry(Isolate* isolate) {
+#ifdef V8_HEAP_SANDBOX
+  isolate->external_pointer_table().mark(
+      ReadField<uint32_t>(kForeignAddressOffset));
+#endif
+}
+
 void Foreign::set_foreign_address(Isolate* isolate, Address value) {
   WriteExternalPointerField(kForeignAddressOffset,
                             reinterpret_cast<ExternalPointer_t>(value));
