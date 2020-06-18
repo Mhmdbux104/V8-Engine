@@ -464,6 +464,10 @@ std::map<v8::Isolate*, int> Shell::isolate_running_streaming_tasks_;
 base::LazyMutex Shell::cached_code_mutex_;
 std::map<std::string, std::unique_ptr<ScriptCompiler::CachedData>>
     Shell::cached_code_map_;
+std::atomic<bool> Shell::unhandled_rejected_promise_{false};
+std::vector<std::tuple<Isolate*, v8::Global<v8::Promise>,
+                       v8::Global<v8::Message>, v8::Global<v8::Value>>>
+    Shell::rejected_promises_;
 
 Global<Context> Shell::evaluation_context_;
 ArrayBuffer::Allocator* Shell::array_buffer_allocator;
@@ -665,7 +669,10 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
       StoreInCodeCache(isolate, source, cached_data);
       delete cached_data;
     }
-    if (process_message_queue && !EmptyMessageQueues(isolate)) success = false;
+    if (process_message_queue) {
+      if (!EmptyMessageQueues(isolate)) success = false;
+      if (!HandleUnhandledPromiseRejections(isolate)) success = false;
+    }
     data->realm_current_ = data->realm_switch_;
   }
   Local<Value> result;
@@ -2157,8 +2164,54 @@ static void PrintMessageCallback(Local<Message> message, Local<Value> error) {
   printf("%s:%i: %s\n", filename_string, linenum, msg_string);
 }
 
+void Shell::PromiseRejectCallback(v8::PromiseRejectMessage data) {
+  if (internal::FLAG_ignore_unhandled_promises) return;
+  if (data.GetEvent() == v8::kPromiseRejectAfterResolved ||
+      data.GetEvent() == v8::kPromiseResolveAfterResolved) {
+    // Ignore reject/resolve after resolved.
+    return;
+  }
+  v8::Local<v8::Promise> promise = data.GetPromise();
+  if (data.GetEvent() == v8::kPromiseHandlerAddedAfterReject) {
+    // Remove handled promises from the list
+    for (auto it = rejected_promises_.begin(); it != rejected_promises_.end();
+         ++it) {
+      if (std::get<1>(*it) == promise) {
+        rejected_promises_.erase(it--);
+      }
+    }
+    return;
+  }
+
+  v8::Isolate* isolate = promise->GetIsolate();
+  isolate->SetCaptureStackTraceForUncaughtExceptions(true);
+  v8::Local<Value> exception = data.GetValue();
+  v8::Local<Message> message;
+  // Assume that all objects are stack-traces.
+  if (exception->IsObject()) {
+    message = v8::Exception::CreateMessage(isolate, exception);
+  }
+  if (!exception->IsNativeError() &&
+      (message.IsEmpty() || message->GetStackTrace().IsEmpty())) {
+    // If there is no real Error object, manually throw and catch a stack trace.
+    v8::TryCatch try_catch(isolate);
+    try_catch.SetVerbose(true);
+    isolate->ThrowException(v8::Exception::Error(
+        v8::String::NewFromUtf8Literal(isolate, "Unhandled Promise.reject")));
+    message = try_catch.Message();
+    exception = try_catch.Exception();
+  }
+  isolate->SetCaptureStackTraceForUncaughtExceptions(false);
+
+  rejected_promises_.push_back(
+      std::make_tuple(isolate, v8::Global<v8::Promise>(isolate, promise),
+                      v8::Global<v8::Message>(isolate, message),
+                      v8::Global<v8::Value>(isolate, exception)));
+}
+
 void Shell::Initialize(Isolate* isolate, D8Console* console,
                        bool isOnMainThread) {
+  isolate->SetPromiseRejectCallback(PromiseRejectCallback);
   if (isOnMainThread) {
     // Set up counters
     if (i::FLAG_map_counters[0] != '\0') {
@@ -3238,6 +3291,7 @@ int Shell::RunMain(Isolate* isolate, bool last_run) {
       PerIsolateData::RealmScope realm_scope(PerIsolateData::Get(isolate));
       if (!options.isolate_sources[0].Execute(isolate)) success = false;
       if (!CompleteMessageLoop(isolate)) success = false;
+      if (!HandleUnhandledPromiseRejections(isolate)) success = false;
     }
     if (!use_existing_context) {
       DisposeModuleEmbedderData(context);
@@ -3265,6 +3319,10 @@ int Shell::RunMain(Isolate* isolate, bool last_run) {
     }
   }
   WaitForRunningWorkers();
+  if (!rejected_promises_.empty()) {
+    fprintf(stderr, "Promise rejection was not handled.\n");
+    success = false;
+  }
   // In order to finish successfully, success must be != expected_to_throw.
   return success == Shell::options.expected_to_throw ? 1 : 0;
 }
@@ -3386,7 +3444,21 @@ void Shell::PostForegroundTask(Isolate* isolate, std::unique_ptr<Task> task) {
 void Shell::PostBlockingBackgroundTask(std::unique_ptr<Task> task) {
   g_default_platform->CallBlockingTaskOnWorkerThread(std::move(task));
 }
-
+bool Shell::HandleUnhandledPromiseRejections(Isolate* isolate) {
+  bool success = true;
+  if (internal::FLAG_ignore_unhandled_promises) return success;
+  for (auto it = rejected_promises_.begin(); it != rejected_promises_.end();
+       ++it) {
+    Isolate* promise_isolate = std::get<0>(*it);
+    if (promise_isolate != isolate) continue;
+    v8::HandleScope scope(isolate);
+    Shell::ReportException(isolate, std::get<2>(*it).Get(isolate),
+                           std::get<3>(*it).Get(isolate));
+    rejected_promises_.erase(it--);
+    success = false;
+  }
+  return success;
+}
 class Serializer : public ValueSerializer::Delegate {
  public:
   explicit Serializer(Isolate* isolate)
@@ -3949,6 +4021,7 @@ int Shell::Main(int argc, char* argv[]) {
       cached_code_map_.clear();
       evaluation_context_.Reset();
       stringify_function_.Reset();
+
       CollectGarbage(isolate);
 
 #ifdef V8_FUZZILLI

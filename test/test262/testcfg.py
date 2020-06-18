@@ -219,7 +219,7 @@ class TestCase(testcase.D8TestCase):
   def _get_suite_flags(self):
     return (
         (["--throws"] if "negative" in self.test_record else []) +
-        (["--allow-natives-syntax"]
+        (["--allow-natives-syntax", "--ignore-unhandled-promises"]
          if "detachArrayBuffer.js" in self.test_record.get("includes", [])
          else []) +
         [flag for (feature, flag) in FEATURE_FLAGS.items()
