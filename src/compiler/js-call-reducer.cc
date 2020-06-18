@@ -866,11 +866,11 @@ class PromiseBuiltinReducerAssembler : public JSCallReducerAssembler {
   JSHeapBroker* const broker_;
 };
 
-class FastApiCallReducerAssembler : public JSCallReducerAssembler {
+class JSFastApiCallReducerAssembler : public JSCallReducerAssembler {
  public:
-  FastApiCallReducerAssembler(JSGraph* jsgraph, Zone* zone, Node* node,
-                              Address c_function,
-                              const CFunctionInfo* c_signature)
+  JSFastApiCallReducerAssembler(JSGraph* jsgraph, Zone* zone, Node* node,
+                                Address c_function,
+                                const CFunctionInfo* c_signature)
       : JSCallReducerAssembler(jsgraph, zone, node),
         c_function_(c_function),
         c_signature_(c_signature) {
@@ -879,7 +879,7 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
     CHECK_NOT_NULL(c_signature_);
   }
 
-  TNode<Object> ReduceFastApiCall() {
+  TNode<Object> ReduceJSFastApiCall() {
     int c_arg_count = c_signature_->ArgumentCount();
     Node* function_node =
         ExternalConstant(ExternalReference::Create(c_function_));
@@ -896,23 +896,38 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
         inputs.emplace_back(UndefinedConstant());
       }
     }
+
     inputs.emplace_back(effect());
     inputs.emplace_back(control());
 
-    return FastApiCall(inputs);
+    TNode<Object> fast_call = JSFastApiCall(inputs);
+
+    return SelectIf<Object>(IsZero(fast_call))
+        .Then(_ { return fast_call; })
+        .Else(_ { return CloneApiCallNode(node_ptr()); })
+        .ExpectFalse()
+        .Value();
   }
 
  private:
   static constexpr int kFunctionArgCount = 1;
   static constexpr int kExtraInputsCount =
-      kFunctionArgCount + 2;  // effect, control
+      kFunctionArgCount + 3;  // has_exception, effect, control
   static constexpr int kInlineSize = 10;
 
-  TNode<Object> FastApiCall(
+  TNode<Object> JSFastApiCall(
       base::SmallVector<Node*, kInlineSize + kExtraInputsCount> const& inputs) {
     return AddNode<Object>(
-        graph()->NewNode(simplified()->FastApiCall(c_signature_, feedback()),
+        graph()->NewNode(simplified()->JSFastApiCall(c_signature_, feedback()),
                          static_cast<int>(inputs.size()), inputs.begin()));
+  }
+
+  TNode<Object> CloneApiCallNode(Node* node) {
+    TNode<Object> clone =
+        TNode<Object>::UncheckedCast(graph()->CloneNode(node));
+    NodeProperties::ReplaceEffectInput(clone, effect());
+    NodeProperties::ReplaceControlInput(clone, control());
+    return MayThrow(_ { return AddNode<Object>(clone); });
   }
 
   TNode<RawPtrT> UnwrapApiObject(TNode<JSObject> node,
@@ -3562,11 +3577,16 @@ Reduction JSCallReducer::ReduceCallApiFunction(
   Address c_function = function_template_info.c_function();
 
   if (FLAG_turbo_fast_api_calls && c_function != kNullAddress) {
+    bool already_reduced = (NodeProperties::GetEffectInput(node)->opcode() ==
+                            IrOpcode::kJSFastApiCall);
+    if (already_reduced) return NoChange();
+
     const CFunctionInfo* c_signature = function_template_info.c_signature();
-    FastApiCallReducerAssembler a(jsgraph(), graph()->zone(), node, c_function,
-                                  c_signature);
-    Node* c_call = a.ReduceFastApiCall();
+    JSFastApiCallReducerAssembler a(jsgraph(), graph()->zone(), node,
+                                    c_function, c_signature);
+    Node* c_call = a.ReduceJSFastApiCall();
     ReplaceWithSubgraph(&a, c_call);
+
     return Replace(c_call);
   }
 

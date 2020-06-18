@@ -591,10 +591,10 @@ DeoptimizeReason DeoptimizeReasonOf(const Operator* op) V8_WARN_UNUSED_RESULT;
 
 int NewArgumentsElementsMappedCountOf(const Operator* op) V8_WARN_UNUSED_RESULT;
 
-class FastApiCallParameters {
+class JSFastApiCallParameters {
  public:
-  explicit FastApiCallParameters(const CFunctionInfo* signature,
-                                 FeedbackSource const& feedback)
+  explicit JSFastApiCallParameters(const CFunctionInfo* signature,
+                                   FeedbackSource const& feedback)
       : signature_(signature), feedback_(feedback) {}
 
   const CFunctionInfo* signature() const { return signature_; }
@@ -605,15 +605,15 @@ class FastApiCallParameters {
   const FeedbackSource feedback_;
 };
 
-FastApiCallParameters const& FastApiCallParametersOf(const Operator* op)
+JSFastApiCallParameters const& JSFastApiCallParametersOf(const Operator* op)
     V8_WARN_UNUSED_RESULT;
 
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream&,
-                                           FastApiCallParameters const&);
+                                           JSFastApiCallParameters const&);
 
-size_t hash_value(FastApiCallParameters const&);
+size_t hash_value(JSFastApiCallParameters const&);
 
-bool operator==(FastApiCallParameters const&, FastApiCallParameters const&);
+bool operator==(JSFastApiCallParameters const&, JSFastApiCallParameters const&);
 
 // Interface for building simplified operators, which represent the
 // medium-level operations of V8, including adding numbers, allocating objects,
@@ -960,8 +960,8 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* DateNow();
 
   // Stores the signature and feedback of a fast C call
-  const Operator* FastApiCall(const CFunctionInfo* signature,
-                              FeedbackSource const& feedback);
+  const Operator* JSFastApiCall(const CFunctionInfo* signature,
+                                FeedbackSource const& feedback);
 
  private:
   Zone* zone() const { return zone_; }
