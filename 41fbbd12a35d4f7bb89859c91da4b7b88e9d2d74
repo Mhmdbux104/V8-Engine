@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5ef591d_51f857e3",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-18T18:11:13Z",
+      "side": 1,
+      "message": "Does this need to be octal? It makes the code not work in strict mode when combined on fuzzers with other strict test cases. If it needs to be, I\u0027ll add it to the sloppy list and it will skip strict mode.",
+      "range": {
+        "startLine": 483,
+        "startChar": 28,
+        "endLine": 483,
+        "endChar": 30
+      },
+      "revId": "41fbbd12a35d4f7bb89859c91da4b7b88e9d2d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
