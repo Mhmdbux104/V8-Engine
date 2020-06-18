@@ -20,28 +20,18 @@ namespace wasm {
 // Type for holding simd values, defined in wasm-value.h.
 class Simd128;
 
-// Type lattice: Given a fixed struct type S, the following lattice
-// defines the subtyping relation among types:
-// For every two types connected by a line, the top type is a
-// (direct) subtype of the bottom type.
+// The subtyping between value types is described by the following rules:
+// - All types are a supertype of bottom.
+// - All reference types, except funcref, are subtypes of eqref.
+// - optref(t1) <: optref(t2) iff t1 <: t2.
+// - ref(t1) <: optref(t2) iff t1 <: t2.
+// - ref(t1) <: ref(t2) iff t1 <: t2.
 //
-//                            AnyRef
-//                           /      \
-//                          /      EqRef
-//                         /       /   \
-//                  FuncRef  ExnRef  OptRef(S)
-//                         \    |   /        \
-// I32  I64  F32  F64        NullRef        Ref(S)
-//   \    \    \    \           |            /
-//    ---------------------- Bottom ---------
 // Format: kind, log2Size, code, machineType, shortName, typeName
 //
 // Some of these types are from proposals that are not standardized yet:
 // - "ref" types per https://github.com/WebAssembly/function-references
 // - "optref"/"eqref" per https://github.com/WebAssembly/gc
-//
-// TODO(7748): Extend this with struct and function subtyping.
-//             Keep up to date with funcref vs. anyref subtyping.
 #define FOREACH_VALUE_TYPE(V)                                                \
   V(Stmt, -1, Void, None, 'v', "<stmt>")                                     \
   V(I32, 2, I32, Int32, 'i', "i32")                                          \
@@ -49,12 +39,12 @@ class Simd128;
   V(F32, 2, F32, Float32, 'f', "f32")                                        \
   V(F64, 3, F64, Float64, 'd', "f64")                                        \
   V(S128, 4, S128, Simd128, 's', "s128")                                     \
-  V(I8, 1, I8, Int8, 'b', "i8")                                              \
+  V(I8, 0, I8, Int8, 'b', "i8")                                              \
   V(I16, 1, I16, Int16, 'h', "i16")                                          \
-  V(AnyRef, kSystemPointerSizeLog2, AnyRef, TaggedPointer, 'r', "anyref")    \
+  V(ExternRef, kSystemPointerSizeLog2, ExternRef, TaggedPointer, 'r',        \
+    "externref")                                                             \
   V(FuncRef, kSystemPointerSizeLog2, FuncRef, TaggedPointer, 'a', "funcref") \
-  V(NullRef, kSystemPointerSizeLog2, NullRef, TaggedPointer, 'n', "nullref") \
-  V(ExnRef, kSystemPointerSizeLog2, ExnRef, TaggedPointer, 'e', "exn")       \
+  V(ExnRef, kSystemPointerSizeLog2, ExnRef, TaggedPointer, 'e', "exnref")    \
   V(Ref, kSystemPointerSizeLog2, Ref, TaggedPointer, '*', "ref")             \
   V(OptRef, kSystemPointerSizeLog2, OptRef, TaggedPointer, 'o', "optref")    \
   V(EqRef, kSystemPointerSizeLog2, EqRef, TaggedPointer, 'q', "eqref")       \
@@ -118,37 +108,14 @@ class ValueType {
     return bit_field_ != other.bit_field_;
   }
 
-  // TODO(7748): Extend this with struct and function subtyping.
-  //             Keep up to date with funcref vs. anyref subtyping.
-  constexpr bool IsSubTypeOf(ValueType other) const {
-    return (*this == other) || (other.kind() == kAnyRef && IsReferenceType()) ||
-           (kind() == kNullRef && other.kind() != kRef &&
-            other.IsReferenceType()) ||
-           (other.kind() == kEqRef &&
-            (kind() == kExnRef || kind() == kOptRef || kind() == kRef)) ||
-           (kind() == kRef && other.kind() == kOptRef &&
-            ref_index() == other.ref_index());
-  }
 
   constexpr bool IsReferenceType() const {
-    return kAnyRef <= kind() && kind() <= kEqRef;
+    return kExternRef <= kind() && kind() <= kEqRef;
   }
 
-  // TODO(7748): Extend this with struct and function subtyping.
-  //             Keep up to date with funcref vs. anyref subtyping.
-  static ValueType CommonSubType(ValueType a, ValueType b) {
-    if (a == b) return a;
-    // The only sub type of any value type is {bot}.
-    if (!a.IsReferenceType() || !b.IsReferenceType()) {
-      return ValueType(kBottom);
-    }
-    if (a.IsSubTypeOf(b)) return a;
-    if (b.IsSubTypeOf(a)) return b;
-    // {a} and {b} are not each other's subtype.
-    // If one of them is not nullable, their greatest subtype is bottom,
-    // otherwise null.
-    if (a.kind() == kRef || b.kind() == kRef) return ValueType(kBottom);
-    return ValueType(kNullRef);
+  constexpr bool IsNullable() const {
+    return kind() == kExternRef || kind() == kFuncRef || kind() == kExnRef ||
+           kind() == kOptRef;
   }
 
   constexpr ValueTypeCode value_type_code() const {
@@ -197,7 +164,7 @@ class ValueType {
       case MachineRepresentation::kFloat64:
         return ValueType(kF64);
       case MachineRepresentation::kTaggedPointer:
-        return ValueType(kAnyRef);
+        return ValueType(kExternRef);
       case MachineRepresentation::kSimd128:
         return ValueType(kS128);
       default:
@@ -215,7 +182,7 @@ class ValueType {
     return kShortName[kind()];
   }
 
-  constexpr const char* type_name() const {
+  const std::string type_name() const {
     constexpr const char* kTypeName[] = {
 #define TYPE_NAME(kind, log2Size, code, machineType, shortName, typeName, ...) \
   typeName,
@@ -223,7 +190,7 @@ class ValueType {
 #undef TYPE_NAME
     };
 
-    return kTypeName[kind()];
+    return std::string(kTypeName[kind()]);
   }
 
   constexpr bool IsPacked() const { return kind() == kI8 || kind() == kI16; }
@@ -255,11 +222,10 @@ constexpr ValueType kWasmI32 = ValueType(ValueType::kI32);
 constexpr ValueType kWasmI64 = ValueType(ValueType::kI64);
 constexpr ValueType kWasmF32 = ValueType(ValueType::kF32);
 constexpr ValueType kWasmF64 = ValueType(ValueType::kF64);
-constexpr ValueType kWasmAnyRef = ValueType(ValueType::kAnyRef);
+constexpr ValueType kWasmExternRef = ValueType(ValueType::kExternRef);
 constexpr ValueType kWasmEqRef = ValueType(ValueType::kEqRef);
 constexpr ValueType kWasmExnRef = ValueType(ValueType::kExnRef);
 constexpr ValueType kWasmFuncRef = ValueType(ValueType::kFuncRef);
-constexpr ValueType kWasmNullRef = ValueType(ValueType::kNullRef);
 constexpr ValueType kWasmS128 = ValueType(ValueType::kS128);
 constexpr ValueType kWasmI8 = ValueType(ValueType::kI8);
 constexpr ValueType kWasmI16 = ValueType(ValueType::kI16);

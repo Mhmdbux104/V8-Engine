@@ -897,8 +897,11 @@ void WasmGenerator::Generate<ValueType::kI32>(DataRange* data) {
                                 ValueType::kI32>,
 
       &WasmGenerator::op_with_prefix<kExprV8x16AnyTrue, ValueType::kS128>,
+      &WasmGenerator::op_with_prefix<kExprV8x16AllTrue, ValueType::kS128>,
       &WasmGenerator::op_with_prefix<kExprV16x8AnyTrue, ValueType::kS128>,
+      &WasmGenerator::op_with_prefix<kExprV16x8AllTrue, ValueType::kS128>,
       &WasmGenerator::op_with_prefix<kExprV32x4AnyTrue, ValueType::kS128>,
+      &WasmGenerator::op_with_prefix<kExprV32x4AllTrue, ValueType::kS128>,
       &WasmGenerator::simd_lane_op<kExprI8x16ExtractLaneS, 16,
                                    ValueType::kS128>,
       &WasmGenerator::simd_lane_op<kExprI8x16ExtractLaneU, 16,
@@ -1223,6 +1226,7 @@ void WasmGenerator::Generate<ValueType::kS128>(DataRange* data) {
                                      ValueType::kS128>,
       &WasmGenerator::op_with_prefix<kExprI8x16GeU, ValueType::kS128,
                                      ValueType::kS128>,
+      &WasmGenerator::op_with_prefix<kExprI8x16Abs, ValueType::kS128>,
       &WasmGenerator::op_with_prefix<kExprI8x16Neg, ValueType::kS128>,
       &WasmGenerator::op_with_prefix<kExprI8x16Shl, ValueType::kS128,
                                      ValueType::kI32>,
@@ -1275,6 +1279,7 @@ void WasmGenerator::Generate<ValueType::kS128>(DataRange* data) {
                                      ValueType::kS128>,
       &WasmGenerator::op_with_prefix<kExprI16x8GeU, ValueType::kS128,
                                      ValueType::kS128>,
+      &WasmGenerator::op_with_prefix<kExprI16x8Abs, ValueType::kS128>,
       &WasmGenerator::op_with_prefix<kExprI16x8Neg, ValueType::kS128>,
       &WasmGenerator::op_with_prefix<kExprI16x8Shl, ValueType::kS128,
                                      ValueType::kI32>,
@@ -1328,6 +1333,7 @@ void WasmGenerator::Generate<ValueType::kS128>(DataRange* data) {
                                      ValueType::kS128>,
       &WasmGenerator::op_with_prefix<kExprI32x4GeU, ValueType::kS128,
                                      ValueType::kS128>,
+      &WasmGenerator::op_with_prefix<kExprI32x4Abs, ValueType::kS128>,
       &WasmGenerator::op_with_prefix<kExprI32x4Neg, ValueType::kS128>,
       &WasmGenerator::op_with_prefix<kExprI32x4Shl, ValueType::kS128,
                                      ValueType::kI32>,
@@ -1453,6 +1459,18 @@ void WasmGenerator::Generate<ValueType::kS128>(DataRange* data) {
                                      ValueType::kS128>,
       &WasmGenerator::op_with_prefix<kExprI32x4UConvertI16x8High,
                                      ValueType::kS128>,
+
+      &WasmGenerator::op_with_prefix<kExprS128Not, ValueType::kS128>,
+      &WasmGenerator::op_with_prefix<kExprS128And, ValueType::kS128,
+                                     ValueType::kS128>,
+      &WasmGenerator::op_with_prefix<kExprS128AndNot, ValueType::kS128,
+                                     ValueType::kS128>,
+      &WasmGenerator::op_with_prefix<kExprS128Or, ValueType::kS128,
+                                     ValueType::kS128>,
+      &WasmGenerator::op_with_prefix<kExprS128Xor, ValueType::kS128,
+                                     ValueType::kS128>,
+      &WasmGenerator::op_with_prefix<kExprS128Select, ValueType::kS128,
+                                     ValueType::kS128, ValueType::kS128>,
 
       &WasmGenerator::simd_shuffle,
       &WasmGenerator::op_with_prefix<kExprS8x16Swizzle, ValueType::kS128,
@@ -1656,7 +1674,7 @@ class WasmCompileFuzzer : public WasmExecutionFuzzer {
 
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   constexpr bool require_valid = true;
-  EXPERIMENTAL_FLAG_SCOPE(anyref);
+  EXPERIMENTAL_FLAG_SCOPE(reftypes);
   WasmCompileFuzzer().FuzzWasmModule({data, size}, require_valid);
   return 0;
 }

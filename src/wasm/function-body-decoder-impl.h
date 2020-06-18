@@ -18,6 +18,7 @@
 #include "src/wasm/wasm-limits.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-opcodes.h"
+#include "src/wasm/wasm-subtyping.h"
 
 namespace v8 {
 namespace internal {
@@ -128,81 +129,6 @@ struct WasmException;
   V(I64AtomicStore16U, Uint16)  \
   V(I64AtomicStore32U, Uint32)
 
-// Helpers for decoding different kinds of immediates which follow bytecodes.
-template <Decoder::ValidateFlag validate>
-struct LocalIndexImmediate {
-  uint32_t index;
-  ValueType type = kWasmStmt;
-  uint32_t length;
-
-  inline LocalIndexImmediate(Decoder* decoder, const byte* pc) {
-    index = decoder->read_u32v<validate>(pc + 1, &length, "local index");
-  }
-};
-
-template <Decoder::ValidateFlag validate>
-struct ExceptionIndexImmediate {
-  uint32_t index;
-  const WasmException* exception = nullptr;
-  uint32_t length;
-
-  inline ExceptionIndexImmediate(Decoder* decoder, const byte* pc) {
-    index = decoder->read_u32v<validate>(pc + 1, &length, "exception index");
-  }
-};
-
-template <Decoder::ValidateFlag validate>
-struct ImmI32Immediate {
-  int32_t value;
-  uint32_t length;
-  inline ImmI32Immediate(Decoder* decoder, const byte* pc) {
-    value = decoder->read_i32v<validate>(pc + 1, &length, "immi32");
-  }
-};
-
-template <Decoder::ValidateFlag validate>
-struct ImmI64Immediate {
-  int64_t value;
-  uint32_t length;
-  inline ImmI64Immediate(Decoder* decoder, const byte* pc) {
-    value = decoder->read_i64v<validate>(pc + 1, &length, "immi64");
-  }
-};
-
-template <Decoder::ValidateFlag validate>
-struct ImmF32Immediate {
-  float value;
-  uint32_t length = 4;
-  inline ImmF32Immediate(Decoder* decoder, const byte* pc) {
-    // Avoid bit_cast because it might not preserve the signalling bit of a NaN.
-    uint32_t tmp = decoder->read_u32<validate>(pc + 1, "immf32");
-    memcpy(&value, &tmp, sizeof(value));
-  }
-};
-
-template <Decoder::ValidateFlag validate>
-struct ImmF64Immediate {
-  double value;
-  uint32_t length = 8;
-  inline ImmF64Immediate(Decoder* decoder, const byte* pc) {
-    // Avoid bit_cast because it might not preserve the signalling bit of a NaN.
-    uint64_t tmp = decoder->read_u64<validate>(pc + 1, "immf64");
-    memcpy(&value, &tmp, sizeof(value));
-  }
-};
-
-template <Decoder::ValidateFlag validate>
-struct GlobalIndexImmediate {
-  uint32_t index;
-  ValueType type = kWasmStmt;
-  const WasmGlobal* global = nullptr;
-  uint32_t length;
-
-  inline GlobalIndexImmediate(Decoder* decoder, const byte* pc) {
-    index = decoder->read_u32v<validate>(pc + 1, &length, "global index");
-  }
-};
-
 namespace value_type_reader {
 
 // Read a value type starting at address 'pc' in 'decoder'.
@@ -228,29 +154,21 @@ ValueType read_value_type(Decoder* decoder, const byte* pc,
       return kWasmF32;
     case kLocalF64:
       return kWasmF64;
-    case kLocalAnyRef:
-      if (enabled.has_anyref()) {
-        return kWasmAnyRef;
+    case kLocalExternRef:
+      if (enabled.has_reftypes()) {
+        return kWasmExternRef;
       }
       decoder->error(pc,
-                     "invalid value type 'anyref', enable with "
-                     "--experimental-wasm-anyref");
+                     "invalid value type 'externref', enable with "
+                     "--experimental-wasm-reftypes");
       return kWasmBottom;
     case kLocalFuncRef:
-      if (enabled.has_anyref()) {
+      if (enabled.has_reftypes()) {
         return kWasmFuncRef;
       }
       decoder->error(pc,
                      "invalid value type 'funcref', enable with "
-                     "--experimental-wasm-anyref");
-      return kWasmBottom;
-    case kLocalNullRef:
-      if (enabled.has_anyref()) {
-        return kWasmNullRef;
-      }
-      decoder->error(pc,
-                     "invalid value type 'nullref', enable with "
-                     "--experimental-wasm-anyref");
+                     "--experimental-wasm-reftypes");
       return kWasmBottom;
     case kLocalExnRef:
       if (enabled.has_eh()) {
@@ -344,6 +262,94 @@ ValueType read_value_type(Decoder* decoder, const byte* pc,
   return kWasmBottom;
 }
 }  // namespace value_type_reader
+
+// Helpers for decoding different kinds of immediates which follow bytecodes.
+template <Decoder::ValidateFlag validate>
+struct LocalIndexImmediate {
+  uint32_t index;
+  ValueType type = kWasmStmt;
+  uint32_t length;
+
+  inline LocalIndexImmediate(Decoder* decoder, const byte* pc) {
+    index = decoder->read_u32v<validate>(pc + 1, &length, "local index");
+  }
+};
+
+template <Decoder::ValidateFlag validate>
+struct ExceptionIndexImmediate {
+  uint32_t index;
+  const WasmException* exception = nullptr;
+  uint32_t length;
+
+  inline ExceptionIndexImmediate(Decoder* decoder, const byte* pc) {
+    index = decoder->read_u32v<validate>(pc + 1, &length, "exception index");
+  }
+};
+
+template <Decoder::ValidateFlag validate>
+struct ImmI32Immediate {
+  int32_t value;
+  uint32_t length;
+  inline ImmI32Immediate(Decoder* decoder, const byte* pc) {
+    value = decoder->read_i32v<validate>(pc + 1, &length, "immi32");
+  }
+};
+
+template <Decoder::ValidateFlag validate>
+struct ImmI64Immediate {
+  int64_t value;
+  uint32_t length;
+  inline ImmI64Immediate(Decoder* decoder, const byte* pc) {
+    value = decoder->read_i64v<validate>(pc + 1, &length, "immi64");
+  }
+};
+
+template <Decoder::ValidateFlag validate>
+struct ImmF32Immediate {
+  float value;
+  uint32_t length = 4;
+  inline ImmF32Immediate(Decoder* decoder, const byte* pc) {
+    // We can't use bit_cast here because calling any helper function that
+    // returns a float would potentially flip NaN bits per C++ semantics, so we
+    // have to inline the memcpy call directly.
+    uint32_t tmp = decoder->read_u32<validate>(pc + 1, "immf32");
+    memcpy(&value, &tmp, sizeof(value));
+  }
+};
+
+template <Decoder::ValidateFlag validate>
+struct ImmF64Immediate {
+  double value;
+  uint32_t length = 8;
+  inline ImmF64Immediate(Decoder* decoder, const byte* pc) {
+    // Avoid bit_cast because it might not preserve the signalling bit of a NaN.
+    uint64_t tmp = decoder->read_u64<validate>(pc + 1, "immf64");
+    memcpy(&value, &tmp, sizeof(value));
+  }
+};
+
+template <Decoder::ValidateFlag validate>
+struct RefNullImmediate {
+  ValueType type;
+  uint32_t length = 1;
+  inline RefNullImmediate(const WasmFeatures& enabled, Decoder* decoder,
+                          const byte* pc) {
+    type = value_type_reader::read_value_type<validate>(decoder, pc + 1,
+                                                        &length, enabled);
+  }
+};
+
+template <Decoder::ValidateFlag validate>
+struct GlobalIndexImmediate {
+  uint32_t index;
+  ValueType type = kWasmStmt;
+  const WasmGlobal* global = nullptr;
+  uint32_t length;
+
+  inline GlobalIndexImmediate(Decoder* decoder, const byte* pc) {
+    index = decoder->read_u32v<validate>(pc + 1, &length, "global index");
+  }
+};
 
 template <Decoder::ValidateFlag validate>
 struct SelectTypeImmediate {
@@ -523,7 +529,7 @@ struct CallIndirectImmediate {
     sig_index = decoder->read_u32v<validate>(pc + 1, &len, "signature index");
     TableIndexImmediate<validate> table(decoder, pc + len);
     if (!VALIDATE((table.index == 0 && table.length == 1) ||
-                  enabled.has_anyref())) {
+                  enabled.has_reftypes())) {
       decoder->errorf(pc + 1 + len, "expected table index 0, found %u",
                       table.index);
     }
@@ -832,116 +838,116 @@ struct ControlBase {
 // This is the list of callback functions that an interface for the
 // WasmFullDecoder should implement.
 // F(Name, args...)
-#define INTERFACE_FUNCTIONS(F)                                                \
-  /* General: */                                                              \
-  F(StartFunction)                                                            \
-  F(StartFunctionBody, Control* block)                                        \
-  F(FinishFunction)                                                           \
-  F(OnFirstError)                                                             \
-  F(NextInstruction, WasmOpcode)                                              \
-  /* Control: */                                                              \
-  F(Block, Control* block)                                                    \
-  F(Loop, Control* block)                                                     \
-  F(Try, Control* block)                                                      \
-  F(Catch, Control* block, Value* exception)                                  \
-  F(If, const Value& cond, Control* if_block)                                 \
-  F(FallThruTo, Control* c)                                                   \
-  F(PopControl, Control* block)                                               \
-  F(EndControl, Control* block)                                               \
-  /* Instructions: */                                                         \
-  F(UnOp, WasmOpcode opcode, const Value& value, Value* result)               \
-  F(BinOp, WasmOpcode opcode, const Value& lhs, const Value& rhs,             \
-    Value* result)                                                            \
-  F(I32Const, Value* result, int32_t value)                                   \
-  F(I64Const, Value* result, int64_t value)                                   \
-  F(F32Const, Value* result, float value)                                     \
-  F(F64Const, Value* result, double value)                                    \
-  F(RefNull, Value* result)                                                   \
-  F(RefFunc, uint32_t function_index, Value* result)                          \
-  F(RefAsNonNull, const Value& arg, Value* result)                            \
-  F(Drop, const Value& value)                                                 \
-  F(DoReturn, Vector<Value> values)                                           \
-  F(LocalGet, Value* result, const LocalIndexImmediate<validate>& imm)        \
-  F(LocalSet, const Value& value, const LocalIndexImmediate<validate>& imm)   \
-  F(LocalTee, const Value& value, Value* result,                              \
-    const LocalIndexImmediate<validate>& imm)                                 \
-  F(AllocateLocals, Vector<Value> local_values)                               \
-  F(DeallocateLocals, uint32_t count)                                         \
-  F(GlobalGet, Value* result, const GlobalIndexImmediate<validate>& imm)      \
-  F(GlobalSet, const Value& value, const GlobalIndexImmediate<validate>& imm) \
-  F(TableGet, const Value& index, Value* result,                              \
-    const TableIndexImmediate<validate>& imm)                                 \
-  F(TableSet, const Value& index, const Value& value,                         \
-    const TableIndexImmediate<validate>& imm)                                 \
-  F(Unreachable)                                                              \
-  F(Select, const Value& cond, const Value& fval, const Value& tval,          \
-    Value* result)                                                            \
-  F(Br, Control* target)                                                      \
-  F(BrIf, const Value& cond, uint32_t depth)                                  \
-  F(BrTable, const BranchTableImmediate<validate>& imm, const Value& key)     \
-  F(Else, Control* if_block)                                                  \
-  F(LoadMem, LoadType type, const MemoryAccessImmediate<validate>& imm,       \
-    const Value& index, Value* result)                                        \
-  F(LoadTransform, LoadType type, LoadTransformationKind transform,           \
-    MemoryAccessImmediate<validate>& imm, const Value& index, Value* result)  \
-  F(StoreMem, StoreType type, const MemoryAccessImmediate<validate>& imm,     \
-    const Value& index, const Value& value)                                   \
-  F(CurrentMemoryPages, Value* result)                                        \
-  F(MemoryGrow, const Value& value, Value* result)                            \
-  F(CallDirect, const CallFunctionImmediate<validate>& imm,                   \
-    const Value args[], Value returns[])                                      \
-  F(CallIndirect, const Value& index,                                         \
-    const CallIndirectImmediate<validate>& imm, const Value args[],           \
-    Value returns[])                                                          \
-  F(ReturnCall, const CallFunctionImmediate<validate>& imm,                   \
-    const Value args[])                                                       \
-  F(ReturnCallIndirect, const Value& index,                                   \
-    const CallIndirectImmediate<validate>& imm, const Value args[])           \
-  F(BrOnNull, const Value& ref_object, uint32_t depth)                        \
-  F(SimdOp, WasmOpcode opcode, Vector<Value> args, Value* result)             \
-  F(SimdLaneOp, WasmOpcode opcode, const SimdLaneImmediate<validate>& imm,    \
-    const Vector<Value> inputs, Value* result)                                \
-  F(Simd8x16ShuffleOp, const Simd8x16ShuffleImmediate<validate>& imm,         \
-    const Value& input0, const Value& input1, Value* result)                  \
-  F(Throw, const ExceptionIndexImmediate<validate>& imm,                      \
-    const Vector<Value>& args)                                                \
-  F(Rethrow, const Value& exception)                                          \
-  F(BrOnException, const Value& exception,                                    \
-    const ExceptionIndexImmediate<validate>& imm, uint32_t depth,             \
-    Vector<Value> values)                                                     \
-  F(AtomicOp, WasmOpcode opcode, Vector<Value> args,                          \
-    const MemoryAccessImmediate<validate>& imm, Value* result)                \
-  F(AtomicFence)                                                              \
-  F(MemoryInit, const MemoryInitImmediate<validate>& imm, const Value& dst,   \
-    const Value& src, const Value& size)                                      \
-  F(DataDrop, const DataDropImmediate<validate>& imm)                         \
-  F(MemoryCopy, const MemoryCopyImmediate<validate>& imm, const Value& dst,   \
-    const Value& src, const Value& size)                                      \
-  F(MemoryFill, const MemoryIndexImmediate<validate>& imm, const Value& dst,  \
-    const Value& value, const Value& size)                                    \
-  F(TableInit, const TableInitImmediate<validate>& imm, Vector<Value> args)   \
-  F(ElemDrop, const ElemDropImmediate<validate>& imm)                         \
-  F(TableCopy, const TableCopyImmediate<validate>& imm, Vector<Value> args)   \
-  F(TableGrow, const TableIndexImmediate<validate>& imm, const Value& value,  \
-    const Value& delta, Value* result)                                        \
-  F(TableSize, const TableIndexImmediate<validate>& imm, Value* result)       \
-  F(TableFill, const TableIndexImmediate<validate>& imm, const Value& start,  \
-    const Value& value, const Value& count)                                   \
-  F(StructNew, const StructIndexImmediate<validate>& imm, const Value args[], \
-    Value* result)                                                            \
-  F(StructGet, const Value& struct_object,                                    \
-    const FieldIndexImmediate<validate>& field, Value* result)                \
-  F(StructSet, const Value& struct_object,                                    \
-    const FieldIndexImmediate<validate>& field, const Value& field_value)     \
-  F(ArrayNew, const ArrayIndexImmediate<validate>& imm, const Value& length,  \
-    const Value& initial_value, Value* result)                                \
-  F(ArrayGet, const Value& array_obj,                                         \
-    const ArrayIndexImmediate<validate>& imm, const Value& index,             \
-    Value* result)                                                            \
-  F(ArraySet, const Value& array_obj,                                         \
-    const ArrayIndexImmediate<validate>& imm, const Value& index,             \
-    const Value& value)                                                       \
-  F(ArrayLen, const Value& array_obj, Value* result)                          \
+#define INTERFACE_FUNCTIONS(F)                                                 \
+  /* General: */                                                               \
+  F(StartFunction)                                                             \
+  F(StartFunctionBody, Control* block)                                         \
+  F(FinishFunction)                                                            \
+  F(OnFirstError)                                                              \
+  F(NextInstruction, WasmOpcode)                                               \
+  /* Control: */                                                               \
+  F(Block, Control* block)                                                     \
+  F(Loop, Control* block)                                                      \
+  F(Try, Control* block)                                                       \
+  F(Catch, Control* block, Value* exception)                                   \
+  F(If, const Value& cond, Control* if_block)                                  \
+  F(FallThruTo, Control* c)                                                    \
+  F(PopControl, Control* block)                                                \
+  F(EndControl, Control* block)                                                \
+  /* Instructions: */                                                          \
+  F(UnOp, WasmOpcode opcode, const Value& value, Value* result)                \
+  F(BinOp, WasmOpcode opcode, const Value& lhs, const Value& rhs,              \
+    Value* result)                                                             \
+  F(I32Const, Value* result, int32_t value)                                    \
+  F(I64Const, Value* result, int64_t value)                                    \
+  F(F32Const, Value* result, float value)                                      \
+  F(F64Const, Value* result, double value)                                     \
+  F(RefNull, Value* result)                                                    \
+  F(RefFunc, uint32_t function_index, Value* result)                           \
+  F(RefAsNonNull, const Value& arg, Value* result)                             \
+  F(Drop, const Value& value)                                                  \
+  F(DoReturn, Vector<Value> values)                                            \
+  F(LocalGet, Value* result, const LocalIndexImmediate<validate>& imm)         \
+  F(LocalSet, const Value& value, const LocalIndexImmediate<validate>& imm)    \
+  F(LocalTee, const Value& value, Value* result,                               \
+    const LocalIndexImmediate<validate>& imm)                                  \
+  F(AllocateLocals, Vector<Value> local_values)                                \
+  F(DeallocateLocals, uint32_t count)                                          \
+  F(GlobalGet, Value* result, const GlobalIndexImmediate<validate>& imm)       \
+  F(GlobalSet, const Value& value, const GlobalIndexImmediate<validate>& imm)  \
+  F(TableGet, const Value& index, Value* result,                               \
+    const TableIndexImmediate<validate>& imm)                                  \
+  F(TableSet, const Value& index, const Value& value,                          \
+    const TableIndexImmediate<validate>& imm)                                  \
+  F(Unreachable)                                                               \
+  F(Select, const Value& cond, const Value& fval, const Value& tval,           \
+    Value* result)                                                             \
+  F(Br, Control* target)                                                       \
+  F(BrIf, const Value& cond, uint32_t depth)                                   \
+  F(BrTable, const BranchTableImmediate<validate>& imm, const Value& key)      \
+  F(Else, Control* if_block)                                                   \
+  F(LoadMem, LoadType type, const MemoryAccessImmediate<validate>& imm,        \
+    const Value& index, Value* result)                                         \
+  F(LoadTransform, LoadType type, LoadTransformationKind transform,            \
+    MemoryAccessImmediate<validate>& imm, const Value& index, Value* result)   \
+  F(StoreMem, StoreType type, const MemoryAccessImmediate<validate>& imm,      \
+    const Value& index, const Value& value)                                    \
+  F(CurrentMemoryPages, Value* result)                                         \
+  F(MemoryGrow, const Value& value, Value* result)                             \
+  F(CallDirect, const CallFunctionImmediate<validate>& imm,                    \
+    const Value args[], Value returns[])                                       \
+  F(CallIndirect, const Value& index,                                          \
+    const CallIndirectImmediate<validate>& imm, const Value args[],            \
+    Value returns[])                                                           \
+  F(ReturnCall, const CallFunctionImmediate<validate>& imm,                    \
+    const Value args[])                                                        \
+  F(ReturnCallIndirect, const Value& index,                                    \
+    const CallIndirectImmediate<validate>& imm, const Value args[])            \
+  F(BrOnNull, const Value& ref_object, uint32_t depth)                         \
+  F(SimdOp, WasmOpcode opcode, Vector<Value> args, Value* result)              \
+  F(SimdLaneOp, WasmOpcode opcode, const SimdLaneImmediate<validate>& imm,     \
+    const Vector<Value> inputs, Value* result)                                 \
+  F(Simd8x16ShuffleOp, const Simd8x16ShuffleImmediate<validate>& imm,          \
+    const Value& input0, const Value& input1, Value* result)                   \
+  F(Throw, const ExceptionIndexImmediate<validate>& imm,                       \
+    const Vector<Value>& args)                                                 \
+  F(Rethrow, const Value& exception)                                           \
+  F(BrOnException, const Value& exception,                                     \
+    const ExceptionIndexImmediate<validate>& imm, uint32_t depth,              \
+    Vector<Value> values)                                                      \
+  F(AtomicOp, WasmOpcode opcode, Vector<Value> args,                           \
+    const MemoryAccessImmediate<validate>& imm, Value* result)                 \
+  F(AtomicFence)                                                               \
+  F(MemoryInit, const MemoryInitImmediate<validate>& imm, const Value& dst,    \
+    const Value& src, const Value& size)                                       \
+  F(DataDrop, const DataDropImmediate<validate>& imm)                          \
+  F(MemoryCopy, const MemoryCopyImmediate<validate>& imm, const Value& dst,    \
+    const Value& src, const Value& size)                                       \
+  F(MemoryFill, const MemoryIndexImmediate<validate>& imm, const Value& dst,   \
+    const Value& value, const Value& size)                                     \
+  F(TableInit, const TableInitImmediate<validate>& imm, Vector<Value> args)    \
+  F(ElemDrop, const ElemDropImmediate<validate>& imm)                          \
+  F(TableCopy, const TableCopyImmediate<validate>& imm, Vector<Value> args)    \
+  F(TableGrow, const TableIndexImmediate<validate>& imm, const Value& value,   \
+    const Value& delta, Value* result)                                         \
+  F(TableSize, const TableIndexImmediate<validate>& imm, Value* result)        \
+  F(TableFill, const TableIndexImmediate<validate>& imm, const Value& start,   \
+    const Value& value, const Value& count)                                    \
+  F(StructNew, const StructIndexImmediate<validate>& imm, const Value args[],  \
+    Value* result)                                                             \
+  F(StructGet, const Value& struct_object,                                     \
+    const FieldIndexImmediate<validate>& field, bool is_signed, Value* result) \
+  F(StructSet, const Value& struct_object,                                     \
+    const FieldIndexImmediate<validate>& field, const Value& field_value)      \
+  F(ArrayNew, const ArrayIndexImmediate<validate>& imm, const Value& length,   \
+    const Value& initial_value, Value* result)                                 \
+  F(ArrayGet, const Value& array_obj,                                          \
+    const ArrayIndexImmediate<validate>& imm, const Value& index,              \
+    bool is_signed, Value* result)                                             \
+  F(ArraySet, const Value& array_obj,                                          \
+    const ArrayIndexImmediate<validate>& imm, const Value& index,              \
+    const Value& value)                                                        \
+  F(ArrayLen, const Value& array_obj, Value* result)                           \
   F(PassThrough, const Value& from, Value* to)
 
 // Generic Wasm bytecode decoder with utilities for decoding immediates,
@@ -1109,6 +1115,15 @@ class WasmDecoder : public Decoder {
     return true;
   }
 
+  inline bool Validate(const byte* pc, RefNullImmediate<validate>& imm) {
+    if (!VALIDATE(imm.type.IsNullable())) {
+      errorf(pc + 1, "ref.null does not exist for %s",
+             imm.type.type_name().c_str());
+      return false;
+    }
+    return true;
+  }
+
   inline bool Complete(const byte* pc, ExceptionIndexImmediate<validate>& imm) {
     if (!VALIDATE(imm.index < module_->exceptions.size())) return false;
     imm.exception = &module_->exceptions[imm.index];
@@ -1177,6 +1192,9 @@ class WasmDecoder : public Decoder {
   inline bool Complete(const byte* pc, CallFunctionImmediate<validate>& imm) {
     if (!VALIDATE(imm.index < module_->functions.size())) return false;
     imm.sig = module_->functions[imm.index].sig;
+    if (imm.sig->return_count() > 1) {
+      this->detected_->Add(kFeature_mv);
+    }
     return true;
   }
 
@@ -1191,6 +1209,9 @@ class WasmDecoder : public Decoder {
   inline bool Complete(const byte* pc, CallIndirectImmediate<validate>& imm) {
     if (!VALIDATE(module_->has_signature(imm.sig_index))) return false;
     imm.sig = module_->signature(imm.sig_index);
+    if (imm.sig->return_count() > 1) {
+      this->detected_->Add(kFeature_mv);
+    }
     return true;
   }
 
@@ -1274,7 +1295,7 @@ class WasmDecoder : public Decoder {
       max_lane = std::max(max_lane, imm.shuffle[i]);
     }
     // Shuffle indices must be in [0..31] for a 16 lane shuffle.
-    if (!VALIDATE(max_lane <= 2 * kSimd128Size)) {
+    if (!VALIDATE(max_lane < 2 * kSimd128Size)) {
       error(pc_ + 2, "invalid shuffle mask");
       return false;
     }
@@ -1285,6 +1306,9 @@ class WasmDecoder : public Decoder {
     if (imm.type != kWasmBottom) return true;
     if (!VALIDATE(module_->has_signature(imm.sig_index))) return false;
     imm.sig = module_->signature(imm.sig_index);
+    if (imm.sig->return_count() > 1) {
+      this->detected_->Add(kFeature_mv);
+    }
     return true;
   }
 
@@ -1360,10 +1384,10 @@ class WasmDecoder : public Decoder {
       return false;
     }
     ValueType elem_type = module_->elem_segments[imm.elem_segment_index].type;
-    if (!VALIDATE(
-            elem_type.IsSubTypeOf(module_->tables[imm.table.index].type))) {
+    if (!VALIDATE(IsSubtypeOf(elem_type, module_->tables[imm.table.index].type,
+                              module_))) {
       errorf(pc_ + 2, "table %u is not a super-type of %s", imm.table.index,
-             elem_type.type_name());
+             elem_type.type_name().c_str());
       return false;
     }
     return true;
@@ -1381,10 +1405,10 @@ class WasmDecoder : public Decoder {
     if (!Validate(pc_ + 1, imm.table_src)) return false;
     if (!Validate(pc_ + 2, imm.table_dst)) return false;
     ValueType src_type = module_->tables[imm.table_src.index].type;
-    if (!VALIDATE(
-            src_type.IsSubTypeOf(module_->tables[imm.table_dst.index].type))) {
+    if (!VALIDATE(IsSubtypeOf(
+            src_type, module_->tables[imm.table_dst.index].type, module_))) {
       errorf(pc_ + 2, "table %u is not a super-type of %s", imm.table_dst.index,
-             src_type.type_name());
+             src_type.type_name().c_str());
       return false;
     }
     return true;
@@ -1483,7 +1507,12 @@ class WasmDecoder : public Decoder {
         return 1 + imm.length;
       }
       case kExprRefNull: {
-        return 1;
+        RefNullImmediate<validate> imm(WasmFeatures::All(), decoder, pc);
+        return 1 + imm.length;
+      }
+      case kExprRefIsNull: {
+        RefNullImmediate<validate> imm(WasmFeatures::All(), decoder, pc);
+        return 1 + imm.length;
       }
       case kExprRefFunc: {
         FunctionIndexImmediate<validate> imm(decoder, pc);
@@ -1682,6 +1711,7 @@ class WasmDecoder : public Decoder {
       case kExprMemoryGrow:
       case kExprRefAsNonNull:
       case kExprBrOnNull:
+      case kExprRefIsNull:
         return {1, 1};
       case kExprLocalSet:
       case kExprGlobalSet:
@@ -1766,12 +1796,14 @@ class WasmDecoder : public Decoder {
 };
 
 #define CALL_INTERFACE(name, ...) interface_.name(this, ##__VA_ARGS__)
-#define CALL_INTERFACE_IF_REACHABLE(name, ...)                 \
-  do {                                                         \
-    DCHECK(!control_.empty());                                 \
-    if (VALIDATE(this->ok()) && control_.back().reachable()) { \
-      interface_.name(this, ##__VA_ARGS__);                    \
-    }                                                          \
+#define CALL_INTERFACE_IF_REACHABLE(name, ...)            \
+  do {                                                    \
+    DCHECK(!control_.empty());                            \
+    DCHECK_EQ(current_code_reachable_,                    \
+              this->ok() && control_.back().reachable()); \
+    if (current_code_reachable_) {                        \
+      interface_.name(this, ##__VA_ARGS__);               \
+    }                                                     \
   } while (false)
 #define CALL_INTERFACE_IF_PARENT_REACHABLE(name, ...)           \
   do {                                                          \
@@ -1897,6 +1929,14 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     return &*(stack_.end() - depth);
   }
 
+  void SetSucceedingCodeDynamicallyUnreachable() {
+    Control* current = &control_.back();
+    if (current->reachable()) {
+      current->reachability = kSpecOnlyReachable;
+      current_code_reachable_ = false;
+    }
+  }
+
  private:
   Zone* zone_;
 
@@ -1905,6 +1945,9 @@ class WasmFullDecoder : public WasmDecoder<validate> {
   ZoneVector<ValueType> local_type_vec_;  // types of local variables.
   ZoneVector<Value> stack_;               // stack of values.
   ZoneVector<Control> control_;           // stack of blocks, loops, and ifs.
+  // Controls whether code should be generated for the current block (basically
+  // a cache for {ok() && control_.back().reachable()}).
+  bool current_code_reachable_ = true;
 
   static Value UnreachableValue(const uint8_t* pc) {
     return Value{pc, kWasmBottom};
@@ -2056,6 +2099,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           FallThruTo(c);
           stack_.erase(stack_.begin() + c->stack_depth, stack_.end());
           c->reachability = control_at(1)->innerReachability();
+          current_code_reachable_ = this->ok() && c->reachable();
           Value* exception = Push(kWasmExnRef);
           CALL_INTERFACE_IF_PARENT_REACHABLE(Catch, c, exception);
           break;
@@ -2076,6 +2120,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           for (size_t i = 0; i < value_count; ++i) Push(sig->GetParam(i));
           Vector<Value> values(stack_.data() + c->stack_depth, value_count);
           TypeCheckBranchResult check_result = TypeCheckBranch(c, true);
+          if (this->failed()) break;
           if (V8_LIKELY(check_result == kReachableBranch)) {
             CALL_INTERFACE(BrOnException, exception, imm.index, imm.depth.depth,
                            values);
@@ -2090,7 +2135,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           break;
         }
         case kExprBrOnNull: {
-          CHECK_PROTOTYPE_OPCODE(gc);
+          CHECK_PROTOTYPE_OPCODE(typed_funcref);
           BranchDepthImmediate<validate> imm(this, this->pc_);
           if (!this->Validate(this->pc_, imm, control_.size())) break;
           len = 1 + imm.length;
@@ -2117,15 +2162,6 @@ class WasmFullDecoder : public WasmDecoder<validate> {
                 c->br_merge()->reached = true;
                 break;
               }
-              case ValueType::kNullRef:
-                if (imm.depth == control_.size() - 1) {
-                  DoReturn();
-                } else {
-                  CALL_INTERFACE(Br, c);
-                  c->br_merge()->reached = true;
-                }
-                EndControl();
-                break;
               default:
                 this->error(this->pc_,
                             "invalid agrument type to ref.as_non_null");
@@ -2151,7 +2187,8 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           uint32_t locals_count = static_cast<uint32_t>(local_type_vec_.size() -
                                                         current_local_count);
           ArgVector let_local_values =
-              PopArgs(VectorOf(local_type_vec_.data(), locals_count));
+              PopArgs(static_cast<uint32_t>(imm.in_arity()),
+                      VectorOf(local_type_vec_.data(), locals_count));
           ArgVector args = PopArgs(imm.sig);
           Control* let_block = PushControl(kControlLet, locals_count);
           SetBlockType(let_block, imm, args.begin());
@@ -2205,6 +2242,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           if (c->reachable()) c->end_merge.reached = true;
           PushMergeValues(c, &c->start_merge);
           c->reachability = control_at(1)->innerReachability();
+          current_code_reachable_ = this->ok() && c->reachable();
           break;
         }
         case kExprEnd: {
@@ -2265,7 +2303,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           break;
         }
         case kExprSelectWithType: {
-          CHECK_PROTOTYPE_OPCODE(anyref);
+          CHECK_PROTOTYPE_OPCODE(reftypes);
           SelectTypeImmediate<validate> imm(this->enabled_, this, this->pc_);
           if (this->failed()) break;
           Value cond = Pop(2, kWasmI32);
@@ -2350,7 +2388,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
 
           DCHECK(this->ok());
 
-          if (control_.back().reachable()) {
+          if (current_code_reachable_) {
             CALL_INTERFACE(BrTable, imm, key);
 
             for (int i = 0, e = control_depth(); i < e; ++i) {
@@ -2364,7 +2402,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           break;
         }
         case kExprReturn: {
-          if (V8_LIKELY(control_.back().reachable())) {
+          if (V8_LIKELY(current_code_reachable_)) {
             if (!VALIDATE(TypeCheckReturn())) break;
             DoReturn();
           } else {
@@ -2414,14 +2452,26 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           break;
         }
         case kExprRefNull: {
-          CHECK_PROTOTYPE_OPCODE(anyref);
-          Value* value = Push(kWasmNullRef);
+          CHECK_PROTOTYPE_OPCODE(reftypes);
+          RefNullImmediate<validate> imm(this->enabled_, this, this->pc_);
+          if (!this->Validate(this->pc_, imm)) break;
+          Value* value = Push(imm.type);
           CALL_INTERFACE_IF_REACHABLE(RefNull, value);
-          len = 1;
+          len = 1 + imm.length;
+          break;
+        }
+        case kExprRefIsNull: {
+          CHECK_PROTOTYPE_OPCODE(reftypes);
+          RefNullImmediate<validate> imm(this->enabled_, this, this->pc_);
+          if (!this->Validate(this->pc_, imm)) break;
+          Value value = Pop(0, imm.type);
+          Value* result = Push(kWasmI32);
+          CALL_INTERFACE_IF_REACHABLE(UnOp, opcode, value, result);
+          len = 1 + imm.length;
           break;
         }
         case kExprRefFunc: {
-          CHECK_PROTOTYPE_OPCODE(anyref);
+          CHECK_PROTOTYPE_OPCODE(reftypes);
           FunctionIndexImmediate<validate> imm(this, this->pc_);
           if (!this->Validate(this->pc_, imm)) break;
           Value* value = Push(kWasmFuncRef);
@@ -2430,7 +2480,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           break;
         }
         case kExprRefAsNonNull: {
-          CHECK_PROTOTYPE_OPCODE(gc);
+          CHECK_PROTOTYPE_OPCODE(typed_funcref);
           Value value = Pop();
           switch (value.type.kind()) {
             case ValueType::kRef: {
@@ -2445,12 +2495,6 @@ class WasmFullDecoder : public WasmDecoder<validate> {
               CALL_INTERFACE_IF_REACHABLE(RefAsNonNull, value, result);
               break;
             }
-            case ValueType::kNullRef:
-              // TODO(7748): Fix this once the standard clears up (see
-              // https://github.com/WebAssembly/function-references/issues/21).
-              CALL_INTERFACE_IF_REACHABLE(Unreachable);
-              EndControl();
-              break;
             default:
               this->error(this->pc_ + 1,
                           "invalid agrument type to ref.as_non_null");
@@ -2510,7 +2554,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           break;
         }
         case kExprTableGet: {
-          CHECK_PROTOTYPE_OPCODE(anyref);
+          CHECK_PROTOTYPE_OPCODE(reftypes);
           TableIndexImmediate<validate> imm(this, this->pc_);
           len = 1 + imm.length;
           if (!this->Validate(this->pc_, imm)) break;
@@ -2520,7 +2564,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           break;
         }
         case kExprTableSet: {
-          CHECK_PROTOTYPE_OPCODE(anyref);
+          CHECK_PROTOTYPE_OPCODE(reftypes);
           TableIndexImmediate<validate> imm(this, this->pc_);
           len = 1 + imm.length;
           if (!this->Validate(this->pc_, imm)) break;
@@ -2680,7 +2724,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           opcode = static_cast<WasmOpcode>(opcode << 8 | numeric_index);
           if (opcode == kExprTableGrow || opcode == kExprTableSize ||
               opcode == kExprTableFill) {
-            CHECK_PROTOTYPE_OPCODE(anyref);
+            CHECK_PROTOTYPE_OPCODE(reftypes);
           } else if (opcode >= kExprMemoryInit) {
             CHECK_PROTOTYPE_OPCODE(bulk_memory);
           }
@@ -2823,6 +2867,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     stack_.erase(stack_.begin() + current->stack_depth, stack_.end());
     CALL_INTERFACE_IF_REACHABLE(EndControl, current);
     current->reachability = kUnreachable;
+    current_code_reachable_ = false;
   }
 
   template<typename func>
@@ -2862,15 +2907,16 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     int count = static_cast<int>(type->field_count());
     ArgVector args(count);
     for (int i = count - 1; i >= 0; i--) {
-      args[i] = Pop(i, type->field(i));
+      args[i] = Pop(i, type->field(i).Unpack());
     }
     return args;
   }
 
-  V8_INLINE ArgVector PopArgs(Vector<ValueType> arg_types) {
+  V8_INLINE ArgVector PopArgs(uint32_t base_index,
+                              Vector<ValueType> arg_types) {
     ArgVector args(arg_types.size());
     for (int i = static_cast<int>(arg_types.size()) - 1; i >= 0; i--) {
-      args[i] = Pop(i, arg_types[i]);
+      args[i] = Pop(base_index + i, arg_types[i]);
     }
     return args;
   }
@@ -2885,6 +2931,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         control_.empty() ? kReachable : control_.back().innerReachability();
     control_.emplace_back(kind, locals_count, stack_size(), this->pc_,
                           reachability);
+    current_code_reachable_ = this->ok() && reachability == kReachable;
     return &control_.back();
   }
 
@@ -2900,9 +2947,8 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     control_.pop_back();
     // If the parent block was reachable before, but the popped control does not
     // return to here, this block becomes "spec only reachable".
-    if (!parent_reached && control_.back().reachable()) {
-      control_.back().reachability = kSpecOnlyReachable;
-    }
+    if (!parent_reached) SetSucceedingCodeDynamicallyUnreachable();
+    current_code_reachable_ = control_.back().reachable();
   }
 
   int DecodeLoadMem(LoadType type, int prefix_len = 0) {
@@ -2973,18 +3019,27 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     }
 
     for (int i = 0; i < br_arity; ++i) {
-      if (this->enabled_.has_anyref()) {
+      if (this->enabled_.has_reftypes()) {
         // The expected type is the biggest common sub type of all targets.
+        ValueType type = (*result_types)[i];
         (*result_types)[i] =
-            ValueType::CommonSubType((*result_types)[i], (*merge)[i].type);
+            CommonSubtype((*result_types)[i], (*merge)[i].type, this->module_);
+        if ((*result_types)[i] == kWasmBottom) {
+          this->errorf(pos,
+                       "inconsistent type in br_table target %u (previous "
+                       "was %s, this one is %s)",
+                       index, type.type_name().c_str(),
+                       (*merge)[i].type.type_name().c_str());
+          return false;
+        }
       } else {
         // All target must have the same signature.
         if ((*result_types)[i] != (*merge)[i].type) {
           this->errorf(pos,
                        "inconsistent type in br_table target %u (previous "
                        "was %s, this one is %s)",
-                       index, (*result_types)[i].type_name(),
-                       (*merge)[i].type.type_name());
+                       index, (*result_types)[i].type_name().c_str(),
+                       (*merge)[i].type.type_name().c_str());
           return false;
         }
       }
@@ -3009,10 +3064,11 @@ class WasmFullDecoder : public WasmDecoder<validate> {
       // Type-check the topmost br_arity values on the stack.
       for (int i = 0; i < br_arity; ++i) {
         Value& val = stack_values[i];
-        if (!val.type.IsSubTypeOf(result_types[i])) {
+        if (!IsSubtypeOf(val.type, result_types[i], this->module_)) {
           this->errorf(this->pc_,
                        "type error in merge[%u] (expected %s, got %s)", i,
-                       result_types[i].type_name(), val.type.type_name());
+                       result_types[i].type_name().c_str(),
+                       val.type.type_name().c_str());
           return false;
         }
       }
@@ -3211,21 +3267,41 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         Value struct_obj =
             Pop(0, ValueType(ValueType::kOptRef, field.struct_index.index));
         Value* value = Push(field_type);
-        CALL_INTERFACE_IF_REACHABLE(StructGet, struct_obj, field, value);
+        CALL_INTERFACE_IF_REACHABLE(StructGet, struct_obj, field, true, value);
+        break;
+      }
+      case kExprStructGetU:
+      case kExprStructGetS: {
+        FieldIndexImmediate<validate> field(this, this->pc_ + len);
+        if (!this->Validate(this->pc_ + len, field)) break;
+        len += field.length;
+        ValueType field_type =
+            field.struct_index.struct_type->field(field.index);
+        if (!field_type.IsPacked()) {
+          this->errorf(this->pc_,
+                       "%s is only valid for packed struct fields. "
+                       "Use struct.get instead.",
+                       WasmOpcodes::OpcodeName(opcode));
+          break;
+        }
+        Value struct_obj =
+            Pop(0, ValueType(ValueType::kOptRef, field.struct_index.index));
+        Value* value = Push(field_type.Unpack());
+        CALL_INTERFACE_IF_REACHABLE(StructGet, struct_obj, field,
+                                    opcode == kExprStructGetS, value);
         break;
       }
       case kExprStructSet: {
         FieldIndexImmediate<validate> field(this, this->pc_ + len);
         if (!this->Validate(this->pc_ + len, field)) break;
         len += field.length;
-        if (!field.struct_index.struct_type->mutability(field.index)) {
+        const StructType* struct_type = field.struct_index.struct_type;
+        if (!struct_type->mutability(field.index)) {
           this->error(this->pc_, "setting immutable struct field");
           break;
         }
-        Value field_value = Pop(
-            0,
-            ValueType(
-                field.struct_index.struct_type->field(field.index).Unpack()));
+        Value field_value =
+            Pop(1, ValueType(struct_type->field(field.index).Unpack()));
         Value struct_obj =
             Pop(0, ValueType(ValueType::kOptRef, field.struct_index.index));
         CALL_INTERFACE_IF_REACHABLE(StructSet, struct_obj, field, field_value);
@@ -3235,11 +3311,31 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         ArrayIndexImmediate<validate> imm(this, this->pc_ + len);
         len += imm.length;
         if (!this->Validate(this->pc_, imm)) break;
-        Value length = Pop(0, kWasmI32);
-        Value initial_value = Pop(0, imm.array_type->element_type());
+        Value length = Pop(1, kWasmI32);
+        Value initial_value = Pop(0, imm.array_type->element_type().Unpack());
         Value* value = Push(ValueType(ValueType::kRef, imm.index));
         CALL_INTERFACE_IF_REACHABLE(ArrayNew, imm, length, initial_value,
                                     value);
+        break;
+      }
+      case kExprArrayGetS:
+      case kExprArrayGetU: {
+        ArrayIndexImmediate<validate> imm(this, this->pc_ + len);
+        len += imm.length;
+        if (!this->Validate(this->pc_ + len, imm)) break;
+        if (!imm.array_type->element_type().IsPacked()) {
+          this->errorf(this->pc_,
+                       "%s is only valid for packed arrays. "
+                       "Use or array.get instead.",
+                       WasmOpcodes::OpcodeName(opcode));
+          break;
+        }
+        Value index = Pop(1, kWasmI32);
+        Value array_obj = Pop(0, ValueType(ValueType::kOptRef, imm.index));
+        Value* value = Push(imm.array_type->element_type().Unpack());
+        // TODO(7748): Optimize this when array_obj is non-nullable ref.
+        CALL_INTERFACE_IF_REACHABLE(ArrayGet, array_obj, imm, index,
+                                    opcode == kExprArrayGetS, value);
         break;
       }
       case kExprArrayGet: {
@@ -3252,11 +3348,12 @@ class WasmFullDecoder : public WasmDecoder<validate> {
                       "Use array.get_s or array.get_u instead.");
           break;
         }
-        Value index = Pop(0, kWasmI32);
+        Value index = Pop(1, kWasmI32);
         Value array_obj = Pop(0, ValueType(ValueType::kOptRef, imm.index));
         Value* value = Push(imm.array_type->element_type());
         // TODO(7748): Optimize this when array_obj is non-nullable ref.
-        CALL_INTERFACE_IF_REACHABLE(ArrayGet, array_obj, imm, index, value);
+        CALL_INTERFACE_IF_REACHABLE(ArrayGet, array_obj, imm, index, true,
+                                    value);
         break;
       }
       case kExprArraySet: {
@@ -3267,8 +3364,8 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           this->error(this->pc_, "setting element of immutable array");
           break;
         }
-        Value value = Pop(0, imm.array_type->element_type().Unpack());
-        Value index = Pop(0, kWasmI32);
+        Value value = Pop(2, imm.array_type->element_type().Unpack());
+        Value index = Pop(1, kWasmI32);
         Value array_obj = Pop(0, ValueType(ValueType::kOptRef, imm.index));
         // TODO(7748): Optimize this when array_obj is non-nullable ref.
         CALL_INTERFACE_IF_REACHABLE(ArraySet, array_obj, imm, index, value);
@@ -3454,6 +3551,9 @@ class WasmFullDecoder : public WasmDecoder<validate> {
 
   void DoReturn() {
     size_t return_count = this->sig_->return_count();
+    if (return_count > 1) {
+      this->detected_->Add(kFeature_mv);
+    }
     DCHECK_GE(stack_.size(), return_count);
     Vector<Value> return_values =
         return_count == 0
@@ -3495,11 +3595,12 @@ class WasmFullDecoder : public WasmDecoder<validate> {
 
   V8_INLINE Value Pop(int index, ValueType expected) {
     Value val = Pop();
-    if (!VALIDATE(val.type.IsSubTypeOf(expected) || val.type == kWasmBottom ||
-                  expected == kWasmBottom)) {
+    if (!VALIDATE(IsSubtypeOf(val.type, expected, this->module_) ||
+                  val.type == kWasmBottom || expected == kWasmBottom)) {
       this->errorf(val.pc, "%s[%d] expected type %s, found %s of type %s",
-                   SafeOpcodeNameAt(this->pc_), index, expected.type_name(),
-                   SafeOpcodeNameAt(val.pc), val.type.type_name());
+                   SafeOpcodeNameAt(this->pc_), index,
+                   expected.type_name().c_str(), SafeOpcodeNameAt(val.pc),
+                   val.type.type_name().c_str());
     }
     return val;
   }
@@ -3559,9 +3660,10 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     for (uint32_t i = 0; i < merge->arity; ++i) {
       Value& val = stack_values[i];
       Value& old = (*merge)[i];
-      if (!val.type.IsSubTypeOf(old.type)) {
+      if (!IsSubtypeOf(val.type, old.type, this->module_)) {
         this->errorf(this->pc_, "type error in merge[%u] (expected %s, got %s)",
-                     i, old.type.type_name(), val.type.type_name());
+                     i, old.type.type_name().c_str(),
+                     val.type.type_name().c_str());
         return false;
       }
     }
@@ -3576,9 +3678,10 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     for (uint32_t i = 0; i < c->start_merge.arity; ++i) {
       Value& start = c->start_merge[i];
       Value& end = c->end_merge[i];
-      if (!start.type.IsSubTypeOf(end.type)) {
+      if (!IsSubtypeOf(start.type, end.type, this->module_)) {
         this->errorf(this->pc_, "type error in merge[%u] (expected %s, got %s)",
-                     i, end.type.type_name(), start.type.type_name());
+                     i, end.type.type_name().c_str(),
+                     start.type.type_name().c_str());
         return false;
       }
     }
@@ -3587,7 +3690,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
   }
 
   bool TypeCheckFallThru() {
-    static_assert(validate, "Call this function only whithin VALIDATE");
+    static_assert(validate, "Call this function only within VALIDATE");
     Control& c = control_.back();
     if (V8_LIKELY(c.reachable())) {
       uint32_t expected = c.end_merge.arity;
@@ -3680,10 +3783,10 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     for (int i = 0; i < num_returns; ++i) {
       Value& val = stack_values[i];
       ValueType expected_type = this->sig_->GetReturn(i);
-      if (!val.type.IsSubTypeOf(expected_type)) {
-        this->errorf(this->pc_,
-                     "type error in return[%u] (expected %s, got %s)", i,
-                     expected_type.type_name(), val.type.type_name());
+      if (!IsSubtypeOf(val.type, expected_type, this->module_)) {
+        this->errorf(
+            this->pc_, "type error in return[%u] (expected %s, got %s)", i,
+            expected_type.type_name().c_str(), val.type.type_name().c_str());
         return false;
       }
     }
@@ -3692,14 +3795,13 @@ class WasmFullDecoder : public WasmDecoder<validate> {
 
   void onFirstError() override {
     this->end_ = this->pc_;  // Terminate decoding loop.
+    this->current_code_reachable_ = false;
     TRACE(" !%s\n", this->error_.message().c_str());
     CALL_INTERFACE(OnFirstError);
   }
 
   void BuildSimplePrototypeOperator(WasmOpcode opcode) {
-    if (opcode == kExprRefIsNull) {
-      RET_ON_PROTOTYPE_OPCODE(anyref);
-    } else if (opcode == kExprRefEq) {
+    if (opcode == kExprRefEq) {
       RET_ON_PROTOTYPE_OPCODE(gc);
     }
     const FunctionSig* sig = WasmOpcodes::Signature(opcode);

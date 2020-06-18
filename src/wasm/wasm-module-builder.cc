@@ -566,6 +566,7 @@ void WasmModuleBuilder::WriteTo(ZoneBuffer* buffer) const {
           break;
         case WasmInitExpr::kRefNullConst:
           buffer->write_u8(kExprRefNull);
+          WriteValueType(buffer, global.type);
           break;
         case WasmInitExpr::kRefFuncConst:
           UNIMPLEMENTED();
@@ -603,8 +604,7 @@ void WasmModuleBuilder::WriteTo(ZoneBuffer* buffer) const {
             case ValueType::kS128:
             case ValueType::kBottom:
             case ValueType::kRef:
-            case ValueType::kAnyRef:
-            case ValueType::kNullRef:
+            case ValueType::kExternRef:
               UNREACHABLE();
           }
         }

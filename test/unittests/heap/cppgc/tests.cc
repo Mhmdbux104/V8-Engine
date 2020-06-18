@@ -6,6 +6,7 @@
 
 #include <memory>
 
+#include "src/heap/cppgc/object-allocator.h"
 #include "test/unittests/heap/cppgc/test-platform.h"
 
 namespace cppgc {
@@ -27,10 +28,16 @@ void TestWithPlatform::TearDownTestSuite() {
   platform_.reset();
 }
 
-TestWithHeap::TestWithHeap() : heap_(Heap::Create(platform_)) {}
+TestWithHeap::TestWithHeap()
+    : heap_(Heap::Create(platform_)),
+      allocation_handle_(heap_->GetAllocationHandle()) {}
+
+void TestWithHeap::ResetLinearAllocationBuffers() {
+  Heap::From(GetHeap())->object_allocator().ResetLinearAllocationBuffers();
+}
 
 TestSupportingAllocationOnly::TestSupportingAllocationOnly()
-    : no_gc_scope_(internal::Heap::From(GetHeap())) {}
+    : no_gc_scope_(*internal::Heap::From(GetHeap())) {}
 
 }  // namespace testing
 }  // namespace internal

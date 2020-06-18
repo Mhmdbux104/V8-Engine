@@ -49,6 +49,59 @@ Handle<String> PrintFToOneByteString(Isolate* isolate, const char* format,
              : isolate->factory()->NewStringFromOneByte(name).ToHandleChecked();
 }
 
+MaybeHandle<JSObject> CreateFunctionTablesObject(
+    Handle<WasmInstanceObject> instance) {
+  Isolate* isolate = instance->GetIsolate();
+  auto tables = instance->tables();
+  if (tables.length() == 0) return MaybeHandle<JSObject>();
+
+  const char* table_label = "table%d";
+  Handle<JSObject> tables_obj = isolate->factory()->NewJSObjectWithNullProto();
+  for (int table_index = 0; table_index < tables.length(); ++table_index) {
+    auto func_table =
+        handle(WasmTableObject::cast(tables.get(table_index)), isolate);
+    if (func_table->type() != kWasmFuncRef) continue;
+
+    Handle<String> table_name;
+    if (!WasmInstanceObject::GetTableNameOrNull(isolate, instance, table_index)
+             .ToHandle(&table_name)) {
+      table_name =
+          PrintFToOneByteString<true>(isolate, table_label, table_index);
+    }
+
+    Handle<JSObject> func_table_obj =
+        isolate->factory()->NewJSObjectWithNullProto();
+    JSObject::AddProperty(isolate, tables_obj, table_name, func_table_obj,
+                          NONE);
+    for (int i = 0; i < func_table->current_length(); ++i) {
+      Handle<Object> func = WasmTableObject::Get(isolate, func_table, i);
+      DCHECK(!WasmCapiFunction::IsWasmCapiFunction(*func));
+      if (func->IsNull(isolate)) continue;
+
+      Handle<String> func_name;
+      Handle<JSObject> func_obj =
+          isolate->factory()->NewJSObjectWithNullProto();
+
+      if (WasmExportedFunction::IsWasmExportedFunction(*func)) {
+        auto target_func = Handle<WasmExportedFunction>::cast(func);
+        auto target_instance = handle(target_func->instance(), isolate);
+        auto module = handle(target_instance->module_object(), isolate);
+        func_name = WasmModuleObject::GetFunctionName(
+            isolate, module, target_func->function_index());
+      } else if (WasmJSFunction::IsWasmJSFunction(*func)) {
+        auto target_func = Handle<JSFunction>::cast(func);
+        func_name = JSFunction::GetName(target_func);
+        if (func_name->length() == 0) {
+          func_name = isolate->factory()->InternalizeUtf8String("anonymous");
+        }
+      }
+      JSObject::AddProperty(isolate, func_obj, func_name, func, NONE);
+      JSObject::AddDataElement(func_table_obj, i, func_obj, NONE);
+    }
+  }
+  return tables_obj;
+}
+
 Handle<Object> WasmValueToValueObject(Isolate* isolate, WasmValue value) {
   Handle<ByteArray> bytes;
   switch (value.type().kind()) {
@@ -76,9 +129,9 @@ Handle<Object> WasmValueToValueObject(Isolate* isolate, WasmValue value) {
       memcpy(bytes->GetDataStartAddress(), &val, sizeof(val));
       break;
     }
-    case ValueType::kAnyRef: {
+    case ValueType::kExternRef: {
       return isolate->factory()->NewWasmValue(
-          static_cast<int32_t>(value.type().kind()), value.to_anyref());
+          static_cast<int32_t>(value.type().kind()), value.to_externref());
     }
     default: {
       UNIMPLEMENTED();
@@ -101,100 +154,6 @@ MaybeHandle<String> GetLocalNameString(Isolate* isolate,
   if (name.begin() == nullptr) return {};
   return isolate->factory()->NewStringFromUtf8(name);
 }
-
-class InterpreterHandle {
-  Isolate* isolate_;
-  const WasmModule* module_;
-  WasmInterpreter interpreter_;
-  std::unordered_map<Address, uint32_t> activations_;
-
-  static ModuleWireBytes GetBytes(WasmDebugInfo debug_info) {
-    // Return raw pointer into heap. The WasmInterpreter will make its own copy
-    // of this data anyway, and there is no heap allocation in-between.
-    NativeModule* native_module =
-        debug_info.wasm_instance().module_object().native_module();
-    return ModuleWireBytes{native_module->wire_bytes()};
-  }
-
- public:
-  InterpreterHandle(Isolate* isolate, Handle<WasmDebugInfo> debug_info)
-      : isolate_(isolate),
-        module_(debug_info->wasm_instance().module_object().module()),
-        interpreter_(isolate, module_, GetBytes(*debug_info),
-                     handle(debug_info->wasm_instance(), isolate)) {}
-
-  WasmInterpreter* interpreter() { return &interpreter_; }
-  const WasmModule* module() const { return module_; }
-
-  // Returns true if exited regularly, false if a trap/exception occurred and
-  // was not handled inside this activation. In the latter case, a pending
-  // exception will have been set on the isolate.
-  bool Execute(Handle<WasmInstanceObject> instance_object, uint32_t func_index,
-               Vector<WasmValue> argument_values,
-               Vector<WasmValue> return_values) {
-    DCHECK_GE(module()->functions.size(), func_index);
-    const FunctionSig* sig = module()->functions[func_index].sig;
-    DCHECK_EQ(sig->parameter_count(), argument_values.size());
-    DCHECK_EQ(sig->return_count(), return_values.size());
-
-    WasmCodeRefScope code_ref_scope;
-    WasmInterpreter::Thread* thread = interpreter_.GetThread(0);
-    thread->InitFrame(&module()->functions[func_index],
-                      argument_values.begin());
-    bool finished = false;
-    while (!finished) {
-      // TODO(clemensb): Add occasional StackChecks.
-      WasmInterpreter::State state = thread->Run();
-      switch (state) {
-        case WasmInterpreter::State::PAUSED:
-          UNREACHABLE();
-        case WasmInterpreter::State::FINISHED:
-          // Perfect, just break the switch and exit the loop.
-          finished = true;
-          break;
-        case WasmInterpreter::State::TRAPPED: {
-          MessageTemplate message_id =
-              WasmOpcodes::TrapReasonToMessageId(thread->GetTrapReason());
-          Handle<JSObject> exception =
-              isolate_->factory()->NewWasmRuntimeError(message_id);
-          JSObject::AddProperty(isolate_, exception,
-                                isolate_->factory()->wasm_uncatchable_symbol(),
-                                isolate_->factory()->true_value(), NONE);
-          auto result = thread->RaiseException(isolate_, exception);
-          if (result == WasmInterpreter::Thread::HANDLED) break;
-          // If no local handler was found, we fall-thru to {STOPPED}.
-          DCHECK_EQ(WasmInterpreter::State::STOPPED, thread->state());
-          V8_FALLTHROUGH;
-        }
-        case WasmInterpreter::State::STOPPED:
-          // An exception happened, and the current activation was unwound
-          // without hitting a local exception handler. Let the exception
-          // propagate.
-          DCHECK(isolate_->has_pending_exception());
-          return false;
-        // RUNNING should never occur here.
-        case WasmInterpreter::State::RUNNING:
-          UNREACHABLE();
-      }
-    }
-
-    // Copy back the return value.
-#ifdef DEBUG
-    const int max_count = WasmFeatures::FromIsolate(isolate_).has_mv()
-                              ? kV8MaxWasmFunctionMultiReturns
-                              : kV8MaxWasmFunctionReturns;
-#endif
-    DCHECK_GE(max_count, sig->return_count());
-    for (unsigned i = 0; i < sig->return_count(); ++i) {
-      return_values[i] = thread->GetReturnValue(i);
-    }
-
-    return true;
-  }
-
- private:
-  DISALLOW_COPY_AND_ASSIGN(InterpreterHandle);
-};
 
 // Generate a sorted and deduplicated list of byte offsets for this function's
 // current positions on the stack.
@@ -302,6 +261,14 @@ Handle<JSObject> GetModuleScopeObject(Handle<WasmInstanceObject> instance) {
                           NONE);
   }
 
+  Handle<JSObject> function_tables_obj;
+  if (CreateFunctionTablesObject(instance).ToHandle(&function_tables_obj)) {
+    Handle<String> tables_name = isolate->factory()->InternalizeString(
+        StaticCharVector("function tables"));
+    JSObject::AddProperty(isolate, module_scope_object, tables_name,
+                          function_tables_obj, NONE);
+  }
+
   auto& globals = instance->module()->globals;
   if (globals.size() > 0) {
     Handle<JSObject> globals_obj =
@@ -376,33 +343,25 @@ class DebugInfoImpl {
     // Fill parameters and locals.
     int num_locals = static_cast<int>(scope.debug_side_table->num_locals());
     DCHECK_LE(static_cast<int>(function->sig->parameter_count()), num_locals);
-    if (num_locals > 0) {
-      Handle<JSObject> locals_obj =
-          isolate->factory()->NewJSObjectWithNullProto();
-      Handle<String> locals_name =
-          isolate->factory()->InternalizeString(StaticCharVector("locals"));
-      JSObject::AddProperty(isolate, local_scope_object, locals_name,
-                            locals_obj, NONE);
-      for (int i = 0; i < num_locals; ++i) {
-        Handle<Name> name;
-        if (!GetLocalNameString(isolate, native_module_, function->func_index,
-                                i)
-                 .ToHandle(&name)) {
-          name = PrintFToOneByteString<true>(isolate, "var%d", i);
-        }
-        WasmValue value =
-            GetValue(scope.debug_side_table_entry, i, fp, debug_break_fp);
-        Handle<Object> value_obj = WasmValueToValueObject(isolate, value);
-        // {name} can be a string representation of an element index.
-        LookupIterator::Key lookup_key{isolate, name};
-        LookupIterator it(isolate, locals_obj, lookup_key, locals_obj,
-                          LookupIterator::OWN_SKIP_INTERCEPTOR);
-        if (it.IsFound()) continue;
-        Object::AddDataProperty(&it, value_obj, NONE,
-                                Just(ShouldThrow::kThrowOnError),
-                                StoreOrigin::kNamed)
-            .Check();
+    for (int i = 0; i < num_locals; ++i) {
+      Handle<Name> name;
+      if (!GetLocalNameString(isolate, native_module_, function->func_index, i)
+               .ToHandle(&name)) {
+        name = PrintFToOneByteString<true>(isolate, "var%d", i);
       }
+      WasmValue value =
+          GetValue(scope.debug_side_table_entry, i, fp, debug_break_fp);
+      Handle<Object> value_obj = WasmValueToValueObject(isolate, value);
+      // {name} can be a string representation of an element index.
+      LookupIterator::Key lookup_key{isolate, name};
+      LookupIterator it(isolate, local_scope_object, lookup_key,
+                        local_scope_object,
+                        LookupIterator::OWN_SKIP_INTERCEPTOR);
+      if (it.IsFound()) continue;
+      Object::AddDataProperty(&it, value_obj, NONE,
+                              Just(ShouldThrow::kThrowOnError),
+                              StoreOrigin::kNamed)
+          .Check();
     }
     return local_scope_object;
   }
@@ -456,9 +415,11 @@ class DebugInfoImpl {
 
     ForDebugging for_debugging =
         offsets.size() == 1 && offsets[0] == 0 ? kForStepping : kForDebugging;
+    Counters* counters = nullptr;
+    WasmFeatures unused_detected;
     WasmCompilationResult result = ExecuteLiftoffCompilation(
         native_module_->engine()->allocator(), &env, body, func_index,
-        for_debugging, nullptr, nullptr, offsets, &debug_sidetable,
+        for_debugging, counters, &unused_detected, offsets, &debug_sidetable,
         extra_source_positions);
     // Liftoff compilation failure is a FATAL error. We rely on complete Liftoff
     // support for debugging.
@@ -480,12 +441,21 @@ class DebugInfoImpl {
     // hold the mutex while freeing code.
     WasmCodeRefScope wasm_code_ref_scope;
 
+    // Generate additional source positions for current stack frame positions.
+    // These source positions are used to find return addresses in the new code.
+    std::vector<int> stack_frame_positions =
+        StackFramePositions(func_index, isolate);
+
     // Hold the mutex while modifying breakpoints, to ensure consistency when
     // multiple isolates set/remove breakpoints at the same time.
     base::MutexGuard guard(&mutex_);
 
     // offset == 0 indicates flooding and should not happen here.
     DCHECK_NE(0, offset);
+
+    // Get the set of previously set breakpoints, to check later whether a new
+    // breakpoint was actually added.
+    std::vector<int> all_breakpoints = FindAllBreakpoints(func_index);
 
     auto& isolate_data = per_isolate_data_[isolate];
     std::vector<int>& breakpoints =
@@ -498,11 +468,27 @@ class DebugInfoImpl {
     }
     breakpoints.insert(insertion_point, offset);
 
-    // TODO(clemensb): Avoid recompilation if the breakpoint was already set in
-    // another isolate.
-    std::vector<int> all_breakpoints = FindAllBreakpoints(func_index);
-    UpdateBreakpoints(func_index, VectorOf(all_breakpoints), isolate,
-                      isolate_data.stepping_frame);
+    DCHECK(std::is_sorted(all_breakpoints.begin(), all_breakpoints.end()));
+    // Find the insertion position within {all_breakpoints}.
+    insertion_point = std::lower_bound(all_breakpoints.begin(),
+                                       all_breakpoints.end(), offset);
+    bool breakpoint_exists =
+        insertion_point != all_breakpoints.end() && *insertion_point == offset;
+    // If the breakpoint was already set before *and* we don't need any special
+    // positions for OSR, then we can just reuse the old code. Otherwise,
+    // recompile it. In any case, rewrite this isolate's stack to make sure that
+    // it uses up-to-date code containing the breakpoint.
+    WasmCode* new_code;
+    if (breakpoint_exists && stack_frame_positions.empty()) {
+      new_code = native_module_->GetCode(func_index);
+    } else {
+      // Add the new offset to the set of all breakpoints, then recompile.
+      if (!breakpoint_exists) all_breakpoints.insert(insertion_point, offset);
+      new_code =
+          RecompileLiftoffWithBreakpoints(func_index, VectorOf(all_breakpoints),
+                                          VectorOf(stack_frame_positions));
+    }
+    UpdateReturnAddresses(isolate, new_code, isolate_data.stepping_frame);
   }
 
   std::vector<int> FindAllBreakpoints(int func_index) {
@@ -647,8 +633,10 @@ class DebugInfoImpl {
     base::MutexGuard guard(&mutex_);
     auto per_isolate_data_it = per_isolate_data_.find(isolate);
     if (per_isolate_data_it == per_isolate_data_.end()) return;
-    std::unordered_map<int, std::vector<int>> removed_per_function;
-    for (auto& entry : per_isolate_data_it->second.breakpoints_per_function) {
+    std::unordered_map<int, std::vector<int>> removed_per_function =
+        std::move(per_isolate_data_it->second.breakpoints_per_function);
+    per_isolate_data_.erase(per_isolate_data_it);
+    for (auto& entry : removed_per_function) {
       int func_index = entry.first;
       std::vector<int>& removed = entry.second;
       std::vector<int> remaining = FindAllBreakpoints(func_index);
@@ -656,7 +644,6 @@ class DebugInfoImpl {
         RecompileLiftoffWithBreakpoints(func_index, VectorOf(remaining), {});
       }
     }
-    per_isolate_data_.erase(per_isolate_data_it);
   }
 
  private:
@@ -936,64 +923,6 @@ void DebugInfo::RemoveIsolate(Isolate* isolate) {
 }
 
 }  // namespace wasm
-
-Handle<WasmDebugInfo> WasmDebugInfo::New(Handle<WasmInstanceObject> instance) {
-  DCHECK(!instance->has_debug_info());
-  Factory* factory = instance->GetIsolate()->factory();
-  Handle<Cell> stack_cell = factory->NewCell(factory->empty_fixed_array());
-  Handle<WasmDebugInfo> debug_info = Handle<WasmDebugInfo>::cast(
-      factory->NewStruct(WASM_DEBUG_INFO_TYPE, AllocationType::kOld));
-  debug_info->set_wasm_instance(*instance);
-  debug_info->set_interpreter_reference_stack(*stack_cell);
-  instance->set_debug_info(*debug_info);
-  return debug_info;
-}
-
-wasm::WasmInterpreter* WasmDebugInfo::SetupForTesting(
-    Handle<WasmInstanceObject> instance_obj) {
-  Handle<WasmDebugInfo> debug_info = WasmDebugInfo::New(instance_obj);
-  Isolate* isolate = instance_obj->GetIsolate();
-  // Use the maximum stack size to estimate the maximum size of the interpreter.
-  // The interpreter keeps its own stack internally, and the size of the stack
-  // should dominate the overall size of the interpreter. We multiply by '2' to
-  // account for the growing strategy for the backing store of the stack.
-  size_t interpreter_size = FLAG_stack_size * KB * 2;
-  auto interp_handle = Managed<wasm::InterpreterHandle>::Allocate(
-      isolate, interpreter_size, isolate, debug_info);
-  debug_info->set_interpreter_handle(*interp_handle);
-  return interp_handle->raw()->interpreter();
-}
-
-// static
-Handle<Code> WasmDebugInfo::GetCWasmEntry(Handle<WasmDebugInfo> debug_info,
-                                          const wasm::FunctionSig* sig) {
-  Isolate* isolate = debug_info->GetIsolate();
-  DCHECK_EQ(debug_info->has_c_wasm_entries(),
-            debug_info->has_c_wasm_entry_map());
-  if (!debug_info->has_c_wasm_entries()) {
-    auto entries = isolate->factory()->NewFixedArray(4, AllocationType::kOld);
-    debug_info->set_c_wasm_entries(*entries);
-    size_t map_size = 0;  // size estimate not so important here.
-    auto managed_map = Managed<wasm::SignatureMap>::Allocate(isolate, map_size);
-    debug_info->set_c_wasm_entry_map(*managed_map);
-  }
-  Handle<FixedArray> entries(debug_info->c_wasm_entries(), isolate);
-  wasm::SignatureMap* map = debug_info->c_wasm_entry_map().raw();
-  int32_t index = map->Find(*sig);
-  if (index == -1) {
-    index = static_cast<int32_t>(map->FindOrInsert(*sig));
-    if (index == entries->length()) {
-      entries =
-          isolate->factory()->CopyFixedArrayAndGrow(entries, entries->length());
-      debug_info->set_c_wasm_entries(*entries);
-    }
-    DCHECK(entries->get(index).IsUndefined(isolate));
-    Handle<Code> new_entry_code =
-        compiler::CompileCWasmEntry(isolate, sig).ToHandleChecked();
-    entries->set(index, *new_entry_code);
-  }
-  return handle(Code::cast(entries->get(index)), isolate);
-}
 
 namespace {
 

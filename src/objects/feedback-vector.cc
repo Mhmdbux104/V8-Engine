@@ -235,13 +235,11 @@ Handle<ClosureFeedbackCellArray> ClosureFeedbackCellArray::New(
 // static
 Handle<FeedbackVector> FeedbackVector::New(
     Isolate* isolate, Handle<SharedFunctionInfo> shared,
-    Handle<ClosureFeedbackCellArray> closure_feedback_cell_array) {
+    Handle<ClosureFeedbackCellArray> closure_feedback_cell_array,
+    IsCompiledScope* is_compiled_scope) {
+  DCHECK(is_compiled_scope->is_compiled());
   Factory* factory = isolate->factory();
 
-  // Hold on to bytecode here. The allocation of a new feedback vector could
-  // trigger a GC and flush the bytecode and feedback metadata.
-  IsCompiledScope is_compiled_scope(*shared, isolate);
-  CHECK(is_compiled_scope.is_compiled());
   Handle<FeedbackMetadata> feedback_metadata(shared->feedback_metadata(),
                                              isolate);
   const int slot_count = feedback_metadata->slot_count();
@@ -326,13 +324,11 @@ Handle<FeedbackVector> FeedbackVector::New(
   return result;
 }
 
-// static
-Handle<FeedbackVector> FeedbackVector::NewWithOneCompareSlotForTesting(
-    Zone* zone, Isolate* isolate) {
-  FeedbackVectorSpec one_slot(zone);
-  one_slot.AddCompareICSlot();
+namespace {
 
-  Handle<FeedbackMetadata> metadata = FeedbackMetadata::New(isolate, &one_slot);
+Handle<FeedbackVector> NewFeedbackVectorForTesting(
+    Isolate* isolate, const FeedbackVectorSpec* spec) {
+  Handle<FeedbackMetadata> metadata = FeedbackMetadata::New(isolate, spec);
   Handle<SharedFunctionInfo> shared =
       isolate->factory()->NewSharedFunctionInfoForBuiltin(
           isolate->factory()->empty_string(), Builtins::kIllegal);
@@ -342,7 +338,27 @@ Handle<FeedbackVector> FeedbackVector::NewWithOneCompareSlotForTesting(
   Handle<ClosureFeedbackCellArray> closure_feedback_cell_array =
       ClosureFeedbackCellArray::New(isolate, shared);
 
-  return FeedbackVector::New(isolate, shared, closure_feedback_cell_array);
+  IsCompiledScope is_compiled_scope(shared->is_compiled_scope());
+  return FeedbackVector::New(isolate, shared, closure_feedback_cell_array,
+                             &is_compiled_scope);
+}
+
+}  // namespace
+
+// static
+Handle<FeedbackVector> FeedbackVector::NewWithOneBinarySlotForTesting(
+    Zone* zone, Isolate* isolate) {
+  FeedbackVectorSpec one_slot(zone);
+  one_slot.AddBinaryOpICSlot();
+  return NewFeedbackVectorForTesting(isolate, &one_slot);
+}
+
+// static
+Handle<FeedbackVector> FeedbackVector::NewWithOneCompareSlotForTesting(
+    Zone* zone, Isolate* isolate) {
+  FeedbackVectorSpec one_slot(zone);
+  one_slot.AddCompareICSlot();
+  return NewFeedbackVectorForTesting(isolate, &one_slot);
 }
 
 // static

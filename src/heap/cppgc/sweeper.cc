@@ -22,6 +22,8 @@
 #include "src/heap/cppgc/object-start-bitmap.h"
 #include "src/heap/cppgc/raw-heap.h"
 #include "src/heap/cppgc/sanitizers.h"
+#include "src/heap/cppgc/stats-collector.h"
+#include "src/heap/cppgc/task-handle.h"
 
 namespace cppgc {
 namespace internal {
@@ -110,6 +112,13 @@ struct SpaceState {
 };
 
 using SpaceStates = std::vector<SpaceState>;
+
+void StickyUnmark(HeapObjectHeader* header) {
+  // Young generation in Oilpan uses sticky mark bits.
+#if !defined(CPPGC_YOUNG_GENERATION)
+  header->Unmark<HeapObjectHeader::AccessMode::kAtomic>();
+#endif
+}
 
 // Builder that finalizes objects and adds freelist entries right away.
 class InlinedFinalizationBuilder final {
@@ -201,7 +210,7 @@ typename FinalizationBuilder::ResultType SweepNormalPage(NormalPage* page) {
           start_of_gap, static_cast<size_t>(header_address - start_of_gap));
       bitmap.SetBit(start_of_gap);
     }
-    header->Unmark<kAtomicAccess>();
+    StickyUnmark(header);
     bitmap.SetBit(begin);
     begin += size;
     start_of_gap = begin;
@@ -364,7 +373,7 @@ class MutatorThreadSweeper final : private HeapVisitor<MutatorThreadSweeper> {
   bool VisitLargePage(LargePage* page) {
     HeapObjectHeader* header = page->ObjectHeader();
     if (header->IsMarked()) {
-      header->Unmark();
+      StickyUnmark(header);
       page->space()->AddPage(page);
     } else {
       header->Finalize();
@@ -412,7 +421,7 @@ class ConcurrentSweepTask final : public v8::JobTask,
   bool VisitLargePage(LargePage* page) {
     HeapObjectHeader* header = page->ObjectHeader();
     if (header->IsMarked()) {
-      header->Unmark();
+      StickyUnmark(header);
       page->space()->AddPage(page);
       return true;
     }
@@ -466,8 +475,10 @@ class PrepareForSweepVisitor final
 
 class Sweeper::SweeperImpl final {
  public:
-  explicit SweeperImpl(RawHeap* heap, cppgc::Platform* platform)
+  SweeperImpl(RawHeap* heap, cppgc::Platform* platform,
+              StatsCollector* stats_collector)
       : heap_(heap),
+        stats_collector_(stats_collector),
         space_states_(heap->size()),
         platform_(platform),
         foreground_task_runner_(platform_->GetForegroundTaskRunner()) {}
@@ -505,36 +516,14 @@ class Sweeper::SweeperImpl final {
     SynchronizeAndFinalizeConcurrentSweeping();
 
     is_in_progress_ = false;
+
+    stats_collector_->NotifySweepingCompleted();
   }
 
  private:
   class IncrementalSweepTask : public v8::IdleTask {
    public:
-    struct Handle {
-      Handle() = default;
-
-      void Cancel() {
-        DCHECK(is_cancelled_);
-        *is_cancelled_ = true;
-      }
-
-      bool IsCanceled() const {
-        DCHECK(is_cancelled_);
-        return *is_cancelled_;
-      }
-
-      explicit operator bool() const { return is_cancelled_.get(); }
-
-     private:
-      struct NonEmptyTag {};
-
-      explicit Handle(NonEmptyTag)
-          : is_cancelled_(std::make_shared<bool>(false)) {}
-
-      std::shared_ptr<bool> is_cancelled_;
-
-      friend class IncrementalSweepTask;
-    };
+    using Handle = SingleThreadedHandle;
 
     explicit IncrementalSweepTask(SweeperImpl* sweeper)
         : sweeper_(sweeper), handle_(Handle::NonEmptyTag{}) {}
@@ -597,6 +586,7 @@ class Sweeper::SweeperImpl final {
   }
 
   RawHeap* heap_;
+  StatsCollector* stats_collector_;
   SpaceStates space_states_;
   cppgc::Platform* platform_;
   std::shared_ptr<v8::TaskRunner> foreground_task_runner_;
@@ -605,8 +595,9 @@ class Sweeper::SweeperImpl final {
   bool is_in_progress_ = false;
 };
 
-Sweeper::Sweeper(RawHeap* heap, cppgc::Platform* platform)
-    : impl_(std::make_unique<SweeperImpl>(heap, platform)) {}
+Sweeper::Sweeper(RawHeap* heap, cppgc::Platform* platform,
+                 StatsCollector* stats_collector)
+    : impl_(std::make_unique<SweeperImpl>(heap, platform, stats_collector)) {}
 
 Sweeper::~Sweeper() = default;
 

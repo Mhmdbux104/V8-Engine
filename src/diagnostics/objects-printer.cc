@@ -1005,7 +1005,13 @@ void FeedbackNexus::Print(std::ostream& os) {  // NOLINT
 }
 
 void Oddball::OddballPrint(std::ostream& os) {  // NOLINT
-  to_string().Print(os);
+  PrintHeapObjectHeaderWithoutMap(*this, os, "Oddball");
+  os << ": ";
+  String s = to_string();
+  os << s.PrefixForDebugPrint();
+  s.PrintUC16(os);
+  os << s.SuffixForDebugPrint();
+  os << std::endl;
 }
 
 void JSAsyncFunctionObject::JSAsyncFunctionObjectPrint(
@@ -1670,9 +1676,8 @@ void WasmStruct::WasmStructPrint(std::ostream& os) {  // NOLINT
       case wasm::ValueType::kI8:
       case wasm::ValueType::kI16:
       case wasm::ValueType::kS128:
-      case wasm::ValueType::kAnyRef:
+      case wasm::ValueType::kExternRef:
       case wasm::ValueType::kFuncRef:
-      case wasm::ValueType::kNullRef:
       case wasm::ValueType::kExnRef:
       case wasm::ValueType::kRef:
       case wasm::ValueType::kOptRef:
@@ -1713,9 +1718,8 @@ void WasmArray::WasmArrayPrint(std::ostream& os) {  // NOLINT
     case wasm::ValueType::kI8:
     case wasm::ValueType::kI16:
     case wasm::ValueType::kS128:
-    case wasm::ValueType::kAnyRef:
+    case wasm::ValueType::kExternRef:
     case wasm::ValueType::kFuncRef:
-    case wasm::ValueType::kNullRef:
     case wasm::ValueType::kExnRef:
     case wasm::ValueType::kRef:
     case wasm::ValueType::kOptRef:
@@ -1725,12 +1729,6 @@ void WasmArray::WasmArrayPrint(std::ostream& os) {  // NOLINT
       UNIMPLEMENTED();  // TODO(7748): Implement.
       break;
   }
-  os << "\n";
-}
-
-void WasmDebugInfo::WasmDebugInfoPrint(std::ostream& os) {  // NOLINT
-  PrintHeader(os, "WasmDebugInfo");
-  os << "\n - wasm_instance: " << Brief(wasm_instance());
   os << "\n";
 }
 
@@ -1757,9 +1755,6 @@ void WasmInstanceObject::WasmInstanceObjectPrint(std::ostream& os) {  // NOLINT
   if (has_imported_mutable_globals_buffers()) {
     os << "\n - imported_mutable_globals_buffers: "
        << Brief(imported_mutable_globals_buffers());
-  }
-  if (has_debug_info()) {
-    os << "\n - debug_info: " << Brief(debug_info());
   }
   for (int i = 0; i < tables().length(); i++) {
     os << "\n - table " << i << ": " << Brief(tables().get(i));

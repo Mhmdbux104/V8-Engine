@@ -323,11 +323,21 @@ extern enum MessageTemplate {
   kWasmTrapDataSegmentDropped,
   kWasmTrapElemSegmentDropped,
   kWasmTrapTableOutOfBounds,
-  kWasmTrapBrOnExnNullRef,
-  kWasmTrapRethrowNullRef,
+  kWasmTrapBrOnExnNull,
+  kWasmTrapRethrowNull,
   kWasmTrapNullDereference,
   kWasmTrapIllegalCast,
   kWasmTrapArrayOutOfBounds,
+  ...
+}
+
+extern enum PropertyAttributes extends int31 {
+  NONE,
+  READ_ONLY,
+  DONT_ENUM,
+  DONT_DELETE,
+  ALL_ATTRIBUTES_MASK,
+  FROZEN,
   ...
 }
 
@@ -464,7 +474,7 @@ extern macro Print(Object);
 extern macro DebugBreak();
 
 // ES6 7.1.4 ToInteger ( argument )
-transitioning macro ToIntegerImpl(implicit context: Context)(input: Object):
+transitioning macro ToIntegerImpl(implicit context: Context)(input: JSAny):
     Number {
   let input = input;
 
@@ -483,28 +493,28 @@ transitioning macro ToIntegerImpl(implicit context: Context)(input: Object):
         assert(IsNumberNormalized(result));
         return result;
       }
-      case (ho: HeapObject): {
-        input = math::NonNumberToNumber(ho);
+      case (a: JSAnyNotNumber): {
+        input = conversion::NonNumberToNumber(a);
       }
     }
   }
   unreachable;
 }
 
-transitioning builtin ToInteger(implicit context: Context)(input: Object):
+transitioning builtin ToInteger(implicit context: Context)(input: JSAny):
     Number {
   return ToIntegerImpl(input);
 }
 
 @export
-transitioning macro ToInteger_Inline(implicit context: Context)(input: Object):
+transitioning macro ToInteger_Inline(implicit context: Context)(input: JSAny):
     Number {
   typeswitch (input) {
     case (s: Smi): {
       return s;
     }
-    case (ho: HeapObject): {
-      return ToInteger(ho);
+    case (JSAny): {
+      return ToInteger(input);
     }
   }
 }
@@ -523,6 +533,8 @@ extern transitioning macro GetProperty(implicit context: Context)(
     JSAny, JSAny): JSAny;
 extern transitioning builtin SetProperty(implicit context: Context)(
     JSAny, JSAny, JSAny): JSAny;
+extern transitioning builtin SetPropertyIgnoreAttributes(
+    implicit context: Context)(JSObject, String, JSAny, Smi): JSAny;
 extern transitioning builtin SetPropertyInLiteral(implicit context: Context)(
     JSAny, JSAny, JSAny): JSAny;
 extern transitioning builtin DeleteProperty(implicit context: Context)(
@@ -533,6 +545,8 @@ extern transitioning macro HasProperty_Inline(implicit context: Context)(
     JSReceiver, JSAny): Boolean;
 extern builtin LoadIC(
     Context, JSAny, JSAny, TaggedIndex, FeedbackVector): JSAny;
+
+extern macro SetPropertyStrict(Context, Object, Object, Object): Object;
 
 extern macro ThrowRangeError(implicit context: Context)(
     constexpr MessageTemplate): never;
@@ -619,10 +633,10 @@ extern macro StringFromSingleCharCode(int32): String;
 
 extern macro NumberToString(Number): String;
 extern macro StringToNumber(String): Number;
-extern macro NonNumberToNumber(implicit context: Context)(JSAnyNotNumber):
-    Number;
-extern macro NonNumberToNumeric(implicit context: Context)(JSAnyNotNumber):
-    Numeric;
+extern transitioning macro NonNumberToNumber(implicit context: Context)(
+    JSAnyNotNumber): Number;
+extern transitioning macro NonNumberToNumeric(implicit context: Context)(
+    JSAnyNotNumber): Numeric;
 
 extern macro Equal(JSAny, JSAny, Context): Boolean;
 macro Equal(implicit context: Context)(left: JSAny, right: JSAny): Boolean {
@@ -1527,6 +1541,9 @@ macro IsFastJSArrayForReadWithNoCustomIteration(context: Context, o: Object):
 
 extern transitioning runtime
 CreateDataProperty(implicit context: Context)(JSReceiver, JSAny, JSAny);
+
+extern transitioning runtime SetOwnPropertyIgnoreAttributes(
+    implicit context: Context)(JSObject, String, JSAny, Smi);
 
 namespace runtime {
 extern runtime

@@ -11,11 +11,12 @@
 #include "include/v8-platform.h"
 #include "src/heap/cppgc/globals.h"
 #include "src/heap/cppgc/heap-object-header-inl.h"
-#include "src/heap/cppgc/heap-page.h"
+#include "src/heap/cppgc/heap-page-inl.h"
 #include "src/heap/cppgc/heap-space.h"
 #include "src/heap/cppgc/heap-visitor.h"
 #include "src/heap/cppgc/page-memory-inl.h"
 #include "src/heap/cppgc/raw-heap.h"
+#include "src/heap/cppgc/stats-collector.h"
 #include "src/heap/cppgc/sweeper.h"
 #include "test/unittests/heap/cppgc/test-platform.h"
 #include "test/unittests/heap/cppgc/tests.h"
@@ -25,21 +26,6 @@ namespace cppgc {
 namespace internal {
 
 namespace {
-
-class ResetLocalAllocationBufferVisitor final
-    : public HeapVisitor<ResetLocalAllocationBufferVisitor> {
- public:
-  bool VisitLargePageSpace(LargePageSpace*) { return true; }
-  bool VisitNormalPageSpace(NormalPageSpace* space) {
-    space->ResetLinearAllocationBuffer();
-    return true;
-  }
-};
-
-void ResetLocalAllocationBuffers(Heap* heap) {
-  ResetLocalAllocationBufferVisitor visitor;
-  visitor.Traverse(&heap->raw_heap());
-}
 
 size_t g_destructor_callcount;
 
@@ -81,7 +67,11 @@ class ConcurrentSweeperTest : public testing::TestWithHeap {
 
   void StartSweeping() {
     Heap* heap = Heap::From(GetHeap());
-    ResetLocalAllocationBuffers(heap);
+    ResetLinearAllocationBuffers();
+    // Pretend do finish marking as StatsCollector verifies that Notify*
+    // methods are called in the right order.
+    heap->stats_collector()->NotifyMarkingStarted();
+    heap->stats_collector()->NotifyMarkingCompleted(0);
     Sweeper& sweeper = heap->sweeper();
     sweeper.Start(Sweeper::Config::kIncrementalAndConcurrent);
   }
@@ -142,8 +132,8 @@ TEST_F(ConcurrentSweeperTest, BackgroundSweepOfNormalPage) {
   // Non finalizable objects are swept right away.
   using GCedType = NormalNonFinalizable;
 
-  auto* unmarked_object = MakeGarbageCollected<GCedType>(GetHeap());
-  auto* marked_object = MakeGarbageCollected<GCedType>(GetHeap());
+  auto* unmarked_object = MakeGarbageCollected<GCedType>(GetAllocationHandle());
+  auto* marked_object = MakeGarbageCollected<GCedType>(GetAllocationHandle());
   HeapObjectHeader::FromPayload(marked_object).TryMarkAtomic();
 
   auto* page = BasePage::FromPayload(unmarked_object);
@@ -157,8 +147,13 @@ TEST_F(ConcurrentSweeperTest, BackgroundSweepOfNormalPage) {
   // Wait for concurrent sweeping to finish.
   GetPlatform().WaitAllBackgroundTasks();
 
+#if !defined(CPPGC_YOUNG_GENERATION)
   // Check that the marked object was unmarked.
   EXPECT_FALSE(HeapObjectHeader::FromPayload(marked_object).IsMarked());
+#else
+  // Check that the marked object is still marked.
+  EXPECT_TRUE(HeapObjectHeader::FromPayload(marked_object).IsMarked());
+#endif
 
   // Check that free list entries are created right away for non-finalizable
   // objects, but not immediately returned to the space's freelist.
@@ -176,8 +171,8 @@ TEST_F(ConcurrentSweeperTest, BackgroundSweepOfLargePage) {
   // Non finalizable objects are swept right away.
   using GCedType = LargeNonFinalizable;
 
-  auto* unmarked_object = MakeGarbageCollected<GCedType>(GetHeap());
-  auto* marked_object = MakeGarbageCollected<GCedType>(GetHeap());
+  auto* unmarked_object = MakeGarbageCollected<GCedType>(GetAllocationHandle());
+  auto* marked_object = MakeGarbageCollected<GCedType>(GetAllocationHandle());
   HeapObjectHeader::FromPayload(marked_object).TryMarkAtomic();
 
   auto* unmarked_page = BasePage::FromPayload(unmarked_object);
@@ -191,8 +186,13 @@ TEST_F(ConcurrentSweeperTest, BackgroundSweepOfLargePage) {
   // Wait for concurrent sweeping to finish.
   GetPlatform().WaitAllBackgroundTasks();
 
+#if !defined(CPPGC_YOUNG_GENERATION)
   // Check that the marked object was unmarked.
   EXPECT_FALSE(HeapObjectHeader::FromPayload(marked_object).IsMarked());
+#else
+  // Check that the marked object is still marked.
+  EXPECT_TRUE(HeapObjectHeader::FromPayload(marked_object).IsMarked());
+#endif
 
   // Check that free list entries are created right away for non-finalizable
   // objects, but not immediately returned to the space's freelist.
@@ -214,7 +214,7 @@ TEST_F(ConcurrentSweeperTest, DeferredFinalizationOfNormalPage) {
 
   BaseSpace* space = nullptr;
   for (size_t i = 0; i < kNumberOfObjects; ++i) {
-    auto* object = MakeGarbageCollected<GCedType>(GetHeap());
+    auto* object = MakeGarbageCollected<GCedType>(GetAllocationHandle());
     objects.push_back(object);
     auto* page = BasePage::FromPayload(object);
     pages.insert(page);
@@ -248,7 +248,7 @@ TEST_F(ConcurrentSweeperTest, DeferredFinalizationOfNormalPage) {
 TEST_F(ConcurrentSweeperTest, DeferredFinalizationOfLargePage) {
   using GCedType = LargeFinalizable;
 
-  auto* object = MakeGarbageCollected<GCedType>(GetHeap());
+  auto* object = MakeGarbageCollected<GCedType>(GetAllocationHandle());
 
   auto* page = BasePage::FromPayload(object);
   auto* space = page->space();
@@ -278,13 +278,14 @@ TEST_F(ConcurrentSweeperTest, IncrementalSweeping) {
   auto task_runner = GetPlatform().GetForegroundTaskRunner();
 
   // Create two unmarked objects.
-  MakeGarbageCollected<NormalFinalizable>(GetHeap());
-  MakeGarbageCollected<LargeFinalizable>(GetHeap());
+  MakeGarbageCollected<NormalFinalizable>(GetAllocationHandle());
+  MakeGarbageCollected<LargeFinalizable>(GetAllocationHandle());
 
   // Create two marked objects.
   auto* marked_normal_object =
-      MakeGarbageCollected<NormalFinalizable>(GetHeap());
-  auto* marked_large_object = MakeGarbageCollected<LargeFinalizable>(GetHeap());
+      MakeGarbageCollected<NormalFinalizable>(GetAllocationHandle());
+  auto* marked_large_object =
+      MakeGarbageCollected<LargeFinalizable>(GetAllocationHandle());
 
   auto& marked_normal_header =
       HeapObjectHeader::FromPayload(marked_normal_object);
@@ -304,8 +305,13 @@ TEST_F(ConcurrentSweeperTest, IncrementalSweeping) {
   GetPlatform().WaitAllForegroundTasks();
 
   EXPECT_EQ(2u, g_destructor_callcount);
+#if !defined(CPPGC_YOUNG_GENERATION)
   EXPECT_FALSE(marked_normal_header.IsMarked());
   EXPECT_FALSE(marked_large_header.IsMarked());
+#else
+  EXPECT_TRUE(marked_normal_header.IsMarked());
+  EXPECT_TRUE(marked_large_header.IsMarked());
+#endif
 
   FinishSweeping();
 }

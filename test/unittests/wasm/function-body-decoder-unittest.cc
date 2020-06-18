@@ -39,8 +39,8 @@ static const byte kCodeGetLocal1[] = {kExprLocalGet, 1};
 static const byte kCodeSetLocal0[] = {WASM_SET_LOCAL(0, WASM_ZERO)};
 static const byte kCodeTeeLocal0[] = {WASM_TEE_LOCAL(0, WASM_ZERO)};
 
-static const ValueType kValueTypes[] = {kWasmI32, kWasmI64,    kWasmF32,
-                                        kWasmF64, kWasmAnyRef, kWasmNullRef};
+static const ValueType kValueTypes[] = {kWasmI32, kWasmI64, kWasmF32, kWasmF64,
+                                        kWasmExternRef};
 static const MachineType machineTypes[] = {
     MachineType::Int8(),   MachineType::Uint8(),  MachineType::Int16(),
     MachineType::Uint16(), MachineType::Int32(),  MachineType::Uint32(),
@@ -58,11 +58,14 @@ static const WasmOpcode kInt32BinopOpcodes[] = {
 
 constexpr size_t kMaxByteSizedLeb128 = 127;
 
+using F = std::pair<ValueType, bool>;
+
 // A helper for tests that require a module environment for functions,
 // globals, or memories.
 class TestModuleBuilder {
  public:
-  explicit TestModuleBuilder(ModuleOrigin origin = kWasmOrigin) {
+  explicit TestModuleBuilder(ModuleOrigin origin = kWasmOrigin)
+      : allocator(), mod(std::make_unique<Zone>(&allocator, "TEST_ZONE")) {
     mod.origin = origin;
   }
   byte AddGlobal(ValueType type, bool mutability = true) {
@@ -100,7 +103,7 @@ class TestModuleBuilder {
 
   byte AddTable(ValueType type, uint32_t initial_size, bool has_maximum_size,
                 uint32_t maximum_size) {
-    CHECK(type == kWasmAnyRef || type == kWasmFuncRef || type == kWasmNullRef);
+    CHECK(type == kWasmExternRef || type == kWasmFuncRef);
     mod.tables.emplace_back();
     WasmTable& table = mod.tables.back();
     table.type = type;
@@ -108,6 +111,23 @@ class TestModuleBuilder {
     table.has_maximum_size = has_maximum_size;
     table.maximum_size = maximum_size;
     return static_cast<byte>(mod.tables.size() - 1);
+  }
+
+  byte AddStruct(std::initializer_list<F> fields) {
+    StructType::Builder type_builder(mod.signature_zone.get(),
+                                     static_cast<uint32_t>(fields.size()));
+    for (F field : fields) {
+      type_builder.AddField(field.first, field.second);
+    }
+    mod.add_struct_type(type_builder.Build());
+    return static_cast<byte>(mod.type_kinds.size() - 1);
+  }
+
+  byte AddArray(ValueType type, bool mutability) {
+    ArrayType* array =
+        new (mod.signature_zone.get()) ArrayType(type, mutability);
+    mod.add_array_type(array);
+    return static_cast<byte>(mod.type_kinds.size() - 1);
   }
 
   void InitializeMemory() {
@@ -149,6 +169,7 @@ class TestModuleBuilder {
   WasmModule* module() { return &mod; }
 
  private:
+  AccountingAllocator allocator;
   WasmModule mod;
 };
 
@@ -305,13 +326,12 @@ TEST_F(FunctionBodyDecoderTest, Int32Const1) {
 }
 
 TEST_F(FunctionBodyDecoderTest, RefNull) {
-  WASM_FEATURE_SCOPE(anyref);
-  ExpectValidates(sigs.r_v(), {kExprRefNull});
-  ExpectValidates(sigs.n_v(), {kExprRefNull});
+  WASM_FEATURE_SCOPE(reftypes);
+  ExpectValidates(sigs.r_v(), {kExprRefNull, kLocalExternRef});
 }
 
 TEST_F(FunctionBodyDecoderTest, RefFunc) {
-  WASM_FEATURE_SCOPE(anyref);
+  WASM_FEATURE_SCOPE(reftypes);
 
   builder.AddFunction(sigs.v_ii());
   builder.AddFunction(sigs.ii_v());
@@ -1353,7 +1373,7 @@ TEST_F(FunctionBodyDecoderTest, MacrosInt64) {
 }
 
 TEST_F(FunctionBodyDecoderTest, AllSimpleExpressions) {
-  WASM_FEATURE_SCOPE(anyref);
+  WASM_FEATURE_SCOPE(reftypes);
 // Test all simple expressions which are described by a signature.
 #define DECODE_TEST(name, opcode, sig)                            \
   {                                                               \
@@ -1700,8 +1720,8 @@ TEST_F(FunctionBodyDecoderTest, MultiReturnType) {
 
           ExpectValidates(&sig_cd_v, {WASM_CALL_FUNCTION0(0)});
 
-          if (kValueTypes[c].IsSubTypeOf(kValueTypes[a]) &&
-              kValueTypes[d].IsSubTypeOf(kValueTypes[b])) {
+          if (IsSubtypeOf(kValueTypes[c], kValueTypes[a], module) &&
+              IsSubtypeOf(kValueTypes[d], kValueTypes[b], module)) {
             ExpectValidates(&sig_ab_v, {WASM_CALL_FUNCTION0(0)});
           } else {
             ExpectFailure(&sig_ab_v, {WASM_CALL_FUNCTION0(0)});
@@ -1917,7 +1937,8 @@ TEST_F(FunctionBodyDecoderTest, AllGetGlobalCombinations) {
       TestModuleBuilder builder;
       module = builder.module();
       builder.AddGlobal(global_type);
-      Validate(global_type.IsSubTypeOf(local_type), &sig, {WASM_GET_GLOBAL(0)});
+      Validate(IsSubtypeOf(global_type, local_type, module), &sig,
+               {WASM_GET_GLOBAL(0)});
     }
   }
 }
@@ -1931,26 +1952,23 @@ TEST_F(FunctionBodyDecoderTest, AllSetGlobalCombinations) {
       TestModuleBuilder builder;
       module = builder.module();
       builder.AddGlobal(global_type);
-      Validate(local_type.IsSubTypeOf(global_type), &sig,
+      Validate(IsSubtypeOf(local_type, global_type, module), &sig,
                {WASM_SET_GLOBAL(0, WASM_GET_LOCAL(0))});
     }
   }
 }
 
 TEST_F(FunctionBodyDecoderTest, TableSet) {
-  WASM_FEATURE_SCOPE(anyref);
-  byte tab_ref1 = builder.AddTable(kWasmAnyRef, 10, true, 20);
+  WASM_FEATURE_SCOPE(reftypes);
+  byte tab_ref1 = builder.AddTable(kWasmExternRef, 10, true, 20);
   byte tab_func1 = builder.AddTable(kWasmFuncRef, 20, true, 30);
   byte tab_func2 = builder.AddTable(kWasmFuncRef, 10, false, 20);
-  byte tab_ref2 = builder.AddTable(kWasmAnyRef, 10, false, 20);
-  byte tab_null1 = builder.AddTable(kWasmNullRef, 10, true, 20);
-  byte tab_null2 = builder.AddTable(kWasmNullRef, 10, false, 20);
-  ValueType sig_types[]{kWasmAnyRef, kWasmFuncRef, kWasmNullRef, kWasmI32};
-  FunctionSig sig(0, 4, sig_types);
+  byte tab_ref2 = builder.AddTable(kWasmExternRef, 10, false, 20);
+  ValueType sig_types[]{kWasmExternRef, kWasmFuncRef, kWasmI32};
+  FunctionSig sig(0, 3, sig_types);
   byte local_ref = 0;
   byte local_func = 1;
-  byte local_null = 2;
-  byte local_int = 3;
+  byte local_int = 2;
   ExpectValidates(&sig, {WASM_TABLE_SET(tab_ref1, WASM_I32V(6),
                                         WASM_GET_LOCAL(local_ref))});
   ExpectValidates(&sig, {WASM_TABLE_SET(tab_func1, WASM_I32V(5),
@@ -1960,45 +1978,18 @@ TEST_F(FunctionBodyDecoderTest, TableSet) {
   ExpectValidates(&sig, {WASM_TABLE_SET(tab_ref2, WASM_I32V(8),
                                         WASM_GET_LOCAL(local_ref))});
 
-  // We can store funcref values as anyref, but not the other way around.
-  ExpectValidates(&sig, {WASM_TABLE_SET(tab_ref1, WASM_I32V(4),
-                                        WASM_GET_LOCAL(local_func))});
+  // Only values of the correct type can be set to a table.
+  ExpectFailure(&sig, {WASM_TABLE_SET(tab_ref1, WASM_I32V(4),
+                                      WASM_GET_LOCAL(local_func))});
   ExpectFailure(&sig, {WASM_TABLE_SET(tab_func1, WASM_I32V(9),
                                       WASM_GET_LOCAL(local_ref))});
   ExpectFailure(&sig, {WASM_TABLE_SET(tab_func2, WASM_I32V(3),
                                       WASM_GET_LOCAL(local_ref))});
-  ExpectValidates(&sig, {WASM_TABLE_SET(tab_ref2, WASM_I32V(2),
-                                        WASM_GET_LOCAL(local_func))});
+  ExpectFailure(&sig, {WASM_TABLE_SET(tab_ref2, WASM_I32V(2),
+                                      WASM_GET_LOCAL(local_func))});
   ExpectFailure(&sig, {WASM_TABLE_SET(tab_ref1, WASM_I32V(9),
                                       WASM_GET_LOCAL(local_int))});
   ExpectFailure(&sig, {WASM_TABLE_SET(tab_func1, WASM_I32V(3),
-                                      WASM_GET_LOCAL(local_int))});
-
-  // We can store nullref values as funcref or anyref but not the other way
-  // round.
-  ExpectValidates(&sig, {WASM_TABLE_SET(tab_null1, WASM_I32V(3),
-                                        WASM_GET_LOCAL(local_null))});
-  ExpectValidates(&sig, {WASM_TABLE_SET(tab_ref1, WASM_I32V(8),
-                                        WASM_GET_LOCAL(local_null))});
-  ExpectValidates(&sig, {WASM_TABLE_SET(tab_func1, WASM_I32V(8),
-                                        WASM_GET_LOCAL(local_null))});
-  ExpectFailure(&sig, {WASM_TABLE_SET(tab_null1, WASM_I32V(3),
-                                      WASM_GET_LOCAL(local_ref))});
-  ExpectFailure(&sig, {WASM_TABLE_SET(tab_null1, WASM_I32V(3),
-                                      WASM_GET_LOCAL(local_func))});
-  ExpectFailure(&sig, {WASM_TABLE_SET(tab_null1, WASM_I32V(3),
-                                      WASM_GET_LOCAL(local_int))});
-  ExpectValidates(&sig, {WASM_TABLE_SET(tab_null2, WASM_I32V(3),
-                                        WASM_GET_LOCAL(local_null))});
-  ExpectValidates(&sig, {WASM_TABLE_SET(tab_ref2, WASM_I32V(8),
-                                        WASM_GET_LOCAL(local_null))});
-  ExpectValidates(&sig, {WASM_TABLE_SET(tab_func2, WASM_I32V(8),
-                                        WASM_GET_LOCAL(local_null))});
-  ExpectFailure(&sig, {WASM_TABLE_SET(tab_null2, WASM_I32V(3),
-                                      WASM_GET_LOCAL(local_ref))});
-  ExpectFailure(&sig, {WASM_TABLE_SET(tab_null2, WASM_I32V(3),
-                                      WASM_GET_LOCAL(local_func))});
-  ExpectFailure(&sig, {WASM_TABLE_SET(tab_null2, WASM_I32V(3),
                                       WASM_GET_LOCAL(local_int))});
 
   // Out-of-bounds table index should fail.
@@ -2007,17 +1998,15 @@ TEST_F(FunctionBodyDecoderTest, TableSet) {
       &sig, {WASM_TABLE_SET(oob_tab, WASM_I32V(9), WASM_GET_LOCAL(local_ref))});
   ExpectFailure(&sig, {WASM_TABLE_SET(oob_tab, WASM_I32V(3),
                                       WASM_GET_LOCAL(local_func))});
-  ExpectFailure(&sig, {WASM_TABLE_SET(oob_tab, WASM_I32V(3),
-                                      WASM_GET_LOCAL(local_null))});
 }
 
 TEST_F(FunctionBodyDecoderTest, TableGet) {
-  WASM_FEATURE_SCOPE(anyref);
-  byte tab_ref1 = builder.AddTable(kWasmAnyRef, 10, true, 20);
+  WASM_FEATURE_SCOPE(reftypes);
+  byte tab_ref1 = builder.AddTable(kWasmExternRef, 10, true, 20);
   byte tab_func1 = builder.AddTable(kWasmFuncRef, 20, true, 30);
   byte tab_func2 = builder.AddTable(kWasmFuncRef, 10, false, 20);
-  byte tab_ref2 = builder.AddTable(kWasmAnyRef, 10, false, 20);
-  ValueType sig_types[]{kWasmAnyRef, kWasmFuncRef, kWasmI32};
+  byte tab_ref2 = builder.AddTable(kWasmExternRef, 10, false, 20);
+  ValueType sig_types[]{kWasmExternRef, kWasmFuncRef, kWasmI32};
   FunctionSig sig(0, 3, sig_types);
   byte local_ref = 0;
   byte local_func = 1;
@@ -2038,15 +2027,13 @@ TEST_F(FunctionBodyDecoderTest, TableGet) {
       &sig, {WASM_SET_LOCAL(local_ref, WASM_SEQ(WASM_I32V(6), kExprTableGet,
                                                 U32V_2(tab_ref1)))});
 
-  // We can store funcref values as anyref, but not the other way around.
+  // We cannot store references as any other type.
   ExpectFailure(&sig, {WASM_SET_LOCAL(local_func,
                                       WASM_TABLE_GET(tab_ref1, WASM_I32V(4)))});
-  ExpectValidates(
-      &sig,
-      {WASM_SET_LOCAL(local_ref, WASM_TABLE_GET(tab_func1, WASM_I32V(9)))});
-  ExpectValidates(
-      &sig,
-      {WASM_SET_LOCAL(local_ref, WASM_TABLE_GET(tab_func2, WASM_I32V(3)))});
+  ExpectFailure(&sig, {WASM_SET_LOCAL(
+                          local_ref, WASM_TABLE_GET(tab_func1, WASM_I32V(9)))});
+  ExpectFailure(&sig, {WASM_SET_LOCAL(
+                          local_ref, WASM_TABLE_GET(tab_func2, WASM_I32V(3)))});
   ExpectFailure(&sig, {WASM_SET_LOCAL(local_func,
                                       WASM_TABLE_GET(tab_ref2, WASM_I32V(2)))});
 
@@ -2063,15 +2050,15 @@ TEST_F(FunctionBodyDecoderTest, TableGet) {
 }
 
 TEST_F(FunctionBodyDecoderTest, MultiTableCallIndirect) {
-  WASM_FEATURE_SCOPE(anyref);
-  byte tab_ref = builder.AddTable(kWasmAnyRef, 10, true, 20);
+  WASM_FEATURE_SCOPE(reftypes);
+  byte tab_ref = builder.AddTable(kWasmExternRef, 10, true, 20);
   byte tab_func = builder.AddTable(kWasmFuncRef, 20, true, 30);
 
-  ValueType sig_types[]{kWasmAnyRef, kWasmFuncRef, kWasmI32};
+  ValueType sig_types[]{kWasmExternRef, kWasmFuncRef, kWasmI32};
   FunctionSig sig(0, 3, sig_types);
   byte sig_index = builder.AddSignature(sigs.i_v());
 
-  // We can store funcref values as anyref, but not the other way around.
+  // We can store funcref values as externref, but not the other way around.
   ExpectValidates(sigs.i_v(),
                   {kExprI32Const, 0, kExprCallIndirect, sig_index, tab_func});
 
@@ -2310,7 +2297,7 @@ TEST_F(FunctionBodyDecoderTest, Break_TypeCheck) {
 }
 
 TEST_F(FunctionBodyDecoderTest, Break_TypeCheckAll1) {
-  WASM_FEATURE_SCOPE(anyref);
+  WASM_FEATURE_SCOPE(reftypes);
   for (size_t i = 0; i < arraysize(kValueTypes); i++) {
     for (size_t j = 0; j < arraysize(kValueTypes); j++) {
       ValueType storage[] = {kValueTypes[i], kValueTypes[i], kValueTypes[j]};
@@ -2319,13 +2306,13 @@ TEST_F(FunctionBodyDecoderTest, Break_TypeCheckAll1) {
           sig.GetReturn(), WASM_IF(WASM_ZERO, WASM_BRV(0, WASM_GET_LOCAL(0))),
           WASM_GET_LOCAL(1))};
 
-      Validate(kValueTypes[j].IsSubTypeOf(kValueTypes[i]), &sig, code);
+      Validate(IsSubtypeOf(kValueTypes[j], kValueTypes[i], module), &sig, code);
     }
   }
 }
 
 TEST_F(FunctionBodyDecoderTest, Break_TypeCheckAll2) {
-  WASM_FEATURE_SCOPE(anyref);
+  WASM_FEATURE_SCOPE(reftypes);
   for (size_t i = 0; i < arraysize(kValueTypes); i++) {
     for (size_t j = 0; j < arraysize(kValueTypes); j++) {
       ValueType storage[] = {kValueTypes[i], kValueTypes[i], kValueTypes[j]};
@@ -2334,13 +2321,13 @@ TEST_F(FunctionBodyDecoderTest, Break_TypeCheckAll2) {
                                     WASM_BRV_IF_ZERO(0, WASM_GET_LOCAL(0)),
                                     WASM_GET_LOCAL(1))};
 
-      Validate(kValueTypes[j].IsSubTypeOf(kValueTypes[i]), &sig, code);
+      Validate(IsSubtypeOf(kValueTypes[j], kValueTypes[i], module), &sig, code);
     }
   }
 }
 
 TEST_F(FunctionBodyDecoderTest, Break_TypeCheckAll3) {
-  WASM_FEATURE_SCOPE(anyref);
+  WASM_FEATURE_SCOPE(reftypes);
   for (size_t i = 0; i < arraysize(kValueTypes); i++) {
     for (size_t j = 0; j < arraysize(kValueTypes); j++) {
       ValueType storage[] = {kValueTypes[i], kValueTypes[i], kValueTypes[j]};
@@ -2349,7 +2336,7 @@ TEST_F(FunctionBodyDecoderTest, Break_TypeCheckAll3) {
                                     WASM_GET_LOCAL(1),
                                     WASM_BRV_IF_ZERO(0, WASM_GET_LOCAL(0)))};
 
-      Validate(kValueTypes[j].IsSubTypeOf(kValueTypes[i]), &sig, code);
+      Validate(IsSubtypeOf(kValueTypes[j], kValueTypes[i], module), &sig, code);
     }
   }
 }
@@ -2371,7 +2358,7 @@ TEST_F(FunctionBodyDecoderTest, Break_Unify) {
 }
 
 TEST_F(FunctionBodyDecoderTest, BreakIf_cond_type) {
-  WASM_FEATURE_SCOPE(anyref);
+  WASM_FEATURE_SCOPE(reftypes);
   for (size_t i = 0; i < arraysize(kValueTypes); i++) {
     for (size_t j = 0; j < arraysize(kValueTypes); j++) {
       ValueType types[] = {kValueTypes[i], kValueTypes[i], kValueTypes[j]};
@@ -2385,7 +2372,7 @@ TEST_F(FunctionBodyDecoderTest, BreakIf_cond_type) {
 }
 
 TEST_F(FunctionBodyDecoderTest, BreakIf_val_type) {
-  WASM_FEATURE_SCOPE(anyref);
+  WASM_FEATURE_SCOPE(reftypes);
   for (size_t i = 0; i < arraysize(kValueTypes); i++) {
     for (size_t j = 0; j < arraysize(kValueTypes); j++) {
       ValueType types[] = {kValueTypes[i], kValueTypes[i], kValueTypes[j],
@@ -2395,7 +2382,7 @@ TEST_F(FunctionBodyDecoderTest, BreakIf_val_type) {
           types[1], WASM_BRV_IF(0, WASM_GET_LOCAL(1), WASM_GET_LOCAL(2)),
           WASM_DROP, WASM_GET_LOCAL(0))};
 
-      Validate(kValueTypes[j].IsSubTypeOf(kValueTypes[i]), &sig, code);
+      Validate(IsSubtypeOf(kValueTypes[j], kValueTypes[i], module), &sig, code);
     }
   }
 }
@@ -2605,7 +2592,7 @@ TEST_F(FunctionBodyDecoderTest, Select) {
 }
 
 TEST_F(FunctionBodyDecoderTest, Select_needs_value_type) {
-  WASM_FEATURE_SCOPE(anyref);
+  WASM_FEATURE_SCOPE(reftypes);
   ExpectFailure(sigs.r_r(),
                 {WASM_SELECT(WASM_GET_LOCAL(0), WASM_GET_LOCAL(0), WASM_ZERO)});
   ExpectFailure(sigs.a_a(),
@@ -2626,7 +2613,7 @@ TEST_F(FunctionBodyDecoderTest, Select_fail2) {
     ValueType type = kValueTypes[i];
     if (type == kWasmI32) continue;
     // Select without specified type is only allowed for number types.
-    if (type == kWasmAnyRef || type == kWasmNullRef) continue;
+    if (type == kWasmExternRef) continue;
 
     ValueType types[] = {type, kWasmI32, type};
     FunctionSig sig(1, 2, types);
@@ -2657,7 +2644,7 @@ TEST_F(FunctionBodyDecoderTest, Select_TypeCheck) {
 }
 
 TEST_F(FunctionBodyDecoderTest, SelectWithType) {
-  WASM_FEATURE_SCOPE(anyref);
+  WASM_FEATURE_SCOPE(reftypes);
   ExpectValidates(sigs.i_i(), {WASM_SELECT_I(WASM_GET_LOCAL(0),
                                              WASM_GET_LOCAL(0), WASM_ZERO)});
   ExpectValidates(sigs.f_ff(),
@@ -2667,13 +2654,15 @@ TEST_F(FunctionBodyDecoderTest, SelectWithType) {
   ExpectValidates(sigs.l_l(),
                   {WASM_SELECT_L(WASM_I64V_1(0), WASM_I64V_1(0), WASM_ZERO)});
   ExpectValidates(sigs.r_r(),
-                  {WASM_SELECT_R(WASM_REF_NULL, WASM_REF_NULL, WASM_ZERO)});
+                  {WASM_SELECT_R(WASM_REF_NULL(kLocalExternRef),
+                                 WASM_REF_NULL(kLocalExternRef), WASM_ZERO)});
   ExpectValidates(sigs.a_a(),
-                  {WASM_SELECT_A(WASM_REF_NULL, WASM_REF_NULL, WASM_ZERO)});
+                  {WASM_SELECT_A(WASM_REF_NULL(kLocalFuncRef),
+                                 WASM_REF_NULL(kLocalFuncRef), WASM_ZERO)});
 }
 
 TEST_F(FunctionBodyDecoderTest, SelectWithType_fail) {
-  WASM_FEATURE_SCOPE(anyref);
+  WASM_FEATURE_SCOPE(reftypes);
   ExpectFailure(sigs.i_i(), {WASM_SELECT_F(WASM_GET_LOCAL(0), WASM_GET_LOCAL(0),
                                            WASM_ZERO)});
   ExpectFailure(sigs.f_ff(),
@@ -3097,10 +3086,11 @@ TEST_F(FunctionBodyDecoderTest, TableInit) {
 
 TEST_F(FunctionBodyDecoderTest, TableInitWrongType) {
   uint32_t table_index = builder.InitializeTable(wasm::kWasmFuncRef);
-  uint32_t element_index = builder.AddPassiveElementSegment(wasm::kWasmAnyRef);
+  uint32_t element_index =
+      builder.AddPassiveElementSegment(wasm::kWasmExternRef);
 
   WASM_FEATURE_SCOPE(bulk_memory);
-  WASM_FEATURE_SCOPE(anyref);
+  WASM_FEATURE_SCOPE(reftypes);
   ExpectFailure(sigs.v_v(), {WASM_TABLE_INIT(table_index, element_index,
                                              WASM_ZERO, WASM_ZERO, WASM_ZERO)});
 }
@@ -3132,7 +3122,7 @@ TEST_F(FunctionBodyDecoderTest, TableInitDeclarativeElem) {
   builder.AddDeclarativeElementSegment();
 
   WASM_FEATURE_SCOPE(bulk_memory);
-  WASM_FEATURE_SCOPE(anyref);
+  WASM_FEATURE_SCOPE(reftypes);
   byte code[] = {WASM_TABLE_INIT(0, 0, WASM_ZERO, WASM_ZERO, WASM_ZERO),
                  WASM_END};
   for (size_t i = 0; i <= arraysize(code); ++i) {
@@ -3146,7 +3136,7 @@ TEST_F(FunctionBodyDecoderTest, DeclarativeElemDrop) {
 
   ExpectFailure(sigs.v_v(), {WASM_ELEM_DROP(0)});
   WASM_FEATURE_SCOPE(bulk_memory);
-  WASM_FEATURE_SCOPE(anyref);
+  WASM_FEATURE_SCOPE(reftypes);
   ExpectValidates(sigs.v_v(), {WASM_ELEM_DROP(0)});
   ExpectFailure(sigs.v_v(), {WASM_ELEM_DROP(1)});
 }
@@ -3157,7 +3147,7 @@ TEST_F(FunctionBodyDecoderTest, RefFuncDeclared) {
 
   ExpectFailure(sigs.a_v(), {WASM_REF_FUNC(function_index)});
   WASM_FEATURE_SCOPE(bulk_memory);
-  WASM_FEATURE_SCOPE(anyref);
+  WASM_FEATURE_SCOPE(reftypes);
   ExpectValidates(sigs.a_v(), {WASM_REF_FUNC(function_index)});
 }
 
@@ -3166,7 +3156,7 @@ TEST_F(FunctionBodyDecoderTest, RefFuncUndeclared) {
   byte function_index = builder.AddFunction(sigs.v_i(), false);
 
   WASM_FEATURE_SCOPE(bulk_memory);
-  WASM_FEATURE_SCOPE(anyref);
+  WASM_FEATURE_SCOPE(reftypes);
   ExpectFailure(sigs.a_v(), {WASM_REF_FUNC(function_index)});
 }
 
@@ -3196,99 +3186,85 @@ TEST_F(FunctionBodyDecoderTest, TableCopy) {
 
 TEST_F(FunctionBodyDecoderTest, TableCopyWrongType) {
   uint32_t dst_table_index = builder.InitializeTable(wasm::kWasmFuncRef);
-  uint32_t src_table_index = builder.InitializeTable(wasm::kWasmAnyRef);
+  uint32_t src_table_index = builder.InitializeTable(wasm::kWasmExternRef);
 
   WASM_FEATURE_SCOPE(bulk_memory);
-  WASM_FEATURE_SCOPE(anyref);
+  WASM_FEATURE_SCOPE(reftypes);
   ExpectFailure(sigs.v_v(), {WASM_TABLE_COPY(dst_table_index, src_table_index,
                                              WASM_ZERO, WASM_ZERO, WASM_ZERO)});
 }
 
 TEST_F(FunctionBodyDecoderTest, TableGrow) {
   byte tab_func = builder.AddTable(kWasmFuncRef, 10, true, 20);
-  byte tab_ref = builder.AddTable(kWasmAnyRef, 10, true, 20);
-  byte tab_null = builder.AddTable(kWasmNullRef, 10, true, 20);
+  byte tab_ref = builder.AddTable(kWasmExternRef, 10, true, 20);
 
-  ExpectFailure(sigs.i_a(),
-                {WASM_TABLE_GROW(tab_func, WASM_REF_NULL, WASM_ONE)});
-  ExpectFailure(sigs.i_n(),
-                {WASM_TABLE_GROW(tab_null, WASM_REF_NULL, WASM_ONE)});
-  WASM_FEATURE_SCOPE(anyref);
-  ExpectValidates(sigs.i_a(),
-                  {WASM_TABLE_GROW(tab_func, WASM_REF_NULL, WASM_ONE)});
-  ExpectValidates(sigs.i_r(),
-                  {WASM_TABLE_GROW(tab_ref, WASM_REF_NULL, WASM_ONE)});
-  ExpectValidates(sigs.i_n(),
-                  {WASM_TABLE_GROW(tab_null, WASM_REF_NULL, WASM_ONE)});
-  // FuncRef table cannot be initialized with an anyref value.
+  ExpectFailure(
+      sigs.i_a(),
+      {WASM_TABLE_GROW(tab_func, WASM_REF_NULL(kLocalFuncRef), WASM_ONE)});
+  WASM_FEATURE_SCOPE(reftypes);
+  ExpectValidates(
+      sigs.i_a(),
+      {WASM_TABLE_GROW(tab_func, WASM_REF_NULL(kLocalFuncRef), WASM_ONE)});
+  ExpectValidates(
+      sigs.i_r(),
+      {WASM_TABLE_GROW(tab_ref, WASM_REF_NULL(kLocalExternRef), WASM_ONE)});
+  // FuncRef table cannot be initialized with an ExternRef value.
   ExpectFailure(sigs.i_r(),
                 {WASM_TABLE_GROW(tab_func, WASM_GET_LOCAL(0), WASM_ONE)});
-  // FuncRef table can be initialized with a nullref value.
-  ExpectValidates(sigs.i_n(),
-                  {WASM_TABLE_GROW(tab_func, WASM_GET_LOCAL(0), WASM_ONE)});
-  // Anyref table can be initialized with an funcref or nullref value.
-  ExpectValidates(sigs.i_a(),
-                  {WASM_TABLE_GROW(tab_ref, WASM_GET_LOCAL(0), WASM_ONE)});
-  ExpectValidates(sigs.i_n(),
-                  {WASM_TABLE_GROW(tab_ref, WASM_GET_LOCAL(0), WASM_ONE)});
-  // NullRef table cannot be initialized with an funcref or anyref value.
+  // ExternRef table cannot be initialized with a FuncRef value.
   ExpectFailure(sigs.i_a(),
-                {WASM_TABLE_GROW(tab_null, WASM_GET_LOCAL(0), WASM_ONE)});
-  ExpectFailure(sigs.i_r(),
-                {WASM_TABLE_GROW(tab_null, WASM_GET_LOCAL(0), WASM_ONE)});
+                {WASM_TABLE_GROW(tab_ref, WASM_GET_LOCAL(0), WASM_ONE)});
   // Check that the table index gets verified.
-  ExpectFailure(sigs.i_r(),
-                {WASM_TABLE_GROW(tab_ref + 2, WASM_REF_NULL, WASM_ONE)});
+  ExpectFailure(
+      sigs.i_r(),
+      {WASM_TABLE_GROW(tab_ref + 2, WASM_REF_NULL(kLocalExternRef), WASM_ONE)});
 }
 
 TEST_F(FunctionBodyDecoderTest, TableSize) {
   int tab = builder.AddTable(kWasmFuncRef, 10, true, 20);
 
   ExpectFailure(sigs.i_v(), {WASM_TABLE_SIZE(tab)});
-  WASM_FEATURE_SCOPE(anyref);
+  WASM_FEATURE_SCOPE(reftypes);
   ExpectValidates(sigs.i_v(), {WASM_TABLE_SIZE(tab)});
   ExpectFailure(sigs.i_v(), {WASM_TABLE_SIZE(tab + 2)});
 }
 
 TEST_F(FunctionBodyDecoderTest, TableFill) {
   byte tab_func = builder.AddTable(kWasmFuncRef, 10, true, 20);
-  byte tab_ref = builder.AddTable(kWasmAnyRef, 10, true, 20);
-  byte tab_null = builder.AddTable(kWasmNullRef, 10, true, 20);
+  byte tab_ref = builder.AddTable(kWasmExternRef, 10, true, 20);
 
   ExpectFailure(sigs.v_a(),
-                {WASM_TABLE_FILL(tab_func, WASM_ONE, WASM_REF_NULL, WASM_ONE)});
-  ExpectFailure(sigs.v_n(),
-                {WASM_TABLE_FILL(tab_null, WASM_ONE, WASM_REF_NULL, WASM_ONE)});
-  WASM_FEATURE_SCOPE(anyref);
-  ExpectValidates(sigs.v_a(), {WASM_TABLE_FILL(tab_func, WASM_ONE,
-                                               WASM_REF_NULL, WASM_ONE)});
-  ExpectValidates(sigs.v_r(), {WASM_TABLE_FILL(tab_ref, WASM_ONE, WASM_REF_NULL,
-                                               WASM_ONE)});
-  ExpectValidates(sigs.v_n(), {WASM_TABLE_FILL(tab_null, WASM_ONE,
-                                               WASM_REF_NULL, WASM_ONE)});
-  // FuncRef table cannot be initialized with an anyref value.
+                {WASM_TABLE_FILL(tab_func, WASM_ONE,
+                                 WASM_REF_NULL(kLocalFuncRef), WASM_ONE)});
+  WASM_FEATURE_SCOPE(reftypes);
+  ExpectValidates(sigs.v_a(),
+                  {WASM_TABLE_FILL(tab_func, WASM_ONE,
+                                   WASM_REF_NULL(kLocalFuncRef), WASM_ONE)});
+  ExpectValidates(sigs.v_r(),
+                  {WASM_TABLE_FILL(tab_ref, WASM_ONE,
+                                   WASM_REF_NULL(kLocalExternRef), WASM_ONE)});
+  // FuncRef table cannot be initialized with an ExternRef value.
   ExpectFailure(sigs.v_r(), {WASM_TABLE_FILL(tab_func, WASM_ONE,
                                              WASM_GET_LOCAL(0), WASM_ONE)});
-  // FuncRef table can be initialized with an nullref value.
-  ExpectValidates(sigs.v_n(), {WASM_TABLE_FILL(tab_func, WASM_ONE,
-                                               WASM_GET_LOCAL(0), WASM_ONE)});
-  // Anyref table can be initialized with an funcref or nullref value.
-  ExpectValidates(sigs.v_a(), {WASM_TABLE_FILL(tab_ref, WASM_ONE,
-                                               WASM_GET_LOCAL(0), WASM_ONE)});
-  ExpectValidates(sigs.v_n(), {WASM_TABLE_FILL(tab_ref, WASM_ONE,
-                                               WASM_GET_LOCAL(0), WASM_ONE)});
+  // ExternRef table cannot be initialized with a FuncRef value.
+  ExpectFailure(sigs.v_a(), {WASM_TABLE_FILL(tab_ref, WASM_ONE,
+                                             WASM_GET_LOCAL(0), WASM_ONE)});
   // Check that the table index gets verified.
-  ExpectFailure(sigs.v_r(), {WASM_TABLE_FILL(tab_ref + 2, WASM_ONE,
-                                             WASM_REF_NULL, WASM_ONE)});
+  ExpectFailure(sigs.v_r(),
+                {WASM_TABLE_FILL(tab_ref + 2, WASM_ONE,
+                                 WASM_REF_NULL(kLocalExternRef), WASM_ONE)});
 }
 
 TEST_F(FunctionBodyDecoderTest, TableOpsWithoutTable) {
   {
-    WASM_FEATURE_SCOPE(anyref);
-    ExpectFailure(sigs.i_v(), {WASM_TABLE_GROW(0, WASM_REF_NULL, WASM_ONE)});
+    WASM_FEATURE_SCOPE(reftypes);
+    ExpectFailure(
+        sigs.i_v(),
+        {WASM_TABLE_GROW(0, WASM_REF_NULL(kLocalExternRef), WASM_ONE)});
     ExpectFailure(sigs.i_v(), {WASM_TABLE_SIZE(0)});
     ExpectFailure(sigs.i_r(),
-                  {WASM_TABLE_FILL(0, WASM_ONE, WASM_REF_NULL, WASM_ONE)});
+                  {WASM_TABLE_FILL(0, WASM_ONE, WASM_REF_NULL(kLocalExternRef),
+                                   WASM_ONE)});
   }
   {
     WASM_FEATURE_SCOPE(bulk_memory);
@@ -3302,10 +3278,10 @@ TEST_F(FunctionBodyDecoderTest, TableOpsWithoutTable) {
 
 TEST_F(FunctionBodyDecoderTest, TableCopyMultiTable) {
   WASM_FEATURE_SCOPE(bulk_memory);
-  WASM_FEATURE_SCOPE(anyref);
+  WASM_FEATURE_SCOPE(reftypes);
   {
     TestModuleBuilder builder;
-    builder.AddTable(kWasmAnyRef, 10, true, 20);
+    builder.AddTable(kWasmExternRef, 10, true, 20);
     builder.AddPassiveElementSegment(wasm::kWasmFuncRef);
     module = builder.module();
     // We added one table, therefore table.copy on table 0 should work.
@@ -3326,8 +3302,8 @@ TEST_F(FunctionBodyDecoderTest, TableCopyMultiTable) {
   }
   {
     TestModuleBuilder builder;
-    builder.AddTable(kWasmAnyRef, 10, true, 20);
-    builder.AddTable(kWasmAnyRef, 10, true, 20);
+    builder.AddTable(kWasmExternRef, 10, true, 20);
+    builder.AddTable(kWasmExternRef, 10, true, 20);
     builder.AddPassiveElementSegment(wasm::kWasmFuncRef);
     module = builder.module();
     // We added two tables, therefore table.copy on table 0 should work.
@@ -3352,11 +3328,11 @@ TEST_F(FunctionBodyDecoderTest, TableCopyMultiTable) {
 
 TEST_F(FunctionBodyDecoderTest, TableInitMultiTable) {
   WASM_FEATURE_SCOPE(bulk_memory);
-  WASM_FEATURE_SCOPE(anyref);
+  WASM_FEATURE_SCOPE(reftypes);
   {
     TestModuleBuilder builder;
-    builder.AddTable(kWasmAnyRef, 10, true, 20);
-    builder.AddPassiveElementSegment(wasm::kWasmFuncRef);
+    builder.AddTable(kWasmExternRef, 10, true, 20);
+    builder.AddPassiveElementSegment(wasm::kWasmExternRef);
     module = builder.module();
     // We added one table, therefore table.init on table 0 should work.
     int table_index = 0;
@@ -3369,9 +3345,9 @@ TEST_F(FunctionBodyDecoderTest, TableInitMultiTable) {
   }
   {
     TestModuleBuilder builder;
-    builder.AddTable(kWasmAnyRef, 10, true, 20);
-    builder.AddTable(kWasmAnyRef, 10, true, 20);
-    builder.AddPassiveElementSegment(wasm::kWasmFuncRef);
+    builder.AddTable(kWasmExternRef, 10, true, 20);
+    builder.AddTable(kWasmExternRef, 10, true, 20);
+    builder.AddPassiveElementSegment(wasm::kWasmExternRef);
     module = builder.module();
     // We added two tables, therefore table.init on table 0 should work.
     int table_index = 0;
@@ -3381,6 +3357,31 @@ TEST_F(FunctionBodyDecoderTest, TableInitMultiTable) {
     table_index = 1;
     ExpectValidates(sigs.v_v(), {WASM_TABLE_INIT(table_index, 0, WASM_ZERO,
                                                  WASM_ZERO, WASM_ZERO)});
+  }
+}
+
+TEST_F(FunctionBodyDecoderTest, UnpackPackedTypes) {
+  WASM_FEATURE_SCOPE(reftypes);
+  WASM_FEATURE_SCOPE(gc);
+  {
+    TestModuleBuilder builder;
+    byte type_index = builder.AddStruct({F(kWasmI8, true), F(kWasmI16, false)});
+    module = builder.module();
+    ExpectValidates(sigs.v_v(),
+                    {WASM_STRUCT_SET(type_index, 0,
+                                     WASM_STRUCT_NEW(type_index, WASM_I32V(1),
+                                                     WASM_I32V(42)),
+                                     WASM_I32V(-1))});
+  }
+  {
+    TestModuleBuilder builder;
+    byte type_index = builder.AddArray(kWasmI8, true);
+    module = builder.module();
+    ExpectValidates(
+        sigs.v_v(),
+        {WASM_ARRAY_SET(type_index,
+                        WASM_ARRAY_NEW(type_index, WASM_I32V(10), WASM_I32V(5)),
+                        WASM_I32V(3), WASM_I32V(12345678))});
   }
 }
 
@@ -3519,7 +3520,7 @@ TEST_F(WasmOpcodeLengthTest, Statements) {
 TEST_F(WasmOpcodeLengthTest, MiscExpressions) {
   ExpectLength(5, kExprF32Const);
   ExpectLength(9, kExprF64Const);
-  ExpectLength(1, kExprRefNull);
+  ExpectLength(2, kExprRefNull);
   ExpectLength(2, kExprLocalGet);
   ExpectLength(2, kExprLocalSet);
   ExpectLength(2, kExprGlobalGet);
@@ -3690,7 +3691,7 @@ TEST_F(LocalDeclDecoderTest, WrongLocalDeclsCount2) {
 }
 
 TEST_F(LocalDeclDecoderTest, OneLocal) {
-  WASM_FEATURE_SCOPE(anyref);
+  WASM_FEATURE_SCOPE(reftypes);
   for (size_t i = 0; i < arraysize(kValueTypes); i++) {
     ValueType type = kValueTypes[i];
     const byte data[] = {1, 1, static_cast<byte>(type.value_type_code())};
@@ -3705,7 +3706,7 @@ TEST_F(LocalDeclDecoderTest, OneLocal) {
 }
 
 TEST_F(LocalDeclDecoderTest, FiveLocals) {
-  WASM_FEATURE_SCOPE(anyref);
+  WASM_FEATURE_SCOPE(reftypes);
   for (size_t i = 0; i < arraysize(kValueTypes); i++) {
     ValueType type = kValueTypes[i];
     const byte data[] = {1, 5, static_cast<byte>(type.value_type_code())};

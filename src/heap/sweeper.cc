@@ -7,10 +7,11 @@
 #include "src/execution/vm-state-inl.h"
 #include "src/heap/array-buffer-tracker-inl.h"
 #include "src/heap/code-object-registry.h"
+#include "src/heap/free-list-inl.h"
 #include "src/heap/gc-tracer.h"
 #include "src/heap/invalidated-slots-inl.h"
 #include "src/heap/mark-compact-inl.h"
-#include "src/heap/remembered-set-inl.h"
+#include "src/heap/remembered-set.h"
 #include "src/objects/objects-inl.h"
 
 namespace v8 {
@@ -269,7 +270,7 @@ V8_INLINE size_t Sweeper::FreeAndProcessFreedMemory(
       (free_list_mode == REBUILD_FREE_LIST)
           ? ClearFreedMemoryMode::kDontClearFreedMemory
           : ClearFreedMemoryMode::kClearFreedMemory;
-  page->heap()->CreateFillerObjectFromSweeper(
+  page->heap()->CreateFillerObjectAtBackground(
       free_start, static_cast<int>(size), clear_memory_mode);
   if (free_list_mode == REBUILD_FREE_LIST) {
     freed_bytes =

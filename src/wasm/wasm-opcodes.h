@@ -62,6 +62,7 @@ bool IsJSCompatibleSignature(const FunctionSig* sig, const WasmFeatures&);
   V(F32Const, 0x43, _)           \
   V(F64Const, 0x44, _)           \
   V(RefNull, 0xd0, _)            \
+  V(RefIsNull, 0xd1, _)          \
   V(RefFunc, 0xd2, _)            \
   V(RefAsNonNull, 0xd3, _)
 
@@ -231,7 +232,6 @@ bool IsJSCompatibleSignature(const FunctionSig* sig, const WasmFeatures&);
   V(I64SExtendI32, 0xc4, l_l)
 
 #define FOREACH_SIMPLE_PROTOTYPE_OPCODE(V) \
-  V(RefIsNull, 0xd1, i_r)                  \
   V(RefEq, 0xd5, i_rr)  // made-up opcode, guessing future spec (GC)
 
 // For compatibility with Asm.js.
@@ -346,7 +346,6 @@ bool IsJSCompatibleSignature(const FunctionSig* sig, const WasmFeatures&);
   V(I8x16Neg, 0xfd61, s_s)                   \
   V(V8x16AnyTrue, 0xfd62, i_s)               \
   V(V8x16AllTrue, 0xfd63, i_s)               \
-  V(I8x16BitMask, 0xfd64, i_s)               \
   V(I8x16SConvertI16x8, 0xfd65, s_ss)        \
   V(I8x16UConvertI16x8, 0xfd66, s_ss)        \
   V(I8x16Shl, 0xfd6b, s_si)                  \
@@ -367,7 +366,6 @@ bool IsJSCompatibleSignature(const FunctionSig* sig, const WasmFeatures&);
   V(I16x8Neg, 0xfd81, s_s)                   \
   V(V16x8AnyTrue, 0xfd82, i_s)               \
   V(V16x8AllTrue, 0xfd83, i_s)               \
-  V(I16x8BitMask, 0xfd84, i_s)               \
   V(I16x8SConvertI32x4, 0xfd85, s_ss)        \
   V(I16x8UConvertI32x4, 0xfd86, s_ss)        \
   V(I16x8SConvertI8x16Low, 0xfd87, s_s)      \
@@ -393,7 +391,6 @@ bool IsJSCompatibleSignature(const FunctionSig* sig, const WasmFeatures&);
   V(I32x4Neg, 0xfda1, s_s)                   \
   V(V32x4AnyTrue, 0xfda2, i_s)               \
   V(V32x4AllTrue, 0xfda3, i_s)               \
-  V(I32x4BitMask, 0xfda4, i_s)               \
   V(I32x4SConvertI16x8Low, 0xfda7, s_s)      \
   V(I32x4SConvertI16x8High, 0xfda8, s_s)     \
   V(I32x4UConvertI16x8Low, 0xfda9, s_s)      \
@@ -424,10 +421,6 @@ bool IsJSCompatibleSignature(const FunctionSig* sig, const WasmFeatures&);
   V(F32x4Div, 0xfde7, s_ss)                  \
   V(F32x4Min, 0xfde8, s_ss)                  \
   V(F32x4Max, 0xfde9, s_ss)                  \
-  V(F32x4Ceil, 0xfdda, s_s)                  \
-  V(F32x4Floor, 0xfddb, s_s)                 \
-  V(F32x4Trunc, 0xfddc, s_s)                 \
-  V(F32x4NearestInt, 0xfdde, s_s)            \
   V(F64x2Abs, 0xfdec, s_s)                   \
   V(F64x2Neg, 0xfded, s_s)                   \
   V(F64x2Sqrt, 0xfdef, s_s)                  \
@@ -444,6 +437,9 @@ bool IsJSCompatibleSignature(const FunctionSig* sig, const WasmFeatures&);
 
 #define FOREACH_SIMD_POST_MVP_OPCODE(V) \
   V(I8x16Mul, 0xfd75, s_ss)             \
+  V(I8x16BitMask, 0xfd64, i_s)          \
+  V(I16x8BitMask, 0xfd84, i_s)          \
+  V(I32x4BitMask, 0xfda4, i_s)          \
   V(V64x2AnyTrue, 0xfdc2, i_s)          \
   V(V64x2AllTrue, 0xfdc3, i_s)          \
   V(I64x2Eq, 0xfdc0, s_ss)              \
@@ -458,21 +454,30 @@ bool IsJSCompatibleSignature(const FunctionSig* sig, const WasmFeatures&);
   V(I64x2GeU, 0xfdd0, s_ss)             \
   V(I64x2MinS, 0xfdd6, s_ss)            \
   V(I64x2MinU, 0xfdd7, s_ss)            \
-  V(I64x2MaxS, 0xfdd8, s_ss)            \
-  V(I64x2MaxU, 0xfdd9, s_ss)            \
+  V(I64x2MaxS, 0xfde2, s_ss)            \
+  V(I64x2MaxU, 0xfdee, s_ss)            \
   V(F32x4Qfma, 0xfdfc, s_sss)           \
   V(F32x4Qfms, 0xfdfd, s_sss)           \
   V(F64x2Qfma, 0xfdfe, s_sss)           \
   V(F64x2Qfms, 0xfdff, s_sss)           \
   V(I16x8AddHoriz, 0xfdaf, s_ss)        \
   V(I32x4AddHoriz, 0xfdb0, s_ss)        \
+  V(I32x4DotI16x8S, 0xfdba, s_ss)       \
   V(F32x4AddHoriz, 0xfdb2, s_ss)        \
   V(F32x4RecipApprox, 0xfdb3, s_s)      \
-  V(F32x4RecipSqrtApprox, 0xfdba, s_s)  \
+  V(F32x4RecipSqrtApprox, 0xfdbc, s_s)  \
   V(F32x4Pmin, 0xfdea, s_ss)            \
   V(F32x4Pmax, 0xfdeb, s_ss)            \
+  V(F32x4Ceil, 0xfdd8, s_s)             \
+  V(F32x4Floor, 0xfdd9, s_s)            \
+  V(F32x4Trunc, 0xfdda, s_s)            \
+  V(F32x4NearestInt, 0xfddb, s_s)       \
   V(F64x2Pmin, 0xfdf6, s_ss)            \
-  V(F64x2Pmax, 0xfdf7, s_ss)
+  V(F64x2Pmax, 0xfdf7, s_ss)            \
+  V(F64x2Ceil, 0xfddc, s_s)             \
+  V(F64x2Floor, 0xfddd, s_s)            \
+  V(F64x2Trunc, 0xfdde, s_s)            \
+  V(F64x2NearestInt, 0xfddf, s_s)
 
 #define FOREACH_SIMD_1_OPERAND_1_PARAM_OPCODE(V) \
   V(I8x16ExtractLaneS, 0xfd15, _)                \
@@ -500,25 +505,26 @@ bool IsJSCompatibleSignature(const FunctionSig* sig, const WasmFeatures&);
   FOREACH_SIMD_1_OPERAND_1_PARAM_OPCODE(V) \
   FOREACH_SIMD_1_OPERAND_2_PARAM_OPCODE(V)
 
-#define FOREACH_NUMERIC_OPCODE(V)                                             \
-  V(I32SConvertSatF32, 0xfc00, i_f)                                           \
-  V(I32UConvertSatF32, 0xfc01, i_f)                                           \
-  V(I32SConvertSatF64, 0xfc02, i_d)                                           \
-  V(I32UConvertSatF64, 0xfc03, i_d)                                           \
-  V(I64SConvertSatF32, 0xfc04, l_f)                                           \
-  V(I64UConvertSatF32, 0xfc05, l_f)                                           \
-  V(I64SConvertSatF64, 0xfc06, l_d)                                           \
-  V(I64UConvertSatF64, 0xfc07, l_d)                                           \
-  V(MemoryInit, 0xfc08, v_iii)                                                \
-  V(DataDrop, 0xfc09, v_v)                                                    \
-  V(MemoryCopy, 0xfc0a, v_iii)                                                \
-  V(MemoryFill, 0xfc0b, v_iii)                                                \
-  V(TableInit, 0xfc0c, v_iii)                                                 \
-  V(ElemDrop, 0xfc0d, v_v)                                                    \
-  V(TableCopy, 0xfc0e, v_iii)                                                 \
-  V(TableGrow, 0xfc0f, i_ai)                                                  \
-  V(TableSize, 0xfc10, i_v)                                                   \
-  /*TableFill is polymorph in the second parameter. It's anyref or funcref.*/ \
+#define FOREACH_NUMERIC_OPCODE(V)                       \
+  V(I32SConvertSatF32, 0xfc00, i_f)                     \
+  V(I32UConvertSatF32, 0xfc01, i_f)                     \
+  V(I32SConvertSatF64, 0xfc02, i_d)                     \
+  V(I32UConvertSatF64, 0xfc03, i_d)                     \
+  V(I64SConvertSatF32, 0xfc04, l_f)                     \
+  V(I64UConvertSatF32, 0xfc05, l_f)                     \
+  V(I64SConvertSatF64, 0xfc06, l_d)                     \
+  V(I64UConvertSatF64, 0xfc07, l_d)                     \
+  V(MemoryInit, 0xfc08, v_iii)                          \
+  V(DataDrop, 0xfc09, v_v)                              \
+  V(MemoryCopy, 0xfc0a, v_iii)                          \
+  V(MemoryFill, 0xfc0b, v_iii)                          \
+  V(TableInit, 0xfc0c, v_iii)                           \
+  V(ElemDrop, 0xfc0d, v_v)                              \
+  V(TableCopy, 0xfc0e, v_iii)                           \
+  V(TableGrow, 0xfc0f, i_ai)                            \
+  V(TableSize, 0xfc10, i_v)                             \
+  /* TableFill is polymorph in the second parameter. */ \
+  /* It's externref or funcref. */                      \
   V(TableFill, 0xfc11, v_iii)
 
 #define FOREACH_ATOMIC_OPCODE(V)                \
@@ -679,7 +685,7 @@ bool IsJSCompatibleSignature(const FunctionSig* sig, const WasmFeatures&);
   V(l_ill, kWasmI64, kWasmI32, kWasmI64, kWasmI64)  \
   V(i_iil, kWasmI32, kWasmI32, kWasmI32, kWasmI64)  \
   V(i_ill, kWasmI32, kWasmI32, kWasmI64, kWasmI64)  \
-  V(i_r, kWasmI32, kWasmAnyRef)                     \
+  V(i_r, kWasmI32, kWasmExternRef)                  \
   V(i_ai, kWasmI32, kWasmFuncRef, kWasmI32)         \
   V(i_rr, kWasmI32, kWasmEqRef, kWasmEqRef)
 
@@ -726,7 +732,7 @@ class V8_EXPORT_PRIVATE WasmOpcodes {
   static const FunctionSig* AsmjsSignature(WasmOpcode);
   static bool IsPrefixOpcode(WasmOpcode);
   static bool IsControlOpcode(WasmOpcode);
-  static bool IsAnyRefOpcode(WasmOpcode);
+  static bool IsExternRefOpcode(WasmOpcode);
   static bool IsThrowingOpcode(WasmOpcode);
   static bool IsSimdPostMvpOpcode(WasmOpcode);
   // Check whether the given opcode always jumps, i.e. all instructions after
@@ -765,13 +771,16 @@ struct WasmInitExpr {
   explicit WasmInitExpr(int64_t v) : kind(kI64Const) { val.i64_const = v; }
   explicit WasmInitExpr(float v) : kind(kF32Const) { val.f32_const = v; }
   explicit WasmInitExpr(double v) : kind(kF64Const) { val.f64_const = v; }
+
+  explicit WasmInitExpr(WasmInitKind kind) : kind(kind) {
+    DCHECK_EQ(kind, kRefNullConst);
+  }
+
   WasmInitExpr(WasmInitKind kind, uint32_t index) : kind(kind) {
     if (kind == kGlobalIndex) {
       val.global_index = index;
     } else if (kind == kRefFuncConst) {
       val.function_index = index;
-    } else if (kind == kRefNullConst) {
-      // Nothing to do.
     } else {
       // For the other types, the other initializers should be used.
       UNREACHABLE();

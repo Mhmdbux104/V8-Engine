@@ -330,6 +330,12 @@ const char* WasmOpcodes::OpcodeName(WasmOpcode opcode) {
     CASE_F32x4_OP(Floor, "floor")
     CASE_F32x4_OP(Trunc, "trunc")
     CASE_F32x4_OP(NearestInt, "nearest")
+    CASE_F64x2_OP(Ceil, "ceil")
+    CASE_F64x2_OP(Floor, "floor")
+    CASE_F64x2_OP(Trunc, "trunc")
+    CASE_F64x2_OP(NearestInt, "nearest")
+
+    CASE_I32x4_OP(DotI16x8S, "dot_i16x8_s")
 
     // Atomic operations.
     CASE_OP(AtomicNotify, "atomic.notify")
@@ -464,7 +470,7 @@ bool WasmOpcodes::IsBreakable(WasmOpcode opcode) {
   }
 }
 
-bool WasmOpcodes::IsAnyRefOpcode(WasmOpcode opcode) {
+bool WasmOpcodes::IsExternRefOpcode(WasmOpcode opcode) {
   switch (opcode) {
     case kExprRefNull:
     case kExprRefIsNull:
