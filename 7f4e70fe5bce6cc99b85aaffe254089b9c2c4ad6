@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8d97418_a857b498",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-18T10:54:48Z",
+      "side": 1,
+      "message": "Drive-by: So this is what I think these wrappers could initially look like.  For unary ops the structure doesn\u0027t make too much sense yet because input indices are static (e.g. no variable nr of args), and we don\u0027t really do anything interesting to unary ops at any point in the compiler.\n\nIn the future this system could be extended in several ways, like:\n\n- use node wrapper types in method signatures, for example `ReduceJSDecrement(JSDecrementNode node)` instead of passing in Node*.\n- conversion functions between wrapper types, like `JSUnaryOpNode::AsCall(int slot)` would do the conversion we currently do in generic lowering and return a `CallNode`.\n- index getters will be more interesting for more complicated nodes like Call.",
+      "revId": "7f4e70fe5bce6cc99b85aaffe254089b9c2c4ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
