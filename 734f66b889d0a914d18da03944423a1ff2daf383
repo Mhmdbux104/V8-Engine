@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13071444_bf0ecc24",
+        "filename": "src/base/platform/platform-starboard.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1389900
+      },
+      "writtenOn": "2020-06-18T02:47:05Z",
+      "side": 1,
+      "message": "Tiny nit: Those should never be needed for Starboard.\n\nWe support ARM and x86 only",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 11
+      },
+      "revId": "734f66b889d0a914d18da03944423a1ff2daf383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
