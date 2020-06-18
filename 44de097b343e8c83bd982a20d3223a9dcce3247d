@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2c988f0_b84d8caa",
+        "filename": "src/builtins/cast.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-18T16:44:59Z",
+      "side": 1,
+      "message": "Why are these additional Is\u003c\u003e overloads necessary? I would think that the one from base.tq should be enough.",
+      "revId": "44de097b343e8c83bd982a20d3223a9dcce3247d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b029f04e_4512f0a9",
+        "filename": "src/builtins/cast.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-18T16:44:59Z",
+      "side": 1,
+      "message": "This doesn\u0027t make sense: WeakHeapObject is not a subtype of Object.",
+      "range": {
+        "startLine": 527,
+        "startChar": 10,
+        "endLine": 527,
+        "endChar": 24
+      },
+      "revId": "44de097b343e8c83bd982a20d3223a9dcce3247d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9221909b_aee4dab8",
+        "filename": "src/builtins/cast.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-18T16:44:59Z",
+      "side": 1,
+      "message": "Why do we need Is\u003c\u003e macros with explicit context arguments?",
+      "revId": "44de097b343e8c83bd982a20d3223a9dcce3247d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
