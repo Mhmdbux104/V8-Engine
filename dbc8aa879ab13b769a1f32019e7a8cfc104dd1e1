@@ -34,6 +34,24 @@
       "revId": "dbc8aa879ab13b769a1f32019e7a8cfc104dd1e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d6346d4_be49b498",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-06-18T17:45:10Z",
+      "side": 1,
+      "message": "Thanks for your help;\n\nf32 is just a label and it shouldn\u0027t matter.\n\nLooking at the code, it seems like integer constant values (i32 and u32) in the buffer are encoded in \"LEB\" format? and later decoded using \"read_leb_tail\" which decodes them back. They seem to be correctly encoded in BE machines. I\u0027m not sure where this encoding is taking place.\n\nHowever, Floating point constants (f32 and f64) are written directly to memory without being encoded.\n\nI was wondering where are the encodings happening? Is there a certain function where \"js to wasm\" values are encoded first before jumping to wasm?",
+      "parentUuid": "0e2806e5_84cf2c4d",
+      "revId": "dbc8aa879ab13b769a1f32019e7a8cfc104dd1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
