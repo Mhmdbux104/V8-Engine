@@ -16,6 +16,24 @@
       "revId": "0bb3c9977fe2b6bd3b1fe07cb6971d6e76858218",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "643e3948_1840762c",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-18T23:46:03Z",
+      "side": 1,
+      "message": "I think you meant 32 bytes?\nI added a note about aligning 16 or 32 bytes, for our case 16 bytes is sufficient since we only have 128-bit operations.",
+      "parentUuid": "d2a23c74_b7d43e04",
+      "revId": "0bb3c9977fe2b6bd3b1fe07cb6971d6e76858218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
