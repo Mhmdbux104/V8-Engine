@@ -16,6 +16,24 @@
       "revId": "46961c361fd3c04db5ace35ffe1fb3c5dada1851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "423d2085_6b77e469",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-18T07:20:42Z",
+      "side": 1,
+      "message": "Done, repurposed existing macro.",
+      "parentUuid": "1b3f7406_171459bc",
+      "revId": "46961c361fd3c04db5ace35ffe1fb3c5dada1851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
