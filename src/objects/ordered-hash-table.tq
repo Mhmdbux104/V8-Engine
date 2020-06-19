@@ -16,6 +16,7 @@ const kSmallOrderedHashTableLoadFactor: constexpr int31
 
 @noVerifier
 @abstract
+@noCast
 extern class SmallOrderedHashTable extends HeapObject
     generates 'TNode<HeapObject>' {
 }

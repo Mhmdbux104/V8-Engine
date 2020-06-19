@@ -660,6 +660,7 @@ class ClassType final : public AggregateType {
     if (IsAbstract()) return false;
     return flags_ & ClassFlag::kGenerateBodyDescriptor || !IsExtern();
   }
+  bool HasNoCast() const { return flags_ & ClassFlag::kNoCast; }
   bool IsTransient() const override { return flags_ & ClassFlag::kTransient; }
   bool IsAbstract() const { return flags_ & ClassFlag::kAbstract; }
   bool HasSameInstanceTypeAsParent() const {
