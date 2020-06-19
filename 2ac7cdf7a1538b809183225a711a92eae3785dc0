@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8183235d_67a5c839",
+        "filename": "tools/v8windbg/src/object-inspection.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-06-19T18:34:18Z",
+      "side": 1,
+      "message": "I think I tried to put anything dealing directly with VARIANTs in utilities.cc. If there\u0027s not already a function there to do what you\u0027re doing, could you please add one?",
+      "revId": "2ac7cdf7a1538b809183225a711a92eae3785dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ba7b595_a4395d14",
+        "filename": "tools/v8windbg/src/v8windbg-extension.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-06-19T18:34:18Z",
+      "side": 1,
+      "message": "I think this doesn\u0027t do quite the right thing. ~Extension is responsible for undoing all of the registrations created during Initialize. By putting this type in registered_object_types_, you would cause ~Extension to try to unregister the pair (sp_object_data_model_, compiler_node_class_signature). But what you want instead is to unregister the pair (sp_compiler_node_data_model_, compiler_node_class_signature). I think this means either storing compiler_node_class_signature on the Extension object, or changing the format of those unregistration lists. Maybe instead of separate lists registered_object_types_ and registered_handle_types_, we could have a single list of some new Registration type whose destructor does the right thing to unregister.",
+      "revId": "2ac7cdf7a1538b809183225a711a92eae3785dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
