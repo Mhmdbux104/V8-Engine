@@ -1820,7 +1820,7 @@ class RepresentationSelector {
     // would thus kill the cached {node} during lowering (i.e. replace all
     // uses with Dead), but at that point some node lowering might have
     // already taken the constant {node} from the cache (while it was in
-    // a sane state still) and we would afterwards replace that use with
+    // a sensible state still) and we would afterwards replace that use with
     // Dead as well.
     if (node->op()->ValueInputCount() > 0 &&
         node->op()->HasProperty(Operator::kPure) && truncation.IsUnused()) {

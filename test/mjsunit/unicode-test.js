@@ -5903,7 +5903,7 @@ var source =
 "    assert(prev_inuse(p));\n" +
 "    assert (next == av->top || inuse(next));\n" +
 "\n" +
-"    /* ... and has minimally sane links */\n" +
+"    /* ... and has minimally sensible links */\n" +
 "    assert(p->fd->bk == p);\n" +
 "    assert(p->bk->fd == p);\n" +
 "  }\n" +
