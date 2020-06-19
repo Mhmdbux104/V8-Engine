@@ -22,6 +22,30 @@
       "revId": "15ec32ecd08c4ba3ab353cf6f23bf5bb9bbe90fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b172d8e5_12bbcf7f",
+        "filename": "test/mjsunit/wasm/compare-exchange-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-19T09:21:34Z",
+      "side": 1,
+      "message": "Oops, this is not copying the whole sequence, just the starting value. But in any case, if this is not atomic, it can be that a thread sees an incomplete starting value, starts to update it, and weird things happen.\n\nWhy do we need the launch step anyway? Why not just initialize the memory to a state where it should be and then spawn the workers?",
+      "parentUuid": "5a4b2792_714d8487",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 42
+      },
+      "revId": "15ec32ecd08c4ba3ab353cf6f23bf5bb9bbe90fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
