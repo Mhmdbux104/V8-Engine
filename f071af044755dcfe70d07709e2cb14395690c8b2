@@ -69,6 +69,30 @@
       "revId": "f071af044755dcfe70d07709e2cb14395690c8b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e08f1bf2_c93474c3",
+        "filename": "test/inspector/debugger/eval-without-codegen.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-06-19T10:22:41Z",
+      "side": 1,
+      "message": "It does not AFAIK, it relies on there being no MT queue tick between addScript and this once()",
+      "parentUuid": "1737969d_42dcb853",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 47
+      },
+      "revId": "f071af044755dcfe70d07709e2cb14395690c8b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
