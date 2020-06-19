@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "447e82cb_fbe11f58",
+        "filename": "src/heap/cppgc/unmarker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-19T11:21:09Z",
+      "side": 1,
+      "message": "This might be more expensive than actually unmarking if we have few live objects and many free list entries.",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 72
+      },
+      "revId": "c83fd0fb6cb2005dfd822927215851c065535f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
