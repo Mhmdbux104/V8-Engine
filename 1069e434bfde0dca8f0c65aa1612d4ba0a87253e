@@ -22,6 +22,30 @@
       "revId": "1069e434bfde0dca8f0c65aa1612d4ba0a87253e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3801624e_92fc2f48",
+        "filename": "src/builtins/torque-internal.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2020-06-19T12:37:30Z",
+      "side": 1,
+      "message": "Ah, yes indeed. That was actually my intent. Thanks for noticing.",
+      "parentUuid": "40894cc7_13e06203",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 4
+      },
+      "revId": "1069e434bfde0dca8f0c65aa1612d4ba0a87253e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

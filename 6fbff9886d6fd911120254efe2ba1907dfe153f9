@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a5988cde_fae38954",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2020-06-19T12:37:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fae42a82_ab8d189d",
+      "range": {
+        "startLine": 485,
+        "startChar": 2,
+        "endLine": 487,
+        "endChar": 3
+      },
+      "revId": "6fbff9886d6fd911120254efe2ba1907dfe153f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03663e9d_272216cb",
         "filename": "src/objects/ordered-hash-table.tq",
         "patchSetId": 13
@@ -36,6 +60,30 @@
       "writtenOn": "2020-06-19T12:17:04Z",
       "side": 1,
       "message": "Why is this one @noCast? It should have an instance type range, no?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 7
+      },
+      "revId": "6fbff9886d6fd911120254efe2ba1907dfe153f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18ebef56_10f57dc8",
+        "filename": "src/objects/ordered-hash-table.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2020-06-19T12:37:30Z",
+      "side": 1,
+      "message": "This existing class definition is a bit of a hack already. On the C++ side, SmallOrderedHashTable is actually a template, not a class. So although it\u0027s marked as extern here, if you don\u0027t have @noCast a bunch of stuff is generated, the template magic for %ClassHasMapConstant \u0026 co. doesn\u0027t work, because it expects a class, not a template. Perhaps you know of magic that we could use as a work-around?",
+      "parentUuid": "03663e9d_272216cb",
       "range": {
         "startLine": 19,
         "startChar": 0,
@@ -68,6 +116,30 @@
       "revId": "6fbff9886d6fd911120254efe2ba1907dfe153f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d48cf8b_a3368efd",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2407,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2020-06-19T12:37:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b379aed7_7525b12d",
+      "range": {
+        "startLine": 2407,
+        "startChar": 44,
+        "endLine": 2407,
+        "endChar": 46
+      },
+      "revId": "6fbff9886d6fd911120254efe2ba1907dfe153f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
