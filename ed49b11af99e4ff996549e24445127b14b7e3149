@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "544b7745_d903c638",
+        "filename": "include/v8.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1363998
+      },
+      "writtenOn": "2020-06-19T18:14:16Z",
+      "side": 1,
+      "message": "Added and made it crash",
+      "parentUuid": "5b0ea0b0_b15a1088",
+      "revId": "ed49b11af99e4ff996549e24445127b14b7e3149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1352ad71_b27c797c",
         "filename": "src/api/api.cc",
         "patchSetId": 11
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "e2b15194_331d8f4c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2251,
+      "author": {
+        "id": 1363998
+      },
+      "writtenOn": "2020-06-19T18:14:16Z",
+      "side": 1,
+      "message": "Switched",
+      "parentUuid": "1352ad71_b27c797c",
+      "revId": "ed49b11af99e4ff996549e24445127b14b7e3149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71adeb8c_53651bd7",
         "filename": "src/api/api.cc",
         "patchSetId": 11
@@ -50,6 +86,24 @@
       "revId": "ed49b11af99e4ff996549e24445127b14b7e3149",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3092ee7e_6cd3e68d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2255,
+      "author": {
+        "id": 1363998
+      },
+      "writtenOn": "2020-06-19T18:14:16Z",
+      "side": 1,
+      "message": "Per other comment, switched to an ApiCheck instead of returning kNoScriptId.",
+      "parentUuid": "71adeb8c_53651bd7",
+      "revId": "ed49b11af99e4ff996549e24445127b14b7e3149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
