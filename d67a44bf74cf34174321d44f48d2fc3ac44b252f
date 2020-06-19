@@ -16,6 +16,24 @@
       "revId": "d67a44bf74cf34174321d44f48d2fc3ac44b252f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2124432_f8ef30c2",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1427,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-19T11:10:56Z",
+      "side": 1,
+      "message": "It shouldn\u0027t be needed. We explicitly pass {true} as third argument to {setFloat32}, asking for little-endian encoding. This is what is expected in wasm, see https://webassembly.github.io/spec/core/binary/values.html#floating-point.\n\nSo I don\u0027t think that the problem really lies in this implementation.",
+      "parentUuid": "f254e574_481e65ee",
+      "revId": "d67a44bf74cf34174321d44f48d2fc3ac44b252f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
