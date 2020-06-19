@@ -7492,10 +7492,10 @@ typedef bool (*WasmSimdEnabledCallback)(Local<Context> context);
 
 /**
  * Applications can register callback functions which will be called before and
- * after certain garbage collection operations.  Allocations are not allowed in
- * the callback functions, you therefore cannot manipulate objects (set or
- * delete properties for example) since it is possible such operations will
- * result in the allocation of objects.
+ * after certain garbage collection operations.  Allocations are allowed in
+ * the callback functions.  See the descriptions of
+ * `Isolate::AddGCPrologueCallback()` and `Isolate::AddGCEpilogueCallback()`
+ * for more details.
  */
 enum GCType {
   kGCTypeScavenge = 1 << 0,
