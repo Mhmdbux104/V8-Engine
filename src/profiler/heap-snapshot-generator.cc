@@ -545,7 +545,9 @@ V8HeapExplorer::V8HeapExplorer(HeapSnapshot* snapshot,
       global_object_name_resolver_(resolver) {}
 
 HeapEntry* V8HeapExplorer::AllocateEntry(HeapThing ptr) {
-  return AddEntry(HeapObject::cast(Object(reinterpret_cast<Address>(ptr))));
+  Isolate* isolate = Isolate::FromHeap(heap_);
+  return AddEntry(handle(
+      HeapObject::cast(Object(reinterpret_cast<Address>(ptr))), isolate));
 }
 
 void V8HeapExplorer::ExtractLocation(HeapEntry* entry, HeapObject object) {
@@ -578,69 +580,69 @@ void V8HeapExplorer::ExtractLocationForJSFunction(HeapEntry* entry,
   snapshot_->AddLocation(entry, scriptId, line, col);
 }
 
-HeapEntry* V8HeapExplorer::AddEntry(HeapObject object) {
-  if (object.IsJSFunction()) {
-    JSFunction func = JSFunction::cast(object);
+HeapEntry* V8HeapExplorer::AddEntry(Handle<HeapObject> object) {
+  if (object->IsJSFunction()) {
+    JSFunction func = JSFunction::cast(*object);
     SharedFunctionInfo shared = func.shared();
     const char* name = names_->GetName(shared.Name());
     return AddEntry(object, HeapEntry::kClosure, name);
-  } else if (object.IsJSBoundFunction()) {
+  } else if (object->IsJSBoundFunction()) {
     return AddEntry(object, HeapEntry::kClosure, "native_bind");
-  } else if (object.IsJSRegExp()) {
-    JSRegExp re = JSRegExp::cast(object);
+  } else if (object->IsJSRegExp()) {
+    JSRegExp re = JSRegExp::cast(*object);
     return AddEntry(object, HeapEntry::kRegExp, names_->GetName(re.Pattern()));
-  } else if (object.IsJSObject()) {
-    const char* name = names_->GetName(
-        GetConstructorName(JSObject::cast(object)));
-    if (object.IsJSGlobalObject()) {
-      auto it = objects_tags_.find(JSGlobalObject::cast(object));
+  } else if (object->IsJSObject()) {
+    const char* name =
+        names_->GetName(GetConstructorName(JSObject::cast(*object)));
+    if (object->IsJSGlobalObject()) {
+      auto it = objects_tags_.find(JSGlobalObject::cast(*object));
       if (it != objects_tags_.end()) {
         name = names_->GetFormatted("%s / %s", name, it->second);
       }
     }
     return AddEntry(object, HeapEntry::kObject, name);
-  } else if (object.IsString()) {
-    String string = String::cast(object);
+  } else if (object->IsString()) {
+    String string = String::cast(*object);
     if (string.IsConsString()) {
       return AddEntry(object, HeapEntry::kConsString, "(concatenated string)");
     } else if (string.IsSlicedString()) {
       return AddEntry(object, HeapEntry::kSlicedString, "(sliced string)");
     } else {
       return AddEntry(object, HeapEntry::kString,
-                      names_->GetName(String::cast(object)));
+                      names_->GetName(String::cast(*object)));
     }
-  } else if (object.IsSymbol()) {
-    if (Symbol::cast(object).is_private())
+  } else if (object->IsSymbol()) {
+    if (Symbol::cast(*object).is_private())
       return AddEntry(object, HeapEntry::kHidden, "private symbol");
     else
       return AddEntry(object, HeapEntry::kSymbol, "symbol");
-  } else if (object.IsBigInt()) {
+  } else if (object->IsBigInt()) {
     return AddEntry(object, HeapEntry::kBigInt, "bigint");
-  } else if (object.IsCode()) {
+  } else if (object->IsCode()) {
     return AddEntry(object, HeapEntry::kCode, "");
-  } else if (object.IsSharedFunctionInfo()) {
-    String name = SharedFunctionInfo::cast(object).Name();
+  } else if (object->IsSharedFunctionInfo()) {
+    String name = SharedFunctionInfo::cast(*object).Name();
     return AddEntry(object, HeapEntry::kCode, names_->GetName(name));
-  } else if (object.IsScript()) {
-    Object name = Script::cast(object).name();
+  } else if (object->IsScript()) {
+    Object name = Script::cast(*object).name();
     return AddEntry(object, HeapEntry::kCode,
                     name.IsString() ? names_->GetName(String::cast(name)) : "");
-  } else if (object.IsNativeContext()) {
+  } else if (object->IsNativeContext()) {
     return AddEntry(object, HeapEntry::kHidden, "system / NativeContext");
-  } else if (object.IsContext()) {
+  } else if (object->IsContext()) {
     return AddEntry(object, HeapEntry::kObject, "system / Context");
-  } else if (object.IsFixedArray() || object.IsFixedDoubleArray() ||
-             object.IsByteArray()) {
+  } else if (object->IsFixedArray() || object->IsFixedDoubleArray() ||
+             object->IsByteArray()) {
     return AddEntry(object, HeapEntry::kArray, "");
-  } else if (object.IsHeapNumber()) {
+  } else if (object->IsHeapNumber()) {
     return AddEntry(object, HeapEntry::kHeapNumber, "number");
   }
-  return AddEntry(object, HeapEntry::kHidden, GetSystemEntryName(object));
+  return AddEntry(object, HeapEntry::kHidden, GetSystemEntryName(*object));
 }
 
-HeapEntry* V8HeapExplorer::AddEntry(HeapObject object, HeapEntry::Type type,
-                                    const char* name) {
-  return AddEntry(object.address(), type, name, object.Size());
+HeapEntry* V8HeapExplorer::AddEntry(Handle<HeapObject> object,
+                                    HeapEntry::Type type, const char* name) {
+  return AddEntry(object->address(), type, name, object->Size());
 }
 
 HeapEntry* V8HeapExplorer::AddEntry(Address address,

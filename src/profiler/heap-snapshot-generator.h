@@ -341,8 +341,8 @@ class V8_EXPORT_PRIVATE V8HeapExplorer : public HeapEntriesAllocator {
  private:
   void MarkVisitedField(int offset);
 
-  HeapEntry* AddEntry(HeapObject object);
-  HeapEntry* AddEntry(HeapObject object, HeapEntry::Type type,
+  HeapEntry* AddEntry(Handle<HeapObject> object);
+  HeapEntry* AddEntry(Handle<HeapObject> object, HeapEntry::Type type,
                       const char* name);
 
   const char* GetSystemEntryName(HeapObject object);
