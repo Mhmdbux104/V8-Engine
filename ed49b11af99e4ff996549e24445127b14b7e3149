@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b0ea0b0_b15a1088",
+        "filename": "include/v8.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-19T07:43:29Z",
+      "side": 1,
+      "message": "Hi Alex, please state that this should not be relied upon for errored modules (I doubt we want to commit to always returning kNoScriptId for those). Even better make it crash for errored modules, as comments tend to get ignored.",
+      "revId": "ed49b11af99e4ff996549e24445127b14b7e3149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1352ad71_b27c797c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2251,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-19T07:43:29Z",
+      "side": 1,
+      "message": "I think we typically use Utils::ApiCheck for these contract checks. Above your code are a few examples, although I also see a few CHECKs there too that really should be ApiChecks.",
+      "revId": "ed49b11af99e4ff996549e24445127b14b7e3149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71adeb8c_53651bd7",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2255,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-19T07:43:29Z",
+      "side": 1,
+      "message": "Please use single-line-if or braces.",
+      "revId": "ed49b11af99e4ff996549e24445127b14b7e3149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
