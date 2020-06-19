@@ -16,6 +16,24 @@
       "revId": "cfee569ece7c99ddc7405fba37de682921185a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c96c36d9_79b90c5f",
+        "filename": "tools/clusterfuzz/v8_mock.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-19T13:09:00Z",
+      "side": 1,
+      "message": "function(offset, value, ...rest) {\n    origSetFloat64.call(this, offset, deNaNify(value), ...rest);",
+      "parentUuid": "097f1707_a478edde",
+      "revId": "cfee569ece7c99ddc7405fba37de682921185a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
