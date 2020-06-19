@@ -16,6 +16,24 @@
       "revId": "14339fd1bfeb94959aee67f86a09b231caa38bcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfc0e961_60e0e074",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2308,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-06-19T09:11:46Z",
+      "side": 1,
+      "message": "Alternatively if you\u0027re really paranoid you could also check whether \"parent\" is already the descriptor owner. TrimDescriptorArray will return ownership to the parent, so that flag will tell us whether we already called TrimDescriptorArray.",
+      "parentUuid": "c551a1ea_2fbe268c",
+      "revId": "14339fd1bfeb94959aee67f86a09b231caa38bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
