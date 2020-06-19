@@ -167,32 +167,44 @@ class ValueType {
         switch (heap_type()) {
           case kHeapFunc:
             return kLocalFuncRef;
+          case kHeapExn:
+            return kLocalExnRef;
           case kHeapExtern:
             return kLocalExternRef;
           case kHeapEq:
             return kLocalEqRef;
-          case kHeapExn:
-            return kLocalExnRef;
           default:
-            return kLocalIndexedRef;
+            return kLocalOptRef;
         }
       case kRef:
-        switch (heap_type()) {
-          case kHeapFunc:
-            return kLocalFuncStrictRef;
-          case kHeapExtern:
-            return kLocalExternStrictRef;
-          case kHeapEq:
-            return kLocalEqStrictRef;
-          case kHeapExn:
-            return kLocalExnStrictRef;
-          default:
-            return kLocalIndexedStrictRef;
-        }
+        return kLocalRef;
       case kStmt:
         return kLocalVoid;
       default:
         return static_cast<ValueTypeCode>(kLocalI32 - (kind() - kI32));
+    }
+  }
+
+  constexpr bool encoding_needs_heap_type() const {
+    return kind() == kRef || kind() == kRtt ||
+           (kind() == kOptRef && heap_type() < kHeapFunc);
+  }
+
+  constexpr int32_t heap_type_code() const {
+#if V8_HAS_CXX14_CONSTEXPR
+    DCHECK(encoding_needs_heap_type());
+#endif
+    switch (heap_type()) {
+      case kHeapFunc:
+        return kLocalFuncRef;
+      case kHeapExn:
+        return kLocalExnRef;
+      case kHeapExtern:
+        return kLocalExternRef;
+      case kHeapEq:
+        return kLocalEqRef;
+      default:
+        return static_cast<int32_t>(heap_type());
     }
   }
 
