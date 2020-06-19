@@ -34,6 +34,24 @@
       "revId": "d67a44bf74cf34174321d44f48d2fc3ac44b252f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "561c89df_81fb9605",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1427,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-06-19T14:25:53Z",
+      "side": 1,
+      "message": "Could it be that the hashes updated here are incorrect? https://chromium-review.googlesource.com/c/v8/v8/+/2215172\n\nIt seems like i\u0027m downloading the old `wasm-js/tests.tar.gz` when doing `gclient sync`",
+      "parentUuid": "e2124432_f8ef30c2",
+      "revId": "d67a44bf74cf34174321d44f48d2fc3ac44b252f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
