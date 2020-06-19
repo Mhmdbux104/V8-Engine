@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40894cc7_13e06203",
+        "filename": "src/builtins/torque-internal.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-19T11:55:11Z",
+      "side": 1,
+      "message": "You defined a constexpr \u003d\u003d-operator for InstanceType, no? Then it should be possible to use if constexpr here. In any case, Turbofan should be able to optimize it away, even without if constexpr.",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 4
+      },
+      "revId": "1069e434bfde0dca8f0c65aa1612d4ba0a87253e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
