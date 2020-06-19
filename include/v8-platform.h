@@ -80,6 +80,10 @@ class TaskRunner {
    * implementation takes ownership of |task|. The |task| cannot be nested
    * within other task executions.
    *
+   * JS execution should not nest, and thus tasks which might execute JS must be
+   * NonNestable. This is because the embedder may process tasks in a callback
+   * which is called during JS execution.
+   *
    * Requires that |TaskRunner::NonNestableTasksEnabled()| is true.
    */
   virtual void PostNonNestableTask(std::unique_ptr<Task> task) {}
