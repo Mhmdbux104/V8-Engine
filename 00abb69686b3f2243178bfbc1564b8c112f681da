@@ -70,6 +70,30 @@
       "revId": "00abb69686b3f2243178bfbc1564b8c112f681da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6163872_c04b8d41",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1274103
+      },
+      "writtenOn": "2020-06-19T16:53:58Z",
+      "side": 1,
+      "message": "right but why can\u0027t those bindings perform explicit casts instead of v8? The webidl wrappers are tool generated and perform a wide array of coercions, why can\u0027t they handle this? I realize fast calls are narrowly focused on webidl, but fast calls have uses outside of chromium.",
+      "parentUuid": "27389b10_90f51882",
+      "range": {
+        "startLine": 1003,
+        "startChar": 19,
+        "endLine": 1003,
+        "endChar": 25
+      },
+      "revId": "00abb69686b3f2243178bfbc1564b8c112f681da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
