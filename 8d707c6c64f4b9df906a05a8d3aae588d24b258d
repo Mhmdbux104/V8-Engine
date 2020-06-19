@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69913bcd_750ad535",
+        "filename": "test/mjsunit/tools/foozzie.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-19T12:35:38Z",
+      "side": 1,
+      "message": "Something is wrong with this sentence.",
+      "revId": "8d707c6c64f4b9df906a05a8d3aae588d24b258d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cc62646_5ca318a3",
+        "filename": "test/mjsunit/tools/foozzie.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-19T12:35:38Z",
+      "side": 1,
+      "message": "This code is a bit strange. The first argument to these setters is the byte offset. Each of these writes is overwriting part of what the previous one wrote.",
+      "revId": "8d707c6c64f4b9df906a05a8d3aae588d24b258d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
