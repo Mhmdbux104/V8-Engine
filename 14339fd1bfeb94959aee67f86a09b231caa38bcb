@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c551a1ea_2fbe268c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2308,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-06-19T09:08:02Z",
+      "side": 1,
+      "message": "I don\u0027t actually think this is necessary. TrimDescriptorArray already checks itself how much there is to trim. It\u0027s possible that this transition was an elements kind transition; so it already needs to defend against there not being anything to trim.",
+      "revId": "14339fd1bfeb94959aee67f86a09b231caa38bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
