@@ -11,6 +11,7 @@ extern class String extends Name {
 
 @generateCppClass
 @generateBodyDescriptor
+@noCast
 extern class ConsString extends String {
   first: String;
   second: String;
@@ -18,35 +19,46 @@ extern class ConsString extends String {
 
 @abstract
 @generateBodyDescriptor
+@noCast
 extern class ExternalString extends String {
   resource: ExternalPointer;
   resource_data: ExternalPointer;
 }
 
-extern class ExternalOneByteString extends ExternalString {}
-extern class ExternalTwoByteString extends ExternalString {}
+@noCast
+extern class ExternalOneByteString extends ExternalString {
+}
+
+@noCast
+extern class ExternalTwoByteString extends ExternalString {
+}
 
 @generateCppClass
+@noCast
 extern class InternalizedString extends String {
 }
 
 @abstract
 @generateCppClass
+@noCast
 extern class SeqString extends String {
 }
 @generateCppClass
 @generateBodyDescriptor
+@noCast
 extern class SeqOneByteString extends SeqString {
   chars[length]: char8;
 }
 @generateCppClass
 @generateBodyDescriptor
+@noCast
 extern class SeqTwoByteString extends SeqString {
   chars[length]: char16;
 }
 
 @generateCppClass
 @generateBodyDescriptor
+@noCast
 extern class SlicedString extends String {
   parent: String;
   offset: Smi;
@@ -54,6 +66,7 @@ extern class SlicedString extends String {
 
 @generateCppClass
 @generateBodyDescriptor
+@noCast
 extern class ThinString extends String {
   actual: String;
 }
