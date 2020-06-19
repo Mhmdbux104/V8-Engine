@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "608cc400_9d727fc2",
+        "filename": "test/mjsunit/tools/foozzie.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-19T13:00:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69913bcd_750ad535",
+      "revId": "8d707c6c64f4b9df906a05a8d3aae588d24b258d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5cc62646_5ca318a3",
         "filename": "test/mjsunit/tools/foozzie.js",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-06-19T12:35:38Z",
       "side": 1,
       "message": "This code is a bit strange. The first argument to these setters is the byte offset. Each of these writes is overwriting part of what the previous one wrote.",
+      "revId": "8d707c6c64f4b9df906a05a8d3aae588d24b258d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c419e6b7_479a373b",
+        "filename": "test/mjsunit/tools/foozzie.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-19T13:00:39Z",
+      "side": 1,
+      "message": "Updated. Made the tests a bit more expressive which revealed a bug. Totally forgot the offset in the mock.",
+      "parentUuid": "5cc62646_5ca318a3",
       "revId": "8d707c6c64f4b9df906a05a8d3aae588d24b258d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
