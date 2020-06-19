@@ -9,6 +9,7 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
 const kSequenceLength = 8192;
 const kNumberOfWorkers = 4;
 const kBitMask = kNumberOfWorkers - 1;
+const kMemoryAddress = 0;
 const kSequenceStartAddress = 32;
 
 function makeWorkerCodeForOpcode(compareExchangeOpcode, size, functionName,
@@ -140,7 +141,8 @@ function makeWorkerCodeForOpcode(compareExchangeOpcode, size, functionName,
 function generateSequence(typedarray, start, count) {
     let end = count + start;
     for (let i = start; i < end; i++) {
-        typedarray[i] = Math.floor(Math.random() * 256);
+        // Avoid the value 255, which is used as initial value in memory.
+        typedarray[i] = Math.floor(Math.random() * 255);
     }
 }
 
@@ -193,13 +195,14 @@ function testOpcode(opcode, opcodeSize) {
     let memoryView = new Uint8Array(memory.buffer);
     generateSequence(memoryView, kSequenceStartAddress, kSequenceLength * (opcodeSize / 8));
 
-    let module = new WebAssembly.Module(builder.toBuffer());
-    let workers = spawnWorker(module, memory, 0, kSequenceStartAddress);
+    // Initialize the memory to a value which does not appear in the sequence.
+    memoryView.fill(255, kMemoryAddress, opcodeSize / 8);
 
-    // Fire the workers off
-    for (let i = opcodeSize / 8 - 1; i >= 0; i--) {
-      memoryView[i] = memoryView[kSequenceStartAddress + i];
-    }
+    let module = new WebAssembly.Module(builder.toBuffer());
+    let workers = spawnWorker(module, memory, kMemoryAddress, kSequenceStartAddress);
+
+    // Fire the workers off.
+    memoryView.copyWithin(kMemoryAddress, kSequenceStartAddress, opcodeSize / 8);
 
     waitForWorkers(workers);
 
