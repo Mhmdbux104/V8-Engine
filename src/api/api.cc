@@ -6029,6 +6029,23 @@ void Context::DetachGlobal() {
   isolate->bootstrapper()->DetachGlobal(context);
 }
 
+void Context::SetDetachedWindowReason(DetachedWindowReason reason) {
+  i::Handle<i::Context> context = Utils::OpenHandle(this);
+  i::Isolate* isolate = context->GetIsolate();
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
+  CHECK(context->IsNativeContext());
+  i::Handle<i::GlobalDictionary> dictionary(
+      context->global_object().global_dictionary(isolate), isolate);
+  for (i::InternalIndex entry : dictionary->IterateEntries()) {
+    auto key = dictionary->KeyAt(isolate, entry);
+    if (key.IsPropertyCell(isolate) &&
+        !dictionary->CellAt(entry).value().IsTheHole(isolate)) {
+      dictionary->ClearEntry(entry);
+    }
+  }
+  context->Detach(static_cast<int>(reason));
+}
+
 Local<v8::Object> Context::GetExtrasBindingObject() {
   i::Handle<i::Context> context = Utils::OpenHandle(this);
   i::Isolate* isolate = context->GetIsolate();

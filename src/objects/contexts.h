@@ -535,10 +535,12 @@ class Context : public HeapObject {
 
   inline bool has_extension();
   inline HeapObject extension();
-  inline void set_extension(HeapObject object);
+  inline void set_extension(Object object);
   JSObject extension_object();
   JSReceiver extension_receiver();
   V8_EXPORT_PRIVATE ScopeInfo scope_info();
+
+  inline void Detach(int reason);
 
   // Find the module context (assuming there is one) and return the associated
   // module object.
