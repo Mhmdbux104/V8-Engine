@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a8b7a51_55c67c02",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-19T12:47:40Z",
+      "side": 1,
+      "message": "I\u0027d suggest to call it @notGenerateCast, because many of these classes do end up having a Cast\u003c\u003e defined, just a manual one.",
+      "revId": "f282382b596612e3e31cac3ad4d875447802568e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
