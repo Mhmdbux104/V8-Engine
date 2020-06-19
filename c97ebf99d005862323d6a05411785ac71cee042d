@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b22e273_4f7e1ba0",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5275,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-19T16:49:58Z",
+      "side": 1,
+      "message": "Another solution would be to tolerate empty slots in the maps list. They will be filled anyway when we implement user-defined function types.",
+      "revId": "c97ebf99d005862323d6a05411785ac71cee042d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d18b354d_35b18391",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-19T16:49:58Z",
+      "side": 1,
+      "message": "Sneaky change ;)",
+      "revId": "c97ebf99d005862323d6a05411785ac71cee042d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "669c70e2_1ddefe98",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-19T16:49:58Z",
+      "side": 1,
+      "message": "This will be replaced with HeapTypeImmediate when it lands.",
+      "revId": "c97ebf99d005862323d6a05411785ac71cee042d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
