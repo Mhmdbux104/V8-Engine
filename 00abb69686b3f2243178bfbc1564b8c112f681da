@@ -46,6 +46,30 @@
       "revId": "00abb69686b3f2243178bfbc1564b8c112f681da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27389b10_90f51882",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-19T15:30:02Z",
+      "side": 1,
+      "message": "It\u0027s not up to us to decide the interpretation of these types, we have to do what the existing API wrapper functions do with them. E.g. for Blink one such would be https://source.chromium.org/chromium/chromium/src/+/master:third_party/blink/renderer/platform/bindings/v8_binding.h;l\u003d106;drc\u003dd4ca6e0c8531d8518611f8fc0b7eb648a995c20f?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F",
+      "parentUuid": "74836e07_cf6363bf",
+      "range": {
+        "startLine": 1003,
+        "startChar": 19,
+        "endLine": 1003,
+        "endChar": 25
+      },
+      "revId": "00abb69686b3f2243178bfbc1564b8c112f681da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
