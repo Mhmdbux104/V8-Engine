@@ -46,6 +46,30 @@
       "revId": "15ec32ecd08c4ba3ab353cf6f23bf5bb9bbe90fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22b2bf5a_bd58d9a8",
+        "filename": "test/mjsunit/wasm/compare-exchange-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-19T09:26:20Z",
+      "side": 1,
+      "message": "As Clemens pointed out, the values wanted by the workers don\u0027t have any 0xff in them, so this should be safe :)",
+      "parentUuid": "b172d8e5_12bbcf7f",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 42
+      },
+      "revId": "15ec32ecd08c4ba3ab353cf6f23bf5bb9bbe90fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
