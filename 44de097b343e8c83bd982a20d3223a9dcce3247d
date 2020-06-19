@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7f6e6011_9adb435e",
+        "filename": "src/builtins/cast.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2020-06-19T07:14:31Z",
+      "side": 1,
+      "message": "Ooops, yes, they are left over from some struggles with implicit/explicit Context parameters that I had during development. Removed and restored, although now moved the Is\u003c\u003e into cast.tq",
+      "parentUuid": "a2c988f0_b84d8caa",
+      "revId": "44de097b343e8c83bd982a20d3223a9dcce3247d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b029f04e_4512f0a9",
         "filename": "src/builtins/cast.tq",
         "patchSetId": 5
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "5ced3891_c11ebb1c",
+        "filename": "src/builtins/cast.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2020-06-19T07:14:31Z",
+      "side": 1,
+      "message": "See above, this is just a unneeded leftover that I had incorrectly copied from Cast\u003c\u003e. However, why did Torque not complain about this? Shouldn\u0027t the typeswitch fail?",
+      "parentUuid": "b029f04e_4512f0a9",
+      "range": {
+        "startLine": 527,
+        "startChar": 10,
+        "endLine": 527,
+        "endChar": 24
+      },
+      "revId": "44de097b343e8c83bd982a20d3223a9dcce3247d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9221909b_aee4dab8",
         "filename": "src/builtins/cast.tq",
         "patchSetId": 5
@@ -56,6 +98,24 @@
       "revId": "44de097b343e8c83bd982a20d3223a9dcce3247d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b01463e9_ccb04f55",
+        "filename": "src/builtins/cast.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2020-06-19T07:14:31Z",
+      "side": 1,
+      "message": "See the note above about my intermediary struggles with implicit constant parameter. I also  removed/restored this.",
+      "parentUuid": "9221909b_aee4dab8",
+      "revId": "44de097b343e8c83bd982a20d3223a9dcce3247d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
