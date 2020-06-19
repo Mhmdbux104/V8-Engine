@@ -8,6 +8,7 @@
 
 #include "include/cppgc/internal/logging.h"
 #include "src/base/bits.h"
+#include "src/heap/cppgc/free-list-inl.h"
 #include "src/heap/cppgc/globals.h"
 #include "src/heap/cppgc/heap-object-header-inl.h"
 #include "src/heap/cppgc/sanitizers.h"
@@ -21,28 +22,6 @@ uint32_t BucketIndexForSize(uint32_t size) {
       v8::base::bits::RoundDownToPowerOfTwo32(size));
 }
 }  // namespace
-
-class FreeList::Entry : public HeapObjectHeader {
- public:
-  explicit Entry(size_t size) : HeapObjectHeader(size, kFreeListGCInfoIndex) {
-    static_assert(sizeof(Entry) == kFreeListEntrySize, "Sizes must match");
-  }
-
-  Entry* Next() const { return next_; }
-  void SetNext(Entry* next) { next_ = next; }
-
-  void Link(Entry** previous_next) {
-    next_ = *previous_next;
-    *previous_next = this;
-  }
-  void Unlink(Entry** previous_next) {
-    *previous_next = next_;
-    next_ = nullptr;
-  }
-
- private:
-  Entry* next_ = nullptr;
-};
 
 FreeList::FreeList() { Clear(); }
 
