@@ -59,8 +59,8 @@ function testArrayType(arrayType, pattern) {
     arr[0] = -NaN;
     return new Uint32Array(arr.buffer);
   };
-  // Test passing NaN using set.
   testSameOptimized(pattern, create);
+  // Test passing NaN using set.
   create = function() {
     const arr = new arrayType(1);
     arr.set([-NaN], 0);
@@ -77,6 +77,17 @@ if (isBigEndian){
 else {
   testArrayType(Float64Array, [0, 1072693248]);
 }
+
+// Test that DataView has stable to NaN patterns.
+testSameOptimized([63615,49279,63615,49279], () => {
+  const array = new Uint32Array(4);
+  const view = new DataView(array.buffer);
+  view.setFloat64(0, 3.14);
+  view.setFloat32(4, 3.14);
+  view.setFloat64(8, -undefined);
+  view.setFloat32(12, -undefined);
+  return array;
+});
 
 // Realm.eval is just eval.
 assertEquals(1477662728716, Realm.eval(Realm.create(), `Date.now()`));
