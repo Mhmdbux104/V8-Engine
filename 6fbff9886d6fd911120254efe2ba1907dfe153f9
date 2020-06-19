@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "839f489f_c7308d68",
+        "filename": "src/objects/ordered-hash-table.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2020-06-19T13:18:26Z",
+      "side": 1,
+      "message": "Great idea. That made it possible to remove the @doNotGenerateCast from SmallOrderedHashTable.",
+      "parentUuid": "a3f79c85_3acde661",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 7
+      },
+      "revId": "6fbff9886d6fd911120254efe2ba1907dfe153f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b379aed7_7525b12d",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 13
