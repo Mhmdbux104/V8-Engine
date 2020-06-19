@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fae42a82_ab8d189d",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-19T12:17:04Z",
+      "side": 1,
+      "message": "I think this is unused now.",
+      "range": {
+        "startLine": 485,
+        "startChar": 2,
+        "endLine": 487,
+        "endChar": 3
+      },
+      "revId": "6fbff9886d6fd911120254efe2ba1907dfe153f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03663e9d_272216cb",
+        "filename": "src/objects/ordered-hash-table.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-19T12:17:04Z",
+      "side": 1,
+      "message": "Why is this one @noCast? It should have an instance type range, no?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 7
+      },
+      "revId": "6fbff9886d6fd911120254efe2ba1907dfe153f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b379aed7_7525b12d",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2407,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-19T12:17:04Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 2407,
+        "startChar": 44,
+        "endLine": 2407,
+        "endChar": 46
+      },
+      "revId": "6fbff9886d6fd911120254efe2ba1907dfe153f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
