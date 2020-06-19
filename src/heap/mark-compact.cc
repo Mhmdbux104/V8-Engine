@@ -2293,11 +2293,19 @@ void MarkCompactCollector::ClearFullMapTransitions() {
         Map parent = Map::cast(map.constructor_or_backpointer());
         bool parent_is_alive =
             non_atomic_marking_state()->IsBlackOrGrey(parent);
+        bool transition_array_is_current = true;
+        if (parent_is_alive) {
+          HeapObject strong_transitions;
+          if (parent.raw_transitions()->GetHeapObject(&strong_transitions)) {
+            transition_array_is_current =
+                strong_transitions.address() == array.address();
+          }
+        }
         DescriptorArray descriptors =
             parent_is_alive ? parent.instance_descriptors() : DescriptorArray();
         bool descriptors_owner_died =
             CompactTransitionArray(parent, array, descriptors);
-        if (descriptors_owner_died) {
+        if (descriptors_owner_died && transition_array_is_current) {
           TrimDescriptorArray(parent, descriptors);
         }
       }
