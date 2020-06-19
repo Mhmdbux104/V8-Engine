@@ -1852,7 +1852,7 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
       DynamicCheckMapsParametersOf(node->op());
   Node* value = node->InputAt(0);
 
-  FeedbackSource const& feedback = p.feedback();
+  FeedbackSource const& feedback = p.feedback_for_map_check();
   Node* vector = __ HeapConstant(feedback.vector);
   Node* feedback_slot = __ LoadField(
       AccessBuilder::ForFeedbackVectorSlot(feedback.index()), vector);

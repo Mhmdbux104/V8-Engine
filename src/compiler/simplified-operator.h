@@ -432,7 +432,8 @@ class DynamicCheckMapsParameters final {
 
   Handle<Object> handler() const { return handler_; }
   ElementsKind elements_kind() const { return elements_kind_; }
-  FeedbackSource const& feedback() const { return feedback_; }
+  FeedbackSource const& feedback_for_map_check() const { return feedback_; }
+  FeedbackSource feedback() const { return FeedbackSource(); }
 
  private:
   Handle<Object> const handler_;
