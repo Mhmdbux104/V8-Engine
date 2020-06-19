@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a4b2792_714d8487",
+        "filename": "test/mjsunit/wasm/compare-exchange-stress.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-19T09:12:43Z",
+      "side": 1,
+      "message": "Is this atomic? Is this whole operation guaranteed to complete before a worker can see the updated first byte?\n\nIf not, it\u0027ll be a race between the main thread writing the sequence and the workers reading it.\n\nI also just noticed the previous code writes the sequence in reverse order, prob exactly because of this reason :)",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 42
+      },
+      "revId": "15ec32ecd08c4ba3ab353cf6f23bf5bb9bbe90fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
