@@ -34,6 +34,24 @@
       "revId": "891e1b6339129a434365bb870b020dd704e3c896",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b14cb4c_7800f147",
+        "filename": "test/mjsunit/tools/foozzie.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-06-20T17:55:23Z",
+      "side": 1,
+      "message": "Of course, here is the CL: https://chromium-review.googlesource.com/c/v8/v8/+/2255503",
+      "parentUuid": "81275920_3d4514e4",
+      "revId": "891e1b6339129a434365bb870b020dd704e3c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
