@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "697ef7a1_867f18f9",
+        "filename": "tools/v8windbg/base/utilities.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-06-20T00:00:53Z",
+      "side": 1,
+      "message": "I think we want _variant_t here instead of VARIANT. VARIANT structs are kind of awkward to deal with, because they might or might not hold a reference-counted object. If this VARIANT holds an int, we\u0027re fine. But if it holds a BSTR, then it should dispose that BSTR before returning E_FAIL below. If we use _variant_t, then all of that complicated stuff should just work.",
+      "revId": "63dc925a34030dc76596e4dbea971110e6ae32e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be91648b_24f8e0f9",
+        "filename": "tools/v8windbg/src/v8windbg-extension.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-06-20T00:00:53Z",
+      "side": 1,
+      "message": "I think the second param here should be sp_compiler_node_data_model_, right?",
+      "revId": "63dc925a34030dc76596e4dbea971110e6ae32e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
