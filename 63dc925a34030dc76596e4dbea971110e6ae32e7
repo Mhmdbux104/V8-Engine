@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e70b5b11_531cf676",
+        "filename": "tools/v8windbg/base/utilities.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-06-20T00:15:08Z",
+      "side": 1,
+      "message": "thanks for the tips 😊",
+      "parentUuid": "697ef7a1_867f18f9",
+      "revId": "63dc925a34030dc76596e4dbea971110e6ae32e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be91648b_24f8e0f9",
         "filename": "tools/v8windbg/src/v8windbg-extension.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "63dc925a34030dc76596e4dbea971110e6ae32e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d8820db_74b74a85",
+        "filename": "tools/v8windbg/src/v8windbg-extension.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-06-20T00:15:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be91648b_24f8e0f9",
+      "revId": "63dc925a34030dc76596e4dbea971110e6ae32e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
