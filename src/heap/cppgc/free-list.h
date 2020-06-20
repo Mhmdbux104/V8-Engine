@@ -9,7 +9,6 @@
 
 #include "src/base/macros.h"
 #include "src/heap/cppgc/globals.h"
-#include "src/heap/cppgc/heap-object-header.h"
 
 namespace cppgc {
 namespace internal {
@@ -23,8 +22,9 @@ class V8_EXPORT_PRIVATE FreeList {
 
   FreeList();
 
-  FreeList(const FreeList&) = delete;
-  FreeList& operator=(const FreeList&) = delete;
+  // Copy ctor performs shallow copying of freelist.
+  FreeList(const FreeList&) V8_NOEXCEPT = default;
+  FreeList& operator=(const FreeList&) V8_NOEXCEPT = default;
 
   FreeList(FreeList&& freelist) V8_NOEXCEPT;
   FreeList& operator=(FreeList&& freelist) V8_NOEXCEPT;
@@ -44,6 +44,9 @@ class V8_EXPORT_PRIVATE FreeList {
   bool IsEmpty() const;
 
   bool Contains(Block) const;
+
+  template <typename Function>
+  void Iterate(Function f) const;
 
  private:
   class Entry;

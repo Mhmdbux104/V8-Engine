@@ -4141,6 +4141,7 @@ v8_source_set("cppgc_base") {
     "include/cppgc/visitor.h",
     "include/v8config.h",
     "src/heap/cppgc/allocation.cc",
+    "src/heap/cppgc/free-list-inl.h",
     "src/heap/cppgc/free-list.cc",
     "src/heap/cppgc/free-list.h",
     "src/heap/cppgc/garbage-collector.h",
@@ -4208,6 +4209,13 @@ v8_source_set("cppgc_base") {
       "src/heap/cppgc/caged-heap-local-data.cc",
       "src/heap/cppgc/caged-heap.cc",
       "src/heap/cppgc/caged-heap.h",
+    ]
+  }
+
+  if (cppgc_enable_young_generation) {
+    sources += [
+      "src/heap/cppgc/unmarker.cc",
+      "src/heap/cppgc/unmarker.h",
     ]
   }
 
