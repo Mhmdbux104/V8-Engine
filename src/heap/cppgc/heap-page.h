@@ -73,15 +73,7 @@ class V8_EXPORT_PRIVATE NormalPage final : public BasePage {
   template <typename T>
   class IteratorImpl : v8::base::iterator<std::forward_iterator_tag, T> {
    public:
-    explicit IteratorImpl(T* p, ConstAddress lab_start = nullptr,
-                          size_t lab_size = 0)
-        : p_(p), lab_start_(lab_start), lab_size_(lab_size) {
-      DCHECK(p);
-      DCHECK_EQ(0, (lab_size & (sizeof(T) - 1)));
-      if (reinterpret_cast<ConstAddress>(p_) == lab_start_) {
-        p_ += (lab_size_ / sizeof(T));
-      }
-    }
+    explicit IteratorImpl(T* p) : p_(p) { DCHECK(p); }
 
     T& operator*() { return *p_; }
     const T& operator*() const { return *p_; }
@@ -93,9 +85,6 @@ class V8_EXPORT_PRIVATE NormalPage final : public BasePage {
       const size_t size = p_->GetSize();
       DCHECK_EQ(0, (size & (sizeof(T) - 1)));
       p_ += (size / sizeof(T));
-      if (reinterpret_cast<ConstAddress>(p_) == lab_start_) {
-        p_ += (lab_size_ / sizeof(T));
-      }
       return *this;
     }
     IteratorImpl operator++(int) {
@@ -108,8 +97,6 @@ class V8_EXPORT_PRIVATE NormalPage final : public BasePage {
 
    private:
     T* p_;
-    ConstAddress lab_start_;
-    size_t lab_size_;
   };
 
  public:
@@ -130,8 +117,13 @@ class V8_EXPORT_PRIVATE NormalPage final : public BasePage {
     return From(const_cast<BasePage*>(page));
   }
 
-  iterator begin();
-  const_iterator begin() const;
+  iterator begin() {
+    return iterator(reinterpret_cast<HeapObjectHeader*>(PayloadStart()));
+  }
+  const_iterator begin() const {
+    return const_iterator(
+        reinterpret_cast<const HeapObjectHeader*>(PayloadStart()));
+  }
 
   iterator end() {
     return iterator(reinterpret_cast<HeapObjectHeader*>(PayloadEnd()));
