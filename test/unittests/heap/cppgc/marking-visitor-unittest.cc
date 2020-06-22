@@ -81,11 +81,32 @@ TEST_F(MarkingVisitorTest, MarkMemberMixin) {
   EXPECT_TRUE(header.IsMarked());
 }
 
+namespace {
+
+class RootMarkingTestingVisitor : public MutatorThreadMarkingVisitor {
+ public:
+  explicit RootMarkingTestingVisitor(Marker* marker)
+      : MutatorThreadMarkingVisitor(marker) {}
+
+  template <typename T>
+  void TraceRootForTesting(const Persistent<T>& p, const SourceLocation& loc) {
+    TraceRoot(p, loc);
+  }
+
+  template <typename T>
+  void TraceRootForTesting(const WeakPersistent<T>& p,
+                           const SourceLocation& loc) {
+    TraceRoot(p, loc);
+  }
+};
+
+}  // namespace
+
 TEST_F(MarkingVisitorTest, MarkPersistent) {
   Persistent<GCed> object(MakeGarbageCollected<GCed>(GetAllocationHandle()));
   HeapObjectHeader& header = HeapObjectHeader::FromPayload(object);
 
-  MutatorThreadMarkingVisitor visitor(GetMarker());
+  RootMarkingTestingVisitor visitor(GetMarker());
 
   EXPECT_FALSE(header.IsMarked());
 
@@ -100,7 +121,7 @@ TEST_F(MarkingVisitorTest, MarkPersistentMixin) {
   Persistent<Mixin> mixin(object);
   HeapObjectHeader& header = HeapObjectHeader::FromPayload(object);
 
-  MutatorThreadMarkingVisitor visitor(GetMarker());
+  RootMarkingTestingVisitor visitor(GetMarker());
 
   EXPECT_FALSE(header.IsMarked());
 
@@ -144,7 +165,7 @@ TEST_F(MarkingVisitorTest, DontMarkWeakPersistent) {
       MakeGarbageCollected<GCed>(GetAllocationHandle()));
   HeapObjectHeader& header = HeapObjectHeader::FromPayload(object);
 
-  MutatorThreadMarkingVisitor visitor(GetMarker());
+  RootMarkingTestingVisitor visitor(GetMarker());
 
   EXPECT_FALSE(header.IsMarked());
 
@@ -159,7 +180,7 @@ TEST_F(MarkingVisitorTest, DontMarkWeakPersistentMixin) {
   WeakPersistent<Mixin> mixin(object);
   HeapObjectHeader& header = HeapObjectHeader::FromPayload(object);
 
-  MutatorThreadMarkingVisitor visitor(GetMarker());
+  RootMarkingTestingVisitor visitor(GetMarker());
 
   EXPECT_FALSE(header.IsMarked());
 
@@ -252,7 +273,7 @@ TEST_F(MarkingVisitorTest, DontMarkWeakMemberMixinInConstruction) {
 }
 
 TEST_F(MarkingVisitorTest, DontMarkPersistentInConstruction) {
-  MutatorThreadMarkingVisitor visitor(GetMarker());
+  RootMarkingTestingVisitor visitor(GetMarker());
   GCedWithInConstructionCallback* gced =
       MakeGarbageCollected<GCedWithInConstructionCallback>(
           GetAllocationHandle(),
@@ -264,7 +285,7 @@ TEST_F(MarkingVisitorTest, DontMarkPersistentInConstruction) {
 }
 
 TEST_F(MarkingVisitorTest, DontMarkPersistentMixinInConstruction) {
-  MutatorThreadMarkingVisitor visitor(GetMarker());
+  RootMarkingTestingVisitor visitor(GetMarker());
   GCedWithMixinWithInConstructionCallback* gced =
       MakeGarbageCollected<GCedWithMixinWithInConstructionCallback>(
           GetAllocationHandle(),
@@ -276,7 +297,7 @@ TEST_F(MarkingVisitorTest, DontMarkPersistentMixinInConstruction) {
 }
 
 TEST_F(MarkingVisitorTest, DontMarkWeakPersistentInConstruction) {
-  MutatorThreadMarkingVisitor visitor(GetMarker());
+  RootMarkingTestingVisitor visitor(GetMarker());
   GCedWithInConstructionCallback* gced =
       MakeGarbageCollected<GCedWithInConstructionCallback>(
           GetAllocationHandle(),
@@ -288,7 +309,7 @@ TEST_F(MarkingVisitorTest, DontMarkWeakPersistentInConstruction) {
 }
 
 TEST_F(MarkingVisitorTest, DontMarkWeakPersistentMixinInConstruction) {
-  MutatorThreadMarkingVisitor visitor(GetMarker());
+  RootMarkingTestingVisitor visitor(GetMarker());
   GCedWithMixinWithInConstructionCallback* gced =
       MakeGarbageCollected<GCedWithMixinWithInConstructionCallback>(
           GetAllocationHandle(),

@@ -8,6 +8,7 @@
 #include "include/cppgc/heap.h"
 #include "include/cppgc/platform.h"
 #include "src/heap/cppgc/heap.h"
+#include "src/heap/cppgc/visitor.h"
 #include "test/unittests/heap/cppgc/test-platform.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
@@ -57,13 +58,18 @@ class TestWithHeap : public TestWithPlatform {
 // Restrictive test fixture that supports allocation but will make sure no
 // garbage collection is triggered. This is useful for writing idiomatic
 // tests where object are allocated on the managed heap while still avoiding
-// far reaching test consquences of full garbage collection calls.
+// far reaching test consequences of full garbage collection calls.
 class TestSupportingAllocationOnly : public TestWithHeap {
  protected:
   TestSupportingAllocationOnly();
 
  private:
   Heap::NoGCScope no_gc_scope_;
+};
+
+class BasicVisitor : public cppgc::Visitor {
+ public:
+  BasicVisitor() : cppgc::Visitor(VisitorFactory::CreateKey()) {}
 };
 
 }  // namespace testing
