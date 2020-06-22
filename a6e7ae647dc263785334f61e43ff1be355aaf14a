@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e1afa13_7b982ff0",
+        "filename": "src/objects/transitions.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-22T09:18:24Z",
+      "side": 0,
+      "message": "Moved down to group up with the ++new_nof, since new_nof is only used when index \u003d\u003d kNotFound",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 11
+      },
+      "revId": "a6e7ae647dc263785334f61e43ff1be355aaf14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96d851bb_7da9c104",
+        "filename": "src/objects/transitions.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-22T09:18:24Z",
+      "side": 0,
+      "message": "Since this path is never taken since we always fill in a value for insertion_index (DCHECK added). Then, we can set in line 153 new_nof to \"number_of_transitions + 1\" safely.",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 30
+      },
+      "revId": "a6e7ae647dc263785334f61e43ff1be355aaf14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

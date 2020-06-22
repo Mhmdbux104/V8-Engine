@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0930a3e_d82ab4f3",
+        "filename": "src/objects/transitions.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-22T09:18:24Z",
+      "side": 1,
+      "message": "Don\u0027t reuse index. Use a new variable for proper scope",
+      "range": {
+        "startLine": 127,
+        "startChar": 15,
+        "endLine": 127,
+        "endChar": 16
+      },
+      "revId": "e3e652c95bec847dd959f522dbe3652c9945f3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e49e337_781ade6e",
+        "filename": "src/objects/transitions.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-22T09:18:24Z",
+      "side": 1,
+      "message": "More declarative, don\u0027t reuse index.",
+      "range": {
+        "startLine": 131,
+        "startChar": 19,
+        "endLine": 131,
+        "endChar": 34
+      },
+      "revId": "e3e652c95bec847dd959f522dbe3652c9945f3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f8713b9_74b6e6f1",
+        "filename": "src/objects/transitions.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-22T09:18:24Z",
+      "side": 1,
+      "message": "Moved up for logical grouping.",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 44
+      },
+      "revId": "e3e652c95bec847dd959f522dbe3652c9945f3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a9f41e4_47be0baa",
+        "filename": "src/objects/transitions.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-22T09:18:24Z",
+      "side": 1,
+      "message": "As an FYI, we still need this since insertion_index is updated during this search and it is used below.",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 53
+      },
+      "revId": "e3e652c95bec847dd959f522dbe3652c9945f3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e0b5b82_00ea1549",
+        "filename": "src/objects/transitions.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-22T09:18:24Z",
+      "side": 1,
+      "message": "This is not needed since we checked a more restrictive check in lines 121-122 and 162-163. Should we remove this line?",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 11
+      },
+      "revId": "e3e652c95bec847dd959f522dbe3652c9945f3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
