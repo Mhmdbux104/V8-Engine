@@ -148,6 +148,9 @@ class ObjectVisitor {
 
   // Visits the relocation info using the given iterator.
   virtual void VisitRelocInfo(RelocIterator* it);
+
+  // Visits an external pointer slot.
+  virtual void VisitExternalPointer(HeapObject host, ObjectSlot s) {}
 };
 
 }  // namespace internal

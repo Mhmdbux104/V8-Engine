@@ -1097,42 +1097,97 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     STATIC_ASSERT(kExternalPointerSize == kSystemPointerSize);
 #ifdef V8_HEAP_SANDBOX
     if (V8_HEAP_SANDBOX_BOOL) {
+      TVARIABLE(Uint32T, index);
+      TVARIABLE(RawPtrT, table);
+
       TNode<ExternalReference> external_pointer_table_address =
           ExternalConstant(
               ExternalReference::external_pointer_table_address(isolate()));
-      TNode<Uint32T> table_length = UncheckedCast<Uint32T>(
-          Load(MachineType::Uint32(), external_pointer_table_address,
-               UintPtrConstant(Internals::kExternalPointerTableLengthOffset)));
-      TNode<Uint32T> table_capacity = UncheckedCast<Uint32T>(Load(
+      table = UncheckedCast<RawPtrT>(
+          Load(MachineType::Pointer(), external_pointer_table_address,
+               UintPtrConstant(Internals::kExternalPointerTableBufferOffset)));
+      TNode<Uint32T> freelist_head = UncheckedCast<Uint32T>(Load(
           MachineType::Uint32(), external_pointer_table_address,
-          UintPtrConstant(Internals::kExternalPointerTableCapacityOffset)));
+          UintPtrConstant(Internals::kExternalPointerTableFreelistHeadOffset)));
 
-      Label grow_table(this, Label::kDeferred), finish(this);
+      Label take_from_freelist(this), take_from_end(this), done(this);
+      TNode<BoolT> compare = Word32Equal(freelist_head, Uint32Constant(0));
+      Branch(compare, &take_from_end, &take_from_freelist);
 
-      TNode<BoolT> compare = Uint32LessThan(table_length, table_capacity);
-      Branch(compare, &finish, &grow_table);
-
-      BIND(&grow_table);
+      BIND(&take_from_freelist);
       {
-        TNode<ExternalReference> table_grow_function = ExternalConstant(
-            ExternalReference::external_pointer_table_grow_table_function());
-        // TODO(saelo) void return type?
-        CallCFunction(table_grow_function, MachineType::Pointer(),
-                      std::make_pair(MachineType::Pointer(),
-                                     external_pointer_table_address));
-        Goto(&finish);
+        TNode<Uint32T> entry_offset = Unsigned(Int32Mul(
+            freelist_head, Uint32Constant(sizeof(ExternalPointerTableEntry))));
+        TNode<Uint32T> offset = Uint32Add(
+            entry_offset,
+            Uint32Constant(Internals::kExternalPointerTableEntryPayloadOffset));
+        TNode<Uint32T> next_freelist_elem = UncheckedCast<Uint32T>(
+            Load(MachineType::Uint32(), table.value(), offset));
+
+        StoreNoWriteBarrier(
+            MachineRepresentation::kWord32, external_pointer_table_address,
+            UintPtrConstant(Internals::kExternalPointerTableFreelistHeadOffset),
+            next_freelist_elem);
+
+        index = freelist_head;
+
+        Goto(&done);
       }
-      BIND(&finish);
 
-      TNode<Uint32T> new_table_length =
-          Uint32Add(table_length, Uint32Constant(1));
-      StoreNoWriteBarrier(
-          MachineRepresentation::kWord32, external_pointer_table_address,
-          UintPtrConstant(Internals::kExternalPointerTableLengthOffset),
-          new_table_length);
+      BIND(&take_from_end);
+      {
+        TNode<Uint32T> table_length = UncheckedCast<Uint32T>(Load(
+            MachineType::Uint32(), external_pointer_table_address,
+            UintPtrConstant(Internals::kExternalPointerTableLengthOffset)));
+        TNode<Uint32T> table_capacity = UncheckedCast<Uint32T>(Load(
+            MachineType::Uint32(), external_pointer_table_address,
+            UintPtrConstant(Internals::kExternalPointerTableCapacityOffset)));
 
-      TNode<Uint32T> index = table_length;
-      TNode<Uint32T> handle = Word32Shl(index, Uint32Constant(1));
+        Label grow_table(this, Label::kDeferred), update_table_length(this);
+        TNode<BoolT> compare = Uint32LessThan(table_length, table_capacity);
+        Branch(compare, &update_table_length, &grow_table);
+
+        BIND(&grow_table);
+        {
+          TNode<ExternalReference> table_grow_function = ExternalConstant(
+              ExternalReference::external_pointer_table_grow_table_function());
+          // TODO(saelo) void return type?
+          CallCFunction(table_grow_function, MachineType::Pointer(),
+                        std::make_pair(MachineType::Pointer(),
+                                       external_pointer_table_address));
+
+          // Have to reload the table pointer now, it's used below.
+          table = UncheckedCast<RawPtrT>(Load(
+              MachineType::Pointer(), external_pointer_table_address,
+              UintPtrConstant(Internals::kExternalPointerTableBufferOffset)));
+          Goto(&update_table_length);
+        }
+        BIND(&update_table_length);
+
+        TNode<Uint32T> new_table_length =
+            Uint32Add(table_length, Uint32Constant(1));
+        StoreNoWriteBarrier(
+            MachineRepresentation::kWord32, external_pointer_table_address,
+            UintPtrConstant(Internals::kExternalPointerTableLengthOffset),
+            new_table_length);
+
+        index = table_length;
+
+        Goto(&done);
+      }
+      BIND(&done);
+
+      // Mark table entry as used and as black
+      TNode<Uint32T> entry_offset = Unsigned(Int32Mul(
+          index.value(), Uint32Constant(sizeof(ExternalPointerTableEntry))));
+      TNode<Word32T> entry_bits_offset = Uint32Add(
+          entry_offset,
+          Uint32Constant(Internals::kExternalPointerTableEntryBitsOffset));
+      StoreNoWriteBarrier(MachineRepresentation::kWord64, table.value(),
+                          entry_bits_offset,
+                          UintPtrConstant(kExternalPointerTableEntryMarkBit));
+
+      TNode<Uint32T> handle = Word32Shl(index.value(), Uint32Constant(1));
       StoreToObject(MachineRepresentation::kWord64, object,
                     IntPtrSub(offset, IntPtrConstant(kHeapObjectTag)), handle,
                     StoreToObjectWriteBarrier::kNone);
@@ -1156,7 +1211,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
       TNode<Word32T> handle = LoadObjectField<Uint32T>(object, offset);
       TNode<Word32T> index = Word32Sar(handle, Uint32Constant(1));
       // TODO(saelo) bounds check if table is not caged
-      TNode<Word32T> offset = Int32Mul(index, Uint32Constant(8));
+      TNode<Word32T> offset =
+          Int32Mul(index, Uint32Constant(sizeof(ExternalPointerTableEntry)));
 
       return UncheckedCast<ExternalPointerT>(
           Load(MachineType::Pointer(), table, offset));
@@ -1181,7 +1237,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
       TNode<Word32T> handle = LoadObjectField<Uint32T>(object, offset);
       TNode<Word32T> index = Word32Sar(handle, Uint32Constant(1));
-      TNode<Word32T> table_offset = Int32Mul(index, Uint32Constant(8));
+      TNode<Word32T> table_offset =
+          Int32Mul(index, Uint32Constant(sizeof(ExternalPointerTableEntry)));
 
       StoreNoWriteBarrier(MachineRepresentation::kWord64, table, table_offset,
                           pointer);

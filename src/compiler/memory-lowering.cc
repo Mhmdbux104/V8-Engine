@@ -333,7 +333,8 @@ Node* MemoryLowering::DecodeExternalPointer(Node* node) {
   // TODO(saelo) left shift by two instead?
   Node* index = __ Word32Sar(node_copy, __ Int32Constant(1));
   // TODO(saelo) bounds check if table is not caged
-  Node* offset = __ Int32Mul(index, __ Int32Constant(8));
+  Node* offset =
+      __ Int32Mul(index, __ Int32Constant(sizeof(ExternalPointerTableEntry)));
   Node* decoded_ptr = __ Load(MachineType::Pointer(), table, offset);
   return decoded_ptr;
 #else

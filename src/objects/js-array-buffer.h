@@ -31,6 +31,7 @@ class JSArrayBuffer
 #endif
 
   inline void allocate_external_pointer_entries(Isolate* isolate);
+  inline void MarkExternalPointerTableEntry(Isolate* isolate);
 
   // [byte_length]: length in bytes
   DECL_PRIMITIVE_ACCESSORS(byte_length, size_t)
@@ -261,6 +262,7 @@ class JSTypedArray
   V8_EXPORT_PRIVATE Handle<JSArrayBuffer> GetBuffer();
 
   inline void allocate_external_pointer_entries(Isolate* isolate);
+  inline void MarkExternalPointerTableEntry(Isolate* isolate);
 
   // Use with care: returns raw pointer into heap.
   inline void* DataPtr();
@@ -343,6 +345,7 @@ class JSDataView
   inline void set_data_pointer(Isolate* isolate, void* value);
 
   inline void allocate_external_pointer_entries(Isolate* isolate);
+  inline void MarkExternalPointerTableEntry(Isolate* isolate);
 
   // Dispatched behavior.
   DECL_PRINTER(JSDataView)
