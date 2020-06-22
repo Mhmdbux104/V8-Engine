@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8fc3bc1e_3bf9b725",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-06-22T11:21:44Z",
+      "side": 1,
+      "message": "Please also link the ITS ticket here.",
+      "revId": "4c89f6d342e14112cd7272679f9c1ad4459598a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f56fa628_8873d18e",
+        "filename": "test/wasm-spec-tests/testcfg.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-06-22T11:21:44Z",
+      "side": 1,
+      "message": "Please also remove the comment.",
+      "revId": "4c89f6d342e14112cd7272679f9c1ad4459598a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
