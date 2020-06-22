@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43214f4f_8f0d87e9",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 4863,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-22T14:15:18Z",
+      "side": 1,
+      "message": "Maybe we should rename this source set now.",
+      "range": {
+        "startLine": 4863,
+        "startChar": 15,
+        "endLine": 4863,
+        "endChar": 33
+      },
+      "revId": "15ce25832104941dcc46d2389835f5b52a193b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a740a7b2_085eae80",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-22T14:15:18Z",
+      "side": 1,
+      "message": "Is it even possible now to use the interpreter together with lazy compilation? Is this something we want to support? If not, maybe we could add a TODO to remove it in a separate CL.",
+      "revId": "15ce25832104941dcc46d2389835f5b52a193b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
