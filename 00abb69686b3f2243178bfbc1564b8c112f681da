@@ -94,6 +94,30 @@
       "revId": "00abb69686b3f2243178bfbc1564b8c112f681da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5d6970f_a8954985",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-22T16:27:13Z",
+      "side": 1,
+      "message": "Definitely it\u0027s a purpose of the fast calls to serve for other embedders, e.g. Node.js. We might keep the conversion to BigInt here and change the types used in Blink (double instead of int64), but I\u0027ll have to chat with our Bindings team. I\u0027ll start an email discussion, so stay tuned.\n\nIn any case, as nicohartmann@ said, \"The type assigned in the typer, the MachineRepresentation (MachineType) assigned in simplified lowering, and the handling for this combination in RepresentationChanger need to fit to one another\", just a note to have in mind.",
+      "parentUuid": "a6163872_c04b8d41",
+      "range": {
+        "startLine": 1003,
+        "startChar": 19,
+        "endLine": 1003,
+        "endChar": 25
+      },
+      "revId": "00abb69686b3f2243178bfbc1564b8c112f681da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
