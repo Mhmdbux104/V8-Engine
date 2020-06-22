@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9aa0cdc9_c119a505",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-22T07:54:14Z",
+      "side": 1,
+      "message": "This is missing the \"Bug:\" prefix.",
+      "revId": "d6485aa42c43e85cfe1f46aeec45e5a20512b383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d9cfa03_b30b2e00",
+        "filename": "src/base/bounds.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-22T07:54:14Z",
+      "side": 1,
+      "message": "This method lives in src/base, so we shouldn\u0027t make any wasm-specific assumptions about the size of the used types. I just checked on godbolt, and invoking this method with uint32_t generates worse code than before: https://godbolt.org/z/rFqwoU\n\nTo avoid unnecessary overhead, I would propose to templatize this, similar to the surrounding methods:\n\n  template \u003ctypename T,\n            typename \u003d typename std::enable_if\u003cstd::is_unsigned\u003cT\u003e::value\u003e::type\u003e\n  inline constexpr bool IsInBounds(T index, T length, T max) {\n\nAlternatively (or maybe additionally), we could introduce IsInBounds32 and IsInBounds64 methods. They would basically be abbreviations for \"IsInBounds\u003cuint32_t\u003e\" or \"IsInBounds\u003cuint64_t\u003e\".",
+      "revId": "d6485aa42c43e85cfe1f46aeec45e5a20512b383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
