@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b474786c_ccf67520",
+        "filename": "src/heap/cppgc/object-allocator-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-22T08:43:26Z",
+      "side": 1,
+      "message": "Since we\n1) are anyway planning on having atomic ObjectStartBitmap,\n2) it has a release store in SetBit,\n3) SetBit() is called after the object header is constructed,\nI think we can try leveraging ObjectStartBitmap for concurrent unmarking. That will still require relaxed atomic construction of HeapObjectHeaders, but that is cheap.",
+      "revId": "2bc2322453d8e90b379c8a19fbb3c11115516a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
