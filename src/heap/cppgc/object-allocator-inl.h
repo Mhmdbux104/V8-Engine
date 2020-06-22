@@ -5,7 +5,7 @@
 #ifndef V8_HEAP_CPPGC_OBJECT_ALLOCATOR_INL_H_
 #define V8_HEAP_CPPGC_OBJECT_ALLOCATOR_INL_H_
 
-#include <new>
+#include <atomic>
 
 #include "src/base/logging.h"
 #include "src/heap/cppgc/heap-object-header-inl.h"
@@ -18,6 +18,33 @@
 
 namespace cppgc {
 namespace internal {
+
+inline HeapObjectHeader* ConstructObjectHeaderInNewLab(
+    NormalPageSpace::LinearAllocationBuffer& lab,  // NOLINT(runtime/references)
+    GCInfoIndex gcinfo, size_t size) {
+  static_assert(__atomic_always_lock_free(sizeof(HeapObjectHeader), nullptr),
+                "HeapObjectHeader must stay lock free. Change after C++17");
+
+  const auto as_atomic = [](Address addr) {
+    return reinterpret_cast<std::atomic<HeapObjectHeader>*>(addr);
+  };
+
+  Address raw = lab.Allocate(size);
+  if (lab.size()) {
+    // First, construct freelist object header located after the new object.
+    DCHECK_LE(sizeof(HeapObjectHeader), lab.size());
+    as_atomic(lab.start())
+        ->store(HeapObjectHeader(lab.size(), kFreeListGCInfoIndex),
+                std::memory_order_relaxed);
+  }
+
+  // Then, construct object header for the new object.
+  as_atomic(raw)->store(HeapObjectHeader(size, gcinfo),
+                        std::memory_order_release);
+  SET_MEMORY_ACCESIBLE(static_cast<Address>(raw) + sizeof(HeapObjectHeader),
+                       size - sizeof(HeapObjectHeader));
+  return reinterpret_cast<HeapObjectHeader*>(raw);
+}
 
 void* ObjectAllocator::AllocateObject(size_t size, GCInfoIndex gcinfo) {
   DCHECK(is_allocation_allowed());
@@ -60,10 +87,7 @@ void* ObjectAllocator::AllocateObjectOnSpace(NormalPageSpace* space,
     return OutOfLineAllocate(space, size, gcinfo);
   }
 
-  void* raw = current_lab.Allocate(size);
-  SET_MEMORY_ACCESIBLE(raw, size);
-  auto* header = new (raw) HeapObjectHeader(size, gcinfo);
-
+  auto* header = ConstructObjectHeaderInNewLab(current_lab, gcinfo, size);
   NormalPage::From(BasePage::FromPayload(header))
       ->object_start_bitmap()
       .SetBit(reinterpret_cast<ConstAddress>(header));
