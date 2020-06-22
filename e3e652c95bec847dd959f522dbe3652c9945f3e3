@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5393b97e_9f60b3d5",
+        "filename": "src/objects/transitions.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-22T12:32:17Z",
+      "side": 1,
+      "message": "new_nof is set here but also used outside of this scope, when the array does not have the slack. If we move the declaration here, we would need to update it outside as well.",
+      "parentUuid": "f8cf3461_cb8908fb",
+      "revId": "e3e652c95bec847dd959f522dbe3652c9945f3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0930a3e_d82ab4f3",
         "filename": "src/objects/transitions.cc",
         "patchSetId": 6
@@ -112,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "7cc119c8_b163e759",
+        "filename": "src/objects/transitions.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-22T12:32:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2255c6a3_61e0bf86",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 44
+      },
+      "revId": "e3e652c95bec847dd959f522dbe3652c9945f3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a9f41e4_47be0baa",
         "filename": "src/objects/transitions.cc",
         "patchSetId": 6
@@ -149,6 +191,24 @@
       "revId": "e3e652c95bec847dd959f522dbe3652c9945f3e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d779715_d466d488",
+        "filename": "src/objects/transitions.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-22T12:32:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "771f2c10_dd832d04",
+      "revId": "e3e652c95bec847dd959f522dbe3652c9945f3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -196,6 +256,30 @@
       "revId": "e3e652c95bec847dd959f522dbe3652c9945f3e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1936b0fb_d22fc9c1",
+        "filename": "src/objects/transitions.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-22T12:32:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "37a05a8c_dbcd3939",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 11
+      },
+      "revId": "e3e652c95bec847dd959f522dbe3652c9945f3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
