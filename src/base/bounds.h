@@ -27,7 +27,8 @@ inline constexpr bool IsInRange(T value, U lower_limit, U higher_limit) {
 
 // Checks if [index, index+length) is in range [0, max). Note that this check
 // works even if {index+length} would wrap around.
-inline constexpr bool IsInBounds(size_t index, size_t length, size_t max) {
+inline constexpr bool IsInBounds(uint64_t index, uint64_t length,
+                                 uint64_t max) {
   return length <= max && index <= (max - length);
 }
 
