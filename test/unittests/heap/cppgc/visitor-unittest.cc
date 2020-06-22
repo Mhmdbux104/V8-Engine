@@ -103,7 +103,7 @@ TEST_F(TraceTraitTest, TraceGCedMixinThroughTraceDescriptor) {
 
 namespace {
 
-class DispatchingVisitor final : public VisitorBase {
+class DispatchingVisitor final : public testing::BasicVisitor {
  public:
   DispatchingVisitor(const void* object, const void* payload)
       : object_(object), payload_(payload) {}
@@ -174,7 +174,7 @@ TEST_F(VisitorTest, DispatchTraceWeakGCedMixin) {
 
 namespace {
 
-class WeakCallbackVisitor final : public VisitorBase {
+class WeakCallbackVisitor final : public testing::BasicVisitor {
  public:
   void RegisterWeakCallback(WeakCallback callback, const void* param) final {
     LivenessBroker broker = LivenessBrokerFactory::Create();
