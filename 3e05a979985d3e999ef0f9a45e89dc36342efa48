@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "4cdad314_6db34fd2",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1823,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-22T10:10:41Z",
+      "side": 1,
+      "message": "while it was not yet killed",
+      "range": {
+        "startLine": 1822,
+        "startChar": 57,
+        "endLine": 1823,
+        "endChar": 29
+      },
+      "revId": "3e05a979985d3e999ef0f9a45e89dc36342efa48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03e39851_5b928448",
         "filename": "src/objects/bigint.cc",
         "patchSetId": 2
