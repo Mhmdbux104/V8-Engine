@@ -18,7 +18,7 @@ namespace internal {
 
 class HeapBase;
 class HeapObjectHeader;
-class MutatorThreadMarkingVisitor;
+class MarkingVisitor;
 
 // Marking algorithm. Example for a valid call sequence creating the marking
 // phase:
@@ -118,14 +118,11 @@ class V8_EXPORT_PRIVATE Marker {
 
   void ClearAllWorklistsForTesting();
 
-  MutatorThreadMarkingVisitor* GetMarkingVisitorForTesting() {
+  MarkingVisitor* GetMarkingVisitorForTesting() {
     return marking_visitor_.get();
   }
 
  protected:
-  virtual std::unique_ptr<MutatorThreadMarkingVisitor>
-  CreateMutatorThreadMarkingVisitor();
-
   void VisitRoots();
 
   void FlushNotFullyConstructedObjects();
@@ -134,7 +131,7 @@ class V8_EXPORT_PRIVATE Marker {
   HeapBase& heap_;
   MarkingConfig config_ = MarkingConfig::Default();
 
-  std::unique_ptr<MutatorThreadMarkingVisitor> marking_visitor_;
+  std::unique_ptr<MarkingVisitor> marking_visitor_;
 
   MarkingWorklist marking_worklist_;
   NotFullyConstructedWorklist not_fully_constructed_worklist_;

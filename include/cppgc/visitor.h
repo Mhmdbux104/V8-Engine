@@ -19,7 +19,8 @@ namespace internal {
 template <typename T, typename WeaknessPolicy, typename LocationPolicy,
           typename CheckingPolicy>
 class BasicPersistent;
-class VisitorBase;
+class ConservativeTracingVisitor;
+class VisitorFactory;
 }  // namespace internal
 
 using WeakCallback = void (*)(const LivenessBroker&, const void*);
@@ -43,6 +44,14 @@ using WeakCallback = void (*)(const LivenessBroker&, const void*);
  */
 class Visitor {
  public:
+  class Key {
+   private:
+    Key() = default;
+    friend class internal::VisitorFactory;
+  };
+
+  explicit Visitor(Key) {}
+
   /**
    * Trace method for Member.
    *
@@ -124,7 +133,6 @@ class Visitor {
   virtual void VisitWeakRoot(const void* self, TraceDescriptor, WeakCallback,
                              const void* weak_root) {}
 
- private:
   template <typename T, void (T::*method)(const LivenessBroker&)>
   static void WeakCallbackMethodDelegate(const LivenessBroker& info,
                                          const void* self) {
@@ -143,8 +151,6 @@ class Visitor {
       weak->ClearFromGC();
     }
   }
-
-  Visitor() = default;
 
   template <typename Persistent,
             std::enable_if_t<Persistent::IsStrongPersistent::value>* = nullptr>
@@ -190,10 +196,11 @@ class Visitor {
   V8_EXPORT void CheckObjectNotInConstruction(const void* address);
 #endif  // V8_ENABLE_CHECKS
 
-  friend class internal::VisitorBase;
+ private:
   template <typename T, typename WeaknessPolicy, typename LocationPolicy,
             typename CheckingPolicy>
   friend class internal::BasicPersistent;
+  friend class internal::ConservativeTracingVisitor;
 };
 
 }  // namespace cppgc
