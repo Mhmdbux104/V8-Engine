@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d06fab6_c8a15b1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-22T13:12:28Z",
+      "side": 1,
+      "message": "nit: On V8 master branch, let\u0027s try to be a bit more descriptive. E.g. by always including a hash tag:\n\n[MB][Testing] Migrate remaining bots to builder/tester format",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "fef5f48733be3af273895489db0b0c48ee48f414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
