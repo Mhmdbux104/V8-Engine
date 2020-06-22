@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4e0f625_f6694f62",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-22T08:23:07Z",
+      "side": 1,
+      "message": "Note: these are now public and not undef\u0027d.",
+      "revId": "5e247be14adfb9eface74e222310d9958d926e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "976a48b6_63f61291",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-22T08:23:07Z",
+      "side": 1,
+      "message": "JSOperatorProperties? Something else?",
+      "revId": "5e247be14adfb9eface74e222310d9958d926e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "516001f3_c2f28a28",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-22T08:23:07Z",
+      "side": 1,
+      "message": "Drive-by: Makes the predicate more robust for macro list changes.",
+      "revId": "5e247be14adfb9eface74e222310d9958d926e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
