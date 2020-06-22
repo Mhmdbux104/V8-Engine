@@ -1852,7 +1852,7 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
       DynamicCheckMapsParametersOf(node->op());
   Node* value = node->InputAt(0);
 
-  FeedbackSource const& feedback = p.feedback();
+  FeedbackSource const& feedback = p.feedback_for_map_check();
   Node* vector = __ HeapConstant(feedback.vector);
   Node* feedback_slot = __ LoadField(
       AccessBuilder::ForFeedbackVectorSlot(feedback.index()), vector);
@@ -1924,7 +1924,11 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
           __ Int32Add(index, __ Int32Constant(1)));
 
       // TODO(gsathya): Should this be a weak reference check too?
-      __ Branch(__ TaggedEqual(maybe_handler, handler), &done, &continue_loop);
+      Node* handler_check = __ TaggedEqual(maybe_handler, handler);
+      __ DeoptimizeIfNot(DeoptimizeReason::kTransitionedToMegamorphicIC,
+                         FeedbackSource(), handler_check, frame_state,
+                         IsSafetyCheck::kCriticalSafetyCheck);
+      __ Goto(&done);
 
       __ Bind(&continue_loop);
       index = __ Int32Add(index, __ Int32Constant(kEntrySize));

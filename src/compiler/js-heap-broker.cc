@@ -4707,6 +4707,10 @@ std::pair<NamedAccessFeedback::FeedbackKind, int> GetMinimorphicHandler(
   std::vector<MapAndHandler> maps_and_handlers;
   nexus.ExtractMapsAndHandlers(&maps_and_handlers);
 
+  if (nexus.ic_state() == InlineCacheState::MONOMORPHIC) {
+    return std::pair<NamedAccessFeedback::FeedbackKind, int>(kind, -1);
+  }
+
   int initial_handler = -1;
   for (MapAndHandler map_and_handler : maps_and_handlers) {
     auto handler = map_and_handler.second;
