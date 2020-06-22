@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "81a5b940_60f0b601",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-22T08:59:37Z",
+      "side": 1,
+      "message": "EmbedderHeapTracer will not exist in long-term and V8 can use whatever signal it needs.\n\nThe biggest issue with unmark-at-incremental-start is probably that V8 (for now) would immediately start marking and we would need to cache all V8-\u003eBlink references without being able to process them until Unmark() is done. \n\nAll proposed concurrent solutions have in common that they are prone to this buffering. (I can see that we can split the heap into two parts: ready-to-mark and not-yet-unmarked and already start marking on some parts, this seems too complicated though.)",
+      "parentUuid": "7964562a_a627018f",
+      "range": {
+        "startLine": 91,
+        "startChar": 14,
+        "endLine": 91,
+        "endChar": 19
+      },
+      "revId": "c83fd0fb6cb2005dfd822927215851c065535f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "447e82cb_fbe11f58",
         "filename": "src/heap/cppgc/unmarker.cc",
         "patchSetId": 1
