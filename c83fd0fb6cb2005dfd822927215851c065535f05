@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7964562a_a627018f",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-22T08:30:33Z",
+      "side": 1,
+      "message": "The way I envisioned this is that unmarking will be called on IncrementalMarkingStart(). As soon as unmarking is finished, it will schedule the actual marking task on the main thread, which will prepare worklists, scan roots, etc..\nHaving another signal in EmbedderHeapTracer may also be possible, but shouldn\u0027t force the main thread to block when incremental marking is started.",
+      "parentUuid": "ffd7987a_9222cc07",
+      "range": {
+        "startLine": 91,
+        "startChar": 14,
+        "endLine": 91,
+        "endChar": 19
+      },
+      "revId": "c83fd0fb6cb2005dfd822927215851c065535f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "447e82cb_fbe11f58",
         "filename": "src/heap/cppgc/unmarker.cc",
         "patchSetId": 1
@@ -59,6 +83,30 @@
       "writtenOn": "2020-06-19T21:03:49Z",
       "side": 1,
       "message": "Can we use the GCInfo to check if a block is free or not?\nWrites to GCInfoIndex are already atomic release stores, we a concurrent unmarker could sync with the mutator thread by reading the GCInfoIndex from the HeapObjectHeader part of the freelist entry. That would also mean you can skip the snapshot.",
+      "range": {
+        "startLine": 116,
+        "startChar": 39,
+        "endLine": 116,
+        "endChar": 41
+      },
+      "revId": "c83fd0fb6cb2005dfd822927215851c065535f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e92bfb3b_0d371242",
+        "filename": "src/heap/cppgc/unmarker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-22T08:30:33Z",
+      "side": 1,
+      "message": "Writes on HoH construction are not atomic, i.e. we can\u0027t safely skip over labs.",
+      "parentUuid": "9e19bdc8_1717285e",
       "range": {
         "startLine": 116,
         "startChar": 39,
