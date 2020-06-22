@@ -112,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "53972440_00a54101",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3457,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-22T07:51:14Z",
+      "side": 1,
+      "message": "Ah, right, it\u0027s called by Worker::ExecuteInThread.\n\nIn this case this handles the unhandled promises in the worker\u0027s startup script (which is executed with ExecuteString), but not in the code executed in the onmessage handler. Is that confusing? Should those be taken into account too? Eg checking if there are unhandled promises when the worker stops (Worker::ExecuteInThread).",
+      "parentUuid": "794b4b53_c16361be",
+      "range": {
+        "startLine": 3457,
+        "startChar": 4,
+        "endLine": 3457,
+        "endChar": 45
+      },
+      "revId": "f8aeda11c0505304e4be3aa2ff2ef3dfaa4a455f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e23b953_a440be45",
         "filename": "src/d8/d8.cc",
         "patchSetId": 13
