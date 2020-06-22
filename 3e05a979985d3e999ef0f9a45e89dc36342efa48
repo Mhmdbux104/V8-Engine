@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03e39851_5b928448",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-22T08:51:19Z",
+      "side": 1,
+      "message": "alternative: \"simplify control flow\"",
+      "range": {
+        "startLine": 1128,
+        "startChar": 31,
+        "endLine": 1128,
+        "endChar": 57
+      },
+      "revId": "3e05a979985d3e999ef0f9a45e89dc36342efa48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a731780_74a53ac9",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10895,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-22T08:51:19Z",
+      "side": 1,
+      "message": "Alternative: \", because cyclic prototype chains would be invalid\"",
+      "range": {
+        "startLine": 10895,
+        "startChar": 18,
+        "endLine": 10895,
+        "endChar": 47
+      },
+      "revId": "3e05a979985d3e999ef0f9a45e89dc36342efa48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
