@@ -105,7 +105,7 @@ class V8_EXPORT_PRIVATE WasmInterpreter {
 
   // Computes the control transfers for the given bytecode. Used internally in
   // the interpreter, but exposed for testing.
-  static ControlTransferMap ComputeControlTransfersForTesting(
+  V8_EXPORT_PRIVATE static ControlTransferMap ComputeControlTransfersForTesting(
       Zone* zone, const WasmModule* module, const byte* start, const byte* end);
 
  private:
