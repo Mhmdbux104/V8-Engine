@@ -51,6 +51,24 @@
       "revId": "d6485aa42c43e85cfe1f46aeec45e5a20512b383",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a20d3aa_9fe8a104",
+        "filename": "src/base/bounds.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-22T08:33:51Z",
+      "side": 1,
+      "message": "I checked a handful of calls now, and most seem to use uint32_t or size_t, so they would benefit from a specialized implementation. So I think even if we move it, we might benefit from having both implementations (32 bit and 64 bit).\n\nI feel like since the other two methods in this header are already templatized, it would even be a nice cleanup to also do this for the IsInBounds method. Which downside do you see?",
+      "parentUuid": "698ebd4c_b1901424",
+      "revId": "d6485aa42c43e85cfe1f46aeec45e5a20512b383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
