@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "7f0422dd_f69e010f",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2207,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-22T06:25:51Z",
+      "side": 1,
+      "message": "Here we would set the flag to false even when the flag was true before the call to PromiseRejectCallback. Do you think it\u0027s worth caching the value?",
+      "revId": "f8aeda11c0505304e4be3aa2ff2ef3dfaa4a455f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2e891aa7_7d90a96d",
         "filename": "src/d8/d8.cc",
         "patchSetId": 13
@@ -71,6 +88,70 @@
     },
     {
       "key": {
+        "uuid": "794b4b53_c16361be",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3457,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-22T06:25:51Z",
+      "side": 1,
+      "message": "As far as I know, Shell::Initialize is used to initialize all isolates, not just the main-thread one.",
+      "parentUuid": "d255fd3a_40e5b072",
+      "range": {
+        "startLine": 3457,
+        "startChar": 4,
+        "endLine": 3457,
+        "endChar": 45
+      },
+      "revId": "f8aeda11c0505304e4be3aa2ff2ef3dfaa4a455f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e23b953_a440be45",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3459,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-22T06:25:51Z",
+      "side": 1,
+      "message": "Could you first get all values in local variables so that it is more clear for the user what the values are you are using here? You already do it with the {promise_isolate}, which is super helpful.",
+      "range": {
+        "startLine": 3459,
+        "startChar": 36,
+        "endLine": 3459,
+        "endChar": 47
+      },
+      "revId": "f8aeda11c0505304e4be3aa2ff2ef3dfaa4a455f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81df9382_ea93336c",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3462,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-22T06:25:51Z",
+      "side": 1,
+      "message": "Is it guaranteed that this code is not called concurrently?",
+      "revId": "f8aeda11c0505304e4be3aa2ff2ef3dfaa4a455f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1ab9ab04_5a1aaae0",
         "filename": "src/d8/d8.cc",
         "patchSetId": 13
@@ -111,6 +192,23 @@
         "endLine": 534,
         "endChar": 54
       },
+      "revId": "f8aeda11c0505304e4be3aa2ff2ef3dfaa4a455f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30053245_331d3029",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1451,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-22T06:25:51Z",
+      "side": 1,
+      "message": "As this flag is only used in d8, we could make it a d8-only flag, see https://cs.chromium.org/chromium/src/v8/src/d8/d8.cc?l\u003d3025\u0026rcl\u003d53beceea4b1b0ab459cdb32779a46386b90f3aaa",
       "revId": "f8aeda11c0505304e4be3aa2ff2ef3dfaa4a455f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
