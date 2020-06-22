@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e22a4b9_100ad821",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-22T16:07:11Z",
+      "side": 1,
+      "message": "This was the GC suspect.",
+      "revId": "85c42a6c534d230d6401f0550f36fd6a22ccbd59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47ffda16_aa341e12",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-22T16:07:11Z",
+      "side": 1,
+      "message": "This was the GC suspect.",
+      "range": {
+        "startLine": 59,
+        "startChar": 52,
+        "endLine": 59,
+        "endChar": 76
+      },
+      "revId": "85c42a6c534d230d6401f0550f36fd6a22ccbd59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18762c81_2cc4cc59",
+        "filename": "tools/gcmole/gcmole-test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-22T16:07:11Z",
+      "side": 1,
+      "message": "Here the parameter JSObject is a raw pointer, so this *should* actually cause a warning.",
+      "range": {
+        "startLine": 192,
+        "startChar": 5,
+        "endLine": 192,
+        "endChar": 11
+      },
+      "revId": "85c42a6c534d230d6401f0550f36fd6a22ccbd59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea9df142_8d61b458",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-22T16:07:11Z",
+      "side": 1,
+      "message": "Without this flag we get too much noise for the whole codebase.",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 25
+      },
+      "revId": "85c42a6c534d230d6401f0550f36fd6a22ccbd59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4547e8d7_e717c9ae",
+        "filename": "tools/gcmole/ignored_files",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-22T16:07:11Z",
+      "side": 1,
+      "message": "We had the following warning, which I was unable to fix even with the verbose logging:\n\n    src/execution/isolate.cc:1823:32: warning: Possibly dead variable.\n            js_frame-\u003eSetException(exception);\n                                   ^",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 24
+      },
+      "revId": "85c42a6c534d230d6401f0550f36fd6a22ccbd59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
