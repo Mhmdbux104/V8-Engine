@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "87f0f356_a6fa4ec6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-06-22T16:38:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9aa0cdc9_c119a505",
+      "revId": "d6485aa42c43e85cfe1f46aeec45e5a20512b383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d9cfa03_b30b2e00",
         "filename": "src/base/bounds.h",
         "patchSetId": 3
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I checked a handful of calls now, and most seem to use uint32_t or size_t, so they would benefit from a specialized implementation. So I think even if we move it, we might benefit from having both implementations (32 bit and 64 bit).\n\nI feel like since the other two methods in this header are already templatized, it would even be a nice cleanup to also do this for the IsInBounds method. Which downside do you see?",
       "parentUuid": "698ebd4c_b1901424",
+      "revId": "d6485aa42c43e85cfe1f46aeec45e5a20512b383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fc508ae_a2d8dc66",
+        "filename": "src/base/bounds.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-06-22T16:38:54Z",
+      "side": 1,
+      "message": "Oh sorry, I wasn\u0027t clear I meant in addition to templatizing, and not in place of, i.e. templatize them as well as move them - but looking at the tests this morning it feels like unnecessary churn so okay with keeping the methods where they are.",
+      "parentUuid": "1a20d3aa_9fe8a104",
       "revId": "d6485aa42c43e85cfe1f46aeec45e5a20512b383",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
