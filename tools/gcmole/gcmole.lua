@@ -42,7 +42,7 @@ local FLAGS = {
 
    -- Perform dead variable analysis (generates many false positives).
    -- TODO add some sort of whiteliste to filter out false positives.
-   dead_vars = false;
+   dead_vars = true;
 
    -- Enable verbose tracing from the plugin itself.
    verbose_trace = false;
