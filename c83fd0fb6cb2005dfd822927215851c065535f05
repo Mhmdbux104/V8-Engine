@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "378de6f3_55571566",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-22T09:47:17Z",
+      "side": 1,
+      "message": "As was discussed offline, will try epoch based solution on Blink.",
+      "parentUuid": "572c8b15_af482e5b",
+      "range": {
+        "startLine": 91,
+        "startChar": 14,
+        "endLine": 91,
+        "endChar": 19
+      },
+      "revId": "c83fd0fb6cb2005dfd822927215851c065535f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "447e82cb_fbe11f58",
         "filename": "src/heap/cppgc/unmarker.cc",
         "patchSetId": 1
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "If the writes are not atomic now, they will need to be atomic later for concurrent marking.\nWrites to the half word of GCInfoIndex and InConstruction bit use acquire-release atomics and serve as synchronization between the threads.\nThat\u0027s how it is currently implemented in Blink and I believe it will remain the same for cppgc.",
       "parentUuid": "e92bfb3b_0d371242",
+      "range": {
+        "startLine": 116,
+        "startChar": 39,
+        "endLine": 116,
+        "endChar": 41
+      },
+      "revId": "c83fd0fb6cb2005dfd822927215851c065535f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f081c74_59461da9",
+        "filename": "src/heap/cppgc/unmarker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-22T09:47:17Z",
+      "side": 1,
+      "message": "In Blink writes on HoH construction are not atomic either (and shouldn\u0027t be). Only IsConstructionBit is a release write, which happens after HoH construction.\n\nEven if all writes were atomic, this wouldn\u0027t solve the problem with LABs, over which we cannot safely iterate. This CL https://chromium-review.googlesource.com/c/v8/v8/+/2255462 solves this problem by filling LABS with free list entries.",
+      "parentUuid": "c6cc8de9_ffcc301a",
       "range": {
         "startLine": 116,
         "startChar": 39,
