@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "572c8b15_af482e5b",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-22T09:02:31Z",
+      "side": 1,
+      "message": "That could be a problematic:\n1) What happens if you don\u0027t get tasks? You essentially need incremental tasks for unmarking.\n2) The IncrementalMarkingStart signal heuristics assume that is when Oilpan start marking. Your suggestion delays that (possibly by an unknown amount). At the least the heuristics will need to change to account for unmarking (and I\u0027m not sure if that will be enough).",
+      "parentUuid": "7964562a_a627018f",
+      "range": {
+        "startLine": 91,
+        "startChar": 14,
+        "endLine": 91,
+        "endChar": 19
+      },
+      "revId": "c83fd0fb6cb2005dfd822927215851c065535f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "447e82cb_fbe11f58",
         "filename": "src/heap/cppgc/unmarker.cc",
         "patchSetId": 1
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "Writes on HoH construction are not atomic, i.e. we can\u0027t safely skip over labs.",
       "parentUuid": "9e19bdc8_1717285e",
+      "range": {
+        "startLine": 116,
+        "startChar": 39,
+        "endLine": 116,
+        "endChar": 41
+      },
+      "revId": "c83fd0fb6cb2005dfd822927215851c065535f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6cc8de9_ffcc301a",
+        "filename": "src/heap/cppgc/unmarker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-06-22T09:02:31Z",
+      "side": 1,
+      "message": "If the writes are not atomic now, they will need to be atomic later for concurrent marking.\nWrites to the half word of GCInfoIndex and InConstruction bit use acquire-release atomics and serve as synchronization between the threads.\nThat\u0027s how it is currently implemented in Blink and I believe it will remain the same for cppgc.",
+      "parentUuid": "e92bfb3b_0d371242",
       "range": {
         "startLine": 116,
         "startChar": 39,
