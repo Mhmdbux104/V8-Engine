@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9442bf33_e7ed0d82",
+        "filename": "src/base/bounds.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-06-22T04:52:17Z",
+      "side": 1,
+      "message": "Another option is to be more stringent about checking when assigning max_memory_size, or other maximums on 32-bit platforms, (for example here: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/wasm/compilation-environment.h;l\u003d73), but I think given that we may soon want to experiment prototyping with wasm64, this makes more sense to me. Let me know if you\u0027d prefer something else instead.",
+      "revId": "86a3f0d2be584a9be8071d34eccb57f35da94b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
