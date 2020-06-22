@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "591785c5_1c1ddf00",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-22T08:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cefba31_df0ef770",
+      "range": {
+        "startLine": 193,
+        "startChar": 37,
+        "endLine": 193,
+        "endChar": 50
+      },
+      "revId": "238192ff513a69bd039b351d59331ef12cb35673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c0db885_8ab6a982",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1192235f_7e9e0820",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-22T08:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c0db885_8ab6a982",
+      "range": {
+        "startLine": 190,
+        "startChar": 33,
+        "endLine": 190,
+        "endChar": 56
+      },
+      "revId": "238192ff513a69bd039b351d59331ef12cb35673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f74d5180_470400c7",
         "filename": "test/common/wasm/wasm-macro-gen.h",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "238192ff513a69bd039b351d59331ef12cb35673",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74d4412a_fc1fa5b3",
+        "filename": "test/common/wasm/wasm-macro-gen.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-22T08:51:14Z",
+      "side": 1,
+      "message": "This is coming in a later CL where I introduce the heaptype immediate.",
+      "parentUuid": "f74d5180_470400c7",
+      "range": {
+        "startLine": 442,
+        "startChar": 0,
+        "endLine": 442,
+        "endChar": 32
+      },
+      "revId": "238192ff513a69bd039b351d59331ef12cb35673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
