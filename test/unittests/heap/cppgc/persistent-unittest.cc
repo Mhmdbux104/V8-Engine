@@ -45,7 +45,7 @@ using LocalizedPersistent =
                               internal::KeepLocationPolicy,
                               internal::DefaultCheckingPolicy>;
 
-class RootVisitor final : public VisitorBase {
+class RootVisitor final : public testing::BasicVisitor {
  public:
   RootVisitor() = default;
 

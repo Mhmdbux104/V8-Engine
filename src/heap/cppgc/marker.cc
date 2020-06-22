@@ -98,7 +98,10 @@ bool DrainWorklistWithDeadline(v8::base::TimeTicks deadline, Worklist* worklist,
 constexpr int Marker::kMutatorThreadId;
 
 Marker::Marker(HeapBase& heap)
-    : heap_(heap), marking_visitor_(CreateMutatorThreadMarkingVisitor()) {}
+    : heap_(heap),
+      marking_visitor_(
+          static_cast<MarkingVisitor*>(new MutatorThreadMarkingVisitor(this))) {
+}
 
 Marker::~Marker() {
   // The fixed point iteration may have found not-fully-constructed objects.
@@ -156,7 +159,7 @@ void Marker::FinishMarking(MarkingConfig config) {
 }
 
 void Marker::ProcessWeakness() {
-  heap().GetWeakPersistentRegion().Trace(marking_visitor_.get());
+  heap().GetWeakPersistentRegion().Trace(&marking_visitor_->visitor());
 
   // Call weak callbacks on objects that may now be pointing to dead objects.
   WeakCallbackItem item;
@@ -174,22 +177,17 @@ void Marker::VisitRoots() {
   // ObjectStartBitmap handling without considering LABs.
   heap().object_allocator().ResetLinearAllocationBuffers();
 
-  heap().GetStrongPersistentRegion().Trace(marking_visitor_.get());
+  heap().GetStrongPersistentRegion().Trace(&marking_visitor_->visitor());
   if (config_.stack_state != MarkingConfig::StackState::kNoHeapPointers) {
-    heap().stack()->IteratePointers(marking_visitor_.get());
+    heap().stack()->IteratePointers(&marking_visitor_->stack_visitor());
   }
   if (config_.collection_type == MarkingConfig::CollectionType::kMinor) {
     VisitRememberedSlots(heap(), marking_visitor_.get());
   }
 }
 
-std::unique_ptr<MutatorThreadMarkingVisitor>
-Marker::CreateMutatorThreadMarkingVisitor() {
-  return std::make_unique<MutatorThreadMarkingVisitor>(this);
-}
-
 bool Marker::AdvanceMarkingWithDeadline(v8::base::TimeDelta duration) {
-  MutatorThreadMarkingVisitor* visitor = marking_visitor_.get();
+  MarkingVisitor* visitor = marking_visitor_.get();
   v8::base::TimeTicks deadline = v8::base::TimeTicks::Now() + duration;
 
   do {
@@ -211,7 +209,7 @@ bool Marker::AdvanceMarkingWithDeadline(v8::base::TimeDelta duration) {
               const HeapObjectHeader& header =
                   HeapObjectHeader::FromPayload(item.base_object_payload);
               DCHECK(!MutatorThreadMarkingVisitor::IsInConstruction(header));
-              item.callback(visitor, item.base_object_payload);
+              item.callback(&visitor->visitor(), item.base_object_payload);
               visitor->AccountMarkedBytes(header);
             },
             kMutatorThreadId))
@@ -224,7 +222,7 @@ bool Marker::AdvanceMarkingWithDeadline(v8::base::TimeDelta duration) {
               DCHECK(!MutatorThreadMarkingVisitor::IsInConstruction(*header));
               const GCInfo& gcinfo =
                   GlobalGCInfoTable::GCInfoFromIndex(header->GetGCInfoIndex());
-              gcinfo.trace(visitor, header->Payload());
+              gcinfo.trace(&visitor->visitor(), header->Payload());
               visitor->AccountMarkedBytes(*header);
             },
             kMutatorThreadId))
@@ -248,7 +246,8 @@ void Marker::MarkNotFullyConstructedObjects() {
   NotFullyConstructedWorklist::View view(&not_fully_constructed_worklist_,
                                          kMutatorThreadId);
   while (view.Pop(&item)) {
-    marking_visitor_->TraceConservativelyIfNeeded(item);
+    marking_visitor_->conservative_tracing_visitor()
+        .TraceConservativelyIfNeeded(item);
   }
 }
 
