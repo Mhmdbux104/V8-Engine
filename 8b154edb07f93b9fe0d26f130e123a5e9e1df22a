@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe181d78_79ffb26f",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-23T14:39:23Z",
+      "side": 1,
+      "message": "Let\u0027s add a `DCHECK_EQ(kSimd128Precision, precision)` to this block, for documentation purposes, and to make it fail loudly if anyone ever needs to introduce another precision value.",
+      "range": {
+        "startLine": 355,
+        "startChar": 9,
+        "endLine": 355,
+        "endChar": 10
+      },
+      "revId": "8b154edb07f93b9fe0d26f130e123a5e9e1df22a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
