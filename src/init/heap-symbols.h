@@ -346,6 +346,7 @@
   V(_, home_object_symbol)                            \
   V(_, interpreter_trampoline_symbol)                 \
   V(_, megamorphic_symbol)                            \
+  V(_, polymorphic_symbol)                            \
   V(_, native_context_index_symbol)                   \
   V(_, nonextensible_symbol)                          \
   V(_, not_mapped_symbol)                             \

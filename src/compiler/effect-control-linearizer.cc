@@ -1885,16 +1885,13 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
 
   __ Bind(&maybe_poly);
   {
-    Node* poly_check = BuildIsStrong(feedback_slot);
-    __ DeoptimizeIfNot(DeoptimizeReason::kWrongICState, FeedbackSource(),
-                       poly_check, frame_state,
-                       IsSafetyCheck::kCriticalSafetyCheck);
-    Node* feedback_slot_map =
-        __ LoadField(AccessBuilder::ForMap(), feedback_slot);
-    Node* is_weak_fixed_array_check =
-        __ TaggedEqual(feedback_slot_map, __ WeakFixedArrayMapConstant());
+    Node* poly_marker = __ LoadField(
+        AccessBuilder::ForFeedbackVectorSlot(feedback.index() + 1), vector);
+    Node* poly_check = __ TaggedEqual(
+        poly_marker,
+        __ HeapConstant(FeedbackVector::PolymorphicSentinel(isolate())));
     __ DeoptimizeIfNot(DeoptimizeReason::kTransitionedToMegamorphicIC,
-                       FeedbackSource(), is_weak_fixed_array_check, frame_state,
+                       FeedbackSource(), poly_check, frame_state,
                        IsSafetyCheck::kCriticalSafetyCheck);
 
     int kEntrySize = 2;
