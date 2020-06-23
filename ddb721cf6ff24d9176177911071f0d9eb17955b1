@@ -50,6 +50,24 @@
       "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfc67230_3a388c7f",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-23T16:18:26Z",
+      "side": 1,
+      "message": "Each node is potentially in two data structures: the FIFO waiters\u0027 queue (now a linked list) and the timeout queue (now a sorted linked list; a more efficient implementation would be a priority queue).\n\nWhen the node becomes \"actual\" (which can happen in two ways, either via Notify or via a timeout), it has to be removed from the \"other\" data structure. I guess that\u0027s the reason why we have both as linked lists, since it\u0027s easy to remove a node once you have a pointer to it.\n\nIn addition, both data structures need to support iterating the \"first\" nodes (waiters\u0027 queue: FIFO, timeout queue: the lowest timeouts).\n\nIf we used std::linked_list, insert() could give us an iterator which doesn\u0027t get invalidated and which we can store somewhere, and we could use it later for removing the node. But std::priority_queue doesn\u0027t hand out iterators afaics.\n\n-\u003e The FIFO queue could be std::queue I guess, but idk what container the timeout queue could be (so that we could still remove from the middle).",
+      "parentUuid": "e4aae392_cf027fbe",
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
