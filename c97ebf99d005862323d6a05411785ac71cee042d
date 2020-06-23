@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "df7ce407_044cbc40",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5275,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-23T12:14:10Z",
+      "side": 1,
+      "message": "It\u0027s not the only place where we have this duplication of logic. We\u0027ll improve it later.",
+      "parentUuid": "5b22e273_4f7e1ba0",
+      "revId": "c97ebf99d005862323d6a05411785ac71cee042d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d18b354d_35b18391",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "95c9f927_d47e0a52",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-23T12:14:10Z",
+      "side": 1,
+      "message": "Disappeared by rebasing.",
+      "parentUuid": "d18b354d_35b18391",
+      "revId": "c97ebf99d005862323d6a05411785ac71cee042d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "669c70e2_1ddefe98",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2020-06-19T16:49:58Z",
       "side": 1,
       "message": "This will be replaced with HeapTypeImmediate when it lands.",
+      "revId": "c97ebf99d005862323d6a05411785ac71cee042d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5eacfd9_c0971115",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-23T12:14:10Z",
+      "side": 1,
+      "message": "I\u0027m counting on it! :-)",
+      "parentUuid": "669c70e2_1ddefe98",
       "revId": "c97ebf99d005862323d6a05411785ac71cee042d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
