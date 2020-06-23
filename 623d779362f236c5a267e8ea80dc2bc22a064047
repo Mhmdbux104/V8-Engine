@@ -22,6 +22,30 @@
       "revId": "623d779362f236c5a267e8ea80dc2bc22a064047",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9089c41_cea194e1",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4423,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-23T14:56:24Z",
+      "side": 1,
+      "message": "The condition in lines 4415/4416 makes it hard to shorten the for-loop by exactly one (meaningful) iteration...\n\nWould it help to rename \"loop\" (to \"found_map_to_loop_with\"?), or to add more comments? I\u0027ve tried to describe the logic, but am happy to expand or rephrase to make it clearer.",
+      "parentUuid": "af958043_739489aa",
+      "range": {
+        "startLine": 4420,
+        "startChar": 8,
+        "endLine": 4423,
+        "endChar": 9
+      },
+      "revId": "623d779362f236c5a267e8ea80dc2bc22a064047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
