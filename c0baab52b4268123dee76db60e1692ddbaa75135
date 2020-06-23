@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e051ea6_e8f0d86c",
+        "filename": "tools/indicium/trace-file-reader.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-06-23T09:40:24Z",
+      "side": 1,
+      "message": "Maybe we rename this to log-file-reader to avoid confusion? \nTrace files are from chrome (or v8 with the tracing system) which is quite different (for now at least) from v8.log.",
+      "revId": "c0baab52b4268123dee76db60e1692ddbaa75135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
