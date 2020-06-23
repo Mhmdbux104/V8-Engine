@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9753dffb_cc5c1339",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-23T15:24:35Z",
+      "side": 1,
+      "message": "Could you create this task already in the constructor of {FutexWaitListNode}? Otherwise you access the isolate here, in the constructor of the {CancelableTask}.",
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9693089_9c571243",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-23T15:24:35Z",
+      "side": 1,
+      "message": "Would it be better to just extract this \"loop\" into a separate function?",
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4aae392_cf027fbe",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-23T15:24:35Z",
+      "side": 1,
+      "message": "Is there a reason why we don\u0027t use standard library containers like std::set here instead of custom implemented data structures?",
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
