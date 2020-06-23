@@ -324,15 +324,15 @@ void JSGenericLowering::LowerJSGetIterator(Node* node) {
   // instead of 2 calls resulting from the generic lowering of the LoadNamed
   // and Call operators.
 
-  GetIteratorParameters const& p = GetIteratorParametersOf(node->op());
+  JSGetIteratorNode n(node);
+  GetIteratorParameters const& p = n.Parameters();
   Node* load_slot =
       jsgraph()->TaggedIndexConstant(p.loadFeedback().slot.ToInt());
   Node* call_slot =
       jsgraph()->TaggedIndexConstant(p.callFeedback().slot.ToInt());
-  Node* feedback = jsgraph()->HeapConstant(p.callFeedback().vector);
+  STATIC_ASSERT(n.FeedbackVectorIndex() == 1);
   node->InsertInput(zone(), 1, load_slot);
   node->InsertInput(zone(), 2, call_slot);
-  node->InsertInput(zone(), 3, feedback);
 
   ReplaceWithBuiltinCall(node, Builtins::kGetIteratorWithFeedback);
 }
