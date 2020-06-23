@@ -16,6 +16,24 @@
       "revId": "c0baab52b4268123dee76db60e1692ddbaa75135",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56ff637c_a2d981dc",
+        "filename": "tools/indicium/trace-file-reader.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1429549
+      },
+      "writtenOn": "2020-06-23T10:26:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e051ea6_e8f0d86c",
+      "revId": "c0baab52b4268123dee76db60e1692ddbaa75135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
