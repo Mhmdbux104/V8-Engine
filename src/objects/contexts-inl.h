@@ -27,10 +27,12 @@ namespace internal {
 OBJECT_CONSTRUCTORS_IMPL(ScriptContextTable, FixedArray)
 CAST_ACCESSOR(ScriptContextTable)
 
-int ScriptContextTable::used() const { return Smi::ToInt(get(kUsedSlotIndex)); }
+int ScriptContextTable::used() const {
+  return Smi::ToInt(synchronized_get(kUsedSlotIndex));
+}
 
 void ScriptContextTable::set_used(int used) {
-  set(kUsedSlotIndex, Smi::FromInt(used));
+  synchronized_set(kUsedSlotIndex, Smi::FromInt(used));
 }
 
 // static
