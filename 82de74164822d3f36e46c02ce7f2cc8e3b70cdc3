@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e816cc7_adb1a8e5",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2491,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-23T14:36:39Z",
+      "side": 0,
+      "message": "This was dead code, forgot to drop it earlier.",
+      "range": {
+        "startLine": 2491,
+        "startChar": 28,
+        "endLine": 2491,
+        "endChar": 41
+      },
+      "revId": "82de74164822d3f36e46c02ce7f2cc8e3b70cdc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a179d6f6_9ade5c05",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-23T14:36:39Z",
+      "side": 0,
+      "message": "presubmit insisted on moving this.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 28
+      },
+      "revId": "82de74164822d3f36e46c02ce7f2cc8e3b70cdc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
