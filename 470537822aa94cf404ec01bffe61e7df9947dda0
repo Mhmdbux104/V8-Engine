@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c657cc6c_d933b632",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4606,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-06-23T14:01:26Z",
+      "side": 1,
+      "message": "Nit: Could you also end this comment with a full stop, since you updated the one in vrintm?  Same for the vrintp comment.",
+      "revId": "470537822aa94cf404ec01bffe61e7df9947dda0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
