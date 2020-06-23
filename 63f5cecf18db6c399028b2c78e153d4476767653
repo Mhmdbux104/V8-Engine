@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "724eb23b_4b9f7aea",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2020-06-23T04:44:28Z",
+      "side": 0,
+      "message": "Did you move TODO #2 somewhere? That\u0027s still outstanding. If it\u0027s not moved somewhere, we need to keep that TODO somewhere appropriate.",
+      "range": {
+        "startLine": 357,
+        "startChar": 1,
+        "endLine": 358,
+        "endChar": 72
+      },
+      "revId": "63f5cecf18db6c399028b2c78e153d4476767653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
