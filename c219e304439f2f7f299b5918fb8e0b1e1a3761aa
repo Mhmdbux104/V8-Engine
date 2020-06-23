@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "661ad870_122aeec1",
+        "filename": "include/libplatform/libplatform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-23T12:09:12Z",
+      "side": 1,
+      "message": "Nit: maybe NotifyIsolateDisposal/Shutdown/Teardown?",
+      "range": {
+        "startLine": 90,
+        "startChar": 24,
+        "endLine": 90,
+        "endChar": 37
+      },
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79cd8e22_aa9348c0",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2915,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-23T12:09:12Z",
+      "side": 1,
+      "message": "Nit: since this condition is duplicated and is not obvious, how about wrapping it in a predicate like worker-\u003eIsShuttingDown/IsDeiniting",
+      "range": {
+        "startLine": 2915,
+        "startChar": 6,
+        "endLine": 2915,
+        "endChar": 43
+      },
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30f45310_11fa1d1e",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2975,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-23T12:09:12Z",
+      "side": 1,
+      "message": "I wonder if we need CallDepthScope to automatically perform microtask checkpoint here.",
+      "range": {
+        "startLine": 2975,
+        "startChar": 2,
+        "endLine": 2975,
+        "endChar": 35
+      },
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11dba250_17e75214",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2994,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-23T12:09:12Z",
+      "side": 1,
+      "message": "Let\u0027s check with Shu. I think this should be part of the task that invokes JS",
+      "range": {
+        "startLine": 2994,
+        "startChar": 6,
+        "endLine": 2994,
+        "endChar": 51
+      },
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8647722b_158606e6",
+        "filename": "src/libplatform/default-foreground-task-runner.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-23T12:09:12Z",
+      "side": 1,
+      "message": "Can this be private? Please add a description as it is not clear where these tasks move and why.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 55
+      },
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57d0fe02_5328c2f9",
+        "filename": "src/libplatform/default-foreground-task-runner.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-23T12:09:12Z",
+      "side": 1,
+      "message": "Nit: a struct would be easier to read.",
+      "range": {
+        "startLine": 99,
+        "startChar": 23,
+        "endLine": 99,
+        "endChar": 33
+      },
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
