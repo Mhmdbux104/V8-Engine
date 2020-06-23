@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "21f9d36d_7d58faf0",
+        "filename": "tools/gcmole/gcmole.lua",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-23T13:20:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "741d995d_28d598b9",
+      "range": {
+        "startLine": 43,
+        "startChar": 38,
+        "endLine": 43,
+        "endChar": 68
+      },
+      "revId": "5d8a13d1222faf1c5b6b686cb7418d906c5012af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0fb0979_19866740",
         "filename": "tools/gcmole/gcmole.lua",
         "patchSetId": 3
@@ -80,6 +104,30 @@
       "revId": "5d8a13d1222faf1c5b6b686cb7418d906c5012af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1ce5952_4d6a8f98",
+        "filename": "tools/gcmole/gcmole.lua",
+        "patchSetId": 3
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-23T13:20:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0fb0979_19866740",
+      "range": {
+        "startLine": 484,
+        "startChar": 82,
+        "endLine": 484,
+        "endChar": 86
+      },
+      "revId": "5d8a13d1222faf1c5b6b686cb7418d906c5012af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -106,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "9ec56c16_33b2ffd7",
+        "filename": "tools/gcmole/gcmole.lua",
+        "patchSetId": 3
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-23T13:20:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4212fbd1_e10e76be",
+      "range": {
+        "startLine": 506,
+        "startChar": 0,
+        "endLine": 506,
+        "endChar": 6
+      },
+      "revId": "5d8a13d1222faf1c5b6b686cb7418d906c5012af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6af44e81_f265a0f7",
         "filename": "tools/gcmole/gcmole.lua",
         "patchSetId": 3
@@ -117,6 +189,30 @@
       "writtenOn": "2020-06-23T12:13:08Z",
       "side": 1,
       "message": "nit (totally optional): Is one character informative enough? How hard would it be to show this with some context? E.g. the last few characters, + the different one, + the next few?",
+      "range": {
+        "startLine": 508,
+        "startChar": 41,
+        "endLine": 508,
+        "endChar": 48
+      },
+      "revId": "5d8a13d1222faf1c5b6b686cb7418d906c5012af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efedc045_70a9858c",
+        "filename": "tools/gcmole/gcmole.lua",
+        "patchSetId": 3
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-23T13:20:29Z",
+      "side": 1,
+      "message": "Added +/-10 chars around, which is pretty arbitrary, but should help.",
+      "parentUuid": "6af44e81_f265a0f7",
       "range": {
         "startLine": 508,
         "startChar": 41,
