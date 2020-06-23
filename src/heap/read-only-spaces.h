@@ -105,7 +105,7 @@ class ReadOnlySpace : public BaseSpace {
   // to write it into the free space nodes that were already created.
   void RepairFreeSpacesAfterDeserialization();
 
-  size_t Size() override { return area_size_; }
+  size_t Size() override { return accounting_stats_.Size(); }
   size_t CommittedPhysicalMemory() override;
 
   const std::vector<ReadOnlyPage*>& pages() const { return pages_; }
