@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f8b9050_4cc5a5c2",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2020-06-23T10:36:26Z",
+      "side": 1,
+      "message": "nit: this line should be above \"print_function\" for alphabetical order",
+      "revId": "0de1f4a07f9353242404dfe7509a99ff1a86710e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18e5d816_90afbad7",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2020-06-23T10:36:26Z",
+      "side": 1,
+      "message": "nit: same comment as above",
+      "revId": "0de1f4a07f9353242404dfe7509a99ff1a86710e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
