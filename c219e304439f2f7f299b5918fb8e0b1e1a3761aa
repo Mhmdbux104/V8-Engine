@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "276e97d8_dc0ca00a",
+        "filename": "include/libplatform/libplatform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-23T14:21:40Z",
+      "side": 1,
+      "message": "+1.",
+      "parentUuid": "661ad870_122aeec1",
+      "range": {
+        "startLine": 90,
+        "startChar": 24,
+        "endLine": 90,
+        "endChar": 37
+      },
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "79cd8e22_aa9348c0",
         "filename": "src/d8/d8.cc",
         "patchSetId": 1
@@ -41,6 +65,52 @@
         "startChar": 6,
         "endLine": 2915,
         "endChar": 43
+      },
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67efc5bd_cb269d50",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2933,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-23T14:21:40Z",
+      "side": 1,
+      "message": "I think we should not use a Relaxed_Load here. The semantics of Relaxed_Load is like \"I write this value now, but I don\u0027t care if anyone ever reads this value\". As this code here is not performance critical, a full sequential consistent load would be better (I admit, I did not find that right now in my quick code search, maybe we should just use std::atomic\u003cbool\u003e instead of base::Atomic32).",
+      "range": {
+        "startLine": 2933,
+        "startChar": 13,
+        "endLine": 2933,
+        "endChar": 25
+      },
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da5649ed_f00dbb90",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2936,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-23T14:21:40Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 2936,
+        "startChar": 8,
+        "endLine": 2936,
+        "endChar": 21
       },
       "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -88,6 +158,23 @@
         "endLine": 2994,
         "endChar": 51
       },
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd5e7f99_6f079413",
+        "filename": "src/d8/d8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-23T14:21:40Z",
+      "side": 1,
+      "message": "I guess you could use std::enable_shared_from_this instead of making the functions static, see https://en.cppreference.com/w/cpp/memory/enable_shared_from_this.\n\nOr is there another reason why you made the functions static?",
       "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
