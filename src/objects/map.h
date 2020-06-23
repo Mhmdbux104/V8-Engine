@@ -562,6 +562,7 @@ class Map : public HeapObject {
 
   // [prototype]: implicit prototype object.
   DECL_ACCESSORS(prototype, HeapObject)
+  DECL_GETTER(synchronized_prototype, HeapObject)
   // TODO(jkummerow): make set_prototype private.
   V8_EXPORT_PRIVATE static void SetPrototype(
       Isolate* isolate, Handle<Map> map, Handle<HeapObject> prototype,
@@ -979,6 +980,8 @@ class Map : public HeapObject {
   // Use the high-level instance_descriptors/SetInstanceDescriptors instead.
   inline void set_synchronized_instance_descriptors(
       DescriptorArray value, WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+  inline void set_synchronized_prototype(
+      HeapObject value, WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
   static const int kFastPropertiesSoftLimit = 12;
   static const int kMaxFastProperties = 128;
