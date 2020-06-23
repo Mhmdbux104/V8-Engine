@@ -364,7 +364,7 @@ CallDescriptor* Linkage::GetJSCallDescriptor(Zone* zone, bool is_osr,
       kNoCalleeSaved,                   // callee-saved fp
       flags,                            // flags
       "js-call",                        // debug name
-      StackArgumentOrder::kJS);         // stack order
+      StackArgumentOrder::kDefault);         // stack order
 }
 
 // TODO(turbofan): cache call descriptors for code stub calls.

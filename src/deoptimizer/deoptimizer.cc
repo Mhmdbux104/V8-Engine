@@ -1571,6 +1571,37 @@ void Deoptimizer::DoComputeBuiltinContinuation(
     frame_writer.PushRawObject(roots.the_hole_value(), "padding\n");
   }
 
+#ifdef V8_REVERSE_JSARGS
+  if (frame_info.frame_has_result_stack_slot()) {
+    frame_writer.PushRawObject(roots.the_hole_value(),
+                               "placeholder for return result on lazy deopt\n");
+  }
+  
+  switch (mode) {
+    case BuiltinContinuationMode::STUB:
+      break;
+    case BuiltinContinuationMode::JAVASCRIPT:
+      break;
+    case BuiltinContinuationMode::JAVASCRIPT_WITH_CATCH: {
+      frame_writer.PushRawObject(roots.the_hole_value(),
+                                 "placeholder for exception on lazy deopt\n");
+    } break;
+    case BuiltinContinuationMode::JAVASCRIPT_HANDLE_EXCEPTION: {
+      intptr_t accumulator_value =
+          input_->GetRegister(kInterpreterAccumulatorRegister.code());
+      frame_writer.PushRawObject(Object(accumulator_value),
+                                 "exception (from accumulator)\n");
+    } break;
+  }
+
+  std::vector<TranslatedFrame::iterator> parameters;
+  for (uint32_t i = 0; i < frame_info.translated_stack_parameter_count(); ++i, ++value_iterator) {
+    parameters.push_back(value_iterator);
+  }
+  for (auto& parameter : base::Reversed(parameters)) {
+    frame_writer.PushTranslatedValue(parameter, "stack parameter");
+  }
+#else
   for (uint32_t i = 0; i < frame_info.translated_stack_parameter_count();
        ++i, ++value_iterator) {
     frame_writer.PushTranslatedValue(value_iterator, "stack parameter");
@@ -1597,6 +1628,7 @@ void Deoptimizer::DoComputeBuiltinContinuation(
     frame_writer.PushRawObject(roots.the_hole_value(),
                                "placeholder for return result on lazy deopt\n");
   }
+#endif
 
   DCHECK_EQ(output_frame->GetLastArgumentSlotOffset(),
             frame_writer.top_offset());

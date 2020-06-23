@@ -317,13 +317,24 @@ void EscapeAnalysisReducer::Finalize() {
         switch (load->opcode()) {
           case IrOpcode::kLoadElement: {
             Node* index = NodeProperties::GetValueInput(load, 1);
+#ifdef V8_REVERSE_JSARGS
+            // {offset} the first element is located 2 words above the frame pointer
+            // These are FP + Return address.
+            // TODO: Not sure about this!!
+            Node *offset_first_elem = jsgraph()->Constant(2);
+            NodeProperties::SetType(offset_first_elem,
+                                    TypeCache::Get()->kArgumentsLengthType);
+            Node *offset = jsgraph()->graph()->NewNode(
+                jsgraph()->simplified()->NumberAdd(), index, offset_first_elem);
+#else
             // {offset} is a reverted index starting from 1. The base address is
             // adapted to allow offsets starting from 1.
             Node* offset = jsgraph()->graph()->NewNode(
                 jsgraph()->simplified()->NumberSubtract(), arguments_length,
                 index);
+#endif
             NodeProperties::SetType(offset,
-                                    TypeCache::Get()->kArgumentsLengthType);
+                                    TypeCache::Get()->kArgumentsLengthType);            
             NodeProperties::ReplaceValueInput(load, arguments_frame, 0);
             NodeProperties::ReplaceValueInput(load, offset, 1);
             NodeProperties::ChangeOp(
