@@ -327,17 +327,6 @@ struct ImmF64Immediate {
 };
 
 template <Decoder::ValidateFlag validate>
-struct RefNullImmediate {
-  ValueType type;
-  uint32_t length = 1;
-  inline RefNullImmediate(const WasmFeatures& enabled, Decoder* decoder,
-                          const byte* pc) {
-    type = value_type_reader::read_value_type<validate>(decoder, pc + 1,
-                                                        &length, enabled);
-  }
-};
-
-template <Decoder::ValidateFlag validate>
 struct GlobalIndexImmediate {
   uint32_t index;
   ValueType type = kWasmStmt;
@@ -742,6 +731,53 @@ struct TableCopyImmediate {
   }
 };
 
+template <Decoder::ValidateFlag validate>
+struct HeapTypeImmediate {
+  uint32_t length = 1;
+  HeapType type = static_cast<HeapType>(kHeapFunc - 1);
+  inline HeapTypeImmediate(const WasmFeatures& enabled, Decoder* decoder,
+                           const byte* pc) {
+    uint8_t heap_index =
+        decoder->read_u8<validate>(pc + 1, "heap type immediate");
+    switch (static_cast<ValueTypeCode>(heap_index)) {
+#define REF_TYPE_CASE(heap_type, feature)                                  \
+  case kLocal##heap_type##Ref: {                                           \
+    type = kHeap##heap_type;                                               \
+    if (!enabled.has_##feature()) {                                        \
+      decoder->errorf(pc,                                                  \
+                      "invalid value type '(ref [null] %s)', enable with " \
+                      "--experimental-wasm-%s",                            \
+                      heap_name(kHeap##heap_type).c_str(), #feature);      \
+    }                                                                      \
+    break;                                                                 \
+  }
+      REF_TYPE_CASE(Func, reftypes)
+      REF_TYPE_CASE(Extern, reftypes)
+      REF_TYPE_CASE(Eq, gc)
+      REF_TYPE_CASE(Exn, eh)
+#undef REF_TYPE_CASE
+      default:
+        if (!enabled.has_typed_funcref()) {
+          decoder->error(
+              pc,
+              "invalid value type '(ref [null] (type $t))', enable with "
+              "--experimental-wasm-typed-funcref");
+        }
+        uint32_t type_index = decoder->read_u32v<validate>(
+            pc + 1, &length, "heap type immediate");
+        if (!VALIDATE(type_index < kV8MaxWasmTypes)) {
+          decoder->errorf(pc + 1,
+                          "Type index %u is greater than the maximum "
+                          "number %zu of type definitions supported by V8",
+                          type_index, kV8MaxWasmTypes);
+          break;
+        }
+        type = static_cast<HeapType>(type_index);
+        break;
+    }
+  }
+};
+
 // An entry on the value stack.
 struct ValueBase {
   const byte* pc = nullptr;
@@ -1125,15 +1161,6 @@ class WasmDecoder : public Decoder {
     return true;
   }
 
-  inline bool Validate(const byte* pc, RefNullImmediate<validate>& imm) {
-    if (!VALIDATE(imm.type.is_nullable())) {
-      errorf(pc + 1, "ref.null does not exist for %s",
-             imm.type.type_name().c_str());
-      return false;
-    }
-    return true;
-  }
-
   inline bool Complete(const byte* pc, ExceptionIndexImmediate<validate>& imm) {
     if (!VALIDATE(imm.index < module_->exceptions.size())) return false;
     imm.exception = &module_->exceptions[imm.index];
@@ -1433,6 +1460,16 @@ class WasmDecoder : public Decoder {
     return true;
   }
 
+  inline bool Validate(const byte* pc, HeapTypeImmediate<validate>& imm) {
+    // TODO(7748): Check for functions.
+    if (!VALIDATE(imm.type >= kHeapFunc || static_cast<uint32_t>(imm.type) <
+                                               module_->type_kinds.size())) {
+      errorf(pc, "Index out of bounds");
+      return false;
+    }
+    return true;
+  }
+
   static uint32_t OpcodeLength(WasmDecoder* decoder, const byte* pc) {
     WasmOpcode opcode = static_cast<WasmOpcode>(*pc);
     switch (opcode) {
@@ -1526,7 +1563,7 @@ class WasmDecoder : public Decoder {
         return 1 + imm.length;
       }
       case kExprRefNull: {
-        RefNullImmediate<validate> imm(WasmFeatures::All(), decoder, pc);
+        HeapTypeImmediate<validate> imm(WasmFeatures::All(), decoder, pc);
         return 1 + imm.length;
       }
       case kExprRefIsNull: {
@@ -2461,9 +2498,9 @@ class WasmFullDecoder : public WasmDecoder<validate> {
       }
       case kExprRefNull: {
         CHECK_PROTOTYPE_OPCODE(reftypes);
-        RefNullImmediate<validate> imm(this->enabled_, this, this->pc_);
+        HeapTypeImmediate<validate> imm(this->enabled_, this, this->pc_);
         if (!this->Validate(this->pc_, imm)) break;
-        Value* value = Push(imm.type);
+        Value* value = Push(ValueType::Ref(imm.type, kNullable));
         CALL_INTERFACE_IF_REACHABLE(RefNull, value);
         len = 1 + imm.length;
         break;
