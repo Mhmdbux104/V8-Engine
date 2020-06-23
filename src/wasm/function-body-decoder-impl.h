@@ -1487,8 +1487,7 @@ class WasmDecoder : public Decoder {
         return 1 + imm.length;
       }
       case kExprRefIsNull: {
-        RefNullImmediate<validate> imm(WasmFeatures::All(), decoder, pc);
-        return 1 + imm.length;
+        return 1;
       }
       case kExprRefFunc: {
         FunctionIndexImmediate<validate> imm(decoder, pc);
@@ -2424,12 +2423,17 @@ class WasmFullDecoder : public WasmDecoder<validate> {
       }
       case kExprRefIsNull: {
         CHECK_PROTOTYPE_OPCODE(reftypes);
-        RefNullImmediate<validate> imm(this->enabled_, this, this->pc_);
-        if (!this->Validate(this->pc_, imm)) break;
-        Value value = Pop(0, imm.type);
+        Value value = Pop();
+        if (!VALIDATE(value.type.is_nullable())) {
+          this->errorf(this->pc_,
+                       "invalid argument type to ref.is_null. Expected "
+                       "nullable type, got %s",
+                       value.type.type_name().c_str());
+          break;
+        }
         Value* result = Push(kWasmI32);
         CALL_INTERFACE_IF_REACHABLE(UnOp, opcode, value, result);
-        len = 1 + imm.length;
+        len = 1;
         break;
       }
       case kExprRefFunc: {
