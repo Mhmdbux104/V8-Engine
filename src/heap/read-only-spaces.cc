@@ -28,7 +28,7 @@ ReadOnlySpace::ReadOnlySpace(Heap* heap)
       top_(kNullAddress),
       limit_(kNullAddress),
       is_string_padding_cleared_(heap->isolate()->initialized_from_snapshot()),
-      area_size_(MemoryChunkLayout::AllocatableMemoryInMemoryChunk(RO_SPACE)) {}
+      area_size_(0) {}
 
 ReadOnlySpace::~ReadOnlySpace() {
   Unseal();
@@ -360,8 +360,11 @@ void ReadOnlySpace::EnsureSpaceForAllocation(int size_in_bytes) {
 
   FreeLinearAllocationArea();
 
+  size_t chunk_area_size =
+      MemoryChunkLayout::AllocatableMemoryInMemoryChunk(RO_SPACE);
   BasicMemoryChunk* chunk =
-      heap()->memory_allocator()->AllocateReadOnlyPage(AreaSize(), this);
+      heap()->memory_allocator()->AllocateReadOnlyPage(chunk_area_size, this);
+  area_size_ += chunk_area_size;
 
   accounting_stats_.IncreaseCapacity(chunk->area_size());
   AccountCommitted(chunk->size());
@@ -499,6 +502,7 @@ void ReadOnlySpace::ShrinkPages() {
   for (ReadOnlyPage* chunk : pages_) {
     DCHECK(chunk->IsFlagSet(Page::NEVER_EVACUATE));
     size_t unused = chunk->ShrinkToHighWaterMark();
+    area_size_ -= unused;
     accounting_stats_.DecreaseCapacity(static_cast<intptr_t>(unused));
     AccountUncommitted(unused);
   }
