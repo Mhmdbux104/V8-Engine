@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be80a311_270e37e1",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3176,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-06-23T14:32:00Z",
+      "side": 1,
+      "message": "Why again?",
+      "revId": "c1c42c6e7baed2257db43368bf50b7ce34097d17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

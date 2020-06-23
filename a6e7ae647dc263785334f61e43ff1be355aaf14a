@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3611df0_31f9f463",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3087,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-06-23T14:32:00Z",
+      "side": 0,
+      "message": "Why did you remove this?",
+      "revId": "a6e7ae647dc263785334f61e43ff1be355aaf14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
