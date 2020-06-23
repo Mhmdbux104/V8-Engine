@@ -105,6 +105,24 @@
       "revId": "d6485aa42c43e85cfe1f46aeec45e5a20512b383",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8689e63b_6b55d09c",
+        "filename": "src/base/bounds.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-06-23T05:28:25Z",
+      "side": 1,
+      "message": "Done. I\u0027ve used the templatized methods in the places where IsInBounds is being used by following the criterea below:\n - Memory bounds checking should always use uint64_t methods as maximum memory size is declared to be uint64_t\n - Table/Segments checks are uint32_t, except where the default size() methods are used which return size_t, in those cases these use the uint64_t method.",
+      "parentUuid": "5fc508ae_a2d8dc66",
+      "revId": "d6485aa42c43e85cfe1f46aeec45e5a20512b383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
