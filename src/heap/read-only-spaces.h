@@ -79,7 +79,7 @@ class ReadOnlySpace : public BaseSpace {
   void DetachPagesAndAddToArtifacts(
       std::shared_ptr<ReadOnlyArtifacts> artifacts);
 
-  ~ReadOnlySpace() override;
+  V8_EXPORT_PRIVATE ~ReadOnlySpace() override;
 
   bool IsDetached() const { return heap_ == nullptr; }
 
@@ -105,8 +105,8 @@ class ReadOnlySpace : public BaseSpace {
   // to write it into the free space nodes that were already created.
   void RepairFreeSpacesAfterDeserialization();
 
-  size_t Size() override { return area_size_; }
-  size_t CommittedPhysicalMemory() override;
+  size_t Size() override { return accounting_stats_.Size(); }
+  V8_EXPORT_PRIVATE size_t CommittedPhysicalMemory() override;
 
   const std::vector<ReadOnlyPage*>& pages() const { return pages_; }
   Address top() const { return top_; }
@@ -114,7 +114,7 @@ class ReadOnlySpace : public BaseSpace {
   size_t Capacity() const { return capacity_; }
 
   bool ContainsSlow(Address addr);
-  void ShrinkPages();
+  V8_EXPORT_PRIVATE void ShrinkPages();
 #ifdef VERIFY_HEAP
   void Verify(Isolate* isolate);
 #ifdef DEBUG
@@ -164,7 +164,7 @@ class ReadOnlySpace : public BaseSpace {
   bool is_string_padding_cleared_;
 
   size_t capacity_;
-  size_t area_size_;
+  const size_t area_size_;
 };
 
 class SharedReadOnlySpace : public ReadOnlySpace {
