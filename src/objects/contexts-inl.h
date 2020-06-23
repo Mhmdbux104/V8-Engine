@@ -27,10 +27,12 @@ namespace internal {
 OBJECT_CONSTRUCTORS_IMPL(ScriptContextTable, FixedArray)
 CAST_ACCESSOR(ScriptContextTable)
 
-int ScriptContextTable::used() const { return Smi::ToInt(get(kUsedSlotIndex)); }
+int ScriptContextTable::used() const {
+  return Smi::ToInt(synchronized_get(kUsedSlotIndex));
+}
 
 void ScriptContextTable::set_used(int used) {
-  set(kUsedSlotIndex, Smi::FromInt(used));
+  synchronized_set(kUsedSlotIndex, Smi::FromInt(used));
 }
 
 // static
@@ -62,12 +64,15 @@ Object Context::get(const Isolate* isolate, int index) const {
             static_cast<unsigned>(this->length()));
   return TaggedField<Object>::Relaxed_Load(isolate, *this,
                                            OffsetOfElementAt(index));
+  //  return TaggedField<Object>::Acquire_Load(isolate, *this,
+  //    OffsetOfElementAt(index));
 }
 
 void Context::set(int index, Object value) {
   DCHECK_LT(static_cast<unsigned>(index),
             static_cast<unsigned>(this->length()));
   int offset = OffsetOfElementAt(index);
+  //  RELEASE_WRITE_FIELD(*this, offset, value);
   RELAXED_WRITE_FIELD(*this, offset, value);
   WRITE_BARRIER(*this, offset, value);
 }
