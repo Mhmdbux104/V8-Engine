@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "3565ac1e_9812abd9",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-23T20:02:52Z",
+      "side": 1,
+      "message": "Does this mean that we are removing a node that is not in the linked list?\nWhen can this happen?",
+      "range": {
+        "startLine": 160,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 32
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9693089_9c571243",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 43
@@ -30,6 +53,121 @@
       "writtenOn": "2020-06-23T15:24:35Z",
       "side": 1,
       "message": "Would it be better to just extract this \"loop\" into a separate function?",
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fabf6c8d_3188e9a3",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-23T20:02:52Z",
+      "side": 1,
+      "message": "Scope of the lock seems to be too large.",
+      "range": {
+        "startLine": 466,
+        "startChar": 3,
+        "endLine": 466,
+        "endChar": 50
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a4e99bc_ae35db07",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-23T20:02:52Z",
+      "side": 1,
+      "message": "This doesn\u0027t look like an atomic load or is T an std::atomic?",
+      "range": {
+        "startLine": 473,
+        "startChar": 8,
+        "endLine": 473,
+        "endChar": 10
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c476aa6a_0045cfe7",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-23T20:02:52Z",
+      "side": 1,
+      "message": "Could you please add a UMA histogram here and a TRACE_EVENT, so that we can find out if the is problematic in production? The same for other places that you expect to be slow.",
+      "range": {
+        "startLine": 608,
+        "startChar": 9,
+        "endLine": 608,
+        "endChar": 33
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d0fce4a_0c4d935b",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-23T20:02:52Z",
+      "side": 1,
+      "message": "This branch also needs SetLength(length - 1)",
+      "range": {
+        "startLine": 620,
+        "startChar": 10,
+        "endLine": 620,
+        "endChar": 11
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e30490be_77ee00ce",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-23T20:02:52Z",
+      "side": 1,
+      "message": "Every timeout task ends up posting a new task here. In the worst case this will lead to O(n^2) timeout tasks posted.\n\nExample: imagine that we add nodes with timeouts n, n-1, ... 2, 1 seconds (in that order).\nSo we have n timeout tasks with delays 1, 2, .., n-1, n seconds. Assume that all nodes are going to timeout. When run, each task posts another task with the delay of 1 second, thus leading to O(n^2) tasks.\n\nMaybe we can have a bit for a node saying whether it has a pending timeout task or not? That would guarantee O(n) tasks posted in the worst case.",
+      "range": {
+        "startLine": 714,
+        "startChar": 6,
+        "endLine": 714,
+        "endChar": 52
+      },
       "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
