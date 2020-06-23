@@ -398,6 +398,7 @@ class WasmGraphBuilder {
                  Node* value, wasm::WasmCodePosition position);
   Node* ArrayLen(Node* array_object, wasm::WasmCodePosition position);
   Node* RttCanon(uint32_t type_index);
+  Node* RttSub(uint32_t type_index, Node* parent_rtt);
 
   bool has_simd() const { return has_simd_; }
 
