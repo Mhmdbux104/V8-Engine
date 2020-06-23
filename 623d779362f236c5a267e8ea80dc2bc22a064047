@@ -46,6 +46,30 @@
       "revId": "623d779362f236c5a267e8ea80dc2bc22a064047",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c7d2db4_1a5ddc31",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4423,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-06-23T15:12:04Z",
+      "side": 1,
+      "message": "Ah yes, I see your point, my mistake. What if we had a next_map, which is set to map on entry into the loop, and the while loop iterates over map !\u003d null? e.g.\n\nMap next_map;\nfor (; map; map \u003d next_map, next_map \u003d Map()) {\n  ...\n  if (!next_map) next_map \u003d heap_object\n  else RecursiveCall(heap_object);\n}\n\nTBH, I also wouldn\u0027t mind if we were to just change this to use a std::vector (or base::SmallVector\u003cMap, 1\u003e to optimize the linked-list case) as a manual stack.",
+      "parentUuid": "d9089c41_cea194e1",
+      "range": {
+        "startLine": 4420,
+        "startChar": 8,
+        "endLine": 4423,
+        "endChar": 9
+      },
+      "revId": "623d779362f236c5a267e8ea80dc2bc22a064047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
