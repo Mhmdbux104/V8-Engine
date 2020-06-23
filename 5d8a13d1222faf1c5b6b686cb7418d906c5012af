@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fef1726_4a3dffb6",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-23T10:15:18Z",
+      "side": 1,
+      "message": "I would prefer to just repeat the \"ReadOnlyRoots(isolate).undefined_value()\" here (and below), instead of putting it in a handle unnecessarily.",
+      "revId": "5d8a13d1222faf1c5b6b686cb7418d906c5012af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
