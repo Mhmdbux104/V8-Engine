@@ -182,7 +182,7 @@ AllocationResult PagedSpace::AllocateRaw(int size_in_bytes,
       top_on_previous_step_ ? top() - top_on_previous_step_ : 0;
 
   DCHECK_IMPLIES(!SupportsInlineAllocation(), bytes_since_last == 0);
-#ifdef V8_HOST_ARCH_32_BIT
+#if defined(V8_HOST_ARCH_32_BIT) || defined(V8_COMPRESS_POINTERS)
   AllocationResult result =
       alignment != kWordAligned
           ? AllocateRawAligned(size_in_bytes, alignment, origin)
