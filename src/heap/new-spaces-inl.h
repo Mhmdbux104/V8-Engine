@@ -152,17 +152,11 @@ AllocationResult NewSpace::AllocateRaw(int size_in_bytes,
               Page::FromAllocationAreaAddress(top_on_previous_step_));
     top_on_previous_step_ = top();
   }
-#ifdef V8_HOST_ARCH_32_BIT
+#if defined(V8_HOST_ARCH_32_BIT) || defined(V8_COMPRESS_POINTERS)
   return alignment != kWordAligned
              ? AllocateRawAligned(size_in_bytes, alignment, origin)
              : AllocateRawUnaligned(size_in_bytes, origin);
 #else
-#ifdef V8_COMPRESS_POINTERS
-  // TODO(ishell, v8:8875): Consider using aligned allocations once the
-  // allocation alignment inconsistency is fixed. For now we keep using
-  // unaligned access since both x64 and arm64 architectures (where pointer
-  // compression is supported) allow unaligned access to doubles and full words.
-#endif  // V8_COMPRESS_POINTERS
   return AllocateRawUnaligned(size_in_bytes, origin);
 #endif
 }
