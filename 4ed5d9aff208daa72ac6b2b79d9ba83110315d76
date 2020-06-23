@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3d618d4_61e4e733",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2448,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-23T12:32:26Z",
+      "side": 1,
+      "message": "Why this change? Per https://github.com/WebAssembly/function-references/blob/master/proposals/function-references/Overview.md#functions, ref.func returns a (ref $t), not a (ref null $t).",
+      "range": {
+        "startLine": 2448,
+        "startChar": 54,
+        "endLine": 2448,
+        "endChar": 63
+      },
+      "revId": "4ed5d9aff208daa72ac6b2b79d9ba83110315d76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
