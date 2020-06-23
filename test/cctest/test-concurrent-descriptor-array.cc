@@ -43,17 +43,22 @@ class PersistentHandlesThread final : public v8::base::Thread {
 
     sema_started_->Signal();
 
-    for (Handle<JSObject> handle : handles_) {
-      // Lookup the named property on the {map}.
-      CHECK(name_->IsUniqueName());
-      Handle<Map> map(handle->map(), &local_heap);
+    for (Handle<JSObject> js_obj : handles_) {
+      // Walk through the prototype chain.
+      Handle<Map> map(js_obj->map(), &local_heap);
+      Handle<HeapObject> map_prototype(map->synchronized_prototype(),
+                                       &local_heap);
 
-      Handle<DescriptorArray> descriptors(
-          map->synchronized_instance_descriptors(), &local_heap);
-      bool is_background_thread = true;
-      InternalIndex const number =
-          descriptors->Search(*name_, *map, is_background_thread);
-      CHECK(number.is_found());
+      // Walk up the prototype chain all the way to the top.
+      while (!(map_prototype->IsNull())) {
+        if (!map_prototype->IsJSObject()) {
+          break;
+        }
+
+        Handle<JSObject> map_as_js_object(JSObject::cast(*map_prototype),
+                                          &local_heap);
+        map = handle(map_as_js_object->map(), &local_heap);
+      }
     }
 
     CHECK_EQ(handles_.size(), kNumHandles * 2);

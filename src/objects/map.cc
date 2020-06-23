@@ -2681,7 +2681,7 @@ void Map::SetPrototype(Isolate* isolate, Handle<Map> map,
 
   WriteBarrierMode wb_mode =
       prototype->IsNull(isolate) ? SKIP_WRITE_BARRIER : UPDATE_WRITE_BARRIER;
-  map->set_prototype(*prototype, wb_mode);
+  map->set_synchronized_prototype(*prototype, wb_mode);
 }
 
 void Map::StartInobjectSlackTracking() {

@@ -50,6 +50,10 @@ WEAK_ACCESSORS(Map, raw_transitions, kTransitionsOrPrototypeInfoOffset)
 ACCESSORS_CHECKED2(Map, prototype, HeapObject, kPrototypeOffset, true,
                    value.IsNull() || value.IsJSReceiver())
 
+SYNCHRONIZED_ACCESSORS_CHECKED2(Map, synchronized_prototype, HeapObject,
+                                kPrototypeOffset, true,
+                                value.IsNull() || value.IsJSReceiver())
+
 ACCESSORS_CHECKED(Map, prototype_info, Object,
                   kTransitionsOrPrototypeInfoOffset, this->is_prototype_map())
 
