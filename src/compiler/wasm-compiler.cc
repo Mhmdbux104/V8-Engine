@@ -3493,7 +3493,7 @@ Node* WasmGraphBuilder::BoundsCheckMem(uint8_t access_size, Node* index,
     return index;
   }
 
-  if (!base::IsInBounds(offset, access_size, env_->max_memory_size)) {
+  if (!base::IsInBounds<uint64_t>(offset, access_size, env_->max_memory_size)) {
     // The access will be out of bounds, even for the largest memory.
     TrapIfEq32(wasm::kTrapMemOutOfBounds, Int32Constant(0), 0, position);
     return mcgraph()->IntPtrConstant(0);
@@ -4046,12 +4046,6 @@ Node* WasmGraphBuilder::BuildF32x4Ceil(Node* input) {
   return BuildCFuncInstruction(ref, type, input);
 }
 
-Node* WasmGraphBuilder::BuildF32x4Floor(Node* input) {
-  MachineType type = MachineType::Simd128();
-  ExternalReference ref = ExternalReference::wasm_f32x4_floor();
-  return BuildCFuncInstruction(ref, type, input);
-}
-
 void WasmGraphBuilder::PrintDebugName(Node* node) {
   PrintF("#%d:%s", node->id(), node->op()->mnemonic());
 }
@@ -4298,9 +4292,6 @@ Node* WasmGraphBuilder::SimdOp(wasm::WasmOpcode opcode, Node* const* inputs) {
         return BuildF32x4Ceil(inputs[0]);
       return graph()->NewNode(mcgraph()->machine()->F32x4Ceil(), inputs[0]);
     case wasm::kExprF32x4Floor:
-      // Architecture support for F32x4Floor and Float32RoundDown is the same.
-      if (!mcgraph()->machine()->Float32RoundDown().IsSupported())
-        return BuildF32x4Floor(inputs[0]);
       return graph()->NewNode(mcgraph()->machine()->F32x4Floor(), inputs[0]);
     case wasm::kExprF32x4Trunc:
       return graph()->NewNode(mcgraph()->machine()->F32x4Trunc(), inputs[0]);
