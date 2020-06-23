@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6e8b7130_46dd851a",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-23T17:26:08Z",
+      "side": 1,
+      "message": "I think it\u0027s not as useful since the caller is checkin format[0] and passing the precision, so it\u0027s a bit redundant (see line 655 of this file). I think we can remove this DCHECK, since we don\u0027t use format[0] anymore below. My rationale for this was that, at the caller, we know what precision we want, so we can pass that as an argument, rather than looking at format[0]. Wdyt?",
+      "parentUuid": "fcdc9f99_551b038f",
+      "revId": "8b154edb07f93b9fe0d26f130e123a5e9e1df22a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7159cbbe_91469d75",
         "filename": "src/diagnostics/arm/disasm-arm.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "8b154edb07f93b9fe0d26f130e123a5e9e1df22a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88f6222b_b7148097",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-23T17:26:08Z",
+      "side": 1,
+      "message": "Done! I also added a comment saying it is unimplemented. We can add it next time if we find a need.",
+      "parentUuid": "7159cbbe_91469d75",
+      "revId": "8b154edb07f93b9fe0d26f130e123a5e9e1df22a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "8b154edb07f93b9fe0d26f130e123a5e9e1df22a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa17b03b_b3ebd9bb",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-23T17:26:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe181d78_79ffb26f",
+      "range": {
+        "startLine": 355,
+        "startChar": 9,
+        "endLine": 355,
+        "endChar": 10
+      },
+      "revId": "8b154edb07f93b9fe0d26f130e123a5e9e1df22a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
