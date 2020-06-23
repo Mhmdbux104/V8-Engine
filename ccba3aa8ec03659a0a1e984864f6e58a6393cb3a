@@ -16,6 +16,24 @@
       "revId": "ccba3aa8ec03659a0a1e984864f6e58a6393cb3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c4e14c2_90fc5437",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2976,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-23T07:22:42Z",
+      "side": 0,
+      "message": "Yes",
+      "parentUuid": "c949631c_ef89659e",
+      "revId": "ccba3aa8ec03659a0a1e984864f6e58a6393cb3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ed7fbd5d_e13b284a",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2963,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-23T07:22:42Z",
+      "side": 1,
+      "message": "This solution has been re-engineered in later patch sets.",
+      "parentUuid": "b762cc0f_06a821f5",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4946841_baae7a6e",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 26
@@ -33,6 +51,24 @@
       "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc8368f8_3dda45a7",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-23T07:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4946841_baae7a6e",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,42 @@
     },
     {
       "key": {
+        "uuid": "269f5674_098c87c7",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-23T07:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff83dd1f_df7b6e07",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc01b31a_c46d159f",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-23T07:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff83dd1f_df7b6e07",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8fb2ad1_35210867",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 26
@@ -67,6 +139,24 @@
       "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55925316_86c98ffd",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-23T07:22:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e8fb2ad1_35210867",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "890af087_3e3f88b3",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-23T07:22:42Z",
+      "side": 1,
+      "message": "Added a set\u003cIsolate*\u003e, Isolate::Deinit cleans up the Isolate ptr.",
+      "parentUuid": "29f47040_693ebdd2",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "824134d7_0918f822",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 26
@@ -101,6 +209,24 @@
       "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c113a1b7_f1b47818",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-23T07:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "824134d7_0918f822",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +247,24 @@
     },
     {
       "key": {
+        "uuid": "c33adff2_42a7e5df",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-23T07:22:42Z",
+      "side": 1,
+      "message": "In this version, AsyncWaiterTimeoutTask didn\u0027t resolve the Promises :) Made it resolve them though and made this a non-nestable task too.\n\nAs discussed, I guess the tasks don\u0027t need to be non-nestable, since they don\u0027t run JS. But maybe good to make them non nestable just in case - I don\u0027t see big harm in doing so and it might save us from some bugs down the line.",
+      "parentUuid": "ae16bd8b_5e67cad4",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed8318bb_6dbd26a5",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 26
@@ -135,6 +279,24 @@
       "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad6ae642_c3099ab7",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-23T07:22:42Z",
+      "side": 1,
+      "message": "I can do it, but it\u0027s not as pressing as this other scenario where the backing store dies. This code protects from the \"there\u0027s this memory and no way to ever reclaim it\".\n\nIn this version I also have cleanup code which is executed when an Isolate dies; that is needed  because of the a-b-a Isolate* problem.\n\n-\u003e Added a condition here because why not.",
+      "parentUuid": "ed8318bb_6dbd26a5",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +317,24 @@
     },
     {
       "key": {
+        "uuid": "7a0d6e6b_28986b43",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-23T07:22:42Z",
+      "side": 1,
+      "message": "OpenHandle seems to work here.",
+      "parentUuid": "2c3336a2_7ccd4d4a",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "903a1763_e9434701",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 26
@@ -172,6 +352,24 @@
     },
     {
       "key": {
+        "uuid": "367cbb63_dd7e5478",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-23T07:22:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "903a1763_e9434701",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c4967be_689f8acd",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 26
@@ -183,6 +381,24 @@
       "writtenOn": "2020-06-10T00:34:40Z",
       "side": 1,
       "message": "In the current implementation, is the pathological case a series of N waitAsync calls in descending timeout would post N tasks?\n\nAn easier mental model would be that for each isolate, there\u0027d be at most a single timeout task posted at any time. It\u0027d involve explicitly canceling already posted tasks, so it would have additional complexity. Do you think that\u0027s too much work for the initial CL?",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "358bd446_e802dca6",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-23T07:22:42Z",
+      "side": 1,
+      "message": "Yes, there will be at most 1 task per timeout.\n\nI think that\u0027d be better done as a follow up. There are many corners which are not optimized here, I\u0027m not convinced that\u0027s the one that\u0027s worth solving in the initial version. E.g., I think not iterating the timeout list every time we add a task is more important. Wdyt?",
+      "parentUuid": "2c4967be_689f8acd",
       "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -206,6 +422,24 @@
     },
     {
       "key": {
+        "uuid": "c4c0d056_16be7f22",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-23T07:22:42Z",
+      "side": 1,
+      "message": "Checked with him, the exact condition is \"you shouldn\u0027t access the Isolate from other threads than the Isolate\u0027s main thread\". Reworked the solution to honor that. It still has the Isolate* though :)\n\n(We can\u0027t get the Isolate* from the TaskRunner, and we need the Isolate for stuff like Handle creation, which is done in the correct thread.)",
+      "parentUuid": "d6436e8e_218f1aca",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49003b45_199389b8",
         "filename": "src/execution/futex-emulation.h",
         "patchSetId": 26
@@ -223,6 +457,24 @@
     },
     {
       "key": {
+        "uuid": "eaf9b3ba_9574986a",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-23T07:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49003b45_199389b8",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb65f789_1dbc7ec7",
         "filename": "src/execution/futex-emulation.h",
         "patchSetId": 26
@@ -237,6 +489,24 @@
       "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ef1ae5d_00c9187f",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-23T07:22:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb65f789_1dbc7ec7",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
