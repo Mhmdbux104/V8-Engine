@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e31119d_86d48458",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5294,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-24T11:09:53Z",
+      "side": 1,
+      "message": "// TODO(7748): Implement.",
+      "range": {
+        "startLine": 5294,
+        "startChar": 4,
+        "endLine": 5294,
+        "endChar": 20
+      },
+      "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "787642b0_c6813ced",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-24T11:09:53Z",
+      "side": 1,
+      "message": "+1! My opinion is that the callers should do the offset computation, but we should probably ask around the team before making a decision.",
+      "range": {
+        "startLine": 266,
+        "startChar": 11,
+        "endLine": 266,
+        "endChar": 35
+      },
+      "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5145cea6_001477fe",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-24T11:09:53Z",
+      "side": 1,
+      "message": "How about skipping this default initialization? It\u0027s always overwritten in the constructor, right?",
+      "range": {
+        "startLine": 730,
+        "startChar": 15,
+        "endLine": 730,
+        "endChar": 54
+      },
+      "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a891b8f4_a88de691",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-24T11:09:53Z",
+      "side": 1,
+      "message": "Please add a comment before this line, roughly:\n\n  // Check for negative 1-byte value first, e.g. -0x10 \u003d\u003d funcref. If\n  // there\u0027s no match, we\u0027ll read a uint32 from the same offset later.",
+      "range": {
+        "startLine": 733,
+        "startChar": 4,
+        "endLine": 733,
+        "endChar": 24
+      },
+      "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03d66b66_ae90547a",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-24T11:09:53Z",
+      "side": 1,
+      "message": "I\u0027d be in favor of moving the offset computation to the callers. We can do that in a later CL if you prefer though.",
+      "range": {
+        "startLine": 734,
+        "startChar": 37,
+        "endLine": 734,
+        "endChar": 41
+      },
+      "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04f0d920_655b824b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-24T11:09:53Z",
+      "side": 1,
+      "message": "heap type \u0027\" #heap_type \"\u0027",
+      "range": {
+        "startLine": 741,
+        "startChar": 31,
+        "endLine": 741,
+        "endChar": 59
+      },
+      "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d134124_ccd50826",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-24T11:09:53Z",
+      "side": 1,
+      "message": "Let\u0027s move this after line 760, then we can make it:\n\n  \"invalid heap type \u0027%d\u0027, enable with ...\", type_index",
+      "range": {
+        "startLine": 756,
+        "startChar": 23,
+        "endLine": 756,
+        "endChar": 58
+      },
+      "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a661a22b_e25bbc26",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-24T11:09:53Z",
+      "side": 1,
+      "message": "Isn\u0027t this a bug, because the HeapTypeImmediate will do another +1? That\u0027s why I prefer to have the computation here (i.e. keep this line as it is!): the caller has an overview of what\u0027s going on, the *-Immediate should just do as it\u0027s told, rather than trying to be clever and doing magic `pc+x` computations.",
+      "range": {
+        "startLine": 1711,
+        "startChar": 44,
+        "endLine": 1711,
+        "endChar": 50
+      },
+      "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9856c943_2415d082",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-24T11:09:53Z",
+      "side": 1,
+      "message": "Why V8_INLINE?\n\nWhy const?\n\nAlso, is there a reason this can\u0027t be a static function on the ValueType class?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 15
+      },
+      "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
