@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01bdecb2_ef3b0d23",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-06-24T10:43:49Z",
+      "side": 1,
+      "message": "nit: \"inline\" should be implied by \"constexpr\" already, same below.",
+      "revId": "c4e1a834459c80107789f3a5415881350ba8dbc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
