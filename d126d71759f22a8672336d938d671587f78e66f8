@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "8817a0f1_2adb59f6",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-24T13:53:48Z",
+      "side": 1,
+      "message": "Why not keep using map_prototype in these two lines and then do\nholder \u003d Handle\u003cJSObject\u003e::cast(map_prototype)\nin the next line.",
+      "revId": "d126d71759f22a8672336d938d671587f78e66f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7804c7cf_c70cb2f6",
         "filename": "src/objects/map.h",
         "patchSetId": 9
@@ -13,6 +30,30 @@
       "writtenOn": "2020-06-24T11:06:41Z",
       "side": 1,
       "message": "There is a call in setup-heap-internal that I don\u0027t think it\u0027s needed, but I thought I\u0027d ask (https://cs.chromium.org/chromium/src/v8/src/heap/setup-heap-internal.cc?type\u003dcs\u0026q\u003dset_prototype%5C(\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d196)",
+      "range": {
+        "startLine": 983,
+        "startChar": 14,
+        "endLine": 983,
+        "endChar": 40
+      },
+      "revId": "d126d71759f22a8672336d938d671587f78e66f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1b476d4_44299431",
+        "filename": "src/objects/map.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-24T13:53:48Z",
+      "side": 1,
+      "message": "I\u0027d be surprised if it\u0027s needed there.",
+      "parentUuid": "7804c7cf_c70cb2f6",
       "range": {
         "startLine": 983,
         "startChar": 14,
