@@ -22,6 +22,30 @@
       "revId": "879bb039fc9bec2799a4f17f4981a10bfdef5b9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "993218a2_78b1d33d",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-24T17:09:35Z",
+      "side": 1,
+      "message": "We want to be able to walk through the prototype chain. This is reading 1) prototype from map, and 2) map from the prototype. See https://chromium-review.googlesource.com/c/v8/v8/+/2260873/3 for an example with a cctest.\n\nI thought prototypes were guaranteed to not change, i.e if we change the prototype we actually create a new map with the new prototype.\n\nIn that vein, \n\n\u003e Note that this also accesses the map of the prototype.\n\nshould be okay.",
+      "parentUuid": "a35f46f1_4fecf97a",
+      "range": {
+        "startLine": 568,
+        "startChar": 24,
+        "endLine": 568,
+        "endChar": 34
+      },
+      "revId": "879bb039fc9bec2799a4f17f4981a10bfdef5b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
