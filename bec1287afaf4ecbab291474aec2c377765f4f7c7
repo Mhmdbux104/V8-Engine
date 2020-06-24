@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19eccb80_8677e5d4",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-24T14:04:46Z",
+      "side": 1,
+      "message": "nit: This should be wrapped in VALIDATE.",
+      "revId": "bec1287afaf4ecbab291474aec2c377765f4f7c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bba9dab4_06d90bf0",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-24T14:04:46Z",
+      "side": 1,
+      "message": "This also.",
+      "revId": "bec1287afaf4ecbab291474aec2c377765f4f7c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
