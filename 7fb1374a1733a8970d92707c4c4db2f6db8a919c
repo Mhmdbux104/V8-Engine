@@ -22,6 +22,30 @@
       "revId": "7fb1374a1733a8970d92707c4c4db2f6db8a919c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "786f99bd_ced26a9c",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4245,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-24T17:52:23Z",
+      "side": 1,
+      "message": "Ah interesting, thanks for pointing that out. It looks like we might face an issue if WideType is int8 or int16 then, we still get the same integer promotion when doing the multiplication below. Which is okay for now, since our wide type is at least int32.",
+      "parentUuid": "9c13e401_336bc3b3",
+      "range": {
+        "startLine": 4245,
+        "startChar": 5,
+        "endLine": 4245,
+        "endChar": 17
+      },
+      "revId": "7fb1374a1733a8970d92707c4c4db2f6db8a919c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
