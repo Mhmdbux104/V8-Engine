@@ -46,6 +46,30 @@
       "revId": "879bb039fc9bec2799a4f17f4981a10bfdef5b9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "020a380b_04759ca1",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-24T17:22:40Z",
+      "side": 1,
+      "message": "That is a good point about the immutability of the prototype field!\nI agree that acquire/release on prototype is not necessary with that invariant.\n\nI think we still need to protect IsJSObject check. It loads the instance type from the map. Since prototypes are allowed to transition, the map may be freshly allocated and initialized.\nSo we are not guaranteed to read the initialized instance type field.\n\nAcquire-loading the map at the beginning and forwarding checks to the map would resolved that.\n\nI guess the instance_type getter uses a relaxed load, so TSAN doesn\u0027t report the race.",
+      "parentUuid": "993218a2_78b1d33d",
+      "range": {
+        "startLine": 568,
+        "startChar": 24,
+        "endLine": 568,
+        "endChar": 34
+      },
+      "revId": "879bb039fc9bec2799a4f17f4981a10bfdef5b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
