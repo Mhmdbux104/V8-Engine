@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c13e401_336bc3b3",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4245,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-24T17:28:30Z",
+      "side": 1,
+      "message": "There\u0027s an existing \"Mul\" helper, along with a scary comment, around line 4040, but I\u0027ve convinced myself that neither that implementation nor that warning are applicable here.",
+      "range": {
+        "startLine": 4245,
+        "startChar": 5,
+        "endLine": 4245,
+        "endChar": 17
+      },
+      "revId": "7fb1374a1733a8970d92707c4c4db2f6db8a919c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
