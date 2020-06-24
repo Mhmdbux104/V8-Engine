@@ -151,6 +151,46 @@
     },
     {
       "key": {
+        "uuid": "a3bec1df_e7705dcc",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-24T11:45:36Z",
+      "side": 1,
+      "message": "It is not guaranteed that this function is only called on the main thread of this isolate. Therefore you should not access this isolate in this function here. Could you put all the code here into a task that is scheduled as a foreground task of that isolate? The task can already be created in the constructor of FutexWaitListNode, to be ready to be posted later from another thread.",
+      "range": {
+        "startLine": 639,
+        "startChar": 37,
+        "endLine": 639,
+        "endChar": 69
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ce1ae27_84ebfe29",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-24T11:45:36Z",
+      "side": 1,
+      "message": "Also this task should probably be created ahead of time, so that we don\u0027t touch a foreign isolate here.",
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e30490be_77ee00ce",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 43
@@ -191,6 +231,29 @@
         "startChar": 6,
         "endLine": 714,
         "endChar": 52
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94f03dab_89ec519f",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-24T11:45:36Z",
+      "side": 1,
+      "message": "I think it\u0027s not good that you store the isolate here as a field. It makes it too easy to use the isolate from another thread. In principle the isolate should only be used on its own main thread.\n\nThe isolate should not be used on other threads for several reasons:\n* It is not clear that the isolate still exists;\n* The isolate is specially set up when it is used on its own thread, e.g. by setting up its thread-local values;\n* The isolate is not thread-safe;\n* There may be other reasons.\n\nEven though all these reasons may not matter too much at the moment, it is not clear that this will not change in the future.\n\nI\u0027m not sure what would be a good key to use in isolates_resolve_task_scheduled_ though. Maybe you could introduce an opaque type, and you cast the isolate to that type.",
+      "range": {
+        "startLine": 74,
+        "startChar": 11,
+        "endLine": 74,
+        "endChar": 38
       },
       "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
