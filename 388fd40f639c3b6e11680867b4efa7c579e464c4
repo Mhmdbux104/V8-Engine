@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d23c7e16_27a3d744",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5294,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-24T12:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e31119d_86d48458",
+      "range": {
+        "startLine": 5294,
+        "startChar": 4,
+        "endLine": 5294,
+        "endChar": 20
+      },
+      "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "787642b0_c6813ced",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2020-06-24T11:09:53Z",
       "side": 1,
       "message": "+1! My opinion is that the callers should do the offset computation, but we should probably ask around the team before making a decision.",
+      "range": {
+        "startLine": 266,
+        "startChar": 11,
+        "endLine": 266,
+        "endChar": 35
+      },
+      "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ec9ede91_f174157c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-24T12:18:49Z",
+      "side": 1,
+      "message": "The callees cannot necessarily make the computation because the offsets might be different, e.g., in the case of HeapTypeImmediate. So in my opinion it should definitely be the callers. In any case, this mixed situation is bug-prone.",
+      "parentUuid": "787642b0_c6813ced",
       "range": {
         "startLine": 266,
         "startChar": 11,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3171a499_ad553160",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-24T12:18:49Z",
+      "side": 1,
+      "message": "No, it is not in the case where type_index \u003e\u003d kV8WasmMaxTypes. Doing so could violate a DCHECK in BitField.",
+      "parentUuid": "5145cea6_001477fe",
+      "range": {
+        "startLine": 730,
+        "startChar": 15,
+        "endLine": 730,
+        "endChar": 54
+      },
+      "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a891b8f4_a88de691",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e63dc529_135d0437",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-24T12:18:49Z",
+      "side": 1,
+      "message": "For the record, I think this is not the right way to parse an s33, but we should fix this in a different CL.",
+      "parentUuid": "a891b8f4_a88de691",
+      "range": {
+        "startLine": 733,
+        "startChar": 4,
+        "endLine": 733,
+        "endChar": 24
+      },
+      "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "5e86777c_b1d52696",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-24T12:18:49Z",
+      "side": 1,
+      "message": "Let\u0027s do it in another CL, because we should fix it consistently in this file.",
+      "parentUuid": "03d66b66_ae90547a",
+      "range": {
+        "startLine": 734,
+        "startChar": 37,
+        "endLine": 734,
+        "endChar": 41
+      },
+      "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04f0d920_655b824b",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 6
@@ -128,6 +248,30 @@
       "writtenOn": "2020-06-24T11:09:53Z",
       "side": 1,
       "message": "heap type \u0027\" #heap_type \"\u0027",
+      "range": {
+        "startLine": 741,
+        "startChar": 31,
+        "endLine": 741,
+        "endChar": 59
+      },
+      "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0623dee2_627b9fab",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-24T12:18:49Z",
+      "side": 1,
+      "message": "This does not work because of the capital letters. In any case, the error message here will not be perfect because of the different terminology between reftypes and typed-funcref/gc.",
+      "parentUuid": "04f0d920_655b824b",
       "range": {
         "startLine": 741,
         "startChar": 31,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "3c970c21_0461bdcc",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-24T12:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d134124_ccd50826",
+      "range": {
+        "startLine": 756,
+        "startChar": 23,
+        "endLine": 756,
+        "endChar": 58
+      },
+      "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a661a22b_e25bbc26",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 6
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "97bfa8c4_5e27be69",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-24T12:18:49Z",
+      "side": 1,
+      "message": "This is indeed a bug that I fixed in a later patchset. See comments above about offset computation.",
+      "parentUuid": "a661a22b_e25bbc26",
+      "range": {
+        "startLine": 1711,
+        "startChar": 44,
+        "endLine": 1711,
+        "endChar": 50
+      },
+      "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9856c943_2415d082",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 6
@@ -197,6 +389,30 @@
       "writtenOn": "2020-06-24T11:09:53Z",
       "side": 1,
       "message": "Why V8_INLINE?\n\nWhy const?\n\nAlso, is there a reason this can\u0027t be a static function on the ValueType class?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 15
+      },
+      "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6f2a008_c83293d0",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-24T12:18:49Z",
+      "side": 1,
+      "message": "Removing V8_INLINE.\nIs there a reason to not declare it const? Do we want the string to be modifiable?\nMoved it into ValueType. There is an upcoming CL where I tidy up the HeapType API, we can discuss details there.",
+      "parentUuid": "9856c943_2415d082",
       "range": {
         "startLine": 57,
         "startChar": 0,
