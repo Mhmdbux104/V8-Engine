@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98a8914f_02110972",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-24T15:52:26Z",
+      "side": 1,
+      "message": "Since this is getting a bit long, I wouldn\u0027t mind making it an enum instead of enum class. It\u0027s only in the \"liftoff\" namespace anyway.",
+      "revId": "59420315534e3fa3517b5eccad1f6259ad0b5cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
