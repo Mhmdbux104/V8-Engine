@@ -1407,10 +1407,26 @@ class V8_EXPORT_PRIVATE InstructionBlock final
   bool must_deconstruct_frame() const { return must_deconstruct_frame_; }
   void mark_must_deconstruct_frame() { must_deconstruct_frame_ = true; }
 
+  // Block weights:
+  //
+  // When selecting where to place spill instructions, it can be helpful to have
+  // a value indicating the importance of each block. Block importance is
+  // computed to be approximately the number of times the block would be
+  // executed per call to the function, under the following simplistic
+  // assumptions:
+  // 1. Deferred blocks never execute.
+  // 2. Loops run ten times.
+  // 3. Blocks with multiple successors (if, switch) are equally likely to
+  //    branch to each (non-deferred, non-loop-exit) successor.
+  static constexpr double kLoopWeight = 10;
+  double weight() const { return weight_; }
+  void set_weight(double weight) { weight_ = weight; }
+
  private:
   Successors successors_;
   Predecessors predecessors_;
   PhiInstructions phis_;
+  double weight_ = 0;
   RpoNumber ao_number_;  // Assembly order number.
   const RpoNumber rpo_number_;
   const RpoNumber loop_header_;
