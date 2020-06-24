@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c42d6c9d_da1bb4bb",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-24T15:36:13Z",
+      "side": 1,
+      "message": "Moved the check downwards to avoid calling synchronized_map again",
+      "range": {
+        "startLine": 594,
+        "startChar": 0,
+        "endLine": 594,
+        "endChar": 33
+      },
+      "revId": "e5756eca944f2531b593b08f5048cb41b36d1956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

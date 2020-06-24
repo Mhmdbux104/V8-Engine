@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "362c7a3c_54ca6c13",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-24T15:36:13Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "8817a0f1_2adb59f6",
+      "revId": "d126d71759f22a8672336d938d671587f78e66f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7804c7cf_c70cb2f6",
         "filename": "src/objects/map.h",
         "patchSetId": 9
@@ -63,6 +81,30 @@
       "revId": "d126d71759f22a8672336d938d671587f78e66f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf437bab_858c6e61",
+        "filename": "src/objects/map.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-24T15:36:13Z",
+      "side": 1,
+      "message": "Not needed since we are synchronizing on the Map get instead of the protoype set/get",
+      "parentUuid": "a1b476d4_44299431",
+      "range": {
+        "startLine": 983,
+        "startChar": 14,
+        "endLine": 983,
+        "endChar": 40
+      },
+      "revId": "d126d71759f22a8672336d938d671587f78e66f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
