@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa4040cc_25ef19af",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 3618,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-24T09:50:31Z",
+      "side": 1,
+      "message": "How was it again with this? Is it automatically off on non-master branch?",
+      "range": {
+        "startLine": 3618,
+        "startChar": 23,
+        "endLine": 3618,
+        "endChar": 43
+      },
+      "revId": "316efb73c7b12a0e27a5c76b59328a8624492b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c6c5703_d4906ed8",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 2520,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-24T09:50:31Z",
+      "side": 1,
+      "message": "nit, fyi: Probably the sorting is already wrong on master. Some builders are on the fyi console.",
+      "range": {
+        "startLine": 2520,
+        "startChar": 12,
+        "endLine": 2520,
+        "endChar": 39
+      },
+      "revId": "316efb73c7b12a0e27a5c76b59328a8624492b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26ed9008_acbe2171",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 2565,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-24T09:50:31Z",
+      "side": 1,
+      "message": "I think those all need removal. They all use chromium recipe and don\u0027t work by design. Even if they are green for some reason.",
+      "range": {
+        "startLine": 2557,
+        "startChar": 1,
+        "endLine": 2565,
+        "endChar": 38
+      },
+      "revId": "316efb73c7b12a0e27a5c76b59328a8624492b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93aa05fa_f86765d4",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 3408,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-24T09:50:31Z",
+      "side": 1,
+      "message": "luci.v8.ci.br for all added builders?",
+      "range": {
+        "startLine": 3408,
+        "startChar": 13,
+        "endLine": 3408,
+        "endChar": 23
+      },
+      "revId": "316efb73c7b12a0e27a5c76b59328a8624492b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

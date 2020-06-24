@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29756fba_565c193e",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 1323,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-24T09:50:31Z",
+      "side": 0,
+      "message": "Why is this removed? Could you reflect this in CL description?",
+      "revId": "c0a1a437fae79d2e1462202166819682c242673a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
