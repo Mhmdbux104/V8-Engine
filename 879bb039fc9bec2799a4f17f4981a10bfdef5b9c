@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a35f46f1_4fecf97a",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-24T16:51:52Z",
+      "side": 1,
+      "message": "Note that this also accesses the map of the prototype.\n\nWhat is the race you\u0027re solving here? Is it between loading a field of the prototype object and the initializing store?\n\nIf so acquire/release on map-\u003eprototype would be the way to go.\n\nOtherwise, we are not guaranteed to see the store that writes to the map field (the first field) of the prototype object.",
+      "range": {
+        "startLine": 568,
+        "startChar": 24,
+        "endLine": 568,
+        "endChar": 34
+      },
+      "revId": "879bb039fc9bec2799a4f17f4981a10bfdef5b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
