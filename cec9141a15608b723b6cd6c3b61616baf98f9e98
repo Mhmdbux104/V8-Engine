@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75fbc74d_b893c64f",
+        "filename": "src/d8/d8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-24T17:36:56Z",
+      "side": 1,
+      "message": "For extra clarity, I prefer all uses of any std::atomic to use .store() and .load() instead of operator\u003d and operator T.",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 29
+      },
+      "revId": "cec9141a15608b723b6cd6c3b61616baf98f9e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
