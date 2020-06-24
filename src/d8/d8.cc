@@ -15,6 +15,7 @@
 #include <unordered_map>
 #include <utility>
 #include <vector>
+#include <fstream>
 
 #ifdef ENABLE_VTUNE_JIT_INTERFACE
 #include "src/third_party/vtune/v8-vtune.h"
@@ -53,6 +54,7 @@
 #include "src/utils/ostreams.h"
 #include "src/utils/utils.h"
 #include "src/wasm/wasm-engine.h"
+#include "src/diagnostics/basic-block-profiler.h"
 
 #ifdef V8_FUZZILLI
 #include "src/d8/cov.h"
@@ -3952,7 +3954,7 @@ int Shell::Main(int argc, char* argv[]) {
       evaluation_context_.Reset();
       stringify_function_.Reset();
       CollectGarbage(isolate);
-
+//#define V8_FUZZILLI 1
 #ifdef V8_FUZZILLI
       // Send result to parent (fuzzilli) and reset edge guards.
       if (fuzzilli_reprl) {
@@ -3960,6 +3962,23 @@ int Shell::Main(int argc, char* argv[]) {
         CHECK_EQ(write(REPRL_CWFD, &status, 4), 4);
         __sanitizer_cov_reset_edgeguards();
       }
+      i::StdoutStream out;
+      std::ofstream covfile("covfile.txt", std::ios::app);
+      auto bitmap = i::BasicBlockProfiler::Get()->GetCoverageBitmap(reinterpret_cast<i::Isolate*>(isolate));
+      int k = 0;
+      int tot = 0;
+      static int iteration_counter = 0;
+      for (bool b:bitmap)
+      {
+        covfile<<b;
+        if((++k) == 80)
+          covfile<<std::endl , k = 0;
+        if(b) tot++;
+      }
+      covfile<<std::endl;
+      covfile<<"Summary for iteration "<<(iteration_counter++)<<": "<< tot<< " / " << bitmap.size() <<std::endl;
+      i::BasicBlockProfiler::Get()->ResetCounts(reinterpret_cast<i::Isolate*>(isolate));
+
 #endif  // V8_FUZZILLI
     } while (fuzzilli_reprl);
   }
