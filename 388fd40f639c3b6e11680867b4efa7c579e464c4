@@ -566,6 +566,30 @@
       "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64e270ab_f14126a9",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-24T15:44:39Z",
+      "side": 1,
+      "message": "It\u0027s moved, but still returns a \"const std::string\".\nIf you fix this, you could fix the same on the \"type_name\" method.",
+      "parentUuid": "52217e4f_b21242fd",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 15
+      },
+      "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
