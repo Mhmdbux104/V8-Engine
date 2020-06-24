@@ -70,6 +70,30 @@
       "revId": "7fb1374a1733a8970d92707c4c4db2f6db8a919c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60baae16_70dd3ee1",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4245,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-24T19:06:40Z",
+      "side": 1,
+      "message": "Right, got it!",
+      "parentUuid": "7947c4f5_13f3576c",
+      "range": {
+        "startLine": 4245,
+        "startChar": 5,
+        "endLine": 4245,
+        "endChar": 17
+      },
+      "revId": "7fb1374a1733a8970d92707c4c4db2f6db8a919c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
