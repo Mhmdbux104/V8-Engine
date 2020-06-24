@@ -151,7 +151,12 @@ static std::string GetFunctionNameFromMixedName(const char* str, int length) {
 
   start_ptr = const_cast<char*>(str + index);
 
-  while (index < length && str[index++] != ' ') {
+  char last_char = ' ';
+  while (index < length && str[index++] != last_char) {
+    if (str[index] == '(') {
+      last_char = ')';
+      count++;
+    }
     count++;
   }
 
