@@ -657,9 +657,9 @@ class WasmGraphBuildingInterface {
                  const FieldIndexImmediate<validate>& field, bool is_signed,
                  Value* result) {
     using CheckForNull = compiler::WasmGraphBuilder::CheckForNull;
-    CheckForNull null_check = struct_object.type.is_nullable()
-                                  ? CheckForNull::kWithNullCheck
-                                  : CheckForNull::kWithoutNullCheck;
+    CheckForNull null_check = struct_object.type.kind() == ValueType::kRef
+                                  ? CheckForNull::kWithoutNullCheck
+                                  : CheckForNull::kWithNullCheck;
     result->node =
         BUILD(StructGet, struct_object.node, field.struct_index.struct_type,
               field.index, null_check, is_signed, decoder->position());
@@ -669,9 +669,9 @@ class WasmGraphBuildingInterface {
                  const FieldIndexImmediate<validate>& field,
                  const Value& field_value) {
     using CheckForNull = compiler::WasmGraphBuilder::CheckForNull;
-    CheckForNull null_check = struct_object.type.is_nullable()
-                                  ? CheckForNull::kWithNullCheck
-                                  : CheckForNull::kWithoutNullCheck;
+    CheckForNull null_check = struct_object.type.kind() == ValueType::kRef
+                                  ? CheckForNull::kWithoutNullCheck
+                                  : CheckForNull::kWithNullCheck;
     BUILD(StructSet, struct_object.node, field.struct_index.struct_type,
           field.index, field_value.node, null_check, decoder->position());
   }
@@ -687,9 +687,9 @@ class WasmGraphBuildingInterface {
                 const ArrayIndexImmediate<validate>& imm, const Value& index,
                 bool is_signed, Value* result) {
     using CheckForNull = compiler::WasmGraphBuilder::CheckForNull;
-    CheckForNull null_check = array_obj.type.is_nullable()
-                                  ? CheckForNull::kWithNullCheck
-                                  : CheckForNull::kWithoutNullCheck;
+    CheckForNull null_check = array_obj.type.kind() == ValueType::kRef
+                                  ? CheckForNull::kWithoutNullCheck
+                                  : CheckForNull::kWithNullCheck;
     result->node = BUILD(ArrayGet, array_obj.node, imm.array_type, index.node,
                          null_check, is_signed, decoder->position());
   }
@@ -698,9 +698,9 @@ class WasmGraphBuildingInterface {
                 const ArrayIndexImmediate<validate>& imm, const Value& index,
                 const Value& value) {
     using CheckForNull = compiler::WasmGraphBuilder::CheckForNull;
-    CheckForNull null_check = array_obj.type.is_nullable()
-                                  ? CheckForNull::kWithNullCheck
-                                  : CheckForNull::kWithoutNullCheck;
+    CheckForNull null_check = array_obj.type.kind() == ValueType::kRef
+                                  ? CheckForNull::kWithoutNullCheck
+                                  : CheckForNull::kWithNullCheck;
     BUILD(ArraySet, array_obj.node, imm.array_type, index.node, value.node,
           null_check, decoder->position());
   }

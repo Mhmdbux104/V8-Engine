@@ -2851,9 +2851,11 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           case kControlTry:
             TRACE_PART("T");
             break;
+          case kControlLet:
+            TRACE_PART("D");
+            break;
           case kControlIfElse:
           case kControlTryCatch:
-          case kControlLet:  // TODO(7748): Implement
             break;
         }
         if (c.start_merge.arity) TRACE_PART("%u-", c.start_merge.arity);
