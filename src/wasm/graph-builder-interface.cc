@@ -706,6 +706,11 @@ class WasmGraphBuildingInterface {
     result->node = BUILD(RttCanon, imm.index);
   }
 
+  void RttSub(FullDecoder* decoder, const TypeIndexImmediate<validate>& imm,
+              const Value& parent, Value* result) {
+    result->node = BUILD(RttSub, imm.index, parent.node);
+  }
+
   void PassThrough(FullDecoder* decoder, const Value& from, Value* to) {
     to->node = from.node;
   }

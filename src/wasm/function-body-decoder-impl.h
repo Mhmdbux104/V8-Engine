@@ -951,6 +951,8 @@ struct ControlBase {
     const Value& value)                                                        \
   F(ArrayLen, const Value& array_obj, Value* result)                           \
   F(RttCanon, const TypeIndexImmediate<validate>& imm, Value* result)          \
+  F(RttSub, const TypeIndexImmediate<validate>& imm, const Value& parent,      \
+    Value* result)                                                             \
   F(PassThrough, const Value& from, Value* to)
 
 // Generic Wasm bytecode decoder with utilities for decoding immediates,
@@ -1680,15 +1682,14 @@ class WasmDecoder : public Decoder {
             BranchDepthImmediate<validate> imm(decoder, pc + 2);
             return 2 + imm.length;
           }
-          case kExprRttCanon: {
+          case kExprRttCanon:
+          case kExprRttSub: {
             // TODO(7748): Introduce "HeapTypeImmediate" and use it here.
+            // TODO(7748): Account for rtt.sub's additional immediates if
+            // they stick.
             TypeIndexImmediate<validate> heaptype(decoder, pc + 2);
             return 2 + heaptype.length;
           }
-          case kExprRttSub:
-            // TODO(7748): Implement.
-            decoder->error(pc, "rtt.sub not implemented yet");
-            return 2;
 
           case kExprI31New:
           case kExprI31GetS:
@@ -3464,6 +3465,31 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         Value* value =
             Push(ValueType::Rtt(static_cast<HeapType>(imm.index), 1));
         CALL_INTERFACE_IF_REACHABLE(RttCanon, imm, value);
+        break;
+      }
+      case kExprRttSub: {
+        // TODO(7748): The proposal currently includes additional immediates
+        // here: the subtyping depth <n> and the "parent type", see:
+        // https://github.com/WebAssembly/gc/commit/20a80e34 .
+        // If these immediates don't get dropped (in the spirit of
+        // https://github.com/WebAssembly/function-references/pull/31 ),
+        // implement them here.
+        // TODO(7748): Introduce HeapTypeImmediate and use that here.
+        TypeIndexImmediate<validate> imm(this, this->pc_ + len);
+        len += imm.length;
+        if (!this->Validate(this->pc_ + len, imm)) break;
+        Value parent = Pop();
+        if (!VALIDATE(parent.type.kind() == ValueType::kRtt &&
+                      IsSubtypeOfHeap(static_cast<HeapType>(imm.index),
+                                      parent.type.heap_type(),
+                                      this->module_))) {
+          this->error(this->pc_ + len,
+                      "rtt.sub requires a supertype rtt on stack");
+          break;
+        }
+        Value* value = Push(ValueType::Rtt(static_cast<HeapType>(imm.index),
+                                           parent.type.depth() + 1));
+        CALL_INTERFACE_IF_REACHABLE(RttSub, imm, parent, value);
         break;
       }
       default:

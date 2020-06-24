@@ -5305,6 +5305,14 @@ Node* WasmGraphBuilder::RttCanon(uint32_t type_index) {
   return LOAD_FIXED_ARRAY_SLOT_PTR(maps_list, type_index);
 }
 
+Node* WasmGraphBuilder::RttSub(uint32_t type_index, Node* parent_rtt) {
+  return CALL_BUILTIN(
+      WasmAllocateRtt,
+      graph()->NewNode(mcgraph()->common()->NumberConstant(type_index)),
+      parent_rtt,
+      LOAD_INSTANCE_FIELD(NativeContext, MachineType::TaggedPointer()));
+}
+
 Node* WasmGraphBuilder::StructGet(Node* struct_object,
                                   const wasm::StructType* struct_type,
                                   uint32_t field_index, CheckForNull null_check,
