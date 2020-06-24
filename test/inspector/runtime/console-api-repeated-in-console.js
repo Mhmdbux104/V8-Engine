@@ -11,7 +11,7 @@ Protocol.Runtime.onConsoleAPICalled(consoleAPICalled);
 Protocol.Console.onMessageAdded(messageAdded);
 Protocol.Runtime.enable();
 Protocol.Console.enable();
-Protocol.Runtime.evaluate({ "expression": "console.log(42)" });
+Protocol.Runtime.evaluate({ "expression": "console.log(43)" });
 Protocol.Runtime.evaluate({ "expression": "console.error('abc')" });
 
 function consoleAPICalled(result)
