@@ -72,3 +72,36 @@ extern "C" void __sanitizer_cov_trace_pc_guard(uint32_t* guard) {
   shmem->edges[index / 8] |= 1 << (index % 8);
   *guard = 0;
 }
+
+uint32_t builtins_start;
+uint32_t builtins_edge_count;
+void cov_init_builtins_edges(uint32_t num_edges)
+{
+  if(num_edges + shmem->num_edges > MAX_EDGES)
+  {
+    printf("[COV] Error: Insufficient amount of edges left for builtins coverage.\n");
+    exit(-1);
+  }
+  builtins_edge_count = num_edges;
+  builtins_start = 1 + shmem->num_edges;
+  shmem->num_edges += builtins_edge_count;
+  printf("[COV] Additional %d edges for builtins initialized.\n", num_edges);
+}
+
+void cov_update_builtins_edges(const std::vector<bool> &cov_map)
+{
+  if(cov_map.size() != builtins_edge_count)
+  {
+    printf("[Cov] Error: Size of builtins cov map changed.\n");
+    exit(-1);
+  }
+  for(uint32_t i = 0; i < cov_map.size(); ++i)
+  {
+    if(cov_map[i])
+    {
+      //TODO: might invoke coverage too many times
+      shmem->edges[(i+builtins_start)/8] |= (1<<((i+builtins_start)%8));
+    }
+  }
+
+}

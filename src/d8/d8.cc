@@ -15,6 +15,7 @@
 #include <unordered_map>
 #include <utility>
 #include <vector>
+#include <fstream>
 
 #ifdef ENABLE_VTUNE_JIT_INTERFACE
 #include "src/third_party/vtune/v8-vtune.h"
@@ -53,6 +54,7 @@
 #include "src/utils/ostreams.h"
 #include "src/utils/utils.h"
 #include "src/wasm/wasm-engine.h"
+#include "src/diagnostics/basic-block-profiler.h"
 
 #ifdef V8_FUZZILLI
 #include "src/d8/cov.h"
@@ -2180,8 +2182,11 @@ void Shell::Initialize(Isolate* isolate, D8Console* console,
       Shell::HostInitializeImportMetaObject);
 
 #ifdef V8_FUZZILLI
+  // We need to initialize
   // Let the parent process (Fuzzilli) know we are ready.
   char helo[] = "HELO";
+  cov_init_builtins_edges(
+    static_cast<uint32_t> ( i::BasicBlockProfiler::Get()->GetCoverageBitmap(reinterpret_cast<i::Isolate*>(isolate)).size()));
   if (write(REPRL_CWFD, helo, 4) != 4 || read(REPRL_CRFD, helo, 4) != 4) {
     fuzzilli_reprl = false;
   }
@@ -3952,14 +3957,32 @@ int Shell::Main(int argc, char* argv[]) {
       evaluation_context_.Reset();
       stringify_function_.Reset();
       CollectGarbage(isolate);
-
+//#define V8_FUZZILLI 1
 #ifdef V8_FUZZILLI
       // Send result to parent (fuzzilli) and reset edge guards.
       if (fuzzilli_reprl) {
         int status = result << 8;
+          i::StdoutStream out;
+        std::ofstream covfile("covfile.txt", std::ios::app);
+        auto bitmap = i::BasicBlockProfiler::Get()->GetCoverageBitmap(reinterpret_cast<i::Isolate*>(isolate));
+        cov_update_builtins_edges(bitmap);
+        int k = 0;
+        int tot = 0;
+        static int iteration_counter = 0;
+        for (bool b:bitmap)
+        {
+          covfile<<b;
+          if((++k) == 80)
+            covfile<<std::endl , k = 0;
+          if(b) tot++;
+        }
+        covfile<<std::endl;
+        covfile<<"Summary for iteration "<<(iteration_counter++)<<": "<< tot<< " / " << bitmap.size() <<std::endl;
         CHECK_EQ(write(REPRL_CWFD, &status, 4), 4);
         __sanitizer_cov_reset_edgeguards();
+        i::BasicBlockProfiler::Get()->ResetCounts(reinterpret_cast<i::Isolate*>(isolate));
       }
+      
 #endif  // V8_FUZZILLI
     } while (fuzzilli_reprl);
   }
