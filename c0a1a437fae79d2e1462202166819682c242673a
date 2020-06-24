@@ -16,6 +16,24 @@
       "revId": "c0a1a437fae79d2e1462202166819682c242673a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff03a927_94402c40",
+        "filename": "luci-milo.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 1323,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-06-24T10:25:44Z",
+      "side": 0,
+      "message": "What follows below, now, is not so temporary. Anyway I have deleted the initial trial console below.",
+      "parentUuid": "29756fba_565c193e",
+      "revId": "c0a1a437fae79d2e1462202166819682c242673a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

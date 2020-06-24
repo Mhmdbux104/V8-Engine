@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c352f090_ccbad7ef",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 3618,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-06-24T10:25:44Z",
+      "side": 1,
+      "message": "I changed the v8 api to guard against ci.br bucket.",
+      "parentUuid": "fa4040cc_25ef19af",
+      "range": {
+        "startLine": 3618,
+        "startChar": 23,
+        "endLine": 3618,
+        "endChar": 43
+      },
+      "revId": "316efb73c7b12a0e27a5c76b59328a8624492b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c6c5703_d4906ed8",
         "filename": "luci-scheduler.cfg",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "316efb73c7b12a0e27a5c76b59328a8624492b26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87c7ffc7_33d58da5",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 2520,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-06-24T10:25:44Z",
+      "side": 1,
+      "message": "The ordering is wrong in main. It was quite hard to figure out what builders belonged to what section.",
+      "parentUuid": "4c6c5703_d4906ed8",
+      "range": {
+        "startLine": 2520,
+        "startChar": 12,
+        "endLine": 2520,
+        "endChar": 39
+      },
+      "revId": "316efb73c7b12a0e27a5c76b59328a8624492b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4c1dd1a8_f0753455",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 2565,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-06-24T10:25:44Z",
+      "side": 1,
+      "message": "Ah. OK. Do I bother rebuilding the order for these builders? \u0027FYI\u0027 now appears to have only one builder :) . I\u0027d rather not. Not now ...",
+      "parentUuid": "26ed9008_acbe2171",
+      "range": {
+        "startLine": 2557,
+        "startChar": 1,
+        "endLine": 2565,
+        "endChar": 38
+      },
+      "revId": "316efb73c7b12a0e27a5c76b59328a8624492b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93aa05fa_f86765d4",
         "filename": "luci-scheduler.cfg",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "316efb73c7b12a0e27a5c76b59328a8624492b26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c846644_39fb1f60",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 3408,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-06-24T10:25:44Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "93aa05fa_f86765d4",
+      "range": {
+        "startLine": 3408,
+        "startChar": 13,
+        "endLine": 3408,
+        "endChar": 23
+      },
+      "revId": "316efb73c7b12a0e27a5c76b59328a8624492b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
