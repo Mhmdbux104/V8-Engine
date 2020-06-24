@@ -46,6 +46,30 @@
       "revId": "7fb1374a1733a8970d92707c4c4db2f6db8a919c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7947c4f5_13f3576c",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4245,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-24T18:40:36Z",
+      "side": 1,
+      "message": "My understanding is that casting to WideType first avoids the problem, because the multiplication can never overflow then. The other helper handles the case where the inputs have the same width as the result (so the multiplication is truncating).",
+      "parentUuid": "786f99bd_ced26a9c",
+      "range": {
+        "startLine": 4245,
+        "startChar": 5,
+        "endLine": 4245,
+        "endChar": 17
+      },
+      "revId": "7fb1374a1733a8970d92707c4c4db2f6db8a919c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
