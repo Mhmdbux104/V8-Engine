@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "96926bdc_7410aaac",
+        "filename": "include/libplatform/libplatform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-24T01:27:16Z",
+      "side": 1,
+      "message": "+1 on a name with Notify in it.",
+      "parentUuid": "276e97d8_dc0ca00a",
+      "range": {
+        "startLine": 90,
+        "startChar": 24,
+        "endLine": 90,
+        "endChar": 37
+      },
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "79cd8e22_aa9348c0",
         "filename": "src/d8/d8.cc",
         "patchSetId": 1
@@ -83,6 +107,30 @@
       "writtenOn": "2020-06-23T14:21:40Z",
       "side": 1,
       "message": "I think we should not use a Relaxed_Load here. The semantics of Relaxed_Load is like \"I write this value now, but I don\u0027t care if anyone ever reads this value\". As this code here is not performance critical, a full sequential consistent load would be better (I admit, I did not find that right now in my quick code search, maybe we should just use std::atomic\u003cbool\u003e instead of base::Atomic32).",
+      "range": {
+        "startLine": 2933,
+        "startChar": 13,
+        "endLine": 2933,
+        "endChar": 25
+      },
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0b58244_360b5dfe",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2933,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-24T01:27:16Z",
+      "side": 1,
+      "message": "I am very surprised by this as well -- base/atomicops.h doesn\u0027t seem to support seqcst at all, only relaxed and release-acquire!\n\nIts use of `volatile` is also concerning. I assume these util headers precedes widespread support of std::atomic?\n\n+1 on using std::atomic here.\n\nWe really should switch over to std::atomic wholesale. Cleanup Fridays maybe?",
+      "parentUuid": "67efc5bd_cb269d50",
       "range": {
         "startLine": 2933,
         "startChar": 13,
@@ -141,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "311a4fb8_662ac92e",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2975,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-24T01:27:16Z",
+      "side": 1,
+      "message": "The onmessage_fun-\u003eCall below has its own CallDepthScope via ENTER_V8. d8 does use MicrotasksPolicy::kAuto, so this code should already be automatically performing a microtask checkpoint.",
+      "parentUuid": "30f45310_11fa1d1e",
+      "range": {
+        "startLine": 2975,
+        "startChar": 2,
+        "endLine": 2975,
+        "endChar": 35
+      },
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11dba250_17e75214",
         "filename": "src/d8/d8.cc",
         "patchSetId": 1
@@ -164,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "4bd60b34_a99ead10",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2994,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-24T01:27:16Z",
+      "side": 1,
+      "message": "I don\u0027t think this needs to be moved.\n\nFirst, a microtask checkpoint should already be performed after each entry into V8 because d8 uses the kAuto MicrotasksPolicy.\n\nSecond, since we\u0027re emulating web workers here, posting a message to a worker enqueues a \"task\" in HTML specese [1]. A microtask checkpoint is performed after each task is run [2], regardless of whether any script was executed (executing a script always performs a checkpoint when the JS stack is empty). I think this is supposed to be *that* microtask checkpoint? \n\n[1] https://html.spec.whatwg.org/#message-ports\n[2] https://html.spec.whatwg.org/#event-loop-processing-model",
+      "parentUuid": "11dba250_17e75214",
+      "range": {
+        "startLine": 2994,
+        "startChar": 6,
+        "endLine": 2994,
+        "endChar": 51
+      },
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd5e7f99_6f079413",
         "filename": "src/d8/d8.h",
         "patchSetId": 1
@@ -175,6 +271,46 @@
       "writtenOn": "2020-06-23T14:21:40Z",
       "side": 1,
       "message": "I guess you could use std::enable_shared_from_this instead of making the functions static, see https://en.cppreference.com/w/cpp/memory/enable_shared_from_this.\n\nOr is there another reason why you made the functions static?",
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49ff5961_9be19b0d",
+        "filename": "src/d8/d8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-24T01:27:16Z",
+      "side": 1,
+      "message": "Typo: started",
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08101aca_6c44e80a",
+        "filename": "src/libplatform/default-foreground-task-runner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-24T01:27:16Z",
+      "side": 1,
+      "message": "This needs to be updated to also support non-nestable delayed tasks.",
+      "range": {
+        "startLine": 113,
+        "startChar": 36,
+        "endLine": 113,
+        "endChar": 45
+      },
       "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
