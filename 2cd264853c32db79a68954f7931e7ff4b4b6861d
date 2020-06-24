@@ -16,6 +16,24 @@
       "revId": "2cd264853c32db79a68954f7931e7ff4b4b6861d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d35fdca5_a7d4ce51",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4327,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-24T20:40:17Z",
+      "side": 0,
+      "message": "This was hit for signed vmull (e.g. vmull.s32) It was UNIMPLEMENTED because we didn\u0027t have it in simulator-arm yet. With this change, we implemented signed vmull in the simulator (for vmull.s16), and so this UNIMPLEMENTED can be removed.",
+      "parentUuid": "b62c3b93_4a8dfefc",
+      "revId": "2cd264853c32db79a68954f7931e7ff4b4b6861d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
