@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "f139310a_505b77fe",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 3618,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-24T11:27:09Z",
+      "side": 1,
+      "message": "Will it continue working with other buckets, like ci.br.stable etc?",
+      "parentUuid": "c352f090_ccbad7ef",
+      "range": {
+        "startLine": 3618,
+        "startChar": 23,
+        "endLine": 3618,
+        "endChar": 43
+      },
+      "revId": "316efb73c7b12a0e27a5c76b59328a8624492b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c6c5703_d4906ed8",
         "filename": "luci-scheduler.cfg",
         "patchSetId": 7
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "Ah. OK. Do I bother rebuilding the order for these builders? \u0027FYI\u0027 now appears to have only one builder :) . I\u0027d rather not. Not now ...",
       "parentUuid": "26ed9008_acbe2171",
+      "range": {
+        "startLine": 2557,
+        "startChar": 1,
+        "endLine": 2565,
+        "endChar": 38
+      },
+      "revId": "316efb73c7b12a0e27a5c76b59328a8624492b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be0bd93c_e8dfff67",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 2565,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-24T11:27:09Z",
+      "side": 1,
+      "message": ":) - btw: did you change anything yet? The builders are still there...",
+      "parentUuid": "4c1dd1a8_f0753455",
       "range": {
         "startLine": 2557,
         "startChar": 1,
