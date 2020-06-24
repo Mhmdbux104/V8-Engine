@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "e716a2bc_ec39065c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-24T13:28:42Z",
+      "side": 1,
+      "message": "I agree that it doesn\u0027t cover all possible s33 values, but I think it handles all cases correctly, in the sense that it parses all valid values and rejects all others?",
+      "parentUuid": "e63dc529_135d0437",
+      "range": {
+        "startLine": 733,
+        "startChar": 4,
+        "endLine": 733,
+        "endChar": 24
+      },
+      "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03d66b66_ae90547a",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 6
@@ -281,6 +305,30 @@
       "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a586f40_27c21adb",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-24T13:28:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0623dee2_627b9fab",
+      "range": {
+        "startLine": 741,
+        "startChar": 31,
+        "endLine": 741,
+        "endChar": 59
+      },
+      "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -378,6 +426,30 @@
     },
     {
       "key": {
+        "uuid": "9c9712b0_8e347dab",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-24T13:28:42Z",
+      "side": 1,
+      "message": "I don\u0027t see any such patchset. Did you mean \"later CL\", or did you forget to upload some changes?",
+      "parentUuid": "97bfa8c4_5e27be69",
+      "range": {
+        "startLine": 1711,
+        "startChar": 44,
+        "endLine": 1711,
+        "endChar": 50
+      },
+      "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9856c943_2415d082",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 6
@@ -413,6 +485,30 @@
       "side": 1,
       "message": "Removing V8_INLINE.\nIs there a reason to not declare it const? Do we want the string to be modifiable?\nMoved it into ValueType. There is an upcoming CL where I tidy up the HeapType API, we can discuss details there.",
       "parentUuid": "9856c943_2415d082",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 15
+      },
+      "revId": "388fd40f639c3b6e11680867b4efa7c579e464c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "febf875c_889113db",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-24T13:28:42Z",
+      "side": 1,
+      "message": "Declaring it const is as harmless as it is useless: the keyword is ignored for functions that return by-value. Try it for yourself:\n\n  const std::string get_const_string() { return std::string(\"hello\"); }\n  void main() {\n    std::string s \u003d get_const_string();\n    s[0] \u003d \u0027a\u0027;\n  }\n\nCompiles fine :-)\n(\"const\" annotations do make sense for functions that return references or pointers.)",
+      "parentUuid": "c6f2a008_c83293d0",
       "range": {
         "startLine": 57,
         "startChar": 0,
