@@ -185,6 +185,8 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   // generated code via ExternalReference.
   static int RecordWriteFromCode(Address raw_obj, Address slot_address,
                                  Isolate* isolate);
+  static int MapRecordWriteFromCode(Address raw_obj, Address slot_address,
+                                    Isolate* isolate);
 
   // Record a slot for compaction.  Returns false for objects that are
   // guaranteed to be rescanned or not guaranteed to survive.

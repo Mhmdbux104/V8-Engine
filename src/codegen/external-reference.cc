@@ -216,6 +216,8 @@ struct IsValidExternalReferenceType<Result (Class::*)(Args...)> {
 
 FUNCTION_REFERENCE(incremental_marking_record_write_function,
                    IncrementalMarking::RecordWriteFromCode)
+FUNCTION_REFERENCE(incremental_marking_map_record_write_function,
+                   IncrementalMarking::MapRecordWriteFromCode)
 
 FUNCTION_REFERENCE(insert_remembered_set_function,
                    Heap::InsertIntoRememberedSetFromCode)
