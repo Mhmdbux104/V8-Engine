@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30ee3b9f_d8ac3f0e",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3025,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-24T16:04:41Z",
+      "side": 1,
+      "message": "Should {PostMessage} set {running_} to false, so that the comment above is not necessary?\n\nUpdate: The only purpose of posting a message with nullptr is to set {running_} to false, afaict. However, if you already set {running_} to false here, why do you even post a message with nullptr?\n\nIn principle, encoding the termination signal as nullptr is not so nice, IMO. I would prefer to have an explicit TerminationTask. As this task would only set {running_} to false, it would not be big.",
+      "range": {
+        "startLine": 3025,
+        "startChar": 2,
+        "endLine": 3025,
+        "endChar": 19
+      },
+      "revId": "7514e57eb125110ba286a97179d19ef4009dfd43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9777bf2_cc11e943",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3037,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-24T16:04:41Z",
+      "side": 1,
+      "message": "Shouldn\u0027t {running_} always be false here? {ProcessMessage} is only called from the ProcessMessageTask, and that one is only created with a nullptr task when {running_} is set to false.",
+      "revId": "7514e57eb125110ba286a97179d19ef4009dfd43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
