@@ -16,6 +16,24 @@
       "revId": "c4e1a834459c80107789f3a5415881350ba8dbc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d9451ee_cf3a4ecd",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-24T11:23:52Z",
+      "side": 1,
+      "message": "Oh, right. Removing it from all constexpr methods.",
+      "parentUuid": "01bdecb2_ef3b0d23",
+      "revId": "c4e1a834459c80107789f3a5415881350ba8dbc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
