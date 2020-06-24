@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b05e35a_5fc01ea0",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-24T08:29:22Z",
+      "side": 1,
+      "message": "Please also remove this bot.",
+      "range": {
+        "startLine": 222,
+        "startChar": 7,
+        "endLine": 222,
+        "endChar": 32
+      },
+      "revId": "eaf7f2b4e0872382dcd2ed6d5720c2a9ed6f9e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae9bdc5b_862c62e8",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-24T08:29:22Z",
+      "side": 1,
+      "message": "nit: Please remove this TODO",
+      "range": {
+        "startLine": 424,
+        "startChar": 2,
+        "endLine": 425,
+        "endChar": 57
+      },
+      "revId": "eaf7f2b4e0872382dcd2ed6d5720c2a9ed6f9e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
