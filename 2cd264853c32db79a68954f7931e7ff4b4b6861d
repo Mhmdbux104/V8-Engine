@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b62c3b93_4a8dfefc",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4327,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-06-24T19:33:04Z",
+      "side": 0,
+      "message": "When does this unimplemented case get hit?",
+      "revId": "2cd264853c32db79a68954f7931e7ff4b4b6861d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
