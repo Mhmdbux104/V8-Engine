@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "16c5dc05_cacacbf5",
+        "filename": "include/libplatform/libplatform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-24T14:55:10Z",
+      "side": 1,
+      "message": "-\u003e NotifyIsolateShutdown",
+      "parentUuid": "661ad870_122aeec1",
+      "range": {
+        "startLine": 90,
+        "startChar": 24,
+        "endLine": 90,
+        "endChar": 37
+      },
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79cd8e22_aa9348c0",
         "filename": "src/d8/d8.cc",
         "patchSetId": 1
@@ -93,6 +117,30 @@
       "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f41ea873_a2540d9e",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2915,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-24T14:55:10Z",
+      "side": 1,
+      "message": "Reworked this to only use running_.",
+      "parentUuid": "79cd8e22_aa9348c0",
+      "range": {
+        "startLine": 2915,
+        "startChar": 6,
+        "endLine": 2915,
+        "endChar": 43
+      },
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -167,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "27415ec5_0fb713fe",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2933,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-24T14:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f567b8bc_b3022df2",
+      "range": {
+        "startLine": 2933,
+        "startChar": 13,
+        "endLine": 2933,
+        "endChar": 25
+      },
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da5649ed_f00dbb90",
         "filename": "src/d8/d8.cc",
         "patchSetId": 1
@@ -187,6 +259,30 @@
       "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25f09c0e_11935082",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2936,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-24T14:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da5649ed_f00dbb90",
+      "range": {
+        "startLine": 2936,
+        "startChar": 8,
+        "endLine": 2936,
+        "endChar": 21
+      },
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -237,6 +333,30 @@
     },
     {
       "key": {
+        "uuid": "fdbcde0f_d667459f",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2975,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-24T14:55:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "311a4fb8_662ac92e",
+      "range": {
+        "startLine": 2975,
+        "startChar": 2,
+        "endLine": 2975,
+        "endChar": 35
+      },
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11dba250_17e75214",
         "filename": "src/d8/d8.cc",
         "patchSetId": 1
@@ -284,6 +404,30 @@
     },
     {
       "key": {
+        "uuid": "8313be7a_301dbdb9",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2994,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-24T14:55:10Z",
+      "side": 1,
+      "message": "This is the \"same\" microtask checkpoint which ProcessMessages (the main thread message loop thing below) does. Afaics it\u0027s the one Shu means.",
+      "parentUuid": "4bd60b34_a99ead10",
+      "range": {
+        "startLine": 2994,
+        "startChar": 6,
+        "endLine": 2994,
+        "endChar": 51
+      },
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd5e7f99_6f079413",
         "filename": "src/d8/d8.h",
         "patchSetId": 1
@@ -301,6 +445,24 @@
     },
     {
       "key": {
+        "uuid": "d28314d2_a5036e50",
+        "filename": "src/d8/d8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-24T14:55:10Z",
+      "side": 1,
+      "message": "TIL enable_shared_from_this :)",
+      "parentUuid": "cd5e7f99_6f079413",
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49ff5961_9be19b0d",
         "filename": "src/d8/d8.h",
         "patchSetId": 1
@@ -315,6 +477,24 @@
       "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2c6a09f_92234d72",
+        "filename": "src/d8/d8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-24T14:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49ff5961_9be19b0d",
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -341,6 +521,30 @@
     },
     {
       "key": {
+        "uuid": "92b11845_85675c48",
+        "filename": "src/libplatform/default-foreground-task-runner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-24T14:55:10Z",
+      "side": 1,
+      "message": "Done (thanks for pointing this out!)",
+      "parentUuid": "08101aca_6c44e80a",
+      "range": {
+        "startLine": 113,
+        "startChar": 36,
+        "endLine": 113,
+        "endChar": 45
+      },
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8647722b_158606e6",
         "filename": "src/libplatform/default-foreground-task-runner.h",
         "patchSetId": 1
@@ -364,6 +568,30 @@
     },
     {
       "key": {
+        "uuid": "31137994_2bffd6c9",
+        "filename": "src/libplatform/default-foreground-task-runner.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-24T14:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8647722b_158606e6",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 55
+      },
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57d0fe02_5328c2f9",
         "filename": "src/libplatform/default-foreground-task-runner.h",
         "patchSetId": 1
@@ -384,6 +612,30 @@
       "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e438e38d_823bd017",
+        "filename": "src/libplatform/default-foreground-task-runner.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-24T14:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57d0fe02_5328c2f9",
+      "range": {
+        "startLine": 99,
+        "startChar": 23,
+        "endLine": 99,
+        "endChar": 33
+      },
+      "revId": "c219e304439f2f7f299b5918fb8e0b1e1a3761aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
