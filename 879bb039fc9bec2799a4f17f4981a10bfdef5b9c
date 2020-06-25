@@ -70,6 +70,30 @@
       "revId": "879bb039fc9bec2799a4f17f4981a10bfdef5b9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07c6bad8_a468366c",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-25T07:56:05Z",
+      "side": 1,
+      "message": "Thanks for spotting this! Right, we need to do the IsJSObject check and the IsNull check on the previously acquire-loaded map of the prototype rather than on the prototype object. We also need to do the same steps after loading the next prototype in line 576, i.e. load the prototype, then acquire-load its map and do the IsJSObject DCHECK on that map instead of on the prototype object.",
+      "parentUuid": "020a380b_04759ca1",
+      "range": {
+        "startLine": 568,
+        "startChar": 24,
+        "endLine": 568,
+        "endChar": 34
+      },
+      "revId": "879bb039fc9bec2799a4f17f4981a10bfdef5b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
