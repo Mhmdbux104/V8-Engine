@@ -142,6 +142,30 @@
       "revId": "879bb039fc9bec2799a4f17f4981a10bfdef5b9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c6475d8_d6898637",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-25T09:43:00Z",
+      "side": 1,
+      "message": "If\n  map-\u003eprototype().IsJSObject();\nhas a problem then\n  prototype_map \u003d map-\u003eprototype()-\u003esynchronized_map()-\u003eIsJSObjectMap();\nhas the same issue.\n\nIt could happen that BG thread does map-\u003eprototype(), goes to sleep due to scheduling, main thread changes the prototype, and then BG thread does -\u003esynchronized_map() and sees \"the wrong\" map.\n\nDo you mind if we continue this conversation in (https://chromium-review.googlesource.com/c/v8/v8/+/2264101)? We have the advantage of being able to comment on the particular piece of code that we have questions about.",
+      "parentUuid": "036b4f03_b60d69de",
+      "range": {
+        "startLine": 568,
+        "startChar": 24,
+        "endLine": 568,
+        "endChar": 34
+      },
+      "revId": "879bb039fc9bec2799a4f17f4981a10bfdef5b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
