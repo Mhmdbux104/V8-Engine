@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a30aec96_bd4ff4e3",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3025,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-25T12:03:56Z",
+      "side": 1,
+      "message": "Added clarifying comments:\n- We need to post the message to wake up the worker who\u0027s otherwise waiting for tasks to process\n\nAdded a TerminateTask, that\u0027s a good idea :) Tha downside is that now I need to duplicate the \"post a task in an orderly way\" logic (can\u0027t move the task creation out, since it has to be done atomically with the other stuff).\n\nAlso the main thread doesn\u0027t anymore need to race to set running_ to false, since task posting is so orderly (we can post two TerminateTasks and nothing bad will happen).",
+      "parentUuid": "30ee3b9f_d8ac3f0e",
+      "range": {
+        "startLine": 3025,
+        "startChar": 2,
+        "endLine": 3025,
+        "endChar": 19
+      },
+      "revId": "7514e57eb125110ba286a97179d19ef4009dfd43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9777bf2_cc11e943",
         "filename": "src/d8/d8.cc",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "7514e57eb125110ba286a97179d19ef4009dfd43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef3aa9a3_107b32af",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3037,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-25T12:03:56Z",
+      "side": 1,
+      "message": "No, since the main thread can be so slow that it didn\u0027t yet set running_ to false when we\u0027re here.\n\nHowever, I reworked this so now this part of the code is gone.",
+      "parentUuid": "a9777bf2_cc11e943",
+      "revId": "7514e57eb125110ba286a97179d19ef4009dfd43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
