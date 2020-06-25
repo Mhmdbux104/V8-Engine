@@ -46,6 +46,30 @@
       "revId": "56e5d871c186eb8f87d508a8f5618616c4128883",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "797c73fc_969f0570",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3323,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-06-25T15:04:00Z",
+      "side": 1,
+      "message": "Yes, please change it to const LiveRange* for readability.",
+      "parentUuid": "b72e9676_1962a657",
+      "range": {
+        "startLine": 3323,
+        "startChar": 9,
+        "endLine": 3323,
+        "endChar": 19
+      },
+      "revId": "56e5d871c186eb8f87d508a8f5618616c4128883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
