@@ -142,8 +142,8 @@ V8_NOINLINE V8_EXPORT_PRIVATE bool IsSubtypeOfImpl(ValueType subtype,
                                  supertype.kind() == ValueType::kRef));
   if (!compatible_references) return false;
 
-  HeapType sub_heap = subtype.heap_type();
-  HeapType super_heap = supertype.heap_type();
+  HeapType::Kind sub_heap = subtype.heap_type();
+  HeapType::Kind super_heap = supertype.heap_type();
   DCHECK(!module->has_signature(sub_heap) &&
          !module->has_signature(super_heap));
 
@@ -151,11 +151,11 @@ V8_NOINLINE V8_EXPORT_PRIVATE bool IsSubtypeOfImpl(ValueType subtype,
     return true;
   }
   // eqref is a supertype of all reference types except funcref.
-  if (super_heap == kHeapEq) {
-    return sub_heap != kHeapFunc;
+  if (super_heap == HeapType::kEq) {
+    return sub_heap != HeapType::kFunc;
   }
   // At the moment, generic heap types are not subtyping-related otherwise.
-  if (is_generic_heap_type(sub_heap) || is_generic_heap_type(super_heap)) {
+  if (HeapType::is_generic(sub_heap) || HeapType::is_generic(super_heap)) {
     return false;
   }
 

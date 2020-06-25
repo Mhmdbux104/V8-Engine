@@ -5687,10 +5687,10 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
       case wasm::ValueType::kRef:
       case wasm::ValueType::kOptRef: {
         switch (type.heap_type()) {
-          case wasm::kHeapExtern:
-          case wasm::kHeapExn:
+          case wasm::HeapType::kExtern:
+          case wasm::HeapType::kExn:
             return input;
-          case wasm::kHeapFunc: {
+          case wasm::HeapType::kFunc: {
             Node* check =
                 BuildChangeSmiToInt32(SetEffect(BuildCallToRuntimeWithContext(
                     Runtime::kWasmIsValidFuncRefValue, js_context, &input, 1)));

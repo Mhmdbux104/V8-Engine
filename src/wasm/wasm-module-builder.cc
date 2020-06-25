@@ -418,7 +418,7 @@ void WriteValueType(ZoneBuffer* buffer, const ValueType& type) {
     buffer->write_u32v(type.depth());
   }
   if (type.encoding_needs_heap_type()) {
-    buffer->write_u32v(type.heap_type_code());
+    buffer->write_u32v(HeapType::code(type.heap_type()));
   }
 }
 
