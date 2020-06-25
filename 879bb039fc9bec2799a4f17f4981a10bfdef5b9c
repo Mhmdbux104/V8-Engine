@@ -118,6 +118,30 @@
       "revId": "879bb039fc9bec2799a4f17f4981a10bfdef5b9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "036b4f03_b60d69de",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-25T09:11:47Z",
+      "side": 1,
+      "message": "I think this has the same problem. We should load the map only once. Roughly:\n\nprototype_map \u003d map-\u003eprototype()-\u003esynchronized_map();\nif (!prototype_map-\u003eIsJSObjectMap()) {\n ...\n} ...\n\nNot sure if all IsFooMap methods we care about exists on Map, you may have to use InstanceTypeCecker::IsFoo(prototype_map-\u003einstance_type()) instead.",
+      "parentUuid": "5d4a63df_65c9aa3e",
+      "range": {
+        "startLine": 568,
+        "startChar": 24,
+        "endLine": 568,
+        "endChar": 34
+      },
+      "revId": "879bb039fc9bec2799a4f17f4981a10bfdef5b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
