@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0e67a3b7_e6331218",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-25T13:01:23Z",
+      "side": 1,
+      "message": "It no longer exists, I replaced it with the more specific Argument(i) function. So IIUC this loop is copying receiver + args, right? Personally I would refactor the sequence to read:\n\n inputs.emplace_back(... ReceiverInput() ...)\n for (int i \u003d 0; i \u003c ParameterCount()) {\n  inputs.emplace_back(... ArgumentOrUndefined(i) ...)\n } \n\nWith that I think it\u0027s a bit more clear what\u0027s actually being copied and there\u0027s no kFunctionArgCount constant involved.",
+      "parentUuid": "4b41fecd_7a2ec0ed",
+      "range": {
+        "startLine": 909,
+        "startChar": 12,
+        "endLine": 909,
+        "endChar": 41
+      },
+      "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cf750d0b_ca05c73d",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2020-06-25T12:51:28Z",
       "side": 1,
       "message": "Why untype this?",
+      "range": {
+        "startLine": 949,
+        "startChar": 57,
+        "endLine": 949,
+        "endChar": 62
+      },
+      "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e48a58a1_27557c40",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-25T13:01:23Z",
+      "side": 1,
+      "message": "Because GetValueInput is untyped and changing the type was more convenient than adding an UncheckedCast. So no real reason, just convenience.",
+      "parentUuid": "cf750d0b_ca05c73d",
       "range": {
         "startLine": 949,
         "startChar": 57,
