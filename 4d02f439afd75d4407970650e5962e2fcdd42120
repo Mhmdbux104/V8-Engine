@@ -16,6 +16,24 @@
       "revId": "4d02f439afd75d4407970650e5962e2fcdd42120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4dc5c4a_ee26796e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-25T15:48:40Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. Gin sets the flag just before starting the isolate, so it has to be somewhere isolate specific.\n\nI guess it doesn\u0027t matter much for the experiment. If the experiment is successful I will find a way to perform this only for the specific CPU and once per process.",
+      "parentUuid": "0390d76d_a7390291",
+      "revId": "4d02f439afd75d4407970650e5962e2fcdd42120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
