@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "e6840d05_19fc02c3",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2943,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-25T15:31:56Z",
+      "side": 1,
+      "message": "fwiw, the object is not published yet in the ctor (as we use it), so it really doesn\u0027t matter what load/store we have.",
+      "parentUuid": "4738aff6_035784bf",
+      "range": {
+        "startLine": 2943,
+        "startChar": 21,
+        "endLine": 2943,
+        "endChar": 22
+      },
+      "revId": "578677b4a468f27b6b2fe832ab418f75932a0179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9388eb62_5256e3ee",
         "filename": "src/d8/d8.cc",
         "patchSetId": 5
