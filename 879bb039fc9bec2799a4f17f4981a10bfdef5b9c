@@ -94,6 +94,30 @@
       "revId": "879bb039fc9bec2799a4f17f4981a10bfdef5b9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d4a63df_65c9aa3e",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-25T08:50:52Z",
+      "side": 1,
+      "message": "Huh, so maybe calling \"map-\u003eprototype().IsJSObject()\" and the like was the way to go (even though it seemed like we could have \"saved steps\" by calling directly on the prototype).\n\nCrated a new CL that takes this into account (https://chromium-review.googlesource.com/c/v8/v8/+/2264101)\n\nThanks Ulan for the comment!",
+      "parentUuid": "07c6bad8_a468366c",
+      "range": {
+        "startLine": 568,
+        "startChar": 24,
+        "endLine": 568,
+        "endChar": 34
+      },
+      "revId": "879bb039fc9bec2799a4f17f4981a10bfdef5b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
