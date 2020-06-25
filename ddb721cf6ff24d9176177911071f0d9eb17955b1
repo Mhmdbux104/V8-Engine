@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "31c30410_f771c008",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-25T00:58:04Z",
+      "side": 1,
+      "message": "Hmm, this seems kind of tricky. There doesn\u0027t need to be one per-FutexWaitListNode, but per-Isolate. A single ResolveAsyncWaiterPromisesTask resolves all outstanding Promises. Maybe isolate_for_async_waiters_ could be expanded to store the created-but-not-yet-posted tasks as well.",
+      "parentUuid": "9753dffb_cc5c1339",
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3565ac1e_9812abd9",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 43
@@ -93,6 +111,30 @@
       "writtenOn": "2020-06-23T20:02:52Z",
       "side": 1,
       "message": "This doesn\u0027t look like an atomic load or is T an std::atomic?",
+      "range": {
+        "startLine": 473,
+        "startChar": 8,
+        "endLine": 473,
+        "endChar": 10
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0bbedc6_bd3adaf4",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-25T00:58:04Z",
+      "side": 1,
+      "message": "+1 this looks like an existing bug. T is either int32_t or int64_t.\n\nreinterpret_cast\u003cstd::atomic\u003cT\u003e\u003e is UB, however. I wonder what to do here! Atomics.load in JS is always seqcst, so I think you need to do a std::atomic_thread_fence(std::memory_order_seq_cst) after dereferencing *p. An acq_rel fence or an acq fence would be too weak.",
+      "parentUuid": "0a4e99bc_ae35db07",
       "range": {
         "startLine": 473,
         "startChar": 8,
@@ -238,6 +280,30 @@
     },
     {
       "key": {
+        "uuid": "f8e5242a_84da023e",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-25T00:58:04Z",
+      "side": 1,
+      "message": "Nice catch!",
+      "parentUuid": "3b8f244d_82949851",
+      "range": {
+        "startLine": 714,
+        "startChar": 6,
+        "endLine": 714,
+        "endChar": 52
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94f03dab_89ec519f",
         "filename": "src/execution/futex-emulation.h",
         "patchSetId": 43
@@ -254,6 +320,75 @@
         "startChar": 11,
         "endLine": 74,
         "endChar": 38
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63105a6c_652e868f",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-25T00:58:04Z",
+      "side": 1,
+      "message": "Nit: Persistent -\u003e Global in comments, here and below.",
+      "range": {
+        "startLine": 96,
+        "startChar": 45,
+        "endLine": 96,
+        "endChar": 55
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24732812_7b943dda",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-25T00:58:04Z",
+      "side": 1,
+      "message": "I think comment should be expanded. Namely, base::TimeTicks() is used to to distinguish either a waiter that has +Infinity timeout, or an already timed-out waiter.",
+      "range": {
+        "startLine": 103,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 39
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebd89785_10c55fe9",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-25T00:58:04Z",
+      "side": 1,
+      "message": "Maybe async_timeout_time_ then?",
+      "range": {
+        "startLine": 104,
+        "startChar": 18,
+        "endLine": 104,
+        "endChar": 31
       },
       "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
