@@ -171,6 +171,30 @@
     },
     {
       "key": {
+        "uuid": "639259a8_7a3edaa6",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-25T07:06:31Z",
+      "side": 1,
+      "message": "We had the same problem in GC where we need to convert pointers to atomics.\nC++ experts told us to use reinterpret cast until atomic_ref is available.\n\nThere are helpers such as AsAtomicWord, AsAtomic32:\nhttps://cs.chromium.org/chromium/src/v8/src/base/atomic-utils.h?l\u003d176\u0026rcl\u003deafa633e96ef6ff1f932624bf9008ad4454d23f9\n\nAsAtomic64 is missing, but easy to add.",
+      "parentUuid": "0efbf991_9d7e9afe",
+      "range": {
+        "startLine": 473,
+        "startChar": 8,
+        "endLine": 473,
+        "endChar": 10
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c476aa6a_0045cfe7",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 43
