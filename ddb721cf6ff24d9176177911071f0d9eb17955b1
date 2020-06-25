@@ -147,6 +147,30 @@
     },
     {
       "key": {
+        "uuid": "0efbf991_9d7e9afe",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-25T02:41:32Z",
+      "side": 1,
+      "message": "I learned about https://en.cppreference.com/w/cpp/atomic/atomic_ref, but that\u0027s C++20.",
+      "parentUuid": "d0bbedc6_bd3adaf4",
+      "range": {
+        "startLine": 473,
+        "startChar": 8,
+        "endLine": 473,
+        "endChar": 10
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c476aa6a_0045cfe7",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 43
