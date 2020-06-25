@@ -845,10 +845,12 @@ class V8_EXPORT_PRIVATE TopLevelLiveRange final : public LiveRange {
   // Spill range management.
   void SetSpillRange(SpillRange* spill_range);
 
-  // Encodes whether a range is also available from a memory localtion:
+  // Encodes whether a range is also available from a memory location:
   //   kNoSpillType: not availble in memory location.
   //   kSpillOperand: computed in a memory location at range start.
-  //   kSpillRange: copied (spilled) to memory location at range start.
+  //   kSpillRange: copied (spilled) to memory location at the definition,
+  //                or at the beginning of each spilled sub-range if
+  //                late_spilling_selected() is true.
   //   kDeferredSpillRange: copied (spilled) to memory location at entry
   //                        to deferred blocks that have a use from memory.
   //
@@ -899,9 +901,13 @@ class V8_EXPORT_PRIVATE TopLevelLiveRange final : public LiveRange {
     spill_start_index_ = Min(start, spill_start_index_);
   }
 
+  // Omit any moves from spill_move_insertion_locations_ that can be skipped.
+  void FilterSpillMoves(RegisterAllocationData* data,
+                        const InstructionOperand& operand);
+
+  // Write all moves from spill_move_insertion_locations_ to the schedule.
   void CommitSpillMoves(RegisterAllocationData* data,
-                        const InstructionOperand& operand,
-                        bool might_be_duplicated);
+                        const InstructionOperand& operand);
 
   // If all the children of this range are spilled in deferred blocks, and if
   // for any non-spilled child with a use position requiring a slot, that range
@@ -988,6 +994,11 @@ class V8_EXPORT_PRIVATE TopLevelLiveRange final : public LiveRange {
   void MarkHasPreassignedSlot() { has_preassigned_slot_ = true; }
   bool has_preassigned_slot() const { return has_preassigned_slot_; }
 
+  // Late spilling refers to spilling at places where the register allocator
+  // chose to evict the value from a register, rather than at the definition.
+  void MarkLateSpillingSelected() { late_spilling_selected_ = true; }
+  bool late_spilling_selected() { return late_spilling_selected_; }
+
   void AddBlockRequiringSpillOperand(RpoNumber block_id,
                                      const RegisterAllocationData* data) {
     DCHECK(IsSpilledOnlyInDeferredBlocks(data));
@@ -1028,11 +1039,12 @@ class V8_EXPORT_PRIVATE TopLevelLiveRange final : public LiveRange {
   // TODO(mtrofin): generalize spilling after definition, currently specialized
   // just for spill in a single deferred block.
   bool spilled_in_deferred_blocks_;
+  bool has_preassigned_slot_;
+  bool late_spilling_selected_;
   int spill_start_index_;
   UsePosition* last_pos_;
   LiveRange* last_child_covers_;
   TopLevelLiveRange* splinter_;
-  bool has_preassigned_slot_;
 
   DISALLOW_COPY_AND_ASSIGN(TopLevelLiveRange);
 };
@@ -1091,8 +1103,9 @@ class ConstraintBuilder final : public ZoneObject {
  public:
   explicit ConstraintBuilder(RegisterAllocationData* data);
 
-  // Phase 1 : insert moves to account for fixed register operands.
-  void MeetRegisterConstraints();
+  // Phase 1 : insert moves to account for fixed register operands. Also compute
+  // the weight for each block.
+  void MeetRegisterConstraints(Zone* temp_zone);
 
   // Phase 2: deconstruct SSA by inserting moves in successors and the headers
   // of blocks containing phis.
@@ -1480,7 +1493,7 @@ class ReferenceMapPopulator final : public ZoneObject {
  public:
   explicit ReferenceMapPopulator(RegisterAllocationData* data);
 
-  // Phase 8: compute values for pointer maps.
+  // Phase 10: compute values for pointer maps.
   void PopulateReferenceMaps();
 
  private:
@@ -1505,13 +1518,14 @@ class LiveRangeConnector final : public ZoneObject {
  public:
   explicit LiveRangeConnector(RegisterAllocationData* data);
 
-  // Phase 9: reconnect split ranges with moves, when the control flow
+  // Phase 8: reconnect split ranges with moves, when the control flow
   // between the ranges is trivial (no branches).
   void ConnectRanges(Zone* local_zone);
 
-  // Phase 10: insert moves to connect ranges across basic blocks, when the
+  // Phase 9: insert moves to connect ranges across basic blocks, when the
   // control flow between them cannot be trivially resolved, such as joining
-  // branches.
+  // branches. Also determines whether to spill at the definition or later, and
+  // adds spill moves to the gaps in the schedule.
   void ResolveControlFlow(Zone* local_zone);
 
  private:
@@ -1521,14 +1535,31 @@ class LiveRangeConnector final : public ZoneObject {
 
   bool CanEagerlyResolveControlFlow(const InstructionBlock* block) const;
 
-  int ResolveControlFlow(const InstructionBlock* block,
-                         const InstructionOperand& cur_op,
-                         const InstructionBlock* pred,
-                         const InstructionOperand& pred_op);
+  struct MoveInsertionPosition {
+    int instruction_index;
+    Instruction::GapPosition position;
+  };
+
+  MoveInsertionPosition SelectMoveInsertionPosition(
+      const InstructionBlock* block, const InstructionBlock* pred);
 
   void CommitSpillsInDeferredBlocks(TopLevelLiveRange* range,
                                     LiveRangeBoundArray* array,
                                     Zone* temp_zone);
+
+  void CommitSpillsForGeneralSpillRange(TopLevelLiveRange* range,
+                                        LiveRangeBoundArray* array,
+                                        Zone* temp_zone);
+
+  class LateSpillTracker;
+
+  // If a LateSpillTracker is provided, it accumulates a list of spill
+  // locations. Otherwise, spills are committed directly to the schedule.
+  void SelectOrCommitLateSpillPositions(TopLevelLiveRange* range,
+                                        LiveRangeBoundArray* array,
+                                        Zone* temp_zone,
+                                        BitVector* blocks_needing_spills,
+                                        LateSpillTracker* results);
 
   RegisterAllocationData* const data_;
 

@@ -132,9 +132,8 @@ class LiveRangeBoundArray {
     start_ = zone->NewArray<LiveRangeBound>(max_child_count);
     length_ = 0;
     LiveRangeBound* curr = start_;
-    // Normally, spilled ranges do not need connecting moves, because the spill
-    // location has been assigned at definition. For ranges spilled in deferred
-    // blocks, that is not the case, so we need to connect the spilled children.
+    // The primary loop in ResolveControlFlow is not responsible for inserting
+    // connecting moves for spilled ranges.
     for (LiveRange *i = range; i != nullptr; i = i->next(), ++curr, ++length_) {
       new (curr) LiveRangeBound(i, i->spilled());
     }
@@ -170,29 +169,32 @@ class LiveRangeBoundArray {
     return Find(succ_start);
   }
 
-  bool FindConnectableSubranges(const InstructionBlock* block,
-                                const InstructionBlock* pred,
-                                FindResult* result) const {
+  base::Optional<FindResult> FindConnectableSubranges(
+      const InstructionBlock* block, const InstructionBlock* pred) const {
+    FindResult result;
     LifetimePosition pred_end =
         LifetimePosition::InstructionFromInstructionIndex(
             pred->last_instruction_index());
     LiveRangeBound* bound = Find(pred_end);
-    result->pred_cover_ = bound->range_;
+    result.pred_cover_ = bound->range_;
     LifetimePosition cur_start = LifetimePosition::GapFromInstructionIndex(
         block->first_instruction_index());
 
     if (bound->CanCover(cur_start)) {
       // Both blocks are covered by the same range, so there is nothing to
       // connect.
-      return false;
+      return {};
     }
     bound = Find(cur_start);
     if (bound->skip_) {
-      return false;
+      return {};
     }
-    result->cur_cover_ = bound->range_;
-    DCHECK(result->pred_cover_ != nullptr && result->cur_cover_ != nullptr);
-    return (result->cur_cover_ != result->pred_cover_);
+    result.cur_cover_ = bound->range_;
+    DCHECK(result.pred_cover_ != nullptr && result.cur_cover_ != nullptr);
+    if (result.cur_cover_ == result.pred_cover_) {
+      return {};
+    }
+    return result;
   }
 
  private:
@@ -871,7 +873,7 @@ struct TopLevelLiveRange::SpillMoveInsertionList : ZoneObject {
       : gap_index(gap_index), operand(operand), next(next) {}
   const int gap_index;
   InstructionOperand* const operand;
-  SpillMoveInsertionList* const next;
+  SpillMoveInsertionList* next;
 };
 
 TopLevelLiveRange::TopLevelLiveRange(int vreg, MachineRepresentation rep)
@@ -882,11 +884,12 @@ TopLevelLiveRange::TopLevelLiveRange(int vreg, MachineRepresentation rep)
       spill_operand_(nullptr),
       spill_move_insertion_locations_(nullptr),
       spilled_in_deferred_blocks_(false),
+      has_preassigned_slot_(false),
+      late_spilling_selected_(false),
       spill_start_index_(kMaxInt),
       last_pos_(nullptr),
       last_child_covers_(this),
-      splinter_(nullptr),
-      has_preassigned_slot_(false) {
+      splinter_(nullptr) {
   bits_ |= SpillTypeField::encode(SpillType::kNoSpillType);
 }
 
@@ -904,8 +907,7 @@ void TopLevelLiveRange::RecordSpillLocation(Zone* zone, int gap_index,
 }
 
 void TopLevelLiveRange::CommitSpillMoves(RegisterAllocationData* data,
-                                         const InstructionOperand& op,
-                                         bool might_be_duplicated) {
+                                         const InstructionOperand& op) {
   DCHECK_IMPLIES(op.IsConstant(),
                  GetSpillMoveInsertionLocations(data) == nullptr);
   InstructionSequence* sequence = data->code();
@@ -916,10 +918,26 @@ void TopLevelLiveRange::CommitSpillMoves(RegisterAllocationData* data,
     Instruction* instr = sequence->InstructionAt(to_spill->gap_index);
     ParallelMove* move =
         instr->GetOrCreateParallelMove(Instruction::START, zone);
+    move->AddMove(*to_spill->operand, op);
+  }
+}
+
+void TopLevelLiveRange::FilterSpillMoves(RegisterAllocationData* data,
+                                         const InstructionOperand& op) {
+  DCHECK_IMPLIES(op.IsConstant(),
+                 GetSpillMoveInsertionLocations(data) == nullptr);
+  bool might_be_duplicated = has_slot_use() || spilled();
+  InstructionSequence* sequence = data->code();
+
+  SpillMoveInsertionList* previous = nullptr;
+  for (SpillMoveInsertionList* to_spill = GetSpillMoveInsertionLocations(data);
+       to_spill != nullptr; previous = to_spill, to_spill = to_spill->next) {
+    Instruction* instr = sequence->InstructionAt(to_spill->gap_index);
+    ParallelMove* move = instr->GetParallelMove(Instruction::START);
     // Skip insertion if it's possible that the move exists already as a
     // constraint move from a fixed output register to a slot.
-    if (might_be_duplicated || has_preassigned_slot()) {
-      bool found = false;
+    bool found = false;
+    if (move != nullptr && (might_be_duplicated || has_preassigned_slot())) {
       for (MoveOperands* move_op : *move) {
         if (move_op->IsEliminated()) continue;
         if (move_op->source().Equals(*to_spill->operand) &&
@@ -929,10 +947,14 @@ void TopLevelLiveRange::CommitSpillMoves(RegisterAllocationData* data,
           break;
         }
       }
-      if (found) continue;
     }
-    if (!has_preassigned_slot()) {
-      move->AddMove(*to_spill->operand, op);
+    if (found || has_preassigned_slot()) {
+      // Remove the item from the list.
+      if (previous == nullptr) {
+        spill_move_insertion_locations_ = to_spill->next;
+      } else {
+        previous->next = to_spill->next;
+      }
     }
   }
 }
@@ -1778,8 +1800,10 @@ void RegisterAllocationData::MarkAllocated(MachineRepresentation rep,
 
 bool RegisterAllocationData::IsBlockBoundary(LifetimePosition pos) const {
   return pos.IsFullStart() &&
-         code()->GetInstructionBlock(pos.ToInstructionIndex())->code_start() ==
-             pos.ToInstructionIndex();
+         (static_cast<size_t>(pos.ToInstructionIndex()) ==
+              code()->instructions().size() ||
+          code()->GetInstructionBlock(pos.ToInstructionIndex())->code_start() ==
+              pos.ToInstructionIndex());
 }
 
 ConstraintBuilder::ConstraintBuilder(RegisterAllocationData* data)
@@ -1826,11 +1850,241 @@ InstructionOperand* ConstraintBuilder::AllocateFixed(
   return operand;
 }
 
-void ConstraintBuilder::MeetRegisterConstraints() {
+namespace {
+
+class BlockWeightAssigner {
+ public:
+  explicit BlockWeightAssigner(Zone* zone) : zone_(zone), loops_(zone) {}
+
+  void Update(InstructionSequence* code, InstructionBlock* block) {
+    RpoNumber block_id = block->rpo_number();
+
+    // Starting blocks have weight 1.
+    if (block->PredecessorCount() == 0) {
+      block->set_weight(1);
+#ifdef DEBUG
+      ++total_input_weight_;
+#endif
+    }
+
+    // If we're currently leaving a loop, we need to balance the weight
+    // contributions from the various loop-exit paths so that total weight
+    // leaving the loop matches the entry weight.
+    while (!loops_.empty() && loops_.top()->end == block_id) {
+      // Copy then pop, so that we can re-add some things to the next item if
+      // necessary.
+      EnteredLoop& innermost = *loops_.top();
+      loops_.pop();
+#ifdef DEBUG
+      if (innermost.exit_weights.empty()) {
+        // If a loop has no exit paths, then we can't expect the weights of
+        // start and end blocks to match. Count this infinite loop as an exit.
+        total_output_weight_ += innermost.entry_weight;
+      }
+#endif
+      double loop_exit_sum = 0;
+      int num_exits = 0;
+      for (const auto& exit : innermost.exit_weights) {
+        loop_exit_sum += exit.second;
+        ++num_exits;
+      }
+
+      double scale_factor = innermost.entry_weight / loop_exit_sum;
+
+      // If all loop exits have zero weight, then give them an even weight.
+      double weight_for_zero = 0;
+      if (loop_exit_sum == 0 && num_exits != 0) {
+        weight_for_zero = innermost.entry_weight / num_exits;
+      }
+
+      for (const auto& exit : innermost.exit_weights) {
+        if (!loops_.empty() && exit.first >= loops_.top()->end) {
+          // This exit path exits the next outer loop too.
+          loops_.top()->exit_weights.push_front(exit);
+        } else {
+          InstructionBlock* exit_block = code->InstructionBlockAt(exit.first);
+          exit_block->set_weight(exit_block->weight() +
+                                 (exit.second == 0
+                                      ? weight_for_zero
+                                      : exit.second * scale_factor));
+        }
+      }
+    }
+
+    // The rest of this function would have no effect if the current block's
+    // weight is zero (probably because it's deferred). Skip it to save time.
+    if (block->weight() == 0) return;
+
+    // If this block begins a loop, then increase its weight to reflect the fact
+    // that loops generally run more than the code around them.
+    if (block->IsLoopHeader()) {
+      double entry_weight = block->weight();
+      block->set_weight(entry_weight * InstructionBlock::kLoopWeight);
+      loops_.push(new (zone_)
+                      EnteredLoop(block->loop_end(), entry_weight, zone_));
+    }
+
+    // Count how many likely successors this block has.
+    int likely_successors = 0;
+    int deferred_successors = 0;
+    bool has_backward_successor = false;
+    for (RpoNumber successor : block->successors()) {
+      if (successor <= block_id) {
+        // This is a backward edge to the beginning of the loop. We already
+        // computed its weight and boosted its value due to being in a loop, so
+        // there is nothing further to do here.
+        has_backward_successor = true;
+        continue;
+      }
+      if (!loops_.empty() && successor >= loops_.top()->end) {
+        // This is an edge to after the current loop. Leaving a loop is
+        // considered unlikely, to keep the weights in the loop high even if
+        // there are many "break" or "return" paths.
+        continue;
+      }
+      if (code->InstructionBlockAt(successor)->IsDeferred()) {
+        // Deferred blocks are not likely.
+        ++deferred_successors;
+      } else {
+        ++likely_successors;
+      }
+    }
+
+    // Control flow from this block has to go to some other block, unless this
+    // block is an end block. If we've exhausted the likely options
+    // (non-deferred successors and jumping back to the top of an enclosing
+    // loop), then we should instead grant weight to deferred successors.
+    bool contribute_to_deferred_successors =
+        likely_successors == 0 && !has_backward_successor;
+
+    // Compute how much weight this block should add to each successor.
+    // Avoid dividing by zero, even if there are no likely or deferred
+    // successors (which would imply that the only remaining successors are loop
+    // exits or jumps back to the top of a loop).
+    double contribution_to_successor =
+        block->weight() /
+        (likely_successors > 0
+             ? likely_successors
+             : deferred_successors > 0 ? deferred_successors : 1);
+
+    // Add to each successor's weight.
+    for (RpoNumber successor : block->successors()) {
+      if (successor <= block_id) {
+        // This is a backward edge to the beginning of the loop. We already
+        // computed its weight and boosted its value due to being in a loop, so
+        // there is nothing further to do here.
+        continue;
+      }
+      InstructionBlock* successor_block = code->InstructionBlockAt(successor);
+      if (!loops_.empty() && successor >= loops_.top()->end) {
+        // This is an edge to after the current loop. We can't just add the
+        // weight, because it needs to be scaled back down for non-loop code.
+        // Since we don't yet know how many exit points there are or what their
+        // weights are relative to each other, just add this to a list so we can
+        // scale it down appropriately when leaving the loop.
+        //
+        // Deferred loop exits are also included in the list with weight zero.
+        // If we eventually determine that all of the loop exits are marked as
+        // deferred, then we'll split the exit weight evenly among them.
+        loops_.top()->exit_weights.push_front(std::make_pair(
+            successor,
+            successor_block->IsDeferred() ? 0 : contribution_to_successor));
+      } else if (contribute_to_deferred_successors ||
+                 !successor_block->IsDeferred()) {
+        InstructionBlock* successor_block = code->InstructionBlockAt(successor);
+        successor_block->set_weight(successor_block->weight() +
+                                    contribution_to_successor);
+      }
+    }
+
+#ifdef DEBUG
+    // Keep track of the total weight for all end blocks.
+    if (block->SuccessorCount() == 0) {
+      total_output_weight_ += block->weight();
+    }
+#endif
+  }
+
+  void Finish(RegisterAllocationData* data) {
+    bool should_trace = data->is_trace_alloc();
+#ifdef DEBUG
+    // If we're still in a loop, then it must be infinite because it has no exit
+    // path. Count that loop's entry weight toward the exit weight of the
+    // overall function.
+    EnteredLoop* loop = nullptr;
+    while (!loops_.empty()) {
+      loop = loops_.top();
+      loops_.pop();
+    }
+    if (loop != nullptr) {
+      total_output_weight_ += loop->entry_weight;
+    }
+
+    // Ideally, the sum of the weight of all end blocks would exactly match the
+    // sum of the weight of all start blocks. There is no theoretical limit to
+    // the amount of inaccuracy we might have accumulated due to repeated
+    // division and addition operations, but we expect that the overall error is
+    // still pretty small.
+    bool weights_match = total_output_weight_ >= total_input_weight_ * 0.99 &&
+                         total_output_weight_ <= total_input_weight_ * 1.01;
+    should_trace = should_trace || !weights_match;
+#endif
+
+    if (should_trace) {
+      std::cout << "Block weights:\n";
+      for (InstructionBlock* block : data->code()->instruction_blocks()) {
+        std::cout << "B" << block->rpo_number().ToInt() << " (";
+        if (block->IsDeferred()) {
+          std::cout << "deferred, ";
+        }
+        if (block->IsLoopHeader()) {
+          std::cout << "loop end B" << block->loop_end().ToInt() << ", ";
+        }
+        std::cout << "successors:";
+        for (RpoNumber successor : block->successors()) {
+          std::cout << " B" << successor.ToInt();
+        }
+        std::cout << "): " << block->weight() << "\n";
+      }
+      std::cout << "\n";
+    }
+
+    DCHECK(weights_match);
+  }
+
+ private:
+  Zone* zone_;
+#ifdef DEBUG
+  double total_input_weight_ = 0;
+  double total_output_weight_ = 0;
+#endif
+
+  struct EnteredLoop : public ZoneObject {
+    EnteredLoop(RpoNumber end, double entry_weight, Zone* zone)
+        : end(end), entry_weight(entry_weight), exit_weights(zone) {}
+    RpoNumber end;
+    double entry_weight;
+    ZoneForwardList<std::pair<RpoNumber, double>> exit_weights;
+  };
+  ZoneStack<EnteredLoop*> loops_;
+};
+
+}  // namespace
+
+void ConstraintBuilder::MeetRegisterConstraints(Zone* temp_zone) {
+  // To avoid a separate pass over the blocks, we'll also set the block weights
+  // here. There is no particular reason that this operation should happen
+  // during this phase; it just needs to be done during some forward pass before
+  // spill location selection.
+  BlockWeightAssigner block_weight_assigner(temp_zone);
+
   for (InstructionBlock* block : code()->instruction_blocks()) {
     data_->tick_counter()->DoTick();
     MeetRegisterConstraints(block);
+    block_weight_assigner.Update(code(), block);
   }
+
+  block_weight_assigner.Finish(data());
 }
 
 void ConstraintBuilder::MeetRegisterConstraints(const InstructionBlock* block) {
@@ -2671,6 +2925,7 @@ void LiveRangeBuilder::BuildLiveRanges() {
                             ? range->GetSpillRange()
                             : data()->AssignSpillRangeToLiveRange(
                                   range, SpillMode::kSpillAtDefinition);
+    TRACE("preassigned slot: value %d stack:%d\n", range->vreg(), slot_id);
     spill->set_assigned_slot(slot_id);
   }
 #ifdef DEBUG
@@ -4746,14 +5001,16 @@ void SpillSlotLocator::LocateSpillSlots() {
     CHECK_EQ(live_ranges_size,
              data()->live_ranges().size());  // TODO(neis): crbug.com/831822
     if (range == nullptr || range->IsEmpty()) continue;
-    // We care only about ranges which spill in the frame.
+    // We care only about ranges which spill at the definition.
     if (!range->HasSpillRange() ||
-        range->IsSpilledOnlyInDeferredBlocks(data())) {
+        range->IsSpilledOnlyInDeferredBlocks(data()) ||
+        range->late_spilling_selected()) {
       continue;
     }
     TopLevelLiveRange::SpillMoveInsertionList* spills =
         range->GetSpillMoveInsertionLocations(data());
-    DCHECK_NOT_NULL(spills);
+    // There might be no spills here because they were deemed not necessary; see
+    // FilterSpillMoves.
     for (; spills != nullptr; spills = spills->next) {
       code->GetInstructionBlock(spills->gap_index)->mark_needs_frame();
     }
@@ -4820,6 +5077,8 @@ void OperandAssigner::AssignSpillSlots() {
     // Allocate a new operand referring to the spill slot.
     if (!range->HasSlot()) {
       int index = data()->frame()->AllocateSpillSlot(range->byte_width());
+      TRACE("Assigned spill slot: value %d slot %d\n",
+            range->live_ranges()[0]->TopLevel()->vreg(), index);
       range->set_assigned_slot(index);
     }
   }
@@ -4860,12 +5119,12 @@ void OperandAssigner::CommitAssignment() {
       // blocks, we let ConnectLiveRanges and ResolveControlFlow find the blocks
       // where a spill operand is expected, and then finalize by inserting the
       // spills in the deferred blocks dominators.
-      if (!top_range->IsSpilledOnlyInDeferredBlocks(data())) {
-        // Spill at definition if the range isn't spilled only in deferred
-        // blocks.
-        top_range->CommitSpillMoves(
-            data(), spill_operand,
-            top_range->has_slot_use() || top_range->spilled());
+      if (!top_range->IsSpilledOnlyInDeferredBlocks(data()) &&
+          !top_range->HasGeneralSpillRange()) {
+        // Spill at definition if the range isn't spilled in a way that will be
+        // handled later..
+        top_range->FilterSpillMoves(data(), spill_operand);
+        top_range->CommitSpillMoves(data(), spill_operand);
       }
     }
   }
@@ -4984,7 +5243,8 @@ void ReferenceMapPopulator::PopulateReferenceMaps() {
 
       // Check if the live range is spilled and the safe point is after
       // the spill position.
-      int spill_index = range->IsSpilledOnlyInDeferredBlocks(data())
+      int spill_index = range->IsSpilledOnlyInDeferredBlocks(data()) ||
+                                range->late_spilling_selected()
                             ? cur->Start().ToInstructionIndex()
                             : range->spill_start_index();
 
@@ -5019,6 +5279,85 @@ bool LiveRangeConnector::CanEagerlyResolveControlFlow(
   return block->predecessors()[0].IsNext(block->rpo_number());
 }
 
+class LiveRangeConnector::LateSpillTracker {
+ public:
+  LateSpillTracker(RegisterAllocationData* data, TopLevelLiveRange* range,
+                   Zone* zone)
+      : late_insertions_(nullptr),
+        weight_of_spilling_at_definition_(0),
+        weight_of_spilling_later_(0),
+        data_(data),
+        zone_(zone) {
+    DCHECK(range->spill_type() == TopLevelLiveRange::SpillType::kSpillRange);
+    // Compute the weight of spilling at the definition.
+    for (const auto* to_spill = range->GetSpillMoveInsertionLocations(data);
+         to_spill != nullptr; to_spill = to_spill->next) {
+      weight_of_spilling_at_definition_ +=
+          data->code()->InstructionAt(to_spill->gap_index)->block()->weight();
+    }
+  }
+
+  bool IsLateSpillingRejected() const {
+    // The 0.99 factor is to give a little room for cases where the weights
+    // should match but don't due to numeric inaccuracy.
+    return !FLAG_stress_turbo_late_spill &&
+           weight_of_spilling_later_ >=
+               weight_of_spilling_at_definition_ * 0.99;
+  }
+
+  void AddLateSpill(const InstructionOperand& source_op, int instruction_index,
+                    Instruction::GapPosition gap_position) {
+    weight_of_spilling_later_ +=
+        data_->code()->InstructionAt(instruction_index)->block()->weight();
+    LifetimePosition position =
+        LifetimePosition::GapFromInstructionIndex(instruction_index);
+    if (gap_position == Instruction::GapPosition::END) {
+      position = position.End();
+    }
+    late_insertions_ = new (zone_)
+        SpillMoveInsertionList(late_insertions_, source_op, position);
+  }
+
+  void CommitLateSpills(RegisterAllocationData* data,
+                        const InstructionOperand& stack_slot_op) {
+    InstructionSequence* sequence = data->code();
+
+    for (SpillMoveInsertionList* to_spill = late_insertions_;
+         to_spill != nullptr; to_spill = to_spill->next) {
+      int instruction_index = to_spill->position.ToInstructionIndex();
+      Instruction::GapPosition gap = to_spill->position.IsStart()
+                                         ? Instruction::GapPosition::START
+                                         : Instruction::GapPosition::END;
+      InstructionBlock* block =
+          sequence->InstructionAt(instruction_index)->block();
+      data->AddGapMove(instruction_index, gap, to_spill->source_op,
+                       stack_slot_op);
+      block->mark_needs_frame();
+    }
+  }
+
+  double weight_of_spilling_at_definition() const {
+    return weight_of_spilling_at_definition_;
+  }
+  double weight_of_spilling_later() const { return weight_of_spilling_later_; }
+
+ private:
+  struct SpillMoveInsertionList : public ZoneObject {
+    SpillMoveInsertionList(SpillMoveInsertionList* next,
+                           InstructionOperand source_op,
+                           LifetimePosition position)
+        : next(next), source_op(source_op), position(position) {}
+    SpillMoveInsertionList* next;
+    InstructionOperand source_op;
+    LifetimePosition position;
+  };
+  SpillMoveInsertionList* late_insertions_;
+  double weight_of_spilling_at_definition_;
+  double weight_of_spilling_later_;
+  RegisterAllocationData* data_;
+  Zone* zone_;
+};
+
 void LiveRangeConnector::ResolveControlFlow(Zone* local_zone) {
   // Lazily linearize live ranges in memory for fast lookup.
   LiveRangeFinder finder(data(), local_zone);
@@ -5032,11 +5371,13 @@ void LiveRangeConnector::ResolveControlFlow(Zone* local_zone) {
       int vreg = iterator.Current();
       LiveRangeBoundArray* array = finder.ArrayFor(vreg);
       for (const RpoNumber& pred : block->predecessors()) {
-        FindResult result;
         const InstructionBlock* pred_block = code()->InstructionBlockAt(pred);
-        if (!array->FindConnectableSubranges(block, pred_block, &result)) {
+        base::Optional<FindResult> maybe_result =
+            array->FindConnectableSubranges(block, pred_block);
+        if (!maybe_result.has_value()) {
           continue;
         }
+        FindResult result = *maybe_result;
         InstructionOperand pred_op = result.pred_cover_->GetAssignedOperand();
         InstructionOperand cur_op = result.cur_cover_->GetAssignedOperand();
         if (pred_op.Equals(cur_op)) continue;
@@ -5051,7 +5392,10 @@ void LiveRangeConnector::ResolveControlFlow(Zone* local_zone) {
           LifetimePosition block_end =
               LifetimePosition::GapFromInstructionIndex(block->code_end());
           const LiveRange* current = result.cur_cover_;
-          // TODO(herhut): This is not the successor if we have control flow!
+          // Note that this is not the successor if we have control flow!
+          // However, in the following condition, we only refer to it if it
+          // begins in the current block, in which case we can safely declare it
+          // to be the successor.
           const LiveRange* successor = current->next();
           if (current->End() < block_end &&
               (successor == nullptr || successor->spilled())) {
@@ -5080,52 +5424,52 @@ void LiveRangeConnector::ResolveControlFlow(Zone* local_zone) {
                 ->Add(pred_block->rpo_number().ToInt());
           }
         }
-        int move_loc = ResolveControlFlow(block, cur_op, pred_block, pred_op);
-        USE(move_loc);
+        MoveInsertionPosition move_loc =
+            SelectMoveInsertionPosition(block, pred_block);
+        data()->AddGapMove(move_loc.instruction_index, move_loc.position,
+                           pred_op, cur_op);
         DCHECK_IMPLIES(
             result.cur_cover_->TopLevel()->IsSpilledOnlyInDeferredBlocks(
                 data()) &&
                 !(pred_op.IsAnyRegister() && cur_op.IsAnyRegister()),
-            code()->GetInstructionBlock(move_loc)->IsDeferred());
+            code()
+                ->GetInstructionBlock(move_loc.instruction_index)
+                ->IsDeferred());
       }
       iterator.Advance();
     }
   }
 
-  // At this stage, we collected blocks needing a spill operand from
-  // ConnectRanges and from ResolveControlFlow. Time to commit the spills for
-  // deferred blocks.
+  // At this stage, we collected blocks needing a spill operand due to reloads
+  // from ConnectRanges and from ResolveControlFlow. Time to commit the spills
+  // for deferred blocks.
   const size_t live_ranges_size = data()->live_ranges().size();
   for (TopLevelLiveRange* top : data()->live_ranges()) {
     CHECK_EQ(live_ranges_size,
              data()->live_ranges().size());  // TODO(neis): crbug.com/831822
-    if (top == nullptr || top->IsEmpty() ||
-        !top->IsSpilledOnlyInDeferredBlocks(data()))
-      continue;
-    CommitSpillsInDeferredBlocks(top, finder.ArrayFor(top->vreg()), local_zone);
+    if (top == nullptr || top->IsEmpty()) continue;
+    if (top->IsSpilledOnlyInDeferredBlocks(data())) {
+      CommitSpillsInDeferredBlocks(top, finder.ArrayFor(top->vreg()),
+                                   local_zone);
+    } else if (top->HasGeneralSpillRange()) {
+      CommitSpillsForGeneralSpillRange(top, finder.ArrayFor(top->vreg()),
+                                       local_zone);
+    }
   }
 }
 
-int LiveRangeConnector::ResolveControlFlow(const InstructionBlock* block,
-                                           const InstructionOperand& cur_op,
-                                           const InstructionBlock* pred,
-                                           const InstructionOperand& pred_op) {
-  DCHECK(!pred_op.Equals(cur_op));
-  int gap_index;
-  Instruction::GapPosition position;
+LiveRangeConnector::MoveInsertionPosition
+LiveRangeConnector::SelectMoveInsertionPosition(const InstructionBlock* block,
+                                                const InstructionBlock* pred) {
   if (block->PredecessorCount() == 1) {
-    gap_index = block->first_instruction_index();
-    position = Instruction::START;
+    return {block->first_instruction_index(), Instruction::START};
   } else {
     DCHECK_EQ(1, pred->SuccessorCount());
     DCHECK(!code()
                 ->InstructionAt(pred->last_instruction_index())
                 ->HasReferenceMap());
-    gap_index = pred->last_instruction_index();
-    position = Instruction::END;
+    return {pred->last_instruction_index(), Instruction::END};
   }
-  data()->AddGapMove(gap_index, position, pred_op, cur_op);
-  return gap_index;
 }
 
 void LiveRangeConnector::ConnectRanges(Zone* local_zone) {
@@ -5160,6 +5504,8 @@ void LiveRangeConnector::ConnectRanges(Zone* local_zone) {
         DCHECK(block->IsDeferred());
         // Performing a reload in this block, meaning the spill operand must
         // be defined here.
+        TRACE("Add to spill worklist due to reload: range %d at B%d\n",
+              top_range->vreg(), block->rpo_number().ToInt());
         top_range->GetListOfBlocksRequiringSpillOperands(data())->Add(
             block->rpo_number().ToInt());
       }
@@ -5222,13 +5568,121 @@ void LiveRangeConnector::ConnectRanges(Zone* local_zone) {
   }
 }
 
+void LiveRangeConnector::CommitSpillsForGeneralSpillRange(
+    TopLevelLiveRange* range, LiveRangeBoundArray* array, Zone* temp_zone) {
+  DCHECK(range->HasGeneralSpillRange());
+  InstructionSequence* code = data()->code();
+  InstructionOperand spill_operand = range->GetSpillRangeOperand();
+
+  range->FilterSpillMoves(data(), spill_operand);
+
+  // If the range starts out spilled, then there's no sense in doing anything
+  // other than spilling at the definition. Also, if the range starts out
+  // deferred, then the logic to select the most-dominating deferred block as
+  // the insertion point would cause incorrect behavior, so the value must be
+  // spilled at the definition.
+  if (range->spilled() ||
+      code->InstructionAt(range->Start().ToInstructionIndex())
+          ->block()
+          ->IsDeferred()) {
+    range->CommitSpillMoves(data(), spill_operand);
+    return;
+  }
+
+  LateSpillTracker late_spill_tracker(data(), range, temp_zone);
+  // If the late spill tracker has already decided against late spills using its
+  // heuristic, then there isn't any point in continuing to search for late
+  // spill positions.
+  if (late_spill_tracker.IsLateSpillingRejected()) {
+    range->CommitSpillMoves(data(), spill_operand);
+    return;
+  }
+
+  BitVector* list_of_blocks_requiring_spilled_value =
+      new (temp_zone) BitVector(code->InstructionBlockCount(), temp_zone);
+  RpoNumber top_start_block =
+      code->GetInstructionBlock(range->Start().ToInstructionIndex())
+          ->rpo_number();
+
+  for (const LiveRange* child = range; child != nullptr;
+       child = child->next()) {
+    if (child->spilled()) {
+      // Add every block that contains part of this live range. It is possible
+      // that careful evaluation of use positions and reloads, along with
+      // propagation along predecessor pointers if the predecessor also contains
+      // a spill range, could find a smaller set of blocks, but doing so would
+      // be more work.
+      for (UseInterval* interval = child->first_interval(); interval != nullptr;
+           interval = interval->next()) {
+        RpoNumber start_block =
+            code->GetInstructionBlock(interval->start().ToInstructionIndex())
+                ->rpo_number();
+        if (start_block == top_start_block) {
+          // Can't do late spilling if the first spill is within the definition
+          // block.
+          range->CommitSpillMoves(data(), spill_operand);
+          return;
+        }
+        LifetimePosition end = interval->end();
+        int end_instruction = end.ToInstructionIndex();
+        if (data()->IsBlockBoundary(end)) {
+          --end_instruction;
+        }
+        RpoNumber end_block =
+            code->GetInstructionBlock(end_instruction)->rpo_number();
+        while (start_block <= end_block) {
+          TRACE(
+              "Add to spill worklist due to spilled interval: range %d at "
+              "B%d\n",
+              range->vreg(), start_block.ToInt());
+          list_of_blocks_requiring_spilled_value->Add(start_block.ToInt());
+          start_block = start_block.Next();
+        }
+      }
+    } else {
+      for (const UsePosition* pos = child->first_pos(); pos != nullptr;
+           pos = pos->next()) {
+        if (pos->type() != UsePositionType::kRequiresSlot) continue;
+        RpoNumber block_number =
+            code->GetInstructionBlock(pos->pos().ToInstructionIndex())
+                ->rpo_number();
+        if (block_number == top_start_block) {
+          // Can't do late spilling if the first spill is within the definition
+          // block.
+          range->CommitSpillMoves(data(), spill_operand);
+          return;
+        }
+        TRACE("Add to spill worklist due to slot usage: range %d at B%d\n",
+              range->vreg(), block_number.ToInt());
+        list_of_blocks_requiring_spilled_value->Add(block_number.ToInt());
+      }
+    }
+  }
+
+  SelectOrCommitLateSpillPositions(range, array, temp_zone,
+                                   list_of_blocks_requiring_spilled_value,
+                                   &late_spill_tracker);
+
+  if (late_spill_tracker.IsLateSpillingRejected()) {
+    TRACE("Selected spill at definition for value %d\n", range->vreg());
+    range->CommitSpillMoves(data(), spill_operand);
+  } else {
+    TRACE(
+        "Selected late spilling for value %d, predicted weight %g vs %g at "
+        "definition\n",
+        range->vreg(), late_spill_tracker.weight_of_spilling_later(),
+        late_spill_tracker.weight_of_spilling_at_definition());
+    late_spill_tracker.CommitLateSpills(data(), spill_operand);
+    range->MarkLateSpillingSelected();
+  }
+}
+
 void LiveRangeConnector::CommitSpillsInDeferredBlocks(
     TopLevelLiveRange* range, LiveRangeBoundArray* array, Zone* temp_zone) {
   DCHECK(range->IsSpilledOnlyInDeferredBlocks(data()));
   DCHECK(!range->spilled());
 
   InstructionSequence* code = data()->code();
-  InstructionOperand spill_operand = range->GetSpillRangeOperand();
 
   TRACE("Live Range %d will be spilled only in deferred blocks.\n",
         range->vreg());
@@ -5240,6 +5694,11 @@ void LiveRangeConnector::CommitSpillsInDeferredBlocks(
          pos = pos->next()) {
       if (pos->type() != UsePositionType::kRequiresSlot && !child->spilled())
         continue;
+      TRACE("Add to spill worklist due to slot usage: range %d at B%d\n",
+            range->vreg(),
+            code->GetInstructionBlock(pos->pos().ToInstructionIndex())
+                ->rpo_number()
+                .ToInt());
       range->AddBlockRequiringSpillOperand(
           code->GetInstructionBlock(pos->pos().ToInstructionIndex())
               ->rpo_number(),
@@ -5247,20 +5706,25 @@ void LiveRangeConnector::CommitSpillsInDeferredBlocks(
     }
   }
 
+  SelectOrCommitLateSpillPositions(
+      range, array, temp_zone,
+      range->GetListOfBlocksRequiringSpillOperands(data()), nullptr);
+}
+
+void LiveRangeConnector::SelectOrCommitLateSpillPositions(
+    TopLevelLiveRange* range, LiveRangeBoundArray* array, Zone* temp_zone,
+    BitVector* blocks_needing_spills, LateSpillTracker* results) {
+  InstructionSequence* code = data()->code();
+  InstructionOperand spill_operand = range->GetSpillRangeOperand();
+
   ZoneQueue<int> worklist(temp_zone);
 
-  for (BitVector::Iterator iterator(
-           range->GetListOfBlocksRequiringSpillOperands(data()));
-       !iterator.Done(); iterator.Advance()) {
+  for (BitVector::Iterator iterator(blocks_needing_spills); !iterator.Done();
+       iterator.Advance()) {
     worklist.push(iterator.Current());
   }
 
-  ZoneSet<std::pair<RpoNumber, int>> done_moves(temp_zone);
-  // Seek the deferred blocks that dominate locations requiring spill operands,
-  // and spill there. We only need to spill at the start of such blocks.
-  BitVector done_blocks(
-      range->GetListOfBlocksRequiringSpillOperands(data())->length(),
-      temp_zone);
+  BitVector done_blocks(blocks_needing_spills->length(), temp_zone);
   while (!worklist.empty()) {
     int block_id = worklist.front();
     worklist.pop();
@@ -5269,30 +5733,64 @@ void LiveRangeConnector::CommitSpillsInDeferredBlocks(
     InstructionBlock* spill_block =
         code->InstructionBlockAt(RpoNumber::FromInt(block_id));
 
-    for (const RpoNumber& pred : spill_block->predecessors()) {
+    // Seek the deferred blocks that dominate deferred locations requiring spill
+    // operands, and spill there. We only need to spill at the start of such
+    // blocks.
+    if (spill_block->IsDeferred()) {
+      bool predecessors_deferred =
+          spill_block->PredecessorCount() >= 1 &&
+          code->InstructionBlockAt(spill_block->predecessors()[0])
+              ->IsDeferred();
+
+      // Deferred blocks may have either exactly one non-deferred predecessor,
+      // or any positive number of deferred predecessors.
+      DCHECK_IMPLIES(!predecessors_deferred,
+                     spill_block->PredecessorCount() == 1);
+
+      if (predecessors_deferred) {
+        for (RpoNumber pred : spill_block->predecessors()) {
+          worklist.push(pred.ToInt());
+          DCHECK(code->InstructionBlockAt(pred)->IsDeferred());
+        }
+        continue;
+      }
+    }
+
+    for (RpoNumber pred : spill_block->predecessors()) {
+      // No spill is necessary for the current block if the predecessor
+      // already required the spilled value. This check lets us skip
+      // a search for the assigned operand from the predecessor, and also
+      // lets us avoid inserting a spill after a predecessor which performed
+      // a reload.
+      if (blocks_needing_spills->Contains(pred.ToInt())) continue;
+
       const InstructionBlock* pred_block = code->InstructionBlockAt(pred);
-
-      if (pred_block->IsDeferred()) {
-        worklist.push(pred_block->rpo_number().ToInt());
-      } else {
-        LifetimePosition pred_end =
-            LifetimePosition::InstructionFromInstructionIndex(
-                pred_block->last_instruction_index());
-
-        LiveRangeBound* bound = array->Find(pred_end);
-
-        InstructionOperand pred_op = bound->range_->GetAssignedOperand();
-
-        RpoNumber spill_block_number = spill_block->rpo_number();
-        if (done_moves.find(std::make_pair(
-                spill_block_number, range->vreg())) == done_moves.end()) {
-          TRACE("Spilling deferred spill for range %d at B%d\n", range->vreg(),
-                spill_block_number.ToInt());
-          data()->AddGapMove(spill_block->first_instruction_index(),
-                             Instruction::GapPosition::START, pred_op,
+      LifetimePosition pred_end =
+          LifetimePosition::InstructionFromInstructionIndex(
+              pred_block->last_instruction_index());
+      LiveRangeBound* bound = array->Find(pred_end);
+      InstructionOperand pred_op = bound->range_->GetAssignedOperand();
+      if (pred_op.IsAnyRegister()) {
+        // A spill is needed.
+        MoveInsertionPosition insertion_position =
+            SelectMoveInsertionPosition(spill_block, pred_block);
+        InstructionBlock* spilled_in_block =
+            code->GetInstructionBlock(insertion_position.instruction_index);
+        if (results == nullptr) {
+          TRACE("Spilling value %d at B%d in B%d\n", range->vreg(),
+                spill_block->rpo_number().ToInt(),
+                spilled_in_block->rpo_number().ToInt());
+          data()->AddGapMove(insertion_position.instruction_index,
+                             insertion_position.position, pred_op,
                              spill_operand);
-          done_moves.insert(std::make_pair(spill_block_number, range->vreg()));
-          spill_block->mark_needs_frame();
+          spilled_in_block->mark_needs_frame();
+        } else {
+          TRACE("Adding late spill location for value %d at B%d in B%d\n",
+                range->vreg(), spill_block->rpo_number().ToInt(),
+                spilled_in_block->rpo_number().ToInt());
+          results->AddLateSpill(pred_op, insertion_position.instruction_index,
+                                insertion_position.position);
+          if (results->IsLateSpillingRejected()) return;
         }
       }
     }
