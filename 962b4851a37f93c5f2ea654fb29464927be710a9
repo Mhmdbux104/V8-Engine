@@ -16,6 +16,24 @@
       "revId": "962b4851a37f93c5f2ea654fb29464927be710a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3131263_baaf6c29",
+        "filename": "test/wasm-js/third_party/testharness.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-25T08:27:53Z",
+      "side": 1,
+      "message": "The file got changed in the original CL by accident. I reverted it now here. Thanks for noticing.",
+      "parentUuid": "a3885701_59b3e34d",
+      "revId": "962b4851a37f93c5f2ea654fb29464927be710a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
