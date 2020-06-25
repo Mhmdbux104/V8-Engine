@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4738aff6_035784bf",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2943,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-06-25T13:13:30Z",
+      "side": 1,
+      "message": "Offline discussion: semaphore_{0} works.\n\nFor the atomic, syg@ wanted an explicit store, so keeping it.",
+      "parentUuid": "308f58e9_5ba820bc",
+      "range": {
+        "startLine": 2943,
+        "startChar": 21,
+        "endLine": 2943,
+        "endChar": 22
+      },
+      "revId": "578677b4a468f27b6b2fe832ab418f75932a0179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9388eb62_5256e3ee",
         "filename": "src/d8/d8.cc",
         "patchSetId": 5
