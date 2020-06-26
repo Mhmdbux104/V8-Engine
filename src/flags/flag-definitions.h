@@ -533,6 +533,7 @@ DEFINE_IMPLICATION(trace_heap_broker_memory, trace_heap_broker)
 DEFINE_INT(stress_runs, 0, "number of stress runs")
 DEFINE_INT(deopt_every_n_times, 0,
            "deoptimize every n times a deopt point is passed")
+DEFINE_BOOL(stack_access_move_count, false, "count stack access move")
 DEFINE_BOOL(print_deopt_stress, false, "print number of possible deopt points")
 
 // Flags for TurboFan.

@@ -19,6 +19,9 @@ class Page;
 class SCTableReference;
 class StatsCounter;
 
+extern int64_t stack_to_register_move_count;
+extern int64_t register_to_stack_move_count;
+
 //------------------------------------------------------------------------------
 // External references
 
@@ -98,6 +101,8 @@ class StatsCounter;
     "FLAG_mock_arraybuffer_allocator")                                        \
   V(address_of_one_half, "LDoubleConstant::one_half")                         \
   V(address_of_runtime_stats_flag, "TracingFlags::runtime_stats")             \
+  V(address_of_stack_to_register_move_count, "stack_to_register_move_count")  \
+  V(address_of_register_to_stack_move_count, "register_to_stack_move_count")  \
   V(address_of_the_hole_nan, "the_hole_nan")                                  \
   V(address_of_uint32_bias, "uint32_bias")                                    \
   V(bytecode_size_table_address, "Bytecodes::bytecode_size_table_address")    \

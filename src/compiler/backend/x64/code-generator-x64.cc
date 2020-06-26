@@ -4736,6 +4736,32 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
     MoveConstantToRegister(kScratchRegister, src);
     __ movq(dst, kScratchRegister);
   };
+
+  if (FLAG_stack_access_move_count) {
+    auto IncrementCounter = [&](ExternalReference counter) {
+      __ pushq(rax);
+      __ load_rax(counter);
+      __ incl(rax);
+      __ store_rax(counter);
+      __ popq(rax);
+    };
+
+    switch (MoveType::InferMove(source, destination)) {
+      case MoveType::kRegisterToStack: {
+        IncrementCounter(
+            ExternalReference::address_of_register_to_stack_move_count());
+        break;
+      }
+      case MoveType::kStackToRegister: {
+        IncrementCounter(
+            ExternalReference::address_of_stack_to_register_move_count());
+        break;
+      }
+      default:
+        break;
+    }
+  }
+
   // Dispatch on the source and destination operand kinds.
   switch (MoveType::InferMove(source, destination)) {
     case MoveType::kRegisterToRegister:

@@ -420,6 +420,19 @@ ExternalReference ExternalReference::address_of_runtime_stats_flag() {
   return ExternalReference(&TracingFlags::runtime_stats);
 }
 
+int64_t stack_to_register_move_count;
+int64_t register_to_stack_move_count;
+
+ExternalReference ExternalReference::address_of_stack_to_register_move_count() {
+  return ExternalReference(
+      reinterpret_cast<Address>(&stack_to_register_move_count));
+}
+
+ExternalReference ExternalReference::address_of_register_to_stack_move_count() {
+  return ExternalReference(
+      reinterpret_cast<Address>(&register_to_stack_move_count));
+}
+
 ExternalReference ExternalReference::address_of_one_half() {
   return ExternalReference(
       reinterpret_cast<Address>(&double_one_half_constant));
