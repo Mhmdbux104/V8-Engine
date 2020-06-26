@@ -24,6 +24,18 @@ macro IsAllocationSite(o: HeapObject): bool {
   return true;
 }
 
+@export
+macro IsFeedbackCell(o: HeapObject): bool {
+  Cast<FeedbackCell>(o) otherwise return false;
+  return true;
+}
+
+@export
+macro IsFeedbackVector(o: HeapObject): bool {
+  Cast<FeedbackVector>(o) otherwise return false;
+  return true;
+}
+
 extern macro TaggedToHeapObject(Object): HeapObject
     labels CastError;
 extern macro TaggedToSmi(Object): Smi
