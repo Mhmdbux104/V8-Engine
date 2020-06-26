@@ -38,7 +38,7 @@ extern macro Allocate(intptr): HeapObject;
 
 namespace wasm {
 const kFuncTableType:
-    constexpr int31 generates 'wasm::HeapType::kHeapFunc';
+    constexpr int31 generates 'wasm::HeapType::HeapType::kFunc';
 
 extern macro WasmBuiltinsAssembler::LoadInstanceFromFrame(): WasmInstanceObject;
 

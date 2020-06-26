@@ -399,7 +399,7 @@ class LiftoffCompiler {
         return kSimd;
       case ValueType::kOptRef:
       case ValueType::kRef:
-        if (type.heap_type() == kHeapExn) {
+        if (type.heap_type().type() == HeapType::kExn) {
           return kExceptionHandling;
         } else {
           return kRefTypes;
