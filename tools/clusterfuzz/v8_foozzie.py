@@ -23,6 +23,7 @@ import traceback
 from collections import namedtuple
 
 import v8_commands
+from v8_commands import FailException, PassException
 import v8_suppressions
 
 PYTHON3 = sys.version_info >= (3, 0)
@@ -274,30 +275,16 @@ def content_bailout(content, ignore_fun):
   """Print failure state and return if ignore_fun matches content."""
   bug = (ignore_fun(content) or '').strip()
   if bug:
-    print(FAILURE_HEADER_TEMPLATE % dict(
+    raise FailException(FAILURE_HEADER_TEMPLATE % dict(
         configs='', source_key='', suppression=bug))
-    return True
-  return False
-
-
-def timeout_bailout(output, step_number):
-  """Print info and return if in timeout pass state."""
-  if output.HasTimedOut():
-    # Dashed output, so that no other clusterfuzz tools can match the
-    # words timeout or crash.
-    print('# V8 correctness - T-I-M-E-O-U-T %d' % step_number)
-    return True
-  return False
 
 
 def fail_bailout(output, ignore_by_output_fun):
   """Print failure state and return if ignore_by_output_fun matches output."""
   bug = (ignore_by_output_fun(output.stdout) or '').strip()
   if bug:
-    print(FAILURE_HEADER_TEMPLATE % dict(
+    raise FailException(FAILURE_HEADER_TEMPLATE % dict(
         configs='', source_key='', suppression=bug))
-    return True
-  return False
 
 
 def print_difference(
@@ -378,10 +365,8 @@ def main():
     kwargs['encoding'] = 'utf-8'
   with open(options.testcase, 'r', **kwargs) as f:
     content = f.read()
-  if content_bailout(get_meta_data(content), suppress.ignore_by_metadata):
-    return RETURN_FAIL
-  if content_bailout(content, suppress.ignore_by_content):
-    return RETURN_FAIL
+  content_bailout(get_meta_data(content), suppress.ignore_by_metadata)
+  content_bailout(content, suppress.ignore_by_content)
 
   first_cmd = v8_commands.Command(
       options,'first', options.first.d8, options.first.flags)
@@ -394,16 +379,8 @@ def main():
     first_config_output = first_cmd.run(
         SANITY_CHECKS, timeout=SANITY_CHECK_TIMEOUT_SEC)
 
-    # Early bailout if first run was a timeout.
-    if timeout_bailout(first_config_output, 1):
-      return RETURN_PASS
-
     second_config_output = second_cmd.run(
         SANITY_CHECKS, timeout=SANITY_CHECK_TIMEOUT_SEC)
-
-    # Bailout if second run was a timeout.
-    if timeout_bailout(second_config_output, 2):
-      return RETURN_PASS
 
     difference, _ = suppress.diff(first_config_output, second_config_output)
     if difference:
@@ -418,16 +395,8 @@ def main():
   first_config_output = first_cmd.run(
       options.testcase, timeout=TEST_TIMEOUT_SEC, verbose=True)
 
-  # Early bailout if first run was a timeout.
-  if timeout_bailout(first_config_output, 1):
-    return RETURN_PASS
-
   second_config_output = second_cmd.run(
       options.testcase, timeout=TEST_TIMEOUT_SEC, verbose=True)
-
-  # Bailout if second run was a timeout.
-  if timeout_bailout(second_config_output, 2):
-    return RETURN_PASS
 
   difference, source = suppress.diff(first_config_output, second_config_output)
 
@@ -435,10 +404,8 @@ def main():
     # Only bail out due to suppressed output if there was a difference. If a
     # suppression doesn't show up anymore in the statistics, we might want to
     # remove it.
-    if fail_bailout(first_config_output, suppress.ignore_by_output1):
-      return RETURN_FAIL
-    if fail_bailout(second_config_output, suppress.ignore_by_output2):
-      return RETURN_FAIL
+    fail_bailout(first_config_output, suppress.ignore_by_output1)
+    fail_bailout(second_config_output, suppress.ignore_by_output2)
 
     source_key = cluster_failures(source)
     print_difference(
@@ -464,6 +431,12 @@ def main():
 if __name__ == "__main__":
   try:
     result = main()
+  except FailException as e:
+    print(e.message)
+    result = RETURN_FAIL
+  except PassException as e:
+    print(e.message)
+    result = RETURN_PASS
   except SystemExit:
     # Make sure clusterfuzz reports internal errors and wrong usage.
     # Use one label for all internal and usage errors.
