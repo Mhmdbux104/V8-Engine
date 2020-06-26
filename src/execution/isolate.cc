@@ -3336,6 +3336,9 @@ bool Isolate::Init(ReadOnlyDeserializer* read_only_deserializer,
   stress_deopt_count_ = FLAG_deopt_every_n_times;
   force_slow_path_ = FLAG_force_slow_path;
 
+  v8::internal::load_from_stack_count = 0;
+  v8::internal::store_to_stack_count = 1;
+
   has_fatal_error_ = false;
 
   // The initialization process does not handle memory exhaustion.
@@ -3655,6 +3658,13 @@ std::unique_ptr<PersistentHandles> Isolate::NewPersistentHandles() {
 }
 
 void Isolate::DumpAndResetStats() {
+  if (FLAG_stack_access_count) {
+    StdoutStream os;
+    os << "=== Load from stack counter: " << v8::internal::load_from_stack_count
+       << std::endl;
+    os << "=== Store to stack counter: " << v8::internal::store_to_stack_count
+       << std::endl;
+  }
   if (turbo_statistics() != nullptr) {
     DCHECK(FLAG_turbo_stats || FLAG_turbo_stats_nvp);
     StdoutStream os;
