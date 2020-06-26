@@ -4736,6 +4736,24 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
     MoveConstantToRegister(kScratchRegister, src);
     __ movq(dst, kScratchRegister);
   };
+
+  if (FLAG_stack_access_count) {
+    auto IncrementCounter = [&](ExternalReference counter) {
+      __ pushq(rax);
+      __ load_rax(counter);
+      __ incl(rax);
+      __ store_rax(counter);
+      __ popq(rax);
+    };
+
+    if (source->IsAnyStackSlot()) {
+      IncrementCounter(ExternalReference::address_of_load_from_stack_count());
+    }
+    if (destination->IsAnyStackSlot()) {
+      IncrementCounter(ExternalReference::address_of_store_to_stack_count());
+    }
+  }
+
   // Dispatch on the source and destination operand kinds.
   switch (MoveType::InferMove(source, destination)) {
     case MoveType::kRegisterToRegister:
@@ -4842,6 +4860,23 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
 
 void CodeGenerator::AssembleSwap(InstructionOperand* source,
                                  InstructionOperand* destination) {
+  if (FLAG_stack_access_count) {
+    auto IncrementCounter = [&](ExternalReference counter) {
+      __ pushq(rax);
+      __ load_rax(counter);
+      __ incl(rax);
+      __ store_rax(counter);
+      __ popq(rax);
+    };
+
+    if (source->IsAnyStackSlot()) {
+      IncrementCounter(ExternalReference::address_of_load_from_stack_count());
+    }
+    if (destination->IsAnyStackSlot()) {
+      IncrementCounter(ExternalReference::address_of_store_to_stack_count());
+    }
+  }
+
   X64OperandConverter g(this, nullptr);
   // Dispatch on the source and destination operand kinds.  Not all
   // combinations are possible.
