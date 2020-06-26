@@ -70,6 +70,23 @@
     },
     {
       "key": {
+        "uuid": "7736419e_e06fb137",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-06-26T15:53:47Z",
+      "side": 1,
+      "message": "Could you move this below the actual tools?\nThe idea was that this is on top only on the start page, but once you\u0027ve loaded a log file it \"disappears\" so you don\u0027t occupy precious space at the top of the page.",
+      "revId": "e1c06070147845125f3cec75fb2c0a876cf1413b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e33d7442_3f599928",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 9
