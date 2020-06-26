@@ -18,6 +18,7 @@ namespace internal {
 
 class HeapBase;
 class HeapObjectHeader;
+class Marking;
 class MutatorThreadMarkingVisitor;
 
 // Marking algorithm. Example for a valid call sequence creating the marking
@@ -122,6 +123,8 @@ class V8_EXPORT_PRIVATE Marker {
     return marking_visitor_.get();
   }
 
+  Marking& GetMarkingForTesting() { return *mutator_marking_.get(); }
+
  protected:
   virtual std::unique_ptr<MutatorThreadMarkingVisitor>
   CreateMutatorThreadMarkingVisitor();
@@ -134,6 +137,7 @@ class V8_EXPORT_PRIVATE Marker {
   HeapBase& heap_;
   MarkingConfig config_ = MarkingConfig::Default();
 
+  std::unique_ptr<Marking> mutator_marking_;
   std::unique_ptr<MutatorThreadMarkingVisitor> marking_visitor_;
 
   MarkingWorklist marking_worklist_;
@@ -141,6 +145,8 @@ class V8_EXPORT_PRIVATE Marker {
   NotFullyConstructedWorklist previously_not_fully_constructed_worklist_;
   WriteBarrierWorklist write_barrier_worklist_;
   WeakCallbackWorklist weak_callback_worklist_;
+
+  friend class MutatorThreadMarkingVisitor;
 };
 
 }  // namespace internal
