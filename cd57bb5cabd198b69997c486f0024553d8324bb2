@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "df403a99_656ff298",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-26T09:30:11Z",
+      "side": 1,
+      "message": "Given that it has the same signature and almost the same name, could you mention in the comment what\u0027s the difference?",
+      "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c37ec17c_a9a4ed46",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-26T09:30:11Z",
+      "side": 1,
+      "message": "nit: I wonder if it would be better to call this just ReceiverAs(), since the Argument accessors below also dropped the \"Input\" and it generally doesn\u0027t add much information. On the other hand, there are already plenty of methods here called ...Input(). Don\u0027t know.",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 26
+      },
+      "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4b41fecd_7a2ec0ed",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 5
@@ -141,6 +181,47 @@
       "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99409782_9b01fc63",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-26T09:30:11Z",
+      "side": 1,
+      "message": "That\u0027s unfortunate, because the TNode makes the signature a bit more expressive. I wonder if there should be a less verbose way to do TNode\u003cT\u003e::UncheckedCast here. For example, you could add a function As\u003cT\u003e(Node*).",
+      "parentUuid": "e48a58a1_27557c40",
+      "range": {
+        "startLine": 949,
+        "startChar": 57,
+        "endLine": 949,
+        "endChar": 62
+      },
+      "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b665b4d_1636cefa",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2647,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-26T09:30:11Z",
+      "side": 1,
+      "message": "Since you\u0027re already rewriting this code, how about using a SmallVector? It should be more efficient and more readable at the same time.",
+      "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
