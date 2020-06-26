@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84a05873_2c16d544",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-06-26T10:12:10Z",
+      "side": 1,
+      "message": "p-\u003eload() for readability",
+      "range": {
+        "startLine": 210,
+        "startChar": 8,
+        "endLine": 210,
+        "endChar": 11
+      },
+      "revId": "6a290096d242db9270bd72fee9362756ebdae4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
