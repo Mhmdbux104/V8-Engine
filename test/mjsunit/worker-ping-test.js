@@ -114,12 +114,15 @@ function RunWorkerPingTest(config) {
       if (msg.thing) {
         thing = msg.thing;
       } else if (msg.error) {
+        print("got error from worker, terminating");
         worker.terminate();
         throw msg.error;
       }
     }
   }
+  print("Terminating workers");
   for (let worker of workers) {
     worker.terminate();
   }
+  print("Terminating workers done");
 }
