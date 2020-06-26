@@ -16,6 +16,24 @@
       "revId": "b3b092c4c385a948ab116cd8b3ba7a9ae8e46c50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7f61904_4e754d69",
+        "filename": "test/cctest/test-concurrent-prototype.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-26T14:38:22Z",
+      "side": 1,
+      "message": "We can add a test that does that, but I think this is also important since it changes the first part of the chain: the first map. WDYT?",
+      "parentUuid": "551f3a8c_e4da7ca7",
+      "revId": "b3b092c4c385a948ab116cd8b3ba7a9ae8e46c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
