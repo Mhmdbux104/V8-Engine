@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12af3e8f_d8dabc51",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-06-26T15:15:07Z",
+      "side": 1,
+      "message": "I think `-start - size` isn\u0027t the maximum offset, it\u0027s the minimum. The maximum offset should ideally be checked as well. Of course you can avoid one of the checks if you know that offsets are always positive or always negative, but in that case a DCHECK would be useful.\n\nI\u0027m guessing `start` is always positive, and therefore the offsets are meant to be always negative, since the code in the else clause uses the FP unconditionally, whereas the first part uses `liftoff::GetStackSlot` which picks between the FP and the SP?",
+      "revId": "850caabaf3bdd38817b05fb5179750154fe0b3e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3b8177c_e037be4e",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-06-26T15:15:07Z",
+      "side": 1,
+      "message": "Which bytes is the function meant to fill with zeros? Is it bytes at offsets (-start, -start - size]? That\u0027s a little unintuitive, I would expect the offset `-start` to be included and the one at `-start - size` not to be, but the STP here will zero it out. The same happens in the else clause below.",
+      "revId": "850caabaf3bdd38817b05fb5179750154fe0b3e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
