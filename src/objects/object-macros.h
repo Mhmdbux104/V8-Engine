@@ -323,6 +323,11 @@
 
 #ifdef V8_DISABLE_WRITE_BARRIERS
 #define CONDITIONAL_WRITE_BARRIER(object, offset, value, mode)
+#elif V8_ENABLE_UNCONDITIONAL_WRITE_BARRIERS
+#define CONDITIONAL_WRITE_BARRIER(object, offset, value, mode) \
+  do {                                                         \
+    WRITE_BARRIER(object, offset, value);                      \
+  } while (false)
 #else
 #define CONDITIONAL_WRITE_BARRIER(object, offset, value, mode)       \
   do {                                                               \
