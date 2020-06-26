@@ -20,51 +20,31 @@ namespace internal {
 
 class BasePage;
 class HeapObjectHeader;
+class Marking;
 
 class MarkingVisitor : public ConservativeTracingVisitor,
                        public heap::base::StackVisitor {
  public:
-  MarkingVisitor(HeapBase&, Marker::MarkingWorklist*,
-                 Marker::NotFullyConstructedWorklist*,
-                 Marker::WeakCallbackWorklist*, int);
+  MarkingVisitor(HeapBase&, Marking&);
   virtual ~MarkingVisitor() = default;
 
   MarkingVisitor(const MarkingVisitor&) = delete;
   MarkingVisitor& operator=(const MarkingVisitor&) = delete;
 
-  void FlushWorklists();
-
-  void DynamicallyMarkAddress(ConstAddress);
-  void MarkObject(HeapObjectHeader&);
-
-  void AccountMarkedBytes(const HeapObjectHeader&);
-  size_t marked_bytes() const { return marked_bytes_; }
-
-  static bool IsInConstruction(const HeapObjectHeader&);
-
- protected:
-  void Visit(const void*, TraceDescriptor) override;
-  void VisitWeak(const void*, TraceDescriptor, WeakCallback,
-                 const void*) override;
-  void VisitRoot(const void*, TraceDescriptor) override;
+ private:
+  void Visit(const void*, TraceDescriptor) final;
+  void VisitWeak(const void*, TraceDescriptor, WeakCallback, const void*) final;
+  void VisitRoot(const void*, TraceDescriptor) final;
   void VisitWeakRoot(const void*, TraceDescriptor, WeakCallback,
-                     const void*) override;
+                     const void*) final;
   void VisitConservatively(HeapObjectHeader&,
-                           TraceConservativelyCallback) override;
+                           TraceConservativelyCallback) final;
+  void RegisterWeakCallback(WeakCallback, const void*) final;
 
   // StackMarker interface.
   void VisitPointer(const void*) override;
 
- private:
-  void MarkHeader(HeapObjectHeader*, TraceDescriptor);
-  bool MarkHeaderNoTracing(HeapObjectHeader*);
-  void RegisterWeakCallback(WeakCallback, const void*) override;
-
-  Marker::MarkingWorklist::View marking_worklist_;
-  Marker::NotFullyConstructedWorklist::View not_fully_constructed_worklist_;
-  Marker::WeakCallbackWorklist::View weak_callback_worklist_;
-
-  size_t marked_bytes_ = 0;
+  Marking& marking_;
 };
 
 class V8_EXPORT_PRIVATE MutatorThreadMarkingVisitor : public MarkingVisitor {
