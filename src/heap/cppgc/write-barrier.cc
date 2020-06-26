@@ -41,14 +41,17 @@ void MarkValue(const BasePage* page, Marker* marker, const void* value) {
     // It is assumed that objects on not_fully_constructed_worklist_ are not
     // marked.
     header.Unmark();
-    Marker::NotFullyConstructedWorklist::View not_fully_constructed_worklist(
-        marker->not_fully_constructed_worklist(), Marker::kMutatorThreadId);
+    GlobalMarking::NotFullyConstructedWorklist::View
+        not_fully_constructed_worklist(
+            marker->marking_data().not_fully_constructed_worklist(),
+            Marker::kMutatorThreadId);
     not_fully_constructed_worklist.Push(header.Payload());
     return;
   }
 
-  Marker::WriteBarrierWorklist::View write_barrier_worklist(
-      marker->write_barrier_worklist(), Marker::kMutatorThreadId);
+  GlobalMarking::WriteBarrierWorklist::View write_barrier_worklist(
+      marker->marking_data().write_barrier_worklist(),
+      Marker::kMutatorThreadId);
   write_barrier_worklist.Push(&header);
 }
 

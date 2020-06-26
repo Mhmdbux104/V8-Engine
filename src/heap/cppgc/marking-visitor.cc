@@ -58,7 +58,7 @@ void ConservativeMarkingVisitor::VisitPointer(const void* address) {
 }
 
 MutatorThreadMarkingVisitor::MutatorThreadMarkingVisitor(Marker* marker)
-    : MarkingVisitor(marker->heap(), marker->marking()) {}
+    : MarkingVisitor(marker->heap(), marker->marking_data().marking()) {}
 
 }  // namespace internal
 }  // namespace cppgc

@@ -15,9 +15,9 @@ namespace cppgc {
 namespace internal {
 
 Marking::Marking(
-    HeapBase& heap, Marker::MarkingWorklist* marking_worklist,
-    Marker::NotFullyConstructedWorklist* not_fully_constructed_worklist,
-    Marker::WeakCallbackWorklist* weak_callback_worklist, int task_id)
+    HeapBase& heap, GlobalMarking::MarkingWorklist* marking_worklist,
+    GlobalMarking::NotFullyConstructedWorklist* not_fully_constructed_worklist,
+    GlobalMarking::WeakCallbackWorklist* weak_callback_worklist, int task_id)
     : heap_(heap),
       marking_worklist_(marking_worklist, task_id),
       not_fully_constructed_worklist_(not_fully_constructed_worklist, task_id),
