@@ -34,6 +34,24 @@
       "revId": "b3b092c4c385a948ab116cd8b3ba7a9ae8e46c50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00429815_3741e36b",
+        "filename": "test/cctest/test-concurrent-prototype.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-26T14:46:01Z",
+      "side": 1,
+      "message": "Yes, it\u0027s fine to keep that one.",
+      "parentUuid": "b7f61904_4e754d69",
+      "revId": "b3b092c4c385a948ab116cd8b3ba7a9ae8e46c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
