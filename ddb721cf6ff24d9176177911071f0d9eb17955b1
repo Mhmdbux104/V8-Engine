@@ -195,6 +195,30 @@
     },
     {
       "key": {
+        "uuid": "6f067f89_b5f25767",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-06-26T01:18:31Z",
+      "side": 1,
+      "message": "A pragmatic approach to UB. In that case, yeah, we should align with what is already being relied on in the GC.",
+      "parentUuid": "639259a8_7a3edaa6",
+      "range": {
+        "startLine": 473,
+        "startChar": 8,
+        "endLine": 473,
+        "endChar": 10
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c476aa6a_0045cfe7",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 43
