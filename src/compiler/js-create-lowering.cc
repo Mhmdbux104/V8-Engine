@@ -727,7 +727,7 @@ Reduction JSCreateLowering::ReduceJSCreateArray(Node* node) {
           elements_kind, IsHoleyElementsKind(elements_kind) ? HOLEY_ELEMENTS
                                                             : PACKED_ELEMENTS);
     } else if (!can_inline_call) {
-      // We have some crazy combination of types for the {values} where
+      // We have a complicated combination of types for the {values} where
       // there's no clear decision on the elements kind statically. And
       // we don't have a protection against deoptimization loops for the
       // checks that are introduced in the call to ReduceNewArray, so

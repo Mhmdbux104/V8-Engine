@@ -82,7 +82,7 @@ function Stringify(x, depth) {
       }
       return "{" + props.join(", ") + "}";
     default:
-      return "[crazy non-standard value]";
+      return "[non-standard value]";
   }
 }
 

@@ -37,7 +37,7 @@ function testProperties(obj) {
   }
 
   // These properties are special for JSFunctions.
-  Object.defineProperty(obj, 'name', {value: "crazy"});
+  Object.defineProperty(obj, 'name', {value: "stuff"});
   Object.defineProperty(obj, 'length', {value: 999});
 }
 
