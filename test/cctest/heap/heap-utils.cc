@@ -141,8 +141,12 @@ bool FillCurrentPageButNBytes(v8::internal::NewSpace* space, int extra_bytes,
   CHECK(space_remaining >= extra_bytes);
   int new_linear_size = space_remaining - extra_bytes;
   if (new_linear_size == 0) return false;
-  std::vector<Handle<FixedArray>> handles = heap::CreatePadding(
-      space->heap(), space_remaining, i::AllocationType::kYoung);
+  i::AllocationType type = i::AllocationType::kYoung;
+  if (FLAG_single_generation) {
+    type = i::AllocationType::kOld;
+  }
+  std::vector<Handle<FixedArray>> handles =
+      heap::CreatePadding(space->heap(), space_remaining, type);
   if (out_handles != nullptr) {
     out_handles->insert(out_handles->end(), handles.begin(), handles.end());
   }
