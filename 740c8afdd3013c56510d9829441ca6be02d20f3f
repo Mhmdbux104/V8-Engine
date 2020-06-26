@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d7a5754_5b22e77f",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-26T06:13:40Z",
+      "side": 1,
+      "message": "Here we access the isolate, but it is possible that we are not on the main thread of this isolate. Can you put the following code into a task on the main thread of the isolate, instead of executing it here?",
+      "revId": "740c8afdd3013c56510d9829441ca6be02d20f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa91d8a0_e0215d1a",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-26T06:13:40Z",
+      "side": 1,
+      "message": "Nit: Could the FutexWaitListNode actually go to the .cc file, and reduce the size of the header file?",
+      "revId": "740c8afdd3013c56510d9829441ca6be02d20f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcfea9d9_8f71c10c",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-06-26T06:13:40Z",
+      "side": 1,
+      "message": "Nit: Could also the FutexWaitList go to the .cc file?",
+      "range": {
+        "startLine": 109,
+        "startChar": 6,
+        "endLine": 109,
+        "endChar": 20
+      },
+      "revId": "740c8afdd3013c56510d9829441ca6be02d20f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
