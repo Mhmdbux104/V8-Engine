@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b7d739cd_e5b60845",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-26T18:06:51Z",
+      "side": 1,
+      "message": "The problem is that this will lead to failing DCHECKs down the line, and the fuzzers might start complaining. How about the solution in the latest patch?",
+      "parentUuid": "2014c2f9_4212bde4",
+      "range": {
+        "startLine": 747,
+        "startChar": 23,
+        "endLine": 747,
+        "endChar": 25
+      },
+      "revId": "20af5a0d65220595c427b31740c096e4f2a4d7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e05435b3_b5c38d25",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "20af5a0d65220595c427b31740c096e4f2a4d7b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "941630aa_eda8a3e5",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-26T18:06:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e05435b3_b5c38d25",
+      "range": {
+        "startLine": 1439,
+        "startChar": 31,
+        "endLine": 1439,
+        "endChar": 52
+      },
+      "revId": "20af5a0d65220595c427b31740c096e4f2a4d7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
