@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "47231440_8765ad7d",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-26T16:45:29Z",
+      "side": 1,
+      "message": "`start` and `size` are always positive, and we always use them with GetStackSlot, which returns `MemOperand(fp, -offset)`.\n\nWhat we intend to check here is:\n- immediate offsets of str or stp are negative (due to GetStackSlot)\n- what is the most negative offset we will pass to str and stp?\n- `- start - size` is the most negative offset\n- check that this will fit in the immediate of stp\n\nThe else clause uses FP unconditionally, but it first subtracts `start + size` from FP, line 820.\n\nI think maximum and minimum here is confusing, since we calculate with positive numbers, but then flip it to negative with GetStackSlot.",
+      "parentUuid": "12af3e8f_d8dabc51",
+      "revId": "850caabaf3bdd38817b05fb5179750154fe0b3e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3b8177c_e037be4e",
         "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2020-06-26T15:15:07Z",
       "side": 1,
       "message": "Which bytes is the function meant to fill with zeros? Is it bytes at offsets (-start, -start - size]? That\u0027s a little unintuitive, I would expect the offset `-start` to be included and the one at `-start - size` not to be, but the STP here will zero it out. The same happens in the else clause below.",
+      "revId": "850caabaf3bdd38817b05fb5179750154fe0b3e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3744ab9_70124541",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-06-26T16:45:29Z",
+      "side": 1,
+      "message": "Yea I think it is a bit different from what you are saying. FillStackSlotsWithZeroes will zero `size` bytes *below* start *. `-start` is not included.\n\nFor example, let start \u003d 16, size \u003d 24:\nstp will first zeroes 16 bytes starting from fp - 40\nthe remainder is 8.\nthen str will store 8 bytes start at fp - 24.\n\nI hope I\u0027m making sense here.\n\n* i.e. the bytes [fp - start - 1, fp - start - 2, ... fp - start - size], *not* [fp - start - 0, fp - start - 2, ... fp - start - (size-1)]",
+      "parentUuid": "f3b8177c_e037be4e",
       "revId": "850caabaf3bdd38817b05fb5179750154fe0b3e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
