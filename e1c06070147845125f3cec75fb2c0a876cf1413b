@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5dc3cae_ec7aad9e",
+        "filename": "tools/system-analyzer/ic-panel-template.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-06-26T15:39:51Z",
+      "side": 1,
+      "message": "Nit: we use 2-space indentation in v8 / chrome",
+      "revId": "e1c06070147845125f3cec75fb2c0a876cf1413b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0037ce2_7a0109e0",
+        "filename": "tools/system-analyzer/ic-processor.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-06-26T15:39:51Z",
+      "side": 1,
+      "message": "nit: indentation",
+      "revId": "e1c06070147845125f3cec75fb2c0a876cf1413b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a035ea6a_4bb584c6",
+        "filename": "tools/system-analyzer/ic-processor.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-06-26T15:39:51Z",
+      "side": 1,
+      "message": "nit: let\u0027s 😎 change all \"var\" declarations to \"let\" in all files.",
+      "revId": "e1c06070147845125f3cec75fb2c0a876cf1413b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43bafe84_76c5aa7f",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-06-26T15:39:51Z",
+      "side": 1,
+      "message": "Nit: I prefer early bailouts instead of a wrapping if-statement:\n\n  function globalDataUpload(e) {\n    stateGlobal.timeline \u003d e.detail; \n    if (!e.detail) return;\n    ...\n  }",
+      "revId": "e1c06070147845125f3cec75fb2c0a876cf1413b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e33d7442_3f599928",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-06-26T15:39:51Z",
+      "side": 1,
+      "message": "Nit: all modules should end in \".mjs\" to make it more obvious",
+      "revId": "e1c06070147845125f3cec75fb2c0a876cf1413b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dbb180d_8a9249a1",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-06-26T15:39:51Z",
+      "side": 1,
+      "message": "I think you have to make these imports relative: \n  \n  import \"./log-file-reader.js\";",
+      "revId": "e1c06070147845125f3cec75fb2c0a876cf1413b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
