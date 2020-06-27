@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15f2b279_4742978f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-27T00:03:33Z",
+      "side": 1,
+      "message": "nit: the bug needs to be attached.",
+      "revId": "9e4793374d457985afb9a26bbfa809e43eeb4d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8df870b_00bd4bdb",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-27T00:03:33Z",
+      "side": 1,
+      "message": "I think it should be\n```\nassert(!v8_enable_unconditional_write_barriers || !v8_disable_write_barriers,\n```\nIn other words,\n```\nif (v8_enable_unconditional_write_barriers)\n  assert(!v8_disable_write_barriers)\nelse\n  // either config is fine\n```",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 76
+      },
+      "revId": "9e4793374d457985afb9a26bbfa809e43eeb4d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96c64f67_35c3f184",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-27T00:03:33Z",
+      "side": 1,
+      "message": "I think we also want to check that if v8_enable_single_generation is true, we don\u0027t want any *conditional* write barriers. In other words, either of these must be true:\n- v8_enable_unconditional_write_barriers,\n- v8_disable_write_barrier (which in turn disables incremental marking).",
+      "revId": "9e4793374d457985afb9a26bbfa809e43eeb4d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2a96c20_fa414697",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-27T00:03:33Z",
+      "side": 1,
+      "message": "nit: it can be a bit simpler:\n```\n#define CONDITIONAL_WRITE_BARRIER(object, offset, value, mode) \\\n  WRITE_BARRIER(object, offset, value)\n```",
+      "revId": "9e4793374d457985afb9a26bbfa809e43eeb4d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8681354e_65041142",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-27T00:03:33Z",
+      "side": 1,
+      "message": "I suspect we also need to repeat it here.",
+      "revId": "9e4793374d457985afb9a26bbfa809e43eeb4d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eb34319_b3335834",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-27T00:03:33Z",
+      "side": 1,
+      "message": "And here.",
+      "revId": "9e4793374d457985afb9a26bbfa809e43eeb4d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
