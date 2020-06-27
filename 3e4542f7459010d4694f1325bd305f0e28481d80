@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dda97bca_b094a8b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-27T00:28:17Z",
+      "side": 1,
+      "message": "nit: the bug needs to be attached",
+      "revId": "3e4542f7459010d4694f1325bd305f0e28481d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77a6214f_b20bb00a",
+        "filename": "test/cctest/heap/heap-utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-27T00:28:17Z",
+      "side": 1,
+      "message": "Can we move this check to heap::CreatePadding, so that there is a single bottleneck?",
+      "revId": "3e4542f7459010d4694f1325bd305f0e28481d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d13e3c7_2a2f06aa",
+        "filename": "test/cctest/heap/test-embedder-tracing.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-27T00:28:17Z",
+      "side": 1,
+      "message": "that\u0027s probably a typo?",
+      "range": {
+        "startLine": 330,
+        "startChar": 33,
+        "endLine": 330,
+        "endChar": 34
+      },
+      "revId": "3e4542f7459010d4694f1325bd305f0e28481d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efa76441_7fc064e5",
+        "filename": "test/cctest/heap/test-embedder-tracing.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-27T00:28:17Z",
+      "side": 1,
+      "message": "Since there are quite a few checks like this, maybe it would make sense to move it to a separate function in cctest/heap/heap-utils.h?",
+      "revId": "3e4542f7459010d4694f1325bd305f0e28481d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
