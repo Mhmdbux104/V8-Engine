@@ -24,6 +24,42 @@ macro IsAllocationSite(o: HeapObject): bool {
   return true;
 }
 
+@export
+macro IsFeedbackCell(o: HeapObject): bool {
+  Cast<FeedbackCell>(o) otherwise return false;
+  return true;
+}
+
+@export
+macro IsFeedbackVector(o: HeapObject): bool {
+  Cast<FeedbackVector>(o) otherwise return false;
+  return true;
+}
+
+@export
+macro IsPromiseCapability(o: HeapObject): bool {
+  Cast<PromiseCapability>(o) otherwise return false;
+  return true;
+}
+
+@export
+macro IsPromiseReaction(o: HeapObject): bool {
+  Cast<PromiseReaction>(o) otherwise return false;
+  return true;
+}
+
+@export
+macro IsPromiseFulfillReactionJobTask(o: HeapObject): bool {
+  Cast<PromiseFulfillReactionJobTask>(o) otherwise return false;
+  return true;
+}
+
+@export
+macro IsPromiseRejectReactionJobTask(o: HeapObject): bool {
+  Cast<PromiseRejectReactionJobTask>(o) otherwise return false;
+  return true;
+}
+
 extern macro TaggedToHeapObject(Object): HeapObject
     labels CastError;
 extern macro TaggedToSmi(Object): Smi
