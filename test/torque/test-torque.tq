@@ -1304,4 +1304,10 @@ macro TestGeneratedCastOperators(implicit context: Context)() {
       elements, Convert<Smi>(0), jsf);
   assert(Is<JSArgumentsObject>(fastArgs));
 }
+
+@export
+macro PrintGeneratedCastOperators(implicit context: Context)(o: HeapObject):
+    Object {
+  return Convert<Boolean>(Is<Symbol>(o));
+}
 }
