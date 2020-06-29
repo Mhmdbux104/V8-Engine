@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9b2aa067_d686cc6c",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 12
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1429549
+      },
+      "writtenOn": "2020-06-29T19:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13966947_7cfa4b06",
+      "revId": "ba07b7677bc972397fa292e801a3b23e51bf5171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f8f1ea0_8ac2e52b",
         "filename": "tools/system-analyzer/ic-processor.js",
         "patchSetId": 12
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "84336bbd_23918d31",
+        "filename": "tools/system-analyzer/ic-processor.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1429549
+      },
+      "writtenOn": "2020-06-29T19:24:24Z",
+      "side": 1,
+      "message": "I did not understand for what this inheritance being used for 😕 Is it required",
+      "parentUuid": "0f8f1ea0_8ac2e52b",
+      "revId": "ba07b7677bc972397fa292e801a3b23e51bf5171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c00870d_d61072a8",
         "filename": "tools/system-analyzer/ic-processor.js",
         "patchSetId": 12
@@ -50,6 +86,24 @@
       "revId": "ba07b7677bc972397fa292e801a3b23e51bf5171",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acb9830f_e2394eb1",
+        "filename": "tools/system-analyzer/ic-processor.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1429549
+      },
+      "writtenOn": "2020-06-29T19:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c00870d_d61072a8",
+      "revId": "ba07b7677bc972397fa292e801a3b23e51bf5171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "005b00a4_c3b0624c",
+        "filename": "tools/system-analyzer/index.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1429549
+      },
+      "writtenOn": "2020-06-29T19:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7eaa4e25_60cc9113",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 3
+      },
+      "revId": "ba07b7677bc972397fa292e801a3b23e51bf5171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "496965df_7c0afdca",
         "filename": "tools/system-analyzer/index.js",
         "patchSetId": 12
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "177ece2e_fd2e0e33",
+        "filename": "tools/system-analyzer/index.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1429549
+      },
+      "writtenOn": "2020-06-29T19:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "496965df_7c0afdca",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "ba07b7677bc972397fa292e801a3b23e51bf5171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da426722_4b0384d4",
         "filename": "tools/system-analyzer/log-file-reader.mjs",
         "patchSetId": 12
@@ -110,6 +212,24 @@
       "writtenOn": "2020-06-29T17:10:32Z",
       "side": 1,
       "message": "Would it be possible to reuse the log file reader from heap-stats here? (This can be a TODO to fix later)",
+      "revId": "ba07b7677bc972397fa292e801a3b23e51bf5171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6635b44a_795e2020",
+        "filename": "tools/system-analyzer/log-file-reader.mjs",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1429549
+      },
+      "writtenOn": "2020-06-29T19:24:24Z",
+      "side": 1,
+      "message": "Actually this one more simple since it only works with .log files. The heap-stats one was too complicated to integrate for me. 😕",
+      "parentUuid": "da426722_4b0384d4",
       "revId": "ba07b7677bc972397fa292e801a3b23e51bf5171",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
