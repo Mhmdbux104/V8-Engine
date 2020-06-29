@@ -11,8 +11,7 @@ namespace cppgc {
 namespace internal {
 
 MarkingVisitor::MarkingVisitor(HeapBase& heap, Marking& marking)
-    : ConservativeTracingVisitor(heap, *heap.page_backend()),
-      marking_(marking) {}
+    : marking_(marking) {}
 
 void MarkingVisitor::Visit(const void* object, TraceDescriptor desc) {
   marking_.MarkAndPush(object, desc);
@@ -36,20 +35,26 @@ void MarkingVisitor::VisitWeakRoot(const void* object, TraceDescriptor desc,
                                            weak_root);
 }
 
-void MarkingVisitor::VisitPointer(const void* address) {
-  TraceConservativelyIfNeeded(address);
+void MarkingVisitor::RegisterWeakCallback(WeakCallback callback,
+                                          const void* object) {
+  marking_.RegisterWeakCallback(callback, object);
 }
 
-void MarkingVisitor::VisitConservatively(HeapObjectHeader& header,
-                                         TraceConservativelyCallback callback) {
+ConservativeMarkingVisitor::ConservativeMarkingVisitor(HeapBase& heap,
+                                                       Marking& marking,
+                                                       cppgc::Visitor& visitor)
+    : ConservativeTracingVisitor(heap, *heap.page_backend(), visitor),
+      marking_(marking) {}
+
+void ConservativeMarkingVisitor::VisitConservatively(
+    HeapObjectHeader& header, TraceConservativelyCallback callback) {
   marking_.MarkNoPush(header);
   callback(this, header);
   marking_.AccountMarkedBytes(header);
 }
 
-void MarkingVisitor::RegisterWeakCallback(WeakCallback callback,
-                                          const void* object) {
-  marking_.RegisterWeakCallback(callback, object);
+void ConservativeMarkingVisitor::VisitPointer(const void* address) {
+  TraceConservativelyIfNeeded(address);
 }
 
 MutatorThreadMarkingVisitor::MutatorThreadMarkingVisitor(Marker* marker)
