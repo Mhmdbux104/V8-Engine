@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "666cc1c0_199339ee",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4869,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-06-29T16:08:50Z",
+      "side": 1,
+      "message": "For this case, would we want to do IncrementStackAccessCounter(destination, source) too, to represent that we read and write both source and destination?",
+      "revId": "1b48f03265a93ce15c922ee7de8b9a37bc37872a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0da21ce8_dd7d570f",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3340,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-06-29T16:08:50Z",
+      "side": 1,
+      "message": "Why is this starting as one rather than zero? Compared to thousands or millions of stores executed, it doesn\u0027t really matter, but I\u0027m curious. 😊",
+      "revId": "1b48f03265a93ce15c922ee7de8b9a37bc37872a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3a91af5_e91ad789",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3661,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-06-29T16:08:50Z",
+      "side": 1,
+      "message": "Should we re-zero the counters here, since the function name says \"AndReset\"?",
+      "revId": "1b48f03265a93ce15c922ee7de8b9a37bc37872a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
