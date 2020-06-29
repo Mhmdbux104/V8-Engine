@@ -46,6 +46,30 @@
       "revId": "ffc4e633db4d6c0a6085c19f8a4080b0e3404131",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0486169_fd5519fa",
+        "filename": "tools/clusterfuzz/v8_foozzie.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-29T12:27:46Z",
+      "side": 1,
+      "message": "Yea this is suboptimal still. I\u0027ll possibly work on that but put it on top of the pile of CLs.",
+      "parentUuid": "495603ff_67a1874e",
+      "range": {
+        "startLine": 320,
+        "startChar": 5,
+        "endLine": 320,
+        "endChar": 12
+      },
+      "revId": "ffc4e633db4d6c0a6085c19f8a4080b0e3404131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
