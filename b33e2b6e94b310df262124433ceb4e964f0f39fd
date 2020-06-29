@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e218070_0d0cb8ca",
+        "filename": "DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2020-06-29T14:08:19Z",
+      "side": 1,
+      "message": "You probably will need to add `  \u0027mac_xcode_version\u0027,` up here too. (Sorry about not mentioning that in my cl desc.)",
+      "revId": "b33e2b6e94b310df262124433ceb4e964f0f39fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
