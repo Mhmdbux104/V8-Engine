@@ -4108,7 +4108,11 @@ v8_source_set("v8_cppgc_shared") {
     "src/heap/base/stack.h",
   ]
 
-  if (is_clang || !is_win) {
+  # chromium:1097947: Currently, Clang on Windows, with ThinLTO enabled, for
+  # x86 and x64 architectures, requires these files in .S format to avoid an
+  # "undefined symbol" linker error.
+  if ((is_clang && (!is_win || !use_thin_lto || current_cpu == "arm64")) ||
+      !is_win) {
     if (current_cpu == "x64") {
       sources += [ "src/heap/base/asm/x64/push_registers_asm.cc" ]
     } else if (current_cpu == "x86") {
