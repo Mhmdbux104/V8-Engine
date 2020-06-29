@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "116200f4_23fa4173",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-06-29T17:35:02Z",
+      "side": 1,
+      "message": "That makes sense - what I find confusing was that the reasoning depends on `start` being positive, which is what I suspected, but wasn\u0027t obvious from the code alone, without making additional assumptions or digging into where the parameter comes from.\n\nI think a DCHECK_GT(start, 0) would have been useful, but up to you! Of course the code would have bigger issues with negative values of `start`, but I don\u0027t think that negates the need for a DCHECK.",
+      "parentUuid": "47231440_8765ad7d",
+      "revId": "850caabaf3bdd38817b05fb5179750154fe0b3e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "baa82a24_590dda5e",
         "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
         "patchSetId": 4
@@ -116,6 +134,24 @@
       "revId": "850caabaf3bdd38817b05fb5179750154fe0b3e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ada2c13_be20ce69",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2020-06-29T17:35:02Z",
+      "side": 1,
+      "message": "Yes, that makes sense - and the new comment that documents this is useful!",
+      "parentUuid": "d3744ab9_70124541",
+      "revId": "850caabaf3bdd38817b05fb5179750154fe0b3e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
