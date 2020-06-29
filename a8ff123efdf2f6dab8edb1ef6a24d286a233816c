@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3de5d9d2_24bc9148",
+        "filename": "tools/clusterfuzz/testdata/sanity_check_output.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-29T15:00:47Z",
+      "side": 1,
+      "message": "This is due to reading the source file info in the shared code now. When running sanity checks this is None in production. It won\u0027t matter, since it\u0027s a fixed value and, hence, we will at most see one report for this failure if it ever happens on clusterfuzz.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 15
+      },
+      "revId": "a8ff123efdf2f6dab8edb1ef6a24d286a233816c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
