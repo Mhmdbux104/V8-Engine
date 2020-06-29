@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "922c63c1_cf68d453",
+        "filename": "tools/clusterfuzz/v8_fuzz_flags.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-29T18:52:58Z",
+      "side": 1,
+      "message": "Attempt to alpha sort only those stress flags. Didn\u0027t do it with the others to keep it reviewable.",
+      "range": {
+        "startLine": 2,
+        "startChar": 10,
+        "endLine": 2,
+        "endChar": 18
+      },
+      "revId": "2a7a683e15f3cf641be118ff15b4d178156b2cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
