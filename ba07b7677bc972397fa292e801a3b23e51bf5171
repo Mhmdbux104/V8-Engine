@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13966947_7cfa4b06",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 12
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-06-29T17:10:32Z",
+      "side": 1,
+      "message": "This isn\u0027t required in mjs files, modules are strict by default. (please update other modules that have this as well)",
+      "revId": "ba07b7677bc972397fa292e801a3b23e51bf5171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f8f1ea0_8ac2e52b",
+        "filename": "tools/system-analyzer/ic-processor.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-06-29T17:10:32Z",
+      "side": 1,
+      "message": "TODO(zc): Remove this function and use modern ES6 class inheritance",
+      "revId": "ba07b7677bc972397fa292e801a3b23e51bf5171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c00870d_d61072a8",
+        "filename": "tools/system-analyzer/ic-processor.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-06-29T17:10:32Z",
+      "side": 1,
+      "message": "Is this function required?",
+      "revId": "ba07b7677bc972397fa292e801a3b23e51bf5171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7eaa4e25_60cc9113",
+        "filename": "tools/system-analyzer/index.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-06-29T17:10:32Z",
+      "side": 1,
+      "message": "This can be moved to helpers",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 3
+      },
+      "revId": "ba07b7677bc972397fa292e801a3b23e51bf5171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "496965df_7c0afdca",
+        "filename": "tools/system-analyzer/index.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-06-29T17:10:32Z",
+      "side": 1,
+      "message": "This can be moved to where Edge is defined",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "ba07b7677bc972397fa292e801a3b23e51bf5171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da426722_4b0384d4",
+        "filename": "tools/system-analyzer/log-file-reader.mjs",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-06-29T17:10:32Z",
+      "side": 1,
+      "message": "Would it be possible to reuse the log file reader from heap-stats here? (This can be a TODO to fix later)",
+      "revId": "ba07b7677bc972397fa292e801a3b23e51bf5171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
