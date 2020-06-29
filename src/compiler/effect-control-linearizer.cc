@@ -4,6 +4,7 @@
 
 #include "src/compiler/effect-control-linearizer.h"
 
+#include "include/v8-fast-api-calls.h"
 #include "src/base/bits.h"
 #include "src/codegen/code-factory.h"
 #include "src/codegen/machine-type.h"
@@ -185,6 +186,7 @@ class EffectControlLinearizer {
   void LowerTransitionElementsKind(Node* node);
   Node* LowerLoadFieldByIndex(Node* node);
   Node* LowerLoadMessage(Node* node);
+  Node* LowerFastApiCall(Node* node, Node* frame_state);
   Node* LowerLoadTypedElement(Node* node);
   Node* LowerLoadDataViewElement(Node* node);
   Node* LowerLoadStackArgument(Node* node);
@@ -1245,6 +1247,9 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
       break;
     case IrOpcode::kStoreMessage:
       LowerStoreMessage(node);
+      break;
+    case IrOpcode::kFastApiCall:
+      result = LowerFastApiCall(node, frame_state);
       break;
     case IrOpcode::kLoadFieldByIndex:
       result = LowerLoadFieldByIndex(node);
@@ -4796,6 +4801,125 @@ void EffectControlLinearizer::LowerStoreMessage(Node* node) {
   Node* object = node->InputAt(1);
   Node* object_pattern = __ BitcastTaggedToWord(object);
   __ StoreField(AccessBuilder::ForExternalIntPtr(), offset, object_pattern);
+}
+
+// TODO(mslekova): Avoid code duplication with simplified lowering.
+static MachineType MachineTypeFor(CTypeInfo::Type type) {
+  switch (type) {
+    case CTypeInfo::Type::kVoid:
+      return MachineType::AnyTagged();
+    case CTypeInfo::Type::kBool:
+      return MachineType::Bool();
+    case CTypeInfo::Type::kInt32:
+      return MachineType::Int32();
+    case CTypeInfo::Type::kUint32:
+      return MachineType::Uint32();
+    case CTypeInfo::Type::kInt64:
+      return MachineType::Int64();
+    case CTypeInfo::Type::kUint64:
+      return MachineType::Uint64();
+    case CTypeInfo::Type::kFloat32:
+      return MachineType::Float32();
+    case CTypeInfo::Type::kFloat64:
+      return MachineType::Float64();
+    case CTypeInfo::Type::kUnwrappedApiObject:
+      return MachineType::Pointer();
+  }
+}
+
+Node* EffectControlLinearizer::LowerFastApiCall(Node* node, Node* frame_state) {
+  FastApiCallParameters const& params = FastApiCallParametersOf(node->op());
+  const CFunctionInfo* c_signature = params.signature();
+  const int c_arg_count = c_signature->ArgumentCount();
+  const int value_input_count = node->op()->ValueInputCount();
+  // function, ... C args
+  CHECK_EQ((c_arg_count + 1) * 2 + 2, value_input_count);
+
+  // Add the { has_error } output parameter.
+  int kAlign = 4;
+  int kSize = 4;
+  Node* has_error = __ StackSlot(kSize, kAlign);
+  Node* zero = jsgraph()->ZeroConstant();
+  // Generate the error store and load
+  __ Store(StoreRepresentation(MachineRepresentation::kWord32, kNoWriteBarrier),
+           has_error, 0, zero);
+
+  // `c_arg_count + 1` accounts for { ... C args, has_error }
+  MachineSignature::Builder builder(graph()->zone(), 1, c_arg_count + 1);
+  MachineType return_type = MachineTypeFor(c_signature->ReturnInfo().GetType());
+  builder.AddReturn(return_type);
+  for (int i = 0; i < c_arg_count; ++i) {
+    MachineType machine_type =
+        MachineTypeFor(c_signature->ArgumentInfo(i).GetType());
+    builder.AddParam(machine_type);
+  }
+  builder.AddParam(MachineType::Pointer());  // has_error
+
+  CallDescriptor* call_descriptor = Linkage::GetSimplifiedCDescriptor(
+      graph()->zone(), builder.Build(), CallDescriptor::kNoFlags);
+
+  call_descriptor->SetCFunctionInfo(c_signature);
+
+  // +4 accounts for callable, has_error, effect, control
+  Node** const args = graph()->zone()->NewArray<Node*>(c_arg_count + 4);
+  // `c_arg_count + 1` accounts for { callable, ... C args }
+  for (int i = 0; i < c_arg_count + 1; ++i) {
+    args[i] = NodeProperties::GetValueInput(node, i);
+  }
+  args[c_arg_count + 1] = has_error;
+  args[c_arg_count + 2] = __ effect();
+  args[c_arg_count + 3] = __ control();
+  TNode<Object> fast_call = TNode<Object>::UncheckedCast(
+      __ CallWithArray(call_descriptor, c_arg_count + 4, args));
+
+  TNode<Object> load =
+      TNode<Object>::UncheckedCast(__ Load(MachineType::Int32(), has_error, 0));
+
+  return __ SelectIf<Object>(TNode<Boolean>::UncheckedCast(
+                                 __ Word32Equal(load, __ Int32Constant(0))))
+      .Then([&]() { return fast_call; })
+      .Else([&]() {
+        CallDescriptor::Flags flags =
+            CallDescriptor::kNeedsFrameState | CallDescriptor::kCanUseRoots;
+        AllowHandleDereference allow;
+        const int arity = c_arg_count;
+        // +7 accounts for callable, context, frame state, new target, arity,
+        // effect, control
+        Node** const args = graph()->zone()->NewArray<Node*>(arity + 7);
+        // `arity + 1` accounts for { callable, ... args }
+        for (int i = 0; i < arity + 1; ++i) {
+          args[i] = NodeProperties::GetValueInput(node, c_arg_count + 1 + i);
+        }
+        printf("Receiver:\n");
+        args[1]->Print();
+        printf("Arg0\n");
+        args[2]->Print();
+        Node* new_target = jsgraph()->UndefinedConstant();
+        printf("Arity: %d\n", arity);
+        args[arity + 1] = new_target;
+        args[arity + 2] = jsgraph()->Constant(arity - 1 /* receiver */);
+        // context
+        args[arity + 3] =
+            NodeProperties::GetValueInput(node, c_arg_count + 1 + arity + 1);
+        printf("Context:\n");
+        args[arity + 3]->Print();
+        // frame state
+        args[arity + 4] =
+            NodeProperties::GetValueInput(node, c_arg_count + 1 + arity + 2);
+        USE(frame_state);
+        args[arity + 5] = __ effect();
+        args[arity + 6] = __ control();
+
+        CallDescriptor* call_descriptor(Linkage::GetJSCallDescriptor(
+            graph()->zone(), false, arity /* receiver */, flags));
+        printf("Input count: %zu\n", call_descriptor->InputCount());
+        printf("FrameStateCount: %zu\n", call_descriptor->FrameStateCount());
+        TNode<Object> slow_call = TNode<Object>::UncheckedCast(
+            __ CallWithArray(call_descriptor, arity + 7, args));
+        return slow_call;
+      })
+      .ExpectFalse()
+      .Value();
 }
 
 Node* EffectControlLinearizer::LowerLoadFieldByIndex(Node* node) {

@@ -1606,6 +1606,9 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       break;
     case IrOpcode::kFastApiCall:
       CHECK_GE(value_count, 1);
+      break;
+    case IrOpcode::kJSFastApiCall:
+      CHECK_GE(value_count, 1);
       CheckValueInputIs(node, 0, Type::ExternalPointer());
       break;
 
@@ -2096,6 +2099,8 @@ void ScheduleVerifier::Run(Schedule* schedule) {
 
 // static
 void Verifier::VerifyNode(Node* node) {
+  if (OperatorProperties::GetTotalInputCount(node->op()) != node->InputCount())
+    node->Print();
   DCHECK_EQ(OperatorProperties::GetTotalInputCount(node->op()),
             node->InputCount());
   // If this node has no effect or no control outputs,

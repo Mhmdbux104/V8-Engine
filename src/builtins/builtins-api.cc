@@ -130,6 +130,7 @@ BUILTIN(HandleApiCall) {
   HandleScope scope(isolate);
   Handle<JSFunction> function = args.target();
   Handle<Object> receiver = args.receiver();
+  receiver->Print();
   Handle<HeapObject> new_target = args.new_target();
   Handle<FunctionTemplateInfo> fun_data(function->shared().get_api_func_data(),
                                         isolate);
