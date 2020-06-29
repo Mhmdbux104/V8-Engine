@@ -22,6 +22,30 @@
       "revId": "bbacb7ff7f3c02b22baae8a33e6c6c89785b17ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad808d5a_0cb93097",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-06-29T16:15:23Z",
+      "side": 1,
+      "message": "I had that locally before until I realized that we also want \"Marking\" on GlobalMarking which I couldn\u0027t fit in this terminology: It\u0027s neither a worklist, nor a visitor. It\u0027s _the_ collection of marking methods.",
+      "parentUuid": "b25e4740_a92f766c",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "bbacb7ff7f3c02b22baae8a33e6c6c89785b17ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
