@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "858cb163_8fe75fb2",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177499
+      },
+      "writtenOn": "2020-06-29T13:36:55Z",
+      "side": 1,
+      "message": "Don\u0027t you need to add mac_xcode_version here and define it to default below?",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 1
+      },
+      "revId": "4f35f8af4e5f73e4b796bc9da01267ba10d256fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
