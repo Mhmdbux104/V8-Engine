@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "f0f6465c_1ba84988",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2326,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-29T18:38:01Z",
+      "side": 1,
+      "message": "I\u0027m not keen on having this method, or at least on calling it NewCall. How about making MakeNode\u0027s {incomplete} argument be false by default?",
+      "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c37ec17c_a9a4ed46",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 5
@@ -219,6 +236,57 @@
       "writtenOn": "2020-06-26T09:30:11Z",
       "side": 1,
       "message": "Since you\u0027re already rewriting this code, how about using a SmallVector? It should be more efficient and more readable at the same time.",
+      "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3156a75a_04bf4859",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3408,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-29T18:38:01Z",
+      "side": 1,
+      "message": "Just inline this here.",
+      "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8931636_432681b9",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5664,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-29T18:38:01Z",
+      "side": 1,
+      "message": "Agreed, please do that as a followup.",
+      "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bc874cd_7366ce2c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6721,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-29T18:38:01Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be using the new methods as well? Same in other code below.",
       "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
