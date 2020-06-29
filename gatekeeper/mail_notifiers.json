@@ -47,7 +47,7 @@
     "https://build.chromium.org/p/client.v8.fyi": [
       {
         "categories": [
-          "v8_fyi_chromium"
+          "fyi_builders"
         ],
         "builders": {
           "V8 Blink Mac": {},
@@ -62,10 +62,32 @@
           "Android Builder": {}
         }
       }
+    ],
+    "https://build.chromium.org/p/client.v8.ci.br.beta": [
+      {
+        "categories": [
+          "fyi_builders", "infra_notification"
+        ],
+        "builders": {
+          "*": {}
+        },
+        "status_template": "buildbot failure in %(project_name)s Beta branch on %(builder_name)s, %(unsatisfied)s"
+      }
+    ],
+    "https://build.chromium.org/p/client.v8.ci.br.stable": [
+      {
+        "categories": [
+          "fyi_builders", "infra_notification"
+        ],
+        "builders": {
+          "*": {}
+        },
+        "status_template": "buildbot failure in %(project_name)s Stable branch  on %(builder_name)s, %(unsatisfied)s"
+      }
     ]
   },
   "categories": {
-      "v8_fyi_chromium": {
+      "fyi_builders": {
           "comment": [
               "close_tree below prevents closing tree, but still sends emails to ",
               "blamelist"
@@ -78,6 +100,18 @@
               "compile"
           ],
           "status_template": "buildbot failure in %(project_name)s on %(builder_name)s, %(unsatisfied)s"
+      },
+      "infra_notification": {
+          "comment": [
+            "a notification list for infra+ team"
+          ],
+          "tree_notify": [
+            "almuthanna@chromium.org",
+            "hablich@chromium.org",
+            "liviurau@chromium.org",
+            "machenbach@chromium.org",
+            "tmrts@chromium.org"
+          ]
       }
   }
 }
