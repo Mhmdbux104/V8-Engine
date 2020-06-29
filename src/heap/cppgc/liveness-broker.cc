@@ -4,7 +4,7 @@
 
 #include "include/cppgc/liveness-broker.h"
 
-#include "src/heap/cppgc/heap-object-header-inl.h"
+#include "src/heap/cppgc/heap-object-header.h"
 
 namespace cppgc {
 
