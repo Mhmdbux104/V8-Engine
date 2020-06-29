@@ -22,6 +22,30 @@
       "revId": "ffc4e633db4d6c0a6085c19f8a4080b0e3404131",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "495603ff_67a1874e",
+        "filename": "tools/clusterfuzz/v8_foozzie.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-06-29T10:32:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a516ef3c_65bb6c35",
+      "range": {
+        "startLine": 320,
+        "startChar": 5,
+        "endLine": 320,
+        "endChar": 12
+      },
+      "revId": "ffc4e633db4d6c0a6085c19f8a4080b0e3404131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
