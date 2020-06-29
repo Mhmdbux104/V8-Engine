@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a516ef3c_65bb6c35",
+        "filename": "tools/clusterfuzz/v8_foozzie.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-06-29T10:32:21Z",
+      "side": 1,
+      "message": "I would encapsulate these PY2/PY3 differences in 2 separate classes and ask only once which road I need to take. Not sure why nobody does that anywhere ... I know this was not in the scope of your refactoring, so not even a nit ...",
+      "range": {
+        "startLine": 320,
+        "startChar": 5,
+        "endLine": 320,
+        "endChar": 12
+      },
+      "revId": "ffc4e633db4d6c0a6085c19f8a4080b0e3404131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
