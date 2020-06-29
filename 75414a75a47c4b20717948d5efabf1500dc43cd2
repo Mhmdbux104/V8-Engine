@@ -22,6 +22,30 @@
       "revId": "75414a75a47c4b20717948d5efabf1500dc43cd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55213456_b9b1309f",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-29T20:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b218c53c_47e689b2",
+      "range": {
+        "startLine": 265,
+        "startChar": 32,
+        "endLine": 266,
+        "endChar": 34
+      },
+      "revId": "75414a75a47c4b20717948d5efabf1500dc43cd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
