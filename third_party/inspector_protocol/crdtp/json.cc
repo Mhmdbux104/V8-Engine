@@ -287,8 +287,8 @@ class JSONEncoder : public ParserHandler {
     }
     // If |value| is a scalar, emit it as an int. Taken from json_writer.cc in
     // Chromium.
-    if (value <= std::numeric_limits<int64_t>::max() &&
-        value >= std::numeric_limits<int64_t>::min() &&
+    if (value <= static_cast<double>(std::numeric_limits<int64_t>::max()) &&
+        value >= static_cast<double>(std::numeric_limits<int64_t>::min()) &&
         std::floor(value) == value) {
       Emit(std::to_string(static_cast<int64_t>(value)));
       return;
@@ -861,8 +861,8 @@ class JsonParser {
           HandleError(Error::JSON_PARSER_INVALID_NUMBER, token_start);
           return;
         }
-        if (value >= std::numeric_limits<int32_t>::min() &&
-            value <= std::numeric_limits<int32_t>::max() &&
+        if (value >= static_cast<double>(std::numeric_limits<int32_t>::min()) &&
+            value <= static_cast<double>(std::numeric_limits<int32_t>::max()) &&
             static_cast<int32_t>(value) == value)
           handler_->HandleInt32(static_cast<int32_t>(value));
         else
