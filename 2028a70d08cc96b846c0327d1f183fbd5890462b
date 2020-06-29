@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b27e1eb_d0c2069c",
+        "filename": "tools/clusterfuzz/v8_suppressions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-29T09:44:52Z",
+      "side": 1,
+      "message": "We didn\u0027t use these suppression in a while.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 14
+      },
+      "revId": "2028a70d08cc96b846c0327d1f183fbd5890462b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbb7b5f7_b701e1ea",
+        "filename": "tools/clusterfuzz/v8_suppressions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-29T09:44:52Z",
+      "side": 1,
+      "message": "I\u0027m not even sure this last one here is needed anymore, since we crash on stack overflow.",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 20
+      },
+      "revId": "2028a70d08cc96b846c0327d1f183fbd5890462b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

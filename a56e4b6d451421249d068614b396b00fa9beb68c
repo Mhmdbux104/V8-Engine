@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3908717f_82edce7a",
+        "filename": "tools/clusterfuzz/v8_suppressions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-29T09:44:52Z",
+      "side": 0,
+      "message": "Typical YAGNI pattern...",
+      "range": {
+        "startLine": 223,
+        "startChar": 6,
+        "endLine": 223,
+        "endChar": 17
+      },
+      "revId": "a56e4b6d451421249d068614b396b00fa9beb68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "612212ee_05189868",
+        "filename": "tools/clusterfuzz/v8_suppressions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-06-29T09:44:52Z",
+      "side": 0,
+      "message": "Using arch or config as key was unused. Using the empty key \u0027\u0027 was used once above and is now simply lifted by one layer.",
+      "range": {
+        "startLine": 280,
+        "startChar": 16,
+        "endLine": 280,
+        "endChar": 70
+      },
+      "revId": "a56e4b6d451421249d068614b396b00fa9beb68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
