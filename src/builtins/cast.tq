@@ -4,23 +4,127 @@
 
 extern macro IsBigInt(HeapObject): bool;
 extern macro IsConstructor(HeapObject): bool;
-extern macro IsContext(HeapObject): bool;
 extern macro IsCustomElementsReceiverInstanceType(int32): bool;
 extern macro IsExtensibleMap(Map): bool;
 extern macro IsFixedArray(HeapObject): bool;
-extern macro IsHeapNumber(HeapObject): bool;
 extern macro IsJSArrayMap(Map): bool;
 extern macro IsJSProxy(HeapObject): bool;
 extern macro IsName(HeapObject): bool;
-extern macro IsNativeContext(HeapObject): bool;
 extern macro IsNumberNormalized(Number): bool;
-extern macro IsNumber(Object): bool;
 extern macro IsPrivateSymbol(HeapObject): bool;
 extern macro IsSafeInteger(Object): bool;
 
 @export
+macro IsAccessorInfo(o: HeapObject): bool {
+  Cast<AccessorInfo>(o) otherwise return false;
+  return true;
+}
+
+@export
+macro IsAccessorPair(o: HeapObject): bool {
+  Cast<AccessorPair>(o) otherwise return false;
+  return true;
+}
+
+@export
 macro IsAllocationSite(o: HeapObject): bool {
   Cast<AllocationSite>(o) otherwise return false;
+  return true;
+}
+
+@export
+macro IsCell(o: HeapObject): bool {
+  Cast<Cell>(o) otherwise return false;
+  return true;
+}
+
+@export
+macro IsCode(o: HeapObject): bool {
+  Cast<Code>(o) otherwise return false;
+  return true;
+}
+
+@export
+macro IsContext(o: HeapObject): bool {
+  Cast<Context>(o) otherwise return false;
+  return true;
+}
+
+@export
+macro IsCoverageInfo(o: HeapObject): bool {
+  Cast<CoverageInfo>(o) otherwise return false;
+  return true;
+}
+
+@export
+macro IsDebugInfo(o: HeapObject): bool {
+  Cast<DebugInfo>(o) otherwise return false;
+  return true;
+}
+
+@export
+macro IsFeedbackCell(o: HeapObject): bool {
+  Cast<FeedbackCell>(o) otherwise return false;
+  return true;
+}
+
+@export
+macro IsFeedbackVector(o: HeapObject): bool {
+  Cast<FeedbackVector>(o) otherwise return false;
+  return true;
+}
+
+@export
+macro IsHeapNumber(o: HeapObject): bool {
+  Cast<HeapNumber>(o) otherwise return false;
+  return true;
+}
+
+@export
+macro IsNativeContext(o: HeapObject): bool {
+  Cast<NativeContext>(o) otherwise return false;
+  return true;
+}
+
+@export
+macro IsNumber(o: Object): bool {
+  Cast<Number>(o) otherwise return false;
+  return true;
+}
+
+@export
+macro IsPromiseCapability(o: HeapObject): bool {
+  Cast<PromiseCapability>(o) otherwise return false;
+  return true;
+}
+
+@export
+macro IsPromiseFulfillReactionJobTask(o: HeapObject): bool {
+  Cast<PromiseFulfillReactionJobTask>(o) otherwise return false;
+  return true;
+}
+
+@export
+macro IsPromiseReaction(o: HeapObject): bool {
+  Cast<PromiseReaction>(o) otherwise return false;
+  return true;
+}
+
+@export
+macro IsPromiseRejectReactionJobTask(o: HeapObject): bool {
+  Cast<PromiseRejectReactionJobTask>(o) otherwise return false;
+  return true;
+}
+
+@export
+macro IsSharedFunctionInfo(o: HeapObject): bool {
+  Cast<SharedFunctionInfo>(o) otherwise return false;
+  return true;
+}
+
+@export
+macro IsSymbol(o: HeapObject): bool {
+  Cast<Symbol>(o) otherwise return false;
   return true;
 }
 
@@ -38,8 +142,6 @@ extern macro HeapObjectToConstructor(HeapObject): Constructor
     labels CastError;
 extern macro HeapObjectToJSFunctionWithPrototypeSlot(HeapObject):
     JSFunctionWithPrototypeSlot
-    labels CastError;
-extern macro TaggedToNumber(Object): Number
     labels CastError;
 
 macro Cast<A : type extends WeakHeapObject>(o: A|Object): A labels CastError {
@@ -87,7 +189,17 @@ Cast<Zero>(o: Object): Zero labels CastError {
 
 Cast<Number>(o: Object): Number
     labels CastError {
-  return TaggedToNumber(o) otherwise CastError;
+  typeswitch (o) {
+    case (s: Smi): {
+      return s;
+    }
+    case (n: HeapNumber): {
+      return n;
+    }
+    case (Object): {
+      goto CastError;
+    }
+  }
 }
 
 Cast<Undefined>(o: Object): Undefined

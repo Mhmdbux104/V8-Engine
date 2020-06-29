@@ -838,6 +838,22 @@ TEST(TestGeneratedCastOperators) {
   ft.Call();
 }
 
+TEST(PrintGeneratedCastOperators) {
+  CcTest::InitializeVM();
+  Isolate* isolate(CcTest::i_isolate());
+  i::HandleScope scope(isolate);
+  CodeAssemblerTester asm_tester(isolate, 1);
+  TestTorqueAssembler m(asm_tester.state());
+  {
+    Handle<Context> context =
+        Utils::OpenHandle(*v8::Isolate::GetCurrent()->GetCurrentContext());
+    m.Return(m.PrintGeneratedCastOperators(
+        m.UncheckedCast<Context>(m.HeapConstant(context)),
+        m.HeapConstant(context)));
+  }
+  asm_tester.GenerateCode()->Print();
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
