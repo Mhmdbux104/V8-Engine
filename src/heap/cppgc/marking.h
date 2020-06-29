@@ -15,9 +15,9 @@ namespace internal {
 // C++ marking implementation.
 class Marking {
  public:
-  inline Marking(HeapBase& heap, Marker::MarkingWorklist*,
-                 Marker::NotFullyConstructedWorklist*,
-                 Marker::WeakCallbackWorklist*, int);
+  inline Marking(HeapBase& heap, GlobalMarking::MarkingWorklist*,
+                 GlobalMarking::NotFullyConstructedWorklist*,
+                 GlobalMarking::WeakCallbackWorklist*, int);
 
   Marking(const Marking&) = delete;
   Marking& operator=(const Marking&) = delete;
@@ -44,9 +44,10 @@ class Marking {
   HeapBase& heap_;
 #endif  // DEBUG
 
-  Marker::MarkingWorklist::View marking_worklist_;
-  Marker::NotFullyConstructedWorklist::View not_fully_constructed_worklist_;
-  Marker::WeakCallbackWorklist::View weak_callback_worklist_;
+  GlobalMarking::MarkingWorklist::View marking_worklist_;
+  GlobalMarking::NotFullyConstructedWorklist::View
+      not_fully_constructed_worklist_;
+  GlobalMarking::WeakCallbackWorklist::View weak_callback_worklist_;
 
   size_t marked_bytes_ = 0;
 };
