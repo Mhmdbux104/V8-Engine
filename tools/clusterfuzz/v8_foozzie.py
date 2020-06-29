@@ -387,6 +387,40 @@ def run_sanity_checks(suppress, first_config, second_config):
         first_config_output, second_config_output, difference))
 
 
+def run_comparisons(suppress, first_config, second_config, test_case, timeout,
+                    verbose=False, ignore_crashes=True, source_key=None):
+  first_config_output = first_config.command.run(
+      test_case, timeout=timeout, verbose=verbose)
+
+  second_config_output = second_config.command.run(
+      test_case, timeout=timeout, verbose=verbose)
+
+  difference, source = suppress.diff(first_config_output, second_config_output)
+
+  if difference:
+    # Only bail out due to suppressed output if there was a difference. If a
+    # suppression doesn't show up anymore in the statistics, we might want to
+    # remove it.
+    fail_bailout(first_config_output, suppress.ignore_by_output)
+    fail_bailout(second_config_output, suppress.ignore_by_output)
+
+    source_key = source_key or cluster_failures(source)
+    raise FailException(format_difference(
+        source_key, first_config, second_config,
+        first_config_output, second_config_output, difference, source))
+
+  if first_config_output.HasCrashed() or second_config_output.HasCrashed():
+    if ignore_crashes:
+      # Show if a crash has happened in one of the runs and no difference was
+      # detected. This is only for the statistics during experiments.
+      raise PassException('# V8 correctness - C-R-A-S-H')
+    else:
+      # Subsume unexpected crashes (e.g. during sanity checks) with one failure
+      # state.
+      raise FailException(FAILURE_HEADER_TEMPLATE % dict(
+          configs='', source_key='', suppression='unexpected crash'))
+
+
 def main():
   options = parse_args()
   suppress = v8_suppressions.get_suppression(options.skip_suppressions)
@@ -408,36 +442,18 @@ def main():
   if not options.skip_sanity_checks:
     run_sanity_checks(suppress, first_config, second_config)
 
-  first_config_output = first_config.command.run(
-      options.testcase, timeout=TEST_TIMEOUT_SEC, verbose=True)
+  run_comparisons(
+      suppress, first_config, second_config,
+      test_case=options.testcase,
+      timeout=TEST_TIMEOUT_SEC,
+      verbose=True,
+      ignore_crashes=True,
+  )
 
-  second_config_output = second_config.command.run(
-      options.testcase, timeout=TEST_TIMEOUT_SEC, verbose=True)
-
-  difference, source = suppress.diff(first_config_output, second_config_output)
-
-  if difference:
-    # Only bail out due to suppressed output if there was a difference. If a
-    # suppression doesn't show up anymore in the statistics, we might want to
-    # remove it.
-    fail_bailout(first_config_output, suppress.ignore_by_output)
-    fail_bailout(second_config_output, suppress.ignore_by_output)
-
-    source_key = cluster_failures(source)
-    raise FailException(format_difference(
-        source_key, first_config, second_config,
-        first_config_output, second_config_output, difference, source))
-
-  # Show if a crash has happened in one of the runs and no difference was
-  # detected.
-  if first_config_output.HasCrashed() or second_config_output.HasCrashed():
-    print('# V8 correctness - C-R-A-S-H')
-  else:
-    # TODO(machenbach): Figure out if we could also return a bug in case
-    # there's no difference, but one of the line suppressions has matched -
-    # and without the match there would be a difference.
-    print('# V8 correctness - pass')
-
+  # TODO(machenbach): Figure out if we could also return a bug in case
+  # there's no difference, but one of the line suppressions has matched -
+  # and without the match there would be a difference.
+  print('# V8 correctness - pass')
   return RETURN_PASS
 
 
