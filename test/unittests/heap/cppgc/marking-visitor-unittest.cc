@@ -48,7 +48,7 @@ class GCedWithMixin : public GarbageCollected<GCedWithMixin>, public Mixin {
 }  // namespace
 
 TEST_F(MarkingVisitorTest, MarkedBytesAreInitiallyZero) {
-  EXPECT_EQ(0u, GetMarker()->marking().marked_bytes());
+  EXPECT_EQ(0u, GetMarker()->marking_data().marking().marked_bytes());
 }
 
 // Strong refernces are marked.

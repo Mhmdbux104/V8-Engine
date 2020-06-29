@@ -73,7 +73,7 @@ UnifiedHeapMarker::UnifiedHeapMarker(cppgc::internal::HeapBase& heap)
     : cppgc::internal::Marker(heap) {}
 
 void UnifiedHeapMarker::AddObject(void* object) {
-  mutator_marking_->MarkAndPush(
+  marking_data_->marking().MarkAndPush(
       cppgc::internal::HeapObjectHeader::FromPayload(object));
 }
 
