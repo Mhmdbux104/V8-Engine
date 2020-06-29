@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c1e5ceb_a4475c2a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-29T09:50:13Z",
+      "side": 1,
+      "message": "This is missing the \"chromium:\" prefix.",
+      "revId": "48711d9b78df3421541dbfea623d4233d7fc4acc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db375eb5_0e4cb7bf",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-29T09:50:13Z",
+      "side": 1,
+      "message": "Is the actual bug that this vector is being modified while we iterate it? In that case, can\u0027t we just copy it (or swap with an empty vector) before iterating? That would be a way more local fix, and the intend would be more clear.",
+      "revId": "48711d9b78df3421541dbfea623d4233d7fc4acc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
