@@ -55,7 +55,11 @@ class ConcurrentAllocator {
   void UnmarkLinearAllocationArea();
 
  private:
-  inline bool EnsureLab(AllocationOrigin origin);
+  AllocationResult AllocateInLabSlow(int object_size,
+                                     AllocationAlignment alignment,
+                                     AllocationOrigin origin);
+  bool EnsureLab(AllocationOrigin origin);
+
   inline AllocationResult AllocateInLab(int object_size,
                                         AllocationAlignment alignment,
                                         AllocationOrigin origin);
