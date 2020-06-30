@@ -1774,6 +1774,13 @@ DEFINE_NEG_IMPLICATION(single_threaded_gc, minor_mc_parallel_marking)
 DEFINE_NEG_IMPLICATION(single_threaded_gc, concurrent_array_buffer_freeing)
 DEFINE_NEG_IMPLICATION(single_threaded_gc, concurrent_array_buffer_sweeping)
 
+#ifdef V8_FUZZILLI
+DEFINE_BOOL(fuzzilli_coverage_statistics, false,
+            "print coverage statistics")
+DEFINE_BOOL(fuzzilli_disable_builtins_coverage, false,
+            "disable builtins coverage")
+#endif
+
 #undef FLAG
 
 #ifdef VERIFY_PREDICTABLE
