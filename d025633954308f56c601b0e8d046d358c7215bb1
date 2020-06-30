@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a9ea376_fea766c8",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-30T07:20:49Z",
+      "side": 1,
+      "message": "Not sure I understand, do you mean verification that they are defined correctly?",
+      "revId": "d025633954308f56c601b0e8d046d358c7215bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "068b3604_188259df",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-30T07:20:49Z",
+      "side": 1,
+      "message": "Maybe we want to define kWasmI31Ref?",
+      "revId": "d025633954308f56c601b0e8d046d358c7215bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
