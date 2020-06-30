@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "a482538b_b5a57e72",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2326,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-30T13:09:30Z",
+      "side": 1,
+      "message": "Agreed that the old code was strange too. NewCall is strange because it has nothing to do with calls, in contrast to NewIfTrue etc. Making MakeNode\u0027s \nbool argument optional doesn\u0027t really make the CL more difficult, but a followup CL is fine too.",
+      "parentUuid": "3f68b711_9f7000d2",
+      "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c37ec17c_a9a4ed46",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 5
@@ -470,6 +488,24 @@
       "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95f957f8_36cb1f12",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6721,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-30T13:09:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0cbc96fe_ba60b8fa",
+      "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

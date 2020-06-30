@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22647bb8_a4b4dd74",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5663,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-30T13:09:30Z",
+      "side": 1,
+      "message": "This is done.",
+      "revId": "4ad0ba4f5b3b629289320e64dbc24204aa14fb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e9dfa54_ab7efb6d",
+        "filename": "src/compiler/map-inference.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-30T13:09:30Z",
+      "side": 1,
+      "message": "This can just be nullptr instead of \u0026e. Then it\u0027s also clear that we\u0027re not losing any information when throwing away e at the end.",
+      "revId": "4ad0ba4f5b3b629289320e64dbc24204aa14fb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a4cf1f9_e61a3140",
+        "filename": "src/compiler/map-inference.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-30T13:09:30Z",
+      "side": 1,
+      "message": "Please do this in a followup CL so that we don\u0027t end up with half of the methods taking Effect and Control, and the other half Node*.",
+      "revId": "4ad0ba4f5b3b629289320e64dbc24204aa14fb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
