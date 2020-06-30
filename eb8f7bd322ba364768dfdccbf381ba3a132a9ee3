@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e170668_fc733e55",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-30T12:55:47Z",
+      "side": 1,
+      "message": "Maybe I\u0027m nitpicking, but how about naming this \"index\" or simply \"i\"? It\u0027s not any special structure really.",
+      "range": {
+        "startLine": 900,
+        "startChar": 8,
+        "endLine": 900,
+        "endChar": 14
+      },
+      "revId": "eb8f7bd322ba364768dfdccbf381ba3a132a9ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99a2eb76_557bf733",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-30T12:55:47Z",
+      "side": 1,
+      "message": "This should be \"kReceiver\" I believe.",
+      "range": {
+        "startLine": 910,
+        "startChar": 17,
+        "endLine": 910,
+        "endChar": 18
+      },
+      "revId": "eb8f7bd322ba364768dfdccbf381ba3a132a9ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bf746f3_0506819e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-30T12:55:47Z",
+      "side": 1,
+      "message": "It sounds more readable to me if we loop the \"i\" from 0 to arg_count-1 and then use ArgumentInfo(i+kReceiver), WDYT? Addition is always easier to parse mentally.",
+      "range": {
+        "startLine": 911,
+        "startChar": 16,
+        "endLine": 911,
+        "endChar": 25
+      },
+      "revId": "eb8f7bd322ba364768dfdccbf381ba3a132a9ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e7f1e52_7466f4b8",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-06-30T12:55:47Z",
+      "side": 1,
+      "message": "No need really, as this unwrapping will move to the Blink callback.",
+      "range": {
+        "startLine": 944,
+        "startChar": 7,
+        "endLine": 944,
+        "endChar": 11
+      },
+      "revId": "eb8f7bd322ba364768dfdccbf381ba3a132a9ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
