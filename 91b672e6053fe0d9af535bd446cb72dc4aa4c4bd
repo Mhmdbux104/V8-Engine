@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d890a896_6ece0dfb",
+        "filename": "tools/system-analyzer/map-model.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-06-30T13:56:31Z",
+      "side": 1,
+      "message": "1) Maybe either use the default values or always pass in the ids here).\n2) Rename idMapPanel \u003d\u003e mapPanelId",
+      "revId": "91b672e6053fe0d9af535bd446cb72dc4aa4c4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "726c23b2_9beabf4d",
+        "filename": "tools/system-analyzer/map-model.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-06-30T13:56:31Z",
+      "side": 1,
+      "message": "I\u0027d reverse the naming here: idMapPanel_ \u003d\u003e mapPanelId_\nCould you directly store the views directly?\n\n   this.mapPanel_ \u003d $(mapPanelId);\n\nI see that you resolve it everywhere with `$(this.mapPanelId_)`",
+      "revId": "91b672e6053fe0d9af535bd446cb72dc4aa4c4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8f8769c_d34a298b",
+        "filename": "tools/system-analyzer/map-model.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-06-30T13:56:31Z",
+      "side": 1,
+      "message": "$ is using getElementById which doesn\u0027t need the # prefix, maybe change it to get querySelector which uses CSS selectors with the # prefix.",
+      "revId": "91b672e6053fe0d9af535bd446cb72dc4aa4c4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abe993ff_f5169ff7",
+        "filename": "tools/system-analyzer/map-model.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-06-30T13:56:31Z",
+      "side": 1,
+      "message": "nit: 80 char limit.",
+      "revId": "91b672e6053fe0d9af535bd446cb72dc4aa4c4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
