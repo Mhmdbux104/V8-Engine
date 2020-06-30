@@ -105,6 +105,30 @@
     },
     {
       "key": {
+        "uuid": "8b36401f_18c4b113",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-06-30T14:08:36Z",
+      "side": 1,
+      "message": "Unfortunately,\n V8_UNLIKELY(FLAG_) \u0026\u0026 CanBeTagged(...)\n\nbreaks compilation with -Wunreachable-code (the \u0027then\u0027 statement never gets executed for builds with the disabled flag). Clang doesn\u0027t issue the warning for simple cases (like in this CL). For more complicated code (e.g. function calls and builtin expressions) clang tries to be smart and doesn\u0027t suppress the warning.\n\nWe could either do \n\n#if V8_UNCONDITIONAL_WRITE_BARRIERS\nif (CanBeTagged(...)) ...\n#endif\n\nor I would simply leave it as is (without V8_UNLIKELY), since the code will anyway be dead-code-eliminated. Wdyt?",
+      "parentUuid": "9709c644_3c3facf6",
+      "range": {
+        "startLine": 411,
+        "startChar": 6,
+        "endLine": 411,
+        "endChar": 46
+      },
+      "revId": "9e4793374d457985afb9a26bbfa809e43eeb4d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2a96c20_fa414697",
         "filename": "src/objects/object-macros.h",
         "patchSetId": 1
