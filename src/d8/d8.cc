@@ -53,6 +53,7 @@
 #include "src/utils/ostreams.h"
 #include "src/utils/utils.h"
 #include "src/wasm/wasm-engine.h"
+#include "src/diagnostics/basic-block-profiler.h"
 
 #ifdef V8_FUZZILLI
 #include "src/d8/cov.h"
@@ -2180,7 +2181,14 @@ void Shell::Initialize(Isolate* isolate, D8Console* console,
       Shell::HostInitializeImportMetaObject);
 
 #ifdef V8_FUZZILLI
+  // We need to initialize
   // Let the parent process (Fuzzilli) know we are ready.
+  if (!i::FLAG_fuzzilli_disable_builtins_coverage) {
+    cov_init_builtins_edges(
+      static_cast<uint32_t> (
+        i::BasicBlockProfiler::Get()->GetCoverageBitmap(
+          reinterpret_cast<i::Isolate*>(isolate)).size()));
+  }
   char helo[] = "HELO";
   if (write(REPRL_CWFD, helo, 4) != 4 || read(REPRL_CRFD, helo, 4) != 4) {
     fuzzilli_reprl = false;
@@ -3952,13 +3960,33 @@ int Shell::Main(int argc, char* argv[]) {
       evaluation_context_.Reset();
       stringify_function_.Reset();
       CollectGarbage(isolate);
-
+//#define V8_FUZZILLI 1
 #ifdef V8_FUZZILLI
       // Send result to parent (fuzzilli) and reset edge guards.
       if (fuzzilli_reprl) {
         int status = result << 8;
+        std::vector<bool> bitmap;
+        if (!i::FLAG_fuzzilli_disable_builtins_coverage) {
+          bitmap = i::BasicBlockProfiler::Get()->GetCoverageBitmap(
+            reinterpret_cast<i::Isolate*>(isolate));
+          cov_update_builtins_edges(bitmap);
+        }
+        int tot = 0;
+        for (bool b : bitmap) {
+          if (b) tot++;
+        }
+        if (i::FLAG_fuzzilli_coverage_statistics) {
+          static int iteration_counter = 0;
+          std::ofstream covlog("covlog.txt", std::ios::app);
+          covlog << iteration_counter << "\t" << tot << "\t"
+                 <<  __sanitizer_cov_on_edgeguards()
+                 << "\t" << bitmap.size() << std::endl;
+          iteration_counter++;
+        }
         CHECK_EQ(write(REPRL_CWFD, &status, 4), 4);
         __sanitizer_cov_reset_edgeguards();
+        i::BasicBlockProfiler::Get()->ResetCounts(
+          reinterpret_cast<i::Isolate*>(isolate));
       }
 #endif  // V8_FUZZILLI
     } while (fuzzilli_reprl);
