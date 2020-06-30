@@ -189,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "c9d4db9f_395d6169",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-30T18:37:23Z",
+      "side": 1,
+      "message": "THanks for the explanation. I didn\u0027t realize that the flag is constexpr. Then just keep it as is.\n\n(I\u0027m wondering why we need such flags at all and don\u0027t just use the ..._BOOL macros instead that are generated anyways.)",
+      "parentUuid": "8b36401f_18c4b113",
+      "range": {
+        "startLine": 411,
+        "startChar": 6,
+        "endLine": 411,
+        "endChar": 46
+      },
+      "revId": "9e4793374d457985afb9a26bbfa809e43eeb4d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2a96c20_fa414697",
         "filename": "src/objects/object-macros.h",
         "patchSetId": 1
