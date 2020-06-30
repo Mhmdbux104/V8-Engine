@@ -308,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "edf344ca_a3c740f3",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-06-30T23:47:49Z",
+      "side": 1,
+      "message": "I figured the liftoff bailout to turbofan may have changed since so much of liftoff is now supported (my bad, didn\u0027t check), and didn\u0027t use WASM_SIMD_TEST_NO_LOWERING - updated to include the interpreter implementation as well, and got rid of the TURBOFAN only macro.",
+      "parentUuid": "ae606e71_a9164a3f",
+      "range": {
+        "startLine": 454,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 40
+      },
+      "revId": "4f113d7d1d76dfc826af3af210920452266da491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1e28be8_55aeb6cf",
         "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
         "patchSetId": 2
