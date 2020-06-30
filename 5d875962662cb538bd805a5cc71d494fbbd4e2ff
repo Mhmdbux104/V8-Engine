@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c07dd82d_f1e0dfdc",
+        "filename": "src/objects/contexts-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-30T09:08:55Z",
+      "side": 1,
+      "message": "Should we rename this one and below with \"synchronized_\" to make it more explicit? Like you did on fixed-array.h",
+      "range": {
+        "startLine": 30,
+        "startChar": 24,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "5d875962662cb538bd805a5cc71d494fbbd4e2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edc91cd7_77b43f86",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-30T09:08:55Z",
+      "side": 1,
+      "message": "If you want to use macros like \"RELEASE_WRITE_FIELD\" below you can use ACQUIRE_READ_FIELD here:\n  return ACQUIRE_READ_FIELD(*this, OffsetOfElementAt(index));",
+      "range": {
+        "startLine": 133,
+        "startChar": 9,
+        "endLine": 133,
+        "endChar": 42
+      },
+      "revId": "5d875962662cb538bd805a5cc71d494fbbd4e2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c44f5306_48f444bb",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-30T09:08:55Z",
+      "side": 1,
+      "message": "nit: inline this into the macro below?",
+      "range": {
+        "startLine": 140,
+        "startChar": 15,
+        "endLine": 140,
+        "endChar": 40
+      },
+      "revId": "5d875962662cb538bd805a5cc71d494fbbd4e2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fa26d32_5296c745",
+        "filename": "test/cctest/test-concurrent-script-context-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-30T09:08:55Z",
+      "side": 1,
+      "message": "Should this be \u0027i\u0027? Otherwise I am not understanding the loop here",
+      "range": {
+        "startLine": 40,
+        "startChar": 59,
+        "endLine": 40,
+        "endChar": 60
+      },
+      "revId": "5d875962662cb538bd805a5cc71d494fbbd4e2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
