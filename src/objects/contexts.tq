@@ -71,6 +71,7 @@ const PROXY_SLOT: constexpr ContextSlot
 extern operator '[]' macro LoadContextElement(Context, ContextSlot): Object;
 extern operator '[]=' macro StoreContextElement(
     Context, ContextSlot, Object): void;
+extern operator '[]=' macro StoreContextElement(Context, intptr, Object): void;
 
 extern operator '[]' macro LoadContextElement(Context, intptr): Object;
 extern operator '[]' macro LoadContextElement(Context, Smi): Object;
