@@ -11248,7 +11248,7 @@ TEST(fjcvtzs) {
 
     uint64_t value = (static_cast<uint64_t>(exponent) << 52) | mantissa;
     FjcvtzsHelper(value, expected, NoFlag);
-    FjcvtzsHelper(value | kDSignMask, (-expected) & 0xffffffff, NoFlag);
+    FjcvtzsHelper(value | kDSignMask, ((~expected) + 1) & 0xffffffff, NoFlag);
   }
 }
 
