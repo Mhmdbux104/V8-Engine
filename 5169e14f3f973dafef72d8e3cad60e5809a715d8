@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab9fb424_98123f4e",
+        "filename": "src/compiler/backend/mips/code-generator-mips.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2188,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2020-06-30T12:56:05Z",
+      "side": 1,
+      "message": "LGTM, It looks like there are a little more instructions here, but I do not know a better implement.",
+      "range": {
+        "startLine": 2184,
+        "startChar": 5,
+        "endLine": 2188,
+        "endChar": 37
+      },
+      "revId": "5169e14f3f973dafef72d8e3cad60e5809a715d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
