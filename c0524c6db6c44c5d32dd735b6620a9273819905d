@@ -1,0 +1,197 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a64944a_b698e3fe",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-30T17:16:17Z",
+      "side": 1,
+      "message": "has_error?",
+      "range": {
+        "startLine": 337,
+        "startChar": 18,
+        "endLine": 337,
+        "endChar": 31
+      },
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "858ad915_391e0877",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-30T17:16:17Z",
+      "side": 1,
+      "message": "Why not just say that the receiver is missing? And rename kImplicitArgsCount to something with \"receiver\" in it, then it\u0027s immediately clear what that argument is.",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1e72139_9824070f",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 4935,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-30T17:16:17Z",
+      "side": 1,
+      "message": "Why?",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f67ad91f_e36cde44",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-30T17:16:17Z",
+      "side": 1,
+      "message": "Please explain in a comment why we add the arguments twice.",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca80c4d4_55a42c3b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-30T17:16:17Z",
+      "side": 1,
+      "message": "Is this needed? Ideally we wouldn\u0027t add anything to the slow call.",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5449409e_36781684",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-30T17:16:17Z",
+      "side": 1,
+      "message": "I think you still need the feedback vector.",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e11af6ce_fa4dcb52",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-30T17:16:17Z",
+      "side": 1,
+      "message": "Hmm this sounds like the function has only one argument.",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "751da95b_aa7b7c59",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-30T17:16:17Z",
+      "side": 1,
+      "message": "There\u0027s no has_error input at this level.",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef628d44_f2d5b562",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-30T17:16:17Z",
+      "side": 1,
+      "message": "This makes it sound like the purpose of the operator is to hold the signature. I\u0027d remove the first sentence.",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "769c875c_6d788a40",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-30T17:16:17Z",
+      "side": 1,
+      "message": "Hmm can\u0027t you make this a js-operator instead of a simplified-operator?",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00d49613_8e7b5554",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1612,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-30T17:16:17Z",
+      "side": 1,
+      "message": "It\u0027s a little odd that this is all we check and that we only check it for JSFastApiCall.",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
