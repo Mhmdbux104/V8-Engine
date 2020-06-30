@@ -16,6 +16,24 @@
       "revId": "0c42e853bec2d8746bde24018be0d56c75ef3eea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba6f85d3_9ed0b647",
+        "filename": "test/cctest/test-concurrent-prototype.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-30T16:05:23Z",
+      "side": 1,
+      "message": "Yeah, it may be too low level.\nI am not sure that SetPrototype is the way to go either. We were under the assumption that the prototype inside the Map didn\u0027t change, right? If so, we might want to change the prototype itself, but not the Map that holds it.",
+      "parentUuid": "fd424ce1_9697bc24",
+      "revId": "0c42e853bec2d8746bde24018be0d56c75ef3eea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
