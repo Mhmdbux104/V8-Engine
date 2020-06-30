@@ -52,6 +52,24 @@
       "revId": "b3b092c4c385a948ab116cd8b3ba7a9ae8e46c50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c82ee4e2_42ac5e19",
+        "filename": "test/cctest/test-concurrent-prototype.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-30T15:00:08Z",
+      "side": 1,
+      "message": "I have been trying (and failing) to come up with interesting examples. Do you have any ideas?",
+      "parentUuid": "00429815_3741e36b",
+      "revId": "b3b092c4c385a948ab116cd8b3ba7a9ae8e46c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
