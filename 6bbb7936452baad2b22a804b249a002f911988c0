@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dfdfaca_d3472315",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2478,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-06-30T09:43:43Z",
+      "side": 1,
+      "message": "nit: could this \"the\" be part of TopType::reason()?",
+      "range": {
+        "startLine": 2478,
+        "startChar": 36,
+        "endLine": 2478,
+        "endChar": 40
+      },
+      "revId": "6bbb7936452baad2b22a804b249a002f911988c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
