@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2828fc7d_d7c56b6f",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3312,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-06-30T18:19:54Z",
+      "side": 1,
+      "message": "arraysize(val) would make me feel safer here. Or a static assert that these are the same so we never copy past the end of the buffer.",
+      "range": {
+        "startLine": 3312,
+        "startChar": 60,
+        "endLine": 3312,
+        "endChar": 72
+      },
+      "revId": "4f113d7d1d76dfc826af3af210920452266da491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c4d9917_3873d3f5",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3209,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-06-30T18:19:54Z",
+      "side": 1,
+      "message": "Perhaps this should be renamed S128ImmediateParameterOf?",
+      "range": {
+        "startLine": 3209,
+        "startChar": 18,
+        "endLine": 3209,
+        "endChar": 43
+      },
+      "revId": "4f113d7d1d76dfc826af3af210920452266da491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f9b4d00_55b21119",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-06-30T18:19:54Z",
+      "side": 1,
+      "message": "\"Shuffle\" -\u003e \"Immediate\" ?",
+      "range": {
+        "startLine": 1532,
+        "startChar": 46,
+        "endLine": 1532,
+        "endChar": 53
+      },
+      "revId": "4f113d7d1d76dfc826af3af210920452266da491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1e28be8_55aeb6cf",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3815,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-06-30T18:19:54Z",
+      "side": 1,
+      "message": "formatting weird here.",
+      "range": {
+        "startLine": 3815,
+        "startChar": 0,
+        "endLine": 3815,
+        "endChar": 30
+      },
+      "revId": "4f113d7d1d76dfc826af3af210920452266da491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
