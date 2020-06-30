@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "264d47c1_6c8ed48d",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-06-30T13:57:23Z",
+      "side": 1,
+      "message": "I\u0027m aware that at this stage you don\u0027t need this event.\nWhat\u0027s the plan for communicating back selection changes within the components?",
+      "revId": "91b672e6053fe0d9af535bd446cb72dc4aa4c4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d890a896_6ece0dfb",
         "filename": "tools/system-analyzer/map-model.js",
         "patchSetId": 3
