@@ -20,6 +20,7 @@ namespace compiler {
 class JSGraph;
 class NodeOriginTable;
 class Schedule;
+class JSHeapBroker;
 class SourcePositionTable;
 
 enum class MaskArrayIndexEnable { kDoNotMaskArrayIndex, kMaskArrayIndex };
@@ -27,7 +28,7 @@ enum class MaskArrayIndexEnable { kDoNotMaskArrayIndex, kMaskArrayIndex };
 enum class MaintainSchedule { kMaintain, kDiscard };
 
 V8_EXPORT_PRIVATE void LinearizeEffectControl(
-    JSGraph* graph, Schedule* schedule, Zone* temp_zone,
+    JSGraph* graph, Schedule* schedule, Zone* temp_zone, JSHeapBroker* broker,
     SourcePositionTable* source_positions, NodeOriginTable* node_origins,
     MaskArrayIndexEnable mask_array_index, MaintainSchedule maintain_schedule);
 

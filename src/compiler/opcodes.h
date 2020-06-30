@@ -484,7 +484,7 @@
   V(RuntimeAbort)                       \
   V(AssertType)                         \
   V(DateNow)                            \
-  V(FastApiCall)
+  V(JSFastApiCall)
 
 #define SIMPLIFIED_SPECULATIVE_BIGINT_BINOP_LIST(V) \
   V(SpeculativeBigIntAdd)                           \
@@ -749,7 +749,8 @@
   V(SignExtendWord16ToInt64)             \
   V(SignExtendWord32ToInt64)             \
   V(UnsafePointerAdd)                    \
-  V(StackPointerGreaterThan)
+  V(StackPointerGreaterThan)             \
+  V(FastApiCall)
 
 #define MACHINE_SIMD_OP_LIST(V) \
   V(F64x2Splat)                 \

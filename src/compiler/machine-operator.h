@@ -14,6 +14,8 @@
 #include "src/zone/zone.h"
 
 namespace v8 {
+class CFunctionInfo;
+
 namespace internal {
 namespace compiler {
 
@@ -189,6 +191,27 @@ enum class ShiftKind { kNormal, kShiftOutZeros };
 size_t hash_value(ShiftKind);
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream&, ShiftKind);
 ShiftKind ShiftKindOf(Operator const*) V8_WARN_UNUSED_RESULT;
+
+class FastApiCallParameters {
+ public:
+  explicit FastApiCallParameters(const CFunctionInfo* signature)
+      : signature_(signature) {}
+
+  const CFunctionInfo* signature() const { return signature_; }
+
+ private:
+  const CFunctionInfo* signature_;
+};
+
+FastApiCallParameters const& FastApiCallParametersOf(const Operator* op)
+    V8_WARN_UNUSED_RESULT;
+
+V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream&,
+                                           FastApiCallParameters const&);
+
+size_t hash_value(FastApiCallParameters const&);
+
+bool operator==(FastApiCallParameters const&, FastApiCallParameters const&);
 
 // Interface for building machine-level operators. These operators are
 // machine-level but machine-independent and thus define a language suitable
@@ -795,6 +818,10 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   // pointer before a stack check. Used as input to the
   // Runtime::kStackGuardWithGap call.
   const Operator* LoadStackCheckOffset();
+
+  // Stores the signature of a fast C call. Low level version
+  // of JSFastApiCall.
+  const Operator* FastApiCall(const CFunctionInfo* signature);
 
   // Memory barrier.
   const Operator* MemBarrier();

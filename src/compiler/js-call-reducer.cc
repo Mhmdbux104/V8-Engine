@@ -86,155 +86,6 @@ class JSCallReducerAssembler : public JSGraphAssembler {
   Node* node_ptr() const { return node_; }
 
  protected:
-  using NodeGenerator0 = std::function<TNode<Object>()>;
-  using VoidGenerator0 = std::function<void()>;
-
-  // TODO(jgruber): Currently IfBuilder0 and IfBuilder1 are implemented as
-  // separate classes. If, in the future, we encounter additional use cases that
-  // return more than 1 value, we should merge these back into a single variadic
-  // implementation.
-  class IfBuilder0 final {
-   public:
-    IfBuilder0(JSGraphAssembler* gasm, TNode<Boolean> cond, bool negate_cond)
-        : gasm_(gasm),
-          cond_(cond),
-          negate_cond_(negate_cond),
-          initial_effect_(gasm->effect()),
-          initial_control_(gasm->control()) {}
-
-    IfBuilder0& ExpectTrue() {
-      DCHECK_EQ(hint_, BranchHint::kNone);
-      hint_ = BranchHint::kTrue;
-      return *this;
-    }
-    IfBuilder0& ExpectFalse() {
-      DCHECK_EQ(hint_, BranchHint::kNone);
-      hint_ = BranchHint::kFalse;
-      return *this;
-    }
-
-    IfBuilder0& Then(const VoidGenerator0& body) {
-      then_body_ = body;
-      return *this;
-    }
-    IfBuilder0& Else(const VoidGenerator0& body) {
-      else_body_ = body;
-      return *this;
-    }
-
-    ~IfBuilder0() {
-      // Ensure correct usage: effect/control must not have been modified while
-      // the IfBuilder0 instance is alive.
-      DCHECK_EQ(gasm_->effect(), initial_effect_);
-      DCHECK_EQ(gasm_->control(), initial_control_);
-
-      // Unlike IfBuilder1, this supports an empty then or else body. This is
-      // possible since the merge does not take any value inputs.
-      DCHECK(then_body_ || else_body_);
-
-      if (negate_cond_) std::swap(then_body_, else_body_);
-
-      auto if_true = (hint_ == BranchHint::kFalse) ? gasm_->MakeDeferredLabel()
-                                                   : gasm_->MakeLabel();
-      auto if_false = (hint_ == BranchHint::kTrue) ? gasm_->MakeDeferredLabel()
-                                                   : gasm_->MakeLabel();
-      auto merge = gasm_->MakeLabel();
-      gasm_->Branch(cond_, &if_true, &if_false);
-
-      gasm_->Bind(&if_true);
-      if (then_body_) then_body_();
-      gasm_->Goto(&merge);
-
-      gasm_->Bind(&if_false);
-      if (else_body_) else_body_();
-      gasm_->Goto(&merge);
-
-      gasm_->Bind(&merge);
-    }
-
-   private:
-    JSGraphAssembler* const gasm_;
-    const TNode<Boolean> cond_;
-    const bool negate_cond_;
-    const Effect initial_effect_;
-    const Control initial_control_;
-    BranchHint hint_ = BranchHint::kNone;
-    VoidGenerator0 then_body_;
-    VoidGenerator0 else_body_;
-
-    DISALLOW_COPY_AND_ASSIGN(IfBuilder0);
-  };
-
-  IfBuilder0 If(TNode<Boolean> cond) { return {this, cond, false}; }
-  IfBuilder0 IfNot(TNode<Boolean> cond) { return {this, cond, true}; }
-
-  template <typename T>
-  class IfBuilder1 {
-    using If1BodyFunction = std::function<TNode<T>()>;
-
-   public:
-    IfBuilder1(JSGraphAssembler* gasm, TNode<Boolean> cond)
-        : gasm_(gasm), cond_(cond) {}
-
-    V8_WARN_UNUSED_RESULT IfBuilder1& ExpectTrue() {
-      DCHECK_EQ(hint_, BranchHint::kNone);
-      hint_ = BranchHint::kTrue;
-      return *this;
-    }
-
-    V8_WARN_UNUSED_RESULT IfBuilder1& ExpectFalse() {
-      DCHECK_EQ(hint_, BranchHint::kNone);
-      hint_ = BranchHint::kFalse;
-      return *this;
-    }
-
-    V8_WARN_UNUSED_RESULT IfBuilder1& Then(const If1BodyFunction& body) {
-      then_body_ = body;
-      return *this;
-    }
-    V8_WARN_UNUSED_RESULT IfBuilder1& Else(const If1BodyFunction& body) {
-      else_body_ = body;
-      return *this;
-    }
-
-    V8_WARN_UNUSED_RESULT TNode<T> Value() {
-      DCHECK(then_body_);
-      DCHECK(else_body_);
-      auto if_true = (hint_ == BranchHint::kFalse) ? gasm_->MakeDeferredLabel()
-                                                   : gasm_->MakeLabel();
-      auto if_false = (hint_ == BranchHint::kTrue) ? gasm_->MakeDeferredLabel()
-                                                   : gasm_->MakeLabel();
-      auto merge = gasm_->MakeLabel(kPhiRepresentation);
-      gasm_->Branch(cond_, &if_true, &if_false);
-
-      gasm_->Bind(&if_true);
-      TNode<T> then_result = then_body_();
-      gasm_->Goto(&merge, then_result);
-
-      gasm_->Bind(&if_false);
-      TNode<T> else_result = else_body_();
-      gasm_->Goto(&merge, else_result);
-
-      gasm_->Bind(&merge);
-      return merge.PhiAt<T>(0);
-    }
-
-   private:
-    static constexpr MachineRepresentation kPhiRepresentation =
-        MachineRepresentation::kTagged;
-
-    JSGraphAssembler* const gasm_;
-    const TNode<Boolean> cond_;
-    BranchHint hint_ = BranchHint::kNone;
-    If1BodyFunction then_body_;
-    If1BodyFunction else_body_;
-  };
-
-  template <typename T>
-  IfBuilder1<T> SelectIf(TNode<Boolean> cond) {
-    return {this, cond};
-  }
-
   // Simplified operators.
   TNode<Number> SpeculativeToNumber(
       TNode<Object> value,
@@ -876,11 +727,11 @@ class PromiseBuiltinReducerAssembler : public JSCallReducerAssembler {
   JSHeapBroker* const broker_;
 };
 
-class FastApiCallReducerAssembler : public JSCallReducerAssembler {
+class JSFastApiCallReducerAssembler : public JSCallReducerAssembler {
  public:
-  FastApiCallReducerAssembler(JSGraph* jsgraph, Zone* zone, Node* node,
-                              Address c_function,
-                              const CFunctionInfo* c_signature)
+  JSFastApiCallReducerAssembler(JSGraph* jsgraph, Zone* zone, Node* node,
+                                Address c_function,
+                                const CFunctionInfo* c_signature)
       : JSCallReducerAssembler(jsgraph, zone, node),
         c_function_(c_function),
         c_signature_(c_signature) {
@@ -889,7 +740,7 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
     CHECK_NOT_NULL(c_signature_);
   }
 
-  TNode<Object> ReduceFastApiCall() {
+  TNode<Object> ReduceJSFastApiCall() {
     int c_arg_count = c_signature_->ArgumentCount();
     Node* function_node =
         ExternalConstant(ExternalReference::Create(c_function_));
@@ -912,23 +763,45 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
         inputs.emplace_back(UndefinedConstant());
       }
     }
+
+    CHECK_GE(value_input_count_without_vector, 1);
+    for (int i = 0; i < c_arg_count + kFunctionArgCount; ++i) {
+      if (i < value_input_count_without_vector) {
+        inputs.emplace_back(NodeProperties::GetValueInput(node_ptr(), i));
+      } else {
+        inputs.emplace_back(UndefinedConstant());
+      }
+    }
+    inputs.emplace_back(NodeProperties::GetContextInput(node_ptr()));
+    inputs.emplace_back(NodeProperties::GetFrameStateInput(node_ptr()));
+
     inputs.emplace_back(effect());
     inputs.emplace_back(control());
 
-    return FastApiCall(inputs);
+    TNode<Object> fast_call = JSFastApiCall(inputs);
+
+    return fast_call;
   }
 
  private:
   static constexpr int kFunctionArgCount = 1;
   static constexpr int kExtraInputsCount =
-      kFunctionArgCount + 2;  // effect, control
+      kFunctionArgCount + 3;  // has_error, effect, control
   static constexpr int kInlineSize = 10;
 
-  TNode<Object> FastApiCall(
+  TNode<Object> JSFastApiCall(
       base::SmallVector<Node*, kInlineSize + kExtraInputsCount> const& inputs) {
     return AddNode<Object>(
-        graph()->NewNode(simplified()->FastApiCall(c_signature_, feedback()),
+        graph()->NewNode(simplified()->JSFastApiCall(c_signature_, feedback()),
                          static_cast<int>(inputs.size()), inputs.begin()));
+  }
+
+  TNode<Object> CloneApiCallNode(Node* node) {
+    TNode<Object> clone =
+        TNode<Object>::UncheckedCast(graph()->CloneNode(node));
+    NodeProperties::ReplaceEffectInput(clone, effect());
+    NodeProperties::ReplaceControlInput(clone, control());
+    return MayThrow(_ { return AddNode<Object>(clone); });
   }
 
   TNode<RawPtrT> UnwrapApiObject(TNode<JSObject> node,
@@ -3567,11 +3440,12 @@ Reduction JSCallReducer::ReduceCallApiFunction(
 
   if (FLAG_turbo_fast_api_calls && c_function != kNullAddress) {
     const CFunctionInfo* c_signature = function_template_info.c_signature();
-    FastApiCallReducerAssembler a(jsgraph(), graph()->zone(), node, c_function,
-                                  c_signature);
-    Node* c_call = a.ReduceFastApiCall();
-    ReplaceWithSubgraph(&a, c_call);
-    return Replace(c_call);
+    JSFastApiCallReducerAssembler a(jsgraph(), graph()->zone(), node,
+                                    c_function, c_signature);
+    Node* fast_call_subgraph = a.ReduceJSFastApiCall();
+    ReplaceWithSubgraph(&a, fast_call_subgraph);
+
+    return Replace(fast_call_subgraph);
   }
 
   CallHandlerInfoRef call_handler_info = *function_template_info.call_code();
