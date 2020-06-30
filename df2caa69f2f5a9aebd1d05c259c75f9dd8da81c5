@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2f390d24_fc528d11",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-30T18:13:42Z",
+      "side": 1,
+      "message": "There\u0027s magic to _get_ it implicitly: when you don\u0027t define a custom CallDescriptor and instead just use the regular \"builtin\" calling convention, then you always get an implicit context. I think sticking with such defaults is the right implementation strategy at this stage; if we want to fine-tune performance later, then we can optimize away anything that isn\u0027t needed.",
+      "parentUuid": "bcde2d61_47ff4649",
+      "revId": "df2caa69f2f5a9aebd1d05c259c75f9dd8da81c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56499b51_f9e6eea7",
         "filename": "src/compiler/wasm-compiler.h",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "df2caa69f2f5a9aebd1d05c259c75f9dd8da81c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24c844af_ffa1e468",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-30T18:13:42Z",
+      "side": 1,
+      "message": "We don\u0027t want both, so we\u0027ll drop struct.new. I just wanted to do it step by step.",
+      "parentUuid": "56499b51_f9e6eea7",
+      "revId": "df2caa69f2f5a9aebd1d05c259c75f9dd8da81c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "55a8ab38_d18822de",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3339,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-30T18:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b91f39fc_0f174722",
+      "revId": "df2caa69f2f5a9aebd1d05c259c75f9dd8da81c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd257068_853dd9d9",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "df2caa69f2f5a9aebd1d05c259c75f9dd8da81c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e56e415_72d429fd",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3348,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-06-30T18:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd257068_853dd9d9",
+      "revId": "df2caa69f2f5a9aebd1d05c259c75f9dd8da81c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
