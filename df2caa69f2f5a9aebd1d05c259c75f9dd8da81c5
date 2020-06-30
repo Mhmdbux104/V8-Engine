@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "bcde2d61_47ff4649",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-06-30T08:04:37Z",
+      "side": 1,
+      "message": "It looks like the context is unused, or is there some torque magic to use it implicitly somewhere?",
+      "revId": "df2caa69f2f5a9aebd1d05c259c75f9dd8da81c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56499b51_f9e6eea7",
         "filename": "src/compiler/wasm-compiler.h",
         "patchSetId": 2
