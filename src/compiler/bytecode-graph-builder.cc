@@ -157,13 +157,15 @@ class BytecodeGraphBuilder {
   Node* const* GetCallArgumentsFromRegisters(Node* callee, Node* receiver,
                                              interpreter::Register first_arg,
                                              int arg_count);
+  // Same as above, but for call nodes that take a feedback vector input.
+  // TODO(jgruber): Merge with the above.
+  Node* const* GetCallArgumentsFromRegisters1(Node* callee, Node* receiver,
+                                              interpreter::Register first_arg,
+                                              int arg_count);
   Node* const* ProcessCallVarArgs(ConvertReceiverMode receiver_mode,
                                   Node* callee, interpreter::Register first_reg,
                                   int arg_count);
-  Node* ProcessCallArguments(const Operator* call_op, Node* const* args,
-                             int arg_count);
-  Node* ProcessCallArguments(const Operator* call_op, Node* callee,
-                             interpreter::Register receiver, size_t reg_count);
+  Node* NewCall(const Operator* call_op, Node* const* args, int arg_count);
   Node* const* GetConstructArgumentsFromRegister(
       Node* target, Node* new_target, interpreter::Register first_arg,
       int arg_count);
@@ -2296,26 +2298,32 @@ Node* const* BytecodeGraphBuilder::GetCallArgumentsFromRegisters(
   return all;
 }
 
-Node* BytecodeGraphBuilder::ProcessCallArguments(const Operator* call_op,
-                                                 Node* const* args,
-                                                 int arg_count) {
-  return MakeNode(call_op, arg_count, args, false);
+Node* const* BytecodeGraphBuilder::GetCallArgumentsFromRegisters1(
+    Node* callee, Node* receiver, interpreter::Register first_arg,
+    int arg_count) {
+  const int arity = JSCallNode::ArityForArgc(arg_count);
+  Node** all = local_zone()->NewArray<Node*>(static_cast<size_t>(arity));
+  int cursor = 0;
+
+  all[cursor++] = callee;
+  all[cursor++] = receiver;
+
+  // The function arguments are in consecutive registers.
+  const int arg_base = first_arg.index();
+  for (int i = 0; i < arg_count; ++i) {
+    all[cursor++] =
+        environment()->LookupRegister(interpreter::Register(arg_base + i));
+  }
+
+  all[cursor++] = feedback_vector_node();
+
+  DCHECK_EQ(cursor, arity);
+  return all;
 }
 
-Node* BytecodeGraphBuilder::ProcessCallArguments(const Operator* call_op,
-                                                 Node* callee,
-                                                 interpreter::Register receiver,
-                                                 size_t reg_count) {
-  Node* receiver_node = environment()->LookupRegister(receiver);
-  // The receiver is followed by the arguments in the consecutive registers.
-  DCHECK_GE(reg_count, 1);
-  interpreter::Register first_arg = interpreter::Register(receiver.index() + 1);
-  int arg_count = static_cast<int>(reg_count) - 1;
-
-  Node* const* call_args = GetCallArgumentsFromRegisters(callee, receiver_node,
-                                                         first_arg, arg_count);
-  return ProcessCallArguments(call_op, call_args,
-                              kTargetAndReceiver + arg_count);
+Node* BytecodeGraphBuilder::NewCall(const Operator* call_op, Node* const* args,
+                                    int arg_count) {
+  return MakeNode(call_op, arg_count, args, false);
 }
 
 void BytecodeGraphBuilder::BuildCall(ConvertReceiverMode receiver_mode,
@@ -2342,7 +2350,7 @@ void BytecodeGraphBuilder::BuildCall(ConvertReceiverMode receiver_mode,
     node = lowering.value();
   } else {
     DCHECK(!lowering.Changed());
-    node = ProcessCallArguments(op, args, static_cast<int>(arg_count));
+    node = NewCall(op, args, static_cast<int>(arg_count));
   }
   environment()->BindAccumulator(node, Environment::kAttachFrameState);
 }
@@ -2366,8 +2374,8 @@ Node* const* BytecodeGraphBuilder::ProcessCallVarArgs(
     first_arg = interpreter::Register(first_reg.index() + 1);
   }
 
-  Node* const* call_args = GetCallArgumentsFromRegisters(callee, receiver_node,
-                                                         first_arg, arg_count);
+  Node* const* call_args = GetCallArgumentsFromRegisters1(callee, receiver_node,
+                                                          first_arg, arg_count);
   return call_args;
 }
 
@@ -2386,8 +2394,8 @@ void BytecodeGraphBuilder::BuildCallVarArgs(ConvertReceiverMode receiver_mode) {
                       : static_cast<int>(reg_count) - 1;
   Node* const* call_args =
       ProcessCallVarArgs(receiver_mode, callee, first_reg, arg_count);
-  BuildCall(receiver_mode, call_args,
-            static_cast<size_t>(kTargetAndReceiver + arg_count), slot_id);
+  BuildCall(receiver_mode, call_args, JSCallNode::ArityForArgc(arg_count),
+            slot_id);
 }
 
 void BytecodeGraphBuilder::VisitCallAnyReceiver() {
@@ -2409,7 +2417,7 @@ void BytecodeGraphBuilder::VisitCallNoFeedback() {
   // The receiver is the first register, followed by the arguments in the
   // consecutive registers.
   int arg_count = static_cast<int>(reg_count) - 1;
-  int arity = kTargetAndReceiver + arg_count;
+  int arity = JSCallNode::ArityForArgc(arg_count);
 
   // Setting call frequency to a value less than min_inlining frequency to
   // prevent inlining of one-shot call node.
@@ -2418,7 +2426,7 @@ void BytecodeGraphBuilder::VisitCallNoFeedback() {
       arity, CallFrequency(CallFrequency::kNoFeedbackCallFrequency));
   Node* const* call_args = ProcessCallVarArgs(ConvertReceiverMode::kAny, callee,
                                               first_reg, arg_count);
-  Node* value = ProcessCallArguments(call, call_args, arity);
+  Node* value = NewCall(call, call_args, arity);
   environment()->BindAccumulator(value, Environment::kAttachFrameState);
 }
 
@@ -2432,8 +2440,8 @@ void BytecodeGraphBuilder::VisitCallProperty0() {
   Node* receiver =
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(1));
   int const slot_id = bytecode_iterator().GetIndexOperand(2);
-  BuildCall(ConvertReceiverMode::kNotNullOrUndefined, {callee, receiver},
-            slot_id);
+  BuildCall(ConvertReceiverMode::kNotNullOrUndefined,
+            {callee, receiver, feedback_vector_node()}, slot_id);
 }
 
 void BytecodeGraphBuilder::VisitCallProperty1() {
@@ -2444,8 +2452,8 @@ void BytecodeGraphBuilder::VisitCallProperty1() {
   Node* arg0 =
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(2));
   int const slot_id = bytecode_iterator().GetIndexOperand(3);
-  BuildCall(ConvertReceiverMode::kNotNullOrUndefined, {callee, receiver, arg0},
-            slot_id);
+  BuildCall(ConvertReceiverMode::kNotNullOrUndefined,
+            {callee, receiver, arg0, feedback_vector_node()}, slot_id);
 }
 
 void BytecodeGraphBuilder::VisitCallProperty2() {
@@ -2459,7 +2467,7 @@ void BytecodeGraphBuilder::VisitCallProperty2() {
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(3));
   int const slot_id = bytecode_iterator().GetIndexOperand(4);
   BuildCall(ConvertReceiverMode::kNotNullOrUndefined,
-            {callee, receiver, arg0, arg1}, slot_id);
+            {callee, receiver, arg0, arg1, feedback_vector_node()}, slot_id);
 }
 
 void BytecodeGraphBuilder::VisitCallUndefinedReceiver() {
@@ -2471,7 +2479,8 @@ void BytecodeGraphBuilder::VisitCallUndefinedReceiver0() {
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
   Node* receiver = jsgraph()->UndefinedConstant();
   int const slot_id = bytecode_iterator().GetIndexOperand(1);
-  BuildCall(ConvertReceiverMode::kNullOrUndefined, {callee, receiver}, slot_id);
+  BuildCall(ConvertReceiverMode::kNullOrUndefined,
+            {callee, receiver, feedback_vector_node()}, slot_id);
 }
 
 void BytecodeGraphBuilder::VisitCallUndefinedReceiver1() {
@@ -2481,8 +2490,8 @@ void BytecodeGraphBuilder::VisitCallUndefinedReceiver1() {
   Node* arg0 =
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(1));
   int const slot_id = bytecode_iterator().GetIndexOperand(2);
-  BuildCall(ConvertReceiverMode::kNullOrUndefined, {callee, receiver, arg0},
-            slot_id);
+  BuildCall(ConvertReceiverMode::kNullOrUndefined,
+            {callee, receiver, arg0, feedback_vector_node()}, slot_id);
 }
 
 void BytecodeGraphBuilder::VisitCallUndefinedReceiver2() {
@@ -2495,7 +2504,7 @@ void BytecodeGraphBuilder::VisitCallUndefinedReceiver2() {
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(2));
   int const slot_id = bytecode_iterator().GetIndexOperand(3);
   BuildCall(ConvertReceiverMode::kNullOrUndefined,
-            {callee, receiver, arg0, arg1}, slot_id);
+            {callee, receiver, arg0, arg1, feedback_vector_node()}, slot_id);
 }
 
 void BytecodeGraphBuilder::VisitCallWithSpread() {
@@ -2525,7 +2534,7 @@ void BytecodeGraphBuilder::VisitCallWithSpread() {
     node = lowering.value();
   } else {
     DCHECK(!lowering.Changed());
-    node = ProcessCallArguments(op, args, kTargetAndReceiver + arg_count);
+    node = NewCall(op, args, kTargetAndReceiver + arg_count);
   }
   environment()->BindAccumulator(node, Environment::kAttachFrameState);
 }
@@ -2537,12 +2546,12 @@ void BytecodeGraphBuilder::VisitCallJSRuntime() {
   interpreter::Register first_reg = bytecode_iterator().GetRegisterOperand(1);
   size_t reg_count = bytecode_iterator().GetRegisterCountOperand(2);
   int arg_count = static_cast<int>(reg_count);
+  int arity = JSCallNode::ArityForArgc(arg_count);
 
-  const Operator* call = javascript()->Call(kTargetAndReceiver + arg_count);
+  const Operator* call = javascript()->Call(arity);
   Node* const* call_args = ProcessCallVarArgs(
       ConvertReceiverMode::kNullOrUndefined, callee, first_reg, arg_count);
-  Node* value =
-      ProcessCallArguments(call, call_args, kTargetAndReceiver + arg_count);
+  Node* value = NewCall(call, call_args, arity);
   environment()->BindAccumulator(value, Environment::kAttachFrameState);
 }
 
