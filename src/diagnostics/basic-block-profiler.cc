@@ -140,6 +140,25 @@ void BasicBlockProfiler::Print(std::ostream& os, Isolate* isolate) {
   os << "---- End Profiling Data ----" << std::endl;
 }
 
+std::vector<bool> BasicBlockProfiler::GetCoverageBitmap(Isolate* isolate) {
+//  for (const auto& data : data_list_) {
+//    os << *data;
+//  }
+  HandleScope scope(isolate);
+  Handle<ArrayList> list(isolate->heap()->basic_block_profiling_data(),
+                         isolate);
+  std::vector<bool> out;
+  for (int i = 0; i < list->Length(); ++i) {
+    BasicBlockProfilerData data(
+        handle(OnHeapBasicBlockProfilerData::cast(list->Get(i)), isolate),
+        isolate);
+    for (size_t i = 0; i < data.n_blocks(); ++i) {
+       out.push_back(data.counts_[i]>0);
+    }
+  }
+  return out;
+}
+
 std::ostream& operator<<(std::ostream& os, const BasicBlockProfilerData& d) {
   int block_count_sum = std::accumulate(d.counts_.begin(), d.counts_.end(), 0);
   if (block_count_sum == 0) return os;
