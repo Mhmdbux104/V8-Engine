@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e8cf9a07_8ad750dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-06-30T18:13:03Z",
+      "side": 1,
+      "message": "I just created https://bugs.chromium.org/p/v8/issues/detail?id\u003d10663",
+      "parentUuid": "a486a8f0_0afa72ea",
+      "revId": "8f8ef82bf9d52d0aa7493ce8f8c3e237767d63d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e54c0f5e_06fdd38c",
         "filename": "src/codegen/external-reference.cc",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2020-06-30T08:04:10Z",
       "side": 1,
       "message": "This feels like an unexpected spot for the globals. Why not the usual pattern of putting them on the isolate with accessors?",
+      "revId": "8f8ef82bf9d52d0aa7493ce8f8c3e237767d63d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb1428b5_cb8a044f",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-06-30T18:13:03Z",
+      "side": 1,
+      "message": "I tried to put it EXTERNAL_REFERENCE_LIST_WITH_ISOLATE before and found that WASM doesn\u0027t allow access to that reference. Do you have strong opinion on this?",
+      "parentUuid": "e54c0f5e_06fdd38c",
       "revId": "8f8ef82bf9d52d0aa7493ce8f8c3e237767d63d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "15333cc1_cf10d4e9",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4870,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-06-30T18:13:03Z",
+      "side": 1,
+      "message": "In CodeGenerator::IncrementStackAccessCounter, there is logic to count only stack access.",
+      "parentUuid": "30704faf_66f22e5c",
+      "range": {
+        "startLine": 4869,
+        "startChar": 3,
+        "endLine": 4870,
+        "endChar": 53
+      },
+      "revId": "8f8ef82bf9d52d0aa7493ce8f8c3e237767d63d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d910811a_5b072da9",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 6
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "745c912f_824a8479",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3667,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-06-30T18:13:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d910811a_5b072da9",
+      "revId": "8f8ef82bf9d52d0aa7493ce8f8c3e237767d63d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "002a1b5d_a4a31c05",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 6
@@ -90,6 +168,24 @@
       "revId": "8f8ef82bf9d52d0aa7493ce8f8c3e237767d63d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4ce90ac_7132088e",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-06-30T18:13:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "002a1b5d_a4a31c05",
+      "revId": "8f8ef82bf9d52d0aa7493ce8f8c3e237767d63d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -125,6 +221,24 @@
       "revId": "8f8ef82bf9d52d0aa7493ce8f8c3e237767d63d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "693cbf4b_ebf3f361",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-06-30T18:13:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0219af9f_cfdeba9d",
+      "revId": "8f8ef82bf9d52d0aa7493ce8f8c3e237767d63d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
