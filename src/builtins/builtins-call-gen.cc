@@ -73,13 +73,56 @@ TF_BUILTIN(Call_ReceiverIsNullOrUndefined_WithFeedback,
   TNode<HeapObject> maybe_feedback_vector =
       CAST(Parameter(Descriptor::kMaybeFeedbackVector));
   TNode<Int32T> slot = UncheckedCast<Int32T>(Parameter(Descriptor::kSlot));
+  CollectCallFeedbackAndIncrementCount(target, context, maybe_feedback_vector,
+                                       Unsigned(ChangeInt32ToIntPtr(slot)));
+  TailCallBuiltin(Builtins::kCall_ReceiverIsNullOrUndefined, context, target,
+                  argc);
+}
+
+TF_BUILTIN(Call_ReceiverIsNotNullOrUndefined_WithFeedback,
+           CallOrConstructBuiltinsAssembler) {
+  TNode<Object> target = CAST(Parameter(Descriptor::kFunction));
+  TNode<Int32T> argc =
+      UncheckedCast<Int32T>(Parameter(Descriptor::kActualArgumentsCount));
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<HeapObject> maybe_feedback_vector =
+      CAST(Parameter(Descriptor::kMaybeFeedbackVector));
+  TNode<Int32T> slot = UncheckedCast<Int32T>(Parameter(Descriptor::kSlot));
+  CollectCallFeedbackAndIncrementCount(target, context, maybe_feedback_vector,
+                                       Unsigned(ChangeInt32ToIntPtr(slot)));
+  TailCallBuiltin(Builtins::kCall_ReceiverIsNotNullOrUndefined, context, target,
+                  argc);
+}
+
+TF_BUILTIN(Call_ReceiverIsAny_WithFeedback, CallOrConstructBuiltinsAssembler) {
+  TNode<Object> target = CAST(Parameter(Descriptor::kFunction));
+  TNode<Int32T> argc =
+      UncheckedCast<Int32T>(Parameter(Descriptor::kActualArgumentsCount));
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<HeapObject> maybe_feedback_vector =
+      CAST(Parameter(Descriptor::kMaybeFeedbackVector));
+  TNode<Int32T> slot = UncheckedCast<Int32T>(Parameter(Descriptor::kSlot));
+  CollectCallFeedbackAndIncrementCount(target, context, maybe_feedback_vector,
+                                       Unsigned(ChangeInt32ToIntPtr(slot)));
+  TailCallBuiltin(Builtins::kCall_ReceiverIsAny, context, target, argc);
+}
+
+TF_BUILTIN(Call_ReceiverIsNullOrUndefined_WithFeedback_NoCallCount,
+           CallOrConstructBuiltinsAssembler) {
+  TNode<Object> target = CAST(Parameter(Descriptor::kFunction));
+  TNode<Int32T> argc =
+      UncheckedCast<Int32T>(Parameter(Descriptor::kActualArgumentsCount));
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<HeapObject> maybe_feedback_vector =
+      CAST(Parameter(Descriptor::kMaybeFeedbackVector));
+  TNode<Int32T> slot = UncheckedCast<Int32T>(Parameter(Descriptor::kSlot));
   CollectCallFeedback(target, context, maybe_feedback_vector,
                       Unsigned(ChangeInt32ToIntPtr(slot)));
   TailCallBuiltin(Builtins::kCall_ReceiverIsNullOrUndefined, context, target,
                   argc);
 }
 
-TF_BUILTIN(Call_ReceiverIsNotNullOrUndefined_WithFeedback,
+TF_BUILTIN(Call_ReceiverIsNotNullOrUndefined_WithFeedback_NoCallCount,
            CallOrConstructBuiltinsAssembler) {
   TNode<Object> target = CAST(Parameter(Descriptor::kFunction));
   TNode<Int32T> argc =
@@ -94,7 +137,8 @@ TF_BUILTIN(Call_ReceiverIsNotNullOrUndefined_WithFeedback,
                   argc);
 }
 
-TF_BUILTIN(Call_ReceiverIsAny_WithFeedback, CallOrConstructBuiltinsAssembler) {
+TF_BUILTIN(Call_ReceiverIsAny_WithFeedback_NoCallCount,
+           CallOrConstructBuiltinsAssembler) {
   TNode<Object> target = CAST(Parameter(Descriptor::kFunction));
   TNode<Int32T> argc =
       UncheckedCast<Int32T>(Parameter(Descriptor::kActualArgumentsCount));
@@ -438,6 +482,20 @@ TF_BUILTIN(CallWithArrayLike_WithFeedback, CallOrConstructBuiltinsAssembler) {
   TNode<HeapObject> maybe_feedback_vector =
       CAST(Parameter(Descriptor::kMaybeFeedbackVector));
   TNode<Int32T> slot = UncheckedCast<Int32T>(Parameter(Descriptor::kSlot));
+  CollectCallFeedbackAndIncrementCount(target, context, maybe_feedback_vector,
+                                       Unsigned(ChangeInt32ToIntPtr(slot)));
+  CallOrConstructWithArrayLike(target, new_target, arguments_list, context);
+}
+
+TF_BUILTIN(CallWithArrayLike_WithFeedback_NoCallCount,
+           CallOrConstructBuiltinsAssembler) {
+  TNode<Object> target = CAST(Parameter(Descriptor::kTarget));
+  base::Optional<TNode<Object>> new_target = base::nullopt;
+  TNode<Object> arguments_list = CAST(Parameter(Descriptor::kArgumentsList));
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<HeapObject> maybe_feedback_vector =
+      CAST(Parameter(Descriptor::kMaybeFeedbackVector));
+  TNode<Int32T> slot = UncheckedCast<Int32T>(Parameter(Descriptor::kSlot));
   CollectCallFeedback(target, context, maybe_feedback_vector,
                       Unsigned(ChangeInt32ToIntPtr(slot)));
   CallOrConstructWithArrayLike(target, new_target, arguments_list, context);
@@ -454,6 +512,22 @@ TF_BUILTIN(CallWithSpread, CallOrConstructBuiltinsAssembler) {
 }
 
 TF_BUILTIN(CallWithSpread_WithFeedback, CallOrConstructBuiltinsAssembler) {
+  TNode<Object> target = CAST(Parameter(Descriptor::kTarget));
+  base::Optional<TNode<Object>> new_target = base::nullopt;
+  TNode<Object> spread = CAST(Parameter(Descriptor::kSpread));
+  TNode<Int32T> args_count =
+      UncheckedCast<Int32T>(Parameter(Descriptor::kArgumentsCount));
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<HeapObject> maybe_feedback_vector =
+      CAST(Parameter(Descriptor::kMaybeFeedbackVector));
+  TNode<Int32T> slot = UncheckedCast<Int32T>(Parameter(Descriptor::kSlot));
+  CollectCallFeedbackAndIncrementCount(target, context, maybe_feedback_vector,
+                                       Unsigned(ChangeInt32ToIntPtr(slot)));
+  CallOrConstructWithSpread(target, new_target, spread, args_count, context);
+}
+
+TF_BUILTIN(CallWithSpread_WithFeedback_NoCallCount,
+           CallOrConstructBuiltinsAssembler) {
   TNode<Object> target = CAST(Parameter(Descriptor::kTarget));
   base::Optional<TNode<Object>> new_target = base::nullopt;
   TNode<Object> spread = CAST(Parameter(Descriptor::kSpread));

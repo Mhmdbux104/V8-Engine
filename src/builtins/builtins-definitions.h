@@ -51,19 +51,12 @@ namespace internal {
   ASM(Call_ReceiverIsNullOrUndefined, CallTrampoline)                          \
   ASM(Call_ReceiverIsNotNullOrUndefined, CallTrampoline)                       \
   ASM(Call_ReceiverIsAny, CallTrampoline)                                      \
-  TFC(Call_ReceiverIsNullOrUndefined_WithFeedback,                             \
-      CallTrampoline_WithFeedback)                                             \
-  TFC(Call_ReceiverIsNotNullOrUndefined_WithFeedback,                          \
-      CallTrampoline_WithFeedback)                                             \
-  TFC(Call_ReceiverIsAny_WithFeedback, CallTrampoline_WithFeedback)            \
                                                                                \
   /* ES6 section 9.5.12[[Call]] ( thisArgument, argumentsList ) */             \
   TFC(CallProxy, CallTrampoline)                                               \
   ASM(CallVarargs, CallVarargs)                                                \
   TFC(CallWithSpread, CallWithSpread)                                          \
-  TFC(CallWithSpread_WithFeedback, CallWithSpread_WithFeedback)                \
   TFC(CallWithArrayLike, CallWithArrayLike)                                    \
-  TFC(CallWithArrayLike_WithFeedback, CallWithArrayLike_WithFeedback)          \
   ASM(CallForwardVarargs, CallForwardVarargs)                                  \
   ASM(CallFunctionForwardVarargs, CallForwardVarargs)                          \
   /* Call an API callback via a {FunctionTemplateInfo}, doing appropriate */   \
@@ -72,6 +65,25 @@ namespace internal {
   TFC(CallFunctionTemplate_CheckCompatibleReceiver, CallFunctionTemplate)      \
   TFC(CallFunctionTemplate_CheckAccessAndCompatibleReceiver,                   \
       CallFunctionTemplate)                                                    \
+                                                                               \
+  /* Call variants with feedback */                                            \
+  TFC(Call_ReceiverIsNullOrUndefined_WithFeedback,                             \
+      CallTrampoline_WithFeedback)                                             \
+  TFC(Call_ReceiverIsNotNullOrUndefined_WithFeedback,                          \
+      CallTrampoline_WithFeedback)                                             \
+  TFC(Call_ReceiverIsAny_WithFeedback, CallTrampoline_WithFeedback)            \
+  TFC(CallWithSpread_WithFeedback, CallWithSpread_WithFeedback)                \
+  TFC(CallWithArrayLike_WithFeedback, CallWithArrayLike_WithFeedback)          \
+  /* Call variants with feedback, but without call count increments */         \
+  TFC(Call_ReceiverIsNullOrUndefined_WithFeedback_NoCallCount,                 \
+      CallTrampoline_WithFeedback)                                             \
+  TFC(Call_ReceiverIsNotNullOrUndefined_WithFeedback_NoCallCount,              \
+      CallTrampoline_WithFeedback)                                             \
+  TFC(Call_ReceiverIsAny_WithFeedback_NoCallCount,                             \
+      CallTrampoline_WithFeedback)                                             \
+  TFC(CallWithSpread_WithFeedback_NoCallCount, CallWithSpread_WithFeedback)    \
+  TFC(CallWithArrayLike_WithFeedback_NoCallCount,                              \
+      CallWithArrayLike_WithFeedback)                                          \
                                                                                \
   /* Construct */                                                              \
   /* ES6 section 9.2.2 [[Construct]] ( argumentsList, newTarget) */            \
@@ -83,13 +95,9 @@ namespace internal {
   ASM(Construct, JSTrampoline)                                                 \
   ASM(ConstructVarargs, ConstructVarargs)                                      \
   TFC(ConstructWithSpread, ConstructWithSpread)                                \
-  TFC(ConstructWithSpread_WithFeedback, ConstructWithSpread_WithFeedback)      \
   TFC(ConstructWithArrayLike, ConstructWithArrayLike)                          \
-  TFC(ConstructWithArrayLike_WithFeedback,                                     \
-      ConstructWithArrayLike_WithFeedback)                                     \
   ASM(ConstructForwardVarargs, ConstructForwardVarargs)                        \
   ASM(ConstructFunctionForwardVarargs, ConstructForwardVarargs)                \
-  TFC(Construct_WithFeedback, Construct_WithFeedback)                          \
   ASM(JSConstructStubGeneric, Dummy)                                           \
   ASM(JSBuiltinsConstructStub, Dummy)                                          \
   TFC(FastNewObject, FastNewObject)                                            \
@@ -104,6 +112,18 @@ namespace internal {
       kObjectBoilerplateDescription, kFlags)                                   \
   /* ES6 section 9.5.14 [[Construct]] ( argumentsList, newTarget) */           \
   TFC(ConstructProxy, JSTrampoline)                                            \
+                                                                               \
+  /* Construct variants with feedback */                                       \
+  TFC(ConstructWithSpread_WithFeedback, ConstructWithSpread_WithFeedback)      \
+  TFC(ConstructWithArrayLike_WithFeedback,                                     \
+      ConstructWithArrayLike_WithFeedback)                                     \
+  TFC(Construct_WithFeedback, Construct_WithFeedback)                          \
+  /* Construct variants with feedback, but without call count increments */    \
+  TFC(ConstructWithSpread_WithFeedback_NoCallCount,                            \
+      ConstructWithSpread_WithFeedback)                                        \
+  TFC(ConstructWithArrayLike_WithFeedback_NoCallCount,                         \
+      ConstructWithArrayLike_WithFeedback)                                     \
+  TFC(Construct_WithFeedback_NoCallCount, Construct_WithFeedback)              \
                                                                                \
   /* Apply and entries */                                                      \
   ASM(JSEntry, Dummy)                                                          \

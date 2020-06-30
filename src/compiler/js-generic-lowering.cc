@@ -231,6 +231,7 @@ void JSGenericLowering::LowerJSStrictEqual(Node* node) {
 }
 
 namespace {
+
 bool ShouldUseMegamorphicLoadBuiltin(FeedbackSource const& source,
                                      JSHeapBroker* broker) {
   ProcessedFeedback const& feedback = broker->GetFeedback(source);
@@ -244,6 +245,52 @@ bool ShouldUseMegamorphicLoadBuiltin(FeedbackSource const& source,
   }
   UNREACHABLE();
 }
+
+// Here and below:
+// In default TurboFan mode, Call and Construct should not increment the call
+// count. Not all calls/constructs will reach generic lowering, and
+// incrementing the count for an incomplete subset will mess with inlining
+// heuristics.
+// This is not the case when generating native-context-independent code; all
+// calls/constructs should reach generic lowering, and call counts should be
+// incremented.
+Callable Call_WithFeedback(JSHeapBroker* broker, Isolate* isolate,
+                           ConvertReceiverMode mode) {
+  return broker->is_native_context_independent()
+             ? CodeFactory::Call_WithFeedback(isolate, mode)
+             : CodeFactory::Call_WithFeedback_NoCallCount(isolate, mode);
+}
+
+Builtins::Name CallWithArrayLike_WithFeedback(JSHeapBroker* broker) {
+  return broker->is_native_context_independent()
+             ? Builtins::kCallWithArrayLike_WithFeedback
+             : Builtins::kCallWithArrayLike_WithFeedback_NoCallCount;
+}
+
+Builtins::Name CallWithSpread_WithFeedback(JSHeapBroker* broker) {
+  return broker->is_native_context_independent()
+             ? Builtins::kCallWithSpread_WithFeedback
+             : Builtins::kCallWithSpread_WithFeedback_NoCallCount;
+}
+
+Builtins::Name Construct_WithFeedback(JSHeapBroker* broker) {
+  return broker->is_native_context_independent()
+             ? Builtins::kConstruct_WithFeedback
+             : Builtins::kConstruct_WithFeedback_NoCallCount;
+}
+
+Builtins::Name ConstructWithArrayLike_WithFeedback(JSHeapBroker* broker) {
+  return broker->is_native_context_independent()
+             ? Builtins::kConstructWithArrayLike_WithFeedback
+             : Builtins::kConstructWithArrayLike_WithFeedback_NoCallCount;
+}
+
+Builtins::Name ConstructWithSpread_WithFeedback(JSHeapBroker* broker) {
+  return broker->is_native_context_independent()
+             ? Builtins::kConstructWithSpread_WithFeedback
+             : Builtins::kConstructWithSpread_WithFeedback_NoCallCount;
+}
+
 }  // namespace
 
 void JSGenericLowering::LowerJSHasProperty(Node* node) {
@@ -757,7 +804,7 @@ void JSGenericLowering::LowerJSConstruct(Node* node) {
     const int stack_argument_count =
         arg_count + kReceiver + kMaybeFeedbackVector;
     Callable callable =
-        Builtins::CallableFor(isolate(), Builtins::kConstruct_WithFeedback);
+        Builtins::CallableFor(isolate(), Construct_WithFeedback(broker()));
     auto call_descriptor = Linkage::GetStubCallDescriptor(
         zone(), callable.descriptor(), stack_argument_count, flags);
     Node* feedback_vector = jsgraph()->HeapConstant(p.feedback().vector);
@@ -811,7 +858,7 @@ void JSGenericLowering::LowerJSConstructWithArrayLike(Node* node) {
     const int stack_argument_count =
         arg_count - kArgumentList + kReceiver + kMaybeFeedbackVector;
     Callable callable = Builtins::CallableFor(
-        isolate(), Builtins::kConstructWithArrayLike_WithFeedback);
+        isolate(), ConstructWithArrayLike_WithFeedback(broker()));
     auto call_descriptor = Linkage::GetStubCallDescriptor(
         zone(), callable.descriptor(), stack_argument_count, flags);
     Node* stub_code = jsgraph()->HeapConstant(callable.code());
@@ -867,7 +914,7 @@ void JSGenericLowering::LowerJSConstructWithSpread(Node* node) {
     const int stack_argument_count =
         arg_count + kReceiver + kMaybeFeedbackVector;
     Callable callable = Builtins::CallableFor(
-        isolate(), Builtins::kConstructWithSpread_WithFeedback);
+        isolate(), ConstructWithSpread_WithFeedback(broker()));
     auto call_descriptor = Linkage::GetStubCallDescriptor(
         zone(), callable.descriptor(), stack_argument_count, flags);
     Node* stub_code = jsgraph()->HeapConstant(callable.code());
@@ -940,7 +987,7 @@ void JSGenericLowering::LowerJSCall(Node* node) {
   ConvertReceiverMode const mode = p.convert_mode();
 
   if (CollectFeedbackInGenericLowering() && p.feedback().IsValid()) {
-    Callable callable = CodeFactory::Call_WithFeedback(isolate(), mode);
+    Callable callable = Call_WithFeedback(broker(), isolate(), mode);
     CallDescriptor::Flags flags = FrameStateFlagForCall(node);
     auto call_descriptor = Linkage::GetStubCallDescriptor(
         zone(), callable.descriptor(), arg_count + 1, flags);
@@ -976,7 +1023,7 @@ void JSGenericLowering::LowerJSCallWithArrayLike(Node* node) {
 
   if (CollectFeedbackInGenericLowering() && p.feedback().IsValid()) {
     Callable callable = Builtins::CallableFor(
-        isolate(), Builtins::kCallWithArrayLike_WithFeedback);
+        isolate(), CallWithArrayLike_WithFeedback(broker()));
     auto call_descriptor = Linkage::GetStubCallDescriptor(
         zone(), callable.descriptor(), arg_count + kReceiver, flags);
     Node* stub_code = jsgraph()->HeapConstant(callable.code());
@@ -1015,8 +1062,8 @@ void JSGenericLowering::LowerJSCallWithSpread(Node* node) {
 
   if (CollectFeedbackInGenericLowering() && p.feedback().IsValid()) {
     const int stack_argument_count = arg_count + kMaybeFeedbackVector;
-    Callable callable = Builtins::CallableFor(
-        isolate(), Builtins::kCallWithSpread_WithFeedback);
+    Callable callable =
+        Builtins::CallableFor(isolate(), CallWithSpread_WithFeedback(broker()));
     auto call_descriptor = Linkage::GetStubCallDescriptor(
         zone(), callable.descriptor(), stack_argument_count, flags);
     Node* stub_code = jsgraph()->HeapConstant(callable.code());

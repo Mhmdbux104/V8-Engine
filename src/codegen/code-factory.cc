@@ -285,6 +285,26 @@ Callable CodeFactory::Call_WithFeedback(Isolate* isolate,
 }
 
 // static
+Callable CodeFactory::Call_WithFeedback_NoCallCount(Isolate* isolate,
+                                                    ConvertReceiverMode mode) {
+  switch (mode) {
+    case ConvertReceiverMode::kNullOrUndefined:
+      return Builtins::CallableFor(
+          isolate,
+          Builtins::kCall_ReceiverIsNullOrUndefined_WithFeedback_NoCallCount);
+    case ConvertReceiverMode::kNotNullOrUndefined:
+      return Builtins::CallableFor(
+          isolate,
+          Builtins::
+              kCall_ReceiverIsNotNullOrUndefined_WithFeedback_NoCallCount);
+    case ConvertReceiverMode::kAny:
+      return Builtins::CallableFor(
+          isolate, Builtins::kCall_ReceiverIsAny_WithFeedback_NoCallCount);
+  }
+  UNREACHABLE();
+}
+
+// static
 Callable CodeFactory::CallWithArrayLike(Isolate* isolate) {
   return Builtins::CallableFor(isolate, Builtins::kCallWithArrayLike);
 }

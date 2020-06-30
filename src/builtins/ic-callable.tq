@@ -50,13 +50,9 @@ macro TransitionToMegamorphic(implicit context: Context)(
   ReportFeedbackUpdate(feedbackVector, slotId, 'Call:TransitionMegamorphic');
 }
 
-macro CollectCallFeedback(
-    maybeTarget: JSAny, context: Context,
-    maybeFeedbackVector: Undefined|FeedbackVector, slotId: uintptr): void {
-  const feedbackVector =
-      Cast<FeedbackVector>(maybeFeedbackVector) otherwise return;
-  IncrementCallCount(feedbackVector, slotId);
-
+macro CollectCallFeedbackImpl(
+    maybeTarget: JSAny, context: Context, feedbackVector: FeedbackVector,
+    slotId: uintptr): void {
   try {
     const feedback: MaybeObject =
         LoadFeedbackVectorSlot(feedbackVector, slotId);
@@ -92,6 +88,23 @@ macro CollectCallFeedback(
   } label TransitionToMegamorphic {
     TransitionToMegamorphic(feedbackVector, slotId);
   }
+}
+
+macro CollectCallFeedback(
+    maybeTarget: JSAny, context: Context,
+    maybeFeedbackVector: Undefined|FeedbackVector, slotId: uintptr): void {
+  const feedbackVector =
+      Cast<FeedbackVector>(maybeFeedbackVector) otherwise return;
+  CollectCallFeedbackImpl(maybeTarget, context, feedbackVector, slotId);
+}
+
+macro CollectCallFeedbackAndIncrementCount(
+    maybeTarget: JSAny, context: Context,
+    maybeFeedbackVector: Undefined|FeedbackVector, slotId: uintptr): void {
+  const feedbackVector =
+      Cast<FeedbackVector>(maybeFeedbackVector) otherwise return;
+  IncrementCallCount(feedbackVector, slotId);
+  CollectCallFeedbackImpl(maybeTarget, context, feedbackVector, slotId);
 }
 
 macro CollectInstanceOfFeedback(
@@ -130,14 +143,9 @@ extern macro CreateAllocationSiteInFeedbackVector(
     FeedbackVector, uintptr): AllocationSite;
 
 macro CollectConstructFeedback(implicit context: Context)(
-    target: JSAny, newTarget: JSAny,
-    maybeFeedbackVector: Undefined|FeedbackVector,
+    target: JSAny, newTarget: JSAny, feedbackVector: FeedbackVector,
     slotId: uintptr): never labels ConstructGeneric,
     ConstructArray(AllocationSite) {
-  const feedbackVector = Cast<FeedbackVector>(maybeFeedbackVector)
-      otherwise goto ConstructGeneric;
-  IncrementCallCount(feedbackVector, slotId);
-
   try {
     const feedback: MaybeObject =
         LoadFeedbackVectorSlot(feedbackVector, slotId);
@@ -177,6 +185,29 @@ macro CollectConstructFeedback(implicit context: Context)(
     TransitionToMegamorphic(feedbackVector, slotId);
   }
   goto ConstructGeneric;
+}
+
+macro CollectConstructFeedback(implicit context: Context)(
+    target: JSAny, newTarget: JSAny,
+    maybeFeedbackVector: Undefined|FeedbackVector,
+    slotId: uintptr): never labels ConstructGeneric,
+    ConstructArray(AllocationSite) {
+  const feedbackVector = Cast<FeedbackVector>(maybeFeedbackVector)
+      otherwise goto ConstructGeneric;
+  CollectConstructFeedback(target, newTarget, feedbackVector, slotId)
+      otherwise ConstructGeneric, ConstructArray;
+}
+
+macro CollectConstructFeedbackAndIncrementCount(implicit context: Context)(
+    target: JSAny, newTarget: JSAny,
+    maybeFeedbackVector: Undefined|FeedbackVector,
+    slotId: uintptr): never labels ConstructGeneric,
+    ConstructArray(AllocationSite) {
+  const feedbackVector = Cast<FeedbackVector>(maybeFeedbackVector)
+      otherwise goto ConstructGeneric;
+  IncrementCallCount(feedbackVector, slotId);
+  CollectConstructFeedback(target, newTarget, feedbackVector, slotId)
+      otherwise ConstructGeneric, ConstructArray;
 }
 
 }  // namespace callable
