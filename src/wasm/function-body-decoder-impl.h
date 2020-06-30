@@ -319,6 +319,19 @@ struct ImmF64Immediate {
   }
 };
 
+/*
+template <Decoder::ValidateFlag validate>
+struct ImmS128Immediate {
+  const uint8_t value[16];
+  uint32_t length = 16;
+  inline ImmS128Immediate(Decoder* decoder, const byte* pc) {
+    // Avoid bit_cast because it might not preserve the signalling bit of a NaN.
+    s128 tmp = decoder->read_s128<validate>(pc + 1, "imms128");
+    memcpy(&value, &tmp, sizeof(value));
+  }
+};
+*/
+
 template <Decoder::ValidateFlag validate>
 struct GlobalIndexImmediate {
   uint32_t index;
@@ -925,6 +938,7 @@ struct ControlBase {
   F(SimdOp, WasmOpcode opcode, Vector<Value> args, Value* result)              \
   F(SimdLaneOp, WasmOpcode opcode, const SimdLaneImmediate<validate>& imm,     \
     const Vector<Value> inputs, Value* result)                                 \
+  F(S128Const, const Simd8x16ShuffleImmediate<validate>& imm, Value* result)   \
   F(Simd8x16ShuffleOp, const Simd8x16ShuffleImmediate<validate>& imm,          \
     const Value& input0, const Value& input1, Value* result)                   \
   F(Throw, const ExceptionIndexImmediate<validate>& imm,                       \
@@ -1632,6 +1646,7 @@ class WasmDecoder : public Decoder {
             return 1 + length + imm.length;
           }
           // Shuffles require a byte per lane, or 16 immediate bytes.
+          case kExprS128Const:
           case kExprS8x16Shuffle:
             return 1 + length + kSimd128Size;
           default:
@@ -3301,6 +3316,13 @@ class WasmFullDecoder : public WasmDecoder<validate> {
                                      LoadTransformationKind::kExtend,
                                      opcode_length);
         break;
+      case kExprS128Const: {
+        Simd8x16ShuffleImmediate<validate> imm(this, this->pc_ + opcode_length);
+        auto* result = Push(kWasmS128);
+        CALL_INTERFACE_IF_REACHABLE(S128Const, imm, result);
+        len = kSimd128Size;
+        break;
+      }
       default: {
         if (!FLAG_wasm_simd_post_mvp &&
             WasmOpcodes::IsSimdPostMvpOpcode(opcode)) {

@@ -262,6 +262,12 @@ class WasmGraphBuildingInterface {
     result->node = builder_->Float64Constant(value);
   }
 
+  void S128Const(FullDecoder* decoder,
+                 const Simd8x16ShuffleImmediate<validate>& imm, Value* result) {
+    // result->node = BUILD(Simd8x16ShuffleOp, imm.shuffle, input_nodes);
+    result->node = builder_->Simd128Constant(imm.shuffle);
+  }
+
   void RefNull(FullDecoder* decoder, Value* result) {
     result->node = builder_->RefNull();
   }

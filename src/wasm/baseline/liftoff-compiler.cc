@@ -2947,6 +2947,11 @@ class LiftoffCompiler {
     }
   }
 
+  void S128Const(FullDecoder* decoder,
+                 const Simd8x16ShuffleImmediate<validate>& imm, Value* result) {
+    unsupported(decoder, kSimd, "simd");
+  }
+
   void Simd8x16ShuffleOp(FullDecoder* decoder,
                          const Simd8x16ShuffleImmediate<validate>& imm,
                          const Value& input0, const Value& input1,
