@@ -88,6 +88,24 @@
       "revId": "b3b092c4c385a948ab116cd8b3ba7a9ae8e46c50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e341315_48751d1e",
+        "filename": "test/cctest/test-concurrent-prototype.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-06-30T15:26:43Z",
+      "side": 1,
+      "message": "Added a test on the new patchset",
+      "parentUuid": "98a0ea68_a6ca2dba",
+      "revId": "b3b092c4c385a948ab116cd8b3ba7a9ae8e46c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
