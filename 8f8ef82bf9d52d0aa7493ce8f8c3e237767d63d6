@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a486a8f0_0afa72ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-30T08:04:10Z",
+      "side": 1,
+      "message": "Is this working towards some larger effort? Is there a tracking bug / should there be one?",
+      "revId": "8f8ef82bf9d52d0aa7493ce8f8c3e237767d63d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e54c0f5e_06fdd38c",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-30T08:04:10Z",
+      "side": 1,
+      "message": "This feels like an unexpected spot for the globals. Why not the usual pattern of putting them on the isolate with accessors?",
+      "revId": "8f8ef82bf9d52d0aa7493ce8f8c3e237767d63d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d910811a_5b072da9",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3667,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-30T08:04:10Z",
+      "side": 1,
+      "message": "nit: no need to use v8::internal here.",
+      "revId": "8f8ef82bf9d52d0aa7493ce8f8c3e237767d63d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "002a1b5d_a4a31c05",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-30T08:04:10Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem like the right section.",
+      "revId": "8f8ef82bf9d52d0aa7493ce8f8c3e237767d63d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b282ea5c_456b9b59",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-30T08:04:10Z",
+      "side": 1,
+      "message": "These kinds of flags are usually called --trace-turbo-X. Also please extend the description a bit, what\u0027s a \u0027stack access move\u0027?",
+      "revId": "8f8ef82bf9d52d0aa7493ce8f8c3e237767d63d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
