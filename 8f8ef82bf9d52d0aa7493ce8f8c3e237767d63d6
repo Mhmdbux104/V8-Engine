@@ -107,6 +107,24 @@
       "revId": "8f8ef82bf9d52d0aa7493ce8f8c3e237767d63d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0219af9f_cfdeba9d",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-06-30T10:34:12Z",
+      "side": 1,
+      "message": "Here would also be a good place to document that this is x64 only.",
+      "parentUuid": "b282ea5c_456b9b59",
+      "revId": "8f8ef82bf9d52d0aa7493ce8f8c3e237767d63d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
