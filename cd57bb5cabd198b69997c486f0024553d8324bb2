@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "a1062d25_e9e2333f",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2326,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-30T13:40:56Z",
+      "side": 1,
+      "message": "What I meant by \u0027more complicated\u0027 is the adjustment of all other callsites that pass the (now unnecessary) \u0027false\u0027 arg. It dirties the diff with a bunch of things not related to the main change.\n\nAnyways, I made the change here, also removed ProcessConstructArguments which was the same pattern.",
+      "parentUuid": "a482538b_b5a57e72",
+      "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c37ec17c_a9a4ed46",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 5
