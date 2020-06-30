@@ -7,12 +7,12 @@
 // const kChunkWidth = 10;
 
 class State {
-  constructor() {
+  constructor(idMapPanel = 'map-panel', idStatPanel = '#stats', idTimelinePanel = 'timeline-panel') {
     this._nofChunks = 400;
     this._map = undefined;
     this._timeline = undefined;
     this._chunks = undefined;
-    this._view = new View(this);
+    this._view = new View(this, idMapPanel, idStatPanel, idTimelinePanel);
     this._navigation = new Navigation(this, this.view);
   }
   get timeline() {
@@ -63,9 +63,12 @@ class State {
 
 // =========================================================================
 // DOM Helper
+
 function $(id) {
   return document.getElementById(id)
 }
+
+
 
 function removeAllChildren(node) {
   while (node.lastChild) {
@@ -192,13 +195,17 @@ class Navigation {
 }
 
 class View {
-  constructor(state) {
+  constructor(state, idMapPanel, idStatPanel, idTimelinePanel) {
+    this.idMapPanel_ = idMapPanel;
+    this.idStatPanel_ = idStatPanel;
+    this.idTimelinePanel_ = idTimelinePanel;
+
     this.state = state;
     setInterval(this.updateOverviewWindow, 50);
     this.backgroundCanvas = document.createElement('canvas');
     this.transitionView =
-        new TransitionView(state, $('map-panel').transitionViewSelect);
-    this.statsView = new StatsView(state, $('#stats'));
+        new TransitionView(state, $(this.idMapPanel_).transitionViewSelect);
+    this.statsView = new StatsView(state, $(this.idStatPanel_));
     this.isLocked = false;
   }
   get chunks() {
@@ -222,12 +229,12 @@ class View {
       details += '\nSource location: ' + this.map.filePosition;
       details += '\n' + this.map.description;
     }
-    $('map-panel').mapDetailsSelect.innerText = details;
+    $(this.idMapPanel_).mapDetailsSelect.innerText = details;
     this.transitionView.showMap(this.map);
   }
 
   updateTimeline() {
-    let chunksNode = $('timeline-panel').timelineChunksSelect;
+    let chunksNode = $(this.idTimelinePanel_).timelineChunksSelect;
     removeAllChildren(chunksNode);
     let chunks = this.chunks;
     let max = chunks.max(each => each.size());
@@ -348,11 +355,9 @@ class View {
 
   updateOverviewWindow() {
     let indicator = $('timeline-panel').timelineOverviewIndicatorSelect;
-    let totalIndicatorWidth =
-        $('timeline-panel').timelineOverviewSelect.offsetWidth;
+    let totalIndicatorWidth = $('timeline-panel').timelineOverviewSelect.offsetWidth;
     let div = $('timeline-panel').timelineSelect;
-    let timelineTotalWidth =
-        $('timeline-panel').timelineCanvasSelect.offsetWidth;
+    let timelineTotalWidth = $('timeline-panel').timelineCanvasSelect.offsetWidth;
     let factor = $('timeline-panel').timelineOverviewSelect.offsetWidth /
         timelineTotalWidth;
     let width = div.offsetWidth * factor;
@@ -385,12 +390,12 @@ class View {
     ctx.closePath();
     ctx.fill();
     let imageData = canvas.toDataURL('image/webp', 0.2);
-    $('timeline-panel').timelineOverviewSelect.style.backgroundImage =
+    $(this.idTimelinePanel_).timelineOverviewSelect.style.backgroundImage =
         'url(' + imageData + ')';
   }
 
   redraw() {
-    let canvas = $('timeline-panel').timelineCanvasSelect;
+    let canvas = $(this.idTimelinePanel_).timelineCanvasSelect;
     canvas.width = (this.chunks.length + 1) * kChunkWidth;
     canvas.height = kChunkHeight;
     let ctx = canvas.getContext('2d');
@@ -763,6 +768,7 @@ function transitionTypeToColor(type) {
   }
   return 'black';
 }
+
 
 //  ======================= histogram ==========
 Object.defineProperty(Edge.prototype, 'getColor', { value:function() {
