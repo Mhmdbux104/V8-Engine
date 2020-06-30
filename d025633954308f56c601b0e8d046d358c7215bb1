@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "ca6b51b4_ce1adfe7",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-30T09:00:19Z",
+      "side": 1,
+      "message": "We need \n(kind() \u003d\u003d kOptRef \u0026\u0026 (!heap_type().is_generic() || heap() \u003d\u003d kI31))\nunless we do not want to distinguish between nullable and non-nullable i31ref.",
+      "revId": "d025633954308f56c601b0e8d046d358c7215bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "068b3604_188259df",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 1
