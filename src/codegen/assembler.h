@@ -78,10 +78,17 @@ class JumpOptimizationInfo {
  public:
   bool is_collecting() const { return stage_ == kCollection; }
   bool is_optimizing() const { return stage_ == kOptimization; }
+  bool is_relaxing() const { return stage_ == kRelaxation; }
   void set_optimizing() { stage_ = kOptimization; }
+  void set_relaxing() { stage_ = kRelaxation; }
 
   bool is_optimizable() const { return optimizable_; }
   void set_optimizable() { optimizable_ = true; }
+
+  uint32_t optimizable_farjmp_num() { return optimizable_farjmp_num_; }
+  void set_optimizable_farjmp_num(uint32_t optimizable_farjmp_num) {
+    optimizable_farjmp_num_ = optimizable_farjmp_num;
+  }
 
   // Used to verify the instruction sequence is always the same in two stages.
   size_t hash_code() const { return hash_code_; }
@@ -90,10 +97,11 @@ class JumpOptimizationInfo {
   std::vector<uint32_t>& farjmp_bitmap() { return farjmp_bitmap_; }
 
  private:
-  enum { kCollection, kOptimization } stage_ = kCollection;
+  enum { kCollection, kOptimization, kRelaxation } stage_ = kCollection;
   bool optimizable_ = false;
   std::vector<uint32_t> farjmp_bitmap_;
   size_t hash_code_ = 0u;
+  uint32_t optimizable_farjmp_num_ = 0;
 };
 
 class HeapObjectRequest {
