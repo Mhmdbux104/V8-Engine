@@ -70,6 +70,24 @@
       "revId": "b3b092c4c385a948ab116cd8b3ba7a9ae8e46c50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98a0ea68_a6ca2dba",
+        "filename": "test/cctest/test-concurrent-prototype.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-06-30T15:02:45Z",
+      "side": 1,
+      "message": "I wasn\u0027t thinking of anything fancy. Just walk the prototype chain up to some level and change the prototype there to something else. Perhaps repeat a few times.",
+      "parentUuid": "c82ee4e2_42ac5e19",
+      "revId": "b3b092c4c385a948ab116cd8b3ba7a9ae8e46c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
