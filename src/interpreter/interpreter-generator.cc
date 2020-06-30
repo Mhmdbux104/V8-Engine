@@ -1338,7 +1338,8 @@ class InterpreterJSCallAssembler : public InterpreterAssembler {
     TNode<Context> context = GetContext();
 
     // Collect the {function} feedback.
-    CollectCallFeedback(function, context, maybe_feedback_vector, slot_id);
+    CollectCallFeedbackAndIncrementCount(function, context,
+                                         maybe_feedback_vector, slot_id);
 
     // Call the function and dispatch to the next handler.
     CallJSAndDispatch(function, context, args, receiver_mode);
@@ -1371,7 +1372,8 @@ class InterpreterJSCallAssembler : public InterpreterAssembler {
     TNode<Context> context = GetContext();
 
     // Collect the {function} feedback.
-    CollectCallFeedback(function, context, maybe_feedback_vector, slot_id);
+    CollectCallFeedbackAndIncrementCount(function, context,
+                                         maybe_feedback_vector, slot_id);
 
     switch (kReceiverAndArgOperandCount) {
       case 0:

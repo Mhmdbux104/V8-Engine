@@ -7,6 +7,14 @@ namespace ic {
 // --- The public interface (forwards to the actual implementation).
 
 @export
+macro CollectCallFeedbackAndIncrementCount(
+    maybeTarget: JSAny, context: Context,
+    maybeFeedbackVector: Undefined|FeedbackVector, slotId: uintptr): void {
+  callable::CollectCallFeedbackAndIncrementCount(
+      maybeTarget, context, maybeFeedbackVector, slotId);
+}
+
+@export
 macro CollectCallFeedback(
     maybeTarget: JSAny, context: Context,
     maybeFeedbackVector: Undefined|FeedbackVector, slotId: uintptr): void {
@@ -20,6 +28,17 @@ macro CollectInstanceOfFeedback(
     maybeFeedbackVector: Undefined|FeedbackVector, slotId: uintptr): void {
   callable::CollectInstanceOfFeedback(
       maybeTarget, context, maybeFeedbackVector, slotId);
+}
+
+@export
+macro CollectConstructFeedbackAndIncrementCount(implicit context: Context)(
+    target: JSAny, newTarget: JSAny,
+    maybeFeedbackVector: Undefined|FeedbackVector,
+    slotId: uintptr): never labels ConstructGeneric,
+    ConstructArray(AllocationSite) {
+  callable::CollectConstructFeedbackAndIncrementCount(
+      target, newTarget, maybeFeedbackVector, slotId)
+      otherwise ConstructGeneric, ConstructArray;
 }
 
 @export
