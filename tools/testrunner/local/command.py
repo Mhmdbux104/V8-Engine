@@ -7,6 +7,7 @@ from __future__ import print_function
 
 from contextlib import contextmanager
 import os
+import psutil
 import re
 import signal
 import subprocess
@@ -206,6 +207,8 @@ class PosixCommand(BaseCommand):
       raise e
 
   def _kill_process(self, process):
+    for child in psutil.Process(process.pid).children(recursive=True):
+      child.kill()
     process.kill()
 
 
