@@ -25,8 +25,10 @@ struct shmem_data {
 struct shmem_data* shmem;
 
 uint32_t *__edges_start, *__edges_stop;
+uint32_t on_edges_counter;
 void __sanitizer_cov_reset_edgeguards() {
   uint32_t N = 0;
+  on_edges_counter = 0;
   for (uint32_t* x = __edges_start; x < __edges_stop && N < MAX_EDGES; x++)
     *x = ++N;
 }
@@ -62,6 +64,11 @@ extern "C" void __sanitizer_cov_trace_pc_guard_init(uint32_t* start,
          shm_key, shmem->num_edges);
 }
 
+
+uint32_t sanitizer_cov_on_edgeguards() {
+  return on_edges_counter;
+}
+
 extern "C" void __sanitizer_cov_trace_pc_guard(uint32_t* guard) {
   // There's a small race condition here: if this function executes in two
   // threads for the same edge at the same time, the first thread might disable
@@ -69,6 +76,37 @@ extern "C" void __sanitizer_cov_trace_pc_guard(uint32_t* guard) {
   // the guard value (and thus the index). However, our instrumentation ignores
   // the first edge (see libcoverage.c) and so the race is unproblematic.
   uint32_t index = *guard;
-  shmem->edges[index / 8] |= 1 << (index % 8);
+  unsigned char &byte = shmem->edges[index / 8];
+  unsigned char new_byte = byte | 1 << (index % 8);
+  on_edges_counter += (new_byte != byte);
+  byte = new_byte;
   *guard = 0;
+}
+
+uint32_t builtins_start;
+uint32_t builtins_edge_count;
+void cov_init_builtins_edges(uint32_t num_edges) {
+  if (num_edges + shmem->num_edges > MAX_EDGES) {
+    printf("[COV] Error: Insufficient amount"\
+            "of edges left for builtins coverage.\n");
+    exit(-1);
+  }
+  builtins_edge_count = num_edges;
+  builtins_start = 1 + shmem->num_edges;
+  shmem->num_edges += builtins_edge_count;
+  printf("[COV] Additional %d edges for builtins initialized.\n", num_edges);
+}
+
+void cov_update_builtins_edges(const std::vector<bool> &cov_map) {
+  if (cov_map.size() != builtins_edge_count) {
+    printf("[COV] Error: Size of builtins cov map changed.\n");
+    exit(-1);
+  }
+  for (uint32_t i = 0; i < cov_map.size(); ++i) {
+    if (cov_map[i]) {
+      //TODO(ralbovsky): Can be optimized for fewer divisions
+      shmem->edges[(i + builtins_start) / 8] |=
+        (1 << ((i + builtins_start) % 8));
+    }
+  }
 }
