@@ -200,13 +200,15 @@ class PosixCommand(BaseCommand):
         stderr=subprocess.PIPE,
         env=self._get_env(),
         shell=True,
+        # make the new shell create its own process group, for easier killing.
+        preexec_fn=os.setsid,
       )
     except Exception as e:
       sys.stderr.write('Error executing: %s\n' % self)
       raise e
 
   def _kill_process(self, process):
-    process.kill()
+    os.killpg(process.pid, signal.SIGKILL)
 
 
 def taskkill_windows(process, verbose=False, force=True):
