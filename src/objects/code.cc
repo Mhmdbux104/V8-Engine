@@ -841,7 +841,7 @@ void BytecodeArray::MakeOlder() {
   DCHECK_LE(RoundDown(age_addr, kTaggedSize) + kTaggedSize, address() + Size());
   Age age = bytecode_age();
   if (age < kLastBytecodeAge) {
-    base::AsAtomic8::Release_CompareAndSwap(reinterpret_cast<byte*>(age_addr),
+    base::AsAtomic8::Relaxed_CompareAndSwap(reinterpret_cast<byte*>(age_addr),
                                             age, age + 1);
   }
 
