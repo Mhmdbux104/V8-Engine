@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56499b51_f9e6eea7",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-30T06:53:30Z",
+      "side": 1,
+      "message": "In the spec, struct.new does not exist anymore. I assumed we would need to replace it with struct.new_with_rtt. Do we want to have both?",
+      "revId": "df2caa69f2f5a9aebd1d05c259c75f9dd8da81c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b91f39fc_0f174722",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3339,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-30T06:53:30Z",
+      "side": 1,
+      "message": "nit: Use heap() instead of heap_type().type().",
+      "revId": "df2caa69f2f5a9aebd1d05c259c75f9dd8da81c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd257068_853dd9d9",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3348,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-06-30T06:53:30Z",
+      "side": 1,
+      "message": "This might be a rebasing issue, but use ValueType::Ref(imm.index, kNonNullable).",
+      "revId": "df2caa69f2f5a9aebd1d05c259c75f9dd8da81c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
