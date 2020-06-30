@@ -206,7 +206,12 @@ class PosixCommand(BaseCommand):
       raise e
 
   def _kill_process(self, process):
-    process.kill()
+    process_pgid = os.getpgid(process.pid)
+    my_pgid = os.getpgid(0);
+    if process_pgid != my_pgid:
+      os.killpg(os.getpgid(process.pid), signal.SIGKILL)
+    else:
+      process.kill()
 
 
 def taskkill_windows(process, verbose=False, force=True):
