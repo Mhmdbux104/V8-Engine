@@ -1102,7 +1102,6 @@ void JSGenericLowering::LowerJSLoadMessage(Node* node) {
   UNREACHABLE();  // Eliminated in typed lowering.
 }
 
-
 void JSGenericLowering::LowerJSStoreMessage(Node* node) {
   UNREACHABLE();  // Eliminated in typed lowering.
 }
