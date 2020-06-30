@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "319c0fa3_50533e02",
+        "filename": "tools/callstats.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-06-30T09:23:22Z",
+      "side": 1,
+      "message": "do we need to lookup prototype? can this be \u0027of\u0027?",
+      "range": {
+        "startLine": 1209,
+        "startChar": 25,
+        "endLine": 1209,
+        "endChar": 27
+      },
+      "revId": "09bf2964450b9ec8a432607fc12f0934cd307233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a09fb33a_dbfd8b8c",
+        "filename": "tools/callstats.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-06-30T09:23:22Z",
+      "side": 1,
+      "message": "do we need to lookup prototype? can this be \u0027of\u0027?",
+      "range": {
+        "startLine": 1220,
+        "startChar": 31,
+        "endLine": 1220,
+        "endChar": 33
+      },
+      "revId": "09bf2964450b9ec8a432607fc12f0934cd307233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
