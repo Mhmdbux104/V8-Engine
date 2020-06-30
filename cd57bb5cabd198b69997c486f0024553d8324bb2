@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "71ae3cdc_8bf9e64b",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-30T10:30:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df403a99_656ff298",
+      "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0f6465c_1ba84988",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "3f68b711_9f7000d2",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2326,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-30T10:30:46Z",
+      "side": 1,
+      "message": "Note that the method now called `NewCall` is just a rename from what used to be `ProcessCallArguments` (which seemed like a weird name since all it does is create the node).\n\nWhy not `NewCall`? There\u0027s similar methods like NewIfTrue, NewIfFalse, ...: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/bytecode-graph-builder.cc;l\u003d127;drc\u003d5d417c0d49b4d0ec75915e229f2ab4d7d2690688?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F\n\nIf you prefer I can do what you suggested in a follow-up, would prefer not to make this CL more complicated with an unrelated change though.",
+      "parentUuid": "f0f6465c_1ba84988",
+      "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c37ec17c_a9a4ed46",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 5
@@ -47,6 +83,30 @@
       "writtenOn": "2020-06-26T09:30:11Z",
       "side": 1,
       "message": "nit: I wonder if it would be better to call this just ReceiverAs(), since the Argument accessors below also dropped the \"Input\" and it generally doesn\u0027t add much information. On the other hand, there are already plenty of methods here called ...Input(). Don\u0027t know.",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 26
+      },
+      "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e0e69d7_09d5f7ea",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-30T10:30:46Z",
+      "side": 1,
+      "message": "You\u0027re right it\u0027s not totally consistent atm.. I\u0027m not sure whether the graph assembler subclass should provide these methods at all. It\u0027s probably better to avoid duplication and just use JSCallNode directly at use sites. \n\nAgain, don\u0027t want to do too much in this CL though, perhaps clean this up once all Call and Construct nodes are done. Wdyt?",
+      "parentUuid": "c37ec17c_a9a4ed46",
       "range": {
         "startLine": 77,
         "startChar": 11,
@@ -225,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "91843569_0c28ce61",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-30T10:30:46Z",
+      "side": 1,
+      "message": "I kinda like the verbose-ness of the UncheckedCast. We shouldn\u0027t have to do it often, and an ugly conversion helps. \n\nRe the raw Node*: let\u0027s address this in a follow-up to avoid complications here. If Maya agrees I\u0027ll do the refactor I suggested above.",
+      "parentUuid": "99409782_9b01fc63",
+      "range": {
+        "startLine": 949,
+        "startChar": 57,
+        "endLine": 949,
+        "endChar": 62
+      },
+      "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b665b4d_1636cefa",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 5
@@ -236,6 +320,24 @@
       "writtenOn": "2020-06-26T09:30:11Z",
       "side": 1,
       "message": "Since you\u0027re already rewriting this code, how about using a SmallVector? It should be more efficient and more readable at the same time.",
+      "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e28cc88d_b7e89d6b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2647,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-30T10:30:46Z",
+      "side": 1,
+      "message": "Since SmallVector doesn\u0027t have zone allocation, I\u0027d expect the non-static-allocation case to be significantly slower than the current `NewArray` impl. That\u0027s why I hesitate to do this in this CL. Also I don\u0027t think the NewArray call is that bad from a readability perspective, is it?",
+      "parentUuid": "1b665b4d_1636cefa",
       "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -259,6 +361,24 @@
     },
     {
       "key": {
+        "uuid": "56e934ae_db8b71b7",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3408,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-30T10:30:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3156a75a_04bf4859",
+      "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8931636_432681b9",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 5
@@ -276,6 +396,24 @@
     },
     {
       "key": {
+        "uuid": "4d5e83d3_af8a223e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5664,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-30T10:30:46Z",
+      "side": 1,
+      "message": "I went ahead and did this here since it was a fairly small change. RelyOnMapsPreferStability will have to be updated in the future.",
+      "parentUuid": "f8931636_432681b9",
+      "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bc874cd_7366ce2c",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 5
@@ -287,6 +425,24 @@
       "writtenOn": "2020-06-29T18:38:01Z",
       "side": 1,
       "message": "Shouldn\u0027t this be using the new methods as well? Same in other code below.",
+      "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cbc96fe_ba60b8fa",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6721,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-30T10:30:46Z",
+      "side": 1,
+      "message": "I didn\u0027t fully update the codebase just because of the overwhelming quantity. Places that are not updated (like here) are only readability-affected, but should not be incorrect e.g. due to wrong ValueInputCount usage.",
+      "parentUuid": "5bc874cd_7366ce2c",
       "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -313,6 +469,30 @@
       "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a5edabc_26a388ec",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-06-30T10:30:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd8e881f_e23d424b",
+      "range": {
+        "startLine": 1271,
+        "startChar": 11,
+        "endLine": 1271,
+        "endChar": 42
+      },
+      "revId": "cd57bb5cabd198b69997c486f0024553d8324bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
