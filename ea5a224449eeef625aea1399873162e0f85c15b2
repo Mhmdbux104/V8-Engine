@@ -50,6 +50,23 @@
       "revId": "ea5a224449eeef625aea1399873162e0f85c15b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bdf6142_22497478",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 3714,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T14:31:52Z",
+      "side": 1,
+      "message": "Just noticed this. If we do make an exception, let\u0027s document it here.",
+      "revId": "ea5a224449eeef625aea1399873162e0f85c15b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
