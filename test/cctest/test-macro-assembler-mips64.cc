@@ -694,7 +694,7 @@ TEST(Cvt_s_uw_Trunc_uw_s) {
       __ mthc1(zero_reg, f2);
       __ Trunc_uw_s(f2, f0, f1);
     };
-    CHECK_EQ(static_cast<float>(input), run_Cvt<uint64_t>(input, fn));
+    CHECK_EQ(static_cast<float>(input), run_Cvt<uint32_t>(input, fn));
   }
 }
 

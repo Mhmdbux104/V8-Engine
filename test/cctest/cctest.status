@@ -320,17 +320,20 @@
 }],  # 'arch == mips64'
 ##############################################################################
 ['arch == mips64el or arch == mips64', {
-  # BUG(v8:3154).
-  'test-heap/ReleaseOverReservedPages': [PASS, FAIL],
+  # Loongson: fused multiply-accumulate.
+  'test-assembler-mips64/madd_msub_d': [SKIP],
+  'test-assembler-mips64/madd_msub_s': [SKIP],
+  'test-run-machops/RunFloat64MulAndFloat64Add2': [SKIP],
 
-  # TODO(mips-team): Improve code-size on large RegExp's.
-  'test-heap/TestSizeOfRegExpCode':  [SKIP],
+  # Loongson: wrong std::numeric_limits<float/double>::quiet_NaN.
+  'test-macro-assembler-mips64/macro_float_minmax_f32': [SKIP],
+  'test-macro-assembler-mips64/macro_float_minmax_f64': [SKIP],
 
-  # BUG(1075): Unresolved crashes on MIPS also.
-  'test-serialize/StartupSerializerOnce': [SKIP],
-  'test-serialize/StartupSerializerTwice': [SKIP],
-  'test-serialize/StartupSerializerOnceRunScript': [SKIP],
-  'test-serialize/StartupSerializerTwiceRunScript': [SKIP],
+  # Loongson: 32-bit load.
+  'test-run-wasm/RunWasmTurbofan_I32Binop_RemU': [SKIP],
+  'test-run-wasm/RunWasmTurbofan_I32Binop_DivU': [SKIP],
+  'test-run-wasm/RunWasmLiftoff_I32Binop_RemU': [SKIP],
+  'test-run-wasm/RunWasmLiftoff_I32Binop_DivU': [SKIP],
 }],  # 'arch == mips64el or arch == mips64'
 
 ##############################################################################

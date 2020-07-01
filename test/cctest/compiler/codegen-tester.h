@@ -291,11 +291,11 @@ class Int64BinopTester : public BinopTester<int64_t, USE_RETURN_REGISTER> {
 
 // A helper class for testing code sequences that take two uint parameters and
 // return an uint value.
-class Uint32BinopTester : public BinopTester<uint32_t, USE_RETURN_REGISTER> {
+class Uint32BinopTester : public BinopTester<int32_t, USE_RETURN_REGISTER> {
  public:
   explicit Uint32BinopTester(RawMachineAssemblerTester<int32_t>* tester)
-      : BinopTester<uint32_t, USE_RETURN_REGISTER>(tester,
-                                                   MachineType::Uint32()) {}
+      : BinopTester<int32_t, USE_RETURN_REGISTER>(tester,
+                                                  MachineType::Int32()) {}
 
   uint32_t call(uint32_t a0, uint32_t a1) {
     p0 = a0;
@@ -303,7 +303,6 @@ class Uint32BinopTester : public BinopTester<uint32_t, USE_RETURN_REGISTER> {
     return static_cast<uint32_t>(T->Call());
   }
 };
-
 
 // A helper class for testing code sequences that take two float parameters and
 // return a float value.
