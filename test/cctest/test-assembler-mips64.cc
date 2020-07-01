@@ -1311,7 +1311,7 @@ TEST(MIPS14) {
   CHECK_EQ(0, GET_FPU_ERR(t.type##_err2_out)); \
   CHECK(GET_FPU_ERR(t.type##_err3_out) & kFCSRInvalidOpFlagMask); \
   CHECK(GET_FPU_ERR(t.type##_err4_out) & kFCSRInvalidOpFlagMask); \
-  if (CHECK_NAN2008(t.type##_isNaN2008) && kArchVariant == kMips64r6) { \
+  if (CHECK_NAN2008(t.type##_isNaN2008)) { \
     CHECK_EQ(static_cast<int32_t>(0), t.type##_invalid_result);\
   } else { \
     CHECK_EQ(static_cast<int32_t>(kFPUInvalidResult), t.type##_invalid_result);\
@@ -2089,7 +2089,7 @@ TEST(trunc_l) {
     double outputsNaN2008[kTableLength] = {
         2.0, 2.0, 2.0, 3.0, 3.0, 3.0,
         -2.0, -2.0, -2.0, -3.0, -3.0, -3.0,
-        2147483648.0, dFPU64InvalidResult,
+        2147483648.0, 0,
         dFPU64InvalidResult};
 
     __ cfc1(t1, FCSR);
@@ -2111,8 +2111,7 @@ TEST(trunc_l) {
       test.a = inputs_D[i];
       test.b = inputs_S[i];
       f.Call(&test, 0, 0, 0, 0);
-      if ((test.isNaN2008 & kFCSRNaN2008FlagMask) &&
-              kArchVariant == kMips64r6) {
+      if (test.isNaN2008 & kFCSRNaN2008FlagMask) {
         CHECK_EQ(test.c, outputsNaN2008[i]);
       } else {
         CHECK_EQ(test.c, outputs[i]);
@@ -2441,7 +2440,7 @@ TEST(trunc_w) {
     test.a = inputs_D[i];
     test.b = inputs_S[i];
     f.Call(&test, 0, 0, 0, 0);
-    if ((test.isNaN2008 & kFCSRNaN2008FlagMask) && kArchVariant == kMips64r6) {
+    if (test.isNaN2008 & kFCSRNaN2008FlagMask) {
       CHECK_EQ(test.c, outputsNaN2008[i]);
     } else {
       CHECK_EQ(test.c, outputs[i]);
@@ -2509,7 +2508,7 @@ TEST(round_w) {
     test.a = inputs_D[i];
     test.b = inputs_S[i];
     f.Call(&test, 0, 0, 0, 0);
-    if ((test.isNaN2008 & kFCSRNaN2008FlagMask) && kArchVariant == kMips64r6) {
+    if (test.isNaN2008 & kFCSRNaN2008FlagMask) {
       CHECK_EQ(test.c, outputsNaN2008[i]);
     } else {
       CHECK_EQ(test.c, outputs[i]);
@@ -2578,8 +2577,7 @@ TEST(round_l) {
       test.a = inputs_D[i];
       test.b = inputs_S[i];
       f.Call(&test, 0, 0, 0, 0);
-      if ((test.isNaN2008 & kFCSRNaN2008FlagMask) &&
-              kArchVariant == kMips64r6) {
+      if (test.isNaN2008 & kFCSRNaN2008FlagMask) {
         CHECK_EQ(test.c, outputsNaN2008[i]);
       } else {
         CHECK_EQ(test.c, outputs[i]);
@@ -2974,7 +2972,7 @@ TEST(floor_w) {
     test.a = inputs_D[i];
     test.b = inputs_S[i];
     f.Call(&test, 0, 0, 0, 0);
-    if ((test.isNaN2008 & kFCSRNaN2008FlagMask) && kArchVariant == kMips64r6) {
+    if (test.isNaN2008 & kFCSRNaN2008FlagMask) {
       CHECK_EQ(test.c, outputsNaN2008[i]);
     } else {
       CHECK_EQ(test.c, outputs[i]);
@@ -3043,8 +3041,7 @@ TEST(floor_l) {
       test.a = inputs_D[i];
       test.b = inputs_S[i];
       f.Call(&test, 0, 0, 0, 0);
-      if ((test.isNaN2008 & kFCSRNaN2008FlagMask) &&
-              kArchVariant == kMips64r6) {
+      if (test.isNaN2008 & kFCSRNaN2008FlagMask) {
         CHECK_EQ(test.c, outputsNaN2008[i]);
       } else {
         CHECK_EQ(test.c, outputs[i]);
@@ -3113,7 +3110,7 @@ TEST(ceil_w) {
     test.a = inputs_D[i];
     test.b = inputs_S[i];
     f.Call(&test, 0, 0, 0, 0);
-    if ((test.isNaN2008 & kFCSRNaN2008FlagMask) && kArchVariant == kMips64r6) {
+    if (test.isNaN2008 & kFCSRNaN2008FlagMask) {
       CHECK_EQ(test.c, outputsNaN2008[i]);
     } else {
       CHECK_EQ(test.c, outputs[i]);
@@ -3182,8 +3179,7 @@ TEST(ceil_l) {
       test.a = inputs_D[i];
       test.b = inputs_S[i];
       f.Call(&test, 0, 0, 0, 0);
-      if ((test.isNaN2008 & kFCSRNaN2008FlagMask) &&
-              kArchVariant == kMips64r6) {
+      if (test.isNaN2008 & kFCSRNaN2008FlagMask) {
         CHECK_EQ(test.c, outputsNaN2008[i]);
       } else {
         CHECK_EQ(test.c, outputs[i]);
