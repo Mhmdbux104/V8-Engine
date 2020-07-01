@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "35d7dcad_ce2a4a90",
+        "filename": "src/inspector/string-util.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2020-07-01T15:02:29Z",
+      "side": 1,
+      "message": "Not by me -- this is clang-formant, and it seems to be pretty persistent about this one :-)",
+      "parentUuid": "7e808381_53f3dce0",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "8d21e788dd24f645446bce2187ce02119280b466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74b28665_bd2bb286",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "778cc8cb_93a1e313",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2020-07-01T15:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74b28665_bd2bb286",
+      "range": {
+        "startLine": 1556,
+        "startChar": 59,
+        "endLine": 1556,
+        "endChar": 69
+      },
+      "revId": "8d21e788dd24f645446bce2187ce02119280b466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c400ea7_2f754c63",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "8d21e788dd24f645446bce2187ce02119280b466",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cae589e8_a7a0cf72",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2020-07-01T15:02:29Z",
+      "side": 1,
+      "message": "Yes -- we don\u0027t want to maintain direct conversions between value and protocol types, because we mostly don\u0027t need now, when protocol types are read directly from binary, so we serialize protocol type to binary, then re-parse it as Value.\nI can hide it under the hood of the inspector_protocol, if you like, but I think exposing this to the client code is useful to indicate this is somewhat of an exception and should ideally not spread beyond the existing code.\nHaving to convert between a Value-like type and a strong generated type is uncommon, as can be seen from this patch (there\u0027s one more place like this in the chromium code), and one day I hope to be able to get rid of inspector_protocol supplies Value altogether, by migrating to embedder-specific types.",
+      "parentUuid": "9c400ea7_2f754c63",
+      "range": {
+        "startLine": 1729,
+        "startChar": 0,
+        "endLine": 1732,
+        "endChar": 80
+      },
+      "revId": "8d21e788dd24f645446bce2187ce02119280b466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
