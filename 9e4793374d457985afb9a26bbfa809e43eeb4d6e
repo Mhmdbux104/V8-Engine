@@ -261,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "bdbc878a_50420ffb",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-01T07:45:48Z",
+      "side": 1,
+      "message": "I was comparing not against using #ifdef but against using the V8_ENABLE_UNCONDITIONAL_WRITE_BARRIERS_BOOL macro as condition. Anyways, the CL is fine.",
+      "parentUuid": "5d5b80b3_13cc538b",
+      "range": {
+        "startLine": 411,
+        "startChar": 6,
+        "endLine": 411,
+        "endChar": 46
+      },
+      "revId": "9e4793374d457985afb9a26bbfa809e43eeb4d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2a96c20_fa414697",
         "filename": "src/objects/object-macros.h",
         "patchSetId": 1
