@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a60409a_4dab2ca2",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1892,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-01T08:56:01Z",
+      "side": 1,
+      "message": "Please check for division by zero here, I am surprised this was not caught by any test.",
+      "revId": "aadf567c9e62de8cdaf024c85452ba8a051517cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52895ff8_6c7b3b9f",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1903,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-01T08:56:01Z",
+      "side": 1,
+      "message": "This exit path also contributes to the value of {scale_factor}, so should it also be scaled?",
+      "revId": "aadf567c9e62de8cdaf024c85452ba8a051517cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce05e707_9566b0d0",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1994,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-01T08:56:01Z",
+      "side": 1,
+      "message": "nit: we already have the successor block, this line can be removed.",
+      "revId": "aadf567c9e62de8cdaf024c85452ba8a051517cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb3dc828_839a35ac",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5716,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-01T08:56:01Z",
+      "side": 1,
+      "message": "nit: can we rename this to {late_spill_tracker} or similar?",
+      "range": {
+        "startLine": 5716,
+        "startChar": 56,
+        "endLine": 5716,
+        "endChar": 63
+      },
+      "revId": "aadf567c9e62de8cdaf024c85452ba8a051517cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
