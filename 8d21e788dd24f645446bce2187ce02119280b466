@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e808381_53f3dce0",
+        "filename": "src/inspector/string-util.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-07-01T10:33:21Z",
+      "side": 1,
+      "message": "stray edit?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "8d21e788dd24f645446bce2187ce02119280b466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74b28665_bd2bb286",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-07-01T10:33:21Z",
+      "side": 1,
+      "message": "Checking against Language::WebAssembly would be easier to understand.",
+      "range": {
+        "startLine": 1556,
+        "startChar": 59,
+        "endLine": 1556,
+        "endChar": 69
+      },
+      "revId": "8d21e788dd24f645446bce2187ce02119280b466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c400ea7_2f754c63",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-07-01T10:33:21Z",
+      "side": 1,
+      "message": "I don\u0027t understand this part. Instead of calling RemoteObject::toValue, we serialize and deserialize?",
+      "range": {
+        "startLine": 1729,
+        "startChar": 0,
+        "endLine": 1732,
+        "endChar": 80
+      },
+      "revId": "8d21e788dd24f645446bce2187ce02119280b466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
