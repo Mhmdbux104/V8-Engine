@@ -2,6 +2,171 @@
   "comments": [
     {
       "key": {
+        "uuid": "5b905139_81971170",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-01T16:41:42Z",
+      "side": 1,
+      "message": "how about calling this RaisesException to match the existing name from blink or webidl.",
+      "range": {
+        "startLine": 334,
+        "startChar": 27,
+        "endLine": 334,
+        "endChar": 35
+      },
+      "revId": "ea5a224449eeef625aea1399873162e0f85c15b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9ec151c_f9219e3a",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 4841,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-01T16:41:42Z",
+      "side": 1,
+      "message": "+1 accounts for the function only, not for the C args",
+      "range": {
+        "startLine": 4841,
+        "startChar": 29,
+        "endLine": 4841,
+        "endChar": 41
+      },
+      "revId": "ea5a224449eeef625aea1399873162e0f85c15b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95fc75ff_4261523f",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 4849,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-01T16:41:42Z",
+      "side": 1,
+      "message": "\"error store\" sounds odd, we\u0027re not storing an error.",
+      "revId": "ea5a224449eeef625aea1399873162e0f85c15b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "857f303c_5ecfafab",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 4878,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-01T16:41:42Z",
+      "side": 1,
+      "message": "This and all or most other uses of TNode here are misleading. For example, the return value of the fast call is not a tagged V8 object.",
+      "revId": "ea5a224449eeef625aea1399873162e0f85c15b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4a01f6b_813e16f6",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 4883,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-01T16:41:42Z",
+      "side": 1,
+      "message": "Similarly here.",
+      "revId": "ea5a224449eeef625aea1399873162e0f85c15b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62351e17_1cd9dbd9",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 4891,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-01T16:41:42Z",
+      "side": 1,
+      "message": "You can\u0027t make this assumption here, JSCallReducer::ReduceCallApiFunction does not guarantee it.",
+      "revId": "ea5a224449eeef625aea1399873162e0f85c15b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ab7d11b_d4cf4021",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 4906,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-01T16:41:42Z",
+      "side": 1,
+      "message": "Which case are we in here? I suspect that only one clause of the conjunction matters for us.",
+      "revId": "ea5a224449eeef625aea1399873162e0f85c15b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3192528_f6428b56",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 4915,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-01T16:41:42Z",
+      "side": 1,
+      "message": "You\u0027re not changing {node} here.",
+      "revId": "ea5a224449eeef625aea1399873162e0f85c15b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd7be337_d7c8f8b6",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 4936,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-01T16:41:42Z",
+      "side": 1,
+      "message": "It\u0027s unfortunate that we have to do this stuff manually.\nI liked the previous version where your high-level operator had two value outputs. Too bad that simplified lowering doesn\u0027t support it.",
+      "revId": "ea5a224449eeef625aea1399873162e0f85c15b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18225735_00231a3d",
         "filename": "src/compiler/graph-assembler.h",
         "patchSetId": 42
@@ -13,6 +178,29 @@
       "writtenOn": "2020-07-01T14:28:47Z",
       "side": 1,
       "message": "Note for posterity, this is done in https://crrev.com/c/2277883.",
+      "revId": "ea5a224449eeef625aea1399873162e0f85c15b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee17f719_9d94202e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-01T16:41:42Z",
+      "side": 1,
+      "message": "inputs (they may be the same node)",
+      "range": {
+        "startLine": 774,
+        "startChar": 16,
+        "endLine": 774,
+        "endChar": 21
+      },
       "revId": "ea5a224449eeef625aea1399873162e0f85c15b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -54,6 +242,23 @@
     },
     {
       "key": {
+        "uuid": "ffc3135d_a4e6e9fa",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-01T16:41:42Z",
+      "side": 1,
+      "message": "I\u0027d prefer to keep this as simplified operator.",
+      "revId": "ea5a224449eeef625aea1399873162e0f85c15b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ca8c4de_efe2047e",
         "filename": "src/compiler/operator-properties.cc",
         "patchSetId": 42
@@ -86,6 +291,46 @@
       "revId": "ea5a224449eeef625aea1399873162e0f85c15b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ff5c64a_daf943a4",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-01T16:41:42Z",
+      "side": 1,
+      "message": "see earlier comment",
+      "revId": "ea5a224449eeef625aea1399873162e0f85c15b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13dc4fd9_50ed5bba",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 1786,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-01T16:41:42Z",
+      "side": 1,
+      "message": "slow call\n\nBut I thought that would be at index 1 + c_arg_count.",
+      "range": {
+        "startLine": 1786,
+        "startChar": 29,
+        "endLine": 1786,
+        "endChar": 33
+      },
+      "revId": "ea5a224449eeef625aea1399873162e0f85c15b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
