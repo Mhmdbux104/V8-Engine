@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "823de333_8c8c35da",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3319,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-07-01T11:50:10Z",
+      "side": 1,
+      "message": "nit: did you want to handle this case here or update the comment?",
+      "range": {
+        "startLine": 3319,
+        "startChar": 28,
+        "endLine": 3319,
+        "endChar": 35
+      },
+      "revId": "507018834091a7fcbf59c8d2ab574eb5c6b96bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f37e758e_ec8f6c09",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1660,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-07-01T11:50:10Z",
+      "side": 1,
+      "message": "I know this is nitting on old code, but are we doing an unnecessary copy here?",
+      "range": {
+        "startLine": 1660,
+        "startChar": 6,
+        "endLine": 1660,
+        "endChar": 36
+      },
+      "revId": "507018834091a7fcbf59c8d2ab574eb5c6b96bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
