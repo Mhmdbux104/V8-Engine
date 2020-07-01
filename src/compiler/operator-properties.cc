@@ -16,6 +16,9 @@ namespace compiler {
 // static
 bool OperatorProperties::HasContextInput(const Operator* op) {
   IrOpcode::Value opcode = static_cast<IrOpcode::Value>(op->opcode());
+  // JSFastApiCall is still considered a JS operator, but lacks
+  // actual context input (it's obtained later from the callee).
+  if (opcode == IrOpcode::kJSFastApiCall) return false;
   return IrOpcode::IsJsOpcode(opcode);
 }
 
@@ -55,6 +58,7 @@ bool OperatorProperties::NeedsExactContext(const Operator* op) {
     case IrOpcode::kJSStackCheck:
     case IrOpcode::kJSStoreMessage:
     case IrOpcode::kJSGetIterator:
+    case IrOpcode::kJSFastApiCall:
       return false;
 
     case IrOpcode::kJSCallRuntime:

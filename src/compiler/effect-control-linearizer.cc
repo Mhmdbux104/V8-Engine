@@ -4,6 +4,7 @@
 
 #include "src/compiler/effect-control-linearizer.h"
 
+#include "include/v8-fast-api-calls.h"
 #include "src/base/bits.h"
 #include "src/codegen/code-factory.h"
 #include "src/codegen/machine-type.h"
@@ -32,7 +33,7 @@ namespace compiler {
 class EffectControlLinearizer {
  public:
   EffectControlLinearizer(JSGraph* js_graph, Schedule* schedule,
-                          Zone* temp_zone,
+                          Zone* temp_zone, JSHeapBroker* broker,
                           SourcePositionTable* source_positions,
                           NodeOriginTable* node_origins,
                           MaskArrayIndexEnable mask_array_index,
@@ -40,6 +41,7 @@ class EffectControlLinearizer {
       : js_graph_(js_graph),
         schedule_(schedule),
         temp_zone_(temp_zone),
+        broker_(broker),
         mask_array_index_(mask_array_index),
         maintain_schedule_(maintain_schedule),
         source_positions_(source_positions),
@@ -185,6 +187,7 @@ class EffectControlLinearizer {
   void LowerTransitionElementsKind(Node* node);
   Node* LowerLoadFieldByIndex(Node* node);
   Node* LowerLoadMessage(Node* node);
+  Node* LowerFastApiCall(Node* node);
   Node* LowerLoadTypedElement(Node* node);
   Node* LowerLoadDataViewElement(Node* node);
   Node* LowerLoadStackArgument(Node* node);
@@ -275,6 +278,7 @@ class EffectControlLinearizer {
   Graph* graph() const { return js_graph_->graph(); }
   Schedule* schedule() const { return schedule_; }
   Zone* temp_zone() const { return temp_zone_; }
+  JSHeapBroker* broker() const { return broker_; }
   CommonOperatorBuilder* common() const { return js_graph_->common(); }
   SimplifiedOperatorBuilder* simplified() const {
     return js_graph_->simplified();
@@ -285,6 +289,7 @@ class EffectControlLinearizer {
   JSGraph* js_graph_;
   Schedule* schedule_;
   Zone* temp_zone_;
+  JSHeapBroker* broker_;
   MaskArrayIndexEnable mask_array_index_;
   MaintainSchedule maintain_schedule_;
   RegionObservability region_observability_ = RegionObservability::kObservable;
@@ -1245,6 +1250,9 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
       break;
     case IrOpcode::kStoreMessage:
       LowerStoreMessage(node);
+      break;
+    case IrOpcode::kFastApiCall:
+      result = LowerFastApiCall(node);
       break;
     case IrOpcode::kLoadFieldByIndex:
       result = LowerLoadFieldByIndex(node);
@@ -4798,6 +4806,139 @@ void EffectControlLinearizer::LowerStoreMessage(Node* node) {
   __ StoreField(AccessBuilder::ForExternalIntPtr(), offset, object_pattern);
 }
 
+// TODO(mslekova): Avoid code duplication with simplified lowering.
+static MachineType MachineTypeFor(CTypeInfo::Type type) {
+  switch (type) {
+    case CTypeInfo::Type::kVoid:
+      return MachineType::AnyTagged();
+    case CTypeInfo::Type::kBool:
+      return MachineType::Bool();
+    case CTypeInfo::Type::kInt32:
+      return MachineType::Int32();
+    case CTypeInfo::Type::kUint32:
+      return MachineType::Uint32();
+    case CTypeInfo::Type::kInt64:
+      return MachineType::Int64();
+    case CTypeInfo::Type::kUint64:
+      return MachineType::Uint64();
+    case CTypeInfo::Type::kFloat32:
+      return MachineType::Float32();
+    case CTypeInfo::Type::kFloat64:
+      return MachineType::Float64();
+    case CTypeInfo::Type::kUnwrappedApiObject:
+      return MachineType::Pointer();
+  }
+}
+
+// TODO(mslekova): Define a node wrapper class for FastApiCall, similar to
+// `JSCallNode` in js-operator.h. Then all the complexity of accessing inputs
+// is bundled in one place
+Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
+  FastApiCallParameters const& params = FastApiCallParametersOf(node->op());
+  const CFunctionInfo* c_signature = params.signature();
+  const int c_arg_count = c_signature->ArgumentCount();
+  const int value_input_count = node->op()->ValueInputCount();
+  // +1 accounts for function, ... C args
+  // +2 accounts for context and frame state inputs
+  CHECK_EQ((c_arg_count + 1) * 2 + 2, value_input_count);
+
+  // Add the { has_error } output parameter.
+  int kAlign = 4;
+  int kSize = 4;
+  Node* has_error = __ StackSlot(kSize, kAlign);
+  // Generate the error store.
+  __ Store(StoreRepresentation(MachineRepresentation::kWord32, kNoWriteBarrier),
+           has_error, 0, jsgraph()->ZeroConstant());
+
+  // `c_arg_count + 1` accounts for { ... C args, has_error }
+  MachineSignature::Builder builder(graph()->zone(), 1, c_arg_count + 1);
+  MachineType return_type = MachineTypeFor(c_signature->ReturnInfo().GetType());
+  builder.AddReturn(return_type);
+  for (int i = 0; i < c_arg_count; ++i) {
+    MachineType machine_type =
+        MachineTypeFor(c_signature->ArgumentInfo(i).GetType());
+    builder.AddParam(machine_type);
+  }
+  builder.AddParam(MachineType::Pointer());  // has_error
+
+  CallDescriptor* call_descriptor = Linkage::GetSimplifiedCDescriptor(
+      graph()->zone(), builder.Build(), CallDescriptor::kNoFlags);
+
+  call_descriptor->SetCFunctionInfo(c_signature);
+
+  // +4 accounts for callable, has_error, effect, control
+  Node** const args = graph()->zone()->NewArray<Node*>(c_arg_count + 4);
+  // `c_arg_count + 1` accounts for { callable, ... C args }
+  for (int i = 0; i < c_arg_count + 1; ++i) {
+    args[i] = NodeProperties::GetValueInput(node, i);
+  }
+  args[c_arg_count + 1] = has_error;
+  args[c_arg_count + 2] = __ effect();
+  args[c_arg_count + 3] = __ control();
+  TNode<Object> fast_call = TNode<Object>::UncheckedCast(
+      __ CallWithVarargs(call_descriptor, c_arg_count + 4, args));
+
+  // Generate the error load.
+  TNode<Object> load =
+      TNode<Object>::UncheckedCast(__ Load(MachineType::Int32(), has_error, 0));
+
+  return __ SelectIf<Object>(TNode<Boolean>::UncheckedCast(
+                                 __ Word32Equal(load, __ Int32Constant(0))))
+      .Then([&]() { return fast_call; })
+      .Else([&]() {
+        Node* target = NodeProperties::GetValueInput(node, c_arg_count + 1);
+        HeapObjectMatcher matcher(target);
+        CHECK(matcher.HasValue() && matcher.Ref(broker()).IsJSFunction());
+        base::Optional<JSFunctionRef> function =
+            matcher.Ref(broker()).AsJSFunction();
+        CHECK(function->serialized());
+        base::Optional<SharedFunctionInfoRef> shared = function->shared();
+        CHECK(shared.has_value());
+        Node* context =
+            __ LoadField(AccessBuilder::ForJSFunctionContext(), target);
+        CHECK(!shared->HasBuiltinId());
+        const int arity = c_arg_count;
+        {
+          static const int sentinel = kDontAdaptArgumentsSentinel;
+          const int num_decl_parms = shared->internal_formal_parameter_count();
+          bool needs_arguments_adaptor_frame =
+              (num_decl_parms != arity && num_decl_parms != sentinel);
+          CHECK(!needs_arguments_adaptor_frame);
+        }
+
+        // +7 accounts for callable, context, frame state, new target, arity,
+        // effect, control
+        Node** const args = graph()->zone()->NewArray<Node*>(arity + 7);
+
+        Node* new_target = jsgraph()->UndefinedConstant();
+
+        // Patch {node} to a direct call.
+        // `arity + 1` accounts for { callable, ... args }
+        for (int i = 0; i < arity + 1; ++i) {
+          args[i] = NodeProperties::GetValueInput(node, c_arg_count + 1 + i);
+        }
+        args[arity + 1] = new_target;
+        args[arity + 2] = __ Int32Constant(arity - 1 /* receiver */);
+        args[arity + 3] = context;
+        // frame state
+        args[arity + 4] =
+            NodeProperties::GetValueInput(node, c_arg_count + 1 + arity + 2);
+        CallDescriptor::Flags flags =
+            CallDescriptor::kNeedsFrameState | CallDescriptor::kCanUseRoots;
+        CallDescriptor* call_descriptor =
+            Linkage::GetJSCallDescriptor(graph()->zone(), false, arity, flags);
+
+        args[arity + 5] = __ effect();
+        args[arity + 6] = __ control();
+
+        TNode<Object> slow_call = TNode<Object>::UncheckedCast(
+            __ CallWithVarargs(call_descriptor, arity + 7, args));
+        return slow_call;
+      })
+      .ExpectTrue()
+      .Value();
+}
+
 Node* EffectControlLinearizer::LowerLoadFieldByIndex(Node* node) {
   Node* object = node->InputAt(0);
   Node* index = node->InputAt(1);
@@ -6059,11 +6200,12 @@ Node* EffectControlLinearizer::LowerDateNow(Node* node) {
 #undef __
 
 void LinearizeEffectControl(JSGraph* graph, Schedule* schedule, Zone* temp_zone,
+                            JSHeapBroker* broker,
                             SourcePositionTable* source_positions,
                             NodeOriginTable* node_origins,
                             MaskArrayIndexEnable mask_array_index,
                             MaintainSchedule maintain_schedule) {
-  EffectControlLinearizer linearizer(graph, schedule, temp_zone,
+  EffectControlLinearizer linearizer(graph, schedule, temp_zone, broker,
                                      source_positions, node_origins,
                                      mask_array_index, maintain_schedule);
   linearizer.Run();

@@ -6,6 +6,7 @@
 
 #include <limits>
 
+#include "include/v8-fast-api-calls.h"
 #include "src/base/lazy-instance.h"
 #include "src/compiler/js-graph.h"
 #include "src/compiler/operator.h"
@@ -649,6 +650,25 @@ ForInMode ForInModeOf(Operator const* op) {
   return OpParameter<ForInMode>(op);
 }
 
+JSFastApiCallParameters const& JSFastApiCallParametersOf(const Operator* op) {
+  DCHECK_EQ(IrOpcode::kJSFastApiCall, op->opcode());
+  return OpParameter<JSFastApiCallParameters>(op);
+}
+
+std::ostream& operator<<(std::ostream& os, JSFastApiCallParameters const& p) {
+  return os << p.signature() << ", " << p.feedback();
+}
+
+size_t hash_value(JSFastApiCallParameters const& p) {
+  return base::hash_combine(p.signature(),
+                            FeedbackSource::Hash()(p.feedback()));
+}
+
+bool operator==(JSFastApiCallParameters const& lhs,
+                JSFastApiCallParameters const& rhs) {
+  return lhs.signature() == rhs.signature() && lhs.feedback() == rhs.feedback();
+}
+
 #define CACHED_OP_LIST(V)                                                \
   V(ToLength, Operator::kNoProperties, 1, 1)                             \
   V(ToName, Operator::kNoProperties, 1, 1)                               \
@@ -907,6 +927,16 @@ const Operator* JSOperatorBuilder::GetIterator(
       "JSGetIterator",                                    // name
       2, 1, 1, 1, 1, 2,                                   // counts
       access);                                            // parameter
+}
+
+const Operator* JSOperatorBuilder::JSFastApiCall(
+    const CFunctionInfo* signature, FeedbackSource const& feedback) {
+  static const int kFunction = 1;
+  int value_input_count = (signature->ArgumentCount() + kFunction) * 2 + 2;
+  return new (zone()) Operator1<JSFastApiCallParameters>(
+      IrOpcode::kJSFastApiCall, Operator::kNoThrow, "JSFastApiCall",
+      value_input_count, 1, 1, 1, 1, 0,
+      JSFastApiCallParameters(signature, feedback));
 }
 
 const Operator* JSOperatorBuilder::HasProperty(FeedbackSource const& feedback) {
