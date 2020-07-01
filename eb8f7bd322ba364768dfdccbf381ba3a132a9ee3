@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a9fb202b_89165729",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T08:18:57Z",
+      "side": 1,
+      "message": "Not really, please go ahead with this name.",
+      "parentUuid": "8197831a_3a2c34d2",
+      "range": {
+        "startLine": 900,
+        "startChar": 8,
+        "endLine": 900,
+        "endChar": 14
+      },
+      "revId": "eb8f7bd322ba364768dfdccbf381ba3a132a9ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99a2eb76_557bf733",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 2
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "19772c0d_7c3165e2",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T08:18:57Z",
+      "side": 1,
+      "message": "I understand about the connection, but since we have hardcoded numbers, it\u0027s not clearly visible from the code. It might just be coincidental. Isn\u0027t the comment at the beginning of the function enough to point out this connection?",
+      "parentUuid": "1c1178af_d4ede913",
+      "range": {
+        "startLine": 910,
+        "startChar": 17,
+        "endLine": 910,
+        "endChar": 18
+      },
+      "revId": "eb8f7bd322ba364768dfdccbf381ba3a132a9ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2bf746f3_0506819e",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 2
@@ -131,6 +179,30 @@
       "side": 1,
       "message": "See above. I\u0027m fine with changing if you still think we should, just let me know.",
       "parentUuid": "2bf746f3_0506819e",
+      "range": {
+        "startLine": 911,
+        "startChar": 16,
+        "endLine": 911,
+        "endChar": 25
+      },
+      "revId": "eb8f7bd322ba364768dfdccbf381ba3a132a9ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adb1a799_19fd6f9f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T08:18:57Z",
+      "side": 1,
+      "message": "I\u0027m still up for addition instead of subtraction. Don\u0027t insist hardly on it, but it would look better IMO.",
+      "parentUuid": "6c0092b4_438ae146",
       "range": {
         "startLine": 911,
         "startChar": 16,
