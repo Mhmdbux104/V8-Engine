@@ -114,7 +114,8 @@ void MapInference::InsertMapChecks(JSGraph* jsgraph, Effect* effect,
 bool MapInference::RelyOnMapsViaStability(
     CompilationDependencies* dependencies) {
   CHECK(HaveMaps());
-  return RelyOnMapsHelper(dependencies, nullptr, nullptr, Control{nullptr}, {});
+  Effect e{nullptr};
+  return RelyOnMapsHelper(dependencies, nullptr, &e, Control{nullptr}, {});
 }
 
 bool MapInference::RelyOnMapsPreferStability(
