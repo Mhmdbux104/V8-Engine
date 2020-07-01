@@ -2688,7 +2688,21 @@ MaybeHandle<Code> Pipeline::GenerateCodeForCodeStub(
 
   Handle<Code> code;
   if (jump_opt.is_optimizable()) {
-    jump_opt.set_optimizing();
+    uint32_t optimizable_farjmp_num = jump_opt.optimizable_farjmp_num();
+    for (uint32_t i = 0; i <= optimizable_farjmp_num + 1; ++i) {
+      DCHECK_NE(i, optimizable_farjmp_num + 1);
+      jump_opt.set_optimizing();
+      PipelineData third_data(&zone_stats, &info, isolate, isolate->allocator(),
+                              data.graph(), data.jsgraph(), data.schedule(),
+                              data.source_positions(), data.node_origins(),
+                              data.jump_optimization_info(), options);
+      third_data.set_verify_graph(FLAG_verify_csa);
+      PipelineImpl third_pipeline(&third_data);
+      third_pipeline.SelectInstructionsAndAssemble(call_descriptor);
+      DCHECK_IMPLIES(jump_opt.is_relaxing(),
+                     FLAG_enable_branches_within_32B_boundaries);
+      if (!jump_opt.is_relaxing()) break;
+    }
     code = pipeline.GenerateCode(call_descriptor).ToHandleChecked();
   } else {
     code = second_pipeline.FinalizeCode().ToHandleChecked();
