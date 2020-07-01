@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2fd737d6_2f86a440",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1859,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-07-01T12:56:01Z",
+      "side": 1,
+      "message": "This function is very long, can we break it down to make it more readable?",
+      "range": {
+        "startLine": 1859,
+        "startChar": 7,
+        "endLine": 1859,
+        "endChar": 13
+      },
+      "revId": "aadf567c9e62de8cdaf024c85452ba8a051517cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a60409a_4dab2ca2",
         "filename": "src/compiler/backend/register-allocator.cc",
         "patchSetId": 7
