@@ -230,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "28822d55_b14cc6b6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T09:30:06Z",
+      "side": 1,
+      "message": "Could you clarify? It\u0027s only needed if, somewhere down the line, we again introduce a JSCall node that should collect feedback.",
+      "parentUuid": "5449409e_36781684",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e11af6ce_fa4dcb52",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 36
