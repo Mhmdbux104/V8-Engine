@@ -9,11 +9,16 @@
 #include "src/base/enum-set.h"
 #include "src/base/flags.h"
 #include "src/codegen/machine-type.h"
+#include "src/codegen/tnode.h"
 #include "src/compiler/globals.h"
+#include "src/compiler/node-properties.h"
+#include "src/compiler/node.h"
 #include "src/compiler/write-barrier-kind.h"
 #include "src/zone/zone.h"
 
 namespace v8 {
+class CFunctionInfo;
+
 namespace internal {
 namespace compiler {
 
@@ -189,6 +194,27 @@ enum class ShiftKind { kNormal, kShiftOutZeros };
 size_t hash_value(ShiftKind);
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream&, ShiftKind);
 ShiftKind ShiftKindOf(Operator const*) V8_WARN_UNUSED_RESULT;
+
+class FastApiCallParameters {
+ public:
+  explicit FastApiCallParameters(const CFunctionInfo* signature)
+      : signature_(signature) {}
+
+  const CFunctionInfo* signature() const { return signature_; }
+
+ private:
+  const CFunctionInfo* signature_;
+};
+
+FastApiCallParameters const& FastApiCallParametersOf(const Operator* op)
+    V8_WARN_UNUSED_RESULT;
+
+V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream&,
+                                           FastApiCallParameters const&);
+
+size_t hash_value(FastApiCallParameters const&);
+
+bool operator==(FastApiCallParameters const&, FastApiCallParameters const&);
 
 // Interface for building machine-level operators. These operators are
 // machine-level but machine-independent and thus define a language suitable
@@ -796,6 +822,9 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   // Runtime::kStackGuardWithGap call.
   const Operator* LoadStackCheckOffset();
 
+  // Low level version of JSFastApiCall.
+  const Operator* FastApiCall(const CFunctionInfo* signature);
+
   // Memory barrier.
   const Operator* MemBarrier();
 
@@ -916,6 +945,64 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
 
 
 DEFINE_OPERATORS_FOR_FLAGS(MachineOperatorBuilder::Flags)
+
+#define DEFINE_INPUT_ACCESSORS(Name, name, TheIndex, Type) \
+  static constexpr int Name##Index() { return TheIndex; }  \
+  TNode<Type> name() const {                               \
+    return TNode<Type>::UncheckedCast(                     \
+        NodeProperties::GetValueInput(node(), TheIndex));  \
+  }
+
+class FastApiCallNode final : public NodeWrapper {
+ public:
+  explicit constexpr FastApiCallNode(Node* node) : NodeWrapper(node) {
+    CONSTEXPR_DCHECK(node->opcode() == IrOpcode::kFastApiCall);
+  }
+
+  const FastApiCallParameters& Parameters() const {
+    return FastApiCallParametersOf(node()->op());
+  }
+
+#define INPUTS(V)              \
+  V(Target, target, 0, Object) \
+  V(Receiver, receiver, 1, Object)
+  INPUTS(DEFINE_INPUT_ACCESSORS)
+#undef INPUTS
+
+  // Besides actual arguments, JSCall nodes also take:
+  static constexpr int kTargetInputCount = 1;
+  static constexpr int kReceiverInputCount = 1;
+  static constexpr int kExtraInputCount =
+      kTargetInputCount + kReceiverInputCount;
+
+  static constexpr int kHasErrorInputCount = 1;
+  static constexpr int kContextAndFrameStateInputCount = 2;
+  static constexpr int kNewTargetInputCount = 1;
+  static constexpr int kArityInputCount = 1;
+  static constexpr int kEffectAndControlInputCount = 2;
+  static constexpr int kFastCallExtraInputCount =
+      kTargetInputCount + kHasErrorInputCount + kEffectAndControlInputCount;
+  static constexpr int kSlowCallExtraInputCount =
+      kTargetInputCount + kContextAndFrameStateInputCount +
+      kNewTargetInputCount + kArityInputCount + kEffectAndControlInputCount;
+
+  // This is the arity fed into FastApiCallArguments.
+  static constexpr int ArityForArgc(int parameters) {
+    return parameters + kExtraInputCount;
+  }
+
+  int ArgumentCount() const;
+
+  static constexpr int FirstArgumentIndex() { return ReceiverIndex() + 1; }
+  static constexpr int ArgumentIndex(int i) { return FirstArgumentIndex() + i; }
+  TNode<Object> Argument(int i) const {
+    DCHECK_LT(i, ArgumentCount());
+    return TNode<Object>::UncheckedCast(
+        NodeProperties::GetValueInput(node(), ArgumentIndex(i)));
+  }
+};
+
+#undef DEFINE_INPUT_ACCESSORS
 
 }  // namespace compiler
 }  // namespace internal
