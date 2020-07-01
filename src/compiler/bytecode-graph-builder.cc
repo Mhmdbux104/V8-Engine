@@ -99,28 +99,28 @@ class BytecodeGraphBuilder {
 
   Node* NewNode(const Operator* op, Node* n1) {
     Node* buffer[] = {n1};
-    return MakeNode(op, arraysize(buffer), buffer);
+    return MakeNode(op, arraysize(buffer), buffer, false);
   }
 
   Node* NewNode(const Operator* op, Node* n1, Node* n2) {
     Node* buffer[] = {n1, n2};
-    return MakeNode(op, arraysize(buffer), buffer);
+    return MakeNode(op, arraysize(buffer), buffer, false);
   }
 
   Node* NewNode(const Operator* op, Node* n1, Node* n2, Node* n3) {
     Node* buffer[] = {n1, n2, n3};
-    return MakeNode(op, arraysize(buffer), buffer);
+    return MakeNode(op, arraysize(buffer), buffer, false);
   }
 
   Node* NewNode(const Operator* op, Node* n1, Node* n2, Node* n3, Node* n4) {
     Node* buffer[] = {n1, n2, n3, n4};
-    return MakeNode(op, arraysize(buffer), buffer);
+    return MakeNode(op, arraysize(buffer), buffer, false);
   }
 
   Node* NewNode(const Operator* op, Node* n1, Node* n2, Node* n3, Node* n4,
                 Node* n5, Node* n6) {
     Node* buffer[] = {n1, n2, n3, n4, n5, n6};
-    return MakeNode(op, arraysize(buffer), buffer);
+    return MakeNode(op, arraysize(buffer), buffer, false);
   }
 
   // Helpers to create new control nodes.
@@ -150,7 +150,7 @@ class BytecodeGraphBuilder {
   // The main node creation chokepoint. Adds context, frame state, effect,
   // and control dependencies depending on the operator.
   Node* MakeNode(const Operator* op, int value_input_count,
-                 Node* const* value_inputs, bool incomplete = false);
+                 Node* const* value_inputs, bool incomplete);
 
   Node** EnsureInputBufferSize(int size);
 
@@ -165,9 +165,12 @@ class BytecodeGraphBuilder {
   Node* const* ProcessCallVarArgs(ConvertReceiverMode receiver_mode,
                                   Node* callee, interpreter::Register first_reg,
                                   int arg_count);
+  Node* NewCall(const Operator* call_op, Node* const* args, int arg_count);
   Node* const* GetConstructArgumentsFromRegister(
       Node* target, Node* new_target, interpreter::Register first_arg,
       int arg_count);
+  Node* ProcessConstructArguments(const Operator* op, Node* const* args,
+                                  int arg_count);
   Node* ProcessCallRuntimeArguments(const Operator* call_runtime_op,
                                     interpreter::Register receiver,
                                     size_t reg_count);
@@ -2318,6 +2321,11 @@ Node* const* BytecodeGraphBuilder::GetCallArgumentsFromRegisters1(
   return all;
 }
 
+Node* BytecodeGraphBuilder::NewCall(const Operator* call_op, Node* const* args,
+                                    int arg_count) {
+  return MakeNode(call_op, arg_count, args, false);
+}
+
 void BytecodeGraphBuilder::BuildCall(ConvertReceiverMode receiver_mode,
                                      Node* const* args, size_t arg_count,
                                      int slot_id) {
@@ -2342,7 +2350,7 @@ void BytecodeGraphBuilder::BuildCall(ConvertReceiverMode receiver_mode,
     node = lowering.value();
   } else {
     DCHECK(!lowering.Changed());
-    node = MakeNode(op, static_cast<int>(arg_count), args);
+    node = NewCall(op, args, static_cast<int>(arg_count));
   }
   environment()->BindAccumulator(node, Environment::kAttachFrameState);
 }
@@ -2418,7 +2426,7 @@ void BytecodeGraphBuilder::VisitCallNoFeedback() {
       arity, CallFrequency(CallFrequency::kNoFeedbackCallFrequency));
   Node* const* call_args = ProcessCallVarArgs(ConvertReceiverMode::kAny, callee,
                                               first_reg, arg_count);
-  Node* value = MakeNode(call, arity, call_args);
+  Node* value = NewCall(call, call_args, arity);
   environment()->BindAccumulator(value, Environment::kAttachFrameState);
 }
 
@@ -2526,7 +2534,7 @@ void BytecodeGraphBuilder::VisitCallWithSpread() {
     node = lowering.value();
   } else {
     DCHECK(!lowering.Changed());
-    node = MakeNode(op, kTargetAndReceiver + arg_count, args);
+    node = NewCall(op, args, kTargetAndReceiver + arg_count);
   }
   environment()->BindAccumulator(node, Environment::kAttachFrameState);
 }
@@ -2543,7 +2551,7 @@ void BytecodeGraphBuilder::VisitCallJSRuntime() {
   const Operator* call = javascript()->Call(arity);
   Node* const* call_args = ProcessCallVarArgs(
       ConvertReceiverMode::kNullOrUndefined, callee, first_reg, arg_count);
-  Node* value = MakeNode(call, arity, call_args);
+  Node* value = NewCall(call, call_args, arity);
   environment()->BindAccumulator(value, Environment::kAttachFrameState);
 }
 
@@ -2559,7 +2567,7 @@ Node* BytecodeGraphBuilder::ProcessCallRuntimeArguments(
     all[i] = environment()->LookupRegister(
         interpreter::Register(first_arg_index + i));
   }
-  Node* value = MakeNode(call_runtime_op, arity, all);
+  Node* value = MakeNode(call_runtime_op, arity, all, false);
   return value;
 }
 
@@ -2612,6 +2620,12 @@ Node* const* BytecodeGraphBuilder::GetConstructArgumentsFromRegister(
   return all;
 }
 
+Node* BytecodeGraphBuilder::ProcessConstructArguments(const Operator* op,
+                                                      Node* const* args,
+                                                      int arg_count) {
+  return MakeNode(op, arg_count, args, false);
+}
+
 void BytecodeGraphBuilder::VisitConstruct() {
   PrepareEagerCheckpoint();
   interpreter::Register callee_reg = bytecode_iterator().GetRegisterOperand(0);
@@ -2639,7 +2653,7 @@ void BytecodeGraphBuilder::VisitConstruct() {
     node = lowering.value();
   } else {
     DCHECK(!lowering.Changed());
-    node = MakeNode(op, arg_count_with_extra_args, args);
+    node = ProcessConstructArguments(op, args, arg_count_with_extra_args);
   }
   environment()->BindAccumulator(node, Environment::kAttachFrameState);
 }
@@ -2671,7 +2685,7 @@ void BytecodeGraphBuilder::VisitConstructWithSpread() {
     node = lowering.value();
   } else {
     DCHECK(!lowering.Changed());
-    node = MakeNode(op, arg_count_with_extra_args, args);
+    node = ProcessConstructArguments(op, args, arg_count_with_extra_args);
   }
   environment()->BindAccumulator(node, Environment::kAttachFrameState);
 }
