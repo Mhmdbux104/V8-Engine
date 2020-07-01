@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "4151c0fe_2111922b",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T15:23:37Z",
+      "side": 1,
+      "message": "But this function is reachable, as the operator was moved to js-operator.",
+      "parentUuid": "95b81e9e_1029abe1",
+      "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2d475c33_a4261513",
         "filename": "src/compiler/js-operator.cc",
         "patchSetId": 37
@@ -330,6 +348,24 @@
       "side": 1,
       "message": "Okay if it doesn\u0027t fit the pattern of other JS operators I guess that just makes me wonder if it should be a JS operator at all. Same for the exception in HasContextInput. Anyways.. not going to block on this.",
       "parentUuid": "72b4b0f8_5a97d148",
+      "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "574aa652_ab6be3f6",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T15:23:37Z",
+      "side": 1,
+      "message": "Let\u0027s hear Georg\u0027s thoughts on it. I also began to wonder whether it should be a js-operator really.",
+      "parentUuid": "2d931283_d0f46493",
       "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

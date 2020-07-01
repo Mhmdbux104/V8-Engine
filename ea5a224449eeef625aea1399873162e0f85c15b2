@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "0b1d776f_17838a0e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T15:23:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4374189_94aef5bc",
+      "revId": "ea5a224449eeef625aea1399873162e0f85c15b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ca8c4de_efe2047e",
         "filename": "src/compiler/operator-properties.cc",
         "patchSetId": 42
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "149a7275_10b368c4",
+        "filename": "src/compiler/operator-properties.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T15:23:37Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s a good point. I\u0027ll add a TODO.",
+      "parentUuid": "2ca8c4de_efe2047e",
+      "revId": "ea5a224449eeef625aea1399873162e0f85c15b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2bdf6142_22497478",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 42
@@ -67,6 +103,24 @@
       "revId": "ea5a224449eeef625aea1399873162e0f85c15b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d401baa_bb7b50d5",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 3714,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T15:23:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bdf6142_22497478",
+      "revId": "ea5a224449eeef625aea1399873162e0f85c15b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
