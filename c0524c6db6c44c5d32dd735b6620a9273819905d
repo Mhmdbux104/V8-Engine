@@ -42,6 +42,109 @@
     },
     {
       "key": {
+        "uuid": "ab545e69_aa71e9ea",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T05:37:14Z",
+      "side": 1,
+      "message": "+1. Same for the comment in line 337, it could be avoided by just using a named constant.",
+      "parentUuid": "858ad915_391e0877",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93154735_ea755db5",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 4834,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T05:37:14Z",
+      "side": 1,
+      "message": "nit: why not just inline this below?",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec7bb7bb_b3ff13e6",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 4840,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T05:37:14Z",
+      "side": 1,
+      "message": "Please consider, either here or in a later CL, defining a node wrapper class for FastApiCall, similar to `JSCallNode` in js-operator.h. Then all the complexity of accessing inputs is bundled in one place.",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f2c32d6_812e336b",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 4845,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T05:37:14Z",
+      "side": 1,
+      "message": "Another good spot for using named constants instead of comments+literals, especially when they are relevant in multiple files. Same below.",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c075d178_a76e2be8",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 4852,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T05:37:14Z",
+      "side": 1,
+      "message": "nit: let\u0027s just inline this",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a31dc9d5_d4c1c0af",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 4853,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T05:37:14Z",
+      "side": 1,
+      "message": "nit: Which load? The one in l4885 is a bit far removed from the comment. Not sure it adds much value.",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a1e72139_9824070f",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 36
@@ -53,6 +156,23 @@
       "writtenOn": "2020-06-30T17:16:17Z",
       "side": 1,
       "message": "Why?",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36d190c9_344ce2dc",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T05:37:14Z",
+      "side": 1,
+      "message": "I\u0027d already forgotten this is just a Call with varargs inputs. `CallWithArray` is confusing, it\u0027s very similar to `CallWithArrayLike` and `CallWithSpread` which are dedicated opcodes. Let\u0027s please refactor s.t. the method can be called `Call`, e.g. by shuffling input order to disambiguate from the other overloads.",
       "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -127,6 +247,24 @@
     },
     {
       "key": {
+        "uuid": "159a46fd_50592a4f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T05:37:14Z",
+      "side": 1,
+      "message": "+1. I think the constant goes away after https://crrev.com/c/2276032, right?",
+      "parentUuid": "e11af6ce_fa4dcb52",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "751da95b_aa7b7c59",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 36
@@ -138,6 +276,57 @@
       "writtenOn": "2020-06-30T17:16:17Z",
       "side": 1,
       "message": "There\u0027s no has_error input at this level.",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83b00d7f_205f7a2e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T05:37:14Z",
+      "side": 1,
+      "message": "Wait, there\u0027s a simplified operator that starts with a \u0027JS\u0027 prefix? That\u0027s a bit confusing, given that JS prefixes are for javascript operators.",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "769d5baa_32d8f4db",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T05:37:14Z",
+      "side": 1,
+      "message": "Is this used anywhere?",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23f84b86_6560eb80",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T05:37:14Z",
+      "side": 1,
+      "message": "nit: named constant ;)",
       "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -172,6 +361,23 @@
       "writtenOn": "2020-06-30T17:16:17Z",
       "side": 1,
       "message": "Hmm can\u0027t you make this a js-operator instead of a simplified-operator?",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "230d1d57_c8cfaf88",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T05:37:14Z",
+      "side": 1,
+      "message": "accounts",
       "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
