@@ -101,6 +101,8 @@ class Typer::Visitor : public Reducer {
       JS_OBJECT_OP_LIST(DECLARE_OTHER_CASE)
       JS_CONTEXT_OP_LIST(DECLARE_OTHER_CASE)
       JS_OTHER_OP_LIST(DECLARE_OTHER_CASE)
+      case IrOpcode::kJSFastApiCall:
+        return TypeJSFastApiCall(node);
 #undef DECLARE_OTHER_CASE
 #define DECLARE_IMPOSSIBLE_CASE(x, ...) case IrOpcode::k##x:
       DECLARE_IMPOSSIBLE_CASE(Loop)
@@ -151,6 +153,7 @@ class Typer::Visitor : public Reducer {
   JS_CONTEXT_OP_LIST(DECLARE_METHOD)
   JS_OTHER_OP_LIST(DECLARE_METHOD)
 #undef DECLARE_METHOD
+  inline Type TypeJSFastApiCall(Node* node);
 #define DECLARE_METHOD(x, ...) inline Type Type##x(Type input);
   JS_SIMPLE_UNOP_LIST(DECLARE_METHOD)
 #undef DECLARE_METHOD
@@ -985,7 +988,7 @@ Type Typer::Visitor::TypeTypedObjectState(Node* node) {
 
 Type Typer::Visitor::TypeCall(Node* node) { return Type::Any(); }
 
-Type Typer::Visitor::TypeFastApiCall(Node* node) { return Type::Any(); }
+Type Typer::Visitor::TypeJSFastApiCall(Node* node) { return Type::Any(); }
 
 Type Typer::Visitor::TypeProjection(Node* node) {
   Type const type = Operand(node, 0);

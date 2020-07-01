@@ -237,7 +237,8 @@
   JS_SIMPLE_UNOP_LIST(V)  \
   JS_OBJECT_OP_LIST(V)    \
   JS_CONTEXT_OP_LIST(V)   \
-  JS_OTHER_OP_LIST(V)
+  JS_OTHER_OP_LIST(V)     \
+  V(JSFastApiCall)
 
 // Opcodes for VirtuaMachine-level operators.
 #define SIMPLIFIED_CHANGE_OP_LIST(V) \
@@ -483,8 +484,7 @@
   V(PoisonIndex)                        \
   V(RuntimeAbort)                       \
   V(AssertType)                         \
-  V(DateNow)                            \
-  V(FastApiCall)
+  V(DateNow)
 
 #define SIMPLIFIED_SPECULATIVE_BIGINT_BINOP_LIST(V) \
   V(SpeculativeBigIntAdd)                           \
@@ -749,7 +749,8 @@
   V(SignExtendWord16ToInt64)             \
   V(SignExtendWord32ToInt64)             \
   V(UnsafePointerAdd)                    \
-  V(StackPointerGreaterThan)
+  V(StackPointerGreaterThan)             \
+  V(FastApiCall)
 
 #define MACHINE_SIMD_OP_LIST(V) \
   V(F64x2Splat)                 \

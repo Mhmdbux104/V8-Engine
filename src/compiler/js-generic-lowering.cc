@@ -1078,7 +1078,6 @@ void JSGenericLowering::LowerJSLoadMessage(Node* node) {
   UNREACHABLE();  // Eliminated in typed lowering.
 }
 
-
 void JSGenericLowering::LowerJSStoreMessage(Node* node) {
   UNREACHABLE();  // Eliminated in typed lowering.
 }
@@ -1184,6 +1183,8 @@ void JSGenericLowering::LowerJSStackCheck(Node* node) {
 void JSGenericLowering::LowerJSDebugger(Node* node) {
   ReplaceWithBuiltinCall(node, Builtins::kHandleDebuggerStatement);
 }
+
+void JSGenericLowering::LowerJSFastApiCall(Node* node) {}
 
 Zone* JSGenericLowering::zone() const { return graph()->zone(); }
 

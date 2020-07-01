@@ -736,6 +736,12 @@ Node* GraphAssembler::DeoptimizeIfNot(DeoptimizeReason reason,
       condition, frame_state, effect(), control()));
 }
 
+Node* GraphAssembler::CallWithVarargs(const CallDescriptor* call_descriptor,
+                                      int input_count, Node* const* inputs) {
+  return AddNode(
+      graph()->NewNode(common()->Call(call_descriptor), input_count, inputs));
+}
+
 void GraphAssembler::BranchWithCriticalSafetyCheck(
     Node* condition, GraphAssemblerLabel<0u>* if_true,
     GraphAssemblerLabel<0u>* if_false) {

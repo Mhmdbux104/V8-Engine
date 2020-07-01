@@ -819,6 +819,30 @@ int RestoreRegisterIndexOf(const Operator* op) V8_WARN_UNUSED_RESULT;
 
 Handle<ScopeInfo> ScopeInfoOf(const Operator* op) V8_WARN_UNUSED_RESULT;
 
+class JSFastApiCallParameters {
+ public:
+  explicit JSFastApiCallParameters(const CFunctionInfo* signature,
+                                   FeedbackSource const& feedback)
+      : signature_(signature), feedback_(feedback) {}
+
+  const CFunctionInfo* signature() const { return signature_; }
+  FeedbackSource const& feedback() const { return feedback_; }
+
+ private:
+  const CFunctionInfo* signature_;
+  const FeedbackSource feedback_;
+};
+
+JSFastApiCallParameters const& JSFastApiCallParametersOf(const Operator* op)
+    V8_WARN_UNUSED_RESULT;
+
+V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream&,
+                                           JSFastApiCallParameters const&);
+
+size_t hash_value(JSFastApiCallParameters const&);
+
+bool operator==(JSFastApiCallParameters const&, JSFastApiCallParameters const&);
+
 // Interface for building JavaScript-level operators, e.g. directly from the
 // AST. Most operators have no parameters, thus can be globally shared for all
 // graphs.
@@ -1012,6 +1036,10 @@ class V8_EXPORT_PRIVATE JSOperatorBuilder final
 
   const Operator* GetIterator(FeedbackSource const& load_feedback,
                               FeedbackSource const& call_feedback);
+
+  // Stores the signature and feedback of a fast C call
+  const Operator* JSFastApiCall(const CFunctionInfo* signature,
+                                FeedbackSource const& feedback);
 
  private:
   Zone* zone() const { return zone_; }

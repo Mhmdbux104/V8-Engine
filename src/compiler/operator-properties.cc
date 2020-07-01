@@ -55,6 +55,7 @@ bool OperatorProperties::NeedsExactContext(const Operator* op) {
     case IrOpcode::kJSStackCheck:
     case IrOpcode::kJSStoreMessage:
     case IrOpcode::kJSGetIterator:
+    case IrOpcode::kJSFastApiCall:
       return false;
 
     case IrOpcode::kJSCallRuntime:
