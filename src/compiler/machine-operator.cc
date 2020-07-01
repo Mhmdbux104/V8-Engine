@@ -3,8 +3,10 @@
 // found in the LICENSE file.
 
 #include "src/compiler/machine-operator.h"
+
 #include <type_traits>
 
+#include "include/v8-fast-api-calls.h"
 #include "src/compiler/opcodes.h"
 #include "src/compiler/operator.h"
 
@@ -163,6 +165,24 @@ ShiftKind ShiftKindOf(Operator const* op) {
   DCHECK(IrOpcode::kWord32Sar == op->opcode() ||
          IrOpcode::kWord64Sar == op->opcode());
   return OpParameter<ShiftKind>(op);
+}
+
+FastApiCallParameters const& FastApiCallParametersOf(const Operator* op) {
+  DCHECK_EQ(IrOpcode::kFastApiCall, op->opcode());
+  return OpParameter<FastApiCallParameters>(op);
+}
+
+std::ostream& operator<<(std::ostream& os, FastApiCallParameters const& p) {
+  return os << p.signature();
+}
+
+size_t hash_value(FastApiCallParameters const& p) {
+  return base::hash_value(p.signature());
+}
+
+bool operator==(FastApiCallParameters const& lhs,
+                FastApiCallParameters const& rhs) {
+  return lhs.signature() == rhs.signature();
 }
 
 // The format is:
@@ -963,6 +983,16 @@ struct StackPointerGreaterThanOperator : public Operator1<StackCheckKind> {
                   "StackPointerGreaterThan", 1, 1, 0, 1, 1, 0, kind) {}
 };
 
+const Operator* MachineOperatorBuilder::FastApiCall(
+    const CFunctionInfo* signature) {
+  // +1 accounts for function, c args
+  // +2 accounts for context and frame state inputs
+  int value_input_count = (signature->ArgumentCount() + 1) * 2 + 2;
+  return new (zone_) Operator1<FastApiCallParameters>(
+      IrOpcode::kFastApiCall, Operator::kNoThrow, "FastApiCall",
+      value_input_count, 1, 1, 1, 1, 0, FastApiCallParameters(signature));
+}
+
 struct CommentOperator : public Operator1<const char*> {
   explicit CommentOperator(const char* msg)
       : Operator1(IrOpcode::kComment, Operator::kNoThrow, "Comment", 0, 1, 1, 0,
@@ -1536,6 +1566,13 @@ const Operator* MachineOperatorBuilder::S8x16Shuffle(
 StackCheckKind StackCheckKindOf(Operator const* op) {
   DCHECK_EQ(IrOpcode::kStackPointerGreaterThan, op->opcode());
   return OpParameter<StackCheckKind>(op);
+}
+
+int FastApiCallNode::ArgumentCount() const {
+  FastApiCallParameters p = FastApiCallParametersOf(node()->op());
+  const CFunctionInfo* signature = p.signature();
+  CHECK_NOT_NULL(signature);
+  return signature->ArgumentCount();
 }
 
 #undef PURE_BINARY_OP_LIST_32
