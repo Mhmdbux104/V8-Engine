@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "08582ea5_18e235a3",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-01T08:24:34Z",
+      "side": 1,
+      "message": "For as long as performance allows it, I would go with a global state update. \nThis makes updating the UI much easier.\n\nThe alternative is to trigger the UI refresh when modifying the State object itself (which should be source for all data). This works, but you have to be a bit careful in not triggering multiple UI refreshes, if setting one property on it needs setting another one.",
+      "parentUuid": "7df45c72_0dbf4b68",
+      "revId": "91b672e6053fe0d9af535bd446cb72dc4aa4c4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d890a896_6ece0dfb",
         "filename": "tools/system-analyzer/map-model.js",
         "patchSetId": 3
