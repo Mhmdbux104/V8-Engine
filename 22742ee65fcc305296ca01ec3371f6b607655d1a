@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bbedbfb0_234df1c5",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 4835,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T13:00:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a995932_b9793c43",
+      "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "152811c8_c5cf5eb4",
         "filename": "src/compiler/js-generic-lowering.cc",
         "patchSetId": 37
@@ -30,6 +48,24 @@
       "writtenOn": "2020-07-01T11:48:08Z",
       "side": 1,
       "message": "Please make this UNREACHABLE() or implement the lowering.",
+      "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98b4ba6a_a8e84d75",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T13:00:39Z",
+      "side": 1,
+      "message": "There\u0027s nothing to lower at this phase, I think. What could we do here?",
+      "parentUuid": "152811c8_c5cf5eb4",
       "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2e7b418b_0173158a",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T13:00:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d475c33_a4261513",
+      "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19e30ec8_6737d2fd",
         "filename": "src/compiler/js-operator.cc",
         "patchSetId": 37
@@ -67,6 +121,24 @@
       "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf977933_de5dd0af",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T13:00:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19e30ec8_6737d2fd",
+      "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "1bd13215_07de33db",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T13:00:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "842662f3_ae456e9f",
+      "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0db3b3c7_b4507742",
         "filename": "src/compiler/js-operator.h",
         "patchSetId": 37
@@ -98,6 +188,24 @@
       "writtenOn": "2020-07-01T11:48:08Z",
       "side": 1,
       "message": "Doesn\u0027t V8_WARN_UNUSED_RESULT come at the beginning of the declaration?",
+      "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27d3188e_fcea111f",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T13:00:39Z",
+      "side": 1,
+      "message": "All the others in this file have it in the end.",
+      "parentUuid": "0db3b3c7_b4507742",
       "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "07d472fe_fb6f66a4",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T13:00:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98ea4aca_4c95c4dc",
+      "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe2d2698_5eb8cbc4",
         "filename": "src/compiler/opcodes.h",
         "patchSetId": 37
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "72b4b0f8_5a97d148",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T13:00:39Z",
+      "side": 1,
+      "message": "It can\u0027t be added to JS_CALL_OP_LIST or JS_OTHER_OP_LIST, as all of them have default handling in SimplifiedLowering, and I need specific handling there.",
+      "parentUuid": "fe2d2698_5eb8cbc4",
+      "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c84e6bf9_bf28f4ed",
         "filename": "src/compiler/typer.cc",
         "patchSetId": 37
@@ -149,6 +293,24 @@
       "writtenOn": "2020-07-01T11:48:08Z",
       "side": 1,
       "message": "You\u0027ll be able to remove it from here once it\u0027s part of JS_OTHER_OP_LIST.",
+      "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e51f7172_4bfcc340",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T13:00:39Z",
+      "side": 1,
+      "message": "Please see above.",
+      "parentUuid": "c84e6bf9_bf28f4ed",
       "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
