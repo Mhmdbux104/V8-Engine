@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "f47fa9a9_ec400d4d",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3319,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-07-01T17:57:07Z",
+      "side": 1,
+      "message": "Updated the comment - and intended to draw attention to this change when replying to this review. Looking closer, I realized that the all ones case makes sense on x64 because we use a different instruction sequence (pcmpeqd instead of 3 instructions), vs here we only use Movi for all the cases. Using S128Zero makes sense to me as we already use it for initializing etc, whereas introducing a new instruction code on Arm64 when we only use Movi seemed wasteful. Wdyt?",
+      "parentUuid": "afdda40f_bf923fee",
+      "range": {
+        "startLine": 3319,
+        "startChar": 28,
+        "endLine": 3319,
+        "endChar": 35
+      },
+      "revId": "507018834091a7fcbf59c8d2ab574eb5c6b96bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f37e758e_ec8f6c09",
         "filename": "src/compiler/simd-scalar-lowering.cc",
         "patchSetId": 5
