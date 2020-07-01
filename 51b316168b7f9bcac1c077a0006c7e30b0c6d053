@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5290722_0469db1f",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3339,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T05:54:45Z",
+      "side": 1,
+      "message": "Why does creating an isolate zero the global counters? Shouldn\u0027t they count for all isolates? And if not, shouldn\u0027t they live on the isolate?",
+      "revId": "51b316168b7f9bcac1c077a0006c7e30b0c6d053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9df28a06_3ac412fa",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T05:54:45Z",
+      "side": 1,
+      "message": "Suggestion: trace_turbo_stack_accesses (you\u0027re not tracing counters, and runtime seems obvious)",
+      "revId": "51b316168b7f9bcac1c077a0006c7e30b0c6d053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

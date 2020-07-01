@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "7f3a9a38_82138e5d",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T05:54:45Z",
+      "side": 1,
+      "message": "Well it doesn\u0027t have to be on the isolate, but putting unrelated globals in this file is a bit strange.\n\nI\u0027d propose defining them in isolate.cc (in an anonymous namespace), and exposing their address through static accessors on Isolate. Placement-wise, this makes the most sense to me. And wasm can access them when an isolate instance isn\u0027t needed.",
+      "parentUuid": "cb1428b5_cb8a044f",
+      "revId": "8f8ef82bf9d52d0aa7493ce8f8c3e237767d63d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30704faf_66f22e5c",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 6
