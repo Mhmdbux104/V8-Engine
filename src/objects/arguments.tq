@@ -79,7 +79,7 @@ extern shape JSStrictArgumentsObject extends JSArgumentsObject {
 @export
 class SloppyArgumentsElements extends FixedArrayBase {
   context: Context;
-  arguments: FixedArray;
+  arguments: FixedArray|NumberDictionary;
   mapped_entries[length]: Smi|TheHole;
 }
 
@@ -272,4 +272,104 @@ macro EmitFastNewSloppyArguments(implicit context: Context)(f: JSFunction):
     JSSloppyArgumentsObject {
   const info = GetFrameWithArgumentsInfo();
   return arguments::NewSloppyArguments(info, f);
+}
+
+@export
+macro EmitNewSloppyArgumentsLoad(receiver: JSObject, keyObject: Object):
+    Object labels Bailout {
+  const key = Cast<Smi>(keyObject) otherwise Bailout;
+  const elements =
+      Cast<SloppyArgumentsElements>(receiver.elements) otherwise Bailout;
+
+  try {
+    if (OutOfBounds(key, elements.length)) goto Unmapped;
+    const mappedIndex = elements.mapped_entries[key];
+    typeswitch (mappedIndex) {
+      case (contextIndex: Smi): {
+        assert(elements.context[contextIndex] != TheHole);
+        return elements.context[contextIndex];
+      }
+      case (TheHole): {
+        goto Unmapped;
+      }
+    }
+  } label Unmapped {
+    typeswitch (elements.arguments) {
+      case (NumberDictionary): {
+        goto Bailout;
+      }
+      case (arguments: FixedArray): {
+        if (OutOfBounds(key, arguments.length)) goto Bailout;
+        if (arguments.objects[key] == TheHole) goto Bailout;
+        return arguments.objects[key];
+      }
+    }
+  }
+}
+
+@export
+macro EmitNewSloppyArgumentsHas(receiver: JSObject, keyObject: Object):
+    Boolean labels Bailout {
+  const key = Cast<Smi>(keyObject) otherwise Bailout;
+  const elements =
+      Cast<SloppyArgumentsElements>(receiver.elements) otherwise Bailout;
+
+  try {
+    if (OutOfBounds(key, elements.length)) goto Unmapped;
+    const mappedIndex = elements.mapped_entries[key];
+    typeswitch (mappedIndex) {
+      case (contextIndex: Smi): {
+        assert(elements.context[contextIndex] != TheHole);
+      }
+      case (TheHole): {
+        goto Unmapped;
+      }
+    }
+  } label Unmapped {
+    typeswitch (elements.arguments) {
+      case (NumberDictionary): {
+        goto Bailout;
+      }
+      case (arguments: FixedArray): {
+        if (OutOfBounds(key, arguments.length)) goto Bailout;
+        if (arguments.objects[key] == TheHole) goto Bailout;
+      }
+    }
+  }
+
+  return True;
+}
+
+@export
+macro EmitNewSloppyArgumentsStore(
+    receiver: JSObject, keyObject: Object, value: Object):
+    Object labels Bailout {
+  const key = Cast<Smi>(keyObject) otherwise Bailout;
+  const elements =
+      Cast<SloppyArgumentsElements>(receiver.elements) otherwise Bailout;
+
+  try {
+    if (OutOfBounds(key, elements.length)) goto Unmapped;
+    const mappedIndex = elements.mapped_entries[key];
+    typeswitch (mappedIndex) {
+      case (contextIndex: Smi): {
+        elements.context[contextIndex] = value;
+      }
+      case (TheHole): {
+        goto Unmapped;
+      }
+    }
+  } label Unmapped {
+    typeswitch (elements.arguments) {
+      case (NumberDictionary): {
+        goto Bailout;
+      }
+      case (arguments: FixedArray): {
+        if (OutOfBounds(key, arguments.length)) goto Bailout;
+        arguments.objects[key] = value;
+      }
+    }
+  }
+
+  return value;
 }
