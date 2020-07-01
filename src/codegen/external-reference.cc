@@ -74,6 +74,10 @@ constexpr struct alignas(16) {
 } double_negate_constant = {uint64_t{0x8000000000000000},
                             uint64_t{0x8000000000000000}};
 
+// Some global counters.
+uint64_t load_from_stack_count;
+uint64_t store_to_stack_count;
+
 // Implementation of ExternalReference
 
 static ExternalReference::Type BuiltinCallTypeForResultSize(int result_size) {
@@ -421,6 +425,14 @@ ExternalReference::address_of_mock_arraybuffer_allocator_flag() {
 
 ExternalReference ExternalReference::address_of_runtime_stats_flag() {
   return ExternalReference(&TracingFlags::runtime_stats);
+}
+
+ExternalReference ExternalReference::address_of_load_from_stack_count() {
+  return ExternalReference(reinterpret_cast<Address>(&load_from_stack_count));
+}
+
+ExternalReference ExternalReference::address_of_store_to_stack_count() {
+  return ExternalReference(reinterpret_cast<Address>(&store_to_stack_count));
 }
 
 ExternalReference ExternalReference::address_of_one_half() {
