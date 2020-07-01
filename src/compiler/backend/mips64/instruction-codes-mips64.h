@@ -127,6 +127,9 @@ namespace compiler {
   V(Mips64Sh)                                \
   V(Mips64Ush)                               \
   V(Mips64Ld)                                \
+  V(Mips64LdDecompressTaggedSigned)          \
+  V(Mips64LdDecompressTaggedPointer)         \
+  V(Mips64LdDecompressAnyTagged)             \
   V(Mips64Uld)                               \
   V(Mips64Lw)                                \
   V(Mips64Ulw)                               \
@@ -135,6 +138,7 @@ namespace compiler {
   V(Mips64Sw)                                \
   V(Mips64Usw)                               \
   V(Mips64Sd)                                \
+  V(Mips64SdCompressTagged)                  \
   V(Mips64Usd)                               \
   V(Mips64Lwc1)                              \
   V(Mips64Ulwc1)                             \

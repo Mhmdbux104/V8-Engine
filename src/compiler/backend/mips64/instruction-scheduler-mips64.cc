@@ -331,6 +331,9 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kMips64Lb:
     case kMips64Lbu:
     case kMips64Ld:
+    case kMips64LdDecompressTaggedSigned:
+    case kMips64LdDecompressTaggedPointer:
+    case kMips64LdDecompressAnyTagged:
     case kMips64Ldc1:
     case kMips64Lh:
     case kMips64Lhu:
@@ -369,6 +372,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kMips64Push:
     case kMips64Sb:
     case kMips64Sd:
+    case kMips64SdCompressTagged:
     case kMips64Sdc1:
     case kMips64Sh:
     case kMips64StackClaim:
