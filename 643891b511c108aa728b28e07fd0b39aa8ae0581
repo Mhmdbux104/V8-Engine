@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03ad4740_e4c6c4bb",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-07-01T00:09:59Z",
+      "side": 1,
+      "message": "nit: indent is a bit off here, but I recognize this could be some clang format weirdness :/",
+      "range": {
+        "startLine": 1814,
+        "startChar": 14,
+        "endLine": 1814,
+        "endChar": 20
+      },
+      "revId": "643891b511c108aa728b28e07fd0b39aa8ae0581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1c287f2_d6749a56",
+        "filename": "test/common/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2557,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-07-01T00:09:59Z",
+      "side": 1,
+      "message": "I\u0027m looking at S8x16Shuffle below, which uses LANE(...) macro to deal with endianess, I think we should do that here too.",
+      "range": {
+        "startLine": 2557,
+        "startChar": 10,
+        "endLine": 2557,
+        "endChar": 36
+      },
+      "revId": "643891b511c108aa728b28e07fd0b39aa8ae0581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
