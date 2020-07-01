@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7df45c72_0dbf4b68",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1429549
+      },
+      "writtenOn": "2020-07-01T06:25:34Z",
+      "side": 1,
+      "message": "I was thinking that we can send out events from the parts where the selection within components changes.",
+      "parentUuid": "264d47c1_6c8ed48d",
+      "revId": "91b672e6053fe0d9af535bd446cb72dc4aa4c4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d890a896_6ece0dfb",
         "filename": "tools/system-analyzer/map-model.js",
         "patchSetId": 3
