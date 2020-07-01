@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "95b81e9e_1029abe1",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T14:28:47Z",
+      "side": 1,
+      "message": "I don\u0027t know, call the slow path? I don\u0027t think it\u0027s necessary atm since NCI doesn\u0027t use the call reducer (where the operator is introduced). So UNREACHABLE() makes sense I think.",
+      "parentUuid": "98b4ba6a_a8e84d75",
+      "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2d475c33_a4261513",
         "filename": "src/compiler/js-operator.cc",
         "patchSetId": 37
@@ -212,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "9fe70e51_aaa64998",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T14:28:47Z",
+      "side": 1,
+      "message": "Huh, okay. Seems like src/compiler is special in this regard.",
+      "parentUuid": "27d3188e_fcea111f",
+      "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98ea4aca_4c95c4dc",
         "filename": "src/compiler/js-operator.h",
         "patchSetId": 37
@@ -276,6 +312,24 @@
       "side": 1,
       "message": "It can\u0027t be added to JS_CALL_OP_LIST or JS_OTHER_OP_LIST, as all of them have default handling in SimplifiedLowering, and I need specific handling there.",
       "parentUuid": "fe2d2698_5eb8cbc4",
+      "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d931283_d0f46493",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T14:28:47Z",
+      "side": 1,
+      "message": "Okay if it doesn\u0027t fit the pattern of other JS operators I guess that just makes me wonder if it should be a JS operator at all. Same for the exception in HasContextInput. Anyways.. not going to block on this.",
+      "parentUuid": "72b4b0f8_5a97d148",
       "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

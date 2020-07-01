@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18225735_00231a3d",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T14:28:47Z",
+      "side": 1,
+      "message": "Note for posterity, this is done in https://crrev.com/c/2277883.",
+      "revId": "ea5a224449eeef625aea1399873162e0f85c15b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4374189_94aef5bc",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T14:28:47Z",
+      "side": 1,
+      "message": "nit: the if can be replaced by `ArgumentOrUndefined(i, jsgraph())`",
+      "revId": "ea5a224449eeef625aea1399873162e0f85c15b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ca8c4de_efe2047e",
+        "filename": "src/compiler/operator-properties.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T14:28:47Z",
+      "side": 1,
+      "message": "For future work: why not add the context input to not have this operator be the only exception?",
+      "revId": "ea5a224449eeef625aea1399873162e0f85c15b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
