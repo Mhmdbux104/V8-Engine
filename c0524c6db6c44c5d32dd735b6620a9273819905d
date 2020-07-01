@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "97306ebf_777257e2",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T09:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a64944a_b698e3fe",
+      "range": {
+        "startLine": 337,
+        "startChar": 18,
+        "endLine": 337,
+        "endChar": 31
+      },
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "858ad915_391e0877",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 36
@@ -60,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "7a1b388c_4b52d146",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T09:39:59Z",
+      "side": 1,
+      "message": "I\u0027d rename it to kHasErrorArgCount, since it doesn\u0027t include the receiver. OTOH the receiver is mandatory too, so I\u0027d introduce two constants. This is forward looking towards the refactoring we just discussed with Jakob - separating the receiver to have it\u0027s own getter and count.",
+      "parentUuid": "ab545e69_aa71e9ea",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "93154735_ea755db5",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 36
@@ -74,6 +116,24 @@
       "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c95d353e_7683cad1",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 4834,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T09:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93154735_ea755db5",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "10168de4_fceb1c65",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 4840,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T09:39:59Z",
+      "side": 1,
+      "message": "Good point, I\u0027ll leave a todo.",
+      "parentUuid": "ec7bb7bb_b3ff13e6",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f2c32d6_812e336b",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 36
@@ -105,6 +183,24 @@
       "writtenOn": "2020-07-01T05:37:14Z",
       "side": 1,
       "message": "Another good spot for using named constants instead of comments+literals, especially when they are relevant in multiple files. Same below.",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91e1b082_f3cd8437",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 4845,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T09:39:59Z",
+      "side": 1,
+      "message": "Will address this in the next PS, thanks for the suggestion!",
+      "parentUuid": "2f2c32d6_812e336b",
       "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -128,6 +224,24 @@
     },
     {
       "key": {
+        "uuid": "5a7a6eb7_aaa6e775",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 4852,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T09:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c075d178_a76e2be8",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a31dc9d5_d4c1c0af",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 36
@@ -142,6 +256,24 @@
       "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7294d0a_8b3726e8",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 4853,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T09:39:59Z",
+      "side": 1,
+      "message": "Good point, will edit that.",
+      "parentUuid": "a31dc9d5_d4c1c0af",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -162,6 +294,24 @@
     },
     {
       "key": {
+        "uuid": "0141b0a1_518871b6",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 4935,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T09:39:59Z",
+      "side": 1,
+      "message": "Because I swapped the condition a couple of times. Thanks for noticing, will fix it!",
+      "parentUuid": "a1e72139_9824070f",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36d190c9_344ce2dc",
         "filename": "src/compiler/graph-assembler.h",
         "patchSetId": 36
@@ -173,6 +323,24 @@
       "writtenOn": "2020-07-01T05:37:14Z",
       "side": 1,
       "message": "I\u0027d already forgotten this is just a Call with varargs inputs. `CallWithArray` is confusing, it\u0027s very similar to `CallWithArrayLike` and `CallWithSpread` which are dedicated opcodes. Let\u0027s please refactor s.t. the method can be called `Call`, e.g. by shuffling input order to disambiguate from the other overloads.",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d215aec_c4ca7fa2",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T09:39:59Z",
+      "side": 1,
+      "message": "Renamed it to CallWithVarargs.",
+      "parentUuid": "36d190c9_344ce2dc",
       "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -196,6 +364,24 @@
     },
     {
       "key": {
+        "uuid": "7df42055_e3644d8e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T09:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f67ad91f_e36cde44",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca80c4d4_55a42c3b",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 36
@@ -207,6 +393,24 @@
       "writtenOn": "2020-06-30T17:16:17Z",
       "side": 1,
       "message": "Is this needed? Ideally we wouldn\u0027t add anything to the slow call.",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a12b4b63_626279e6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T09:39:59Z",
+      "side": 1,
+      "message": "If there\u0027s a mismatch in the number of arguments, we want to do the same as for the fast call, i.e. pad them with undefined, right?",
+      "parentUuid": "ca80c4d4_55a42c3b",
       "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -283,6 +487,24 @@
     },
     {
       "key": {
+        "uuid": "f8714dba_85b607f1",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T09:39:59Z",
+      "side": 1,
+      "message": "Oh, good point. But Jakob is right, the constant will go away, so closing this.",
+      "parentUuid": "159a46fd_50592a4f",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "751da95b_aa7b7c59",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 36
@@ -297,6 +519,24 @@
       "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d442294_3bee3676",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T09:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "751da95b_aa7b7c59",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -317,6 +557,24 @@
     },
     {
       "key": {
+        "uuid": "1af283cf_3b2659f2",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T09:39:59Z",
+      "side": 1,
+      "message": "This is now moved to js-operator, thanks.",
+      "parentUuid": "83b00d7f_205f7a2e",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "769d5baa_32d8f4db",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 36
@@ -334,6 +592,24 @@
     },
     {
       "key": {
+        "uuid": "b9aa80f9_50d23123",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T09:39:59Z",
+      "side": 1,
+      "message": "Not anymore, thanks!",
+      "parentUuid": "769d5baa_32d8f4db",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23f84b86_6560eb80",
         "filename": "src/compiler/machine-operator.cc",
         "patchSetId": 36
@@ -345,6 +621,24 @@
       "writtenOn": "2020-07-01T05:37:14Z",
       "side": 1,
       "message": "nit: named constant ;)",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "601b7e58_8af385df",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T09:39:59Z",
+      "side": 1,
+      "message": "Again, will add this small refactoring as a follow-up patch set after the rest of the comments.",
+      "parentUuid": "23f84b86_6560eb80",
       "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -368,6 +662,24 @@
     },
     {
       "key": {
+        "uuid": "883e566e_4790f795",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T09:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef628d44_f2d5b562",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "769c875c_6d788a40",
         "filename": "src/compiler/opcodes.h",
         "patchSetId": 36
@@ -382,6 +694,24 @@
       "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbb88a5a_1b0e4ce5",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T09:39:59Z",
+      "side": 1,
+      "message": "Yeah, good point. Will do.",
+      "parentUuid": "769c875c_6d788a40",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -402,6 +732,24 @@
     },
     {
       "key": {
+        "uuid": "01483df4_28cb82a2",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T09:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "230d1d57_c8cfaf88",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00d49613_8e7b5554",
         "filename": "src/compiler/verifier.cc",
         "patchSetId": 36
@@ -413,6 +761,24 @@
       "writtenOn": "2020-06-30T17:16:17Z",
       "side": 1,
       "message": "It\u0027s a little odd that this is all we check and that we only check it for JSFastApiCall.",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4473cc5c_252e8d06",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1612,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-01T09:39:59Z",
+      "side": 1,
+      "message": "Unified the handling of both and added one more check. Ideally we\u0027d want to obtain the number of c_args to check also the types of the slow call callee/receiver/args, but that would involve some ugly computation, which I\u0027d rather omit, WDYT?",
+      "parentUuid": "00d49613_8e7b5554",
       "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
