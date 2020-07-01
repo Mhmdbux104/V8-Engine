@@ -16,6 +16,24 @@
       "revId": "70d33ca406d9d99e0f485ebaa4e8b399b722b0c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9ce587e_3ddc4f9c",
+        "filename": "test/cctest/heap/heap-utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1366119
+      },
+      "writtenOn": "2020-07-01T23:48:27Z",
+      "side": 1,
+      "message": "Why? That would mean that as long as it\u0027s in the young gen it\u0027s always correct, but that\u0027s not the case, as it depends on whether the flag is set.",
+      "parentUuid": "6c0ab004_bcbd73a9",
+      "revId": "70d33ca406d9d99e0f485ebaa4e8b399b722b0c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
