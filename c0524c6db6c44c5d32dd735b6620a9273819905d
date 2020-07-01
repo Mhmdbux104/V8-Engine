@@ -137,6 +137,24 @@
     },
     {
       "key": {
+        "uuid": "7af65433_d02eb43c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 4834,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T11:48:08Z",
+      "side": 1,
+      "message": "Oh sorry, I meant \u0027inline `kDontAdaptArgumentsSentinel` in line 4836\u0027, not \u0027inline NeedsArgumentAdaptorFrame\u0027. Anyways, as you like, either is fine.",
+      "parentUuid": "c95d353e_7683cad1",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec7bb7bb_b3ff13e6",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 36
@@ -347,6 +365,24 @@
     },
     {
       "key": {
+        "uuid": "4d8c03ec_41767d18",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T11:48:08Z",
+      "side": 1,
+      "message": "Discussed offline - I\u0027ll take a shot at refactoring this once your CL has landed. Could you leave a TODO for me here?",
+      "parentUuid": "0d215aec_c4ca7fa2",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f67ad91f_e36cde44",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 36
@@ -446,6 +482,24 @@
       "side": 1,
       "message": "Could you clarify? It\u0027s only needed if, somewhere down the line, we again introduce a JSCall node that should collect feedback.",
       "parentUuid": "5449409e_36781684",
+      "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5ece6a4_33f6707b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T11:48:08Z",
+      "side": 1,
+      "message": "Oh I see now from the new comment above that the slow call (\u003d a JSCall) is introduced later. That will indeed need the feedback vector. Tests should catch this..",
+      "parentUuid": "28822d55_b14cc6b6",
       "revId": "c0524c6db6c44c5d32dd735b6620a9273819905d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

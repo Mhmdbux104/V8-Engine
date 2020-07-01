@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a995932_b9793c43",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 4835,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T11:48:08Z",
+      "side": 1,
+      "message": "nit: Full sentence style, end with a period.",
+      "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "152811c8_c5cf5eb4",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T11:48:08Z",
+      "side": 1,
+      "message": "Please make this UNREACHABLE() or implement the lowering.",
+      "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d475c33_a4261513",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T11:48:08Z",
+      "side": 1,
+      "message": "nit: wdyt about calling this kTarget? From what i\u0027ve seen that\u0027s the usual convention.",
+      "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19e30ec8_6737d2fd",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T11:48:08Z",
+      "side": 1,
+      "message": "Please clarify the `*2 + 2`.",
+      "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "842662f3_ae456e9f",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T11:48:08Z",
+      "side": 1,
+      "message": "I thought the slow path can throw?",
+      "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0db3b3c7_b4507742",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T11:48:08Z",
+      "side": 1,
+      "message": "Doesn\u0027t V8_WARN_UNUSED_RESULT come at the beginning of the declaration?",
+      "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98ea4aca_4c95c4dc",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T11:48:08Z",
+      "side": 1,
+      "message": "nit: period. Or just remove the comment, it only repeats the next line.",
+      "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe2d2698_5eb8cbc4",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T11:48:08Z",
+      "side": 1,
+      "message": "Why not add it to JS_OTHER_OP_LIST? Or, depending on what the behavior of OperatorProperties::NeedsExactContext should be, to JS_CALL_OP_LIST.",
+      "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c84e6bf9_bf28f4ed",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-01T11:48:08Z",
+      "side": 1,
+      "message": "You\u0027ll be able to remove it from here once it\u0027s part of JS_OTHER_OP_LIST.",
+      "revId": "22742ee65fcc305296ca01ec3371f6b607655d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
