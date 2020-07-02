@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "332a8abf_81612433",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-02T13:27:09Z",
+      "side": 1,
+      "message": "\u003e Patch Set 1:\n\u003e \n\u003e (1 comment)\n\u003e \n\u003e Do you not have to update test/wasm-js/testcfg.py as well? With the change to update-wasm-spec-tests.sh, there could potentially also be wasm-js tests. I don\u0027t know though what happens if there is no configuration there.\n\nDone. There is no wasm-js test for this proposal, but it is probably better to add it just in case.",
+      "revId": "f5c24962797f17bd2cee0acc0d2cd83749ee35af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
