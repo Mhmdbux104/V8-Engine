@@ -40,6 +40,33 @@ defineCustomElement('timeline-panel', (templateText) =>
   get timelineSelect() {
     return this.$('#timeline');
   }
+  set selection(value) {
+    this._selection = value;
+    this.stateChanged();
+  }
+
+  get selection() {
+    return this._selection;
+  }
+
+  isValid() {
+    return this.selection;
+  }
+
+  stateChanged() {
+    if (this.isValid()) {
+      this.show();
+    } else {
+      this.hide();
+    }
+  }
+  hide() {
+    this.$('#container').style.display = 'none';
+  }
+
+  show() {
+    this.$('#container').style.display = 'block';
+  }
 
 
   handleTimelineIndicatorMove(event) {
