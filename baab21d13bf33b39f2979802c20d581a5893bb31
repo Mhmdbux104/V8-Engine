@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bb44a37e_c1beda93",
+        "filename": "test/benchmarks/cpp/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-02T12:54:12Z",
+      "side": 1,
+      "message": "Trying relative path here.",
+      "parentUuid": "b9f881a9_f9cae3b7",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 54
+      },
+      "revId": "baab21d13bf33b39f2979802c20d581a5893bb31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9789a63_a33bab85",
         "filename": "third_party/google_benchmark/BUILD.gn",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "baab21d13bf33b39f2979802c20d581a5893bb31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2cb1c8c_87cfea2e",
+        "filename": "third_party/google_benchmark/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-02T12:54:12Z",
+      "side": 1,
+      "message": "Thanks!\n\nI guess the BUILD.gn worked because we only include it conditionally from other GN targets, so there was no transitive path to reach it. I added the branch nonetheless since Chromium has it as well (https://source.chromium.org/chromium/chromium/src/+/master:third_party/google_benchmark/BUILD.gn)",
+      "parentUuid": "d9789a63_a33bab85",
+      "range": {
+        "startLine": 9,
+        "startChar": 12,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "baab21d13bf33b39f2979802c20d581a5893bb31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
