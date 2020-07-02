@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "8f489757_ade06a0e",
+        "filename": "tools/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-02T08:18:37Z",
+      "side": 1,
+      "message": "Let\u0027s remove these",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 57
+      },
+      "revId": "df14c76af5e2461b5f54d5ba89fdf5929271ea0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fccc45df_3baddf10",
+        "filename": "tools/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-02T08:18:37Z",
+      "side": 1,
+      "message": "Can you run stylelint on this?",
+      "revId": "df14c76af5e2461b5f54d5ba89fdf5929271ea0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "467db8dd_1a40184d",
+        "filename": "tools/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-02T08:18:37Z",
+      "side": 1,
+      "message": "Dead code?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 9
+      },
+      "revId": "df14c76af5e2461b5f54d5ba89fdf5929271ea0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bf5564ed_2874e2de",
         "filename": "tools/index.html",
         "patchSetId": 4
@@ -36,6 +99,24 @@
     },
     {
       "key": {
+        "uuid": "4ae09ea2_5d3c1bcb",
+        "filename": "tools/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-02T08:18:37Z",
+      "side": 1,
+      "message": "Nice, TIL!",
+      "parentUuid": "c3b287f8_a229801b",
+      "revId": "df14c76af5e2461b5f54d5ba89fdf5929271ea0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4b8dc945_935ee5be",
         "filename": "tools/index.html",
         "patchSetId": 4
@@ -64,6 +145,121 @@
       "writtenOn": "2020-07-02T08:10:38Z",
       "side": 1,
       "message": "Use relative links here, since the index page will be hosted in the same place as the tools:\n\n\"https://v8.github.io/tools/head/heap-stats/index.html\" \u003d\u003e \"heap-stats/index.html\"",
+      "revId": "df14c76af5e2461b5f54d5ba89fdf5929271ea0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b681a42_8f1ff41f",
+        "filename": "tools/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-02T08:18:37Z",
+      "side": 1,
+      "message": "Heap stats is used to visualize object statistics collected by the GC",
+      "range": {
+        "startLine": 86,
+        "startChar": 19,
+        "endLine": 86,
+        "endChar": 30
+      },
+      "revId": "df14c76af5e2461b5f54d5ba89fdf5929271ea0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aefda0cf_0bb7bb56",
+        "filename": "tools/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-02T08:18:37Z",
+      "side": 1,
+      "message": "IC Explorer is used to analyse Load and Store IC events",
+      "range": {
+        "startLine": 88,
+        "startChar": 19,
+        "endLine": 88,
+        "endChar": 30
+      },
+      "revId": "df14c76af5e2461b5f54d5ba89fdf5929271ea0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3b4f5e1_12c48e01",
+        "filename": "tools/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-02T08:18:37Z",
+      "side": 1,
+      "message": "Map processor is used to analyse map creation and transition patterns.",
+      "range": {
+        "startLine": 90,
+        "startChar": 19,
+        "endLine": 90,
+        "endChar": 30
+      },
+      "revId": "df14c76af5e2461b5f54d5ba89fdf5929271ea0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6f25085_1f02f913",
+        "filename": "tools/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-02T08:18:37Z",
+      "side": 1,
+      "message": "Turbolizer is used to visualize the sea of nodes graph generated by Turbofan",
+      "range": {
+        "startLine": 103,
+        "startChar": 100,
+        "endLine": 103,
+        "endChar": 110
+      },
+      "revId": "df14c76af5e2461b5f54d5ba89fdf5929271ea0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1065491d_c3efc79a",
+        "filename": "tools/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-02T08:18:37Z",
+      "side": 1,
+      "message": "Is this used?",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 15
+      },
       "revId": "df14c76af5e2461b5f54d5ba89fdf5929271ea0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
