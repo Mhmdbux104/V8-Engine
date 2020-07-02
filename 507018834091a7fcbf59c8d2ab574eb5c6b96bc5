@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "2f3771b0_c5948635",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3319,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2020-07-02T01:23:33Z",
+      "side": 1,
+      "message": "You\u0027re right, I didn\u0027t look too closely at the Movi implementation in the macro-assembler. I\u0027m landing this as-is for now with the other review comments addressed, could you follow up with a fix? After the rebase, adding another instruction code on Arm64 causes snapshot failures during build and I haven\u0027t had a chance to debug. Thanks!",
+      "parentUuid": "283547a3_adcc885f",
+      "range": {
+        "startLine": 3319,
+        "startChar": 28,
+        "endLine": 3319,
+        "endChar": 35
+      },
+      "revId": "507018834091a7fcbf59c8d2ab574eb5c6b96bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f37e758e_ec8f6c09",
         "filename": "src/compiler/simd-scalar-lowering.cc",
         "patchSetId": 5
