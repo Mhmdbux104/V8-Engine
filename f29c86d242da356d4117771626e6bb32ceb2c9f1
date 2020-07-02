@@ -34,6 +34,24 @@
       "revId": "f29c86d242da356d4117771626e6bb32ceb2c9f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8336828_ea52a2ec",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1685,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-02T14:37:19Z",
+      "side": 1,
+      "message": "Sounds good, thanks for the explanation. Hopefully we will get to remove this move anyway when we remove the poisoning mitigations in a future release.",
+      "parentUuid": "154b1383_3f7095b2",
+      "revId": "f29c86d242da356d4117771626e6bb32ceb2c9f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
