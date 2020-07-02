@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9f881a9_f9cae3b7",
+        "filename": "test/benchmarks/cpp/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-07-02T12:33:40Z",
+      "side": 1,
+      "message": "Maybe use relative import to make node happy (though maybe that breaks chromium)? Or add a dummy to the node integration project that just sets the variable to false?\n\nOr maybe we need some tri-state check? We can guard things by Chromium/no Chromium. But not Node yet.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 54
+      },
+      "revId": "baab21d13bf33b39f2979802c20d581a5893bb31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9789a63_a33bab85",
+        "filename": "third_party/google_benchmark/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-07-02T12:33:40Z",
+      "side": 1,
+      "message": "I wonder why we don\u0027t need to guard this with enable_google_benchmarks. GN looks up all targets in all BUILD.gn files globally. But it seems to work without it.\n\nAlso: I know we have more forks like this, but technically we\u0027d want to deps-in the whole third_party/google_benchmark/ folder from Chromium, not just src, right? But I think it\u0027s not possible with gclient as it doesn\u0027t support this kind of nested DEPS. Bottomline: This is fine.",
+      "range": {
+        "startLine": 9,
+        "startChar": 12,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "baab21d13bf33b39f2979802c20d581a5893bb31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
