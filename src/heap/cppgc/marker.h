@@ -22,16 +22,7 @@ class HeapObjectHeader;
 class MarkingState;
 class MutatorThreadMarkingVisitor;
 
-// Marking algorithm. Example for a valid call sequence creating the marking
-// phase:
-// 1. StartMarking()
-// 2. AdvanceMarkingWithDeadline() [Optional, depending on environment.]
-// 3. EnterAtomicPause()
-// 4. AdvanceMarkingWithDeadline()
-// 5. LeaveAtomicPause()
-//
-// Alternatively, FinishMarking combines steps 3.-5.
-class V8_EXPORT_PRIVATE Marker {
+class MarkingWorklists {
   static constexpr int kNumConcurrentMarkers = 0;
   static constexpr int kNumMarkers = 1 + kNumConcurrentMarkers;
 
@@ -56,6 +47,54 @@ class V8_EXPORT_PRIVATE Marker {
   using WriteBarrierWorklist =
       Worklist<HeapObjectHeader*, 64 /*local entries */, kNumMarkers>;
 
+  MarkingWorklist* marking_worklist() { return &marking_worklist_; }
+  NotFullyConstructedWorklist* not_fully_constructed_worklist() {
+    return &not_fully_constructed_worklist_;
+  }
+  NotFullyConstructedWorklist* previously_not_fully_constructed_worklist() {
+    return &previously_not_fully_constructed_worklist_;
+  }
+  WriteBarrierWorklist* write_barrier_worklist() {
+    return &write_barrier_worklist_;
+  }
+  WeakCallbackWorklist* weak_callback_worklist() {
+    return &weak_callback_worklist_;
+  }
+
+  // Moves objects in not_fully_constructed_worklist_ to
+  // previously_not_full_constructed_worklists_.
+  void FlushNotFullyConstructedObjects();
+
+  void ClearForTesting();
+
+ private:
+  MarkingWorklist marking_worklist_;
+  NotFullyConstructedWorklist not_fully_constructed_worklist_;
+  NotFullyConstructedWorklist previously_not_fully_constructed_worklist_;
+  WriteBarrierWorklist write_barrier_worklist_;
+  WeakCallbackWorklist weak_callback_worklist_;
+};
+
+class MarkingVisitors {
+ public:
+  virtual ~MarkingVisitors() = default;
+
+  virtual cppgc::Visitor& visitor() = 0;
+  virtual ConservativeTracingVisitor& conservative_visitor() = 0;
+  virtual heap::base::StackVisitor& stack_visitor() = 0;
+};
+
+// Marking algorithm. Example for a valid call sequence creating the marking
+// phase:
+// 1. StartMarking()
+// 2. AdvanceMarkingWithDeadline() [Optional, depending on environment.]
+// 3. EnterAtomicPause()
+// 4. AdvanceMarkingWithDeadline()
+// 5. LeaveAtomicPause()
+//
+// Alternatively, FinishMarking combines steps 3.-5.
+class V8_EXPORT_PRIVATE Marker {
+ public:
   struct MarkingConfig {
     enum class CollectionType : uint8_t {
       kMinor,
@@ -107,45 +146,27 @@ class V8_EXPORT_PRIVATE Marker {
   void ProcessWeakness();
 
   HeapBase& heap() { return heap_; }
-  MarkingWorklist* marking_worklist() { return &marking_worklist_; }
-  NotFullyConstructedWorklist* not_fully_constructed_worklist() {
-    return &not_fully_constructed_worklist_;
-  }
-  WriteBarrierWorklist* write_barrier_worklist() {
-    return &write_barrier_worklist_;
-  }
-  WeakCallbackWorklist* weak_callback_worklist() {
-    return &weak_callback_worklist_;
-  }
   MarkingState& marking_state() const { return *mutator_marking_state_.get(); }
+  MarkingVisitors& marking_visitors() const {
+    return *mutator_marking_visitors_.get();
+  }
+  MarkingWorklists& marking_worklists() const {
+    return *marking_worklists_.get();
+  }
 
   void ClearAllWorklistsForTesting();
 
-  MutatorThreadMarkingVisitor* GetMarkingVisitorForTesting() {
-    return marking_visitor_.get();
-  }
-
  protected:
-  virtual std::unique_ptr<MutatorThreadMarkingVisitor>
-  CreateMutatorThreadMarkingVisitor();
-
   void VisitRoots();
 
-  void FlushNotFullyConstructedObjects();
   void MarkNotFullyConstructedObjects();
 
   HeapBase& heap_;
   MarkingConfig config_ = MarkingConfig::Default();
 
+  std::unique_ptr<MarkingWorklists> marking_worklists_;
   std::unique_ptr<MarkingState> mutator_marking_state_;
-  std::unique_ptr<MutatorThreadMarkingVisitor> marking_visitor_;
-  std::unique_ptr<ConservativeMarkingVisitor> conservative_marking_visitor_;
-
-  MarkingWorklist marking_worklist_;
-  NotFullyConstructedWorklist not_fully_constructed_worklist_;
-  NotFullyConstructedWorklist previously_not_fully_constructed_worklist_;
-  WriteBarrierWorklist write_barrier_worklist_;
-  WeakCallbackWorklist weak_callback_worklist_;
+  std::unique_ptr<MarkingVisitors> mutator_marking_visitors_;
 };
 
 }  // namespace internal

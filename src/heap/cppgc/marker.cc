@@ -50,7 +50,7 @@ void ExitIncrementalMarkingIfNeeded(Marker::MarkingConfig config,
 }
 
 // Visit remembered set that was recorded in the generational barrier.
-void VisitRememberedSlots(HeapBase& heap, MarkingVisitor* visitor) {
+void VisitRememberedSlots(HeapBase& heap, MarkingState* marking_state) {
 #if defined(CPPGC_YOUNG_GENERATION)
   for (void* slot : heap.remembered_slots()) {
     auto& slot_header = BasePage::FromInnerAddress(&heap, slot)
@@ -60,10 +60,11 @@ void VisitRememberedSlots(HeapBase& heap, MarkingVisitor* visitor) {
     // top level (with the guarantee that no objects are currently being in
     // construction). This can be ensured by running young GCs from safe points
     // or by reintroducing nested allocation scopes that avoid finalization.
-    DCHECK(!MarkingVisitor::IsInConstruction(slot_header));
+    DCHECK(
+        !header.IsInConstruction<HeapObjectHeader::AccessMode::kNonAtomic>());
 
     void* value = *reinterpret_cast<void**>(slot);
-    visitor->DynamicallyMarkAddress(static_cast<Address>(value));
+    marking_state->DynamicallyMarkAddress(static_cast<Address>(value));
   }
 #endif
 }
@@ -99,28 +100,69 @@ bool DrainWorklistWithDeadline(v8::base::TimeTicks deadline, Worklist* worklist,
 
 }  // namespace
 
-constexpr int Marker::kMutatorThreadId;
+constexpr int MarkingWorklists::kMutatorThreadId;
+
+void MarkingWorklists::ClearForTesting() {
+  marking_worklist_.Clear();
+  not_fully_constructed_worklist_.Clear();
+  previously_not_fully_constructed_worklist_.Clear();
+  write_barrier_worklist_.Clear();
+  weak_callback_worklist_.Clear();
+}
+
+void MarkingWorklists::FlushNotFullyConstructedObjects() {
+  if (!not_fully_constructed_worklist_.IsLocalViewEmpty(kMutatorThreadId)) {
+    not_fully_constructed_worklist_.FlushToGlobal(kMutatorThreadId);
+    previously_not_fully_constructed_worklist_.MergeGlobalPool(
+        &not_fully_constructed_worklist_);
+  }
+  DCHECK(not_fully_constructed_worklist_.IsLocalViewEmpty(
+      MarkingWorklists::kMutatorThreadId));
+}
+
+class MarkingVisitorsImpl final : public MarkingVisitors {
+ public:
+  MarkingVisitorsImpl(HeapBase& heap, MarkingState& marking_state)
+      : marking_visitor_(heap, marking_state),
+        conservative_marking_visitor_(heap, marking_state, marking_visitor_) {}
+
+  ~MarkingVisitorsImpl() final = default;
+
+  cppgc::Visitor& visitor() final { return marking_visitor_; }
+  ConservativeTracingVisitor& conservative_visitor() final {
+    return conservative_marking_visitor_;
+  }
+  heap::base::StackVisitor& stack_visitor() final {
+    return conservative_marking_visitor_;
+  }
+
+ private:
+  MarkingVisitor marking_visitor_;
+  ConservativeMarkingVisitor conservative_marking_visitor_;
+};
 
 Marker::Marker(HeapBase& heap)
     : heap_(heap),
+      marking_worklists_(std::make_unique<MarkingWorklists>()),
       mutator_marking_state_(std::make_unique<MarkingState>(
-          heap, &marking_worklist_, &not_fully_constructed_worklist_,
-          &weak_callback_worklist_, Marker::kMutatorThreadId)),
-      marking_visitor_(CreateMutatorThreadMarkingVisitor()),
-      conservative_marking_visitor_(
-          std::make_unique<ConservativeMarkingVisitor>(
-              heap, *mutator_marking_state_.get(), *marking_visitor_.get())) {}
+          heap, marking_worklists_->marking_worklist(),
+          marking_worklists_->not_fully_constructed_worklist(),
+          marking_worklists_->weak_callback_worklist(),
+          MarkingWorklists::kMutatorThreadId)),
+      mutator_marking_visitors_(
+          new MarkingVisitorsImpl(heap, *mutator_marking_state_.get())) {}
 
 Marker::~Marker() {
   // The fixed point iteration may have found not-fully-constructed objects.
   // Such objects should have already been found through the stack scan though
   // and should thus already be marked.
-  if (!not_fully_constructed_worklist_.IsEmpty()) {
+  if (!marking_worklists_->not_fully_constructed_worklist()->IsEmpty()) {
 #if DEBUG
     DCHECK_NE(MarkingConfig::StackState::kNoHeapPointers, config_.stack_state);
-    NotFullyConstructedItem item;
-    NotFullyConstructedWorklist::View view(&not_fully_constructed_worklist_,
-                                           kMutatorThreadId);
+    MarkingWorklists::NotFullyConstructedItem item;
+    MarkingWorklists::NotFullyConstructedWorklist::View view(
+        marking_worklists_->not_fully_constructed_worklist(),
+        MarkingWorklists::kMutatorThreadId);
     while (view.Pop(&item)) {
       const HeapObjectHeader& header =
           BasePage::FromPayload(item)->ObjectHeaderFromInnerAddress(
@@ -128,7 +170,7 @@ Marker::~Marker() {
       DCHECK(header.IsMarked());
     }
 #else
-    not_fully_constructed_worklist_.Clear();
+    marking_worklists_->not_fully_constructed_worklist()->Clear();
 #endif
   }
 }
@@ -148,7 +190,7 @@ void Marker::EnterAtomicPause(MarkingConfig config) {
   // VisitRoots also resets the LABs.
   VisitRoots();
   if (config_.stack_state == MarkingConfig::StackState::kNoHeapPointers) {
-    FlushNotFullyConstructedObjects();
+    marking_worklists_->FlushNotFullyConstructedObjects();
   } else {
     MarkNotFullyConstructedObjects();
   }
@@ -167,17 +209,19 @@ void Marker::FinishMarking(MarkingConfig config) {
 }
 
 void Marker::ProcessWeakness() {
-  heap().GetWeakPersistentRegion().Trace(marking_visitor_.get());
+  heap().GetWeakPersistentRegion().Trace(&mutator_marking_visitors_->visitor());
 
   // Call weak callbacks on objects that may now be pointing to dead objects.
-  WeakCallbackItem item;
+  MarkingWorklists::WeakCallbackItem item;
   LivenessBroker broker = LivenessBrokerFactory::Create();
-  WeakCallbackWorklist::View view(&weak_callback_worklist_, kMutatorThreadId);
+  MarkingWorklists::WeakCallbackWorklist::View view(
+      marking_worklists_->weak_callback_worklist(),
+      MarkingWorklists::kMutatorThreadId);
   while (view.Pop(&item)) {
     item.callback(broker, item.parameter);
   }
   // Weak callbacks should not add any new objects for marking.
-  DCHECK(marking_worklist_.IsEmpty());
+  DCHECK(marking_worklists_->marking_worklist()->IsEmpty());
 }
 
 void Marker::VisitRoots() {
@@ -185,22 +229,19 @@ void Marker::VisitRoots() {
   // ObjectStartBitmap handling without considering LABs.
   heap().object_allocator().ResetLinearAllocationBuffers();
 
-  heap().GetStrongPersistentRegion().Trace(marking_visitor_.get());
+  heap().GetStrongPersistentRegion().Trace(
+      &mutator_marking_visitors_->visitor());
   if (config_.stack_state != MarkingConfig::StackState::kNoHeapPointers) {
-    heap().stack()->IteratePointers(conservative_marking_visitor_.get());
+    heap().stack()->IteratePointers(
+        &mutator_marking_visitors_->stack_visitor());
   }
   if (config_.collection_type == MarkingConfig::CollectionType::kMinor) {
-    VisitRememberedSlots(heap(), marking_visitor_.get());
+    VisitRememberedSlots(heap(), mutator_marking_state_.get());
   }
-}
-
-std::unique_ptr<MutatorThreadMarkingVisitor>
-Marker::CreateMutatorThreadMarkingVisitor() {
-  return std::make_unique<MutatorThreadMarkingVisitor>(this);
 }
 
 bool Marker::AdvanceMarkingWithDeadline(v8::base::TimeDelta duration) {
-  MutatorThreadMarkingVisitor* visitor = marking_visitor_.get();
+  auto* visitor = &mutator_marking_visitors_->visitor();
   v8::base::TimeTicks deadline = v8::base::TimeTicks::Now() + duration;
 
   do {
@@ -208,17 +249,18 @@ bool Marker::AdvanceMarkingWithDeadline(v8::base::TimeDelta duration) {
     // |marking_worklist_|. This merely re-adds items with the proper
     // callbacks.
     if (!DrainWorklistWithDeadline(
-            deadline, &previously_not_fully_constructed_worklist_,
-            [this](NotFullyConstructedItem& item) {
+            deadline,
+            marking_worklists_->previously_not_fully_constructed_worklist(),
+            [this](MarkingWorklists::NotFullyConstructedItem& item) {
               mutator_marking_state_->DynamicallyMarkAddress(
                   reinterpret_cast<ConstAddress>(item));
             },
-            kMutatorThreadId))
+            MarkingWorklists::kMutatorThreadId))
       return false;
 
     if (!DrainWorklistWithDeadline(
-            deadline, &marking_worklist_,
-            [this, visitor](const MarkingItem& item) {
+            deadline, marking_worklists_->marking_worklist(),
+            [this, visitor](const MarkingWorklists::MarkingItem& item) {
               const HeapObjectHeader& header =
                   HeapObjectHeader::FromPayload(item.base_object_payload);
               DCHECK(!header.IsInConstruction<
@@ -226,11 +268,11 @@ bool Marker::AdvanceMarkingWithDeadline(v8::base::TimeDelta duration) {
               item.callback(visitor, item.base_object_payload);
               mutator_marking_state_->AccountMarkedBytes(header);
             },
-            kMutatorThreadId))
+            MarkingWorklists::kMutatorThreadId))
       return false;
 
     if (!DrainWorklistWithDeadline(
-            deadline, &write_barrier_worklist_,
+            deadline, marking_worklists_->write_barrier_worklist(),
             [this, visitor](HeapObjectHeader* header) {
               DCHECK(header);
               DCHECK(!header->IsInConstruction<
@@ -240,37 +282,27 @@ bool Marker::AdvanceMarkingWithDeadline(v8::base::TimeDelta duration) {
               gcinfo.trace(visitor, header->Payload());
               mutator_marking_state_->AccountMarkedBytes(*header);
             },
-            kMutatorThreadId))
+            MarkingWorklists::kMutatorThreadId))
       return false;
-  } while (!marking_worklist_.IsLocalViewEmpty(kMutatorThreadId));
+  } while (!marking_worklists_->marking_worklist()->IsLocalViewEmpty(
+      MarkingWorklists::kMutatorThreadId));
 
   return true;
 }
 
-void Marker::FlushNotFullyConstructedObjects() {
-  if (!not_fully_constructed_worklist_.IsLocalViewEmpty(kMutatorThreadId)) {
-    not_fully_constructed_worklist_.FlushToGlobal(kMutatorThreadId);
-    previously_not_fully_constructed_worklist_.MergeGlobalPool(
-        &not_fully_constructed_worklist_);
-  }
-  DCHECK(not_fully_constructed_worklist_.IsLocalViewEmpty(kMutatorThreadId));
-}
-
 void Marker::MarkNotFullyConstructedObjects() {
-  NotFullyConstructedItem item;
-  NotFullyConstructedWorklist::View view(&not_fully_constructed_worklist_,
-                                         kMutatorThreadId);
+  MarkingWorklists::NotFullyConstructedItem item;
+  MarkingWorklists::NotFullyConstructedWorklist::View view(
+      marking_worklists_->not_fully_constructed_worklist(),
+      MarkingWorklists::kMutatorThreadId);
   while (view.Pop(&item)) {
-    conservative_marking_visitor_->TraceConservativelyIfNeeded(item);
+    mutator_marking_visitors_->conservative_visitor()
+        .TraceConservativelyIfNeeded(item);
   }
 }
 
 void Marker::ClearAllWorklistsForTesting() {
-  marking_worklist_.Clear();
-  not_fully_constructed_worklist_.Clear();
-  previously_not_fully_constructed_worklist_.Clear();
-  write_barrier_worklist_.Clear();
-  weak_callback_worklist_.Clear();
+  marking_worklists_->ClearForTesting();
 }
 
 }  // namespace internal
