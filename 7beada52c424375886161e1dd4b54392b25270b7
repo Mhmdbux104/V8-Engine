@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6498ba36_7b5bdafc",
+        "filename": "tools/index.html",
+        "patchSetId": 13
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-02T17:21:05Z",
+      "side": 1,
+      "message": "nit: please use 2-spaces instead of tabs for indentation.",
+      "revId": "7beada52c424375886161e1dd4b54392b25270b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e18b056c_d992e3cc",
+        "filename": "tools/index.html",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-02T17:21:05Z",
+      "side": 1,
+      "message": "unused.",
+      "revId": "7beada52c424375886161e1dd4b54392b25270b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41c8082e_a480de2c",
+        "filename": "tools/index.html",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-02T17:21:05Z",
+      "side": 1,
+      "message": "we don\u0027t need these two divs here",
+      "revId": "7beada52c424375886161e1dd4b54392b25270b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a145cc1_d9c39ac5",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 13
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-02T17:21:05Z",
+      "side": 1,
+      "message": "Please remove this entire file from the CL.",
+      "revId": "7beada52c424375886161e1dd4b54392b25270b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6703267a_a87a5a0d",
+        "filename": "tools/system-analyzer/map-model.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-02T17:21:05Z",
+      "side": 1,
+      "message": "please remove this entire file from the CL",
+      "revId": "7beada52c424375886161e1dd4b54392b25270b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
