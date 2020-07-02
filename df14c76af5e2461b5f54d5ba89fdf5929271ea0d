@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf5564ed_2874e2de",
+        "filename": "tools/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-02T08:10:38Z",
+      "side": 1,
+      "message": "I\u0027d just drop most of it, and have a single h1 + dt in the body",
+      "revId": "df14c76af5e2461b5f54d5ba89fdf5929271ea0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3b287f8_a229801b",
+        "filename": "tools/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-02T08:10:38Z",
+      "side": 1,
+      "message": "Let\u0027s be nice and use a description list 😊: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dl \n\n  \u003cdl\u003e\n    \u003cdt\u003e\u003ca href\u003d\"\"\u003eTOOL NAME\u003c/a\u003e\u003c/dt\u003e\n    \u003cdd\u003eDescription...\u003c/dd\u003e\n    ...",
+      "revId": "df14c76af5e2461b5f54d5ba89fdf5929271ea0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b8dc945_935ee5be",
+        "filename": "tools/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-02T08:10:38Z",
+      "side": 1,
+      "message": "please remove the target everywhere, you can always easily open links in new tabs with CMD / CTRL clicking.",
+      "revId": "df14c76af5e2461b5f54d5ba89fdf5929271ea0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33c4c8c4_99961f3d",
+        "filename": "tools/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-02T08:10:38Z",
+      "side": 1,
+      "message": "Use relative links here, since the index page will be hosted in the same place as the tools:\n\n\"https://v8.github.io/tools/head/heap-stats/index.html\" \u003d\u003e \"heap-stats/index.html\"",
+      "revId": "df14c76af5e2461b5f54d5ba89fdf5929271ea0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
