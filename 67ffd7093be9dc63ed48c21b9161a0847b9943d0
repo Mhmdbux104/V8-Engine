@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "558924f6_525587ea",
+        "filename": "test/cctest/test-concurrent-descriptor-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-02T10:39:38Z",
+      "side": 1,
+      "message": "drive-by rename to be more declarative",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "67ffd7093be9dc63ed48c21b9161a0847b9943d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de4afd3d_0d734e7d",
+        "filename": "test/cctest/test-concurrent-transition-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-02T10:39:38Z",
+      "side": 1,
+      "message": "Note that we do not need the LocalHandleScope in this test since we are not creating any new Handles in the background thread.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "67ffd7093be9dc63ed48c21b9161a0847b9943d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86067a65_2c35214b",
+        "filename": "test/cctest/test-concurrent-transition-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-02T10:39:38Z",
+      "side": 1,
+      "message": "This assignment is technically not needed since we are not passing the PersistentHandles back to the main thread in these tests.",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 10
+      },
+      "revId": "67ffd7093be9dc63ed48c21b9161a0847b9943d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
