@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca33f040_58a18312",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-02T13:33:01Z",
+      "side": 1,
+      "message": "MarkingState",
+      "range": {
+        "startLine": 12,
+        "startChar": 33,
+        "endLine": 12,
+        "endChar": 40
+      },
+      "revId": "c3016a17136edc1e54af5542e7a7ba77cb072a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "325966b3_d3d1f05d",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-02T13:33:01Z",
+      "side": 1,
+      "message": "nit: I think you can inline CreateMutatorThreadMarkingVisitor here. I don\u0027t think the usecase I envisioned when creating it is still relevant.",
+      "range": {
+        "startLine": 109,
+        "startChar": 23,
+        "endLine": 109,
+        "endChar": 56
+      },
+      "revId": "c3016a17136edc1e54af5542e7a7ba77cb072a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17fe8d72_90e7662b",
+        "filename": "src/heap/cppgc/visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-02T13:33:01Z",
+      "side": 1,
+      "message": "nit: please rename to conservative_visitor to avoid confusion with visitor_",
+      "range": {
+        "startLine": 30,
+        "startChar": 53,
+        "endLine": 30,
+        "endChar": 60
+      },
+      "revId": "c3016a17136edc1e54af5542e7a7ba77cb072a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a1125a6_c81acc4f",
+        "filename": "src/heap/cppgc/visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-02T13:33:01Z",
+      "side": 1,
+      "message": "I don\u0027t think ConservativeTracingVisitor actually needs visitor_. It can instead get MarkingState and call MarkingState::MarkAndPush(HeapObjectHeader).",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 12
+      },
+      "revId": "c3016a17136edc1e54af5542e7a7ba77cb072a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
