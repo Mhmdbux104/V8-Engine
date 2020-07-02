@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab3cb786_3d1b5f5b",
+        "filename": "test/cctest/test-concurrent-prototype.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-02T08:01:58Z",
+      "side": 1,
+      "message": "These map reads don\u0027t need to be synchronized, right?",
+      "range": {
+        "startLine": 197,
+        "startChar": 29,
+        "endLine": 200,
+        "endChar": 60
+      },
+      "revId": "eb3b5bb7cf5d173d62e4ee6ce952d9d3e7bf7657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

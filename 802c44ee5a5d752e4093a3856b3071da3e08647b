@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5df5d90d_17dda8c7",
+        "filename": "test/cctest/test-concurrent-prototype.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-02T08:01:58Z",
+      "side": 1,
+      "message": "Is this stuff here relevant?",
+      "revId": "802c44ee5a5d752e4093a3856b3071da3e08647b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
