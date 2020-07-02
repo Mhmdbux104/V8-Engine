@@ -25,6 +25,52 @@
     },
     {
       "key": {
+        "uuid": "fc9cf7c9_a62fdf69",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-02T07:21:48Z",
+      "side": 1,
+      "message": "Can we have DCHECK(!FORCE_EVACUATION_CANDIDATE_FOR_TESTING)?\n\nOtherwise, forcing evacuation may break with pinning as e.g. we are moving objects on a page that may be reachable from the stack.",
+      "range": {
+        "startLine": 715,
+        "startChar": 12,
+        "endLine": 715,
+        "endChar": 21
+      },
+      "revId": "6b184cac66fe38ba74c54af30bb439eb0fb74097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62db8bd0_5c38a7f7",
+        "filename": "test/cctest/heap/test-mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-02T07:21:48Z",
+      "side": 1,
+      "message": "nit: That should be the default and we only override to true when we need it.",
+      "range": {
+        "startLine": 211,
+        "startChar": 2,
+        "endLine": 211,
+        "endChar": 45
+      },
+      "revId": "6b184cac66fe38ba74c54af30bb439eb0fb74097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "07eb9cc5_8555edb9",
         "filename": "test/cctest/heap/test-mark-compact.cc",
         "patchSetId": 1
