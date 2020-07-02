@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5589898_7eeaabaf",
+        "filename": "src/objects/arguments.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-02T07:59:20Z",
+      "side": 1,
+      "message": "Why is it called \"emit\"? And why \"new\"?",
+      "range": {
+        "startLine": 278,
+        "startChar": 6,
+        "endLine": 278,
+        "endChar": 32
+      },
+      "revId": "0faedad48fbc0081219c6e092507fe389400a2eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cb9ca84_1ac5cd55",
+        "filename": "src/objects/arguments.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-02T07:59:20Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be JSAny? Also for the return values.",
+      "range": {
+        "startLine": 345,
+        "startChar": 50,
+        "endLine": 345,
+        "endChar": 56
+      },
+      "revId": "0faedad48fbc0081219c6e092507fe389400a2eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68cd8087_471a599f",
+        "filename": "src/objects/arguments.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-02T07:59:20Z",
+      "side": 1,
+      "message": "Most of the code in the three functions could be factored out if we use Torque references. The second macro might even be a method on SloppyArgumentsElements.\n\n macro AccessSloppyArguments(receiver: JSObject, keyObject: Object): \u0026Object labels Bailout {\n  const key \u003d Cast\u003cSmi\u003e(keyObject) otherwise Bailout;\n  const elements \u003d\n      Cast\u003cSloppyArgumentsElements\u003e(receiver.elements) otherwise Bailout;\n  return AccessSloppyArguments(elements, key) otherwise Bailout;\n }\n\n macro AccessSloppyArguments(elements: SloppyArgumentsElements, key: Smi): \u0026Object labels Bailout {\n  try {\n    if (OutOfBounds(key, elements.length)) goto Unmapped;\n    const mappedIndex \u003d elements.mapped_entries[key];\n    typeswitch (mappedIndex) {\n      case (contextIndex: Smi): {\n        return \u0026elements.context[contextIndex];\n      }\n      case (TheHole): {\n        goto Unmapped;\n      }\n    }\n  } label Unmapped {\n    typeswitch (elements.arguments) {\n      case (NumberDictionary): {\n        goto Bailout;\n      }\n      case (arguments: FixedArray): {\n        if (OutOfBounds(key, arguments.length)) goto Bailout;\n        return \u0026arguments.objects[key];\n      }\n    }\n  }\n }",
+      "range": {
+        "startLine": 351,
+        "startChar": 0,
+        "endLine": 372,
+        "endChar": 3
+      },
+      "revId": "0faedad48fbc0081219c6e092507fe389400a2eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
