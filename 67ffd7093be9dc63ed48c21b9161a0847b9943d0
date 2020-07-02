@@ -85,6 +85,24 @@
       "revId": "67ffd7093be9dc63ed48c21b9161a0847b9943d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cad99536_023873c1",
+        "filename": "test/cctest/test-concurrent-transition-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-02T13:18:57Z",
+      "side": 1,
+      "message": "I was emulating the insertions in test-transitions (https://cs.chromium.org/chromium/src/v8/test/cctest/test-transitions.cc?l\u003d48\u0026rcl\u003d8c0bb99a2b045336488f963ceafc2c4b9283c2c3) since they allow easy insertions for transitions vs simple transitions vs special transitions using the SimpleTransitionFlag.",
+      "parentUuid": "5ab534eb_8fbc2e6d",
+      "revId": "67ffd7093be9dc63ed48c21b9161a0847b9943d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
