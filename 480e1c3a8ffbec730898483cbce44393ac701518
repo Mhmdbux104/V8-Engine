@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8dfe3c55_362182ae",
+        "filename": "test/wasm-spec-tests/testcfg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-07-02T09:31:35Z",
+      "side": 1,
+      "message": "I think you should add --wasm-staging here as well. Could you also add it to js-types?",
+      "revId": "480e1c3a8ffbec730898483cbce44393ac701518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
