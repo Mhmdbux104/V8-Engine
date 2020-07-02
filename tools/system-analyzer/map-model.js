@@ -7,12 +7,12 @@
 // const kChunkWidth = 10;
 
 class State {
-  constructor(mapPanelId, statPanelId, timelinePanelId) {
+  constructor() {
     this._nofChunks = 400;
     this._map = undefined;
     this._timeline = undefined;
     this._chunks = undefined;
-    this._view = new View(this, mapPanelId, statPanelId, timelinePanelId);
+    this._view = new View(this);
     this._navigation = new Navigation(this, this.view);
   }
   get timeline() {
@@ -64,7 +64,7 @@ class State {
 // =========================================================================
 // DOM Helper
 function $(id) {
-  return document.querySelector(id)
+  return document.getElementById(id)
 }
 
 function removeAllChildren(node) {
@@ -192,16 +192,13 @@ class Navigation {
 }
 
 class View {
-  constructor(state, mapPanelId, statPanelId, timelinePanelId) {
-    this.mapPanel_ = $(mapPanelId);
-    this.statPanel_ = $(statPanelId);
-    this.timelinePanel_ = $(timelinePanelId);
+  constructor(state) {
     this.state = state;
-    setInterval(this.updateOverviewWindow(timelinePanelId), 50);
+    setInterval(this.updateOverviewWindow, 50);
     this.backgroundCanvas = document.createElement('canvas');
     this.transitionView =
-        new TransitionView(state, this.mapPanel_.transitionViewSelect);
-    this.statsView = new StatsView(state, this.statPanel_);
+        new TransitionView(state, $('map-panel').transitionViewSelect);
+    this.statsView = new StatsView(state, $('#stats'));
     this.isLocked = false;
   }
   get chunks() {
@@ -225,12 +222,12 @@ class View {
       details += '\nSource location: ' + this.map.filePosition;
       details += '\n' + this.map.description;
     }
-    this.mapPanel_.mapDetailsSelect.innerText = details;
+    $('map-panel').mapDetailsSelect.innerText = details;
     this.transitionView.showMap(this.map);
   }
 
   updateTimeline() {
-    let chunksNode = this.timelinePanel_.timelineChunksSelect;
+    let chunksNode = $('timeline-panel').timelineChunksSelect;
     removeAllChildren(chunksNode);
     let chunks = this.chunks;
     let max = chunks.max(each => each.size());
@@ -349,14 +346,14 @@ class View {
     node.style.backgroundImage = 'url(' + imageData + ')';
   }
 
-  updateOverviewWindow(timelinePanelId) {
-    let indicator = this.timelinePanel_.timelineOverviewIndicatorSelect;
+  updateOverviewWindow() {
+    let indicator = $('timeline-panel').timelineOverviewIndicatorSelect;
     let totalIndicatorWidth =
-        this.timelinePanel_.timelineOverviewSelect.offsetWidth;
-    let div = this.timelinePanel_.timelineSelect;
+        $('timeline-panel').timelineOverviewSelect.offsetWidth;
+    let div = $('timeline-panel').timelineSelect;
     let timelineTotalWidth =
-        this.timelinePanel_.timelineCanvasSelect.offsetWidth;
-    let factor = this.timelinePanel_.timelineOverviewSelect.offsetWidth /
+        $('timeline-panel').timelineCanvasSelect.offsetWidth;
+    let factor = $('timeline-panel').timelineOverviewSelect.offsetWidth /
         timelineTotalWidth;
     let width = div.offsetWidth * factor;
     let left = div.scrollLeft * factor;
@@ -388,12 +385,12 @@ class View {
     ctx.closePath();
     ctx.fill();
     let imageData = canvas.toDataURL('image/webp', 0.2);
-    this.timelinePanel_.timelineOverviewSelect.style.backgroundImage =
+    $('timeline-panel').timelineOverviewSelect.style.backgroundImage =
         'url(' + imageData + ')';
   }
 
   redraw() {
-    let canvas = this.timelinePanel_.timelineCanvasSelect;
+    let canvas = $('timeline-panel').timelineCanvasSelect;
     canvas.width = (this.chunks.length + 1) * kChunkWidth;
     canvas.height = kChunkHeight;
     let ctx = canvas.getContext('2d');
