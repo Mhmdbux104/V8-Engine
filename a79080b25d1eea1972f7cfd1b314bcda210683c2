@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2d5ee42_e8c074c2",
+        "filename": "tools/system-analyzer/ic-panel-template.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-02T17:30:16Z",
+      "side": 1,
+      "message": "nit: 2 spaces instead of one tab.",
+      "revId": "a79080b25d1eea1972f7cfd1b314bcda210683c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d85fcb84_be86f153",
+        "filename": "tools/system-analyzer/ic-panel-template.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-02T17:30:16Z",
+      "side": 1,
+      "message": "turn this into a \u003cpre\u003e... makes it more readable as the text is properly aligned.",
+      "revId": "a79080b25d1eea1972f7cfd1b314bcda210683c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a72582f_11e6683a",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-02T17:30:16Z",
+      "side": 1,
+      "message": "See how the heap-stats did it, using a single css class on the root element of the component.",
+      "revId": "a79080b25d1eea1972f7cfd1b314bcda210683c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f1c1f1c_aecfbdf0",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-02T17:30:16Z",
+      "side": 1,
+      "message": "This is a bit confusing as global state.\nWhat does selection mean? A Map an IC Event?",
+      "revId": "a79080b25d1eea1972f7cfd1b314bcda210683c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51cffe47_3cb2782e",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-02T17:30:16Z",
+      "side": 1,
+      "message": "the stats panel is only relevant for the maps. \nPlease do this in a separate CL",
+      "revId": "a79080b25d1eea1972f7cfd1b314bcda210683c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd258539_aaaf4977",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-02T17:30:16Z",
+      "side": 1,
+      "message": "I would set a visibility state here at this level.\nConditionally hiding panels is something that we should maybe discuss, I would either show all are none.",
+      "revId": "a79080b25d1eea1972f7cfd1b314bcda210683c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31805f64_25bfce48",
+        "filename": "tools/system-analyzer/log-file-reader-template.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-02T17:30:16Z",
+      "side": 1,
+      "message": "leftover?",
+      "revId": "a79080b25d1eea1972f7cfd1b314bcda210683c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
