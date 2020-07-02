@@ -1,0 +1,28 @@
+# Copyright 2020 The V8 project authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//third_party/google_benchmark/buildconfig.gni")
+import("../../../gni/v8.gni")
+
+group("gn_all") {
+  testonly = true
+
+  deps = []
+
+  if (enable_google_benchmark) {
+    deps += [ ":empty_benchmark" ]
+  }
+}
+
+if (enable_google_benchmark) {
+  v8_executable("empty_benchmark") {
+    testonly = true
+
+    configs = []
+
+    sources = [ "empty.cc" ]
+
+    deps = [ "//third_party/google_benchmark:benchmark_main" ]
+  }
+}
