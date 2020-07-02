@@ -493,12 +493,89 @@ RUNTIME_FUNCTION(Runtime_WasmDebugBreak) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
+namespace {
+
+// TODO(7748): Consider storing this array in Maps'
+// "transitions_or_prototype_info" slot.
+// Also consider being more memory-efficient, e.g. use inline storage for
+// single entries, and/or adapt the growth strategy.
+class RttSubtypesCache : public AllStatic {
+ public:
+  static Handle<FixedArray> Insert(Isolate* isolate, Handle<FixedArray> array,
+                                   uint32_t type_index, Handle<Map> sub_rtt) {
+    DCHECK(type_index <= Smi::kMaxValue);
+    int raw_length = array->length();
+    int capacity;
+    int count;
+    if (raw_length == 0) {
+      capacity = count = 0;
+    } else {
+      capacity = (array->length() - kFirstIndex) / kEntrySize;
+      count = number_of_subtypes(*array);
+    }
+    int last = kFirstIndex + count * kEntrySize;
+    if (count >= capacity) {
+      // Grow. Add capacity for 3 more entries.
+      raw_length = (capacity + 3) * kEntrySize + kFirstIndex;
+      Handle<FixedArray> grown = isolate->factory()->NewFixedArray(raw_length);
+      for (int i = kFirstIndex; i < last; i += kEntrySize) {
+        grown->set(i + kEntryKeyIndex,
+                   Smi::cast(array->get(i + kEntryKeyIndex)));
+        grown->set(i + kEntryValueIndex, array->get(i + kEntryValueIndex));
+      }
+      array = grown;
+    }
+    array->set(kNumberOfSubtypesIndex, Smi::FromInt(last + 1));
+    array->set(last + kEntryKeyIndex, Smi::FromInt(type_index));
+    array->set(last + kEntryValueIndex, *sub_rtt);
+    return array;
+  }
+
+  static Map SearchSubtype(Handle<FixedArray> array, uint32_t type_index) {
+    // Linear search for now.
+    // TODO(7748): Consider keeping the array sorted and using binary search
+    // here, if empirical data indicates that that would be worthwhile.
+    if (array->length() == 0) return {};
+    int count = number_of_subtypes(*array);
+    int last = kFirstIndex + count * kEntrySize;
+    for (int i = kFirstIndex; i < last; i += kEntrySize) {
+      if (Smi::cast(array->get(i + kEntryKeyIndex)).value() ==
+          static_cast<int>(type_index)) {
+        return Map::cast(array->get(i + kEntryValueIndex));
+      }
+    }
+    return {};
+  }
+
+ private:
+  static const int kNumberOfSubtypesIndex = 0;
+  static const int kFirstIndex = 1;
+
+  static const int kEntryKeyIndex = 0;
+  static const int kEntryValueIndex = 1;
+  static const int kEntrySize = 2;
+
+  static int number_of_subtypes(FixedArray array) {
+    return Smi::cast(array.get(kNumberOfSubtypesIndex)).value();
+  }
+};
+
+}  // namespace
+
 RUNTIME_FUNCTION(Runtime_WasmAllocateRtt) {
   ClearThreadInWasmScope flag_scope;
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   CONVERT_UINT32_ARG_CHECKED(type_index, 0);
   CONVERT_ARG_HANDLE_CHECKED(Map, parent, 1);
+  // Check for an existing RTT first.
+  // TODO(7748): Support {parent} RTTs for generic heap types ("eqref" etc).
+  DCHECK(parent->IsWasmStructMap() || parent->IsWasmArrayMap());
+  Handle<FixedArray> cache(parent->wasm_type_info().subtypes(), isolate);
+  Map maybe_cached = RttSubtypesCache::SearchSubtype(cache, type_index);
+  if (!maybe_cached.is_null()) return maybe_cached;
+
+  // Allocate a fresh RTT otherwise.
   Handle<WasmInstanceObject> instance(GetWasmInstanceOnStackTop(isolate),
                                       isolate);
   const wasm::WasmModule* module = instance->module();
@@ -510,6 +587,8 @@ RUNTIME_FUNCTION(Runtime_WasmAllocateRtt) {
   } else {
     UNREACHABLE();
   }
+  cache = RttSubtypesCache::Insert(isolate, cache, type_index, rtt);
+  parent->wasm_type_info().set_subtypes(*cache);
   return *rtt;
 }
 
