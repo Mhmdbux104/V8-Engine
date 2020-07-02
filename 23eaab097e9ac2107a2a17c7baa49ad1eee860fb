@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38d5bb32_b4017345",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3767,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-02T13:43:38Z",
+      "side": 1,
+      "message": "I like it! I wish we had always done this for hidden invariants.",
+      "revId": "23eaab097e9ac2107a2a17c7baa49ad1eee860fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e82a18a8_c6aa3b2d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3820,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-02T13:43:38Z",
+      "side": 1,
+      "message": "Why is \"FirstArgumentIndex the \"last argument\" index?",
+      "range": {
+        "startLine": 3820,
+        "startChar": 50,
+        "endLine": 3820,
+        "endChar": 54
+      },
+      "revId": "23eaab097e9ac2107a2a17c7baa49ad1eee860fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30b9e8eb_55645fb8",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4524,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-02T13:43:38Z",
+      "side": 1,
+      "message": "Still a magical number?",
+      "range": {
+        "startLine": 4524,
+        "startChar": 41,
+        "endLine": 4524,
+        "endChar": 42
+      },
+      "revId": "23eaab097e9ac2107a2a17c7baa49ad1eee860fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87973788_606c6efd",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4593,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-02T13:43:38Z",
+      "side": 1,
+      "message": "Also here.",
+      "range": {
+        "startLine": 4593,
+        "startChar": 45,
+        "endLine": 4593,
+        "endChar": 46
+      },
+      "revId": "23eaab097e9ac2107a2a17c7baa49ad1eee860fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5de63052_ae9ead81",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4655,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-02T13:43:38Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we have something like n.ArgumentIndex(i)?",
+      "range": {
+        "startLine": 4655,
+        "startChar": 43,
+        "endLine": 4655,
+        "endChar": 69
+      },
+      "revId": "23eaab097e9ac2107a2a17c7baa49ad1eee860fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77b72ac6_3fa58b16",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-02T13:43:38Z",
+      "side": 1,
+      "message": "Why not change the type there?",
+      "range": {
+        "startLine": 34,
+        "startChar": 38,
+        "endLine": 34,
+        "endChar": 66
+      },
+      "revId": "23eaab097e9ac2107a2a17c7baa49ad1eee860fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "961d4a53_7002acd1",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-02T13:43:38Z",
+      "side": 1,
+      "message": "DCHECK that i is within ArgumentCount()?",
+      "revId": "23eaab097e9ac2107a2a17c7baa49ad1eee860fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
