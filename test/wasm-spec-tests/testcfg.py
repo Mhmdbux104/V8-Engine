@@ -22,6 +22,10 @@ proposal_flags = [{
                     'flags': ['--experimental-wasm-type-reflection',
                               '--no-experimental-wasm-bulk-memory']
                   },
+                  {
+                    'name': 'tail-call',
+                    'flags': ['--experimental-wasm-return-call']
+                  },
                   ]
 
 class TestLoader(testsuite.JSTestLoader):
