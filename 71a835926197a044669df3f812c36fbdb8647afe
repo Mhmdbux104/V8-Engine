@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1dcafd1_80c88c6e",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-02T04:56:00Z",
+      "side": 1,
+      "message": "Please remove these.",
+      "revId": "71a835926197a044669df3f812c36fbdb8647afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4e48489_0923f422",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4557,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-02T04:56:00Z",
+      "side": 1,
+      "message": "nit: Could you put them inside an anonymous namespace? Above line 3657, that way you can reference them from both spots (currently the above relies on the extern declaration in external-reference.h).",
+      "revId": "71a835926197a044669df3f812c36fbdb8647afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
