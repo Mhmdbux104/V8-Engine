@@ -22,6 +22,30 @@
       "revId": "eb3b5bb7cf5d173d62e4ee6ce952d9d3e7bf7657",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7b0adf2_cfed5936",
+        "filename": "test/cctest/test-concurrent-prototype.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-02T08:22:42Z",
+      "side": 1,
+      "message": "I think you are right since we are calling a getter from the main thread. Removed the sync",
+      "parentUuid": "ab3cb786_3d1b5f5b",
+      "range": {
+        "startLine": 197,
+        "startChar": 29,
+        "endLine": 200,
+        "endChar": 60
+      },
+      "revId": "eb3b5bb7cf5d173d62e4ee6ce952d9d3e7bf7657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -16,6 +16,24 @@
       "revId": "802c44ee5a5d752e4093a3856b3071da3e08647b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6052de6_12bb817a",
+        "filename": "test/cctest/test-concurrent-prototype.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-02T08:22:42Z",
+      "side": 1,
+      "message": "The defining of in-object properties you mean? I think we can skip those for this test since we don\u0027t care about them.",
+      "parentUuid": "5df5d90d_17dda8c7",
+      "revId": "802c44ee5a5d752e4093a3856b3071da3e08647b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
