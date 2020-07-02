@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "863dff36_e8d1537d",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-02T20:00:52Z",
+      "side": 1,
+      "message": "Would it be ok to drop the word \"Cache\" here. It implies that the values are ephemeral and may disappear.",
+      "range": {
+        "startLine": 502,
+        "startChar": 6,
+        "endLine": 502,
+        "endChar": 22
+      },
+      "revId": "4b1704a09273c0d81400917d380dcffdd30ce6cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27c90b0d_4aa17938",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-02T20:00:52Z",
+      "side": 1,
+      "message": "Can we use ArrayList here to avoid re-implementing it?",
+      "range": {
+        "startLine": 504,
+        "startChar": 28,
+        "endLine": 504,
+        "endChar": 34
+      },
+      "revId": "4b1704a09273c0d81400917d380dcffdd30ce6cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
