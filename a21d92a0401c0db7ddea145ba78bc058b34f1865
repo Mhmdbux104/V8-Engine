@@ -1,0 +1,214 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3d8e9f5_5e7d2e02",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 4833,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-02T11:27:23Z",
+      "side": 1,
+      "message": "This happened, right?",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8e51e8f_a4e16d3a",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 4842,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-02T11:27:23Z",
+      "side": 1,
+      "message": "Suggestion: what about putting this formula in a FastApiCallNode::ArityForArgc(int) helper?",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fca986e3_4f8cc76b",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 4886,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-02T11:27:23Z",
+      "side": 1,
+      "message": "suggestion: I think extracting the else_body to helper would be more readable. The load is really followed by a compare, but that\u0027s not clear from the code.",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02fcfd6a_3ac8e249",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 4917,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-02T11:27:23Z",
+      "side": 1,
+      "message": "nit: I still prefer just `Call` here, feel free to patch in my other CL. Probably simpler than landing this first, only to refactor it.",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81c0da10_1eff0444",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-02T11:27:23Z",
+      "side": 1,
+      "message": "Please revert these changes to IfBuilders (see the diff from the Base PS, it used to take a JSGraphAssembler, now GraphAssembler).",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f912e7e_0350c854",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-02T11:27:23Z",
+      "side": 1,
+      "message": "I think these should remain kReceiver. There\u0027s no direct relation between 1. the JSCall receiver input, and 2. the receiver that\u0027s part of the c_args. If anything, it could reference a constant on CFunctionInfo.",
+      "range": {
+        "startLine": 910,
+        "startChar": 43,
+        "endLine": 910,
+        "endChar": 74
+      },
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4253dfe8_aa5fdb84",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-02T11:27:23Z",
+      "side": 1,
+      "message": "Picking up from my previous comment, I understand now that this operator is lowered *after* generic lowering, that\u0027s why it\u0027s reachable and the implementation is empty.\n\nAgain, this is the only exception when looking at JS operators overall. All other JS operators are lowered in generic lowering. It feels weird to break this pattern for JSFastApiCall. Is there a strong reason for this operator to be a JS operator?",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18e754ba_c07e1011",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-02T11:27:23Z",
+      "side": 1,
+      "message": "Suggestion: define a constant? Or define a node wrapper and an ArityForArgc() function.",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e5d2578_4d1b19da",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-02T11:27:23Z",
+      "side": 1,
+      "message": "nit: spurious change",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3829c99a_0d91b19c",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-02T11:27:23Z",
+      "side": 1,
+      "message": "Is that the case?",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33d7c119_45228181",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-02T11:27:23Z",
+      "side": 1,
+      "message": "Not sure these are too useful with the current node layout, which has two separate arg sections. Maybe that could be reflected here? For example, there could be a `FirstSlowCallArgumentIndex()` and `FirstFastCallArgumentIndex()` function.\n\nA textual description of node layout somewhere here would help too, since the layout is pretty complex.",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c24810f_97fc9f95",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 1609,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-02T11:27:23Z",
+      "side": 1,
+      "message": "Suggestion: This and other spots could reference constants off a node wrapper.",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
