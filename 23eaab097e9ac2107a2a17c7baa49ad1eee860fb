@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "780e361d_31ff1d9a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3767,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-02T18:22:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "38d5bb32_b4017345",
+      "revId": "23eaab097e9ac2107a2a17c7baa49ad1eee860fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e82a18a8_c6aa3b2d",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2020-07-02T13:43:38Z",
       "side": 1,
       "message": "Why is \"FirstArgumentIndex the \"last argument\" index?",
+      "range": {
+        "startLine": 3820,
+        "startChar": 50,
+        "endLine": 3820,
+        "endChar": 54
+      },
+      "revId": "23eaab097e9ac2107a2a17c7baa49ad1eee860fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93fc2ff8_bc42b971",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3820,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-02T18:22:24Z",
+      "side": 1,
+      "message": "To protect the subtraction in line 3822. Yeah it\u0027s a bit awkward but here we translate back and forth between generic input indices and argc.",
+      "parentUuid": "e82a18a8_c6aa3b2d",
       "range": {
         "startLine": 3820,
         "startChar": 50,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "6f6ac515_dabd4f21",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4524,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-02T18:22:24Z",
+      "side": 1,
+      "message": "Yes, because the \u00271\u0027 applies to CreateArray. Hopefully we can define node wrappers for all ops in the future.",
+      "parentUuid": "30b9e8eb_55645fb8",
+      "range": {
+        "startLine": 4524,
+        "startChar": 41,
+        "endLine": 4524,
+        "endChar": 42
+      },
+      "revId": "23eaab097e9ac2107a2a17c7baa49ad1eee860fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87973788_606c6efd",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 2
@@ -76,6 +142,30 @@
       "writtenOn": "2020-07-02T13:43:38Z",
       "side": 1,
       "message": "Also here.",
+      "range": {
+        "startLine": 4593,
+        "startChar": 45,
+        "endLine": 4593,
+        "endChar": 46
+      },
+      "revId": "23eaab097e9ac2107a2a17c7baa49ad1eee860fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eece4365_e0ecbe52",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4593,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-02T18:22:24Z",
+      "side": 1,
+      "message": "Same 😊",
+      "parentUuid": "87973788_606c6efd",
       "range": {
         "startLine": 4593,
         "startChar": 45,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "2bcb0192_93bfc0fa",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4655,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-02T18:22:24Z",
+      "side": 1,
+      "message": "Yep I noticed that while working on the followup. Done.",
+      "parentUuid": "5de63052_ae9ead81",
+      "range": {
+        "startLine": 4655,
+        "startChar": 43,
+        "endLine": 4655,
+        "endChar": 69
+      },
+      "revId": "23eaab097e9ac2107a2a17c7baa49ad1eee860fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "77b72ac6_3fa58b16",
         "filename": "src/compiler/js-operator.cc",
         "patchSetId": 2
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "0fa7c7d3_308330ea",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-02T18:22:24Z",
+      "side": 1,
+      "message": "You mean in JSGraph? I guess, but that\u0027s opening up another can of worms. Future work?\n\nOr did you mean change to Oddball? Did that now.",
+      "parentUuid": "77b72ac6_3fa58b16",
+      "range": {
+        "startLine": 34,
+        "startChar": 38,
+        "endLine": 34,
+        "endChar": 66
+      },
+      "revId": "23eaab097e9ac2107a2a17c7baa49ad1eee860fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "961d4a53_7002acd1",
         "filename": "src/compiler/js-operator.h",
         "patchSetId": 2
@@ -145,6 +283,24 @@
       "writtenOn": "2020-07-02T13:43:38Z",
       "side": 1,
       "message": "DCHECK that i is within ArgumentCount()?",
+      "revId": "23eaab097e9ac2107a2a17c7baa49ad1eee860fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77f40351_a659196c",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-02T18:22:24Z",
+      "side": 1,
+      "message": "Can\u0027t, it\u0027s a static function.",
+      "parentUuid": "961d4a53_7002acd1",
       "revId": "23eaab097e9ac2107a2a17c7baa49ad1eee860fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
