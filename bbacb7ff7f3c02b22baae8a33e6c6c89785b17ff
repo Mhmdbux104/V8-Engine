@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "938472d4_5aa5bcc7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-02T17:32:43Z",
+      "side": 1,
+      "message": "It can, but it\u0027s hard to construct properly in Marker because we want to construct MarkingVisitor/UnifiedHeapMarkingVisitor in the child (Marker/UnifiedHeapMarker) but take dependencies that are initialized in the Marker.",
+      "parentUuid": "82e55908_19c07323",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 20
+      },
+      "revId": "bbacb7ff7f3c02b22baae8a33e6c6c89785b17ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acbec5e0_13c73c63",
         "filename": "src/heap/cppgc/marker.cc",
         "patchSetId": 6
@@ -142,6 +166,54 @@
     },
     {
       "key": {
+        "uuid": "f448421d_91c8ead8",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-02T17:32:43Z",
+      "side": 1,
+      "message": "I split into\n- MarkingWorklists\n- MaringVisitors\n- MarkingState",
+      "parentUuid": "bec96cd7_9f9349e1",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 5
+      },
+      "revId": "bbacb7ff7f3c02b22baae8a33e6c6c89785b17ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f997c9da_3e864b2f",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-02T17:32:43Z",
+      "side": 1,
+      "message": "After our offline discussion last week: I split GlobalMarking into\n- MarkingWorklists\n- MaringVisitors\n- MarkingState",
+      "parentUuid": "ad808d5a_0cb93097",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "bbacb7ff7f3c02b22baae8a33e6c6c89785b17ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7899bbe4_c9babd36",
         "filename": "src/heap/cppgc/marker.h",
         "patchSetId": 6
@@ -162,6 +234,30 @@
       "revId": "bbacb7ff7f3c02b22baae8a33e6c6c89785b17ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3e5c649_474c071d",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-02T17:32:43Z",
+      "side": 1,
+      "message": "Done: Moved to MarkingWorklists.",
+      "parentUuid": "7899bbe4_c9babd36",
+      "range": {
+        "startLine": 95,
+        "startChar": 23,
+        "endLine": 95,
+        "endChar": 39
+      },
+      "revId": "bbacb7ff7f3c02b22baae8a33e6c6c89785b17ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
