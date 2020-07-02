@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10f791cd_e661b3d6",
+        "filename": "src/heap/basic-memory-chunk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-07-02T01:05:12Z",
+      "side": 1,
+      "message": "nit, subjective: I would probably call it simply PINNED to keep it consistent with other flags (POOLED, PRE_FREED,...)",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 13
+      },
+      "revId": "6b184cac66fe38ba74c54af30bb439eb0fb74097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07eb9cc5_8555edb9",
+        "filename": "test/cctest/heap/test-mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-07-02T01:05:12Z",
+      "side": 1,
+      "message": "nit: it seems that the branch will never be executed, since the test bails out if the flag is off.",
+      "revId": "6b184cac66fe38ba74c54af30bb439eb0fb74097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
