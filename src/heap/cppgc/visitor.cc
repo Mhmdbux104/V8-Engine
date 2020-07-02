@@ -22,8 +22,8 @@ void Visitor::CheckObjectNotInConstruction(const void* address) {
 namespace internal {
 
 ConservativeTracingVisitor::ConservativeTracingVisitor(
-    HeapBase& heap, PageBackend& page_backend)
-    : heap_(heap), page_backend_(page_backend) {}
+    HeapBase& heap, PageBackend& page_backend, cppgc::Visitor& visitor)
+    : heap_(heap), page_backend_(page_backend), visitor_(visitor) {}
 
 namespace {
 
@@ -64,9 +64,10 @@ void ConservativeTracingVisitor::TraceConservativelyIfNeeded(
   if (!header) return;
 
   if (!header->IsInConstruction<HeapObjectHeader::AccessMode::kNonAtomic>()) {
-    Visit(header->Payload(),
-          {header->Payload(),
-           GlobalGCInfoTable::GCInfoFromIndex(header->GetGCInfoIndex()).trace});
+    visitor_.Visit(
+        header->Payload(),
+        {header->Payload(),
+         GlobalGCInfoTable::GCInfoFromIndex(header->GetGCInfoIndex()).trace});
   } else {
     VisitConservatively(*header, TraceConservatively);
   }
