@@ -50,6 +50,7 @@ defineCustomElement('log-file-reader', (templateText) =>
     this.$('#fileReader').focus();
   }
 
+
   readFile(file) {
     if (!file) {
       this.updateLabel('Failed to load file.');
