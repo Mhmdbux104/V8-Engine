@@ -68,6 +68,23 @@
       "revId": "67ffd7093be9dc63ed48c21b9161a0847b9943d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ab534eb_8fbc2e6d",
+        "filename": "test/cctest/test-concurrent-transition-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-02T13:03:16Z",
+      "side": 1,
+      "message": "Can\u0027t we do this at a higher level, using Object::SetProperty or similar to add a property to an empty object?",
+      "revId": "67ffd7093be9dc63ed48c21b9161a0847b9943d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
