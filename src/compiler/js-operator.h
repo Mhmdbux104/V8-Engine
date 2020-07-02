@@ -147,7 +147,7 @@ class ConstructParameters final {
  public:
   // A separate declaration to get around circular declaration dependencies.
   // Checked to equal JSConstructNode::kExtraInputCount below.
-  static constexpr int kExtraConstructInputCount = 2;
+  static constexpr int kExtraConstructInputCount = 3;
 
   ConstructParameters(uint32_t arity, CallFrequency const& frequency,
                       FeedbackSource const& feedback)
@@ -1286,7 +1286,7 @@ class JSCallNodeBase final : public JSNodeWrapperBase {
     return Parameters().arity_without_implicit_args();
   }
 
-  static int FeedbackVectorIndexForArgc(int argc) {
+  static constexpr int FeedbackVectorIndexForArgc(int argc) {
     STATIC_ASSERT(kFeedbackVectorIsLastInput);
     return ArgumentIndex(argc - 1) + 1;
   }
@@ -1314,7 +1314,9 @@ class JSConstructNodeBase final : public JSNodeWrapperBase {
     return ConstructParametersOf(node()->op());
   }
 
-#define INPUTS(V) V(Target, target, 0, Object)
+#define INPUTS(V)              \
+  V(Target, target, 0, Object) \
+  V(NewTarget, new_target, 1, Object)
   INPUTS(DEFINE_INPUT_ACCESSORS)
 #undef INPUTS
 
@@ -1324,20 +1326,21 @@ class JSConstructNodeBase final : public JSNodeWrapperBase {
   // node layout.
   static constexpr int kTargetInputCount = 1;
   static constexpr int kNewTargetInputCount = 1;
+  static constexpr int kFeedbackVectorInputCount = 1;
   static constexpr int kExtraInputCount =
-      kTargetInputCount + kNewTargetInputCount;
+      kTargetInputCount + kNewTargetInputCount + kFeedbackVectorInputCount;
   STATIC_ASSERT(kExtraInputCount ==
                 ConstructParameters::kExtraConstructInputCount);
 
   // Just for static asserts for spots that rely on node layout.
-  static constexpr bool kNewTargetIsLastInput = true;
+  static constexpr bool kFeedbackVectorIsLastInput = true;
 
   // This is the arity fed into ConstructArguments.
   static constexpr int ArityForArgc(int parameters) {
     return parameters + kExtraInputCount;
   }
 
-  static constexpr int FirstArgumentIndex() { return TargetIndex() + 1; }
+  static constexpr int FirstArgumentIndex() { return NewTargetIndex() + 1; }
   static constexpr int ArgumentIndex(int i) { return FirstArgumentIndex() + i; }
   TNode<Object> Argument(int i) const {
     DCHECK_LT(i, ArgumentCount());
@@ -1365,14 +1368,16 @@ class JSConstructNodeBase final : public JSNodeWrapperBase {
     return Parameters().arity_without_implicit_args();
   }
 
-  static int NewTargetIndexForArgc(int argc) {
-    STATIC_ASSERT(kNewTargetIsLastInput);
+  static constexpr int FeedbackVectorIndexForArgc(int argc) {
+    STATIC_ASSERT(kFeedbackVectorIsLastInput);
     return ArgumentIndex(argc - 1) + 1;
   }
-  int NewTargetIndex() const { return NewTargetIndexForArgc(ArgumentCount()); }
-  TNode<Object> new_target() const {
-    return TNode<Object>::UncheckedCast(
-        NodeProperties::GetValueInput(node(), NewTargetIndex()));
+  int FeedbackVectorIndex() const {
+    return FeedbackVectorIndexForArgc(ArgumentCount());
+  }
+  TNode<HeapObject> feedback_vector() const {
+    return TNode<HeapObject>::UncheckedCast(
+        NodeProperties::GetValueInput(node(), FeedbackVectorIndex()));
   }
 };
 
@@ -1381,6 +1386,45 @@ using JSConstructWithSpreadNode =
     JSConstructNodeBase<IrOpcode::kJSConstructWithSpread>;
 using JSConstructWithArrayLikeNode =
     JSConstructNodeBase<IrOpcode::kJSConstructWithArrayLike>;
+
+// A number of spots rely on the layout of call and construct node variants
+// having 'identical' layouts. Note the word 'identical' is in quotes because
+// call/construct nodes still differ in that the former have a receiver input,
+// the latter a new_target input (they are at the same position though).
+//
+// The variants are:
+//  - JSCall, JSCallWithArrayLike, JSCallWithSpread.
+//  - JSConstruct, JSConstructWithArrayLike, JSConstructWithSpread.
+//
+// The layout is:
+//  - call variants:      {target, receiver,   args..., vector}
+//  - construct variants: {target, new_target, args..., vector}
+// TODO(jgruber): Instead of the below, consider a common base class.
+static constexpr bool kCallAndConstructNodesHaveIdenticalLayouts =
+    JSCallNode::TargetIndex() == 0 &&
+    JSCallWithArrayLikeNode::TargetIndex() == 0 &&
+    JSCallWithSpreadNode::TargetIndex() == 0 &&
+    JSConstructNode::TargetIndex() == 0 &&
+    JSConstructWithArrayLikeNode::TargetIndex() == 0 &&
+    JSConstructWithSpreadNode::TargetIndex() == 0 &&
+    JSCallNode::ReceiverIndex() == 1 &&
+    JSCallWithArrayLikeNode::ReceiverIndex() == 1 &&
+    JSCallWithSpreadNode::ReceiverIndex() == 1 &&
+    JSConstructNode::NewTargetIndex() == 1 &&
+    JSConstructWithArrayLikeNode::NewTargetIndex() == 1 &&
+    JSConstructWithSpreadNode::NewTargetIndex() == 1 &&
+    JSCallNode::FirstArgumentIndex() == 2 &&
+    JSCallWithArrayLikeNode::FirstArgumentIndex() == 2 &&
+    JSCallWithSpreadNode::FirstArgumentIndex() == 2 &&
+    JSConstructNode::FirstArgumentIndex() == 2 &&
+    JSConstructWithArrayLikeNode::FirstArgumentIndex() == 2 &&
+    JSConstructWithSpreadNode::FirstArgumentIndex() == 2 &&
+    JSCallNode::FeedbackVectorIndexForArgc(1) == 3 &&
+    JSCallWithArrayLikeNode::FeedbackVectorIndexForArgc(1) == 3 &&
+    JSCallWithSpreadNode::FeedbackVectorIndexForArgc(1) == 3 &&
+    JSConstructNode::FeedbackVectorIndexForArgc(1) == 3 &&
+    JSConstructWithArrayLikeNode::FeedbackVectorIndexForArgc(1) == 3 &&
+    JSConstructWithSpreadNode::FeedbackVectorIndexForArgc(1) == 3;
 
 #undef DEFINE_INPUT_ACCESSORS
 
