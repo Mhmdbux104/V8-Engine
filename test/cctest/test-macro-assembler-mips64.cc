@@ -154,7 +154,7 @@ TEST(LoadConstants) {
     // Load constant.
     __ li(a5, Operand(refConstants[i]));
     __ Sd(a5, MemOperand(a4));
-    __ Daddu(a4, a4, Operand(kPointerSize));
+    __ Daddu(a4, a4, Operand(kSystemPointerSize));
   }
 
   __ jr(ra);
