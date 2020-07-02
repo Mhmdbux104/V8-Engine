@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "82e55908_19c07323",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-02T15:49:27Z",
+      "side": 1,
+      "message": "Why can\u0027t Marker use interfaces if we don\u0027t have GlobalMarking?",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 20
+      },
+      "revId": "bbacb7ff7f3c02b22baae8a33e6c6c89785b17ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acbec5e0_13c73c63",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-02T15:49:27Z",
+      "side": 1,
+      "message": "Encapsulating all the worklists and visitors in GlobalMarking makes it more reasonable now to persist marker and initialize GlobalMarking in StartMarking (previously persisting Marker meant explicitly initializing all worklist which was more error prone). Note this also means that the existence of GlobalMarking becomes the sentinel for marking is active (instead of the current check of whether Marker is not null).",
+      "range": {
+        "startLine": 157,
+        "startChar": 13,
+        "endLine": 157,
+        "endChar": 25
+      },
+      "revId": "bbacb7ff7f3c02b22baae8a33e6c6c89785b17ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b25e4740_a92f766c",
         "filename": "src/heap/cppgc/marker.h",
         "patchSetId": 6
@@ -42,6 +88,52 @@
         "startChar": 6,
         "endLine": 33,
         "endChar": 19
+      },
+      "revId": "bbacb7ff7f3c02b22baae8a33e6c6c89785b17ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bec96cd7_9f9349e1",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-02T15:49:27Z",
+      "side": 1,
+      "message": "nit: Rename to MarkingData\n(I don\u0027t think this is inherently global, so I think MarkingData better represents this class)",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 5
+      },
+      "revId": "bbacb7ff7f3c02b22baae8a33e6c6c89785b17ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7899bbe4_c9babd36",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-02T15:49:27Z",
+      "side": 1,
+      "message": "I think this should stay in GlobalMarking. The worklist sizes for example will be off if kMutatorThreadId is not 0. (maybe this should be a static assert)",
+      "range": {
+        "startLine": 95,
+        "startChar": 23,
+        "endLine": 95,
+        "endChar": 39
       },
       "revId": "bbacb7ff7f3c02b22baae8a33e6c6c89785b17ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
