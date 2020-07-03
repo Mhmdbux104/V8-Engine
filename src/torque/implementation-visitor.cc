@@ -3511,7 +3511,7 @@ void CppClassGenerator::GenerateClass() {
              << field_size << ";\n";
       }
       if (type_->size().Alignment() < TargetArchitecture::TaggedSize()) {
-        hdr_ << "    size = OBJECT_POINTER_ALIGN(size);\n";
+        hdr_ << "    size = TAGGED_POINTER_ALIGN(size);\n";
       }
     }
     hdr_ << "    return size;\n";

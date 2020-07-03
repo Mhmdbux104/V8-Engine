@@ -65,7 +65,7 @@ AllocationResult ConcurrentAllocator::AllocateInLab(
 
 bool ConcurrentAllocator::EnsureLab(AllocationOrigin origin) {
   auto result = space_->SlowGetLinearAllocationAreaBackground(
-      local_heap_, kLabSize, kMaxLabSize, kWordAligned, origin);
+      local_heap_, kLabSize, kMaxLabSize, kTaggedAligned, origin);
 
   if (!result) return false;
 

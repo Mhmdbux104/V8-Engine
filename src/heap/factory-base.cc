@@ -31,7 +31,7 @@ Handle<HeapNumber> FactoryBase<Impl>::NewHeapNumber() {
   STATIC_ASSERT(HeapNumber::kSize <= kMaxRegularHeapObjectSize);
   Map map = read_only_roots().heap_number_map();
   HeapObject result = AllocateRawWithImmortalMap(HeapNumber::kSize, allocation,
-                                                 map, kDoubleUnaligned);
+                                                 map, kObjectAligned);
   return handle(HeapNumber::cast(result), isolate());
 }
 
@@ -119,7 +119,7 @@ Handle<FixedArrayBase> FactoryBase<Impl>::NewFixedDoubleArray(
   int size = FixedDoubleArray::SizeFor(length);
   Map map = read_only_roots().fixed_double_array_map();
   HeapObject result =
-      AllocateRawWithImmortalMap(size, allocation, map, kDoubleAligned);
+      AllocateRawWithImmortalMap(size, allocation, map, kObjectAligned);
   Handle<FixedDoubleArray> array =
       handle(FixedDoubleArray::cast(result), isolate());
   array->set_length(length);

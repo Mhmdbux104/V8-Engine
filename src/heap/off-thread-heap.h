@@ -18,7 +18,7 @@ class V8_EXPORT_PRIVATE OffThreadHeap {
   explicit OffThreadHeap(Heap* heap);
 
   HeapObject AllocateRaw(int size, AllocationType allocation,
-                         AllocationAlignment alignment = kWordAligned);
+                         AllocationAlignment alignment = kObjectAligned);
   void AddToScriptList(Handle<Script> shared);
 
   HeapObject CreateFillerObjectAt(Address addr, int size,

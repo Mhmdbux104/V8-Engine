@@ -70,7 +70,7 @@ void PlatformEmbeddedFileWriterGeneric::DeclareSymbolGlobal(const char* name) {
 }
 
 void PlatformEmbeddedFileWriterGeneric::AlignToCodeAlignment() {
-  fprintf(fp_, ".balign 32\n");
+  fprintf(fp_, ".balign %" V8PRIdPTR "\n", kCodeAlignment);
 }
 
 void PlatformEmbeddedFileWriterGeneric::AlignToDataAlignment() {

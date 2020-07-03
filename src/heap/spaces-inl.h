@@ -398,8 +398,10 @@ AllocationResult PagedSpace::AllocateRawUnaligned(int size_in_bytes,
 AllocationResult PagedSpace::AllocateRawAligned(int size_in_bytes,
                                                 AllocationAlignment alignment,
                                                 AllocationOrigin origin) {
-  DCHECK(identity() == OLD_SPACE || identity() == RO_SPACE);
+  DCHECK(identity() == OLD_SPACE || identity() == RO_SPACE ||
+         identity() == CODE_SPACE || identity() == MAP_SPACE);
   DCHECK_IMPLIES(identity() == RO_SPACE, !IsDetached());
+  DCHECK_IMPLIES(identity() == RO_SPACE, alignment == kTaggedAligned);
   int allocation_size = size_in_bytes;
   HeapObject object = TryAllocateLinearlyAligned(&allocation_size, alignment);
   if (object.is_null()) {
@@ -439,14 +441,12 @@ AllocationResult PagedSpace::AllocateRaw(int size_in_bytes,
       top_on_previous_step_ ? top() - top_on_previous_step_ : 0;
 
   DCHECK_IMPLIES(!SupportsInlineAllocation(), bytes_since_last == 0);
-#ifdef V8_HOST_ARCH_32_BIT
+  // TODO(jsasan): Align the RO space. We have a chicken and egg
+  // problem here because we need RO maps to add fillers.
   AllocationResult result =
-      alignment != kWordAligned
-          ? AllocateRawAligned(size_in_bytes, alignment, origin)
-          : AllocateRawUnaligned(size_in_bytes, origin);
-#else
-  AllocationResult result = AllocateRawUnaligned(size_in_bytes, origin);
-#endif
+      identity() == RO_SPACE
+          ? AllocateRawUnaligned(size_in_bytes)
+          : AllocateRawAligned(size_in_bytes, alignment, origin);
   HeapObject heap_obj;
   if (!result.IsRetry() && result.To(&heap_obj) && !is_local_space()) {
     AllocationStep(static_cast<int>(size_in_bytes + bytes_since_last),
@@ -503,7 +503,7 @@ AllocationResult NewSpace::AllocateRawUnaligned(int size_in_bytes,
   Address top = allocation_info_.top();
   if (allocation_info_.limit() < top + size_in_bytes) {
     // See if we can create room.
-    if (!EnsureAllocation(size_in_bytes, kWordAligned)) {
+    if (!EnsureAllocation(size_in_bytes, kTaggedAligned)) {
       return AllocationResult::Retry();
     }
 
@@ -532,19 +532,13 @@ AllocationResult NewSpace::AllocateRaw(int size_in_bytes,
               Page::FromAllocationAreaAddress(top_on_previous_step_));
     top_on_previous_step_ = top();
   }
-#ifdef V8_HOST_ARCH_32_BIT
-  return alignment != kWordAligned
-             ? AllocateRawAligned(size_in_bytes, alignment, origin)
-             : AllocateRawUnaligned(size_in_bytes, origin);
-#else
 #ifdef V8_COMPRESS_POINTERS
   // TODO(ishell, v8:8875): Consider using aligned allocations once the
   // allocation alignment inconsistency is fixed. For now we keep using
   // unaligned access since both x64 and arm64 architectures (where pointer
   // compression is supported) allow unaligned access to doubles and full words.
 #endif  // V8_COMPRESS_POINTERS
-  return AllocateRawUnaligned(size_in_bytes, origin);
-#endif
+  return AllocateRawAligned(size_in_bytes, alignment, origin);
 }
 
 V8_WARN_UNUSED_RESULT inline AllocationResult NewSpace::AllocateRawSynchronized(

@@ -515,8 +515,13 @@ constexpr intptr_t kSmiSignMask = static_cast<intptr_t>(
     uintptr_t{1} << (kSmiValueSize + kSmiShiftSize + kSmiTagSize - 1));
 
 // Desired alignment for tagged pointers.
-constexpr int kObjectAlignmentBits = kTaggedSizeLog2;
-constexpr intptr_t kObjectAlignment = 1 << kObjectAlignmentBits;
+constexpr int kTaggedAlignmentLog2 = kTaggedSizeLog2;
+constexpr intptr_t kTaggedAlignment = (1 << kTaggedAlignmentLog2);
+constexpr intptr_t kTaggedAlignmentMask = kTaggedAlignment - 1;
+
+// Desired alignment for object pointers.
+constexpr int kObjectAlignmentLog2 = V8_HEAP_OBJECT_ALIGNMENT_LOG2;
+constexpr intptr_t kObjectAlignment = (1 << kObjectAlignmentLog2);
 constexpr intptr_t kObjectAlignmentMask = kObjectAlignment - 1;
 
 // Desired alignment for system pointers.
@@ -779,12 +784,12 @@ inline std::ostream& operator<<(std::ostream& os, AllocationType kind) {
   UNREACHABLE();
 }
 
-// TODO(ishell): review and rename kWordAligned to kTaggedAligned.
 enum AllocationAlignment {
-  kWordAligned,
+  kTaggedAligned,
   kDoubleAligned,
   kDoubleUnaligned,
-  kCodeAligned
+  kCodeAligned,
+  kObjectAligned
 };
 
 enum class AccessMode { ATOMIC, NON_ATOMIC };
@@ -943,6 +948,11 @@ constexpr int kIeeeDoubleExponentWordOffset = 0;
 #define HAS_WEAK_HEAP_OBJECT_TAG(value)                            \
   (((static_cast<i::Tagged_t>(value) & ::i::kHeapObjectTagMask) == \
     ::i::kWeakHeapObjectTag))
+
+#define TAGGED_POINTER_ALIGN(value) \
+  (((value) + ::i::kTaggedAlignmentMask) & ~::i::kTaggedAlignmentMask)
+
+#define TAGGED_POINTER_PADDING(value) (TAGGED_POINTER_ALIGN(value) - (value))
 
 // OBJECT_POINTER_ALIGN returns the value aligned as a HeapObject pointer
 #define OBJECT_POINTER_ALIGN(value) \

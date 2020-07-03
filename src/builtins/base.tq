@@ -351,8 +351,8 @@ const kStringMaxLengthUintptr:
     constexpr uintptr generates 'String::kMaxLength';
 const kFixedArrayMaxLength:
     constexpr int31 generates 'FixedArray::kMaxLength';
-const kObjectAlignmentMask: constexpr intptr
-    generates 'kObjectAlignmentMask';
+const kTaggedAlignmentMask: constexpr intptr
+    generates 'kTaggedAlignmentMask';
 const kMinAddedElementsCapacity:
     constexpr int31 generates 'JSObject::kMinAddedElementsCapacity';
 const kMaxCopyElements:

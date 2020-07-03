@@ -40,12 +40,12 @@ class ConcurrentAllocationThread final : public v8::base::Thread {
 
     for (int i = 0; i < kNumIterations; i++) {
       Address address = allocator->AllocateOrFail(
-          kObjectSize, AllocationAlignment::kWordAligned,
+          kObjectSize, AllocationAlignment::kTaggedAligned,
           AllocationOrigin::kRuntime);
       heap_->CreateFillerObjectAt(address, kObjectSize,
                                   ClearRecordedSlots::kNo);
       address = allocator->AllocateOrFail(kLargeObjectSize,
-                                          AllocationAlignment::kWordAligned,
+                                          AllocationAlignment::kTaggedAligned,
                                           AllocationOrigin::kRuntime);
       heap_->CreateFillerObjectAt(address, kLargeObjectSize,
                                   ClearRecordedSlots::kNo);

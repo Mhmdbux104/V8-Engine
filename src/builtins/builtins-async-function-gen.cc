@@ -104,9 +104,13 @@ TF_BUILTIN(AsyncFunctionEnter, AsyncFunctionBuiltinsAssembler) {
                           RootIndex::kUndefinedValue);
 
   // Allocate space for the promise, the async function object.
-  TNode<IntPtrT> size = IntPtrConstant(JSPromise::kSizeWithEmbedderFields +
-                                       JSAsyncFunctionObject::kHeaderSize);
-  TNode<HeapObject> base = AllocateInNewSpace(size);
+  const int promise_offset =
+      OBJECT_POINTER_ALIGN(JSAsyncFunctionObject::kHeaderSize);
+  const int promise_filler_size =
+      promise_offset - JSAsyncFunctionObject::kHeaderSize;
+  const int size = JSAsyncFunctionObject::kHeaderSize + promise_filler_size +
+                   JSPromise::kSizeWithEmbedderFields;
+  TNode<HeapObject> base = AllocateInNewSpace(IntPtrConstant(size));
 
   // Initialize the promise.
   TNode<NativeContext> native_context = LoadNativeContext(context);
@@ -115,7 +119,7 @@ TF_BUILTIN(AsyncFunctionEnter, AsyncFunctionBuiltinsAssembler) {
   TNode<Map> promise_map = LoadObjectField<Map>(
       promise_function, JSFunction::kPrototypeOrInitialMapOffset);
   TNode<JSPromise> promise = UncheckedCast<JSPromise>(
-      InnerAllocate(base, JSAsyncFunctionObject::kHeaderSize));
+      InnerAllocate(base, promise_offset, promise_filler_size));
   StoreMapNoWriteBarrier(promise, promise_map);
   StoreObjectFieldRoot(promise, JSPromise::kPropertiesOrHashOffset,
                        RootIndex::kEmptyFixedArray);

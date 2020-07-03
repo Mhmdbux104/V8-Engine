@@ -46,12 +46,6 @@ Address DeserializerAllocator::AllocateRaw(SnapshotSpace space, int size) {
     int chunk_index = current_chunk_[space_number];
     DCHECK_LE(high_water_[space_number], reservation[chunk_index].end);
 #endif
-#ifndef V8_ENABLE_THIRD_PARTY_HEAP
-    if (space == SnapshotSpace::kCode)
-      MemoryChunk::FromAddress(address)
-          ->GetCodeObjectRegistry()
-          ->RegisterNewlyAllocatedCodeObject(address);
-#endif
     return address;
   }
 }
@@ -75,20 +69,36 @@ Address DeserializerAllocator::Allocate(SnapshotSpace space, int size) {
   // and a fixed-sized table is used to track and fix all back references.
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return AllocateRaw(space, size);
 
-  if (next_alignment_ != kWordAligned) {
+  if (next_alignment_ != kTaggedAligned) {
+    // Maps are pre-allocated during reservation so there's no need to
+    // add fillers to align them.
+    if (space == SnapshotSpace::kMap) {
+      next_alignment_ = kTaggedAligned;
+      return AllocateRaw(space, size);
+    }
     const int reserved = size + Heap::GetMaximumFillToAlign(next_alignment_);
     address = AllocateRaw(space, reserved);
     obj = HeapObject::FromAddress(address);
-    // If one of the following assertions fails, then we are deserializing an
-    // aligned object when the filler maps have not been deserialized yet.
-    // We require filler maps as padding to align the object.
-    DCHECK(ReadOnlyRoots(heap_).free_space_map().IsMap());
-    DCHECK(ReadOnlyRoots(heap_).one_pointer_filler_map().IsMap());
-    DCHECK(ReadOnlyRoots(heap_).two_pointer_filler_map().IsMap());
-    obj = Heap::AlignWithFiller(ReadOnlyRoots(heap_), obj, size, reserved,
-                                next_alignment_);
+    if (reserved != size) {
+      // If one of the following assertions fails, then we are
+      // deserializing an aligned object when the filler maps have not
+      // been deserialized yet.  We require filler maps as padding to
+      // align the object.
+      DCHECK(ReadOnlyRoots(heap_).free_space_map().IsMap());
+      DCHECK(ReadOnlyRoots(heap_).one_pointer_filler_map().IsMap());
+      DCHECK(ReadOnlyRoots(heap_).two_pointer_filler_map().IsMap());
+      obj = Heap::AlignWithFiller(ReadOnlyRoots(heap_), obj, size, reserved,
+                                  next_alignment_);
+    }
     address = obj.address();
-    next_alignment_ = kWordAligned;
+#ifndef V8_ENABLE_THIRD_PARTY_HEAP
+    if (space == SnapshotSpace::kCode) {
+      MemoryChunk::FromAddress(address)
+          ->GetCodeObjectRegistry()
+          ->RegisterNewlyAllocatedCodeObject(address);
+    }
+#endif
+    next_alignment_ = kTaggedAligned;
     return address;
   } else {
     return AllocateRaw(space, size);
@@ -126,9 +136,9 @@ HeapObject DeserializerAllocator::GetObject(SnapshotSpace space,
   DCHECK_LE(chunk_index, current_chunk_[space_number]);
   Address address =
       reservations_[space_number][chunk_index].start + chunk_offset;
-  if (next_alignment_ != kWordAligned) {
+  if (next_alignment_ != kTaggedAligned) {
     int padding = Heap::GetFillToAlign(address, next_alignment_);
-    next_alignment_ = kWordAligned;
+    next_alignment_ = kTaggedAligned;
     DCHECK(padding == 0 ||
            HeapObject::FromAddress(address).IsFreeSpaceOrFiller());
     address += padding;

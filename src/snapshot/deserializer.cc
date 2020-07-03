@@ -119,7 +119,9 @@ void Deserializer::DeserializeDeferredObjects() {
     switch (code) {
       case kAlignmentPrefix:
       case kAlignmentPrefix + 1:
-      case kAlignmentPrefix + 2: {
+      case kAlignmentPrefix + 2:
+      case kAlignmentPrefix + 3:
+      case kAlignmentPrefix + 4: {
         int alignment = code - (SerializerDeserializer::kAlignmentPrefix - 1);
         allocator()->SetAlignment(static_cast<AllocationAlignment>(alignment));
         break;
@@ -335,8 +337,10 @@ HeapObject Deserializer::PostProcessNewObject(HeapObject obj,
 #endif
 
   // Check alignment.
-  DCHECK_EQ(0, Heap::GetFillToAlign(obj.address(),
-                                    HeapObject::RequiredAlignment(obj.map())));
+  DCHECK_IMPLIES(
+      space != SnapshotSpace::kReadOnlyHeap,
+      Heap::GetFillToAlign(obj.address(),
+                           HeapObject::RequiredAlignment(obj.map())) == 0);
   return obj;
 }
 
@@ -396,7 +400,7 @@ HeapObject Deserializer::ReadObject() {
 HeapObject Deserializer::ReadObject(SnapshotSpace space) {
   DisallowHeapAllocation no_gc;
 
-  const int size = source_.GetInt() << kObjectAlignmentBits;
+  const int size = source_.GetInt() << kTaggedSizeLog2;
 
   Address address = allocator()->Allocate(space, size);
   HeapObject obj = HeapObject::FromAddress(address);
@@ -733,7 +737,9 @@ bool Deserializer::ReadData(TSlot current, TSlot limit,
 
       case kAlignmentPrefix:
       case kAlignmentPrefix + 1:
-      case kAlignmentPrefix + 2: {
+      case kAlignmentPrefix + 2:
+      case kAlignmentPrefix + 3:
+      case kAlignmentPrefix + 4: {
         int alignment = data - (SerializerDeserializer::kAlignmentPrefix - 1);
         allocator()->SetAlignment(static_cast<AllocationAlignment>(alignment));
         break;

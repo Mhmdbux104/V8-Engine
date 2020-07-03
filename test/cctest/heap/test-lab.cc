@@ -38,10 +38,9 @@ static void VerifyIterable(v8::internal::Address base,
   }
 }
 
-
 static bool AllocateFromLab(Heap* heap, LocalAllocationBuffer* lab,
                             intptr_t size_in_bytes,
-                            AllocationAlignment alignment = kWordAligned) {
+                            AllocationAlignment alignment = kTaggedAligned) {
   HeapObject obj;
   AllocationResult result =
       lab->AllocateRawAligned(static_cast<int>(size_in_bytes), alignment);
@@ -52,7 +51,6 @@ static bool AllocateFromLab(Heap* heap, LocalAllocationBuffer* lab,
   }
   return false;
 }
-
 
 TEST(InvalidLab) {
   LocalAllocationBuffer lab = LocalAllocationBuffer::InvalidBuffer();
@@ -258,7 +256,7 @@ TEST(AllocateAligned) {
   Address base = AllocateLabBackingStore(heap, kLabSize);
   Address limit = base + kLabSize;
   std::pair<intptr_t, AllocationAlignment> sizes_raw[2] = {
-      std::make_pair(116, kWordAligned), std::make_pair(64, kDoubleAligned)};
+      std::make_pair(116, kTaggedAligned), std::make_pair(64, kDoubleAligned)};
   std::vector<std::pair<intptr_t, AllocationAlignment>> sizes(sizes_raw,
                                                               sizes_raw + 2);
   intptr_t expected_sizes_raw[4] = {116, 4, 64, 1864};

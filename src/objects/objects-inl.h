@@ -901,12 +901,13 @@ AllocationAlignment HeapObject::RequiredAlignment(Map map) {
   // unaligned access since both x64 and arm64 architectures (where pointer
   // compression is supported) allow unaligned access to doubles and full words.
 #endif  // V8_COMPRESS_POINTERS
-#ifdef V8_HOST_ARCH_32_BIT
   int instance_type = map.instance_type();
+#ifdef V8_HOST_ARCH_32_BIT
   if (instance_type == FIXED_DOUBLE_ARRAY_TYPE) return kDoubleAligned;
   if (instance_type == HEAP_NUMBER_TYPE) return kDoubleUnaligned;
 #endif  // V8_HOST_ARCH_32_BIT
-  return kWordAligned;
+  if (instance_type == CODE_TYPE) return kCodeAligned;
+  return kObjectAligned;
 }
 
 Address HeapObject::GetFieldAddress(int field_offset) const {

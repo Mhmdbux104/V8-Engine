@@ -1912,9 +1912,9 @@ bool Heap::ReserveSpace(Reservation* reservations, std::vector<Address>* maps) {
           AllocationResult allocation;
 #if V8_ENABLE_THIRD_PARTY_HEAP_BOOL
           allocation = AllocateRaw(Map::kSize, AllocationType::kMap,
-                                   AllocationOrigin::kRuntime, kWordAligned);
+                                   AllocationOrigin::kRuntime, kTaggedAligned);
 #else
-          allocation = map_space()->AllocateRawUnaligned(Map::kSize);
+          allocation = map_space()->AllocateRawAligned(Map::kSize, kObjectAligned);
 #endif
           HeapObject free_space;
           if (allocation.To(&free_space)) {
@@ -1949,7 +1949,7 @@ bool Heap::ReserveSpace(Reservation* reservations, std::vector<Address>* maps) {
                                           ? AllocationType::kReadOnly
                                           : AllocationType::kYoung;
           AllocationAlignment align =
-              (space == CODE_SPACE) ? kCodeAligned : kWordAligned;
+              (space == CODE_SPACE) ? kCodeAligned : kTaggedAligned;
           allocation =
               AllocateRaw(size, type, AllocationOrigin::kRuntime, align);
 #else
@@ -2831,8 +2831,12 @@ STATIC_ASSERT((HeapNumber::kValueOffset & kDoubleAlignmentMask) == kTaggedSize);
 
 int Heap::GetMaximumFillToAlign(AllocationAlignment alignment) {
   switch (alignment) {
-    case kWordAligned:
+    case kTaggedAligned:
       return 0;
+    case kObjectAligned:
+      return kObjectAlignment - kTaggedSize;
+    case kCodeAligned:
+      return kCodeAlignment - kTaggedSize;
     case kDoubleAligned:
     case kDoubleUnaligned:
       return kDoubleSize - kTaggedSize;
@@ -2844,6 +2848,14 @@ int Heap::GetMaximumFillToAlign(AllocationAlignment alignment) {
 
 // static
 int Heap::GetFillToAlign(Address address, AllocationAlignment alignment) {
+  if (alignment == kObjectAligned && (address & kObjectAlignmentMask) != 0) {
+    int alignment = address & kObjectAlignmentMask;
+    return kObjectAlignment - alignment;
+  }
+  if (alignment == kCodeAligned && (address & kCodeAlignmentMask) != 0) {
+    int alignment = address & kCodeAlignmentMask;
+    return kCodeAlignment - alignment;
+  }
   if (alignment == kDoubleAligned && (address & kDoubleAlignmentMask) != 0)
     return kTaggedSize;
   if (alignment == kDoubleUnaligned && (address & kDoubleAlignmentMask) == 0)

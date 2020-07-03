@@ -316,7 +316,7 @@ class FeedbackVector : public HeapObject {
   DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize,
                                 TORQUE_GENERATED_FEEDBACK_VECTOR_FIELDS)
 
-  static_assert(kSize % kObjectAlignment == 0,
+  static_assert(kSize % kTaggedSize == 0,
                 "Header must be padded for alignment");
   static const int kFeedbackSlotsOffset = kHeaderSize;
 
@@ -526,7 +526,7 @@ class FeedbackMetadata : public HeapObject {
   // This includes any necessary padding at the end of the object for pointer
   // size alignment.
   static int SizeFor(int slot_count) {
-    return OBJECT_POINTER_ALIGN(kHeaderSize + length(slot_count) * kInt32Size);
+    return TAGGED_POINTER_ALIGN(kHeaderSize + length(slot_count) * kInt32Size);
   }
 
   static const int kSlotCountOffset = HeapObject::kHeaderSize;

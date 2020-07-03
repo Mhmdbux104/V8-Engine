@@ -2099,6 +2099,11 @@ void PagedSpace::Verify(Isolate* isolate, ObjectVisitor* visitor) {
     for (HeapObject object = it.Next(); !object.is_null(); object = it.Next()) {
       CHECK(end_of_previous_object <= object.address());
 
+      CHECK_IMPLIES(identity() != RO_SPACE,
+                    Heap::GetFillToAlign(
+                        object.address(),
+                        HeapObject::RequiredAlignment(object.map())) == 0);
+
       // The first word should be a map, and we expect all map pointers to
       // be in map space.
       Map map = object.map();
@@ -2604,6 +2609,11 @@ void NewSpace::Verify(Isolate* isolate) {
       Map map = object.map();
       CHECK(map.IsMap());
       CHECK(ReadOnlyHeap::Contains(map) || heap()->map_space()->Contains(map));
+
+      CHECK_IMPLIES(
+          !object.IsAllocationMemento() && !object.IsFreeSpaceOrFiller(),
+          Heap::GetFillToAlign(object.address(), HeapObject::RequiredAlignment(
+                                                     object.map())) == 0);
 
       // The object should not be code or a map.
       CHECK(!object.IsMap());
@@ -3515,7 +3525,8 @@ FreeSpace FreeListMap::Allocate(size_t size_in_bytes, size_t* node_size,
   // become untrue in the future, you'll get an error here. To fix it, I would
   // suggest removing the DCHECK, and replacing TryFindNodeIn by
   // SearchForNodeInList below.
-  DCHECK_EQ(size_in_bytes, Map::kSize);
+  DCHECK_EQ(size_in_bytes,
+            Map::kSize + Heap::GetMaximumFillToAlign(kObjectAligned));
 
   FreeSpace node = TryFindNodeIn(kOnlyCategory, size_in_bytes, node_size);
 
@@ -3523,7 +3534,7 @@ FreeSpace FreeListMap::Allocate(size_t size_in_bytes, size_t* node_size,
     Page::FromHeapObject(node)->IncreaseAllocatedBytes(*node_size);
   }
 
-  DCHECK_IMPLIES(node.is_null(), IsEmpty());
+  // DCHECK_IMPLIES(node.is_null(), IsEmpty());
   return node;
 }
 

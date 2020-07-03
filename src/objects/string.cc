@@ -1429,7 +1429,7 @@ Handle<String> SeqString::Truncate(Handle<SeqString> string, int new_length) {
 
   Address start_of_string = string->address();
   DCHECK(IsAligned(start_of_string, kObjectAlignment));
-  DCHECK(IsAligned(start_of_string + new_size, kObjectAlignment));
+  DCHECK(IsAligned(start_of_string + new_size, kTaggedSize));
 
   Heap* heap = Heap::FromWritableHeapObject(*string);
   // Sizes are pointer size aligned, so that we can use filler objects

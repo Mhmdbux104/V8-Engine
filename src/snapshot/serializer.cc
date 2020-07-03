@@ -236,9 +236,10 @@ void Serializer::PutAttachedReference(SerializerReference reference) {
 }
 
 int Serializer::PutAlignmentPrefix(HeapObject object) {
+  if (ReadOnlyHeap::Contains(object)) return 0;
   AllocationAlignment alignment = HeapObject::RequiredAlignment(object.map());
-  if (alignment != kWordAligned) {
-    DCHECK(1 <= alignment && alignment <= 3);
+  if (alignment != kTaggedAligned) {
+    DCHECK(1 <= alignment && alignment <= 5);
     byte prefix = (kAlignmentPrefix - 1) + alignment;
     sink_.Put(prefix, "Alignment");
     return Heap::GetMaximumFillToAlign(alignment);
@@ -302,7 +303,7 @@ void Serializer::ObjectSerializer::SerializePrologue(SnapshotSpace space,
   SerializerReference back_reference;
   if (space == SnapshotSpace::kLargeObject) {
     sink_->Put(kNewObject + space_number, "NewLargeObject");
-    sink_->PutInt(size >> kObjectAlignmentBits, "ObjectSizeInWords");
+    sink_->PutInt(size >> kTaggedSizeLog2, "ObjectSizeInSlots");
     CHECK(!object_.IsCode());
     back_reference = serializer_->allocator()->AllocateLargeObject(size);
   } else if (space == SnapshotSpace::kMap) {
@@ -310,12 +311,12 @@ void Serializer::ObjectSerializer::SerializePrologue(SnapshotSpace space,
     back_reference = serializer_->allocator()->AllocateMap();
     sink_->Put(kNewObject + space_number, "NewMap");
     // This is redundant, but we include it anyways.
-    sink_->PutInt(size >> kObjectAlignmentBits, "ObjectSizeInWords");
+    sink_->PutInt(size >> kTaggedSizeLog2, "ObjectSizeInSlots");
   } else {
     int fill = serializer_->PutAlignmentPrefix(object_);
     back_reference = serializer_->allocator()->Allocate(space, size + fill);
     sink_->Put(kNewObject + space_number, "NewObject");
-    sink_->PutInt(size >> kObjectAlignmentBits, "ObjectSizeInWords");
+    sink_->PutInt(size >> kTaggedSizeLog2, "ObjectSizeInSlots");
   }
 
 #ifdef OBJECT_PRINT

@@ -256,11 +256,11 @@ TF_BUILTIN(WasmAllocateArray, WasmBuiltinsAssembler) {
   TNode<Map> map = CAST(LoadFixedArrayElement(maps_list, map_index));
   TNode<IntPtrT> untagged_length = SmiUntag(length);
   // instance_size = WasmArray::kHeaderSize
-  //               + RoundUp(element_size * length, kObjectAlignment)
+  //               + RoundUp(element_size * length, kTaggedAlignment)
   TNode<IntPtrT> raw_size = IntPtrMul(SmiUntag(element_size), untagged_length);
   TNode<IntPtrT> rounded_size =
-      WordAnd(IntPtrAdd(raw_size, IntPtrConstant(kObjectAlignmentMask)),
-              IntPtrConstant(~kObjectAlignmentMask));
+      WordAnd(IntPtrAdd(raw_size, IntPtrConstant(kTaggedAlignmentMask)),
+              IntPtrConstant(~kTaggedAlignmentMask));
   TNode<IntPtrT> instance_size =
       IntPtrAdd(IntPtrConstant(WasmArray::kHeaderSize), rounded_size);
   TNode<WasmArray> result = UncheckedCast<WasmArray>(Allocate(instance_size));

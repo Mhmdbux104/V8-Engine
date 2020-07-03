@@ -530,7 +530,7 @@ class CodeDataContainer : public HeapObject {
   V(kPointerFieldsWeakEndOffset, 0)                         \
   /* Raw data fields. */                                    \
   V(kKindSpecificFlagsOffset, kIntSize)                     \
-  V(kUnalignedSize, OBJECT_POINTER_PADDING(kUnalignedSize)) \
+  V(kUnalignedSize, TAGGED_POINTER_PADDING(kUnalignedSize)) \
   /* Total size. */                                         \
   V(kSize, 0)
 
@@ -746,7 +746,7 @@ class BytecodeArray : public FixedArrayBase {
   };
 
   static constexpr int SizeFor(int length) {
-    return OBJECT_POINTER_ALIGN(kHeaderSize + length);
+    return TAGGED_POINTER_ALIGN(kHeaderSize + length);
   }
 
   // Setter and getter
