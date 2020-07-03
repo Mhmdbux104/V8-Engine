@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "d65f0fbe_b9213df3",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-03T10:03:42Z",
+      "side": 1,
+      "message": "Gone now as it\u0027s not needed anymore.\n\n(This was needed because the unique_ptr was different from the class we instantiated.)",
+      "parentUuid": "1433e994_0a4cb117",
+      "range": {
+        "startLine": 153,
+        "startChar": 10,
+        "endLine": 153,
+        "endChar": 13
+      },
+      "revId": "e9d7a269db9efb9753081b2073aefd64cc12588a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "428277bf_3735fa5c",
         "filename": "src/heap/cppgc/marker.h",
         "patchSetId": 9
@@ -68,6 +92,30 @@
       "revId": "e9d7a269db9efb9753081b2073aefd64cc12588a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26794d8d_287ba455",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-03T10:03:42Z",
+      "side": 1,
+      "message": "Done (gone now, and the new call uses *ForTesting()).",
+      "parentUuid": "428277bf_3735fa5c",
+      "range": {
+        "startLine": 150,
+        "startChar": 19,
+        "endLine": 150,
+        "endChar": 35
+      },
+      "revId": "e9d7a269db9efb9753081b2073aefd64cc12588a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

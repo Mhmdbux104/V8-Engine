@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d74654cd_11808ece",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-03T10:03:42Z",
+      "side": 1,
+      "message": "I moved this interface from MarkingVisitors into the MarkerBase itself, so the other class became obsolete.",
+      "range": {
+        "startLine": 95,
+        "startChar": 26,
+        "endLine": 95,
+        "endChar": 33
+      },
+      "revId": "7a94e8c99b841522d908d8a3f301c0f5d7a83bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48dcabc2_61cc1782",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-03T10:03:42Z",
+      "side": 1,
+      "message": "No more indirections but merely offsets.",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 18
+      },
+      "revId": "7a94e8c99b841522d908d8a3f301c0f5d7a83bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88b1cdd5_032e3147",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-03T10:03:42Z",
+      "side": 1,
+      "message": "The price for not injecting deps: We have now MarkerBase and Marker that provides the concrete C++ stand-alone impl.",
+      "range": {
+        "startLine": 110,
+        "startChar": 24,
+        "endLine": 110,
+        "endChar": 30
+      },
+      "revId": "7a94e8c99b841522d908d8a3f301c0f5d7a83bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
