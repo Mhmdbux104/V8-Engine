@@ -179,6 +179,14 @@ DEFINE_GETTER(SingleDeadTypedStateValues,
                       ZoneVector<MachineType>(0, graph()->zone()),
                   SparseInputMask(SparseInputMask::kEndMarker << 1))))
 
+DEFINE_GETTER(OnePointerFillerMapConstant,
+              HeapConstant(factory()->one_pointer_filler_map()))
+
+DEFINE_GETTER(TwoPointerFillerMapConstant,
+              HeapConstant(factory()->two_pointer_filler_map()))
+
+DEFINE_GETTER(FreeSpaceMapConstant, HeapConstant(factory()->free_space_map()))
+
 #undef DEFINE_GETTER
 #undef GET_CACHED_FIELD
 

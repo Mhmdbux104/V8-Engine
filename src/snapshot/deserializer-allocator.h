@@ -30,9 +30,10 @@ class DeserializerAllocator final {
 
   void MoveToNextChunk(SnapshotSpace space);
   void SetAlignment(AllocationAlignment alignment) {
-    DCHECK_EQ(kWordAligned, next_alignment_);
-    DCHECK_LE(kWordAligned, alignment);
-    DCHECK_LE(alignment, kDoubleUnaligned);
+    DCHECK(next_alignment_ == kTaggedAligned ||
+           next_alignment_ == kObjectAligned);
+    DCHECK_LE(kTaggedAligned, alignment);
+    DCHECK_LE(alignment, kObjectAligned);
     next_alignment_ = static_cast<AllocationAlignment>(alignment);
   }
 
@@ -48,6 +49,7 @@ class DeserializerAllocator final {
 
 #ifdef DEBUG
   bool next_reference_is_weak() const { return next_reference_is_weak_; }
+  AllocationAlignment next_alignment() const { return next_alignment_; }
 #endif
 
   HeapObject GetMap(uint32_t index);
@@ -87,7 +89,7 @@ class DeserializerAllocator final {
   Address high_water_[kNumberOfPreallocatedSpaces];
 
   // The alignment of the next allocation.
-  AllocationAlignment next_alignment_ = kWordAligned;
+  AllocationAlignment next_alignment_ = kTaggedAligned;
   bool next_reference_is_weak_ = false;
 
   // All required maps are pre-allocated during reservation. {next_map_index_}

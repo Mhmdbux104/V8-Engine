@@ -174,7 +174,9 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(object_to_string, object_to_string, ObjectToString)                        \
   V(OneByteStringMap, one_byte_string_map, OneByteStringMap)                   \
   V(OneClosureCellMap, one_closure_cell_map, OneClosureCellMap)                \
+  V(FreeSpaceMap, free_space_map, FreeSpaceMap)                                \
   V(OnePointerFillerMap, one_pointer_filler_map, OnePointerFillerMap)          \
+  V(TwoPointerFillerMap, two_pointer_filler_map, TwoPointerFillerMap)          \
   V(PreparseDataMap, preparse_data_map, PreparseDataMap)                       \
   V(PromiseCapabilityMap, promise_capability_map, PromiseCapabilityMap)        \
   V(promise_forwarding_handler_symbol, promise_forwarding_handler_symbol,      \
@@ -890,9 +892,17 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   }
 
   TNode<HeapObject> Allocate(int size, AllocationFlags flags = kNone);
-  TNode<HeapObject> InnerAllocate(TNode<HeapObject> previous, int offset);
+  // When splitting an allocation we may need to enfore alignment
+  // using filler objects. These methods will write a filler of
+  // |filler_size| ending at |previous| + |offset| so that the
+  // resulting object can be aligned.
+  TNode<HeapObject> InnerAllocate(TNode<HeapObject> previous, int offset,
+                                  int filler_size = 0);
   TNode<HeapObject> InnerAllocate(TNode<HeapObject> previous,
-                                  TNode<IntPtrT> offset);
+                                  TNode<IntPtrT> offset, int filler_size = 0);
+  TNode<HeapObject> InnerAllocate(TNode<HeapObject> previous,
+                                  TNode<IntPtrT> offset,
+                                  TNode<IntPtrT> filler_size);
 
   TNode<BoolT> IsRegularHeapObjectSize(TNode<IntPtrT> size);
 
@@ -1047,8 +1057,11 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // Check that the value is a non-negative smi.
   TNode<BoolT> TaggedIsPositiveSmi(SloppyTNode<Object> a);
   // Check that a word has a word-aligned address.
-  TNode<BoolT> WordIsAligned(SloppyTNode<WordT> word, size_t alignment);
   TNode<BoolT> WordIsPowerOfTwo(SloppyTNode<IntPtrT> value);
+
+  TNode<BoolT> WordIsAligned(SloppyTNode<WordT> word, size_t alignment);
+  TNode<BoolT> HeapObjectIsAligned(SloppyTNode<HeapObject> object,
+                                   size_t alignment);
 
   // Check if lower_limit <= value <= higher_limit.
   template <typename U>

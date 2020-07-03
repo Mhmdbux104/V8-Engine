@@ -62,7 +62,12 @@ class V8_EXPORT_PRIVATE OffThreadFactory
   // ------
   // Customization points for FactoryBase.
   HeapObject AllocateRaw(int size, AllocationType allocation,
-                         AllocationAlignment alignment = kWordAligned);
+                         // TODO(jsasan): Align off-thread allocations
+                         // to object requirements.
+                         // FLAG_finalize_streaming_on_background is
+                         // off by default in our prototype so it's OK
+                         // to ignore them for now.
+                         AllocationAlignment alignment = kTaggedAligned);
 
   OffThreadIsolate* isolate() {
     // Downcast to the privately inherited sub-class using c-style casts to

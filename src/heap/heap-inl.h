@@ -231,7 +231,7 @@ AllocationResult Heap::AllocateRaw(int size_in_bytes, AllocationType type,
         allocation = code_lo_space_->AllocateRaw(size_in_bytes);
       }
     } else if (AllocationType::kMap == type) {
-      allocation = map_space_->AllocateRawUnaligned(size_in_bytes);
+      allocation = map_space_->AllocateRawAligned(size_in_bytes, alignment);
     } else if (AllocationType::kReadOnly == type) {
       DCHECK(isolate_->serializer_enabled());
       DCHECK(!large_object);
@@ -278,7 +278,7 @@ HeapObject Heap::AllocateRawWith(int size, AllocationType allocation,
   Address* top = heap->NewSpaceAllocationTopAddress();
   Address* limit = heap->NewSpaceAllocationLimitAddress();
   if (allocation == AllocationType::kYoung &&
-      alignment == AllocationAlignment::kWordAligned &&
+      alignment == AllocationAlignment::kTaggedAligned &&
       size <= kMaxRegularHeapObjectSize &&
       (*limit - *top >= static_cast<unsigned>(size)) &&
       V8_LIKELY(!FLAG_single_generation && FLAG_inline_new &&

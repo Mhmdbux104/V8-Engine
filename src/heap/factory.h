@@ -888,7 +888,7 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   // ------
   // Customization points for FactoryBase
   HeapObject AllocateRaw(int size, AllocationType allocation,
-                         AllocationAlignment alignment = kWordAligned);
+                         AllocationAlignment alignment = kObjectAligned);
 
   Isolate* isolate() {
     // Downcast to the privately inherited sub-class using c-style casts to

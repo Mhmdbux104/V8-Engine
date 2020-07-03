@@ -463,7 +463,7 @@ class V8_EXPORT_PRIVATE Space : public Malloced {
     if (id_ == CODE_SPACE) {
       return RoundDown(size, kCodeAlignment);
     } else {
-      return RoundDown(size, kTaggedSize);
+      return RoundDown(size, kObjectAlignment);
     }
   }
 

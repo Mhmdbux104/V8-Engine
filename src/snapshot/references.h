@@ -65,7 +65,7 @@ class SerializerReference {
   static SerializerReference BackReference(SnapshotSpace space,
                                            uint32_t chunk_index,
                                            uint32_t chunk_offset) {
-    DCHECK(IsAligned(chunk_offset, kObjectAlignment));
+    DCHECK(IsAligned(chunk_offset, kTaggedAlignment));
     return SerializerReference(space, chunk_index, chunk_offset);
   }
 

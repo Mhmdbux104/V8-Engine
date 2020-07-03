@@ -130,11 +130,11 @@ macro AddIndexedFieldSizeToObjectSize(
 
 macro AlignTagged(x: intptr): intptr {
   // Round up to a multiple of kTaggedSize.
-  return (x + kObjectAlignmentMask) & ~kObjectAlignmentMask;
+  return (x + kTaggedAlignmentMask) & ~kTaggedAlignmentMask;
 }
 
 macro IsTaggedAligned(x: intptr): bool {
-  return (x & kObjectAlignmentMask) == 0;
+  return (x & kTaggedAlignmentMask) == 0;
 }
 
 macro ValidAllocationSize(sizeInBytes: intptr, map: Map): bool {

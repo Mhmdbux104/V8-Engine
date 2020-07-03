@@ -129,7 +129,7 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
         is_executable_ ? AllocationType::kCode : AllocationType::kReadOnly;
     AllocationAlignment alignment = is_executable_
                                         ? AllocationAlignment::kCodeAligned
-                                        : AllocationAlignment::kWordAligned;
+                                        : AllocationAlignment::kTaggedAligned;
     if (retry_allocation_or_fail) {
       result = heap->AllocateRawWith<Heap::kRetryOrFail>(
           object_size, allocation_type, AllocationOrigin::kRuntime, alignment);
@@ -274,7 +274,8 @@ HeapObject Factory::New(Handle<Map> map, AllocationType allocation) {
 Handle<HeapObject> Factory::NewFillerObject(int size, bool double_align,
                                             AllocationType allocation,
                                             AllocationOrigin origin) {
-  AllocationAlignment alignment = double_align ? kDoubleAligned : kWordAligned;
+  AllocationAlignment alignment =
+      double_align ? kDoubleAligned : kObjectAligned;
   Heap* heap = isolate()->heap();
   HeapObject result = heap->AllocateRawWith<Heap::kRetryOrFail>(
       size, allocation, origin, alignment);

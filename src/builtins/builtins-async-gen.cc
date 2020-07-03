@@ -32,12 +32,24 @@ TNode<Object> AsyncBuiltinsAssembler::AwaitOld(
     TNode<Oddball> is_predicted_as_caught) {
   const TNode<NativeContext> native_context = LoadNativeContext(context);
 
-  static const int kWrappedPromiseOffset =
+  static const int kWrappedPromiseOffset = OBJECT_POINTER_ALIGN(
+      FixedArray::SizeFor(Context::MIN_CONTEXT_EXTENDED_SLOTS));
+  static const int kWrappedPromiseFiller =
+      kWrappedPromiseOffset -
       FixedArray::SizeFor(Context::MIN_CONTEXT_EXTENDED_SLOTS);
-  static const int kResolveClosureOffset =
-      kWrappedPromiseOffset + JSPromise::kSizeWithEmbedderFields;
-  static const int kRejectClosureOffset =
-      kResolveClosureOffset + JSFunction::kSizeWithoutPrototype;
+
+  static const int kResolveClosureOffset = OBJECT_POINTER_ALIGN(
+      kWrappedPromiseOffset + JSPromise::kSizeWithEmbedderFields);
+  static const int kResolveClosureFiller =
+      kResolveClosureOffset -
+      (kWrappedPromiseOffset + JSPromise::kSizeWithEmbedderFields);
+
+  static const int kRejectClosureOffset = OBJECT_POINTER_ALIGN(
+      kResolveClosureOffset + JSFunction::kSizeWithoutPrototype);
+  static const int kRejectClosureFiller =
+      kRejectClosureOffset -
+      (kResolveClosureOffset + JSFunction::kSizeWithoutPrototype);
+
   static const int kTotalSize =
       kRejectClosureOffset + JSFunction::kSizeWithoutPrototype;
 
@@ -77,7 +89,7 @@ TNode<Object> AsyncBuiltinsAssembler::AwaitOld(
   {
     // Initialize Promise
     TNode<HeapObject> wrapped_value =
-        InnerAllocate(base, kWrappedPromiseOffset);
+      InnerAllocate(base, kWrappedPromiseOffset, kWrappedPromiseFiller);
     StoreMapNoWriteBarrier(wrapped_value, promise_map);
     StoreObjectFieldRoot(wrapped_value, JSPromise::kPropertiesOrHashOffset,
                          RootIndex::kEmptyFixedArray);
@@ -88,12 +100,14 @@ TNode<Object> AsyncBuiltinsAssembler::AwaitOld(
   }
 
   // Initialize resolve handler
-  TNode<HeapObject> on_resolve = InnerAllocate(base, kResolveClosureOffset);
+  TNode<HeapObject> on_resolve =
+      InnerAllocate(base, kResolveClosureOffset, kResolveClosureFiller);
   InitializeNativeClosure(closure_context, native_context, on_resolve,
                           on_resolve_sfi);
 
   // Initialize reject handler
-  TNode<HeapObject> on_reject = InnerAllocate(base, kRejectClosureOffset);
+  TNode<HeapObject> on_reject =
+      InnerAllocate(base, kRejectClosureOffset, kRejectClosureFiller);
   InitializeNativeClosure(closure_context, native_context, on_reject,
                           on_reject_sfi);
 
@@ -127,10 +141,18 @@ TNode<Object> AsyncBuiltinsAssembler::AwaitOptimized(
     TNode<Oddball> is_predicted_as_caught) {
   const TNode<NativeContext> native_context = LoadNativeContext(context);
 
-  static const int kResolveClosureOffset =
+  static const int kResolveClosureOffset = OBJECT_POINTER_ALIGN(
+      FixedArray::SizeFor(Context::MIN_CONTEXT_EXTENDED_SLOTS));
+  static const int kResolveClosureFiller =
+      kResolveClosureOffset -
       FixedArray::SizeFor(Context::MIN_CONTEXT_EXTENDED_SLOTS);
-  static const int kRejectClosureOffset =
-      kResolveClosureOffset + JSFunction::kSizeWithoutPrototype;
+
+  static const int kRejectClosureOffset = OBJECT_POINTER_ALIGN(
+      kResolveClosureOffset + JSFunction::kSizeWithoutPrototype);
+  static const int kRejectClosureFiller =
+      kRejectClosureOffset -
+      (kResolveClosureOffset + JSFunction::kSizeWithoutPrototype);
+
   static const int kTotalSize =
       kRejectClosureOffset + JSFunction::kSizeWithoutPrototype;
 
@@ -159,12 +181,14 @@ TNode<Object> AsyncBuiltinsAssembler::AwaitOptimized(
   }
 
   // Initialize resolve handler
-  TNode<HeapObject> on_resolve = InnerAllocate(base, kResolveClosureOffset);
+  TNode<HeapObject> on_resolve =
+      InnerAllocate(base, kResolveClosureOffset, kResolveClosureFiller);
   InitializeNativeClosure(closure_context, native_context, on_resolve,
                           on_resolve_sfi);
 
   // Initialize reject handler
-  TNode<HeapObject> on_reject = InnerAllocate(base, kRejectClosureOffset);
+  TNode<HeapObject> on_reject =
+      InnerAllocate(base, kRejectClosureOffset, kRejectClosureFiller);
   InitializeNativeClosure(closure_context, native_context, on_reject,
                           on_reject_sfi);
 

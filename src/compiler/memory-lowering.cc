@@ -242,8 +242,24 @@ Reduction MemoryLowering::ReduceAllocateRaw(
     Node* limit =
         __ Load(MachineType::Pointer(), limit_address, __ IntPtrConstant(0));
 
+    Node* filler_size;
+    {
+      Node* alignment = __ WordAnd(top, __ IntPtrConstant(kObjectAlignmentMask));
+      auto next = __ MakeLabel(MachineType::PointerRepresentation());
+
+      __ GotoIf(__ IntPtrEqual(alignment, __ IntPtrConstant(0)), &next,
+                __ IntPtrConstant(0));
+      __ Goto(&next, __ IntSub(__ IntPtrConstant(kObjectAlignment), alignment));
+
+      __ Bind(&next);
+      filler_size = next.PhiAt(0);
+    }
+
+    // Compute object address, after the filler.
+    Node* object = __ IntAdd(top, filler_size);
+
     // Compute the new top.
-    Node* new_top = __ IntAdd(top, size);
+    Node* new_top = __ IntAdd(object, size);
 
     // Check if we can do bump pointer allocation here.
     Node* check = __ UintLessThan(new_top, limit);
@@ -256,8 +272,48 @@ Reduction MemoryLowering::ReduceAllocateRaw(
     __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
                                  kNoWriteBarrier),
              top_address, __ IntPtrConstant(0), new_top);
+    {
+      auto next = __ MakeLabel();
+      auto one_pointer_filler = __ MakeLabel();
+      auto two_pointer_filler = __ MakeLabel();
+
+      __ GotoIf(__ IntPtrEqual(filler_size, __ IntPtrConstant(0)), &next);
+      __ GotoIf(__ IntPtrEqual(filler_size, __ IntPtrConstant(kTaggedSize)),
+                &one_pointer_filler);
+      __ GotoIf(__ IntPtrEqual(filler_size, __ IntPtrConstant(kTaggedSize * 2)),
+                &two_pointer_filler);
+      {
+        __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
+                                     kNoWriteBarrier),
+                 top, __ IntPtrConstant(0), __ FreeSpaceMapConstant());
+        __ Store(StoreRepresentation(MachineRepresentation::kTaggedSigned,
+                                     kNoWriteBarrier),
+                 top, __ IntPtrConstant(kTaggedSize),
+                 __ WordShl(filler_size,
+                            __ IntPtrConstant(kSmiShiftSize + kSmiTagSize)));
+        __ Goto(&next);
+      }
+
+      __ Bind(&one_pointer_filler);
+      {
+        __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
+                                     kNoWriteBarrier),
+                 top, __ IntPtrConstant(0), __ OnePointerFillerMapConstant());
+        __ Goto(&next);
+      }
+
+      __ Bind(&two_pointer_filler);
+      {
+        __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
+                                     kNoWriteBarrier),
+                 top, __ IntPtrConstant(0), __ TwoPointerFillerMapConstant());
+        __ Goto(&next);
+      }
+
+      __ Bind(&next);
+    }
     __ Goto(&done, __ BitcastWordToTagged(
-                       __ IntAdd(top, __ IntPtrConstant(kHeapObjectTag))));
+                       __ IntAdd(object, __ IntPtrConstant(kHeapObjectTag))));
 
     __ Bind(&call_runtime);
     if (!allocate_operator_.is_set()) {

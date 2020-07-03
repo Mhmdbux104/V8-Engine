@@ -1090,6 +1090,13 @@ TNode<BoolT> CodeStubAssembler::WordIsAligned(SloppyTNode<WordT> word,
                 Uint32Constant(static_cast<uint32_t>(alignment) - 1)));
 }
 
+TNode<BoolT> CodeStubAssembler::HeapObjectIsAligned(
+    SloppyTNode<HeapObject> object, size_t alignment) {
+  return WordIsAligned(IntPtrSub(BitcastTaggedToWordForTagAndSmiBits(object),
+                                 IntPtrConstant(kHeapObjectTag)),
+                       alignment);
+}
+
 #if DEBUG
 void CodeStubAssembler::Bind(Label* label, AssemblerDebugInfo debug_info) {
   CodeAssembler::Bind(label, debug_info);
@@ -1180,17 +1187,36 @@ TNode<HeapObject> CodeStubAssembler::AllocateRaw(TNode<IntPtrT> size_in_bytes,
     BIND(&next);
   }
 
-  TVARIABLE(IntPtrT, adjusted_size, size_in_bytes);
+  TVARIABLE(IntPtrT, filler_size, IntPtrConstant(0));
 
-  if (needs_double_alignment) {
+  {
     Label next(this);
-    GotoIfNot(WordAnd(top, IntPtrConstant(kDoubleAlignmentMask)), &next);
+    GotoIfNot(WordAnd(top, IntPtrConstant(kObjectAlignmentMask)), &next);
 
-    adjusted_size = IntPtrAdd(size_in_bytes, IntPtrConstant(4));
+    filler_size = IntPtrSub(IntPtrConstant(kObjectAlignment),
+                            UncheckedCast<IntPtrT>(WordAnd(
+                                top, IntPtrConstant(kObjectAlignmentMask))));
     Goto(&next);
 
     BIND(&next);
   }
+
+  TVARIABLE(IntPtrT, adjusted_size,
+            IntPtrAdd(size_in_bytes, filler_size.value()));
+
+  // TODO(jsasan): In this prototype we only care about 64-bit targets
+  // and those do not need to handle kDoubleAlignment, even with
+  // pointer compression enabled. We would have to re-enable this if
+  // we want to measure object alignment impact on 32-bit targets.
+  // if (needs_double_alignment) {
+  //   Label next(this);
+  //   GotoIfNot(WordAnd(top, IntPtrConstant(kDoubleAlignmentMask)), &next);
+
+  //   adjusted_size = IntPtrAdd(adjusted_size.value(), IntPtrConstant(4));
+  //   Goto(&next);
+
+  //   BIND(&next);
+  // }
 
   TNode<IntPtrT> new_top =
       IntPtrAdd(UncheckedCast<IntPtrT>(top), adjusted_size.value());
@@ -1223,18 +1249,57 @@ TNode<HeapObject> CodeStubAssembler::AllocateRaw(TNode<IntPtrT> size_in_bytes,
 
     TVARIABLE(IntPtrT, address, UncheckedCast<IntPtrT>(top));
 
-    if (needs_double_alignment) {
-      Label next(this);
-      GotoIf(IntPtrEqual(adjusted_size.value(), size_in_bytes), &next);
+    Label one_pointer_filler(this), two_pointer_filler(this), inc(this);
+    Label tag_result(this);
 
-      // Store a filler and increase the address by 4.
-      StoreNoWriteBarrier(MachineRepresentation::kTagged, top,
-                          OnePointerFillerMapConstant());
-      address = IntPtrAdd(UncheckedCast<IntPtrT>(top), IntPtrConstant(4));
-      Goto(&next);
+    GotoIf(IntPtrEqual(filler_size.value(), IntPtrConstant(0)), &tag_result);
+    // DebugBreak();
+    GotoIf(IntPtrEqual(filler_size.value(), IntPtrConstant(kTaggedSize)),
+           &one_pointer_filler);
+    GotoIf(IntPtrEqual(filler_size.value(), IntPtrConstant(kTaggedSize * 2)),
+           &two_pointer_filler);
 
-      BIND(&next);
-    }
+    StoreNoWriteBarrier(MachineRepresentation::kTagged, top,
+                        FreeSpaceMapConstant());
+    StoreNoWriteBarrier(
+        MachineRepresentation::kTaggedSigned, UncheckedCast<IntPtrT>(top),
+        IntPtrConstant(kTaggedSize), SmiTag(filler_size.value()));
+    address = IntPtrAdd(UncheckedCast<IntPtrT>(top), filler_size.value());
+    Goto(&tag_result);
+
+    BIND(&one_pointer_filler);
+    StoreNoWriteBarrier(MachineRepresentation::kTagged, top,
+                        OnePointerFillerMapConstant());
+    address =
+        IntPtrAdd(UncheckedCast<IntPtrT>(top), IntPtrConstant(kTaggedSize));
+    Goto(&tag_result);
+
+    BIND(&two_pointer_filler);
+    StoreNoWriteBarrier(MachineRepresentation::kTagged, top,
+                        TwoPointerFillerMapConstant());
+    address =
+        IntPtrAdd(UncheckedCast<IntPtrT>(top), IntPtrConstant(kTaggedSize * 2));
+    Goto(&tag_result);
+
+    // TODO(jsasan): In this prototype we only care about 64-bit
+    // targets and those do not need to handle kDoubleAlignment, even
+    // with pointer compression enabled. We would have to re-enable
+    // this if we want to measure object alignment impact on 32-bit
+    // targets.
+    // if (needs_double_alignment) {
+    //   Label next(this);
+    //   GotoIf(IntPtrEqual(adjusted_size.value(), size_in_bytes), &next);
+
+    //   // Store a filler and increase the address by 4.
+    //   StoreNoWriteBarrier(MachineRepresentation::kTagged, top,
+    //                       OnePointerFillerMapConstant());
+    //   address = IntPtrAdd(UncheckedCast<IntPtrT>(top), IntPtrConstant(4));
+    //   Goto(&next);
+
+    //   BIND(&next);
+    // }
+
+    BIND(&tag_result);
 
     result = BitcastWordToTagged(
         IntPtrAdd(address.value(), IntPtrConstant(kHeapObjectTag)));
@@ -1353,14 +1418,76 @@ TNode<HeapObject> CodeStubAssembler::Allocate(int size_in_bytes,
 }
 
 TNode<HeapObject> CodeStubAssembler::InnerAllocate(TNode<HeapObject> previous,
-                                                   TNode<IntPtrT> offset) {
+                                                   TNode<IntPtrT> offset,
+                                                   int filler_size) {
+  if (filler_size > 0) {
+    DCHECK(IsAligned(filler_size, kTaggedSize));
+    if (filler_size == kTaggedSize) {
+      StoreObjectFieldNoWriteBarrier(
+          previous, IntPtrSub(offset, IntPtrConstant(filler_size)),
+          OnePointerFillerMapConstant());
+    } else if (filler_size == (kTaggedSize * 2)) {
+      StoreObjectFieldNoWriteBarrier(
+          previous, IntPtrSub(offset, IntPtrConstant(filler_size)),
+          TwoPointerFillerMapConstant());
+    } else {
+      StoreObjectFieldNoWriteBarrier(
+          previous, IntPtrSub(offset, IntPtrConstant(filler_size)),
+          FreeSpaceMapConstant());
+      StoreObjectFieldNoWriteBarrier(
+          previous,
+          IntPtrSub(offset, IntPtrConstant(filler_size - kTaggedSize)),
+          SmiTag(IntPtrConstant(filler_size)));
+    }
+  }
   return UncheckedCast<HeapObject>(
       BitcastWordToTagged(IntPtrAdd(BitcastTaggedToWord(previous), offset)));
 }
 
 TNode<HeapObject> CodeStubAssembler::InnerAllocate(TNode<HeapObject> previous,
-                                                   int offset) {
-  return InnerAllocate(previous, IntPtrConstant(offset));
+                                                   TNode<IntPtrT> offset,
+                                                   TNode<IntPtrT> filler_size) {
+  // CSA_ASSERT(this, WordIsAligned(filler_size, kTaggedSize));
+  Label allocate(this), one_filler(this), two_filler(this), free_space_filler(this);
+
+  GotoIf(IntPtrLessThanOrEqual(filler_size, IntPtrConstant(0)), &allocate);
+  GotoIf(IntPtrEqual(filler_size, IntPtrConstant(kTaggedSize)), &one_filler);
+  GotoIf(IntPtrEqual(filler_size, IntPtrConstant(2 * kTaggedSize)),
+         &two_filler);
+  Goto(&free_space_filler);
+
+  BIND(&one_filler);
+  {
+    StoreObjectFieldNoWriteBarrier(previous, IntPtrSub(offset, filler_size),
+                                   OnePointerFillerMapConstant());
+    Goto(&allocate);
+  }
+
+  BIND(&two_filler);
+  {
+    StoreObjectFieldNoWriteBarrier(previous, IntPtrSub(offset, filler_size),
+                                   TwoPointerFillerMapConstant());
+    Goto(&allocate);
+  }
+
+  BIND(&free_space_filler);
+  {
+    StoreObjectFieldNoWriteBarrier(previous, IntPtrSub(offset, filler_size),
+                                   FreeSpaceMapConstant());
+    StoreObjectFieldNoWriteBarrier(
+        previous,
+        IntPtrSub(offset, IntPtrSub(filler_size, IntPtrConstant(kTaggedSize))),
+        SmiTag(filler_size));
+    Goto(&allocate);
+  }
+  BIND(&allocate);
+  return UncheckedCast<HeapObject>(
+      BitcastWordToTagged(IntPtrAdd(BitcastTaggedToWord(previous), offset)));
+}
+
+TNode<HeapObject> CodeStubAssembler::InnerAllocate(TNode<HeapObject> previous,
+                                                   int offset, int filler_size) {
+  return InnerAllocate(previous, IntPtrConstant(offset), filler_size);
 }
 
 TNode<BoolT> CodeStubAssembler::IsRegularHeapObjectSize(TNode<IntPtrT> size) {
@@ -3146,9 +3273,9 @@ TNode<ByteArray> CodeStubAssembler::AllocateByteArray(TNode<UintPtrT> length,
 
   TNode<IntPtrT> raw_size =
       GetArrayAllocationSize(Signed(length), UINT8_ELEMENTS,
-                             ByteArray::kHeaderSize + kObjectAlignmentMask);
+                             ByteArray::kHeaderSize + kTaggedAlignmentMask);
   TNode<IntPtrT> size =
-      WordAnd(raw_size, IntPtrConstant(~kObjectAlignmentMask));
+      WordAnd(raw_size, IntPtrConstant(~kTaggedAlignmentMask));
   Branch(IntPtrLessThanOrEqual(size, IntPtrConstant(kMaxRegularHeapObjectSize)),
          &if_sizeissmall, &if_notsizeissmall);
 
@@ -3612,11 +3739,13 @@ CodeStubAssembler::AllocateUninitializedJSArrayWithElements(
       base_size += AllocationMemento::kSize;
     }
 
-    const int elements_offset = base_size;
+    const int aligned_base_size = OBJECT_POINTER_ALIGN(base_size);
+    const int filler_size = aligned_base_size - base_size;
+    const int elements_offset = aligned_base_size;
 
     // Compute space for elements
-    base_size += FixedArray::kHeaderSize;
-    TNode<IntPtrT> size = ElementOffsetFromIndex(capacity, kind, base_size);
+    TNode<IntPtrT> size = ElementOffsetFromIndex(
+        capacity, kind, aligned_base_size + FixedArray::kHeaderSize);
 
     // For very large arrays in which the requested allocation exceeds the
     // maximal size of a regular heap object, we cannot use the allocation
@@ -3654,7 +3783,8 @@ CodeStubAssembler::AllocateUninitializedJSArrayWithElements(
     array =
         AllocateUninitializedJSArray(array_map, length, allocation_site, size);
     elements = UncheckedCast<FixedArrayBase>(
-        InnerAllocate(array.value(), elements_offset));
+        InnerAllocate(array.value(), elements_offset, filler_size));
+    CSA_ASSERT(this, HeapObjectIsAligned(elements.value(), kObjectAlignment));
 
     StoreObjectFieldNoWriteBarrier(array.value(), JSObject::kElementsOffset,
                                    elements.value());
@@ -12424,25 +12554,32 @@ TNode<JSObject> CodeStubAssembler::AllocateJSIteratorResultForEntry(
     TNode<Context> context, TNode<Object> key, SloppyTNode<Object> value) {
   TNode<NativeContext> native_context = LoadNativeContext(context);
   TNode<Smi> length = SmiConstant(2);
-  int const elements_size = FixedArray::SizeFor(2);
+
+  const int array_offset = OBJECT_POINTER_ALIGN(FixedArray::SizeFor(2));
+  const int array_offset_filler = array_offset - FixedArray::SizeFor(2);
+
+  const int result_offset = OBJECT_POINTER_ALIGN(JSArray::kHeaderSize);
+  const int result_offset_filler = result_offset - JSArray::kHeaderSize;
+
   TNode<FixedArray> elements = UncheckedCast<FixedArray>(
-      Allocate(elements_size + JSArray::kHeaderSize + JSIteratorResult::kSize));
+      Allocate(array_offset + result_offset + JSIteratorResult::kSize));
   StoreObjectFieldRoot(elements, FixedArray::kMapOffset,
                        RootIndex::kFixedArrayMap);
   StoreObjectFieldNoWriteBarrier(elements, FixedArray::kLengthOffset, length);
   StoreFixedArrayElement(elements, 0, key);
   StoreFixedArrayElement(elements, 1, value);
-  TNode<Map> array_map = CAST(LoadContextElement(
-      native_context, Context::JS_ARRAY_PACKED_ELEMENTS_MAP_INDEX));
-  TNode<HeapObject> array = InnerAllocate(elements, elements_size);
+  TNode<Map> array_map = CAST(LoadContextElement(native_context, Context::JS_ARRAY_PACKED_ELEMENTS_MAP_INDEX));
+  TNode<HeapObject> array =
+      InnerAllocate(elements, array_offset, array_offset_filler);
   StoreMapNoWriteBarrier(array, array_map);
   StoreObjectFieldRoot(array, JSArray::kPropertiesOrHashOffset,
                        RootIndex::kEmptyFixedArray);
   StoreObjectFieldNoWriteBarrier(array, JSArray::kElementsOffset, elements);
   StoreObjectFieldNoWriteBarrier(array, JSArray::kLengthOffset, length);
-  TNode<Map> iterator_map = CAST(
-      LoadContextElement(native_context, Context::ITERATOR_RESULT_MAP_INDEX));
-  TNode<HeapObject> result = InnerAllocate(array, JSArray::kHeaderSize);
+  TNode<Map> iterator_map =
+    CAST(LoadContextElement(native_context, Context::ITERATOR_RESULT_MAP_INDEX));
+  TNode<HeapObject> result =
+      InnerAllocate(array, result_offset, result_offset_filler);
   StoreMapNoWriteBarrier(result, iterator_map);
   StoreObjectFieldRoot(result, JSIteratorResult::kPropertiesOrHashOffset,
                        RootIndex::kEmptyFixedArray);

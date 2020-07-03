@@ -126,7 +126,10 @@ class BasicBlock;
   V(ToNumberBuiltin, Code)                      \
   V(True, Boolean)                              \
   V(Undefined, Oddball)                         \
-  V(Zero, Number)
+  V(Zero, Number)                               \
+  V(OnePointerFillerMap, Map)                   \
+  V(TwoPointerFillerMap, Map)                   \
+  V(FreeSpaceMap, Map)
 
 class GraphAssembler;
 
