@@ -113,7 +113,7 @@ found in the LICENSE file. -->
 	font-size: 10px;
 	white-space: normal;
 	word-break: break-all;
-	background-color: rgba(255,255,255,0.5);
+	background-color: white;
 }
 
 .black{
@@ -176,23 +176,26 @@ found in the LICENSE file. -->
 	width: 200px;
 }
 </style>
-<div class="map-panel">
-	<section id="map-panel">
-		<h2>Transitions</h2>
-		<section id="transitionView"></section>
-		<br/>
 
-		<h2>Search Map by Address</h2>
-		<section id="searchBar"></section>
-		<input type="search" id="searchBarInput" placeholder="Search maps by address.."></input>
-		<button id="searchBarBtn">Search</button>
+<div id="container" style="display: none;">
+	<div class="map-panel">
+		<section id="map-panel">
+			<h2>Transitions</h2>
+			<section id="transitionView"></section>
+			<br/>
+			<h2>Search Map by Address</h2>
+			<section id="searchBar"></section>
+			<input type="search" id="searchBarInput" placeholder="Search maps by address.."></input>
+			<button id="searchBarBtn">Search</button>
 
-		<h2>Selected Map</h2>
-		<section id="mapDetails"></section>
+			<h2>Selected Map</h2>
+			<section id="mapDetails"></section>
 
-		<div id="tooltip">
-				<div id="tooltipContents"></div>
-			</div>
-	</section>
+			<div id="tooltip">
+					<div id="tooltipContents"></div>
+				</div>
+		</section>
+	</div>
 </div>
+
 

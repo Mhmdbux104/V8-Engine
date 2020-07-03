@@ -48,7 +48,33 @@ defineCustomElement('ic-panel', (templateText) =>
   get spanSelectAll(){
     return this.querySelectorAll("span");
   }
+  set data(value) {
+    this._data = value;
+    this.stateChanged();
+  }
 
+  get data() {
+    return this._data;
+  }
+
+  isValid() {
+    return this.data;
+  }
+
+  stateChanged() {
+    if (this.isValid()) {
+      this.show();
+    } else {
+      this.hide();
+    }
+  }
+  hide() {
+    this.$('#container').style.display = 'none';
+  }
+
+  show() {
+    this.$('#container').style.display = 'block';
+  }
   updateTable(event) {
     let select = this.groupKeySelect;
     let key = select.options[select.selectedIndex].text;
