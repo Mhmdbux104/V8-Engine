@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16dcbacf_9505a507",
+        "filename": "src/ast/source-range-ast-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-07-03T09:14:08Z",
+      "side": 1,
+      "message": "nit: This will find statements that are not returns now, could you reflect that in the name, i.e. FindLastNonSyntheticStatement?",
+      "range": {
+        "startLine": 102,
+        "startChar": 11,
+        "endLine": 102,
+        "endChar": 37
+      },
+      "revId": "9ea2ba73fa7d41ae08a6dc2c9da55824ccb22981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
