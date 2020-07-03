@@ -40,7 +40,33 @@ defineCustomElement('map-panel', (templateText) =>
   get tooltipContentsSelect() {
     return this.$('#tooltipContents');
   }
+  set data(value) {
+    this._data = value;
+    this.stateChanged();
+  }
 
+  get data() {
+    return this._data;
+  }
+
+  isValid() {
+    return this.data;
+  }
+
+  stateChanged() {
+    if (this.isValid()) {
+      this.show();
+    } else {
+      this.hide();
+    }
+  }
+  hide() {
+    this.$('#container').style.display = 'none';
+  }
+
+  show() {
+    this.$('#container').style.display = 'block';
+  }
   handleTransitionViewChange(e){
     this.tooltipSelect.style.left = e.pageX + "px";
     this.tooltipSelect.style.top = e.pageY + "px";
