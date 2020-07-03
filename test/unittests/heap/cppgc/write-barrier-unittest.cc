@@ -44,9 +44,11 @@ class ExpectWriteBarrierFires final : private IncrementalMarkingScope {
  public:
   ExpectWriteBarrierFires(Marker* marker, std::initializer_list<void*> objects)
       : IncrementalMarkingScope(marker),
-        marking_worklist_(marker->marking_worklist(), Marker::kMutatorThreadId),
-        write_barrier_worklist_(marker->write_barrier_worklist(),
-                                Marker::kMutatorThreadId),
+        marking_worklist_(marker->marking_worklists().marking_worklist(),
+                          MarkingWorklists::kMutatorThreadId),
+        write_barrier_worklist_(
+            marker->marking_worklists().write_barrier_worklist(),
+            MarkingWorklists::kMutatorThreadId),
         objects_(objects) {
     EXPECT_TRUE(marking_worklist_.IsGlobalPoolEmpty());
     EXPECT_TRUE(write_barrier_worklist_.IsGlobalPoolEmpty());
@@ -58,7 +60,7 @@ class ExpectWriteBarrierFires final : private IncrementalMarkingScope {
 
   ~ExpectWriteBarrierFires() V8_NOEXCEPT {
     {
-      Marker::MarkingItem item;
+      MarkingWorklists::MarkingItem item;
       while (marking_worklist_.Pop(&item)) {
         auto pos = std::find(objects_.begin(), objects_.end(),
                              item.base_object_payload);
@@ -82,8 +84,8 @@ class ExpectWriteBarrierFires final : private IncrementalMarkingScope {
   }
 
  private:
-  Marker::MarkingWorklist::View marking_worklist_;
-  Marker::WriteBarrierWorklist::View write_barrier_worklist_;
+  MarkingWorklists::MarkingWorklist::View marking_worklist_;
+  MarkingWorklists::WriteBarrierWorklist::View write_barrier_worklist_;
   std::vector<void*> objects_;
   std::vector<HeapObjectHeader*> headers_;
 };
@@ -93,9 +95,11 @@ class ExpectNoWriteBarrierFires final : private IncrementalMarkingScope {
   ExpectNoWriteBarrierFires(Marker* marker,
                             std::initializer_list<void*> objects)
       : IncrementalMarkingScope(marker),
-        marking_worklist_(marker->marking_worklist(), Marker::kMutatorThreadId),
-        write_barrier_worklist_(marker->write_barrier_worklist(),
-                                Marker::kMutatorThreadId) {
+        marking_worklist_(marker->marking_worklists().marking_worklist(),
+                          MarkingWorklists::kMutatorThreadId),
+        write_barrier_worklist_(
+            marker->marking_worklists().write_barrier_worklist(),
+            MarkingWorklists::kMutatorThreadId) {
     EXPECT_TRUE(marking_worklist_.IsGlobalPoolEmpty());
     EXPECT_TRUE(write_barrier_worklist_.IsGlobalPoolEmpty());
     for (void* object : objects) {
@@ -113,8 +117,8 @@ class ExpectNoWriteBarrierFires final : private IncrementalMarkingScope {
   }
 
  private:
-  Marker::MarkingWorklist::View marking_worklist_;
-  Marker::WriteBarrierWorklist::View write_barrier_worklist_;
+  MarkingWorklists::MarkingWorklist::View marking_worklist_;
+  MarkingWorklists::WriteBarrierWorklist::View write_barrier_worklist_;
   std::vector<std::pair<HeapObjectHeader*, bool /* was marked */>> headers_;
 };
 
