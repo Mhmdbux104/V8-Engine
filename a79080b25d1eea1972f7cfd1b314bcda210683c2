@@ -159,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "5f4ddbee_d16c037e",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-03T09:27:58Z",
+      "side": 1,
+      "message": "The stats-panel change also depends on toggle functionality as well. It is a small thing can\u0027t we just push it through this CL. Otherwise it might be time costly to me solve dependencies... I have too many open CLs right now :/",
+      "parentUuid": "51cffe47_3cb2782e",
+      "revId": "a79080b25d1eea1972f7cfd1b314bcda210683c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd258539_aaaf4977",
         "filename": "tools/system-analyzer/index.html",
         "patchSetId": 2
