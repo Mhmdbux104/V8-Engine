@@ -103,6 +103,24 @@
       "revId": "67ffd7093be9dc63ed48c21b9161a0847b9943d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26d33b03_40e8ffb3",
+        "filename": "test/cctest/test-concurrent-transition-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-03T08:35:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cad99536_023873c1",
+      "revId": "67ffd7093be9dc63ed48c21b9161a0847b9943d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
