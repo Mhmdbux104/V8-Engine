@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35deb02a_283100dd",
+        "filename": "test/benchmarks/cpp/cppgc/trace_perf.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-03T13:55:35Z",
+      "side": 1,
+      "message": "fyi: Once we have the clang plugin, it will complain that the members below aren\u0027t traced.",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 20
+      },
+      "revId": "a6f55ce34e13147d4b55e366735f7c7688f77576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
