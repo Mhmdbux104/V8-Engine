@@ -31,6 +31,7 @@ namespace compiler {
 class JSGraph;
 class Operator;
 struct JSOperatorGlobalCache;
+class CallDescriptor;
 
 // Macro lists.
 #define JS_UNOP_WITH_FEEDBACK(V) \
@@ -819,6 +820,33 @@ int RestoreRegisterIndexOf(const Operator* op) V8_WARN_UNUSED_RESULT;
 
 Handle<ScopeInfo> ScopeInfoOf(const Operator* op) V8_WARN_UNUSED_RESULT;
 
+class JSFastApiCallParameters {
+ public:
+  explicit JSFastApiCallParameters(const CFunctionInfo* signature,
+                                   FeedbackSource const& feedback,
+                                   CallDescriptor* descriptor)
+      : signature_(signature), feedback_(feedback), descriptor_(descriptor) {}
+
+  const CFunctionInfo* signature() const { return signature_; }
+  FeedbackSource const& feedback() const { return feedback_; }
+  CallDescriptor* descriptor() const { return descriptor_; }
+
+ private:
+  const CFunctionInfo* signature_;
+  const FeedbackSource feedback_;
+  CallDescriptor* descriptor_;
+};
+
+JSFastApiCallParameters const& JSFastApiCallParametersOf(const Operator* op)
+    V8_WARN_UNUSED_RESULT;
+
+V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream&,
+                                           JSFastApiCallParameters const&);
+
+size_t hash_value(JSFastApiCallParameters const&);
+
+bool operator==(JSFastApiCallParameters const&, JSFastApiCallParameters const&);
+
 // Interface for building JavaScript-level operators, e.g. directly from the
 // AST. Most operators have no parameters, thus can be globally shared for all
 // graphs.
@@ -1012,6 +1040,10 @@ class V8_EXPORT_PRIVATE JSOperatorBuilder final
 
   const Operator* GetIterator(FeedbackSource const& load_feedback,
                               FeedbackSource const& call_feedback);
+
+  const Operator* JSFastApiCall(const CFunctionInfo* signature,
+                                FeedbackSource const& feedback,
+                                CallDescriptor* descriptor);
 
  private:
   Zone* zone() const { return zone_; }

@@ -159,6 +159,7 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
         effect_edges++;
       }
     }
+    if (effect_edges == 0) node->Print();
     DCHECK_GT(effect_edges, 0);
   }
 
@@ -1605,8 +1606,10 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       CheckTypeIs(node, Type::BigInt());
       break;
     case IrOpcode::kFastApiCall:
-      CHECK_GE(value_count, 1);
-      CheckValueInputIs(node, 0, Type::ExternalPointer());
+    case IrOpcode::kJSFastApiCall:
+      CHECK_GE(value_count, 2);
+      CheckValueInputIs(node, 0, Type::ExternalPointer());  // callee
+      CheckValueInputIs(node, 1, Type::Any());              // receiver
       break;
 
     // Machine operators
@@ -2096,6 +2099,15 @@ void ScheduleVerifier::Run(Schedule* schedule) {
 
 // static
 void Verifier::VerifyNode(Node* node) {
+  if (OperatorProperties::GetTotalInputCount(node->op()) !=
+      node->InputCount()) {
+    node->Print();
+    printf("Value inputs: %d\n", node->op()->ValueInputCount());
+    printf("Context inputs: %d\n",
+           OperatorProperties::GetContextInputCount(node->op()));
+    printf("Frame state inputs: %d\n",
+           OperatorProperties::GetFrameStateInputCount(node->op()));
+  }
   DCHECK_EQ(OperatorProperties::GetTotalInputCount(node->op()),
             node->InputCount());
   // If this node has no effect or no control outputs,
