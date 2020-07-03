@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e69b1d96_5ddc4114",
+        "filename": "test/benchmarks/cpp/cppgc/allocation_perf.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-03T08:51:15Z",
+      "side": 1,
+      "message": "Should we allocate more than a single object per iteration to minimize the noise introduced by the loop?",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 7
+      },
+      "revId": "d7458b21647d08d4c1e81f0f3d5d2017a6914be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
