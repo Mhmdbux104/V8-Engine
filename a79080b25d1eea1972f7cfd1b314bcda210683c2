@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d9d79230_b2bcfbec",
+        "filename": "tools/system-analyzer/ic-panel-template.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-03T09:06:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2d5ee42_e8c074c2",
+      "revId": "a79080b25d1eea1972f7cfd1b314bcda210683c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d85fcb84_be86f153",
         "filename": "tools/system-analyzer/ic-panel-template.html",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "a79080b25d1eea1972f7cfd1b314bcda210683c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8404d45_de5a5e72",
+        "filename": "tools/system-analyzer/ic-panel-template.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-03T09:06:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d85fcb84_be86f153",
+      "revId": "a79080b25d1eea1972f7cfd1b314bcda210683c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "653a04dc_d6f55ef5",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-03T09:06:33Z",
+      "side": 1,
+      "message": "I copied this from there? :D",
+      "parentUuid": "1a72582f_11e6683a",
+      "revId": "a79080b25d1eea1972f7cfd1b314bcda210683c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f1c1f1c_aecfbdf0",
         "filename": "tools/system-analyzer/index.html",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "a79080b25d1eea1972f7cfd1b314bcda210683c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9aee155_c8d57129",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-03T09:06:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f1c1f1c_aecfbdf0",
+      "revId": "a79080b25d1eea1972f7cfd1b314bcda210683c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "43956a5f_966a6650",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-03T09:06:33Z",
+      "side": 1,
+      "message": "not sure? Doing inside components at least for now seems to be a better structure to me.ending and receiving data to web components as well so my plan not using those methods solely for show/display but extend their use... doing here can clutter this file",
+      "parentUuid": "fd258539_aaaf4977",
+      "revId": "a79080b25d1eea1972f7cfd1b314bcda210683c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "31805f64_25bfce48",
         "filename": "tools/system-analyzer/log-file-reader-template.html",
         "patchSetId": 2
@@ -118,6 +208,24 @@
       "revId": "a79080b25d1eea1972f7cfd1b314bcda210683c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00deaf3a_94aaa6e8",
+        "filename": "tools/system-analyzer/log-file-reader-template.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-03T09:06:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31805f64_25bfce48",
+      "revId": "a79080b25d1eea1972f7cfd1b314bcda210683c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
