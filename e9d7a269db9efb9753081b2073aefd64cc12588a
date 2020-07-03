@@ -22,6 +22,52 @@
       "revId": "e9d7a269db9efb9753081b2073aefd64cc12588a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1433e994_0a4cb117",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-03T08:55:47Z",
+      "side": 1,
+      "message": "nit: std::make_unique",
+      "range": {
+        "startLine": 153,
+        "startChar": 10,
+        "endLine": 153,
+        "endChar": 13
+      },
+      "revId": "e9d7a269db9efb9753081b2073aefd64cc12588a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "428277bf_3735fa5c",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-03T08:55:47Z",
+      "side": 1,
+      "message": "nit: Other than for testing, I don\u0027t think this needs to be public",
+      "range": {
+        "startLine": 150,
+        "startChar": 19,
+        "endLine": 150,
+        "endChar": 35
+      },
+      "revId": "e9d7a269db9efb9753081b2073aefd64cc12588a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
