@@ -79,7 +79,7 @@ extern shape JSStrictArgumentsObject extends JSArgumentsObject {
 @export
 class SloppyArgumentsElements extends FixedArrayBase {
   context: Context;
-  arguments: FixedArray;
+  arguments: FixedArray|NumberDictionary;
   mapped_entries[length]: Smi|TheHole;
 }
 
@@ -272,4 +272,59 @@ macro EmitFastNewSloppyArguments(implicit context: Context)(f: JSFunction):
     JSSloppyArgumentsObject {
   const info = GetFrameWithArgumentsInfo();
   return arguments::NewSloppyArguments(info, f);
+}
+
+macro
+AccessSloppyArgumentsCommon(receiver: JSObject, keyObject: Object):&
+    Object labels Bailout {
+  const key = Cast<Smi>(keyObject) otherwise Bailout;
+  const elements =
+      Cast<SloppyArgumentsElements>(receiver.elements) otherwise Bailout;
+
+  try {
+    if (OutOfBounds(key, elements.length)) goto Unmapped;
+    const mappedIndex = elements.mapped_entries[key];
+    typeswitch (mappedIndex) {
+      case (contextIndex: Smi): {
+        return & (elements.context.elements[contextIndex]);
+      }
+      case (TheHole): {
+        goto Unmapped;
+      }
+    }
+  } label Unmapped {
+    typeswitch (elements.arguments) {
+      case (NumberDictionary): {
+        goto Bailout;
+      }
+      case (arguments: FixedArray): {
+        if (OutOfBounds(key, arguments.length)) goto Bailout;
+        if (arguments.objects[key] == TheHole) goto Bailout;
+        return & (arguments.objects[key]);
+      }
+    }
+  }
+}
+
+@export
+macro SloppyArgumentsLoad(receiver: JSObject, keyObject: Object):
+    JSAny labels Bailout {
+  return UnsafeCast<JSAny>(
+      * AccessSloppyArgumentsCommon(receiver, keyObject) otherwise Bailout);
+}
+
+@export
+macro SloppyArgumentsHas(receiver: JSObject, keyObject: Object):
+    JSAny labels Bailout {
+  AccessSloppyArgumentsCommon(receiver, keyObject) otherwise Bailout;
+  return True;
+}
+
+@export
+macro SloppyArgumentsStore(receiver: JSObject, keyObject: Object, value: JSAny):
+    JSAny labels Bailout {
+  let destination =
+      AccessSloppyArgumentsCommon(receiver, keyObject) otherwise Bailout;
+  * destination = value;
+  return value;
 }
