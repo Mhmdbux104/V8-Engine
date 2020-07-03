@@ -22,6 +22,30 @@
       "revId": "d7458b21647d08d4c1e81f0f3d5d2017a6914be2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caee5111_7b64e7ec",
+        "filename": "test/benchmarks/cpp/cppgc/allocation_perf.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-03T09:13:26Z",
+      "side": 1,
+      "message": "I think the benchmark library takes care of that as it has warmup that measures how long an iteration takes and then figures out how many iterations we need. Range-based loop seems to be very lightweight: https://github.com/google/benchmark#a-faster-keep-running-loop\n\nI tried locally and adding one more allocation for Tiny results in \u003c1% better bytes_per_second for Tiny and no change for Large. Adding further allocations does not change the result at all.\n\nKeeping as is.",
+      "parentUuid": "e69b1d96_5ddc4114",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 7
+      },
+      "revId": "d7458b21647d08d4c1e81f0f3d5d2017a6914be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
