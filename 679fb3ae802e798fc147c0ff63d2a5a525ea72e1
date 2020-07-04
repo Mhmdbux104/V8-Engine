@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c40ca4a1_63539186",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-07-04T02:59:52Z",
+      "side": 1,
+      "message": "\u003e Patch Set 3: Code-Review+1\n\u003e \n\u003e lgtm but you should edit the commit message to reflect that:\n\u003e [s390][wasm-simd] tags\n\u003e remove x64, arm64\n\nThank you, I\u0027ve fixed the commit message.",
+      "revId": "679fb3ae802e798fc147c0ff63d2a5a525ea72e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
