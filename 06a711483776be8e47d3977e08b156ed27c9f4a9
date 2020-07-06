@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7b7349f_43e45622",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-06T09:13:14Z",
+      "side": 1,
+      "message": "I wonder if this should be called \"CollectAllFeedback\", since the main point why we don\u0027t want to collect Call and Construct feedback in normal TF is that we don\u0027t collect all the other feedback for inlined ones. And also in NCI code, we really just want to collect everything for correctness.",
+      "range": {
+        "startLine": 725,
+        "startChar": 5,
+        "endLine": 725,
+        "endChar": 36
+      },
+      "revId": "06a711483776be8e47d3977e08b156ed27c9f4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
