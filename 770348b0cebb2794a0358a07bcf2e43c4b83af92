@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9eb20d26_a3d26f5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-07-06T12:52:36Z",
+      "side": 1,
+      "message": "Change looks fine, but what about the test? Is this the simplest you could construct to reproduce this issue?",
+      "revId": "770348b0cebb2794a0358a07bcf2e43c4b83af92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
