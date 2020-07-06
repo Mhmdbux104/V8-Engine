@@ -861,6 +861,15 @@ FieldAccess AccessBuilder::ForFeedbackVectorSlot(size_t index) {
 }
 
 // static
+FieldAccess AccessBuilder::ForWeakFixedArraySlot(size_t index) {
+  int offset = WeakFixedArray::OffsetOfElementAt(static_cast<int>(index));
+  FieldAccess access = {
+      kTaggedBase,        offset,      Handle<Name>(),
+      MaybeHandle<Map>(), Type::Any(), MachineType::AnyTagged(),
+      kFullWriteBarrier};  // TODO(gsathya): Make the writer barrier a parameter
+  return access;
+}
+// static
 FieldAccess AccessBuilder::ForCellValue() {
   FieldAccess access = {kTaggedBase,       Cell::kValueOffset,
                         Handle<Name>(),    MaybeHandle<Map>(),
