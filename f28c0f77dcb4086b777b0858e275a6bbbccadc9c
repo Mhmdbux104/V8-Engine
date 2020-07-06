@@ -16,6 +16,125 @@
       "revId": "f28c0f77dcb4086b777b0858e275a6bbbccadc9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f91bc60_ebb84036",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2020-07-06T14:00:51Z",
+      "side": 1,
+      "message": "LGTM, thanks!\n\nI left a bunch of minor nits and suggestions but don\u0027t consider any of these blocking.",
+      "revId": "f28c0f77dcb4086b777b0858e275a6bbbccadc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e074e890_87ef3455",
+        "filename": "tools/index.html",
+        "patchSetId": 26
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2020-07-06T14:00:51Z",
+      "side": 1,
+      "message": "Can we set a max-width on the outer container? On wide monitors the links are pretty far away from each other.",
+      "revId": "f28c0f77dcb4086b777b0858e275a6bbbccadc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfeae58f_1dce0f3d",
+        "filename": "tools/index.html",
+        "patchSetId": 26
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2020-07-06T14:00:51Z",
+      "side": 1,
+      "message": "Did you mean to close this here? The indentation of the foillowing lines implies you didn\u0027t, but I can\u0027t tell",
+      "revId": "f28c0f77dcb4086b777b0858e275a6bbbccadc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56c0658b_9c7cd70a",
+        "filename": "tools/index.html",
+        "patchSetId": 26
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2020-07-06T14:00:51Z",
+      "side": 1,
+      "message": "Are these TODOs? (same for the other entries with \"\u003cp\u003eDescription\u003c/p\u003e\" below)",
+      "revId": "f28c0f77dcb4086b777b0858e275a6bbbccadc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b08f198_f1ebd9a5",
+        "filename": "tools/index.html",
+        "patchSetId": 26
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2020-07-06T14:00:51Z",
+      "side": 1,
+      "message": "nit: TurboFan",
+      "revId": "f28c0f77dcb4086b777b0858e275a6bbbccadc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc89d492_79d28209",
+        "filename": "tools/index.html",
+        "patchSetId": 26
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2020-07-06T14:00:51Z",
+      "side": 1,
+      "message": "nit: v8.dev",
+      "revId": "f28c0f77dcb4086b777b0858e275a6bbbccadc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6774c05f_9c3298c6",
+        "filename": "tools/index.html",
+        "patchSetId": 26
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2020-07-06T14:00:51Z",
+      "side": 1,
+      "message": "nit: it\u0027s more than a blog, so maybe something like this?\n\n    Check out the V8 website for more information\n\nWDYT?",
+      "revId": "f28c0f77dcb4086b777b0858e275a6bbbccadc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
