@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d2af8ab_7f659546",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-06T11:13:38Z",
+      "side": 1,
+      "message": "All of these could just be\n\n template\u003cclass... Args\u003e\n Node* NewNode(const Operator* op, Args... nodes) {\n   Node* buffer[] \u003d {...nodes};\n   return MakeNode(op, arraysize(buffer), buffer);\n }",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 3
+      },
+      "revId": "6f7a9ed6f420f6b857e7f849fb23d137f529e7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
