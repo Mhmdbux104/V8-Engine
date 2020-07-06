@@ -95,7 +95,7 @@ class JSCallReducerAssembler : public JSGraphAssembler {
   // implementation.
   class IfBuilder0 final {
    public:
-    IfBuilder0(JSGraphAssembler* gasm, TNode<Boolean> cond, bool negate_cond)
+    IfBuilder0(GraphAssembler* gasm, TNode<Boolean> cond, bool negate_cond)
         : gasm_(gasm),
           cond_(cond),
           negate_cond_(negate_cond),
@@ -153,7 +153,7 @@ class JSCallReducerAssembler : public JSGraphAssembler {
     }
 
    private:
-    JSGraphAssembler* const gasm_;
+    GraphAssembler* const gasm_;
     const TNode<Boolean> cond_;
     const bool negate_cond_;
     const Effect initial_effect_;
@@ -173,7 +173,7 @@ class JSCallReducerAssembler : public JSGraphAssembler {
     using If1BodyFunction = std::function<TNode<T>()>;
 
    public:
-    IfBuilder1(JSGraphAssembler* gasm, TNode<Boolean> cond)
+    IfBuilder1(GraphAssembler* gasm, TNode<Boolean> cond)
         : gasm_(gasm), cond_(cond) {}
 
     V8_WARN_UNUSED_RESULT IfBuilder1& ExpectTrue() {
@@ -223,7 +223,7 @@ class JSCallReducerAssembler : public JSGraphAssembler {
     static constexpr MachineRepresentation kPhiRepresentation =
         MachineRepresentation::kTagged;
 
-    JSGraphAssembler* const gasm_;
+    GraphAssembler* const gasm_;
     const TNode<Boolean> cond_;
     BranchHint hint_ = BranchHint::kNone;
     If1BodyFunction then_body_;
@@ -876,65 +876,120 @@ class PromiseBuiltinReducerAssembler : public JSCallReducerAssembler {
   JSHeapBroker* const broker_;
 };
 
-class FastApiCallReducerAssembler : public JSCallReducerAssembler {
+class JSFastApiCallReducerAssembler : public JSCallReducerAssembler {
  public:
-  FastApiCallReducerAssembler(JSGraph* jsgraph, Zone* zone, Node* node,
-                              Address c_function,
-                              const CFunctionInfo* c_signature)
+  JSFastApiCallReducerAssembler(JSGraph* jsgraph, Zone* zone, Node* node,
+                                Address c_function,
+                                const CFunctionInfo* c_signature,
+                                FunctionTemplateInfoRef function_template_info,
+                                Node* receiver, Node* holder,
+                                SharedFunctionInfoRef shared, Node* target,
+                                int arity)
       : JSCallReducerAssembler(jsgraph, zone, node),
         c_function_(c_function),
-        c_signature_(c_signature) {
+        c_signature_(c_signature),
+        function_template_info_(function_template_info),
+        receiver_(receiver),
+        holder_(holder),
+        shared_(shared),
+        target_(target),
+        arity_(arity) {
     DCHECK_EQ(IrOpcode::kJSCall, node->opcode());
     DCHECK_NE(c_function_, kNullAddress);
     CHECK_NOT_NULL(c_signature_);
   }
 
-  TNode<Object> ReduceFastApiCall() {
+  TNode<Object> ReduceJSFastApiCall() {
+    JSCallNode n(node_ptr());
     // C arguments include the receiver at index 0. Thus C index 1 corresponds
     // to the JS argument 0, etc.
-    static constexpr int kReceiver = 1;
     const int c_argument_count =
         static_cast<int>(c_signature_->ArgumentCount());
-    const bool c_arguments_contain_receiver = c_argument_count > 0;
+    CHECK_GE(c_argument_count, JSCallNode::kReceiverInputCount);
 
     int cursor = 0;
     base::SmallVector<Node*, kInlineSize + kExtraInputsCount> inputs(
-        c_argument_count + kExtraInputsCount);
+        c_argument_count + arity_ + kExtraInputsCount);
     inputs[cursor++] = ExternalConstant(ExternalReference::Create(c_function_));
 
-    if (c_arguments_contain_receiver) {
-      inputs[cursor++] = MaybeUnwrapApiObject(
-          c_signature_->ArgumentInfo(0).GetType(), ReceiverInput());
-    }
+    inputs[cursor++] = MaybeUnwrapApiObject(
+        c_signature_->ArgumentInfo(0).GetType(), n.receiver());
 
-    // TODO(jgruber,mslekova): Consider refactoring CFunctionInfo to distinguish
+    // TODO(turbofan): Consider refactoring CFunctionInfo to distinguish
     // between receiver and arguments, simplifying this (and related) spots.
-    for (int i = 0; i < c_argument_count - kReceiver; ++i) {
-      if (i < ArgumentCount()) {
+    int js_args_count = c_argument_count - JSCallNode::kReceiverInputCount;
+    for (int i = 0; i < js_args_count; ++i) {
+      if (i < n.ArgumentCount()) {
         CTypeInfo::Type type =
-            c_signature_->ArgumentInfo(i + kReceiver).GetType();
-        inputs[cursor++] = MaybeUnwrapApiObject(type, Argument(i));
+            c_signature_->ArgumentInfo(i + JSCallNode::kReceiverInputCount)
+                .GetType();
+        inputs[cursor++] = MaybeUnwrapApiObject(type, n.Argument(i));
       } else {
         inputs[cursor++] = UndefinedConstant();
       }
     }
 
+    // Here we add the arguments for the slow call, which will be
+    // reconstructed at a later phase. Those are effectively the same
+    // arguments as for the fast call, but we want to have them as
+    // separate inputs, so that SimplifiedLowering can provide the best
+    // possible UseInfos for each of them. The inputs to JSFastApiCall
+    // look like:
+    // [fast callee, receiver, ... C arguments,
+    // call code, external constant for function, argc, call handler info data,
+    // holder, receiver, ... JS arguments, context, new frame state]
+    CallHandlerInfoRef call_handler_info = *function_template_info_.call_code();
+    Callable call_api_callback = CodeFactory::CallApiCallback(isolate());
+    CallInterfaceDescriptor cid = call_api_callback.descriptor();
+    CallDescriptor* call_descriptor =
+        Linkage::GetStubCallDescriptor(graph()->zone(), cid, arity_ + kReceiver,
+                                       CallDescriptor::kNeedsFrameState);
+    ApiFunction api_function(call_handler_info.callback());
+    ExternalReference function_reference = ExternalReference::Create(
+        &api_function, ExternalReference::DIRECT_API_CALL);
+
+    Node* continuation_frame_state =
+        CreateGenericLazyDeoptContinuationFrameState(
+            jsgraph(), shared_, target_, ContextInput(), receiver_,
+            FrameStateInput());
+
+    inputs[cursor++] = HeapConstant(call_api_callback.code());
+    inputs[cursor++] = ExternalConstant(function_reference);
+    inputs[cursor++] = NumberConstant(arity_);
+    inputs[cursor++] = Constant(call_handler_info.data());
+    inputs[cursor++] = holder_;
+    // TODO(mslekova): This is weird.
+    NodeProperties::ReplaceEffectInput(effect(), receiver_);
+    inputs[cursor++] = receiver_;
+    for (int i = 0; i < arity_; ++i) {
+      inputs[cursor++] = Argument(i);
+    }
+    inputs[cursor++] = ContextInput();
+    inputs[cursor++] = continuation_frame_state;
     inputs[cursor++] = effect();
     inputs[cursor++] = control();
-    DCHECK_EQ(cursor, c_argument_count + kExtraInputsCount);
 
-    return FastApiCall(inputs.begin(), inputs.size());
+    DCHECK_EQ(cursor, c_argument_count + arity_ + kExtraInputsCount);
+
+    return JSFastApiCall(call_descriptor, inputs.begin(), inputs.size());
   }
 
  private:
-  static constexpr int kTargetEffectAndControl = 3;
-  static constexpr int kExtraInputsCount = kTargetEffectAndControl;
+  static constexpr int kTarget = 1;
+  static constexpr int kEffectAndControl = 2;
+  static constexpr int kContextAndFrameState = 2;
+  static constexpr int kCallCodeDataAndArgc = 3;
+  static constexpr int kHolder = 1, kReceiver = 1;
+  static constexpr int kExtraInputsCount =
+      kTarget * 2 + kEffectAndControl + kContextAndFrameState +
+      kCallCodeDataAndArgc + kHolder + kReceiver;
   static constexpr int kInlineSize = 10;
 
-  TNode<Object> FastApiCall(Node** inputs, size_t inputs_size) {
-    return AddNode<Object>(
-        graph()->NewNode(simplified()->FastApiCall(c_signature_, feedback()),
-                         static_cast<int>(inputs_size), inputs));
+  TNode<Object> JSFastApiCall(CallDescriptor* descriptor, Node** inputs,
+                              size_t inputs_size) {
+    return AddNode<Object>(graph()->NewNode(
+        javascript()->JSFastApiCall(c_signature_, feedback(), descriptor),
+        static_cast<int>(inputs_size), inputs));
   }
 
   TNode<RawPtrT> UnwrapApiObject(TNode<JSObject> node) {
@@ -965,6 +1020,12 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
 
   const Address c_function_;
   const CFunctionInfo* const c_signature_;
+  FunctionTemplateInfoRef function_template_info_;
+  Node* receiver_;
+  Node* holder_;
+  SharedFunctionInfoRef shared_;
+  Node* target_;
+  int arity_;
 };
 
 TNode<Number> JSCallReducerAssembler::SpeculativeToNumber(
@@ -3569,11 +3630,13 @@ Reduction JSCallReducer::ReduceCallApiFunction(
 
   if (FLAG_turbo_fast_api_calls && c_function != kNullAddress) {
     const CFunctionInfo* c_signature = function_template_info.c_signature();
-    FastApiCallReducerAssembler a(jsgraph(), graph()->zone(), node, c_function,
-                                  c_signature);
-    Node* c_call = a.ReduceFastApiCall();
-    ReplaceWithSubgraph(&a, c_call);
-    return Replace(c_call);
+    JSFastApiCallReducerAssembler a(
+        jsgraph(), graph()->zone(), node, c_function, c_signature,
+        function_template_info, receiver, holder, shared, target, argc);
+    Node* fast_call_subgraph = a.ReduceJSFastApiCall();
+    ReplaceWithSubgraph(&a, fast_call_subgraph);
+
+    return Replace(fast_call_subgraph);
   }
 
   CallHandlerInfoRef call_handler_info = *function_template_info.call_code();
@@ -3598,8 +3661,8 @@ Reduction JSCallReducer::ReduceCallApiFunction(
                     jsgraph()->Constant(call_handler_info.data()));
   node->InsertInput(graph()->zone(), 4, holder);
   node->ReplaceInput(5, receiver);       // Update receiver input.
-  node->ReplaceInput(7 + argc, continuation_frame_state);
-  node->ReplaceInput(8 + argc, effect);  // Update effect input.
+  node->ReplaceInput(argc + 7, continuation_frame_state);
+  node->ReplaceInput(argc + 8, effect);  // Update effect input.
   NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
   return Changed(node);
 }

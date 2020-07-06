@@ -297,6 +297,10 @@ class V8_EXPORT_PRIVATE GraphAssembler {
       DeoptimizeReason reason, FeedbackSource const& feedback, Node* condition,
       Node* frame_state,
       IsSafetyCheck is_safety_check = IsSafetyCheck::kSafetyCheck);
+  // TODO(turbofan): Rename this to just `Call` and find a way to disambiguate
+  // with the other Call's.
+  Node* CallWithVarargs(const CallDescriptor* call_descriptor, int input_count,
+                        Node* const* inputs);
   template <typename... Args>
   Node* Call(const CallDescriptor* call_descriptor, Args... args);
   template <typename... Args>
