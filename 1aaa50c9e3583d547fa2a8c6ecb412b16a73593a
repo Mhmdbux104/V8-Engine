@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c8ddcf6_3fb38a34",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-06T10:56:41Z",
+      "side": 1,
+      "message": "I found this comment difficult to understand. How about introducing a local variable:\n\nint receiver_or_new_target_index \u003d JSCallNode::ReceiverIndex();",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 76
+      },
+      "revId": "1aaa50c9e3583d547fa2a8c6ecb412b16a73593a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
