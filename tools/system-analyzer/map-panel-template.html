@@ -4,16 +4,27 @@ found in the LICENSE file. -->
 
 <style>
 .map-panel {
-	background-color: #355EC2;
+	background-color: #232323;
 	padding: 20px 20px  20px 20px ;
 	margin: auto;
 }
 #map-panel {
-	background-color: #232323;
+	box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+  transition: 0.3s;
+  background-color: #121212;
 	padding: 10px 10px  10px 10px ;
 	margin: auto;
 }
-
+h2 {
+  background-color: #BB86FC;
+	box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+  transition: 0.3s;
+  color: black;
+  padding: 15px 25px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
 #mapDetails {
 	font-family: monospace;
 	white-space: pre;
@@ -35,7 +46,7 @@ found in the LICENSE file. -->
 	height: 20px;
 	display: inline-block;
 	border-radius: 50%;
-	background-color: black;
+	background-color: #232323;
 	border: 4px solid white;
 	font-size: 10px;
 	text-align: center;
@@ -50,7 +61,7 @@ found in the LICENSE file. -->
 }
 
 .map.selected {
-    border-color: black;
+    border-color: #232323;
 }
 
 .transitions {
@@ -100,24 +111,24 @@ found in the LICENSE file. -->
 	width: 80px;
 	display: inline-block;
 	margin: 0 0 2px 0;
-	background-color: black;
+	background-color: #232323;
 	vertical-align: top;
 	padding-left: 15px;
 }
 
 .transitionLabel {
-	color: black;
+	color: #232323;
 	transform: rotate(-15deg);
 	transform-origin: top left;
 	margin-top: -10px;
 	font-size: 10px;
 	white-space: normal;
 	word-break: break-all;
-	background-color: rgba(255,255,255,0.5);
+	background-color: rgba(255, 255, 255, 0.856);
 }
 
 .black{
-	background-color: black;
+	background-color: #232323;
 }
 
 .red {
@@ -130,7 +141,7 @@ found in the LICENSE file. -->
 
 .yellow {
 	background-color: yellow;
-	color: black;
+	color: #232323;
 }
 
 .blue {
@@ -143,7 +154,7 @@ found in the LICENSE file. -->
 
 .violet {
 	background-color: violet;
-	color: black;
+	color: #232323;
 }
 
 .showSubtransitions {
@@ -151,14 +162,14 @@ found in the LICENSE file. -->
 	height: 0;
 	border-left: 6px solid transparent;
 	border-right: 6px solid transparent;
-	border-top: 10px solid black;
+	border-top: 10px solid #232323;
 	cursor: zoom-in;
 	margin: 4px 0 0 4px;
 }
 
 .showSubtransitions.opened {
 	border-top: none;
-	border-bottom: 10px solid black;
+	border-bottom: 10px solid #232323;
 	cursor: zoom-out;
 }
 
@@ -178,16 +189,17 @@ found in the LICENSE file. -->
 </style>
 <div class="map-panel">
 	<section id="map-panel">
-		<h2>Transitions</h2>
+		<h2>Map Panel</h2>
+		<h3>Transitions</h3>
 		<section id="transitionView"></section>
 		<br/>
 
-		<h2>Search Map by Address</h2>
+		<h4>Search Map by Address</h4>
 		<section id="searchBar"></section>
 		<input type="search" id="searchBarInput" placeholder="Search maps by address.."></input>
 		<button id="searchBarBtn">Search</button>
 
-		<h2>Selected Map</h2>
+		<h4>Selected Map</h4>
 		<section id="mapDetails"></section>
 
 		<div id="tooltip">
