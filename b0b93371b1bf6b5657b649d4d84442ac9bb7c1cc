@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8dfba94a_9e66435d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-06T15:58:18Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "b0b93371b1bf6b5657b649d4d84442ac9bb7c1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c2b019f_a3811881",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-06T15:58:18Z",
+      "side": 1,
+      "message": "nit: type names should be spelled out (with very few exceptions like std:: iterators, see style guide for details).",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 8
+      },
+      "revId": "b0b93371b1bf6b5657b649d4d84442ac9bb7c1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "054c3a86_9cc693fd",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-06T15:58:18Z",
+      "side": 1,
+      "message": "nit: both this and the next method\u0027s name should use UpperCamelCase, as they\u0027re more than trivial accessors.",
+      "range": {
+        "startLine": 224,
+        "startChar": 7,
+        "endLine": 224,
+        "endChar": 24
+      },
+      "revId": "b0b93371b1bf6b5657b649d4d84442ac9bb7c1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ea86cb7_8a6eef0d",
+        "filename": "src/wasm/wasm-debug-evaluate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-06T15:58:18Z",
+      "side": 1,
+      "message": "pro tip: using the STATIC_ASSERT macro avoids the need to type out an (often not very descriptive) error message for the failure case. (Also, this static assert is pretty useless, as there\u0027s no realistic scenario where anyone would ever instantiate this template for a type whose size doesn\u0027t fit into 4GB... but I\u0027m fine with keeping it if you like it.)",
+      "range": {
+        "startLine": 227,
+        "startChar": 4,
+        "endLine": 227,
+        "endChar": 17
+      },
+      "revId": "b0b93371b1bf6b5657b649d4d84442ac9bb7c1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ec0d5871_43d37bd0",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-06T15:58:18Z",
+      "side": 1,
+      "message": "Looks like you\u0027re looking for:\n\n  return_offset_in_function +\u003d LEBHelper::sizeof_i32v(locals_);",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 37
+      },
+      "revId": "b0b93371b1bf6b5657b649d4d84442ac9bb7c1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b9a32bb_12c2e88a",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-06T15:58:18Z",
+      "side": 1,
+      "message": "nit: missing \"that\" after \"the\", and trailing punctuation please.",
+      "range": {
+        "startLine": 88,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 41
+      },
+      "revId": "b0b93371b1bf6b5657b649d4d84442ac9bb7c1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "089bc0c5_8edbeab8",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-06T15:58:18Z",
+      "side": 1,
+      "message": "nit: I\u0027d use slightly more \"unique\" values, e.g. \u00274\u0027 and \u00275\u0027, that are less likely to be returned by accident.",
+      "range": {
+        "startLine": 415,
+        "startChar": 55,
+        "endLine": 415,
+        "endChar": 56
+      },
+      "revId": "b0b93371b1bf6b5657b649d4d84442ac9bb7c1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cb7b390_48942df9",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-06T15:58:18Z",
+      "side": 1,
+      "message": "Why _2? If the idea is to use the most likely encoding (no leading zero bytes), then this should be WASM_I32V_1. If the idea is to test many possible encodings, then this line and the next should pick different numbers of leading zero bytes.",
+      "range": {
+        "startLine": 415,
+        "startChar": 42,
+        "endLine": 415,
+        "endChar": 53
+      },
+      "revId": "b0b93371b1bf6b5657b649d4d84442ac9bb7c1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9705411d_cdf135fd",
+        "filename": "test/cctest/wasm/test-wasm-debug-evaluate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-06T15:58:18Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 440,
+        "startChar": 40,
+        "endLine": 440,
+        "endChar": 56
+      },
+      "revId": "b0b93371b1bf6b5657b649d4d84442ac9bb7c1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
