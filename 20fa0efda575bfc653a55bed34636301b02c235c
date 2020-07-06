@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1f304a5_e4d51ba7",
+        "filename": "tools/index.html",
+        "patchSetId": 24
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-06T08:44:46Z",
+      "side": 1,
+      "message": "It might be good to stick general dark theme color palette guidelines so it\u0027s accessible for everyone (high contrast or low contrast themes may be hard to see for people) - see https://material.io/design/color/dark-theme.html",
+      "range": {
+        "startLine": 21,
+        "startChar": 21,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "20fa0efda575bfc653a55bed34636301b02c235c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b25fdfb5_3c26067d",
+        "filename": "tools/index.html",
+        "patchSetId": 24
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-06T08:44:46Z",
+      "side": 1,
+      "message": "Why do we need these #background divs? I see a bunch of background-color overwriting that can be simplified. Ideally we\u0027d have one bg-color for the body and then a lighter shade for the card.",
+      "revId": "20fa0efda575bfc653a55bed34636301b02c235c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3127bbd5_28120a14",
+        "filename": "tools/index.html",
+        "patchSetId": 24
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-06T08:44:46Z",
+      "side": 1,
+      "message": "Do we need so much padding? Seems like a lot of white space. Let\u0027s follow the guidelines here: https://material.io/components/cards",
+      "revId": "20fa0efda575bfc653a55bed34636301b02c235c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c626f60_3ac6a008",
+        "filename": "tools/index.html",
+        "patchSetId": 24
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-06T08:44:46Z",
+      "side": 1,
+      "message": "Do we need this container? You can do the alignment and justify in .card {}, right? In any case, I\u0027d actually just remove the alignment and justify and leave it left aligned -- see type alignment here https://material.io/design/typography/understanding-typography.html#readability -- Ideally you\u0027d want center alignment for making content stand out from rest of the layout but there\u0027s very little text here that it doesn\u0027t need this sort of standing out behavior.",
+      "revId": "20fa0efda575bfc653a55bed34636301b02c235c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
