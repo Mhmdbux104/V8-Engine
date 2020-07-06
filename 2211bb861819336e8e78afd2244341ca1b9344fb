@@ -16,6 +16,23 @@
       "revId": "2211bb861819336e8e78afd2244341ca1b9344fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1af1c61_7533c1e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-06T12:57:06Z",
+      "side": 1,
+      "message": "Note: the red bots are due to patch failures. It\u0027s not easily fixable in this long CL chain. Please go ahead and review.",
+      "revId": "2211bb861819336e8e78afd2244341ca1b9344fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
