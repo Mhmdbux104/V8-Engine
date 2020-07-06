@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "014a83a0_2a0bd46e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-06T14:06:37Z",
+      "side": 1,
+      "message": "ptal when you\u0027re back.\n\nLong-term we need to reword allocation observers such that freeing linear allocation does not perform an allocation step.",
+      "revId": "65d086ff5b086b884be601151ad40c13383a8742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
