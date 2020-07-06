@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34da12bb_0fdbd307",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-06T15:58:28Z",
+      "side": 1,
+      "message": "This CL attempts to change colour style to fit dark theme by Material Design",
+      "revId": "ee33c86d802a7b46b0da9ff10184a756cc53ad7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
