@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0999b4e_4f9c98d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-06T07:12:56Z",
+      "side": 1,
+      "message": "nit: \u0027Remove the last continuation range before \u0027",
+      "revId": "5849f823b9b03c5a516924b1ef04b5f8b4aabdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9746ad4_620d0c47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-06T07:12:56Z",
+      "side": 1,
+      "message": "s/last/first/?",
+      "range": {
+        "startLine": 9,
+        "startChar": 57,
+        "endLine": 9,
+        "endChar": 62
+      },
+      "revId": "5849f823b9b03c5a516924b1ef04b5f8b4aabdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62351f0f_946c9035",
+        "filename": "src/ast/source-range-ast-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-06T07:12:56Z",
+      "side": 1,
+      "message": "nit: {} for multi-line if\u0027s.",
+      "revId": "5849f823b9b03c5a516924b1ef04b5f8b4aabdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0d3b08d_d65b52ff",
+        "filename": "src/ast/source-range-ast-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-06T07:12:56Z",
+      "side": 1,
+      "message": "This last part of the comment doesn\u0027t sound correct; iirc the inserted try-catch doesn\u0027t have a source range, instead we use the function body range.",
+      "range": {
+        "startLine": 118,
+        "startChar": 58,
+        "endLine": 119,
+        "endChar": 51
+      },
+      "revId": "5849f823b9b03c5a516924b1ef04b5f8b4aabdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
