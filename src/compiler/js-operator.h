@@ -40,7 +40,8 @@ struct JSOperatorGlobalCache;
 #define JS_BINOP_WITH_FEEDBACK(V) \
   JS_ARITH_BINOP_LIST(V)          \
   JS_BITWISE_BINOP_LIST(V)        \
-  JS_COMPARE_BINOP_LIST(V)
+  JS_COMPARE_BINOP_LIST(V)        \
+  V(JSInstanceOf, InstanceOf)
 
 // Predicates.
 class JSOperator final : public AllStatic {
@@ -1078,6 +1079,10 @@ class JSBinaryOpNode final : public JSNodeWrapperBase {
     CONSTEXPR_DCHECK(JSOperator::IsBinaryWithFeedback(node->opcode()));
   }
 
+  const FeedbackParameter& Parameters() const {
+    return FeedbackParameterOf(node()->op());
+  }
+
 #define INPUTS(V)            \
   V(Left, left, 0, Object)   \
   V(Right, right, 1, Object) \
@@ -1508,6 +1513,21 @@ class JSStoreInArrayLiteralNode final : public JSNodeWrapperBase {
   V(Index, index, 1, Object) \
   V(Value, value, 2, Object) \
   V(FeedbackVector, feedback_vector, 3, HeapObject)
+  INPUTS(DEFINE_INPUT_ACCESSORS)
+#undef INPUTS
+};
+
+class JSCreateClosureNode final : public JSNodeWrapperBase {
+ public:
+  explicit constexpr JSCreateClosureNode(Node* node) : JSNodeWrapperBase(node) {
+    CONSTEXPR_DCHECK(node->opcode() == IrOpcode::kJSCreateClosure);
+  }
+
+  const CreateClosureParameters& Parameters() const {
+    return CreateClosureParametersOf(node()->op());
+  }
+
+#define INPUTS(V) V(FeedbackCell, feedback_cell, 0, FeedbackCell)
   INPUTS(DEFINE_INPUT_ACCESSORS)
 #undef INPUTS
 };
