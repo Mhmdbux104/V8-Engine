@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b10d54ee_80bc545e",
+        "filename": "tools/index.html",
+        "patchSetId": 24
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-06T10:52:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1f304a5_e4d51ba7",
+      "range": {
+        "startLine": 21,
+        "startChar": 21,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "20fa0efda575bfc653a55bed34636301b02c235c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b25fdfb5_3c26067d",
         "filename": "tools/index.html",
         "patchSetId": 24
@@ -39,6 +63,24 @@
       "revId": "20fa0efda575bfc653a55bed34636301b02c235c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f778c666_46707d05",
+        "filename": "tools/index.html",
+        "patchSetId": 24
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-06T10:52:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b25fdfb5_3c26067d",
+      "revId": "20fa0efda575bfc653a55bed34636301b02c235c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "dc5428a0_75415e92",
+        "filename": "tools/index.html",
+        "patchSetId": 24
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-06T10:52:48Z",
+      "side": 1,
+      "message": "Lost while following it, couldn\u0027t find source code of their components",
+      "parentUuid": "3127bbd5_28120a14",
+      "revId": "20fa0efda575bfc653a55bed34636301b02c235c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c626f60_3ac6a008",
         "filename": "tools/index.html",
         "patchSetId": 24
@@ -73,6 +133,24 @@
       "revId": "20fa0efda575bfc653a55bed34636301b02c235c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d0be490_90d1f86f",
+        "filename": "tools/index.html",
+        "patchSetId": 24
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-06T10:52:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c626f60_3ac6a008",
+      "revId": "20fa0efda575bfc653a55bed34636301b02c235c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
