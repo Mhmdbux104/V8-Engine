@@ -16,6 +16,24 @@
       "revId": "770348b0cebb2794a0358a07bcf2e43c4b83af92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33e6a759_60658c93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-06T13:05:55Z",
+      "side": 1,
+      "message": "Yeah. This is already simpler than clusterfuzz\u0027s repro.",
+      "parentUuid": "9eb20d26_a3d26f5d",
+      "revId": "770348b0cebb2794a0358a07bcf2e43c4b83af92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
