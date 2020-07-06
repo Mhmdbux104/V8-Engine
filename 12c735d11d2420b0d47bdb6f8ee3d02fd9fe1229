@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2de35236_d3a8fb0a",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-06T10:19:36Z",
+      "side": 1,
+      "message": "Why not JSCallNode(node)::Argument(i)?",
+      "range": {
+        "startLine": 268,
+        "startChar": 20,
+        "endLine": 268,
+        "endChar": 63
+      },
+      "revId": "12c735d11d2420b0d47bdb6f8ee3d02fd9fe1229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
