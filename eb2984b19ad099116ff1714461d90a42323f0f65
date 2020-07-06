@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47e0be22_9de88999",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-06T13:04:00Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "eb2984b19ad099116ff1714461d90a42323f0f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4fca769e_1841084c",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3746,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-06T13:04:00Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 3746,
+        "startChar": 73,
+        "endLine": 3746,
+        "endChar": 75
+      },
+      "revId": "eb2984b19ad099116ff1714461d90a42323f0f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdd7d084_8ef56fc1",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3780,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-06T13:04:00Z",
+      "side": 1,
+      "message": "This is fixed by your other CL, right? So should disappear when rebasing. Same below.",
+      "range": {
+        "startLine": 3780,
+        "startChar": 56,
+        "endLine": 3780,
+        "endChar": 59
+      },
+      "revId": "eb2984b19ad099116ff1714461d90a42323f0f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "249c1a0e_d13b98d1",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3788,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-06T13:04:00Z",
+      "side": 1,
+      "message": "Any particular reason for this split? Looks like the test setup is the same (except for sig_i_r being new here); I\u0027d just put it with the test above. It\u0027s true that that test is getting somewhat large, but given that it checks a bunch of simple, independent things in a row, that\u0027s fine from a readability point of view and (importantly) should be fast enough as well, I hope.\n(The other logical split would be to put every single ExpectWhatever(...) into its own test, but that seems like too much splitting.)\n\nThat said, I don\u0027t feel strongly about this; if you prefer the split, keep it as is.",
+      "range": {
+        "startLine": 3788,
+        "startChar": 32,
+        "endLine": 3788,
+        "endChar": 40
+      },
+      "revId": "eb2984b19ad099116ff1714461d90a42323f0f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
