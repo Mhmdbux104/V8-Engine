@@ -229,6 +229,10 @@ declare_args() {
   # Experimental support for native context independent code.
   # https://crbug.com/v8/8888
   v8_enable_nci_code = false
+
+  # Enable padding to align jcc instructions to 32B boundaries
+  # set --enable_branches_within_32B_boundaries for run_mksnapshot
+  v8_enable_branches_within_32B_boundaries = false
 }
 
 # Derived defaults.
@@ -1483,6 +1487,10 @@ template("run_mksnapshot") {
 
     if (v8_enable_verify_heap) {
       args += [ "--verify-heap" ]
+    }
+
+    if (v8_enable_branches_within_32B_boundaries) {
+      args += [ "--enable_branches_within_32B_boundaries" ]
     }
   }
 }

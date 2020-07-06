@@ -1080,6 +1080,12 @@ DEFINE_STRING(mcpu, "auto", "enable optimization for specific cpu")
 DEFINE_BOOL(partial_constant_pool, true,
             "enable use of partial constant pools (X64 only)")
 
+// Use nop padding to align branches so that jmp/jcc/ret/call will not cross
+// or end on 32B boundaries. This is x64 only, and it improves performance of
+// generated code on x64 CPUs affected by Intel JCC erratum mitigations.
+DEFINE_BOOL(enable_branches_within_32B_boundaries, false,
+            "enable branches to align 32B boundaries")
+
 // Controlling source positions for Torque/CSA code.
 DEFINE_BOOL(enable_source_at_csa_bind, false,
             "Include source information in the binary at CSA bind locations.")
