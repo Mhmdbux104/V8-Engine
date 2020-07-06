@@ -941,15 +941,6 @@ const Operator* JSOperatorBuilder::HasProperty(FeedbackSource const& feedback) {
       access);                                            // parameter
 }
 
-const Operator* JSOperatorBuilder::InstanceOf(FeedbackSource const& feedback) {
-  FeedbackParameter parameter(feedback);
-  return new (zone()) Operator1<FeedbackParameter>(      // --
-      IrOpcode::kJSInstanceOf, Operator::kNoProperties,  // opcode
-      "JSInstanceOf",                                    // name
-      2, 1, 1, 1, 1, 2,                                  // counts
-      parameter);                                        // parameter
-}
-
 const Operator* JSOperatorBuilder::ForInNext(ForInMode mode) {
   return new (zone()) Operator1<ForInMode>(             // --
       IrOpcode::kJSForInNext, Operator::kNoProperties,  // opcode
@@ -1190,12 +1181,14 @@ const Operator* JSOperatorBuilder::CreateBoundFunction(size_t arity,
 const Operator* JSOperatorBuilder::CreateClosure(
     Handle<SharedFunctionInfo> shared_info, Handle<FeedbackCell> feedback_cell,
     Handle<Code> code, AllocationType allocation) {
+  static constexpr int kFeedbackCell = 1;
+  static constexpr int kArity = kFeedbackCell;
   CreateClosureParameters parameters(shared_info, feedback_cell, code,
                                      allocation);
   return new (zone()) Operator1<CreateClosureParameters>(   // --
       IrOpcode::kJSCreateClosure, Operator::kEliminatable,  // opcode
       "JSCreateClosure",                                    // name
-      0, 1, 1, 1, 1, 0,                                     // counts
+      kArity, 1, 1, 1, 1, 0,                                // counts
       parameters);                                          // parameter
 }
 

@@ -282,7 +282,8 @@ bool NeedsImplicitReceiver(SharedFunctionInfoRef shared_info) {
 base::Optional<SharedFunctionInfoRef> JSInliner::DetermineCallTarget(
     Node* node) {
   DCHECK(IrOpcode::IsInlineeOpcode(node->opcode()));
-  HeapObjectMatcher match(node->InputAt(JSCallNode::TargetIndex()));
+  Node* target = node->InputAt(JSCallNode::TargetIndex());
+  HeapObjectMatcher match(target);
 
   // This reducer can handle both normal function calls as well a constructor
   // calls whenever the target is a constant function object, as follows:
@@ -317,7 +318,7 @@ base::Optional<SharedFunctionInfoRef> JSInliner::DetermineCallTarget(
   //  - JSConstruct(JSCreateClosure[shared](context),
   //                new.target, args..., vector)
   if (match.IsJSCreateClosure()) {
-    CreateClosureParameters const& p = CreateClosureParametersOf(match.op());
+    CreateClosureParameters const& p = JSCreateClosureNode{target}.Parameters();
     FeedbackCellRef cell(broker(), p.feedback_cell());
     return cell.shared_function_info();
   } else if (match.IsCheckClosure()) {
@@ -336,7 +337,8 @@ base::Optional<SharedFunctionInfoRef> JSInliner::DetermineCallTarget(
 FeedbackVectorRef JSInliner::DetermineCallContext(Node* node,
                                                   Node** context_out) {
   DCHECK(IrOpcode::IsInlineeOpcode(node->opcode()));
-  HeapObjectMatcher match(node->InputAt(JSCallNode::TargetIndex()));
+  Node* target = node->InputAt(JSCallNode::TargetIndex());
+  HeapObjectMatcher match(target);
 
   if (match.HasValue() && match.Ref(broker()).IsJSFunction()) {
     JSFunctionRef function = match.Ref(broker()).AsJSFunction();
@@ -349,7 +351,7 @@ FeedbackVectorRef JSInliner::DetermineCallContext(Node* node,
   }
 
   if (match.IsJSCreateClosure()) {
-    CreateClosureParameters const& p = CreateClosureParametersOf(match.op());
+    CreateClosureParameters const& p = JSCreateClosureNode{target}.Parameters();
 
     // Load the feedback vector of the target by looking up its vector cell at
     // the instantiation site (we only decide to inline if it's populated).
