@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f035c12c_19fefa9c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 4833,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-06T15:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3d8e9f5_5e7d2e02",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8e51e8f_a4e16d3a",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 45
@@ -33,6 +51,24 @@
       "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baa26a0e_093f2729",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 4842,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-06T15:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8e51e8f_a4e16d3a",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e0f34be4_24f3c775",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 4886,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-06T15:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fca986e3_4f8cc76b",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02fcfd6a_3ac8e249",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 45
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "95d19a88_3d450841",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 4917,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-06T15:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02fcfd6a_3ac8e249",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81c0da10_1eff0444",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 45
@@ -84,6 +156,24 @@
       "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfbfa900_3adcdd93",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-06T15:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81c0da10_1eff0444",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +200,30 @@
     },
     {
       "key": {
+        "uuid": "9b25a24b_67651531",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-06T15:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f912e7e_0350c854",
+      "range": {
+        "startLine": 910,
+        "startChar": 43,
+        "endLine": 910,
+        "endChar": 74
+      },
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4253dfe8_aa5fdb84",
         "filename": "src/compiler/js-generic-lowering.cc",
         "patchSetId": 45
@@ -121,6 +235,24 @@
       "writtenOn": "2020-07-02T11:27:23Z",
       "side": 1,
       "message": "Picking up from my previous comment, I understand now that this operator is lowered *after* generic lowering, that\u0027s why it\u0027s reachable and the implementation is empty.\n\nAgain, this is the only exception when looking at JS operators overall. All other JS operators are lowered in generic lowering. It feels weird to break this pattern for JSFastApiCall. Is there a strong reason for this operator to be a JS operator?",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee7e49d4_5e0a9b17",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-06T15:33:58Z",
+      "side": 1,
+      "message": "What other reasonable options do we have? Feel free to discuss this offline, btw.",
+      "parentUuid": "4253dfe8_aa5fdb84",
       "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -144,6 +276,24 @@
     },
     {
       "key": {
+        "uuid": "42c68146_c3ec9ba6",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-06T15:33:58Z",
+      "side": 1,
+      "message": "There are a couple of constants in the formula now. PTAL again, it feels like defining a node wrapper just for this 3 element formula would be an overkill.",
+      "parentUuid": "18e754ba_c07e1011",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e5d2578_4d1b19da",
         "filename": "src/compiler/machine-operator.h",
         "patchSetId": 45
@@ -158,6 +308,24 @@
       "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cd87435_d300566c",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-06T15:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e5d2578_4d1b19da",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -178,6 +346,24 @@
     },
     {
       "key": {
+        "uuid": "6ef4053f_54a6ef4e",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-06T15:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3829c99a_0d91b19c",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33d7c119_45228181",
         "filename": "src/compiler/simplified-operator.h",
         "patchSetId": 45
@@ -195,6 +381,24 @@
     },
     {
       "key": {
+        "uuid": "e185ff57_bd717d6c",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-06T15:33:58Z",
+      "side": 1,
+      "message": "Done regarding constants.\n\nThe textual description is in the phase where the node is first introduced. I\u0027m fine with moving it here though.",
+      "parentUuid": "33d7c119_45228181",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c24810f_97fc9f95",
         "filename": "src/compiler/verifier.cc",
         "patchSetId": 45
@@ -206,6 +410,24 @@
       "writtenOn": "2020-07-02T11:27:23Z",
       "side": 1,
       "message": "Suggestion: This and other spots could reference constants off a node wrapper.",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47490be2_1fe6d928",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 1609,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-06T15:33:58Z",
+      "side": 1,
+      "message": "But I only have a node wrapper for the low level operator. I guess the suit in the verifier is that by the constants here we kind of define the layout of the node. Happy to discuss this though.",
+      "parentUuid": "1c24810f_97fc9f95",
       "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

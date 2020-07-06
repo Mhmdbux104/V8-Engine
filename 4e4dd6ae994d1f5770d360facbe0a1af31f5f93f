@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40404a68_63974dcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 53
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-06T15:33:58Z",
+      "side": 1,
+      "message": "Hi folks, thanks for the comments! I just did more refactorings and integrated Jakob\u0027s refactoring of CallWithVarargs. PTAL again.",
+      "revId": "4e4dd6ae994d1f5770d360facbe0a1af31f5f93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
