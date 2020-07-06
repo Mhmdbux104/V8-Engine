@@ -3592,7 +3592,7 @@ void BytecodeGraphBuilder::VisitSuspendGenerator() {
   for (int i = 0; i < parameter_count_without_receiver; i++) {
     value_inputs[3 + count_written++] =
         environment()->LookupRegister(interpreter::Register::FromParameterIndex(
-            i, parameter_count_without_receiver));
+            i + 1, parameter_count_without_receiver + 1));
   }
 
   // Store the registers.
