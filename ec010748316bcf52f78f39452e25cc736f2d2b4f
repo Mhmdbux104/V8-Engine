@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51d22959_02aff6e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145695
+      },
+      "writtenOn": "2020-07-06T20:42:56Z",
+      "side": 1,
+      "message": "Joining the party a bit late, adding my 2cs...\n\n\u003e IC, https://bugs.chromium.org/p/chromium/issues/detail?id\u003d833361#c22 has measurements for crc32 on Intel, but not alder32.  Should be about the same speed or better, depending on the buffer size.\n\nChromium\u0027s zlib Adler-32 is a tad slower than the optimized CRC-32 on x86, but is faster in general on ARMv7 and older ARMv8 devices:\na) Data comparing a few Chromium\u0027s checksums:\nhttps://docs.google.com/spreadsheets/d/1xYYlSkn2eQBl-FyS13FsWtSSrE6JQmj5pkbWJ0qaf3k/edit?usp\u003dsharing\n\nb) Specifically on Adler-32 vs CRC-32 on ARM:\nhttps://docs.google.com/document/d/1fFhuShavlUwf0FqTc-6L3XLYbAVe0DhpmHSv4oenZL8/edit?pli\u003d1#heading\u003dh.ojvfq6akbz5f\n\nQuote: \"Since adler32 outperforms Fletcher’s on all cases, and crc32 on many, it seems like the best option. However, in the future, when the majority of phones support the fast crc32, it might be a better option to move to.\"\n\n",
+      "revId": "ec010748316bcf52f78f39452e25cc736f2d2b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
