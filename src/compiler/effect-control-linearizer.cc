@@ -263,6 +263,7 @@ class EffectControlLinearizer {
   Node* TruncateWordToInt32(Node* value);
   Node* BuildIsWeakReferenceTo(Node* maybe_object, Node* value);
   Node* BuildIsStrong(Node* value);
+  Node* MakeWeak(Node* value);
   Node* SmiMaxValueConstant();
   Node* SmiShiftBitsConstant();
   void TransitionElementsTo(Node* node, Node* array, ElementsKind from,
@@ -1857,6 +1858,7 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
   Node* feedback_slot = __ LoadField(
       AccessBuilder::ForFeedbackVectorSlot(feedback.index()), vector);
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
+  value_map = MakeWeak(value_map);
   Node* handler = p.handler()->IsSmi()
                       ? __ SmiConstant(Smi::ToInt(*p.handler()))
                       : __ HeapConstant(Handle<HeapObject>::cast(p.handler()));
@@ -1867,7 +1869,7 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
   // otherwise it's not necessary as we can never go back to
   // monomorphic state.
   if (feedback.state == FeedbackSource::kMonomorphic) {
-    Node* mono_check = BuildIsWeakReferenceTo(feedback_slot, value_map);
+    Node* mono_check = __ TaggedEqual(feedback_slot, value_map);
     __ GotoIfNot(mono_check, &maybe_poly);
 
     Node* feedback_slot_handler = __ LoadField(
@@ -1898,37 +1900,34 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
                        IsSafetyCheck::kCriticalSafetyCheck);
 
     int kEntrySize = 2;
-    Node* length =
-        __ LoadField(AccessBuilder::ForWeakFixedArrayLength(), feedback_slot);
-    length = __ Int32Sub(ChangeSmiToInt32(length), __ Int32Constant(1));
-    auto loop = __ MakeLoopLabel(MachineType::PointerRepresentation());
-    __ Goto(&loop, __ Int32Constant(0));
-    __ Bind(&loop);
-    {
-      Node* index = loop.PhiAt(0);
-      Node* check = __ Int32LessThan(index, length);
-      __ DeoptimizeIfNot(DeoptimizeReason::kMissingMap, FeedbackSource(), check,
-                         frame_state, IsSafetyCheck::kCriticalSafetyCheck);
-
-      Node* maybe_map = __ LoadElement(
-          AccessBuilder::ForWeakFixedArrayElement(), feedback_slot, index);
-      auto continue_loop = __ MakeLabel();
-
-      __ GotoIfNot(BuildIsWeakReferenceTo(maybe_map, value_map),
-                   &continue_loop);
-      Node* maybe_handler = __ LoadElement(
-          AccessBuilder::ForWeakFixedArrayElement(), feedback_slot,
-          __ Int32Add(index, __ Int32Constant(1)));
-
+    Node* weak_undefined_constant = MakeWeak(__ UndefinedConstant());
+    for (int i = 0; i < FLAG_max_polymorphic_map_count; i++) {
+      auto next_map = __ MakeLabel();
+      Node* maybe_map = __ LoadField(
+          AccessBuilder::ForWeakFixedArraySlot(i * kEntrySize), feedback_slot);
+      Node* loop_done = __ TaggedEqual(maybe_map, weak_undefined_constant);
+      __ DeoptimizeIf(DeoptimizeReason::kMissingMap, FeedbackSource(),
+                      loop_done, frame_state,
+                      IsSafetyCheck::kCriticalSafetyCheck);
+      Node* map_check = __ TaggedEqual(maybe_map, value_map);
+      if (i == FLAG_max_polymorphic_map_count - 1) {
+        __ DeoptimizeIfNot(DeoptimizeReason::kTransitionedToMegamorphicIC,
+                           FeedbackSource(), map_check, frame_state);
+      } else {
+        __ GotoIfNot(map_check, &next_map);
+      }
+      Node* maybe_handler =
+          __ LoadField(AccessBuilder::ForWeakFixedArraySlot(i * kEntrySize + 1),
+                       feedback_slot);
       Node* handler_check = __ TaggedEqual(maybe_handler, handler);
       __ DeoptimizeIfNot(DeoptimizeReason::kWrongHandler, FeedbackSource(),
                          handler_check, frame_state,
                          IsSafetyCheck::kCriticalSafetyCheck);
-      __ Goto(&done);
 
-      __ Bind(&continue_loop);
-      index = __ Int32Add(index, __ Int32Constant(kEntrySize));
-      __ Goto(&loop, index);
+      __ Goto(&done);
+      if (i < FLAG_max_polymorphic_map_count - 1) {
+        __ Bind(&next_map);
+      }
     }
   }
 
@@ -6164,6 +6163,11 @@ Node* EffectControlLinearizer::BuildIsStrong(Node* value) {
           TruncateWordToInt32(__ BitcastTaggedToWordForTagAndSmiBits(value)),
           __ Int32Constant(kHeapObjectTagMask)),
       __ Int32Constant(kHeapObjectTag));
+}
+
+Node* EffectControlLinearizer::MakeWeak(Node* value) {
+  return __ BitcastWordToTagged(__ WordOr(
+      __ BitcastTaggedToWord(value), __ IntPtrConstant(kWeakHeapObjectTag)));
 }
 
 Node* EffectControlLinearizer::BuildIsWeakReferenceTo(Node* maybe_object,

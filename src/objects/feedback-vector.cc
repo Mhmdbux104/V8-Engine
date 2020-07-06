@@ -947,7 +947,13 @@ void FeedbackNexus::ConfigurePolymorphic(
   DCHECK_GT(receiver_count, 1);
   Handle<WeakFixedArray> array;
   if (name.is_null()) {
-    array = EnsureArrayOfSize(receiver_count * 2);
+    array = EnsureArrayOfSize(FLAG_max_polymorphic_map_count * 2);
+
+    for (int i = 0; i < FLAG_max_polymorphic_map_count * 2; i++) {
+      array->Set(i, HeapObjectReference::Weak(
+                        ReadOnlyRoots(GetIsolate()).undefined_value()));
+    }
+
     SetFeedbackExtra(*FeedbackVector::UninitializedSentinel(GetIsolate()),
                      SKIP_WRITE_BARRIER);
   } else {
@@ -991,6 +997,7 @@ int FeedbackNexus::ExtractMaps(MapHandles* maps) const {
     for (int i = 0; i < array.length(); i += increment) {
       DCHECK(array.Get(i)->IsWeakOrCleared());
       if (array.Get(i)->GetHeapObjectIfWeak(&heap_object)) {
+        if (heap_object.IsUndefined(isolate)) break;
         Map map = Map::cast(heap_object);
         maps->push_back(handle(map, isolate));
         found++;
@@ -1037,6 +1044,7 @@ int FeedbackNexus::ExtractMapsAndHandlers(
     for (int i = 0; i < array.length(); i += increment) {
       DCHECK(array.Get(i)->IsWeakOrCleared());
       if (array.Get(i)->GetHeapObjectIfWeak(&heap_object)) {
+        if (heap_object.IsUndefined(isolate)) break;
         MaybeObject handler = array.Get(i + 1);
         if (!handler->IsCleared()) {
           DCHECK(IC::IsHandler(handler));
@@ -1095,6 +1103,7 @@ MaybeObjectHandle FeedbackNexus::FindHandlerForMap(Handle<Map> map) const {
     for (int i = 0; i < array.length(); i += increment) {
       DCHECK(array.Get(i)->IsWeakOrCleared());
       if (array.Get(i)->GetHeapObjectIfWeak(&heap_object)) {
+        if (heap_object.IsUndefined(isolate)) break;
         Map array_map = Map::cast(heap_object);
         if (array_map == *map && !array.Get(i + increment - 1)->IsCleared()) {
           MaybeObject handler = array.Get(i + increment - 1);
