@@ -266,6 +266,24 @@
     },
     {
       "key": {
+        "uuid": "4ef94402_f8e337b4",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-07T11:49:03Z",
+      "side": 1,
+      "message": "I tried to make it independent of the data load function and call show function outside to manipulates css. If it is a small thing really would like to keep it as it is :D Instead of bringing the control of component outside. I know more code but I think makes index.html more clear",
+      "parentUuid": "dbfd5e21_4440bb98",
+      "revId": "a79080b25d1eea1972f7cfd1b314bcda210683c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "31805f64_25bfce48",
         "filename": "tools/system-analyzer/log-file-reader-template.html",
         "patchSetId": 2
