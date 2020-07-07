@@ -42,8 +42,9 @@ class WasmGCTester {
     testing::SetupIsolateForWasmModule(isolate_);
   }
 
-  uint32_t AddGlobal(ValueType type, bool mutability, WasmInitExpr init) {
-    return builder.AddGlobal(type, mutability, init);
+  uint32_t AddGlobal(ValueType type, bool mutability, WasmInitExpr&& init) {
+    return builder.AddGlobal(type, mutability,
+                             std::forward<WasmInitExpr>(init));
   }
 
   void DefineFunction(const char* name, FunctionSig* sig,
@@ -208,8 +209,10 @@ TEST(WasmRefAsNonNull) {
   ValueType kOptRefType = optref(type_index);
   FunctionSig sig_q_v(1, 0, kRefTypes);
 
-  uint32_t global_index = tester.AddGlobal(
-      kOptRefType, true, WasmInitExpr(WasmInitExpr::kRefNullConst));
+  uint32_t global_index =
+      tester.AddGlobal(kOptRefType, true,
+                       WasmInitExpr::RefNullConst(
+                           static_cast<HeapType::Representation>(type_index)));
   uint32_t field_index = 0;
   tester.DefineFunction(
       "f", tester.sigs.i_v(), {},
