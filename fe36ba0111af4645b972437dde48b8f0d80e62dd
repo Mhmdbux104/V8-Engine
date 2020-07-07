@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65adac68_77af7313",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-07T17:47:33Z",
+      "side": 1,
+      "message": "Jakob, PTAL @ compiler/ and regexp/\nLeszek, PTAL @ all",
+      "revId": "fe36ba0111af4645b972437dde48b8f0d80e62dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
