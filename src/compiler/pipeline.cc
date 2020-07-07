@@ -3432,17 +3432,23 @@ void PipelineImpl::AllocateRegisters(const RegisterConfiguration* config,
     verifier->VerifyAssignment("Immediately after CommitAssignmentPhase.");
   }
 
-  Run<PopulateReferenceMapsPhase>();
 
   Run<ConnectRangesPhase>();
 
   Run<ResolveControlFlowPhase>();
+
+  Run<PopulateReferenceMapsPhase>();
+
   if (FLAG_turbo_move_optimization) {
     Run<OptimizeMovesPhase>();
   }
   Run<LocateSpillSlotsPhase>();
 
   TraceSequence(info(), data, "after register allocation");
+
+  // if (data->register_allocation_data()->is_trace_alloc()) {
+  //   std::cout << *data->register_allocation_data()->code();
+  // }
 
   if (verifier != nullptr) {
     verifier->VerifyAssignment("End of regalloc pipeline.");
