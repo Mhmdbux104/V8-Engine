@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df65c2f9_1434298f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-07T08:48:15Z",
+      "side": 1,
+      "message": "Same here: Sorry, I thought I mentioned that I want to defer to Anton and Ulan.",
+      "revId": "1f385f6026c5ed1d547567a636e2eee10ab9b489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
