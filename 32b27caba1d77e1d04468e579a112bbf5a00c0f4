@@ -16,6 +16,23 @@
       "revId": "32b27caba1d77e1d04468e579a112bbf5a00c0f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f2fc59a_c2716551",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 64
+      },
+      "lineNbr": 27233,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-07T15:57:31Z",
+      "side": 1,
+      "message": "It\u0027s not surprising that if the slow callback doesn\u0027t set a return value via info, that it then ends up being \u0027undefined\u0027.\n\nWhat I want to check is that if the JS code looks like\n\n  function func(arg) { return receiver.api_func(arg); }\n\nrather than\n\n  function func(arg) { receiver.api_func(arg); }\n\nthen the return value of func is \u0027undefined\u0027 even when the fast path is taken.",
+      "revId": "32b27caba1d77e1d04468e579a112bbf5a00c0f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
