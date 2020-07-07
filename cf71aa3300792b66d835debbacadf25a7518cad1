@@ -85,6 +85,24 @@
       "revId": "cf71aa3300792b66d835debbacadf25a7518cad1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d29b380f_52fccbf5",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3594,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-07T11:36:54Z",
+      "side": 1,
+      "message": "👍 Anything that avoids the \u0027+ 1\u0027 sgtm.",
+      "parentUuid": "3f30fe46_601cef22",
+      "revId": "cf71aa3300792b66d835debbacadf25a7518cad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
