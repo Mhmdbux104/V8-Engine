@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8fef484f_42a05dfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-07-07T12:01:51Z",
+      "side": 1,
+      "message": "PTAL again.\n\nI named Get* to follow the pattern inside BytecodeArrayAccessor. I also added GetReceiver for completeness, but it is not used anywhere else. Tell me if you guys think I should not add it.",
+      "revId": "edb5087ddf5f3559733527230cffcc5915f1a32f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
