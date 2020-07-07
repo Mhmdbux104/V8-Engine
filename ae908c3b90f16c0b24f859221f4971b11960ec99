@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff80231a_2835d751",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-07T19:16:42Z",
+      "side": 1,
+      "message": "Thanks for the reviews! Comment addressed, and the bots should be green now (this actually flushed out a second existing bug). Landing.",
+      "revId": "ae908c3b90f16c0b24f859221f4971b11960ec99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
