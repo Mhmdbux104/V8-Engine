@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "7d990b66_8f7a35a4",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 4904,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-07T15:39:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b79487a_faf8f505",
+      "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "367cb03d_f898485c",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 56
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "I really meant if_error (not if_failure), to make to the connection to the has_error argument.",
       "parentUuid": "b71b6a7b_155215c8",
+      "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3d5d3ba_993ba51a",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 4909,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-07T15:39:58Z",
+      "side": 1,
+      "message": "Ah, okay. Fixed.",
+      "parentUuid": "d7678613_9bdb6fdb",
       "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -196,6 +232,30 @@
     },
     {
       "key": {
+        "uuid": "667e7fd3_dce263a4",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-07T15:39:58Z",
+      "side": 1,
+      "message": "Good point. I bumped it into 12 (the # inputs for an empty param call).",
+      "parentUuid": "87a2f7d2_ded9d4aa",
+      "range": {
+        "startLine": 913,
+        "startChar": 29,
+        "endLine": 913,
+        "endChar": 40
+      },
+      "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e1af801_d0f5fcea",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 56
@@ -243,6 +303,24 @@
       "side": 1,
       "message": "Those Node* members too I believe.",
       "parentUuid": "ecf078be_093459ab",
+      "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71e2d3dd_902562fb",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-07T15:39:58Z",
+      "side": 1,
+      "message": "The receiver_ and holder_ are set as inputs, which are passed as non-const Node*. The target_ is passed to CreateGenericLazyDeoptContinuationFrameState, which also expects a Node*.",
+      "parentUuid": "c117e8ce_077f6dff",
       "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

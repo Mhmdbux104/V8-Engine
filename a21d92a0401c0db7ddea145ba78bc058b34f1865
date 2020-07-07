@@ -564,6 +564,24 @@
     },
     {
       "key": {
+        "uuid": "bdb4a59d_17b8eae5",
+        "filename": "src/compiler/operator-properties.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-07T15:39:58Z",
+      "side": 1,
+      "message": "As discussed offline, that\u0027s also obsolete.",
+      "parentUuid": "bf4f50ca_7630ce4d",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d57358a0_6fc33d9c",
         "filename": "src/compiler/simplified-operator.cc",
         "patchSetId": 45
@@ -693,6 +711,24 @@
       "side": 1,
       "message": "I understand why you can\u0027t just set it to 2. But I find it confusing to define a kFooCount constant that differs from the actual number of Foos.",
       "parentUuid": "744c6d6e_bd09847a",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d51bd57e_68efdd75",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-07T15:39:58Z",
+      "side": 1,
+      "message": "Okay, I updated the constants to differentiate between Fast/Slow. I personally think it\u0027s too verbose already, but PTAL.",
+      "parentUuid": "fbbb1af2_b33fc3d0",
       "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
