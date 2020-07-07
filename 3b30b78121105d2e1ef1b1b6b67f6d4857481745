@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "568b7b9e_cde249e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-07T12:19:54Z",
+      "side": 1,
+      "message": "PTAL. This is another extensive change, but I hope it\u0027s reasonable to review.\n",
+      "revId": "3b30b78121105d2e1ef1b1b6b67f6d4857481745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
