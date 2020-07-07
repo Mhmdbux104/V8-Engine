@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b27eacfe_17c9c72e",
+        "filename": "tools/index.html",
+        "patchSetId": 28
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-07T07:28:56Z",
+      "side": 1,
+      "message": "nit: please update the url and make it relative.",
+      "revId": "4eec86c412c06a9386636b4af0e23e1eb7ff7c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
