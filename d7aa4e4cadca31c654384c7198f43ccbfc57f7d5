@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd4c3dca_0ad2bbaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-07T11:15:12Z",
+      "side": 1,
+      "message": "Dan PTAL",
+      "revId": "d7aa4e4cadca31c654384c7198f43ccbfc57f7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f2d2f075_d0bdfc0a",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9551,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-07T11:15:12Z",
+      "side": 1,
+      "message": "Tried using generic templates and std::is_same but I was finding compile errors. Specializing works just fine.\n\nFYI the non-templated version is at the bottom of the diff.",
+      "range": {
+        "startLine": 9551,
+        "startChar": 0,
+        "endLine": 9551,
+        "endChar": 0
+      },
+      "revId": "d7aa4e4cadca31c654384c7198f43ccbfc57f7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
