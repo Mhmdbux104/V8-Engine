@@ -1,0 +1,305 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "853c7c88_ca1830e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-07T16:09:32Z",
+      "side": 1,
+      "message": "Can you please generally CC Jakob, so he is aware of all GC-related changes?\n\nThe refactoring generally looks good, but I left a bunch of mostly style-related comments. At this point it might be worthwhile reading over the complete style guide, to get on overview about what is prescribed there, and consult it when you are unsure about certain C++ features.",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94431828_f96891f8",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-07T16:09:32Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cd78459_54a15c47",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-07T16:09:32Z",
+      "side": 1,
+      "message": "This is not what std::forward is for. I think you want a std::move instead.",
+      "range": {
+        "startLine": 257,
+        "startChar": 46,
+        "endLine": 257,
+        "endChar": 78
+      },
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04efa9a6_0f14acc5",
+        "filename": "src/asmjs/asm-parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-07T16:09:32Z",
+      "side": 1,
+      "message": "I am not sure what you are trying to achieve here, but requiring an r-value reference is highly unusual, and discouraged by the style guide. See https://google.github.io/styleguide/cppguide.html#Rvalue_references.\n\nYou probably just want to pass it by value.",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f86298b_f8563243",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-07T16:09:32Z",
+      "side": 1,
+      "message": "It looks like this variable is only used inside the loop, so it should be declared there.",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e74839d6_580c9426",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1658,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-07T16:09:32Z",
+      "side": 1,
+      "message": "Can we follow the code pattern we have in the function body decoder:\n\nif (V8_UNLIKELY(...)) {\n   error(...);\n   return ...;\n}\n... continue",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "209de29c_62ece920",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1660,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-07T16:09:32Z",
+      "side": 1,
+      "message": "Why not just {enabled_features_}?",
+      "range": {
+        "startLine": 1660,
+        "startChar": 54,
+        "endLine": 1660,
+        "endChar": 73
+      },
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03a88cd4_deed1d28",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1699,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-07T16:09:32Z",
+      "side": 1,
+      "message": "{len} is already 1 here.",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55dbac89_3f366b6c",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-07T16:09:32Z",
+      "side": 1,
+      "message": "Same here ({len} is already 1).\nAlso, I think we should return early in this case (just \"return {};\").",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a72429ed_dc920a3f",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1706,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-07T16:09:32Z",
+      "side": 1,
+      "message": "Looks like this does a redundant bounds check. I think you can just do a \"this-\u003epc_ +\u003d len;\".",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20dac1d4_5a614fd3",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-07T16:09:32Z",
+      "side": 1,
+      "message": "Another early exit?",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b376b21c_011b5c9f",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1714,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-07T16:09:32Z",
+      "side": 1,
+      "message": "Same here:\nif (V8_UNLIKELY(this-\u003efailed())) return {};\n\nThe DCHECK_IMPLIES then just becomes a DCHECK after that early return.",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5042ce87_6b2d5dd2",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-07T16:09:32Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1376c4e2_f4b4be8c",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-07T16:09:32Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8969481_ea3559b3",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-07T16:09:32Z",
+      "side": 1,
+      "message": "Similar to before, take the parameter by value, and pass it on via std::move.",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "209ff9b9_4079e60c",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-07T16:09:32Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f4e4b6b_e549a208",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-07T16:09:32Z",
+      "side": 1,
+      "message": "Struct are not allowed to have private fields (https://google.github.io/styleguide/cppguide.html#Structs_vs._Classes).\nThis struct still looks simple enough to keep it a struct and make the fields public.",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
