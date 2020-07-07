@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "8de1e5c3_0354204d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-07T13:34:19Z",
+      "side": 1,
+      "message": "src/compiler and src/wasm LGTM, with one comment.\nDidn\u0027t review test/ yet (leaving this for Manos).",
+      "revId": "1e006383e408e53ad16db2e31d56ce718af04b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbc1c017_4af35ca4",
+        "filename": "src/wasm/wasm-opcodes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-07T13:34:19Z",
+      "side": 1,
+      "message": "This is a potentially early \"return true\" even though later unsupported types might follow.",
+      "revId": "1e006383e408e53ad16db2e31d56ce718af04b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b09bcd9_df684587",
         "filename": "test/cctest/wasm/test-gc.cc",
         "patchSetId": 1
