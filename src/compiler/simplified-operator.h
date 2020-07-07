@@ -591,6 +591,9 @@ DeoptimizeReason DeoptimizeReasonOf(const Operator* op) V8_WARN_UNUSED_RESULT;
 
 int NewArgumentsElementsMappedCountOf(const Operator* op) V8_WARN_UNUSED_RESULT;
 
+int NewRestArgumentsElementsFormalParameterCountOf(const Operator* op)
+    V8_WARN_UNUSED_RESULT;
+
 class FastApiCallParameters {
  public:
   explicit FastApiCallParameters(const CFunctionInfo* signature,
@@ -884,6 +887,9 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
 
   // new-arguments-elements arguments-frame, arguments-length
   const Operator* NewArgumentsElements(int mapped_count);
+
+  // new-rest-arguments-elements arguments-frame, rest-length
+  const Operator* NewRestArgumentsElements(int formal_parameter_count);
 
   // new-cons-string length, first, second
   const Operator* NewConsString();

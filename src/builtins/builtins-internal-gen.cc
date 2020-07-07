@@ -164,6 +164,77 @@ TF_BUILTIN(NewArgumentsElements, CodeStubAssembler) {
   }
 }
 
+TF_BUILTIN(NewRestArgumentsElements, CodeStubAssembler) {
+  TNode<RawPtrT> frame = UncheckedCast<RawPtrT>(Parameter(Descriptor::kFrame));
+  TNode<IntPtrT> rest_length = SmiToIntPtr(Parameter(Descriptor::kRestLength));
+  TNode<IntPtrT> formal_parameter_count =
+      SmiToIntPtr(Parameter(Descriptor::kFormalParameterCount));
+
+  // Prefer EmptyFixedArray in case of non-positive {length} (the {length}
+  // can be negative here for rest parameters).
+  Label if_empty(this), if_notempty(this);
+  Branch(IntPtrLessThanOrEqual(rest_length, IntPtrConstant(0)), &if_empty,
+         &if_notempty);
+
+  BIND(&if_empty);
+  Return(EmptyFixedArrayConstant());
+
+  BIND(&if_notempty);
+  {
+    // Check if we can allocate in new space.
+    ElementsKind kind = PACKED_ELEMENTS;
+    int max_elements = FixedArray::GetMaxLengthForNewSpaceAllocation(kind);
+    Label if_newspace(this), if_oldspace(this, Label::kDeferred);
+    Branch(IntPtrLessThan(rest_length, IntPtrConstant(max_elements)),
+           &if_newspace, &if_oldspace);
+
+    BIND(&if_newspace);
+    {
+      // Allocate a FixedArray in new space.
+      TNode<FixedArray> result = CAST(AllocateFixedArray(kind, rest_length));
+
+      // Copy the parameters from {frame} (starting at {formal_parameter_count})
+      // to {result}.
+      TVARIABLE(IntPtrT, var_index, IntPtrConstant(0));
+      TNode<IntPtrT> argument_count =
+          IntPtrAdd(rest_length, formal_parameter_count);
+      CodeStubArguments args(this, argument_count, frame);
+      Label loop(this, &var_index), done_loop(this);
+      Goto(&loop);
+      BIND(&loop);
+      {
+        // Load the current {index}.
+        TNode<IntPtrT> index = var_index.value();
+
+        // Check if we are done.
+        GotoIf(IntPtrEqual(index, rest_length), &done_loop);
+
+        // Load the parameter at the given {index + formal_parameter_count}.
+        TNode<IntPtrT> argument_index =
+            IntPtrAdd(index, formal_parameter_count);
+        TNode<Object> value = args.AtIndex(argument_index);
+
+        // Store the {value} into the {result}.
+        StoreFixedArrayElement(result, index, value, SKIP_WRITE_BARRIER);
+
+        // Continue with next {index}.
+        var_index = IntPtrAdd(index, IntPtrConstant(1));
+        Goto(&loop);
+      }
+      BIND(&done_loop);
+      Return(result);
+    }
+
+    BIND(&if_oldspace);
+    {
+      // Allocate in old space (or large object space).
+      TailCallRuntime(Runtime::kNewRestArgumentsElements, NoContextConstant(),
+                      BitcastWordToTagged(frame), SmiFromIntPtr(rest_length),
+                      SmiFromIntPtr(formal_parameter_count));
+    }
+  }
+}
+
 TF_BUILTIN(ReturnReceiver, CodeStubAssembler) {
   TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
   Return(receiver);
