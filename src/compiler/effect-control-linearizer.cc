@@ -147,6 +147,7 @@ class EffectControlLinearizer {
   Node* LowerNewDoubleElements(Node* node);
   Node* LowerNewSmiOrObjectElements(Node* node);
   Node* LowerNewArgumentsElements(Node* node);
+  Node* LowerNewRestArgumentsElements(Node* node);
   Node* LowerNewConsString(Node* node);
   Node* LowerSameValue(Node* node);
   Node* LowerSameValueNumbersOnly(Node* node);
@@ -1113,6 +1114,9 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
       break;
     case IrOpcode::kNewArgumentsElements:
       result = LowerNewArgumentsElements(node);
+      break;
+    case IrOpcode::kNewRestArgumentsElements:
+      result = LowerNewRestArgumentsElements(node);
       break;
     case IrOpcode::kNewConsString:
       result = LowerNewConsString(node);
@@ -3661,6 +3665,24 @@ Node* EffectControlLinearizer::LowerNewArgumentsElements(Node* node) {
       callable.descriptor().GetStackParameterCount(), flags, properties);
   return __ Call(call_descriptor, __ HeapConstant(callable.code()), frame,
                  length, __ SmiConstant(mapped_count), __ NoContextConstant());
+}
+
+Node* EffectControlLinearizer::LowerNewRestArgumentsElements(Node* node) {
+  Node* frame = NodeProperties::GetValueInput(node, 0);
+  Node* arguments_count = NodeProperties::GetValueInput(node, 1);
+  int formal_parameter_count =
+      NewRestArgumentsElementsFormalParameterCountOf(node->op());
+
+  Callable const callable =
+      Builtins::CallableFor(isolate(), Builtins::kNewRestArgumentsElements);
+  Operator::Properties const properties = node->op()->properties();
+  CallDescriptor::Flags const flags = CallDescriptor::kNoFlags;
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      graph()->zone(), callable.descriptor(),
+      callable.descriptor().GetStackParameterCount(), flags, properties);
+  return __ Call(call_descriptor, __ HeapConstant(callable.code()), frame,
+                 arguments_count, __ SmiConstant(formal_parameter_count),
+                 __ NoContextConstant());
 }
 
 Node* EffectControlLinearizer::LowerNewConsString(Node* node) {

@@ -1739,8 +1739,23 @@ const Operator* SimplifiedOperatorBuilder::NewArgumentsElements(
       mapped_count);                    // parameter
 }
 
+const Operator* SimplifiedOperatorBuilder::NewRestArgumentsElements(
+    int formal_parameter_count) {
+  return new (zone()) Operator1<int>(       // --
+      IrOpcode::kNewRestArgumentsElements,  // opcode
+      Operator::kEliminatable,              // flags
+      "NewRestArgumentsElements",           // name
+      2, 1, 0, 1, 1, 0,                     // counts
+      formal_parameter_count);              // parameter
+}
+
 int NewArgumentsElementsMappedCountOf(const Operator* op) {
   DCHECK_EQ(IrOpcode::kNewArgumentsElements, op->opcode());
+  return OpParameter<int>(op);
+}
+
+int NewRestArgumentsElementsFormalParameterCountOf(const Operator* op) {
+  DCHECK_EQ(IrOpcode::kNewRestArgumentsElements, op->opcode());
   return OpParameter<int>(op);
 }
 

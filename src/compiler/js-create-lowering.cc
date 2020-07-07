@@ -233,11 +233,10 @@ Reduction JSCreateLowering::ReduceJSCreateArguments(Node* node) {
             simplified()->ArgumentsLength(
                 shared.internal_formal_parameter_count(), true),
             arguments_frame);
-        // Allocate the elements backing store. Since NewArgumentsElements
-        // copies from the end of the arguments adapter frame, this is a suffix
-        // of the actual arguments.
+        // Allocate the elements backing store.
         Node* const elements = effect =
-            graph()->NewNode(simplified()->NewArgumentsElements(0),
+            graph()->NewNode(simplified()->NewRestArgumentsElements(
+                                 shared.internal_formal_parameter_count()),
                              arguments_frame, rest_length, effect);
         // Load the JSArray object map.
         Node* const jsarray_map = jsgraph()->Constant(

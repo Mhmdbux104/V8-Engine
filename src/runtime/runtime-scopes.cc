@@ -576,6 +576,33 @@ RUNTIME_FUNCTION(Runtime_NewArgumentsElements) {
   return *result;
 }
 
+RUNTIME_FUNCTION(Runtime_NewRestArgumentsElements) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(3, args.length());
+  // Note that args[0] is the address of an array of full object pointers
+  // (a.k.a. FullObjectSlot), which looks like a Smi because it's aligned.
+  DCHECK(args[0].IsSmi());
+  FullObjectSlot frame(args[0].ptr());
+  CONVERT_SMI_ARG_CHECKED(rest_length, 1);
+#ifdef V8_REVERSE_JSARGS
+  CONVERT_SMI_ARG_CHECKED(formal_parameter_count, 2);
+#endif
+  Handle<FixedArray> result =
+      isolate->factory()->NewUninitializedFixedArray(rest_length);
+  DisallowHeapAllocation no_gc;
+  WriteBarrierMode mode = result->GetWriteBarrierMode(no_gc);
+  for (int index = 0; index < rest_length; ++index) {
+#ifdef V8_REVERSE_JSARGS
+    int arg_index = index + formal_parameter_count +
+                    CommonFrameConstants::kFixedFrameSizeAboveFp + 1;
+#else
+    int arg_index = rest_length - index + 1;
+#endif
+    result->set(index, *(frame + arg_index), mode);
+  }
+  return *result;
+}
+
 RUNTIME_FUNCTION(Runtime_NewClosure) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());

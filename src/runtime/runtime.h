@@ -400,6 +400,7 @@ namespace internal {
   F(LoadLookupSlot, 1, 1)                   \
   F(LoadLookupSlotInsideTypeof, 1, 1)       \
   F(NewArgumentsElements, 3, 1)             \
+  F(NewRestArgumentsElements, 3, 1)         \
                                             \
   F(NewClosure, 2, 1)                       \
   F(NewClosure_Tenured, 2, 1)               \
