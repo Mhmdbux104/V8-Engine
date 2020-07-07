@@ -681,6 +681,24 @@
     },
     {
       "key": {
+        "uuid": "fbbb1af2_b33fc3d0",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-07T14:46:17Z",
+      "side": 1,
+      "message": "I understand why you can\u0027t just set it to 2. But I find it confusing to define a kFooCount constant that differs from the actual number of Foos.",
+      "parentUuid": "744c6d6e_bd09847a",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3829c99a_0d91b19c",
         "filename": "src/compiler/simplified-operator.h",
         "patchSetId": 45

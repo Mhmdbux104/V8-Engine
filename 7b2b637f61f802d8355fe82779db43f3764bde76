@@ -16,6 +16,57 @@
       "revId": "7b2b637f61f802d8355fe82779db43f3764bde76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49cd1f7d_ea691993",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 59
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-07T14:46:17Z",
+      "side": 1,
+      "message": "What contains that?",
+      "revId": "7b2b637f61f802d8355fe82779db43f3764bde76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ccc078d_32112e1c",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 59
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-07T14:46:17Z",
+      "side": 1,
+      "message": "Why not set this to (RaisesException ? 1 : 0), that makes more sense to me.",
+      "revId": "7b2b637f61f802d8355fe82779db43f3764bde76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "174bb0a1_07b4ec14",
+        "filename": "src/compiler/effect-control-linearizer.h",
+        "patchSetId": 59
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-07T14:46:17Z",
+      "side": 1,
+      "message": "Nit: Please keep sorted.\n\nBut is the broker_ member still needed?",
+      "revId": "7b2b637f61f802d8355fe82779db43f3764bde76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

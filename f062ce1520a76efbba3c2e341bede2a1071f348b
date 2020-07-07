@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "d7678613_9bdb6fdb",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 4909,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-07T14:46:17Z",
+      "side": 1,
+      "message": "I really meant if_error (not if_failure), to make to the connection to the has_error argument.",
+      "parentUuid": "b71b6a7b_155215c8",
+      "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ac1849a_616bb29a",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 56
@@ -154,6 +172,30 @@
     },
     {
       "key": {
+        "uuid": "87a2f7d2_ded9d4aa",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-07T14:46:17Z",
+      "side": 1,
+      "message": "I mean what\u0027s the point of kInlineSize if it\u0027s not used as the inline-size of the SmallVector?",
+      "parentUuid": "01362aaa_3c02b1b2",
+      "range": {
+        "startLine": 913,
+        "startChar": 29,
+        "endLine": 913,
+        "endChar": 40
+      },
+      "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e1af801_d0f5fcea",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 56
@@ -186,6 +228,24 @@
       "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c117e8ce_077f6dff",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-07T14:46:17Z",
+      "side": 1,
+      "message": "Those Node* members too I believe.",
+      "parentUuid": "ecf078be_093459ab",
+      "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
