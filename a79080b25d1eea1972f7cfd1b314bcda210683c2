@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "9288503f_ec568109",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-07T07:39:56Z",
+      "side": 1,
+      "message": "ok :) I must remember another tool.\nI thought we did it differently there.\n\nSee comment below, for combining different panels into a single one it\u0027s a bit tricky if they disappear / appear based on their internal state.",
+      "parentUuid": "653a04dc_d6f55ef5",
+      "revId": "a79080b25d1eea1972f7cfd1b314bcda210683c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f1c1f1c_aecfbdf0",
         "filename": "tools/system-analyzer/index.html",
         "patchSetId": 2
@@ -177,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "9ad39987_71522bbd",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-07T07:39:56Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "5f4ddbee_d16c037e",
+      "revId": "a79080b25d1eea1972f7cfd1b314bcda210683c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd258539_aaaf4977",
         "filename": "tools/system-analyzer/index.html",
         "patchSetId": 2
@@ -206,6 +242,24 @@
       "side": 1,
       "message": "not sure? Doing inside components at least for now seems to be a better structure to me.ending and receiving data to web components as well so my plan not using those methods solely for show/display but extend their use... doing here can clutter this file",
       "parentUuid": "fd258539_aaaf4977",
+      "revId": "a79080b25d1eea1972f7cfd1b314bcda210683c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbfd5e21_4440bb98",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-07T07:39:56Z",
+      "side": 1,
+      "message": "Usually you stile and hide elements from the outside (see form inputs in general).\nIn any case, it makes the implementation straight forward, 1 single css class on body and one DIV or SECTION containing all components that you can easily hide.",
+      "parentUuid": "43956a5f_966a6650",
       "revId": "a79080b25d1eea1972f7cfd1b314bcda210683c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
