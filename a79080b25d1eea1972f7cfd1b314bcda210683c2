@@ -284,6 +284,24 @@
     },
     {
       "key": {
+        "uuid": "a2115385_06ab1fbb",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-07T19:43:15Z",
+      "side": 1,
+      "message": "Can you explain more about why this is better? I was kinda expecting it to be a content div outside that gets toggled once the file is read",
+      "parentUuid": "4ef94402_f8e337b4",
+      "revId": "a79080b25d1eea1972f7cfd1b314bcda210683c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "31805f64_25bfce48",
         "filename": "tools/system-analyzer/log-file-reader-template.html",
         "patchSetId": 2
