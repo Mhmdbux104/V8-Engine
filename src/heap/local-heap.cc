@@ -14,6 +14,8 @@
 namespace v8 {
 namespace internal {
 
+thread_local LocalHeap* LocalHeap::current_ = nullptr;
+
 LocalHeap::LocalHeap(Heap* heap,
                      std::unique_ptr<PersistentHandles> persistent_handles)
     : heap_(heap),
@@ -29,6 +31,8 @@ LocalHeap::LocalHeap(Heap* heap,
   if (persistent_handles_) {
     persistent_handles_->Attach(this);
   }
+  DCHECK_NULL(current_);
+  current_ = this;
 }
 
 LocalHeap::~LocalHeap() {
@@ -39,6 +43,8 @@ LocalHeap::~LocalHeap() {
   EnsureParkedBeforeDestruction();
 
   heap_->safepoint()->RemoveLocalHeap(this);
+
+  current_ = nullptr;
 }
 
 Handle<Object> LocalHeap::NewPersistentHandle(Address value) {

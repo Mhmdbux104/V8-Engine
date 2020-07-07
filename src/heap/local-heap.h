@@ -59,6 +59,13 @@ class LocalHeap {
   // iterable heap.
   void MakeLinearAllocationAreaIterable();
 
+  // Fetches a pointer to the local heap from the thread local storage.
+  // It is intended to be used in handle and write barrier code where it is
+  // difficult to get a ponter to the current instance of local heap otherwise.
+  // The result may be a nullptr if there is no local heap instance associated
+  // with the current thread.
+  static inline LocalHeap* Current() { return current_; }
+
  private:
   enum class ThreadState {
     // Threads in this state need to be stopped in a safepoint.
@@ -96,6 +103,8 @@ class LocalHeap {
   std::unique_ptr<PersistentHandles> persistent_handles_;
 
   ConcurrentAllocator old_space_allocator_;
+
+  static thread_local LocalHeap* current_;
 
   friend class Heap;
   friend class GlobalSafepoint;
