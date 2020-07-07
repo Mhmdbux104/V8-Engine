@@ -90,8 +90,8 @@ struct WasmException {
 // Static representation of a wasm data segment.
 struct WasmDataSegment {
   // Construct an active segment.
-  explicit WasmDataSegment(WasmInitExpr dest_addr)
-      : dest_addr(dest_addr), active(true) {}
+  explicit WasmDataSegment(WasmInitExpr&& dest_addr)
+      : dest_addr(std::forward<WasmInitExpr>(dest_addr)), active(true) {}
 
   // Construct a passive segment, which has no dest_addr.
   WasmDataSegment() : active(false) {}
@@ -117,10 +117,10 @@ struct WasmElemSegment {
   MOVE_ONLY_NO_DEFAULT_CONSTRUCTOR(WasmElemSegment);
 
   // Construct an active segment.
-  WasmElemSegment(uint32_t table_index, WasmInitExpr offset)
+  WasmElemSegment(uint32_t table_index, WasmInitExpr&& offset)
       : type(ValueType::Ref(HeapType::kFunc, kNullable)),
         table_index(table_index),
-        offset(offset),
+        offset(std::forward<WasmInitExpr>(offset)),
         status(kStatusActive) {}
 
   // Construct a passive or declarative segment, which has no table index or
