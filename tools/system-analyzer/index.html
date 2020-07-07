@@ -13,9 +13,11 @@ found in the LICENSE file. -->
   <!-- <script type="module" src="index.js"></script> -->
   <script src="helper.js"></script>
   <script type="module" src="log-file-reader.mjs"></script>
+  <script type="module" src="stats-panel.mjs"></script>
   <script type="module" src="map-panel.mjs"></script>
   <script type="module" src="timeline-panel.mjs"></script>
   <script type="module" src="ic-panel.mjs"></script>
+
   <script src="../splaytree.js"></script>
   <script src="../codemap.js"></script>
   <script src="../csvparser.js"></script>
@@ -45,46 +47,7 @@ found in the LICENSE file. -->
     padding: 10px 10px  60px 10px ;
     margin: auto;
   }
-  #stats {
-    display: flex;
-    height: 250px;
 
-    background-color: #232323;
-    padding: 10px 10px  10px 10px ;
-    margin: auto;
-  }
-  .stats-panel {
-        background-color: #355EC2;
-        padding: 20px 20px  20px 20px ;
-        margin: auto;
-  }
-  #stats table {
-    flex: 1;
-    padding-right: 50px;
-    max-height: 250px;
-    display: inline-block;
-    overflow-y: scroll;
-  }
-  #stats table td {
-    cursor: pointer;
-  }
-  #stats .transitionTable {
-    overflow-y: scroll;
-  }
-  #stats .transitionTable tr {
-    max-width: 200px;
-
-  }
-  #stats .transitionType {
-    text-align: right;
-    max-width: 380px;
-  }
-  #stats .transitionType tr td:nth-child(2) {
-    text-align: left;
-  }
-  #stats table thead td {
-    border-bottom: 1px black dotted;
-  }
   /*
   .indicium-logo  {
     width: 380px;
@@ -176,10 +139,21 @@ let stateGlobal = Object.create(null);
 // call when a new file uploaded
 function globalDataUpload(e) {
   stateGlobal.timeline = e.detail;
+  stateGlobal.data = true;
   if(!e.detail) return;
+  // load data to panels
+  $('#stats-panel').data = stateGlobal.data;
+  $('#timeline-panel').data = stateGlobal.data;
+  $('#map-panel').data = stateGlobal.data;
+  $('#ic-panel').data = stateGlobal.data;
+  // custom panels
+  $('#stats-panel').show();
+  $('#timeline-panel').show();
+  $('#map-panel').show();
+  $('#ic-panel').show();
   // instantiate the app logic
   stateGlobal.fileData = e.detail;
-  stateGlobal.state = new State('#map-panel', '#stats', '#timeline-panel');
+  stateGlobal.state = new State('#map-panel', '#stats-panel', '#timeline-panel');
   stateGlobal.timeline = handleLoadTextMapProcessor(stateGlobal.fileData.chunk);
   updateDocumentState();
   // process the IC explorer
@@ -200,9 +174,7 @@ function globalSearchBarEvent(e) {
       <log-file-reader id="log-file-reader" onchange="globalDataUpload(event)"></log-file-reader>
       <br></br>
     </section>
-    <div class="stats-panel">
-      <section id="stats"><h2>Stats</h2></section>
-    </div>
+    <stats-panel id="stats-panel"></stats-panel>
     <timeline-panel id="timeline-panel"></timeline-panel>
     <map-panel id="map-panel" onclick="globalSearchBarEvent(event)"></map-panel>
     <ic-panel id="ic-panel"></ic-panel>
