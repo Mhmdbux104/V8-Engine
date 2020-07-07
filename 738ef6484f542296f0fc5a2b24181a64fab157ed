@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90ba204f_46988a8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-07T17:15:13Z",
+      "side": 1,
+      "message": "Thanks Sathya! Added some comments. ",
+      "revId": "738ef6484f542296f0fc5a2b24181a64fab157ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "669e2cb4_889dbd60",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1913,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-07T17:15:13Z",
+      "side": 1,
+      "message": "Do we want to discard the code right away here? We may still continue to be Polymorphic if we had either deprecated maps or the incoming receiver map is a more general map of the existing maps. I think we can always change this based on which performs better. I guess we could discard if we have already seen four maps. I am fine either way.",
+      "revId": "738ef6484f542296f0fc5a2b24181a64fab157ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50eba315_73ef5556",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-07T17:15:13Z",
+      "side": 1,
+      "message": "Is it safe to do do this only when name is null? From a very quick check I think name is null for all LoadNamedProperties and currently we only handle LoadNamedProperties in minimorphic but I was wondering if we can somehow add a DCHECK or something like that. Maybe a DCHECK here saying the kind is LoadNamedProperty and a DCHECK in compiler when we determine if the IC is minimorphic.",
+      "revId": "738ef6484f542296f0fc5a2b24181a64fab157ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "147b1d3e_01015663",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-07T17:15:13Z",
+      "side": 1,
+      "message": "In accessor-assembler, we go down from length to 0: https://cs.chromium.org/chromium/src/v8/src/ic/accessor-assembler.cc?l\u003d118\n\n1. Don\u0027t we have to create two entries instead of one here? Otherwise we might be off by one I think. IIUC, I think accessor-assembler expects always to have even number of entries.\n2. We would increase the number of checks by one in the LoadIC. I wonder if it has any impact on our micro benchmarks.",
+      "revId": "738ef6484f542296f0fc5a2b24181a64fab157ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "944becbe_e5a202b2",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-07T17:15:13Z",
+      "side": 1,
+      "message": "Do we always create an array of \"correct\" size? If yes, maybe add a DCHECk here that when we see Undefined it is the last element in the array? If not, maybe still a DCHECK to check rest of the entries are invalid.",
+      "revId": "738ef6484f542296f0fc5a2b24181a64fab157ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38540210_f8577524",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-07T17:15:13Z",
+      "side": 1,
+      "message": "same as my earlier comment.",
+      "revId": "738ef6484f542296f0fc5a2b24181a64fab157ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

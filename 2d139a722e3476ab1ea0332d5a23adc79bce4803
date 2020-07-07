@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83100c5c_8f8812fa",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-07T17:15:13Z",
+      "side": 0,
+      "message": "Was this required?",
+      "revId": "2d139a722e3476ab1ea0332d5a23adc79bce4803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
