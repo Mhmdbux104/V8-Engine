@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "56b34075_74686411",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 4835,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-07T13:56:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a02d2ca8_04ef9d8e",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8e51e8f_a4e16d3a",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 45
@@ -112,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "0804c74d_0fed9e53",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 4870,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-07T13:56:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37952dc6_24a2ce34",
+      "range": {
+        "startLine": 4870,
+        "startChar": 15,
+        "endLine": 4870,
+        "endChar": 19
+      },
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1d0d29b_8bc28586",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 45
@@ -132,6 +174,30 @@
       "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f39f7312_a1f0a62d",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 4882,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-07T13:56:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1d0d29b_8bc28586",
+      "range": {
+        "startLine": 4882,
+        "startChar": 23,
+        "endLine": 4882,
+        "endChar": 25
+      },
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -184,6 +250,24 @@
       "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e9bed7d_6f199505",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 4889,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-07T13:56:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5ec945d_8b2dfb3d",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -462,6 +546,24 @@
     },
     {
       "key": {
+        "uuid": "bf4f50ca_7630ce4d",
+        "filename": "src/compiler/operator-properties.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-07T13:56:12Z",
+      "side": 1,
+      "message": "Will do in the next PS.",
+      "parentUuid": "073e0b08_93fb8104",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d57358a0_6fc33d9c",
         "filename": "src/compiler/simplified-operator.cc",
         "patchSetId": 45
@@ -476,6 +578,24 @@
       "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50561ba0_e6549460",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 1894,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-07T13:56:12Z",
+      "side": 1,
+      "message": "This is replaced with constants now.",
+      "parentUuid": "d57358a0_6fc33d9c",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -502,6 +622,30 @@
     },
     {
       "key": {
+        "uuid": "e7d9ebeb_a99c4552",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-07T13:56:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0d8b9da_cbc3cc49",
+      "range": {
+        "startLine": 999,
+        "startChar": 31,
+        "endLine": 999,
+        "endChar": 37
+      },
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "403caf4e_4bb831b3",
         "filename": "src/compiler/simplified-operator.h",
         "patchSetId": 45
@@ -513,6 +657,24 @@
       "writtenOn": "2020-07-07T12:30:52Z",
       "side": 1,
       "message": "It\u0027s odd that these are set to 1 when in fact the operator has 2 target inputs and 2 receiver inputs.",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "744c6d6e_bd09847a",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-07T13:56:12Z",
+      "side": 1,
+      "message": "We can always add them twice when necessary. If I set them to 2, I won\u0027t be able to use them in the calculations below.",
+      "parentUuid": "403caf4e_4bb831b3",
       "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "cca184a0_95ae720d",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 4904,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-07T13:56:12Z",
+      "side": 1,
+      "message": "This is just the opposite of what Jakob expressed as an opinion. I also lean towards the version he suggested (the current one). If needed, let\u0027s discuss it in the chat.",
+      "parentUuid": "6ab2bfa2_ff23bf3c",
+      "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "367cb03d_f898485c",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 56
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "b71b6a7b_155215c8",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 4909,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-07T13:56:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "367cb03d_f898485c",
+      "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ac1849a_616bb29a",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 56
@@ -64,6 +100,30 @@
       "writtenOn": "2020-07-07T12:30:52Z",
       "side": 1,
       "message": "I thought this was meant to be the sole value passed here, hence the name kInlineSize.",
+      "range": {
+        "startLine": 913,
+        "startChar": 29,
+        "endLine": 913,
+        "endChar": 40
+      },
+      "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01362aaa_3c02b1b2",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-07T13:56:12Z",
+      "side": 1,
+      "message": "No, it was originally the number of preallocated inputs. The actual size is the parameter of the constructor, right?",
+      "parentUuid": "1ac1849a_616bb29a",
       "range": {
         "startLine": 913,
         "startChar": 29,
@@ -93,6 +153,24 @@
     },
     {
       "key": {
+        "uuid": "ecf078be_093459ab",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-07T13:56:12Z",
+      "side": 1,
+      "message": "Most of them yes.",
+      "parentUuid": "8e1af801_d0f5fcea",
+      "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef75a5ea_a3b5abe7",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 56
@@ -107,6 +185,24 @@
       "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d81f8104_9b84486c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 3664,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-07T13:56:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef75a5ea_a3b5abe7",
+      "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +223,24 @@
     },
     {
       "key": {
+        "uuid": "f4054cf1_d40a6f3f",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-07T13:56:12Z",
+      "side": 1,
+      "message": "It\u0027s removed now anyway.",
+      "parentUuid": "dd5d3e9e_f60f81b7",
+      "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9122a9e_11dcc5a6",
         "filename": "src/compiler/typer.cc",
         "patchSetId": 56
@@ -141,6 +255,24 @@
       "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82daf0b9_2f99eca6",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-07T13:56:12Z",
+      "side": 1,
+      "message": "It\u0027s removed now.",
+      "parentUuid": "c9122a9e_11dcc5a6",
+      "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
