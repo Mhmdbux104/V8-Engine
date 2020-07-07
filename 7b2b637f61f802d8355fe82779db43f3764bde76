@@ -67,6 +67,131 @@
       "revId": "7b2b637f61f802d8355fe82779db43f3764bde76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22a72976_85532590",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 27157,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-07T15:04:58Z",
+      "side": 1,
+      "message": "1 \u003c\u003c 0 is unused.\n\nPlease also consider wrapping this with base::Flags.",
+      "revId": "7b2b637f61f802d8355fe82779db43f3764bde76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ca521af_2dc9156b",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 27201,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-07T15:04:58Z",
+      "side": 1,
+      "message": "I don\u0027t understand why each of these Checkers reimplements these queries. Can\u0027t you have a single implementation? That one should obviously take bitwise combinations into account.",
+      "revId": "7b2b637f61f802d8355fe82779db43f3764bde76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7132493b_01a90be5",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 27318,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-07T15:04:58Z",
+      "side": 1,
+      "message": "CHECK(!checker.DidCallFast());",
+      "revId": "7b2b637f61f802d8355fe82779db43f3764bde76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee2ac8b2_6e5656a5",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 27375,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-07T15:04:58Z",
+      "side": 1,
+      "message": "Can you please add a test (or change these) where the result of the call is returned? And then check that it\u0027s the undefined value. I\u0027m not sure that\u0027s even guaranteed right now.",
+      "revId": "7b2b637f61f802d8355fe82779db43f3764bde76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4228d499_62de25f9",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 27390,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-07T15:04:58Z",
+      "side": 1,
+      "message": "These comments don\u0027t add any information, I\u0027d remove them.",
+      "revId": "7b2b637f61f802d8355fe82779db43f3764bde76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96702471_63ab8bb2",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 27399,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-07T15:04:58Z",
+      "side": 1,
+      "message": "This name is very confusing, just call it checker.",
+      "range": {
+        "startLine": 27399,
+        "startChar": 17,
+        "endLine": 27399,
+        "endChar": 24
+      },
+      "revId": "7b2b637f61f802d8355fe82779db43f3764bde76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "507878e5_15e1e26d",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 59
+      },
+      "lineNbr": 27575,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-07T15:04:58Z",
+      "side": 1,
+      "message": "That doesn\u0027t apply to CallNoError.",
+      "revId": "7b2b637f61f802d8355fe82779db43f3764bde76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
