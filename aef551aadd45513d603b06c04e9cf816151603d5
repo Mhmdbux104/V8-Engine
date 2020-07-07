@@ -16,6 +16,24 @@
       "revId": "aef551aadd45513d603b06c04e9cf816151603d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8cf7a23d_e468e150",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-07T05:34:27Z",
+      "side": 1,
+      "message": "Thanks! The fix is coming in the follow-up here: https://crrev.com/c/2282530/5/src/compiler/js-call-reducer.cc#4504",
+      "parentUuid": "077a6f5f_b621a9d8",
+      "revId": "aef551aadd45513d603b06c04e9cf816151603d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
