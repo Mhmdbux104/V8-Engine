@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46d875a4_5b48ea35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-07T11:08:14Z",
+      "side": 1,
+      "message": "LGTM. \n\nI\u0027ve updated the CL description to make it clear that this is just a test change. (You can also use the `[test]` tag for test-only CLs.) Motivation: when scanning over a regression range like https://chromium.googlesource.com/v8/v8/+log/8.6.60..8.6.70, it\u0027s useful to be able to tell quickly whether a given commit changed behavior or just tests.",
+      "revId": "042eee3551fc8571acd24d7baafee303ee6ea762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
