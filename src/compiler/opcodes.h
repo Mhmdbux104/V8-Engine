@@ -473,6 +473,7 @@
   V(NewDoubleElements)                  \
   V(NewSmiOrObjectElements)             \
   V(NewArgumentsElements)               \
+  V(NewRestArgumentsElements)           \
   V(NewConsString)                      \
   V(DelayedStringConstant)              \
   V(EnsureWritableFastElements)         \

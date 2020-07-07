@@ -80,6 +80,7 @@ namespace internal {
   V(LoadNoFeedback)                      \
   V(LoadWithVector)                      \
   V(NewArgumentsElements)                \
+  V(NewRestArgumentsElements)            \
   V(NoContext)                           \
   V(RecordWrite)                         \
   V(ResumeGenerator)                     \
@@ -1289,6 +1290,17 @@ class NewArgumentsElementsDescriptor final : public CallInterfaceDescriptor {
                          MachineType::TaggedSigned(),  // kLength
                          MachineType::TaggedSigned())  // kMappedCount
   DECLARE_DESCRIPTOR(NewArgumentsElementsDescriptor, CallInterfaceDescriptor)
+};
+
+class NewRestArgumentsElementsDescriptor final
+    : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS(kFrame, kRestLength, kFormalParameterCount)
+  DEFINE_PARAMETER_TYPES(MachineType::Pointer(),       // kFrame
+                         MachineType::TaggedSigned(),  // kRestLength
+                         MachineType::TaggedSigned())  // kFormalParameterCount
+  DECLARE_DESCRIPTOR(NewRestArgumentsElementsDescriptor,
+                     CallInterfaceDescriptor)
 };
 
 class V8_EXPORT_PRIVATE InterpreterDispatchDescriptor

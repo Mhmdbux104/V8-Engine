@@ -2320,6 +2320,10 @@ Type Typer::Visitor::TypeNewArgumentsElements(Node* node) {
   return Type::OtherInternal();
 }
 
+Type Typer::Visitor::TypeNewRestArgumentsElements(Node* node) {
+  return Type::OtherInternal();
+}
+
 Type Typer::Visitor::TypeNewConsString(Node* node) { return Type::String(); }
 
 Type Typer::Visitor::TypeDelayedStringConstant(Node* node) {

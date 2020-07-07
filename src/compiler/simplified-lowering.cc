@@ -3530,6 +3530,11 @@ class RepresentationSelector {
                       MachineRepresentation::kTaggedPointer);
         return;
       }
+      case IrOpcode::kNewRestArgumentsElements: {
+        VisitBinop<T>(node, UseInfo::Word(), UseInfo::TaggedSigned(),
+                      MachineRepresentation::kTaggedPointer);
+        return;
+      }
       case IrOpcode::kCheckFloat64Hole: {
         Type const input_type = TypeOf(node->InputAt(0));
         CheckFloat64HoleMode mode =

@@ -190,6 +190,7 @@ namespace internal {
   TFC(GrowFastDoubleElements, GrowArrayElements)                               \
   TFC(GrowFastSmiOrObjectElements, GrowArrayElements)                          \
   TFC(NewArgumentsElements, NewArgumentsElements)                              \
+  TFC(NewRestArgumentsElements, NewRestArgumentsElements)                      \
                                                                                \
   /* Debugger */                                                               \
   TFJ(DebugBreakTrampoline, kDontAdaptArgumentsSentinel)                       \
