@@ -6889,13 +6889,14 @@ TNode<Number> CodeStubAssembler::ToNumber_Inline(SloppyTNode<Context> context,
   return var_result.value();
 }
 
-TNode<Number> CodeStubAssembler::ToNumber(SloppyTNode<Context> context,
-                                          SloppyTNode<Object> input,
-                                          BigIntHandling bigint_handling) {
+TNode<Number> CodeStubAssembler::ToNumber(
+    SloppyTNode<Context> context, SloppyTNode<Object> input,
+    BigIntHandling bigint_handling,
+    compiler::CodeAssemblerLabel::Type heap_number_case_handling) {
   TVARIABLE(Number, var_result);
   Label end(this);
 
-  Label not_smi(this, Label::kDeferred);
+  Label not_smi(this, heap_number_case_handling);
   GotoIfNot(TaggedIsSmi(input), &not_smi);
   TNode<Smi> input_smi = CAST(input);
   var_result = input_smi;

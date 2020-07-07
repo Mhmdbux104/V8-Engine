@@ -2703,7 +2703,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // tc39.github.io/proposal-bigint/#sec-number-constructor-number-value.
   TNode<Number> ToNumber(
       SloppyTNode<Context> context, SloppyTNode<Object> input,
-      BigIntHandling bigint_handling = BigIntHandling::kThrow);
+      BigIntHandling bigint_handling = BigIntHandling::kThrow,
+      compiler::CodeAssemblerLabel::Type heap_number_case_handling =
+          Label::kDeferred);
   TNode<Number> ToNumber_Inline(SloppyTNode<Context> context,
                                 SloppyTNode<Object> input);
 

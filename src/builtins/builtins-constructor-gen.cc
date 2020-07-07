@@ -787,7 +787,8 @@ TF_BUILTIN(NumberConstructor, ConstructorBuiltinsAssembler) {
   //    b. If Type(prim) is BigInt, let n be the Number value for prim.
   //    c. Otherwise, let n be prim.
   TNode<Object> value = args.AtIndex(0);
-  var_n = ToNumber(context, value, BigIntHandling::kConvertToNumber);
+  var_n = ToNumber(context, value, BigIntHandling::kConvertToNumber,
+                   Label::kNonDeferred);
   Goto(&if_nloaded);
 
   BIND(&if_nloaded);

@@ -838,6 +838,11 @@ TEST(TestGeneratedCastOperators) {
   ft.Call();
 }
 
+TEST(TestPrinttBuiltin) {
+  Isolate* isolate(CcTest::i_isolate());
+  isolate->builtins()->builtin(Builtins::kToNumber).Print();
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8

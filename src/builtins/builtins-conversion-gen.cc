@@ -20,7 +20,7 @@ TF_BUILTIN(ToNumber, CodeStubAssembler) {
   Node* context = Parameter(Descriptor::kContext);
   TNode<Object> input = CAST(Parameter(Descriptor::kArgument));
 
-  Return(ToNumber(context, input));
+  Return(ToNumber(context, input, BigIntHandling::kThrow, Label::kNonDeferred));
 }
 
 // Like ToNumber, but also converts BigInts.
