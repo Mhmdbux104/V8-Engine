@@ -39,6 +39,30 @@
       "revId": "7fade4c134db392c57841dc4454a702112ed398b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb72a784_a82d770f",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2188,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-07-07T18:06:23Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "6d7a1654_873ea2ae",
+      "range": {
+        "startLine": 2186,
+        "startChar": 0,
+        "endLine": 2188,
+        "endChar": 0
+      },
+      "revId": "7fade4c134db392c57841dc4454a702112ed398b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
