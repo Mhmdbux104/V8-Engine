@@ -16,6 +16,24 @@
       "revId": "56270943351e5bf77dc324cfb7588d8829879519",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da4bfd52_8053fcee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-07T09:53:02Z",
+      "side": 1,
+      "message": "Thanks for review. Not worries about the delay it is a huge CL.",
+      "parentUuid": "c1fb96df_23e0f591",
+      "revId": "56270943351e5bf77dc324cfb7588d8829879519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
