@@ -3002,7 +3002,7 @@ void Worker::PostMessage(std::unique_ptr<SerializationData> data) {
   }
   std::unique_ptr<v8::Task> task(new ProcessMessageTask(
       task_manager_, shared_from_this(), std::move(data)));
-  task_runner_->PostNonNestableTask(std::move(task));
+  task_runner_->ReallyPostNonNestableTask(std::move(task));
 }
 
 class TerminateTask : public i::CancelableTask {
@@ -3044,7 +3044,7 @@ void Worker::Terminate() {
   // Post a task to wake up the worker thread.
   std::unique_ptr<v8::Task> task(
       new TerminateTask(task_manager_, shared_from_this()));
-  task_runner_->PostTask(std::move(task));
+  task_runner_->ReallyPostTask(std::move(task));
 }
 
 void Worker::WaitForThread() {
@@ -3104,6 +3104,7 @@ void Worker::ExecuteInThread() {
   {
     base::MutexGuard lock_guard(&worker_mutex_);
     task_runner_ = g_default_platform->GetForegroundTaskRunner(isolate_);
+    task_runner_->SkipUnnecessaryTasks();
     task_manager_ =
         reinterpret_cast<i::Isolate*>(isolate_)->cancelable_task_manager();
   }

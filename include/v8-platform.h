@@ -69,11 +69,15 @@ class IdleTask {
  */
 class TaskRunner {
  public:
+  // Of course, not proposing we add horrible hacks like this in the API. :P
+  virtual void SkipUnnecessaryTasks() {}
+
   /**
    * Schedules a task to be invoked by this TaskRunner. The TaskRunner
    * implementation takes ownership of |task|.
    */
   virtual void PostTask(std::unique_ptr<Task> task) = 0;
+  virtual void ReallyPostTask(std::unique_ptr<Task> task) {}
 
   /**
    * Schedules a task to be invoked by this TaskRunner. The TaskRunner
@@ -91,6 +95,7 @@ class TaskRunner {
    * Requires that |TaskRunner::NonNestableTasksEnabled()| is true.
    */
   virtual void PostNonNestableTask(std::unique_ptr<Task> task) {}
+  virtual void ReallyPostNonNestableTask(std::unique_ptr<Task> task) {}
 
   /**
    * Schedules a task to be invoked by this TaskRunner. The task is scheduled
