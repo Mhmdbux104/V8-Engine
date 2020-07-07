@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecd0768d_833fa3a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-07-07T17:49:05Z",
+      "side": 1,
+      "message": "Nice, lgtm.",
+      "revId": "7fade4c134db392c57841dc4454a702112ed398b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d7a1654_873ea2ae",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2188,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-07-07T17:49:05Z",
+      "side": 1,
+      "message": "This is nice in that it doesn\u0027t require a static assert. Maybe change x64 to match?",
+      "range": {
+        "startLine": 2186,
+        "startChar": 0,
+        "endLine": 2188,
+        "endChar": 0
+      },
+      "revId": "7fade4c134db392c57841dc4454a702112ed398b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
