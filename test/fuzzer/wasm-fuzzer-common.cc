@@ -205,7 +205,7 @@ void GenerateTestCase(Isolate* isolate, ModuleWireBytes wire_bytes,
     os << "builder.addElementSegment(";
     os << elem_segment.table_index << ", ";
     switch (elem_segment.offset.kind) {
-      case WasmInitExpr::kGlobalIndex:
+      case WasmInitExpr::kGlobalGet:
         os << elem_segment.offset.val.global_index << ", true";
         break;
       case WasmInitExpr::kI32Const:
