@@ -259,6 +259,24 @@
     },
     {
       "key": {
+        "uuid": "08e9c348_f957f834",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-07T06:30:48Z",
+      "side": 1,
+      "message": "Ack, discussing offline.",
+      "parentUuid": "ee7e49d4_5e0a9b17",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18e754ba_c07e1011",
         "filename": "src/compiler/js-operator.cc",
         "patchSetId": 45
@@ -291,6 +309,24 @@
       "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffc58e3b_55b5fa93",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-07T06:30:48Z",
+      "side": 1,
+      "message": "The node wrapper constants/helpers could also be used in js-call-reducer, but yeah this is fine, thanks.",
+      "parentUuid": "42c68146_c3ec9ba6",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -399,6 +435,24 @@
     },
     {
       "key": {
+        "uuid": "1aff063b_36b23090",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-07T06:30:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e185ff57_bd717d6c",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c24810f_97fc9f95",
         "filename": "src/compiler/verifier.cc",
         "patchSetId": 45
@@ -428,6 +482,24 @@
       "side": 1,
       "message": "But I only have a node wrapper for the low level operator. I guess the suit in the verifier is that by the constants here we kind of define the layout of the node. Happy to discuss this though.",
       "parentUuid": "1c24810f_97fc9f95",
+      "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73fbc6e4_caf847e5",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 1609,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-07T06:30:48Z",
+      "side": 1,
+      "message": "The suggestion was to add a node wrapper for the high level operator as well. The thought for the wrappers is to have a single place where layout and constants are defined, all other spots reference them. If we add wrappers now, we won\u0027t have to hunt down magic literals later. Anyways, not a blocking issue.",
+      "parentUuid": "47490be2_1fe6d928",
       "revId": "a21d92a0401c0db7ddea145ba78bc058b34f1865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

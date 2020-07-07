@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e2db9d4_4932d5b9",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 54
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-07T06:30:48Z",
+      "side": 1,
+      "message": "nit: let\u0027s use the other Call variant below as a chokepoint\n\n return Call(common()-\u003eCall(call_descriptor), inputs_size, inputs);",
+      "revId": "8b549402840f9d2053c2c9517e6598f5397c8e4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aca8654c_676989d2",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-07T06:30:48Z",
+      "side": 1,
+      "message": "FastApiCall",
+      "range": {
+        "startLine": 1004,
+        "startChar": 31,
+        "endLine": 1004,
+        "endChar": 37
+      },
+      "revId": "8b549402840f9d2053c2c9517e6598f5397c8e4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
