@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "6d07745e_2377e4e8",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-07T10:29:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3d29306b_b278d7db",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 14
+      },
+      "revId": "b76d114caa7be56e9b7e3b93040c22fb42dfad3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc0064de_ef07fd3f",
         "filename": "include/v8-cppgc.h",
         "patchSetId": 1
@@ -53,6 +77,30 @@
       "writtenOn": "2020-07-07T08:18:29Z",
       "side": 1,
       "message": "All: In the past I have proposed \"ExtendedVisitorTrait\" to implement the dispatch. Turns out we already have a mechanism in \"TraceTraits\" that can be used.",
+      "range": {
+        "startLine": 70,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 17
+      },
+      "revId": "b76d114caa7be56e9b7e3b93040c22fb42dfad3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e9606e9_131c02b5",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-07T10:29:04Z",
+      "side": 1,
+      "message": "Nice!",
+      "parentUuid": "fc0064de_ef07fd3f",
       "range": {
         "startLine": 70,
         "startChar": 7,
