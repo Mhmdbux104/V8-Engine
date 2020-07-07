@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0f0240b_8df13a7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-07-07T11:26:15Z",
+      "side": 1,
+      "message": "Very cool, LGTM!",
+      "revId": "adce005908649f2115a86f08848fd6f8d0d0386f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8a2551b_b5953235",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-07-07T11:26:15Z",
+      "side": 1,
+      "message": "Maybe DCHECK_EQ(current_, this) here?",
+      "revId": "adce005908649f2115a86f08848fd6f8d0d0386f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
