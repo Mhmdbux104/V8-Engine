@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b23ae630_775a15f0",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-07T07:32:38Z",
+      "side": 1,
+      "message": "nit: duplicated rule.",
+      "revId": "9f117be47ec36f22d25fd15670f345bcb1431994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9ffe25d_ff5ec05d",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-07T07:32:38Z",
+      "side": 1,
+      "message": "duplicated rule.",
+      "revId": "9f117be47ec36f22d25fd15670f345bcb1431994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16f87070_f0f33e0d",
+        "filename": "tools/system-analyzer/map-panel-template.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-07T07:32:38Z",
+      "side": 1,
+      "message": "Might be the wrong CSS-rule here: But can we consistently make the text white (light) and the background dark? The transition labels seem to do the inverse, which is not very nice for reading.",
+      "revId": "9f117be47ec36f22d25fd15670f345bcb1431994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
