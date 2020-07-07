@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "6b79487a_faf8f505",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 4904,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-07T14:10:16Z",
+      "side": 1,
+      "message": "To clarify: I think the situation is different now. The structure used to be something like\n\n lambda then_body \u003d { ... };\n lambda else_body \u003d { ... lots of code ... };\n cond \u003d check_condition\n if(cond).then(then_body).else(else_body)\n ...\n\nMy suggestion was to extract the else_body into a helper s.t. it doesn\u0027t disrupt the reading flow.\n\nNow the structure is \n\n cond \u003d check_condition\n Branch(cond)\n\n if_true;\n ...\n \n if_false;\n ...\n\nIn this case I agree with Georg inlining if/else bodies would be nice. No strong opinion though.",
+      "parentUuid": "cca184a0_95ae720d",
+      "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "367cb03d_f898485c",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 56
