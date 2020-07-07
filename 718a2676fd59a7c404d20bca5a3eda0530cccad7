@@ -16,6 +16,46 @@
       "revId": "718a2676fd59a7c404d20bca5a3eda0530cccad7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "005cb7d4_c1847646",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-07T19:27:27Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "718a2676fd59a7c404d20bca5a3eda0530cccad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0f664297_81f12737",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-07T19:27:27Z",
+      "side": 1,
+      "message": "You can delete this comment along with the code. (Are you sure this won\u0027t make fuzzer-generated random modules crash in UNIMPLEMENTED macros elsewhere?)",
+      "range": {
+        "startLine": 265,
+        "startChar": 6,
+        "endLine": 265,
+        "endChar": 52
+      },
+      "revId": "718a2676fd59a7c404d20bca5a3eda0530cccad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
