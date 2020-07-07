@@ -13,6 +13,7 @@
 #include "src/utils/vector.h"
 #include "src/zone/zone-chunk-list.h"
 #include "src/zone/zone-containers.h"
+#include "src/zone/zone-scoped-list.h"
 
 namespace v8 {
 namespace internal {
