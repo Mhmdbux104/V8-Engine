@@ -45,6 +45,12 @@ void DefaultForegroundTaskRunner::PostTaskLocked(std::unique_ptr<Task> task,
 }
 
 void DefaultForegroundTaskRunner::PostTask(std::unique_ptr<Task> task) {
+  if (skip_tasks_) return;
+  base::MutexGuard guard(&lock_);
+  PostTaskLocked(std::move(task), kNestable, guard);
+}
+
+void DefaultForegroundTaskRunner::ReallyPostTask(std::unique_ptr<Task> task) {
   base::MutexGuard guard(&lock_);
   PostTaskLocked(std::move(task), kNestable, guard);
 }
@@ -65,12 +71,14 @@ void DefaultForegroundTaskRunner::PostDelayedTaskLocked(
 
 void DefaultForegroundTaskRunner::PostDelayedTask(std::unique_ptr<Task> task,
                                                   double delay_in_seconds) {
+  if (skip_tasks_) return;
   base::MutexGuard guard(&lock_);
   PostDelayedTaskLocked(std::move(task), delay_in_seconds, kNestable, guard);
 }
 
 void DefaultForegroundTaskRunner::PostNonNestableDelayedTask(
     std::unique_ptr<Task> task, double delay_in_seconds) {
+  if (skip_tasks_) return;
   base::MutexGuard guard(&lock_);
   PostDelayedTaskLocked(std::move(task), delay_in_seconds, kNonNestable, guard);
 }
@@ -87,6 +95,13 @@ bool DefaultForegroundTaskRunner::IdleTasksEnabled() {
 }
 
 void DefaultForegroundTaskRunner::PostNonNestableTask(
+    std::unique_ptr<Task> task) {
+  if (skip_tasks_) return;
+  base::MutexGuard guard(&lock_);
+  PostTaskLocked(std::move(task), kNonNestable, guard);
+}
+
+void DefaultForegroundTaskRunner::ReallyPostNonNestableTask(
     std::unique_ptr<Task> task) {
   base::MutexGuard guard(&lock_);
   PostTaskLocked(std::move(task), kNonNestable, guard);

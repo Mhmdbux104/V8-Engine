@@ -44,6 +44,9 @@ class V8_PLATFORM_EXPORT DefaultForegroundTaskRunner
   double MonotonicallyIncreasingTime();
 
   // v8::TaskRunner implementation.
+  void SkipUnnecessaryTasks() override { skip_tasks_ = true; }
+
+  void ReallyPostTask(std::unique_ptr<Task> task) override;
   void PostTask(std::unique_ptr<Task> task) override;
   void PostDelayedTask(std::unique_ptr<Task> task,
                        double delay_in_seconds) override;
@@ -52,6 +55,7 @@ class V8_PLATFORM_EXPORT DefaultForegroundTaskRunner
   bool IdleTasksEnabled() override;
 
   void PostNonNestableTask(std::unique_ptr<Task> task) override;
+  void ReallyPostNonNestableTask(std::unique_ptr<Task> task) override;
   void PostNonNestableDelayedTask(std::unique_ptr<Task> task,
                                   double delay_in_seconds) override;
   bool NonNestableTasksEnabled() const override;
@@ -119,6 +123,8 @@ class V8_PLATFORM_EXPORT DefaultForegroundTaskRunner
       delayed_task_queue_;
 
   TimeFunction time_function_;
+
+  bool skip_tasks_ = false;
 };
 
 }  // namespace platform
