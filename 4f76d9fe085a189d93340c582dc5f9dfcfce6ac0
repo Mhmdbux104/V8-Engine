@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b308069_67ab1f68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-07T09:26:46Z",
+      "side": 1,
+      "message": "s/CreateArray/CreateClosure/",
+      "revId": "4f76d9fe085a189d93340c582dc5f9dfcfce6ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c7dc55e_5dbedb86",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2100,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-07T09:26:46Z",
+      "side": 1,
+      "message": "Can you remind me why these things are still passed as a parameter?",
+      "revId": "4f76d9fe085a189d93340c582dc5f9dfcfce6ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
