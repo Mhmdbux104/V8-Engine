@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "36116d24_6b39363f",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 54
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-07T07:50:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e2db9d4_4932d5b9",
+      "revId": "8b549402840f9d2053c2c9517e6598f5397c8e4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aca8654c_676989d2",
         "filename": "src/compiler/simplified-operator.h",
         "patchSetId": 54
@@ -39,6 +57,30 @@
       "revId": "8b549402840f9d2053c2c9517e6598f5397c8e4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c244a083_6bf1fbca",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-07T07:50:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aca8654c_676989d2",
+      "range": {
+        "startLine": 1004,
+        "startChar": 31,
+        "endLine": 1004,
+        "endChar": 37
+      },
+      "revId": "8b549402840f9d2053c2c9517e6598f5397c8e4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
