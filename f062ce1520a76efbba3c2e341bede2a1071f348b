@@ -16,6 +16,131 @@
       "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ab2bfa2_ff23bf3c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 4904,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-07T12:30:52Z",
+      "side": 1,
+      "message": "You can inline then_body and else_body below, saving 2 lines without sacrificing clarity.",
+      "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "367cb03d_f898485c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 4909,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-07T12:30:52Z",
+      "side": 1,
+      "message": "How about calling these if_success and if_error?",
+      "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ac1849a_616bb29a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-07T12:30:52Z",
+      "side": 1,
+      "message": "I thought this was meant to be the sole value passed here, hence the name kInlineSize.",
+      "range": {
+        "startLine": 913,
+        "startChar": 29,
+        "endLine": 913,
+        "endChar": 40
+      },
+      "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e1af801_d0f5fcea",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-07T12:30:52Z",
+      "side": 1,
+      "message": "Can\u0027t these be const as well?",
+      "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef75a5ea_a3b5abe7",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 3664,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-07T12:30:52Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem clearer than before.\n\nHow about \n  // 6 + argc is context input.\n  node-\u003eReplaceInput(6 + argc + 1, continuation_frame_state);\n  node-\u003eReplaceInput(6 + argc + 2, effect);",
+      "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd5d3e9e_f60f81b7",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-07T12:30:52Z",
+      "side": 1,
+      "message": "Please move this out of the macro scope.",
+      "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9122a9e_11dcc5a6",
+        "filename": "src/compiler/typer.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-07T12:30:52Z",
+      "side": 1,
+      "message": "DECLARE_METHOD(JSFastApiCall)",
+      "revId": "f062ce1520a76efbba3c2e341bede2a1071f348b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
