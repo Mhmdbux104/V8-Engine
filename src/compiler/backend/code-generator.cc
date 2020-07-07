@@ -513,6 +513,9 @@ MaybeHandle<Code> CodeGenerator::FinalizeCode() {
     return MaybeHandle<Code>();
   }
 
+  DCHECK_IMPLIES(info()->native_context_independent(),
+                 code->IsNativeContextIndependent(isolate()));
+
   isolate()->counters()->total_compiled_code_size()->Increment(
       code->raw_instruction_size());
 
