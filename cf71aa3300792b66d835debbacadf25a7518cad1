@@ -67,6 +67,24 @@
       "revId": "cf71aa3300792b66d835debbacadf25a7518cad1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f30fe46_601cef22",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3594,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-07T11:27:27Z",
+      "side": 1,
+      "message": "Do you mean the Parameter() and Reciever() helpers? I\u0027m fine with adding helpers in bytecode-register.h too (although they would also need to be passed parameter_count() since the calculation depends on that). I\u0027d prefer to also keep the Parameter() and Reciever() functions in bytecode-array-builder so the users of the builder don\u0027t need to explicitly pass parameter_count(). Maybe we could also add them as helper functions in bytecode_iterator, since that knows parameter_count and we could have:\n\nbytecode_iterator().Reciever()\nbytecode_iterator().Parameter(1)\n\nWDYT?",
+      "parentUuid": "2c1aaff2_a58349c1",
+      "revId": "cf71aa3300792b66d835debbacadf25a7518cad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
