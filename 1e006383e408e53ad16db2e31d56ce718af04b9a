@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e5b6cdc_7ce0e280",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-07T12:35:21Z",
+      "side": 1,
+      "message": "Manos: please do the primary review.\n\nClemens: for wasm-compiler.cc and formal CR+1 please.\n\nI love it when a refactoring flushes out an existing bug :-)",
+      "revId": "1e006383e408e53ad16db2e31d56ce718af04b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b09bcd9_df684587",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-07T12:35:21Z",
+      "side": 1,
+      "message": "We could throw some template magic at this to unify the CheckResult() implementations, but as long as we only need two overloads, I decided to keep it simple.",
+      "range": {
+        "startLine": 106,
+        "startChar": 62,
+        "endLine": 106,
+        "endChar": 73
+      },
+      "revId": "1e006383e408e53ad16db2e31d56ce718af04b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
