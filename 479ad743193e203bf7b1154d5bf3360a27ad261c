@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ed86695_8f5a763d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-07-07T08:52:46Z",
+      "side": 1,
+      "message": "The macro looks pretty cool! That\u0027s exactly what I was thinking about but didn\u0027t know was possible :D",
+      "revId": "479ad743193e203bf7b1154d5bf3360a27ad261c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
