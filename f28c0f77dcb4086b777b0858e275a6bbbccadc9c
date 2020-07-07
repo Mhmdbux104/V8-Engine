@@ -106,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "66c23fa3_aabc66de",
+        "filename": "tools/index.html",
+        "patchSetId": 26
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2020-07-07T07:31:55Z",
+      "side": 1,
+      "message": "Hmm, it looks like this hasn\u0027t changed. I\u0027m still confused. Is this really supposed to be an empty element? Can we fix the indentation?",
+      "parentUuid": "c9099de9_6f5e6dbb",
+      "revId": "f28c0f77dcb4086b777b0858e275a6bbbccadc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56c0658b_9c7cd70a",
         "filename": "tools/index.html",
         "patchSetId": 26
