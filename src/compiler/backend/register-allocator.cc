@@ -1147,12 +1147,19 @@ void TopLevelLiveRange::VerifyChildrenInOrder() const {
   }
 }
 
-LiveRange* TopLevelLiveRange::GetChildCovers(LifetimePosition pos) {
+LiveRange* TopLevelLiveRange::GetChildCovers(LifetimePosition pos,
+                                             bool use_cache) {
   LiveRange* child = last_child_covers_;
+  if (!use_cache && (child == nullptr || child->Start() > pos)) {
+    // Cached value has advanced too far; start from the top.
+    child = this;
+  }
   while (child != nullptr && child->End() <= pos) {
     child = child->next();
   }
-  last_child_covers_ = child;
+  if (use_cache) {
+    last_child_covers_ = child;
+  }
   return !child || !child->Covers(pos) ? nullptr : child;
 }
 
@@ -3082,7 +3089,10 @@ LifetimePosition RegisterAllocator::FindOptimalSpillingPos(
            range->TopLevel()->SpillAtLoopHeaderNotBeneficial()))
         return pos;
 
-      LiveRange* live_at_header = range->TopLevel()->GetChildCovers(loop_start);
+      // This call can't rely on the cached value because it might be searching
+      // for a range before the last one returned by GetChildCovers.
+      LiveRange* live_at_header =
+          range->TopLevel()->GetChildCovers(loop_start, /*use_cache=*/false);
 
       if (live_at_header != nullptr && !live_at_header->spilled()) {
         for (LiveRange* check_use = live_at_header;

@@ -952,7 +952,18 @@ class V8_EXPORT_PRIVATE TopLevelLiveRange final : public LiveRange {
 
   void Verify() const;
   void VerifyChildrenInOrder() const;
-  LiveRange* GetChildCovers(LifetimePosition pos);
+
+  // Returns the LiveRange covering the given position, or nullptr if no such
+  // range exists. Uses a linear search through child ranges.
+  //
+  // If use_cache is true:
+  // - The search is limited to ranges starting at the current value of
+  //   last_child_covers_, and
+  // - This function will update last_child_covers_ to the LiveRange which
+  //   spans (but may not cover with a UseInterval) the given position, or null
+  //   if the given position is past the end of the last child LiveRange.
+  LiveRange* GetChildCovers(LifetimePosition pos, bool use_cache = true);
+
   int GetNextChildId() {
     return IsSplinter() ? splintered_from()->GetNextChildId()
                         : ++last_child_id_;
