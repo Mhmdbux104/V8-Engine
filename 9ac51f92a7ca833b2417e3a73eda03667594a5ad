@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1895dd9_cb4eb740",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-08T08:17:07Z",
+      "side": 1,
+      "message": "Documenting offline discussion:\n\n- The required functionality already exists in torque [0]. \n- They currently return the finished object while the compiler needs the elements object, but that can easily be exposed (e.g. by adding a NewSloppyArgumentsElements macro in addition to NewSloppyArguments).\n- All we need to do is wrap these macros in a builtin and call them from effect-control-linearizer.\n- I\u0027d suggest parameterizing the NewArgumentsElements operator with the arguments kind (strict/sloppy/rest).\n- With that, we should be able to remove the NewArgumentsElements builtin and runtime function.\n\n[0] https://source.chromium.org/chromium/chromium/src/+/master:v8/src/objects/arguments.tq;l\u003d203;drc\u003d2e895c13769981d4b292731259e9f8e7a4c681af?originalUrl\u003d%2F",
+      "revId": "9ac51f92a7ca833b2417e3a73eda03667594a5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
