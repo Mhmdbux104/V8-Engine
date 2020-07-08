@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afc8f12c_89eee973",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 56
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-08T15:16:57Z",
+      "side": 1,
+      "message": "lgtm, thanks for addressing the comments!\n\nI constructed a simplified state machine of a node with the main transitions to convince myself that the code works. Pasting it here as it may be useful to other reviewers.\n\nState A.1 (initial): waiting\u003dtrue, timeout\u003dnumber, timeout_task\u003dscheduled, resolve_task\u003d*, in_wait_list\u003dtrue, in_resolve_list\u003dfalse\nState A.2 (initial): waiting\u003dtrue, timeout\u003d(), timeout_task\u003dnot_scheduled, resolve_task\u003d*, in_wait_list\u003dtrue, in_resolve_list\u003dfalse\n\nOn notify with matching location the node transitions from A.2 to B2 or from A1 to (B1|B2)\nState B.1: waiting\u003dfalse, timeout\u003d(), timeout_task\u003drunning, resolve_task\u003dscheduled, in_wait_list\u003dfalse, in_resolve_list\u003dtrue\nState B.2: waiting\u003dfalse, timeout\u003d(), timeout_task\u003dcanceled|not_scheduled, resolve_task\u003dscheduled|running, in_wait_list\u003dfalse, in_resolve_list\u003dtrue\n\nWhen the timeout task runs, the node transitions from B.1 to B.2.\n\nWhen the timeout task runs, the node transitions from A.1 to C:\nState C (terminal): waiting\u003dtrue, timeout\u003dnumber, timeout_task\u003dnot_scheduled, resolve_task\u003d*, in_wait_list\u003dfalse, in_resolved_list\u003dfalse, result\u003d\"timeout\", deleted\u003dtrue\n\nWhen the resolve task runs, then node transitions from B.2 to D (B.1 is impossible because two tasks cannot run at the same time):\nState D (terminal): waiting\u003dfalse, timeout\u003d(), timeout_task\u003dcanceled|not_scheduled, resolve_task\u003dnot_scheduled, in_wait_list\u003dfalse, in_resolved_list\u003dfalse, result\u003d\"ok\", deleted\u003dtrue\n\nWhen Isolate is disposed, the node transitions from (A1|A2|B2) to E:\nState E (terminal): waiting\u003d*, timeout\u003d*, timeout_task\u003dcanceled|not_scheduled, resolve_task\u003dcanceled|not_scheduled, in_wait_list\u003dfalse, in_resolved_list\u003dfalse, result\u003d*, deleted\u003dtrue\n\n",
+      "revId": "2632fb1a4092f27d799d103a610c512dc0aa9695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7b60b3c_fec5bd90",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-08T15:16:57Z",
+      "side": 1,
+      "message": "I think this could be a DCHECK because promise keeps its native context alive via map/constructor.",
+      "range": {
+        "startLine": 610,
+        "startChar": 5,
+        "endLine": 610,
+        "endChar": 41
+      },
+      "revId": "2632fb1a4092f27d799d103a610c512dc0aa9695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25aeead0_8dea3a2b",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-08T15:16:57Z",
+      "side": 1,
+      "message": "Alternatively we could use node-\u003ewaiting here. Maybe DCHECK that?",
+      "range": {
+        "startLine": 652,
+        "startChar": 8,
+        "endLine": 652,
+        "endChar": 54
+      },
+      "revId": "2632fb1a4092f27d799d103a610c512dc0aa9695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95e9a72a_92998582",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-08T15:16:57Z",
+      "side": 1,
+      "message": "This enqueues \"then\" callback into the microtask queue. Do we want to ensure that checkpoint happens in Resolve and Timeout tasks? (Otherwise, it may take long time until other tasks with checkpoint runs).\n\nI was expecting something like CallDepthScope\u003ctrue\u003e\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/api/api.cc;drc\u003d5ba77dad98cf94506cf3700f9e12fcdc65fadfb6;l\u003d11186?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F\n\nI remember Shu commented explaining where the checkpoint is performed, but I don\u0027t remember the details and cannot find that comment.",
+      "range": {
+        "startLine": 659,
+        "startChar": 8,
+        "endLine": 659,
+        "endChar": 26
+      },
+      "revId": "2632fb1a4092f27d799d103a610c512dc0aa9695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
