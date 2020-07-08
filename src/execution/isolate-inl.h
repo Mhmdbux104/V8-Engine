@@ -23,6 +23,15 @@ IsolateAllocationMode Isolate::isolate_allocation_mode() {
 void Isolate::set_context(Context context) {
   DCHECK(context.is_null() || context.IsContext());
   thread_local_top()->context_ = context;
+  if (context.is_null() || serializer_enabled_) {
+    thread_local_top()->context_token_ = v8::Context::Token::Empty();
+  } else {
+    i::Object token = context.native_context().context_token();
+    DCHECK(token.IsNullOrUndefined() || token.IsSmi());
+    thread_local_top()->context_token_ =
+        token.IsSmi() ? v8::Context::Token(i::Smi::ToInt(token))
+                      : v8::Context::Token::Empty();
+  }
 }
 
 Handle<NativeContext> Isolate::native_context() {
