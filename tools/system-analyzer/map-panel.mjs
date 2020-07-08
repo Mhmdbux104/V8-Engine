@@ -40,6 +40,26 @@ defineCustomElement('map-panel', (templateText) =>
   get tooltipContentsSelect() {
     return this.$('#tooltipContents');
   }
+  set data(value) {
+    this._data = value;
+    //this.stateChanged();
+  }
+
+  get data() {
+    return this._data;
+  }
+
+  isValid() {
+    return this.data;
+  }
+
+  stateChanged() {
+    if (this.isValid()) {
+      //TODO(zc)
+    } else {
+      //TODO(zc)
+    }
+  }
 
   handleTransitionViewChange(e){
     this.tooltipSelect.style.left = e.pageX + "px";
