@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64fd1aa0_354ccbd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-07-08T01:36:13Z",
+      "side": 1,
+      "message": "Bill, I realized the all_zeros check was wrong, it should be a || instead of \u0026\u0026. So I made the fixes in this same patch as well.",
+      "revId": "af91ab95f112a7665854c6f44f58ef2e848a1639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
