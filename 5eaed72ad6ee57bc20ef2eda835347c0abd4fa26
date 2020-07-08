@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "c5d51c9a_65ad1c05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-07-08T09:31:04Z",
+      "side": 1,
+      "message": "general +1",
+      "revId": "5eaed72ad6ee57bc20ef2eda835347c0abd4fa26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "168ab211_432adda7",
         "filename": "src/zone/zone-fwd.h",
         "patchSetId": 4
@@ -69,6 +86,47 @@
       "revId": "5eaed72ad6ee57bc20ef2eda835347c0abd4fa26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b356283_db6a5999",
+        "filename": "src/zone/zone-fwd.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-07-08T09:31:04Z",
+      "side": 1,
+      "message": "+1 to globals.h, -fwd.h isn\u0027t a common pattern and I don\u0027t think people will use it. If you\u0027re planning to use it for more than just this, maybe we should go down the zone/zone-inl path?",
+      "parentUuid": "955feb65_906b064b",
+      "revId": "5eaed72ad6ee57bc20ef2eda835347c0abd4fa26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "976c0188_bf3004da",
+        "filename": "src/zone/zone-scoped-list.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-07-08T09:31:04Z",
+      "side": 1,
+      "message": "nit: this isn\u0027t a ZoneScopedList, but just a ScopedList",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 35
+      },
+      "revId": "5eaed72ad6ee57bc20ef2eda835347c0abd4fa26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
