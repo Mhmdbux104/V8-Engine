@@ -131,11 +131,13 @@ try:
 except NameError:  # Python 3
   basestring = str
 
-SUPPORTED_ARCHS = ['arm',
+SUPPORTED_ARCHS = ['android_arm',
+                   'arm',
                    'ia32',
                    'mips',
                    'mipsel',
                    'x64',
+                   'android_arm64',
                    'arm64']
 
 GENERIC_RESULTS_RE = re.compile(r'^RESULT ([^:]+): ([^=]+)= ([^ ]+) ([^ ]*)$')
