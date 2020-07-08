@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84ed4b1b_41cc9ca6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-07-08T21:05:08Z",
+      "side": 1,
+      "message": "Hello,\n\nI believe I\u0027ve found the cause of the regressions that my previous change introduced. I haven\u0027t yet tested every case, but this fixes all of the regressions that I\u0027ve tested thus far. I\u0027d appreciate your feedback. Thanks!",
+      "revId": "2b7450ded50ac898af06dbc279a61e153ff3c8f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
