@@ -37,6 +37,23 @@
     },
     {
       "key": {
+        "uuid": "d14b38b2_c9e81681",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 56
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-07-08T22:29:56Z",
+      "side": 1,
+      "message": "lgtm!\n\nNot for this CL, but as a followup: it\u0027d be nice to have an intrusive linked list abstraction that\u0027s both used for the per-Isolate to-resolve list and the wait list.",
+      "revId": "2632fb1a4092f27d799d103a610c512dc0aa9695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7b60b3c_fec5bd90",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 56
