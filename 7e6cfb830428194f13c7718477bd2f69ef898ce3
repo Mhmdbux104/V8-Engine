@@ -16,6 +16,24 @@
       "revId": "7e6cfb830428194f13c7718477bd2f69ef898ce3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1886b8f_afefe550",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-08T14:05:05Z",
+      "side": 1,
+      "message": "Note that this only fixes the immediate issue, so it might not be complete. I am still trying to figure out how to make this more robust.\nThis fix should be easy to backmerge though, and it at least fixes this one issue.",
+      "parentUuid": "af0583c2_f18acb8e",
+      "revId": "7e6cfb830428194f13c7718477bd2f69ef898ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
