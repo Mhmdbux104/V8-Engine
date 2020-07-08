@@ -13,9 +13,11 @@ found in the LICENSE file. -->
   <!-- <script type="module" src="index.js"></script> -->
   <script src="helper.js"></script>
   <script type="module" src="log-file-reader.mjs"></script>
+  <script type="module" src="stats-panel.mjs"></script>
   <script type="module" src="map-panel.mjs"></script>
   <script type="module" src="timeline-panel.mjs"></script>
   <script type="module" src="ic-panel.mjs"></script>
+
   <script src="../splaytree.js"></script>
   <script src="../codemap.js"></script>
   <script src="../csvparser.js"></script>
@@ -176,7 +178,10 @@ let stateGlobal = Object.create(null);
 // call when a new file uploaded
 function globalDataUpload(e) {
   stateGlobal.timeline = e.detail;
+  stateGlobal.data = true;
   if(!e.detail) return;
+  // custom panels
+  $('#container').style.display = 'block';
   // instantiate the app logic
   stateGlobal.fileData = e.detail;
   stateGlobal.state = new State('#map-panel', '#stats', '#timeline-panel');
@@ -200,12 +205,12 @@ function globalSearchBarEvent(e) {
       <log-file-reader id="log-file-reader" onchange="globalDataUpload(event)"></log-file-reader>
       <br></br>
     </section>
-    <div class="stats-panel">
+    <div id="container" style="display: none;">
       <section id="stats"><h2>Stats</h2></section>
+      <timeline-panel id="timeline-panel"></timeline-panel>
+      <map-panel id="map-panel" onclick="globalSearchBarEvent(event)"></map-panel>
+      <ic-panel id="ic-panel"></ic-panel>
     </div>
-    <timeline-panel id="timeline-panel"></timeline-panel>
-    <map-panel id="map-panel" onclick="globalSearchBarEvent(event)"></map-panel>
-    <ic-panel id="ic-panel"></ic-panel>
   </div>
 
   <div id="instructions">
