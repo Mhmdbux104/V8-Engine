@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c90841a_214a78f2",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-07-08T19:03:23Z",
+      "side": 1,
+      "message": "is static_cast needed here? Below it seems not.",
+      "range": {
+        "startLine": 408,
+        "startChar": 0,
+        "endLine": 408,
+        "endChar": 66
+      },
+      "revId": "6d07c2f94690a5f2cf85a4aa9052bbc208cb1d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
