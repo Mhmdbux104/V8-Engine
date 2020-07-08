@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc9f0718_d00f0618",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-08T04:57:30Z",
+      "side": 1,
+      "message": "compiler/ regexp/ lgtm",
+      "revId": "5eaed72ad6ee57bc20ef2eda835347c0abd4fa26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "168ab211_432adda7",
+        "filename": "src/zone/zone-fwd.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-08T04:57:30Z",
+      "side": 1,
+      "message": "Why not put this in globals.h or something?",
+      "revId": "5eaed72ad6ee57bc20ef2eda835347c0abd4fa26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
