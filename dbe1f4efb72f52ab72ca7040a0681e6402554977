@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "169e13fc_10fbea4d",
+        "filename": "tools/system-analyzer/ic-panel-template.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-08T10:22:09Z",
+      "side": 0,
+      "message": "Can you undo all the changes in this file. They\u0027re not needed for this CL",
+      "revId": "dbe1f4efb72f52ab72ca7040a0681e6402554977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4816264a_929f7f0c",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-08T10:22:09Z",
+      "side": 0,
+      "message": "Can you add the stats panel in a separate CL please.",
+      "revId": "dbe1f4efb72f52ab72ca7040a0681e6402554977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

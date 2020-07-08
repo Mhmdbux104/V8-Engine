@@ -1,0 +1,214 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf969457_b73b85ad",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-08T10:22:09Z",
+      "side": 1,
+      "message": "Please revert the changes in this file. It is not needed for this CL.",
+      "revId": "ddf2a80dd9d349f690d0c54a42a0807495070d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "747b11d3_cd20aa84",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-08T10:22:09Z",
+      "side": 1,
+      "message": "please move everything except the container-related code to a separate CL.",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 81
+      },
+      "revId": "ddf2a80dd9d349f690d0c54a42a0807495070d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23fbb310_61b0ee72",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-08T10:22:09Z",
+      "side": 1,
+      "message": "stats-panel related \u003d\u003e separate CL",
+      "revId": "ddf2a80dd9d349f690d0c54a42a0807495070d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f57087f_28008a48",
+        "filename": "tools/system-analyzer/log-file-reader-template.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-08T10:22:09Z",
+      "side": 1,
+      "message": "unrelated change, please revert.",
+      "revId": "ddf2a80dd9d349f690d0c54a42a0807495070d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb307ca3_7ebdcd7b",
+        "filename": "tools/system-analyzer/log-file-reader.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-08T10:22:09Z",
+      "side": 1,
+      "message": "please undo, and make a separate cleanup CL",
+      "revId": "ddf2a80dd9d349f690d0c54a42a0807495070d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2019d15_25f08581",
+        "filename": "tools/system-analyzer/map-model.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-08T10:22:09Z",
+      "side": 1,
+      "message": "unrelated change, please revert.",
+      "revId": "ddf2a80dd9d349f690d0c54a42a0807495070d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f412af9_abab9c87",
+        "filename": "tools/system-analyzer/map-panel-template.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-08T10:22:09Z",
+      "side": 1,
+      "message": "please revert all changes in this file.",
+      "revId": "ddf2a80dd9d349f690d0c54a42a0807495070d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3993f500_060a5c6c",
+        "filename": "tools/system-analyzer/map-panel.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-08T10:22:09Z",
+      "side": 1,
+      "message": "please move to separate CL",
+      "revId": "ddf2a80dd9d349f690d0c54a42a0807495070d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f635b74e_10cad51e",
+        "filename": "tools/system-analyzer/stats-panel-template.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-08T10:22:09Z",
+      "side": 1,
+      "message": "separate CL for stats-changes please.",
+      "revId": "ddf2a80dd9d349f690d0c54a42a0807495070d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88c0f213_555402a7",
+        "filename": "tools/system-analyzer/stats-panel.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-08T10:22:09Z",
+      "side": 1,
+      "message": "separate CL for stats-changes please.",
+      "revId": "ddf2a80dd9d349f690d0c54a42a0807495070d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c1ac1ae_95952bf7",
+        "filename": "tools/system-analyzer/timeline-panel-template.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-08T10:22:09Z",
+      "side": 1,
+      "message": "please revert changes in this file.",
+      "revId": "ddf2a80dd9d349f690d0c54a42a0807495070d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8429dd88_645b9c4d",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-08T10:22:09Z",
+      "side": 1,
+      "message": "please revert this file, not needed for this CL.",
+      "revId": "ddf2a80dd9d349f690d0c54a42a0807495070d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
