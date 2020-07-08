@@ -529,11 +529,11 @@ bool PagedSpace::RefillLinearAllocationAreaFromFreeList(
   // if it is big enough.
   FreeLinearAllocationArea();
 
-  if (!is_local_space()) {
-    heap()->StartIncrementalMarkingIfAllocationLimitIsReached(
-        heap()->GCFlagsForIncrementalMarking(),
-        kGCCallbackScheduleIdleGarbageCollection);
-  }
+  // if (!is_local_space()) {
+  //   heap()->StartIncrementalMarkingIfAllocationLimitIsReached(
+  //       heap()->GCFlagsForIncrementalMarking(),
+  //       kGCCallbackScheduleIdleGarbageCollection);
+  // }
 
   size_t new_node_size = 0;
   FreeSpace new_node =
@@ -1018,6 +1018,10 @@ AllocationResult PagedSpace::AllocateRawSlow(int size_in_bytes,
   size_t bytes_since_last =
       top_on_previous_step_ ? top() - top_on_previous_step_ : 0;
   DCHECK_IMPLIES(!SupportsInlineAllocation(), bytes_since_last == 0);
+
+  heap()->StartIncrementalMarkingIfAllocationLimitIsReached(
+      heap()->GCFlagsForIncrementalMarking(),
+      kGCCallbackScheduleIdleGarbageCollection);
 
 #ifdef V8_HOST_ARCH_32_BIT
   AllocationResult result =
