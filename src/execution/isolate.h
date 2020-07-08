@@ -1451,6 +1451,11 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // annotate the builtin blob with debugging information.
   void PrepareBuiltinSourcePositionMap();
 
+  // We need to retrieve those offsets to store the corresponding labels.
+  void PrepareConstructStubDeoptOffsets();
+
+  void PrepareArgumentsAdaptorDeoptOffset();
+
 #if defined(V8_OS_WIN64)
   void SetBuiltinUnwindData(
       int builtin_index,
