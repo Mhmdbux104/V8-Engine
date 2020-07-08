@@ -51,6 +51,24 @@
       "revId": "5eaed72ad6ee57bc20ef2eda835347c0abd4fa26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "955feb65_906b064b",
+        "filename": "src/zone/zone-fwd.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-08T08:20:30Z",
+      "side": 1,
+      "message": "IMO if it\u0027s only forward-declarations it doesn\u0027t hurt in globals.h and you don\u0027t have to remember a (very uncommon in V8) -fwd.h header. People are bound to forget about it and just repeat the forwards decls themselves, no? As you like.",
+      "parentUuid": "8edfb057_081a0035",
+      "revId": "5eaed72ad6ee57bc20ef2eda835347c0abd4fa26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
