@@ -121,6 +121,24 @@
       "revId": "112d90d41c247145e87b278e6e88c6554b66e1b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aab83c5_0e8fd570",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 52
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-07-08T19:31:50Z",
+      "side": 1,
+      "message": "I was wrong. I thought you could check node-\u003ewaiting_ but the node is already freed.",
+      "parentUuid": "ef90e971_89144393",
+      "revId": "112d90d41c247145e87b278e6e88c6554b66e1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
