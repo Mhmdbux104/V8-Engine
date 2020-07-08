@@ -27,6 +27,13 @@ void EmbeddedFileWriter::WriteBuiltin(PlatformEmbeddedFileWriterBase* w,
                 i::Builtins::name(builtin_id));
   }
 
+  // Those builtins have entry points located in the middle of them, we need to
+  // store their addresses since they are part of the list of allowed addresses
+  // in the deoptimizer.
+  std::string construct_stub_builtin = "JSConstructStubGeneric";
+  std::string arguments_adaptor_builtin = "ArgumentsAdaptorTrampoline";
+  std::string builtin_name(i::Builtins::name(builtin_id));
+
   // Labels created here will show up in backtraces. We check in
   // Isolate::SetEmbeddedBlob that the blob layout remains unchanged, i.e.
   // that labels do not insert bytes into the middle of the blob byte
@@ -63,7 +70,31 @@ void EmbeddedFileWriter::WriteBuiltin(PlatformEmbeddedFileWriterBase* w,
           positions.done() ? size : positions.code_offset());
     }
     CHECK_GE(next_offset, i);
-    WriteBinaryContentsAsInlineAssembly(w, data + i, next_offset - i);
+    // Emit the labels in the generated assembly
+    if ((builtin_name == construct_stub_builtin) && (i == 0) &&
+        (next_offset == size)) {
+      WriteBinaryContentsAsInlineAssembly(w, data,
+                                          construct_stub_create_deopt_offset_);
+      w->DeclareLabel("construct_stub_create_deopt_addr");
+      WriteBinaryContentsAsInlineAssembly(
+          w, data + construct_stub_create_deopt_offset_,
+          construct_stub_invoke_deopt_offset_ -
+              construct_stub_create_deopt_offset_);
+      w->DeclareLabel("construct_stub_invoke_deopt_addr");
+      WriteBinaryContentsAsInlineAssembly(
+          w, data + construct_stub_invoke_deopt_offset_,
+          next_offset - construct_stub_invoke_deopt_offset_);
+    } else if ((builtin_name == arguments_adaptor_builtin) && (i == 0) &&
+               (next_offset == size)) {
+      WriteBinaryContentsAsInlineAssembly(w, data,
+                                          arguments_adaptor_deopt_offset_);
+      w->DeclareLabel("arguments_adaptor_deopt_addr");
+      WriteBinaryContentsAsInlineAssembly(
+          w, data + arguments_adaptor_deopt_offset_,
+          next_offset - arguments_adaptor_deopt_offset_);
+    } else {
+      WriteBinaryContentsAsInlineAssembly(w, data + i, next_offset - i);
+    }
     i = next_offset;
   }
 
@@ -213,6 +244,16 @@ void EmbeddedFileWriter::PrepareBuiltinSourcePositionMap(Builtins* builtins) {
         code.SourcePositionTable().GetDataEndAddress());
     source_positions_[i] = data;
   }
+}
+
+void EmbeddedFileWriter::PrepareConstructStubDeoptOffsets(int create_offset,
+                                                          int invoke_offset) {
+  construct_stub_create_deopt_offset_ = create_offset;
+  construct_stub_invoke_deopt_offset_ = invoke_offset;
+}
+
+void EmbeddedFileWriter::PrepareArgumentsAdaptorDeoptOffset(int offset) {
+  arguments_adaptor_deopt_offset_ = offset;
 }
 
 }  // namespace internal

@@ -482,6 +482,17 @@ class Deoptimizer : public Malloced {
   // refer to that code.
   static void DeoptimizeMarkedCode(Isolate* isolate);
 
+  // Check the given address against a list of allowed addresses, to prevent a
+  // potential attacker from using the frame creation process in the
+  // deoptimizer, in particular the signing process, to gain control over the
+  // program.
+  // When building mksnapshot, do nothing.
+  static bool IsValidReturnAddress(Address address);
+
+  // When CFI is enabled, sign {pc} using {sp} and return the signed value.
+  // When CFI is not enabled, return {pc} unmodified.
+  V8_INLINE static Address SignAndCheckPC(Address pc, Address sp);
+
   ~Deoptimizer();
 
   void MaterializeHeapObjects();
@@ -1028,5 +1039,18 @@ class DeoptimizedFrameInfo : public Malloced {
 
 }  // namespace internal
 }  // namespace v8
+
+#ifdef V8_ENABLE_CONTROL_FLOW_INTEGRITY
+
+#ifndef V8_TARGET_ARCH_ARM64
+#error "V8_ENABLE_CONTROL_FLOW_INTEGRITY should imply V8_TARGET_ARCH_ARM64"
+#endif
+#include "src/deoptimizer/arm64/deoptimizer-pointer-auth.h"
+
+#else
+
+#include "src/deoptimizer/deoptimizer-pointer-auth-dummy.h"
+
+#endif
 
 #endif  // V8_DEOPTIMIZER_DEOPTIMIZER_H_

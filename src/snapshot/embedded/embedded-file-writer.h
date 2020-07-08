@@ -36,6 +36,13 @@ class EmbeddedFileWriterInterface {
   // compiled builtin Code objects with trampolines.
   virtual void PrepareBuiltinSourcePositionMap(Builtins* builtins) = 0;
 
+  // These methods will be called by the isolate to store the offsets in
+  // EmbeddedFileWriter.
+  virtual void PrepareConstructStubDeoptOffsets(int create_offset,
+                                                int invoke_offset) = 0;
+
+  virtual void PrepareArgumentsAdaptorDeoptOffset(int offset) = 0;
+
 #if defined(V8_OS_WIN64)
   virtual void SetBuiltinUnwindData(
       int builtin_index,
@@ -59,6 +66,9 @@ class EmbeddedFileWriter : public EmbeddedFileWriterInterface {
   int GetExternallyCompiledFilenameCount() const override;
 
   void PrepareBuiltinSourcePositionMap(Builtins* builtins) override;
+  void PrepareConstructStubDeoptOffsets(int create_offset,
+                                        int invoke_offset) override;
+  void PrepareArgumentsAdaptorDeoptOffset(int offset) override;
 
 #if defined(V8_OS_WIN64)
   void SetBuiltinUnwindData(
@@ -216,6 +226,12 @@ class EmbeddedFileWriter : public EmbeddedFileWriterInterface {
   // e.g. V8_OS_* and V8_TARGET_ARCH_* defines.
   const char* target_arch_ = nullptr;
   const char* target_os_ = nullptr;
+
+  // Offsets to builtins entry points for the deoptimizer (needed to store the
+  // corresponding addresses).
+  uint32_t construct_stub_create_deopt_offset_ = 0;
+  uint32_t construct_stub_invoke_deopt_offset_ = 0;
+  uint32_t arguments_adaptor_deopt_offset_ = 0;
 };
 
 }  // namespace internal

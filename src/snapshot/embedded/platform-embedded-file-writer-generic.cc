@@ -50,7 +50,6 @@ void PlatformEmbeddedFileWriterGeneric::SectionRoData() {
 
 void PlatformEmbeddedFileWriterGeneric::DeclareUint32(const char* name,
                                                       uint32_t value) {
-  DeclareSymbolGlobal(name);
   DeclareLabel(name);
   IndentedDataDirective(kLong);
   fprintf(fp_, "%d", value);
@@ -59,7 +58,6 @@ void PlatformEmbeddedFileWriterGeneric::DeclareUint32(const char* name,
 
 void PlatformEmbeddedFileWriterGeneric::DeclarePointerToSymbol(
     const char* name, const char* target) {
-  DeclareSymbolGlobal(name);
   DeclareLabel(name);
   fprintf(fp_, "  %s %s%s\n", DirectiveAsString(PointerSizeDirective()),
           SYMBOL_PREFIX, target);
@@ -86,6 +84,7 @@ void PlatformEmbeddedFileWriterGeneric::Comment(const char* string) {
 }
 
 void PlatformEmbeddedFileWriterGeneric::DeclareLabel(const char* name) {
+  DeclareSymbolGlobal(name);
   fprintf(fp_, "%s%s:\n", SYMBOL_PREFIX, name);
 }
 
@@ -99,6 +98,9 @@ void PlatformEmbeddedFileWriterGeneric::DeclareFunctionBegin(const char* name,
                                                              uint32_t size) {
   DeclareLabel(name);
 
+  // These symbol are not visible outside of the final binary, this allows for
+  // reduced binary size, and less work for the dynamic linker.
+  fprintf(fp_, ".hidden %s\n", name);
   if (target_arch_ == EmbeddedTargetArch::kArm ||
       target_arch_ == EmbeddedTargetArch::kArm64) {
     // ELF format binaries on ARM use ".type <function name>, %function"
