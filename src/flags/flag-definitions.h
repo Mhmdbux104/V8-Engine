@@ -886,6 +886,9 @@ DEFINE_BOOL(trace_idle_notification, false,
             "print one trace line following each idle notification")
 DEFINE_BOOL(trace_idle_notification_verbose, false,
             "prints the heap state used by the idle notification")
+DEFINE_BOOL(harness, false, "enable gc harness")
+DEFINE_STRING(harness_lib, "",
+              "specify the dynamically-loaded gc harness library")
 DEFINE_BOOL(trace_gc_verbose, false,
             "print more details following each garbage collection")
 DEFINE_IMPLICATION(trace_gc_verbose, trace_gc)
