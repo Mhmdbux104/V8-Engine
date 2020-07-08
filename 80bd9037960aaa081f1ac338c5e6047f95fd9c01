@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9480ace_45a81a80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-08T11:33:29Z",
+      "side": 1,
+      "message": "Stats panels moved to a different CL, comments addressed thanks 😄",
+      "revId": "80bd9037960aaa081f1ac338c5e6047f95fd9c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
