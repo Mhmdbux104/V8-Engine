@@ -136,6 +136,7 @@ TEST(ExternalString_ExternalBackingStoreSizeIncreasesAfterExternalization) {
   Heap* heap = reinterpret_cast<Isolate*>(isolate)->heap();
   ExternalBackingStoreType type = ExternalBackingStoreType::kExternalString;
   size_t old_backing_store_before = 0, new_backing_store_before = 0;
+  FLAG_incremental_marking = false;
 
   {
     v8::HandleScope handle_scope(isolate);
