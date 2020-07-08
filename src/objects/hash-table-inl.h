@@ -132,29 +132,27 @@ Handle<Map> EphemeronHashTableShape::GetMap(ReadOnlyRoots roots) {
 }
 
 template <typename Derived, typename Shape>
-InternalIndex HashTable<Derived, Shape>::FindEntry(Isolate* isolate, Key key) {
-  return FindEntry(ReadOnlyRoots(isolate), key);
-}
-
-template <typename Derived, typename Shape>
-InternalIndex HashTable<Derived, Shape>::FindEntry(ReadOnlyRoots roots,
+template <typename LocalIsolate>
+InternalIndex HashTable<Derived, Shape>::FindEntry(LocalIsolate* isolate,
                                                    Key key) {
-  return FindEntry(roots, key, Shape::Hash(roots, key));
+  return FindEntry(isolate, key, Shape::Hash(ReadOnlyRoots(isolate), key));
 }
 
 // Find entry for key otherwise return kNotFound.
 template <typename Derived, typename Shape>
-InternalIndex HashTable<Derived, Shape>::FindEntry(ReadOnlyRoots roots, Key key,
-                                                   int32_t hash) {
+template <typename LocalIsolate>
+InternalIndex HashTable<Derived, Shape>::FindEntry(LocalIsolate* isolate,
+                                                   Key key, int32_t hash) {
   uint32_t capacity = Capacity();
   InternalIndex entry = FirstProbe(hash, capacity);
   uint32_t count = 1;
   // EnsureCapacity will guarantee the hash table is never full.
+  ReadOnlyRoots roots(isolate);
   Object undefined = roots.undefined_value();
   Object the_hole = roots.the_hole_value();
   USE(the_hole);
   while (true) {
-    Object element = KeyAt(entry);
+    Object element = KeyAt(isolate, entry);
     // Empty entry. Uses raw unchecked accessors because it is called by the
     // string table during bootstrapping.
     if (element == undefined) break;
@@ -176,8 +174,8 @@ bool HashTable<Derived, Shape>::ToKey(ReadOnlyRoots roots, InternalIndex entry,
 }
 
 template <typename Derived, typename Shape>
-bool HashTable<Derived, Shape>::ToKey(Isolate* isolate, InternalIndex entry,
-                                      Object* out_k) {
+bool HashTable<Derived, Shape>::ToKey(const Isolate* isolate,
+                                      InternalIndex entry, Object* out_k) {
   Object k = KeyAt(isolate, entry);
   if (!IsKey(GetReadOnlyRoots(isolate), k)) return false;
   *out_k = Shape::Unwrap(k);
@@ -191,9 +189,11 @@ Object HashTable<Derived, Shape>::KeyAt(InternalIndex entry) {
 }
 
 template <typename Derived, typename Shape>
-Object HashTable<Derived, Shape>::KeyAt(const Isolate* isolate,
+template <typename LocalIsolate>
+Object HashTable<Derived, Shape>::KeyAt(const LocalIsolate* isolate,
                                         InternalIndex entry) {
-  return get(isolate, EntryToIndex(entry) + kEntryKeyIndex);
+  return get(GetIsolateForPtrCompr(isolate),
+             EntryToIndex(entry) + kEntryKeyIndex);
 }
 
 template <typename Derived, typename Shape>
@@ -230,13 +230,13 @@ bool BaseShape<KeyT>::IsLive(ReadOnlyRoots roots, Object k) {
 }
 
 bool ObjectHashSet::Has(Isolate* isolate, Handle<Object> key, int32_t hash) {
-  return FindEntry(ReadOnlyRoots(isolate), key, hash).is_found();
+  return FindEntry(isolate, key, hash).is_found();
 }
 
 bool ObjectHashSet::Has(Isolate* isolate, Handle<Object> key) {
   Object hash = key->GetHash();
   if (!hash.IsSmi()) return false;
-  return FindEntry(ReadOnlyRoots(isolate), key, Smi::ToInt(hash)).is_found();
+  return FindEntry(isolate, key, Smi::ToInt(hash)).is_found();
 }
 
 bool ObjectHashTableShape::IsMatch(Handle<Object> key, Object other) {

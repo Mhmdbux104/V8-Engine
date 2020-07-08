@@ -690,7 +690,7 @@ ReadOnlyRoots HeapObject::GetReadOnlyRoots() const {
 ReadOnlyRoots HeapObject::GetReadOnlyRoots(const Isolate* isolate) const {
 #ifdef V8_COMPRESS_POINTERS
   DCHECK_NOT_NULL(isolate);
-  return ReadOnlyRoots(const_cast<Isolate*>(isolate));
+  return ReadOnlyRoots(isolate);
 #else
   return GetReadOnlyRoots();
 #endif
