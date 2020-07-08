@@ -487,6 +487,12 @@ class LiftoffCompiler {
         __ LoadCallerFrameSlot(in_reg, -param_loc.AsCallerFrameSlot(),
                                lowered_type);
       }
+      if (pair_idx == 1 && in_reg.gp().code() < reg.gp().code()) {
+        LiftoffAssembler::ParallelRegisterMoveTuple reg_moves[]{
+            {in_reg, reg, kWasmI32}, {reg, in_reg, kWasmI32}};
+        __ ParallelRegisterMove(ArrayVector(reg_moves));
+        std::swap(reg, in_reg);
+      }
       reg = pair_idx == 0 ? in_reg
                           : LiftoffRegister::ForPair(reg.gp(), in_reg.gp());
       pinned.set(reg);

@@ -205,7 +205,7 @@ class LiftoffRegister {
 
   static LiftoffRegister ForPair(Register low, Register high) {
     DCHECK(kNeedI64RegPair);
-    DCHECK_NE(low, high);
+    DCHECK_LT(low.code(), high.code());
     storage_t combined_code = low.code() | high.code() << kBitsPerGpRegCode |
                               1 << (2 * kBitsPerGpRegCode);
     return LiftoffRegister(combined_code);
