@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "25bd4ae5_8e88d7a1",
+        "filename": "src/zone/zone-fwd.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-08T09:51:37Z",
+      "side": 1,
+      "message": "How about leaving it for now, until everything is landed and then get back to this topic to reasses the decision?\n\nThe main reason I\u0027m adding this header is that trivial forward declarations like\n  class Foo;\ndoesn\u0027t work is Foo will actually be defined as\n  using Foo \u003d Blah\u003cGoo\u003e;\nAnd especially, when Foo is going to be defined differently depending on #ifdefs.\n\nI\u0027m preparing for zone pointer compression and there will be a bunch of such \"Foos\" (FullZonePtr, CompressedZonePtr, ZonePtr and XxxZonePtr-dependent container types). \n\nI see the globals.h as a place for really global things like Address, Tagged_t and so on. ZonePtr-related stuff seems too specific to be in globals.h.",
+      "parentUuid": "5b356283_db6a5999",
+      "revId": "5eaed72ad6ee57bc20ef2eda835347c0abd4fa26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "976c0188_bf3004da",
         "filename": "src/zone/zone-scoped-list.h",
         "patchSetId": 4
@@ -127,6 +145,30 @@
       "revId": "5eaed72ad6ee57bc20ef2eda835347c0abd4fa26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9426983d_cbc687c1",
+        "filename": "src/zone/zone-scoped-list.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-08T09:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "976c0188_bf3004da",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 35
+      },
+      "revId": "5eaed72ad6ee57bc20ef2eda835347c0abd4fa26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
