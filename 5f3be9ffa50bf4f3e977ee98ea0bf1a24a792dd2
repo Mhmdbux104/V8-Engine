@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90b095af_62cf3a94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-08T12:51:02Z",
+      "side": 1,
+      "message": "Thanks for the review. I closed all the issues, except one where I took a different approach than you suggested.",
+      "revId": "5f3be9ffa50bf4f3e977ee98ea0bf1a24a792dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

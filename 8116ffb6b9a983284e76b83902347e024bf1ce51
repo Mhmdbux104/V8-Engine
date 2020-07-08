@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0758add6_ce9a5378",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-08T12:51:02Z",
+      "side": 1,
+      "message": "These are reasonable requests, I will.",
+      "parentUuid": "853c7c88_ca1830e8",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94431828_f96891f8",
         "filename": "src/asmjs/asm-parser.cc",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3916d478_32470377",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-08T12:51:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94431828_f96891f8",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "aa27296c_af5b3eb7",
+        "filename": "src/asmjs/asm-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-08T12:51:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cd78459_54a15c47",
+      "range": {
+        "startLine": 257,
+        "startChar": 46,
+        "endLine": 257,
+        "endChar": 78
+      },
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04efa9a6_0f14acc5",
         "filename": "src/asmjs/asm-parser.h",
         "patchSetId": 7
@@ -73,6 +133,24 @@
       "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f7ce491_c84b7640",
+        "filename": "src/asmjs/asm-parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-08T12:51:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04efa9a6_0f14acc5",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "d60720d0_129ee2b0",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-08T12:51:02Z",
+      "side": 1,
+      "message": "It is actually also used in the loop condition.",
+      "parentUuid": "2f86298b_f8563243",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e74839d6_580c9426",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 7
@@ -107,6 +203,24 @@
       "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "404eebdf_61a9eec9",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1658,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-08T12:51:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e74839d6_580c9426",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -133,6 +247,30 @@
     },
     {
       "key": {
+        "uuid": "845dac29_54544f1c",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1660,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-08T12:51:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "209de29c_62ece920",
+      "range": {
+        "startLine": 1660,
+        "startChar": 54,
+        "endLine": 1660,
+        "endChar": 73
+      },
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03a88cd4_deed1d28",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 7
@@ -147,6 +285,24 @@
       "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9a2000c_284d9f82",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1699,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-08T12:51:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03a88cd4_deed1d28",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -167,6 +323,24 @@
     },
     {
       "key": {
+        "uuid": "157388f0_827a4dec",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-08T12:51:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55dbac89_3f366b6c",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a72429ed_dc920a3f",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 7
@@ -181,6 +355,24 @@
       "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdc0c3a9_360ac353",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1706,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-08T12:51:02Z",
+      "side": 1,
+      "message": "Good point, this is also functionally correct because it will reveal if we overran the code buffer a couple of lines later.",
+      "parentUuid": "a72429ed_dc920a3f",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -201,6 +393,24 @@
     },
     {
       "key": {
+        "uuid": "dbe79fb0_c667a5d6",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-08T12:51:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20dac1d4_5a614fd3",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b376b21c_011b5c9f",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 7
@@ -215,6 +425,24 @@
       "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfe7aaf4_dfb00bf4",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1714,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-08T12:51:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b376b21c_011b5c9f",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -235,6 +463,24 @@
     },
     {
       "key": {
+        "uuid": "e868fb62_e84f8802",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-08T12:51:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5042ce87_6b2d5dd2",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1376c4e2_f4b4be8c",
         "filename": "src/wasm/wasm-module-builder.h",
         "patchSetId": 7
@@ -249,6 +495,24 @@
       "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4eafc54_f0f3fd3f",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-08T12:51:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1376c4e2_f4b4be8c",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -269,6 +533,24 @@
     },
     {
       "key": {
+        "uuid": "a664cb3a_4a1b5d77",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-08T12:51:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8969481_ea3559b3",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "209ff9b9_4079e60c",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 7
@@ -286,6 +568,24 @@
     },
     {
       "key": {
+        "uuid": "ea1378ef_8f473bb9",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-08T12:51:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "209ff9b9_4079e60c",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f4e4b6b_e549a208",
         "filename": "src/wasm/wasm-opcodes.h",
         "patchSetId": 7
@@ -297,6 +597,24 @@
       "writtenOn": "2020-07-07T16:09:32Z",
       "side": 1,
       "message": "Struct are not allowed to have private fields (https://google.github.io/styleguide/cppguide.html#Structs_vs._Classes).\nThis struct still looks simple enough to keep it a struct and make the fields public.",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edd57935_b448277b",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-08T12:51:02Z",
+      "side": 1,
+      "message": "I think I will turn it into a class instead. The idea is those fields should be \u0027const\u0027, but I cannot do that due to having to set the union fields during initialization.",
+      "parentUuid": "0f4e4b6b_e549a208",
       "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
