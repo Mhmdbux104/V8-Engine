@@ -50,6 +50,23 @@
       "revId": "b3cc02589d1526b3b6bfa1e8844de9a9cd07d0ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e44228c9_4cbeb090",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-07-08T14:35:37Z",
+      "side": 1,
+      "message": "I notice you saying that \"adding one more field is fine\", have you measured the memory impact? I have vague memories of being asked not to do this a few years ago because of memory concerns; in particular, Scopes have a VariableMap (which is a ZoneHashMap), and I recall Scopes being a large memory contributor in your traces.",
+      "revId": "b3cc02589d1526b3b6bfa1e8844de9a9cd07d0ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
