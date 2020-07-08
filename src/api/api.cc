@@ -5951,6 +5951,7 @@ Local<Context> NewContext(
     if (isolate->has_pending_exception()) isolate->clear_pending_exception();
     return Local<Context>();
   }
+  isolate->RegisterContextToken(env);
   return Utils::ToLocal(scope.CloseAndEscape(env));
 }
 
@@ -6108,6 +6109,12 @@ void Context::SetContinuationPreservedEmbedderData(Local<Value> data) {
     data = v8::Undefined(reinterpret_cast<v8::Isolate*>(isolate));
   context->native_context().set_continuation_preserved_embedder_data(
       *i::Handle<i::HeapObject>::cast(Utils::OpenHandle(*data)));
+}
+
+MaybeLocal<Context> Context::GetByToken(Isolate* isolate,
+                                        Context::Token token) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  return i_isolate->GetContextFromToken(token);
 }
 
 namespace {
@@ -8300,6 +8307,12 @@ void Isolate::Dispose() {
                        "Disposing the isolate that is entered by a thread.")) {
     return;
   }
+  if (isolate->main_thread_metrics_recorder()) {
+    isolate->main_thread_metrics_recorder()->NotifyIsolateDisposal();
+  }
+  if (isolate->thread_safe_metrics_recorder()) {
+    isolate->thread_safe_metrics_recorder()->NotifyIsolateDisposal();
+  }
   i::Isolate::Delete(isolate);
 }
 
@@ -8742,6 +8755,13 @@ void Isolate::SetAddHistogramSampleFunction(
   reinterpret_cast<i::Isolate*>(this)
       ->counters()
       ->SetAddHistogramSampleFunction(callback);
+}
+
+void Isolate::SetMetricsRecorders(
+    const std::shared_ptr<metrics::Recorder>& main_thread_recorder,
+    const std::shared_ptr<metrics::Recorder>& thread_safe_recorder) {
+  reinterpret_cast<i::Isolate*>(this)->SetMetricsRecorders(
+      main_thread_recorder, thread_safe_recorder);
 }
 
 void Isolate::SetAddCrashKeyCallback(AddCrashKeyCallback callback) {

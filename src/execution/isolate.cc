@@ -14,6 +14,7 @@
 #include <unordered_map>
 #include <utility>
 
+#include "include/v8-platform.h"
 #include "src/api/api-inl.h"
 #include "src/ast/ast-value-factory.h"
 #include "src/ast/scopes.h"
@@ -179,6 +180,45 @@ void SetStickyEmbeddedBlob(const uint8_t* blob, uint32_t blob_size) {
   sticky_embedded_blob_ = blob;
   sticky_embedded_blob_size_ = blob_size;
 }
+
+class ThreadSafeMetricsRecorder : public metrics::Recorder {
+ private:
+  template <typename T>
+  class DelayedRecord : public v8::Task {
+   public:
+    DelayedRecord(const T& event, Isolate* isolate, v8::Context::Token token)
+        : event_(event),
+          recorder_(isolate->main_thread_metrics_recorder()),
+          token_(token) {}
+    void Run() override { /*recorder_->Add(event_, token_);*/ }
+
+   private:
+    T event_;
+    std::shared_ptr<metrics::Recorder> recorder_;
+    v8::Context::Token token_;
+  };
+
+  std::atomic<Isolate*> isolate_;
+  std::shared_ptr<v8::TaskRunner> foreground_task_runner_;
+
+ public:
+  explicit ThreadSafeMetricsRecorder(Isolate* isolate)
+      : isolate_(isolate),
+        foreground_task_runner_(
+            V8::GetCurrentPlatform()->GetForegroundTaskRunner(
+                reinterpret_cast<v8::Isolate*>(isolate))) {}
+#define DELAY_EVENT(E)                                                       \
+  void Add(const v8::metrics::E& event, v8::Context::Token token) override { \
+    if (!isolate_) return;                                                   \
+    foreground_task_runner_->PostTask(                                       \
+        std::make_unique<DelayedRecord<v8::metrics::E>>(event, isolate_,     \
+                                                        token));             \
+  }
+  V8_METRICS_EVENTS(DELAY_EVENT)
+#undef FORWARD_ADD_EVENT
+
+  void NotifyIsolateDisposal() override { isolate_ = nullptr; }
+};
 
 }  // namespace
 
@@ -4266,6 +4306,18 @@ void Isolate::CountUsage(v8::Isolate::UseCounterFeature feature) {
   }
 }
 
+void Isolate::SetMetricsRecorders(
+    const std::shared_ptr<metrics::Recorder>& main_thread_recorder,
+    const std::shared_ptr<metrics::Recorder>& thread_safe_recorder) {
+  main_thread_metrics_recorder_ = main_thread_recorder;
+  if (thread_safe_recorder) {
+    thread_safe_metrics_recorder_ = thread_safe_recorder;
+  } else {
+    thread_safe_metrics_recorder_ =
+        std::make_shared<ThreadSafeMetricsRecorder>(this);
+  }
+}
+
 int Isolate::GetNextScriptId() { return heap()->NextScriptId(); }
 
 int Isolate::GetNextStackFrameInfoId() {
@@ -4525,6 +4577,38 @@ void Isolate::AddCodeRange(Address begin, size_t length_in_bytes) {
 
 bool Isolate::RequiresCodeRange() const {
   return kPlatformRequiresCodeRange && !jitless_;
+}
+
+void Isolate::RegisterContextToken(const Handle<Context>& context) {
+  DCHECK(!context->IsNull());
+  if (serializer_enabled_ || (!context->IsNativeContext())) return;
+  DCHECK_LT(last_context_token_, i::Smi::kMaxValue);
+  context->set_context_token(i::Smi::FromIntptr(++last_context_token_));
+  v8::HandleScope handle_scope(reinterpret_cast<v8::Isolate*>(this));
+  auto result = context_token_map_.emplace(
+      std::piecewise_construct, std::forward_as_tuple(last_context_token_),
+      std::forward_as_tuple(reinterpret_cast<v8::Isolate*>(this),
+                            ToApiHandle<v8::Context>(context)));
+  result.first->second.SetWeak(reinterpret_cast<void*>(last_context_token_),
+                               RemoveContextTokenCallback,
+                               v8::WeakCallbackType::kParameter);
+}
+
+MaybeLocal<v8::Context> Isolate::GetContextFromToken(v8::Context::Token token) {
+  auto result = context_token_map_.find(token.token_);
+  if (result == context_token_map_.end() || result->second.IsEmpty())
+    return MaybeLocal<v8::Context>();
+  return result->second.Get(reinterpret_cast<v8::Isolate*>(this));
+}
+
+void Isolate::RemoveContextTokenCallback(
+    const v8::WeakCallbackInfo<void>& data) {
+  Isolate* isolate = reinterpret_cast<Isolate*>(data.GetIsolate());
+  uintptr_t token = reinterpret_cast<uintptr_t>(data.GetParameter());
+  auto iterator = isolate->context_token_map_.find(token);
+  DCHECK_NE(iterator, isolate->context_token_map_.end());
+  iterator->second.Reset();
+  isolate->context_token_map_.erase(iterator);
 }
 
 // |chunk| is either a Page or an executable LargePage.
