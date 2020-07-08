@@ -69,6 +69,24 @@
       "revId": "7e6cfb830428194f13c7718477bd2f69ef898ce3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "145a4caf_179ab685",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-08T15:45:02Z",
+      "side": 1,
+      "message": "+1, removing the constraint sounds more robust.",
+      "parentUuid": "119e3666_506b3eaa",
+      "revId": "7e6cfb830428194f13c7718477bd2f69ef898ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
