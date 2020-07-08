@@ -38,7 +38,9 @@ bool NoReturn(Node* node) {
 
 Node* FindDeadInput(Node* node) {
   for (Node* input : node->inputs()) {
-    if (NoReturn(input)) return input;
+    if (NoReturn(input)) {
+      return input;
+    }
   }
   return nullptr;
 }
