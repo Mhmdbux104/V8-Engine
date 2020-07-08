@@ -16,6 +16,24 @@
       "revId": "9ac51f92a7ca833b2417e3a73eda03667594a5ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83766fb6_5e3ff22e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-08T08:37:16Z",
+      "side": 1,
+      "message": "One more note:\n\n* Since `ArgumentsLength(true // is_rest_length) \u003d\u003d max(0, ArgumentsLength(false) - formal_parameter_count)`, the is_rest_length parameter could be removed and the calculation could be inlined at necessary spots.",
+      "parentUuid": "d1895dd9_cb4eb740",
+      "revId": "9ac51f92a7ca833b2417e3a73eda03667594a5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
