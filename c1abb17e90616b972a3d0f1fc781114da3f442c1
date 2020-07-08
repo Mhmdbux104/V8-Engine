@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16c087e1_ee9ee44a",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-08T12:00:49Z",
+      "side": 1,
+      "message": "please undo these changes.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "c1abb17e90616b972a3d0f1fc781114da3f442c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b9176fb_d2a2e517",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-08T12:00:49Z",
+      "side": 1,
+      "message": "please revert",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 26
+      },
+      "revId": "c1abb17e90616b972a3d0f1fc781114da3f442c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47f3f710_e9be1da3",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-08T12:00:49Z",
+      "side": 1,
+      "message": "this commend is a bit confusing.",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 18
+      },
+      "revId": "c1abb17e90616b972a3d0f1fc781114da3f442c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bf8fc5a_0cd5dd46",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-08T12:00:49Z",
+      "side": 1,
+      "message": "you\u0027ve removed the the stats panel div here, please reintroduce it.",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 47
+      },
+      "revId": "c1abb17e90616b972a3d0f1fc781114da3f442c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9daca29b_f9929108",
+        "filename": "tools/system-analyzer/map-panel.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-08T12:00:49Z",
+      "side": 1,
+      "message": "can you revert this as well?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 3
+      },
+      "revId": "c1abb17e90616b972a3d0f1fc781114da3f442c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
