@@ -34,6 +34,23 @@
       "revId": "7e6cfb830428194f13c7718477bd2f69ef898ce3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78e47d8b_f8059162",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-08T15:32:17Z",
+      "side": 1,
+      "message": "Could this also be an issue in FinishCall? We also don\u0027t have the guarantee that return register pairs are ordered as far as I can tell.",
+      "revId": "7e6cfb830428194f13c7718477bd2f69ef898ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
