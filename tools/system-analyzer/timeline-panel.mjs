@@ -12,7 +12,6 @@ defineCustomElement('timeline-panel', (templateText) =>
         'mousemove', e => this.handleTimelineIndicatorMove(e));
   }
 
-
   $(id) {
     return this.shadowRoot.querySelector(id);
   }
@@ -40,7 +39,25 @@ defineCustomElement('timeline-panel', (templateText) =>
   get timelineSelect() {
     return this.$('#timeline');
   }
+  set data(value) {
+    this._data = value;
+  }
 
+  get data() {
+    return this._data;
+  }
+
+  isValid() {
+    return this.data;
+  }
+
+  stateChanged() {
+    if (this.isValid()) {
+      // do smt
+    } else {
+      // do smt
+    }
+  }
 
   handleTimelineIndicatorMove(event) {
     if (event.buttons == 0) return;

@@ -195,24 +195,24 @@ h2 {
   width: 200px;
 }
 </style>
-<div class="map-panel">
-  <section id="map-panel">
-    <h2>Map Panel</h2>
-    <h3>Transitions</h3>
-    <section id="transitionView"></section>
-    <br/>
+<div id="container">
+  <div class="map-panel">
+    <section id="map-panel">
+      <h2>Map Panel</h2>
+      <h3>Transitions</h3>
+      <section id="transitionView"></section>
+      <br/>
+      <h3>Search Map by Address</h3>
+      <section id="searchBar"></section>
+      <input type="search" id="searchBarInput" placeholder="Search maps by address.."></input>
+      <button id="searchBarBtn">Search</button>
 
-    <h4>Search Map by Address</h4>
-    <section id="searchBar"></section>
-    <input type="search" id="searchBarInput" placeholder="Search maps by address.."></input>
-    <button id="searchBarBtn">Search</button>
+      <h3>Selected Map</h3>
+      <section id="mapDetails"></section>
 
-    <h4>Selected Map</h4>
-    <section id="mapDetails"></section>
-
-    <div id="tooltip">
-        <div id="tooltipContents"></div>
-      </div>
-  </section>
+      <div id="tooltip">
+          <div id="tooltipContents"></div>
+        </div>
+    </section>
+  </div>
 </div>
-

@@ -69,13 +69,14 @@ found in the LICENSE file. -->
 }
 </style>
 
+<div id="container">
+  <div class="ic-panel">
+    <section id="ic-panel">
+      <h2>IC Panel</h2>
+      <h3>IC Explorer</h3>
 
-<div class="ic-panel">
-  <section id="ic-panel">
-    <h2>IC Panel</h2>
-    <h3>IC Explorer</h3>
-    <div id="legend">
-      <div style="float:right;  border-style: solid; border-width: 1px; padding:20px">
+      <div id="legend">
+        <pre>
           0 uninitialized<br>
           X no feedback<br>
           1 monomorphic<br>
@@ -83,27 +84,28 @@ found in the LICENSE file. -->
           P polymorphic<br>
           N megamorphic<br>
           G generic
+        </pre>
       </div>
-    </div>
 
-    <h3>Data</h3>
+      <h3>Data</h3>
 
-    <p>Trace Count: <span id="count">0</span></p>
+      <p>Trace Count: <span id="count">0</span></p>
 
-    <h3>Result</h3>
-    <p>
-    Group-Key:
-    <select id="group-key"></select>
-    </p>
-    Filter number of items
-    <br></br>
-    <input type="search" id="filter-input" placeholder="Number of items"></input>
-    <button id="filterICBtn">Filter</button>
-    <p>
-      <table id="table" width="100%">
-        <tbody id="table-body">
-        </tbody>
-      </table>
-    </p>
-  </section>
+      <h3>Result</h3>
+      <p>
+      Group-Key:
+      <select id="group-key"></select>
+      </p>
+      Filter number of items
+      <br></br>
+      <input type="search" id="filter-input" placeholder="Number of items"></input>
+      <button id="filterICBtn">Filter</button>
+      <p>
+        <table id="table" width="100%">
+          <tbody id="table-body">
+          </tbody>
+        </table>
+      </p>
+    </section>
+  </div>
 </div>
