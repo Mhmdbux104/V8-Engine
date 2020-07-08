@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3f0b253a_54346daa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 56
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-07-08T20:40:49Z",
+      "side": 1,
+      "message": "This is a great comment. Could it or a graphical representation of it be copied into the re-design doc for posterity?",
+      "parentUuid": "afc8f12c_89eee973",
+      "revId": "2632fb1a4092f27d799d103a610c512dc0aa9695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7b60b3c_fec5bd90",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 56
@@ -76,6 +94,30 @@
       "writtenOn": "2020-07-08T15:16:57Z",
       "side": 1,
       "message": "This enqueues \"then\" callback into the microtask queue. Do we want to ensure that checkpoint happens in Resolve and Timeout tasks? (Otherwise, it may take long time until other tasks with checkpoint runs).\n\nI was expecting something like CallDepthScope\u003ctrue\u003e\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/api/api.cc;drc\u003d5ba77dad98cf94506cf3700f9e12fcdc65fadfb6;l\u003d11186?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F\n\nI remember Shu commented explaining where the checkpoint is performed, but I don\u0027t remember the details and cannot find that comment.",
+      "range": {
+        "startLine": 659,
+        "startChar": 8,
+        "endLine": 659,
+        "endChar": 26
+      },
+      "revId": "2632fb1a4092f27d799d103a610c512dc0aa9695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98b00ca0_9cc70248",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 56
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-07-08T20:40:49Z",
+      "side": 1,
+      "message": "I can\u0027t find my comment either. I don\u0027t remember which CL it was on.\n\nBoth blink and d8 perform a microtask checkpoint after each task, so manually performing one in the task isn\u0027t necessary.\n\nThe reason InvokeFinalizationRegistryCleanupFromTask has a manual use CallDepthScope is because it can\u0027t use the ENTER_V8 macro to enter V8. CallDepthScope does a bunch of stuff in addition to the microtask checkpoint, like saving and restoring the context.\n\nCallDepthScope also only performs the microtask checkpoint for the kAuto MicrotasksPolicy, not unconditionally. kAuto means a checkpoint is performed when the call depth reaches 0 after entering V8, i.e. to ensure there\u0027s a microtask checkpoint when the JS stack becomes empty after running script.\n\nI\u0027m not really sure who depends on the behavior of kAuto other than d8. Blink uses the kScoped policy, meaning checkpoints are managed with MicrotasksScope objects. Node uses kExplicit, meaning it manually invokes checkpoints.",
+      "parentUuid": "95e9a72a_92998582",
       "range": {
         "startLine": 659,
         "startChar": 8,
