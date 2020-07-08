@@ -1705,7 +1705,11 @@ bool LoadElemSegmentImpl(Isolate* isolate, Handle<WasmInstanceObject> instance,
 
     // For ExternRef tables, we have to generate the WasmExternalFunction
     // eagerly. Later we cannot know if an entry is a placeholder or not.
+<<<<<<< HEAD   (bc7bef Version 8.5.210.9)
     if (table_object->type().heap_type() == kHeapFunc) {
+=======
+    if (table_object->type().is_reference_to(HeapType::kExtern)) {
+>>>>>>> CHANGE (0a9db7 [wasm] Fix performance bug in module instantiation)
       Handle<WasmExternalFunction> wasm_external_function =
           WasmInstanceObject::GetOrCreateWasmExternalFunction(isolate, instance,
                                                               func_index);
