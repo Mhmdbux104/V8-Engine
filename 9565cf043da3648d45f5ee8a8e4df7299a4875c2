@@ -405,6 +405,24 @@
     },
     {
       "key": {
+        "uuid": "918a1381_74ea20c4",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-08T10:13:11Z",
+      "side": 1,
+      "message": "Turns out, cancelling a task only marks it as cancelled but doesn\u0027t remove it from the task queue. So it won\u0027t help with the task count, the\n\n-\u003e Going for the \"1 task per waiter\" solution for the first version.",
+      "parentUuid": "358bd446_e802dca6",
+      "revId": "9565cf043da3648d45f5ee8a8e4df7299a4875c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6436e8e_218f1aca",
         "filename": "src/execution/futex-emulation.h",
         "patchSetId": 26

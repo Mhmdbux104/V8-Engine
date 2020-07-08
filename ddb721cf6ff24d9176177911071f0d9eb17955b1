@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "fca669d7_a296b0b1",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-08T10:13:11Z",
+      "side": 1,
+      "message": "Reworked this; now I\u0027m storing a CancelableTaskManager when creating the Node, and using it for creating tasks later.\n\nI think having to create the tasks in advance defeats the purpose of posting tasks to a different thread :P",
+      "parentUuid": "31c30410_f771c008",
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3565ac1e_9812abd9",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 43
@@ -101,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "199f7d15_6981eafe",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-08T10:13:11Z",
+      "side": 1,
+      "message": "Removed the \"do\", as this function doesn\u0027t have any common wrap-up to  be done after.",
+      "parentUuid": "d9693089_9c571243",
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fabf6c8d_3188e9a3",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 43
@@ -121,6 +157,30 @@
       "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbc208ff_3a5f2460",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-08T10:13:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fabf6c8d_3188e9a3",
+      "range": {
+        "startLine": 466,
+        "startChar": 3,
+        "endLine": 466,
+        "endChar": 50
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -243,6 +303,30 @@
     },
     {
       "key": {
+        "uuid": "a93fea61_cecafa81",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-08T10:13:11Z",
+      "side": 1,
+      "message": "Fixed this separately for Wait; adopted that solution for WaitAsync too.",
+      "parentUuid": "6f067f89_b5f25767",
+      "range": {
+        "startLine": 473,
+        "startChar": 8,
+        "endLine": 473,
+        "endChar": 10
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c476aa6a_0045cfe7",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 43
@@ -263,6 +347,30 @@
       "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "508bcf2c_ec56b837",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-08T10:13:11Z",
+      "side": 1,
+      "message": "Reworked this to be a OrderedHashSet instead.",
+      "parentUuid": "c476aa6a_0045cfe7",
+      "range": {
+        "startLine": 608,
+        "startChar": 9,
+        "endLine": 608,
+        "endChar": 33
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -289,6 +397,30 @@
     },
     {
       "key": {
+        "uuid": "47466543_463f56b5",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-08T10:13:11Z",
+      "side": 1,
+      "message": "(Obsolete.)",
+      "parentUuid": "1d0fce4a_0c4d935b",
+      "range": {
+        "startLine": 620,
+        "startChar": 10,
+        "endLine": 620,
+        "endChar": 11
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3bec1df_e7705dcc",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 43
@@ -312,6 +444,30 @@
     },
     {
       "key": {
+        "uuid": "daf695d7_a6350ece",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-08T10:13:11Z",
+      "side": 1,
+      "message": "Reworked this so that this function is only called in the Isolate\u0027s main thread + added an assert.",
+      "parentUuid": "a3bec1df_e7705dcc",
+      "range": {
+        "startLine": 639,
+        "startChar": 37,
+        "endLine": 639,
+        "endChar": 69
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ce1ae27_84ebfe29",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 43
@@ -326,6 +482,24 @@
       "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b97622d_4b0f7afd",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-08T10:13:11Z",
+      "side": 1,
+      "message": "Ditto; reworked",
+      "parentUuid": "9ce1ae27_84ebfe29",
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -400,6 +574,30 @@
     },
     {
       "key": {
+        "uuid": "ca17a23f_887eb386",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-08T10:13:11Z",
+      "side": 1,
+      "message": "Reworked to post 1 task per node.",
+      "parentUuid": "f8e5242a_84da023e",
+      "range": {
+        "startLine": 714,
+        "startChar": 6,
+        "endLine": 714,
+        "endChar": 52
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94f03dab_89ec519f",
         "filename": "src/execution/futex-emulation.h",
         "patchSetId": 43
@@ -420,6 +618,30 @@
       "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec89be1a_86459966",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-08T10:13:11Z",
+      "side": 1,
+      "message": "The opaque type would be enough for comparing, but eventually, when resolving Promises, we need the actual Isolate*.\n\nTo this end, I did the following:\n- Kept the Isolate ptr\n- Added DCHECKs to places where we use the Isolate to verify we\u0027re in that Isolate\u0027s main thread\n- During isolate deinit, we\u0027ll call a function that removes all Nodes related to that Isolate.\n\nLMK what you think",
+      "parentUuid": "94f03dab_89ec519f",
+      "range": {
+        "startLine": 74,
+        "startChar": 11,
+        "endLine": 74,
+        "endChar": 38
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -446,6 +668,30 @@
     },
     {
       "key": {
+        "uuid": "60f36460_002d603c",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-08T10:13:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63105a6c_652e868f",
+      "range": {
+        "startLine": 96,
+        "startChar": 45,
+        "endLine": 96,
+        "endChar": 55
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24732812_7b943dda",
         "filename": "src/execution/futex-emulation.h",
         "patchSetId": 43
@@ -469,6 +715,30 @@
     },
     {
       "key": {
+        "uuid": "101b793e_ae3c3ed9",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-08T10:13:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24732812_7b943dda",
+      "range": {
+        "startLine": 103,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 39
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebd89785_10c55fe9",
         "filename": "src/execution/futex-emulation.h",
         "patchSetId": 43
@@ -489,6 +759,30 @@
       "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec17e042_f251bd9e",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-08T10:13:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebd89785_10c55fe9",
+      "range": {
+        "startLine": 104,
+        "startChar": 18,
+        "endLine": 104,
+        "endChar": 31
+      },
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -524,6 +818,24 @@
       "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7124cea7_81d7730d",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-08T10:13:11Z",
+      "side": 1,
+      "message": "Reworked this for other reasons; now there\u0027s only 1 linked list (will be separated into location based lists in the next version), plus Isolate-based linked lists for Nodes which wait for their Promises to be resolved.\n\nLMK what you think and whether you think there are some things we could replace with std containers.",
+      "parentUuid": "bfc67230_3a388c7f",
+      "revId": "ddb721cf6ff24d9176177911071f0d9eb17955b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "82b3f4bc_480fe24b",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 52
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-08T10:13:11Z",
+      "side": 1,
+      "message": "The task holds a FutexWaitListNode*, so we need to cancel the task if we\u0027re going to delete the Node.\n\nDuring Isolate cleanup, we already delete all FutexWaitListNodes that refer to it. So here the Isolate should be live.\n\nI don\u0027t think we ever avoid dereffing the Isolate because it might be dead. If we ever are in a situation where we have FutexWaitListNodes referring to a dead Isolate, we are in all kinds of trouble already.\n\n-\u003e Added a comment here.\n\nThere\u0027s one situation though where we shouldn\u0027t be cancelling tasks, and that\u0027s during Isolate shutdown. :) Changed it so that we don\u0027t cancel tasks there.",
+      "parentUuid": "7dc1cd51_5446e431",
+      "revId": "112d90d41c247145e87b278e6e88c6554b66e1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1739dd3_74b0d4e0",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 52
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "e965b4ec_bb93c3d3",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 52
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-08T10:13:11Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "d1739dd3_74b0d4e0",
+      "revId": "112d90d41c247145e87b278e6e88c6554b66e1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1451e49f_192e784a",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 52
@@ -64,6 +100,24 @@
       "writtenOn": "2020-07-08T01:18:08Z",
       "side": 1,
       "message": "If we stop manually cancelling timeout tasks and depend on node-\u003ewaiting_ for return early, this DCHECK would need to move below the `if (!node-\u003ewaiting_) return`.",
+      "revId": "112d90d41c247145e87b278e6e88c6554b66e1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef90e971_89144393",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 52
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-08T10:13:11Z",
+      "side": 1,
+      "message": "Hmm, why? That wouldn\u0027t change the thread where this function is supposed to run.",
+      "parentUuid": "1451e49f_192e784a",
       "revId": "112d90d41c247145e87b278e6e88c6554b66e1b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

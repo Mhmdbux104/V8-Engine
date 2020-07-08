@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0f7dc26_3a01d6ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 55
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-08T10:13:11Z",
+      "side": 1,
+      "message": "Thanks for the numerous comments on this complex CL 😊\n\nPlease see the re-design doc (link in commit message).\n\nAlso please note that this \"version 1\" CL doesn\u0027t implement the \"wait list per location\" yet, I\u0027m planning to do that in a follow up.\n\nPlease take a look again!",
+      "revId": "9298291f4aa00e95ab625c1a6b7106e6a056f7c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

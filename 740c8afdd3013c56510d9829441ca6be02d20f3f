@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c57d49c6_46b90682",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-08T10:13:11Z",
+      "side": 1,
+      "message": "Reworked this.",
+      "parentUuid": "865d1256_279d34f7",
+      "revId": "740c8afdd3013c56510d9829441ca6be02d20f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa91d8a0_e0215d1a",
         "filename": "src/execution/futex-emulation.h",
         "patchSetId": 45
@@ -51,6 +69,24 @@
       "revId": "740c8afdd3013c56510d9829441ca6be02d20f3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a29ed1fd_6449b501",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-08T10:13:11Z",
+      "side": 1,
+      "message": "No, because Isolate has it as a member variable.",
+      "parentUuid": "fa91d8a0_e0215d1a",
+      "revId": "740c8afdd3013c56510d9829441ca6be02d20f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -74,6 +110,30 @@
       "revId": "740c8afdd3013c56510d9829441ca6be02d20f3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "944c40b3_edc05c66",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-08T10:13:11Z",
+      "side": 1,
+      "message": "This one could, afaics. I\u0027ll do it as a follow up since it\u0027s an orthogonal change. 😊",
+      "parentUuid": "bcfea9d9_8f71c10c",
+      "range": {
+        "startLine": 109,
+        "startChar": 6,
+        "endLine": 109,
+        "endChar": 20
+      },
+      "revId": "740c8afdd3013c56510d9829441ca6be02d20f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
