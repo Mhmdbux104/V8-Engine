@@ -16,6 +16,161 @@
       "revId": "7db6e0b1a9aedb5350dbffc1a039dc6d3f0442eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70cb8130_7d49f9b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-08T14:41:53Z",
+      "side": 1,
+      "message": "Generally looking good. I have some comments.",
+      "revId": "7db6e0b1a9aedb5350dbffc1a039dc6d3f0442eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6de608af_3f0ffc8e",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-08T14:41:53Z",
+      "side": 1,
+      "message": "Please add:\n\n  // TODO(7748): If heaptype is \"anyref\", then this should be uint8_t{0}.\n\nso we don\u0027t forget to adapt this when we implement anyref.",
+      "range": {
+        "startLine": 130,
+        "startChar": 56,
+        "endLine": 130,
+        "endChar": 66
+      },
+      "revId": "7db6e0b1a9aedb5350dbffc1a039dc6d3f0442eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33484b7d_34542acb",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-08T14:41:53Z",
+      "side": 1,
+      "message": "For rtt.canon there\u0027s no open question, it will always need an immediate, otherwise it couldn\u0027t know what to do. So please:\n(1) move the TODO comment to the next case, \n(2) drop the \"and the next case\" bit,\n(3) end the sentence with a full stop. :-)",
+      "range": {
+        "startLine": 494,
+        "startChar": 6,
+        "endLine": 494,
+        "endChar": 26
+      },
+      "revId": "7db6e0b1a9aedb5350dbffc1a039dc6d3f0442eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f59f8a3e_9870c1c0",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-08T14:41:53Z",
+      "side": 1,
+      "message": "kExprRttSub",
+      "range": {
+        "startLine": 499,
+        "startChar": 24,
+        "endLine": 499,
+        "endChar": 37
+      },
+      "revId": "7db6e0b1a9aedb5350dbffc1a039dc6d3f0442eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f730b16e_c272284a",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-08T14:41:53Z",
+      "side": 1,
+      "message": "pass by value and use std::move instead of std::forward, like elsewhere? Then you don\u0027t need the unique_ptr either.",
+      "range": {
+        "startLine": 817,
+        "startChar": 41,
+        "endLine": 817,
+        "endChar": 43
+      },
+      "revId": "7db6e0b1a9aedb5350dbffc1a039dc6d3f0442eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e37ed45_db28d3d0",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-08T14:41:53Z",
+      "side": 1,
+      "message": "Looks like we have a bug there: extern is not supposed to be a subtype of eq. (Or is there some spec that says otherwise? I\u0027m looking at https://github.com/WebAssembly/gc/blob/master/proposals/gc/MVP.md#subtyping)\n\nYou can use a struct type as a subtype of eqref, or eqref as a subtype of itself.",
+      "range": {
+        "startLine": 671,
+        "startChar": 6,
+        "endLine": 671,
+        "endChar": 64
+      },
+      "revId": "7db6e0b1a9aedb5350dbffc1a039dc6d3f0442eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb7f17c8_53a5179d",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-08T14:41:53Z",
+      "side": 1,
+      "message": "Same here, and a few more times below.",
+      "range": {
+        "startLine": 685,
+        "startChar": 14,
+        "endLine": 685,
+        "endChar": 73
+      },
+      "revId": "7db6e0b1a9aedb5350dbffc1a039dc6d3f0442eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
