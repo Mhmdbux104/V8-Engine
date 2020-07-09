@@ -63,6 +63,30 @@
       "revId": "86bc668e6f95b3fd414785e75666be4ad8468479",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3b865d0_1b3902c4",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-07-09T12:58:50Z",
+      "side": 1,
+      "message": "Excellent!",
+      "parentUuid": "6924dd26_3c49aac4",
+      "range": {
+        "startLine": 1153,
+        "startChar": 17,
+        "endLine": 1153,
+        "endChar": 19
+      },
+      "revId": "86bc668e6f95b3fd414785e75666be4ad8468479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
