@@ -224,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "28e5de12_69e86977",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-09T19:14:00Z",
+      "side": 1,
+      "message": "Oh I see, I had misread the pointer. (I\u0027m not sure WasmInitExpr uses the best design right now, but it\u0027s good enough for now.)",
+      "parentUuid": "4e29c62b_6ff0984f",
+      "range": {
+        "startLine": 817,
+        "startChar": 41,
+        "endLine": 817,
+        "endChar": 43
+      },
+      "revId": "7db6e0b1a9aedb5350dbffc1a039dc6d3f0442eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e37ed45_db28d3d0",
         "filename": "test/unittests/wasm/module-decoder-unittest.cc",
         "patchSetId": 1
@@ -268,6 +292,30 @@
       "revId": "7db6e0b1a9aedb5350dbffc1a039dc6d3f0442eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58945c7e_3d61069c",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-09T19:14:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1d6dce36_e761cbdb",
+      "range": {
+        "startLine": 671,
+        "startChar": 6,
+        "endLine": 671,
+        "endChar": 64
+      },
+      "revId": "7db6e0b1a9aedb5350dbffc1a039dc6d3f0442eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
