@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d6f1d1f_ac89b9b7",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-07-09T09:32:24Z",
+      "side": 1,
+      "message": "is it worth having a `typename TypeTag \u003d T` here too?",
+      "range": {
+        "startLine": 68,
+        "startChar": 12,
+        "endLine": 68,
+        "endChar": 25
+      },
+      "revId": "c08edd0669fda8021a5d5b91159dafb105a0d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0317ecc_15128708",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-07-09T09:32:24Z",
+      "side": 1,
+      "message": "which explanation?",
+      "range": {
+        "startLine": 179,
+        "startChar": 48,
+        "endLine": 179,
+        "endChar": 73
+      },
+      "revId": "c08edd0669fda8021a5d5b91159dafb105a0d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
