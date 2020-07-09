@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "69602e4f_a0453fc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-09T12:03:51Z",
+      "side": 1,
+      "message": "The idea behind TypeTag is to make allocations of arrays of primitive types distinguishable between each other. There could be many NewArray\u003cchar\u003e()-like calls in the sources, and we probably don\u0027t want to put them all into one bucket.\n\nYes, we could have used ZoneBuffer/LocalDeclEncoder as a tag, but in that case we\u0027ll mix up stats that refer to ZoneBuffer/LocalDeclEncoder instance allocations with it\u0027s sub-buffer arrays. I thought that it might be useful to account them differently. \n\nI\u0027m currently thinking about hard-requiring explicit type tag for NewArray\u003cprimitive_type\u003e().",
+      "parentUuid": "90f2d3a2_d5f7e07a",
+      "revId": "bc2a0fcedccd13c28de3b485eec88846c7c5a742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ff8c329_63c55e85",
         "filename": "src/wasm/wasm-module-builder.h",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "c2d434bf_5c0e200b",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-09T12:03:51Z",
+      "side": 1,
+      "message": "See answer in the comments to the patch set.",
+      "parentUuid": "9ff8c329_63c55e85",
+      "revId": "bc2a0fcedccd13c28de3b485eec88846c7c5a742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d18d84b8_fc20c865",
         "filename": "src/zone/zone.h",
         "patchSetId": 3
@@ -50,6 +86,24 @@
       "revId": "bc2a0fcedccd13c28de3b485eec88846c7c5a742",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd3df2f6_054d64ee",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-09T12:03:51Z",
+      "side": 1,
+      "message": "Somehow this change leaked from earlier revisions of the parent CL, it shouldn\u0027t be here at all.",
+      "parentUuid": "d18d84b8_fc20c865",
+      "revId": "bc2a0fcedccd13c28de3b485eec88846c7c5a742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
