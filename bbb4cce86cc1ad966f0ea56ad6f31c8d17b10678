@@ -140,6 +140,30 @@
     },
     {
       "key": {
+        "uuid": "0aff15f4_10fa1347",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-09T12:51:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9d2a5ce_bf0e02ea",
+      "range": {
+        "startLine": 628,
+        "startChar": 9,
+        "endLine": 628,
+        "endChar": 20
+      },
+      "revId": "bbb4cce86cc1ad966f0ea56ad6f31c8d17b10678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19dfb886_006c2862",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 1
@@ -204,6 +228,24 @@
     },
     {
       "key": {
+        "uuid": "a3e10742_1d85639d",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-09T12:51:34Z",
+      "side": 1,
+      "message": "Done. (They only exist as variables so that they have a label; the alternative would be to write `NewMap(WASM_STRUCT_TYPE, 0, TERMINAL_FAST_ELEMENTS_KIND, 0);`, and that would make it hard to see what the zeros are for.)",
+      "parentUuid": "e0e80358_ff5cac60",
+      "revId": "bbb4cce86cc1ad966f0ea56ad6f31c8d17b10678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db08f1c8_cd15dbd7",
         "filename": "src/wasm/wasm-objects-inl.h",
         "patchSetId": 1
@@ -248,6 +290,30 @@
       "revId": "bbb4cce86cc1ad966f0ea56ad6f31c8d17b10678",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7a9edfd_87d0d1b1",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-09T12:51:34Z",
+      "side": 1,
+      "message": "Done. (Talked to ishell@, turns out `isolate` usage is coming, so I\u0027m passing a proper Isolate* now.)",
+      "parentUuid": "5a137a29_952c064a",
+      "range": {
+        "startLine": 447,
+        "startChar": 65,
+        "endLine": 447,
+        "endChar": 72
+      },
+      "revId": "bbb4cce86cc1ad966f0ea56ad6f31c8d17b10678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
