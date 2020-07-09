@@ -1722,7 +1722,7 @@ void Heap::StartIncrementalMarkingIfAllocationLimitIsReached(
 
 void Heap::StartIncrementalMarkingIfAllocationLimitIsReachedBackground() {
   if (!incremental_marking()->IsStopped() ||
-      !incremental_marking()->CanBeActivated()) {
+      !incremental_marking()->CanBeActivatedBackground()) {
     return;
   }
 

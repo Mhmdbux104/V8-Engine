@@ -142,6 +142,11 @@ bool IncrementalMarking::CanBeActivated() {
          !heap_->isolate()->serializer_enabled();
 }
 
+bool IncrementalMarking::CanBeActivatedBackground() {
+  return FLAG_incremental_marking && heap_->deserialization_complete() &&
+         !heap_->isolate()->serializer_enabled();
+}
+
 bool IncrementalMarking::IsBelowActivationThresholds() const {
   return heap_->OldGenerationSizeOfObjects() <= kV8ActivationThreshold &&
          heap_->GlobalSizeOfObjects() <= kGlobalActivationThreshold;
