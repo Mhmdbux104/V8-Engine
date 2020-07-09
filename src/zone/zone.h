@@ -176,7 +176,9 @@ class ZoneObject {
   // Allocate a new ZoneObject of 'size' bytes in the Zone.
   void* operator new(size_t size, Zone* zone) { return zone->New(size); }
   // Allow non-allocating placement new.
-  void* operator new(size_t size, void* ptr) { return ptr; }
+  void* operator new(size_t size, void* ptr) {  // See explanation above.
+    return ptr;
+  }
 
   // Ideally, the delete operator should be private instead of
   // public, but unfortunately the compiler sometimes synthesizes
