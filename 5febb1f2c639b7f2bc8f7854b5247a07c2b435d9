@@ -16,6 +16,97 @@
       "revId": "5febb1f2c639b7f2bc8f7854b5247a07c2b435d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c89dd3f_5a45e4de",
+        "filename": "src/compiler/backend/jump-threading.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-09T08:47:50Z",
+      "side": 1,
+      "message": "How about using RpoNummber::Invalid() instead of an optional type?",
+      "revId": "5febb1f2c639b7f2bc8f7854b5247a07c2b435d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f396676_c0a4cd36",
+        "filename": "src/compiler/backend/jump-threading.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-09T08:47:50Z",
+      "side": 1,
+      "message": "Nit:\nCHECK_IMPLIES(block-\u003emust_construct_frame(),\n              block-\u003emust_deconstruct_frame());",
+      "revId": "5febb1f2c639b7f2bc8f7854b5247a07c2b435d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b3dc1ac_5965ca60",
+        "filename": "src/compiler/backend/jump-threading.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-09T08:47:50Z",
+      "side": 1,
+      "message": "always",
+      "range": {
+        "startLine": 128,
+        "startChar": 27,
+        "endLine": 128,
+        "endChar": 34
+      },
+      "revId": "5febb1f2c639b7f2bc8f7854b5247a07c2b435d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e6c0ab6_a220bc6b",
+        "filename": "src/compiler/backend/jump-threading.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-09T08:47:50Z",
+      "side": 1,
+      "message": "Shouldn\u0027t you also be comparing the immediates somewhere?",
+      "revId": "5febb1f2c639b7f2bc8f7854b5247a07c2b435d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c58dcdc_d97c32b9",
+        "filename": "test/cctest/compiler/test-jump-threading.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-09T08:47:50Z",
+      "side": 1,
+      "message": "The USE lines look unnecessary.",
+      "revId": "5febb1f2c639b7f2bc8f7854b5247a07c2b435d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
