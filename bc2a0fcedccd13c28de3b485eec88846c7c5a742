@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90f2d3a2_d5f7e07a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-09T11:27:00Z",
+      "side": 1,
+      "message": "Nice, LGTM with nits.\nI am not 100% sure how to use the \"tags\" correctly. Could we just use existing classes instead? I.e. {ZoneBuffer} instead of the new {ZoneBuffer::Buffer}, and {LocalDeclEncoder} instead of {LocalDeclEncoderBuffer}?\n\n",
+      "revId": "bc2a0fcedccd13c28de3b485eec88846c7c5a742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ff8c329_63c55e85",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-09T11:27:00Z",
+      "side": 1,
+      "message": "nit: Could we just reuse {ZoneBuffer} for this?",
+      "revId": "bc2a0fcedccd13c28de3b485eec88846c7c5a742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d18d84b8_fc20c865",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-09T11:27:00Z",
+      "side": 1,
+      "message": "Huh? Which explanation is this referring to?",
+      "revId": "bc2a0fcedccd13c28de3b485eec88846c7c5a742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
