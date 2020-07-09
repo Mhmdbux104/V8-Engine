@@ -19,6 +19,41 @@
     },
     {
       "key": {
+        "uuid": "15c8463c_786aac8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-09T13:50:07Z",
+      "side": 1,
+      "message": "I\u0027ll try to make the lazy initialization work. Not sure bundling events will make a big difference, but I can try that too. I will try to separate the triggering of the foreground task from the rest of the implementation such that the majority of the code can be moved to Blink again.",
+      "parentUuid": "6c38b3d1_8c2f54f0",
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02431df8_ad648681",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-09T13:50:07Z",
+      "side": 1,
+      "message": "Had to start the review process because that\u0027s the only way for me to comment. Will let",
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b14fc691_27967016",
         "filename": "include/v8.h",
         "patchSetId": 2
@@ -30,6 +65,30 @@
       "writtenOn": "2020-07-09T07:53:11Z",
       "side": 1,
       "message": "It is okay for the initial version.\n\nLong-term I think we want to make it uint64_t because with 32-bit range it may happen that the counter overflows and we get two contexts with the same token (E.g. a web-page that continuously reloads an iframe may hit that case). We could use two Smi\u0027s to encode large integer.",
+      "range": {
+        "startLine": 10524,
+        "startChar": 4,
+        "endLine": 10524,
+        "endChar": 13
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aba2ba47_6f1a600e",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10524,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-09T13:50:07Z",
+      "side": 1,
+      "message": "Two Smis would be an option. We could only rely on 62 bit though, but I don\u0027t think that would be an issue. Reloading an iframe 2 billion times seems excessive though. If it takes 1ms to reload, that would still take 25 days to reach the limit. At which point no old tokens should be around anymore causing confusion.",
+      "parentUuid": "b14fc691_27967016",
       "range": {
         "startLine": 10524,
         "startChar": 4,
@@ -65,6 +124,30 @@
     },
     {
       "key": {
+        "uuid": "dfe3d9a6_a991fcff",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10529,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-09T13:50:07Z",
+      "side": 1,
+      "message": "I had it originally implemented, but ended up not using it, so I removed it again. But I can implement it here and use this in the RegisterToken/lazy initialization.",
+      "parentUuid": "213b3d8f_c42b8e37",
+      "range": {
+        "startLine": 10529,
+        "startChar": 29,
+        "endLine": 10529,
+        "endChar": 39
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66d3445b_48e938fd",
         "filename": "src/api/api.cc",
         "patchSetId": 2
@@ -76,6 +159,30 @@
       "writtenOn": "2020-07-09T07:53:11Z",
       "side": 1,
       "message": "See my comment below: we could lazily initialize the token.",
+      "range": {
+        "startLine": 5954,
+        "startChar": 2,
+        "endLine": 5954,
+        "endChar": 37
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8136db47_d34ee65c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5954,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-09T13:50:07Z",
+      "side": 1,
+      "message": "Yes, I thought that too after our last discussion. However, at this moment, we do not have the guarantee anymore that we are in the main thread because a background thread might be the first to request the token.",
+      "parentUuid": "66d3445b_48e938fd",
       "range": {
         "startLine": 5954,
         "startChar": 2,
@@ -111,6 +218,30 @@
     },
     {
       "key": {
+        "uuid": "9bb5e733_c9a9fb87",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8315,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-09T13:50:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "348d418e_ce57c60c",
+      "range": {
+        "startLine": 8310,
+        "startChar": 2,
+        "endLine": 8315,
+        "endChar": 3
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ac031d6_333a6f24",
         "filename": "src/execution/isolate-inl.h",
         "patchSetId": 2
@@ -122,6 +253,30 @@
       "writtenOn": "2020-07-09T07:53:11Z",
       "side": 1,
       "message": "IMO this is too implicit and forces us to construct a token even if it is not going to be used. It is not necessarily the case that the metric is recorded for the current context. Additionally this doesn\u0027t work for background threads.\n\nI think users should just provide Handle\u003cNativeContext\u003e in order to get its token and then save the token for recording.\n\nThis would allow us to initialize the token lazily:\n\n//static\nv8::Context::Token Isolate::GetContextToken(Handle\u003cNativeContext\u003e context) {\n   if (context-\u003eget_token().IsUndefined()) {\n      RegisterContextToken(context);\n   }\n   return context-\u003eget_token();\n}",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 3
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "293b6e4b_d501f514",
+        "filename": "src/execution/isolate-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-09T13:50:07Z",
+      "side": 1,
+      "message": "I don\u0027t see why this wouldn\u0027t work for background threads as I\u0027m only operating on the thread_local_top. With the lazy initialization, we would need additional locking but that shouldn\u0027t be too complicated.",
+      "parentUuid": "8ac031d6_333a6f24",
       "range": {
         "startLine": 26,
         "startChar": 2,
@@ -157,6 +312,30 @@
     },
     {
       "key": {
+        "uuid": "1e49d781_fbcee70d",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-09T13:50:07Z",
+      "side": 1,
+      "message": "Hmm, didn\u0027t consider the binary size. One issue I had was that accessing the V8 platform from the v8_initializer is not that easy because it is not provided by Blink and then only the internal V8 static API allows accessing it.",
+      "parentUuid": "a217ccd9_0f1b4442",
+      "range": {
+        "startLine": 184,
+        "startChar": 6,
+        "endLine": 184,
+        "endChar": 31
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c9b7c064_ab2b3ac1",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 2
@@ -168,6 +347,30 @@
       "writtenOn": "2020-07-09T07:53:11Z",
       "side": 1,
       "message": "This might be too heavy if Add() are called at high-frequency.\n\nWe could post a DelayedTask with the delay of around 10 second that flushes the accumulated records in the queue.",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 215,
+        "endChar": 78
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a81e4444_a6afffbf",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-09T13:50:07Z",
+      "side": 1,
+      "message": "We are not emitting many events, but if you think this might happen in other areas, we could do that too. I thought that this will actually have less overhead as we don\u0027t need extra bookkeeping and the Tasks should be low overhead. But if that\u0027s not true, we can combine records as suggested.",
+      "parentUuid": "c9b7c064_ab2b3ac1",
       "range": {
         "startLine": 213,
         "startChar": 4,
