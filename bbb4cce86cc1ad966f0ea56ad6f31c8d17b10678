@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "12abb0a8_977942ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-09T10:13:07Z",
+      "side": 1,
+      "message": "Maybe I should give a few more sentences of background for reviewers who aren\u0027t familiar with the WasmGC spec...\n\nThere are a few \"generic heap types\", e.g. \"eqref\", meaning \"a reference type that supports pointer equality\". All struct/array types that a module defines are static subtypes of \"eqref\". The generic types are abstract, i.e. it\u0027s impossible to allocate an object of type \"eqref\"; but any allocated struct answers \"yes\" when asked \"are you an eqref?\". For static typing, this works out of the box; for dynamic type checks, the RTT chain has to be set up correctly: code must create a chain (rtt for anyref) -\u003e (rtt for eqref) [-\u003e (rtt for supertype struct)...] -\u003e (rtt for $my_structtype), and then allocate a struct using the last element in that chain. Such a struct can then be (statically, implicitly) upcast to anyref, and subsequently (dynamically, explicitly) downcast to eqref (or any of its other supertypes). Since we represent all RTTs for concrete types as v8::internal::Maps (with attached WasmTypeInfo), this CL makes it so that we also have Maps for the RTTs for abstract types, so that the we can have a uniform implementation for RTT-related functionality.\n\nWe don\u0027t have \"anyref\" yet (nor an RTT for it); it remains to be seen whether it makes more sense to introduce a fifth Map in the style of this CL, or handle the root of the type tree via special-casing (as we\u0027ll need some amount of special-casing anyway).",
+      "revId": "bbb4cce86cc1ad966f0ea56ad6f31c8d17b10678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33041e96_917c56c0",
         "filename": "src/heap/setup-heap-internal.cc",
         "patchSetId": 1
