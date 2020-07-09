@@ -16,6 +16,23 @@
       "revId": "ec2e8ced3d527a1c6a55336560619075a06eb20c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4fedd1de_9beb6117",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-09T11:05:51Z",
+      "side": 1,
+      "message": "I had to change types in order, otherwise the C++ compiler failed to properly forward these constants to RefsMap(...) constructor which expects uint32_t as capacity instead of size_t.",
+      "revId": "ec2e8ced3d527a1c6a55336560619075a06eb20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
