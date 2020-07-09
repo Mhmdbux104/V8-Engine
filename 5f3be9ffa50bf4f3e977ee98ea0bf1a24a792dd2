@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "ff5ad4ff_e9f7b1f7",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-09T12:57:48Z",
+      "side": 1,
+      "message": "Oh, good catch.\nI think Chromium guidance is to use `\u003d delete` by hand as this CL does. Personally I like using the macros, precisely because they avoid such mistakes, so +1 to Clemens\u0027 suggestion. It\u0027s shorter too: one line instead of five :-)",
+      "parentUuid": "673b66cc_4ee6506d",
+      "revId": "5f3be9ffa50bf4f3e977ee98ea0bf1a24a792dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d81c8a34_b8309f0b",
         "filename": "src/wasm/wasm-opcodes.h",
         "patchSetId": 8
