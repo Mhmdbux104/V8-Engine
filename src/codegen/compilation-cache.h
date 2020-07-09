@@ -142,6 +142,30 @@ class CompilationCacheRegExp : public CompilationSubCache {
   DISALLOW_IMPLICIT_CONSTRUCTORS(CompilationCacheRegExp);
 };
 
+// Sub-cache for Code objects. All code inserted into this cache must
+// be usable across different native contexts.
+class CompilationCacheCode : public CompilationSubCache {
+ public:
+  explicit CompilationCacheCode(Isolate* isolate)
+      : CompilationSubCache(isolate, kGenerations) {}
+
+  MaybeHandle<Code> Lookup(Handle<SharedFunctionInfo> key);
+  void Put(Handle<SharedFunctionInfo> key, Handle<Code> value);
+
+  // Cache aging currently has three variants:
+  // - Generations, each GC simply drops the oldest.
+  // - A counter, the value is dropped when it reaches 0.
+  // - A fixed array containing a SharedFunctionInfo, the value is
+  //   dropped once the bytecode is old.
+  // TODO(jgruber,v8:8888): For simplicity we use the generational
+  // approach here, but could consider something else (or more
+  // generations) in the future.
+  static constexpr int kGenerations = 2;
+
+ private:
+  DISALLOW_IMPLICIT_CONSTRUCTORS(CompilationCacheCode);
+};
+
 // The compilation cache keeps shared function infos for compiled
 // scripts and evals. The shared function infos are looked up using
 // the source string as the key. For regular expressions the
@@ -169,6 +193,8 @@ class V8_EXPORT_PRIVATE CompilationCache {
   MaybeHandle<FixedArray> LookupRegExp(Handle<String> source,
                                        JSRegExp::Flags flags);
 
+  MaybeHandle<Code> LookupCode(Handle<SharedFunctionInfo> sfi);
+
   // Associate the (source, kind) pair to the shared function
   // info. This may overwrite an existing mapping.
   void PutScript(Handle<String> source, Handle<Context> native_context,
@@ -186,6 +212,8 @@ class V8_EXPORT_PRIVATE CompilationCache {
   // This may overwrite an existing mapping.
   void PutRegExp(Handle<String> source, JSRegExp::Flags flags,
                  Handle<FixedArray> data);
+
+  void PutCode(Handle<SharedFunctionInfo> shared, Handle<Code> code);
 
   // Clear the cache - also used to initialize the cache at startup.
   void Clear();
@@ -217,9 +245,6 @@ class V8_EXPORT_PRIVATE CompilationCache {
 
   base::HashMap* EagerOptimizingSet();
 
-  // The number of sub caches covering the different types to cache.
-  static const int kSubCacheCount = 4;
-
   bool IsEnabledScriptAndEval() const {
     return FLAG_compilation_cache && enabled_script_and_eval_;
   }
@@ -232,6 +257,9 @@ class V8_EXPORT_PRIVATE CompilationCache {
   CompilationCacheEval eval_global_;
   CompilationCacheEval eval_contextual_;
   CompilationCacheRegExp reg_exp_;
+  CompilationCacheCode code_;
+
+  static constexpr int kSubCacheCount = 5;
   CompilationSubCache* subcaches_[kSubCacheCount];
 
   // Current enable state of the compilation cache for scripts and eval.
