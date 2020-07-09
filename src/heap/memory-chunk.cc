@@ -27,61 +27,6 @@ void MemoryChunk::DiscardUnusedMemory(Address addr, size_t size) {
   }
 }
 
-size_t MemoryChunkLayout::CodePageGuardStartOffset() {
-  // We are guarding code pages: the first OS page after the header
-  // will be protected as non-writable.
-  return ::RoundUp(Page::kHeaderSize, MemoryAllocator::GetCommitPageSize());
-}
-
-size_t MemoryChunkLayout::CodePageGuardSize() {
-  return MemoryAllocator::GetCommitPageSize();
-}
-
-intptr_t MemoryChunkLayout::ObjectStartOffsetInCodePage() {
-  // We are guarding code pages: the first OS page after the header
-  // will be protected as non-writable.
-  return CodePageGuardStartOffset() + CodePageGuardSize();
-}
-
-intptr_t MemoryChunkLayout::ObjectEndOffsetInCodePage() {
-  // We are guarding code pages: the last OS page will be protected as
-  // non-writable.
-  return Page::kPageSize -
-         static_cast<int>(MemoryAllocator::GetCommitPageSize());
-}
-
-size_t MemoryChunkLayout::AllocatableMemoryInCodePage() {
-  size_t memory = ObjectEndOffsetInCodePage() - ObjectStartOffsetInCodePage();
-  DCHECK_LE(kMaxRegularHeapObjectSize, memory);
-  return memory;
-}
-
-intptr_t MemoryChunkLayout::ObjectStartOffsetInDataPage() {
-  return RoundUp(MemoryChunk::kHeaderSize, kTaggedSize);
-}
-
-size_t MemoryChunkLayout::ObjectStartOffsetInMemoryChunk(
-    AllocationSpace space) {
-  if (space == CODE_SPACE) {
-    return ObjectStartOffsetInCodePage();
-  }
-  return ObjectStartOffsetInDataPage();
-}
-
-size_t MemoryChunkLayout::AllocatableMemoryInDataPage() {
-  size_t memory = MemoryChunk::kPageSize - ObjectStartOffsetInDataPage();
-  DCHECK_LE(kMaxRegularHeapObjectSize, memory);
-  return memory;
-}
-
-size_t MemoryChunkLayout::AllocatableMemoryInMemoryChunk(
-    AllocationSpace space) {
-  if (space == CODE_SPACE) {
-    return AllocatableMemoryInCodePage();
-  }
-  return AllocatableMemoryInDataPage();
-}
-
 void MemoryChunk::InitializationMemoryFence() {
   base::SeqCst_MemoryFence();
 #ifdef THREAD_SANITIZER
@@ -212,6 +157,42 @@ MemoryChunk* MemoryChunk::Initialize(BasicMemoryChunk* basic_chunk, Heap* heap,
 
   chunk->possibly_empty_buckets_.Initialize();
 
+  STATIC_ASSERT(offsetof(MemoryChunk, slot_set_) ==
+                MemoryChunkLayout::kSlotSetOffset);
+  STATIC_ASSERT(offsetof(MemoryChunk, progress_bar_) ==
+                MemoryChunkLayout::kProgressBarOffset);
+  STATIC_ASSERT(offsetof(MemoryChunk, live_byte_count_) ==
+                MemoryChunkLayout::kLiveByteCountOffset);
+  STATIC_ASSERT(offsetof(MemoryChunk, sweeping_slot_set_) ==
+                MemoryChunkLayout::kSweepingSlotSetOffset);
+  STATIC_ASSERT(offsetof(MemoryChunk, typed_slot_set_) ==
+                MemoryChunkLayout::kTypedSlotSetOffset);
+  STATIC_ASSERT(offsetof(MemoryChunk, invalidated_slots_) ==
+                MemoryChunkLayout::kInvalidatedSlotsOffset);
+  STATIC_ASSERT(offsetof(MemoryChunk, mutex_) ==
+                MemoryChunkLayout::kMutexOffset);
+  STATIC_ASSERT(offsetof(MemoryChunk, concurrent_sweeping_) ==
+                MemoryChunkLayout::kConcurrentSweepingOffset);
+  STATIC_ASSERT(offsetof(MemoryChunk, page_protection_change_mutex_) ==
+                MemoryChunkLayout::kPageProtectionChangeMutexOffset);
+  STATIC_ASSERT(offsetof(MemoryChunk, write_unprotect_counter_) ==
+                MemoryChunkLayout::kWriteUnprotectCounterOffset);
+  STATIC_ASSERT(offsetof(MemoryChunk, external_backing_store_bytes_) ==
+                MemoryChunkLayout::kExternalBackingStoreBytesOffset);
+  STATIC_ASSERT(offsetof(MemoryChunk, list_node_) ==
+                MemoryChunkLayout::kListNodeOffset);
+  STATIC_ASSERT(offsetof(MemoryChunk, categories_) ==
+                MemoryChunkLayout::kCategoriesOffset);
+  STATIC_ASSERT(offsetof(MemoryChunk, local_tracker_) ==
+                MemoryChunkLayout::kLocalTrackerOffset);
+  STATIC_ASSERT(offsetof(MemoryChunk, young_generation_live_byte_count_) ==
+                MemoryChunkLayout::kYoungGenerationLiveByteCountOffset);
+  STATIC_ASSERT(offsetof(MemoryChunk, young_generation_bitmap_) ==
+                MemoryChunkLayout::kYoungGenerationBitmapOffset);
+  STATIC_ASSERT(offsetof(MemoryChunk, code_object_registry_) ==
+                MemoryChunkLayout::kCodeObjectRegistryOffset);
+  STATIC_ASSERT(offsetof(MemoryChunk, possibly_empty_buckets_) ==
+                MemoryChunkLayout::kPossiblyEmptyBucketsOffset);
   return chunk;
 }
 
@@ -280,7 +261,6 @@ void MemoryChunk::ReleaseAllocatedMemoryNeededForWritableChunk() {
 
 void MemoryChunk::ReleaseAllAllocatedMemory() {
   ReleaseAllocatedMemoryNeededForWritableChunk();
-  if (marking_bitmap_ != nullptr) ReleaseMarkingBitmap();
 }
 
 template V8_EXPORT_PRIVATE SlotSet* MemoryChunk::AllocateSlotSet<OLD_TO_NEW>();
