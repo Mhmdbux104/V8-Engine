@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c38b3d1_8c2f54f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-09T07:53:11Z",
+      "side": 1,
+      "message": "Thanks Emanuel! Looking good overall.",
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b14fc691_27967016",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10524,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-09T07:53:11Z",
+      "side": 1,
+      "message": "It is okay for the initial version.\n\nLong-term I think we want to make it uint64_t because with 32-bit range it may happen that the counter overflows and we get two contexts with the same token (E.g. a web-page that continuously reloads an iframe may hit that case). We could use two Smi\u0027s to encode large integer.",
+      "range": {
+        "startLine": 10524,
+        "startChar": 4,
+        "endLine": 10524,
+        "endChar": 13
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "213b3d8f_c42b8e37",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10529,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-09T07:53:11Z",
+      "side": 1,
+      "message": "Do we want to provide GetToken() for symmetry?",
+      "range": {
+        "startLine": 10529,
+        "startChar": 29,
+        "endLine": 10529,
+        "endChar": 39
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66d3445b_48e938fd",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5954,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-09T07:53:11Z",
+      "side": 1,
+      "message": "See my comment below: we could lazily initialize the token.",
+      "range": {
+        "startLine": 5954,
+        "startChar": 2,
+        "endLine": 5954,
+        "endChar": 37
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "348d418e_ce57c60c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8315,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-09T07:53:11Z",
+      "side": 1,
+      "message": "v8::internal::Isolate::Deinit is the beginning of the shutdown sequence.\nLet\u0027s put these notifications there because at Isolate::Dispose time the isolate is almost non-functional and some its methods may crash.",
+      "range": {
+        "startLine": 8310,
+        "startChar": 2,
+        "endLine": 8315,
+        "endChar": 3
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ac031d6_333a6f24",
+        "filename": "src/execution/isolate-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-09T07:53:11Z",
+      "side": 1,
+      "message": "IMO this is too implicit and forces us to construct a token even if it is not going to be used. It is not necessarily the case that the metric is recorded for the current context. Additionally this doesn\u0027t work for background threads.\n\nI think users should just provide Handle\u003cNativeContext\u003e in order to get its token and then save the token for recording.\n\nThis would allow us to initialize the token lazily:\n\n//static\nv8::Context::Token Isolate::GetContextToken(Handle\u003cNativeContext\u003e context) {\n   if (context-\u003eget_token().IsUndefined()) {\n      RegisterContextToken(context);\n   }\n   return context-\u003eget_token();\n}",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 3
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a217ccd9_0f1b4442",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-09T07:53:11Z",
+      "side": 1,
+      "message": "I can see that providing a default implementation is convenient for embedders, but it also increases binary size for embedders that don\u0027t record metrics.\n\nFor simplicity, shall we require embedders to provide both main and thread-safe recorders and move this to Blink (and d8)?",
+      "range": {
+        "startLine": 184,
+        "startChar": 6,
+        "endLine": 184,
+        "endChar": 31
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9b7c064_ab2b3ac1",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-09T07:53:11Z",
+      "side": 1,
+      "message": "This might be too heavy if Add() are called at high-frequency.\n\nWe could post a DelayedTask with the delay of around 10 second that flushes the accumulated records in the queue.",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 215,
+        "endChar": 78
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
