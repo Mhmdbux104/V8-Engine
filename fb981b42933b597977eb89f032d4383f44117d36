@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79d02fd9_8284c75d",
+        "filename": "src/codegen/optimized-compilation-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-09T07:56:51Z",
+      "side": 0,
+      "message": "Refactored this because ConfigureFlags() should be called after other flags (e.g. nci) have been set.",
+      "revId": "fb981b42933b597977eb89f032d4383f44117d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
