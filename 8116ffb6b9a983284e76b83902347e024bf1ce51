@@ -618,6 +618,24 @@
       "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6adf6b2_3a95a147",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-09T13:20:43Z",
+      "side": 1,
+      "message": "Since there were no objections, I assume changing it to class is acceptable.",
+      "parentUuid": "edd57935_b448277b",
+      "revId": "8116ffb6b9a983284e76b83902347e024bf1ce51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
