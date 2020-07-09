@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "87a87ce2_6842624c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-09T14:18:20Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "3b12f497_618fc003",
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b14fc691_27967016",
         "filename": "include/v8.h",
         "patchSetId": 2
@@ -107,6 +125,30 @@
       "side": 1,
       "message": "Two Smis would be an option. We could only rely on 62 bit though, but I don\u0027t think that would be an issue. Reloading an iframe 2 billion times seems excessive though. If it takes 1ms to reload, that would still take 25 days to reach the limit. At which point no old tokens should be around anymore causing confusion.",
       "parentUuid": "b14fc691_27967016",
+      "range": {
+        "startLine": 10524,
+        "startChar": 4,
+        "endLine": 10524,
+        "endChar": 13
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "486349b3_b6010025",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10524,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-09T14:18:20Z",
+      "side": 1,
+      "message": "The token of the main page will still be around after 2B iframe loads.\nI\u0027d be fine to land the initial version with a single Smi.",
+      "parentUuid": "aba2ba47_6f1a600e",
       "range": {
         "startLine": 10524,
         "startChar": 4,
@@ -213,6 +255,30 @@
     },
     {
       "key": {
+        "uuid": "f65ba330_80f4c4c9",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5954,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-09T14:18:20Z",
+      "side": 1,
+      "message": "The main thread should prepare the token and pass it along to the background thread because the background thread cannot access context fields (because context may be moved by GC at the same time as the thread tries to access it).",
+      "parentUuid": "8136db47_d34ee65c",
+      "range": {
+        "startLine": 5954,
+        "startChar": 2,
+        "endLine": 5954,
+        "endChar": 37
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "348d418e_ce57c60c",
         "filename": "src/api/api.cc",
         "patchSetId": 2
@@ -307,6 +373,30 @@
     },
     {
       "key": {
+        "uuid": "6a1c6dae_d2831ec4",
+        "filename": "src/execution/isolate-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-09T14:18:20Z",
+      "side": 1,
+      "message": "As I mentioned in another comment, a background thread cannot access context/native_context. The main thread should give it the token.",
+      "parentUuid": "293b6e4b_d501f514",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 3
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a217ccd9_0f1b4442",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 2
@@ -354,6 +444,30 @@
     },
     {
       "key": {
+        "uuid": "7d375f6b_3a587124",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-09T14:18:20Z",
+      "side": 1,
+      "message": "I think it should be possible to get the task runner from Gin layer.\nLet\u0027s postpone that to follow-up CLs since it is not critical?",
+      "parentUuid": "1e49d781_fbcee70d",
+      "range": {
+        "startLine": 184,
+        "startChar": 6,
+        "endLine": 184,
+        "endChar": 31
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c9b7c064_ab2b3ac1",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 2
@@ -389,6 +503,30 @@
       "side": 1,
       "message": "We are not emitting many events, but if you think this might happen in other areas, we could do that too. I thought that this will actually have less overhead as we don\u0027t need extra bookkeeping and the Tasks should be low overhead. But if that\u0027s not true, we can combine records as suggested.",
       "parentUuid": "c9b7c064_ab2b3ac1",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 215,
+        "endChar": 78
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d272b9b5_0bc77849",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-09T14:18:20Z",
+      "side": 1,
+      "message": "Postponing until we have such a use case - sgtm.\n\n(I think it will appear eventually as more components switch to the new API).",
+      "parentUuid": "a81e4444_a6afffbf",
       "range": {
         "startLine": 213,
         "startChar": 4,
