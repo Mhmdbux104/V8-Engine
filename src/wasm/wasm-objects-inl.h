@@ -444,6 +444,8 @@ int WasmArray::SizeFor(Map map, int length) {
   return kHeaderSize + RoundUp(element_size * length, kTaggedSize);
 }
 
+void WasmTypeInfo::clear_foreign_address() { set_foreign_address(nullptr, 0); }
+
 #include "src/objects/object-macros-undef.h"
 
 }  // namespace internal
