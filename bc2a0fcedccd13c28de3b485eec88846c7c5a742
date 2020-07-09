@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b7b5658b_e9d9a11f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-09T13:05:48Z",
+      "side": 1,
+      "message": "Thanks for explaining. I think generally this makes a lot of sense, and also hard-requiring it sounds good.\nIn this particular case, I think it would be fine to merge them with actual zone allocations for ZoneBuffer/LocalDeclEncode (if they even ever happen), but I leave this to you.",
+      "parentUuid": "69602e4f_a0453fc6",
+      "revId": "bc2a0fcedccd13c28de3b485eec88846c7c5a742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ff8c329_63c55e85",
         "filename": "src/wasm/wasm-module-builder.h",
         "patchSetId": 3
