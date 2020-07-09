@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "254b12fe_dff6a01c",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-09T08:24:23Z",
+      "side": 1,
+      "message": "now?",
+      "range": {
+        "startLine": 509,
+        "startChar": 57,
+        "endLine": 509,
+        "endChar": 58
+      },
+      "revId": "fb981b42933b597977eb89f032d4383f44117d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
