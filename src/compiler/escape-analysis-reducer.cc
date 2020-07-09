@@ -115,7 +115,7 @@ Reduction EscapeAnalysisReducer::Reduce(Node* node) {
       }
       return NoChange();
     }
-    case IrOpcode::kNewArgumentsElements:
+    case IrOpcode::kFastCreateArguments:
       arguments_elements_.insert(node);
       return NoChange();
     default: {
@@ -229,25 +229,27 @@ void EscapeAnalysisReducer::VerifyReplacement() const {
 
 void EscapeAnalysisReducer::Finalize() {
   for (Node* node : arguments_elements_) {
-    int mapped_count = NewArgumentsElementsMappedCountOf(node->op());
-
     Node* arguments_frame = NodeProperties::GetValueInput(node, 0);
     if (arguments_frame->opcode() != IrOpcode::kArgumentsFrame) continue;
     Node* arguments_length = NodeProperties::GetValueInput(node, 1);
     if (arguments_length->opcode() != IrOpcode::kArgumentsLength) continue;
 
-    // If mapped arguments are specified, then their number is always equal to
-    // the number of formal parameters. This allows to use just the three-value
-    // {ArgumentsStateType} enum because the deoptimizer can reconstruct the
-    // value of {mapped_count} from the number of formal parameters.
-    DCHECK_IMPLIES(
-        mapped_count != 0,
-        mapped_count == FormalParameterCountOf(arguments_length->op()));
-    ArgumentsStateType type = IsRestLengthOf(arguments_length->op())
-                                  ? ArgumentsStateType::kRestParameter
-                                  : (mapped_count == 0)
-                                        ? ArgumentsStateType::kUnmappedArguments
-                                        : ArgumentsStateType::kMappedArguments;
+    // // If mapped arguments are specified, then their number is always equal
+    // to
+    // // the number of formal parameters. This allows to use just the
+    // three-value
+    // // {ArgumentsStateType} enum because the deoptimizer can reconstruct the
+    // // value of {mapped_count} from the number of formal parameters.
+    // DCHECK_IMPLIES(
+    //     mapped_count != 0,
+    //     mapped_count == FormalParameterCountOf(arguments_length->op()));
+    // ArgumentsStateType type = IsRestLengthOf(arguments_length->op())
+    //                               ? ArgumentsStateType::kRestParameter
+    //                               : (mapped_count == 0)
+    //                                     ?
+    //                                     ArgumentsStateType::kUnmappedArguments
+    // : ArgumentsStateType::kMappedArguments;
+    ArgumentsStateType type = FastCreateArgumentsTypeOf(node->op());
 
     Node* arguments_length_state = nullptr;
     for (Edge edge : arguments_length->use_edges()) {
@@ -286,7 +288,7 @@ void EscapeAnalysisReducer::Finalize() {
         case IrOpcode::kTypedObjectState:
           break;
         case IrOpcode::kLoadElement:
-          if (mapped_count == 0) {
+          if (type != ArgumentsStateType::kMappedArguments) {
             loads.push_back(use);
           } else {
             escaping_use = true;

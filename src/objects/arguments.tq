@@ -211,7 +211,8 @@ macro NewRestArguments(implicit context: Context)(info: FrameWithArgumentsInfo):
   const arguments = GetFrameArguments(info.frame, argumentCount);
   const it = ArgumentsIterator{arguments, current: formalParameterCount};
   const elements = NewFixedArray(length, it);
-  return NewJSArray(map, elements);
+  const arr = NewJSArray(map, elements);
+  return arr;
 }
 
 macro NewStrictArguments(implicit context: Context)(
@@ -269,6 +270,23 @@ macro EmitFastNewStrictArguments(implicit context: Context)(_f: JSFunction):
 
 @export
 macro EmitFastNewSloppyArguments(implicit context: Context)(f: JSFunction):
+    JSSloppyArgumentsObject {
+  const info = GetFrameWithArgumentsInfo();
+  return arguments::NewSloppyArguments(info, f);
+}
+
+builtin EmitNewRestArguments(implicit context: Context)(): JSArray {
+  const info = GetFrameWithArgumentsInfo();
+  return arguments::NewRestArguments(info);
+}
+
+builtin EmitNewStrictArguments(implicit context: Context)():
+    JSStrictArgumentsObject {
+  const info = GetFrameWithArgumentsInfo();
+  return arguments::NewStrictArguments(info);
+}
+
+builtin EmitNewSloppyArguments(implicit context: Context)(f: JSFunction):
     JSSloppyArgumentsObject {
   const info = GetFrameWithArgumentsInfo();
   return arguments::NewSloppyArguments(info, f);

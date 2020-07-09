@@ -589,7 +589,8 @@ AbortReason AbortReasonOf(const Operator* op) V8_WARN_UNUSED_RESULT;
 
 DeoptimizeReason DeoptimizeReasonOf(const Operator* op) V8_WARN_UNUSED_RESULT;
 
-int NewArgumentsElementsMappedCountOf(const Operator* op) V8_WARN_UNUSED_RESULT;
+CreateArgumentsType FastCreateArgumentsTypeOf(const Operator* op)
+    V8_WARN_UNUSED_RESULT;
 
 class FastApiCallParameters {
  public:
@@ -882,8 +883,8 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* NewDoubleElements(AllocationType);
   const Operator* NewSmiOrObjectElements(AllocationType);
 
-  // new-arguments-elements arguments-frame, arguments-length
-  const Operator* NewArgumentsElements(int mapped_count);
+  // fast-create-arguments context
+  const Operator* FastCreateArguments(CreateArgumentsType type);
 
   // new-cons-string length, first, second
   const Operator* NewConsString();

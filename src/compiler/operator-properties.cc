@@ -61,9 +61,7 @@ bool OperatorProperties::NeedsExactContext(const Operator* op) {
       return Runtime::NeedsExactContext(CallRuntimeParametersOf(op).id());
 
     case IrOpcode::kJSCreateArguments:
-      // For mapped arguments we need to access slots of context-allocated
-      // variables if there's aliasing with formal parameters.
-      return CreateArgumentsTypeOf(op) == CreateArgumentsType::kMappedArguments;
+      return true;
 
     case IrOpcode::kJSCreateBlockContext:
     case IrOpcode::kJSCreateClosure:

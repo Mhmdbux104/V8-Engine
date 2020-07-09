@@ -1230,11 +1230,9 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
                         Type::Range(0.0, FixedArray::kMaxLength, zone));
       CheckTypeIs(node, Type::OtherInternal());
       break;
-    case IrOpcode::kNewArgumentsElements:
-      CheckValueInputIs(node, 0, Type::ExternalPointer());
-      CheckValueInputIs(node, 1,
-                        Type::Range(0.0, FixedArray::kMaxLength, zone));
-      CheckTypeIs(node, Type::OtherInternal());
+    case IrOpcode::kFastCreateArguments:
+      // TODO(victor): check inputs
+      CheckTypeIs(node, Type::ArrayOrOtherObject());
       break;
     case IrOpcode::kNewConsString:
       CheckValueInputIs(node, 0, TypeCache::Get()->kStringLengthType);

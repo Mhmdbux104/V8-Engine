@@ -2316,7 +2316,11 @@ Type Typer::Visitor::TypeNewSmiOrObjectElements(Node* node) {
   return Type::OtherInternal();
 }
 
-Type Typer::Visitor::TypeNewArgumentsElements(Node* node) {
+Type Typer::Visitor::TypeFastCreateArguments(Node* node) {
+  if (FastCreateArgumentsTypeOf(node->op()) ==
+      CreateArgumentsType::kRestParameter) {
+    return Type::Array();
+  }
   return Type::OtherInternal();
 }
 

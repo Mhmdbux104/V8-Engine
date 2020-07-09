@@ -3525,9 +3525,14 @@ class RepresentationSelector {
                      MachineRepresentation::kTaggedPointer);
         return;
       }
-      case IrOpcode::kNewArgumentsElements: {
-        VisitBinop<T>(node, UseInfo::Word(), UseInfo::TaggedSigned(),
-                      MachineRepresentation::kTaggedPointer);
+      case IrOpcode::kFastCreateArguments: {
+        // TODO(victor): process input correctly
+        DCHECK_EQ(4, node->op()->ValueInputCount());
+        ProcessInput<T>(node, 0, UseInfo::Any());
+        ProcessInput<T>(node, 1, UseInfo::Any());
+        ProcessInput<T>(node, 2, UseInfo::Any());
+        ProcessInput<T>(node, 3, UseInfo::Any());
+        SetOutput<T>(node, MachineRepresentation::kTaggedPointer, Type::Any());
         return;
       }
       case IrOpcode::kCheckFloat64Hole: {

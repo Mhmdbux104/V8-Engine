@@ -146,7 +146,7 @@ class EffectControlLinearizer {
   Node* LowerArgumentsLength(Node* node);
   Node* LowerNewDoubleElements(Node* node);
   Node* LowerNewSmiOrObjectElements(Node* node);
-  Node* LowerNewArgumentsElements(Node* node);
+  Node* LowerFastCreateArguments(Node* node);
   Node* LowerNewConsString(Node* node);
   Node* LowerSameValue(Node* node);
   Node* LowerSameValueNumbersOnly(Node* node);
@@ -1111,8 +1111,8 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
     case IrOpcode::kNewSmiOrObjectElements:
       result = LowerNewSmiOrObjectElements(node);
       break;
-    case IrOpcode::kNewArgumentsElements:
-      result = LowerNewArgumentsElements(node);
+    case IrOpcode::kFastCreateArguments:
+      result = LowerFastCreateArguments(node);
       break;
     case IrOpcode::kNewConsString:
       result = LowerNewConsString(node);
@@ -3647,20 +3647,30 @@ Node* EffectControlLinearizer::LowerNewSmiOrObjectElements(Node* node) {
   return done.PhiAt(0);
 }
 
-Node* EffectControlLinearizer::LowerNewArgumentsElements(Node* node) {
-  Node* frame = NodeProperties::GetValueInput(node, 0);
-  Node* length = NodeProperties::GetValueInput(node, 1);
-  int mapped_count = NewArgumentsElementsMappedCountOf(node->op());
-
-  Callable const callable =
-      Builtins::CallableFor(isolate(), Builtins::kNewArgumentsElements);
+Node* EffectControlLinearizer::LowerFastCreateArguments(Node* node) {
+  Node* context = NodeProperties::GetValueInput(node, 3);
+  CreateArgumentsType type = FastCreateArgumentsTypeOf(node->op());
   Operator::Properties const properties = node->op()->properties();
   CallDescriptor::Flags const flags = CallDescriptor::kNoFlags;
-  auto call_descriptor = Linkage::GetStubCallDescriptor(
-      graph()->zone(), callable.descriptor(),
-      callable.descriptor().GetStackParameterCount(), flags, properties);
-  return __ Call(call_descriptor, __ HeapConstant(callable.code()), frame,
-                 length, __ SmiConstant(mapped_count), __ NoContextConstant());
+  if (type == CreateArgumentsType::kMappedArguments) {
+    Node* callee = NodeProperties::GetValueInput(node, 2);
+    Callable const callable =
+        Builtins::CallableFor(isolate(), Builtins::kEmitNewSloppyArguments);
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        graph()->zone(), callable.descriptor(),
+        callable.descriptor().GetStackParameterCount(), flags, properties);
+    return __ Call(call_descriptor, __ HeapConstant(callable.code()), callee,
+                   context);
+  } else {
+    Callable const callable = Builtins::CallableFor(
+        isolate(), type == CreateArgumentsType::kUnmappedArguments
+                       ? Builtins::kEmitNewStrictArguments
+                       : Builtins::kEmitNewRestArguments);
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        graph()->zone(), callable.descriptor(),
+        callable.descriptor().GetStackParameterCount(), flags, properties);
+    return __ Call(call_descriptor, __ HeapConstant(callable.code()), context);
+  }
 }
 
 Node* EffectControlLinearizer::LowerNewConsString(Node* node) {

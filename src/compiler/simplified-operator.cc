@@ -6,6 +6,7 @@
 
 #include "include/v8-fast-api-calls.h"
 #include "src/base/lazy-instance.h"
+#include "src/common/globals.h"
 #include "src/compiler/opcodes.h"
 #include "src/compiler/operator.h"
 #include "src/compiler/types.h"
@@ -1729,19 +1730,19 @@ const Operator* SimplifiedOperatorBuilder::NewSmiOrObjectElements(
       allocation);                                // parameter
 }
 
-const Operator* SimplifiedOperatorBuilder::NewArgumentsElements(
-    int mapped_count) {
-  return new (zone()) Operator1<int>(   // --
-      IrOpcode::kNewArgumentsElements,  // opcode
-      Operator::kEliminatable,          // flags
-      "NewArgumentsElements",           // name
-      2, 1, 0, 1, 1, 0,                 // counts
-      mapped_count);                    // parameter
+const Operator* SimplifiedOperatorBuilder::FastCreateArguments(
+    CreateArgumentsType type) {
+  return new (zone()) Operator1<CreateArgumentsType>(  // --
+      IrOpcode::kFastCreateArguments,                  // opcode
+      Operator::kEliminatable,                         // flags
+      "FastCreateArguments",                           // name
+      4, 1, 0, 1, 1, 0,                                // counts
+      type);                                           // parameter
 }
 
-int NewArgumentsElementsMappedCountOf(const Operator* op) {
-  DCHECK_EQ(IrOpcode::kNewArgumentsElements, op->opcode());
-  return OpParameter<int>(op);
+CreateArgumentsType FastCreateArgumentsTypeOf(const Operator* op) {
+  DCHECK_EQ(IrOpcode::kFastCreateArguments, op->opcode());
+  return OpParameter<CreateArgumentsType>(op);
 }
 
 FastApiCallParameters const& FastApiCallParametersOf(const Operator* op) {

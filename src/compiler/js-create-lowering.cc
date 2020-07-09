@@ -160,103 +160,23 @@ Reduction JSCreateLowering::ReduceJSCreateArguments(Node* node) {
   // Use the ArgumentsAccessStub for materializing both mapped and unmapped
   // arguments object, but only for non-inlined (i.e. outermost) frames.
   if (outer_state->opcode() != IrOpcode::kFrameState) {
-    switch (type) {
-      case CreateArgumentsType::kMappedArguments: {
-        // TODO(turbofan): Duplicate parameters are not handled yet.
-        if (shared.has_duplicate_parameters()) return NoChange();
-        Node* const callee = NodeProperties::GetValueInput(node, 0);
-        Node* const context = NodeProperties::GetContextInput(node);
-        Node* effect = NodeProperties::GetEffectInput(node);
-        Node* const arguments_frame =
-            graph()->NewNode(simplified()->ArgumentsFrame());
-        Node* const arguments_length = graph()->NewNode(
-            simplified()->ArgumentsLength(
-                shared.internal_formal_parameter_count(), false),
-            arguments_frame);
-        // Allocate the elements backing store.
-        bool has_aliased_arguments = false;
-        Node* const elements = effect = AllocateAliasedArguments(
-            effect, control, context, arguments_frame, arguments_length, shared,
-            &has_aliased_arguments);
-        // Load the arguments object map.
-        Node* const arguments_map = jsgraph()->Constant(
-            has_aliased_arguments
-                ? native_context().fast_aliased_arguments_map()
-                : native_context().sloppy_arguments_map());
-        // Actually allocate and initialize the arguments object.
-        AllocationBuilder a(jsgraph(), effect, control);
-        STATIC_ASSERT(JSSloppyArgumentsObject::kSize == 5 * kTaggedSize);
-        a.Allocate(JSSloppyArgumentsObject::kSize);
-        a.Store(AccessBuilder::ForMap(), arguments_map);
-        a.Store(AccessBuilder::ForJSObjectPropertiesOrHashKnownPointer(),
-                jsgraph()->EmptyFixedArrayConstant());
-        a.Store(AccessBuilder::ForJSObjectElements(), elements);
-        a.Store(AccessBuilder::ForArgumentsLength(), arguments_length);
-        a.Store(AccessBuilder::ForArgumentsCallee(), callee);
-        RelaxControls(node);
-        a.FinishAndChange(node);
-        return Changed(node);
-      }
-      case CreateArgumentsType::kUnmappedArguments: {
-        Node* effect = NodeProperties::GetEffectInput(node);
-        Node* const arguments_frame =
-            graph()->NewNode(simplified()->ArgumentsFrame());
-        Node* const arguments_length = graph()->NewNode(
-            simplified()->ArgumentsLength(
-                shared.internal_formal_parameter_count(), false),
-            arguments_frame);
-        // Allocate the elements backing store.
-        Node* const elements = effect =
-            graph()->NewNode(simplified()->NewArgumentsElements(0),
-                             arguments_frame, arguments_length, effect);
-        // Load the arguments object map.
-        Node* const arguments_map =
-            jsgraph()->Constant(native_context().strict_arguments_map());
-        // Actually allocate and initialize the arguments object.
-        AllocationBuilder a(jsgraph(), effect, control);
-        STATIC_ASSERT(JSStrictArgumentsObject::kSize == 4 * kTaggedSize);
-        a.Allocate(JSStrictArgumentsObject::kSize);
-        a.Store(AccessBuilder::ForMap(), arguments_map);
-        a.Store(AccessBuilder::ForJSObjectPropertiesOrHashKnownPointer(),
-                jsgraph()->EmptyFixedArrayConstant());
-        a.Store(AccessBuilder::ForJSObjectElements(), elements);
-        a.Store(AccessBuilder::ForArgumentsLength(), arguments_length);
-        RelaxControls(node);
-        a.FinishAndChange(node);
-        return Changed(node);
-      }
-      case CreateArgumentsType::kRestParameter: {
-        Node* effect = NodeProperties::GetEffectInput(node);
-        Node* const arguments_frame =
-            graph()->NewNode(simplified()->ArgumentsFrame());
-        Node* const rest_length = graph()->NewNode(
-            simplified()->ArgumentsLength(
-                shared.internal_formal_parameter_count(), true),
-            arguments_frame);
-        // Allocate the elements backing store. Since NewArgumentsElements
-        // copies from the end of the arguments adapter frame, this is a suffix
-        // of the actual arguments.
-        Node* const elements = effect =
-            graph()->NewNode(simplified()->NewArgumentsElements(0),
-                             arguments_frame, rest_length, effect);
-        // Load the JSArray object map.
-        Node* const jsarray_map = jsgraph()->Constant(
-            native_context().js_array_packed_elements_map());
-        // Actually allocate and initialize the jsarray.
-        AllocationBuilder a(jsgraph(), effect, control);
-        STATIC_ASSERT(JSArray::kHeaderSize == 4 * kTaggedSize);
-        a.Allocate(JSArray::kHeaderSize);
-        a.Store(AccessBuilder::ForMap(), jsarray_map);
-        a.Store(AccessBuilder::ForJSObjectPropertiesOrHashKnownPointer(),
-                jsgraph()->EmptyFixedArrayConstant());
-        a.Store(AccessBuilder::ForJSObjectElements(), elements);
-        a.Store(AccessBuilder::ForJSArrayLength(PACKED_ELEMENTS), rest_length);
-        RelaxControls(node);
-        a.FinishAndChange(node);
-        return Changed(node);
-      }
+    // TODO(turbofan): Duplicate parameters are not handled yet.
+    if (type == CreateArgumentsType::kMappedArguments &&
+        shared.has_duplicate_parameters()) {
+      return NoChange();
     }
-    UNREACHABLE();
+    Node* const callee = NodeProperties::GetValueInput(node, 0);
+    Node* const effect = NodeProperties::GetEffectInput(node);
+    Node* const context = NodeProperties::GetContextInput(node);
+    Node* const arguments_frame =
+        graph()->NewNode(simplified()->ArgumentsFrame());
+    Node* const arguments_length =
+        graph()->NewNode(simplified()->ArgumentsLength(
+                             shared.internal_formal_parameter_count(), false),
+                         arguments_frame);
+    return Replace(graph()->NewNode(simplified()->FastCreateArguments(type),
+                                    arguments_frame, arguments_length, callee,
+                                    context, effect));
   }
   // Use inline allocation for all mapped arguments objects within inlined
   // (i.e. non-outermost) frames, independent of the object size.
@@ -1522,56 +1442,6 @@ Node* JSCreateLowering::AllocateAliasedArguments(
     int idx = shared.context_header_size() + parameter_count - 1 - i;
     a.Store(AccessBuilder::ForSloppyArgumentsElementsMappedEntry(),
             jsgraph()->Constant(i), jsgraph()->Constant(idx));
-  }
-  return a.Finish();
-}
-
-// Helper that allocates a FixedArray serving as a parameter map for values
-// unknown at compile-time, the true {arguments_length} and {arguments_frame}
-// values can only be determined dynamically at run-time and are provided.
-// Serves as backing store for JSCreateArguments nodes.
-Node* JSCreateLowering::AllocateAliasedArguments(
-    Node* effect, Node* control, Node* context, Node* arguments_frame,
-    Node* arguments_length, const SharedFunctionInfoRef& shared,
-    bool* has_aliased_arguments) {
-  // If there is no aliasing, the arguments object elements are not
-  // special in any way, we can just return an unmapped backing store.
-  int parameter_count = shared.internal_formal_parameter_count();
-  if (parameter_count == 0) {
-    return graph()->NewNode(simplified()->NewArgumentsElements(0),
-                            arguments_frame, arguments_length, effect);
-  }
-
-  // From here on we are going to allocate a mapped (aka. aliased) elements
-  // backing store. We do not statically know how many arguments exist, but
-  // dynamically selecting the hole for some of the "mapped" elements allows
-  // using a static shape for the parameter map.
-  int mapped_count = parameter_count;
-  *has_aliased_arguments = true;
-
-  // The unmapped argument values are stored yet another indirection away and
-  // then linked into the parameter map below, whereas mapped argument values
-  // (i.e. the first {mapped_count} elements) are replaced with a hole instead.
-  Node* arguments = effect =
-      graph()->NewNode(simplified()->NewArgumentsElements(mapped_count),
-                       arguments_frame, arguments_length, effect);
-
-  // Actually allocate the backing store.
-  AllocationBuilder a(jsgraph(), effect, control);
-  a.AllocateSloppyArgumentElements(
-      mapped_count,
-      MapRef(broker(), factory()->sloppy_arguments_elements_map()));
-  a.Store(AccessBuilder::ForSloppyArgumentsElementsContext(), context);
-  a.Store(AccessBuilder::ForSloppyArgumentsElementsArguments(), arguments);
-  for (int i = 0; i < mapped_count; ++i) {
-    int idx = shared.context_header_size() + parameter_count - 1 - i;
-    Node* value = graph()->NewNode(
-        common()->Select(MachineRepresentation::kTagged),
-        graph()->NewNode(simplified()->NumberLessThan(), jsgraph()->Constant(i),
-                         arguments_length),
-        jsgraph()->Constant(idx), jsgraph()->TheHoleConstant());
-    a.Store(AccessBuilder::ForSloppyArgumentsElementsMappedEntry(),
-            jsgraph()->Constant(i), value);
   }
   return a.Finish();
 }
