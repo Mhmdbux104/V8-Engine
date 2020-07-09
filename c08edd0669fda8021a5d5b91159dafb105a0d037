@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f8f6d6ef_18b78059",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-09T09:49:16Z",
+      "side": 1,
+      "message": "I think it\u0027s not worth it. Unlike arrays of primitive types which can be used for various purposes, for single object allocations, T should already be good enough.\n\nBTW, maybe it\u0027s worth requiring a non-primitive TypeTag in NewArray to ensure the resulting stats is useful.",
+      "parentUuid": "1d6f1d1f_ac89b9b7",
+      "range": {
+        "startLine": 68,
+        "startChar": 12,
+        "endLine": 68,
+        "endChar": 25
+      },
+      "revId": "c08edd0669fda8021a5d5b91159dafb105a0d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0317ecc_15128708",
         "filename": "src/zone/zone.h",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "c08edd0669fda8021a5d5b91159dafb105a0d037",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4241b08_b25a9807",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-09T09:49:16Z",
+      "side": 1,
+      "message": "Ah, there is an explanation in the full CL, but it\u0027s too early to put it here. Dropping the comment.",
+      "parentUuid": "d0317ecc_15128708",
+      "range": {
+        "startLine": 179,
+        "startChar": 48,
+        "endLine": 179,
+        "endChar": 73
+      },
+      "revId": "c08edd0669fda8021a5d5b91159dafb105a0d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
