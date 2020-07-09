@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "1f5b453b_648385d8",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-09T17:57:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6de608af_3f0ffc8e",
+      "range": {
+        "startLine": 130,
+        "startChar": 56,
+        "endLine": 130,
+        "endChar": 66
+      },
+      "revId": "7db6e0b1a9aedb5350dbffc1a039dc6d3f0442eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33484b7d_34542acb",
         "filename": "src/wasm/wasm-module-builder.cc",
         "patchSetId": 1
@@ -79,6 +103,30 @@
       "revId": "7db6e0b1a9aedb5350dbffc1a039dc6d3f0442eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79e58fc3_248f3604",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-09T17:57:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33484b7d_34542acb",
+      "range": {
+        "startLine": 494,
+        "startChar": 6,
+        "endLine": 494,
+        "endChar": 26
+      },
+      "revId": "7db6e0b1a9aedb5350dbffc1a039dc6d3f0442eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +153,30 @@
     },
     {
       "key": {
+        "uuid": "ce79c125_654f2ba4",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-09T17:57:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f59f8a3e_9870c1c0",
+      "range": {
+        "startLine": 499,
+        "startChar": 24,
+        "endLine": 499,
+        "endChar": 37
+      },
+      "revId": "7db6e0b1a9aedb5350dbffc1a039dc6d3f0442eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f730b16e_c272284a",
         "filename": "src/wasm/wasm-opcodes.h",
         "patchSetId": 1
@@ -116,6 +188,30 @@
       "writtenOn": "2020-07-08T14:41:53Z",
       "side": 1,
       "message": "pass by value and use std::move instead of std::forward, like elsewhere? Then you don\u0027t need the unique_ptr either.",
+      "range": {
+        "startLine": 817,
+        "startChar": 41,
+        "endLine": 817,
+        "endChar": 43
+      },
+      "revId": "7db6e0b1a9aedb5350dbffc1a039dc6d3f0442eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e29c62b_6ff0984f",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-09T17:57:12Z",
+      "side": 1,
+      "message": "I don\u0027t get it. How do I not need the unique_ptr? A raw pointer would leave garbage in memory.",
+      "parentUuid": "f730b16e_c272284a",
       "range": {
         "startLine": 817,
         "startChar": 41,
@@ -151,6 +247,30 @@
     },
     {
       "key": {
+        "uuid": "1d6dce36_e761cbdb",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-09T17:57:12Z",
+      "side": 1,
+      "message": "Right. Either I was under the wrong impression the whole time, or something changed. I suggest we fix this in a follow-up CL.",
+      "parentUuid": "9e37ed45_db28d3d0",
+      "range": {
+        "startLine": 671,
+        "startChar": 6,
+        "endLine": 671,
+        "endChar": 64
+      },
+      "revId": "7db6e0b1a9aedb5350dbffc1a039dc6d3f0442eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb7f17c8_53a5179d",
         "filename": "test/unittests/wasm/module-decoder-unittest.cc",
         "patchSetId": 1
@@ -171,6 +291,30 @@
       "revId": "7db6e0b1a9aedb5350dbffc1a039dc6d3f0442eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56062977_f96fc9ef",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-09T17:57:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cb7f17c8_53a5179d",
+      "range": {
+        "startLine": 685,
+        "startChar": 14,
+        "endLine": 685,
+        "endChar": 73
+      },
+      "revId": "7db6e0b1a9aedb5350dbffc1a039dc6d3f0442eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
