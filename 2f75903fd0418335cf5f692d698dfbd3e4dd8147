@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "224f02b3_3ca5722d",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-07-09T08:11:53Z",
+      "side": 1,
+      "message": "I tried to, the DCHECK_IMPLIES which tests black allocation doesn\u0027t hold then though. I think we even need it for correctness, when starting marking after the allocation the object is still uninitialized but white. We would need to change more code to mark it black later.",
+      "parentUuid": "a139fadf_5422a08c",
+      "range": {
+        "startLine": 1016,
+        "startChar": 2,
+        "endLine": 1020,
+        "endChar": 3
+      },
+      "revId": "2f75903fd0418335cf5f692d698dfbd3e4dd8147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b7dabd17_cd7bdeeb",
         "filename": "test/cctest/heap/test-external-string-tracker.cc",
         "patchSetId": 6
@@ -70,6 +94,30 @@
       "writtenOn": "2020-07-08T20:22:52Z",
       "side": 1,
       "message": "Maybe ManualGCScope if the test is sensitive to GC scheduling?",
+      "range": {
+        "startLine": 139,
+        "startChar": 1,
+        "endLine": 139,
+        "endChar": 35
+      },
+      "revId": "2f75903fd0418335cf5f692d698dfbd3e4dd8147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c5b6c61_8a62b63e",
+        "filename": "test/cctest/heap/test-external-string-tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-07-09T08:11:53Z",
+      "side": 1,
+      "message": "Agreed, ManualGCScope is better.",
+      "parentUuid": "b7dabd17_cd7bdeeb",
       "range": {
         "startLine": 139,
         "startChar": 1,
