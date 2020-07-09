@@ -16,6 +16,74 @@
       "revId": "5f3be9ffa50bf4f3e977ee98ea0bf1a24a792dd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e950f859_6e4424c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-09T12:30:58Z",
+      "side": 1,
+      "message": "Thanks, LGTM when the copy constructor deletion is fixed.\n\nJakob, what\u0027s your preference? MOVE_ONLY_NO_DEFAULT_CONSTRUCTORS, or having the four constructors/assignment operators, deleted or defaulted respectively?",
+      "revId": "5f3be9ffa50bf4f3e977ee98ea0bf1a24a792dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "673b66cc_4ee6506d",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-09T12:30:58Z",
+      "side": 1,
+      "message": "I think this does not remove the copy constructor, since a \"const\" is missing for the const l-value reference. In order to avoid such mistakes, I think I would still prefer to use the existing macros, until someone takes them away and refactors the whole code base.\nJakob, any opinion from your side?\n\n(same thing for the copy assignment operator below.)",
+      "revId": "5f3be9ffa50bf4f3e977ee98ea0bf1a24a792dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d81c8a34_b8309f0b",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-09T12:30:58Z",
+      "side": 1,
+      "message": "Same mistake here.",
+      "revId": "5f3be9ffa50bf4f3e977ee98ea0bf1a24a792dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8a72506_80369d55",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-09T12:30:58Z",
+      "side": 1,
+      "message": "And here.",
+      "revId": "5f3be9ffa50bf4f3e977ee98ea0bf1a24a792dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
