@@ -39,6 +39,30 @@
       "revId": "86bc668e6f95b3fd414785e75666be4ad8468479",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6924dd26_3c49aac4",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-07-09T12:51:01Z",
+      "side": 1,
+      "message": "\u003e the cache is specified as not impacting correctness\n\nThe current behavior, which I tried to retain here in patch set 2 because I don\u0027t understand everything that happens in LinearScanAllocator, is to return nullptr when queried about any position before the beginning of the cached value last_child_covers_, meaning the cache does impact correctness. I wish I could say that this behavior was never observed, but I tried adding the following checks to the top of this function and it caused mksnapshot to crash:\n\n  LiveRange* child \u003d last_child_covers_;\n  if (use_cache) {\n    if (child !\u003d nullptr) {\n      CHECK_IMPLIES(child-\u003eStart() \u003e pos, Start() \u003e pos);\n    } else {\n      CHECK_EQ(GetChildCovers(pos, false), nullptr);\n    }\n  }\n\nThe current behavior is also super confusing and can easily lead to bugs like the one that I recently introduced. How about I update this function to behave in a more expected way and we see what happens?",
+      "parentUuid": "8008e305_da8a5abc",
+      "range": {
+        "startLine": 1153,
+        "startChar": 17,
+        "endLine": 1153,
+        "endChar": 19
+      },
+      "revId": "86bc668e6f95b3fd414785e75666be4ad8468479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
