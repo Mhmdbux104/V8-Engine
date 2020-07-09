@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "34353c35_c6184aa7",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1902,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-09T09:13:19Z",
+      "side": 1,
+      "message": "As far as I know, we never store undefined as a weak pointer.",
+      "revId": "738ef6484f542296f0fc5a2b24181a64fab157ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "669e2cb4_889dbd60",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 8
