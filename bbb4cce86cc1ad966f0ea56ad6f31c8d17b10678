@@ -53,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "0cabc1d0_a9bf8819",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-09T11:18:52Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "bbb4cce86cc1ad966f0ea56ad6f31c8d17b10678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33041e96_917c56c0",
         "filename": "src/heap/setup-heap-internal.cc",
         "patchSetId": 1
@@ -146,6 +163,47 @@
     },
     {
       "key": {
+        "uuid": "eeb5859c_3fe9ed30",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-09T11:18:52Z",
+      "side": 1,
+      "message": "Wow, what a nice footgun!",
+      "parentUuid": "19dfb886_006c2862",
+      "range": {
+        "startLine": 516,
+        "startChar": 27,
+        "endLine": 516,
+        "endChar": 30
+      },
+      "revId": "bbb4cce86cc1ad966f0ea56ad6f31c8d17b10678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e0e80358_ff5cac60",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-09T11:18:52Z",
+      "side": 1,
+      "message": "Can we make these const? I was looking through the method for increments/initialization, and didn\u0027t find any ;)",
+      "revId": "bbb4cce86cc1ad966f0ea56ad6f31c8d17b10678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db08f1c8_cd15dbd7",
         "filename": "src/wasm/wasm-objects-inl.h",
         "patchSetId": 1
@@ -166,6 +224,30 @@
       "revId": "bbb4cce86cc1ad966f0ea56ad6f31c8d17b10678",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a137a29_952c064a",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-09T11:18:52Z",
+      "side": 1,
+      "message": "Maybe leave a TODO and clean up in a quick follow-up?",
+      "parentUuid": "db08f1c8_cd15dbd7",
+      "range": {
+        "startLine": 447,
+        "startChar": 65,
+        "endLine": 447,
+        "endChar": 72
+      },
+      "revId": "bbb4cce86cc1ad966f0ea56ad6f31c8d17b10678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
