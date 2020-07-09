@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2db65dde_9a1f3ce9",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1571,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-09T11:47:05Z",
+      "side": 0,
+      "message": "If it hasn\u0027t been serialized for compilation, bytecodes_ wouldn\u0027t have been set and this would crash. Then, the DCHECK is not needed.",
+      "range": {
+        "startLine": 1571,
+        "startChar": 4,
+        "endLine": 1571,
+        "endChar": 43
+      },
+      "revId": "4c3c4f8a33eb6fd343bf53d8fd7826d8c54cd2cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
