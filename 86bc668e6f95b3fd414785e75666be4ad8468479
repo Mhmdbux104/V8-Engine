@@ -16,6 +16,29 @@
       "revId": "86bc668e6f95b3fd414785e75666be4ad8468479",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8008e305_da8a5abc",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-07-09T11:13:13Z",
+      "side": 1,
+      "message": "This looks like use_cache\u003dfalse doesn\u0027t disable the cache. Should the parameter be renamed to reflect that?\n\nAlso note that the cache is specified as not impacting correctness; Would it be reasonable to always reset the child if (child \u003d\u003d nullptr || child-\u003eStart() \u003e pos) or do you expect this to introduce regressions? Similarily, resetting the cache below should be sound (but may introduce regressions).\n\nCan we refactor this into two versions instead of a boolean? This might also be advantageous for runtime performance due to speculation (since the cached and uncached version don\u0027t share code then).",
+      "range": {
+        "startLine": 1153,
+        "startChar": 17,
+        "endLine": 1153,
+        "endChar": 19
+      },
+      "revId": "86bc668e6f95b3fd414785e75666be4ad8468479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
