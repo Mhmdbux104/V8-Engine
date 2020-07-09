@@ -37,6 +37,7 @@ bool HandleBase::IsDereferenceAllowed() const {
   if (Heap::InOffThreadSpace(heap_object)) return true;
   LocalHeap* local_heap = LocalHeap::Current();
   if (V8_UNLIKELY(local_heap)) {
+    if (local_heap->IsHandleDereferenceAllowed()) return false;
     if (local_heap->ContainsPersistentHandle(location_)) {
       // The current thread owns the handle and thus can dereference it.
       return true;
