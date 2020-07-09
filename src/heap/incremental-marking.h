@@ -138,6 +138,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   void reset_request_type() { request_type_ = NONE; }
 
   bool CanBeActivated();
+  bool CanBeActivatedBackground();
 
   bool WasActivated();
 
