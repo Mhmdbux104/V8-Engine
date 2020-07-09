@@ -5507,14 +5507,15 @@ void Heap::RegisterExternallyReferencedObject(Address* location) {
 }
 
 void Heap::StartTearDown() {
-  SetGCState(TEAR_DOWN);
-
   // Background threads may allocate and block until GC is performed. However
   // this might never happen when the main thread tries to quit and doesn't
   // process the event queue anymore. Avoid this deadlock by allowing all
   // allocations after tear down was requested to make sure all background
   // threads finish.
   AlwaysAllocateAfterTearDownStarted();
+
+  SafepointScope scope(this);
+  SetGCState(TEAR_DOWN);
 
 #ifdef VERIFY_HEAP
   // {StartTearDown} is called fairly early during Isolate teardown, so it's
