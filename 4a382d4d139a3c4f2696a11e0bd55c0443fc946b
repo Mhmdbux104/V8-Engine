@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b01fd7e3_fa7f0e46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-10T07:30:42Z",
+      "side": 1,
+      "message": "Gus, there was almost nothing left to do. I\u0027ve made the exception-related changes, added another test and made a few minor changes here and there.",
+      "revId": "4a382d4d139a3c4f2696a11e0bd55c0443fc946b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
