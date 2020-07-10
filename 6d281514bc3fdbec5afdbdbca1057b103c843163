@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "020c555f_29fd54f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2020-07-10T04:04:49Z",
+      "side": 1,
+      "message": "https://github.com/tc39/test262/pull/2697 is merged into test262",
+      "revId": "6d281514bc3fdbec5afdbdbca1057b103c843163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
