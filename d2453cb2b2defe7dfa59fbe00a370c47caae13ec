@@ -161,6 +161,30 @@
     },
     {
       "key": {
+        "uuid": "21a1c4bf_ebb4eeba",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10524,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-10T15:28:10Z",
+      "side": 1,
+      "message": "Kept it like that for the time being because I\u0027m also using a cast to void* for the token to avoid having to allocate memory for passing this to the weak reference callback. Otherwise, this trick wouldn\u0027t work on 32 bit systems anymore.\nIf we should reach the limit ultimately, the framework will now just return empty tokens avoiding any potential double booking and effectively stopping metrics recording in most cases.",
+      "parentUuid": "486349b3_b6010025",
+      "range": {
+        "startLine": 10524,
+        "startChar": 4,
+        "endLine": 10524,
+        "endChar": 13
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "213b3d8f_c42b8e37",
         "filename": "include/v8.h",
         "patchSetId": 2
@@ -205,6 +229,30 @@
       "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "647229ce_3fb89f9f",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10529,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-10T15:28:10Z",
+      "side": 1,
+      "message": "Actually went the other way and used the GetOrRegisterContextToken() method as a basis and GetToken() as a wrapper. This ensures that we do not accidentally miss the registration in the isolate.",
+      "parentUuid": "dfe3d9a6_a991fcff",
+      "range": {
+        "startLine": 10529,
+        "startChar": 29,
+        "endLine": 10529,
+        "endChar": 39
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -279,6 +327,30 @@
     },
     {
       "key": {
+        "uuid": "d9b17123_5284705e",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5954,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-10T15:28:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f65ba330_80f4c4c9",
+      "range": {
+        "startLine": 5954,
+        "startChar": 2,
+        "endLine": 5954,
+        "endChar": 37
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "348d418e_ce57c60c",
         "filename": "src/api/api.cc",
         "patchSetId": 2
@@ -323,6 +395,30 @@
       "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de4acdf5_d5c774f8",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8315,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-10T15:28:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bb5e733_c9a9fb87",
+      "range": {
+        "startLine": 8310,
+        "startChar": 2,
+        "endLine": 8315,
+        "endChar": 3
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -397,6 +493,30 @@
     },
     {
       "key": {
+        "uuid": "6c2a2baa_436c0880",
+        "filename": "src/execution/isolate-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-10T15:28:10Z",
+      "side": 1,
+      "message": "Ah, I see. Removed all thread-local use and require now calling GetOrRegisterContextToken to be called explicitly and pass the token to any background thread directly.",
+      "parentUuid": "6a1c6dae_d2831ec4",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 3
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a217ccd9_0f1b4442",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 2
@@ -468,6 +588,30 @@
     },
     {
       "key": {
+        "uuid": "ae1fc380_ff3b973b",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-10T15:28:10Z",
+      "side": 1,
+      "message": "Did the move anyway and used the Gin interface for the task runner as suggested.",
+      "parentUuid": "7d375f6b_3a587124",
+      "range": {
+        "startLine": 184,
+        "startChar": 6,
+        "endLine": 184,
+        "endChar": 31
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9b7c064_ab2b3ac1",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 2
@@ -536,6 +680,30 @@
       "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "123e7fac_a3e0abf8",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-10T15:28:10Z",
+      "side": 1,
+      "message": "Actually ended up doing it. Clemens was suspicious of the 10s delay, because this might be too much in some circumstances (e.g. short-lived Wasm threads). But we decided to keep it for now and see if this causes actual issues.",
+      "parentUuid": "d272b9b5_0bc77849",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 215,
+        "endChar": 78
+      },
+      "revId": "d2453cb2b2defe7dfa59fbe00a370c47caae13ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
