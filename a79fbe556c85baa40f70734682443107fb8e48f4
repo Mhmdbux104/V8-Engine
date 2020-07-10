@@ -69,6 +69,24 @@
       "revId": "a79fbe556c85baa40f70734682443107fb8e48f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48eda5c2_aba89ae9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-10T09:54:57Z",
+      "side": 1,
+      "message": "Ack, I don\u0027t think that we change any behaviour on mips, it will still bail out explicitly in liftoff-assembler-mips.h.",
+      "parentUuid": "5e0d0e89_9ce3205c",
+      "revId": "a79fbe556c85baa40f70734682443107fb8e48f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
