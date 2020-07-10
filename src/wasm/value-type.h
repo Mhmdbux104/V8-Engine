@@ -51,7 +51,7 @@ class HeapType {
     kEq,                      // shorthand: q
     kExn,                     // shorthand: x
     kI31,                     // shorthand: j
-    // This value is used to represent failures in the parsing of heap types and
+    // This code is used to represent failures in the parsing of heap types and
     // does not correspond to a wasm heap type.
     kBottom
   };
@@ -90,7 +90,7 @@ class HeapType {
     return representation_ != other.representation_;
   }
 
-  constexpr Representation representation() const { return representation_; }
+  constexpr uint32_t representation() const { return representation_; }
   constexpr uint32_t ref_index() const {
     CONSTEXPR_DCHECK(is_index());
     return representation_;
@@ -183,8 +183,7 @@ class ValueType {
   constexpr bool has_index() const {
     return is_reference_type() && heap_type().is_index();
   }
-  constexpr bool is_rtt() const { return kind() == kRtt; }
-  constexpr bool has_depth() const { return is_rtt(); }
+  constexpr bool has_depth() const { return kind() == kRtt; }
 
   constexpr ValueType() : bit_field_(KindField::encode(kStmt)) {}
   static constexpr ValueType Primitive(Kind kind) {
@@ -220,10 +219,9 @@ class ValueType {
   }
 
   constexpr Kind kind() const { return KindField::decode(bit_field_); }
-  constexpr HeapType::Representation heap_representation() const {
+  constexpr uint32_t heap_representation() const {
     CONSTEXPR_DCHECK(is_reference_type());
-    return static_cast<HeapType::Representation>(
-        HeapTypeField::decode(bit_field_));
+    return HeapTypeField::decode(bit_field_);
   }
   constexpr HeapType heap_type() const {
     return HeapType(heap_representation());
@@ -381,8 +379,7 @@ class ValueType {
         }
         break;
       case kRtt:
-        buf << "(rtt " << static_cast<uint32_t>(depth()) << " "
-            << heap_type().name() + ")";
+        buf << "(rtt " << depth() << " " << heap_type().name() + ")";
         break;
       default:
         buf << kind_name();

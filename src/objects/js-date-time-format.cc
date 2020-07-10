@@ -650,12 +650,10 @@ MaybeHandle<JSObject> JSDateTimeFormat::ResolvedOptions(
     }
     if (FLAG_harmony_intl_dateformat_fractional_second_digits) {
       int fsd = FractionalSecondDigitsFromPattern(pattern);
-      if (fsd > 0) {
-        CHECK(JSReceiver::CreateDataProperty(
-                  isolate, options, factory->fractionalSecondDigits_string(),
-                  factory->NewNumberFromInt(fsd), Just(kDontThrow))
-                  .FromJust());
-      }
+      CHECK(JSReceiver::CreateDataProperty(
+                isolate, options, factory->fractionalSecondDigits_string(),
+                factory->NewNumberFromInt(fsd), Just(kDontThrow))
+                .FromJust());
     }
   }
 

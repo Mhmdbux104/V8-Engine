@@ -2,15 +2,17 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "include/cppgc/trace-trait.h"
+#ifndef V8_HEAP_CPPGC_TRACE_TRAIT_H_
+#define V8_HEAP_CPPGC_TRACE_TRAIT_H_
 
+#include "include/cppgc/type-traits.h"
 #include "src/heap/cppgc/gc-info-table.h"
 #include "src/heap/cppgc/heap-page.h"
 
 namespace cppgc {
 namespace internal {
 
-TraceDescriptor TraceTraitFromInnerAddressImpl::GetTraceDescriptor(
+inline TraceDescriptor TraceTraitFromInnerAddressImpl::GetTraceDescriptor(
     const void* address) {
   // address is guaranteed to be on a normal page because this is used only for
   // mixins.
@@ -26,3 +28,5 @@ TraceDescriptor TraceTraitFromInnerAddressImpl::GetTraceDescriptor(
 
 }  // namespace internal
 }  // namespace cppgc
+
+#endif  // V8_HEAP_CPPGC_TRACE_TRAIT_H_

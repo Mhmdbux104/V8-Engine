@@ -277,5 +277,29 @@ TEST_F(MarkingVisitorTest, DontMarkPersistentMixinInConstruction) {
   EXPECT_FALSE(HeapObjectHeader::FromPayload(gced).IsMarked());
 }
 
+TEST_F(MarkingVisitorTest, DontMarkWeakPersistentInConstruction) {
+  TestMarkingVisitor visitor(GetMarker());
+  GCedWithInConstructionCallback* gced =
+      MakeGarbageCollected<GCedWithInConstructionCallback>(
+          GetAllocationHandle(),
+          [&visitor](GCedWithInConstructionCallback* obj) {
+            WeakPersistent<GCedWithInConstructionCallback> object(obj);
+            visitor.TraceRootForTesting(object, SourceLocation::Current());
+          });
+  EXPECT_FALSE(HeapObjectHeader::FromPayload(gced).IsMarked());
+}
+
+TEST_F(MarkingVisitorTest, DontMarkWeakPersistentMixinInConstruction) {
+  TestMarkingVisitor visitor(GetMarker());
+  GCedWithMixinWithInConstructionCallback* gced =
+      MakeGarbageCollected<GCedWithMixinWithInConstructionCallback>(
+          GetAllocationHandle(),
+          [&visitor](MixinWithInConstructionCallback* obj) {
+            WeakPersistent<MixinWithInConstructionCallback> mixin(obj);
+            visitor.TraceRootForTesting(mixin, SourceLocation::Current());
+          });
+  EXPECT_FALSE(HeapObjectHeader::FromPayload(gced).IsMarked());
+}
+
 }  // namespace internal
 }  // namespace cppgc

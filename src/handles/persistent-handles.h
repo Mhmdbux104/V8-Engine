@@ -31,24 +31,15 @@ class PersistentHandles {
 
   void Iterate(RootVisitor* visitor);
 
-  template <typename T>
-  inline Handle<T> NewHandle(T object);
-
-  template <typename T>
-  inline Handle<T> NewHandle(Handle<T> object);
-
-#ifdef DEBUG
-  bool Contains(Address* location);
-#endif
+  V8_EXPORT_PRIVATE Handle<Object> NewHandle(Address value);
 
  private:
   void AddBlock();
-  V8_EXPORT_PRIVATE Address* GetHandle(Address value);
+  Address* GetHandle(Address value);
 
 #ifdef DEBUG
   void Attach(LocalHeap* local_heap);
   void Detach();
-  V8_EXPORT_PRIVATE void CheckOwnerIsParked();
 
   LocalHeap* owner_ = nullptr;
 
@@ -66,10 +57,6 @@ class PersistentHandles {
 
   PersistentHandles* prev_;
   PersistentHandles* next_;
-
-#ifdef DEBUG
-  std::set<Address*> ordered_blocks_;
-#endif
 
   friend class PersistentHandlesList;
   friend class LocalHeap;

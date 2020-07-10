@@ -37,15 +37,8 @@ class V8_EXPORT_PRIVATE LocalHeap {
 
   LocalHandles* handles() { return handles_.get(); }
 
-  template <typename T>
-  inline Handle<T> NewPersistentHandle(T object);
-  template <typename T>
-  inline Handle<T> NewPersistentHandle(Handle<T> object);
+  Handle<Object> NewPersistentHandle(Address value);
   std::unique_ptr<PersistentHandles> DetachPersistentHandles();
-#ifdef DEBUG
-  bool ContainsPersistentHandle(Address* location);
-  bool IsHandleDereferenceAllowed();
-#endif
 
   bool IsParked();
 
@@ -85,8 +78,6 @@ class V8_EXPORT_PRIVATE LocalHeap {
   void Park();
   void Unpark();
   void EnsureParkedBeforeDestruction();
-
-  void EnsurePersistentHandles();
 
   bool IsSafepointRequested();
   void ClearSafepointRequested();

@@ -6,9 +6,7 @@
 #define INCLUDE_CPPGC_TRACE_TRAIT_H_
 
 #include <type_traits>
-
 #include "cppgc/type-traits.h"
-#include "v8config.h"  // NOLINT(build/include_directory)
 
 namespace cppgc {
 
@@ -51,7 +49,7 @@ struct TraceDescriptor {
 
 namespace internal {
 
-struct V8_EXPORT TraceTraitFromInnerAddressImpl {
+struct TraceTraitFromInnerAddressImpl {
   static TraceDescriptor GetTraceDescriptor(const void* address);
 };
 
