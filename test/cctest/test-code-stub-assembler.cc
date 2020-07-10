@@ -37,7 +37,6 @@ namespace compiler {
 namespace {
 
 using Label = CodeAssemblerLabel;
-using Variable = CodeAssemblerVariable;
 template <class T>
 using TVariable = TypedCodeAssemblerVariable<T>;
 using PromiseResolvingFunctions = TorqueStructPromiseResolvingFunctions;
@@ -3395,8 +3394,8 @@ TEST(SingleInputPhiElimination) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   {
     CodeStubAssembler m(asm_tester.state());
-    Variable temp1(&m, MachineRepresentation::kTagged);
-    Variable temp2(&m, MachineRepresentation::kTagged);
+    CodeAssemblerVariable temp1(&m, MachineRepresentation::kTagged);
+    CodeAssemblerVariable temp2(&m, MachineRepresentation::kTagged);
     Label temp_label(&m, {&temp1, &temp2});
     Label end_label(&m, {&temp1, &temp2});
     temp1.Bind(m.Parameter(1));
