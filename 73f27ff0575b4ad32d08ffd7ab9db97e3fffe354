@@ -127,6 +127,30 @@
       "revId": "73f27ff0575b4ad32d08ffd7ab9db97e3fffe354",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "67b26c39_41dd4da2",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-visitor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-10T15:18:03Z",
+      "side": 1,
+      "message": "I remember the design doc. I made a similar comment there. Your reply to that comment wasn\u0027t that it wouldn\u0027t work.\nIf both MarkingVisitor and UnifiedHeapMarkingVisitor inherit from the mixin that implements the  c++ visitation methods, and UnifiedHeapMarkingVisitor adds the JS visitation methods on top of that, why wouldn\u0027t it work?\n(This is a nit since it\u0027s not a lot of duplicated code so it shouldn\u0027t block you from submitting this CL)",
+      "parentUuid": "0677905d_08aff823",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 18
+      },
+      "revId": "73f27ff0575b4ad32d08ffd7ab9db97e3fffe354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
