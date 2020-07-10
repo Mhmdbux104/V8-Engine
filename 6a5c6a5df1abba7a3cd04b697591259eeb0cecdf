@@ -16,6 +16,74 @@
       "revId": "6a5c6a5df1abba7a3cd04b697591259eeb0cecdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48deb52a_559f83c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-10T13:36:39Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "6a5c6a5df1abba7a3cd04b697591259eeb0cecdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "812f5235_e4019886",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5686,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-10T13:36:39Z",
+      "side": 1,
+      "message": "Please consider inlining this method. It\u0027ll also simplify things on the callee side.",
+      "revId": "6a5c6a5df1abba7a3cd04b697591259eeb0cecdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2923fbb_504e3dbd",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6848,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-10T13:36:39Z",
+      "side": 1,
+      "message": "UNREACHABLE();?",
+      "revId": "6a5c6a5df1abba7a3cd04b697591259eeb0cecdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f1bd362_393af71e",
+        "filename": "src/objects/string-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-10T13:36:39Z",
+      "side": 1,
+      "message": "Do we ever delete entries from the string table?\n\nBTW, how about adding static_check that kMatchNeedsHoleCheck is true to both HashTableBase::ElementRemoved() methods?",
+      "revId": "6a5c6a5df1abba7a3cd04b697591259eeb0cecdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
