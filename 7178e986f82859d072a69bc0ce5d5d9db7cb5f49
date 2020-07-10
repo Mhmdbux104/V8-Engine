@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bf2d114_9443c290",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-10T13:02:41Z",
+      "side": 1,
+      "message": "Updated test to see the possible solution, and being able to repro the case",
+      "revId": "7178e986f82859d072a69bc0ce5d5d9db7cb5f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8487b0b5_adfe28db",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3391,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-10T13:02:41Z",
+      "side": 1,
+      "message": "Updated this test as well. To repro the failure run:\ncctest test-code-stub-assembler/SingleInputPhiElimination --random-seed\u003d-1798445789 --nohard-abort --testing-d8-test-runner",
+      "range": {
+        "startLine": 3391,
+        "startChar": 5,
+        "endLine": 3391,
+        "endChar": 30
+      },
+      "revId": "7178e986f82859d072a69bc0ce5d5d9db7cb5f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
