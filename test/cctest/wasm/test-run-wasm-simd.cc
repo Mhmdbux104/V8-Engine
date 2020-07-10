@@ -3704,6 +3704,14 @@ WASM_SIMD_TEST_NO_LOWERING(S128Const) {
     expected[i] = i;
   }
   RunSimdConstTest(execution_tier, lower_simd, expected);
+
+  // Check sign extension logic used to pack int32s into int64.
+  for (int i = 0; i < kSimd128Size; i++) {
+    expected[i] = 0;
+  }
+  // Set the top bit of lane 3 (top bit of first int32), the rest can be 0.
+  expected[3] = 0x80;
+  RunSimdConstTest(execution_tier, lower_simd, expected);
 }
 
 WASM_SIMD_TEST_NO_LOWERING(S128ConstAllZero) {
