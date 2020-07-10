@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f71fd123_aaf6f2d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-07-10T14:35:23Z",
+      "side": 1,
+      "message": "Thanks, maybe PTanotherL at the change in lookup.cc",
+      "revId": "1f53ea8174776184cd4ccdffecf38236cee6d4f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

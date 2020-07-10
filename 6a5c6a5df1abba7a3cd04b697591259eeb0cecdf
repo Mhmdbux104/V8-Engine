@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "40f58377_604c354f",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5686,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-07-10T14:35:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "812f5235_e4019886",
+      "revId": "6a5c6a5df1abba7a3cd04b697591259eeb0cecdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2923fbb_504e3dbd",
         "filename": "src/objects/objects.cc",
         "patchSetId": 1
@@ -70,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "65c20828_cd6babee",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6848,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-07-10T14:35:23Z",
+      "side": 1,
+      "message": "No need, the compiler already knows (and therefore doesn\u0027t give a warning that there\u0027s no return).",
+      "parentUuid": "f2923fbb_504e3dbd",
+      "revId": "6a5c6a5df1abba7a3cd04b697591259eeb0cecdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f1bd362_393af71e",
         "filename": "src/objects/string-table.h",
         "patchSetId": 1
@@ -84,6 +120,24 @@
       "revId": "6a5c6a5df1abba7a3cd04b697591259eeb0cecdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99e0662f_2301abd2",
+        "filename": "src/objects/string-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-07-10T14:35:23Z",
+      "side": 1,
+      "message": "Ah, so this is a bit confusing -- this isn\u0027t (right now) about whether entries are allowed to be deleted, it\u0027s about whether the IsMatch function is or isn\u0027t able to return false for the hole. Specifically, an IsMatch function that does reference comparison doesn\u0027t need to check the hole, since it\u0027ll return false for it anyway. This is why FindEntry checks this value, but FindInsertionEntry doesn\u0027t, and unconditionally compares against the_hole.\n\nAs for deleting, the GC absolutely deletes entries from the string table, it treats the entries as weak.",
+      "parentUuid": "8f1bd362_393af71e",
+      "revId": "6a5c6a5df1abba7a3cd04b697591259eeb0cecdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
