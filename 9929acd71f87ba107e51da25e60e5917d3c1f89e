@@ -39,6 +39,30 @@
       "revId": "9929acd71f87ba107e51da25e60e5917d3c1f89e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca243e1a_aff2bde3",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3700,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-07-10T16:23:01Z",
+      "side": 1,
+      "message": "Yes :) Thanks!",
+      "parentUuid": "550754a8_60633ea3",
+      "range": {
+        "startLine": 3700,
+        "startChar": 18,
+        "endLine": 3700,
+        "endChar": 24
+      },
+      "revId": "9929acd71f87ba107e51da25e60e5917d3c1f89e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
