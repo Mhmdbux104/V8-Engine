@@ -16,6 +16,23 @@
       "revId": "67827da7a39464cf7ab02bcfebad325522560511",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b80323e0_d1f7d364",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-07-10T10:04:12Z",
+      "side": 1,
+      "message": "Hey, as discussed in chat, it\u0027d be nice to continue on two ways:\n1) Let\u0027s crunch down the lines of code in the star file some more. Let\u0027s go for the low hanging fruits: standard trybots in pairs, different abstraction for ci or try builder and maybe a few other obvious ones.\n2) Maybe we can create some high-level abstractions for a few standard cases and then let your script auto-detect which builders are already covered (or hardcode those in some list) and only generate code for the rest?",
+      "revId": "67827da7a39464cf7ab02bcfebad325522560511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
