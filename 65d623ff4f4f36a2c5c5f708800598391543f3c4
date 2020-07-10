@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "102eef99_4b2425d6",
+        "filename": "src/ic/accessor-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-10T11:15:09Z",
+      "side": 0,
+      "message": "drive-by cleanup",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 437,
+        "endChar": 30
+      },
+      "revId": "65d623ff4f4f36a2c5c5f708800598391543f3c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
