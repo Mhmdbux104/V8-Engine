@@ -436,7 +436,6 @@ class ExitPoint {
  private:
   using Node = compiler::Node;
   using CodeAssemblerLabel = compiler::CodeAssemblerLabel;
-  using CodeAssemblerVariable = compiler::CodeAssemblerVariable;
 
  public:
   using IndirectReturnHandler = std::function<void(TNode<Object> result)>;
