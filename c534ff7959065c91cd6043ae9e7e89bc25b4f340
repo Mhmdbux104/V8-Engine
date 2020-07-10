@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8a5ea16_92dfc387",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-07-10T23:32:32Z",
+      "side": 1,
+      "message": "So lgtm, but I wonder if you can repurpose this macro instead of concatenating yourself:\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/base/macros.h;drc\u003df0693ac6a04a6d08f69b7e1176015d7e4104fced;l\u003d331",
+      "revId": "c534ff7959065c91cd6043ae9e7e89bc25b4f340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
