@@ -126,6 +126,24 @@
       "revId": "3fa5eb54dbe8d6faf085b37de17a32bbd3a600ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70fe505e_529868a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-10T10:52:56Z",
+      "side": 1,
+      "message": "That\u0027s true. I didn\u0027t consider these. I\u0027ll abandon the CL in favor of this CL.",
+      "parentUuid": "f198adb6_dab69125",
+      "revId": "3fa5eb54dbe8d6faf085b37de17a32bbd3a600ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
