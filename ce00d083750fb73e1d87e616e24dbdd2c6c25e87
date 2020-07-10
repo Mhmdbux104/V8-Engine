@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "73b414bb_2a083ee7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-10T09:53:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e19febf_1f1e0c8d",
+      "range": {
+        "startLine": 9,
+        "startChar": 37,
+        "endLine": 9,
+        "endChar": 44
+      },
+      "revId": "ce00d083750fb73e1d87e616e24dbdd2c6c25e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e06a3f65_906b787c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -79,6 +103,30 @@
       "revId": "ce00d083750fb73e1d87e616e24dbdd2c6c25e87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbd0b484_e83000d2",
+        "filename": "test/mjsunit/wasm/return-calls.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-10T09:53:30Z",
+      "side": 1,
+      "message": "Oops, of course, fixed. It does trigger the check with a return call.",
+      "parentUuid": "efc23c7c_924a7c96",
+      "range": {
+        "startLine": 188,
+        "startChar": 19,
+        "endLine": 188,
+        "endChar": 36
+      },
+      "revId": "ce00d083750fb73e1d87e616e24dbdd2c6c25e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
