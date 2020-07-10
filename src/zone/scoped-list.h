@@ -69,22 +69,9 @@ class ScopedList final {
     return *reinterpret_cast<T*>(&buffer_[index]);
   }
 
-  void CopyTo(ZoneList<T>* target, Zone* zone) const {
-    DCHECK_LE(end_, buffer_.size());
-    // Make sure we don't reference absent elements below.
-    if (length() == 0) return;
-    target->Initialize(length(), zone);
-    T* data = reinterpret_cast<T*>(&buffer_[start_]);
-    target->AddAll(Vector<T>(data, length()), zone);
-  }
-
-  Vector<T> CopyTo(Zone* zone) {
-    DCHECK_LE(end_, buffer_.size());
-    T* data = zone->NewArray<T>(length());
-    if (length() != 0) {
-      MemCopy(data, &buffer_[start_], length() * sizeof(T));
-    }
-    return Vector<T>(data, length());
+  Vector<const T> ToConstVector() const {
+    T* data = reinterpret_cast<T*>(buffer_.data() + start_);
+    return Vector<const T>(data, length());
   }
 
   void Add(const T& value) {
@@ -93,7 +80,7 @@ class ScopedList final {
     ++end_;
   }
 
-  void AddAll(const ZoneList<T>& list) {
+  void AddAll(const Vector<const T>& list) {
     DCHECK_EQ(buffer_.size(), end_);
     buffer_.reserve(buffer_.size() + list.length());
     for (int i = 0; i < list.length(); i++) {
@@ -103,10 +90,16 @@ class ScopedList final {
   }
 
   using iterator = T*;
-  inline iterator begin() const {
+  inline iterator begin() {
     return reinterpret_cast<T*>(buffer_.data() + start_);
   }
-  inline iterator end() const {
+  inline iterator end() { return reinterpret_cast<T*>(buffer_.data() + end_); }
+
+  using const_iterator = const T*;
+  inline const_iterator begin() const {
+    return reinterpret_cast<T*>(buffer_.data() + start_);
+  }
+  inline const_iterator end() const {
     return reinterpret_cast<T*>(buffer_.data() + end_);
   }
 
