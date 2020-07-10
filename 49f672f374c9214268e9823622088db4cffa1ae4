@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "c78878bb_d7ab804f",
+        "filename": "test/cctest/compiler/test-code-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-10T12:36:51Z",
+      "side": 1,
+      "message": "Can you do (*var1.value())-\u003eop()-\u003eValueInputCount() ?",
+      "parentUuid": "86189fd2_898f8a2b",
+      "range": {
+        "startLine": 312,
+        "startChar": 2,
+        "endLine": 312,
+        "endChar": 23
+      },
+      "revId": "49f672f374c9214268e9823622088db4cffa1ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fcfc066a_0daade59",
         "filename": "test/cctest/test-code-stub-assembler.cc",
         "patchSetId": 2
@@ -62,6 +86,30 @@
       "revId": "49f672f374c9214268e9823622088db4cffa1ae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01ce2566_9d2bc331",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3397,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-10T12:36:51Z",
+      "side": 1,
+      "message": "+tebbi - any thoughts on this?",
+      "parentUuid": "fcfc066a_0daade59",
+      "range": {
+        "startLine": 3397,
+        "startChar": 4,
+        "endLine": 3397,
+        "endChar": 25
+      },
+      "revId": "49f672f374c9214268e9823622088db4cffa1ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
