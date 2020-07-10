@@ -803,6 +803,13 @@ void LiftoffAssembler::PrepareCall(const FunctionSig* sig,
   }
 }
 
+void LiftoffAssembler::PrepareTailCall(compiler::CallDescriptor* caller_desc,
+                                       compiler::CallDescriptor* callee_desc) {
+  AssemblePrepareTailCall(
+      static_cast<int>(callee_desc->StackParameterCount()),
+      static_cast<int>(callee_desc->GetStackParameterDelta(caller_desc)));
+}
+
 void LiftoffAssembler::FinishCall(const FunctionSig* sig,
                                   compiler::CallDescriptor* call_descriptor) {
   // Offset of the current return value relative to the stack pointer.
