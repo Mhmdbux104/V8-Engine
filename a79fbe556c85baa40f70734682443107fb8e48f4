@@ -16,6 +16,41 @@
       "revId": "a79fbe556c85baa40f70734682443107fb8e48f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa74ba49_75bfa5f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420807
+      },
+      "writtenOn": "2020-07-10T09:51:25Z",
+      "side": 1,
+      "message": "LGTM",
+      "parentUuid": "2aeb2401_9b20928d",
+      "revId": "a79fbe556c85baa40f70734682443107fb8e48f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1637ffe3_6bd27a4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420807
+      },
+      "writtenOn": "2020-07-10T09:51:25Z",
+      "side": 1,
+      "message": "My project was only ARM and intel architectures, not MIPS (don\u0027t know why), so ",
+      "revId": "a79fbe556c85baa40f70734682443107fb8e48f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
