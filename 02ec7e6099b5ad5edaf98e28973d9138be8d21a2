@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "941919ca_9b382725",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-10T10:52:16Z",
+      "side": 1,
+      "message": "ptal, this is still incomplete on API level which can be fixed in follow ups.",
+      "revId": "02ec7e6099b5ad5edaf98e28973d9138be8d21a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
