@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "2498438f_a7b90a5b",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-state.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-10T14:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d436a4a7_f52c29c9",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 54
+      },
+      "revId": "73f27ff0575b4ad32d08ffd7ab9db97e3fffe354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "faee328f_b49503cf",
         "filename": "src/heap/cppgc-js/unified-heap-marking-visitor.h",
         "patchSetId": 5
@@ -79,6 +103,30 @@
       "revId": "73f27ff0575b4ad32d08ffd7ab9db97e3fffe354",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0677905d_08aff823",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-visitor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-10T14:54:51Z",
+      "side": 1,
+      "message": "I don\u0027t think that works because we need to dispatch from the class that inherits from JSVisitor which is not available to the mixin. (This was the reason I sent out the design doc with the approaches).\n\nThe idea is that the dispatch is trivial and all the interesting logic is in MarkingState.",
+      "parentUuid": "faee328f_b49503cf",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 18
+      },
+      "revId": "73f27ff0575b4ad32d08ffd7ab9db97e3fffe354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
