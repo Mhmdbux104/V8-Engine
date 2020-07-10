@@ -123,6 +123,30 @@
     },
     {
       "key": {
+        "uuid": "c485ff70_4076eeb1",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-10T11:22:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6513ee1_2cfa46d7",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 10
+      },
+      "revId": "02ec7e6099b5ad5edaf98e28973d9138be8d21a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "799d5b2b_bf471199",
         "filename": "include/v8-cppgc.h",
         "patchSetId": 4
@@ -158,6 +182,24 @@
     },
     {
       "key": {
+        "uuid": "c2db0ce5_e2831d16",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-10T11:22:02Z",
+      "side": 1,
+      "message": "Yeah, we will fix that later 😊",
+      "parentUuid": "91285015_5e707b85",
+      "revId": "02ec7e6099b5ad5edaf98e28973d9138be8d21a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcf39f49_851a0b68",
         "filename": "src/heap/cppgc-js/unified-heap-marking-visitor.h",
         "patchSetId": 4
@@ -178,6 +220,30 @@
       "revId": "02ec7e6099b5ad5edaf98e28973d9138be8d21a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86e43d92_4b0ccf88",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-visitor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-10T11:22:02Z",
+      "side": 1,
+      "message": "Done: Deleted the copy ctor for UnifiedHeapMarkingState which catches this as a compile-time error.",
+      "parentUuid": "fcf39f49_851a0b68",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 25
+      },
+      "revId": "02ec7e6099b5ad5edaf98e28973d9138be8d21a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ee6d26c_f0032b76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-10T11:22:02Z",
+      "side": 1,
+      "message": "Thanks, I had to remove the test that checks that we dispatch empty references. I will re-add a better one once the reference type is complete",
+      "revId": "73f27ff0575b4ad32d08ffd7ab9db97e3fffe354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
