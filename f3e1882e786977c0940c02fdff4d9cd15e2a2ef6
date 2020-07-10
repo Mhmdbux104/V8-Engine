@@ -33,6 +33,46 @@
       "revId": "f3e1882e786977c0940c02fdff4d9cd15e2a2ef6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f47ac60a_446add25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-10T14:27:25Z",
+      "side": 1,
+      "message": "LGTM, but I\u0027m not too familiar with this code.",
+      "revId": "f3e1882e786977c0940c02fdff4d9cd15e2a2ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb4ad9b2_0a142dcf",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4700,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-10T14:27:25Z",
+      "side": 1,
+      "message": "nit: Why not use type Smi? I think it would make it a bit clearer, and it gets converted to a Smi at the callsite anyway.",
+      "range": {
+        "startLine": 4700,
+        "startChar": 45,
+        "endLine": 4700,
+        "endChar": 48
+      },
+      "revId": "f3e1882e786977c0940c02fdff4d9cd15e2a2ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
