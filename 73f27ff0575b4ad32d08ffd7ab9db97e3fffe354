@@ -151,6 +151,30 @@
       "revId": "73f27ff0575b4ad32d08ffd7ab9db97e3fffe354",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82aec759_c8645c88",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-visitor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-10T20:46:49Z",
+      "side": 1,
+      "message": "The classes that inherit from Visitor and JSVisitor need to implement Visit methods. What we could do is just forward Visit to another Visit that calls into MarkingState. That seems even worse. \n\n(If you see a better way, please send me a CL :))",
+      "parentUuid": "67b26c39_41dd4da2",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 18
+      },
+      "revId": "73f27ff0575b4ad32d08ffd7ab9db97e3fffe354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
