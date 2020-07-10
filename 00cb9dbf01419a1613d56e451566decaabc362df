@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad9faf7b_6eac8d06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-10T10:33:09Z",
+      "side": 1,
+      "message": "Addressing the TurboFan to Turbolizer name change and use dd/dt\u0027s in the structure of cards",
+      "revId": "00cb9dbf01419a1613d56e451566decaabc362df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
