@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "23f3e345_3f759c64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-10T13:54:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f40eef63_c1bb8645",
+      "range": {
+        "startLine": 9,
+        "startChar": 41,
+        "endLine": 9,
+        "endChar": 46
+      },
+      "revId": "37f352f8a576ca89cab318972395400846f1140f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fab5d6c4_5739827d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -54,6 +78,24 @@
       "side": 1,
       "message": "LGTM for readability. Do you expect this to have an impact on performance? I would expect it to translate to roughly the same code, only making the stack allocation for the temporary array implicit instead of explicit.",
       "parentUuid": "fab5d6c4_5739827d",
+      "revId": "37f352f8a576ca89cab318972395400846f1140f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "276af8e8_b1dab909",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-10T13:54:58Z",
+      "side": 1,
+      "message": "I think it\u0027s mostly a readability/maintainability cleanup. It will most probably result in the same code, even thought the compiler has a bit more freedom about how/when/where to allocate the temporary array.",
+      "parentUuid": "435e8c74_16b18b40",
       "revId": "37f352f8a576ca89cab318972395400846f1140f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
