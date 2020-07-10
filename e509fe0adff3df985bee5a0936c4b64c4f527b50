@@ -16,6 +16,24 @@
       "revId": "e509fe0adff3df985bee5a0936c4b64c4f527b50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe633471_7d451703",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-10T07:28:06Z",
+      "side": 1,
+      "message": "The changes there are for lifting the restriction that the import-meta callback mustn\u0027t throw, as we discussed a while ago.",
+      "parentUuid": "a393e12c_d17b6358",
+      "revId": "e509fe0adff3df985bee5a0936c4b64c4f527b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
