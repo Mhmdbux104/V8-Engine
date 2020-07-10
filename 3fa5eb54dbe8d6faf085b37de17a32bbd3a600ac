@@ -144,6 +144,47 @@
       "revId": "3fa5eb54dbe8d6faf085b37de17a32bbd3a600ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6c90d392_b2e9b987",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-10T10:57:12Z",
+      "side": 1,
+      "message": "+1 to Dan\u0027s comment fully including the suggestion about adding an option.",
+      "parentUuid": "5ea103f5_fcd1e4dc",
+      "revId": "3fa5eb54dbe8d6faf085b37de17a32bbd3a600ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ab2fcf9_19e31006",
+        "filename": "src/flags/flags.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-10T10:57:12Z",
+      "side": 1,
+      "message": "Nit: please use an enum class for readability.",
+      "range": {
+        "startLine": 49,
+        "startChar": 37,
+        "endLine": 49,
+        "endChar": 41
+      },
+      "revId": "3fa5eb54dbe8d6faf085b37de17a32bbd3a600ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
