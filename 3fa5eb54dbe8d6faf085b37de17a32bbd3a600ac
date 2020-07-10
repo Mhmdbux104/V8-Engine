@@ -16,6 +16,23 @@
       "revId": "3fa5eb54dbe8d6faf085b37de17a32bbd3a600ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f9e32de_41a7d560",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-07-10T08:57:07Z",
+      "side": 1,
+      "message": "delphick@ can you take a look?\nI should remove myself from snapshot owners, I\u0027ll do that now :)",
+      "revId": "3fa5eb54dbe8d6faf085b37de17a32bbd3a600ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
