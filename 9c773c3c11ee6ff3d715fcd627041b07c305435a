@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af08cee6_c406a131",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-10T18:23:15Z",
+      "side": 1,
+      "message": "PTAL (not urgent, just a drive-by cleanup)",
+      "revId": "9c773c3c11ee6ff3d715fcd627041b07c305435a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
