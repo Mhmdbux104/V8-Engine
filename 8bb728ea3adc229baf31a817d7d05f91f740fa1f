@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f67c2f5f_153e45ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-10T10:20:47Z",
+      "side": 1,
+      "message": "Thanks, Dan.\n\nHannes, I will go ahead and land it now. Happy to address you comments (if any) in a follow-up.",
+      "revId": "8bb728ea3adc229baf31a817d7d05f91f740fa1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
