@@ -371,8 +371,8 @@ bool TryParseUnsigned(Flag* flag, const char* arg, const char* value,
 }
 
 // static
-int FlagList::SetFlagsFromCommandLine(int* argc, char** argv,
-                                      bool remove_flags) {
+int FlagList::SetFlagsFromCommandLine(int* argc, char** argv, bool remove_flags,
+                                      bool print_help_and_exit) {
   int return_code = 0;
   // parse arguments
   for (int i = 1; i < *argc;) {
@@ -481,7 +481,7 @@ int FlagList::SetFlagsFromCommandLine(int* argc, char** argv,
     }
   }
 
-  if (FLAG_help) {
+  if (FLAG_help && print_help_and_exit) {
     PrintHelp();
     exit(0);
   }

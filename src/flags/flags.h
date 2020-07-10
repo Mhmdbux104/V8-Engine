@@ -35,7 +35,8 @@ class V8_EXPORT_PRIVATE FlagList {
   // Otherwise, returns the argv index > 0 for the argument where an error
   // occurred. In that case, (argc, argv) will remain unchanged independent of
   // the remove_flags value, and no assumptions about flag settings should be
-  // made.
+  // made. If print_help_and_exit is set, and the help flag has been specified
+  // on the command line, PrintHelp will be called and the process will exit.
   //
   // The following syntax for flags is accepted (both '-' and '--' are ok):
   //
@@ -44,7 +45,8 @@ class V8_EXPORT_PRIVATE FlagList {
   //   --flag=value  (non-bool flags only, no spaces around '=')
   //   --flag value  (non-bool flags only)
   //   --            (capture all remaining args in JavaScript)
-  static int SetFlagsFromCommandLine(int* argc, char** argv, bool remove_flags);
+  static int SetFlagsFromCommandLine(int* argc, char** argv, bool remove_flags,
+                                     bool print_help_and_exit = true);
 
   // Set the flag values by parsing the string str. Splits string into argc
   // substrings argv[], each of which consisting of non-white-space chars,
