@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d1b34f6_a6522814",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-07-10T13:38:26Z",
+      "side": 1,
+      "message": "Hi Jakob, as PPC is not part of this list, we get the following compilation error:\n\nerror: loop will run at most once (loop increment never executed)\n\nHow would you recommend us fixing this?",
+      "revId": "f468e8e75f829fc6be54160b85b06334e122c0a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
