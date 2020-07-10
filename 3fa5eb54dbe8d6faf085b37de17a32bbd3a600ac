@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d8ce2d83_999c6b67",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-07-10T10:26:11Z",
+      "side": 1,
+      "message": "My guess is d8 came first and was likely the only user of this code so it was probably convenient to just report the flags and exit directly.\n\nThen mksnapshot would have come along and reused the code but probably nobody noticed that it wasn\u0027t actually printing the full help, because it\u0027s several screen long and the author probably already knew they were running mksnapshot...",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 61
+      },
+      "revId": "3fa5eb54dbe8d6faf085b37de17a32bbd3a600ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20e06af6_bd91a2dc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -33,6 +56,23 @@
       "revId": "3fa5eb54dbe8d6faf085b37de17a32bbd3a600ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "955da3cf_9bee30b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-07-10T10:26:11Z",
+      "side": 1,
+      "message": "There\u0027s actually a related bug for this: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1099207. Although that is more about v8 exiting the process when --help is passed as part of --js-flags. So please add this to the bottom of your change:\nBug: chromium:1099207\n\nUlan was trying to fix this with https://chromium-review.googlesource.com/c/v8/v8/+/2276276, but I think that\u0027s not quite right either and it\u0027s also failing on Node for some reason.\n\nThe problem with Ulan\u0027s change for your case is it will print d8\u0027s help, then print mksnapshot\u0027s usage and then print d8\u0027s help again. Your change would print mksnapshot\u0027s usage and then print d8\u0027s help so it\u0027s not right either.\n\nPart of that is because of:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/flags/flags.cc;l\u003d566;drc\u003d7339727bb4529705dec3a032b6808cad1569002c?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F where we print d8\u0027s initial help inside FlagList::PrintHelp. That should be moved to d8.cc.\n\nWe also have the problem that this function is called from many other v8 executables and many of them don\u0027t check for FLAG_help and so wouldn\u0027t exit on --help.\n\nE.g.\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/test/inspector/inspector-test.cc;l\u003d1060;drc\u003da7b3d8f95d7f7ccdf1c912ead54296e76fd1161f?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F\n\nSo maybe we should extend your change to pass in an initial usage message as well which would be printed before the flags and then exit only if your boolean (should be an enum for readability) was set. We make the default behaviour to quit on --help and change api.cc (https://source.chromium.org/chromium/chromium/src/+/master:v8/src/api/api.cc;l\u003d847;drc\u003dfe00ecb8ba69ff2fee7ccadee8be35f33d679f05?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F) to not quit on --help.\n\nThen longer term we could add usage messages to all the other uses of this function but that\u0027s not necessary in this chage.",
+      "revId": "3fa5eb54dbe8d6faf085b37de17a32bbd3a600ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
