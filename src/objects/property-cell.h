@@ -44,7 +44,8 @@ class PropertyCell : public HeapObject {
       Isolate* isolate, Handle<GlobalDictionary> dictionary,
       InternalIndex entry, Handle<Object> value, PropertyDetails details);
 
-  static Handle<PropertyCell> InvalidateEntry(
+  void ClearAndInvalidate(ReadOnlyRoots roots);
+  static Handle<PropertyCell> InvalidateAndReplaceEntry(
       Isolate* isolate, Handle<GlobalDictionary> dictionary,
       InternalIndex entry);
 
