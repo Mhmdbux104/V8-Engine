@@ -16,6 +16,23 @@
       "revId": "6d281514bc3fdbec5afdbdbca1057b103c843163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb2b15ae_ea957c75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-07-10T16:32:33Z",
+      "side": 1,
+      "message": "Rubberstamp from me",
+      "revId": "6d281514bc3fdbec5afdbdbca1057b103c843163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
