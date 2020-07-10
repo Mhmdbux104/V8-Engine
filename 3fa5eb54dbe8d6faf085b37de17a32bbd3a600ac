@@ -90,6 +90,24 @@
       "revId": "3fa5eb54dbe8d6faf085b37de17a32bbd3a600ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ea103f5_fcd1e4dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-10T10:41:37Z",
+      "side": 1,
+      "message": "+1 to moving the usage string out to d8\n\nRegarding exiting on --help. I would prefer to keep it simple and let the embedder to exit. The PrintHelp function should just print help.",
+      "parentUuid": "955da3cf_9bee30b8",
+      "revId": "3fa5eb54dbe8d6faf085b37de17a32bbd3a600ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
