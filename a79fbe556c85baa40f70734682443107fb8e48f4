@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2aeb2401_9b20928d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-10T08:30:12Z",
+      "side": 1,
+      "message": "Richard, saturating conversions are complete, right? The \"return unsupported(...)\" looks statically dead code to me.\n\nThibaud for owner LGTM.",
+      "revId": "a79fbe556c85baa40f70734682443107fb8e48f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
