@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f40eef63_c1bb8645",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-10T11:17:06Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 9,
+        "startChar": 41,
+        "endLine": 9,
+        "endChar": 46
+      },
+      "revId": "37f352f8a576ca89cab318972395400846f1140f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fab5d6c4_5739827d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -13,6 +36,24 @@
       "writtenOn": "2020-07-10T08:31:00Z",
       "side": 1,
       "message": "PTAL (minor cleanup)",
+      "revId": "37f352f8a576ca89cab318972395400846f1140f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "435e8c74_16b18b40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-10T11:17:06Z",
+      "side": 1,
+      "message": "LGTM for readability. Do you expect this to have an impact on performance? I would expect it to translate to roughly the same code, only making the stack allocation for the temporary array implicit instead of explicit.",
+      "parentUuid": "fab5d6c4_5739827d",
       "revId": "37f352f8a576ca89cab318972395400846f1140f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
