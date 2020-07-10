@@ -1134,9 +1134,13 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
     feedback_source.state = feedback.is_monomorphic()
                                 ? FeedbackSource::kMonomorphic
                                 : FeedbackSource::kPolymorphic;
-    effect = graph()->NewNode(
-        simplified()->DynamicCheckMaps(feedback.handler(), feedback_source),
-        receiver, effect, control);
+    CheckMapsFlags flags = CheckMapsFlag::kNone;
+    if (feedback.has_migration_target_maps()) {
+      flags |= CheckMapsFlag::kTryMigrateInstance;
+    }
+    effect = graph()->NewNode(simplified()->DynamicCheckMaps(
+                                  flags, feedback.handler(), feedback_source),
+                              receiver, effect, control);
 
     ValueEffectControl continuation = BuildPropertyAccess(
         receiver, value, context, frame_state, effect, control, feedback.name(),

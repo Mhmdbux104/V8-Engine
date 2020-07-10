@@ -167,7 +167,7 @@ class NamedAccessFeedback : public ProcessedFeedback {
   NamedAccessFeedback(NameRef const& name, ZoneVector<Handle<Map>> const& maps,
                       FeedbackSlotKind slot_kind, FeedbackKind feedback_kind,
                       FeedbackSource const& feedback_source,
-                      Handle<Object> handler);
+                      Handle<Object> handler, bool has_migration_target_maps_);
 
   NameRef const& name() const { return name_; }
   ZoneVector<Handle<Map>> const& maps() const {
@@ -186,6 +186,7 @@ class NamedAccessFeedback : public ProcessedFeedback {
   }
   Handle<Object> handler() const { return handler_; }
   FeedbackSource const& feedback_source() const { return feedback_source_; }
+  bool has_migration_target_maps() const { return has_migration_target_maps_; }
 
  private:
   NameRef const name_;
@@ -193,6 +194,7 @@ class NamedAccessFeedback : public ProcessedFeedback {
   FeedbackKind feedback_kind_;
   FeedbackSource feedback_source_;
   Handle<Object> handler_;
+  bool has_migration_target_maps_;
 };
 
 class CallFeedback : public ProcessedFeedback {
