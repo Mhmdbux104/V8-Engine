@@ -73,6 +73,23 @@
       "revId": "3fa5eb54dbe8d6faf085b37de17a32bbd3a600ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73fee597_63804dde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-10T10:34:52Z",
+      "side": 1,
+      "message": "Re: https://chromium-review.googlesource.com/c/v8/v8/+/2276276\n\nIt will land as soon as V8\u0027s Node updates to the recent Node version with the fix. It will probably happen next week.\n\nMy CL removes the exit() call and fixes a different issue: crash in Chrome renderer process.",
+      "revId": "3fa5eb54dbe8d6faf085b37de17a32bbd3a600ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
