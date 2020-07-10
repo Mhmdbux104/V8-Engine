@@ -27503,3 +27503,54 @@ TEST(FastApiCalls) {
   // are compared against the slow optimized calls.
 #endif  // V8_LITE_MODE
 }
+
+namespace {
+
+void GetContextByToken(bool global_gc) {
+  using v8::Context;
+  using v8::Local;
+  using v8::MaybeLocal;
+
+  // Set up isolate and context.
+  v8::Isolate* iso = CcTest::isolate();
+  Context::Token original_token;
+  {
+    v8::HandleScope scope(iso);
+    Local<Context> context = Context::New(iso);
+
+    // Ensure that we get a valid token.
+    original_token = context->GetToken();
+    CHECK(!original_token.IsEmpty());
+
+    // Ensure that we can get the context from the token.
+    MaybeLocal<Context> retrieved_context =
+        Context::GetByToken(iso, original_token);
+    CHECK_EQ(context, retrieved_context.ToLocalChecked());
+
+    // Ensure that an empty token returns an empty handle.
+    retrieved_context = Context::GetByToken(iso, Context::Token::Empty());
+    CHECK(retrieved_context.IsEmpty());
+
+    // Ensure that repeated token accesses return the same token.
+    Context::Token new_token = context->GetToken();
+    CHECK_EQ(original_token, new_token);
+  }
+
+  // Invalidate the context and therefore the token.
+  CcTest::PreciseCollectAllGarbage();
+
+  // Ensure that a stale token returns an empty handle.
+  {
+    v8::HandleScope scope(iso);
+    MaybeLocal<Context> retrieved_context =
+        Context::GetByToken(iso, original_token);
+    CHECK(retrieved_context.IsEmpty());
+  }
+}
+
+}  // namespace
+
+THREADED_TEST(GetContextByToken) {
+  // GetContextByToken(false);
+  GetContextByToken(true);
+}
