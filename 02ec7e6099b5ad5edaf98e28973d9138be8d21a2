@@ -56,6 +56,24 @@
       "revId": "02ec7e6099b5ad5edaf98e28973d9138be8d21a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91285015_5e707b85",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-07-10T11:12:14Z",
+      "side": 1,
+      "message": "oops, just reread the last sentence in the CM",
+      "parentUuid": "799d5b2b_bf471199",
+      "revId": "02ec7e6099b5ad5edaf98e28973d9138be8d21a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
