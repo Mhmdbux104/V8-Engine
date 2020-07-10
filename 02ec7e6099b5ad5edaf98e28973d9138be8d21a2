@@ -16,6 +16,46 @@
       "revId": "02ec7e6099b5ad5edaf98e28973d9138be8d21a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e393928_d39c914b",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-07-10T11:11:20Z",
+      "side": 1,
+      "message": "why noinline?",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 11
+      },
+      "revId": "02ec7e6099b5ad5edaf98e28973d9138be8d21a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "799d5b2b_bf471199",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-07-10T11:11:20Z",
+      "side": 1,
+      "message": "Seems like accesses to val_ are not atomic, may it cause problems with concurrent marking in the future?",
+      "revId": "02ec7e6099b5ad5edaf98e28973d9138be8d21a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
