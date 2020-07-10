@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42914562_814a4082",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-10T12:39:33Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b6fc13680bb2bc5d8bd533b6252d28ef6663f8a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "431b9af8_26244e18",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-10T12:39:33Z",
+      "side": 1,
+      "message": "nit: mode?",
+      "range": {
+        "startLine": 105,
+        "startChar": 64,
+        "endLine": 105,
+        "endChar": 74
+      },
+      "revId": "b6fc13680bb2bc5d8bd533b6252d28ef6663f8a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
