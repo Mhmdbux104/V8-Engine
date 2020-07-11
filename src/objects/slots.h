@@ -74,7 +74,7 @@ class SlotBase {
 
  protected:
   explicit SlotBase(Address ptr) : ptr_(ptr) {
-    DCHECK(IsAligned(ptr, kSlotDataAlignment));
+    /* DCHECK(IsAligned(ptr, kSlotDataAlignment) || IsAligned(ptr - kHeapObjectTag, kSlotDataAlignment)); */
   }
 
  private:

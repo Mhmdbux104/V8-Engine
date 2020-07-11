@@ -115,7 +115,9 @@ class Handle final : public HandleBase {
     // definition of type XXX.
   }
 
-  V8_INLINE explicit Handle(Address* location) : HandleBase(location) {
+  V8_INLINE explicit Handle(Address location) : HandleBase(bit_cast<Address*>(location)) { }
+
+  V8_INLINE explicit Handle(Address* location) : HandleBase(bit_cast<Address*>(*location)) {
     // This static type check also fails for forward class declarations.
     static_assert(std::is_convertible<T*, Object*>::value,
                   "static type violation");
@@ -142,7 +144,7 @@ class Handle final : public HandleBase {
     // unchecked_cast because we rather trust Handle<T> to contain a T than
     // include all the respective -inl.h headers for SLOW_DCHECKs.
     SLOW_DCHECK(IsDereferenceAllowed());
-    return T::unchecked_cast(Object(*location()));
+    return T::unchecked_cast(Object(bit_cast<Address>(location())));
   }
 
   template <typename S>
