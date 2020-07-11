@@ -16,6 +16,24 @@
       "revId": "c534ff7959065c91cd6043ae9e7e89bc25b4f340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11403382_5ec37ffc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-07-11T00:27:26Z",
+      "side": 1,
+      "message": "\u003e So lgtm, but I wonder if you can repurpose this macro instead of concatenating yourself:\n\u003e \n\u003e https://source.chromium.org/chromium/chromium/src/+/master:v8/src/base/macros.h;drc\u003df0693ac6a04a6d08f69b7e1176015d7e4104fced;l\u003d331\n\nI can\u0027t use that macro directly, since it assumes `b` is some numeric constant, and changing it will require changing all the callers. I created a new inline function that does the same thing, and used it instead. This is a good suggestion, made the intent more clear. I named it \"combine\" for a lack of imagination :/ suggestions welcome!\n\nI realized arm codegen has the same bug, so I fixed it. Also some small cleanups to the test, using `expected \u003d {0}` to reset the array instead of looping over it.",
+      "parentUuid": "d8a5ea16_92dfc387",
+      "revId": "c534ff7959065c91cd6043ae9e7e89bc25b4f340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
