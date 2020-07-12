@@ -32,6 +32,7 @@ found in the LICENSE file. -->
   overflow-x: scroll;
   user-select: none;
   background-color: whitesmoke;
+  color: black;
 }
 #timelineLabel {
   transform: rotate(90deg);
@@ -105,6 +106,106 @@ found in the LICENSE file. -->
 #timelineOverviewIndicator .rightMask {
   left: 100%;
 }
+.line{
+height: 0px;
+border-bottom: 1px solid white;
+position: absolute;
+}
+.ruler {
+position: relative;
+width: auto;
+margin: 20px auto;
+height: 14px;
+}
+.ruler .cm,
+.ruler .mm {
+position: absolute;
+border-left: 1px solid #555;
+height: 14px;
+width: 10%;
+}
+.ruler .cm, .active{
+position: absolute;
+border-left: 1px solid #555;
+font: 11px/1 sans-serif;
+text-align: center;
+bottom: -5px;
+}
+.ruler .cm {
+position: absolute;
+bottom: -15px;
+font: 11px/1 sans-serif;
+}
+.ruler .mm {
+height: 5px;
+}
+.ruler .mm:nth-of-type(5) {
+height: 10px;
+}
+.ruler .cm:nth-of-type(1) {
+left: 0%;
+}
+.ruler .cm:nth-of-type(2) {
+left: 10%;
+}
+.ruler .cm:nth-of-type(3) {
+left: 20%;
+}
+.ruler .cm:nth-of-type(4) {
+left: 30%;
+}
+.ruler .cm:nth-of-type(5) {
+left: 40%;
+}
+.ruler .cm:nth-of-type(6) {
+left: 50%;
+}
+.ruler .cm:nth-of-type(7) {
+left: 60%;
+}
+.ruler .cm:nth-of-type(8) {
+left: 70%;
+}
+.ruler .cm:nth-of-type(9) {
+left: 80%;
+}
+.ruler .cm:nth-of-type(10) {
+left: 90%;
+}
+.ruler .cm:nth-of-type(11) {
+left: 100%;
+}
+.ruler .mm:nth-of-type(1) {
+left: 10%;
+}
+.ruler .mm:nth-of-type(2) {
+left: 20%;
+}
+.ruler .mm:nth-of-type(3) {
+left: 30%;
+}
+.ruler .mm:nth-of-type(4) {
+left: 40%;
+}
+.ruler .mm:nth-of-type(5) {
+left: 50%;
+}
+.ruler .mm:nth-of-type(6) {
+left: 60%;
+}
+.ruler .mm:nth-of-type(7) {
+left: 70%;
+}
+.ruler .mm:nth-of-type(8) {
+left: 80%;
+}
+.ruler .mm:nth-of-type(9) {
+left: 90%;
+}
+.ruler .mm:nth-of-type(10) {
+left: 100%;
+}
+
 </style>
 
 
@@ -122,6 +223,131 @@ found in the LICENSE file. -->
         <div class="leftMask"></div>
         <div class="rightMask"></div>
       </div>
+    </div>
+    <div class='ruler'>
+      <div class='cm'>
+      <div class='active'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      </div>
+      <div class='cm'>
+      <div class='active'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      </div>
+      <div class='cm'>
+      <div class='active'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      </div>
+      <div class='cm'>
+      <div class='active'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      </div>
+      <div class='cm'>
+      <div class='active'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      </div>
+      <div class='cm'>
+      <div class='active'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      </div>
+      <div class='cm'>
+      <div class='active'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      </div>
+      <div class='cm'>
+      <div class='active'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      </div>
+      <div class='cm'>
+      <div class='active'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      </div>
+      <div class='cm'>
+      <div class='active'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      <div class='mm'></div>
+      </div>
+      <div class='cm'>
+      <div class='active'></div>
+    </div>
     </div>
   </section>
 </div>

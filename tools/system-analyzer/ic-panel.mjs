@@ -25,6 +25,14 @@ defineCustomElement('ic-panel', (templateText) =>
     return this.shadowRoot.querySelectorAll(query);
   }
 
+  set entries(value){
+    this._entries = value;
+  }
+
+  get entries(){
+    return this._entries;
+  }
+
   get groupKeySelect() {
     return this.$('#group-key');
   }
@@ -54,7 +62,7 @@ defineCustomElement('ic-panel', (templateText) =>
     let key = select.options[select.selectedIndex].text;
     let tableBody = this.tableBodySelect;
     this.removeAllChildren(tableBody);
-    let groups = Group.groupBy(entries, key, true);
+    let groups = Group.groupBy(this.entries, key, true);
     this.display(groups, tableBody);
   }
 
@@ -120,7 +128,7 @@ defineCustomElement('ic-panel', (templateText) =>
     let omitted = entries.length - max;
     if (omitted > 0) {
       let tr = document.createElement("tr");
-      let tdNode = td(tr, 'Omitted ' + omitted + " entries.");
+      let tdNode = this.td(tr, 'Omitted ' + omitted + " entries.");
       tdNode.colSpan = 4;
       fragment.appendChild(tr);
     }

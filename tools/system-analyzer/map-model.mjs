@@ -1,8 +1,7 @@
 // Copyright 2020 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
-'use strict';
+import {kChunkWidth, kChunkHeight} from './map-processor.mjs';
 // const kChunkHeight = 250;
 // const kChunkWidth = 10;
 
@@ -234,6 +233,9 @@ class View {
     let max = chunks.max(each => each.size());
     let start = this.timeline.startTime;
     let end = this.timeline.endTime;
+    this.timelinePanel_.eventStartTime = start;
+    this.timelinePanel_.eventEndTime = end;
+    this.timelinePanel_.updateRulerText();
     let duration = end - start;
     const timeToPixel = chunks.length * kChunkWidth / duration;
     let addTimestamp = (time, name) => {
@@ -677,11 +679,30 @@ function transitionTypeToColor(type) {
 }
 
 //  ======================= histogram ==========
+/*
 Object.defineProperty(Edge.prototype, 'getColor', { value:function() {
   return transitionTypeToColor(this.type);
 }});
-
-define(Array.prototype, "histogram", function(mapFn) {
+*/
+Array.histogram = function(mapFn) {
+  let histogram = [];
+  for (let i = 0; i < this.length; i++) {
+    let value = this[i];
+    let index = Math.round(mapFn(value))
+    let bucket = histogram[index];
+    if (bucket !== undefined) {
+      bucket.push(value);
+    } else {
+      histogram[index] = [value];
+    }
+  }
+  for (let i = 0; i < histogram.length; i++) {
+    histogram[i] = histogram[i] || [];
+  }
+  return histogram;
+};
+/*
+Object.define(Array.prototype, "histogram", function(mapFn) {
   let histogram = [];
   for (let i = 0; i < this.length; i++) {
     let value = this[i];
@@ -698,3 +719,6 @@ define(Array.prototype, "histogram", function(mapFn) {
   }
   return histogram;
 });
+*/
+
+export { State, div, table, tr, td};
