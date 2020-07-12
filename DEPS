@@ -80,9 +80,9 @@ vars = {
 
 deps = {
   'v8/build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '3fd005ed7f73787e38b698bde7ee6230f05030e0',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + 'fe65d881e536c682e66ab1a342860ab4d20034ce',
   'v8/third_party/depot_tools':
-    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '9af33fa208fbb6e2212c7f62d55bf644e1f731ae',
+    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '0be4724e2f4ff9e4a02c63a69d2d40b4b0aac56c',
   'v8/third_party/icu':
     Var('chromium_url') + '/chromium/deps/icu.git' + '@' + '79326efe26e5440f530963704c3c0ff965b3a4ac',
   'v8/third_party/instrumented_libraries':
@@ -176,7 +176,7 @@ deps = {
       'dep_type': 'cipd',
   },
   'v8/third_party/catapult': {
-    'url': Var('chromium_url') + '/catapult.git' + '@' + 'e4221b4636270a371437858d130d950c022a16cc',
+    'url': Var('chromium_url') + '/catapult.git' + '@' + '88e5b1f40c89c4b80d3dd56a722936d07f222a55',
     'condition': 'checkout_android',
   },
   'v8/third_party/colorama/src': {
@@ -231,7 +231,7 @@ deps = {
       'packages': [
           {
               'package': 'fuchsia/third_party/aemu/linux-amd64',
-              'version': 's9pb0zCLuc3Aj9A3n8IG3qBVpc2wOmQ1A32bDtG1idwC'
+              'version': 'sEIWEEBZyN1iUaHvf48Bb0mwnMNqsP5nhzU2nGektcsC'
           },
       ],
       'condition': 'host_os == "linux" and checkout_fuchsia',
@@ -248,7 +248,7 @@ deps = {
       'dep_type': 'cipd',
   },
   'v8/tools/clang':
-    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '21dcb28cfd2ad65f8edb3daab9bcf1f64aabe88c',
+    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '6cbea33c97d07ee51a1e03ee02b9d9c3d919752a',
   'v8/tools/luci-go': {
       'packages': [
         {
