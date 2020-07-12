@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b29e7909_61e928f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 57
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-12T10:51:03Z",
+      "side": 1,
+      "message": "Thanks for review!\n\nAs ahaas@ is OOO and I believe I have addressed his comments about the threading / isolate handling, I\u0027m going to land this now.",
+      "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
