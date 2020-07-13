@@ -33,6 +33,80 @@
       "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "259de712_4420db3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 57
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-07-13T16:54:23Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad3ad61_341d00aa",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 57
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-07-13T16:54:23Z",
+      "side": 1,
+      "message": "Nit: Do you think an early continue would be good here?\nif (!node-\u003ewaiting_) continue;\n\nThereby you could reduce the indentation level by 1.",
+      "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b87c140_6f34535a",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 57
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-07-13T16:54:23Z",
+      "side": 1,
+      "message": "Nit: Could you add a comment why you don\u0027t have to call CancelTimeoutTask here?",
+      "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccefbb17_6583af7a",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 57
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-07-13T16:54:23Z",
+      "side": 1,
+      "message": "it will be canceled in Isolate::Deinit.",
+      "range": {
+        "startLine": 726,
+        "startChar": 71,
+        "endLine": 727,
+        "endChar": 12
+      },
+      "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
