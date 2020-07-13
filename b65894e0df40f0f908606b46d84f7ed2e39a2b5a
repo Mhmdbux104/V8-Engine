@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "1a0f8f54_76ae0063",
+        "filename": "tools/system-analyzer/ic-processor.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T08:29:22Z",
+      "side": 1,
+      "message": "Could you remove this and make sure a proper variable is initialised in IcProcesor?",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d07185ff_0a480e38",
+        "filename": "tools/system-analyzer/ic-processor.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T08:29:22Z",
+      "side": 1,
+      "message": "Let\u0027s move properties to IcProcessor.kProperties (we use the \"k\"-prefix to indicate things that are constants)",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e7c940a_1d271fc0",
         "filename": "tools/system-analyzer/index.html",
         "patchSetId": 3
@@ -150,6 +184,91 @@
     },
     {
       "key": {
+        "uuid": "676a2c13_536ec25a",
+        "filename": "tools/system-analyzer/map-model.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T08:29:22Z",
+      "side": 1,
+      "message": "I think we can remove this commented out lines by now.",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53e54eae_eb9aa728",
+        "filename": "tools/system-analyzer/map-model.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T08:29:22Z",
+      "side": 1,
+      "message": "unrelated, please remove.",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01c8d585_3e85ae8c",
+        "filename": "tools/system-analyzer/map-model.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T08:29:22Z",
+      "side": 1,
+      "message": "please remove commented-out code.",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03a4e69b_253933d6",
+        "filename": "tools/system-analyzer/map-model.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T08:29:22Z",
+      "side": 1,
+      "message": "Array is not the same as Array.prototype.\n\nHave you tried your code? I don\u0027t think this runs properly.",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f7600c4_e5ea93c1",
+        "filename": "tools/system-analyzer/map-model.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T08:29:22Z",
+      "side": 1,
+      "message": "please use Object.defineProperty, this is not the same as \"Array.histogram \u003d\". \nThe main difference is that by default properties are not enumerable, which can have all sorts of nasty side-effects.\nSo as a general rule of thumb, never assign properties on the prototype directly if you\u0027re monkey-patching.\n\nSee https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty.",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d9d0213_eb4ceb61",
         "filename": "tools/system-analyzer/map-model.mjs",
         "patchSetId": 3
@@ -173,6 +292,40 @@
     },
     {
       "key": {
+        "uuid": "6edaedee_71cbe2b3",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T08:29:22Z",
+      "side": 1,
+      "message": "This should be an instance method on Edge and not a static method somwehere.\n\nAlso, you\u0027re duplicating transitionTypeToColor here.",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a8e84c4_c7b9e762",
+        "filename": "tools/system-analyzer/timeline-panel-template.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T08:29:22Z",
+      "side": 1,
+      "message": "please remove. Unrelated to this CL",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e2a7b490_bb82bbca",
         "filename": "tools/system-analyzer/timeline-panel-template.html",
         "patchSetId": 3
@@ -184,6 +337,23 @@
       "writtenOn": "2020-07-13T07:28:53Z",
       "side": 1,
       "message": "I think these are changes from a different CL?",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ff0575e_10ff9be5",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T08:29:22Z",
+      "side": 1,
+      "message": "Please remove all the timeline related code from this CL.",
       "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
