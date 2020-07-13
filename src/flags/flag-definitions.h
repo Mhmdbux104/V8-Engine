@@ -1313,9 +1313,15 @@ DEFINE_INT(sim_stack_alignment, 16,
 DEFINE_INT(sim_stack_alignment, 8,
            "Stack alingment in bytes in simulator (4 or 8, 8 is default)")
 #endif
+#if defined(V8_TARGET_ARCH_MIPS64)
+DEFINE_INT(sim_stack_size, 8 * MB / KB,
+           "Stack size of the MIPS64 simulator "
+           "in kBytes (default is 8 MB)")
+#else
 DEFINE_INT(sim_stack_size, 2 * MB / KB,
-           "Stack size of the ARM64, MIPS64 and PPC64 simulator "
+           "Stack size of the ARM64 and PPC64 simulator "
            "in kBytes (default is 2 MB)")
+#endif
 DEFINE_BOOL(log_colour, ENABLE_LOG_COLOUR,
             "When logging, try to use coloured output.")
 DEFINE_BOOL(trace_sim_messages, false,
