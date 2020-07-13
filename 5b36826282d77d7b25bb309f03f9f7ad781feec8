@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c86de229_4a181c37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-07-13T13:19:12Z",
+      "side": 1,
+      "message": "lgtm. Not sure this is the right aging mechanism in the long run, but fine for now I suppose.",
+      "revId": "5b36826282d77d7b25bb309f03f9f7ad781feec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "091efca0_b04b69ee",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-07-13T13:19:12Z",
+      "side": 1,
+      "message": "may_have...?",
+      "revId": "5b36826282d77d7b25bb309f03f9f7ad781feec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
