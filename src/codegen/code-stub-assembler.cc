@@ -9263,12 +9263,6 @@ TNode<ClosureFeedbackCellArray> CodeStubAssembler::LoadClosureFeedbackArray(
   return CAST(feedback_cell_array.value());
 }
 
-TNode<FeedbackVector> CodeStubAssembler::LoadFeedbackVectorForStub() {
-  TNode<JSFunction> function =
-      CAST(LoadFromParentFrame(StandardFrameConstants::kFunctionOffset));
-  return CAST(LoadFeedbackVector(function));
-}
-
 void CodeStubAssembler::UpdateFeedback(TNode<Smi> feedback,
                                        TNode<HeapObject> maybe_vector,
                                        TNode<UintPtrT> slot_id) {
