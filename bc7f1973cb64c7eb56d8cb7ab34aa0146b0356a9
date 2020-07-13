@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "39cace2d_79bf7319",
+        "filename": "tools/system-analyzer/ic-panel-template.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T18:03:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a074f65f_cafa4fac",
+      "revId": "bc7f1973cb64c7eb56d8cb7ab34aa0146b0356a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "415f5a4f_ec7436a7",
         "filename": "tools/system-analyzer/index.css",
         "patchSetId": 10
@@ -60,6 +78,30 @@
     },
     {
       "key": {
+        "uuid": "a6d876b6_700c93b9",
+        "filename": "tools/system-analyzer/index.css",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T18:03:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "415f5a4f_ec7436a7",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 7
+      },
+      "revId": "bc7f1973cb64c7eb56d8cb7ab34aa0146b0356a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b995bb0_533fd218",
         "filename": "tools/system-analyzer/map-model.js",
         "patchSetId": 10
@@ -77,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "0b897157_22c1743e",
+        "filename": "tools/system-analyzer/map-model.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T18:03:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b995bb0_533fd218",
+      "revId": "bc7f1973cb64c7eb56d8cb7ab34aa0146b0356a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0ffa7a2_f5fbd14e",
         "filename": "tools/system-analyzer/stats-panel-template.html",
         "patchSetId": 10
@@ -91,6 +151,24 @@
       "revId": "bc7f1973cb64c7eb56d8cb7ab34aa0146b0356a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baa3db86_ba9b49fd",
+        "filename": "tools/system-analyzer/stats-panel-template.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T18:03:27Z",
+      "side": 1,
+      "message": "Yes, I solved referring stats panel in map-model.js when I carried the stats panel within map-panel. Now I use map-panel to access stats-panel.",
+      "parentUuid": "b0ffa7a2_f5fbd14e",
+      "revId": "bc7f1973cb64c7eb56d8cb7ab34aa0146b0356a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
