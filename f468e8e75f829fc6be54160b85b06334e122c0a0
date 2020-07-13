@@ -16,6 +16,24 @@
       "revId": "f468e8e75f829fc6be54160b85b06334e122c0a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f865fc3_d6068417",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-13T05:23:15Z",
+      "side": 1,
+      "message": "I\u0027d suggest\n\n #if mips64,ppc\n  return RelocIterator(*this, kModeMask).done();\n #else\n  for ...\n #endif",
+      "parentUuid": "4d1b34f6_a6522814",
+      "revId": "f468e8e75f829fc6be54160b85b06334e122c0a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
