@@ -2734,29 +2734,17 @@ void Builtins::Generate_DoubleToI(MacroAssembler* masm) {
   // Load double input.
   __ Ldc1(double_scratch, MemOperand(sp, kArgumentOffset));
 
-  // Clear cumulative exception flags and save the FCSR.
-  __ cfc1(scratch2, FCSR);
-  __ ctc1(zero_reg, FCSR);
-
-  // Try a conversion to a signed integer.
-  __ Trunc_w_d(double_scratch, double_scratch);
-  // Move the converted value into the result register.
-  __ mfc1(scratch3, double_scratch);
-
-  // Retrieve and restore the FCSR.
-  __ cfc1(scratch, FCSR);
-  __ ctc1(scratch2, FCSR);
-
-  // Check for overflow and NaNs.
-  __ And(
-      scratch, scratch,
-      kFCSROverflowFlagMask | kFCSRUnderflowFlagMask | kFCSRInvalidOpFlagMask);
-  // If we had no exceptions then set result_reg and we are done.
-  Label error;
-  __ Branch(&error, ne, scratch, Operand(zero_reg));
-  __ Move(result_reg, scratch3);
-  __ Branch(&done);
-  __ bind(&error);
+  __ CompareIsNanF64(double_scratch, double_scratch);
+  __ bc1t(&done);
+  __ Move(result_reg, zero_reg);
+  __ trunc_l_d(double_scratch, double_scratch);
+  __ dmfc1(scratch2, double_scratch);
+  __ lui(scratch, 0x8000);
+  __ dsll32(scratch, scratch, 0);
+  __ Xor(scratch, scratch, scratch2);
+  __ drotr(scratch2, scratch, 1);
+  __ Branch(&done, ne, scratch, Operand(scratch2), USE_DELAY_SLOT);
+  __ mfc1(result_reg, double_scratch);
 
   // Load the double value and perform a manual truncation.
   Register input_high = scratch2;
