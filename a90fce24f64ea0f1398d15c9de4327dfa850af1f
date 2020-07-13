@@ -16,6 +16,46 @@
       "revId": "a90fce24f64ea0f1398d15c9de4327dfa850af1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b10e229_38695c2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-13T14:39:41Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "a90fce24f64ea0f1398d15c9de4327dfa850af1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3be5704_16e7f3dc",
+        "filename": "src/logging/metrics.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-13T14:39:41Z",
+      "side": 1,
+      "message": "Not sure how useful this is going to be because it can record only a single metric.",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 16
+      },
+      "revId": "a90fce24f64ea0f1398d15c9de4327dfa850af1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
