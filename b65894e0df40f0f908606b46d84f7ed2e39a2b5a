@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5d4978d_e00b87f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T03:53:29Z",
+      "side": 1,
+      "message": "Converted existing javascript files to modules and handle the app logic in index.mjs rather than index.html. 😊",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
