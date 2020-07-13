@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+
 // ===========================================================================
 const kChunkHeight = 250;
 const kChunkWidth = 10;
@@ -369,7 +370,27 @@ class Edge {
     this.time = time;
     this.from = from;
     this.to = to;
+
   }
+
+  getColor(type){
+    switch (type) {
+      case 'new':
+        return 'green';
+      case 'Normalize':
+        return 'violet';
+      case 'SlowToFast':
+        return 'orange';
+      case 'InitialMap':
+        return 'yellow';
+      case 'Transition':
+        return 'black';
+      case 'ReplaceDescriptors':
+        return 'red';
+    }
+    return 'black';
+  }
+
 
   finishSetup() {
     let from = this.from;
@@ -760,3 +781,5 @@ class ArgumentsProcessor extends BaseArgumentsProcessor {
     };
   }
 }
+
+export { MapProcessor, V8Map, kChunkWidth, kChunkHeight };

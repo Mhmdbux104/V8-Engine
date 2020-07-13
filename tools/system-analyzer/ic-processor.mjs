@@ -245,3 +245,5 @@ class Entry {
     return offset;
   }
 }
+
+export { CustomIcProcessor, entries, properties};
