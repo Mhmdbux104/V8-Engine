@@ -16,6 +16,23 @@
       "revId": "35c70d849dd3b1a01452358b1cfb892305e393e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ec5a480c_c68bcc71",
+        "filename": "tools/system-analyzer/timeline-panel-template.html",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T21:30:50Z",
+      "side": 1,
+      "message": "for a future CL maybe: if you have repeated colors in use throughout the different component you could also defined the colors as css-variables (https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties).",
+      "revId": "35c70d849dd3b1a01452358b1cfb892305e393e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
