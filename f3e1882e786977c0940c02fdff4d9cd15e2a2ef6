@@ -53,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "9456d3f9_b2fbe92a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-13T11:49:41Z",
+      "side": 1,
+      "message": "Thanks Tobias! \nGeorg, PTAL. I will also add tests for these cases in the next patch.",
+      "revId": "f3e1882e786977c0940c02fdff4d9cd15e2a2ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb4ad9b2_0a142dcf",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 15
@@ -70,6 +87,23 @@
         "endLine": 4700,
         "endChar": 48
       },
+      "revId": "f3e1882e786977c0940c02fdff4d9cd15e2a2ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71cc3224_63b5f6a9",
+        "filename": "src/compiler/processed-feedback.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-13T11:49:41Z",
+      "side": 1,
+      "message": "Georg, would it be better if I added a NamedAccessMinimorphicFeedback (or something like that) to store the minimorphic specific data?",
       "revId": "f3e1882e786977c0940c02fdff4d9cd15e2a2ef6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
