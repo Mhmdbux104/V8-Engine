@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5656962f_03757499",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-07-13T18:52:31Z",
+      "side": 1,
+      "message": "+Clemens for macros OWNERS, ptal, thanks!",
+      "revId": "e3d68b7f992f28bd4bcc848668ddbb51b26af3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
