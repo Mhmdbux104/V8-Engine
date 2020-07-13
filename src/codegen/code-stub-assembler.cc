@@ -13184,14 +13184,6 @@ TNode<Smi> CodeStubAssembler::RefillMathRandom(
                             std::make_pair(type_tagged, native_context)));
 }
 
-TNode<String> CodeStubAssembler::TaggedToDirectString(TNode<Object> value,
-                                                      Label* fail) {
-  ToDirectStringAssembler to_direct(state(), CAST(value));
-  to_direct.TryToDirect(fail);
-  to_direct.PointerToData(fail);
-  return CAST(value);
-}
-
 void CodeStubAssembler::RemoveFinalizationRegistryCellFromUnregisterTokenMap(
     TNode<JSFinalizationRegistry> finalization_registry,
     TNode<WeakCell> weak_cell) {
