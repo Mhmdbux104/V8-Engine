@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02c920d8_03567048",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-07-13T14:25:07Z",
+      "side": 1,
+      "message": "Hi Victor and Igor, \nDo other architectures (s390, ppc, mips) need to have \"Reverse JS arguments\" implemented by the time \"arguments adaptor frame\" is removed to avoid test failures, or it\u0027s a feature that can be toggled based on architecture? ",
+      "revId": "62e06b3965a487440cea30164c66087208cd6d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
