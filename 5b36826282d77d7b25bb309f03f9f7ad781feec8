@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2b11f886_b99d98a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-13T14:50:27Z",
+      "side": 1,
+      "message": "Yes agreed - in particular the cached objects should stay alive until they can be used. I\u0027ll have to have a closer look at this at some point.",
+      "parentUuid": "c86de229_4a181c37",
+      "revId": "5b36826282d77d7b25bb309f03f9f7ad781feec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "091efca0_b04b69ee",
         "filename": "src/objects/shared-function-info.h",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "5b36826282d77d7b25bb309f03f9f7ad781feec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fda10b5_6dfd2385",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-13T14:50:27Z",
+      "side": 1,
+      "message": "Let me keep it this way for now to avoid rebasing all dependent CLs. I agree it\u0027s a bit better, we can fix it up after they have landed :)",
+      "parentUuid": "091efca0_b04b69ee",
+      "revId": "5b36826282d77d7b25bb309f03f9f7ad781feec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
