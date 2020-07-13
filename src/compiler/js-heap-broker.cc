@@ -1533,35 +1533,29 @@ class FixedDoubleArrayData : public FixedArrayBaseData {
   FixedDoubleArrayData(JSHeapBroker* broker, ObjectData** storage,
                        Handle<FixedDoubleArray> object);
 
-  // Serializes all elements of the fixed array.
-  void SerializeContents(JSHeapBroker* broker);
-
-  Float64 Get(int i) const;
+  bool is_the_hole(int index) { return contents_->is_the_hole(index); }
+  double get_scalar(int index) { return contents_->get_scalar(index); }
+  // Creates a handle to the elements of the fixed double array.
+  void CreateHandle(JSHeapBroker* broker);
 
  private:
-  bool serialized_contents_ = false;
-  ZoneVector<Float64> contents_;
+  bool created_handle_ = false;
+  Handle<FixedDoubleArray> contents_;
 };
 
 FixedDoubleArrayData::FixedDoubleArrayData(JSHeapBroker* broker,
                                            ObjectData** storage,
                                            Handle<FixedDoubleArray> object)
-    : FixedArrayBaseData(broker, storage, object), contents_(broker->zone()) {}
+    : FixedArrayBaseData(broker, storage, object) {}
 
-void FixedDoubleArrayData::SerializeContents(JSHeapBroker* broker) {
-  if (serialized_contents_) return;
-  serialized_contents_ = true;
+void FixedDoubleArrayData::CreateHandle(JSHeapBroker* broker) {
+  if (created_handle_) return;
+  created_handle_ = true;
 
-  TraceScope tracer(broker, this, "FixedDoubleArrayData::SerializeContents");
-  Handle<FixedDoubleArray> self = Handle<FixedDoubleArray>::cast(object());
-  CHECK_EQ(self->length(), length());
-  CHECK(contents_.empty());
-  contents_.reserve(static_cast<size_t>(length()));
+  TraceScope tracer(broker, this, "FixedDoubleArrayData::CreateHandle");
 
-  for (int i = 0; i < length(); i++) {
-    contents_.push_back(Float64::FromBits(self->get_representation(i)));
-  }
-  TRACE(broker, "Copied " << contents_.size() << " elements");
+  contents_ =
+      Handle<FixedDoubleArray>::cast(broker->NewPersistentHandle(object()));
 }
 
 class BytecodeArrayData : public FixedArrayBaseData {
@@ -2240,7 +2234,7 @@ void JSObjectData::SerializeRecursiveAsBoilerplate(JSHeapBroker* broker,
   } else {
     CHECK(boilerplate->HasDoubleElements());
     CHECK_LE(elements_object->Size(), kMaxRegularHeapObjectSize);
-    elements_->AsFixedDoubleArray()->SerializeContents(broker);
+    elements_->AsFixedDoubleArray()->CreateHandle(broker);
   }
 
   // TODO(turbofan): Do we want to support out-of-object properties?
@@ -3154,7 +3148,7 @@ bool FixedDoubleArrayRef::is_the_hole(int i) const {
                                                       broker()->mode());
     return object()->is_the_hole(i);
   }
-  return data()->AsFixedDoubleArray()->Get(i).is_hole_nan();
+  return data()->AsFixedDoubleArray()->is_the_hole(i);
 }
 
 double FixedDoubleArrayRef::get_scalar(int i) const {
@@ -3163,8 +3157,8 @@ double FixedDoubleArrayRef::get_scalar(int i) const {
                                                       broker()->mode());
     return object()->get_scalar(i);
   }
-  CHECK(!data()->AsFixedDoubleArray()->Get(i).is_hole_nan());
-  return data()->AsFixedDoubleArray()->Get(i).get_scalar();
+  CHECK(!data()->AsFixedDoubleArray()->is_the_hole(i));
+  return data()->AsFixedDoubleArray()->get_scalar(i);
 }
 
 uint8_t BytecodeArrayRef::get(int index) const {
@@ -4039,11 +4033,6 @@ int FixedArrayBaseRef::length() const {
 ObjectData* FixedArrayData::Get(int i) const {
   CHECK_LT(i, static_cast<int>(contents_.size()));
   CHECK_NOT_NULL(contents_[i]);
-  return contents_[i];
-}
-
-Float64 FixedDoubleArrayData::Get(int i) const {
-  CHECK_LT(i, static_cast<int>(contents_.size()));
   return contents_[i];
 }
 
