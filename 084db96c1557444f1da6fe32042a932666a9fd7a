@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "907a4860_e2f0c5ee",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 67
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-13T14:24:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e67d3ee0_311cc28a",
+      "revId": "084db96c1557444f1da6fe32042a932666a9fd7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70cd6783_1f594f94",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 67
@@ -33,6 +51,24 @@
       "revId": "084db96c1557444f1da6fe32042a932666a9fd7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "739db10e_4326c61a",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 67
+      },
+      "lineNbr": 27204,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-13T14:24:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70cd6783_1f594f94",
+      "revId": "084db96c1557444f1da6fe32042a932666a9fd7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "0f54033e_06591503",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 67
+      },
+      "lineNbr": 27215,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-13T14:24:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "519e3597_f252ea01",
+      "revId": "084db96c1557444f1da6fe32042a932666a9fd7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "993840fc_06bbc413",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 67
@@ -67,6 +121,24 @@
       "revId": "084db96c1557444f1da6fe32042a932666a9fd7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8257c648_9ee680c9",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 67
+      },
+      "lineNbr": 27243,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-13T14:24:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "993840fc_06bbc413",
+      "revId": "084db96c1557444f1da6fe32042a932666a9fd7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "154d5c0c_f4b2c53b",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 67
+      },
+      "lineNbr": 27251,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-13T14:24:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1818060e_70f912a7",
+      "range": {
+        "startLine": 27251,
+        "startChar": 14,
+        "endLine": 27251,
+        "endChar": 26
+      },
+      "revId": "084db96c1557444f1da6fe32042a932666a9fd7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b23afc8_cac985f1",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 67
@@ -107,6 +203,24 @@
       "revId": "084db96c1557444f1da6fe32042a932666a9fd7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8798835c_0bc9bc6e",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 67
+      },
+      "lineNbr": 27254,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-13T14:24:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b23afc8_cac985f1",
+      "revId": "084db96c1557444f1da6fe32042a932666a9fd7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "ff7ead06_4f214093",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 67
+      },
+      "lineNbr": 27265,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-13T14:24:28Z",
+      "side": 1,
+      "message": "As the comment above says, when the function is not optimized at all, we call the slow callback. Still, in some cases we want to check that the slow callback is called after the function was optimized. I know this is somewhat indirect way to check it, but having called the fast callback ensures the function was optimized, before setting \"slow called\". Do we have another way to check the optimization status directly?",
+      "parentUuid": "ca57b1ba_e23930ae",
+      "revId": "084db96c1557444f1da6fe32042a932666a9fd7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8921f0b4_fd39dd46",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 67
@@ -138,6 +270,24 @@
       "writtenOn": "2020-07-10T08:12:21Z",
       "side": 1,
       "message": "I find the tests, or rather all this setup code, very hard to read.\n\nCan we perhaps merge NumberChecker and FailureChecker?",
+      "revId": "084db96c1557444f1da6fe32042a932666a9fd7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35120ff3_5ccac765",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 67
+      },
+      "lineNbr": 27272,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-13T14:24:28Z",
+      "side": 1,
+      "message": "If we find a better way to check the optimization status of a function (see the comment above), we could merge them, yes.",
+      "parentUuid": "8921f0b4_fd39dd46",
       "revId": "084db96c1557444f1da6fe32042a932666a9fd7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
