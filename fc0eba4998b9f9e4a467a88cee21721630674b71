@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "3c4597a5_d91aaf76",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T12:08:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61a8925e_e4134cf4",
+      "revId": "fc0eba4998b9f9e4a467a88cee21721630674b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b928ffb7_ce1b3f78",
         "filename": "tools/system-analyzer/index.html",
         "patchSetId": 7
@@ -88,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "7481ac74_9b2df5e6",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T12:08:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b928ffb7_ce1b3f78",
+      "revId": "fc0eba4998b9f9e4a467a88cee21721630674b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8247460_b7535edd",
         "filename": "tools/system-analyzer/map-model.js",
         "patchSetId": 7
@@ -99,6 +135,24 @@
       "writtenOn": "2020-07-13T08:36:12Z",
       "side": 1,
       "message": "This is not working:\n- transitionTypeToColor returns no color names\n- transitionTypeToColor is commented out\n\n(see comment further down)",
+      "revId": "fc0eba4998b9f9e4a467a88cee21721630674b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e7aaff4_e052db5c",
+        "filename": "tools/system-analyzer/map-model.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T12:08:55Z",
+      "side": 1,
+      "message": "The getColor() function being used to map stuff into classname, that\u0027s why I am keeping a dict",
+      "parentUuid": "e8247460_b7535edd",
       "revId": "fc0eba4998b9f9e4a467a88cee21721630674b71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -122,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "f15f3961_7f74ea0a",
+        "filename": "tools/system-analyzer/map-model.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T12:08:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84cfde19_ac90fb68",
+      "revId": "fc0eba4998b9f9e4a467a88cee21721630674b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f966e46_61ddb130",
         "filename": "tools/system-analyzer/map-panel-template.html",
         "patchSetId": 7
@@ -139,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "b47be9e9_85c98422",
+        "filename": "tools/system-analyzer/map-panel-template.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T12:08:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f966e46_61ddb130",
+      "revId": "fc0eba4998b9f9e4a467a88cee21721630674b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a9fa58e_9e06efaa",
         "filename": "tools/system-analyzer/stats-panel-template.html",
         "patchSetId": 7
@@ -153,6 +243,24 @@
       "revId": "fc0eba4998b9f9e4a467a88cee21721630674b71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c5be4bc_b1aad69d",
+        "filename": "tools/system-analyzer/stats-panel-template.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T12:08:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a9fa58e_9e06efaa",
+      "revId": "fc0eba4998b9f9e4a467a88cee21721630674b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
