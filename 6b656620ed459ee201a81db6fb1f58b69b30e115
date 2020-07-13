@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b93c937_2f7b894f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-13T10:34:13Z",
+      "side": 1,
+      "message": "Jakob, PTAL. This is a manual merge to 8.5 (the code was refactored in the meantime).",
+      "revId": "6b656620ed459ee201a81db6fb1f58b69b30e115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
