@@ -136,6 +136,23 @@
     },
     {
       "key": {
+        "uuid": "f321aa59_16bd97ce",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T21:45:18Z",
+      "side": 1,
+      "message": "for a future CL: globalSearchBarEvent is a confusing name, it\u0027s not an event, it\u0027s an event handler. I\u0027ve tried to stick with the \"handleXYZ\" naming scheme. To be consistent helps navigating the code and spotting errors.",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "df1c1d45_2339107a",
         "filename": "tools/system-analyzer/index.html",
         "patchSetId": 3
@@ -212,6 +229,24 @@
       "side": 1,
       "message": "What is an App component? A custom web component, a module containing JavaScript class? I couldn\u0027t figure out how index.html componants can recognize these functions",
       "parentUuid": "be0d4a23_1ccc0d58",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47210c27_0baaa071",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T21:45:18Z",
+      "side": 1,
+      "message": "Yes, just a JavaScript class.\n\n  class App {\n\n  }\n\nand then you do:\n\n  window.app \u003d new App();\n\nand refer to the eventHandlers from there.",
+      "parentUuid": "637ebdaf_88bd8884",
       "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -679,6 +714,24 @@
       "side": 1,
       "message": "Yes I wanted to land this CL after timeline selection :D",
       "parentUuid": "e2a7b490_bb82bbca",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07865e4c_e88f1603",
+        "filename": "tools/system-analyzer/timeline-panel-template.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T21:45:18Z",
+      "side": 1,
+      "message": "To make reviewing easier, please try to really just upload a single piece of work in a single CL. I know this is sometimes a bit annoying, but it\u0027s really hard to spot errors if a lot of things change.\n\nIf you want, you can try depending CLs, but that\u0027s a bit tricky. (see https://groups.google.com/a/chromium.org/g/infra-dev/c/fkUc7gQP8bE)",
+      "parentUuid": "67d74bef_6f77116f",
       "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
