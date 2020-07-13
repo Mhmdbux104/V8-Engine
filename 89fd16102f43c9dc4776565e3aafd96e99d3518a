@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3fd8b15_19328631",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T03:51:48Z",
+      "side": 1,
+      "message": "Followed Material Design guide (https://material.io/design/color/dark-theme) made some colour changes to address the bug. 😊",
+      "revId": "89fd16102f43c9dc4776565e3aafd96e99d3518a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
