@@ -16,6 +16,194 @@
       "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e7c940a_1d271fc0",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-13T07:28:53Z",
+      "side": 1,
+      "message": "Delete these?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df1c1d45_2339107a",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-13T07:28:53Z",
+      "side": 1,
+      "message": "use globalThis instead of window",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 6
+      },
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be0d4a23_1ccc0d58",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-13T07:28:53Z",
+      "side": 1,
+      "message": "TODO: Build an App component that has these methods, rather than using globals",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a7dc06f_1500039b",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-13T07:28:53Z",
+      "side": 1,
+      "message": "Delete this?",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2af7ad9_909fee59",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-13T07:28:53Z",
+      "side": 1,
+      "message": "Do you need all these imports? Can you import only things you specifically require?",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18e9edf9_f4bf0eb4",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-13T07:28:53Z",
+      "side": 1,
+      "message": "Delete extra newlines?",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3d49891_dca86de4",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-13T07:28:53Z",
+      "side": 1,
+      "message": "Duplicate comment",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d9d0213_eb4ceb61",
+        "filename": "tools/system-analyzer/map-model.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-13T07:28:53Z",
+      "side": 1,
+      "message": "Delete duplicate code?",
+      "range": {
+        "startLine": 704,
+        "startChar": 2,
+        "endLine": 721,
+        "endChar": 3
+      },
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2a7b490_bb82bbca",
+        "filename": "tools/system-analyzer/timeline-panel-template.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-13T07:28:53Z",
+      "side": 1,
+      "message": "I think these are changes from a different CL?",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29092ef2_ab39f0b3",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-13T07:28:53Z",
+      "side": 1,
+      "message": "I think these are changes from a different CL?",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
