@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "599c4ddf_94033817",
+        "filename": "tools/system-analyzer/ic-panel-template.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T08:36:12Z",
+      "side": 1,
+      "message": "How about adding a separate CSS file with all the common styles. Currently it is quite easy to miss or use the wrong property somewhere.\n\nCurrently you have to update several files separately to change the panel styles.\n\nI\u0027m fine with the same CL (since it\u0027s clearly CSS related) or a separate one.",
+      "revId": "fc0eba4998b9f9e4a467a88cee21721630674b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61a8925e_e4134cf4",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T08:36:12Z",
+      "side": 1,
+      "message": "please remove commented out code.",
+      "revId": "fc0eba4998b9f9e4a467a88cee21721630674b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b928ffb7_ce1b3f78",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T08:36:12Z",
+      "side": 1,
+      "message": "this is an unrelated change, please revert.",
+      "revId": "fc0eba4998b9f9e4a467a88cee21721630674b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8247460_b7535edd",
+        "filename": "tools/system-analyzer/map-model.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T08:36:12Z",
+      "side": 1,
+      "message": "This is not working:\n- transitionTypeToColor returns no color names\n- transitionTypeToColor is commented out\n\n(see comment further down)",
+      "revId": "fc0eba4998b9f9e4a467a88cee21721630674b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84cfde19_ac90fb68",
+        "filename": "tools/system-analyzer/map-model.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T08:36:12Z",
+      "side": 1,
+      "message": "transitionTypeToColor is used here, and above. Just update the hex values in transitionTypeToColor.",
+      "revId": "fc0eba4998b9f9e4a467a88cee21721630674b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f966e46_61ddb130",
+        "filename": "tools/system-analyzer/map-panel-template.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T08:36:12Z",
+      "side": 1,
+      "message": "Please do this in this CL as well. This is very confusing otherwise.",
+      "revId": "fc0eba4998b9f9e4a467a88cee21721630674b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a9fa58e_9e06efaa",
+        "filename": "tools/system-analyzer/stats-panel-template.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T08:36:12Z",
+      "side": 1,
+      "message": "Please avoid this kind of simple duplication (see comment in the first file)",
+      "revId": "fc0eba4998b9f9e4a467a88cee21721630674b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
