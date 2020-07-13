@@ -16,6 +16,24 @@
       "revId": "62e06b3965a487440cea30164c66087208cd6d2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5f4c536_d0dd252c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-07-13T15:04:23Z",
+      "side": 1,
+      "message": "Hi Milad,\n\nThe feature is now under the GN flag v8_enable_reverse_jsargs. You can already test yourself. There are a few tests that fail, mostly related to the deoptmizer, but I think I will be able to finish everything by the end of the week.\n\nI will initially try to roll it with the flag option, which means that the other architectures could disable it. But eventually the plan is to get rid of it (the arguments adaptor frame + any mention of V8_REVERSE_JSARGS).\n\nCheers,\nVictor",
+      "parentUuid": "02c920d8_03567048",
+      "revId": "62e06b3965a487440cea30164c66087208cd6d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
