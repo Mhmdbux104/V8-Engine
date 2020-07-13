@@ -28,6 +28,12 @@ using compiler::Node;
 
 //////////////////// Private helpers.
 
+TNode<HeapObject> AccessorAssembler::LoadFeedbackVectorForStub() {
+  TNode<JSFunction> function =
+      CAST(LoadFromParentFrame(StandardFrameConstants::kFunctionOffset));
+  return LoadFeedbackVector(function);
+}
+
 // Loads dataX field from the DataHandler object.
 TNode<MaybeObject> AccessorAssembler::LoadHandlerDataField(
     TNode<DataHandler> handler, int data_index) {
@@ -2734,7 +2740,10 @@ void AccessorAssembler::LoadIC(const LoadICParameters* p) {
 
   TVARIABLE(MaybeObject, var_handler);
   Label if_handler(this, &var_handler), non_inlined(this, Label::kDeferred),
-      try_polymorphic(this), miss(this, Label::kDeferred);
+      try_polymorphic(this), miss(this, Label::kDeferred),
+      no_feedback(this, Label::kDeferred);
+
+  GotoIf(IsUndefined(p->vector()), &no_feedback);
 
   TNode<Map> receiver_map = LoadReceiverMap(p->receiver());
   GotoIf(IsDeprecatedMap(receiver_map), &miss);
@@ -2765,6 +2774,9 @@ void AccessorAssembler::LoadIC(const LoadICParameters* p) {
     LoadIC_Noninlined(p, receiver_map, strong_feedback, &var_handler,
                       &if_handler, &miss, &direct_exit);
   }
+
+  BIND(&no_feedback);
+  LoadIC_NoFeedback(p, SmiConstant(FeedbackSlotKind::kLoadProperty));
 
   BIND(&miss);
   direct_exit.ReturnCallRuntime(Runtime::kLoadIC_Miss, p->context(),
@@ -3327,14 +3339,17 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p) {
 }
 
 void AccessorAssembler::StoreGlobalIC(const StoreICParameters* pp) {
-  Label if_lexical_var(this), if_heapobject(this);
+  Label if_lexical_var(this), if_heapobject(this), miss(this, Label::kDeferred);
+
+  GotoIf(IsUndefined(pp->vector()), &miss);
+
   TNode<MaybeObject> maybe_weak_ref =
       LoadFeedbackVectorSlot(CAST(pp->vector()), pp->slot());
   Branch(TaggedIsSmi(maybe_weak_ref), &if_lexical_var, &if_heapobject);
 
   BIND(&if_heapobject);
   {
-    Label try_handler(this), miss(this, Label::kDeferred);
+    Label try_handler(this);
 
     CSA_ASSERT(this, IsWeakOrCleared(maybe_weak_ref));
     TNode<PropertyCell> property_cell =
@@ -3361,12 +3376,6 @@ void AccessorAssembler::StoreGlobalIC(const StoreICParameters* pp) {
 
       HandleStoreICHandlerCase(&p, handler, &miss, ICMode::kGlobalIC);
     }
-
-    BIND(&miss);
-    {
-      TailCallRuntime(Runtime::kStoreGlobalIC_Miss, pp->context(), pp->value(),
-                      pp->slot(), pp->vector(), pp->name());
-    }
   }
 
   BIND(&if_lexical_var);
@@ -3382,6 +3391,10 @@ void AccessorAssembler::StoreGlobalIC(const StoreICParameters* pp) {
     StoreContextElement(script_context, slot_index, pp->value());
     Return(pp->value());
   }
+
+  BIND(&miss);
+  TailCallRuntime(Runtime::kStoreGlobalIC_Miss, pp->context(), pp->value(),
+                  pp->slot(), pp->vector(), pp->name());
 }
 
 void AccessorAssembler::StoreGlobalIC_PropertyCellCase(
@@ -3729,7 +3742,7 @@ void AccessorAssembler::GenerateLoadICTrampoline() {
   TNode<Object> name = CAST(Parameter(Descriptor::kName));
   TNode<TaggedIndex> slot = CAST(Parameter(Descriptor::kSlot));
   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<FeedbackVector> vector = LoadFeedbackVectorForStub();
+  TNode<HeapObject> vector = LoadFeedbackVectorForStub();
 
   TailCallBuiltin(Builtins::kLoadIC, context, receiver, name, slot, vector);
 }
@@ -3741,7 +3754,7 @@ void AccessorAssembler::GenerateLoadICTrampoline_Megamorphic() {
   TNode<Object> name = CAST(Parameter(Descriptor::kName));
   TNode<TaggedIndex> slot = CAST(Parameter(Descriptor::kSlot));
   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<FeedbackVector> vector = LoadFeedbackVectorForStub();
+  TNode<HeapObject> vector = LoadFeedbackVectorForStub();
 
   TailCallBuiltin(Builtins::kLoadIC_Megamorphic, context, receiver, name, slot,
                   vector);
@@ -3782,7 +3795,7 @@ void AccessorAssembler::GenerateLoadGlobalICTrampoline(TypeofMode typeof_mode) {
   TNode<Object> name = CAST(Parameter(Descriptor::kName));
   TNode<TaggedIndex> slot = CAST(Parameter(Descriptor::kSlot));
   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<FeedbackVector> vector = LoadFeedbackVectorForStub();
+  TNode<HeapObject> vector = LoadFeedbackVectorForStub();
 
   Callable callable =
       CodeFactory::LoadGlobalICInOptimizedCode(isolate(), typeof_mode);
@@ -3822,7 +3835,7 @@ void AccessorAssembler::GenerateKeyedLoadICTrampoline() {
   TNode<Object> name = CAST(Parameter(Descriptor::kName));
   TNode<TaggedIndex> slot = CAST(Parameter(Descriptor::kSlot));
   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<FeedbackVector> vector = LoadFeedbackVectorForStub();
+  TNode<HeapObject> vector = LoadFeedbackVectorForStub();
 
   TailCallBuiltin(Builtins::kKeyedLoadIC, context, receiver, name, slot,
                   vector);
@@ -3835,7 +3848,7 @@ void AccessorAssembler::GenerateKeyedLoadICTrampoline_Megamorphic() {
   TNode<Object> name = CAST(Parameter(Descriptor::kName));
   TNode<TaggedIndex> slot = CAST(Parameter(Descriptor::kSlot));
   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<FeedbackVector> vector = LoadFeedbackVectorForStub();
+  TNode<HeapObject> vector = LoadFeedbackVectorForStub();
 
   TailCallBuiltin(Builtins::kKeyedLoadIC_Megamorphic, context, receiver, name,
                   slot, vector);
@@ -3874,7 +3887,7 @@ void AccessorAssembler::GenerateStoreGlobalICTrampoline() {
   TNode<Object> value = CAST(Parameter(Descriptor::kValue));
   TNode<TaggedIndex> slot = CAST(Parameter(Descriptor::kSlot));
   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<FeedbackVector> vector = LoadFeedbackVectorForStub();
+  TNode<HeapObject> vector = LoadFeedbackVectorForStub();
 
   TailCallBuiltin(Builtins::kStoreGlobalIC, context, name, value, slot, vector);
 }
@@ -3901,7 +3914,7 @@ void AccessorAssembler::GenerateStoreICTrampoline() {
   TNode<Object> value = CAST(Parameter(Descriptor::kValue));
   TNode<TaggedIndex> slot = CAST(Parameter(Descriptor::kSlot));
   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<FeedbackVector> vector = LoadFeedbackVectorForStub();
+  TNode<HeapObject> vector = LoadFeedbackVectorForStub();
 
   TailCallBuiltin(Builtins::kStoreIC, context, receiver, name, value, slot,
                   vector);
@@ -3929,7 +3942,7 @@ void AccessorAssembler::GenerateKeyedStoreICTrampoline() {
   TNode<Object> value = CAST(Parameter(Descriptor::kValue));
   TNode<TaggedIndex> slot = CAST(Parameter(Descriptor::kSlot));
   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<FeedbackVector> vector = LoadFeedbackVectorForStub();
+  TNode<HeapObject> vector = LoadFeedbackVectorForStub();
 
   TailCallBuiltin(Builtins::kKeyedStoreIC, context, receiver, name, value, slot,
                   vector);

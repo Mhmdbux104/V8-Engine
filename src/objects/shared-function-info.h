@@ -415,6 +415,10 @@ class SharedFunctionInfo : public HeapObject {
   // hence the 'maybe'.
   DECL_BOOLEAN_ACCESSORS(maybe_has_cached_code)
 
+  // Returns the cached Code object for this SFI if it exists, an empty handle
+  // otherwise.
+  MaybeHandle<Code> TryGetCachedCode(Isolate* isolate);
+
   // Is this function a top-level function (scripts, evals).
   DECL_BOOLEAN_ACCESSORS(is_toplevel)
 
