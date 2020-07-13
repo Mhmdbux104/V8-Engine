@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "2127870d_2bbb6f8a",
+        "filename": "tools/system-analyzer/ic-processor.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T16:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a0f8f54_76ae0063",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d07185ff_0a480e38",
         "filename": "tools/system-analyzer/ic-processor.mjs",
         "patchSetId": 3
@@ -50,6 +68,24 @@
       "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fd682ec_f07e2bef",
+        "filename": "tools/system-analyzer/ic-processor.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T16:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d07185ff_0a480e38",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -199,6 +235,24 @@
     },
     {
       "key": {
+        "uuid": "a31f13c8_c7fe4c59",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T16:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a7dc06f_1500039b",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2af7ad9_909fee59",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 3
@@ -213,6 +267,24 @@
       "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "038f3bb3_f2a67e2f",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T16:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2af7ad9_909fee59",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -233,6 +305,24 @@
     },
     {
       "key": {
+        "uuid": "98651ad8_363722dd",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T16:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18e9edf9_f4bf0eb4",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3d49891_dca86de4",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 3
@@ -247,6 +337,24 @@
       "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71a53749_ce262cb4",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T16:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3d49891_dca86de4",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -267,6 +375,24 @@
     },
     {
       "key": {
+        "uuid": "bb74d504_6d87a002",
+        "filename": "tools/system-analyzer/map-model.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T16:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "676a2c13_536ec25a",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53e54eae_eb9aa728",
         "filename": "tools/system-analyzer/map-model.mjs",
         "patchSetId": 3
@@ -281,6 +407,24 @@
       "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f0cef23_f6f0cf8a",
+        "filename": "tools/system-analyzer/map-model.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T16:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53e54eae_eb9aa728",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -301,6 +445,24 @@
     },
     {
       "key": {
+        "uuid": "46d08398_993c80e9",
+        "filename": "tools/system-analyzer/map-model.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T16:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c8d585_3e85ae8c",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03a4e69b_253933d6",
         "filename": "tools/system-analyzer/map-model.mjs",
         "patchSetId": 3
@@ -318,6 +480,24 @@
     },
     {
       "key": {
+        "uuid": "72ac90d7_b842f9b6",
+        "filename": "tools/system-analyzer/map-model.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T16:10:20Z",
+      "side": 1,
+      "message": "I couldn\u0027t find what to do with that? Should I delete it... Is is being used",
+      "parentUuid": "03a4e69b_253933d6",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f7600c4_e5ea93c1",
         "filename": "tools/system-analyzer/map-model.mjs",
         "patchSetId": 3
@@ -329,6 +509,24 @@
       "writtenOn": "2020-07-13T08:29:22Z",
       "side": 1,
       "message": "please use Object.defineProperty, this is not the same as \"Array.histogram \u003d\". \nThe main difference is that by default properties are not enumerable, which can have all sorts of nasty side-effects.\nSo as a general rule of thumb, never assign properties on the prototype directly if you\u0027re monkey-patching.\n\nSee https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty.",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b85e2627_10a1628c",
+        "filename": "tools/system-analyzer/map-model.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T16:10:20Z",
+      "side": 1,
+      "message": "I got Object.defineProperty not a function error. Also, it seemed to not being used so I got rid of it",
+      "parentUuid": "1f7600c4_e5ea93c1",
       "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -358,6 +556,30 @@
     },
     {
       "key": {
+        "uuid": "22c55c00_e28e2251",
+        "filename": "tools/system-analyzer/map-model.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T16:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d9d0213_eb4ceb61",
+      "range": {
+        "startLine": 704,
+        "startChar": 2,
+        "endLine": 721,
+        "endChar": 3
+      },
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6edaedee_71cbe2b3",
         "filename": "tools/system-analyzer/map-processor.mjs",
         "patchSetId": 3
@@ -369,6 +591,24 @@
       "writtenOn": "2020-07-13T08:29:22Z",
       "side": 1,
       "message": "This should be an instance method on Edge and not a static method somwehere.\n\nAlso, you\u0027re duplicating transitionTypeToColor here.",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dd12f8b_5cae2c19",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T16:10:20Z",
+      "side": 1,
+      "message": "It can be better if we don\u0027t touch transitionTypeToColor in this CL too many CL\u0027s going on right now 😞\n\nI tried to define it as instance method now.",
+      "parentUuid": "6edaedee_71cbe2b3",
       "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
