@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cb14a89_07f4b741",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-13T08:36:19Z",
+      "side": 1,
+      "message": "Toon ptal as Leszek is OOO. There will likely be a few follow-ups.",
+      "revId": "c6c42e48359ba25c1f2b045ed48ae558708e49c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
