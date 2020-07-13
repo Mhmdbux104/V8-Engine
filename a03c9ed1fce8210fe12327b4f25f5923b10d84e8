@@ -22,6 +22,30 @@
       "revId": "a03c9ed1fce8210fe12327b4f25f5923b10d84e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7299072d_439e8532",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4038,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-13T13:24:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e27dfc1_7bb9c886",
+      "range": {
+        "startLine": 4038,
+        "startChar": 14,
+        "endLine": 4038,
+        "endChar": 23
+      },
+      "revId": "a03c9ed1fce8210fe12327b4f25f5923b10d84e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
