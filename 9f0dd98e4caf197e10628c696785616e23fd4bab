@@ -16,6 +16,69 @@
       "revId": "9f0dd98e4caf197e10628c696785616e23fd4bab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5201abf_2e9086b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-13T08:45:19Z",
+      "side": 1,
+      "message": "Looking good, thanks!\n\nCould you please add a test for SetRecorder and Recorder using the existing WASM metrics? \nThat would also serve as documentation for other V8 teams on how to record metrics.",
+      "revId": "9f0dd98e4caf197e10628c696785616e23fd4bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "acf9185a_58578de6",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4573,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-13T08:45:19Z",
+      "side": 1,
+      "message": "I would prefer crashing here (CHECK_LE(last_context_token + 1, Smi::kMaxValue), since returning an empty token breaks the post-condition of GetToken(). So the caller may be confused, which may lead to other subtle bugs.\n\nNote that Context::GetToken() and ::GetContexByToken() will likely find other uses in future that are independent form metrics recording.",
+      "range": {
+        "startLine": 4570,
+        "startChar": 6,
+        "endLine": 4573,
+        "endChar": 41
+      },
+      "revId": "9f0dd98e4caf197e10628c696785616e23fd4bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffa6028a_7a846c7d",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1826,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-13T08:45:19Z",
+      "side": 1,
+      "message": "I am not sure that this copies the weakness flags. Could you please add a test that verifies that this table hold Contexts weakly?\n\nSomething along the lines:\n\nstd::vector\u003cv8::Context::Token\u003e tokens;\n\nfor (int i \u003d 0; i \u003c 1000 /* ensure that unordered map grows */; i++) {\n   HandleScope inner_scope(isolate);\n   Local\u003cContext\u003e context \u003d Context::New(isolate);\n   tokens.push_back(context-\u003eGetToken());\n}\n\nCcTest::PreciseCollectAllGarbage();\n\nfor (auto token : tokens) {\n  CHECK(Context::GetContextByToken(token).IsEmpty());\n}\n\n\nAnother option would be to use std::map to avoid coping persistents.",
+      "range": {
+        "startLine": 1826,
+        "startChar": 30,
+        "endLine": 1826,
+        "endChar": 59
+      },
+      "revId": "9f0dd98e4caf197e10628c696785616e23fd4bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
