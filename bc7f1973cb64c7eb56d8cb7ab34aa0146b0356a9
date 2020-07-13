@@ -19,6 +19,47 @@
     },
     {
       "key": {
+        "uuid": "a074f65f_cafa4fac",
+        "filename": "tools/system-analyzer/ic-panel-template.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-13T15:23:02Z",
+      "side": 1,
+      "message": "It sucks that we build all these primitives in the platform and they suck for performance",
+      "parentUuid": "aed77ea2_14b459b1",
+      "revId": "bc7f1973cb64c7eb56d8cb7ab34aa0146b0356a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "415f5a4f_ec7436a7",
+        "filename": "tools/system-analyzer/index.css",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-13T15:23:02Z",
+      "side": 1,
+      "message": "Let\u0027s stick to #panel or .panel",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 7
+      },
+      "revId": "bc7f1973cb64c7eb56d8cb7ab34aa0146b0356a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4b995bb0_533fd218",
         "filename": "tools/system-analyzer/map-model.js",
         "patchSetId": 10
