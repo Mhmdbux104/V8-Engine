@@ -16,6 +16,108 @@
       "revId": "f94e3a1b847c971db162c07b7dd1e2a84f5c2be3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c7febcf_fc15aef5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-13T05:51:27Z",
+      "side": 1,
+      "message": "Adding myself for the embedded/ changes.",
+      "revId": "f94e3a1b847c971db162c07b7dd1e2a84f5c2be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3edb6ced_cfff97d2",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3242,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-13T05:51:27Z",
+      "side": 1,
+      "message": "Suggestion: set up embedded_file_writer_ offsets when Heap::SetConstructStubCreateDeoptPCOffset and friends are called.",
+      "revId": "f94e3a1b847c971db162c07b7dd1e2a84f5c2be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36668b25_3e61a142",
+        "filename": "src/snapshot/embedded/embedded-file-writer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-13T05:51:27Z",
+      "side": 1,
+      "message": "Why not compare by builtin id instead of the name string?",
+      "revId": "f94e3a1b847c971db162c07b7dd1e2a84f5c2be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac57f70d_38b78c1a",
+        "filename": "src/snapshot/embedded/embedded-file-writer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-13T05:51:27Z",
+      "side": 1,
+      "message": "These two branches are pretty hacky..\n\n- If you\u0027re assuming i \u003d\u003d 0 and next_offset \u003d\u003d size for these two builtins, why not CHECK that instead of making it part of the condition?\n- Please extract this code into  helper functions. Currently it\u0027s turning what used to be a readable one-liner into a big blob of code that doesn\u0027t even apply in most cases.\n- We already have a mechanism to insert *stuff* into the output stream, see SourceInfo logic above. Did you consider integrating there?",
+      "revId": "f94e3a1b847c971db162c07b7dd1e2a84f5c2be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d09c72f_e41fdd1a",
+        "filename": "src/snapshot/embedded/embedded-file-writer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-13T05:51:27Z",
+      "side": 1,
+      "message": "nit: please call this and related functions just \u0027Set...Offsets\u0027",
+      "revId": "f94e3a1b847c971db162c07b7dd1e2a84f5c2be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "949ff87f_fa85733b",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-13T05:51:27Z",
+      "side": 1,
+      "message": "Why these changes?",
+      "revId": "f94e3a1b847c971db162c07b7dd1e2a84f5c2be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
