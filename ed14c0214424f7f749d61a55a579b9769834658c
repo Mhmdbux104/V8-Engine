@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "099e4404_710acf43",
+        "filename": "src/builtins/profile-data-reader.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-07-13T21:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aae45a88_d49b1581",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "ed14c0214424f7f749d61a55a579b9769834658c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74eb4e81_a867d19d",
         "filename": "src/builtins/profile-data-reader.cc",
         "patchSetId": 11
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "03efc0f8_caf3273b",
+        "filename": "src/builtins/profile-data-reader.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-07-13T21:54:41Z",
+      "side": 1,
+      "message": "Good point, thanks.",
+      "parentUuid": "74eb4e81_a867d19d",
+      "range": {
+        "startLine": 38,
+        "startChar": 17,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "ed14c0214424f7f749d61a55a579b9769834658c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0baac386_16d0fd3a",
         "filename": "src/builtins/profile-data-reader.cc",
         "patchSetId": 11
@@ -59,6 +107,30 @@
       "writtenOn": "2020-06-15T14:57:40Z",
       "side": 1,
       "message": "How about std::stoi? I think that performs all the checks you do automatically.",
+      "range": {
+        "startLine": 46,
+        "startChar": 42,
+        "endLine": 46,
+        "endChar": 49
+      },
+      "revId": "ed14c0214424f7f749d61a55a579b9769834658c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f29e8583_1673cad3",
+        "filename": "src/builtins/profile-data-reader.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-07-13T21:54:41Z",
+      "side": 1,
+      "message": "std::stoi performs the same checks, but throws exceptions on failure. I was trying to avoid exceptions because the Google style guide says to. I know we use std::stoi in Torque, but it\u0027s compiled with \"//build/config/compiler:exceptions\" which is different than the rest of V8.",
+      "parentUuid": "0baac386_16d0fd3a",
       "range": {
         "startLine": 46,
         "startChar": 42,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "92319504_aaa69c5e",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2756,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-07-13T21:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fa8724e_158bf06c",
+      "range": {
+        "startLine": 2755,
+        "startChar": 4,
+        "endLine": 2756,
+        "endChar": 45
+      },
+      "revId": "ed14c0214424f7f749d61a55a579b9769834658c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2100ae88_a85d8de8",
         "filename": "src/compiler/scheduler.cc",
         "patchSetId": 11
@@ -114,6 +210,30 @@
       "revId": "ed14c0214424f7f749d61a55a579b9769834658c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b0da70e_5e80aa2c",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-07-13T21:54:41Z",
+      "side": 1,
+      "message": "Great idea! That change makes this code much more readable.",
+      "parentUuid": "2100ae88_a85d8de8",
+      "range": {
+        "startLine": 487,
+        "startChar": 10,
+        "endLine": 487,
+        "endChar": 77
+      },
+      "revId": "ed14c0214424f7f749d61a55a579b9769834658c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "1fc1cfd0_f153bc48",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-07-13T21:54:41Z",
+      "side": 1,
+      "message": "Good point, thank you! I did some local testing and found that I could increase these values by several orders of magnitude, and still see a good improvement in the cross-benchmark case I was trying (measuring Speedometer on builds based on JetStream profiling data). I expect there\u0027s still room for improvement here, but perhaps these new values are a more reasonable starting point.",
+      "parentUuid": "23a7d4c8_48076c85",
+      "range": {
+        "startLine": 493,
+        "startChar": 43,
+        "endLine": 493,
+        "endChar": 44
+      },
+      "revId": "ed14c0214424f7f749d61a55a579b9769834658c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ab3d106_69d2c787",
         "filename": "src/compiler/scheduler.cc",
         "patchSetId": 11
@@ -154,6 +298,24 @@
       "revId": "ed14c0214424f7f749d61a55a579b9769834658c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88ae3b63_592a1714",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-07-13T21:54:41Z",
+      "side": 1,
+      "message": "Good idea, thanks. I think we can\u0027t cause the build to fail in that case, but we can at least emit a message so that whoever is running the optimized build can investigate any functions with mismatches.",
+      "parentUuid": "7ab3d106_69d2c787",
+      "revId": "ed14c0214424f7f749d61a55a579b9769834658c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
