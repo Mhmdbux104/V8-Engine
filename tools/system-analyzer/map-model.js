@@ -330,7 +330,7 @@ class View {
     let type, count;
     if (true) {
       chunk.getTransitionBreakdown().forEach(([type, count]) => {
-        ctx.fillStyle = transitionTypeToColor(type);
+        ctx.fillStyle = colorToHex.get(transitionTypeToColor(type));
         let height = count / total * kHeight;
         ctx.fillRect(0, y, kWidth, y + height);
         y += height;
@@ -374,14 +374,14 @@ class View {
     let max = chunks.max();
 
     ctx.clearRect(0, 0, canvas.width, height);
-    ctx.strokeStyle = 'black';
-    ctx.fillStyle = 'black';
+    ctx.fillStyle = 'white';
     ctx.beginPath();
     ctx.moveTo(0, height);
     for (let i = 0; i < chunks.length; i++) {
       ctx.lineTo(i / kFactor, height - chunks[i] / max * height);
     }
     ctx.lineTo(chunks.length, height);
+    ctx.strokeStyle = 'white';
     ctx.stroke();
     ctx.closePath();
     ctx.fill();
@@ -401,7 +401,7 @@ class View {
   }
 
   setMapStyle(map, ctx) {
-    ctx.fillStyle = map.edge && map.edge.from ? 'black' : 'green';
+    ctx.fillStyle = map.edge && map.edge.from ? 'white' : '#aedc6e';
   }
 
   setEdgeStyle(edge, ctx) {
@@ -427,6 +427,7 @@ class View {
     ctx.beginPath();
     this.setMapStyle(map, ctx);
     ctx.arc(x, y, 6, 0, 2 * Math.PI);
+    ctx.strokeStyle = 'white';
     ctx.stroke();
   }
 
@@ -488,6 +489,7 @@ class View {
       ctx.lineTo(xTo, yTo);
     }
     if (!showLabel) {
+      ctx.strokeStyle = 'white';
       ctx.stroke();
     } else {
       let centerX, centerY;
@@ -498,10 +500,12 @@ class View {
         centerX = xTo;
         centerY = yTo;
       }
+      ctx.strokeStyle = 'white';
       ctx.moveTo(centerX, centerY);
       ctx.lineTo(centerX + offsetX, centerY - labelOffset);
       ctx.stroke();
       ctx.textAlign = 'left';
+      ctx.fillStyle = 'white';
       ctx.fillText(
           edge.toString(), centerX + offsetX + 2, centerY - labelOffset)
     }
@@ -675,6 +679,37 @@ function transitionTypeToColor(type) {
   }
   return 'black';
 }
+
+//TODO(zcankara): to map colors to new hex values
+let colorToHex = new Map();
+colorToHex.set('green', '#aedc6e');
+colorToHex.set('violet', '#d26edc');
+colorToHex.set('orange', '#dc9b6e');
+colorToHex.set('yellow', '#EEFF41');
+colorToHex.set('black', '#9B6EDC');
+colorToHex.set('red', '#dc6eae');
+colorToHex.set('blue', '#6e77dc');
+
+
+/*
+function transitionTypeToColor(type) {
+  switch (type) {
+    case 'new':
+      return '#aedc6e';
+    case 'Normalize':
+      return '#d26edc';
+    case 'SlowToFast':
+      return '#dc9b6e';
+    case 'InitialMap':
+      return '#EEFF41';
+    case 'Transition':
+      return '#9B6EDC';
+    case 'ReplaceDescriptors':
+      return '#dc6eae';
+  }
+  return '#9B6EDC';
+}
+*/
 
 //  ======================= histogram ==========
 Object.defineProperty(Edge.prototype, 'getColor', { value:function() {
