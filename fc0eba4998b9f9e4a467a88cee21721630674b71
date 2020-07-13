@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "a3381a01_6757d2b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T08:56:28Z",
+      "side": 1,
+      "message": "Please don\u0027t include imgur links in the CL description.\n\nWe are not in control of the data there and most likely it\u0027s going to be deleted and the V8 git log contains a stale link.",
+      "revId": "fc0eba4998b9f9e4a467a88cee21721630674b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "599c4ddf_94033817",
         "filename": "tools/system-analyzer/ic-panel-template.html",
         "patchSetId": 7
