@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aed77ea2_14b459b1",
+        "filename": "tools/system-analyzer/ic-panel-template.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T15:05:17Z",
+      "side": 1,
+      "message": "nit: use a separate \n\n  \u003clink rel\u003d\"stylesheet\" type\u003d\"text/css\" href\u003d\"index.css\"\u003e\n\nThis doesn\u0027t fully matter here, but: with the separate link we can download the CSS stylesheet concurrently and don\u0027t have to wait for it to be parsed first.",
+      "revId": "bc7f1973cb64c7eb56d8cb7ab34aa0146b0356a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b995bb0_533fd218",
+        "filename": "tools/system-analyzer/map-model.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T15:05:17Z",
+      "side": 1,
+      "message": "let\u0027s just keep one source of truth here (currently you\u0027ve got the colors duplicated in CSS and in JS).\n\nYou can remove hexToClass and directly use the hex colors everywhere.",
+      "revId": "bc7f1973cb64c7eb56d8cb7ab34aa0146b0356a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0ffa7a2_f5fbd14e",
+        "filename": "tools/system-analyzer/stats-panel-template.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-13T15:05:17Z",
+      "side": 1,
+      "message": "did you update the JS code or is it not referring to #stats-panel anywhere? (I like #panel for consistency) 👍\n\nSame for the other panels.",
+      "revId": "bc7f1973cb64c7eb56d8cb7ab34aa0146b0356a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
