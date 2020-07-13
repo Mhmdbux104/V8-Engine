@@ -3196,20 +3196,17 @@ void TurboAssembler::TryInlineTruncateDoubleToI(Register result,
   Register scratch = temps.Acquire();
   Register scratch2 = t9;
 
-  // Clear cumulative exception flags and save the FCSR.
-  cfc1(scratch2, FCSR);
-  ctc1(zero_reg, FCSR);
-  // Try a conversion to a signed integer.
-  trunc_w_d(single_scratch, double_input);
+  CompareIsNanF64(double_input, double_input);
+  bc1t(done);
+  Move(result, zero_reg);
+  trunc_l_d(single_scratch, double_input);
+  dmfc1(scratch2, single_scratch);
+  lui(scratch, 0x8000);
+  dsll32(scratch, scratch, 0);
+  Xor(scratch, scratch, scratch2);
+  drotr(scratch2, scratch, 1);
+  Branch(done, ne, scratch, Operand(scratch2), USE_DELAY_SLOT);
   mfc1(result, single_scratch);
-  // Retrieve and restore the FCSR.
-  cfc1(scratch, FCSR);
-  ctc1(scratch2, FCSR);
-  // Check for overflow and NaNs.
-  And(scratch, scratch,
-      kFCSROverflowFlagMask | kFCSRUnderflowFlagMask | kFCSRInvalidOpFlagMask);
-  // If we had no exceptions we are done.
-  Branch(done, eq, scratch, Operand(zero_reg));
 }
 
 void TurboAssembler::TruncateDoubleToI(Isolate* isolate, Zone* zone,
