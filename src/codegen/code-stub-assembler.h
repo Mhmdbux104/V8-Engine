@@ -3233,9 +3233,6 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                      TNode<Object> callable,
                                      TNode<Object> object);
 
-  // Load type feedback vector from the stub caller's frame.
-  TNode<FeedbackVector> LoadFeedbackVectorForStub();
-
   // Load the value from closure's feedback cell.
   TNode<HeapObject> LoadFeedbackCellValue(SloppyTNode<JSFunction> closure);
 
