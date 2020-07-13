@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06b11046_ff44a913",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-13T18:26:38Z",
+      "side": 1,
+      "message": "lgtm from my side, thanks!",
+      "revId": "5bd555898ac27acb1f9ccd7e1559104e6e15d010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b096bbd6_29268140",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-13T18:26:38Z",
+      "side": 1,
+      "message": "Please use PrintF wrapper so that it works also on Android.",
+      "range": {
+        "startLine": 486,
+        "startChar": 6,
+        "endLine": 486,
+        "endChar": 14
+      },
+      "revId": "5bd555898ac27acb1f9ccd7e1559104e6e15d010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3191a067_823ff98c",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-13T18:26:38Z",
+      "side": 1,
+      "message": "i::PrintF",
+      "range": {
+        "startLine": 229,
+        "startChar": 4,
+        "endLine": 229,
+        "endChar": 13
+      },
+      "revId": "5bd555898ac27acb1f9ccd7e1559104e6e15d010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
