@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cfe5352_7c9b6cc9",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-13T13:26:36Z",
+      "side": 0,
+      "message": "Was only being called in the macros above, that have a DCHECK(SmiValuesAre31Bits()). Then, this method was a \"return Int32TrueConstant();\" and can be removed.",
+      "range": {
+        "startLine": 550,
+        "startChar": 32,
+        "endLine": 550,
+        "endChar": 42
+      },
+      "revId": "9a11ada5fc3c3cfa13ae50b88ff2953cf99ac1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d40c6175_c9391663",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-13T13:26:36Z",
+      "side": 0,
+      "message": "unused",
+      "range": {
+        "startLine": 407,
+        "startChar": 15,
+        "endLine": 407,
+        "endChar": 30
+      },
+      "revId": "9a11ada5fc3c3cfa13ae50b88ff2953cf99ac1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
