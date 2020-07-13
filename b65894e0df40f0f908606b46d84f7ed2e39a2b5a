@@ -76,6 +76,30 @@
     },
     {
       "key": {
+        "uuid": "e1167907_d14ab43b",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T13:57:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e7c940a_1d271fc0",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df1c1d45_2339107a",
         "filename": "tools/system-analyzer/index.html",
         "patchSetId": 3
@@ -99,6 +123,30 @@
     },
     {
       "key": {
+        "uuid": "8dc1b67b_48ae9190",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T13:57:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df1c1d45_2339107a",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 6
+      },
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be0d4a23_1ccc0d58",
         "filename": "tools/system-analyzer/index.html",
         "patchSetId": 3
@@ -110,6 +158,24 @@
       "writtenOn": "2020-07-13T07:28:53Z",
       "side": 1,
       "message": "TODO: Build an App component that has these methods, rather than using globals",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "637ebdaf_88bd8884",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T13:57:40Z",
+      "side": 1,
+      "message": "What is an App component? A custom web component, a module containing JavaScript class? I couldn\u0027t figure out how index.html componants can recognize these functions",
+      "parentUuid": "be0d4a23_1ccc0d58",
       "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -326,6 +392,24 @@
     },
     {
       "key": {
+        "uuid": "7cd91580_ef08c2e8",
+        "filename": "tools/system-analyzer/timeline-panel-template.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T13:57:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a8e84c4_c7b9e762",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2a7b490_bb82bbca",
         "filename": "tools/system-analyzer/timeline-panel-template.html",
         "patchSetId": 3
@@ -340,6 +424,24 @@
       "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67d74bef_6f77116f",
+        "filename": "tools/system-analyzer/timeline-panel-template.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T13:57:40Z",
+      "side": 1,
+      "message": "Yes I wanted to land this CL after timeline selection :D",
+      "parentUuid": "e2a7b490_bb82bbca",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -360,6 +462,24 @@
     },
     {
       "key": {
+        "uuid": "d15f8147_cd1cbc0d",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T13:57:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ff0575e_10ff9be5",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29092ef2_ab39f0b3",
         "filename": "tools/system-analyzer/timeline-panel.mjs",
         "patchSetId": 3
@@ -374,6 +494,24 @@
       "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d31f7e54_088b80b4",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-13T13:57:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29092ef2_ab39f0b3",
+      "revId": "b65894e0df40f0f908606b46d84f7ed2e39a2b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
