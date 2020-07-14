@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a89664a_7cc9d244",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-07-14T06:54:24Z",
+      "side": 1,
+      "message": "PTAL, thanks!",
+      "revId": "4b008f9fcc47800d8dfaa128458e802845043ce8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef2aea69_79ade147",
+        "filename": "test/wasm-spec-tests/wasm-spec-tests.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-07-14T06:54:24Z",
+      "side": 1,
+      "message": "Hi Andreas,\n\nThis test passed on my mips64el machine, and with larger sim-stack-size, it also passed on simulator, should this TODO be removed?\n\nThanks!",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "4b008f9fcc47800d8dfaa128458e802845043ce8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
