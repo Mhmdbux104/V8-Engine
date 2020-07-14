@@ -178,6 +178,21 @@ TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
   const TNode<Map> function_map =
       CAST(LoadContextElement(native_context, function_map_index));
 
+  // Determine the appropriate Code object (cached code if it exists,
+  // CompileLazy otherwise).  Note flags2 is a uint8_t, but since we're only
+  // interested in a specific bit it's fine to load the whole uint32_t here.
+  TNode<Uint32T> flags2 = LoadObjectField<Uint32T>(
+      shared_function_info, SharedFunctionInfo::kFlags2Offset);
+  TNode<BoolT> may_have_cached_code =
+      IsSetWord32(flags2, SharedFunctionInfo::MayHaveCachedCodeBit::kMask);
+  TNode<Code> code = Select<Code>(
+      may_have_cached_code,
+      [=]() {
+        return CAST(CallRuntime(Runtime::kGetCachedCodeOrCompileLazy, context,
+                                shared_function_info));
+      },
+      [=]() { return HeapConstant(BUILTIN_CODE(isolate(), CompileLazy)); });
+
   // Create a new closure from the given function info in new space
   TNode<IntPtrT> instance_size_in_bytes =
       TimesTaggedSize(LoadMapInstanceSizeInWords(function_map));
@@ -211,10 +226,7 @@ TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
   StoreObjectFieldNoWriteBarrier(result, JSFunction::kSharedFunctionInfoOffset,
                                  shared_function_info);
   StoreObjectFieldNoWriteBarrier(result, JSFunction::kContextOffset, context);
-  Handle<Code> lazy_builtin_handle =
-      isolate()->builtins()->builtin_handle(Builtins::kCompileLazy);
-  TNode<Code> lazy_builtin = HeapConstant(lazy_builtin_handle);
-  StoreObjectFieldNoWriteBarrier(result, JSFunction::kCodeOffset, lazy_builtin);
+  StoreObjectField(result, JSFunction::kCodeOffset, code);
   Return(result);
 }
 

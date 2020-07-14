@@ -207,6 +207,8 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
                       TNode<IntPtrT> name_index, TNode<Word32T> representation,
                       TNode<Object> value, Label* bailout);
 
+  TNode<HeapObject> LoadFeedbackVectorForStub();
+
  private:
   // Stub generation entry points.
 

@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/asmjs/asm-js.h"
+#include "src/codegen/compilation-cache.h"
 #include "src/codegen/compiler.h"
 #include "src/common/message-template.h"
 #include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
@@ -390,5 +391,21 @@ RUNTIME_FUNCTION(Runtime_ResolvePossiblyDirectEval) {
   return CompileGlobalEval(isolate, args.at<Object>(1), outer_info,
                            language_mode, args.smi_at(4), args.smi_at(5));
 }
+
+RUNTIME_FUNCTION(Runtime_GetCachedCodeOrCompileLazy) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(SharedFunctionInfo, sfi, 0);
+
+  DCHECK(sfi->may_have_cached_code());  // Should only be called if true.
+
+  Handle<Code> code;
+  if (sfi->TryGetCachedCode(isolate).ToHandle(&code)) {
+    if (FLAG_trace_turbo_nci) CompilationCacheCode::TraceHit(sfi, code);
+    return *code;
+  }
+  return isolate->builtins()->builtin(Builtins::kCompileLazy);
+}
+
 }  // namespace internal
 }  // namespace v8
