@@ -28,6 +28,12 @@ using compiler::Node;
 
 //////////////////// Private helpers.
 
+TNode<FeedbackVector> AccessorAssembler::LoadFeedbackVectorForStub() {
+  TNode<JSFunction> function =
+      CAST(LoadFromParentFrame(StandardFrameConstants::kFunctionOffset));
+  return CAST(LoadFeedbackVector(function));
+}
+
 // Loads dataX field from the DataHandler object.
 TNode<MaybeObject> AccessorAssembler::LoadHandlerDataField(
     TNode<DataHandler> handler, int data_index) {
