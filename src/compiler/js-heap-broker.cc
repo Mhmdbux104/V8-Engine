@@ -1607,11 +1607,7 @@ class BytecodeArrayData : public FixedArrayBaseData {
     source_positions_ = broker->NewPersistentHandle(
         bytecodes_->SourcePositionTableIfCollected());
 
-    Handle<ByteArray> handlers(bytecodes_->handler_table(), broker->isolate());
-    handler_table_.reserve(handlers->length());
-    for (int i = 0; i < handlers->length(); i++) {
-      handler_table_.push_back(handlers->get(i));
-    }
+    handler_table_ = broker->NewPersistentHandle(bytecodes_->handler_table());
 
     is_serialized_for_compilation_ = true;
   }
@@ -1623,14 +1619,10 @@ class BytecodeArrayData : public FixedArrayBaseData {
   int source_positions_size() const { return source_positions_->length(); }
 
   Address handler_table_address() const {
-    CHECK(is_serialized_for_compilation_);
-    return reinterpret_cast<Address>(handler_table_.data());
+    return reinterpret_cast<Address>(handler_table_->GetDataStartAddress());
   }
 
-  int handler_table_size() const {
-    CHECK(is_serialized_for_compilation_);
-    return static_cast<int>(handler_table_.size());
-  }
+  int handler_table_size() const { return handler_table_->length(); }
 
   BytecodeArrayData(JSHeapBroker* broker, ObjectData** storage,
                     Handle<BytecodeArray> object)
@@ -1639,7 +1631,6 @@ class BytecodeArrayData : public FixedArrayBaseData {
         parameter_count_(object->parameter_count()),
         incoming_new_target_or_generator_register_(
             object->incoming_new_target_or_generator_register()),
-        handler_table_(broker->zone()),
         constant_pool_(broker->zone()) {}
 
  private:
@@ -1650,7 +1641,7 @@ class BytecodeArrayData : public FixedArrayBaseData {
   bool is_serialized_for_compilation_ = false;
   Handle<BytecodeArray> bytecodes_;
   Handle<ByteArray> source_positions_;
-  ZoneVector<uint8_t> handler_table_;
+  Handle<ByteArray> handler_table_;
   ZoneVector<ObjectData*> constant_pool_;
 };
 
