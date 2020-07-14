@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fba65da_19dfbac1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-14T12:40:45Z",
+      "side": 1,
+      "message": "Tobias, PTAL at effect-control-linearizer.\nGeorg, PTAL at other parts. This is dependent on my earlier Cl. So please feel free to defer the review till we are happy with the design there.",
+      "revId": "5545d65c5bf79219198ca560c201954b2189d9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3781e50_a52be5a5",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-check-deprecated-maps.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-14T12:40:45Z",
+      "side": 1,
+      "message": "Tobias, is there a way to check the deoptimization count somehow? Not very important but would be nice to also add that check here and in other dynamic map tests.",
+      "revId": "5545d65c5bf79219198ca560c201954b2189d9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
