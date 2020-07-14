@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4982c5b8_f7621012",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-14T13:07:39Z",
+      "side": 1,
+      "message": "Overall looks good, a couple of high-level comments.",
+      "revId": "69bd3444aa661904bbff4591a0fe764312e5d40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5384491d_4facfa84",
+        "filename": "include/v8-metrics.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-14T13:07:39Z",
+      "side": 1,
+      "message": "nit - please add a newline above this",
+      "revId": "69bd3444aa661904bbff4591a0fe764312e5d40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "929117a9_e1f2a844",
+        "filename": "src/logging/metrics.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-14T13:07:39Z",
+      "side": 1,
+      "message": "Any reason just \"recorder_\" doesn\u0027t work",
+      "range": {
+        "startLine": 20,
+        "startChar": 15,
+        "endLine": 20,
+        "endChar": 40
+      },
+      "revId": "69bd3444aa661904bbff4591a0fe764312e5d40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fc93a6d_a1874d4c",
+        "filename": "src/logging/metrics.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-14T13:07:39Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 25,
+        "startChar": 36,
+        "endLine": 25,
+        "endChar": 62
+      },
+      "revId": "69bd3444aa661904bbff4591a0fe764312e5d40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

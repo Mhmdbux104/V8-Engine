@@ -54,6 +54,29 @@
     },
     {
       "key": {
+        "uuid": "0a9c426d_7a5faaef",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 9152,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-14T13:07:39Z",
+      "side": 1,
+      "message": "I\u0027m somewhat unsure about separating the thread_safe and main_thread recorders. I can see the potential benefit from a overhead point of view, but it could be a bit cumbersome to use within V8 where a number of our functions could be called on the main thread or background threads (e.g., much of the bytecode compilation pipeline, and the GC operations).\n\nI\u0027m wondering if it would make sense just to just have a thread safe recorder that posts a task to the main thread (even if already on the main thread) to do the actual UKM update - that might even be better in some cases even if on the main thread, since it gets the metric recording out-of-the way until after the currently executing task, so avoids blocking potentially user-facing execution. WDYT?",
+      "range": {
+        "startLine": 9152,
+        "startChar": 48,
+        "endLine": 9152,
+        "endChar": 68
+      },
+      "revId": "9f0dd98e4caf197e10628c696785616e23fd4bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acf9185a_58578de6",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 8
