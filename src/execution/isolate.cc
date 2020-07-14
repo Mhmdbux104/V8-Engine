@@ -2955,7 +2955,7 @@ void Isolate::Deinit() {
 
   BackingStore::RemoveSharedWasmMemoryObjects(this);
 
-  heap_.mark_compact_collector()->EnsureSweepingCompleted();
+  heap_.mark_compact_collector()->sweeper()->EnsureCompleted();
   heap_.memory_allocator()->unmapper()->EnsureUnmappingCompleted();
 
   DumpAndResetStats();
