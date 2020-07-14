@@ -53,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "2f006e2b_924a0645",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 57
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-14T11:01:18Z",
+      "side": 1,
+      "message": "thanks for comments, lgtms and finding the bug :) ",
+      "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b96fb1bc_f93e8fe4",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 57
@@ -67,6 +84,24 @@
       "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3bd9468_348e2471",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 57
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-14T11:01:18Z",
+      "side": 1,
+      "message": "Oops, thanks for catching the bug!",
+      "parentUuid": "b96fb1bc_f93e8fe4",
+      "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +122,24 @@
     },
     {
       "key": {
+        "uuid": "89898755_094df0cd",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 57
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-14T11:01:18Z",
+      "side": 1,
+      "message": "Done (need to go to the next node though too, so it\u0027s not a one-liner)",
+      "parentUuid": "3ad3ad61_341d00aa",
+      "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b87c140_6f34535a",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 57
@@ -101,6 +154,24 @@
       "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f04975a_0aae0f8b",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 57
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-14T11:01:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b87c140_6f34535a",
+      "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +198,30 @@
     },
     {
       "key": {
+        "uuid": "4832c09a_e1d8abba",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 57
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-14T11:01:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccefbb17_6583af7a",
+      "range": {
+        "startLine": 726,
+        "startChar": 71,
+        "endLine": 727,
+        "endChar": 12
+      },
+      "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e432d893_4d3833e3",
         "filename": "src/execution/futex-emulation.h",
         "patchSetId": 57
@@ -147,6 +242,30 @@
       "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a1a8919_16b29528",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 57
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-14T11:01:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e432d893_4d3833e3",
+      "range": {
+        "startLine": 59,
+        "startChar": 22,
+        "endLine": 59,
+        "endChar": 24
+      },
+      "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -173,6 +292,30 @@
     },
     {
       "key": {
+        "uuid": "3ee49b28_5829f388",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 57
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-14T11:01:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53f209fc_7a5f9975",
+      "range": {
+        "startLine": 62,
+        "startChar": 20,
+        "endLine": 62,
+        "endChar": 49
+      },
+      "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51b6162e_3ddc9003",
         "filename": "src/execution/futex-emulation.h",
         "patchSetId": 57
@@ -190,6 +333,24 @@
     },
     {
       "key": {
+        "uuid": "586a540b_34f5297a",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 57
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-14T11:01:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "51b6162e_3ddc9003",
+      "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba3070ac_26cfe7af",
         "filename": "src/execution/futex-emulation.h",
         "patchSetId": 57
@@ -204,6 +365,24 @@
       "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "023ee4ee_f2342aea",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 57
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-14T11:01:18Z",
+      "side": 1,
+      "message": "Ack\n\nDiscussed this offline; the downsides of that would be that we\u0027d need to lift the \"Isolate not accessed on a non-main thread\" restriction \u0026 add locking (separate from this lock, we\u0027d need to be careful to not deadlock since some places need to use both).",
+      "parentUuid": "ba3070ac_26cfe7af",
+      "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
