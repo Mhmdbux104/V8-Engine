@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a977c9d5_7b662588",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-14T17:33:45Z",
+      "side": 1,
+      "message": "This isn\u0027t for review yet, but just if it helps understand the expected behaviour of minimorphic optimization. After the initial reviews, we should fix the way we decide to retain / discard code on a eager deopt.",
+      "revId": "b7acb97a44caffb5efa5382cb54274770ca61a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
