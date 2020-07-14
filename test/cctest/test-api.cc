@@ -27180,40 +27180,61 @@ struct GetDeoptValue<bool> {
   }
 };
 
-template <typename T>
-struct ApiNumberChecker {
-  enum Result {
-    kNotCalled,
-    kSlowCalled,
-    kFastCalled,
-  };
+enum class ApiCheckerResult : uint8_t {
+  kNotCalled = 0,
+  kSlowCalled = 1 << 0,
+  kFastCalled = 1 << 1,
+};
+using ApiCheckerResultFlags = v8::base::Flags<ApiCheckerResult>;
+DEFINE_OPERATORS_FOR_FLAGS(ApiCheckerResultFlags)
 
-  explicit ApiNumberChecker(T value) {}
-
-  static void CheckArgFast(ApiNumberChecker<T>* receiver, T argument) {
-    CHECK_NE(receiver, nullptr);
-    receiver->result = kFastCalled;
-    receiver->fast_value = argument;
+template <typename Value, typename Impl>
+struct BasicApiChecker {
+  static void FastCallback(BasicApiChecker<Value, Impl>* receiver,
+                           Value argument, int* fallback) {
+    Impl::FastCallback(static_cast<Impl*>(receiver), argument, fallback);
+  }
+  static void SlowCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {
+    Impl::SlowCallback(info);
   }
 
-  static void CheckArgSlow(const v8::FunctionCallbackInfo<v8::Value>& info) {
-    CHECK_EQ(info.Length(), 1);
+  bool DidCallFast() const { return (result_ & ApiCheckerResult::kFastCalled); }
+  bool DidCallSlow() const { return (result_ & ApiCheckerResult::kSlowCalled); }
 
+  ApiCheckerResultFlags result_ = ApiCheckerResult::kNotCalled;
+};
+
+template <typename T>
+struct ApiNumberChecker : BasicApiChecker<T, ApiNumberChecker<T>> {
+  explicit ApiNumberChecker(T value, bool raises_exception = false,
+                            int args_count = 1)
+      : raises_exception_(raises_exception), args_count_(args_count) {}
+
+  static void FastCallback(ApiNumberChecker<T>* receiver, T argument,
+                           int* fallback) {
+    receiver->result_ |= ApiCheckerResult::kFastCalled;
+    receiver->fast_value_ = argument;
+    if (receiver->raises_exception_) {
+      *fallback = 1;
+    }
+  }
+
+  static void SlowCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {
     v8::Object* receiver = v8::Object::Cast(*info.Holder());
     ApiNumberChecker<T>* checker = static_cast<ApiNumberChecker<T>*>(
         receiver->GetAlignedPointerFromInternalField(kV8WrapperObjectIndex));
+    CHECK_EQ(info.Length(), checker->args_count_);
 
-    CHECK_NOT_NULL(checker);
-    if (checker->result == kSlowCalled) return;
-    checker->result = kSlowCalled;
+    checker->result_ |= ApiCheckerResult::kSlowCalled;
 
     LocalContext env;
-    checker->slow_value = GetDeoptValue<T>::Get(info[0], env.local());
+    checker->slow_value_ = GetDeoptValue<T>::Get(info[0], env.local());
   }
 
-  T fast_value = T();
-  Maybe<T> slow_value = v8::Nothing<T>();
-  Result result = kNotCalled;
+  T fast_value_ = T();
+  Maybe<T> slow_value_ = v8::Nothing<T>();
+  bool raises_exception_ = false;
+  int args_count_ = 1;
 };
 
 enum class Behavior {
@@ -27222,24 +27243,22 @@ enum class Behavior {
   kThrow,    // An exception should be thrown by the callback function.
 };
 
-enum class PathTaken {
-  kFast,  // The fast path is taken after optimization.
-  kSlow,  // The slow path is taken always.
-};
-
-template <typename T>
-void SetupTest(v8::Local<v8::Value> initial_value, LocalContext* env,
-               ApiNumberChecker<T>* checker) {
+template <typename Value, typename Impl>
+bool SetupTest(v8::Local<v8::Value> initial_value, LocalContext* env,
+               BasicApiChecker<Value, Impl>* checker, const char* source_code) {
   v8::Isolate* isolate = CcTest::isolate();
+  v8::TryCatch try_catch(isolate);
 
-  v8::CFunction c_func = v8::CFunction::Make(ApiNumberChecker<T>::CheckArgFast);
+  v8::CFunction c_func = v8::CFunction::MakeRaisesException(
+      BasicApiChecker<Value, Impl>::FastCallback);
   CHECK_EQ(c_func.ArgumentInfo(0).GetType(),
            v8::CTypeInfo::Type::kUnwrappedApiObject);
 
   Local<v8::FunctionTemplate> checker_templ = v8::FunctionTemplate::New(
-      isolate, ApiNumberChecker<T>::CheckArgSlow, v8::Local<v8::Value>(),
-      v8::Local<v8::Signature>(), 1, v8::ConstructorBehavior::kAllow,
-      v8::SideEffectType::kHasSideEffect, &c_func);
+      isolate, BasicApiChecker<Value, Impl>::SlowCallback,
+      v8::Local<v8::Value>(), v8::Local<v8::Signature>(), 1,
+      v8::ConstructorBehavior::kAllow, v8::SideEffectType::kHasSideEffect,
+      &c_func);
 
   v8::Local<v8::ObjectTemplate> object_template =
       v8::ObjectTemplate::New(isolate);
@@ -27259,41 +27278,46 @@ void SetupTest(v8::Local<v8::Value> initial_value, LocalContext* env,
             ->Global()
             ->Set(env->local(), v8_str("value"), initial_value)
             .FromJust());
-  CompileRun(
-      "function func(arg) { receiver.api_func(arg); }"
-      "%PrepareFunctionForOptimization(func);"
-      "func(value);"
-      "%OptimizeFunctionOnNextCall(func);"
-      "func(value);");
+  v8::Local<v8::Value> result = CompileRun(source_code);
+  if (!try_catch.HasCaught()) {
+    CHECK(result->IsUndefined());
+  }
+  return try_catch.HasCaught();
 }
 
 template <typename T>
 void CallAndCheck(T expected_value, Behavior expected_behavior,
-                  PathTaken expected_path, v8::Local<v8::Value> initial_value) {
+                  ApiCheckerResult expected_path,
+                  v8::Local<v8::Value> initial_value) {
   LocalContext env;
-  v8::TryCatch try_catch(CcTest::isolate());
   ApiNumberChecker<T> checker(expected_value);
 
-  SetupTest<T>(initial_value, &env, &checker);
+  bool has_caught = SetupTest<T, ApiNumberChecker<T>>(
+      initial_value, &env, &checker,
+      "function func(arg) { return receiver.api_func(arg); }"
+      "%PrepareFunctionForOptimization(func);"
+      "func(value);"
+      "%OptimizeFunctionOnNextCall(func);"
+      "func(value);");
 
   if (expected_behavior == Behavior::kThrow) {
-    CHECK(try_catch.HasCaught());
-    CHECK_NE(checker.result, ApiNumberChecker<T>::kFastCalled);
+    CHECK(has_caught);
+    CHECK(!checker.DidCallFast());
   } else {
-    CHECK_EQ(try_catch.HasCaught(), false);
+    CHECK_EQ(has_caught, false);
   }
 
-  if (expected_path == PathTaken::kSlow) {
-    // The slow version callback should have been called twice.
-    CHECK_EQ(checker.result, ApiNumberChecker<T>::kSlowCalled);
+  if (expected_path == ApiCheckerResult::kSlowCalled) {
+    CHECK(checker.DidCallSlow());
 
     if (expected_behavior != Behavior::kThrow) {
-      T slow_value_typed = checker.slow_value.ToChecked();
+      T slow_value_typed = checker.slow_value_.ToChecked();
       CHECK_EQ(slow_value_typed, expected_value);
     }
-  } else if (expected_path == PathTaken::kFast) {
-    CHECK_EQ(checker.result, ApiNumberChecker<T>::kFastCalled);
-    CHECK_EQ(checker.fast_value, expected_value);
+  } else {
+    DCHECK_EQ(expected_path, ApiCheckerResult::kFastCalled);
+    CHECK(checker.DidCallFast());
+    CHECK_EQ(checker.fast_value_, expected_value);
   }
 }
 
@@ -27301,7 +27325,12 @@ void CallAndDeopt() {
   LocalContext env;
   v8::Local<v8::Value> initial_value(v8_num(42));
   ApiNumberChecker<int32_t> checker(42);
-  SetupTest(initial_value, &env, &checker);
+  SetupTest(initial_value, &env, &checker,
+            "function func(arg) { return receiver.api_func(arg); }"
+            "%PrepareFunctionForOptimization(func);"
+            "func(value);"
+            "%OptimizeFunctionOnNextCall(func);"
+            "func(value);");
 
   v8::Local<v8::Value> function = CompileRun(
       "try { func(BigInt(42)); } catch(e) {}"
@@ -27318,28 +27347,63 @@ void CallAndDeopt() {
 void CallWithLessArguments() {
   LocalContext env;
   v8::Local<v8::Value> initial_value(v8_num(42));
-  ApiNumberChecker<int32_t> checker(42);
-  SetupTest(initial_value, &env, &checker);
+  ApiNumberChecker<int32_t> checker(42, false, 0);
+  SetupTest(initial_value, &env, &checker,
+            "function func() { return receiver.api_func(); }"
+            "%PrepareFunctionForOptimization(func);"
+            "func();"
+            "%OptimizeFunctionOnNextCall(func);"
+            "func();");
 
-  CompileRun("func();");
-
-  // Passing not enough arguments should go through the slow path.
-  CHECK_EQ(checker.result, ApiNumberChecker<int32_t>::kSlowCalled);
+  // Passing not enough arguments should go through the fast path.
+  CHECK(checker.DidCallFast());
 }
 
 void CallWithMoreArguments() {
   LocalContext env;
   v8::Local<v8::Value> initial_value(v8_num(42));
-  ApiNumberChecker<int32_t> checker(42);
-  SetupTest(initial_value, &env, &checker);
-
-  CompileRun(
-      "%PrepareFunctionForOptimization(func);"
-      "%OptimizeFunctionOnNextCall(func);"
-      "func(value, value);");
+  ApiNumberChecker<int32_t> checker(42, false, 2);
+  SetupTest(initial_value, &env, &checker,
+            "function func(arg) { receiver.api_func(arg, arg); }"
+            "%PrepareFunctionForOptimization(func);"
+            "func(value);"
+            "%OptimizeFunctionOnNextCall(func);"
+            "func(value);");
 
   // Passing too many arguments should just ignore the extra ones.
-  CHECK_EQ(checker.result, ApiNumberChecker<int32_t>::kFastCalled);
+  CHECK(checker.DidCallFast());
+}
+
+void CallSimulateError() {
+  LocalContext env;
+  v8::Local<v8::Value> initial_value(v8_num(42));
+  ApiNumberChecker<int32_t> checker(0, true);
+  SetupTest(initial_value, &env, &checker,
+            "function func(arg) { receiver.api_func(arg); }"
+            "%PrepareFunctionForOptimization(func);"
+            "func(value);");
+  checker.result_ = ApiCheckerResult::kNotCalled;
+  CompileRun(
+      "%OptimizeFunctionOnNextCall(func);"
+      "func(value);");
+  CHECK(checker.DidCallFast());
+  CHECK(checker.DidCallSlow());
+}
+
+void CallNoError() {
+  LocalContext env;
+  v8::Local<v8::Value> initial_value(v8_num(42));
+  ApiNumberChecker<int32_t> checker(0, false);
+  SetupTest(initial_value, &env, &checker,
+            "function func(arg) { receiver.api_func(arg); }"
+            "%PrepareFunctionForOptimization(func);"
+            "func(value);");
+  checker.result_ = ApiCheckerResult::kNotCalled;
+  CompileRun(
+      "%OptimizeFunctionOnNextCall(func);"
+      "func(value);");
+  CHECK(checker.DidCallFast());
+  CHECK(!checker.DidCallSlow());
 }
 
 class TestCFunctionInfo : public v8::CFunctionInfo {
@@ -27372,7 +27436,7 @@ void CheckDynamicTypeInfo() {
 
   static TestCFunctionInfo type_info;
   v8::CFunction c_func =
-      v8::CFunction::Make(ApiNumberChecker<bool>::CheckArgFast, &type_info);
+      v8::CFunction::Make(ApiNumberChecker<bool>::FastCallback, &type_info);
   CHECK_EQ(c_func.ArgumentCount(), 2);
   CHECK_EQ(c_func.ArgumentInfo(0).GetType(),
            v8::CTypeInfo::Type::kUnwrappedApiObject);
@@ -27383,7 +27447,15 @@ void CheckDynamicTypeInfo() {
 
 namespace v8 {
 template <typename T>
-class WrapperTraits<ApiNumberChecker<T>> {
+class WrapperTraits<BasicApiChecker<T, ApiNumberChecker<T>>> {
+ public:
+  static const void* GetTypeInfo() {
+    static const int tag = 0;
+    return reinterpret_cast<const void*>(&tag);
+  }
+};
+template <>
+class WrapperTraits<int> {
  public:
   static const void* GetTypeInfo() {
     static const int tag = 0;
@@ -27396,6 +27468,7 @@ class WrapperTraits<ApiNumberChecker<T>> {
 TEST(FastApiCalls) {
 #ifndef V8_LITE_MODE
   if (i::FLAG_jitless) return;
+  if (i::FLAG_turboprop) return;
 
   i::FLAG_turbo_fast_api_calls = true;
   i::FLAG_opt = true;
@@ -27413,89 +27486,105 @@ TEST(FastApiCalls) {
   LocalContext env;
 
   // Main cases (the value fits in the type)
-  CallAndCheck<int32_t>(-42, Behavior::kSuccess, PathTaken::kFast, v8_num(-42));
+  CallAndCheck<int32_t>(-42, Behavior::kSuccess, ApiCheckerResult::kFastCalled,
+                        v8_num(-42));
   CallAndCheck<uint32_t>(i::Smi::kMaxValue, Behavior::kSuccess,
-                         PathTaken::kFast, v8_num(i::Smi::kMaxValue));
+                         ApiCheckerResult::kFastCalled,
+                         v8_num(i::Smi::kMaxValue));
 #ifdef V8_TARGET_ARCH_X64
   CallAndCheck<int64_t>(static_cast<int64_t>(i::Smi::kMaxValue) + 1,
-                        Behavior::kSuccess, PathTaken::kFast,
+                        Behavior::kSuccess, ApiCheckerResult::kFastCalled,
                         v8_num(static_cast<int64_t>(i::Smi::kMaxValue) + 1));
 #endif  // V8_TARGET_ARCH_X64
 
-  CallAndCheck<bool>(false, Behavior::kSuccess, PathTaken::kFast,
+  CallAndCheck<bool>(false, Behavior::kSuccess, ApiCheckerResult::kFastCalled,
                      v8::Boolean::New(isolate, false));
-  CallAndCheck<bool>(true, Behavior::kSuccess, PathTaken::kFast,
+  CallAndCheck<bool>(true, Behavior::kSuccess, ApiCheckerResult::kFastCalled,
                      v8::Boolean::New(isolate, true));
 
   // Corner cases (the value is out of bounds or of different type) - int32_t
-  CallAndCheck<int32_t>(0, Behavior::kSuccess, PathTaken::kFast, v8_num(-0.0));
-  CallAndCheck<int32_t>(0, Behavior::kSuccess, PathTaken::kFast,
+  CallAndCheck<int32_t>(0, Behavior::kSuccess, ApiCheckerResult::kFastCalled,
+                        v8_num(-0.0));
+  CallAndCheck<int32_t>(0, Behavior::kSuccess, ApiCheckerResult::kFastCalled,
                         v8_num(std::numeric_limits<double>::quiet_NaN()));
-  CallAndCheck<int32_t>(0, Behavior::kSuccess, PathTaken::kFast,
+  CallAndCheck<int32_t>(0, Behavior::kSuccess, ApiCheckerResult::kFastCalled,
                         v8_num(std::numeric_limits<double>::infinity()));
-  CallAndCheck<int32_t>(0, Behavior::kSuccess, PathTaken::kSlow,
+  CallAndCheck<int32_t>(0, Behavior::kSuccess, ApiCheckerResult::kSlowCalled,
                         v8_str("some_string"));
-  CallAndCheck<int32_t>(0, Behavior::kSuccess, PathTaken::kSlow,
+  CallAndCheck<int32_t>(0, Behavior::kSuccess, ApiCheckerResult::kSlowCalled,
                         v8::Object::New(isolate));
-  CallAndCheck<int32_t>(0, Behavior::kSuccess, PathTaken::kSlow,
+  CallAndCheck<int32_t>(0, Behavior::kSuccess, ApiCheckerResult::kSlowCalled,
                         v8::Array::New(isolate));
-  CallAndCheck<int32_t>(0, Behavior::kThrow, PathTaken::kSlow,
+  CallAndCheck<int32_t>(0, Behavior::kThrow, ApiCheckerResult::kSlowCalled,
                         v8::BigInt::New(isolate, 42));
   CallAndCheck<int32_t>(std::numeric_limits<int32_t>::min(), Behavior::kSuccess,
-                        PathTaken::kFast,
+                        ApiCheckerResult::kFastCalled,
                         v8_num(std::numeric_limits<int32_t>::min()));
   CallAndCheck<int32_t>(
-      std::numeric_limits<int32_t>::min(), Behavior::kSuccess, PathTaken::kFast,
+      std::numeric_limits<int32_t>::min(), Behavior::kSuccess,
+      ApiCheckerResult::kFastCalled,
       v8_num(static_cast<double>(std::numeric_limits<int32_t>::max()) + 1));
 
-  CallAndCheck<int32_t>(3, Behavior::kSuccess, PathTaken::kFast, v8_num(3.14));
+  CallAndCheck<int32_t>(3, Behavior::kSuccess, ApiCheckerResult::kFastCalled,
+                        v8_num(3.14));
 
   // Corner cases - uint32_t
-  CallAndCheck<uint32_t>(0, Behavior::kSuccess, PathTaken::kFast, v8_num(-0.0));
-  CallAndCheck<uint32_t>(0, Behavior::kSuccess, PathTaken::kFast,
+  CallAndCheck<uint32_t>(0, Behavior::kSuccess, ApiCheckerResult::kFastCalled,
+                         v8_num(-0.0));
+  CallAndCheck<uint32_t>(0, Behavior::kSuccess, ApiCheckerResult::kFastCalled,
                          v8_num(std::numeric_limits<double>::quiet_NaN()));
-  CallAndCheck<uint32_t>(0, Behavior::kSuccess, PathTaken::kFast,
+  CallAndCheck<uint32_t>(0, Behavior::kSuccess, ApiCheckerResult::kFastCalled,
                          v8_num(std::numeric_limits<double>::infinity()));
-  CallAndCheck<uint32_t>(0, Behavior::kSuccess, PathTaken::kSlow,
+  CallAndCheck<uint32_t>(0, Behavior::kSuccess, ApiCheckerResult::kSlowCalled,
                          v8_str("some_string"));
-  CallAndCheck<uint32_t>(0, Behavior::kSuccess, PathTaken::kSlow,
+  CallAndCheck<uint32_t>(0, Behavior::kSuccess, ApiCheckerResult::kSlowCalled,
                          v8::Object::New(isolate));
-  CallAndCheck<uint32_t>(0, Behavior::kSuccess, PathTaken::kSlow,
+  CallAndCheck<uint32_t>(0, Behavior::kSuccess, ApiCheckerResult::kSlowCalled,
                          v8::Array::New(isolate));
-  CallAndCheck<uint32_t>(0, Behavior::kThrow, PathTaken::kSlow,
+  CallAndCheck<uint32_t>(0, Behavior::kThrow, ApiCheckerResult::kSlowCalled,
                          v8::BigInt::New(isolate, 42));
   CallAndCheck<uint32_t>(std::numeric_limits<uint32_t>::min(),
-                         Behavior::kSuccess, PathTaken::kFast,
+                         Behavior::kSuccess, ApiCheckerResult::kFastCalled,
                          v8_num(std::numeric_limits<uint32_t>::max() + 1));
-  CallAndCheck<uint32_t>(3, Behavior::kSuccess, PathTaken::kFast, v8_num(3.14));
+  CallAndCheck<uint32_t>(3, Behavior::kSuccess, ApiCheckerResult::kFastCalled,
+                         v8_num(3.14));
 
   // Corner cases - bool
-  CallAndCheck<bool>(false, Behavior::kSuccess, PathTaken::kFast,
+  CallAndCheck<bool>(false, Behavior::kSuccess, ApiCheckerResult::kFastCalled,
                      v8::Undefined(isolate));
-  CallAndCheck<bool>(false, Behavior::kSuccess, PathTaken::kFast,
+  CallAndCheck<bool>(false, Behavior::kSuccess, ApiCheckerResult::kFastCalled,
                      v8::Null(isolate));
-  CallAndCheck<bool>(false, Behavior::kSuccess, PathTaken::kFast, v8_num(0));
-  CallAndCheck<bool>(true, Behavior::kSuccess, PathTaken::kFast, v8_num(42));
-  CallAndCheck<bool>(false, Behavior::kSuccess, PathTaken::kFast, v8_str(""));
-  CallAndCheck<bool>(true, Behavior::kSuccess, PathTaken::kFast,
+  CallAndCheck<bool>(false, Behavior::kSuccess, ApiCheckerResult::kFastCalled,
+                     v8_num(0));
+  CallAndCheck<bool>(true, Behavior::kSuccess, ApiCheckerResult::kFastCalled,
+                     v8_num(42));
+  CallAndCheck<bool>(false, Behavior::kSuccess, ApiCheckerResult::kFastCalled,
+                     v8_str(""));
+  CallAndCheck<bool>(true, Behavior::kSuccess, ApiCheckerResult::kFastCalled,
                      v8_str("some_string"));
-  CallAndCheck<bool>(true, Behavior::kSuccess, PathTaken::kFast,
+  CallAndCheck<bool>(true, Behavior::kSuccess, ApiCheckerResult::kFastCalled,
                      v8::Symbol::New(isolate));
-  CallAndCheck<bool>(false, Behavior::kSuccess, PathTaken::kFast,
+  CallAndCheck<bool>(false, Behavior::kSuccess, ApiCheckerResult::kFastCalled,
                      v8::BigInt::New(isolate, 0));
-  CallAndCheck<bool>(true, Behavior::kSuccess, PathTaken::kFast,
+  CallAndCheck<bool>(true, Behavior::kSuccess, ApiCheckerResult::kFastCalled,
                      v8::BigInt::New(isolate, 42));
-  CallAndCheck<bool>(true, Behavior::kSuccess, PathTaken::kFast,
+  CallAndCheck<bool>(true, Behavior::kSuccess, ApiCheckerResult::kFastCalled,
                      v8::Object::New(isolate));
 
   // Check for the deopt loop protection
   CallAndDeopt();
 
+  CheckDynamicTypeInfo();
+
+  // Fallback to slow call
+  CallSimulateError();
+
+  // Doesn't fallback to slow call
+  CallNoError();
+
   // Wrong number of arguments
   CallWithLessArguments();
   CallWithMoreArguments();
-
-  CheckDynamicTypeInfo();
 
   // TODO(mslekova): Add corner cases for 64-bit values.
   // TODO(mslekova): Add main cases for float and double.
