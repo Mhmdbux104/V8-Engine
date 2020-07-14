@@ -53,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "b96fb1bc_f93e8fe4",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 57
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-14T09:54:03Z",
+      "side": 1,
+      "message": "Here and below: SetProperty() will walk the prototype chain and might call setters which could also throw. \n\nI think we should use\n  CHECK(JSReceiver::CreateDataProperty(isolate, result, ..., Just(kDontThrow))\ninstead.",
+      "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ad3ad61_341d00aa",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 57
@@ -104,6 +121,86 @@
         "endLine": 727,
         "endChar": 12
       },
+      "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e432d893_4d3833e3",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 57
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-14T09:54:03Z",
+      "side": 1,
+      "message": "\u003d default;",
+      "range": {
+        "startLine": 59,
+        "startChar": 22,
+        "endLine": 59,
+        "endChar": 24
+      },
+      "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53f209fc_7a5f9975",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 57
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-14T09:54:03Z",
+      "side": 1,
+      "message": "Maybe pass it as a const reference.",
+      "range": {
+        "startLine": 62,
+        "startChar": 20,
+        "endLine": 62,
+        "endChar": 49
+      },
+      "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51b6162e_3ddc9003",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 57
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-14T09:54:03Z",
+      "side": 1,
+      "message": "Suggestion for follow-up CL: this could be turned into reusable base::ThreadedDoubleLinkedList\u003c\u003e template.",
+      "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba3070ac_26cfe7af",
+        "filename": "src/execution/futex-emulation.h",
+        "patchSetId": 57
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-14T09:54:03Z",
+      "side": 1,
+      "message": "Suggestion: it might simplify things to move this list into the Isolate object instead of a side map.",
       "revId": "52fe75b7804e1a444bdc3913225ab7aa241e3477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
