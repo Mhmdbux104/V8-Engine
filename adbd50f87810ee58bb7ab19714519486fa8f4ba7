@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96aead98_5320afe5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-14T15:03:59Z",
+      "side": 1,
+      "message": "Thanks for your review! I implemented the nits with a one exception (see inlined comments). The main question to answer is if we want to drop the main thread recorder which I\u0027d be fine with, but I\u0027d like to wait for ulan\u0027s reply.",
+      "revId": "adbd50f87810ee58bb7ab19714519486fa8f4ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

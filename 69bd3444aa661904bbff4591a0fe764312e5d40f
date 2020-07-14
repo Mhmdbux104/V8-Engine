@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "ce290990_743d14c9",
+        "filename": "include/v8-metrics.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-14T15:03:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5384491d_4facfa84",
+      "revId": "69bd3444aa661904bbff4591a0fe764312e5d40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "929117a9_e1f2a844",
         "filename": "src/logging/metrics.h",
         "patchSetId": 11
@@ -59,6 +77,30 @@
     },
     {
       "key": {
+        "uuid": "b546a04f_95849055",
+        "filename": "src/logging/metrics.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-14T15:03:59Z",
+      "side": 1,
+      "message": "Here, it actually does",
+      "parentUuid": "929117a9_e1f2a844",
+      "range": {
+        "startLine": 20,
+        "startChar": 15,
+        "endLine": 20,
+        "endChar": 40
+      },
+      "revId": "69bd3444aa661904bbff4591a0fe764312e5d40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fc93a6d_a1874d4c",
         "filename": "src/logging/metrics.h",
         "patchSetId": 11
@@ -70,6 +112,30 @@
       "writtenOn": "2020-07-14T13:07:39Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 25,
+        "startChar": 36,
+        "endLine": 25,
+        "endChar": 62
+      },
+      "revId": "69bd3444aa661904bbff4591a0fe764312e5d40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99781439_e1c3fd52",
+        "filename": "src/logging/metrics.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-14T15:03:59Z",
+      "side": 1,
+      "message": "Here it doesn\u0027t because the operator bool() of shared_ptr has this conversion operator made explicit:\n\n  ../../src/logging/metrics.h:25:37: error: no viable conversion from returned value of type \u0027const std::shared_ptr\u003cv8::metrics::Recorder\u003e\u0027 to function return type \u0027bool\u0027\n    bool HasRecorder() const { return recorder_; }\n                                      ^~~~~~~~~\n  ../../buildtools/third_party/libc++/trunk/include/memory:3851:22: note: explicit conversion function is not a candidate\n      _LIBCPP_EXPLICIT operator bool() const _NOEXCEPT {return get() !\u003d 0;}",
+      "parentUuid": "0fc93a6d_a1874d4c",
       "range": {
         "startLine": 25,
         "startChar": 36,

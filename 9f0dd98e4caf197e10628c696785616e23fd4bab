@@ -77,6 +77,30 @@
     },
     {
       "key": {
+        "uuid": "eb4bccee_3e2c0ab7",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 9152,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-14T15:03:59Z",
+      "side": 1,
+      "message": "I\u0027m fine with that because that\u0027s the way we are mostly expecting to use it in Wasm anyway. The delayed recording together with the need for a valid token might create some undesired overhead for other use cases though.\n\n@ulan: are you planning on using the main thread recorder for your use cases?",
+      "parentUuid": "0a9c426d_7a5faaef",
+      "range": {
+        "startLine": 9152,
+        "startChar": 48,
+        "endLine": 9152,
+        "endChar": 68
+      },
+      "revId": "9f0dd98e4caf197e10628c696785616e23fd4bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acf9185a_58578de6",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 8
