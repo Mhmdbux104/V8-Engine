@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7d2ee67_32b5c5ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-07-14T18:08:56Z",
+      "side": 1,
+      "message": "So I assume this is only needed to get to the correct directory? If or if not the build is Android is decided in line 597, given that the directory worked. Would it alternatively be possible to update gm.py, to not add this arch separation here?\n\nA problem might be that some perf json files have architecture-specific timeouts. They use the arm/arm64 fields for larger timeouts on arm in some places. Those might now not work if another key is used.\n\n",
+      "revId": "9f67d38342b22fe8664c0573f8f3ff41ad3d3d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
