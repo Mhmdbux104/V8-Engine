@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "a1c8ae82_badee392",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2020-07-14T06:57:59Z",
+      "side": 1,
+      "message": "LGTM, thank you,",
+      "revId": "4b008f9fcc47800d8dfaa128458e802845043ce8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef2aea69_79ade147",
         "filename": "test/wasm-spec-tests/wasm-spec-tests.status",
         "patchSetId": 4
