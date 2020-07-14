@@ -28,6 +28,12 @@ using compiler::Node;
 
 //////////////////// Private helpers.
 
+TNode<FeedbackVector> AccessorAssembler::LoadFeedbackVectorForStub() {
+  TNode<JSFunction> function =
+      CAST(LoadFromParentFrame(StandardFrameConstants::kFunctionOffset));
+  return CAST(LoadFeedbackVector(function));
+}
+
 // Loads dataX field from the DataHandler object.
 TNode<MaybeObject> AccessorAssembler::LoadHandlerDataField(
     TNode<DataHandler> handler, int data_index) {
@@ -3327,14 +3333,15 @@ void AccessorAssembler::StoreIC(const StoreICParameters* p) {
 }
 
 void AccessorAssembler::StoreGlobalIC(const StoreICParameters* pp) {
-  Label if_lexical_var(this), if_heapobject(this);
+  Label if_lexical_var(this), if_heapobject(this), miss(this, Label::kDeferred);
+
   TNode<MaybeObject> maybe_weak_ref =
       LoadFeedbackVectorSlot(CAST(pp->vector()), pp->slot());
   Branch(TaggedIsSmi(maybe_weak_ref), &if_lexical_var, &if_heapobject);
 
   BIND(&if_heapobject);
   {
-    Label try_handler(this), miss(this, Label::kDeferred);
+    Label try_handler(this);
 
     CSA_ASSERT(this, IsWeakOrCleared(maybe_weak_ref));
     TNode<PropertyCell> property_cell =
@@ -3361,12 +3368,6 @@ void AccessorAssembler::StoreGlobalIC(const StoreICParameters* pp) {
 
       HandleStoreICHandlerCase(&p, handler, &miss, ICMode::kGlobalIC);
     }
-
-    BIND(&miss);
-    {
-      TailCallRuntime(Runtime::kStoreGlobalIC_Miss, pp->context(), pp->value(),
-                      pp->slot(), pp->vector(), pp->name());
-    }
   }
 
   BIND(&if_lexical_var);
@@ -3382,6 +3383,10 @@ void AccessorAssembler::StoreGlobalIC(const StoreICParameters* pp) {
     StoreContextElement(script_context, slot_index, pp->value());
     Return(pp->value());
   }
+
+  BIND(&miss);
+  TailCallRuntime(Runtime::kStoreGlobalIC_Miss, pp->context(), pp->value(),
+                  pp->slot(), pp->vector(), pp->name());
 }
 
 void AccessorAssembler::StoreGlobalIC_PropertyCellCase(
