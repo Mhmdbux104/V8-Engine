@@ -16,6 +16,138 @@
       "revId": "38fcb3029f54a8d5ac6a949f0588bb0f509810c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88e605a5_78842117",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-07-14T10:33:50Z",
+      "side": 1,
+      "message": "All good just some nits and I\u0027ll LGTM (and submit it for you).",
+      "revId": "38fcb3029f54a8d5ac6a949f0588bb0f509810c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7419dd11_135e76b2",
+        "filename": "src/flags/flags.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-07-14T10:33:50Z",
+      "side": 1,
+      "message": "v8 style is upper camel case for method names:\nShouldExit\nHasUsage",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 19
+      },
+      "revId": "38fcb3029f54a8d5ac6a949f0588bb0f509810c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39315a85_fd352e7d",
+        "filename": "src/flags/flags.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-07-14T10:33:50Z",
+      "side": 1,
+      "message": "ExitBehavior exit_behavior is more descriptive",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 19
+      },
+      "revId": "38fcb3029f54a8d5ac6a949f0588bb0f509810c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94ac8a71_64107d24",
+        "filename": "src/flags/flags.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-07-14T10:33:50Z",
+      "side": 1,
+      "message": "\"If exit_behavior is Exit and --help has been...\"",
+      "range": {
+        "startLine": 54,
+        "startChar": 14,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "38fcb3029f54a8d5ac6a949f0588bb0f509810c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28966209_f0e73bd2",
+        "filename": "src/flags/flags.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-07-14T10:33:50Z",
+      "side": 1,
+      "message": "\"the flag help\"",
+      "range": {
+        "startLine": 56,
+        "startChar": 32,
+        "endLine": 56,
+        "endChar": 41
+      },
+      "revId": "38fcb3029f54a8d5ac6a949f0588bb0f509810c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05966e54_232b8eac",
+        "filename": "src/flags/flags.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-07-14T10:33:50Z",
+      "side": 1,
+      "message": "Add to the end: \"Otherwise the flag help will be displayed but execution will continue.\"",
+      "range": {
+        "startLine": 56,
+        "startChar": 63,
+        "endLine": 56,
+        "endChar": 73
+      },
+      "revId": "38fcb3029f54a8d5ac6a949f0588bb0f509810c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
