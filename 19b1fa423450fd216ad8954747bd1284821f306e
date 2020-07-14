@@ -90,6 +90,30 @@
     },
     {
       "key": {
+        "uuid": "c50a0b56_ee2131bd",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 72
+      },
+      "lineNbr": 27208,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-14T13:04:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6052f9a2_9b57716e",
+      "range": {
+        "startLine": 27208,
+        "startChar": 26,
+        "endLine": 27208,
+        "endChar": 41
+      },
+      "revId": "19b1fa423450fd216ad8954747bd1284821f306e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e81396cf_ebe9ee93",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 72
@@ -172,6 +196,24 @@
     },
     {
       "key": {
+        "uuid": "de9ad67b_21bb5199",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 72
+      },
+      "lineNbr": 27219,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-14T13:04:34Z",
+      "side": 1,
+      "message": "I think it would make sense to make the slow callback throw as well. Otherwise we are testing a situation that we never expect to arise in practice. It also ensures that exceptions from the fallback call are propagated correctly.",
+      "parentUuid": "66b45494_2538159b",
+      "revId": "19b1fa423450fd216ad8954747bd1284821f306e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99a33a6f_6e4070cb",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 72
@@ -201,6 +243,24 @@
       "side": 1,
       "message": "Checks that if the Behaviour is to throw, then the fast callback is not executed.",
       "parentUuid": "99a33a6f_6e4070cb",
+      "revId": "19b1fa423450fd216ad8954747bd1284821f306e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e800b65_5b701b04",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 72
+      },
+      "lineNbr": 27309,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-14T13:04:34Z",
+      "side": 1,
+      "message": "Sure, but why do we check that? Clearly that\u0027s not something that\u0027s true in general. The fast callback can be taken and still there can be an exception at the end of the day.",
+      "parentUuid": "330568b0_58bea9d6",
       "revId": "19b1fa423450fd216ad8954747bd1284821f306e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
