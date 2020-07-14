@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2f589ad9_91355321",
+        "filename": "src/base/macros.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-07-14T17:11:44Z",
+      "side": 1,
+      "message": "Good suggestions, done!",
+      "parentUuid": "5a2ac675_3304dc0c",
+      "revId": "e3d68b7f992f28bd4bcc848668ddbb51b26af3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9565d3b_19b77055",
         "filename": "src/base/macros.h",
         "patchSetId": 4
@@ -103,6 +121,24 @@
       "revId": "e3d68b7f992f28bd4bcc848668ddbb51b26af3bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4f41e32_3b575d11",
+        "filename": "src/base/macros.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-07-14T17:11:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9565d3b_19b77055",
+      "revId": "e3d68b7f992f28bd4bcc848668ddbb51b26af3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
