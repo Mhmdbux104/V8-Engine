@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dad31c19_5d23e7ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-14T17:54:49Z",
+      "side": 1,
+      "message": "Fixed map panel colors. The method definition getColors in constructor caused a bug, now it is working. 😊",
+      "revId": "1ac078d05da282b0c9aa534fe93498ccfcb558a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
