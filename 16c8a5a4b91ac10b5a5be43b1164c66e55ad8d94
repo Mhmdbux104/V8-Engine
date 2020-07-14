@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8653ada2_8ebe8912",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2020-07-14T15:54:29Z",
+      "side": 1,
+      "message": "Would you review this patch?",
+      "revId": "16c8a5a4b91ac10b5a5be43b1164c66e55ad8d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
