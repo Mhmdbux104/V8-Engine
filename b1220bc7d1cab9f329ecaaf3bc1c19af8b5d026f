@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07269f19_d72410b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-07-14T12:38:10Z",
+      "side": 1,
+      "message": "PTAL. This is a mitigation for https://crbug.com/1094369 - but I associated it to the blocked bug https://crbug.com/v8/10680 since I\u0027m not fixing the root cause here.",
+      "revId": "b1220bc7d1cab9f329ecaaf3bc1c19af8b5d026f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb1d30ff_de26a2ca",
+        "filename": "tools/testrunner/testproc/util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-07-14T12:38:10Z",
+      "side": 1,
+      "message": "Anybody an idea why I need this? According to pgrep docu, this should not be necessary. It seems to not be the pgrep command itself, but something that just lists this directory as command. Without this I have in the output, e.g. here https://chromium-swarm.appspot.com/task?id\u003d4d65f1f442a0cb10\n\nAttempting to kill 20322 - /b/s/w/ir/out",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 52
+      },
+      "revId": "b1220bc7d1cab9f329ecaaf3bc1c19af8b5d026f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
