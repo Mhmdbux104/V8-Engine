@@ -29,13 +29,31 @@ class V8_EXPORT_PRIVATE FlagList {
   // as every element of it.
   static std::vector<const char*>* argv();
 
+  class HelpOptions {
+   public:
+    enum Option : bool { kExit = true, kDontExit = false };
+
+    explicit HelpOptions(Option option = kExit, const char* usage = nullptr)
+        : option_(option), usage_(usage) {}
+
+    bool shouldExit() { return option_ == kExit; }
+    bool hasUsage() { return usage_ != nullptr; }
+    const char* usage() { return usage_; }
+
+   private:
+    Option option_;
+    const char* usage_;
+  };
+
   // Set the flag values by parsing the command line. If remove_flags is
   // set, the recognized flags and associated values are removed from (argc,
   // argv) and only unknown arguments remain. Returns 0 if no error occurred.
   // Otherwise, returns the argv index > 0 for the argument where an error
   // occurred. In that case, (argc, argv) will remain unchanged independent of
   // the remove_flags value, and no assumptions about flag settings should be
-  // made.
+  // made. If help_option is set to Exit and the help flag has been
+  // specified on the command line, then the usage string will be printed, if it
+  // was specified, followed by PrintHelp and then the process will exit.
   //
   // The following syntax for flags is accepted (both '-' and '--' are ok):
   //
@@ -44,7 +62,9 @@ class V8_EXPORT_PRIVATE FlagList {
   //   --flag=value  (non-bool flags only, no spaces around '=')
   //   --flag value  (non-bool flags only)
   //   --            (capture all remaining args in JavaScript)
-  static int SetFlagsFromCommandLine(int* argc, char** argv, bool remove_flags);
+  static int SetFlagsFromCommandLine(
+      int* argc, char** argv, bool remove_flags,
+      FlagList::HelpOptions help_options = FlagList::HelpOptions());
 
   // Set the flag values by parsing the string str. Splits string into argc
   // substrings argv[], each of which consisting of non-white-space chars,
