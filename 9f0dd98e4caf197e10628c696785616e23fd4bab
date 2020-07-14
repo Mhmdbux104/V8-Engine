@@ -101,6 +101,30 @@
     },
     {
       "key": {
+        "uuid": "b71cc45e_9b95b81a",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 9152,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-14T15:18:29Z",
+      "side": 1,
+      "message": "We have main-thread only events in GC that would benefit from the efficiency of the main-thread recorder. For example, there could be O(100) incremental marking steps on the main thread. The relative cost of posting a task would be too large for them.",
+      "parentUuid": "eb4bccee_3e2c0ab7",
+      "range": {
+        "startLine": 9152,
+        "startChar": 48,
+        "endLine": 9152,
+        "endChar": 68
+      },
+      "revId": "9f0dd98e4caf197e10628c696785616e23fd4bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acf9185a_58578de6",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 8
