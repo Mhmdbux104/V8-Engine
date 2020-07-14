@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "408fc944_7c0e7774",
+        "filename": "src/compiler/backend/register-allocation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-14T13:25:20Z",
+      "side": 1,
+      "message": "Good point. I\u0027ve renamed to kMidTier and kTopTier for now, WDYT? Would you like me to rename RegisterAllocatorData to TopTierRegisterAllocationData or similar too?",
+      "parentUuid": "84c75f31_30a25280",
+      "revId": "851e58a9cbc575ea7ad3263178dbea994b29a35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d3dce5ea_a39dea70",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2020-07-14T12:41:47Z",
       "side": 1,
       "message": "Why did this change? The same code is in 1904.",
+      "revId": "851e58a9cbc575ea7ad3263178dbea994b29a35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "814410a6_606dc130",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1921,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-14T13:25:20Z",
+      "side": 1,
+      "message": "This is a rebase error - the change is needed later (we use the dominator tree for spill slot allocation). I\u0027ve removed the change for now.",
+      "parentUuid": "d3dce5ea_a39dea70",
       "revId": "851e58a9cbc575ea7ad3263178dbea994b29a35f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
