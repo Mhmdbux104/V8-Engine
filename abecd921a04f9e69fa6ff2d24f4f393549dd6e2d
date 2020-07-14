@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "d8fcae4f_b1abb71c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-14T12:06:38Z",
+      "side": 1,
+      "message": "Hmm I\u0027m not sure I like this. Now we have two handles for the same object.\n\nSo far we had the assumption that all handles TF sees are canonical. We need to check what the consequences of violating this are, and/or if we can avoid it. Certainly it\u0027s strange that BytecodeArrayData now stores two handles for the same object.",
+      "revId": "abecd921a04f9e69fa6ff2d24f4f393549dd6e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0e300c7_106e0278",
         "filename": "src/compiler/js-heap-broker.h",
         "patchSetId": 3

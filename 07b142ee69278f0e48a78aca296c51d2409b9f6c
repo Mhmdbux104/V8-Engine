@@ -22,6 +22,30 @@
       "revId": "07b142ee69278f0e48a78aca296c51d2409b9f6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d91d36fb_b0520796",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1576,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-14T12:06:38Z",
+      "side": 0,
+      "message": "Using this kind of argument you can remove all DCHECKs ;)\nLet\u0027s keep it for now.",
+      "parentUuid": "1f4dfe3d_a48566e5",
+      "range": {
+        "startLine": 1576,
+        "startChar": 4,
+        "endLine": 1576,
+        "endChar": 41
+      },
+      "revId": "07b142ee69278f0e48a78aca296c51d2409b9f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
