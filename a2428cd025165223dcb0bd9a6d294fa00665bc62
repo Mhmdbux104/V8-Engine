@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a408c84c_6b7eb22b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-07-14T11:16:02Z",
+      "side": 1,
+      "message": "PTAL!\nTLDR; JS arguments in the deoptimizer need to be reversed (however stub builtins are not reversed). The materialization of the arguments objects also depends on the stack order. BuiltinContinuation frames (both stub and JS) might have a result value coming from the compiler that needs to be inserted in the stack (as the last argument).",
+      "revId": "a2428cd025165223dcb0bd9a6d294fa00665bc62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
