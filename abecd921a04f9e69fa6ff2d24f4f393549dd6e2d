@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "e9f36467_b6a3f44d",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-14T13:42:46Z",
+      "side": 1,
+      "message": "No, I mean the handle returned by object() and the persistent handle that you\u0027re storing here under the name bytecodes_.",
+      "parentUuid": "c4e18eee_39c68bea",
+      "revId": "abecd921a04f9e69fa6ff2d24f4f393549dd6e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0e300c7_106e0278",
         "filename": "src/compiler/js-heap-broker.h",
         "patchSetId": 3
