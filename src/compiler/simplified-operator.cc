@@ -1476,7 +1476,8 @@ const Operator* SimplifiedOperatorBuilder::CheckMaps(
 }
 
 const Operator* SimplifiedOperatorBuilder::DynamicCheckMaps(
-    Handle<Object> handler, const FeedbackSource& feedback) {
+    CheckMapsFlags flags, Handle<Object> handler,
+    const FeedbackSource& feedback) {
   DynamicCheckMapsParameters const parameters(handler, feedback);
   return new (zone()) Operator1<DynamicCheckMapsParameters>(  // --
       IrOpcode::kDynamicCheckMaps,                            // opcode

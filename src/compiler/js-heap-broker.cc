@@ -4626,13 +4626,15 @@ NamedAccessFeedback::NamedAccessFeedback(NameRef const& name,
                                          FeedbackSlotKind slot_kind,
                                          FeedbackKind feedback_kind,
                                          FeedbackSource const& feedback_source,
-                                         Handle<Object> handler)
+                                         Handle<Object> handler,
+                                         bool has_migration_target_maps)
     : ProcessedFeedback(kNamedAccess, slot_kind),
       name_(name),
       maps_(maps),
       feedback_kind_(feedback_kind),
       feedback_source_(feedback_source),
-      handler_(handler) {
+      handler_(handler),
+      has_migration_target_maps_(has_migration_target_maps) {
   DCHECK(IsLoadICKind(slot_kind) || IsStoreICKind(slot_kind) ||
          IsStoreOwnICKind(slot_kind) || IsKeyedLoadICKind(slot_kind) ||
          IsKeyedHasICKind(slot_kind) || IsKeyedStoreICKind(slot_kind) ||
@@ -4754,10 +4756,20 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForPropertyAccess(
     // We rely on this invariant in JSGenericLowering.
     DCHECK_IMPLIES(maps.empty(), nexus.ic_state() == MEGAMORPHIC);
     auto handler_pair = GetMinimorphicHandler(nexus);
+    bool flags = false;
+    if (handler_pair.first != NamedAccessFeedback::FeedbackKind::kOther) {
+      DCHECK_NE(handler_pair.second, -1);
+      for (Handle<Map> map : maps) {
+        if (map->is_migration_target()) {
+          flags = true;
+        }
+      }
+    }
+
     Handle<Object> handler(Smi::FromInt(handler_pair.second), isolate());
     return *new (zone()) NamedAccessFeedback(
         *name, ZoneVector<Handle<Map>>(maps.begin(), maps.end(), zone()), kind,
-        handler_pair.first, source, handler);
+        handler_pair.first, source, handler, flags);
   } else if (nexus.GetKeyType() == ELEMENT && !maps.empty()) {
     return ProcessFeedbackMapsForElementAccess(
         maps, KeyedAccessMode::FromNexus(nexus), kind);
