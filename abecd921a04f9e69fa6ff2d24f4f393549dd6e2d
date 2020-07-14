@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "55fdbe0e_7b093acd",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-14T14:51:28Z",
+      "side": 1,
+      "message": "If we do that, we would need to make object() a PersistentHandle though, which would make this particular CL to be held until we do that.\n\nAnd we probably can\u0027t do that until the very end, since many objects are still being serialized.",
+      "parentUuid": "a8e49bad_2ebebade",
+      "revId": "abecd921a04f9e69fa6ff2d24f4f393549dd6e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0e300c7_106e0278",
         "filename": "src/compiler/js-heap-broker.h",
         "patchSetId": 3
