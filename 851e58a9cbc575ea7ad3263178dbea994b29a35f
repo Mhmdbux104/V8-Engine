@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "cdde0518_2e23d4d9",
+        "filename": "src/compiler/backend/register-allocation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-14T15:43:27Z",
+      "side": 1,
+      "message": "That would make sense, yeah. Also \"AllocateRegisters\". Doesn\u0027t have to be in this CL, though.",
+      "parentUuid": "408fc944_7c0e7774",
+      "revId": "851e58a9cbc575ea7ad3263178dbea994b29a35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d3dce5ea_a39dea70",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 3
