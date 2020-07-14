@@ -39,6 +39,161 @@
       "revId": "19b1fa423450fd216ad8954747bd1284821f306e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6d9c8af_74c80275",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 72
+      },
+      "lineNbr": 27208,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-14T10:46:17Z",
+      "side": 1,
+      "message": "Do they need a different implementation of FastCallback and SlowCallback?",
+      "parentUuid": "b2cbdea4_3ce740ff",
+      "range": {
+        "startLine": 27208,
+        "startChar": 26,
+        "endLine": 27208,
+        "endChar": 41
+      },
+      "revId": "19b1fa423450fd216ad8954747bd1284821f306e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e81396cf_ebe9ee93",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 72
+      },
+      "lineNbr": 27211,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-14T10:46:17Z",
+      "side": 1,
+      "message": "Please stick to one name for the arguments (using underscore or so at the end to disambiguate). Not sure what the \"opt\" here means.",
+      "range": {
+        "startLine": 27211,
+        "startChar": 8,
+        "endLine": 27211,
+        "endChar": 62
+      },
+      "revId": "19b1fa423450fd216ad8954747bd1284821f306e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff05796b_b2169467",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 72
+      },
+      "lineNbr": 27219,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-14T10:46:17Z",
+      "side": 1,
+      "message": "It\u0027s a bit strange that we look at the raises_exception flag only in the fast callback. If the idea is that has_error is used to indicate an exception, then the slow callback should make good on that promise and throw an exception. If the idea is that has_error merely means fallback, then has_error should be renamed everywhere and some of the documentation should be adapted.",
+      "revId": "19b1fa423450fd216ad8954747bd1284821f306e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99a33a6f_6e4070cb",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 72
+      },
+      "lineNbr": 27309,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-14T10:46:17Z",
+      "side": 1,
+      "message": "I don\u0027t understand this CHECK.",
+      "revId": "19b1fa423450fd216ad8954747bd1284821f306e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc4074a5_cc3c2035",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 72
+      },
+      "lineNbr": 27314,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-14T10:46:17Z",
+      "side": 1,
+      "message": "Now that we have the fallback mechanism, the PathTaken enum doesn\u0027t make sense anymore since it ignores the possibility of both Fast and Slow being taken. Can you use ApiCheckerResult instead?",
+      "range": {
+        "startLine": 27314,
+        "startChar": 23,
+        "endLine": 27314,
+        "endChar": 39
+      },
+      "revId": "19b1fa423450fd216ad8954747bd1284821f306e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4901315_5f85cdf8",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 72
+      },
+      "lineNbr": 27315,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-14T10:46:17Z",
+      "side": 1,
+      "message": "Please remove this comment.",
+      "revId": "19b1fa423450fd216ad8954747bd1284821f306e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfa74313_7ac94ef2",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 72
+      },
+      "lineNbr": 27322,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-14T10:46:17Z",
+      "side": 1,
+      "message": "} else {\n  DCHECK_EQ(expected_path, PathTaken::kFast);\n  ...",
+      "revId": "19b1fa423450fd216ad8954747bd1284821f306e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c1f3802_9cd7d301",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 72
+      },
+      "lineNbr": 27389,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-14T10:46:17Z",
+      "side": 1,
+      "message": "Can you make the reset part of SetupTest?",
+      "revId": "19b1fa423450fd216ad8954747bd1284821f306e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
