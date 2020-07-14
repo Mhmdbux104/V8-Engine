@@ -6110,6 +6110,19 @@ void Context::SetContinuationPreservedEmbedderData(Local<Value> data) {
       *i::Handle<i::HeapObject>::cast(Utils::OpenHandle(*data)));
 }
 
+MaybeLocal<Context> Context::GetByToken(Isolate* isolate,
+                                        Context::Token token) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  return i_isolate->GetContextFromToken(token);
+}
+
+v8::Context::Token Context::GetToken() {
+  i::Handle<i::Context> context = Utils::OpenHandle(this);
+  i::Isolate* isolate = context->GetIsolate();
+  return isolate->GetOrRegisterContextToken(
+      handle(context->native_context(), isolate));
+}
+
 namespace {
 i::Address* GetSerializedDataFromFixedArray(i::Isolate* isolate,
                                             i::FixedArray list, size_t index) {
@@ -8742,6 +8755,13 @@ void Isolate::SetAddHistogramSampleFunction(
   reinterpret_cast<i::Isolate*>(this)
       ->counters()
       ->SetAddHistogramSampleFunction(callback);
+}
+
+void Isolate::SetMetricsRecorders(
+    const std::shared_ptr<metrics::Recorder>& main_thread_recorder,
+    const std::shared_ptr<metrics::Recorder>& thread_safe_recorder) {
+  reinterpret_cast<i::Isolate*>(this)->SetMetricsRecorders(
+      main_thread_recorder, thread_safe_recorder);
 }
 
 void Isolate::SetAddCrashKeyCallback(AddCrashKeyCallback callback) {
