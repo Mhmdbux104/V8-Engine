@@ -149,6 +149,30 @@
     },
     {
       "key": {
+        "uuid": "94164d86_4d78cb87",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 9152,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-14T17:00:19Z",
+      "side": 1,
+      "message": "Good point! I think this can be solved by removing the default implementation in thread-safe recorder. Currently it posts a tasks that forwards to the main-thread recorder. But we can provide a default implementation with an UNREACHABLE, so that the users themselves have to change it and become aware of the cost.\n\nNote that users currently need to implement main_thread recorder method for a new event anyway, so there is not much additional overhead.\n\nIf the user chooses to record only UMA, then the thread-safe recorder can be fast as it doesn\u0027t have to forward to the main thread. (This is not implementable if we have main-thread only recorder).\n\nWe could also add a metric for the number of tasks posted by the thread-safe recorder and alert in benchmarks.",
+      "parentUuid": "3eadf635_ebb5b9db",
+      "range": {
+        "startLine": 9152,
+        "startChar": 48,
+        "endLine": 9152,
+        "endChar": 68
+      },
+      "revId": "9f0dd98e4caf197e10628c696785616e23fd4bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acf9185a_58578de6",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 8
