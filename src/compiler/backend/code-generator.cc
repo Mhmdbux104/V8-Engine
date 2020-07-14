@@ -165,6 +165,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleDeoptimizerCall(
   if (info()->source_positions()) {
     tasm()->RecordDeoptReason(deoptimization_reason, exit->pos(),
                               deoptimization_id);
+  } else {
+    tasm()->RecordDeoptReason(deoptimization_reason);
   }
 
   if (deopt_kind == DeoptimizeKind::kLazy) {
