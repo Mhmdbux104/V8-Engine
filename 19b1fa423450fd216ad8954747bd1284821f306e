@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "6052f9a2_9b57716e",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 72
+      },
+      "lineNbr": 27208,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-14T12:34:44Z",
+      "side": 1,
+      "message": "Most probably yes, e.g. calling \"GetDeoptValue\u003cT\u003e::Get\" wouldn\u0027t make too much sense for API interface types.",
+      "parentUuid": "a6d9c8af_74c80275",
+      "range": {
+        "startLine": 27208,
+        "startChar": 26,
+        "endLine": 27208,
+        "endChar": 41
+      },
+      "revId": "19b1fa423450fd216ad8954747bd1284821f306e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e81396cf_ebe9ee93",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 72
@@ -89,6 +113,30 @@
     },
     {
       "key": {
+        "uuid": "409fbce7_ddb19e94",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 72
+      },
+      "lineNbr": 27211,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-14T12:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e81396cf_ebe9ee93",
+      "range": {
+        "startLine": 27211,
+        "startChar": 8,
+        "endLine": 27211,
+        "endChar": 62
+      },
+      "revId": "19b1fa423450fd216ad8954747bd1284821f306e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff05796b_b2169467",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 72
@@ -106,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "66b45494_2538159b",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 72
+      },
+      "lineNbr": 27219,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-14T12:34:44Z",
+      "side": 1,
+      "message": "The has_error normally should mean throwing an exception, yes. For the purpose of the test it\u0027s enough that it signals fallback (to test how TF generates and executes it), so I\u0027ll rename it in the test.",
+      "parentUuid": "ff05796b_b2169467",
+      "revId": "19b1fa423450fd216ad8954747bd1284821f306e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99a33a6f_6e4070cb",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 72
@@ -117,6 +183,24 @@
       "writtenOn": "2020-07-14T10:46:17Z",
       "side": 1,
       "message": "I don\u0027t understand this CHECK.",
+      "revId": "19b1fa423450fd216ad8954747bd1284821f306e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "330568b0_58bea9d6",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 72
+      },
+      "lineNbr": 27309,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-14T12:34:44Z",
+      "side": 1,
+      "message": "Checks that if the Behaviour is to throw, then the fast callback is not executed.",
+      "parentUuid": "99a33a6f_6e4070cb",
       "revId": "19b1fa423450fd216ad8954747bd1284821f306e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -146,6 +230,30 @@
     },
     {
       "key": {
+        "uuid": "5dda742c_089337fa",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 72
+      },
+      "lineNbr": 27314,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-14T12:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc4074a5_cc3c2035",
+      "range": {
+        "startLine": 27314,
+        "startChar": 23,
+        "endLine": 27314,
+        "endChar": 39
+      },
+      "revId": "19b1fa423450fd216ad8954747bd1284821f306e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4901315_5f85cdf8",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 72
@@ -160,6 +268,24 @@
       "revId": "19b1fa423450fd216ad8954747bd1284821f306e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "153e3ef2_b5380bb1",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 72
+      },
+      "lineNbr": 27315,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-14T12:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4901315_5f85cdf8",
+      "revId": "19b1fa423450fd216ad8954747bd1284821f306e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +306,24 @@
     },
     {
       "key": {
+        "uuid": "ba8a3c9e_6312b41f",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 72
+      },
+      "lineNbr": 27322,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-14T12:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfa74313_7ac94ef2",
+      "revId": "19b1fa423450fd216ad8954747bd1284821f306e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c1f3802_9cd7d301",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 72
@@ -191,6 +335,24 @@
       "writtenOn": "2020-07-14T10:46:17Z",
       "side": 1,
       "message": "Can you make the reset part of SetupTest?",
+      "revId": "19b1fa423450fd216ad8954747bd1284821f306e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7160c8e4_1d04bd7a",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 72
+      },
+      "lineNbr": 27389,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-14T12:34:44Z",
+      "side": 1,
+      "message": "Not so easily. I attempted removing the \n\n    \"%OptimizeFunctionOnNextCall(func);\"\n    \"func(value);\"\n\ncode from SetupTest in order to reset the result between the 1st and the 2nd (optimized) call to `func`. The thing is, with the error throwing tests (the BigInt ones) we need the TryCatch to surround the whole JS execution and it would get way more cumbersome to setup another TryCatch guard (having 2 of them) only for those cases, outside of SetupTest. I hope this makes sense, and AFAICT the code doesn\u0027t get much simpler if we move the `result` resetting into SetupTest.",
+      "parentUuid": "6c1f3802_9cd7d301",
       "revId": "19b1fa423450fd216ad8954747bd1284821f306e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
