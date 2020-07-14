@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fe000bf5_7d196271",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1227502
+      },
+      "writtenOn": "2020-07-14T17:39:07Z",
+      "side": 1,
+      "message": "Thanks for the review and the feedback. \n\nI\u0027ve uploaded second patch set which has a usage string that can be specified.  Hope this is close to what you had in mind. \n\nAt the moment the help message for mksnapshot still prints the usage for d8 but I\u0027d be happy to follow up this change set with one that updates d8 and moves usage string out of flags.cc.",
+      "parentUuid": "d8ce2d83_999c6b67",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 61
+      },
+      "revId": "3fa5eb54dbe8d6faf085b37de17a32bbd3a600ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20e06af6_bd91a2dc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -165,6 +189,24 @@
     },
     {
       "key": {
+        "uuid": "2146c39d_a133f699",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1227502
+      },
+      "writtenOn": "2020-07-14T17:39:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6c90d392_b2e9b987",
+      "revId": "3fa5eb54dbe8d6faf085b37de17a32bbd3a600ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ab2fcf9_19e31006",
         "filename": "src/flags/flags.h",
         "patchSetId": 1
@@ -176,6 +218,30 @@
       "writtenOn": "2020-07-10T10:57:12Z",
       "side": 1,
       "message": "Nit: please use an enum class for readability.",
+      "range": {
+        "startLine": 49,
+        "startChar": 37,
+        "endLine": 49,
+        "endChar": 41
+      },
+      "revId": "3fa5eb54dbe8d6faf085b37de17a32bbd3a600ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95b705d5_3ebcef57",
+        "filename": "src/flags/flags.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1227502
+      },
+      "writtenOn": "2020-07-14T17:39:07Z",
+      "side": 1,
+      "message": "Thanks Dan and Ulan, I\u0027ll take a stab at implementing this as per your suggestions.",
+      "parentUuid": "0ab2fcf9_19e31006",
       "range": {
         "startLine": 49,
         "startChar": 37,

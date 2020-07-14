@@ -62,6 +62,30 @@
       "revId": "5bd555898ac27acb1f9ccd7e1559104e6e15d010",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5021085a_47599662",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1227502
+      },
+      "writtenOn": "2020-07-14T17:39:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3191a067_823ff98c",
+      "range": {
+        "startLine": 229,
+        "startChar": 4,
+        "endLine": 229,
+        "endChar": 13
+      },
+      "revId": "5bd555898ac27acb1f9ccd7e1559104e6e15d010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
