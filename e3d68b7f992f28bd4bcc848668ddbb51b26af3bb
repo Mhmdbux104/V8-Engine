@@ -16,6 +16,57 @@
       "revId": "e3d68b7f992f28bd4bcc848668ddbb51b26af3bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afafb336_d5b6f2e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-14T08:15:35Z",
+      "side": 1,
+      "message": "Ugh, tricky bug. LGTM with nits.",
+      "revId": "e3d68b7f992f28bd4bcc848668ddbb51b26af3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee7e3ab7_74887279",
+        "filename": "src/base/macros.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-14T08:15:35Z",
+      "side": 1,
+      "message": "\"combine\" sounds a bit too generic to me. Should we name it \"combine_uint64\"?",
+      "revId": "e3d68b7f992f28bd4bcc848668ddbb51b26af3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9565d3b_19b77055",
+        "filename": "src/base/macros.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-14T08:15:35Z",
+      "side": 1,
+      "message": "nit: uint64_t{high}, and remove the outer parentheses",
+      "revId": "e3d68b7f992f28bd4bcc848668ddbb51b26af3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
