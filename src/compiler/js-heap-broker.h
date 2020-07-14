@@ -217,7 +217,7 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
 
   template <typename T>
   Handle<T> NewPersistentHandle(Handle<T> obj) {
-    return ph_->NewHandle(*obj);
+    return NewPersistentHandle(*obj);
   }
 
   std::string Trace() const;
