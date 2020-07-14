@@ -211,10 +211,22 @@ TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
   StoreObjectFieldNoWriteBarrier(result, JSFunction::kSharedFunctionInfoOffset,
                                  shared_function_info);
   StoreObjectFieldNoWriteBarrier(result, JSFunction::kContextOffset, context);
-  Handle<Code> lazy_builtin_handle =
-      isolate()->builtins()->builtin_handle(Builtins::kCompileLazy);
-  TNode<Code> lazy_builtin = HeapConstant(lazy_builtin_handle);
-  StoreObjectFieldNoWriteBarrier(result, JSFunction::kCodeOffset, lazy_builtin);
+  StoreObjectField(result, JSFunction::kCodeOffset,
+                   HeapConstant(BUILTIN_CODE(isolate(), CompileLazy)));
+
+  Label out(this), try_install_cached_code(this, Label::kDeferred);
+
+  TNode<Uint32T> flags2 = LoadObjectField<Uint32T>(
+      shared_function_info, SharedFunctionInfo::kFlags2Offset);
+  TNode<BoolT> may_have_cached_code =
+      IsSetWord32(flags2, SharedFunctionInfo::MayHaveCachedCodeBit::kMask);
+  Branch(may_have_cached_code, &try_install_cached_code, &out);
+
+  BIND(&try_install_cached_code);
+  CallRuntime(Runtime::kTryInstallCachedCode, context, result);
+  Goto(&out);
+
+  BIND(&out);
   Return(result);
 }
 
