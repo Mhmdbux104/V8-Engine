@@ -22,6 +22,30 @@
       "revId": "8dd3a5e0f704df1063b45ae1ef5a8dd5f5b6d6bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dd5af61_4bcce743",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-07-14T21:34:01Z",
+      "side": 1,
+      "message": "Good suggestion, fixed!",
+      "parentUuid": "920ce279_116cc824",
+      "range": {
+        "startLine": 762,
+        "startChar": 0,
+        "endLine": 765,
+        "endChar": 0
+      },
+      "revId": "8dd3a5e0f704df1063b45ae1ef5a8dd5f5b6d6bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
