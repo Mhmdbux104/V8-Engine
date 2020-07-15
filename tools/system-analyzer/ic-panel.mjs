@@ -4,6 +4,7 @@
 
 import {Group} from './ic-model.mjs';
 import CustomIcProcessor from "./ic-processor.mjs";
+import {defineCustomElement} from './helper.mjs';
 
 defineCustomElement('ic-panel', (templateText) =>
  class ICPanel extends HTMLElement {
