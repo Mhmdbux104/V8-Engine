@@ -43,11 +43,16 @@ class V8_EXPORT_PRIVATE RawHeap final {
   static constexpr size_t kNumberOfRegularSpaces =
       static_cast<size_t>(RegularSpaceType::kLarge) + 1;
 
+  // Test MSVC.
   using Spaces = std::vector<std::unique_ptr<BaseSpace>>;
   using iterator = Spaces::iterator;
   using const_iterator = Spaces::const_iterator;
 
   explicit RawHeap(HeapBase* heap, size_t custom_spaces);
+
+  RawHeap(const RawHeap&) = delete;
+  RawHeap& operator=(const RawHeap&) = delete;
+
   ~RawHeap();
 
   // Space iteration support.
