@@ -34,6 +34,24 @@
       "revId": "0c8a5a86592ce4005fbc2ad6db98125b7ee4edfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22fd2250_8f557eb2",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-07-15T09:00:52Z",
+      "side": 1,
+      "message": "I meant only add `--sim-stack-size\u003d1024` on mipsel simulator on this case to keep the same with the original, but add `--sim-stack-size\u003d100` to the mjsunit/regress/regress-896326.js is simpler, I will go with it. Thanks!",
+      "parentUuid": "d8076ad1_4a1b91fa",
+      "revId": "0c8a5a86592ce4005fbc2ad6db98125b7ee4edfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
