@@ -16,6 +16,23 @@
       "revId": "26fb0be621380b9c5dd8e7d5ad4939ede4abd348",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacac23a_e1404db3",
+        "filename": "src/builtins/promise-all.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-15T20:00:36Z",
+      "side": 1,
+      "message": "This seems to keep decrementing even if we are below 0 already. Is it possible to underflow the Smi?",
+      "revId": "26fb0be621380b9c5dd8e7d5ad4939ede4abd348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
