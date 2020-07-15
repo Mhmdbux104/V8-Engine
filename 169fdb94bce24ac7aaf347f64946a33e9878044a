@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "bd6250a1_2fd35b70",
+        "filename": "tools/system-analyzer/helper.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T15:59:29Z",
+      "side": 1,
+      "message": "this.$ (only searches in the shadowRoot) is different from the globally exposed $ (searches the document)",
+      "parentUuid": "d4f0d88f_258fdef0",
+      "revId": "169fdb94bce24ac7aaf347f64946a33e9878044a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e71b2174_ec427334",
         "filename": "tools/system-analyzer/ic-panel.mjs",
         "patchSetId": 4
@@ -311,6 +329,30 @@
     },
     {
       "key": {
+        "uuid": "eb39ea6f_91bfc299",
+        "filename": "tools/system-analyzer/stats-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T15:59:29Z",
+      "side": 1,
+      "message": "You have to make sure that `V8CustomElement extends HTMLElement` and that it calls super() as well in the constructor.",
+      "parentUuid": "0681fc46_5d354ea5",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "169fdb94bce24ac7aaf347f64946a33e9878044a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "75bc90ac_92196356",
         "filename": "tools/system-analyzer/stats-panel.mjs",
         "patchSetId": 4
@@ -387,6 +429,24 @@
       "side": 1,
       "message": "So should I take them outside of V8CustomElement and export seperately?",
       "parentUuid": "dab25d19_c6b25114",
+      "revId": "169fdb94bce24ac7aaf347f64946a33e9878044a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42d96c20_3ee8a5a2",
+        "filename": "tools/system-analyzer/stats-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T15:59:29Z",
+      "side": 1,
+      "message": "maybe expose them as separate functions, since they don\u0027t have to be on a class technically.\nYou could also just create a helper class named \"DOM\" or something.",
+      "parentUuid": "db2138ed_57ff3641",
       "revId": "169fdb94bce24ac7aaf347f64946a33e9878044a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
