@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e72dade4_b054f98f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-15T19:45:48Z",
+      "side": 1,
+      "message": "ptal at this better fix 😊\n\n\nI think this is according to the spec; the spec just ignores remainingElementsCount \u003c 0. The code was assuming that it is either \u003e 0 or 0, as is evident from the debug mode assert.",
+      "revId": "26fb0be621380b9c5dd8e7d5ad4939ede4abd348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
