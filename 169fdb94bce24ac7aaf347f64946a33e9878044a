@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c7aadf8e_b1b6dc26",
+        "filename": "tools/system-analyzer/helper.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T16:38:20Z",
+      "side": 1,
+      "message": "run(1000)\nlastChild       : 35.3779296875 ms\nfirstChild      : 4.93505859375 ms\nremove          : 4.521728515625 ms\nreplaceChild    : 2.820068359375 ms\nrange           : 3.09716796875 ms\n\nrun(100)\nlastChild       : 3.73681640625 ms\nfirstChild      : 0.572021484375 ms\nremove local    : 0.93603515625 ms\nreplaceChild    : 0.43505859375 ms\nrange           : 0.39404296875 ms\n\nSo the difference is quite impressive.\nI\u0027d go with the range solution then: \n      var range \u003d document.createRange();\n      range.selectNodeContents(node);\n      range.deleteContents();",
+      "parentUuid": "09394873_5085ecb8",
+      "revId": "169fdb94bce24ac7aaf347f64946a33e9878044a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05158e1f_64d3f1e9",
         "filename": "tools/system-analyzer/helper.mjs",
         "patchSetId": 4
