@@ -66,7 +66,7 @@ def write_builders_bk(buckets, mixins):
 
 
 def write_builders(bk_name, builders, defaults, mixins):
-  return '\n'.join([
+  return write_defaults(bk_name, defaults, mixins) + '\n' + '\n'.join([
     write_builder(
       bk_name,
       consolidate_builder(builder, defaults, mixins)
@@ -75,7 +75,8 @@ def write_builders(bk_name, builders, defaults, mixins):
 
 
 def consolidate_builder(builder, defaults, mixins):
-  builder_props = defaults.items() + consolidate_mixins(defaults.copy(), mixins) + consolidate_mixins(builder, mixins) + builder.items()
+  #builder_props = defaults.items() + consolidate_mixins(defaults.copy(), mixins) + consolidate_mixins(builder, mixins) + builder.items()
+  builder_props = consolidate_mixins(builder, mixins) + builder.items()
   consolidated = duplicate_key_dict_builder(builder_props)
   return consolidated
 
@@ -101,31 +102,70 @@ def duplicate_key_dict_builder(lst):
 
 
 def write_builder(bk_name, builder):
-  builder_def = """luci.builder( name='%s',
+  builder_def = """v8_builder( bk_defaults['%s'], 
+    name='%s',
     bucket='%s',
     executable=%s,
     swarming_tags=%s,
     dimensions=%s,
-    service_account='%s',
-    execution_timeout=time.second * %s,
+    service_account=%s,
+    execution_timeout=%s,
     build_numbers=%s,
     properties=%s,
     caches=%s,
     priority=%s,
   )"""
   return builder_def % (
-      builder['name'][0],
       bk_name,
-      write_executable(builder['recipe']),
-      builder['swarming_tags'],
-      consolidate_dimensions(builder['dimensions']),
-      builder['service_account'][-1],
-      builder['execution_timeout_secs'][-1],
+      builder.get('name', [None])[0],
+      bk_name,
+      write_executable(builder.get('recipe', None)),
+      builder.get('swarming_tags'),
+      consolidate_dimensions(builder.get('dimensions', [])),
+      write_string_or_none(builder.get('service_account', [None])[-1]),
+      builder.get('execution_timeout_secs', [None])[-1],
       build_numbers_val(builder),
       write_properties(builder),
       write_caches(builder),
       builder.get('priority', [None])[-1],
     )
+
+
+def write_defaults(bk_name, defaults, mixins):
+  consolidated = consolidate_defaults(defaults, mixins)
+  defaults_def = """bk_defaults['%s'] = {
+    'bucket':'%s',
+    'executable':%s,
+    'swarming_tags':%s,
+    'dimensions':%s,
+    'service_account':'%s',
+    'execution_timeout':%s,
+    'build_numbers':%s,
+    'properties':%s,
+    'caches':%s,
+    'priority':%s,
+  }"""
+  return defaults_def % (
+      bk_name,
+      bk_name,
+      write_executable(consolidated['recipe']),
+      consolidated['swarming_tags'],
+      consolidate_dimensions(consolidated['dimensions']),
+      consolidated['service_account'][-1],
+      consolidated['execution_timeout_secs'][-1],
+      build_numbers_val(consolidated),
+      write_properties(consolidated),
+      write_caches(consolidated),
+      consolidated.get('priority', [None])[-1],
+    )
+  
+
+def consolidate_defaults(defaults, mixins):
+  default_props = defaults.items() + consolidate_mixins(defaults.copy(), mixins)
+  consolidated = duplicate_key_dict_builder(default_props)
+  return consolidated
+
+
 
 def consolidate_dimensions(dims):
   dim_dict = dict()
@@ -137,12 +177,19 @@ def consolidate_dimensions(dims):
 
 
 def write_executable(recipe):
+  if not recipe:
+    return "{}"
   recipe = consolidate_recipe(recipe)
-  return "luci.recipe(name='%s',\n    cipd_package='%s',\n    cipd_version='%s')" % (
-      recipe['name'][-1],
-      recipe['cipd_package'][-1],
-      recipe['cipd_version'][-1],
+  return "{'name':%s, 'cipd_package':%s, 'cipd_version':%s,}" % (
+      write_string_or_none(recipe.get('name',[None])[-1]),
+      write_string_or_none(recipe.get('cipd_package',[None])[-1]),
+      write_string_or_none(recipe.get('cipd_version',[None])[-1]),
   )
+
+def write_string_or_none(val):
+  if not val:
+    return None
+  return "'%s'" % val
 
 def consolidate_recipe(recipe):
   as_list = []
@@ -158,7 +205,7 @@ def build_numbers_val(builder):
 
 def write_properties(builder):
   props = dict()
-  recipe = consolidate_recipe(builder['recipe'])
+  recipe = consolidate_recipe(builder.get('recipe',[]))
   if 'properties' in recipe:
     add_props(props, recipe['properties'])
   if 'properties_j' in recipe:
@@ -198,7 +245,11 @@ def write_caches(builder):
     caches = builder['caches']
     return "[\n      %s\n    ]" % (
       "\n".join([
-        "swarming.cache(path='%s', name='%s', wait_for_warm_cache=%s)" % (
+        """swarming.cache(
+          path='%s',
+          name='%s',
+          wait_for_warm_cache=%s,
+          )""" % (
           cache['path'][-1],
           cache['name'][-1],
           None,#cache.get('wait_for_warm_cache_secs', [None])[-1]
@@ -210,7 +261,22 @@ def write_caches(builder):
 
 def minor_text_adjustments(starlark):
   jsonprop_matcher = re.compile(r"': '([\[\{].*?[\]\}])'")
-  return re.sub(jsonprop_matcher, r"': \1", starlark)
+  starlark = re.sub(jsonprop_matcher, r"': \1", starlark)
+
+  spuriousparam_matcher = re.compile(r"\s*\S*=None,\n", re.MULTILINE or re.DOTALL)
+  starlark = re.sub(spuriousparam_matcher, "\n", starlark)
+
+  spuriousdicitem_matcher =  re.compile(r"'\S+?':None,", re.MULTILINE or re.DOTALL)
+  starlark = re.sub(spuriousdicitem_matcher, "", starlark)
+
+  spuriousemptydict_matcher =  re.compile(r"\s*\S*=\{\s*\},\n", re.MULTILINE or re.DOTALL)
+  starlark = re.sub(spuriousemptydict_matcher, "\n", starlark)
+
+
+  starlark = starlark.replace("\n\n", "\n")
+  starlark = starlark.replace("\n\n", "\n")
+
+  return starlark
 
 def print_dict(d):
   pp = pprint.PrettyPrinter(indent=2, depth=4)
@@ -223,7 +289,8 @@ if __name__ == '__main__':
   starlark = minor_text_adjustments(starlark)
  
   with open('buckets.star', "w") as f:
-    f.write("load('//lib.star', 'waterfall_acls', 'tryserver_acls')\n")
+    f.write("load('//lib.star', 'waterfall_acls', 'tryserver_acls', 'v8_builder')\n")
+    f.write("bk_defaults = {}\n")
     f.write(starlark)
   import os
   os.system('lucicfg generate main.star')

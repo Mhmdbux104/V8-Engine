@@ -22,3 +22,31 @@ tryserver_acls = [
             ]
         ),
 ]
+
+def v8_builder(defaults, **kv_args):
+  overridable_keys = ['executable', 'swarming_tags', 'service_account', 
+      'execution_timeout', 'build_numbers', 'priority', 'caches']
+  for key in overridable_keys:
+    override_defaults(defaults, kv_args, key)
+  mergeable_keys = ['dimensions', 'properties', 'executable']
+  for key in mergeable_keys:
+    merge_defaults(defaults, kv_args, key)
+  kv_args['execution_timeout'] = kv_args['execution_timeout'] * time.second
+  
+  v = kv_args['executable'].get('properties', {})
+  if v:
+    print(v)
+  kv_args['properties'] = dict( kv_args['properties'].items() + 
+    kv_args['executable'].get('properties_j', {}).items())
+  kv_args['executable'] = luci.recipe(**kv_args.get('executable'))
+  luci.builder(**kv_args)
+
+
+def override_defaults(defaults, args, key):
+  args[key] = args.pop(key, None) or defaults.get(key, None)
+
+def merge_defaults(defaults, args, key):
+  args[key] = dict( clean_dict_items(defaults,key) + clean_dict_items(args, key))
+
+def clean_dict_items(dictionary, key):
+  return {k: v for k, v in dictionary.get(key, {}).items() if v != None}.items()
