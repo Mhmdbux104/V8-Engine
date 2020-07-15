@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c07901d7_d0c29a1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-15T08:24:38Z",
+      "side": 1,
+      "message": "Thanks 😊 Addressing cleanup errands from previous CLs",
+      "revId": "3490a3f14fc04a52b88bb40af11e2fe48b3ef9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
