@@ -245,6 +245,30 @@
     },
     {
       "key": {
+        "uuid": "4a233ec2_d5ee2345",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 9152,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-15T10:57:11Z",
+      "side": 1,
+      "message": "I\u0027m not sure this addresses my concerns - I\u0027m not sure what the developer who got the check failure in Blink would do in those situations, other than probably just post a task and introduce some overhead.\n\nI\u0027m thinking that we have better knowledge on the V8 side of how to move event details to the main thread for recording without introducing extra overhead, e.g., waiting until our background task joins with the main thread, and posting the even then. This would be different for the different users - e.g., bytecode compilation would just wait until the compile task is finalized on the main thread and post the even then, whereas GC task might create a number of events in a queue, and post them all when all the tasks join with the main thread? \n\nI guess I\u0027m thinking that we should only expose the main_thread_recorder through the API, and then build mechanisms for posting the UMA from background threads within V8, so that we can do this based on the use-case. We could still have an internal thread_safe_recorder in V8 which uses V8\u0027s task posting APIs to send the event to the main thread, but it would at least be clear to V8 devs that this recorder has certain overhead implications if it was used, and they could build their own way if they need to avoid those overheads.\n\nWDYT?",
+      "parentUuid": "aae283e0_27545730",
+      "range": {
+        "startLine": 9152,
+        "startChar": 48,
+        "endLine": 9152,
+        "endChar": 68
+      },
+      "revId": "9f0dd98e4caf197e10628c696785616e23fd4bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acf9185a_58578de6",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 8
