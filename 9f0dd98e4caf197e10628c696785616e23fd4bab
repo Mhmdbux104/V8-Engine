@@ -197,6 +197,30 @@
     },
     {
       "key": {
+        "uuid": "0e4959cd_92798bb4",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 9152,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-15T10:20:37Z",
+      "side": 1,
+      "message": "I meant the thread_safe implementation in Blink should have UNREACHABLE, but our base implementation remains empty.\n\nThat way a V8 engineer moving an event from the main_thread recorder to the thread_safe recorder has to handle the event in Blink and make the decision: either post a task (becoming aware of the cost) or use UMA only.",
+      "parentUuid": "1578cd4b_0b46d36d",
+      "range": {
+        "startLine": 9152,
+        "startChar": 48,
+        "endLine": 9152,
+        "endChar": 68
+      },
+      "revId": "9f0dd98e4caf197e10628c696785616e23fd4bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acf9185a_58578de6",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 8
