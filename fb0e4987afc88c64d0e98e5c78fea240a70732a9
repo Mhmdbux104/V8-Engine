@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff17767c_9f5bf615",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-15T13:52:09Z",
+      "side": 1,
+      "message": "Here\u0027s the followup I promised, PTAL.",
+      "revId": "fb0e4987afc88c64d0e98e5c78fea240a70732a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "005cc88f_d653baea",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5388,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-15T13:52:09Z",
+      "side": 1,
+      "message": "Poor man\u0027s CSA_ASSERT.",
+      "range": {
+        "startLine": 5388,
+        "startChar": 5,
+        "endLine": 5388,
+        "endChar": 16
+      },
+      "revId": "fb0e4987afc88c64d0e98e5c78fea240a70732a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd53e3aa_d4036d72",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5435,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-15T13:52:09Z",
+      "side": 1,
+      "message": "I used to think that we should unify RefTest and RefCast into a common helper when they get big enough to make that worth it; but now that they are getting bigger, they\u0027re also getting more different from each other, so while they\u0027re doing very similar things (except one returns a bool and the other traps if that bool would be false), there\u0027s no obvious way how to make them share most of their implementations.",
+      "range": {
+        "startLine": 5435,
+        "startChar": 24,
+        "endLine": 5435,
+        "endChar": 31
+      },
+      "revId": "fb0e4987afc88c64d0e98e5c78fea240a70732a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7609376_875c60e2",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-15T13:52:09Z",
+      "side": 1,
+      "message": "These two, OTOH, are so similar that we could unify them:\n\n  enum TestOrCast {kTest, kCast};\n  void RefTestOrCast(..., TestOrCast test_or_cast) {\n    /* ...shared logic... */\n    result-\u003enode \u003d test_or_cast \u003d\u003d kTest ? BUILD(RefTest, ...)\n                                         : BUILD(RefCast, ...);\n  }\n\nif you think that would be an improvement?",
+      "range": {
+        "startLine": 770,
+        "startChar": 7,
+        "endLine": 770,
+        "endChar": 14
+      },
+      "revId": "fb0e4987afc88c64d0e98e5c78fea240a70732a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
