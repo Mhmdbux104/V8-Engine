@@ -33,6 +33,171 @@
       "revId": "169fdb94bce24ac7aaf347f64946a33e9878044a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09349a12_66ec979f",
+        "filename": "tools/system-analyzer/helper.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T07:48:05Z",
+      "side": 1,
+      "message": "Check, I think there is a faster way:\n\n  let clonedNode \u003d node.cloneNode(false);\n  node.parentNode.replaceChild(clonedNode, node);\n\nhttps://stackoverflow.com/questions/3955229/remove-all-child-elements-of-a-dom-node-in-javascript",
+      "revId": "169fdb94bce24ac7aaf347f64946a33e9878044a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05158e1f_64d3f1e9",
+        "filename": "tools/system-analyzer/helper.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T07:48:05Z",
+      "side": 1,
+      "message": "Most methods here should be instance methods.\nYou can make them call global methods which you can easily import from the outside.",
+      "revId": "169fdb94bce24ac7aaf347f64946a33e9878044a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e71b2174_ec427334",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T07:48:05Z",
+      "side": 1,
+      "message": "Change this to\n\n  class ICPanel extends V8CustomElement { ...\n\nAnd put all methods in V8CustomElement",
+      "revId": "169fdb94bce24ac7aaf347f64946a33e9878044a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a950209b_0f609731",
+        "filename": "tools/system-analyzer/map-model.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T07:48:05Z",
+      "side": 1,
+      "message": "note for future CL: this mostly belongs to the application, not just the map view. You will have to restructure a bit how the chunks are handled to share the logic with the IC panel",
+      "revId": "169fdb94bce24ac7aaf347f64946a33e9878044a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aba58706_a7c3d8c7",
+        "filename": "tools/system-analyzer/map-model.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T07:48:05Z",
+      "side": 1,
+      "message": "note for future CL: this belongs to the application, not just the map view",
+      "revId": "169fdb94bce24ac7aaf347f64946a33e9878044a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c643622f_96374865",
+        "filename": "tools/system-analyzer/map-model.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T07:48:05Z",
+      "side": 1,
+      "message": "note for a future CL: this should all go into the map panel element.",
+      "revId": "169fdb94bce24ac7aaf347f64946a33e9878044a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbb97554_7fa11214",
+        "filename": "tools/system-analyzer/stats-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T07:48:05Z",
+      "side": 1,
+      "message": "You could implement this in the V8CustomElement directly and only do\n\n  ...\n  super(templateText);\n  ...\n\nhere.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "169fdb94bce24ac7aaf347f64946a33e9878044a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75bc90ac_92196356",
+        "filename": "tools/system-analyzer/stats-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T07:48:05Z",
+      "side": 1,
+      "message": "this should go into the helper as well.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 3
+      },
+      "revId": "169fdb94bce24ac7aaf347f64946a33e9878044a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dab25d19_c6b25114",
+        "filename": "tools/system-analyzer/stats-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T07:48:05Z",
+      "side": 1,
+      "message": "I think all the dom creation helpers should be just methods that you export without a class.",
+      "revId": "169fdb94bce24ac7aaf347f64946a33e9878044a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
