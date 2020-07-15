@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "09394873_5085ecb8",
+        "filename": "tools/system-analyzer/helper.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T16:14:05Z",
+      "side": 1,
+      "message": "I don\u0027t think remove is faster since you have to iterate in JavaScript over all nodes.",
+      "parentUuid": "017cfc6c_3d572182",
+      "revId": "169fdb94bce24ac7aaf347f64946a33e9878044a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05158e1f_64d3f1e9",
         "filename": "tools/system-analyzer/helper.mjs",
         "patchSetId": 4
