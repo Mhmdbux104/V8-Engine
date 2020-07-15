@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f573eba_3f0e8a25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-15T04:53:49Z",
+      "side": 1,
+      "message": "Cleanup CL for changing naming confusion in panels 😊",
+      "revId": "ebad4357ab81a47a67fd26fd67225c470043b007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
