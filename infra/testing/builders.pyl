@@ -314,6 +314,7 @@
       {'name': 'v8testing', 'variant': 'infra_staging', 'shards': 2},
       # Native context independent code.
       {'name': 'v8testing', 'variant': 'nci'},
+      {'name': 'v8testing', 'variant': 'nci_as_highest_tier'},
       # Stress sampling.
       {'name': 'mjsunit', 'variant': 'stress_sampling'},
       {'name': 'webkit', 'variant': 'stress_sampling'},
@@ -944,6 +945,7 @@
       {'name': 'v8testing', 'variant': 'infra_staging', 'shards': 2},
       # Native context independent code.
       {'name': 'v8testing', 'variant': 'nci'},
+      {'name': 'v8testing', 'variant': 'nci_as_highest_tier'},
       # Stress sampling.
       {'name': 'mjsunit', 'variant': 'stress_sampling'},
       {'name': 'webkit', 'variant': 'stress_sampling'},
@@ -973,6 +975,7 @@
       {'name': 'v8testing', 'variant': 'infra_staging'},
       # Native context independent code.
       {'name': 'v8testing', 'variant': 'nci'},
+      {'name': 'v8testing', 'variant': 'nci_as_highest_tier'},
       # Stress sampling.
       {'name': 'mjsunit', 'variant': 'stress_sampling'},
       {'name': 'webkit', 'variant': 'stress_sampling'},
