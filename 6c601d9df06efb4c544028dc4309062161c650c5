@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "f64ec69a_2099e71e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-15T09:27:47Z",
+      "side": 1,
+      "message": "Please briefly explain why this is needed, and remove the trailing \u0027.\u0027 from the CL subject.",
+      "revId": "6c601d9df06efb4c544028dc4309062161c650c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "840ea84f_ad4fedb6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-15T09:27:47Z",
+      "side": 1,
+      "message": "For future CLs, please create a bug to track related work.",
+      "revId": "6c601d9df06efb4c544028dc4309062161c650c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5daed378_0a998b49",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -13,6 +47,23 @@
       "writtenOn": "2020-07-15T09:23:07Z",
       "side": 1,
       "message": "PTAL ,thanks!",
+      "revId": "6c601d9df06efb4c544028dc4309062161c650c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cc7f44d1_92bc545f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-15T09:27:47Z",
+      "side": 1,
+      "message": "lgtm assuming all other platforms pass with this change.",
       "revId": "6c601d9df06efb4c544028dc4309062161c650c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
