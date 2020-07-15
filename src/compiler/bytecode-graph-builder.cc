@@ -80,6 +80,13 @@ class BytecodeGraphBuilder {
     return feedback_vector_node_;
   }
 
+  void CreateFeedbackCellNode();
+  Node* BuildLoadFeedbackCell();
+  Node* feedback_cell_node() const {
+    DCHECK_NOT_NULL(feedback_cell_node_);
+    return feedback_cell_node_;
+  }
+
   // Same as above for the feedback vector node.
   void CreateNativeContextNode();
   Node* BuildLoadNativeContext();
@@ -275,6 +282,8 @@ class BytecodeGraphBuilder {
   void BuildJumpIfNotHole();
   void BuildJumpIfJSReceiver();
 
+  void BuildUpdateInterruptBudget(int delta);
+
   void BuildSwitchOnSmi(Node* condition);
   void BuildSwitchOnGeneratorState(
       const ZoneVector<ResumeJumpTarget>& resume_jump_targets,
@@ -418,6 +427,7 @@ class BytecodeGraphBuilder {
   Node** input_buffer_;
 
   const bool native_context_independent_;
+  Node* feedback_cell_node_;
   Node* feedback_vector_node_;
   Node* native_context_node_;
 
@@ -987,6 +997,7 @@ BytecodeGraphBuilder::BytecodeGraphBuilder(
       input_buffer_(nullptr),
       native_context_independent_(
           flags & BytecodeGraphBuilderFlag::kNativeContextIndependent),
+      feedback_cell_node_(nullptr),
       feedback_vector_node_(nullptr),
       native_context_node_(nullptr),
       needs_eager_checkpoint_(true),
@@ -1019,6 +1030,33 @@ Node* BytecodeGraphBuilder::GetFunctionClosure() {
   return function_closure_.get();
 }
 
+void BytecodeGraphBuilder::CreateFeedbackCellNode() {
+  DCHECK_NULL(feedback_cell_node_);
+  if (native_context_independent()) {
+    feedback_cell_node_ = BuildLoadFeedbackCell();
+  }
+}
+
+Node* BytecodeGraphBuilder::BuildLoadFeedbackCell() {
+  DCHECK(native_context_independent());
+  DCHECK_NULL(feedback_cell_node_);
+
+  // The feedback vector must exist and remain live while the generated code
+  // lives. Specifically that means it must be created when NCI code is
+  // installed, and must not be flushed.
+
+  Environment* env = environment();
+  Node* control = env->GetControlDependency();
+  Node* effect = env->GetEffectDependency();
+
+  Node* feedback_cell = effect = graph()->NewNode(
+      simplified()->LoadField(AccessBuilder::ForJSFunctionFeedbackCell()),
+      GetFunctionClosure(), effect, control);
+
+  env->UpdateEffectDependency(effect);
+  return feedback_cell;
+}
+
 void BytecodeGraphBuilder::CreateFeedbackVectorNode() {
   DCHECK_NULL(feedback_vector_node_);
   feedback_vector_node_ = native_context_independent()
@@ -1038,12 +1076,9 @@ Node* BytecodeGraphBuilder::BuildLoadFeedbackVector() {
   Node* control = env->GetControlDependency();
   Node* effect = env->GetEffectDependency();
 
-  Node* feedback_cell = effect = graph()->NewNode(
-      simplified()->LoadField(AccessBuilder::ForJSFunctionFeedbackCell()),
-      GetFunctionClosure(), effect, control);
   Node* vector = effect = graph()->NewNode(
       simplified()->LoadField(AccessBuilder::ForFeedbackCellValue()),
-      feedback_cell, effect, control);
+      feedback_cell_node(), effect, control);
 
   env->UpdateEffectDependency(effect);
   return vector;
@@ -1130,6 +1165,7 @@ void BytecodeGraphBuilder::CreateGraph() {
                   graph()->start());
   set_environment(&env);
 
+  CreateFeedbackCellNode();
   CreateFeedbackVectorNode();
   CreateNativeContextNode();
   VisitBytecodes();
@@ -3459,6 +3495,7 @@ void BytecodeGraphBuilder::VisitSetPendingMessage() {
 
 void BytecodeGraphBuilder::BuildReturn(const BytecodeLivenessState* liveness) {
   BuildLoopExitsForFunctionExit(liveness);
+  BuildUpdateInterruptBudget(bytecode_iterator().current_offset());
   Node* pop_node = jsgraph()->ZeroConstant();
   Node* control =
       NewNode(common()->Return(), pop_node, environment()->LookupAccumulator());
@@ -3872,6 +3909,7 @@ void BytecodeGraphBuilder::BuildLoopExitsForFunctionExit(
 }
 
 void BytecodeGraphBuilder::BuildJump() {
+  BuildUpdateInterruptBudget(bytecode_iterator().GetRelativeJumpTargetOffset());
   MergeIntoSuccessorEnvironment(bytecode_iterator().GetJumpTargetOffset());
 }
 
@@ -3880,6 +3918,8 @@ void BytecodeGraphBuilder::BuildJumpIf(Node* condition) {
   {
     SubEnvironment sub_environment(this);
     NewIfTrue();
+    BuildUpdateInterruptBudget(
+        bytecode_iterator().GetRelativeJumpTargetOffset());
     MergeIntoSuccessorEnvironment(bytecode_iterator().GetJumpTargetOffset());
   }
   NewIfFalse();
@@ -3890,6 +3930,8 @@ void BytecodeGraphBuilder::BuildJumpIfNot(Node* condition) {
   {
     SubEnvironment sub_environment(this);
     NewIfFalse();
+    BuildUpdateInterruptBudget(
+        bytecode_iterator().GetRelativeJumpTargetOffset());
     MergeIntoSuccessorEnvironment(bytecode_iterator().GetJumpTargetOffset());
   }
   NewIfTrue();
@@ -3916,6 +3958,8 @@ void BytecodeGraphBuilder::BuildJumpIfFalse() {
     SubEnvironment sub_environment(this);
     NewIfFalse();
     environment()->BindAccumulator(jsgraph()->FalseConstant());
+    BuildUpdateInterruptBudget(
+        bytecode_iterator().GetRelativeJumpTargetOffset());
     MergeIntoSuccessorEnvironment(bytecode_iterator().GetJumpTargetOffset());
   }
   NewIfTrue();
@@ -3929,6 +3973,8 @@ void BytecodeGraphBuilder::BuildJumpIfTrue() {
     SubEnvironment sub_environment(this);
     NewIfTrue();
     environment()->BindAccumulator(jsgraph()->TrueConstant());
+    BuildUpdateInterruptBudget(
+        bytecode_iterator().GetRelativeJumpTargetOffset());
     MergeIntoSuccessorEnvironment(bytecode_iterator().GetJumpTargetOffset());
   }
   NewIfFalse();
@@ -3958,6 +4004,12 @@ void BytecodeGraphBuilder::BuildJumpIfJSReceiver() {
   Node* accumulator = environment()->LookupAccumulator();
   Node* condition = NewNode(simplified()->ObjectIsReceiver(), accumulator);
   BuildJumpIf(condition);
+}
+
+void BytecodeGraphBuilder::BuildUpdateInterruptBudget(int delta) {
+  if (native_context_independent()) {
+    NewNode(simplified()->UpdateInterruptBudget(delta), feedback_cell_node());
+  }
 }
 
 JSTypeHintLowering::LoweringResult

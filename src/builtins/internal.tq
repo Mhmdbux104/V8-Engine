@@ -32,4 +32,11 @@ builtin GetTemplateObject(
   }
 }
 
+builtin BytecodeBudgetInterruptFromGeneratedCode(implicit context: Context)(
+    feedbackCell: FeedbackCell): Object {
+  Print('Hello World');
+  Print(feedbackCell);
+  return Undefined;
+}
+
 }  // namespace internal

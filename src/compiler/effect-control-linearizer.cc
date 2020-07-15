@@ -176,6 +176,7 @@ class EffectControlLinearizer {
   void LowerCheckEqualsInternalizedString(Node* node, Node* frame_state);
   void LowerCheckEqualsSymbol(Node* node, Node* frame_state);
   Node* LowerTypeOf(Node* node);
+  Node* LowerUpdateInterruptBudget(Node* node);
   Node* LowerToBoolean(Node* node);
   Node* LowerPlainPrimitiveToNumber(Node* node);
   Node* LowerPlainPrimitiveToWord32(Node* node);
@@ -239,7 +240,7 @@ class EffectControlLinearizer {
 
   template <typename... Args>
   Node* CallBuiltin(Builtins::Name builtin, Operator::Properties properties,
-                    Args...);
+                    Node* context, Args...);
 
   Node* ChangeInt32ToSmi(Node* value);
   // In pointer compression, we smi-corrupt. This means the upper bits of a Smi
@@ -1104,6 +1105,9 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
       break;
     case IrOpcode::kTypeOf:
       result = LowerTypeOf(node);
+      break;
+    case IrOpcode::kUpdateInterruptBudget:
+      result = LowerUpdateInterruptBudget(node);
       break;
     case IrOpcode::kNewDoubleElements:
       result = LowerNewDoubleElements(node);
@@ -3466,6 +3470,16 @@ Node* EffectControlLinearizer::LowerTypeOf(Node* node) {
                  __ NoContextConstant());
 }
 
+Node* EffectControlLinearizer::LowerUpdateInterruptBudget(Node* node) {
+  UpdateInterruptBudgetNode n(node);
+  Node* context = __ NoContextConstant();
+  TNode<FeedbackCell> feedback_cell = n.feedback_cell();
+  // TODO: Check and update the interrupt budget here.
+  CallBuiltin(Builtins::kBytecodeBudgetInterruptFromGeneratedCode,
+              node->op()->properties(), context, feedback_cell);
+  return nullptr;
+}
+
 Node* EffectControlLinearizer::LowerToBoolean(Node* node) {
   Node* obj = node->InputAt(0);
   Callable const callable =
@@ -5492,14 +5506,14 @@ void EffectControlLinearizer::LowerRuntimeAbort(Node* node) {
 template <typename... Args>
 Node* EffectControlLinearizer::CallBuiltin(Builtins::Name builtin,
                                            Operator::Properties properties,
-                                           Args... args) {
+                                           Node* context, Args... args) {
   Callable const callable = Builtins::CallableFor(isolate(), builtin);
   auto call_descriptor = Linkage::GetStubCallDescriptor(
       graph()->zone(), callable.descriptor(),
       callable.descriptor().GetStackParameterCount(), CallDescriptor::kNoFlags,
       properties);
   return __ Call(call_descriptor, __ HeapConstant(callable.code()), args...,
-                 __ NoContextConstant());
+                 context);
 }
 
 Node* EffectControlLinearizer::LowerAssertType(Node* node) {
@@ -5510,8 +5524,9 @@ Node* EffectControlLinearizer::LowerAssertType(Node* node) {
   Node* const input = node->InputAt(0);
   Node* const min = __ NumberConstant(range->Min());
   Node* const max = __ NumberConstant(range->Max());
-  CallBuiltin(Builtins::kCheckNumberInRange, node->op()->properties(), input,
-              min, max);
+  Node* const context = __ NoContextConstant();
+  CallBuiltin(Builtins::kCheckNumberInRange, node->op()->properties(), context,
+              input, min, max);
   return input;
 }
 
@@ -5519,8 +5534,9 @@ Node* EffectControlLinearizer::LowerFoldConstant(Node* node) {
   DCHECK_EQ(node->opcode(), IrOpcode::kFoldConstant);
   Node* original = node->InputAt(0);
   Node* constant = node->InputAt(1);
-  CallBuiltin(Builtins::kCheckSameObject, node->op()->properties(), original,
-              constant);
+  Node* context = __ NoContextConstant();
+  CallBuiltin(Builtins::kCheckSameObject, node->op()->properties(), context,
+              original, constant);
   return constant;
 }
 
