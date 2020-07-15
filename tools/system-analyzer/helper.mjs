@@ -29,3 +29,40 @@ function defineCustomElement(name, generator) {
       .then(
           templateText => customElements.define(name, generator(templateText)));
 }
+
+
+class ElementHelper {
+  static div(classes) {
+    let node = document.createElement('div');
+    if (classes !== void 0) {
+      if (typeof classes === 'string') {
+        node.classList.add(classes);
+      } else {
+        classes.forEach(cls => node.classList.add(cls));
+      }
+    }
+    return node;
+  };
+
+  static table(className) {
+    let node = document.createElement('table')
+    if (className) node.classList.add(className)
+    return node;
+  };
+
+  static td(textOrNode) {
+    let node = document.createElement('td');
+    if (typeof textOrNode === 'object') {
+      node.appendChild(textOrNode);
+    } else {
+      node.innerText = textOrNode;
+    }
+    return node;
+  };
+
+  static tr(){
+    return document.createElement('tr');
+  };
+}
+
+export {ElementHelper, defineCustomElement};
