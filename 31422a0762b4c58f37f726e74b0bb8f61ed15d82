@@ -16,6 +16,57 @@
       "revId": "31422a0762b4c58f37f726e74b0bb8f61ed15d82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9efc22a8_4067a6ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 75
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-15T05:34:22Z",
+      "side": 1,
+      "message": "Skimmed again, still lgtm (with nits).",
+      "revId": "31422a0762b4c58f37f726e74b0bb8f61ed15d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "577fc999_618e6e65",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 75
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-15T05:34:22Z",
+      "side": 1,
+      "message": "nit: spurious change (also in the previous file)",
+      "revId": "31422a0762b4c58f37f726e74b0bb8f61ed15d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f38e2cec_2ba84b27",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 75
+      },
+      "lineNbr": 3717,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-15T05:34:22Z",
+      "side": 1,
+      "message": "And here",
+      "revId": "31422a0762b4c58f37f726e74b0bb8f61ed15d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
