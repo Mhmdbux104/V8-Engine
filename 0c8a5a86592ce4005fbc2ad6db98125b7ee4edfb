@@ -16,6 +16,24 @@
       "revId": "0c8a5a86592ce4005fbc2ad6db98125b7ee4edfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8076ad1_4a1b91fa",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-15T08:31:11Z",
+      "side": 1,
+      "message": "By 2., do you mean adding --sim-stack-size\u003d100 to the mjsunit/regress/regress-896326.js Flags line? That sgtm.",
+      "parentUuid": "800c8ad6_c15c83a4",
+      "revId": "0c8a5a86592ce4005fbc2ad6db98125b7ee4edfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
