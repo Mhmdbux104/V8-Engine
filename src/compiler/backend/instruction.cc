@@ -517,13 +517,13 @@ Constant::Constant(RelocatablePtrConstantInfo info) {
 Handle<HeapObject> Constant::ToHeapObject() const {
   DCHECK(kHeapObject == type() || kCompressedHeapObject == type());
   Handle<HeapObject> value(
-      reinterpret_cast<Address*>(static_cast<intptr_t>(value_)));
+      bit_cast<Address>(static_cast<intptr_t>(value_)));
   return value;
 }
 
 Handle<Code> Constant::ToCode() const {
   DCHECK_EQ(kHeapObject, type());
-  Handle<Code> value(reinterpret_cast<Address*>(static_cast<intptr_t>(value_)));
+  Handle<Code> value(bit_cast<Address>(static_cast<intptr_t>(value_)));
   return value;
 }
 

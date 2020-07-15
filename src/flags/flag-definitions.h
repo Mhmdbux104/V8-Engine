@@ -360,6 +360,16 @@ DEFINE_BOOL_READONLY(
     single_generation, V8_GENERATION_BOOL,
     "allocate all objects from young generation to old generation")
 
+#ifdef V8_CONSERVATIVE_STACK_SCANNING
+#define V8_CONSERVATIVE_STACK_SCANNING_BOOL true
+#else
+#define V8_CONSERVATIVE_STACK_SCANNING_BOOL false
+#endif
+
+DEFINE_BOOL_READONLY(
+    conservative_stack_scanning, V8_CONSERVATIVE_STACK_SCANNING_BOOL,
+    "Do not use handles to track roots")
+
 // Prevent inline allocation into new space
 DEFINE_NEG_IMPLICATION(single_generation, inline_new)
 DEFINE_NEG_IMPLICATION(single_generation, turbo_allocation_folding)

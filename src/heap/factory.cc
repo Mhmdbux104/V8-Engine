@@ -204,7 +204,8 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
         isolate_->builtins_constants_table_builder()->PatchSelfReference(
             self_reference, code);
       }
-      *(self_reference.location()) = code->ptr();
+      /* isolate_->heap()->set_self_reference_marker(HeapObject::FromAddress(code->address())); */
+      /* *(self_reference.location()) = code->ptr(); */
     }
 
     // Likewise, any references to the basic block counters marker need to be

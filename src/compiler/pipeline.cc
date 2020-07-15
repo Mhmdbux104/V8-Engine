@@ -2660,7 +2660,7 @@ MaybeHandle<Code> Pipeline::GenerateCodeForCodeStub(
   pipeline.RunPrintAndVerify(CsaEarlyOptimizationPhase::phase_name(), true);
 
   // Optimize memory access and allocation operations.
-  pipeline.Run<MemoryOptimizationPhase>();
+  /* pipeline.Run<MemoryOptimizationPhase>(); */
   pipeline.RunPrintAndVerify(MemoryOptimizationPhase::phase_name(), true);
 
   pipeline.Run<CsaOptimizationPhase>();

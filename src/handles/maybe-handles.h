@@ -51,7 +51,7 @@ class MaybeHandle final {
 
   V8_INLINE Handle<T> ToHandleChecked() const {
     Check();
-    return Handle<T>(location_);
+    return Handle<T>(address());
   }
 
   // Convert to a Handle with a type that can be upcasted to.
@@ -61,7 +61,7 @@ class MaybeHandle final {
       *out = Handle<T>::null();
       return false;
     } else {
-      *out = Handle<T>(location_);
+      *out = Handle<T>(address());
       return true;
     }
   }
