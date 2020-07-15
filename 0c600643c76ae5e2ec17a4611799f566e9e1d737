@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6795e987_0dd45370",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T07:31:17Z",
+      "side": 1,
+      "message": "for a different CL: this should happen on assignment of entries inside the ic-panel",
+      "revId": "0c600643c76ae5e2ec17a4611799f566e9e1d737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b834345_cd25f376",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T07:31:17Z",
+      "side": 1,
+      "message": "for a different CL: This should happen in the constructor of the ic-panel since it always contains the same elments.",
+      "revId": "0c600643c76ae5e2ec17a4611799f566e9e1d737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
