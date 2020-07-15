@@ -16,6 +16,159 @@
       "revId": "89e9e41b5597d9fbf290db0b9737a183ddfc1759",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c35fbfe8_9f477a29",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T16:57:03Z",
+      "side": 1,
+      "message": "just name this \"state\"",
+      "revId": "89e9e41b5597d9fbf290db0b9737a183ddfc1759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cddc8dc0_5d18f39d",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T16:57:03Z",
+      "side": 1,
+      "message": "this should be the global $ import from helper.mjs (much like jquery)",
+      "revId": "89e9e41b5597d9fbf290db0b9737a183ddfc1759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca8cbedd_e70001b3",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T16:57:03Z",
+      "side": 1,
+      "message": "This doesn\u0027t have to be static, make instance methods whenever possible.",
+      "revId": "89e9e41b5597d9fbf290db0b9737a183ddfc1759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2844ef54_ae312ffd",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T16:57:03Z",
+      "side": 1,
+      "message": "I prefer the old code for now.",
+      "revId": "89e9e41b5597d9fbf290db0b9737a183ddfc1759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c15f5a5f_163b1dd9",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T16:57:03Z",
+      "side": 1,
+      "message": "this line doesn\u0027t make sense",
+      "revId": "89e9e41b5597d9fbf290db0b9737a183ddfc1759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31a8029f_c53d7d00",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T16:57:03Z",
+      "side": 1,
+      "message": "let fileData \u003d e.detail;",
+      "revId": "89e9e41b5597d9fbf290db0b9737a183ddfc1759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7f55d2c_0ef7c221",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T16:57:03Z",
+      "side": 1,
+      "message": "... \u003d  this.handleLoadTextMapProcessor(fileData.chunk);",
+      "revId": "89e9e41b5597d9fbf290db0b9737a183ddfc1759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2190dd4_8e12a266",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T16:57:03Z",
+      "side": 1,
+      "message": "this.loadICLogFile(fileData);",
+      "revId": "89e9e41b5597d9fbf290db0b9737a183ddfc1759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92266f5e_60f681e4",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T16:57:03Z",
+      "side": 1,
+      "message": "this is an event handler, maybe rename it to handleShowMaps",
+      "revId": "89e9e41b5597d9fbf290db0b9737a183ddfc1759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
