@@ -135,6 +135,7 @@ void CppHeap::TracePrologue(TraceFlags flags) {
 
 bool CppHeap::AdvanceTracing(double deadline_in_ms) {
   marking_done_ = marker_->AdvanceMarkingWithDeadline(
+      UnifiedHeapMarker::kMinimumMarkedBytesPerIncrementalStep,
       v8::base::TimeDelta::FromMillisecondsD(deadline_in_ms));
   return marking_done_;
 }
