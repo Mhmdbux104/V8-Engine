@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "2f31ed18_196d8cfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2020-07-15T08:27:03Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "b1220bc7d1cab9f329ecaaf3bc1c19af8b5d026f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb1d30ff_de26a2ca",
         "filename": "tools/testrunner/testproc/util.py",
         "patchSetId": 6
