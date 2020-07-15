@@ -173,6 +173,30 @@
     },
     {
       "key": {
+        "uuid": "1578cd4b_0b46d36d",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 9152,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-15T10:10:47Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you\u0027re suggesting, Ulan. The current implementation requires an explicit implementation of the thread-safe recorder as I have moved out the default implementation on your request. So the embedder is aware of the costs associated to it. V8 developers might not be aware when calling the API though.\n\nIf we default the implementation of the base recorder class to UNREACHABLE, that means that all potentially occurring events need to be overwritten. This leads to the embedder always having to be up to date with additional events and having to implement empty methods for those they don\u0027t care about.",
+      "parentUuid": "94164d86_4d78cb87",
+      "range": {
+        "startLine": 9152,
+        "startChar": 48,
+        "endLine": 9152,
+        "endChar": 68
+      },
+      "revId": "9f0dd98e4caf197e10628c696785616e23fd4bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acf9185a_58578de6",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 8
