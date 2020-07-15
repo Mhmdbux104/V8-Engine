@@ -16,6 +16,29 @@
       "revId": "37eb6e897ec0527680f1afefcc9338a2c5c46e63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69397c0a_d592ba09",
+        "filename": "tools/system-analyzer/map-model.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-15T13:36:19Z",
+      "side": 1,
+      "message": "This should extend your V8CustomComponent, so that you don\u0027t use a global singleton as you currently do.",
+      "range": {
+        "startLine": 156,
+        "startChar": 6,
+        "endLine": 156,
+        "endChar": 10
+      },
+      "revId": "37eb6e897ec0527680f1afefcc9338a2c5c46e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -106,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "d4f0d88f_258fdef0",
+        "filename": "tools/system-analyzer/helper.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-15T13:36:19Z",
+      "side": 1,
+      "message": "If you\u0027re extending with V8CustomElement, you can use this.$. Is there any other use?",
+      "parentUuid": "09d6ca1c_d6e8e411",
+      "revId": "169fdb94bce24ac7aaf347f64946a33e9878044a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e71b2174_ec427334",
         "filename": "tools/system-analyzer/ic-panel.mjs",
         "patchSetId": 4
