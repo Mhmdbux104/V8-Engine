@@ -52,6 +52,44 @@ class AccessUsedThread final : public v8::base::Thread {
   Handle<ScriptContextTable> script_context_table_;
 };
 
+class AccessNativeContextThread final : public v8::base::Thread {
+ public:
+  AccessNativeContextThread(Isolate* isolate, Heap* heap,
+                            base::Semaphore* sema_started,
+                            std::unique_ptr<PersistentHandles> ph,
+                            Handle<NativeContext> native_context)
+      : v8::base::Thread(base::Thread::Options("AccessNativeContextThread")),
+        isolate_(isolate),
+        heap_(heap),
+        sema_started_(sema_started),
+        ph_(std::move(ph)),
+        native_context_(native_context) {}
+
+  void Run() override {
+    LocalHeap local_heap(heap_, std::move(ph_));
+    LocalHandleScope scope(&local_heap);
+
+    sema_started_->Signal();
+
+    for (int i = 0; i < 100; ++i) {
+      auto script_context_table = Handle<ScriptContextTable>(
+          native_context_->script_context_table(), &local_heap);
+      Handle<Context> context =
+          ScriptContextTable::GetContext(isolate_, script_context_table, 0);
+      ((void)context);
+    }
+
+    CHECK(!ph_);
+    ph_ = local_heap.DetachPersistentHandles();
+  }
+
+  Isolate* isolate_;
+  Heap* heap_;
+  base::Semaphore* sema_started_;
+  std::unique_ptr<PersistentHandles> ph_;
+  Handle<NativeContext> native_context_;
+};
+
 TEST(ScriptContextTable_AccessUsed) {
   CcTest::InitializeVM();
   v8::HandleScope scope(CcTest::isolate());
@@ -80,7 +118,7 @@ TEST(ScriptContextTable_AccessUsed) {
 
   std::unique_ptr<PersistentHandles> ph = isolate->NewPersistentHandles();
   Handle<ScriptContextTable> persistent_script_context_table =
-      ph->NewHandle(script_context_table);
+      Handle<ScriptContextTable>::cast(ph->NewHandle(script_context_table));
 
   base::Semaphore sema_started(0);
 
@@ -92,11 +130,59 @@ TEST(ScriptContextTable_AccessUsed) {
 
   sema_started.Wait();
 
-  for (int i = 0; i < 10; ++i) {
+  for (int i = 0; i < 100; ++i) {
     Handle<Context> context =
         factory->NewScriptContext(native_context, scope_info);
     script_context_table =
         ScriptContextTable::Extend(script_context_table, context);
+  }
+
+  thread->Join();
+}
+
+TEST(ScriptContextTable_GetFromNativeContext) {
+  CcTest::InitializeVM();
+  v8::HandleScope scope(CcTest::isolate());
+  Isolate* isolate = CcTest::i_isolate();
+
+  Factory* factory = isolate->factory();
+  Handle<NativeContext> native_context = factory->NewNativeContext();
+  Handle<Map> script_context_map =
+      factory->NewMap(SCRIPT_CONTEXT_TYPE, kVariableSizeSentinel);
+  script_context_map->set_native_context(*native_context);
+  native_context->set_script_context_map(*script_context_map);
+
+  Handle<ScopeInfo> scope_info =
+      ReadOnlyRoots(isolate).global_this_binding_scope_info_handle();
+
+  Handle<ScriptContextTable> script_context_table =
+      factory->NewScriptContextTable();
+  Handle<Context> context =
+      factory->NewScriptContext(native_context, scope_info);
+  script_context_table =
+      ScriptContextTable::Extend(script_context_table, context);
+
+  native_context->set_script_context_table(*script_context_table);
+  std::unique_ptr<PersistentHandles> ph = isolate->NewPersistentHandles();
+  Handle<NativeContext> persistent_native_context =
+      Handle<NativeContext>::cast(ph->NewHandle(native_context));
+
+  base::Semaphore sema_started(0);
+
+  auto thread = std::make_unique<AccessNativeContextThread>(
+      isolate, isolate->heap(), &sema_started, std::move(ph),
+      persistent_native_context);
+
+  CHECK(thread->Start());
+
+  sema_started.Wait();
+
+  for (int i = 0; i < 100; ++i) {
+    Handle<Context> context =
+        factory->NewScriptContext(native_context, scope_info);
+    script_context_table =
+        ScriptContextTable::Extend(script_context_table, context);
+    native_context->set_script_context_table(*script_context_table);
   }
 
   thread->Join();
