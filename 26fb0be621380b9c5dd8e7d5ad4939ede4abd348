@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "3cc37f2f_26d67fbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-07-15T20:15:05Z",
+      "side": 1,
+      "message": "I also commented on the bug.\n\nThe root cause here is that a pair of (resolve, reject) functions for a particular element in a Promise.all or Promise.allSettled input list is supposed to share a single \"already called\" boolean. That is, \"already called\" really should be renamed \"this promise is already settled\", it\u0027s not whether that particular resolve or reject function has already been called.\n\nCurrently, looking at PromiseAllResolveElementClosure in promise-all-element-closure.tq, the function context is abused as a per-function (instead of per-input element) \"already called\" boolean. The correct fix here would be to do something else there.\n\nI\u0027m still reading the rest of the code so don\u0027t have any concrete suggestions right now.",
+      "revId": "26fb0be621380b9c5dd8e7d5ad4939ede4abd348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bacac23a_e1404db3",
         "filename": "src/builtins/promise-all.tq",
         "patchSetId": 2
