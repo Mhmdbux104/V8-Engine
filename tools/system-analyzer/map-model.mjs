@@ -3,6 +3,10 @@
 // found in the LICENSE file.
 
 import {kChunkWidth, kChunkHeight} from './map-processor.mjs';
+import {V8CustomElement} from './helper.mjs';
+
+//TODO(zcankara) not allowing me to instantiate
+globalThis.V8CustomElement = new V8CustomElement();
 
 class State {
   constructor(mapPanelId, timelinePanelId) {
@@ -66,60 +70,6 @@ class State {
       map: this.map.id, time: this.map.time
     }
   }
-}
-
-// =========================================================================
-// DOM Helper
-function $(id) {
-  return document.querySelector(id)
-}
-
-function removeAllChildren(node) {
-  while (node.lastChild) {
-    node.removeChild(node.lastChild);
-  }
-}
-
-function selectOption(select, match) {
-  let options = select.options;
-  for (let i = 0; i < options.length; i++) {
-    if (match(i, options[i])) {
-      select.selectedIndex = i;
-      return;
-    }
-  }
-}
-
-function div(classes) {
-  let node = document.createElement('div');
-  if (classes !== void 0) {
-    if (typeof classes === 'string') {
-      node.classList.add(classes);
-    } else {
-      classes.forEach(cls => node.classList.add(cls));
-    }
-  }
-  return node;
-}
-
-function table(className) {
-  let node = document.createElement('table')
-  if (className) node.classList.add(className)
-  return node;
-}
-
-function td(textOrNode) {
-  let node = document.createElement('td');
-  if (typeof textOrNode === 'object') {
-    node.appendChild(textOrNode);
-  } else {
-    node.innerText = textOrNode;
-  }
-  return node;
-}
-
-function tr() {
-  return document.createElement('tr');
 }
 
 class Navigation {
@@ -198,6 +148,11 @@ class Navigation {
   }
 }
 
+
+function $(id) {
+  return document.querySelector(id)
+};
+
 class View {
   constructor(state, mapPanelId, timelinePanelId) {
     this.mapPanel_ = $(mapPanelId);
@@ -237,7 +192,7 @@ class View {
 
   updateTimeline() {
     let chunksNode = this.timelinePanel_.timelineChunksSelect;
-    removeAllChildren(chunksNode);
+    V8CustomElement.removeAllChildren(chunksNode);
     let chunks = this.chunks;
     let max = chunks.max(each => each.size());
     let start = this.timeline.startTime;
@@ -245,7 +200,7 @@ class View {
     let duration = end - start;
     const timeToPixel = chunks.length * kChunkWidth / duration;
     let addTimestamp = (time, name) => {
-      let timeNode = div('timestamp');
+      let timeNode = V8CustomElement.div('timestamp');
       timeNode.innerText = name;
       timeNode.style.left = ((time - start) * timeToPixel) + 'px';
       chunksNode.appendChild(timeNode);
@@ -256,7 +211,7 @@ class View {
       let height = (chunk.size() / max * kChunkHeight);
       chunk.height = height;
       if (chunk.isEmpty()) continue;
-      let node = div();
+      let node = V8CustomElement.div();
       node.className = 'chunk';
       node.style.left = (i * kChunkWidth) + 'px';
       node.style.height = height + 'px';
@@ -562,7 +517,7 @@ class TransitionView {
   _showMaps(list, name) {
     // Hide the container to avoid any layouts.
     this.container.style.display = 'none';
-    removeAllChildren(this.container);
+    V8CustomElement.removeAllChildren(this.container);
     list.forEach(map => this.addMapAndParentTransitions(map));
     this.container.style.display = ''
   }
@@ -587,13 +542,13 @@ class TransitionView {
   }
 
   addMapNode(map) {
-    let node = div('map');
+    let node = V8CustomElement.div('map');
     if (map.edge) node.style.backgroundColor = map.edge.getColor();
     node.map = map;
     node.addEventListener('click', () => this.selectMap(map));
     if (map.children.length > 1) {
       node.innerText = map.children.length;
-      let showSubtree = div('showSubtransitions');
+      let showSubtree = V8CustomElement.div('showSubtransitions');
       showSubtree.addEventListener('click', (e) => this.toggleSubtree(e, node));
       node.appendChild(showSubtree);
     } else if (map.children.length == 0) {
@@ -616,9 +571,9 @@ class TransitionView {
 
   addTransitionEdge(map) {
     let classes = ['transitionEdge'];
-    let edge = div(classes);
+    let edge = V8CustomElement.div(classes);
     edge.style.backgroundColor = map.edge.getColor();
-    let labelNode = div('transitionLabel');
+    let labelNode = V8CustomElement.div('transitionLabel');
     labelNode.innerText = map.edge.toString();
     edge.appendChild(labelNode);
     return edge;
@@ -627,7 +582,7 @@ class TransitionView {
   addTransitionTo(map) {
     // transition[ transitions[ transition[...], transition[...], ...]];
 
-    let transition = div('transition');
+    let transition = V8CustomElement.div('transition');
     if (map.isDeprecated()) transition.classList.add('deprecated');
     if (map.edge) {
       transition.appendChild(this.addTransitionEdge(map));
@@ -635,7 +590,7 @@ class TransitionView {
     let mapNode = this.addMapNode(map);
     transition.appendChild(mapNode);
 
-    let subtree = div('transitions');
+    let subtree = V8CustomElement.div('transitions');
     transition.appendChild(subtree);
 
     this.currentNode.appendChild(transition);
@@ -696,4 +651,4 @@ function transitionTypeToColor(type) {
   return '#9B6EDC';
 }
 
-export { State, div, table, tr, td};
+export { State };
