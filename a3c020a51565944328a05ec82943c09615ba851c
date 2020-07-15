@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15e11718_5e4d7517",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1227502
+      },
+      "writtenOn": "2020-07-15T12:09:34Z",
+      "side": 1,
+      "message": "Hi, \n\nwould you be able to take a look at this change which you mentioned in your review of https://chromium-review.googlesource.com/c/v8/v8/+/2290852?\n\nThanks,\n\n/Dan",
+      "revId": "a3c020a51565944328a05ec82943c09615ba851c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
