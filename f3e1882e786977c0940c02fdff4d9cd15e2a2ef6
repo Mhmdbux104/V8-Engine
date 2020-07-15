@@ -87,6 +87,29 @@
     },
     {
       "key": {
+        "uuid": "04299927_ace2b613",
+        "filename": "src/compiler/access-info.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-15T14:11:55Z",
+      "side": 1,
+      "message": "Should we inline other members from this into PropertyAccessInfo? It\u0027s a bit weird to have two members (is_inobject and offset) of FieldIndex and FieldIndex here.",
+      "range": {
+        "startLine": 169,
+        "startChar": 2,
+        "endLine": 169,
+        "endChar": 12
+      },
+      "revId": "f3e1882e786977c0940c02fdff4d9cd15e2a2ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb4ad9b2_0a142dcf",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 15
@@ -104,6 +127,46 @@
         "endLine": 4700,
         "endChar": 48
       },
+      "revId": "f3e1882e786977c0940c02fdff4d9cd15e2a2ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec2d21c6_52840ee7",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4700,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-15T14:11:55Z",
+      "side": 1,
+      "message": "TryGetMinimorphicHandler? I didn\u0027t realize looking at the function that this is checking for minimorphic state and getting the handler -- I thought we were already in minimorphic before calling this function",
+      "range": {
+        "startLine": 4700,
+        "startChar": 50,
+        "endLine": 4700,
+        "endChar": 71
+      },
+      "revId": "f3e1882e786977c0940c02fdff4d9cd15e2a2ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9483b456_a20e4998",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4703,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-15T14:11:55Z",
+      "side": 1,
+      "message": "Maybe call this invalid instead of result? It\u0027ll make it easier to follow the loop.",
       "revId": "f3e1882e786977c0940c02fdff4d9cd15e2a2ef6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
