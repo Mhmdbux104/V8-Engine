@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1eba4ed5_fbccb555",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 76
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-15T09:37:35Z",
+      "side": 1,
+      "message": "I\u0027d prefer if you have an extra \"effect\" argument in the constructor, and use that here. That moves the reasoning about ConvertReceiver to the place where it\u0027s inserted.",
+      "revId": "7458a6fd9ef9a7de65bb07c11f562b8a334dc33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08da59f2_26646e3f",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 76
+      },
+      "lineNbr": 27319,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-15T09:37:35Z",
+      "side": 1,
+      "message": "This is still not quite right. We should allow passing the combination of SlowCalled and FastCalled as expectation (that makes the tests stronger). The two branches above then should be independent.",
+      "revId": "7458a6fd9ef9a7de65bb07c11f562b8a334dc33f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
