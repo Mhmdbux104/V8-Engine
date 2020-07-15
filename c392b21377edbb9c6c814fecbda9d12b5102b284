@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63402b4b_604671cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-15T11:43:29Z",
+      "side": 1,
+      "message": "interpreter LGTM with a question. I didn\u0027t look at anything else though.",
+      "revId": "c392b21377edbb9c6c814fecbda9d12b5102b284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e280ce45_efcced3d",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3132,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-15T11:43:29Z",
+      "side": 1,
+      "message": "Quick question - do we guarantee (e.g., when writing to the profile data) that all the debug_name\u0027s are unique. I know we used to have overlap between BytecodeHandler and Builtin names but I think we fixed that by prepending \"Handler\" to the end of the handler\u0027s names. I assume they are unique since we insert symbols for them, but just want to make sure.",
+      "range": {
+        "startLine": 3132,
+        "startChar": 52,
+        "endLine": 3132,
+        "endChar": 62
+      },
+      "revId": "c392b21377edbb9c6c814fecbda9d12b5102b284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
