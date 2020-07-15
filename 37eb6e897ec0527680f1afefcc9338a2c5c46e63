@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "0300809f_2c096741",
+        "filename": "tools/system-analyzer/map-model.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T15:55:15Z",
+      "side": 1,
+      "message": "you don\u0027t have to expose this on globalThis.\n\nYou either access static methods from helper.mjs directly or use the static methods on the V8CustomElement class (I\u0027m preferring the first solution).\n\nAll Panels (custom HTMLElements just extend the V8CustomElement to access the instance methods).",
+      "revId": "37eb6e897ec0527680f1afefcc9338a2c5c46e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "69397c0a_d592ba09",
         "filename": "tools/system-analyzer/map-model.mjs",
         "patchSetId": 6
@@ -30,6 +47,30 @@
       "writtenOn": "2020-07-15T13:36:19Z",
       "side": 1,
       "message": "This should extend your V8CustomComponent, so that you don\u0027t use a global singleton as you currently do.",
+      "range": {
+        "startLine": 156,
+        "startChar": 6,
+        "endLine": 156,
+        "endChar": 10
+      },
+      "revId": "37eb6e897ec0527680f1afefcc9338a2c5c46e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e30b146d_cfe6ffe7",
+        "filename": "tools/system-analyzer/map-model.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T15:55:15Z",
+      "side": 1,
+      "message": "right, this code should all go into MapPanel",
+      "parentUuid": "69397c0a_d592ba09",
       "range": {
         "startLine": 156,
         "startChar": 6,
