@@ -1,7 +1,7 @@
 // Copyright 2020 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-import {div, table, tr, td} from './map-model.mjs';
+import {ElementHelper, defineCustomElement} from './helper.mjs';
 
 defineCustomElement('stats-panel', (templateText) =>
  class StatsPanel extends HTMLElement {
@@ -24,14 +24,6 @@ defineCustomElement('stats-panel', (templateText) =>
     return this.$('#stats');
   }
 
-
-  // decouple stats panel
-  removeAllChildren(node) {
-    while (node.lastChild) {
-      node.removeChild(node.lastChild);
-    }
-  }
-
   set timeline(value){
     this.timeline_ = value;
   }
@@ -49,7 +41,7 @@ defineCustomElement('stats-panel', (templateText) =>
   }
 
   update() {
-    this.removeAllChildren(this.statsSelect);
+    ElementHelper.removeAllChildren(this.statsSelect);
     this.updateGeneralStats();
     this.updateNamedTransitionsStats();
   }
@@ -76,18 +68,18 @@ defineCustomElement('stats-panel', (templateText) =>
     ];
 
     let text = '';
-    let tableNode = table('transitionType');
+    let tableNode = ElementHelper.table('transitionType');
     tableNode.innerHTML =
         '<thead><tr><td>Color</td><td>Type</td><td>Count</td><td>Percent</td></tr></thead>';
     let name, filter;
     //TODO(zc) timeline
     let total = this.timeline.size();
     pairs.forEach(([name, color, filter]) => {
-      let row = tr();
+      let row = ElementHelper.tr();
       if (color !== null) {
-        row.appendChild(td(div(['colorbox', color])));
+        row.appendChild(ElementHelper.td(ElementHelper.div(['colorbox', color])));
       } else {
-        row.appendChild(td(''));
+        row.appendChild(ElementHelper.td(''));
       }
       row.onclick = (e) => {
         // lazily compute the stats
@@ -98,32 +90,32 @@ defineCustomElement('stats-panel', (templateText) =>
         this.dispatchEvent(new CustomEvent(
           'change', {bubbles: true, composed: true, detail: node.maps}));
       };
-      row.appendChild(td(name));
+      row.appendChild(ElementHelper.td(name));
       let count = this.timeline.count(filter);
-      row.appendChild(td(count));
+      row.appendChild(ElementHelper.td(count));
       let percent = Math.round(count / total * 1000) / 10;
-      row.appendChild(td(percent.toFixed(1) + '%'));
+      row.appendChild(ElementHelper.td(percent.toFixed(1) + '%'));
       tableNode.appendChild(row);
     });
     this.statsSelect.appendChild(tableNode);
   }
 
   updateNamedTransitionsStats() {
-    let tableNode = table('transitionTable');
+    let tableNode = ElementHelper.table('transitionTable');
     let nameMapPairs = Array.from(this.timeline.transitions.entries());
     tableNode.innerHTML =
         '<thead><tr><td>Propery Name</td><td>#</td></tr></thead>';
     nameMapPairs.sort((a, b) => b[1].length - a[1].length).forEach(([
                                                                      name, maps
                                                                    ]) => {
-      let row = tr();
+      let row = ElementHelper.tr();
       row.maps = maps;
      row.addEventListener(
       'click',
       e => this.dispatchEvent(new CustomEvent(
         'change', {bubbles: true, composed: true, detail: e.target.parentNode.maps.map(map => map.to)})));
-      row.appendChild(td(name));
-      row.appendChild(td(maps.length));
+      row.appendChild(ElementHelper.td(name));
+      row.appendChild(ElementHelper.td(maps.length));
       tableNode.appendChild(row);
     });
     this.statsSelect.appendChild(tableNode);
