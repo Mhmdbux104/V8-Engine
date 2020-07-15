@@ -256,6 +256,10 @@ Reject(Object) {
       resolveElementContext
           .elements[PromiseAllResolveElementContextSlots::
                         kPromiseAllResolveElementRemainingSlot]);
+  if (remainingElementsCount == 0) {
+    // Uh oh. Stuff going wrong. Fail gracefully.
+    unreachable;
+  }
   remainingElementsCount -= 1;
   resolveElementContext.elements[PromiseAllResolveElementContextSlots::
                                      kPromiseAllResolveElementRemainingSlot] =

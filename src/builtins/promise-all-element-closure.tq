@@ -125,6 +125,11 @@ transitioning macro PromiseAllResolveElementClosure<F: type>(
     }
   values.objects[index] = updatedValue;
 
+  if (remainingElementsCount == 0) {
+    // Uh oh. Stuff going wrong. Fail gracefully.
+    unreachable;
+  }
+
   remainingElementsCount = remainingElementsCount - 1;
   context.elements[PromiseAllResolveElementContextSlots::
                        kPromiseAllResolveElementRemainingSlot] =
