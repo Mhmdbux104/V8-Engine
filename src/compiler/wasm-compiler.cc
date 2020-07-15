@@ -5389,7 +5389,7 @@ Node* WasmGraphBuilder::RttSub(wasm::HeapType type, Node* parent_rtt) {
 }
 
 Node* WasmGraphBuilder::RefTest(Node* object, Node* rtt) {
-  Node* map = gasm_->Load(MachineType::TaggedPointer(), object,
+  Node* map = gasm_->Load(MachineType::MapPointerInHeader(), object,
                           HeapObject::kMapOffset - kHeapObjectTag);
   // TODO(7748): Add a fast path for map == rtt.
   return BuildChangeSmiToInt32(CALL_BUILTIN(
@@ -5399,7 +5399,7 @@ Node* WasmGraphBuilder::RefTest(Node* object, Node* rtt) {
 
 Node* WasmGraphBuilder::RefCast(Node* object, Node* rtt,
                                 wasm::WasmCodePosition position) {
-  Node* map = gasm_->Load(MachineType::TaggedPointer(), object,
+  Node* map = gasm_->Load(MachineType::MapPointerInHeader(), object,
                           HeapObject::kMapOffset - kHeapObjectTag);
   // TODO(7748): Add a fast path for map == rtt.
   Node* check_result = BuildChangeSmiToInt32(CALL_BUILTIN(

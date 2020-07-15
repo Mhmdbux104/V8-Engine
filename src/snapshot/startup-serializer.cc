@@ -103,6 +103,7 @@ bool IsUnexpectedCodeObject(Isolate* isolate, HeapObject obj) {
     case Builtins::kCEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit:
     case Builtins::kInterpreterEntryTrampoline:
     case Builtins::kRecordWrite:
+    case Builtins::kMapRecordWrite:
       return false;
     default:
       return true;
@@ -245,6 +246,7 @@ void SerializedHandleChecker::VisitRootPointers(Root root,
                                                 FullObjectSlot start,
                                                 FullObjectSlot end) {
   for (FullObjectSlot p = start; p < end; ++p) {
+    DCHECK(!Internals::IsMapWord(p.Relaxed_Load().ptr()));
     if (serialized_.find(*p) != serialized_.end()) continue;
     PrintF("%s handle not serialized: ",
            root == Root::kGlobalHandles ? "global" : "eternal");

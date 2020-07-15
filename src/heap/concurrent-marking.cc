@@ -167,8 +167,9 @@ class ConcurrentMarkingVisitor final
   // Helper class for collecting in-object slot addresses and values.
   class SlotSnapshottingVisitor final : public ObjectVisitor {
    public:
-    explicit SlotSnapshottingVisitor(SlotSnapshot* slot_snapshot)
-        : slot_snapshot_(slot_snapshot) {
+    explicit SlotSnapshottingVisitor(Isolate* isolate,
+                                     SlotSnapshot* slot_snapshot)
+        : slot_snapshot_(slot_snapshot), isolate_(isolate) {
       slot_snapshot_->clear();
     }
 
@@ -176,8 +177,17 @@ class ConcurrentMarkingVisitor final
                        ObjectSlot end) override {
       for (ObjectSlot p = start; p < end; ++p) {
         Object object = p.Relaxed_Load();
-        slot_snapshot_->add(p, object);
+        if (!object.IsFillerMap(isolate_)) {
+          DCHECK(!Internals::IsMapWord(object.ptr()));
+          slot_snapshot_->add(p, object);
+        }
       }
+    }
+
+    void VisitMapPointer(HeapObject object) override {
+      ObjectSlot p = object.map_slot();
+      Map map = Map::unchecked_cast(object.extract_map());
+      slot_snapshot_->add(p, map);
     }
 
     void VisitPointers(HeapObject host, MaybeObjectSlot start,
@@ -206,6 +216,7 @@ class ConcurrentMarkingVisitor final
 
    private:
     SlotSnapshot* slot_snapshot_;
+    Isolate* isolate_;
   };
 
   template <typename T>
@@ -245,6 +256,7 @@ class ConcurrentMarkingVisitor final
       ObjectSlot slot = snapshot.slot(i);
       Object object = snapshot.value(i);
       DCHECK(!HasWeakHeapObjectTag(object));
+      DCHECK(!Internals::IsMapWord(object.ptr()));
       if (!object.IsHeapObject()) continue;
       HeapObject heap_object = HeapObject::cast(object);
       MarkObject(host, heap_object);
@@ -271,8 +283,8 @@ class ConcurrentMarkingVisitor final
 
   template <typename T, typename TBodyDescriptor>
   const SlotSnapshot& MakeSlotSnapshot(Map map, T object, int size) {
-    SlotSnapshottingVisitor visitor(&slot_snapshot_);
-    visitor.VisitPointer(object, object.map_slot());
+    SlotSnapshottingVisitor visitor(heap_->isolate(), &slot_snapshot_);
+    visitor.VisitMapPointer(object);
     TBodyDescriptor::IterateBody(map, object, size, &visitor);
     return slot_snapshot_;
   }

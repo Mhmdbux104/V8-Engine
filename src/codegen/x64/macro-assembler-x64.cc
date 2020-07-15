@@ -195,18 +195,38 @@ void TurboAssembler::CompareRoot(Operand with, RootIndex index) {
   }
 }
 
-void TurboAssembler::LoadMap(Register destination, Register object) {
-  LoadTaggedPointerField(destination,
-                         FieldOperand(object, HeapObject::kMapOffset));
-}
-
 void TurboAssembler::LoadTaggedPointerField(Register destination,
                                             Operand field_operand) {
+  RecordComment("[ LoadTaggedPointerField");
   if (COMPRESS_POINTERS_BOOL) {
     DecompressTaggedPointer(destination, field_operand);
   } else {
     mov_tagged(destination, field_operand);
   }
+  RecordComment("]");
+}
+
+#ifdef V8_MAP_PACKING
+void TurboAssembler::PackMapWord(Register r) {
+  xorq(r, Immediate(Internals::kXorMask));
+}
+void TurboAssembler::UnPackMapWord(Register r) {
+  xorq(r, Immediate(Internals::kXorMask));
+}
+#endif
+
+void TurboAssembler::LoadMapFromHeader(Register destination, Register object) {
+  LoadMapFromHeader(destination, FieldOperand(object, HeapObject::kMapOffset));
+}
+
+void TurboAssembler::LoadMapFromHeader(Register destination,
+                                       Operand field_operand) {
+  RecordComment("[ LoadMapFromHeader");
+  LoadTaggedPointerField(destination, field_operand);
+#ifdef V8_MAP_PACKING
+  UnPackMapWord(destination);
+#endif
+  RecordComment("]");
 }
 
 void TurboAssembler::LoadAnyTaggedField(Register destination,
@@ -255,11 +275,36 @@ void TurboAssembler::StoreTaggedField(Operand dst_field_operand,
 
 void TurboAssembler::StoreTaggedField(Operand dst_field_operand,
                                       Register value) {
+  RecordComment("[ StoreTaggedField");
   if (COMPRESS_POINTERS_BOOL) {
     movl(dst_field_operand, value);
   } else {
     movq(dst_field_operand, value);
   }
+  RecordComment("]");
+}
+
+void TurboAssembler::StoreMapToHeader(Operand dst_field_operand,
+                                      Immediate value) {
+  // TODO(steveblackburn) packing of map. See Internals::PackMapWord()
+  RecordComment("[ StoreMapToHeader");
+  StoreTaggedField(dst_field_operand, value);
+  RecordComment("]");
+  UNREACHABLE();  // unimplemented
+}
+
+void TurboAssembler::StoreMapToHeader(Operand dst_field_operand,
+                                      Register value) {
+  // TODO(steveblackburn) packing of map. See Internals::PackMapWord()
+  RecordComment("[ StoreMapToHeader");
+#ifdef V8_MAP_PACKING
+  PackMapWord(value);
+#endif
+  StoreTaggedField(dst_field_operand, value);
+#ifdef V8_MAP_PACKING
+  UnPackMapWord(value);
+#endif
+  RecordComment("]");
 }
 
 void TurboAssembler::DecompressTaggedSigned(Register destination,
@@ -418,6 +463,58 @@ void TurboAssembler::CallRecordWriteStub(
       descriptor.GetRegisterParameter(RecordWriteDescriptor::kRememberedSet));
   Register fp_mode_parameter(
       descriptor.GetRegisterParameter(RecordWriteDescriptor::kFPMode));
+
+  // Prepare argument registers for calling RecordWrite
+  // slot_parameter   <= address
+  // object_parameter <= object
+  MovePair(slot_parameter, address, object_parameter, object);
+
+  Smi smi_rsa = Smi::FromEnum(remembered_set_action);
+  Smi smi_fm = Smi::FromEnum(fp_mode);
+  Move(remembered_set_parameter, smi_rsa);
+  if (smi_rsa != smi_fm) {
+    Move(fp_mode_parameter, smi_fm);
+  } else {
+    movq(fp_mode_parameter, remembered_set_parameter);
+  }
+  if (code_target.is_null()) {
+    // Use {near_call} for direct Wasm call within a module.
+    near_call(wasm_target, RelocInfo::WASM_STUB_CALL);
+  } else {
+    Call(code_target, RelocInfo::CODE_TARGET);
+  }
+
+  RestoreRegisters(registers);
+}
+
+void TurboAssembler::CallMapRecordWriteStub(
+    Register object, Register address,
+    RememberedSetAction remembered_set_action, SaveFPRegsMode fp_mode) {
+  CallMapRecordWriteStub(
+      object, address, remembered_set_action, fp_mode,
+      isolate()->builtins()->builtin_handle(Builtins::kMapRecordWrite),
+      kNullAddress);
+}
+
+void TurboAssembler::CallMapRecordWriteStub(
+    Register object, Register address,
+    RememberedSetAction remembered_set_action, SaveFPRegsMode fp_mode,
+    Handle<Code> code_target, Address wasm_target) {
+  DCHECK_NE(code_target.is_null(), wasm_target == kNullAddress);
+
+  MapRecordWriteDescriptor descriptor;
+  RegList registers = descriptor.allocatable_registers();
+
+  SaveRegisters(registers);
+
+  Register object_parameter(
+      descriptor.GetRegisterParameter(MapRecordWriteDescriptor::kObject));
+  Register slot_parameter(
+      descriptor.GetRegisterParameter(MapRecordWriteDescriptor::kSlot));
+  Register remembered_set_parameter(descriptor.GetRegisterParameter(
+      MapRecordWriteDescriptor::kRememberedSet));
+  Register fp_mode_parameter(
+      descriptor.GetRegisterParameter(MapRecordWriteDescriptor::kFPMode));
 
   // Prepare argument registers for calling RecordWrite
   // slot_parameter   <= address
@@ -2068,7 +2165,7 @@ void TurboAssembler::Ret(int bytes_dropped, Register scratch) {
 
 void MacroAssembler::CmpObjectType(Register heap_object, InstanceType type,
                                    Register map) {
-  LoadMap(map, heap_object);
+  LoadMapFromHeader(map, heap_object);
   CmpInstanceType(map, type);
 }
 
@@ -2111,7 +2208,7 @@ void MacroAssembler::AssertConstructor(Register object) {
     testb(object, Immediate(kSmiTagMask));
     Check(not_equal, AbortReason::kOperandIsASmiAndNotAConstructor);
     Push(object);
-    LoadMap(object, object);
+    LoadMapFromHeader(object, object);
     testb(FieldOperand(object, Map::kBitFieldOffset),
           Immediate(Map::Bits1::IsConstructorBit::kMask));
     Pop(object);
@@ -2149,7 +2246,7 @@ void MacroAssembler::AssertGeneratorObject(Register object) {
   // Load map
   Register map = object;
   Push(object);
-  LoadMap(map, object);
+  LoadMapFromHeader(map, object);
 
   Label do_check;
   // Check if JSGeneratorObject
@@ -2175,7 +2272,11 @@ void MacroAssembler::AssertUndefinedOrAllocationSite(Register object) {
     AssertNotSmi(object);
     Cmp(object, isolate()->factory()->undefined_value());
     j(equal, &done_checking);
-    Cmp(FieldOperand(object, 0), isolate()->factory()->allocation_site_map());
+    Register map = object;
+    Push(object);
+    LoadMapFromHeader(map, object);
+    Cmp(map, isolate()->factory()->allocation_site_map());
+    Pop(object);
     Assert(equal, AbortReason::kExpectedUndefinedOrCell);
     bind(&done_checking);
   }
@@ -2624,7 +2725,7 @@ static const int kRegisterPassedArguments = 6;
 
 void MacroAssembler::LoadNativeContextSlot(int index, Register dst) {
   // Load native context.
-  LoadMap(dst, rsi);
+  LoadMapFromHeader(dst, rsi);
   LoadTaggedPointerField(
       dst,
       FieldOperand(dst, Map::kConstructorOrBackPointerOrNativeContextOffset));

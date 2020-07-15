@@ -253,6 +253,9 @@ declare_args() {
   # Experimental support for native context independent code.
   # https://crbug.com/v8/8888
   v8_enable_nci_code = false
+
+  # Enable map packing & unpacking (sets -dV8_MAP_PACKING).
+  v8_enable_map_packing = true
 }
 
 # Derived defaults.
@@ -282,8 +285,10 @@ if (v8_enable_snapshot_native_code_counters == "") {
   v8_enable_snapshot_native_code_counters = v8_enable_debugging_features
 }
 if (v8_enable_pointer_compression == "") {
+  # TODO(v8:v7703): temporarily enable pointer compression on arm64 and on x64
+  # TODO(wenyuzhao): turn pointer compression off on x64, for mapword packing/unpacking support
   v8_enable_pointer_compression =
-      v8_current_cpu == "arm64" || v8_current_cpu == "x64"
+      v8_current_cpu == "arm64"  # || v8_current_cpu == "x64"
 }
 if (v8_enable_fast_torque == "") {
   v8_enable_fast_torque = v8_enable_fast_mksnapshot
@@ -451,6 +456,9 @@ config("v8_header_features") {
 
   defines = []
 
+  if (v8_enable_map_packing) {
+    defines += [ "V8_MAP_PACKING" ]
+  }
   if (v8_enable_v8_checks) {
     defines += [ "V8_ENABLE_CHECKS" ]  # Used in "include/v8.h".
   }
