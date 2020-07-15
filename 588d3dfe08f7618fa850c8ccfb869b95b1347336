@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "065d1975_dfe15ac9",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-15T13:31:26Z",
+      "side": 1,
+      "message": "I can depreciate it in a future CL as well. In the end I just want to assign things to `document.state`",
+      "parentUuid": "8b709726_5dbd1777",
+      "revId": "588d3dfe08f7618fa850c8ccfb869b95b1347336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30025a62_02de72eb",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 6
@@ -30,6 +48,30 @@
       "writtenOn": "2020-07-15T13:21:41Z",
       "side": 1,
       "message": "I\u0027d move all these functions to be defined here in this App component",
+      "range": {
+        "startLine": 117,
+        "startChar": 11,
+        "endLine": 121,
+        "endChar": 46
+      },
+      "revId": "588d3dfe08f7618fa850c8ccfb869b95b1347336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e54af56_b48de888",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-15T13:31:26Z",
+      "side": 1,
+      "message": "Noted for future CL",
+      "parentUuid": "30025a62_02de72eb",
       "range": {
         "startLine": 117,
         "startChar": 11,
