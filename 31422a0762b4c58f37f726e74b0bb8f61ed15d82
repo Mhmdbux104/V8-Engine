@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "9954550c_64b6c5a0",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 75
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-15T08:00:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "577fc999_618e6e65",
+      "revId": "31422a0762b4c58f37f726e74b0bb8f61ed15d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f38e2cec_2ba84b27",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 75
@@ -67,6 +85,24 @@
       "revId": "31422a0762b4c58f37f726e74b0bb8f61ed15d82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afdedfc7_e6f5167d",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 75
+      },
+      "lineNbr": 3717,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-15T08:00:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f38e2cec_2ba84b27",
+      "revId": "31422a0762b4c58f37f726e74b0bb8f61ed15d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
