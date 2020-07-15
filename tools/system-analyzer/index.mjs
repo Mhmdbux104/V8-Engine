@@ -10,9 +10,9 @@ import './timeline-panel.mjs';
 import './map-panel.mjs';
 import './log-file-reader.mjs';
 
+//TODO(zcankara) Should I take those inside App Class as well
 document.onkeydown = handleKeyDown;
 function handleKeyDown(event) {
-  stateGlobal.navigation = document.state.navigation;
   let nav = document.state.navigation;
   switch(event.key) {
     case "ArrowUp":
@@ -46,78 +46,86 @@ function handleKeyDown(event) {
   }
 }
 
+
+
+
+
+class App {
+  constructor(mapPanelId, timelinePanelId, icPanelId) {
+    //TODO(zcankara) app panel id's are required
+    this.mapPanelId_ =  mapPanelId;
+    this.timelinePanelId_ =  timelinePanelId;
+    this.icPanelId_ =  icPanelId;
+    this.icPanel_ = this.$(icPanelId);
+    this.appState_ = Object.create(null);
+  }
+  $(id) { return document.querySelector(id); }
+
 // Update application state
-function updateDocumentState(){
-    document.state = stateGlobal.state;
-    try {
-      document.state.timeline = stateGlobal.timeline;
-    } catch (error) {
-      console.log(error);
-      console.log("cannot assign timeline to state!");
-    }
+updateDocumentState(){
+  document.state = this.appState_.state;
+  try {
+    document.state.timeline = this.appState_.timeline;
+  } catch (error) {
+    console.log(error);
+    console.log("cannot assign timeline to state!");
+  }
 }
 
 // Map event log processing
-function handleLoadTextMapProcessor(text) {
-    let mapProcessor = new MapProcessor();
-    return mapProcessor.processString(text);
+handleLoadTextMapProcessor(text) {
+  let mapProcessor = new MapProcessor();
+  return mapProcessor.processString(text);
 }
 
 // IC event file reading and log processing
-
-function loadFileIC(file) {
+static loadFileIC(file, icPanel, callback) {
   let reader = new FileReader();
   reader.onload = function(evt) {
     let icProcessor = new CustomIcProcessor();
     icProcessor.processString(this.result);
     let entries = icProcessor.entries;
-    $("ic-panel").entries = entries;
-    $("ic-panel").count.innerHTML = entries.length;
+    callback(entries, icPanel);
   }
   reader.readAsText(file);
-  $("ic-panel").initGroupKeySelect();
+  icPanel.initGroupKeySelect();
 }
 
-function $(id) { return document.querySelector(id); }
-
-// holds the state of the application
-let stateGlobal = Object.create(null);
+  static fileLoaded(entries, icPanel){
+    icPanel.entries = entries;
+    icPanel.count.innerHTML = entries.length;
+  }
 
 // call when a new file uploaded
-function handleDataUpload(e) {
-  stateGlobal.timeline = e.detail;
-  if(!e.detail) return;
-  $('#container').style.display = 'block';
-  // instantiate the app logic
-  stateGlobal.fileData = e.detail;
-  stateGlobal.state = new State('#map-panel','#timeline-panel');
-  stateGlobal.timeline = handleLoadTextMapProcessor(stateGlobal.fileData.chunk);
-  updateDocumentState();
-  // process the IC explorer
-  loadFileIC(stateGlobal.fileData.file);
-}
+  handleDataUpload(e) {
+    this.appState_.timeline = e.detail;
+    if(!e.detail) return;
+    this.$('#container').style.display = 'block';
+    // instantiate the app logic
+    this.appState_.fileData = e.detail;
+    this.appState_.state = new State('#map-panel','#timeline-panel');
+    this.appState_.timeline = this.handleLoadTextMapProcessor(this.appState_.fileData.chunk);
+    this.updateDocumentState();
+    // process the IC explorer
+    App.loadFileIC(this.appState_.fileData.file, this.icPanel_, App.fileLoaded);
+  }
 
-function handleMapAddressSearch(e) {
-  if(!e.detail.isValidMap) return;
-  document.state.map = e.detail.map;
-}
+  handleMapAddressSearch(e) {
+    if(!e.detail.isValidMap) return;
+    document.state.map = e.detail.map;
+  }
 
-function showMaps(e) {
+  showMaps(e) {
   // show maps on the view
   document.state.view.transitionView.showMaps(e.detail);
-}
+  }
 
-function handleSelectIc(e){
+  handleSelectIc(e){
   if(!e.detail) return;
   // Set selected IC events on the View
   document.state.filteredEntries = e.detail;
-}
+  }
 
-class App {
-  handleDataUpload = handleDataUpload;
-  handleMapAddressSearch = handleMapAddressSearch;
-  showMaps = showMaps;
-  handleSelectIc = handleSelectIc;
 }
 
 export {App};
