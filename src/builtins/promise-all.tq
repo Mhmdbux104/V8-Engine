@@ -279,9 +279,8 @@ Reject(Object) {
                                          kPromiseAllResolveElementValuesSlot] =
           values;
     }
-  } else
+  } else if (remainingElementsCount == 0)
     deferred {
-      assert(remainingElementsCount == 0);
       // If remainingElementsCount.[[Value]] is 0, then
       //     Let valuesArray be CreateArrayFromList(values).
       //     Perform ? Call(resultCapability.[[Resolve]], undefined,
