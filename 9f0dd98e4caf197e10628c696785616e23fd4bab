@@ -221,6 +221,30 @@
     },
     {
       "key": {
+        "uuid": "aae283e0_27545730",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 9152,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-15T10:35:10Z",
+      "side": 1,
+      "message": "I see. That would work, of course ignoring other embedders. But I assume Node.js is not planning on collecting those metrics anyway.\n\nIn fact, events would likely only be emitted either in main thread or background thread. This way, we could even just have one class and developers would have to explicitly use the delay mechanism on a per-event basis (or use the direct recording if it\u0027s thread-safe anyway). Other embedders might struggle catching up on those changes though.",
+      "parentUuid": "0e4959cd_92798bb4",
+      "range": {
+        "startLine": 9152,
+        "startChar": 48,
+        "endLine": 9152,
+        "endChar": 68
+      },
+      "revId": "9f0dd98e4caf197e10628c696785616e23fd4bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acf9185a_58578de6",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 8
