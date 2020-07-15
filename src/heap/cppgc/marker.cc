@@ -83,24 +83,40 @@ void ResetRememberedSet(HeapBase& heap) {
 #endif
 }
 
-template <typename Worklist, typename Callback>
-bool DrainWorklistWithDeadline(v8::base::TimeTicks deadline, Worklist* worklist,
-                               Callback callback, int task_id) {
-  const size_t kDeadlineCheckInterval = 1250;
+static constexpr size_t kDefaultDeadlineCheckInterval = 150u;
 
+template <size_t kDeadlineCheckInterval = kDefaultDeadlineCheckInterval,
+          typename Worklist, typename Callback, typename Predicate>
+bool DrainWorklistWithDeadline(Predicate should_yield, Worklist* worklist,
+                               Callback callback, int task_id) {
   size_t processed_callback_count = 0;
   typename Worklist::View view(worklist, task_id);
   typename Worklist::EntryType item;
   while (view.Pop(&item)) {
     callback(item);
-    if (++processed_callback_count == kDeadlineCheckInterval) {
-      if (deadline <= v8::base::TimeTicks::Now()) {
+    if (processed_callback_count-- == 0) {
+      if (should_yield()) {
         return false;
       }
-      processed_callback_count = 0;
+      processed_callback_count = kDeadlineCheckInterval;
     }
   }
   return true;
+}
+
+template <size_t kDeadlineCheckInterval = kDefaultDeadlineCheckInterval,
+          typename Worklist, typename Callback>
+bool DrainWorklistWithBytesDeadline(MarkingState& marking_state,
+                                    size_t marked_bytes_deadline,
+                                    v8::base::TimeTicks time_deadline,
+                                    Worklist* worklist, Callback callback,
+                                    int task_id) {
+  return DrainWorklistWithDeadline(
+      [&marking_state, marked_bytes_deadline, time_deadline]() {
+        return (marked_bytes_deadline <= marking_state.marked_bytes()) ||
+               (time_deadline <= v8::base::TimeTicks::Now());
+      },
+      worklist, callback, task_id);
 }
 
 }  // namespace
@@ -202,7 +218,8 @@ void MarkerBase::LeaveAtomicPause() {
 
 void MarkerBase::FinishMarking(MarkingConfig config) {
   EnterAtomicPause(config);
-  AdvanceMarkingWithDeadline(v8::base::TimeDelta::Max());
+  AdvanceMarkingWithDeadline(std::numeric_limits<size_t>::max(),
+                             v8::base::TimeDelta::Max());
   LeaveAtomicPause();
 }
 
@@ -260,18 +277,25 @@ bool MarkerBase::IncrementalMarkingStep(MarkingConfig::StackState stack_state,
   }
   config_.stack_state = stack_state;
 
-  return AdvanceMarkingWithDeadline(deadline);
+  // TODO(chromium:1056170): repalce with marking schedule.
+  return AdvanceMarkingWithDeadline(kMinimumMarkedBytesPerIncrementalStep,
+                                    deadline);
 }
 
-bool MarkerBase::AdvanceMarkingWithDeadline(v8::base::TimeDelta duration) {
-  v8::base::TimeTicks deadline = v8::base::TimeTicks::Now() + duration;
+bool MarkerBase::AdvanceMarkingWithDeadline(size_t expected_marked_bytes,
+                                            v8::base::TimeDelta max_duration) {
+  size_t marked_bytes_deadline =
+      mutator_marking_state_.marked_bytes() + expected_marked_bytes;
+  v8::base::TimeTicks time_deadline = v8::base::TimeTicks::Now() + max_duration;
+
+  Visitor* current_visitor = &visitor();
 
   do {
     // Convert |previously_not_fully_constructed_worklist_| to
     // |marking_worklist_|. This merely re-adds items with the proper
     // callbacks.
-    if (!DrainWorklistWithDeadline(
-            deadline,
+    if (!DrainWorklistWithBytesDeadline(
+            mutator_marking_state_, marked_bytes_deadline, time_deadline,
             marking_worklists_.previously_not_fully_constructed_worklist(),
             [this](MarkingWorklists::NotFullyConstructedItem& item) {
               mutator_marking_state_.DynamicallyMarkAddress(
@@ -280,28 +304,30 @@ bool MarkerBase::AdvanceMarkingWithDeadline(v8::base::TimeDelta duration) {
             MarkingWorklists::kMutatorThreadId))
       return false;
 
-    if (!DrainWorklistWithDeadline(
-            deadline, marking_worklists_.marking_worklist(),
-            [this](const MarkingWorklists::MarkingItem& item) {
+    if (!DrainWorklistWithBytesDeadline(
+            mutator_marking_state_, marked_bytes_deadline, time_deadline,
+            marking_worklists_.marking_worklist(),
+            [this, current_visitor](const MarkingWorklists::MarkingItem& item) {
               const HeapObjectHeader& header =
                   HeapObjectHeader::FromPayload(item.base_object_payload);
               DCHECK(!header.IsInConstruction<
                       HeapObjectHeader::AccessMode::kNonAtomic>());
-              item.callback(&visitor(), item.base_object_payload);
+              item.callback(current_visitor, item.base_object_payload);
               mutator_marking_state_.AccountMarkedBytes(header);
             },
             MarkingWorklists::kMutatorThreadId))
       return false;
 
-    if (!DrainWorklistWithDeadline(
-            deadline, marking_worklists_.write_barrier_worklist(),
-            [this](HeapObjectHeader* header) {
+    if (!DrainWorklistWithBytesDeadline(
+            mutator_marking_state_, marked_bytes_deadline, time_deadline,
+            marking_worklists_.write_barrier_worklist(),
+            [this, current_visitor](HeapObjectHeader* header) {
               DCHECK(header);
               DCHECK(!header->IsInConstruction<
                       HeapObjectHeader::AccessMode::kNonAtomic>());
               const GCInfo& gcinfo =
                   GlobalGCInfoTable::GCInfoFromIndex(header->GetGCInfoIndex());
-              gcinfo.trace(&visitor(), header->Payload());
+              gcinfo.trace(current_visitor, header->Payload());
               mutator_marking_state_.AccountMarkedBytes(*header);
             },
             MarkingWorklists::kMutatorThreadId))

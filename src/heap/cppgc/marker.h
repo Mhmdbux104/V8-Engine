@@ -53,6 +53,8 @@ class V8_EXPORT_PRIVATE MarkerBase {
     MarkingType marking_type = MarkingType::kIncremental;
   };
 
+  static constexpr size_t kMinimumMarkedBytesPerIncrementalStep = 64 * kKB;
+
   virtual ~MarkerBase();
 
   MarkerBase(const MarkerBase&) = delete;
@@ -69,7 +71,7 @@ class V8_EXPORT_PRIVATE MarkerBase {
   void EnterAtomicPause(MarkingConfig config);
 
   // Makes marking progress.
-  virtual bool AdvanceMarkingWithDeadline(v8::base::TimeDelta);
+  virtual bool AdvanceMarkingWithDeadline(size_t, v8::base::TimeDelta);
 
   // Signals leaving the atomic marking pause. This method expects no more
   // objects to be marked and merely updates marking states if needed.
