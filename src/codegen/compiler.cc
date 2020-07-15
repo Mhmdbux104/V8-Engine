@@ -56,6 +56,129 @@
 namespace v8 {
 namespace internal {
 
+namespace {
+
+// The code kind(s) that should be produced by a call to
+// CreateAndStartOptimizedCompilationJob.
+enum class CompilationTarget : uint8_t {
+  kTurbofan,
+  kNativeContextIndependent,
+};
+
+const char* CompilationTargetName(CompilationTarget target) {
+  switch (target) {
+    case CompilationTarget::kTurbofan:
+      return "Turbofan";
+    case CompilationTarget::kNativeContextIndependent:
+      return "NativeContextIndependent";
+  }
+  UNREACHABLE();
+}
+
+CompilationTarget DefaultCompilationTarget() {
+  return FLAG_turbo_nci_as_highest_tier
+             ? CompilationTarget::kNativeContextIndependent
+             : CompilationTarget::kTurbofan;
+}
+
+bool IsDefaultCompilationTarget(CompilationTarget target) {
+  return target == DefaultCompilationTarget();
+}
+
+CompilationTarget CompilationTargetOf(OptimizedCompilationInfo* info) {
+  return info->native_context_independent()
+             ? CompilationTarget::kNativeContextIndependent
+             : CompilationTarget::kTurbofan;
+}
+
+bool HasDefaultCompilationTarget(OptimizedCompilationInfo* info) {
+  return CompilationTargetOf(info) == DefaultCompilationTarget();
+}
+
+bool ShouldSpawnExtraNativeContextIndependentCompilationJob() {
+  return FLAG_turbo_nci && !FLAG_turbo_nci_as_highest_tier;
+}
+
+bool IsNativeContextIndependent(CompilationTarget target) {
+  return target == CompilationTarget::kNativeContextIndependent;
+}
+
+void PrintTracePrefix(const CodeTracer::Scope& scope, const char* header,
+                      OptimizedCompilationInfo* info) {
+  PrintF(scope.file(), "[%s ", header);
+  info->closure()->ShortPrint(scope.file());
+  PrintF(scope.file(), " (target %s)",
+         CompilationTargetName(CompilationTargetOf(info)));
+}
+
+void PrintTracePrefix(const CodeTracer::Scope& scope, const char* header,
+                      Handle<JSFunction> function) {
+  PrintF(scope.file(), "[%s ", header);
+  function->ShortPrint(scope.file());
+}
+
+void PrintTraceSuffix(const CodeTracer::Scope& scope) {
+  PrintF(scope.file(), "]\n");
+}
+
+void TracePrepareJob(Isolate* isolate, OptimizedCompilationInfo* info,
+                     const char* compiler_name) {
+  DCHECK(FLAG_trace_opt && info->IsOptimizing());
+  CodeTracer::Scope scope(isolate->GetCodeTracer());
+  PrintTracePrefix(scope, "compiling method", info);
+  PrintF(scope.file(), " using %s%s", compiler_name,
+         info->is_osr() ? " OSR" : "");
+  PrintTraceSuffix(scope);
+}
+
+void TraceCompilationStats(Isolate* isolate, OptimizedCompilationInfo* info,
+                           double ms_creategraph, double ms_optimize,
+                           double ms_codegen) {
+  DCHECK(FLAG_trace_opt && info->IsOptimizing());
+  CodeTracer::Scope scope(isolate->GetCodeTracer());
+  PrintTracePrefix(scope, "optimizing", info);
+  PrintF(scope.file(), " - took %0.3f, %0.3f, %0.3f ms", ms_creategraph,
+         ms_optimize, ms_codegen);
+  PrintTraceSuffix(scope);
+}
+
+void TraceCompletedJob(Isolate* isolate, OptimizedCompilationInfo* info) {
+  DCHECK(FLAG_trace_opt);
+  CodeTracer::Scope scope(isolate->GetCodeTracer());
+  PrintTracePrefix(scope, "completed optimizing", info);
+  PrintTraceSuffix(scope);
+}
+
+void TraceAbortedJob(Isolate* isolate, OptimizedCompilationInfo* info) {
+  DCHECK(FLAG_trace_opt);
+  CodeTracer::Scope scope(isolate->GetCodeTracer());
+  PrintTracePrefix(scope, "aborted optimizing", info);
+  PrintF(scope.file(), " because: %s",
+         GetBailoutReason(info->bailout_reason()));
+  PrintTraceSuffix(scope);
+}
+
+void TraceOptimizedCodeCacheHit(Isolate* isolate, Handle<JSFunction> function,
+                                BailoutId osr_offset) {
+  DCHECK(FLAG_trace_opt);
+  CodeTracer::Scope scope(isolate->GetCodeTracer());
+  PrintTracePrefix(scope, "found optimized code for", function);
+  if (!osr_offset.IsNone()) {
+    PrintF(scope.file(), " at OSR AST id %d", osr_offset.ToInt());
+  }
+  PrintTraceSuffix(scope);
+}
+
+void TraceOptimizeForAlwaysOpt(Isolate* isolate, Handle<JSFunction> function) {
+  DCHECK(FLAG_trace_opt);
+  CodeTracer::Scope scope(isolate->GetCodeTracer());
+  PrintTracePrefix(scope, "optimizing", function);
+  PrintF(scope.file(), " because --always-opt");
+  PrintTraceSuffix(scope);
+}
+
+}  // namespace
+
 // A wrapper around a OptimizedCompilationInfo that detaches the Handles from
 // the underlying DeferredHandleScope and stores them in info_ on
 // destruction.
@@ -233,12 +356,7 @@ CompilationJob::Status OptimizedCompilationJob::PrepareJob(Isolate* isolate) {
   DisallowJavascriptExecution no_js(isolate);
 
   if (FLAG_trace_opt && compilation_info()->IsOptimizing()) {
-    CodeTracer::Scope scope(isolate->GetCodeTracer());
-    OFStream os(scope.file());
-    os << "[compiling method " << Brief(*compilation_info()->closure())
-       << " using " << compiler_name_;
-    if (compilation_info()->is_osr()) os << " OSR";
-    os << "]" << std::endl;
+    TracePrepareJob(isolate, compilation_info(), compiler_name_);
   }
 
   // Delegate to the underlying implementation.
@@ -288,11 +406,8 @@ void OptimizedCompilationJob::RecordCompilationStats(CompilationMode mode,
   double ms_optimize = time_taken_to_execute_.InMillisecondsF();
   double ms_codegen = time_taken_to_finalize_.InMillisecondsF();
   if (FLAG_trace_opt) {
-    CodeTracer::Scope scope(isolate->GetCodeTracer());
-    PrintF(scope.file(), "[optimizing ");
-    function->ShortPrint(scope.file());
-    PrintF(scope.file(), " - took %0.3f, %0.3f, %0.3f ms]\n", ms_creategraph,
-           ms_optimize, ms_codegen);
+    TraceCompilationStats(isolate, compilation_info(), ms_creategraph,
+                          ms_optimize, ms_codegen);
   }
   if (FLAG_trace_opt_stats) {
     static double compilation_time = 0.0;
@@ -746,6 +861,12 @@ void ClearOptimizedCodeCache(OptimizedCompilationInfo* compilation_info) {
 
 void InsertCodeIntoOptimizedCodeCache(
     OptimizedCompilationInfo* compilation_info) {
+  // The optimized code cache should only ever contain the default (= highest
+  // tier) compilation target. For example, in a standard configuration, the
+  // default target is Turbofan and NCI code should not be inserted into the
+  // cache.
+  if (!HasDefaultCompilationTarget(compilation_info)) return;
+
   Handle<Code> code = compilation_info->code();
   if (code->kind() != Code::OPTIMIZED_FUNCTION) return;  // Nothing to do.
 
@@ -807,13 +928,7 @@ bool GetOptimizedCodeNow(OptimizedCompilationJob* job, Isolate* isolate) {
       job->ExecuteJob(isolate->counters()->runtime_call_stats()) !=
           CompilationJob::SUCCEEDED ||
       job->FinalizeJob(isolate) != CompilationJob::SUCCEEDED) {
-    if (FLAG_trace_opt) {
-      CodeTracer::Scope scope(isolate->GetCodeTracer());
-      PrintF(scope.file(), "[aborted optimizing ");
-      compilation_info->closure()->ShortPrint(scope.file());
-      PrintF(scope.file(), " because: %s]\n",
-             GetBailoutReason(compilation_info->bailout_reason()));
-    }
+    if (FLAG_trace_opt) TraceAbortedJob(isolate, compilation_info);
     return false;
   }
 
@@ -862,10 +977,11 @@ bool GetOptimizedCodeLater(OptimizedCompilationJob* job, Isolate* isolate) {
   return true;
 }
 
-MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
-                                   ConcurrencyMode mode,
-                                   BailoutId osr_offset = BailoutId::None(),
-                                   JavaScriptFrame* osr_frame = nullptr) {
+MaybeHandle<Code> CreateAndStartOptimizedCompilationJob(
+    Handle<JSFunction> function, ConcurrencyMode mode,
+    CompilationTarget compilation_target,
+    BailoutId osr_offset = BailoutId::None(),
+    JavaScriptFrame* osr_frame = nullptr) {
   Isolate* isolate = function->GetIsolate();
   Handle<SharedFunctionInfo> shared(function->shared(), isolate);
 
@@ -885,6 +1001,21 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
     return MaybeHandle<Code>();
   }
 
+  // TODO(jgruber,v8:8888): Replace this with a parameter once tier-up from NCI
+  // to TF is implemented.
+  static constexpr bool kReoptimizing = false;
+  if (IsNativeContextIndependent(compilation_target)) {
+    // We don't generate NCI code for OSR.
+    DCHECK_EQ(osr_offset, BailoutId::None());
+    // Don't generate NCI code when tiering up from NCI to TF.
+    if (kReoptimizing) return {};
+    // Don't generate NCI code when we've already done so in the past.
+    // TODO(jgruber,v8:8888): A better heuristic. If code has previously been
+    // cached but subsequently removed through cache ageing, we should be able
+    // to compile again.
+    if (shared->may_have_cached_code()) return {};
+  }
+
   // If code was pending optimization for testing, delete remove the entry
   // from the table that was preventing the bytecode from being flushed
   if (V8_UNLIKELY(FLAG_testing_d8_test_runner)) {
@@ -895,20 +1026,16 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
   if (GetCodeFromOptimizedCodeCache(function, osr_offset)
           .ToHandle(&cached_code)) {
     if (FLAG_trace_opt) {
-      CodeTracer::Scope scope(isolate->GetCodeTracer());
-      PrintF(scope.file(), "[found optimized code for ");
-      function->ShortPrint(scope.file());
-      if (!osr_offset.IsNone()) {
-        PrintF(scope.file(), " at OSR AST id %d", osr_offset.ToInt());
-      }
-      PrintF(scope.file(), "]\n");
+      TraceOptimizedCodeCacheHit(isolate, function, osr_offset);
     }
     return cached_code;
   }
 
   // Reset profiler ticks, function is no longer considered hot.
-  DCHECK(shared->is_compiled());
-  function->feedback_vector().set_profiler_ticks(0);
+  if (IsDefaultCompilationTarget(compilation_target)) {
+    DCHECK(shared->is_compiled());
+    function->feedback_vector().set_profiler_ticks(0);
+  }
 
   VMState<COMPILER> state(isolate);
   TimerEventScope<TimerEventOptimizeCode> optimize_code_timer(isolate);
@@ -923,8 +1050,9 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
   // tolerate the lack of a script without bytecode.
   DCHECK_IMPLIES(!has_script, shared->HasBytecodeArray());
   std::unique_ptr<OptimizedCompilationJob> job(
-      compiler::Pipeline::NewCompilationJob(isolate, function, has_script,
-                                            osr_offset, osr_frame));
+      compiler::Pipeline::NewCompilationJob(
+          isolate, function, has_script, osr_offset, osr_frame,
+          IsNativeContextIndependent(compilation_target)));
   OptimizedCompilationInfo* compilation_info = job->compilation_info();
 
   // Do not use TurboFan if we need to be able to set break points.
@@ -959,7 +1087,12 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
       job.release();  // The background recompile job owns this now.
 
       // Set the optimization marker and return a code object which checks it.
-      function->SetOptimizationMarker(OptimizationMarker::kInOptimizationQueue);
+      // TODO(jgruber,v8:8888): Update logic once NCI tier-up is implemented.
+      STATIC_ASSERT(!kReoptimizing);
+      if (IsDefaultCompilationTarget(compilation_target)) {
+        function->SetOptimizationMarker(
+            OptimizationMarker::kInOptimizationQueue);
+      }
       DCHECK(function->IsInterpreted() ||
              (!function->is_compiled() && function->shared().IsInterpreted()));
       DCHECK(function->shared().HasBytecodeArray());
@@ -1627,16 +1760,20 @@ bool Compiler::Compile(Handle<JSFunction> function, ClearExceptionFlag flag,
 
   // Optimize now if --always-opt is enabled.
   if (FLAG_always_opt && !function->shared().HasAsmWasmData()) {
-    if (FLAG_trace_opt) {
-      CodeTracer::Scope scope(isolate->GetCodeTracer());
-      PrintF(scope.file(), "[optimizing ");
-      function->ShortPrint(scope.file());
-      PrintF(scope.file(), " because --always-opt]\n");
-    }
+    if (FLAG_trace_opt) TraceOptimizeForAlwaysOpt(isolate, function);
     Handle<Code> opt_code;
-    if (GetOptimizedCode(function, ConcurrencyMode::kNotConcurrent)
+    if (CreateAndStartOptimizedCompilationJob(function,
+                                              ConcurrencyMode::kNotConcurrent,
+                                              DefaultCompilationTarget())
             .ToHandle(&opt_code)) {
       code = opt_code;
+    }
+    if (ShouldSpawnExtraNativeContextIndependentCompilationJob()) {
+      // As above, failures are ignored. On success, the NCI code is inserted
+      // into the code cache.
+      CreateAndStartOptimizedCompilationJob(
+          function, ConcurrencyMode::kNotConcurrent,
+          CompilationTarget::kNativeContextIndependent);
     }
   }
 
@@ -1701,13 +1838,27 @@ bool Compiler::CompileOptimized(Handle<JSFunction> function,
 
   // Start a compilation.
   Handle<Code> code;
-  if (!GetOptimizedCode(function, mode).ToHandle(&code)) {
+  if (!CreateAndStartOptimizedCompilationJob(function, mode,
+                                             DefaultCompilationTarget())
+           .ToHandle(&code)) {
     // Optimization failed, get unoptimized code. Unoptimized code must exist
     // already if we are optimizing.
     DCHECK(!isolate->has_pending_exception());
     DCHECK(function->shared().is_compiled());
     DCHECK(function->shared().IsInterpreted());
     code = BUILTIN_CODE(isolate, InterpreterEntryTrampoline);
+  }
+  // Potentially spawn a second NCI job.
+  if (ShouldSpawnExtraNativeContextIndependentCompilationJob()) {
+    if (CreateAndStartOptimizedCompilationJob(
+            function, mode, CompilationTarget::kNativeContextIndependent)
+            .is_null()) {
+      // Optimization failed, get unoptimized code. Unoptimized code must exist
+      // already if we are optimizing.
+      DCHECK(!isolate->has_pending_exception());
+      DCHECK(function->shared().is_compiled());
+      DCHECK(function->shared().IsInterpreted());
+    }
   }
 
   // Install code on closure.
@@ -2719,14 +2870,15 @@ MaybeHandle<Code> Compiler::GetOptimizedCodeForOSR(Handle<JSFunction> function,
                                                    JavaScriptFrame* osr_frame) {
   DCHECK(!osr_offset.IsNone());
   DCHECK_NOT_NULL(osr_frame);
-  return GetOptimizedCode(function, ConcurrencyMode::kNotConcurrent, osr_offset,
-                          osr_frame);
+  return CreateAndStartOptimizedCompilationJob(
+      function, ConcurrencyMode::kNotConcurrent, CompilationTarget::kTurbofan,
+      osr_offset, osr_frame);
 }
 
 bool Compiler::FinalizeOptimizedCompilationJob(OptimizedCompilationJob* job,
                                                Isolate* isolate) {
   VMState<COMPILER> state(isolate);
-  // Take ownership of compilation job.  Deleting job also tears down the zone.
+  // Take ownership of the job. Deleting the job also tears down the zone.
   std::unique_ptr<OptimizedCompilationJob> job_scope(job);
   OptimizedCompilationInfo* compilation_info = job->compilation_info();
 
@@ -2738,8 +2890,12 @@ bool Compiler::FinalizeOptimizedCompilationJob(OptimizedCompilationJob* job,
 
   Handle<SharedFunctionInfo> shared = compilation_info->shared_info();
 
-  // Reset profiler ticks, function is no longer considered hot.
-  compilation_info->closure()->feedback_vector().set_profiler_ticks(0);
+  const bool has_default_compilation_target =
+      HasDefaultCompilationTarget(compilation_info);
+  if (has_default_compilation_target) {
+    // Reset profiler ticks, function is no longer considered hot.
+    compilation_info->closure()->feedback_vector().set_profiler_ticks(0);
+  }
 
   DCHECK(!shared->HasBreakInfo());
 
@@ -2758,25 +2914,16 @@ bool Compiler::FinalizeOptimizedCompilationJob(OptimizedCompilationJob* job,
                                      isolate);
       InsertCodeIntoOptimizedCodeCache(compilation_info);
       InsertCodeIntoCompilationCache(isolate, compilation_info);
-      if (FLAG_trace_opt) {
-        CodeTracer::Scope scope(isolate->GetCodeTracer());
-        PrintF(scope.file(), "[completed optimizing ");
-        compilation_info->closure()->ShortPrint(scope.file());
-        PrintF(scope.file(), "]\n");
+      if (FLAG_trace_opt) TraceCompletedJob(isolate, compilation_info);
+      if (has_default_compilation_target) {
+        compilation_info->closure()->set_code(*compilation_info->code());
       }
-      compilation_info->closure()->set_code(*compilation_info->code());
       return CompilationJob::SUCCEEDED;
     }
   }
 
   DCHECK_EQ(job->state(), CompilationJob::State::kFailed);
-  if (FLAG_trace_opt) {
-    CodeTracer::Scope scope(isolate->GetCodeTracer());
-    PrintF(scope.file(), "[aborted optimizing ");
-    compilation_info->closure()->ShortPrint(scope.file());
-    PrintF(scope.file(), " because: %s]\n",
-           GetBailoutReason(compilation_info->bailout_reason()));
-  }
+  if (FLAG_trace_opt) TraceAbortedJob(isolate, compilation_info);
   compilation_info->closure()->set_code(shared->GetCode());
   // Clear the InOptimizationQueue marker, if it exists.
   if (compilation_info->closure()->IsInOptimizationQueue()) {
