@@ -19,6 +19,12 @@ import json
 import re
 import sys
 
+UNRULY_BUILDERS =[
+  'v8_mac64_compile_full_dbg',
+  'V8 Linux64 - builder',
+  'V8 Linux64 - debug builder',
+  'V8 Fuchsia - builder',
+]
 
 def read_proto_file(file_name):
   with open(file_name , 'r') as f:
@@ -32,7 +38,15 @@ def read_proto_file(file_name):
 def write_starlark(cfg):
   buckets = cfg['buckets']
   mixins = to_map(cfg['builder_mixins'], 'name')
-  return write_buckets(buckets) + '\n' + write_builders_bk(buckets, mixins)
+  stable_loop, stable_builders = write_stable_loop(buckets, mixins)
+  trygn, try_builders = write_tryng(buckets, mixins)
+  return "\n#==========\n".join([
+    write_buckets(buckets),
+    write_defaults(buckets, mixins),
+    stable_loop,
+    trygn,
+    write_builders_bk(buckets, mixins, stable_builders + try_builders)
+  ])
 
 
 def to_map(lst, key):
@@ -54,28 +68,186 @@ def remove_prefix(text, prefix):
   return text
 
 
-def write_builders_bk(buckets, mixins):
+def write_defaults(buckets, mixins):
+  return '\n'.join([
+    write_defaults_values(bucket, mixins) for bucket in buckets
+  ])
+
+def write_defaults_values(bucket, mixins):
+  bk_name = remove_prefix(bucket['name'][0], 'luci.v8.')
+  defaults = bucket['swarming'][0]['builder_defaults'][0]
+  consolidated = consolidate_defaults(defaults, mixins)
+  defaults_def = """bk_defaults['%s'] = {
+    'bucket':'%s',
+    'executable':%s,
+    'swarming_tags':%s,
+    'dimensions':%s,
+    'service_account':'%s',
+    'execution_timeout':%s,
+    'build_numbers':%s,
+    'properties':%s,
+    'caches':%s,
+    'priority':%s,
+  }"""
+  return defaults_def % (
+      bk_name,
+      bk_name,
+      write_executable(consolidated['recipe']),
+      consolidated['swarming_tags'],
+      consolidate_dimensions(consolidated['dimensions']),
+      consolidated['service_account'][-1],
+      consolidated['execution_timeout_secs'][-1],
+      build_numbers_val(consolidated),
+      write_properties(consolidated),
+      write_caches(consolidated),
+      consolidated.get('priority', [None])[-1],
+    )
+
+def write_stable_loop(buckets, mixins):
+  stable_bucket = get_bucket_by_suffix(buckets, 'stable')
+  stable_builders_names = [ name 
+    for name in [
+      builder.get('name', [None])[0]
+      for builder in stable_bucket['swarming'][0]['builders'] 
+    ] if name not in UNRULY_BUILDERS
+  ]
+  stable_builders = write_stable_builders(
+    stable_bucket['swarming'][0]['builders'],
+    mixins,
+  )
+  return (stable_builders.replace("STABLE ", ""), stable_builders_names)
+
+def write_stable_builders(builders, mixins):
+  return '\n'.join([
+    write_stable_builder(
+      consolidate_builder(builder, mixins)
+    ) for builder in builders if builder['name'][0] not in UNRULY_BUILDERS
+  ])
+
+def write_stable_builder(builder):
+  builder_def = """v8_stable_builder(
+    name='%s',
+    executable=%s,
+    swarming_tags=%s,
+    dimensions=%s,
+    service_account=%s,
+    execution_timeout=%s,
+    build_numbers=%s,
+    properties=%s,
+    caches=%s,
+    priority=%s,
+  )"""
+  return builder_def % (
+      builder.get('name', [None])[0],
+      write_executable(builder.get('recipe', None)),
+      builder.get('swarming_tags'),
+      consolidate_dimensions(builder.get('dimensions', [])),
+      write_string_or_none(builder.get('service_account', [None])[-1]),
+      builder.get('execution_timeout_secs', [None])[-1],
+      build_numbers_val(builder),
+      write_properties(builder),
+      write_caches(builder),
+      builder.get('priority', [None])[-1],
+    )
+
+
+def get_bucket_by_suffix(buckets, suffix):
+  for bucket in buckets:
+    if bucket['name'][0].endswith(suffix):
+      return bucket
+
+
+def write_tryng(buckets, mixins):
+  overrides = trytriggered_builders_timeouts(buckets)
+  builders = ng_builders(buckets)
+  builder_name_prefixes = [
+    builder.get('name', [None])[0][:-3] 
+    for builder in builders
+  ]
+  builder_names = [
+        name + '_ng' 
+        for name in builder_name_prefixes
+    ] + [
+        name + '_ng_triggered' 
+        for name in builder_name_prefixes
+    ]
+  try_ng = "\n".join([
+    write_ng_pair(consolidate_builder(builder, mixins), overrides) for builder in builders
+  ])
+  return (try_ng, builder_names)
+
+def write_ng_pair(builder, overrides):
+  builder_def = """v8_try_ng_pair(
+    name='%s',
+    triggered_timeout=%s,
+    executable=%s,
+    swarming_tags=%s,
+    dimensions=%s,
+    service_account=%s,
+    execution_timeout=%s,
+    build_numbers=%s,
+    properties=%s,
+    caches=%s,
+    priority=%s,
+  )"""
+  props = write_properties(builder)
+  props.pop('triggers', None)
+  return builder_def % (
+    builder.get('name', [None])[0][:-3],
+    overrides.get(builder.get('name', [None])[0][:-3]),
+    write_executable(builder.get('recipe', None)),
+    builder.get('swarming_tags'),
+    consolidate_dimensions(builder.get('dimensions', [])),
+    write_string_or_none(builder.get('service_account', [None])[-1]),
+    builder.get('execution_timeout_secs', [None])[-1],
+    build_numbers_val(builder),
+    props,
+    write_caches(builder),
+    builder.get('priority', [None])[-1],
+  )
+
+def trytriggered_builders_timeouts(buckets):
+  result = dict()
+  triggered_bucket = get_bucket_by_suffix(buckets, 'triggered')
+  for builder in triggered_bucket['swarming'][0]['builders']:
+    if builder['name'][0].endswith('_ng_triggered'):
+      if 'execution_timeout_secs' in builder:
+        result[builder['name'][0][:-13]] = builder['execution_timeout_secs'][0]
+  return result
+
+def ng_builders(buckets):
+  result = []
+  triggered_bucket = get_bucket_by_suffix(buckets, 'try')
+  for builder in triggered_bucket['swarming'][0]['builders']:
+    builder_name = builder['name'][0]
+    if builder_name.endswith('_ng') and builder_name[:-3] not in UNRULY_BUILDERS:
+      result.append(builder)
+  return result
+
+
+def write_builders_bk(buckets, mixins, builder_exceptions):
   return '\n'.join([
     write_builders(
       remove_prefix(bucket['name'][0], 'luci.v8.'),
       bucket['swarming'][0]['builders'],
       bucket['swarming'][0]['builder_defaults'][0],
-      mixins
+      mixins,
+      builder_exceptions
     ) for bucket in buckets
-  ]) 
-
-
-def write_builders(bk_name, builders, defaults, mixins):
-  return '\n'.join([
-    write_builder(
-      bk_name,
-      consolidate_builder(builder, defaults, mixins)
-    ) for builder in builders
   ])
 
 
-def consolidate_builder(builder, defaults, mixins):
-  builder_props = defaults.items() + consolidate_mixins(defaults.copy(), mixins) + consolidate_mixins(builder, mixins) + builder.items()
+def write_builders(bk_name, builders, defaults, mixins, builder_exceptions):
+  return '\n'.join([
+    write_builder(
+      bk_name,
+      consolidate_builder(builder, mixins)
+    ) for builder in builders if builder.get('name', [None])[0] not in builder_exceptions
+  ])
+
+
+def consolidate_builder(builder, mixins):
+  builder_props = consolidate_mixins(builder, mixins) + builder.items()
   consolidated = duplicate_key_dict_builder(builder_props)
   return consolidated
 
@@ -101,31 +273,40 @@ def duplicate_key_dict_builder(lst):
 
 
 def write_builder(bk_name, builder):
-  builder_def = """luci.builder( name='%s',
+  builder_def = """v8_builder( bk_defaults['%s'], 
+    name='%s',
     bucket='%s',
     executable=%s,
     swarming_tags=%s,
     dimensions=%s,
-    service_account='%s',
-    execution_timeout=time.second * %s,
+    service_account=%s,
+    execution_timeout=%s,
     build_numbers=%s,
     properties=%s,
     caches=%s,
     priority=%s,
   )"""
   return builder_def % (
-      builder['name'][0],
       bk_name,
-      write_executable(builder['recipe']),
-      builder['swarming_tags'],
-      consolidate_dimensions(builder['dimensions']),
-      builder['service_account'][-1],
-      builder['execution_timeout_secs'][-1],
+      builder.get('name', [None])[0],
+      bk_name,
+      write_executable(builder.get('recipe', None)),
+      builder.get('swarming_tags'),
+      consolidate_dimensions(builder.get('dimensions', [])),
+      write_string_or_none(builder.get('service_account', [None])[-1]),
+      builder.get('execution_timeout_secs', [None])[-1],
       build_numbers_val(builder),
       write_properties(builder),
       write_caches(builder),
       builder.get('priority', [None])[-1],
     )
+
+
+def consolidate_defaults(defaults, mixins):
+  default_props = defaults.items() + consolidate_mixins(defaults.copy(), mixins)
+  consolidated = duplicate_key_dict_builder(default_props)
+  return consolidated
+
 
 def consolidate_dimensions(dims):
   dim_dict = dict()
@@ -137,12 +318,19 @@ def consolidate_dimensions(dims):
 
 
 def write_executable(recipe):
+  if not recipe:
+    return "{}"
   recipe = consolidate_recipe(recipe)
-  return "luci.recipe(name='%s',\n    cipd_package='%s',\n    cipd_version='%s')" % (
-      recipe['name'][-1],
-      recipe['cipd_package'][-1],
-      recipe['cipd_version'][-1],
+  return "{'name':%s, 'cipd_package':%s, 'cipd_version':%s,}" % (
+      write_string_or_none(recipe.get('name',[None])[-1]),
+      write_string_or_none(recipe.get('cipd_package',[None])[-1]),
+      write_string_or_none(recipe.get('cipd_version',[None])[-1]),
   )
+
+def write_string_or_none(val):
+  if not val:
+    return None
+  return "'%s'" % val
 
 def consolidate_recipe(recipe):
   as_list = []
@@ -158,7 +346,7 @@ def build_numbers_val(builder):
 
 def write_properties(builder):
   props = dict()
-  recipe = consolidate_recipe(builder['recipe'])
+  recipe = consolidate_recipe(builder.get('recipe',[]))
   if 'properties' in recipe:
     add_props(props, recipe['properties'])
   if 'properties_j' in recipe:
@@ -198,19 +386,34 @@ def write_caches(builder):
     caches = builder['caches']
     return "[\n      %s\n    ]" % (
       "\n".join([
-        "swarming.cache(path='%s', name='%s', wait_for_warm_cache=%s)" % (
+        """swarming.cache(
+          path='%s',
+          name='%s',
+          wait_for_warm_cache=%s,
+          )""" % (
           cache['path'][-1],
           cache['name'][-1],
           None,#cache.get('wait_for_warm_cache_secs', [None])[-1]
         ) for cache in caches
       ])
-    )    
-  return None 
+    )
+  return None
 
 
 def minor_text_adjustments(starlark):
   jsonprop_matcher = re.compile(r"': '([\[\{].*?[\]\}])'")
-  return re.sub(jsonprop_matcher, r"': \1", starlark)
+  starlark = re.sub(jsonprop_matcher, r"': \1", starlark)
+
+  spuriousparam_matcher = re.compile(r"\s*\S*=None,\n", re.MULTILINE or re.DOTALL)
+  starlark = re.sub(spuriousparam_matcher, "\n", starlark)
+
+  spuriousdicitem_matcher =  re.compile(r"'\S+?':None,", re.MULTILINE or re.DOTALL)
+  starlark = re.sub(spuriousdicitem_matcher, "", starlark)
+
+  spuriousemptydict_matcher =  re.compile(r"\s*\S*=\{\s*\},\n", re.MULTILINE or re.DOTALL)
+  starlark = re.sub(spuriousemptydict_matcher, "\n", starlark)
+  
+  return starlark
 
 def print_dict(d):
   pp = pprint.PrettyPrinter(indent=2, depth=4)
@@ -221,13 +424,13 @@ if __name__ == '__main__':
   cfg = read_proto_file(bucket_file)
   starlark = write_starlark(cfg)
   starlark = minor_text_adjustments(starlark)
- 
   with open('buckets.star', "w") as f:
-    f.write("load('//lib.star', 'waterfall_acls', 'tryserver_acls')\n")
+    f.write("load('//lib.star', 'waterfall_acls', 'tryserver_acls', 'v8_builder', 'v8_stable_builder', 'v8_try_ng_pair')\n")
+    f.write("bk_defaults = {}\n")
     f.write(starlark)
   import os
+  os.system('lucicfg fmt')
   os.system('lucicfg generate main.star')
   os.system('mkdir -p out')
   os.system('lucicfg semanticdiff --output-dir out main.star %s > out/diff.txt' % bucket_file)
   os.system('wc -l out/diff.txt')
-  
