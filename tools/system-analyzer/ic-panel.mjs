@@ -4,6 +4,7 @@
 
 import {Group} from './ic-model.mjs';
 import CustomIcProcessor from "./ic-processor.mjs";
+import {defineCustomElement, ElementHelper} from './helper.mjs';
 
 defineCustomElement('ic-panel', (templateText) =>
  class ICPanel extends HTMLElement {
@@ -82,7 +83,7 @@ defineCustomElement('ic-panel', (templateText) =>
     let select = this.groupKeySelect;
     let key = select.options[select.selectedIndex].text;
     let tableBody = this.tableBodySelect;
-    this.removeAllChildren(tableBody);
+    ElementHelper.removeAllChildren(tableBody);
     let groups = Group.groupBy(this.filteredEntries, key, true);
     this.display(groups, tableBody);
     //TODO(zcankara) do not send an event here, filtering will done outside
@@ -106,12 +107,6 @@ defineCustomElement('ic-panel', (templateText) =>
     a.href = unsafe;
     a.textContent = unsafe;
     return a;
-  }
-
-  removeAllChildren(node) {
-    while (node.firstChild) {
-      node.removeChild(node.firstChild);
-    }
   }
 
   td(tr, content, className) {
