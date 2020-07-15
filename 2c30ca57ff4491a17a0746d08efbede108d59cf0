@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3cb7eba_1c05fa71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110029
+      },
+      "writtenOn": "2020-07-15T23:58:57Z",
+      "side": 1,
+      "message": "Used by https://chromium-review.googlesource.com/c/chromium/src/+/2248414, and presumably this will also be required for a proper non-hacky implementation of async iterables in blink bindings.",
+      "revId": "2c30ca57ff4491a17a0746d08efbede108d59cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
