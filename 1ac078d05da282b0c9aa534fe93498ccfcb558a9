@@ -16,6 +16,23 @@
       "revId": "1ac078d05da282b0c9aa534fe93498ccfcb558a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0553a7ea_f52ba742",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-15T07:32:09Z",
+      "side": 1,
+      "message": "don\u0027t forget the Bug: ID in your CL description.",
+      "revId": "1ac078d05da282b0c9aa534fe93498ccfcb558a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
