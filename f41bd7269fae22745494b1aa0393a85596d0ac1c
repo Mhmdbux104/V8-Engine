@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0de66679_5638d9a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-07-15T16:26:05Z",
+      "side": 1,
+      "message": "You could add the CI builder in the same CL.",
+      "revId": "f41bd7269fae22745494b1aa0393a85596d0ac1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "286aeab8_d8236300",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-07-15T16:26:05Z",
+      "side": 1,
+      "message": "Several of the flags you added under this mixin exist under their own mixin. It might be more readable to list them here? E.g. dcheck_always_on.",
+      "range": {
+        "startLine": 449,
+        "startChar": 29,
+        "endLine": 449,
+        "endChar": 37
+      },
+      "revId": "f41bd7269fae22745494b1aa0393a85596d0ac1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9af7adb5_21643489",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-07-15T16:26:05Z",
+      "side": 1,
+      "message": "nit: no parentheses needed since there are outer ones. Please break the strings for readability e.g.:\n\u0027key\u0027: \u0027string string \u0027\n       \u0027string string\u0027",
+      "range": {
+        "startLine": 643,
+        "startChar": 17,
+        "endLine": 643,
+        "endChar": 18
+      },
+      "revId": "f41bd7269fae22745494b1aa0393a85596d0ac1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
