@@ -16,6 +16,57 @@
       "revId": "01b5749035ae4b3da9c991e1d9c7ab47f6eade56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5347d234_8fe20816",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-15T14:19:31Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "01b5749035ae4b3da9c991e1d9c7ab47f6eade56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ace5574_c2681199",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-15T14:19:31Z",
+      "side": 1,
+      "message": "Please update this comment (and add it above) to explain the check against int32 max.",
+      "revId": "01b5749035ae4b3da9c991e1d9c7ab47f6eade56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea84fd0e_da8baa27",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 1249,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-15T14:19:31Z",
+      "side": 1,
+      "message": "nit: s/everything/the snapshot size/?",
+      "revId": "01b5749035ae4b3da9c991e1d9c7ab47f6eade56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
