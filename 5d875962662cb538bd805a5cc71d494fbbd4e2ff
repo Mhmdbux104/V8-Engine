@@ -202,6 +202,24 @@
     },
     {
       "key": {
+        "uuid": "a31d2626_e150d57d",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-15T08:45:57Z",
+      "side": 1,
+      "message": "\u003e synchronized_get(int) calls synchronized_get(const Isolate*, int) and that\u0027s how it\u0027s done for many of the other setters, so I kept that.\n\nI see. I guess it\u0027s done to avoid recomputing the address each time.",
+      "parentUuid": "d7f336ff_e30df5e5",
+      "revId": "5d875962662cb538bd805a5cc71d494fbbd4e2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1fa26d32_5296c745",
         "filename": "test/cctest/test-concurrent-script-context-table.cc",
         "patchSetId": 1
