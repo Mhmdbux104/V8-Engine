@@ -249,10 +249,6 @@ declare_args() {
   # Enable V8 heap sandbox experimental feature.
   # Sets -DV8_HEAP_SANDBOX.
   v8_enable_heap_sandbox = ""
-
-  # Experimental support for native context independent code.
-  # https://crbug.com/v8/8888
-  v8_enable_nci_code = false
 }
 
 # Derived defaults.
@@ -600,9 +596,6 @@ config("features") {
   }
   if (v8_enable_wasm_gdb_remote_debugging) {
     defines += [ "V8_ENABLE_WASM_GDB_REMOTE_DEBUGGING" ]
-  }
-  if (v8_enable_nci_code) {
-    defines += [ "V8_ENABLE_NCI_CODE" ]
   }
   if (v8_fuzzilli) {
     defines += [ "V8_FUZZILLI" ]
