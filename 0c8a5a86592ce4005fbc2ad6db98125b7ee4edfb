@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "800c8ad6_c15c83a4",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-07-15T08:21:51Z",
+      "side": 1,
+      "message": "Hi, \n\nThis change caused another test failed on mipsel simulator. Because now the default sim_stack_size of mipsel is 2MB rather than 1MB, the `mjsunit/regress/regress-896326.js` won\u0027t throw the expected RangeError exception.\n\nIt seems all other 32-bit simulator\u0027s sim_stack_sizes are both 1MB, and can\u0027t be changed by flag. So what do you think about the following solutions?\n\n1. Revert the change to mipsel simulator, and temporarily skip the `skip-stack-guard-page` test. I will try to find out why mips simulator needs larger stack.\n2. Set sim_stack_size to 1MB by flag on mipsel simulator when comes to `mjsunit/regress/regress-896326.js` test.\n3. Use a ifdef here to separate MIPS and other 64-bit simulator, and set mipsel simulator\u0027s default sim-stack-size to 1MB.\n4. Any other suggestions.\n\nThanks!",
+      "revId": "0c8a5a86592ce4005fbc2ad6db98125b7ee4edfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
