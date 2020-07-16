@@ -83,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "521b65c8_c41529aa",
+        "filename": "src/heap/cppgc/marking-verifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-16T12:02:28Z",
+      "side": 1,
+      "message": "To extend on Anton\u0027s reply:\nThere could be residual pointers left on the stack.\nIf we know there should not be pointers on the stack during marking, then these objects could be reclaimed. The verifier would then crash on these residual pointers",
+      "parentUuid": "04b91e4f_11994116",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 71
+      },
+      "revId": "ea22972423ec58d1088dc11b291bab7e3df0c6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5dd5c309_874bd54e",
         "filename": "test/unittests/heap/cppgc/marking-verifier-unittest.cc",
         "patchSetId": 2
@@ -106,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "0228129c_5e1ef5e0",
+        "filename": "test/unittests/heap/cppgc/marking-verifier-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-16T12:02:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dd5c309_874bd54e",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "ea22972423ec58d1088dc11b291bab7e3df0c6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a859951e_ff5a2728",
         "filename": "test/unittests/heap/cppgc/marking-verifier-unittest.cc",
         "patchSetId": 2
@@ -126,6 +174,30 @@
       "revId": "ea22972423ec58d1088dc11b291bab7e3df0c6eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eadae480_9070ab76",
+        "filename": "test/unittests/heap/cppgc/marking-verifier-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-16T12:02:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a859951e_ff5a2728",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 13
+      },
+      "revId": "ea22972423ec58d1088dc11b291bab7e3df0c6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
