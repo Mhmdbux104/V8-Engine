@@ -87,6 +87,30 @@
       "revId": "1107d54868e111da064526112111ab5394d36bbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "420f007a_9cc8539e",
+        "filename": "src/wasm/function-body-decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-07-16T20:31:30Z",
+      "side": 1,
+      "message": "I had a go at this, I don\u0027t think it will be as easy as I thought. In particular `LoadType` https://source.chromium.org/chromium/chromium/src/+/master:v8/src/wasm/value-type.h;l\u003d452-467;drc\u003d8b9c2ac3c693066183ff6f9b41ed5c07ad968d63\n\nis tied very closely to https://source.chromium.org/chromium/chromium/src/+/master:v8/src/codegen/machine-type.h;l\u003d61;drc\u003d60f38070d708038eadbd716bb5ab01f81e8591b9\n\nWe will have to create some sort of MachineType::Uint32ToS128, which will require a new machine semantic. It\u0027s probably cleaner to stick with this patch, using LoadTransform. It will be a slightly less invasive change too, since load transform is Wasm SIMD only, where as touch MachineTypes will affect JS.\n\nBill, let me know if this is okay?",
+      "parentUuid": "78ef2679_077e8d9b",
+      "range": {
+        "startLine": 37,
+        "startChar": 54,
+        "endLine": 37,
+        "endChar": 61
+      },
+      "revId": "1107d54868e111da064526112111ab5394d36bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
