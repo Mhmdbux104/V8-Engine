@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3ee4350_1403ca43",
+        "filename": "tools/system-analyzer/helper.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-16T07:57:10Z",
+      "side": 1,
+      "message": "Use let instead of var.",
+      "revId": "ab1932b9809fa395f1bffeb3bc9cfd69e427c8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "946d4e56_8e58d1a8",
+        "filename": "tools/system-analyzer/helper.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-16T07:57:10Z",
+      "side": 1,
+      "message": "I would make the instance methods use the global methods.\n\nFor example: don\u0027t duplicate the code for \"div\" for instance, but rather write it:\n\n\n  class V8CustomElement ... {\n    ...\n    div(textOrNode) { return div(textOrNode); }; \n    ...\n  }\n\nOr generally stick to having the small DOM helpers as separate functinos.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 4
+      },
+      "revId": "ab1932b9809fa395f1bffeb3bc9cfd69e427c8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "020d95cd_e2ffc4e9",
+        "filename": "tools/system-analyzer/helper.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-16T07:57:10Z",
+      "side": 1,
+      "message": "don\u0027t duplicate code",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 27
+      },
+      "revId": "ab1932b9809fa395f1bffeb3bc9cfd69e427c8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efef80f9_feb99f69",
+        "filename": "tools/system-analyzer/log-file-reader.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-16T07:57:10Z",
+      "side": 1,
+      "message": "this can go away if you inherit from V8CustomElement.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 3
+      },
+      "revId": "ab1932b9809fa395f1bffeb3bc9cfd69e427c8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c1a421e_1d17ae24",
+        "filename": "tools/system-analyzer/map-panel.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-16T07:57:10Z",
+      "side": 1,
+      "message": "this should go away by inheriting from V8CustomElement",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 3
+      },
+      "revId": "ab1932b9809fa395f1bffeb3bc9cfd69e427c8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7918058e_1a61396f",
+        "filename": "tools/system-analyzer/stats-panel.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-16T07:57:10Z",
+      "side": 1,
+      "message": "Let\u0027s use V8CustomElement in all panels",
+      "revId": "ab1932b9809fa395f1bffeb3bc9cfd69e427c8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c674379_a3153abc",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-16T07:57:10Z",
+      "side": 1,
+      "message": "this can go away if you inherit from V8CustomElement.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 3
+      },
+      "revId": "ab1932b9809fa395f1bffeb3bc9cfd69e427c8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
