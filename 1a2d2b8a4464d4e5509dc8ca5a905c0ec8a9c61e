@@ -33,6 +33,24 @@
       "revId": "1a2d2b8a4464d4e5509dc8ca5a905c0ec8a9c61e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d1756e1_85ff1424",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-16T08:28:13Z",
+      "side": 1,
+      "message": "If you find a nice way of abstracting away the common part then I\u0027m all for it. Thanks!",
+      "parentUuid": "4b07cd12_92a8c2b7",
+      "revId": "1a2d2b8a4464d4e5509dc8ca5a905c0ec8a9c61e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
