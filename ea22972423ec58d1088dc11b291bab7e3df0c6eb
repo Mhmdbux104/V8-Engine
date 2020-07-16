@@ -19,6 +19,46 @@
     },
     {
       "key": {
+        "uuid": "449a02d0_2cb08a0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-16T10:55:44Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "ea22972423ec58d1088dc11b291bab7e3df0c6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df25eea3_142b41c5",
+        "filename": "src/heap/cppgc/marking-verifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-16T10:55:44Z",
+      "side": 1,
+      "message": "Would it make sense to skip this check to catch bugs where an incorrect stack_state is passed in and there are actually pointers on the stack?",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 71
+      },
+      "revId": "ea22972423ec58d1088dc11b291bab7e3df0c6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5dd5c309_874bd54e",
         "filename": "test/unittests/heap/cppgc/marking-verifier-unittest.cc",
         "patchSetId": 2
