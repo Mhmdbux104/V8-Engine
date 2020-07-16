@@ -365,6 +365,30 @@
     },
     {
       "key": {
+        "uuid": "d7ef2770_c4064f4b",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 9152,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-16T12:16:32Z",
+      "side": 1,
+      "message": "Great! Just one concern regarding the thread-safe recorder: binary size will be unnecessarily increase as we need forwarding implementations to the main thread recorder for all the UMA metrics which are a lot and they are usually not bundled in events. Instead, we could have a DelayToMainThread() for the UKM-like events only. This way the costs also become clear. This would then also be overwriteable by the implementer to directly call AddToMainThread if their implementation is already thread-safe (e.g. they are not caring about URL-keying) without having to provide both a main thread and a thread-safe recorder.",
+      "parentUuid": "0f607b7b_bd2a6a1c",
+      "range": {
+        "startLine": 9152,
+        "startChar": 48,
+        "endLine": 9152,
+        "endChar": 68
+      },
+      "revId": "9f0dd98e4caf197e10628c696785616e23fd4bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acf9185a_58578de6",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 8
