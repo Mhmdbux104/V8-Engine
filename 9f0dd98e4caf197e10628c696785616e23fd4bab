@@ -413,6 +413,30 @@
     },
     {
       "key": {
+        "uuid": "96c6c0a0_d2b975af",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 9152,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-16T12:54:14Z",
+      "side": 1,
+      "message": "I\u0027m not sure I entirely follow. By \"implementer\" do you mean the embedder (implementing the platform)? In this case there wouldn\u0027t be a thread-safe recorder in the platform so the embedder wouldn\u0027t have to provide both, they only implement the AddThreadSafeEvent and AddMainThreadEvent implementations, and have to be aware that AddThreadSafeEvent might not be called from the main thread.\n\nRegarding the internal thread-safe recorder (for posting MainThread events from a background thread) - I don\u0027t think this should implement any forwarding implementations for the AddThreadSafeEvent functions (i.e., all the UMA ones) - it could just be a new class (it doesn\u0027t need to subclass Recorder, which would have the added benefit of making the potential cost clear) that only defines implementations of the V8_MAIN_THREAD_METRICS_EVENTS, and posts tasks to the main thread to implement those to the underlying recorder.  If a user of a MainThread event wants to do something more optimial for their situation, they can write their own approach and use that instead of this internal thread-safe recorder.\n\nEither way, I\u0027m not super worried about binary size for forwarding functions since they often get identical code-folded away in release builds anyway.",
+      "parentUuid": "d7ef2770_c4064f4b",
+      "range": {
+        "startLine": 9152,
+        "startChar": 48,
+        "endLine": 9152,
+        "endChar": 68
+      },
+      "revId": "9f0dd98e4caf197e10628c696785616e23fd4bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acf9185a_58578de6",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 8
