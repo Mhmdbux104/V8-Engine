@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64a37236_316aaff1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-16T08:25:41Z",
+      "side": 1,
+      "message": "LGTM with comment",
+      "revId": "024bb34952d544037650c2d382e033a1f15d906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a4ea9e3_aa493458",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-16T08:25:41Z",
+      "side": 1,
+      "message": "DEFINE_IMPLICATION work fine if they are not in order?\n\nBelow we have \"DEFINE_IMPLICATION(stress_concurrent_allocation, concurrent_allocation)\"\nThen, if stress_concurrent_allocation is true, will we get stress_concurrent_allocation as true?",
+      "range": {
+        "startLine": 957,
+        "startChar": 0,
+        "endLine": 957,
+        "endChar": 52
+      },
+      "revId": "024bb34952d544037650c2d382e033a1f15d906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
