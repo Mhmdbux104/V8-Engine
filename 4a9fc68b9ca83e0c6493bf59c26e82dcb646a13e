@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "478b9e4a_5a47b19b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-16T09:24:02Z",
+      "side": 1,
+      "message": "Agreed. For now we should just make it work. But long-term we should report this as an error, since we would otherwise return wrong results without a chance for the frontend to notice that.",
+      "parentUuid": "86aac09b_1939f46c",
+      "revId": "4a9fc68b9ca83e0c6493bf59c26e82dcb646a13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe451f5a_84818ac6",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 8
