@@ -39,6 +39,30 @@
       "revId": "4a9fc68b9ca83e0c6493bf59c26e82dcb646a13e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "850ccae5_f060e52f",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-07-16T08:49:50Z",
+      "side": 1,
+      "message": "I just chose an arbitrary large number, that is still much lower than the number of possible breakpoints given the message length (\u003e2 million). I can put it much lower than that. From what I\u0027ve seen, the C++ code line in the OpenCV example usually corresponds to 35 breakpoints. 1000 maybe, or even lower than that?",
+      "parentUuid": "fe451f5a_84818ac6",
+      "range": {
+        "startLine": 67,
+        "startChar": 41,
+        "endLine": 67,
+        "endChar": 56
+      },
+      "revId": "4a9fc68b9ca83e0c6493bf59c26e82dcb646a13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
