@@ -16,6 +16,74 @@
       "revId": "a1cf6ca68529ec237d4d23a16ec3a15bf72d346b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3398bf4f_fbfe228b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-16T09:14:35Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "a1cf6ca68529ec237d4d23a16ec3a15bf72d346b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14ecc0a9_e471a26f",
+        "filename": "tools/torque/format-torque.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-16T09:14:35Z",
+      "side": 1,
+      "message": ":p",
+      "revId": "a1cf6ca68529ec237d4d23a16ec3a15bf72d346b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebcc6a01_cd04c6c6",
+        "filename": "tools/torque/format-torque.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-16T09:14:35Z",
+      "side": 1,
+      "message": "Only alpha? What about numerics, underscores, etc? To disambiguate from numbers you could have a name pattern, essentially \u0027[A-Za-z]\\w*\u0027.",
+      "revId": "a1cf6ca68529ec237d4d23a16ec3a15bf72d346b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7cab990_df913785",
+        "filename": "tools/torque/format-torque.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-16T09:14:35Z",
+      "side": 1,
+      "message": "I suppose these transformations are not overlapping, but otherwise the reverse order of preprocess would make sense.",
+      "revId": "a1cf6ca68529ec237d4d23a16ec3a15bf72d346b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
