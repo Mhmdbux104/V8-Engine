@@ -110,6 +110,30 @@
     },
     {
       "key": {
+        "uuid": "f6954fb1_7bb6077f",
+        "filename": "src/compiler/access-info.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-16T11:56:16Z",
+      "side": 1,
+      "message": "Yes, good idea. I will wait for comments from Georg too before I do this. Maybe we may end up doing this differently.",
+      "parentUuid": "04299927_ace2b613",
+      "range": {
+        "startLine": 169,
+        "startChar": 2,
+        "endLine": 169,
+        "endChar": 12
+      },
+      "revId": "f3e1882e786977c0940c02fdff4d9cd15e2a2ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb4ad9b2_0a142dcf",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 15
@@ -156,6 +180,54 @@
     },
     {
       "key": {
+        "uuid": "b19746ac_aa5a3d75",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4700,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-16T11:56:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec2d21c6_52840ee7",
+      "range": {
+        "startLine": 4700,
+        "startChar": 50,
+        "endLine": 4700,
+        "endChar": 71
+      },
+      "revId": "f3e1882e786977c0940c02fdff4d9cd15e2a2ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f33540a7_d47a0c65",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4700,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-16T11:56:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb4ad9b2_0a142dcf",
+      "range": {
+        "startLine": 4700,
+        "startChar": 45,
+        "endLine": 4700,
+        "endChar": 48
+      },
+      "revId": "f3e1882e786977c0940c02fdff4d9cd15e2a2ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9483b456_a20e4998",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 15
@@ -170,6 +242,24 @@
       "revId": "f3e1882e786977c0940c02fdff4d9cd15e2a2ef6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f323a5b_acd70fb2",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4703,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-16T11:56:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9483b456_a20e4998",
+      "revId": "f3e1882e786977c0940c02fdff4d9cd15e2a2ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
