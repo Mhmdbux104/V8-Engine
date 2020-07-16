@@ -107,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "339028f6_90f3fb52",
+        "filename": "src/heap/cppgc/marking-verifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-16T12:14:10Z",
+      "side": 1,
+      "message": "Thanks, nevermind then.",
+      "parentUuid": "521b65c8_c41529aa",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 71
+      },
+      "revId": "ea22972423ec58d1088dc11b291bab7e3df0c6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5dd5c309_874bd54e",
         "filename": "test/unittests/heap/cppgc/marking-verifier-unittest.cc",
         "patchSetId": 2
