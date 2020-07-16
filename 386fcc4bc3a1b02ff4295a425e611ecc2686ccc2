@@ -33,6 +33,23 @@
       "revId": "386fcc4bc3a1b02ff4295a425e611ecc2686ccc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffd24400_e3dc917c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-16T09:12:18Z",
+      "side": 1,
+      "message": "Good idea! Please also adjust GCTracer::PrintNVP().\n\nIs the intention to show the time in UMA or only locally? In the former case we need to add a new histogram and sample value after the safepoint.\n",
+      "revId": "386fcc4bc3a1b02ff4295a425e611ecc2686ccc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
