@@ -16,6 +16,91 @@
       "revId": "1b9e513363b6535cf5a40bcdc9969886c5acd2e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbfabd84_f35ae0cc",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-16T15:29:31Z",
+      "side": 1,
+      "message": "Optional: Maybe these trace functions could be static functions in a class, just to group them together?",
+      "revId": "1b9e513363b6535cf5a40bcdc9969886c5acd2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86ed45e2_dfe407e0",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-16T15:29:31Z",
+      "side": 1,
+      "message": "This is not really going to be true for TurboProp - we want to insert TurboProp code into the cache if it doesn\u0027t already have TurboFan code (which it never should). Can we make this more of a CompilationTargetShouldBeInsertedIntoCache which only returns false for NCI code if FLAG_turbo_nci_as_highest_tier is false?",
+      "revId": "1b9e513363b6535cf5a40bcdc9969886c5acd2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b179516_d3e43555",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-16T15:29:31Z",
+      "side": 1,
+      "message": "Can we drop the reoptimizing logic for now and just add that when the tier up logic is implemented so we know what it looks like together?",
+      "revId": "1b9e513363b6535cf5a40bcdc9969886c5acd2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ba091c3_ec974b54",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-16T15:29:31Z",
+      "side": 1,
+      "message": "Can we avoid triggering this function in the first place and have this be a DCHECK instead?",
+      "revId": "1b9e513363b6535cf5a40bcdc9969886c5acd2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d294f35b_d1681a4e",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-16T15:29:31Z",
+      "side": 1,
+      "message": "I\u0027m not super keen on having this logic for starting multiple optimized compilations at once live in this compiler.cc file since it\u0027s currently experimental and we will likely use a different mechanism when NCI matures (e.g., scheduling NCI tierup at some point which may not be exactly the same point as when TF tiers up). I\u0027d prefer if we augmented CompileOptimized to accept an additional CompilationTarget enum, and calling it twice when the NCI flag is enabled.  I realize this means we can\u0027t use this approach for --always-opt, but I don\u0027t actually think we should be adding this multi-tierup to --always-opt anyway since that\u0027s a test flag and to test NCI code we should really use \"--turbo-nci-as-highest-tier --always-opt\".",
+      "revId": "1b9e513363b6535cf5a40bcdc9969886c5acd2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
