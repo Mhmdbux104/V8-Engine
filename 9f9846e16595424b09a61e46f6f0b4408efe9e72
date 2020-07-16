@@ -16,6 +16,57 @@
       "revId": "9f9846e16595424b09a61e46f6f0b4408efe9e72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97778b46_f9129326",
+        "filename": "tools/system-analyzer/helper.mjs",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-16T13:00:55Z",
+      "side": 1,
+      "message": "Is this working now?",
+      "revId": "9f9846e16595424b09a61e46f6f0b4408efe9e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a474e7e_69ec027f",
+        "filename": "tools/system-analyzer/helper.mjs",
+        "patchSetId": 14
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-16T13:00:55Z",
+      "side": 1,
+      "message": "unnecessary braces",
+      "revId": "9f9846e16595424b09a61e46f6f0b4408efe9e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a5d230d_5ef7b567",
+        "filename": "tools/system-analyzer/helper.mjs",
+        "patchSetId": 14
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-16T13:00:55Z",
+      "side": 1,
+      "message": "unnecessary braces.",
+      "revId": "9f9846e16595424b09a61e46f6f0b4408efe9e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
