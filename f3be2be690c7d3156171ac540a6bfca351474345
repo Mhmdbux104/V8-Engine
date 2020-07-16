@@ -16,6 +16,57 @@
       "revId": "f3be2be690c7d3156171ac540a6bfca351474345",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "352d1487_e647d0f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-07-16T17:15:55Z",
+      "side": 1,
+      "message": "I think even with the root cause fix landed it\u0027d be good to have these release asserts in place as extra insurance.",
+      "revId": "f3be2be690c7d3156171ac540a6bfca351474345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "679dc3ca_352a2d5a",
+        "filename": "src/builtins/promise-all-element-closure.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-07-16T17:15:55Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "f3be2be690c7d3156171ac540a6bfca351474345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6fdc9a0_690e6e02",
+        "filename": "src/builtins/promise-all.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-07-16T17:15:55Z",
+      "side": 1,
+      "message": "Nit: since Marja taught me about check(): seems simpler to have check(remainingElementsCount !\u003d 0)",
+      "revId": "f3be2be690c7d3156171ac540a6bfca351474345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
