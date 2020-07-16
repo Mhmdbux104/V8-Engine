@@ -16,6 +16,29 @@
       "revId": "4a9fc68b9ca83e0c6493bf59c26e82dcb646a13e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe451f5a_84818ac6",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-07-16T08:35:37Z",
+      "side": 1,
+      "message": "Why is this number chosen? 1 million sounds still a lot more than useful.",
+      "range": {
+        "startLine": 67,
+        "startChar": 41,
+        "endLine": 67,
+        "endChar": 56
+      },
+      "revId": "4a9fc68b9ca83e0c6493bf59c26e82dcb646a13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
