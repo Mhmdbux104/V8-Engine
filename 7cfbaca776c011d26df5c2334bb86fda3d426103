@@ -33,6 +33,24 @@
       "revId": "7cfbaca776c011d26df5c2334bb86fda3d426103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bac0ec87_2d148961",
+        "filename": "tools/system-analyzer/ic-panel-template.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-16T15:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2b0be8c_f7d1dd05",
+      "revId": "7cfbaca776c011d26df5c2334bb86fda3d426103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
