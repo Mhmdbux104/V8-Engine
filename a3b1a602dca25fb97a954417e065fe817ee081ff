@@ -16,6 +16,125 @@
       "revId": "a3b1a602dca25fb97a954417e065fe817ee081ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79a9bd40_ba0335a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-16T10:40:32Z",
+      "side": 1,
+      "message": "Thanks Jakob! Thanks for cleaning up tracing. I have some minor comments otherwise lgtm.\nI am not an owner on compiler/ though.",
+      "revId": "a3b1a602dca25fb97a954417e065fe817ee081ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db3b973c_5e44eaed",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-16T10:40:32Z",
+      "side": 1,
+      "message": "Thanks for refactoring this! How about adding this if inside TracePrepareJob too? I guess compiler should be smart enough to inline these?",
+      "revId": "a3b1a602dca25fb97a954417e065fe817ee081ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5abcf02d_5e37e370",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-16T10:40:32Z",
+      "side": 1,
+      "message": "For tiering up from NCI to TF couldn\u0027t we use another compilation target. If we did that, maybe IsNativeContextIndependent can return false for the NCI-\u003eTF compilation target and we may not need this check here?",
+      "revId": "a3b1a602dca25fb97a954417e065fe817ee081ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "147420e7_b93ca6b5",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-16T10:40:32Z",
+      "side": 1,
+      "message": "Just for my understanding. Do we age NCI code currently? Or the comment for future when we actually start aging the code?",
+      "revId": "a3b1a602dca25fb97a954417e065fe817ee081ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd7f2609_45d3d33e",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-16T10:40:32Z",
+      "side": 1,
+      "message": "Should we do something special for NCI code here? I guess it isn\u0027t possible that we have optimized code in feedback vector but we haven\u0027t generated NCI code right? If that\u0027s the case may be a DCHECK that the compilation target isn\u0027t NCI inside this if?",
+      "revId": "a3b1a602dca25fb97a954417e065fe817ee081ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97ff63fe_e6f9a17f",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1857,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-16T10:40:32Z",
+      "side": 1,
+      "message": "maybe update this comment?",
+      "revId": "a3b1a602dca25fb97a954417e065fe817ee081ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3926994d_1fc6c2ef",
+        "filename": "src/compiler/pipeline.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-16T10:40:32Z",
+      "side": 1,
+      "message": "Maybe in future we could also pass CompilationTarget here right? That way we could customize based on whether it is NCI, NCI-\u003eTF, TP, TP-\u003eTF or Ignition-\u003eTF. For this cl, I am happy as is. This was more for my understanding.",
+      "revId": "a3b1a602dca25fb97a954417e065fe817ee081ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
