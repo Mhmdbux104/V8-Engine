@@ -82,6 +82,30 @@
     },
     {
       "key": {
+        "uuid": "ee6649b8_675de665",
+        "filename": "src/builtins/promise-all-element-closure.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-16T10:24:51Z",
+      "side": 1,
+      "message": "huh weird, i thought i saw a typo, nvm \u003d)",
+      "parentUuid": "d0a5e55f_5688f930",
+      "range": {
+        "startLine": 128,
+        "startChar": 32,
+        "endLine": 128,
+        "endChar": 39
+      },
+      "revId": "f21d58ab92b4c217f479660d7c2520a22c16c859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8df0abb3_a0f155c8",
         "filename": "src/builtins/promise-all-element-closure.tq",
         "patchSetId": 1
@@ -96,6 +120,24 @@
       "revId": "f21d58ab92b4c217f479660d7c2520a22c16c859",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "655bed39_a2083b2f",
+        "filename": "src/builtins/promise-all-element-closure.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-16T10:24:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8df0abb3_a0f155c8",
+      "revId": "f21d58ab92b4c217f479660d7c2520a22c16c859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
