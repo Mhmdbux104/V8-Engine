@@ -33,6 +33,24 @@
       "revId": "c0a73300f2e5d3bdf2599aa3c938cea4c663445e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c449f4e5_b760480e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-16T15:07:55Z",
+      "side": 1,
+      "message": "Right, let\u0027s go incrementally.\nA separate CL to move the timeline code out of the Map view into the timeline View would be good. Then we can go on from there.",
+      "parentUuid": "edf6b8ed_d49047c6",
+      "revId": "c0a73300f2e5d3bdf2599aa3c938cea4c663445e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
