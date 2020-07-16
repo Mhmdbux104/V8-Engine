@@ -1043,6 +1043,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // Use --trace-deopt to enable.
   void RecordDeoptReason(DeoptimizeReason reason, SourcePosition position,
                          int id);
+  void RecordDeoptReason(DeoptimizeReason reason);
 
   // Record the emission of a constant pool.
   //
