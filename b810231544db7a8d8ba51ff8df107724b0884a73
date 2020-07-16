@@ -16,6 +16,161 @@
       "revId": "b810231544db7a8d8ba51ff8df107724b0884a73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1efdc141_e903f492",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-16T15:04:40Z",
+      "side": 1,
+      "message": "Thanks!\nFYI I am not an expert in ScriptContextTables, but the approach and test LGTM with some comments.\n",
+      "revId": "b810231544db7a8d8ba51ff8df107724b0884a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c8ea472_79692b9d",
+        "filename": "src/objects/contexts-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-16T15:04:40Z",
+      "side": 1,
+      "message": "Not for this CL, but if we end up doing a bunch of synchronized_xxx we might want to do a macro like we have above.",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 52
+      },
+      "revId": "b810231544db7a8d8ba51ff8df107724b0884a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42f5ce96_8f6dc5f6",
+        "filename": "test/cctest/test-concurrent-script-context-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-16T15:04:40Z",
+      "side": 1,
+      "message": "Nit: can this brace go above as \"{}\"?",
+      "range": {
+        "startLine": 80,
+        "startChar": 6,
+        "endLine": 80,
+        "endChar": 7
+      },
+      "revId": "b810231544db7a8d8ba51ff8df107724b0884a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6acf66c_8d504b41",
+        "filename": "test/cctest/test-concurrent-script-context-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-16T15:04:40Z",
+      "side": 1,
+      "message": "Is this cast needed?",
+      "range": {
+        "startLine": 127,
+        "startChar": 6,
+        "endLine": 127,
+        "endChar": 38
+      },
+      "revId": "b810231544db7a8d8ba51ff8df107724b0884a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a8ff2d2_939bbd95",
+        "filename": "test/cctest/test-concurrent-script-context-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-16T15:04:40Z",
+      "side": 1,
+      "message": "Intended change?",
+      "range": {
+        "startLine": 139,
+        "startChar": 22,
+        "endLine": 139,
+        "endChar": 25
+      },
+      "revId": "b810231544db7a8d8ba51ff8df107724b0884a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e704bcdc_d8136b47",
+        "filename": "test/cctest/test-concurrent-script-context-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-16T15:04:40Z",
+      "side": 1,
+      "message": "Same as above: Is this cast needed?",
+      "range": {
+        "startLine": 176,
+        "startChar": 6,
+        "endLine": 176,
+        "endChar": 33
+      },
+      "revId": "b810231544db7a8d8ba51ff8df107724b0884a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d3944d1_9890a660",
+        "filename": "test/cctest/test-concurrent-script-context-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-16T15:04:40Z",
+      "side": 1,
+      "message": "Is this line needed?",
+      "range": {
+        "startLine": 198,
+        "startChar": 2,
+        "endLine": 198,
+        "endChar": 72
+      },
+      "revId": "b810231544db7a8d8ba51ff8df107724b0884a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
