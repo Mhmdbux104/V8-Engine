@@ -51,6 +51,41 @@
       "revId": "1a2d2b8a4464d4e5509dc8ca5a905c0ec8a9c61e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49836613_e97f84dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-16T12:11:12Z",
+      "side": 1,
+      "message": "Thanks! I will give it a go in a follow up cl. From a very quick look it seems like possible.",
+      "parentUuid": "5d1756e1_85ff1424",
+      "revId": "1a2d2b8a4464d4e5509dc8ca5a905c0ec8a9c61e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99925384_6025c0b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-16T12:11:12Z",
+      "side": 1,
+      "message": "Thanks! I will land this for now and try to merge common paths for Mapped and Unmapped arguments in a followup cl. ",
+      "revId": "1a2d2b8a4464d4e5509dc8ca5a905c0ec8a9c61e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
