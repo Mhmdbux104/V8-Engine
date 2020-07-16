@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "241a4b5c_1649e963",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-16T11:03:33Z",
+      "side": 1,
+      "message": "Thanks Mythri, quick answers while I\u0027m working on the next PS.",
+      "revId": "a3b1a602dca25fb97a954417e065fe817ee081ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db3b973c_5e44eaed",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 3
@@ -70,6 +87,24 @@
     },
     {
       "key": {
+        "uuid": "98b720c4_1ab839c3",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-16T11:03:33Z",
+      "side": 1,
+      "message": "Yes that sounds right.. Tiering up should only create a single task with target \u003d TF.\n\nkReoptimizing is basically a note-to-self to verify (and perhaps change) these spots once I implement that. Working on that now. I\u0027ll remove it in the upcoming CL.",
+      "parentUuid": "5abcf02d_5e37e370",
+      "revId": "a3b1a602dca25fb97a954417e065fe817ee081ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "147420e7_b93ca6b5",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 3
@@ -87,6 +122,24 @@
     },
     {
       "key": {
+        "uuid": "94a67a03_f16fc13d",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-16T11:03:33Z",
+      "side": 1,
+      "message": "We age the isolate cache, see https://docs.google.com/presentation/d/1XThL-ap1GdrKUb0lqkLPhnjqo1muoXbCqgRl99gbPtk/edit#slide\u003did.g817a2e2da6_0_24.",
+      "parentUuid": "147420e7_b93ca6b5",
+      "revId": "a3b1a602dca25fb97a954417e065fe817ee081ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd7f2609_45d3d33e",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 3
@@ -98,6 +151,24 @@
       "writtenOn": "2020-07-16T10:40:32Z",
       "side": 1,
       "message": "Should we do something special for NCI code here? I guess it isn\u0027t possible that we have optimized code in feedback vector but we haven\u0027t generated NCI code right? If that\u0027s the case may be a DCHECK that the compilation target isn\u0027t NCI inside this if?",
+      "revId": "a3b1a602dca25fb97a954417e065fe817ee081ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fec9892_19885a48",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-16T11:03:33Z",
+      "side": 1,
+      "message": "Hm.. right this part isn\u0027t relevant for NCI code, and in fact cache handling seems a bit misplaced inside a \u0027CreateAndStartJob\u0027 function. I\u0027ll think about this.",
+      "parentUuid": "dd7f2609_45d3d33e",
       "revId": "a3b1a602dca25fb97a954417e065fe817ee081ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -135,6 +206,24 @@
       "revId": "a3b1a602dca25fb97a954417e065fe817ee081ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b937e0a_6bd3a4f4",
+        "filename": "src/compiler/pipeline.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-16T11:03:33Z",
+      "side": 1,
+      "message": "Yes for sure. IMO we should refactor soonish and thread CompilationTarget through the entire pipeline. This would replace the boolean native_context_independent vars, as well as the raw FLAG_turboprop checks.",
+      "parentUuid": "3926994d_1fc6c2ef",
+      "revId": "a3b1a602dca25fb97a954417e065fe817ee081ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
