@@ -16,6 +16,23 @@
       "revId": "a955638ec71b1799561709997253590b95d2589c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96fc7d2d_adac2d1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-16T08:29:12Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "a955638ec71b1799561709997253590b95d2589c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
