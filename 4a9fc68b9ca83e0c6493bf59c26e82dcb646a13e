@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "9b05b139_4394e269",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-07-16T09:06:06Z",
+      "side": 1,
+      "message": "What would the frontend do in that case to recover? I thought with capping, frontend does not need to change behavior.",
+      "parentUuid": "e329e7ff_3d0f0135",
+      "revId": "4a9fc68b9ca83e0c6493bf59c26e82dcb646a13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe451f5a_84818ac6",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 8
@@ -71,6 +89,30 @@
       "side": 1,
       "message": "I just chose an arbitrary large number, that is still much lower than the number of possible breakpoints given the message length (\u003e2 million). I can put it much lower than that. From what I\u0027ve seen, the C++ code line in the OpenCV example usually corresponds to 35 breakpoints. 1000 maybe, or even lower than that?",
       "parentUuid": "fe451f5a_84818ac6",
+      "range": {
+        "startLine": 67,
+        "startChar": 41,
+        "endLine": 67,
+        "endChar": 56
+      },
+      "revId": "4a9fc68b9ca83e0c6493bf59c26e82dcb646a13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60571431_23d198c9",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-07-16T09:06:06Z",
+      "side": 1,
+      "message": "Let\u0027s go with 1000.",
+      "parentUuid": "850ccae5_f060e52f",
       "range": {
         "startLine": 67,
         "startChar": 41,
