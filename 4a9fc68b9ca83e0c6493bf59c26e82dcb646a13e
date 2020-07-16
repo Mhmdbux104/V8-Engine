@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "86aac09b_1939f46c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-07-16T09:12:28Z",
+      "side": 1,
+      "message": "We actually need to make changes in the front-end, as we\u0027re currently having a mismatch between what we think we ask for, and what we actually ask for, at least for wasm. I\u0027ve added more info in comment 6 here: crbug.com/1105172 \n\nI see your point Clemens. I\u0027d suggest to have the cap in the first place, and add a todo in this case, so that we can remove the cap and replace it with an error as soon as we\u0027ve fixed the issue on our side. This way, the users do not face situations where it would not be possible to set any breakpoint. WDYT?",
+      "parentUuid": "9b05b139_4394e269",
+      "revId": "4a9fc68b9ca83e0c6493bf59c26e82dcb646a13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe451f5a_84818ac6",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 8
