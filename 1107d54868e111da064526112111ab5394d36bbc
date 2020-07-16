@@ -63,6 +63,30 @@
       "revId": "1107d54868e111da064526112111ab5394d36bbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78ef2679_077e8d9b",
+        "filename": "src/wasm/function-body-decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-07-16T17:10:59Z",
+      "side": 1,
+      "message": "sgtm!",
+      "parentUuid": "7c488c99_6f547414",
+      "range": {
+        "startLine": 37,
+        "startChar": 54,
+        "endLine": 37,
+        "endChar": 61
+      },
+      "revId": "1107d54868e111da064526112111ab5394d36bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
