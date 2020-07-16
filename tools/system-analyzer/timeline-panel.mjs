@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import "./timeline-track.mjs";
+
 defineCustomElement('timeline-panel', (templateText) =>
  class TimelinePanel extends HTMLElement {
   constructor() {
@@ -11,7 +13,6 @@ defineCustomElement('timeline-panel', (templateText) =>
     this.timelineOverview.addEventListener(
         'mousemove', e => this.handleTimelineIndicatorMove(e));
   }
-
 
   $(id) {
     return this.shadowRoot.querySelector(id);
@@ -29,18 +30,9 @@ defineCustomElement('timeline-panel', (templateText) =>
     return this.$('#timelineOverviewIndicator');
   }
 
-  get timelineCanvas() {
-    return this.$('#timelineCanvas');
+  get timelineTrack() {
+    return this.$('#timeline-track');
   }
-
-  get timelineChunks() {
-    return this.$('#timelineChunks');
-  }
-
-  get timeline() {
-    return this.$('#timeline');
-  }
-
 
   handleTimelineIndicatorMove(event) {
     if (event.buttons == 0) return;
