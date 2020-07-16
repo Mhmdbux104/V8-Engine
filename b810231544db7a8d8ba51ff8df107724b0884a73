@@ -59,6 +59,69 @@
     },
     {
       "key": {
+        "uuid": "a2e3c29c_65e37750",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-16T15:11:19Z",
+      "side": 1,
+      "message": "and getter",
+      "range": {
+        "startLine": 440,
+        "startChar": 5,
+        "endLine": 440,
+        "endChar": 11
+      },
+      "revId": "b810231544db7a8d8ba51ff8df107724b0884a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a54b1685_f130fa12",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-16T15:11:19Z",
+      "side": 1,
+      "message": "Why not put these into the NativeContext class below? Then you don\u0027t need to DCHECK(IsNativeContext()).",
+      "revId": "b810231544db7a8d8ba51ff8df107724b0884a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6d7868f_63ec45db",
+        "filename": "test/cctest/test-concurrent-script-context-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-16T15:11:19Z",
+      "side": 1,
+      "message": "How about the more precise \"AccessScriptContextTable\"?",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 31
+      },
+      "revId": "b810231544db7a8d8ba51ff8df107724b0884a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42f5ce96_8f6dc5f6",
         "filename": "test/cctest/test-concurrent-script-context-table.cc",
         "patchSetId": 3
