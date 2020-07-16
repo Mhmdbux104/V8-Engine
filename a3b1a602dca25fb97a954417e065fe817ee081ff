@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "1be85584_bb62513b",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-16T13:05:05Z",
+      "side": 1,
+      "message": "Sure. I agree it looks better that way. The \u0027check-flag-before-call-then-check-inside-call\u0027 pattern is used in other spots as well, which was why I did it that way first. And it does clarify when the tracing happens. Anyways, done :)",
+      "parentUuid": "db3b973c_5e44eaed",
+      "revId": "a3b1a602dca25fb97a954417e065fe817ee081ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5abcf02d_5e37e370",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 3
@@ -189,6 +207,24 @@
       "revId": "a3b1a602dca25fb97a954417e065fe817ee081ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab3c5c92_78e0376d",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1857,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-16T13:05:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97ff63fe_e6f9a17f",
+      "revId": "a3b1a602dca25fb97a954417e065fe817ee081ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

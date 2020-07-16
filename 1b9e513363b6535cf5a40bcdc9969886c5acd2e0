@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0691f53_c91e12a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-16T13:05:05Z",
+      "side": 1,
+      "message": "I\u0027ve refactored s.t. there\u0027s now a fn that takes a list of requests and does once-per-request-list things, and an inner function that handles a single request. Note there\u0027s still a bug somewhere, which I\u0027ll hunt down on Monday. PTAL again in the meantime.",
+      "revId": "1b9e513363b6535cf5a40bcdc9969886c5acd2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
