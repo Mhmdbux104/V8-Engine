@@ -37,6 +37,23 @@
     },
     {
       "key": {
+        "uuid": "0a78347e_e5e74775",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-16T09:59:52Z",
+      "side": 1,
+      "message": "Shouldn\u0027t TransitionView be it\u0027s own component?",
+      "revId": "0f910bfa61b0a0034c91e1aed04aca241f243cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c940c288_f5fb75b3",
         "filename": "tools/system-analyzer/map-model.mjs",
         "patchSetId": 2
