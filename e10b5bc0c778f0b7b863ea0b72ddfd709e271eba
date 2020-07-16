@@ -16,6 +16,57 @@
       "revId": "e10b5bc0c778f0b7b863ea0b72ddfd709e271eba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "967ecd2c_cd7d9b7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-16T09:08:34Z",
+      "side": 1,
+      "message": "lgtm with nits, thanks! Please wait for Tobias.",
+      "revId": "e10b5bc0c778f0b7b863ea0b72ddfd709e271eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b18fd6d5_d8bc3bb1",
+        "filename": "src/objects/arguments.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-16T09:08:34Z",
+      "side": 1,
+      "message": "Also here - so I would refactor as:\n\n const elements \u003d arguments::NewSloppyArgumentsElements(info.frame, 0, argumentCount);\n if (formalParameterCount \u003d\u003d 0) {\n   ..\n } else {\n   .. also use elements here ..\n }",
+      "revId": "e10b5bc0c778f0b7b863ea0b72ddfd709e271eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4baebe23_736bc504",
+        "filename": "src/objects/arguments.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-16T09:08:34Z",
+      "side": 1,
+      "message": "nit: please stick with the naming conventions of this file, so Sloppy/Strict/Rest (not Mapped/Unmapped/Rest). Or does it make sense to use Mapped/Unmapped for some reason?",
+      "revId": "e10b5bc0c778f0b7b863ea0b72ddfd709e271eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
