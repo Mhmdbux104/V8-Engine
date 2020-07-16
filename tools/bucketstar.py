@@ -19,6 +19,22 @@ import json
 import re
 import sys
 
+UNRULY_BUILDERS =[
+  'V8 Linux64 - builder',
+  'V8 Linux64 - debug builder',
+  'V8 Fuchsia - builder',
+]
+
+MIGRATED_BUILDERS = [
+  "Auto-tag",
+  "V8 lkgr finder",
+  "Auto-roll - push",
+  "Auto-roll - deps",
+  "Auto-roll - v8 deps",
+  "Auto-roll - test262",
+  "Auto-roll - wasm-spec",
+  "Auto-roll - release process",
+]
 
 def read_proto_file(file_name):
   with open(file_name , 'r') as f:
@@ -32,7 +48,14 @@ def read_proto_file(file_name):
 def write_starlark(cfg):
   buckets = cfg['buckets']
   mixins = to_map(cfg['builder_mixins'], 'name')
-  return write_buckets(buckets) + '\n' + write_builders_bk(buckets, mixins)
+  stable_loop, stable_builders = write_stable_loop(buckets, mixins)
+  tryng, try_builders = write_tryng(buckets, mixins)
+  return "\n#==========\n".join([
+    write_buckets(buckets),
+    stable_loop,
+    tryng,
+    write_builders_bk(buckets, mixins, stable_builders + try_builders + MIGRATED_BUILDERS)
+  ])
 
 
 def to_map(lst, key):
@@ -54,28 +77,150 @@ def remove_prefix(text, prefix):
   return text
 
 
-def write_builders_bk(buckets, mixins):
+def write_stable_loop(buckets, mixins):
+  stable_bucket = get_bucket_by_suffix(buckets, 'stable')
+  stable_builders_names = [ name 
+    for name in [
+      builder.get('name', [None])[0]
+      for builder in stable_bucket['swarming'][0]['builders'] 
+    ] if name not in UNRULY_BUILDERS
+  ]
+  stable_builders = write_stable_builders(
+    stable_bucket['swarming'][0]['builders'],
+    mixins,
+  )
+  return (stable_builders.replace("STABLE ", ""), stable_builders_names)
+
+def write_stable_builders(builders, mixins):
+  return '\n'.join([
+    write_stable_builder(
+      consolidate_builder(builder, mixins)
+    ) for builder in builders if builder['name'][0] not in UNRULY_BUILDERS
+  ])
+
+
+
+
+def get_bucket_by_suffix(buckets, suffix):
+  for bucket in buckets:
+    if bucket['name'][0].endswith(suffix):
+      return bucket
+
+
+def write_tryng(buckets, mixins):
+  overrides = trytriggered_builders_timeouts(buckets)
+  builders = ng_builders(buckets)
+  builder_name_prefixes = [
+    builder.get('name', [None])[0][:-3] 
+    for builder in builders
+  ]
+  builder_names = []
+  for name in builder_name_prefixes:
+    builder_names.append(name + '_ng')
+    builder_names.append(name + '_ng_triggered')
+  try_ng = "\n".join([
+    write_ng_pair(consolidate_builder(builder, mixins), overrides) for builder in builders
+  ])
+  return (try_ng, builder_names)
+
+COMMON_BUILDER_BODY = """    executable=%s,
+    swarming_tags=%s,
+    dimensions=%s,
+    service_account=%s,
+    execution_timeout=%s,
+    build_numbers=%s,
+    properties=%s,
+    caches=%s,
+    priority=%s,
+  )"""
+
+
+def write_ng_pair(builder, overrides):
+  props = write_properties(builder)
+  props.pop('triggers', None)
+  header = """v8_try_ng_pair( name='%s',
+    triggered_timeout=%s,""" % (
+      builder.get('name', [None])[0][:-3],
+      overrides.get(builder.get('name', [None])[0][:-3]),
+    )
+  return header + common_builder_body(builder, props)
+
+
+def write_stable_builder(builder):
+  props = write_properties(builder)
+  header = """v8_branch_coverage_builder( name='%s',"""  %  builder.get('name', [None])[0]
+  return header + common_builder_body(builder, props)
+
+
+def write_builder(bk_name, builder):
+  props = write_properties(builder)
+  header = """v8_builder( name='%s',
+    bucket='%s',""" % (
+      builder.get('name', [None])[0],
+      bk_name,
+    )
+  return header + common_builder_body(builder, props)
+
+
+def common_builder_body(builder, props):
+  dimensnsions = consolidate_dimensions(builder.get('dimensions', []))
+  caches = write_caches(builder)
+  if dimensnsions.get('host_class','') == 'multibot':
+    caches = None
+  return COMMON_BUILDER_BODY % (
+    write_executable(builder.get('recipe', None)),
+    builder.get('swarming_tags'),
+    dimensnsions,
+    write_string_or_none(builder.get('service_account', [None])[-1]),
+    builder.get('execution_timeout_secs', [None])[-1],
+    build_numbers_val(builder),
+    props,
+    caches,
+    builder.get('priority', [None])[-1],
+  )
+
+def trytriggered_builders_timeouts(buckets):
+  result = dict()
+  triggered_bucket = get_bucket_by_suffix(buckets, 'triggered')
+  for builder in triggered_bucket['swarming'][0]['builders']:
+    if builder['name'][0].endswith('_ng_triggered'):
+      if 'execution_timeout_secs' in builder:
+        result[builder['name'][0][:-13]] = builder['execution_timeout_secs'][0]
+  return result
+
+def ng_builders(buckets):
+  result = []
+  triggered_bucket = get_bucket_by_suffix(buckets, 'try')
+  for builder in triggered_bucket['swarming'][0]['builders']:
+    builder_name = builder['name'][0]
+    if builder_name.endswith('_ng') and builder_name[:-3] not in UNRULY_BUILDERS:
+      result.append(builder)
+  return result
+
+
+def write_builders_bk(buckets, mixins, builder_exceptions):
   return '\n'.join([
     write_builders(
       remove_prefix(bucket['name'][0], 'luci.v8.'),
       bucket['swarming'][0]['builders'],
       bucket['swarming'][0]['builder_defaults'][0],
-      mixins
+      mixins,
+      builder_exceptions
     ) for bucket in buckets
-  ]) 
-
-
-def write_builders(bk_name, builders, defaults, mixins):
-  return '\n'.join([
-    write_builder(
-      bk_name,
-      consolidate_builder(builder, defaults, mixins)
-    ) for builder in builders
   ])
 
 
-def consolidate_builder(builder, defaults, mixins):
-  builder_props = defaults.items() + consolidate_mixins(defaults.copy(), mixins) + consolidate_mixins(builder, mixins) + builder.items()
+def write_builders(bk_name, builders, defaults, mixins, builder_exceptions):
+  return '\n'.join([
+    write_builder(
+      bk_name,
+      consolidate_builder(builder, mixins)
+    ) for builder in builders if builder.get('name', [None])[0] not in builder_exceptions
+  ])
+
+
+def consolidate_builder(builder, mixins):
+  builder_props = consolidate_mixins(builder, mixins) + builder.items()
   consolidated = duplicate_key_dict_builder(builder_props)
   return consolidated
 
@@ -100,33 +245,6 @@ def duplicate_key_dict_builder(lst):
   return res
 
 
-def write_builder(bk_name, builder):
-  builder_def = """luci.builder( name='%s',
-    bucket='%s',
-    executable=%s,
-    swarming_tags=%s,
-    dimensions=%s,
-    service_account='%s',
-    execution_timeout=time.second * %s,
-    build_numbers=%s,
-    properties=%s,
-    caches=%s,
-    priority=%s,
-  )"""
-  return builder_def % (
-      builder['name'][0],
-      bk_name,
-      write_executable(builder['recipe']),
-      builder['swarming_tags'],
-      consolidate_dimensions(builder['dimensions']),
-      builder['service_account'][-1],
-      builder['execution_timeout_secs'][-1],
-      build_numbers_val(builder),
-      write_properties(builder),
-      write_caches(builder),
-      builder.get('priority', [None])[-1],
-    )
-
 def consolidate_dimensions(dims):
   dim_dict = dict()
   for item in dims:
@@ -137,12 +255,19 @@ def consolidate_dimensions(dims):
 
 
 def write_executable(recipe):
+  if not recipe:
+    return "{}"
   recipe = consolidate_recipe(recipe)
-  return "luci.recipe(name='%s',\n    cipd_package='%s',\n    cipd_version='%s')" % (
-      recipe['name'][-1],
-      recipe['cipd_package'][-1],
-      recipe['cipd_version'][-1],
+  return "{'name':%s, 'cipd_package':%s, 'cipd_version':%s,}" % (
+      write_string_or_none(recipe.get('name',[None])[-1]),
+      write_string_or_none(recipe.get('cipd_package',[None])[-1]),
+      write_string_or_none(recipe.get('cipd_version',[None])[-1]),
   )
+
+def write_string_or_none(val):
+  if not val:
+    return None
+  return "'%s'" % val
 
 def consolidate_recipe(recipe):
   as_list = []
@@ -158,7 +283,7 @@ def build_numbers_val(builder):
 
 def write_properties(builder):
   props = dict()
-  recipe = consolidate_recipe(builder['recipe'])
+  recipe = consolidate_recipe(builder.get('recipe',[]))
   if 'properties' in recipe:
     add_props(props, recipe['properties'])
   if 'properties_j' in recipe:
@@ -198,36 +323,57 @@ def write_caches(builder):
     caches = builder['caches']
     return "[\n      %s\n    ]" % (
       "\n".join([
-        "swarming.cache(path='%s', name='%s', wait_for_warm_cache=%s)" % (
+        """swarming.cache(
+          path='%s',
+          name='%s',
+          wait_for_warm_cache=%s,
+          )""" % (
           cache['path'][-1],
           cache['name'][-1],
           None,#cache.get('wait_for_warm_cache_secs', [None])[-1]
         ) for cache in caches
       ])
-    )    
-  return None 
+    )
+  return None
 
 
 def minor_text_adjustments(starlark):
   jsonprop_matcher = re.compile(r"': '([\[\{].*?[\]\}])'")
-  return re.sub(jsonprop_matcher, r"': \1", starlark)
+  starlark = re.sub(jsonprop_matcher, r"': \1", starlark)
+
+  spuriousparam_matcher = re.compile(r"\s*\S*=None,\n", re.MULTILINE or re.DOTALL)
+  starlark = re.sub(spuriousparam_matcher, "\n", starlark)
+
+  spuriousdicitem_matcher =  re.compile(r"'\S+?':None,", re.MULTILINE or re.DOTALL)
+  starlark = re.sub(spuriousdicitem_matcher, "", starlark)
+
+  spuriousemptydict_matcher =  re.compile(r"\s*\S*=\{\s*\},\n", re.MULTILINE or re.DOTALL)
+  starlark = re.sub(spuriousemptydict_matcher, "\n", starlark)
+  
+  return starlark
 
 def print_dict(d):
   pp = pprint.PrettyPrinter(indent=2, depth=4)
   pp.pprint(d)
+
+def read_file(name):
+  with open(name, "r") as f:
+    return f.read()
 
 if __name__ == '__main__':
   bucket_file = 'cr-buildbucket.cfg'
   cfg = read_proto_file(bucket_file)
   starlark = write_starlark(cfg)
   starlark = minor_text_adjustments(starlark)
- 
   with open('buckets.star', "w") as f:
-    f.write("load('//lib.star', 'waterfall_acls', 'tryserver_acls')\n")
+    f.write(read_file("tools/buckets_header.star"))
+    f.write("\n")
     f.write(starlark)
+    f.write("\n")
+    f.write(read_file("tools/buckets_footer.star"))
   import os
+  os.system('lucicfg fmt')
   os.system('lucicfg generate main.star')
   os.system('mkdir -p out')
   os.system('lucicfg semanticdiff --output-dir out main.star %s > out/diff.txt' % bucket_file)
   os.system('wc -l out/diff.txt')
-  
