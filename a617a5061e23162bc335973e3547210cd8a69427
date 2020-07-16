@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "2a7d17cd_03c38ee1",
+        "filename": "src/base/hashmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-16T09:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99660a9e_f8a0a733",
+      "revId": "a617a5061e23162bc335973e3547210cd8a69427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af9d80cd_c46ebcee",
         "filename": "src/base/hashmap.h",
         "patchSetId": 1
@@ -67,6 +85,24 @@
       "revId": "a617a5061e23162bc335973e3547210cd8a69427",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06b4156e_b07e874f",
+        "filename": "src/base/hashmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-16T09:24:43Z",
+      "side": 1,
+      "message": "Can\u0027t do the same inside Impl move assignment - it seems to call move assignment recursively.",
+      "parentUuid": "af9d80cd_c46ebcee",
+      "revId": "a617a5061e23162bc335973e3547210cd8a69427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "82958720_43b68a19",
+        "filename": "src/base/hashmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-16T09:24:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a7ed4132_d15fd00a",
+      "revId": "a617a5061e23162bc335973e3547210cd8a69427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87bdcbc6_d4b71a45",
         "filename": "src/base/hashmap.h",
         "patchSetId": 1
@@ -119,6 +173,24 @@
       "revId": "a617a5061e23162bc335973e3547210cd8a69427",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "828c2bf2_4c3175a0",
+        "filename": "src/base/hashmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-16T09:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87bdcbc6_d4b71a45",
+      "revId": "a617a5061e23162bc335973e3547210cd8a69427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "d842a8b1_c11c2d18",
+        "filename": "src/base/hashmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-16T09:24:43Z",
+      "side": 1,
+      "message": "I moved the whole thing down.",
+      "parentUuid": "c4bff8e7_e61be4ea",
+      "revId": "a617a5061e23162bc335973e3547210cd8a69427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4dd10e0a_76c594e9",
         "filename": "src/base/hashmap.h",
         "patchSetId": 1
@@ -153,6 +243,24 @@
       "revId": "a617a5061e23162bc335973e3547210cd8a69427",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c81fbb4f_6a0790ad",
+        "filename": "src/base/hashmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-16T09:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dd10e0a_76c594e9",
+      "revId": "a617a5061e23162bc335973e3547210cd8a69427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -176,6 +284,30 @@
       "revId": "a617a5061e23162bc335973e3547210cd8a69427",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30517dfb_3a91a9b7",
+        "filename": "src/base/hashmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-16T09:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2887c82e_068b2757",
+      "range": {
+        "startLine": 171,
+        "startChar": 37,
+        "endLine": 171,
+        "endChar": 46
+      },
+      "revId": "a617a5061e23162bc335973e3547210cd8a69427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
