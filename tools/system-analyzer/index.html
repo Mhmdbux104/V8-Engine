@@ -13,7 +13,7 @@ found in the LICENSE file. -->
   <script type="module" src="index.mjs"></script>
   <script type="module" src="index.mjs"></script>
   <link rel="stylesheet" type="text/css" href="./index.css">
-  <script src="helper.js"></script>
+  <script type="module" src="helper.mjs"></script>
 
   <script src="../splaytree.js"></script>
   <script src="../codemap.js"></script>
@@ -68,7 +68,7 @@ globalThis.app = new App();
     </section>
     <div id="container" style="display: none;">
       <timeline-panel id="timeline-panel"></timeline-panel>
-      <map-panel id="map-panel" onclick="app.handleMapAddressSearch(event)" showMaps="app.showMaps(event)"></map-panel>
+      <map-panel id="map-panel" onclick="app.handleMapAddressSearch(event)" onchange="app.showMaps(event)"></map-panel>
       <ic-panel id="ic-panel" onchange="app.handleSelectIc(event)"></ic-panel>
     </div>
   </div>
