@@ -106,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "4d879320_a817e886",
+        "filename": "src/base/hashmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-16T09:49:55Z",
+      "side": 1,
+      "message": "Oh, true :)",
+      "parentUuid": "06b4156e_b07e874f",
+      "revId": "a617a5061e23162bc335973e3547210cd8a69427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1336e9d2_e42f987f",
         "filename": "src/base/hashmap.h",
         "patchSetId": 1
