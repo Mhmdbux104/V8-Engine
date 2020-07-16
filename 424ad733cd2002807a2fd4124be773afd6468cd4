@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ad4c442_9c324473",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-07-16T09:07:49Z",
+      "side": 1,
+      "message": "PTAL. Sorry I did not put everything in the same CL, I wasn\u0027t expecting to be the same issue.",
+      "revId": "424ad733cd2002807a2fd4124be773afd6468cd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
