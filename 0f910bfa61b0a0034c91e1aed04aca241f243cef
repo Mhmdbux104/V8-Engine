@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0741c423_ecf4b764",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-16T04:51:11Z",
+      "side": 1,
+      "message": "I took the TransitionView class in map-model.js into the map panel. Do you recommend me to depreciate View Class within map-model.js to make all map interactions part of Map Panel. \n\nShould Map Panel carry state information within or not? \nThanks 😊",
+      "revId": "0f910bfa61b0a0034c91e1aed04aca241f243cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
