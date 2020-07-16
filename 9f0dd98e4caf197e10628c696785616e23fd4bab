@@ -293,6 +293,30 @@
     },
     {
       "key": {
+        "uuid": "b7d05e1a_58a51c5c",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 9152,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-16T10:41:41Z",
+      "side": 1,
+      "message": "Thanks for clarifying! I see that both options have pros and cons. I would be okay with either option. Let\u0027 me rephrase my concerns to make sure that they are understood and taken into account.\n\nBesides the binary size, my main concern with having the thread-safe recorder implemented in V8 is that it doesn\u0027t handle the following use case.\n\nLet\u0027s say I want to record a metric only to UMA to see if there is a problem in the wild with some concurrent code. With the thread-safe recorder implemented in Blink, I could simply add thread-safe UMA recording in the corresponding method and use the thread-safe recorder in V8 directly without any additional plumbing like remembering the metric until the join point or posting a task.\n\n(I am viewing the part of Blink that records V8 metrics as effectively a part of V8 even though there is an API boundary. That\u0027s because the developer has to change the Blink side to add any new metric, update xml files, and get privacy reviews. There is inherent coupling between V8 and Blink there.)\n\nAnother minor concern is that some embedder may have fast thread-safe implementation using atomics. We would be pessimizing that case by posting tasks internally.",
+      "parentUuid": "5a007e60_6501596f",
+      "range": {
+        "startLine": 9152,
+        "startChar": 48,
+        "endLine": 9152,
+        "endChar": 68
+      },
+      "revId": "9f0dd98e4caf197e10628c696785616e23fd4bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acf9185a_58578de6",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 8
