@@ -16,6 +16,40 @@
       "revId": "d67503558662d1b8d2b59b198fdeebd12af36416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4860959c_2501d0b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-16T12:55:02Z",
+      "side": 1,
+      "message": "Good catch! Thanks",
+      "revId": "d67503558662d1b8d2b59b198fdeebd12af36416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1109e94a_3ad54423",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2737,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-16T12:55:02Z",
+      "side": 1,
+      "message": "how about making this a DCHECK?\n\nDCHECK(object_data, refs_-\u003eLookup(object.address())-\u003evalue);",
+      "revId": "d67503558662d1b8d2b59b198fdeebd12af36416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
