@@ -16,6 +16,23 @@
       "revId": "e0e657503580d5aa5907a57a63a6ce864dacf6d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e92e830_8e407d7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-07-16T16:32:25Z",
+      "side": 1,
+      "message": "Yes, I anticipated that you\u0027d wanna use ExtractMapsAndHandlers, and the solution I\u0027m working on expects that to be called. So LGTM on this question!",
+      "revId": "e0e657503580d5aa5907a57a63a6ce864dacf6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
