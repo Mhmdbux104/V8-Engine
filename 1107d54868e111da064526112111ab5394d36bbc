@@ -39,6 +39,30 @@
       "revId": "1107d54868e111da064526112111ab5394d36bbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c488c99_6f547414",
+        "filename": "src/wasm/function-body-decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-07-16T16:17:05Z",
+      "side": 1,
+      "message": "Good question, I struggled with the names here.\nkExtend can be signed or unsigned, it depends on the LoadType it is paired with (e.g. LoadType::kI32Load8S will be a signed extension, LoadType::kI32Load8U is unsigned extension).\n\nThe kZeroExtend means, load 32 (or 64) bits, and zero the rest of the 128 bits.\n\nNow that you mention, I can probably add this to the existing LoadType, rather than make a new LoadTransformationKind. The new LoadType will look like LoadType::kS128Load32U and LoadType::kS128Load64U. Wdyt? I can put up a patch that tries this approach.",
+      "parentUuid": "b230230a_6bcd089b",
+      "range": {
+        "startLine": 37,
+        "startChar": 54,
+        "endLine": 37,
+        "endChar": 61
+      },
+      "revId": "1107d54868e111da064526112111ab5394d36bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
