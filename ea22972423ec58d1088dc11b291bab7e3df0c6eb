@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "04b91e4f_11994116",
+        "filename": "src/heap/cppgc/marking-verifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-07-16T11:20:24Z",
+      "side": 1,
+      "message": "I\u0027m afraid we could have false positives with it.",
+      "parentUuid": "df25eea3_142b41c5",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 71
+      },
+      "revId": "ea22972423ec58d1088dc11b291bab7e3df0c6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5dd5c309_874bd54e",
         "filename": "test/unittests/heap/cppgc/marking-verifier-unittest.cc",
         "patchSetId": 2
