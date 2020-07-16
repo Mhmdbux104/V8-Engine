@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ceb2381_89544bb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-07-16T08:02:05Z",
+      "side": 1,
+      "message": "Hi Benedikt, hi Yang,\n\nI\u0027m adding a cap on how many breakpoints v8 is returning. I had a look and each breakpoint roughly corresponds to a message of ~50 bytes. I set the limit to be 1M breakpoints. The message length should, if calculated with 60 bytes per bp, allow more than 2M.\n\nPTAL!",
+      "revId": "4a9fc68b9ca83e0c6493bf59c26e82dcb646a13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
