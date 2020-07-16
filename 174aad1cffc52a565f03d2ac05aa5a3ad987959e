@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba8c1ff4_7b69ff3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-07-16T11:58:31Z",
+      "side": 1,
+      "message": "PTAL again. Add it test-code-generator! Now all the cctests pass. 😊",
+      "revId": "174aad1cffc52a565f03d2ac05aa5a3ad987959e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
