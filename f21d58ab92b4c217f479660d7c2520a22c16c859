@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "cc91be9f_86c2107b",
+        "filename": "src/builtins/promise-all-element-closure.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-07-16T16:30:07Z",
+      "side": 1,
+      "message": "For observable behavior, technically no. But it\u0027s still one load on subsequent calls than the 3+ loads, and for symmetry with the Promise.all handler, so I think it\u0027s desirable to leave as is.",
+      "parentUuid": "42aa229c_8b8d9e01",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "f21d58ab92b4c217f479660d7c2520a22c16c859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d0a5e55f_5688f930",
         "filename": "src/builtins/promise-all-element-closure.tq",
         "patchSetId": 1
