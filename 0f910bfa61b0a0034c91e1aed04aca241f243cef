@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "89f730e8_75d0e017",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-16T11:36:23Z",
+      "side": 1,
+      "message": "Ack for a future CL! 😊",
+      "parentUuid": "0a78347e_e5e74775",
+      "revId": "0f910bfa61b0a0034c91e1aed04aca241f243cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c940c288_f5fb75b3",
         "filename": "tools/system-analyzer/map-model.mjs",
         "patchSetId": 2
@@ -71,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "135a0457_5ab5c45c",
+        "filename": "tools/system-analyzer/map-model.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-16T11:36:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c940c288_f5fb75b3",
+      "revId": "0f910bfa61b0a0034c91e1aed04aca241f243cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac9364f8_2e8ae1f3",
         "filename": "tools/system-analyzer/map-panel.mjs",
         "patchSetId": 2
@@ -85,6 +121,24 @@
       "revId": "0f910bfa61b0a0034c91e1aed04aca241f243cef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42a27c24_2bf58c6e",
+        "filename": "tools/system-analyzer/map-panel.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-16T11:36:23Z",
+      "side": 1,
+      "message": "Ack. Can you explain more why? If you click on a map node it updates correctly don\u0027t understand what else it should do :D",
+      "parentUuid": "ac9364f8_2e8ae1f3",
+      "revId": "0f910bfa61b0a0034c91e1aed04aca241f243cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
