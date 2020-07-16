@@ -16,6 +16,58 @@
       "revId": "0f910bfa61b0a0034c91e1aed04aca241f243cef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57926ca5_71659d04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-16T08:44:53Z",
+      "side": 1,
+      "message": "Yeah, technically the View class in map-model.js should go away completely.\n\nThe MapPanel should have a state_ property, but rather individual instance properties like maps_ and selectedMaps_.",
+      "parentUuid": "0741c423_ecf4b764",
+      "revId": "0f910bfa61b0a0034c91e1aed04aca241f243cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c940c288_f5fb75b3",
+        "filename": "tools/system-analyzer/map-model.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-16T08:44:53Z",
+      "side": 1,
+      "message": "showMap should call updateMapDetails.",
+      "revId": "0f910bfa61b0a0034c91e1aed04aca241f243cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac9364f8_2e8ae1f3",
+        "filename": "tools/system-analyzer/map-panel.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-16T08:44:53Z",
+      "side": 1,
+      "message": "This should use this.selectedMap or so at some point.",
+      "revId": "0f910bfa61b0a0034c91e1aed04aca241f243cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
