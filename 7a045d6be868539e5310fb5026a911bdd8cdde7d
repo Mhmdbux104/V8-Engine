@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d437919_11e4d21b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-16T06:55:22Z",
+      "side": 1,
+      "message": "Looking good!",
+      "revId": "7a045d6be868539e5310fb5026a911bdd8cdde7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3380d77f_f7fa82dc",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3664,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-16T06:55:22Z",
+      "side": 1,
+      "message": "Did you consider dispatching based on type here in e-c-linearizer? It\u0027ll be  slightly faster and makes the dispatching builtin unnecessary.",
+      "revId": "7a045d6be868539e5310fb5026a911bdd8cdde7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "751f6def_17769d9d",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-16T06:55:22Z",
+      "side": 1,
+      "message": "Feels like this should be kUnmappedArguments to correspond with the comment above.",
+      "revId": "7a045d6be868539e5310fb5026a911bdd8cdde7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6206d95c_ee028bba",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-16T06:55:22Z",
+      "side": 1,
+      "message": "nit: mapped_count?",
+      "revId": "7a045d6be868539e5310fb5026a911bdd8cdde7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "426efd50_770979f1",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-16T06:55:22Z",
+      "side": 1,
+      "message": "Seems outdated? The node now only takes frame + count as inputs.",
+      "revId": "7a045d6be868539e5310fb5026a911bdd8cdde7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3cf9110_06d3f820",
+        "filename": "src/objects/arguments.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-16T06:55:22Z",
+      "side": 1,
+      "message": "Please call into NewSloppyArgumentsElements in this function like you did above, to avoid repeated code. We\u0027ll still have to dispatch on formalParamaterCount \u003d\u003d 0 but that\u0027s okay.",
+      "revId": "7a045d6be868539e5310fb5026a911bdd8cdde7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
