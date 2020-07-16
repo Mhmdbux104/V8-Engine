@@ -33,6 +33,24 @@
       "revId": "ba86704128fc88b3e8fd7c3bf069e5d05f031b42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6689d407_67fafdb1",
+        "filename": "tools/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-16T15:26:24Z",
+      "side": 1,
+      "message": "Sorry 😞 term (dt): app name, (dd) description? 😄",
+      "parentUuid": "9db98044_570ef430",
+      "revId": "ba86704128fc88b3e8fd7c3bf069e5d05f031b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
