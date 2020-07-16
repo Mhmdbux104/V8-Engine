@@ -389,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "558ad0b3_4c52f0b5",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 9152,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-16T12:53:48Z",
+      "side": 1,
+      "message": "Ulan and I had a quick VC and we decided no to overengineer things for now. So we are not optimizing for embedders who want to record UMA but no UKM and therefore are always thread-safe. To our knowledge, an embedder will either fully implement the recorder (Blink/Chrome, eventually d8) or not provide a recorder at all (all others) in which case no overhead is created anyway.\n\nSo the plan is to introduce a templated DelayToMainThread method which will only be used by Wasm events for now. It will not create any binary size increase for those events it never gets called for. It will not be exposed to the embedder (we can still add this option later if we see a need for it, converting the template method into a set of virtual methods).\n\nI\u0027ll start implementing this.",
+      "parentUuid": "d7ef2770_c4064f4b",
+      "range": {
+        "startLine": 9152,
+        "startChar": 48,
+        "endLine": 9152,
+        "endChar": 68
+      },
+      "revId": "9f0dd98e4caf197e10628c696785616e23fd4bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acf9185a_58578de6",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 8
