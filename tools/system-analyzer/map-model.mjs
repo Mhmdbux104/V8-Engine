@@ -236,7 +236,7 @@ class View {
   }
 
   updateTimeline() {
-    let chunksNode = this.timelinePanel_.timelineChunks;
+    let chunksNode = this.timelinePanel_.timelineTrack.timelineChunks;
     removeAllChildren(chunksNode);
     let chunks = this.chunks;
     let max = chunks.max(each => each.size());
@@ -359,9 +359,9 @@ class View {
     let indicator = this.timelinePanel_.timelineOverviewIndicator;
     let totalIndicatorWidth =
         this.timelinePanel_.timelineOverview.offsetWidth;
-    let div = this.timelinePanel_.timeline;
+    let div = this.timelinePanel_.timelineTrack.timeline;
     let timelineTotalWidth =
-        this.timelinePanel_.timelineCanvas.offsetWidth;
+        this.timelinePanel_.timelineTrack.timelineCanvas.offsetWidth;
     let factor = totalIndicatorWidth / timelineTotalWidth;
     let width = div.offsetWidth * factor;
     let left = div.scrollLeft * factor;
@@ -397,7 +397,7 @@ class View {
   }
 
   redraw() {
-    let canvas = this.timelinePanel_.timelineCanvas;
+    let canvas = this.timelinePanel_.timelineTrack.timelineCanvas;
     canvas.width = (this.chunks.length + 1) * kChunkWidth;
     canvas.height = kChunkHeight;
     let ctx = canvas.getContext('2d');
