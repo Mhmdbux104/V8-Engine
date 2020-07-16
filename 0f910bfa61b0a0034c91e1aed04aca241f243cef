@@ -139,6 +139,24 @@
       "revId": "0f910bfa61b0a0034c91e1aed04aca241f243cef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "351489a7_949a93e0",
+        "filename": "tools/system-analyzer/map-panel.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-16T13:05:37Z",
+      "side": 1,
+      "message": "You should really make the overview of where information is stored and how events are propagated.\n\nMy idea is still that you set a property on the global State object which then updates properties on the necessary components.\n\nSo you never call update* from the updates, but rather set the individual properties.\n\nThis way you have maximum encapsulation of each component.\n\n\nThe other idea (which we agreed not to do) is to make the state object available in all panels / elements and directly call updateView() on them once you\u0027ve updated the property on the global state.",
+      "parentUuid": "42a27c24_2bf58c6e",
+      "revId": "0f910bfa61b0a0034c91e1aed04aca241f243cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
