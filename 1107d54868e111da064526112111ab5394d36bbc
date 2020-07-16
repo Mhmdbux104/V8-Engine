@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d74a18f5_8e233755",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-07-16T00:25:08Z",
+      "side": 1,
+      "message": "Tobias for machine-operator\nClemens for liftoff\nBill for everything\nPtal, thanks!",
+      "revId": "1107d54868e111da064526112111ab5394d36bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
