@@ -437,6 +437,30 @@
     },
     {
       "key": {
+        "uuid": "daa72146_a200734c",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 9152,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-16T12:58:47Z",
+      "side": 1,
+      "message": "Just saw your reply and approach sounds good. I totally agree with the assesment of not over-engineering for other embedders, I think it\u0027s likely only Chrome will care about UKM style metrics.\n\nRegarding templating, etc. As I said above, I\u0027m not too worried about binary size for unused functions - release builds will remove any unused and non-exported functions, so if these aren\u0027t exposed to the embedder then they shouldn\u0027t be included in the binary anyway. I\u0027d suggest doing the simplest approach first and seeing if that causes any binary size bloat before using templates specifically to avoid binary size bloat.",
+      "parentUuid": "96c6c0a0_d2b975af",
+      "range": {
+        "startLine": 9152,
+        "startChar": 48,
+        "endLine": 9152,
+        "endChar": 68
+      },
+      "revId": "9f0dd98e4caf197e10628c696785616e23fd4bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acf9185a_58578de6",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 8
