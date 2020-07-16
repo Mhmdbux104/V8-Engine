@@ -19,6 +19,57 @@
     },
     {
       "key": {
+        "uuid": "1e364e53_74568da4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-16T07:43:03Z",
+      "side": 1,
+      "message": "Nice optimization! Some comments, will take another look once they are resolved, since that will probably shuffle code around a bit.",
+      "revId": "a617a5061e23162bc335973e3547210cd8a69427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99660a9e_f8a0a733",
+        "filename": "src/base/hashmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-16T07:43:03Z",
+      "side": 1,
+      "message": "Looks like this should be moved to the \"Impl\" struct now. The default move assignment operator will then just call move assignment on the \"impl_\" field.\nSame for move construction (above).",
+      "revId": "a617a5061e23162bc335973e3547210cd8a69427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af9d80cd_c46ebcee",
+        "filename": "src/base/hashmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-16T07:43:03Z",
+      "side": 1,
+      "message": "If you add initializers to the fields of \"Impl\" you could just do \"other.impl_ \u003d {};\".",
+      "revId": "a617a5061e23162bc335973e3547210cd8a69427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1336e9d2_e42f987f",
         "filename": "src/base/hashmap.h",
         "patchSetId": 1
@@ -30,6 +81,98 @@
       "writtenOn": "2020-07-15T21:49:44Z",
       "side": 1,
       "message": "Hmm... I wonder, how bad would it be to make TemplateHashMapImpl private-inherit from MatchFun and AllocationPolicy instead?",
+      "revId": "a617a5061e23162bc335973e3547210cd8a69427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7ed4132_d15fd00a",
+        "filename": "src/base/hashmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-16T07:43:03Z",
+      "side": 1,
+      "message": "I think the current solution encapsulates it better, so there is no multi-inheritance on the public TemplateHashMapImpl class.",
+      "parentUuid": "1336e9d2_e42f987f",
+      "revId": "a617a5061e23162bc335973e3547210cd8a69427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87bdcbc6_d4b71a45",
+        "filename": "src/base/hashmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-16T07:43:03Z",
+      "side": 1,
+      "message": "Should we take MatchFun and AllocationPolicy by value and std::move them into the base classes?",
+      "revId": "a617a5061e23162bc335973e3547210cd8a69427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4bff8e7_e61be4ea",
+        "filename": "src/base/hashmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-16T07:43:03Z",
+      "side": 1,
+      "message": "Fields should be declared last according to the style guide, so I would recommend making this just a struct declaration, and declaring the field separately later: \"Impl impl_;\".",
+      "revId": "a617a5061e23162bc335973e3547210cd8a69427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dd10e0a_76c594e9",
+        "filename": "src/base/hashmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-16T07:43:03Z",
+      "side": 1,
+      "message": "Depending on how complex we expect MatchFun and AllocationPolicy to be, we could std::move them here.",
+      "revId": "a617a5061e23162bc335973e3547210cd8a69427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2887c82e_068b2757",
+        "filename": "src/base/hashmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-16T07:43:03Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 171,
+        "startChar": 37,
+        "endLine": 171,
+        "endChar": 46
+      },
       "revId": "a617a5061e23162bc335973e3547210cd8a69427",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
