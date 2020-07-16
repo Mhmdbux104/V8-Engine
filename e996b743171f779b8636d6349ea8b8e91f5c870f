@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c4820eb_0fe600cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333583
+      },
+      "writtenOn": "2020-07-16T10:03:18Z",
+      "side": 1,
+      "message": "I find the issue by using /P (https://docs.microsoft.com/en-us/cpp/build/reference/p-preprocess-to-a-file?view\u003dvs-2019), are you using the same ?",
+      "revId": "e996b743171f779b8636d6349ea8b8e91f5c870f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
