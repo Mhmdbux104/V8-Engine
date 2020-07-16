@@ -50,6 +50,24 @@
       "revId": "386fcc4bc3a1b02ff4295a425e611ecc2686ccc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b85a293f_4ea4bfc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-07-16T09:21:43Z",
+      "side": 1,
+      "message": "Right, thanks for the reminder! Adjusted PrintNVP as well.\n\nI think UMA will be useful as well, I will prepare a separate CL for that.",
+      "parentUuid": "ffd24400_e3dc917c",
+      "revId": "386fcc4bc3a1b02ff4295a425e611ecc2686ccc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
