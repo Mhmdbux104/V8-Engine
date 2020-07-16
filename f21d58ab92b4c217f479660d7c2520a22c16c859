@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68edf923_ed256dbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-07-16T00:16:11Z",
+      "side": 1,
+      "message": "This is the root cause fix. After this lands https://chromium-review.googlesource.com/c/v8/v8/+/2300487 that makes underflows crash should land.\n\nI think this CL\u0027s approach is hard to understand, but I don\u0027t see a better way without incurring a lot of extra allocations for the shared [[AlreadyCalled]] boolean.",
+      "revId": "f21d58ab92b4c217f479660d7c2520a22c16c859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
