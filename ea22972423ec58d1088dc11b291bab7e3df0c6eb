@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9042e99b_753e0e13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-07-16T09:59:39Z",
+      "side": 1,
+      "message": "lgtm, cool!",
+      "revId": "ea22972423ec58d1088dc11b291bab7e3df0c6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5dd5c309_874bd54e",
+        "filename": "test/unittests/heap/cppgc/marking-verifier-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-07-16T09:59:39Z",
+      "side": 1,
+      "message": "nit: I think the name is a bit misleading, as only half of the tests expect death.",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "ea22972423ec58d1088dc11b291bab7e3df0c6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a859951e_ff5a2728",
+        "filename": "test/unittests/heap/cppgc/marking-verifier-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-07-16T09:59:39Z",
+      "side": 1,
+      "message": "nit: Verify",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 13
+      },
+      "revId": "ea22972423ec58d1088dc11b291bab7e3df0c6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
