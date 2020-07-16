@@ -157,8 +157,10 @@ class View {
     this.mapPanel_ = $(mapPanelId);
     this.timelinePanel_ = $(timelinePanelId);
     this.state = state;
-    setInterval(this.updateOverviewWindow(timelinePanelId), 50);
-    this.backgroundCanvas = document.createElement('canvas');
+    setInterval(this.timelinePanel_.updateOverviewWindow(), 50);
+    //TODO(zcankara) Send background canvas to timeline
+    this.timelinePanel_.backgroundCanvas = document.createElement('canvas');
+    //this.backgroundCanvas = document.createElement('canvas');
     //TODO(zcankara) Instantiate the map panel transition view
     this.mapPanel_.transitionView = state;
 
@@ -210,7 +212,7 @@ class View {
     }
 
 
-    this.asyncSetTimelineChunkBackground(backgroundTodo)
+    this.timelinePanel_.asyncSetTimelineChunkBackground(backgroundTodo)
 
     // Put a time marker roughly every 20 chunks.
     let expected = duration / chunks.length * 20;
@@ -251,6 +253,7 @@ class View {
     this.mapPanel_.showMaps(chunk.getUniqueTransitions());
   }
 
+  /*
   asyncSetTimelineChunkBackground(backgroundTodo) {
     const kIncrement = 100;
     let start = 0;
@@ -266,7 +269,8 @@ class View {
       start = end;
     }
   }
-
+  */
+  /*
   setTimelineChunkBackground(chunk, node) {
     // Render the types of transitions as bar charts
     const kHeight = chunk.height;
@@ -296,7 +300,8 @@ class View {
     let imageData = this.backgroundCanvas.toDataURL('image/webp', 0.2);
     node.style.backgroundImage = 'url(' + imageData + ')';
   }
-
+  */
+  /*
   updateOverviewWindow() {
     let indicator = this.timelinePanel_.timelineOverviewIndicator;
     let totalIndicatorWidth =
@@ -310,11 +315,13 @@ class View {
     indicator.style.width = width + 'px';
     indicator.style.left = left + 'px';
   }
+  */
 
   drawOverview() {
     const height = 50;
     const kFactor = 2;
-    let canvas = this.backgroundCanvas;
+    //let canvas = this.backgroundCanvas;
+    let canvas = this.timelinePanel_.backgroundCanvas;
     canvas.height = height;
     canvas.width = window.innerWidth;
     let ctx = canvas.getContext('2d');
