@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "7f7aa4ac_6ec329e6",
+        "filename": "tools/torque/format-torque.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-16T09:26:02Z",
+      "side": 1,
+      "message": "Intrinsic names always start with a character, so I think that\u0027s fine.",
+      "parentUuid": "ebcc6a01_cd04c6c6",
+      "revId": "a1cf6ca68529ec237d4d23a16ec3a15bf72d346b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f7cab990_df913785",
         "filename": "tools/torque/format-torque.py",
         "patchSetId": 1
@@ -81,6 +99,24 @@
       "writtenOn": "2020-07-16T09:14:35Z",
       "side": 1,
       "message": "I suppose these transformations are not overlapping, but otherwise the reverse order of preprocess would make sense.",
+      "revId": "a1cf6ca68529ec237d4d23a16ec3a15bf72d346b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58c60dcf_8a63bac0",
+        "filename": "tools/torque/format-torque.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-16T09:26:02Z",
+      "side": 1,
+      "message": "True, I also thought about that. So far, it seems to work by being sufficiently non-overlapping.",
+      "parentUuid": "f7cab990_df913785",
       "revId": "a1cf6ca68529ec237d4d23a16ec3a15bf72d346b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
