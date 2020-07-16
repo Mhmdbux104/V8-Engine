@@ -33,6 +33,23 @@
       "revId": "2c30ca57ff4491a17a0746d08efbede108d59cf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "040f2c77_58795521",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-07-16T14:56:14Z",
+      "side": 1,
+      "message": "lgtm. A test would be nice as Adam mentioned.\n\nSince it seems like you want to use this as .prototype on a constructor, you should probably add support for that as well in addition to allowing them as (other) data properties.",
+      "revId": "2c30ca57ff4491a17a0746d08efbede108d59cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
