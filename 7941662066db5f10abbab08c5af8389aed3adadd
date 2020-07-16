@@ -16,6 +16,46 @@
       "revId": "7941662066db5f10abbab08c5af8389aed3adadd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f946e59f_43934eab",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-16T09:43:32Z",
+      "side": 1,
+      "message": "once the helper CL has landed, this should use the helper $",
+      "revId": "7941662066db5f10abbab08c5af8389aed3adadd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6dfb6c1_9c7f8c0c",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-16T09:43:32Z",
+      "side": 1,
+      "message": "nit: can you fix the indentation from here on?",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "7941662066db5f10abbab08c5af8389aed3adadd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
