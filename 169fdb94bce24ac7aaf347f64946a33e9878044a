@@ -250,6 +250,24 @@
     },
     {
       "key": {
+        "uuid": "7d96494e_6d930a1b",
+        "filename": "tools/system-analyzer/helper.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-16T10:30:47Z",
+      "side": 1,
+      "message": "Right now it is being used only for recognising panels in index.html. After App CL lands I can get rid of it",
+      "parentUuid": "6a25def7_47fa4308",
+      "revId": "169fdb94bce24ac7aaf347f64946a33e9878044a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e71b2174_ec427334",
         "filename": "tools/system-analyzer/ic-panel.mjs",
         "patchSetId": 4
