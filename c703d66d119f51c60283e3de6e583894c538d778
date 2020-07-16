@@ -16,6 +16,40 @@
       "revId": "c703d66d119f51c60283e3de6e583894c538d778",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "29d24ec7_ac6d6b95",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-16T15:20:23Z",
+      "side": 1,
+      "message": "There will be more than one track in the end.\n\ntimeline tracks will be added as children to the timeline.\nYou can mark the insertion point in the template with \u003cslot\u003e\u003c/slot\u003e\n\nsee https://stackoverflow.com/questions/54369528/how-to-use-a-custom-element-to-wrap-child-custom-elements-into-a-div\n\n\nThe timeline tracks are added from the outside, not in the timeline component itself. So in index.html you will have something like this:\n\n\n  \u003ctimeline-panel\u003e\n    \u003ctimeline-track name\u003d\"Map\" .... /\u003e\n    \u003ctimeline-track name\u003d\"IC\" .... /\u003e\n  \u003c/timeline-panel\u003e",
+      "revId": "c703d66d119f51c60283e3de6e583894c538d778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "099352dc_8dd7e8e7",
+        "filename": "tools/system-analyzer/timeline-track.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-16T15:20:23Z",
+      "side": 1,
+      "message": "this should extend from V8CustomElement, once the CL has landed.",
+      "revId": "c703d66d119f51c60283e3de6e583894c538d778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
