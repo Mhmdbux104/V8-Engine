@@ -437,6 +437,10 @@ class Context : public HeapObject {
   V8_INLINE void set(int index, Object value);
   // Setter with explicit barrier mode.
   V8_INLINE void set(int index, Object value, WriteBarrierMode mode);
+  // Setter with synchronization semantics.
+  V8_INLINE Object synchronized_get(int index) const;
+  V8_INLINE Object synchronized_get(const Isolate* isolate, int index) const;
+  V8_INLINE void synchronized_set(int index, Object value);
 
   DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize,
                                 TORQUE_GENERATED_CONTEXT_FIELDS)
@@ -591,6 +595,9 @@ class Context : public HeapObject {
   inline type name() const;
   NATIVE_CONTEXT_FIELDS(NATIVE_CONTEXT_FIELD_ACCESSORS)
 #undef NATIVE_CONTEXT_FIELD_ACCESSORS
+  inline void synchronized_set_script_context_table(
+      ScriptContextTable script_context_table);
+  inline ScriptContextTable synchronized_script_context_table() const;
 
   // Lookup the slot called name, starting with the current context.
   // There are three possibilities:

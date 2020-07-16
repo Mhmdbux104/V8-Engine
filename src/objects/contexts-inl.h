@@ -86,6 +86,25 @@ void Context::set_scope_info(ScopeInfo scope_info) {
   set(SCOPE_INFO_INDEX, scope_info);
 }
 
+Object Context::synchronized_get(int index) const {
+  const Isolate* isolate = GetIsolateForPtrCompr(*this);
+  return synchronized_get(isolate, index);
+}
+
+Object Context::synchronized_get(const Isolate* isolate, int index) const {
+  DCHECK_LT(static_cast<unsigned int>(index),
+            static_cast<unsigned int>(this->length()));
+  return ACQUIRE_READ_FIELD(*this, OffsetOfElementAt(index));
+}
+
+void Context::synchronized_set(int index, Object value) {
+  DCHECK_LT(static_cast<unsigned int>(index),
+            static_cast<unsigned int>(this->length()));
+  const int offset = OffsetOfElementAt(index);
+  RELEASE_WRITE_FIELD(*this, offset, value);
+  WRITE_BARRIER(*this, offset, value);
+}
+
 Object Context::unchecked_previous() { return get(PREVIOUS_INDEX); }
 
 Context Context::previous() {
@@ -171,6 +190,17 @@ bool Context::HasSameSecurityTokenAs(Context that) const {
   }
 NATIVE_CONTEXT_FIELDS(NATIVE_CONTEXT_FIELD_ACCESSORS)
 #undef NATIVE_CONTEXT_FIELD_ACCESSORS
+
+void Context::synchronized_set_script_context_table(
+    ScriptContextTable script_context_table) {
+  DCHECK(IsNativeContext());
+  synchronized_set(SCRIPT_CONTEXT_TABLE_INDEX, script_context_table);
+}
+
+ScriptContextTable Context::synchronized_script_context_table() const {
+  DCHECK(IsNativeContext());
+  return ScriptContextTable::cast(synchronized_get(SCRIPT_CONTEXT_TABLE_INDEX));
+}
 
 #define CHECK_FOLLOWS2(v1, v2) STATIC_ASSERT((v1 + 1) == (v2))
 #define CHECK_FOLLOWS4(v1, v2, v3, v4) \
