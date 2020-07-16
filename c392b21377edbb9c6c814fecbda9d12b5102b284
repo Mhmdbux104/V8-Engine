@@ -39,6 +39,30 @@
       "revId": "c392b21377edbb9c6c814fecbda9d12b5102b284",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de31859b_b2087eea",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3132,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-07-16T16:39:23Z",
+      "side": 1,
+      "message": "Good question. I don\u0027t see any clear compile-time guarantee that all of the names are unique. I\u0027ll add a check to make sure. Thanks!\n\nFor completeness, in patchset 15, if there were two functions with the same name, three different things could happen, none of which are catastrophic (the resulting program is still correct):\n\n1. Neither function gets run during the profiling session; everything is fine.\n\n2. Only one of the two functions gets run during the profiling session. Data for only that function is printed to the log file, along with a hash of the function\u0027s Graph. When trying to use the profiling data, the data is successfully applied to the correct function because the hashes match, and rejected for the incorrect function.\n2a. In the unlikely case of a hash collision, the incorrect function gets some blocks marked as deferred that shouldn\u0027t be. It might be slower than optimal, but is still correct.\n\n3. Both of the functions get run during the profiling session, and print their hashes to the log file. The reader rejects the log file as invalid because a single function name has two different hashes.\n3a. In the unlikely case of a hash collision, both functions get some blocks marked as deferred that shouldn\u0027t be. They might be slower than optimal, but are still correct.",
+      "parentUuid": "e280ce45_efcced3d",
+      "range": {
+        "startLine": 3132,
+        "startChar": 52,
+        "endLine": 3132,
+        "endChar": 62
+      },
+      "revId": "c392b21377edbb9c6c814fecbda9d12b5102b284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
