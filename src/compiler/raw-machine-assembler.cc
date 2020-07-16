@@ -54,6 +54,16 @@ void RawMachineAssembler::SetSourcePosition(const char* file, int line) {
   source_positions()->SetCurrentPosition(p);
 }
 
+std::pair<const char*, int>
+RawMachineAssembler::GetCurrentExternalSourcePosition() const {
+  SourcePosition p = source_positions_->GetCurrentPosition();
+  if (!p.IsKnown()) return {nullptr, -1};
+  int file_id = p.ExternalFileId();
+  const char* file_name = isolate()->GetExternallyCompiledFilename(file_id);
+  int line = p.ExternalLine();
+  return {file_name, line};
+}
+
 Node* RawMachineAssembler::NullConstant() {
   return HeapConstant(isolate()->factory()->null_value());
 }

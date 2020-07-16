@@ -1012,6 +1012,7 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
   }
 
   void SetSourcePosition(const char* file, int line);
+  std::pair<const char*, int> GetCurrentExternalSourcePosition() const;
   SourcePositionTable* source_positions() { return source_positions_; }
 
  private:

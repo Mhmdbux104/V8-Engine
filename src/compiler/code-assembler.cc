@@ -501,6 +501,20 @@ void CodeAssembler::SetSourcePosition(const char* file, int line) {
   raw_assembler()->SetSourcePosition(file, line);
 }
 
+void CodeAssembler::PushSourcePosition() {
+  auto position = raw_assembler()->GetCurrentExternalSourcePosition();
+  state_->macro_call_stack_.push_back(position);
+}
+
+void CodeAssembler::PopSourcePosition() {
+  state_->macro_call_stack_.pop_back();
+}
+
+const std::vector<std::pair<const char*, int>>&
+CodeAssembler::GetMacroSourcePositionStack() const {
+  return state_->macro_call_stack_;
+}
+
 void CodeAssembler::Bind(Label* label) { return label->Bind(); }
 
 #if DEBUG
