@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "9e59ef36_d1d37c19",
+        "filename": "tools/system-analyzer/helper.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-16T07:15:25Z",
+      "side": 1,
+      "message": "Thanks! Than let\u0027s make it faster 😄",
+      "parentUuid": "c7aadf8e_b1b6dc26",
+      "revId": "169fdb94bce24ac7aaf347f64946a33e9878044a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05158e1f_64d3f1e9",
         "filename": "tools/system-analyzer/helper.mjs",
         "patchSetId": 4
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "this.$ (only searches in the shadowRoot) is different from the globally exposed $ (searches the document)",
       "parentUuid": "d4f0d88f_258fdef0",
+      "revId": "169fdb94bce24ac7aaf347f64946a33e9878044a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f8e05c5_7983aaa9",
+        "filename": "tools/system-analyzer/helper.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-16T07:15:25Z",
+      "side": 1,
+      "message": "Whenever I want to access the document I import from module now?  Otherwise using the class method",
+      "parentUuid": "bd6250a1_2fd35b70",
       "revId": "169fdb94bce24ac7aaf347f64946a33e9878044a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -389,6 +425,30 @@
     },
     {
       "key": {
+        "uuid": "4650bd8f_511b1545",
+        "filename": "tools/system-analyzer/stats-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-16T07:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb39ea6f_91bfc299",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "169fdb94bce24ac7aaf347f64946a33e9878044a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75bc90ac_92196356",
         "filename": "tools/system-analyzer/stats-panel.mjs",
         "patchSetId": 4
@@ -486,6 +546,24 @@
       "revId": "169fdb94bce24ac7aaf347f64946a33e9878044a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12de7965_9e7480fb",
+        "filename": "tools/system-analyzer/stats-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-16T07:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42d96c20_3ee8a5a2",
+      "revId": "169fdb94bce24ac7aaf347f64946a33e9878044a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
