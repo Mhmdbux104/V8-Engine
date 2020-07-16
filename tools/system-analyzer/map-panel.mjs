@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 import "./stats-panel.mjs";
 import {V8Map} from "./map-processor.mjs";
+import {defineCustomElement} from './helper.mjs';
 
 defineCustomElement('map-panel', (templateText) =>
  class MapPanel extends HTMLElement {
