@@ -11,6 +11,8 @@ class State {
     this._timeline = undefined;
     this._chunks = undefined;
     this._view = new View(this, mapPanelId, timelinePanelId);
+    //TODO(zcankara) Depreciate the view
+    this.mapPanel_ = $(mapPanelId);
     this._navigation = new Navigation(this, this.view);
   }
   set filteredEntries(value) {
@@ -29,7 +31,8 @@ class State {
     this._timeline = value;
     this.updateChunks();
     this.view.updateTimeline();
-    this.view.updateStats();
+    //this.view.updateStats();
+    this.mapPanel_.updateStats(this.timeline);
   }
   get chunks() {
     return this._chunks
@@ -205,8 +208,9 @@ class View {
     this.state = state;
     setInterval(this.updateOverviewWindow(timelinePanelId), 50);
     this.backgroundCanvas = document.createElement('canvas');
-    this.transitionView =
-        new TransitionView(state, this.mapPanel_.transitionView);
+    //TODO(zcankara) Instantiate the map panel transition view
+    this.mapPanel_.transitionView = state;
+
     this.isLocked = false;
     this._filteredEntries = [];
   }
@@ -220,19 +224,9 @@ class View {
     return this.state.map
   }
 
-  updateStats() {
-    this.mapPanel_.timeline = this.state.timeline;
-  }
-
   updateMapDetails() {
-    let details = '';
-    if (this.map) {
-      details += 'ID: ' + this.map.id;
-      details += '\nSource location: ' + this.map.filePosition;
-      details += '\n' + this.map.description;
-    }
-    this.mapPanel_.mapDetails.innerText = details;
-    this.transitionView.showMap(this.map);
+    this.mapPanel_.updateMapDetails(this.map);
+    this.mapPanel_.showMap(this.map);
   }
 
   updateTimeline() {
@@ -306,7 +300,7 @@ class View {
     this.isLocked = true;
     let chunk = event.target.chunk;
     if (!chunk) return;
-    this.transitionView.showMaps(chunk.getUniqueTransitions());
+    this.mapPanel_.showMaps(chunk.getUniqueTransitions());
   }
 
   asyncSetTimelineChunkBackground(backgroundTodo) {
@@ -534,139 +528,6 @@ class View {
   }
 }
 
-class TransitionView {
-  constructor(state, node) {
-    this.state = state;
-    this.container = node;
-    this.currentNode = node;
-    this.currentMap = undefined;
-  }
-
-  selectMap(map) {
-    this.currentMap = map;
-    this.state.map = map;
-  }
-
-  showMap(map) {
-    if (this.currentMap === map) return;
-    this.currentMap = map;
-    this._showMaps([map]);
-  }
-
-  showMaps(list, name) {
-    this.state.view.isLocked = true;
-    this._showMaps(list);
-  }
-
-  _showMaps(list, name) {
-    // Hide the container to avoid any layouts.
-    this.container.style.display = 'none';
-    removeAllChildren(this.container);
-    list.forEach(map => this.addMapAndParentTransitions(map));
-    this.container.style.display = ''
-  }
-
-  addMapAndParentTransitions(map) {
-    if (map === void 0) return;
-    this.currentNode = this.container;
-    let parents = map.getParents();
-    if (parents.length > 0) {
-      this.addTransitionTo(parents.pop());
-      parents.reverse().forEach(each => this.addTransitionTo(each));
-    }
-    let mapNode = this.addSubtransitions(map);
-    // Mark and show the selected map.
-    mapNode.classList.add('selected');
-    if (this.selectedMap == map) {
-      setTimeout(
-          () => mapNode.scrollIntoView(
-              {behavior: 'smooth', block: 'nearest', inline: 'nearest'}),
-          1);
-    }
-  }
-
-  addMapNode(map) {
-    let node = div('map');
-    if (map.edge) node.style.backgroundColor = map.edge.getColor();
-    node.map = map;
-    node.addEventListener('click', () => this.selectMap(map));
-    if (map.children.length > 1) {
-      node.innerText = map.children.length;
-      let showSubtree = div('showSubtransitions');
-      showSubtree.addEventListener('click', (e) => this.toggleSubtree(e, node));
-      node.appendChild(showSubtree);
-    } else if (map.children.length == 0) {
-      node.innerHTML = '&#x25CF;'
-    }
-    this.currentNode.appendChild(node);
-    return node;
-  }
-
-  addSubtransitions(map) {
-    let mapNode = this.addTransitionTo(map);
-    // Draw outgoing linear transition line.
-    let current = map;
-    while (current.children.length == 1) {
-      current = current.children[0].to;
-      this.addTransitionTo(current);
-    }
-    return mapNode;
-  }
-
-  addTransitionEdge(map) {
-    let classes = ['transitionEdge'];
-    let edge = div(classes);
-    edge.style.backgroundColor = map.edge.getColor();
-    let labelNode = div('transitionLabel');
-    labelNode.innerText = map.edge.toString();
-    edge.appendChild(labelNode);
-    return edge;
-  }
-
-  addTransitionTo(map) {
-    // transition[ transitions[ transition[...], transition[...], ...]];
-
-    let transition = div('transition');
-    if (map.isDeprecated()) transition.classList.add('deprecated');
-    if (map.edge) {
-      transition.appendChild(this.addTransitionEdge(map));
-    }
-    let mapNode = this.addMapNode(map);
-    transition.appendChild(mapNode);
-
-    let subtree = div('transitions');
-    transition.appendChild(subtree);
-
-    this.currentNode.appendChild(transition);
-    this.currentNode = subtree;
-
-    return mapNode;
-  }
-
-  toggleSubtree(event, node) {
-    let map = node.map;
-    event.target.classList.toggle('opened');
-    let transitionsNode = node.parentElement.querySelector('.transitions');
-    let subtransitionNodes = transitionsNode.children;
-    if (subtransitionNodes.length <= 1) {
-      // Add subtransitions excepth the one that's already shown.
-      let visibleTransitionMap = subtransitionNodes.length == 1 ?
-          transitionsNode.querySelector('.map').map :
-          void 0;
-      map.children.forEach(edge => {
-        if (edge.to != visibleTransitionMap) {
-          this.currentNode = transitionsNode;
-          this.addSubtransitions(edge.to);
-        }
-      });
-    } else {
-      // remove all but the first (currently selected) subtransition
-      for (let i = subtransitionNodes.length - 1; i > 0; i--) {
-        transitionsNode.removeChild(subtransitionNodes[i]);
-      }
-    }
-  }
-}
 
 // =========================================================================
 
