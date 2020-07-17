@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2dcf640f_b6a52570",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-07-17T11:16:23Z",
+      "side": 1,
+      "message": "Thanks. The output is:\nRunning JavaScript formatting check...\n/b/s/w/ir/cache/builder/v8/tools/system-analyzer/ic-model.mjs requires formatting.\n/b/s/w/ir/cache/builder/v8/tools/system-analyzer/helper.mjs requires formatting.\n/b/s/w/ir/cache/builder/v8/tools/system-analyzer/log-file-reader.mjs requires formatting.\n/b/s/w/ir/cache/builder/v8/tools/system-analyzer/map-panel.mjs requires formatting.\n/b/s/w/ir/cache/builder/v8/tools/system-analyzer/timeline-panel.mjs requires formatting.\n/b/s/w/ir/cache/builder/v8/tools/system-analyzer/ic-panel.mjs requires formatting.\n/b/s/w/ir/cache/builder/v8/tools/system-analyzer/map-model.mjs requires formatting.\n/b/s/w/ir/cache/builder/v8/tools/system-analyzer/stats-panel.mjs requires formatting.\n/b/s/w/ir/cache/builder/v8/tools/system-analyzer/index.mjs requires formatting.\n/b/s/w/ir/cache/builder/v8/tools/system-analyzer/map-processor.mjs requires formatting.\n/b/s/w/ir/cache/builder/v8/tools/system-analyzer/ic-processor.mjs requires formatting.\n\nWhen the CL itself relands, the standard PRESUBMIT only checks the changed files. But initially when adding a new check we need to run the v8_presubmit on all files. Right now, the only way to do this is manually, but I\u0027ll add a CQ bot that does the same as the CI bot as well.",
+      "revId": "c206a8c31ab17b2d30b09c5dbf31a3097bd08c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
