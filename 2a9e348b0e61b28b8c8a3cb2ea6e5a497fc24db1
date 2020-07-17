@@ -16,6 +16,46 @@
       "revId": "2a9e348b0e61b28b8c8a3cb2ea6e5a497fc24db1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e38dc67_c9071509",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-07-17T12:05:35Z",
+      "side": 1,
+      "message": "One comment, otherwise this is working. Once you fix the below this can land.",
+      "revId": "2a9e348b0e61b28b8c8a3cb2ea6e5a497fc24db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b1236694_6bf6c0c1",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-07-17T12:05:35Z",
+      "side": 1,
+      "message": "This doesn\u0027t work as this builder is not triggered by another builder. You need the same as the builder below:\n  acl_sets: \"default\"\n  schedule: \"triggered\"",
+      "range": {
+        "startLine": 1173,
+        "startChar": 29,
+        "endLine": 1175,
+        "endChar": 23
+      },
+      "revId": "2a9e348b0e61b28b8c8a3cb2ea6e5a497fc24db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
