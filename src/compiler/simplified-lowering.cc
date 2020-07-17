@@ -1752,7 +1752,7 @@ class RepresentationSelector {
       case CTypeInfo::Type::kUint64:
         return UseInfo::Word64();
       case CTypeInfo::Type::kUnwrappedApiObject:
-        return UseInfo::Word();
+        return UseInfo::AnyTagged();
     }
   }
 
