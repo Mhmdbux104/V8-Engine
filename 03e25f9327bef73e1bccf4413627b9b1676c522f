@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0b841c8_33317613",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-17T06:12:56Z",
+      "side": 1,
+      "message": "Thanks 😊 Incrementally migrate timeline methods in View to timeline panel",
+      "revId": "03e25f9327bef73e1bccf4413627b9b1676c522f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
