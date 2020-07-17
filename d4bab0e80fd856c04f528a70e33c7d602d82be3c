@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba62fc1c_8ea44ef7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-07-17T11:54:51Z",
+      "side": 1,
+      "message": "PTAL. Sadly another one-off for starlark...",
+      "revId": "d4bab0e80fd856c04f528a70e33c7d602d82be3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
