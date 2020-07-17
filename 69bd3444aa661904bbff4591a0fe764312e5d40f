@@ -145,6 +145,30 @@
       "revId": "69bd3444aa661904bbff4591a0fe764312e5d40f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35008c99_a3b3f3a0",
+        "filename": "src/logging/metrics.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-17T13:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99781439_e1c3fd52",
+      "range": {
+        "startLine": 25,
+        "startChar": 36,
+        "endLine": 25,
+        "endChar": 62
+      },
+      "revId": "69bd3444aa661904bbff4591a0fe764312e5d40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
