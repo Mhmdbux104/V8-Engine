@@ -33,6 +33,23 @@
       "revId": "e0e657503580d5aa5907a57a63a6ce864dacf6d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00ae23ee_61f6f6ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-17T15:04:17Z",
+      "side": 1,
+      "message": "You\u0027re skipping a quite a few things on the minimorphic path (e.g. map inference) and I\u0027d like to see some arguments for why this is the right thing to do.\n\nOne thing that you must not skip is RecordDependencies (done as part of FinalizePropertyAccessInfos below).",
+      "revId": "e0e657503580d5aa5907a57a63a6ce864dacf6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
