@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6503c1d_2365242d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-07-17T14:37:17Z",
+      "side": 1,
+      "message": "Thanks for the reviews!\n\nForgot about clang-format, the lines were copy pasted (but they should stay). Thanks for reminding me!\nI\u0027ve addressed the comments (by running clang-format) :).",
+      "revId": "31e8ec891f58c38a1881cf408f275329ccc03936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
