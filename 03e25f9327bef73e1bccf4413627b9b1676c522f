@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "71a9cf60_a1981f6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-17T09:18:26Z",
+      "side": 1,
+      "message": "Thanks 😊",
+      "revId": "03e25f9327bef73e1bccf4413627b9b1676c522f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76c67a64_889dda57",
         "filename": "tools/system-analyzer/map-model.mjs",
         "patchSetId": 3
@@ -47,6 +64,30 @@
       "writtenOn": "2020-07-17T08:30:38Z",
       "side": 1,
       "message": "nit: remove dead code",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 41
+      },
+      "revId": "03e25f9327bef73e1bccf4413627b9b1676c522f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5952f54_5721a535",
+        "filename": "tools/system-analyzer/map-model.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-17T09:18:26Z",
+      "side": 1,
+      "message": "Working on clean it more. Will issue a next Cl dead code removed and more methods migrated. Thanks 😊",
+      "parentUuid": "76c67a64_889dda57",
       "range": {
         "startLine": 256,
         "startChar": 0,
