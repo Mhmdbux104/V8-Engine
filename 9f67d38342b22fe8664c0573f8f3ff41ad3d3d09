@@ -16,6 +16,24 @@
       "revId": "9f67d38342b22fe8664c0573f8f3ff41ad3d3d09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f510a86a_994d742c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-07-17T17:25:07Z",
+      "side": 1,
+      "message": "We can change gm.py, but it will still not be possible to have both simulator-ARM and android-ARM build in out/ and decide which one to run the perf tests on, because run_perf.py checks for \"out/$ARCH\".\nE.g. we can only have out/arm, which has to either be simulator, or android.\nMy use case is to be able to have both version in out/ and be able to select which one I want to run.\n\nAgree that we shouldn\u0027t mess too much with this so as to not affect the perf bots. I\u0027ll think a bit more about how to handle this, not high priority at all, thanks!",
+      "parentUuid": "b7d2ee67_32b5c5ad",
+      "revId": "9f67d38342b22fe8664c0573f8f3ff41ad3d3d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
