@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "870b7160_5da3d95a",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-07-17T15:53:03Z",
+      "side": 1,
+      "message": "Let\u0027s not use debug_trybot, rather debug_bot both here and then on the CI builder. We use trybot mainly for regularly running builders. But this one is optional and should better have full symbol support.",
+      "range": {
+        "startLine": 517,
+        "startChar": 7,
+        "endLine": 517,
+        "endChar": 19
+      },
+      "revId": "dca1e180ffaf8728d2440ef1b09acb9284920753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9880758a_ed636857",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-07-17T15:53:03Z",
+      "side": 1,
+      "message": "nit: please alpha sort. Except a few exceptions here, most items seem to be sorted.",
+      "range": {
+        "startLine": 856,
+        "startChar": 5,
+        "endLine": 856,
+        "endChar": 19
+      },
+      "revId": "dca1e180ffaf8728d2440ef1b09acb9284920753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff379b49_2ace52cb",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-07-17T15:53:03Z",
+      "side": 1,
+      "message": "According to bug this should only run the default test suites. I.e. keep this one and remove the rest.",
+      "range": {
+        "startLine": 309,
+        "startChar": 6,
+        "endLine": 309,
+        "endChar": 41
+      },
+      "revId": "dca1e180ffaf8728d2440ef1b09acb9284920753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
