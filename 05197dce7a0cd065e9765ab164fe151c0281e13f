@@ -16,6 +16,63 @@
       "revId": "05197dce7a0cd065e9765ab164fe151c0281e13f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cdcd124d_653208ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-17T14:47:06Z",
+      "side": 1,
+      "message": "Looking good, a couple of more comments to try and keep the concurrency aspects simpler.",
+      "revId": "05197dce7a0cd065e9765ab164fe151c0281e13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70631baf_55947176",
+        "filename": "src/logging/metrics.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-17T14:47:06Z",
+      "side": 1,
+      "message": "I\u0027m not super keen on having a single internal recorder that can be reset by the external API\u0027s SetMetricsRecorder, particularly since it involves these atomic:store / loads to get the embedded_recorder. What do you think of just creating the internal Recorder when an external recorder is created, and setting the isolate\u0027s metric recorder to that (and CHECK that  the embedder only calls SetMetricsRecorder on a given isolate once by checking the isolate metrics_recorder_ is null). This way you should only need a release_store when setting Isolate::metrics_recorder_ and an aquire_load_ when loading Isolate::metrics_recorder_ from a different thread to be safe. WDYT?",
+      "revId": "05197dce7a0cd065e9765ab164fe151c0281e13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7b5a3a8_a459285b",
+        "filename": "src/logging/metrics.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-17T14:47:06Z",
+      "side": 1,
+      "message": "Is this NotifyIsolateDisposal required for the API class? Could we just let the Recorder destructor be the signal for when the recorder is no longer used?",
+      "range": {
+        "startLine": 33,
+        "startChar": 26,
+        "endLine": 33,
+        "endChar": 47
+      },
+      "revId": "05197dce7a0cd065e9765ab164fe151c0281e13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
