@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "79a85556_27c1207e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-07-17T20:20:44Z",
+      "side": 1,
+      "message": "More of a rubberstamp.",
+      "revId": "bd3eae3ad74df4b880fb97c19092350f40c24453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9019f063_e2273615",
         "filename": "src/objects/js-date-time-format.cc",
         "patchSetId": 2
@@ -30,6 +47,30 @@
       "writtenOn": "2020-07-17T12:41:12Z",
       "side": 1,
       "message": "What if upper.length \u003c 3? Probably best to use strncmp instead of memcmp here and in lines 429, 433, 438.",
+      "range": {
+        "startLine": 422,
+        "startChar": 37,
+        "endLine": 422,
+        "endChar": 38
+      },
+      "revId": "bd3eae3ad74df4b880fb97c19092350f40c24453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5612a989_3209d4e3",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-07-17T20:20:44Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "9019f063_e2273615",
       "range": {
         "startLine": 422,
         "startChar": 37,
