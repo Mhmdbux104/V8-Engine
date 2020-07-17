@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b5e561b_4e185452",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-07-17T09:28:41Z",
+      "side": 0,
+      "message": "I think this bit should stay here since it describes how to enable/disable the flags that follow it.",
+      "range": {
+        "startLine": 578,
+        "startChar": 7,
+        "endLine": 585,
+        "endChar": 21
+      },
+      "revId": "1f9e8f1287b753a7271996c95f7c9f034c63a79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
