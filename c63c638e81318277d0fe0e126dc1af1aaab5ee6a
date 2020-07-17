@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ef78b7e_42a7d404",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-17T11:27:55Z",
+      "side": 1,
+      "message": "Gents, the new implementation is ready for review. Please confirm that this one suits all the requirements and concerns raised. Thank you!",
+      "revId": "c63c638e81318277d0fe0e126dc1af1aaab5ee6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
