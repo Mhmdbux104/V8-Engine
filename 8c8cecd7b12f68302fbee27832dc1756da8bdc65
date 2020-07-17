@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17f6a25d_e5a8ab58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-07-17T11:06:14Z",
+      "side": 1,
+      "message": "Hi Benedikt, hi Clemens!\n\nHere\u0027s a test that checks if setBreakpoint actually sets a breakpoint on the first breakable location, given that the byte offset is within a function.\n\nContext: given the bug in crbug.com/1105172, we investigated more time in how we actually set breakpoints.\nCurrently, we retrieve all possible break locations and then set the breakpoint on the first returned location. Instead,\nwe directly want to use setBreakpoint. This test ensures that our assumption, that the setBreakpoint on the start location is the same as using getPossibleBreakpoints(start, /some end location/), as long\nas the start location is within a function. I\u0027ll need to add a similar test for javascript\nbefore making my change.\n\nPTAL!\n ",
+      "revId": "8c8cecd7b12f68302fbee27832dc1756da8bdc65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
