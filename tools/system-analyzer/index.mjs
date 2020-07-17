@@ -20,6 +20,10 @@ class App {
     document.addEventListener('keydown', e => this.handleKeyDown(e));
   }
 
+  get state(){
+    return this.state.state_;
+  }
+
   $(id) { return document.querySelector(id); }
 
     handleKeyDown(event) {
@@ -94,6 +98,7 @@ class App {
     // instantiate the app logic
     let fileData = e.detail;
     this.state_.state = new State('#map-panel','#timeline-panel');
+    console.log("state: ", this.state_.state);
     this.state_.timeline = this.handleLoadTextMapProcessor(fileData.chunk);
     this.updateDocumentState();
     this.loadICLogFile(fileData);

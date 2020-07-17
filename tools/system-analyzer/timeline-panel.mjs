@@ -3,6 +3,8 @@
 // found in the LICENSE file.
 import {defineCustomElement, V8CustomElement} from './helper.mjs';
 
+import "./timeline-track.mjs";
+
 defineCustomElement('timeline-panel', (templateText) =>
  class TimelinePanel extends V8CustomElement {
   constructor() {
@@ -19,16 +21,8 @@ defineCustomElement('timeline-panel', (templateText) =>
     return this.$('#timelineOverviewIndicator');
   }
 
-  get timelineCanvas() {
-    return this.$('#timelineCanvas');
-  }
-
-  get timelineChunks() {
-    return this.$('#timelineChunks');
-  }
-
-  get timeline() {
-    return this.$('#timeline');
+  get timelineTrack() {
+    return this.$('#timeline-track');
   }
 
   handleTimelineIndicatorMove(event) {
