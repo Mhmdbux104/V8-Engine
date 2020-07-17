@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/codegen/x64/register-x64.h"
 #if V8_TARGET_ARCH_X64
 
 #include "src/api/api-arguments.h"
@@ -1634,6 +1635,20 @@ void Generate_ContinueToBuiltinHelper(MacroAssembler* masm,
   const RegisterConfiguration* config(RegisterConfiguration::Default());
   int allocatable_register_count = config->num_allocatable_general_registers();
   if (with_result) {
+#ifdef V8_REVERSE_JSARGS
+    if (java_script_builtin) {
+      // kScratchRegister is not included in the allocateable registers.
+      __ movq(kScratchRegister, rax);
+    } else {
+      // Overwrite the hole inserted by the deoptimizer with the return value
+      // from the LAZY deopt point.
+      __ movq(
+          Operand(rsp, config->num_allocatable_general_registers() *
+                               kSystemPointerSize +
+                           BuiltinContinuationFrameConstants::kFixedFrameSize),
+          rax);
+    }
+#else
     // Overwrite the hole inserted by the deoptimizer with the return value from
     // the LAZY deopt point.
     __ movq(
@@ -1641,6 +1656,7 @@ void Generate_ContinueToBuiltinHelper(MacroAssembler* masm,
                              kSystemPointerSize +
                          BuiltinContinuationFrameConstants::kFixedFrameSize),
         rax);
+#endif
   }
   for (int i = allocatable_register_count - 1; i >= 0; --i) {
     int code = config->GetAllocatableGeneralCode(i);
@@ -1649,6 +1665,16 @@ void Generate_ContinueToBuiltinHelper(MacroAssembler* masm,
       __ SmiUntag(Register::from_code(code));
     }
   }
+#ifdef V8_REVERSE_JSARGS
+  if (with_result && java_script_builtin) {
+    // Overwrite the hole inserted by the deoptimizer with the return value from
+    // the LAZY deopt point. rax contains the arguments count, the return value
+    // from LAZY is always the last argument.
+    __ movq(Operand(rsp, rax, times_system_pointer_size,
+                    BuiltinContinuationFrameConstants::kFixedFrameSize),
+            kScratchRegister);
+  }
+#endif
   __ movq(
       rbp,
       Operand(rsp, BuiltinContinuationFrameConstants::kFixedFrameSizeFromFp));
@@ -2344,42 +2370,88 @@ void Builtins::Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,
   __ subl(r8, rcx);
   __ j(less_equal, &stack_done);
   {
+    // __ DebugBreak();
+    __ movq(r12, rcx); // avoid losing rcx
     // Check for stack overflow.
-    Generate_StackOverflowCheck(masm, r8, rcx, &stack_overflow, Label::kNear);
+    Generate_StackOverflowCheck(masm, r8, r12, &stack_overflow, Label::kNear);
+
+    // __ DebugBreak();
 
     // Forward the arguments from the caller frame.
     {
+      // r8 <- number of args to copy (parameter count - start index)
+      // rax <- number of args already in the stack
+      // rbx <- point to the stack to copy
+      // rcx <- start index
+#ifdef V8_REVERSE_JSARGS
+      // Move the arguments already in the stack,
+      // including the receiver and the return address.
+      {
+        Label copy, check;
+        Register src = r9, dest = rsp, num = r12, current = r11;
+        __ movq(src, rsp);
+        __ leaq(kScratchRegister, Operand(r8, times_system_pointer_size, 0));
+        __ AllocateStackSpace(kScratchRegister);
+        __ leaq(num, Operand(rax, 2));  // Number of words to copy.
+                                        // +2 for receiver and return address.
+        __ Set(current, 0);
+        __ jmp(&check);
+        __ bind(&copy);
+        __ movq(kScratchRegister,
+                Operand(src, current, times_system_pointer_size, 0));
+        __ movq(Operand(dest, current, times_system_pointer_size, 0),
+                kScratchRegister);
+        __ incq(current);
+        __ bind(&check);
+        __ cmpq(current, num);
+        __ j(less, &copy);
+        __ leaq(r9, Operand(rsp, num, times_system_pointer_size, 0));
+      }
+
+      __ addl(rax, r8); // total args in the end
+
+      // Move to the first argument in the previous stack + rest
+      __ leaq(rcx, Operand(rcx, times_system_pointer_size, 3 * kSystemPointerSize));
+      __ addq(rbx, rcx);
+
+      // Copy the additional arguments onto the stack.
+      {
+        Register src = rbx, dest = r9, num = r8, current = rcx;
+        __ Set(current, 0);
+        Label done, loop;
+        __ bind(&loop);
+        __ cmpl(current, num);
+        __ j(equal, &done, Label::kNear);
+        __ movq(kScratchRegister, Operand(src, current, times_system_pointer_size, 0));
+        __ movq(Operand(dest, current, times_system_pointer_size, 0), kScratchRegister);
+        __ incl(current);
+        __ jmp(&loop);
+        __ bind(&done);
+        // __ addq(rax, current);
+      }
+    }
+#else
       Label loop;
       __ addl(rax, r8);
       __ PopReturnAddressTo(rcx);
-#ifdef V8_REVERSE_JSARGS
-      // The new receiver is already on the stack. Save it to push it later.
-      __ Pop(kScratchRegister);
-#endif
       __ bind(&loop);
       {
         __ decl(r8);
-#ifdef V8_REVERSE_JSARGS
-        // Skips the old receiver.
-        __ Push(Operand(rbx, r8, times_system_pointer_size,
-                        kFPOnStackSize + kPCOnStackSize + kSystemPointerSize));
-#else
         __ Push(Operand(rbx, r8, times_system_pointer_size,
                         kFPOnStackSize + kPCOnStackSize));
-#endif
         __ j(not_zero, &loop);
       }
-#ifdef V8_REVERSE_JSARGS
-      // Recover the new receiver.
-      __ Push(kScratchRegister);
-#endif
       __ PushReturnAddressFrom(rcx);
     }
+#endif
   }
   __ jmp(&stack_done, Label::kNear);
   __ bind(&stack_overflow);
   __ TailCallRuntime(Runtime::kThrowStackOverflow);
   __ bind(&stack_done);
+
+      // __ DebugBreak();
+
 
   // Tail-call to the {code} handler.
   __ Jump(code, RelocInfo::CODE_TARGET);
