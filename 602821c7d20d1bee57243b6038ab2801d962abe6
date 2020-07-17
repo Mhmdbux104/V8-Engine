@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b97d596c_542455c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-07-17T11:16:59Z",
+      "side": 1,
+      "message": "LGTM.\n\nAdded Ulan for d8 OWNERS",
+      "revId": "602821c7d20d1bee57243b6038ab2801d962abe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
