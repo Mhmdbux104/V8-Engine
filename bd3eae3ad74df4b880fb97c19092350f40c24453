@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ee09c99_3ede4d1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-17T12:41:12Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "bd3eae3ad74df4b880fb97c19092350f40c24453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9019f063_e2273615",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-17T12:41:12Z",
+      "side": 1,
+      "message": "What if upper.length \u003c 3? Probably best to use strncmp instead of memcmp here and in lines 429, 433, 438.",
+      "range": {
+        "startLine": 422,
+        "startChar": 37,
+        "endLine": 422,
+        "endChar": 38
+      },
+      "revId": "bd3eae3ad74df4b880fb97c19092350f40c24453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
