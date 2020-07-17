@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "86fcc4f3_e83fc928",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-17T11:28:42Z",
+      "side": 1,
+      "message": "Thanks 😊",
+      "revId": "a17f42b1007d82a8aab105b8a33b594f9a4883a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0adce5a2_0712981c",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 2
@@ -30,6 +47,30 @@
       "writtenOn": "2020-07-17T08:27:16Z",
       "side": 1,
       "message": "Why do we want to store the state in the document rather than in the App?",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 12
+      },
+      "revId": "a17f42b1007d82a8aab105b8a33b594f9a4883a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d36f126b_fc514b72",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-17T11:28:42Z",
+      "side": 1,
+      "message": "Should I use web component listeners to handle the interactions. If so I can modify the design laters now I just cleaned up some unnecessary methods :D",
+      "parentUuid": "0adce5a2_0712981c",
       "range": {
         "startLine": 84,
         "startChar": 4,
