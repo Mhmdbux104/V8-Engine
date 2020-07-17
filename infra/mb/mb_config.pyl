@@ -226,6 +226,7 @@
       'v8_linux64_perfetto_dbg_ng': 'debug_x64_perfetto',
       'v8_linux64_pointer_compression_rel_ng': 'release_x64_pointer_compression',
       'v8_linux64_rel_ng': 'release_x64_test_features_trybot',
+      'v8_linux64_reverse_jsargs_dbg_ng': 'debug_x64_reverse_jsargs_trybot',
       'v8_linux64_shared_compile_rel': 'release_x64_shared_verify_heap',
       'v8_linux64_verify_csa_rel_ng': 'release_x64_verify_csa',
       'v8_linux64_asan_rel_ng': 'release_x64_asan_minimal_symbols',
@@ -512,6 +513,8 @@
       'debug_bot', 'x64', 'perfetto'],
     'debug_x64_trybot': [
       'debug_trybot', 'x64'],
+    'debug_x64_reverse_jsargs_trybot': [
+      'debug_trybot', 'x64', 'reverse_jsargs'],
     'debug_x64_trybot_custom': [
       'debug_trybot', 'x64', 'v8_snapshot_custom'],
     'full_debug_x64': [
@@ -848,6 +851,10 @@
 
     'x64': {
       'gn_args': 'target_cpu="x64"',
+    },
+
+    'reverse_jsargs': {
+      'gn_args': 'v8_enable_reverse_jsargs=true',
     },
 
     'x86': {
