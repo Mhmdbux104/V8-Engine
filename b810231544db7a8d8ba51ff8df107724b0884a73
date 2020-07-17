@@ -82,6 +82,30 @@
     },
     {
       "key": {
+        "uuid": "1c596210_48e7701a",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-07-17T10:08:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2e3c29c_65e37750",
+      "range": {
+        "startLine": 440,
+        "startChar": 5,
+        "endLine": 440,
+        "endChar": 11
+      },
+      "revId": "b810231544db7a8d8ba51ff8df107724b0884a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a54b1685_f130fa12",
         "filename": "src/objects/contexts.h",
         "patchSetId": 3
@@ -96,6 +120,24 @@
       "revId": "b810231544db7a8d8ba51ff8df107724b0884a73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41581cbc_bb0f4b68",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-07-17T10:08:24Z",
+      "side": 1,
+      "message": "Good idea, I already wondered why wo have all the native context stuff in the base class anyway but just stuck to that. Changed it.",
+      "parentUuid": "a54b1685_f130fa12",
+      "revId": "b810231544db7a8d8ba51ff8df107724b0884a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +164,30 @@
     },
     {
       "key": {
+        "uuid": "a566cdca_ea659a23",
+        "filename": "test/cctest/test-concurrent-script-context-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-07-17T10:08:24Z",
+      "side": 1,
+      "message": "In contrast to the other thread, this one does not only access the SCT but accesses the native context first, so I chose this name. But you\u0027re right, it\u0027s not very precise, so I changed it.",
+      "parentUuid": "e6d7868f_63ec45db",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 31
+      },
+      "revId": "b810231544db7a8d8ba51ff8df107724b0884a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42f5ce96_8f6dc5f6",
         "filename": "test/cctest/test-concurrent-script-context-table.cc",
         "patchSetId": 3
@@ -142,6 +208,30 @@
       "revId": "b810231544db7a8d8ba51ff8df107724b0884a73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44103de4_367541eb",
+        "filename": "test/cctest/test-concurrent-script-context-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-07-17T10:08:24Z",
+      "side": 1,
+      "message": "Apperently, I cannot. git cl format places the braces like that.",
+      "parentUuid": "42f5ce96_8f6dc5f6",
+      "range": {
+        "startLine": 80,
+        "startChar": 6,
+        "endLine": 80,
+        "endChar": 7
+      },
+      "revId": "b810231544db7a8d8ba51ff8df107724b0884a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -185,6 +275,30 @@
     },
     {
       "key": {
+        "uuid": "c6633222_c09d2f8a",
+        "filename": "test/cctest/test-concurrent-script-context-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-07-17T10:08:24Z",
+      "side": 1,
+      "message": "You\u0027re right. It was necessary before the recent change to NewHandle. It\u0027s not anymore.",
+      "parentUuid": "b6acf66c_8d504b41",
+      "range": {
+        "startLine": 127,
+        "startChar": 6,
+        "endLine": 127,
+        "endChar": 38
+      },
+      "revId": "b810231544db7a8d8ba51ff8df107724b0884a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a8ff2d2_939bbd95",
         "filename": "test/cctest/test-concurrent-script-context-table.cc",
         "patchSetId": 3
@@ -205,6 +319,30 @@
       "revId": "b810231544db7a8d8ba51ff8df107724b0884a73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4db6775_3fa640b4",
+        "filename": "test/cctest/test-concurrent-script-context-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-07-17T10:08:24Z",
+      "side": 1,
+      "message": "Yes. Whenever the underlying FixedArray is filled, it\u0027s doubled in size. To trigger this case a couple of time, I increased the loop count.",
+      "parentUuid": "9a8ff2d2_939bbd95",
+      "range": {
+        "startLine": 139,
+        "startChar": 22,
+        "endLine": 139,
+        "endChar": 25
+      },
+      "revId": "b810231544db7a8d8ba51ff8df107724b0884a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -248,6 +386,30 @@
     },
     {
       "key": {
+        "uuid": "396f5e6f_0de1cd3e",
+        "filename": "test/cctest/test-concurrent-script-context-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-07-17T10:08:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e704bcdc_d8136b47",
+      "range": {
+        "startLine": 176,
+        "startChar": 6,
+        "endLine": 176,
+        "endChar": 33
+      },
+      "revId": "b810231544db7a8d8ba51ff8df107724b0884a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d3944d1_9890a660",
         "filename": "test/cctest/test-concurrent-script-context-table.cc",
         "patchSetId": 3
@@ -268,6 +430,30 @@
       "revId": "b810231544db7a8d8ba51ff8df107724b0884a73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05ec5bd8_cb1f9269",
+        "filename": "test/cctest/test-concurrent-script-context-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-07-17T10:08:24Z",
+      "side": 1,
+      "message": "g_initialized_entries needs to be set to 1000 so that the background thread\u0027s loop can look at the 999th context and terminate. There are other ways to do that of course, but I think this made sense.",
+      "parentUuid": "5d3944d1_9890a660",
+      "range": {
+        "startLine": 198,
+        "startChar": 2,
+        "endLine": 198,
+        "endChar": 72
+      },
+      "revId": "b810231544db7a8d8ba51ff8df107724b0884a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
