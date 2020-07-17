@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "include/v8-fast-api-calls.h"
+#include "include/v8-metrics.h"
 #include "include/v8-profiler.h"
 #include "include/v8-util.h"
 #include "src/api/api-inl.h"
@@ -6110,6 +6111,19 @@ void Context::SetContinuationPreservedEmbedderData(Local<Value> data) {
       *i::Handle<i::HeapObject>::cast(Utils::OpenHandle(*data)));
 }
 
+MaybeLocal<Context> Context::GetByToken(Isolate* isolate,
+                                        Context::Token token) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  return i_isolate->GetContextFromToken(token);
+}
+
+v8::Context::Token Context::GetToken() {
+  i::Handle<i::Context> context = Utils::OpenHandle(this);
+  i::Isolate* isolate = context->GetIsolate();
+  return isolate->GetOrRegisterContextToken(
+      handle(context->native_context(), isolate));
+}
+
 namespace {
 i::Address* GetSerializedDataFromFixedArray(i::Isolate* isolate,
                                             i::FixedArray list, size_t index) {
@@ -8744,6 +8758,11 @@ void Isolate::SetAddHistogramSampleFunction(
       ->SetAddHistogramSampleFunction(callback);
 }
 
+void Isolate::SetMetricsRecorder(
+    const std::shared_ptr<metrics::Recorder>& metrics_recorder) {
+  reinterpret_cast<i::Isolate*>(this)->SetMetricsRecorder(metrics_recorder);
+}
+
 void Isolate::SetAddCrashKeyCallback(AddCrashKeyCallback callback) {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->SetAddCrashKeyCallback(callback);
@@ -10997,6 +11016,52 @@ CFunction::CFunction(const void* address, const CFunctionInfo* type_info)
     }
   }
 }
+
+namespace metrics {
+
+Recorder::Recorder(Isolate* isolate)
+    : lock_(std::make_unique<base::Mutex>()), isolate_(isolate) {}
+
+Recorder::~Recorder() = default;
+
+void Recorder::NotifyIsolateDisposal() {
+  base::MutexGuard lock_scope(lock_.get());
+  isolate_ = nullptr;
+}
+
+void Recorder::Delay(std::unique_ptr<Recorder::DelayedEventBase>&& event) {
+  class Task : public v8::Task {
+   public:
+    explicit Task(const std::shared_ptr<Recorder>& recorder)
+        : recorder_(recorder) {}
+
+    void Run() override {
+      std::queue<std::unique_ptr<Recorder::DelayedEventBase>> delayed_events;
+      {
+        base::MutexGuard lock_scope(recorder_->lock_.get());
+        delayed_events.swap(recorder_->delayed_events_);
+      }
+      while (!delayed_events.empty()) {
+        delayed_events.front()->Run(recorder_);
+        delayed_events.pop();
+      }
+    }
+
+   private:
+    std::shared_ptr<Recorder> recorder_;
+  };
+
+  base::MutexGuard lock_scope(lock_.get());
+  bool was_empty = delayed_events_.empty();
+  delayed_events_.push(std::move(event));
+  if (was_empty) {
+    internal::V8::GetCurrentPlatform()
+        ->GetForegroundTaskRunner(isolate_)
+        ->PostDelayedTask(std::make_unique<Task>(shared_from_this()), 1.0);
+  }
+}
+
+}  // namespace metrics
 
 namespace internal {
 
