@@ -16,6 +16,57 @@
       "revId": "8c8cecd7b12f68302fbee27832dc1756da8bdc65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b98eae3f_1a69e089",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-17T11:51:21Z",
+      "side": 1,
+      "message": "Nice, LGTM!\nI like the modern style of the new test. Just two formatting nits. Not sure if clang-format is an option (but since you added \"clang-format off\" comments, it might be), otherwise just fix it manually.",
+      "revId": "8c8cecd7b12f68302fbee27832dc1756da8bdc65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72fcb994_5285d3c9",
+        "filename": "test/inspector/debugger/wasm-set-breakpoint-breaks-on-first-breakable-location.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-17T11:51:21Z",
+      "side": 1,
+      "message": "Can we respect the 80 character line limit here? clang-format should do it, but it might reformat other things you don\u0027t want.",
+      "revId": "8c8cecd7b12f68302fbee27832dc1756da8bdc65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2346fc7_b0bcff93",
+        "filename": "test/inspector/debugger/wasm-set-breakpoint-breaks-on-first-breakable-location.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-17T11:51:21Z",
+      "side": 1,
+      "message": "nit: this should have two spaces indentation to match other functions.",
+      "revId": "8c8cecd7b12f68302fbee27832dc1756da8bdc65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
