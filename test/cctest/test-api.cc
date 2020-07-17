@@ -27288,9 +27288,8 @@ DEFINE_OPERATORS_FOR_FLAGS(ApiCheckerResultFlags)
 
 template <typename Value, typename Impl>
 struct BasicApiChecker {
-  static void FastCallback(BasicApiChecker<Value, Impl>* receiver,
-                           Value argument, int* fallback) {
-    Impl::FastCallback(static_cast<Impl*>(receiver), argument, fallback);
+  static void FastCallback(v8::Value receiver, Value argument, int* fallback) {
+    Impl::FastCallback(receiver, argument, fallback);
   }
   static void SlowCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {
     Impl::SlowCallback(info);
@@ -27308,8 +27307,14 @@ struct ApiNumberChecker : BasicApiChecker<T, ApiNumberChecker<T>> {
                             int args_count = 1)
       : raise_exception_(raise_exception), args_count_(args_count) {}
 
-  static void FastCallback(ApiNumberChecker<T>* receiver, T argument,
+  static void FastCallback(v8::Value receiver_value, T argument,
                            int* fallback) {
+    printf("Object ptr: %p\n", &receiver_value);
+
+    v8::Object* receiver_obj = v8::Object::Cast(&receiver_value);
+    ApiNumberChecker<T>* receiver = static_cast<ApiNumberChecker<T>*>(
+        receiver_obj->GetAlignedPointerFromInternalField(
+            kV8WrapperObjectIndex));
     receiver->result_ |= ApiCheckerResult::kFastCalled;
     receiver->fast_value_ = argument;
     if (receiver->raise_exception_) {
@@ -27517,24 +27522,6 @@ void CheckDynamicTypeInfo() {
 }
 }  // namespace
 
-namespace v8 {
-template <typename T>
-class WrapperTraits<BasicApiChecker<T, ApiNumberChecker<T>>> {
- public:
-  static const void* GetTypeInfo() {
-    static const int tag = 0;
-    return reinterpret_cast<const void*>(&tag);
-  }
-};
-template <>
-class WrapperTraits<int> {
- public:
-  static const void* GetTypeInfo() {
-    static const int tag = 0;
-    return reinterpret_cast<const void*>(&tag);
-  }
-};
-}  // namespace v8
 #endif  // V8_LITE_MODE
 
 TEST(FastApiCalls) {
