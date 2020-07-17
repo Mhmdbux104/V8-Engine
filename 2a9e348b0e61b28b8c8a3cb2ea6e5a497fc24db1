@@ -56,6 +56,30 @@
       "revId": "2a9e348b0e61b28b8c8a3cb2ea6e5a497fc24db1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99dbc6c1_2649407e",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-07-17T15:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1236694_6bf6c0c1",
+      "range": {
+        "startLine": 1173,
+        "startChar": 29,
+        "endLine": 1175,
+        "endChar": 23
+      },
+      "revId": "2a9e348b0e61b28b8c8a3cb2ea6e5a497fc24db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
