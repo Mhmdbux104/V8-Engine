@@ -114,6 +114,7 @@ class App {
     // Set selected IC events on the View
     document.state.filteredEntries = e.detail;
   }
+
 }
 
 export {App};
