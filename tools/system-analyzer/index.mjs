@@ -17,7 +17,22 @@ class App {
     this.icPanelId_ =  icPanelId;
     this.icPanel_ = this.$(icPanelId);
     document.addEventListener('keydown', e => this.handleKeyDown(e));
+    this.icPanel_.addEventListener('handleICTimeFilter', e => this.filterEntriesByTime(e));
+    this.icPanel_.addEventListener('selectionEvent', e => this.selectionEvent(e));
+    this.entries = undefined;
   }
+
+  selectionEvent(event) {
+     //TODO(zcankara) Direct the event based on the key and value
+     console.log(event.detail);
+  }
+
+  filterEntriesByTime(event) {
+    let filteredEntries =  this.entries.filter(e => e.time >= event.detail.startTime && e.time <= event.detail.endTime);
+    console.log("filtered entries: ", filteredEntries);
+    this.icPanel_.filteredEntries = filteredEntries;
+  }
+
 
   $(id) { return document.querySelector(id); }
 
@@ -68,7 +83,9 @@ class App {
       let icProcessor = new CustomIcProcessor();
       icProcessor.processString(fileData.chunk);
       let entries = icProcessor.entries;
-      this.icPanel_.entries = entries;
+      this.entries = entries;
+      //this.icPanel_.entries = entries;
+      this.icPanel_.filteredEntries = entries;
       this.icPanel_.count.innerHTML = entries.length;
     }
     reader.readAsText(fileData.file);
