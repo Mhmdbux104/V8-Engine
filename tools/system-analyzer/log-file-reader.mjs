@@ -28,6 +28,8 @@ defineCustomElement('log-file-reader', (templateText) =>
 
   handleClick(event) {
     this.$('#file').click();
+    this.dispatchEvent(new CustomEvent(
+      'handleFileUpload', {bubbles: true, composed: true, detail: undefined}));
   }
 
   handleChange(event) {
@@ -39,6 +41,8 @@ defineCustomElement('log-file-reader', (templateText) =>
 
   handleDragOver(event) {
     event.preventDefault();
+    this.dispatchEvent(new CustomEvent(
+      'handleFileUpload', {bubbles: true, composed: true, detail: undefined}));
   }
 
   connectedCallback() {
