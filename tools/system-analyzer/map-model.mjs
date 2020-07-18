@@ -155,11 +155,15 @@ class Navigation {
 class View {
   constructor(state, mapPanelId, timelinePanelId) {
     this.mapPanel_ = $(mapPanelId);
+    this.mapPanel_.addEventListener(
+      'handleIsLocked', e => this.handleIsLocked(e));
+    this.mapPanel_.addEventListener(
+      'handleStateMapChange', e => this.handleStateMapChange(e));
     this.timelinePanel_ = $(timelinePanelId);
     this.state = state;
     setInterval(this.timelinePanel_.updateOverviewWindow(), 50);
     this.timelinePanel_.createBackgroundCanvas();
-    this.mapPanel_.transitionView = state;
+    this.mapPanel_.transitionView();
 
     this.isLocked = false;
     this._filteredEntries = [];
@@ -172,6 +176,13 @@ class View {
   }
   get map() {
     return this.state.map
+  }
+  handleStateMapChange(e){
+    this.state.map = e.detail;
+  }
+
+  handleIsLocked(e){
+    this.state.view.isLocked = e.detail;
   }
 
   updateTimeline() {
