@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcccc864_f34cb8c4",
+        "filename": "src/compiler/backend/ppc/code-generator-ppc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3165,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2020-07-18T20:09:26Z",
+      "side": 1,
+      "message": "I know lvx\u0027s effective address is \u0026\u0027d with 0xFF..FFF0 (16-byte alignment).  But what guarantees do we have that `sp` is not 16-byte aligned before the addi here?   Do we need to make an AND operation to achieve the desired alignment before the StorePs?",
+      "revId": "77fc25f790e57009c8bef528225b6eca8ad2a45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
