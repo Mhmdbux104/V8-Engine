@@ -33,6 +33,8 @@ defineCustomElement('log-file-reader', (templateText) =>
   handleChange(event) {
     // Used for drop and file change.
     event.preventDefault();
+    this.dispatchEvent(new CustomEvent(
+      'handleFileUpload', {bubbles: true, composed: true, detail: undefined}));
     var host = event.dataTransfer ? event.dataTransfer : event.target;
     this.readFile(host.files[0]);
   }

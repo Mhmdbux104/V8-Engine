@@ -11,12 +11,19 @@ import './map-panel.mjs';
 import './log-file-reader.mjs';
 
 class App {
-  constructor(mapPanelId, timelinePanelId, icPanelId) {
+  constructor(fileReaderId, mapPanelId, timelinePanelId, icPanelId) {
     this.mapPanelId_ =  mapPanelId;
     this.timelinePanelId_ =  timelinePanelId;
     this.icPanelId_ =  icPanelId;
     this.icPanel_ = this.$(icPanelId);
+    this.logFileReader_ = this.$(fileReaderId);
+    this.logFileReader_.addEventListener('handleFileUpload', e => this.handleFileUpload(e));
     document.addEventListener('keydown', e => this.handleKeyDown(e));
+  }
+
+  handleFileUpload(e){
+    console.log("hide");
+    this.$('#container').style.display = 'none';
   }
 
   $(id) { return document.querySelector(id); }
