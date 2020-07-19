@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 import {kChunkWidth, kChunkHeight} from './map-processor.mjs';
-import {div, removeAllChildren, $} from './helper.mjs';
+import {div, removeAllChildren, $, palette} from './helper.mjs';
 
 
 
@@ -262,14 +262,14 @@ class View {
     let max = chunks.max();
 
     ctx.clearRect(0, 0, canvas.width, height);
-    ctx.fillStyle = 'white';
+    ctx.fillStyle = palette.getColor("onBackgroundColor");
     ctx.beginPath();
     ctx.moveTo(0, height);
     for (let i = 0; i < chunks.length; i++) {
       ctx.lineTo(i / kFactor, height - chunks[i] / max * height);
     }
     ctx.lineTo(chunks.length, height);
-    ctx.strokeStyle = 'white';
+    ctx.strokeStyle = palette.getColor("onBackgroundColor");
     ctx.stroke();
     ctx.closePath();
     ctx.fill();
@@ -290,7 +290,7 @@ class View {
   }
 
   setMapStyle(map, ctx) {
-    ctx.fillStyle = map.edge && map.edge.from ? 'white' : '#aedc6e';
+    ctx.fillStyle = map.edge && map.edge.from ? palette.getColor("onBackgroundColor") : palette.getColor("onPrimaryColor");
   }
 
   setEdgeStyle(edge, ctx) {
@@ -306,7 +306,7 @@ class View {
     ctx.arc(x, y, 3, 0, 2 * Math.PI);
     ctx.fill();
     ctx.beginPath();
-    ctx.fillStyle = 'white';
+    ctx.fillStyle = palette.getColor("onBackgroundColor");
     ctx.arc(x, y, 2, 0, 2 * Math.PI);
     ctx.fill();
   }
@@ -316,7 +316,7 @@ class View {
     ctx.beginPath();
     this.setMapStyle(map, ctx);
     ctx.arc(x, y, 6, 0, 2 * Math.PI);
-    ctx.strokeStyle = 'white';
+    ctx.strokeStyle = palette.getColor("onBackgroundColor");
     ctx.stroke();
   }
 
@@ -378,7 +378,7 @@ class View {
       ctx.lineTo(xTo, yTo);
     }
     if (!showLabel) {
-      ctx.strokeStyle = 'white';
+      ctx.strokeStyle = palette.getColor("onBackgroundColor");
       ctx.stroke();
     } else {
       let centerX, centerY;
@@ -389,12 +389,12 @@ class View {
         centerX = xTo;
         centerY = yTo;
       }
-      ctx.strokeStyle = 'white';
+      ctx.strokeStyle = palette.getColor("onBackgroundColor");
       ctx.moveTo(centerX, centerY);
       ctx.lineTo(centerX + offsetX, centerY - labelOffset);
       ctx.stroke();
       ctx.textAlign = 'left';
-      ctx.fillStyle = 'white';
+      ctx.fillStyle = palette.getColor("onBackgroundColor");
       ctx.fillText(
           edge.toString(), centerX + offsetX + 2, centerY - labelOffset)
     }

@@ -1,7 +1,8 @@
 // Copyright 2020 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-import {defineCustomElement, V8CustomElement} from './helper.mjs';
+import {defineCustomElement, V8CustomElement, transitionTypeToColor} from './helper.mjs';
+
 
 defineCustomElement('timeline-panel', (templateText) =>
  class TimelinePanel extends V8CustomElement {
@@ -86,14 +87,14 @@ defineCustomElement('timeline-panel', (templateText) =>
     let type, count;
     if (true) {
       chunk.getTransitionBreakdown().forEach(([type, count]) => {
-        ctx.fillStyle = this.transitionTypeToColor(type);
+        ctx.fillStyle = transitionTypeToColor(type);
         let height = count / total * kHeight;
         ctx.fillRect(0, y, kWidth, y + height);
         y += height;
       });
     } else {
       chunk.items.forEach(map => {
-        ctx.fillStyle = this.transitionTypeToColor(map.getType());
+        ctx.fillStyle = transitionTypeToColor(map.getType());
         let y = chunk.yOffset(map);
         ctx.fillRect(0, y, kWidth, y + 1);
       });
@@ -102,30 +103,4 @@ defineCustomElement('timeline-panel', (templateText) =>
     let imageData = this.backgroundCanvas.toDataURL('image/webp', 0.2);
     node.style.backgroundImage = 'url(' + imageData + ')';
   }
-
-  transitionTypeToColor(type) {
-    switch (type) {
-      case 'new':
-        // green
-        return '#aedc6e';
-      case 'Normalize':
-        // violet
-        return '#d26edc';
-      case 'SlowToFast':
-        // orange
-        return '#dc9b6e';
-      case 'InitialMap':
-        // yellow
-        return '#EEFF41';
-      case 'Transition':
-        // pink/violet (primary)
-        return '#9B6EDC';
-      case 'ReplaceDescriptors':
-        // red
-        return '#dc6eae';
-    }
-    // pink/violet (primary)
-    return '#9B6EDC';
-  }
-
 });

@@ -41,6 +41,92 @@ function $(id) {
   return document.querySelector(id)
 }
 
+class ColorPalette {
+  constructor(){
+    this.theme = "darkTheme";
+    this.darkTheme = {
+      backgroundColor: '#000000',
+      surfaceColor: '#121212',
+      primaryColor: '#BB86FC',
+      secondaryColor: '#03DAC6',
+      onSurfaceColor: '#ffffff',
+      onBackgroundColor: '#f5f0f0',
+      onPrimaryColor: '#000000',
+      onSecondaryColor: '#000000',
+      defaultColor: '#9B6EDC',
+      errorColor: '#CF6679',
+      mapBackgroundColor: '#5e5454',
+      timelineBackgroundColor: '#1f1f1f',
+      red: '#dc6eae',
+      green: '#aedc6e',
+      yellow: '#EEFF41',
+      blue: '#6e77dc',
+      orange: '#dc9b6e',
+      violet: '#d26edc'
+    };
+    this.lightTheme = {
+      backgroundColor: '#FFFFFF',
+      surfaceColor: '#FFFFFF',
+      primaryColor: '#6200EE',
+      secondaryColor: '#03DAC5',
+      onSurfaceColor: '#000000',
+      onBackgroundColor: '#000000',
+      onPrimaryColor: '#FFFFFF',
+      onSecondaryColor: '#000000',
+      defaultColor: '#3700B3',
+      errorColor: '#B00020',
+      mapBackgroundColor: '#5e5454',
+      timelineBackgroundColor:  '#EEEEEE',
+      green:'#7db300',
+      yellow: '#FFFF00',
+      blue: '#0024b3',
+      orange:'#b33600',
+      violet: '#8f00b3',
+      red: '#B71C1C'
+    };
+  }
+  setTheme(value){
+    this.theme = value;
+  }
+
+  getTheme(){
+    return this.theme;
+  }
+
+  getColorPalette(){
+    if(this.theme === "darkTheme"){
+      return this.darkTheme;
+    }
+    return this.lightTheme;
+  }
+
+  getColor(color){
+    let palette = this.getColorPalette();
+    return palette[color];
+  }
+}
+
+const palette = new ColorPalette();
+
+function transitionTypeToColor(type) {
+  switch (type) {
+    case 'new':
+      return palette.getColor('green');
+    case 'Normalize':
+      return palette.getColor('violet');
+    case 'SlowToFast':
+      return palette.getColor('orange');
+    case 'InitialMap':
+      return palette.getColor('yellow');
+    case 'Transition':
+      return palette.getColor('primaryColor');
+    case 'ReplaceDescriptors':
+      return palette.getColor('red');
+  }
+  return palette.getColor('primaryColor');
+}
+
+
 function div(classes) {
   let node = document.createElement('div');
   if (classes !== void 0) {
@@ -92,4 +178,4 @@ class V8CustomElement extends HTMLElement {
   removeAllChildren(node) { return removeAllChildren(node); }
 }
 
-export {defineCustomElement, V8CustomElement, removeAllChildren, $, div};
+export {defineCustomElement, V8CustomElement, removeAllChildren, $, div, palette, transitionTypeToColor};
