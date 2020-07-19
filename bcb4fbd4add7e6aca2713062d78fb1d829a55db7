@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2d74e3d_128d2281",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3144,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-07-19T23:37:03Z",
+      "side": 1,
+      "message": "Hi Bill, sorry for asking a question on a random CL. I\u0027m also trying to reserve a 16-byte aligned buffer on the stack on PPC during code-gen and was wondering, does V8 provide any grantees on current sp alignment? Is it always 8 byte aligned by default? or it\u0027s unpredictable and I have to assure of its alignment myself like it\u0027s done in this line?",
+      "revId": "bcb4fbd4add7e6aca2713062d78fb1d829a55db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
