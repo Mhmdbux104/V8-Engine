@@ -13,11 +13,29 @@ class State {
     this._map = undefined;
     this._timeline = undefined;
     this._chunks = undefined;
-    this._view = new View(this, mapPanelId, timelinePanelId);
+    this._mapView = new MapView(this, mapPanelId);
+    this._timelineView = new TimelineView(this, timelinePanelId);
+    this._navigation = new Navigation(this);
     //TODO(zcankara) Depreciate the view
     this.mapPanel_ = $(mapPanelId);
-    this._navigation = new Navigation(this, this.view);
+    this.timelinePanel_ = $(timelinePanelId);
+    this.timelinePanel_.addEventListener(
+      'stateChangeMap', e => this.stateChangeMap(e));
+    this.timelinePanel_.addEventListener(
+      'showMaps', e => this.showMaps(e));
+    this.timelinePanel_.addEventListener(
+      'drawEdges', e => this.drawEdges(e));
   }
+  stateChangeMap(e){
+    this.map = e.detail;
+  }
+  showMaps(e){
+    this.mapPanel_.showMaps(e.detail.getUniqueTransitions());
+  }
+  drawEdges(e){
+    this.mapView.drawEdges(e.detail);
+  }
+
   set filteredEntries(value) {
     this._filteredEntries = value;
     if (this._filteredEntries) {
@@ -33,7 +51,7 @@ class State {
   set timeline(value) {
     this._timeline = value;
     this.updateChunks();
-    this.view.updateTimeline();
+    this.timelineView.updateTimeline();
     this.mapPanel_.updateStats(this.timeline);
   }
   get chunks() {
@@ -45,13 +63,19 @@ class State {
   set nofChunks(count) {
     this._nofChunks = count;
     this.updateChunks();
-    this.view.updateTimeline();
+    this.timelineView.updateTimeline();
   }
   get mapPanel() {
     return this.mapPanel_;
   }
-  get view() {
-    return this._view
+  get timelinePanel() {
+    return this.timelinePanel_;
+  }
+  get mapView() {
+    return this._mapView;
+  }
+  get timelineView() {
+    return this._timelineView;
   }
   get navigation() {
     return this._navigation
@@ -60,10 +84,11 @@ class State {
     return this._map
   }
   set map(value) {
+    if(!value) return;
     this._map = value;
     this._navigation.updateUrl();
     this.mapPanel_.showMap(this.map);
-    this.view.redraw();
+    this.timelineView.redraw();
   }
   updateChunks() {
     this._chunks = this._timeline.chunks(this._nofChunks);
@@ -77,9 +102,8 @@ class State {
 }
 
 class Navigation {
-  constructor(state, view) {
+  constructor(state) {
     this.state = state;
-    this.view = view;
   }
   get map() {
     return this.state.map
@@ -151,27 +175,26 @@ class Navigation {
     window.history.pushState(entries, '', '?' + params.toString());
   }
 }
-
-class View {
-  constructor(state, mapPanelId, timelinePanelId) {
-    this.mapPanel_ = $(mapPanelId);
+class TimelineView{
+  //TODO(zcankara) this class handles the timeline chunks
+  constructor(state, timelinePanelId) {
     this.timelinePanel_ = $(timelinePanelId);
     this.state = state;
     setInterval(this.timelinePanel_.updateOverviewWindow(), 50);
     this.timelinePanel_.createBackgroundCanvas();
-    this.mapPanel_.transitionView = state;
-
     this.isLocked = false;
-    this._filteredEntries = [];
   }
   get chunks() {
-    return this.state.chunks
+    return this.state.chunks;
   }
   get timeline() {
-    return this.state.timeline
+    return this.state.timeline;
   }
   get map() {
-    return this.state.map
+    return this.state.map;
+  }
+  get timelinePanel() {
+    return this.timelinePanel_;
   }
 
   updateTimeline() {
@@ -207,8 +230,6 @@ class View {
       chunksNode.appendChild(node);
       chunk.markers.forEach(marker => addTimestamp(marker.time, marker.name));
     }
-
-
     this.timelinePanel_.asyncSetTimelineChunkBackground(backgroundTodo)
 
     // Put a time marker roughly every 20 chunks.
@@ -227,7 +248,6 @@ class View {
     this.redraw();
   }
 
-
   handleChunkMouseMove(event) {
     if (this.isLocked) return false;
     let chunk = event.target.chunk;
@@ -236,7 +256,8 @@ class View {
     let relativeIndex =
         Math.round(event.layerY / event.target.offsetHeight * chunk.size());
     let map = chunk.at(relativeIndex);
-    this.state.map = map;
+    this.timelinePanel.dispatchEvent(new CustomEvent(
+      'stateChangeMap', {bubbles: true, composed: true, detail: map}));
   }
 
   handleChunkClick(event) {
@@ -247,13 +268,13 @@ class View {
     this.isLocked = true;
     let chunk = event.target.chunk;
     if (!chunk) return;
-    this.mapPanel_.showMaps(chunk.getUniqueTransitions());
+    this.timelinePanel.dispatchEvent(new CustomEvent(
+      'showMaps', {bubbles: true, composed: true, detail: chunk}));
   }
 
   drawOverview() {
     const height = 50;
     const kFactor = 2;
-    //let canvas = this.backgroundCanvas;
     let canvas = this.timelinePanel_.backgroundCanvas;
     canvas.height = height;
     canvas.width = window.innerWidth;
@@ -285,8 +306,28 @@ class View {
     let ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, kChunkHeight);
     if (!this.state.map) return;
-    //TODO(zcankara) Redraw the IC events on canvas.
-    this.drawEdges(ctx);
+    this.timelinePanel.dispatchEvent(new CustomEvent(
+      'drawEdges', {bubbles: true, composed: true, detail: ctx}));
+  }
+}
+
+
+class MapView {
+  constructor(state, mapPanelId) {
+    this.mapPanel_ = $(mapPanelId);
+    this.state = state;
+    this.mapPanel_.transitionView = state;
+    this.isLocked = false;
+    this._filteredEntries = [];
+  }
+  get chunks() {
+    return this.state.chunks
+  }
+  get timeline() {
+    return this.state.timeline
+  }
+  get map() {
+    return this.state.map
   }
 
   setMapStyle(map, ctx) {
