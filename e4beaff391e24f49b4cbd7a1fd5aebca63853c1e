@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "bcbe20d7_943c5d68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-20T08:37:19Z",
+      "side": 1,
+      "message": "Aha -- is the first to signal the *start* of a fileupload which will hide the panels and then the other to signal the *end* of a fileupload which will show the panels?\n\nIn that case we should name this `fileuploadstart` and `fileuploadend` or something to make this more obvious. Or just have one event and do this hide/show behavior just for the initial load and not for the subsequent ones.",
+      "parentUuid": "98b3d753_e89e9e09",
+      "revId": "e4beaff391e24f49b4cbd7a1fd5aebca63853c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db609f43_d089d893",
         "filename": "tools/system-analyzer/index.html",
         "patchSetId": 3
