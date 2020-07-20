@@ -208,6 +208,48 @@
       "revId": "e4beaff391e24f49b4cbd7a1fd5aebca63853c1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae19a045_b4832930",
+        "filename": "tools/system-analyzer/log-file-reader.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-20T09:50:23Z",
+      "side": 1,
+      "message": "Oh I didn\u0027t know that will update custom events using that format. For the function attached to the event listener can I use \"handleXYZ\" or is it also have a standard.\n\nthis.logFileReader_.addEventListener(\u0027fileupload\u0027, e \u003d\u003e this.handleFileUpload(e));",
+      "parentUuid": "75f767bb_949ae5e7",
+      "revId": "e4beaff391e24f49b4cbd7a1fd5aebca63853c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc6a2a63_305636c6",
+        "filename": "tools/system-analyzer/log-file-reader.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-20T09:50:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97b5e183_dd5eef47",
+      "range": {
+        "startLine": 37,
+        "startChar": 58,
+        "endLine": 37,
+        "endChar": 75
+      },
+      "revId": "e4beaff391e24f49b4cbd7a1fd5aebca63853c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
