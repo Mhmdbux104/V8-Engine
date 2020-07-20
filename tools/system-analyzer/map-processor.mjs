@@ -2,7 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-
 // ===========================================================================
 const kChunkHeight = 250;
 const kChunkWidth = 10;
@@ -19,12 +18,12 @@ define(Array.prototype, 'max', function(fn) {
     max = Math.max(max, fn(this[i]));
   }
   return max;
-})
+});
 define(Array.prototype, 'first', function() {
-  return this[0]
+  return this[0];
 });
 define(Array.prototype, 'last', function() {
-  return this[this.length - 1]
+  return this[this.length - 1];
 });
 // ===========================================================================
 
@@ -35,31 +34,50 @@ class MapProcessor extends LogReader {
       __proto__: null,
       'code-creation': {
         parsers: [
-          parseString, parseInt, parseInt, parseInt, parseInt, parseString,
-          parseVarArgs
+          parseString,
+          parseInt,
+          parseInt,
+          parseInt,
+          parseInt,
+          parseString,
+          parseVarArgs,
         ],
-        processor: this.processCodeCreation
+        processor: this.processCodeCreation,
       },
       'code-move': {
         parsers: [parseInt, parseInt],
-        'sfi-move':
-            {parsers: [parseInt, parseInt], processor: this.processCodeMove},
-        'code-delete': {parsers: [parseInt], processor: this.processCodeDelete},
-        processor: this.processFunctionMove
+        'sfi-move': {
+          parsers: [parseInt, parseInt],
+          processor: this.processCodeMove,
+        },
+        'code-delete': {
+          parsers: [parseInt],
+          processor: this.processCodeDelete,
+        },
+        processor: this.processFunctionMove,
       },
-      'map-create':
-          {parsers: [parseInt, parseString], processor: this.processMapCreate},
-      'map': {
+      'map-create': {
+        parsers: [parseInt, parseString],
+        processor: this.processMapCreate,
+      },
+      map: {
         parsers: [
-          parseString, parseInt, parseString, parseString, parseInt, parseInt,
-          parseString, parseString, parseString
+          parseString,
+          parseInt,
+          parseString,
+          parseString,
+          parseInt,
+          parseInt,
+          parseString,
+          parseString,
+          parseString,
         ],
-        processor: this.processMap
+        processor: this.processMap,
       },
       'map-details': {
         parsers: [parseInt, parseString, parseString],
-        processor: this.processMapDetails
-      }
+        processor: this.processMapDetails,
+      },
     };
     this.profile_ = new Profile();
     this.timeline_ = new Timeline();
@@ -68,7 +86,7 @@ class MapProcessor extends LogReader {
 
   printError(str) {
     console.error(str);
-    throw str
+    throw str;
   }
 
   processString(string) {
@@ -99,7 +117,7 @@ class MapProcessor extends LogReader {
     let i = 1;
     let line;
     try {
-      while (line = readline()) {
+      while ((line = readline())) {
         this.processLogLine(line);
         i++;
       }
@@ -161,10 +179,10 @@ class MapProcessor extends LogReader {
 
   formatPC(pc, line, column) {
     let entry = this.profile_.findEntry(pc);
-    if (!entry) return '<unknown>'
-      if (entry.type === 'Builtin') {
-        return entry.name;
-      }
+    if (!entry) return '<unknown>';
+    if (entry.type === 'Builtin') {
+      return entry.name;
+    }
     let name = entry.func.getName();
     let array = this.formatPCRegexp_.exec(name);
     if (array === null) {
@@ -214,7 +232,7 @@ class MapProcessor extends LogReader {
       console.error('No map details provided: id=' + id);
       // Manually patch in a map to continue running.
       return this.createMap(id, time);
-    };
+    }
     return map;
   }
 }
@@ -244,12 +262,12 @@ class V8Map {
     while (stack.length > 0) {
       let current = stack.pop();
       if (current.leftId !== 0) {
-        console.error('Skipping potential parent loop between maps:', current)
+        console.error('Skipping potential parent loop between maps:', current);
         continue;
       }
-      current.finalize(id)
+      current.finalize(id);
       id += 1;
-      current.children.forEach(edge => stack.push(edge.to))
+      current.children.forEach((edge) => stack.push(edge.to));
       // TODO implement rightId
     }
     return id;
@@ -259,7 +277,7 @@ class V8Map {
     // Initialize preorder tree traversal Ids for fast subtree inclusion checks
     if (id <= 0) throw 'invalid id';
     let currentId = id;
-    this.leftId = currentId
+    this.leftId = currentId;
   }
 
   parent() {
@@ -313,7 +331,7 @@ class V8Map {
       if (edge && edge.isTransition()) {
         transitions[edge.name] = edge;
       }
-      current = current.parent()
+      current = current.parent();
     }
     return transitions;
   }
@@ -360,8 +378,6 @@ class V8Map {
 }
 
 V8Map.cache = new Map();
-
-
 
 // ===========================================================================
 class Edge {
@@ -444,35 +460,35 @@ class Edge {
   }
 
   isTransition() {
-    return this.type === 'Transition'
+    return this.type === 'Transition';
   }
 
   isFastToSlow() {
-    return this.type === 'Normalize'
+    return this.type === 'Normalize';
   }
 
   isSlowToFast() {
-    return this.type === 'SlowToFast'
+    return this.type === 'SlowToFast';
   }
 
   isInitial() {
-    return this.type === 'InitialMap'
+    return this.type === 'InitialMap';
   }
 
   isBootstrapped() {
-    return this.type === 'new'
+    return this.type === 'new';
   }
 
   isReplaceDescriptors() {
-    return this.type === 'ReplaceDescriptors'
+    return this.type === 'ReplaceDescriptors';
   }
 
   isCopyAsPrototype() {
-    return this.reason === 'CopyAsPrototype'
+    return this.reason === 'CopyAsPrototype';
   }
 
   isOptimizeAsPrototype() {
-    return this.reason === 'OptimizeAsPrototype'
+    return this.reason === 'OptimizeAsPrototype';
   }
 
   symbol() {
@@ -497,8 +513,9 @@ class Edge {
     if (this.isReplaceDescriptors() && this.name) {
       return this.type + ' ' + this.symbol() + this.name;
     }
-    return this.type + ' ' + (this.reason ? this.reason : '') + ' ' +
-        (this.name ? this.name : '')
+    return (
+        this.type + ' ' + (this.reason ? this.reason : '') + ' ' +
+        (this.name ? this.name : ''));
   }
 }
 
@@ -546,7 +563,7 @@ class Timeline {
 
   finalize() {
     let id = 0;
-    this.forEach(map => {
+    this.forEach((map) => {
       if (map.isRoot()) id = map.finalizeRootMap(id + 1);
       if (map.edge && map.edge.name) {
         let edge = map.edge;
@@ -562,27 +579,27 @@ class Timeline {
   }
 
   at(index) {
-    return this.values[index]
+    return this.values[index];
   }
 
   isEmpty() {
-    return this.size() === 0
+    return this.size() === 0;
   }
 
   size() {
-    return this.values.length
+    return this.values.length;
   }
 
   first() {
-    return this.values.first()
+    return this.values.first();
   }
 
   last() {
-    return this.values.last()
+    return this.values.last();
   }
 
   duration() {
-    return this.last().time - this.first().time
+    return this.last().time - this.first().time;
   }
 
   forEachChunkSize(count, fn) {
@@ -593,7 +610,7 @@ class Timeline {
       let nextIndex = this.find(currentTime, index);
       let nextTime = currentTime + increment;
       fn(index, nextIndex, currentTime, nextTime);
-      index = nextIndex
+      index = nextIndex;
       currentTime = nextTime;
     }
   }
@@ -623,12 +640,13 @@ class Timeline {
   }
 
   find(time, offset = 0) {
-    return this.basicFind(this.values, each => each.time - time, offset);
+    return this.basicFind(this.values, (each) => each.time - time, offset);
   }
 
   markersAt(startTime, endTime) {
-    let start = this.basicFind(this.markers, each => each.time - startTime);
-    let end = this.basicFind(this.markers, each => each.time - endTime, start);
+    let start = this.basicFind(this.markers, (each) => each.time - startTime);
+    let end =
+        this.basicFind(this.markers, (each) => each.time - endTime, start);
     return this.markers.slice(start, end);
   }
 
@@ -659,7 +677,7 @@ class Timeline {
 
   filterUniqueTransitions(filter) {
     // Returns a list of Maps whose parent is not in the list.
-    return this.values.filter(map => {
+    return this.values.filter((map) => {
       if (filter(map) === false) return false;
       let parent = map.parent();
       if (parent === undefined) return true;
@@ -668,20 +686,17 @@ class Timeline {
   }
 
   depthHistogram() {
-    return this.values.histogram(each => each.depth);
+    return this.values.histogram((each) => each.depth);
   }
 
   fanOutHistogram() {
-    return this.values.histogram(each => each.children.length);
+    return this.values.histogram((each) => each.children.length);
   }
 
   forEach(fn) {
-    return this.values.forEach(fn)
+    return this.values.forEach(fn);
   }
 }
-
-
-
 
 // ===========================================================================
 class Chunk {
@@ -742,31 +757,31 @@ class Chunk {
     let chunk = chunks[i];
     while (chunk && chunk.size() === 0) {
       i += delta;
-      chunk = chunks[i]
+      chunk = chunks[i];
     }
     return chunk;
   }
 
   getTransitionBreakdown() {
-    return BreakDown(this.items, map => map.getType())
+    return BreakDown(this.items, (map) => map.getType());
   }
 
   getUniqueTransitions() {
     // Filter out all the maps that have parents within the same chunk.
-    return this.items.filter(map => !map.parent() || !this.has(map.parent()));
+    return this.items.filter((map) => !map.parent() || !this.has(map.parent()));
   }
 }
 
 // ===========================================================================
 function BreakDown(list, map_fn) {
   if (map_fn === void 0) {
-    map_fn = each => each;
+    map_fn = (each) => each;
   }
   let breakdown = {__proto__: null};
-  list.forEach(each => {
+  list.forEach((each) => {
     let type = map_fn(each);
     let v = breakdown[type];
-    breakdown[type] = (v | 0) + 1
+    breakdown[type] = (v | 0) + 1;
   });
   return Object.entries(breakdown).sort((a, b) => a[1] - b[1]);
 }
@@ -775,12 +790,16 @@ function BreakDown(list, map_fn) {
 class ArgumentsProcessor extends BaseArgumentsProcessor {
   getArgsDispatch() {
     return {
-      '--range':
-          ['range', 'auto,auto', 'Specify the range limit as [start],[end]'],
+      '--range': [
+        'range',
+        'auto,auto',
+        'Specify the range limit as [start],[end]',
+      ],
       '--source-map': [
-        'sourceMap', null,
-        'Specify the source map that should be used for output'
-      ]
+        'sourceMap',
+        null,
+        'Specify the source map that should be used for output',
+      ],
     };
   }
 
@@ -792,4 +811,4 @@ class ArgumentsProcessor extends BaseArgumentsProcessor {
   }
 }
 
-export { MapProcessor, V8Map, kChunkWidth, kChunkHeight};
+export {MapProcessor, V8Map, kChunkWidth, kChunkHeight};

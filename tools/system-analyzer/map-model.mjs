@@ -2,10 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import {kChunkWidth, kChunkHeight} from './map-processor.mjs';
-import {div, removeAllChildren, $} from './helper.mjs';
-
-
+import {$, div, removeAllChildren} from './helper.mjs';
+import {kChunkHeight, kChunkWidth} from './map-processor.mjs';
 
 class State {
   constructor(mapPanelId, timelinePanelId) {
@@ -14,21 +12,21 @@ class State {
     this._timeline = undefined;
     this._chunks = undefined;
     this._view = new View(this, mapPanelId, timelinePanelId);
-    //TODO(zcankara) Depreciate the view
+    // TODO(zcankara) Depreciate the view
     this.mapPanel_ = $(mapPanelId);
     this._navigation = new Navigation(this, this.view);
   }
   set filteredEntries(value) {
     this._filteredEntries = value;
     if (this._filteredEntries) {
-      //TODO(zcankara) update timeline view
+      // TODO(zcankara) update timeline view
     }
   }
   get filteredEntries() {
     return this._filteredEntries;
   }
   get timeline() {
-    return this._timeline
+    return this._timeline;
   }
   set timeline(value) {
     this._timeline = value;
@@ -37,10 +35,10 @@ class State {
     this.mapPanel_.updateStats(this.timeline);
   }
   get chunks() {
-    return this._chunks
+    return this._chunks;
   }
   get nofChunks() {
-    return this._nofChunks
+    return this._nofChunks;
   }
   set nofChunks(count) {
     this._nofChunks = count;
@@ -51,13 +49,13 @@ class State {
     return this.mapPanel_;
   }
   get view() {
-    return this._view
+    return this._view;
   }
   get navigation() {
-    return this._navigation
+    return this._navigation;
   }
   get map() {
-    return this._map
+    return this._map;
   }
   set map(value) {
     this._map = value;
@@ -71,8 +69,9 @@ class State {
   get entries() {
     if (!this.map) return {};
     return {
-      map: this.map.id, time: this.map.time
-    }
+      map: this.map.id,
+      time: this.map.time,
+    };
   }
 }
 
@@ -82,13 +81,13 @@ class Navigation {
     this.view = view;
   }
   get map() {
-    return this.state.map
+    return this.state.map;
   }
   set map(value) {
-    this.state.map = value
+    this.state.map = value;
   }
   get chunks() {
-    return this.state.chunks
+    return this.state.chunks;
   }
 
   increaseTimelineResolution() {
@@ -131,14 +130,14 @@ class Navigation {
 
   moveInChunk(delta) {
     if (!this.map) return this.selectDefaultMap();
-    let chunkIndex = this.map.chunkIndex(this.chunks)
+    let chunkIndex = this.map.chunkIndex(this.chunks);
     let chunk = this.chunks[chunkIndex];
     let index = chunk.indexOf(this.map) + delta;
     let map;
     if (index < 0) {
       map = chunk.prev(this.chunks).last();
     } else if (index >= chunk.size()) {
-      map = chunk.next(this.chunks).first()
+      map = chunk.next(this.chunks).first();
     } else {
       map = chunk.at(index);
     }
@@ -159,75 +158,73 @@ class View {
     this.state = state;
     setInterval(this.updateOverviewWindow(timelinePanelId), 50);
     this.backgroundCanvas = document.createElement('canvas');
-    //TODO(zcankara) Instantiate the map panel transition view
+    // TODO(zcankara) Instantiate the map panel transition view
     this.mapPanel_.transitionView = state;
 
     this.isLocked = false;
     this._filteredEntries = [];
   }
   get chunks() {
-    return this.state.chunks
+    return this.state.chunks;
   }
   get timeline() {
-    return this.state.timeline
+    return this.state.timeline;
   }
   get map() {
-    return this.state.map
+    return this.state.map;
   }
 
   updateTimeline() {
     let chunksNode = this.timelinePanel_.timelineChunks;
     removeAllChildren(chunksNode);
     let chunks = this.chunks;
-    let max = chunks.max(each => each.size());
+    let max = chunks.max((each) => each.size());
     let start = this.timeline.startTime;
     let end = this.timeline.endTime;
     let duration = end - start;
-    const timeToPixel = chunks.length * kChunkWidth / duration;
+    const timeToPixel = (chunks.length * kChunkWidth) / duration;
     let addTimestamp = (time, name) => {
       let timeNode = div('timestamp');
       timeNode.innerText = name;
-      timeNode.style.left = ((time - start) * timeToPixel) + 'px';
+      timeNode.style.left = (time - start) * timeToPixel + 'px';
       chunksNode.appendChild(timeNode);
     };
     let backgroundTodo = [];
     for (let i = 0; i < chunks.length; i++) {
       let chunk = chunks[i];
-      let height = (chunk.size() / max * kChunkHeight);
+      let height = (chunk.size() / max) * kChunkHeight;
       chunk.height = height;
       if (chunk.isEmpty()) continue;
       let node = div();
       node.className = 'chunk';
-      node.style.left = (i * kChunkWidth) + 'px';
+      node.style.left = i * kChunkWidth + 'px';
       node.style.height = height + 'px';
       node.chunk = chunk;
-      node.addEventListener('mousemove', e => this.handleChunkMouseMove(e));
-      node.addEventListener('click', e => this.handleChunkClick(e));
-      node.addEventListener('dblclick', e => this.handleChunkDoubleClick(e));
-      backgroundTodo.push([chunk, node])
+      node.addEventListener('mousemove', (e) => this.handleChunkMouseMove(e));
+      node.addEventListener('click', (e) => this.handleChunkClick(e));
+      node.addEventListener('dblclick', (e) => this.handleChunkDoubleClick(e));
+      backgroundTodo.push([chunk, node]);
       chunksNode.appendChild(node);
-      chunk.markers.forEach(marker => addTimestamp(marker.time, marker.name));
+      chunk.markers.forEach((marker) => addTimestamp(marker.time, marker.name));
     }
 
-
-    this.asyncSetTimelineChunkBackground(backgroundTodo)
+    this.asyncSetTimelineChunkBackground(backgroundTodo);
 
     // Put a time marker roughly every 20 chunks.
-    let expected = duration / chunks.length * 20;
-    let interval = (10 ** Math.floor(Math.log10(expected)));
+    let expected = (duration / chunks.length) * 20;
+    let interval = 10 ** Math.floor(Math.log10(expected));
     let correction = Math.log10(expected / interval);
-    correction = (correction < 0.33) ? 1 : (correction < 0.75) ? 2.5 : 5;
+    correction = correction < 0.33 ? 1 : correction < 0.75 ? 2.5 : 5;
     interval *= correction;
 
     let time = start;
     while (time < end) {
-      addTimestamp(time, ((time - start) / 1000) + ' ms');
+      addTimestamp(time, (time - start) / 1000 + ' ms');
       time += interval;
     }
     this.drawOverview();
     this.redraw();
   }
-
 
   handleChunkMouseMove(event) {
     if (this.isLocked) return false;
@@ -235,7 +232,7 @@ class View {
     if (!chunk) return;
     // topmost map (at chunk.height) == map #0.
     let relativeIndex =
-        Math.round(event.layerY / event.target.offsetHeight * chunk.size());
+        Math.round((event.layerY / event.target.offsetHeight) * chunk.size());
     let map = chunk.at(relativeIndex);
     this.state.map = map;
   }
@@ -281,12 +278,12 @@ class View {
     if (true) {
       chunk.getTransitionBreakdown().forEach(([type, count]) => {
         ctx.fillStyle = transitionTypeToColor(type);
-        let height = count / total * kHeight;
+        let height = (count / total) * kHeight;
         ctx.fillRect(0, y, kWidth, y + height);
         y += height;
       });
     } else {
-      chunk.items.forEach(map => {
+      chunk.items.forEach((map) => {
         ctx.fillStyle = transitionTypeToColor(map.getType());
         let y = chunk.yOffset(map);
         ctx.fillRect(0, y, kWidth, y + 1);
@@ -299,11 +296,9 @@ class View {
 
   updateOverviewWindow() {
     let indicator = this.timelinePanel_.timelineOverviewIndicator;
-    let totalIndicatorWidth =
-        this.timelinePanel_.timelineOverview.offsetWidth;
+    let totalIndicatorWidth = this.timelinePanel_.timelineOverview.offsetWidth;
     let div = this.timelinePanel_.timeline;
-    let timelineTotalWidth =
-        this.timelinePanel_.timelineCanvas.offsetWidth;
+    let timelineTotalWidth = this.timelinePanel_.timelineCanvas.offsetWidth;
     let factor = totalIndicatorWidth / timelineTotalWidth;
     let width = div.offsetWidth * factor;
     let left = div.scrollLeft * factor;
@@ -326,7 +321,7 @@ class View {
     ctx.beginPath();
     ctx.moveTo(0, height);
     for (let i = 0; i < chunks.length; i++) {
-      ctx.lineTo(i / kFactor, height - chunks[i] / max * height);
+      ctx.lineTo(i / kFactor, height - (chunks[i] / max) * height);
     }
     ctx.lineTo(chunks.length, height);
     ctx.strokeStyle = 'white';
@@ -345,7 +340,7 @@ class View {
     let ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, kChunkHeight);
     if (!this.state.map) return;
-    //TODO(zcankara) Redraw the IC events on canvas.
+    // TODO(zcankara) Redraw the IC events on canvas.
     this.drawEdges(ctx);
   }
 
@@ -398,14 +393,14 @@ class View {
 
     let labelOffset = 15;
     let xPrev = 0;
-    while (current = stack.pop()) {
+    while ((current = stack.pop())) {
       if (current.edge) {
         this.setEdgeStyle(current.edge, ctx);
         let [xTo, yTo] = this.drawEdge(ctx, current.edge, true, labelOffset);
         if (xTo == xPrev) {
           labelOffset += 8;
         } else {
-          labelOffset = 15
+          labelOffset = 15;
         }
         xPrev = xTo;
       }
@@ -456,7 +451,7 @@ class View {
       ctx.textAlign = 'left';
       ctx.fillStyle = 'white';
       ctx.fillText(
-          edge.toString(), centerX + offsetX + 2, centerY - labelOffset)
+          edge.toString(), centerX + offsetX + 2, centerY - labelOffset);
     }
     return [xTo, yTo];
   }
@@ -467,7 +462,7 @@ class View {
     ctx.globalAlpha = 0.5 - depth * (0.3 / max);
     ctx.strokeStyle = '#666';
 
-    const limit = Math.min(map.children.length, 100)
+    const limit = Math.min(map.children.length, 100);
     for (let i = 0; i < limit; i++) {
       let edge = map.children[i];
       this.drawEdge(ctx, edge, true);
@@ -475,7 +470,6 @@ class View {
     }
   }
 }
-
 
 // =========================================================================
 
@@ -504,4 +498,4 @@ function transitionTypeToColor(type) {
   return '#9B6EDC';
 }
 
-export { State };
+export {State};

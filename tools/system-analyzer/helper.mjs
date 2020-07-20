@@ -25,9 +25,10 @@ function formatSeconds(millis) {
 function defineCustomElement(name, generator) {
   let htmlTemplatePath = name + '-template.html';
   fetch(htmlTemplatePath)
-      .then(stream => stream.text())
+      .then((stream) => stream.text())
       .then(
-          templateText => customElements.define(name, generator(templateText)));
+          (templateText) =>
+              customElements.define(name, generator(templateText)));
 }
 
 // DOM Helpers
@@ -38,7 +39,7 @@ function removeAllChildren(node) {
 }
 
 function $(id) {
-  return document.querySelector(id)
+  return document.querySelector(id);
 }
 
 function div(classes) {
@@ -47,7 +48,7 @@ function div(classes) {
     if (typeof classes === 'string') {
       node.classList.add(classes);
     } else {
-      classes.forEach(cls => node.classList.add(cls));
+      classes.forEach((cls) => node.classList.add(cls));
     }
   }
   return node;
@@ -67,11 +68,15 @@ class V8CustomElement extends HTMLElement {
     return this.shadowRoot.querySelectorAll(query);
   }
 
-  div(classes) {return div(classes)}
+  div(classes) {
+    return div(classes);
+  }
 
   table(className) {
-    let node = document.createElement('table')
-    if (className) node.classList.add(className)
+    let node = document.createElement('table');
+    if (className) {
+      node.classList.add(className);
+    }
     return node;
   }
 
@@ -85,11 +90,13 @@ class V8CustomElement extends HTMLElement {
     return node;
   }
 
-  tr(){
+  tr() {
     return document.createElement('tr');
   }
 
-  removeAllChildren(node) { return removeAllChildren(node); }
+  removeAllChildren(node) {
+    return removeAllChildren(node);
+  }
 }
 
 export {defineCustomElement, V8CustomElement, removeAllChildren, $, div};

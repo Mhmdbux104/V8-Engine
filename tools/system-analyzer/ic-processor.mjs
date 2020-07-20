@@ -21,49 +21,66 @@ class IcProcessor extends LogReader {
   constructor() {
     super();
     let propertyICParser = [
-      parseInt, parseInt, parseInt, parseInt, parseString, parseString,
-      parseInt, parseString, parseString, parseString
+      parseInt,
+      parseInt,
+      parseInt,
+      parseInt,
+      parseString,
+      parseString,
+      parseInt,
+      parseString,
+      parseString,
+      parseString,
     ];
     LogReader.call(this, {
       'code-creation': {
         parsers: [
-          parseString, parseInt, parseInt, parseInt, parseInt, parseString,
-          parseVarArgs
+          parseString,
+          parseInt,
+          parseInt,
+          parseInt,
+          parseInt,
+          parseString,
+          parseVarArgs,
         ],
-        processor: this.processCodeCreation
+        processor: this.processCodeCreation,
       },
-      'code-move':
-          {parsers: [parseInt, parseInt], processor: this.processCodeMove},
+      'code-move': {
+        parsers: [parseInt, parseInt],
+        processor: this.processCodeMove,
+      },
       'code-delete': {parsers: [parseInt], processor: this.processCodeDelete},
-      'sfi-move':
-          {parsers: [parseInt, parseInt], processor: this.processFunctionMove},
-      'LoadGlobalIC': {
-        parsers: propertyICParser,
-        processor: this.processPropertyIC.bind(this, 'LoadGlobalIC')
+      'sfi-move': {
+        parsers: [parseInt, parseInt],
+        processor: this.processFunctionMove,
       },
-      'StoreGlobalIC': {
+      LoadGlobalIC: {
         parsers: propertyICParser,
-        processor: this.processPropertyIC.bind(this, 'StoreGlobalIC')
+        processor: this.processPropertyIC.bind(this, 'LoadGlobalIC'),
       },
-      'LoadIC': {
+      StoreGlobalIC: {
         parsers: propertyICParser,
-        processor: this.processPropertyIC.bind(this, 'LoadIC')
+        processor: this.processPropertyIC.bind(this, 'StoreGlobalIC'),
       },
-      'StoreIC': {
+      LoadIC: {
         parsers: propertyICParser,
-        processor: this.processPropertyIC.bind(this, 'StoreIC')
+        processor: this.processPropertyIC.bind(this, 'LoadIC'),
       },
-      'KeyedLoadIC': {
+      StoreIC: {
         parsers: propertyICParser,
-        processor: this.processPropertyIC.bind(this, 'KeyedLoadIC')
+        processor: this.processPropertyIC.bind(this, 'StoreIC'),
       },
-      'KeyedStoreIC': {
+      KeyedLoadIC: {
         parsers: propertyICParser,
-        processor: this.processPropertyIC.bind(this, 'KeyedStoreIC')
+        processor: this.processPropertyIC.bind(this, 'KeyedLoadIC'),
       },
-      'StoreInArrayLiteralIC': {
+      KeyedStoreIC: {
         parsers: propertyICParser,
-        processor: this.processPropertyIC.bind(this, 'StoreInArrayLiteralIC')
+        processor: this.processPropertyIC.bind(this, 'KeyedStoreIC'),
+      },
+      StoreInArrayLiteralIC: {
+        parsers: propertyICParser,
+        processor: this.processPropertyIC.bind(this, 'StoreInArrayLiteralIC'),
       },
     });
     this.profile_ = new Profile();
@@ -102,7 +119,7 @@ class IcProcessor extends LogReader {
     this.collectEntries = true;
     this.lastLogFileName_ = fileName;
     let line;
-    while (line = readline()) {
+    while ((line = readline())) {
       this.processLogLine(line);
     }
     print();
@@ -170,7 +187,7 @@ IcProcessor.kProperties = [
   'key',
   'map',
   'reason',
-  'file'
+  'file',
 ];
 
 class CustomIcProcessor extends IcProcessor {
@@ -192,7 +209,7 @@ class CustomIcProcessor extends IcProcessor {
         type, fnName, time, line, column, key, old_state, new_state, map,
         slow_reason));
   }
-};
+}
 
 class Entry {
   constructor(
@@ -240,11 +257,11 @@ class Entry {
     if (parts[offset] !== 'at') return -1;
     this.position = parts.slice(start, offset).join(' ');
     offset += 1;
-    this.isNative = parts[offset] == 'native'
+    this.isNative = parts[offset] == 'native';
     offset += this.isNative ? 1 : 0;
     this.file = parts[offset];
     return offset;
   }
 }
 
-export { CustomIcProcessor as default };
+export {CustomIcProcessor as default};

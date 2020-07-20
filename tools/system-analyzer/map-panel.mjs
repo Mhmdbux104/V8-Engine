@@ -1,18 +1,19 @@
 // Copyright 2020 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-import "./stats-panel.mjs";
-import {V8Map} from "./map-processor.mjs";
-import {defineCustomElement, V8CustomElement} from './helper.mjs';
+import './stats-panel.mjs';
 
-defineCustomElement('map-panel', (templateText) =>
- class MapPanel extends V8CustomElement {
+import {defineCustomElement, V8CustomElement} from './helper.mjs';
+import {V8Map} from './map-processor.mjs';
+
+defineCustomElement('map-panel',
+                    (templateText) => class MapPanel extends V8CustomElement {
   constructor() {
     super(templateText);
     this.transitionView.addEventListener(
-        'mousemove', e => this.handleTransitionViewChange(e));
-    this.$('#searchBarBtn').addEventListener(
-        'click', e => this.handleSearchBar(e));
+        'mousemove', (e) => this.handleTransitionViewChange(e));
+    this.$('#searchBarBtn')
+        .addEventListener('click', (e) => this.handleSearchBar(e));
   }
 
   get transitionView() {
@@ -44,41 +45,43 @@ defineCustomElement('map-panel', (templateText) =>
     return this.statsPanel.timeline;
   }
   set timeline(value) {
-    console.assert(value !== undefined, "timeline undefined!");
+    console.assert(value !== undefined, 'timeline undefined!');
     this.statsPanel.timeline = value;
     this.statsPanel.update();
   }
 
-
-  handleTransitionViewChange(e){
-    this.tooltip.style.left = e.pageX + "px";
-    this.tooltip.style.top = e.pageY + "px";
+  handleTransitionViewChange(e) {
+    this.tooltip.style.left = e.pageX + 'px';
+    this.tooltip.style.top = e.pageY + 'px';
     let map = e.target.map;
     if (map) {
-        this.tooltipContents.innerText = map.description;
+      this.tooltipContents.innerText = map.description;
     }
   }
 
-  handleSearchBar(e){
+  handleSearchBar(e) {
     let dataModel = Object.create(null);
     let searchBar = this.$('#searchBarInput');
     let searchBarInput = searchBar.value;
-    //access the map from model cache
+    // access the map from model cache
     let selectedMap = V8Map.get(searchBarInput);
-    if(selectedMap){
+    if (selectedMap) {
       dataModel.isValidMap = true;
       dataModel.map = selectedMap;
-      searchBar.className = "success";
+      searchBar.className = 'success';
     } else {
       dataModel.isValidMap = false;
-      searchBar.className = "failure";
+      searchBar.className = 'failure';
     }
-    this.dispatchEvent(new CustomEvent(
-      'click', {bubbles: true, composed: true, detail: dataModel}));
+    this.dispatchEvent(new CustomEvent('click', {
+      bubbles: true,
+      composed: true,
+      detail: dataModel,
+    }));
   }
 
-  //TODO(zcankara) Take view, transitionView logic inside map panel
-  //TODO(zcankara) VIEW RELATED
+  // TODO(zcankara) Take view, transitionView logic inside map panel
+  // TODO(zcankara) VIEW RELATED
   updateStats(timeline) {
     this.timeline = timeline;
   }
@@ -93,14 +96,14 @@ defineCustomElement('map-panel', (templateText) =>
     this.mapDetails.innerText = details;
   }
 
-  //TODO(zcankara) DOM RELATED
+  // TODO(zcankara) DOM RELATED
   div(classes) {
     let node = document.createElement('div');
     if (classes !== void 0) {
       if (typeof classes === 'string') {
         node.classList.add(classes);
       } else {
-        classes.forEach(cls => node.classList.add(cls));
+        classes.forEach((cls) => node.classList.add(cls));
       }
     }
     return node;
@@ -112,8 +115,8 @@ defineCustomElement('map-panel', (templateText) =>
     }
   }
 
-  //TODO(zcankara) TRANSITIONVIEW RELATED
-  set transitionView(state){
+  // TODO(zcankara) TRANSITIONVIEW RELATED
+  set transitionView(state) {
     this.state = state;
     this.container = this.transitionView;
     this.currentNode = this.transitionView;
@@ -141,8 +144,8 @@ defineCustomElement('map-panel', (templateText) =>
     // Hide the container to avoid any layouts.
     this.container.style.display = 'none';
     this.removeAllChildren(this.container);
-    list.forEach(map => this.addMapAndParentTransitions(map));
-    this.container.style.display = ''
+    list.forEach((map) => this.addMapAndParentTransitions(map));
+    this.container.style.display = '';
   }
 
   addMapAndParentTransitions(map) {
@@ -151,15 +154,18 @@ defineCustomElement('map-panel', (templateText) =>
     let parents = map.getParents();
     if (parents.length > 0) {
       this.addTransitionTo(parents.pop());
-      parents.reverse().forEach(each => this.addTransitionTo(each));
+      parents.reverse().forEach((each) => this.addTransitionTo(each));
     }
     let mapNode = this.addSubtransitions(map);
     // Mark and show the selected map.
     mapNode.classList.add('selected');
     if (this.selectedMap == map) {
       setTimeout(
-          () => mapNode.scrollIntoView(
-              {behavior: 'smooth', block: 'nearest', inline: 'nearest'}),
+          () => mapNode.scrollIntoView({
+            behavior: 'smooth',
+            block: 'nearest',
+            inline: 'nearest',
+          }),
           1);
     }
   }
@@ -175,7 +181,7 @@ defineCustomElement('map-panel', (templateText) =>
       showSubtree.addEventListener('click', (e) => this.toggleSubtree(e, node));
       node.appendChild(showSubtree);
     } else if (map.children.length == 0) {
-      node.innerHTML = '&#x25CF;'
+      node.innerHTML = '&#x25CF;';
     }
     this.currentNode.appendChild(node);
     return node;
@@ -232,7 +238,7 @@ defineCustomElement('map-panel', (templateText) =>
       let visibleTransitionMap = subtransitionNodes.length == 1 ?
           transitionsNode.querySelector('.map').map :
           void 0;
-      map.children.forEach(edge => {
+      map.children.forEach((edge) => {
         if (edge.to != visibleTransitionMap) {
           this.currentNode = transitionsNode;
           this.addSubtransitions(edge.to);
@@ -245,6 +251,4 @@ defineCustomElement('map-panel', (templateText) =>
       }
     }
   }
-
 });
-

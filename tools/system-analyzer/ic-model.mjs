@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import CustomIcProcessor from "./ic-processor.mjs";
+import CustomIcProcessor from './ic-processor.mjs';
 
 // For compatibility with console scripts:
 print = console.log;
@@ -19,7 +19,7 @@ export class Group {
 
   add(entry) {
     this.count++;
-    this.entries.push(entry)
+    this.entries.push(entry);
   }
 
   createSubGroups() {
@@ -42,17 +42,18 @@ export class Group {
       } else {
         let group = accumulator[key];
         if (group.entries == undefined) console.log([group, entry]);
-        group.add(entry)
+        group.add(entry);
       }
     }
     let result = [];
     for (let key in accumulator) {
       let group = accumulator[key];
-      group.percentage = Math.round(group.count / length * 100 * 100) / 100;
+      group.percentage = Math.round((group.count / length) * 100 * 100) / 100;
       result.push(group);
     }
-    result.sort((a, b) => {return b.count - a.count});
+    result.sort((a, b) => {
+      return b.count - a.count;
+    });
     return result;
   }
-
 }
