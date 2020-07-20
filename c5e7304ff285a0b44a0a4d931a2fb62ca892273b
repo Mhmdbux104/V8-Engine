@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "72936816_053e83f9",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-20T14:18:44Z",
+      "side": 1,
+      "message": "From the embedder point of view, the same allocator (platform allocator) is used for allocating and remapping, right? The fact that we use a wrapper internally (bounded page allocator) shouldn\u0027t affect the API.\n\nCan we detach the remapped area from the bounded page allocator and transfer the ownership to  SharedMemoryMapping?",
+      "parentUuid": "ce299126_94a9991a",
+      "range": {
+        "startLine": 402,
+        "startChar": 55,
+        "endLine": 403,
+        "endChar": 41
+      },
+      "revId": "c5e7304ff285a0b44a0a4d931a2fb62ca892273b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f2dece6c_c103e149",
         "filename": "src/base/page-allocator.cc",
         "patchSetId": 2
