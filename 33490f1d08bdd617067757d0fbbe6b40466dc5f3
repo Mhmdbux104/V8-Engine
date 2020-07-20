@@ -19,6 +19,46 @@
     },
     {
       "key": {
+        "uuid": "284f44f2_8223f4d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-20T20:57:45Z",
+      "side": 1,
+      "message": "lgtm, my only concern is about maintaining it (for example in the very unlikely case that gn format changes or that lark changes their api in a non-backwards compatible way) but we can wait until that becomes an issue.",
+      "revId": "33490f1d08bdd617067757d0fbbe6b40466dc5f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf8a21ed_126c6e30",
+        "filename": "tools/cppgc/gen_cmake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-20T20:57:45Z",
+      "side": 1,
+      "message": "what about assignments to include_dirs or to defines?\nI don\u0027t think we can ignore these.",
+      "range": {
+        "startLine": 124,
+        "startChar": 20,
+        "endLine": 124,
+        "endChar": 27
+      },
+      "revId": "33490f1d08bdd617067757d0fbbe6b40466dc5f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6cfd889_346c960a",
         "filename": "tools/cppgc/gen_cmake.py",
         "patchSetId": 2
@@ -30,6 +70,30 @@
       "writtenOn": "2020-07-20T13:52:01Z",
       "side": 1,
       "message": "Will this be generated in subsequent CLs?\nIf not then can it be extracted into a separate file that is included from the CMake file?",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 6
+      },
+      "revId": "33490f1d08bdd617067757d0fbbe6b40466dc5f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92b7a65d_a34981a5",
+        "filename": "tools/cppgc/gen_cmake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-20T20:57:45Z",
+      "side": 1,
+      "message": "The entire prologue/epilogue can be in separate files imo if they are hardcoded (i.e. separate code and data)",
+      "parentUuid": "f6cfd889_346c960a",
       "range": {
         "startLine": 216,
         "startChar": 0,
