@@ -16,6 +16,23 @@
       "revId": "c3b7d9d9192447dee2992b157a8216d903c33477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2cea73e1_8533c16a",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-20T10:27:43Z",
+      "side": 1,
+      "message": "This declaration looks dead now.",
+      "revId": "c3b7d9d9192447dee2992b157a8216d903c33477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
