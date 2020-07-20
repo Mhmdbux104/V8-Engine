@@ -16,6 +16,24 @@
       "revId": "2ba80497a79aa610282a52015645fa026b3d694b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2346ba82_08b9d783",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-20T14:24:19Z",
+      "side": 0,
+      "message": "Probably it didn\u0027t work when passed a Smi.",
+      "parentUuid": "f43d86db_b90375e3",
+      "revId": "2ba80497a79aa610282a52015645fa026b3d694b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
