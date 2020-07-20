@@ -4835,7 +4835,7 @@ static MachineType MachineTypeFor(CTypeInfo::Type type) {
       return MachineType::Float32();
     case CTypeInfo::Type::kFloat64:
       return MachineType::Float64();
-    case CTypeInfo::Type::kUnwrappedApiObject:
+    case CTypeInfo::Type::kV8Object:
       return MachineType::Pointer();
   }
 }
