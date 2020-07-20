@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "2fa5223b_e6f17a68",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-20T06:58:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbfabd84_f35ae0cc",
+      "revId": "1b9e513363b6535cf5a40bcdc9969886c5acd2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86ed45e2_dfe407e0",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 4
@@ -50,6 +68,24 @@
       "revId": "1b9e513363b6535cf5a40bcdc9969886c5acd2e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "750d28f5_29b156c4",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-20T06:58:12Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "86ed45e2_dfe407e0",
+      "revId": "1b9e513363b6535cf5a40bcdc9969886c5acd2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "8c50835b_71d7415b",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-20T06:58:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b179516_d3e43555",
+      "revId": "1b9e513363b6535cf5a40bcdc9969886c5acd2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ba091c3_ec974b54",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 4
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "f5c9aca9_dbc71006",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-20T06:58:12Z",
+      "side": 1,
+      "message": "In the latest PS, this early return looks more natural since it\u0027s next to a bunch of other, similar early returns. Wdyt?",
+      "parentUuid": "7ba091c3_ec974b54",
+      "revId": "1b9e513363b6535cf5a40bcdc9969886c5acd2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d294f35b_d1681a4e",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 4
@@ -98,6 +170,24 @@
       "writtenOn": "2020-07-16T15:29:31Z",
       "side": 1,
       "message": "I\u0027m not super keen on having this logic for starting multiple optimized compilations at once live in this compiler.cc file since it\u0027s currently experimental and we will likely use a different mechanism when NCI matures (e.g., scheduling NCI tierup at some point which may not be exactly the same point as when TF tiers up). I\u0027d prefer if we augmented CompileOptimized to accept an additional CompilationTarget enum, and calling it twice when the NCI flag is enabled.  I realize this means we can\u0027t use this approach for --always-opt, but I don\u0027t actually think we should be adding this multi-tierup to --always-opt anyway since that\u0027s a test flag and to test NCI code we should really use \"--turbo-nci-as-highest-tier --always-opt\".",
+      "revId": "1b9e513363b6535cf5a40bcdc9969886c5acd2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc22bb54_840c1e62",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-20T06:58:12Z",
+      "side": 1,
+      "message": "Okay, I reverted the requests infrastructure and went back to 2 calls from CompileOptimized. Regarding calling CompileOptimized twice, I\u0027d like to wait with that change until the upcoming tier-up change, by then I should have a better understanding of how this should ultimately look.",
+      "parentUuid": "d294f35b_d1681a4e",
       "revId": "1b9e513363b6535cf5a40bcdc9969886c5acd2e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
