@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f394e11e_b7e9afe3",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-20T11:22:26Z",
+      "side": 1,
+      "message": "parameters.reserve(parameters_count);",
+      "range": {
+        "startLine": 97,
+        "startChar": 43,
+        "endLine": 97,
+        "endChar": 53
+      },
+      "revId": "b9777f720d4bde0dc0eb5d783ec417d9703f05eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
