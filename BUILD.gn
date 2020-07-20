@@ -316,6 +316,9 @@ assert(v8_current_cpu != "x86" || !v8_untrusted_code_mitigations,
 assert(v8_current_cpu == "arm64" || !v8_control_flow_integrity,
        "Control-flow integrity is only supported on arm64")
 
+assert(!v8_use_multi_snapshots || !v8_control_flow_integrity,
+       "Control-flow integrity does not support multisnapshots")
+
 assert(
     !v8_enable_pointer_compression || !v8_enable_shared_ro_heap,
     "Pointer compression is not supported with shared read-only heap enabled")
@@ -1632,7 +1635,10 @@ v8_source_set("v8_snapshot") {
   # Do not publicize any header to remove build dependency.
   public = []
 
-  sources = [ "src/init/setup-isolate-deserialize.cc" ]
+  sources = [
+    "src/deoptimizer/deoptimizer-cfi-builtins.cc",
+    "src/init/setup-isolate-deserialize.cc",
+  ]
   if (emit_builtins_as_inline_asm) {
     deps += [ ":asm_to_inline_asm_default" ]
     sources += [ "$target_gen_dir/embedded.cc" ]
@@ -3269,7 +3275,10 @@ v8_source_set("v8_base_without_compiler") {
   ]
 
   if (!v8_control_flow_integrity) {
-    sources += [ "src/execution/pointer-authentication-dummy.h" ]
+    sources += [
+      "src/deoptimizer/deoptimizer-pointer-auth-dummy.h",
+      "src/execution/pointer-authentication-dummy.h",
+    ]
   }
 
   if (v8_enable_third_party_heap) {
@@ -3453,7 +3462,10 @@ v8_source_set("v8_base_without_compiler") {
       "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
     ]
     if (v8_control_flow_integrity) {
-      sources += [ "src/execution/arm64/pointer-authentication-arm64.h" ]
+      sources += [
+        "src/deoptimizer/arm64/deoptimizer-pointer-auth.h",
+        "src/execution/arm64/pointer-authentication-arm64.h",
+      ]
     }
     if (is_win) {
       sources += [
@@ -4367,6 +4379,7 @@ if (current_toolchain == v8_snapshot_toolchain) {
     visibility = [ ":*" ]  # Only targets in this file can depend on this.
 
     sources = [
+      "src/deoptimizer/deoptimizer-cfi-empty.cc",
       "src/snapshot/embedded/embedded-empty.cc",
       "src/snapshot/embedded/embedded-file-writer.cc",
       "src/snapshot/embedded/embedded-file-writer.h",
