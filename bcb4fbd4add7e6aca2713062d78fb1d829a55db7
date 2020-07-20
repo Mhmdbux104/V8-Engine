@@ -34,6 +34,24 @@
       "revId": "bcb4fbd4add7e6aca2713062d78fb1d829a55db7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82ff3acf_b0d29859",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3144,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-07-20T17:08:45Z",
+      "side": 1,
+      "message": "Thanks for the information.",
+      "parentUuid": "a1344ce6_2e3262eb",
+      "revId": "bcb4fbd4add7e6aca2713062d78fb1d829a55db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
