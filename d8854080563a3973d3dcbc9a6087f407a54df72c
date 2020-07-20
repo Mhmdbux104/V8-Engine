@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc460d7e_ee1ead14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-20T16:15:49Z",
+      "side": 1,
+      "message": "Thanks Georg! I fixed MapInference and added Checks. ",
+      "revId": "d8854080563a3973d3dcbc9a6087f407a54df72c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
