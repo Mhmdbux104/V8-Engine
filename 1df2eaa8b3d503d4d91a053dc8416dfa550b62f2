@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "256199d2_3d5557f8",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-20T10:45:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec85e20e_d7c6311b",
+      "revId": "1df2eaa8b3d503d4d91a053dc8416dfa550b62f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ae0b0c3_9071f192",
         "filename": "tools/system-analyzer/ic-panel.mjs",
         "patchSetId": 4
@@ -50,6 +68,24 @@
       "revId": "1df2eaa8b3d503d4d91a053dc8416dfa550b62f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29c9d26b_f9c44f4f",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-20T10:45:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ae0b0c3_9071f192",
+      "revId": "1df2eaa8b3d503d4d91a053dc8416dfa550b62f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "eb3efb15_a811955f",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-20T10:45:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a28d95e_1dd974b2",
+      "revId": "1df2eaa8b3d503d4d91a053dc8416dfa550b62f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a32236d8_480731a8",
         "filename": "tools/system-analyzer/ic-panel.mjs",
         "patchSetId": 4
@@ -84,6 +138,24 @@
       "revId": "1df2eaa8b3d503d4d91a053dc8416dfa550b62f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0660d5b7_08e36019",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-20T10:45:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a32236d8_480731a8",
+      "revId": "1df2eaa8b3d503d4d91a053dc8416dfa550b62f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +194,42 @@
     },
     {
       "key": {
+        "uuid": "d7137ef1_d616f3fd",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-20T10:45:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2faa229_5bea9aae",
+      "revId": "1df2eaa8b3d503d4d91a053dc8416dfa550b62f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78ebbca4_0c5d44c9",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-20T10:45:44Z",
+      "side": 1,
+      "message": "Done.Thanks 😄 What I found was `on...` mostly works for click and change events restricting flexibility of custom events and I must use event handlers for custom events such as event`timefilter`",
+      "parentUuid": "a2faa229_5bea9aae",
+      "revId": "1df2eaa8b3d503d4d91a053dc8416dfa550b62f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0a68988_7c9c4338",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 4
@@ -142,6 +250,30 @@
       "revId": "1df2eaa8b3d503d4d91a053dc8416dfa550b62f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df929627_d0bfd6c3",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-20T10:45:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0a68988_7c9c4338",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 40
+      },
+      "revId": "1df2eaa8b3d503d4d91a053dc8416dfa550b62f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
