@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba52e870_d8f733b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-20T13:52:01Z",
+      "side": 1,
+      "message": "lgtm, I like how clean it is.",
+      "revId": "33490f1d08bdd617067757d0fbbe6b40466dc5f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6cfd889_346c960a",
+        "filename": "tools/cppgc/gen_cmake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-20T13:52:01Z",
+      "side": 1,
+      "message": "Will this be generated in subsequent CLs?\nIf not then can it be extracted into a separate file that is included from the CMake file?",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 6
+      },
+      "revId": "33490f1d08bdd617067757d0fbbe6b40466dc5f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04112aec_63bd2aec",
+        "filename": "tools/cppgc/gen_cmake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-20T13:52:01Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 45
+      },
+      "revId": "33490f1d08bdd617067757d0fbbe6b40466dc5f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91e21faa_e760d266",
+        "filename": "tools/cppgc/gen_cmake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-20T13:52:01Z",
+      "side": 1,
+      "message": "If you expect the resulting string to be large, then the standard way is to collect the results into a list and then \u0027\u0027.join(result) at the end.",
+      "range": {
+        "startLine": 259,
+        "startChar": 20,
+        "endLine": 259,
+        "endChar": 22
+      },
+      "revId": "33490f1d08bdd617067757d0fbbe6b40466dc5f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
