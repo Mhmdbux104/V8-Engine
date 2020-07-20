@@ -70,6 +70,24 @@
       "revId": "2ba80497a79aa610282a52015645fa026b3d694b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c821a316_3884394b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-20T18:12:15Z",
+      "side": 0,
+      "message": "I actually meant testing with these values as non-receiver arguments. Please add that too. \n\nBut tests for the receiver are also very good. I think letting the proxy through makes sense. If the function template info requires no access and signature check then we\u0027re basically only doing ToObject(receiver). I\u0027m not sure what\u0027s going on in the Smi case -- it should make it to the callback in the form of a JSPrimitiveWrapper heap object.\n\nIt would be great to also have tests where the FTI does require, say, access checks. We can add that in another CL.",
+      "parentUuid": "ae216b90_adf2a98f",
+      "revId": "2ba80497a79aa610282a52015645fa026b3d694b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -16,6 +16,74 @@
       "revId": "fa6e80c4f8f948d4a2a0248c655f4abd24fb8e85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d708e87_e0982503",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-20T18:12:15Z",
+      "side": 1,
+      "message": "Sorry, now that we don\u0027t restrict the value, this should be AnyTagged.",
+      "revId": "fa6e80c4f8f948d4a2a0248c655f4abd24fb8e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c938b23_9136e238",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 27314,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-20T18:12:15Z",
+      "side": 1,
+      "message": "This branch should be taken not only for proxies but for anything on which the unwrapping below is not well-defined.",
+      "revId": "fa6e80c4f8f948d4a2a0248c655f4abd24fb8e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51e29ffa_531e297d",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 27502,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-20T18:12:15Z",
+      "side": 1,
+      "message": "It\u0027s a bit confusing that you\u0027re passing value both as receiver and as argument here.",
+      "revId": "fa6e80c4f8f948d4a2a0248c655f4abd24fb8e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc6fdc68_f1ad4f7f",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 27504,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-20T18:12:15Z",
+      "side": 1,
+      "message": "Hmm it\u0027s unfortunate that the state is stored on the API object itself: actually the slow callback did get called. Please add a comment at least.",
+      "revId": "fa6e80c4f8f948d4a2a0248c655f4abd24fb8e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
