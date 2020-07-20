@@ -52,6 +52,24 @@
       "revId": "2ba80497a79aa610282a52015645fa026b3d694b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae216b90_adf2a98f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-20T16:12:03Z",
+      "side": 0,
+      "message": "Added tests. The Smi and string cases work as expected, but the proxy makes it through the callbacks. I\u0027ll fix this in a follow-up CL, as it\u0027s not really relevant to this cleanup.",
+      "parentUuid": "92e07fc7_d75a6177",
+      "revId": "2ba80497a79aa610282a52015645fa026b3d694b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
