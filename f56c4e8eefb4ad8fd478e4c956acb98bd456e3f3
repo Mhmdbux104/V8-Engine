@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "8676f08f_9bed9b49",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-20T15:06:13Z",
+      "side": 1,
+      "message": "The comment is still missing.",
+      "parentUuid": "0fadb11e_bbfb98c7",
+      "revId": "f56c4e8eefb4ad8fd478e4c956acb98bd456e3f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "068ebc10_f5d1464a",
         "filename": "test/cctest/test-concurrent-script-context-table.cc",
         "patchSetId": 4
