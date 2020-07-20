@@ -16,6 +16,52 @@
       "revId": "075f148c7b4c8fb02956af6d936544661aa0abf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b66588e_7a92f299",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-20T08:49:37Z",
+      "side": 1,
+      "message": "This should not be here on the State",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 3
+      },
+      "revId": "075f148c7b4c8fb02956af6d936544661aa0abf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c045f87_2f9a58d8",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-20T08:49:37Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused about this code here:\n\nAll the Map / Transition based drawing code should live in map-panel.mjs or the newly added transition-panel.mjs files.\n\nMaybe it\u0027s cleaner to first move all code to the separate panels, before introducing these temporary classes here (they will not be needed in the end)",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 3
+      },
+      "revId": "075f148c7b4c8fb02956af6d936544661aa0abf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
