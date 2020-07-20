@@ -187,19 +187,10 @@ class CTypeInfo {
     kIsArrayBit = 1 << 0,  // This argument is first in an array of values.
   };
 
-  static CTypeInfo FromWrapperType(const void* wrapper_type_info,
-                                   ArgFlags flags = ArgFlags::kNone) {
-    uintptr_t wrapper_type_info_ptr =
-        reinterpret_cast<uintptr_t>(wrapper_type_info);
-    // Check that the lower kIsWrapperTypeBit bits are 0's.
-    CHECK_EQ(
-        wrapper_type_info_ptr & ~(static_cast<uintptr_t>(~0)
-                                  << static_cast<uintptr_t>(kIsWrapperTypeBit)),
-        0u);
+  static CTypeInfo FromWrapperType(ArgFlags flags = ArgFlags::kNone) {
     // TODO(mslekova): Refactor the manual bit manipulations to use
     // PointerWithPayload instead.
-    return CTypeInfo(wrapper_type_info_ptr | static_cast<int>(flags) |
-                     kIsWrapperTypeBit);
+    return CTypeInfo(static_cast<int>(flags) | kIsWrapperTypeBit);
   }
 
   static constexpr CTypeInfo FromCType(Type ctype,
@@ -246,16 +237,6 @@ class CFunctionInfo {
   virtual const CTypeInfo& ArgumentInfo(unsigned int index) const = 0;
 };
 
-template <typename T>
-class WrapperTraits {
- public:
-  static const void* GetTypeInfo() {
-    static_assert(sizeof(T) != sizeof(T),
-                  "WrapperTraits must be specialized for this type.");
-    return nullptr;
-  }
-};
-
 namespace internal {
 
 template <typename T>
@@ -277,20 +258,11 @@ struct GetCType {
   V(int32_t, kInt32)         \
   V(uint32_t, kUint32)       \
   V(int64_t, kInt64)         \
-  V(uint64_t, kUint64)       \
   V(float, kFloat32)         \
-  V(double, kFloat64)
+  V(double, kFloat64)        \
+  V(uintptr_t, kUnwrappedApiObject)
 
 SUPPORTED_C_TYPES(SPECIALIZE_GET_C_TYPE_FOR)
-
-template <typename T, typename = void>
-struct EnableIfHasWrapperTypeInfo {};
-
-template <typename T>
-struct EnableIfHasWrapperTypeInfo<T, decltype(WrapperTraits<T>::GetTypeInfo(),
-                                              void())> {
-  typedef void type;
-};
 
 // T* where T is a primitive (array of primitives).
 template <typename T, typename = void>
@@ -303,10 +275,8 @@ struct GetCTypePointerImpl {
 
 // T* where T is an API object.
 template <typename T>
-struct GetCTypePointerImpl<T, typename EnableIfHasWrapperTypeInfo<T>::type> {
-  static constexpr CTypeInfo Get() {
-    return CTypeInfo::FromWrapperType(WrapperTraits<T>::GetTypeInfo());
-  }
+struct GetCTypePointerImpl<T, void> {
+  static constexpr CTypeInfo Get() { return CTypeInfo::FromWrapperType(); }
 };
 
 // T** where T is a primitive. Not allowed.
@@ -317,11 +287,9 @@ struct GetCTypePointerPointerImpl {
 
 // T** where T is an API object (array of API objects).
 template <typename T>
-struct GetCTypePointerPointerImpl<
-    T, typename EnableIfHasWrapperTypeInfo<T>::type> {
+struct GetCTypePointerPointerImpl<T, void> {
   static constexpr CTypeInfo Get() {
-    return CTypeInfo::FromWrapperType(WrapperTraits<T>::GetTypeInfo(),
-                                      CTypeInfo::ArgFlags::kIsArrayBit);
+    return CTypeInfo::FromWrapperType(CTypeInfo::ArgFlags::kIsArrayBit);
   }
 };
 
