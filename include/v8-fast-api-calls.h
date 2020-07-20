@@ -187,6 +187,7 @@ class CTypeInfo {
     kIsArrayBit = 1 << 0,  // This argument is first in an array of values.
   };
 
+  // TODO(mslekova): Clean this up once V8's version in Node.js is updated
   static CTypeInfo FromWrapperType(const void* wrapper_type_info,
                                    ArgFlags flags = ArgFlags::kNone) {
     uintptr_t wrapper_type_info_ptr =
@@ -246,21 +247,27 @@ class CFunctionInfo {
   virtual const CTypeInfo& ArgumentInfo(unsigned int index) const = 0;
 };
 
+// TODO(mslekova): Clean this up once V8's version in Node.js is updated
 template <typename T>
 class WrapperTraits {
  public:
   static const void* GetTypeInfo() {
-    static_assert(sizeof(T) != sizeof(T),
-                  "WrapperTraits must be specialized for this type.");
-    return nullptr;
+    static const int tag = 0;
+    return reinterpret_cast<const void*>(&tag);
   }
+};
+
+struct ApiObject {
+  uintptr_t address;
 };
 
 namespace internal {
 
 template <typename T>
 struct GetCType {
-  static_assert(sizeof(T) != sizeof(T), "Unsupported CType");
+  static constexpr CTypeInfo Get() {
+    return CTypeInfo::FromCType(CTypeInfo::Type::kUnwrappedApiObject);
+  }
 };
 
 #define SPECIALIZE_GET_C_TYPE_FOR(ctype, ctypeinfo)            \
@@ -279,18 +286,10 @@ struct GetCType {
   V(int64_t, kInt64)         \
   V(uint64_t, kUint64)       \
   V(float, kFloat32)         \
-  V(double, kFloat64)
+  V(double, kFloat64)        \
+  V(ApiObject, kUnwrappedApiObject)
 
 SUPPORTED_C_TYPES(SPECIALIZE_GET_C_TYPE_FOR)
-
-template <typename T, typename = void>
-struct EnableIfHasWrapperTypeInfo {};
-
-template <typename T>
-struct EnableIfHasWrapperTypeInfo<T, decltype(WrapperTraits<T>::GetTypeInfo(),
-                                              void())> {
-  typedef void type;
-};
 
 // T* where T is a primitive (array of primitives).
 template <typename T, typename = void>
@@ -303,7 +302,7 @@ struct GetCTypePointerImpl {
 
 // T* where T is an API object.
 template <typename T>
-struct GetCTypePointerImpl<T, typename EnableIfHasWrapperTypeInfo<T>::type> {
+struct GetCTypePointerImpl<T, void> {
   static constexpr CTypeInfo Get() {
     return CTypeInfo::FromWrapperType(WrapperTraits<T>::GetTypeInfo());
   }
@@ -317,8 +316,7 @@ struct GetCTypePointerPointerImpl {
 
 // T** where T is an API object (array of API objects).
 template <typename T>
-struct GetCTypePointerPointerImpl<
-    T, typename EnableIfHasWrapperTypeInfo<T>::type> {
+struct GetCTypePointerPointerImpl<T, void> {
   static constexpr CTypeInfo Get() {
     return CTypeInfo::FromWrapperType(WrapperTraits<T>::GetTypeInfo(),
                                       CTypeInfo::ArgFlags::kIsArrayBit);
