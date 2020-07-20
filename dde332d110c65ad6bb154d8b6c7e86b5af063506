@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81a4d6e6_341a8fa9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-20T15:55:12Z",
+      "side": 1,
+      "message": "Looks much better thanks. A few more comments, thanks.",
+      "revId": "dde332d110c65ad6bb154d8b6c7e86b5af063506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a0ef68f_b9f3327c",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-20T15:55:12Z",
+      "side": 1,
+      "message": "I understand the reasoning behind this name change, but I find it as equally confusing as the old name, since now when ConcurrencyMode::kNotConcurrent is passed, we not only start the job but also finish it and return code (whereas we will never return optimized code for kConcurrent).\n\nI\u0027m wondering if we shouldn\u0027t have two functions, both of which call a CreateOptimizedCompilationJob function (which does what this function up to line 1076) then either start the job, or complete the job and return the code. The only function that calls this one with anything other than kNotConcurrent is CompileOptimized (both OSR and always-opt always use kNotConcurrent), so having two functions for concurrent and non-concurrent would be clearer IMO. WDYT?\n\nI\u0027m fine with doing this in a followup, though if so please hold off on the rename here.",
+      "revId": "dde332d110c65ad6bb154d8b6c7e86b5af063506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75e9f37c_f126cebc",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-20T15:55:12Z",
+      "side": 1,
+      "message": "This is also something we want to have for TurboProp regardless of whether it is the final tier or not. I think we want the same behaviour here as ShouldBeInsertedIntoOptimizedCodeCache - could we just do that here and remove the IsDefaultCompilationTarget?",
+      "revId": "dde332d110c65ad6bb154d8b6c7e86b5af063506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c007ff40_ea41d0ff",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1822,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-20T15:55:12Z",
+      "side": 1,
+      "message": "Personally I don\u0027t think this is useful given code-search, and will probably bit-rot.",
+      "range": {
+        "startLine": 1820,
+        "startChar": 0,
+        "endLine": 1822,
+        "endChar": 35
+      },
+      "revId": "dde332d110c65ad6bb154d8b6c7e86b5af063506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed743ebc_e7fac554",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-20T15:55:12Z",
+      "side": 1,
+      "message": "I\u0027d still prefer this not to live in CompileOptimized right now so we can more easily move when and where we spawn this task (e.g., from a scheduled idle task for example). For now I\u0027m fine with it happening in Runtime::CompileOptimized_Concurrent/NotConcurrent until we find a better place for it.",
+      "revId": "dde332d110c65ad6bb154d8b6c7e86b5af063506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54ade36f_cbd12485",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2870,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-20T15:55:12Z",
+      "side": 1,
+      "message": "Should this be DefaultCompilationTarget ?",
+      "range": {
+        "startLine": 2870,
+        "startChar": 49,
+        "endLine": 2870,
+        "endChar": 77
+      },
+      "revId": "dde332d110c65ad6bb154d8b6c7e86b5af063506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b56cf5f_f2454663",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2892,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-20T15:55:12Z",
+      "side": 1,
+      "message": "Again, I think this should be more specifically the conditions of ShouldBeInsertedIntoOptimizedCodeCache (which might need to be renamed) since we will want to reset ticks for TurboProp when tiering.",
+      "revId": "dde332d110c65ad6bb154d8b6c7e86b5af063506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
