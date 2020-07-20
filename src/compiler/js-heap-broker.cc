@@ -4692,13 +4692,15 @@ NamedAccessFeedback::NamedAccessFeedback(NameRef const& name,
                                          FeedbackSlotKind slot_kind,
                                          FeedbackKind feedback_kind,
                                          FeedbackSource const& feedback_source,
-                                         Handle<Object> handler)
+                                         Handle<Object> handler,
+                                         bool has_migration_target_maps)
     : ProcessedFeedback(kNamedAccess, slot_kind),
       name_(name),
       maps_(maps),
       feedback_kind_(feedback_kind),
       feedback_source_(feedback_source),
-      handler_(handler) {
+      handler_(handler),
+      has_migration_target_maps_(has_migration_target_maps) {
   DCHECK(IsLoadICKind(slot_kind) || IsStoreICKind(slot_kind) ||
          IsStoreOwnICKind(slot_kind) || IsKeyedLoadICKind(slot_kind) ||
          IsKeyedHasICKind(slot_kind) || IsKeyedStoreICKind(slot_kind) ||
@@ -4798,6 +4800,15 @@ std::pair<NamedAccessFeedback::FeedbackKind, Smi> TryGetMinimorphicHandler(
   return std::pair<NamedAccessFeedback::FeedbackKind, Smi>(state,
                                                            initial_handler);
 }
+
+bool HasMigrationTargets(const MapHandles& maps) {
+  for (Handle<Map> map : maps) {
+    if (map->is_migration_target()) {
+      return true;
+    }
+  }
+  return false;
+}
 }  // namespace
 
 bool JSHeapBroker::CanUseFeedback(const FeedbackNexus& nexus) const {
@@ -4837,7 +4848,7 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForPropertyAccess(
     Handle<Object> handler(handler_pair.second, isolate());
     return *zone()->New<NamedAccessFeedback>(
         *name, ZoneVector<Handle<Map>>(maps.begin(), maps.end(), zone()), kind,
-        handler_pair.first, source, handler);
+        handler_pair.first, source, handler, HasMigrationTargets(maps));
   } else if (nexus.GetKeyType() == ELEMENT && !maps.empty()) {
     return ProcessFeedbackMapsForElementAccess(
         maps, KeyedAccessMode::FromNexus(nexus), kind);
