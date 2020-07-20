@@ -155,12 +155,19 @@ class Navigation {
 class View {
   constructor(state, mapPanelId, timelinePanelId) {
     this.mapPanel_ = $(mapPanelId);
+    this.mapPanel_.addEventListener(
+      'handleIsLocked', e => this.handleIsLocked(e));
+    this.mapPanel_.addEventListener(
+      'handleStateMapChange', e => this.handleStateMapChange(e));
+    this.mapPanel_.addEventListener(
+      'handleDblClickSelectMap', e => this.handleDblClickSelectMap(e));
+    this.mapPanel_.addEventListener(
+      'sourcePositions', e => this.handleClickSourcePositions(e));
+
     this.timelinePanel_ = $(timelinePanelId);
     this.state = state;
     setInterval(this.timelinePanel_.updateOverviewWindow(), 50);
     this.timelinePanel_.createBackgroundCanvas();
-    this.mapPanel_.transitionView = state;
-
     this.isLocked = false;
     this._filteredEntries = [];
   }
@@ -172,6 +179,24 @@ class View {
   }
   get map() {
     return this.state.map
+  }
+
+  handleClickSourcePositions(e){
+    //TODO(zcankara) Handle source position
+    console.log("source position map detail: ", e.detail);
+  }
+
+  handleDblClickSelectMap(e){
+    //TODO(zcankara) Handle double clicked map
+    console.log("double clicked map: ", e.detail);
+  }
+
+  handleStateMapChange(e){
+    this.state.map = e.detail;
+  }
+
+  handleIsLocked(e){
+    this.state.view.isLocked = e.detail;
   }
 
   updateTimeline() {
