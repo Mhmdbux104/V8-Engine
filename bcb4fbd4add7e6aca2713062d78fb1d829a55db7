@@ -16,6 +16,24 @@
       "revId": "bcb4fbd4add7e6aca2713062d78fb1d829a55db7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1344ce6_2e3262eb",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3144,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-07-20T17:06:04Z",
+      "side": 1,
+      "message": "Hi Milad, I believe stack alignment is either 8 or 16 bytes:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/base/platform/platform-posix.cc;drc\u003d58af0be44477225234fe6e45e0a99a70667f74a8;l\u003d208",
+      "parentUuid": "f2d74e3d_128d2281",
+      "revId": "bcb4fbd4add7e6aca2713062d78fb1d829a55db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
