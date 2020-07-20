@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "8200436f_b072127f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-20T10:59:41Z",
+      "side": 1,
+      "message": "As per offline discussion, we now have a way forward in the design. Since the BytecodeArray Handles are safe from the canonicalization problem, should we continue landing these CLs?",
+      "parentUuid": "55fdbe0e_7b093acd",
+      "revId": "abecd921a04f9e69fa6ff2d24f4f393549dd6e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0e300c7_106e0278",
         "filename": "src/compiler/js-heap-broker.h",
         "patchSetId": 3
