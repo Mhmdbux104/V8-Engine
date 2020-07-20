@@ -16,6 +16,92 @@
       "revId": "76788f7fdb59c0e00c8206018f1e6ea8e8806dff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22d3687a_d761e847",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-20T16:10:17Z",
+      "side": 1,
+      "message": "nit: respect 80-char line width",
+      "revId": "76788f7fdb59c0e00c8206018f1e6ea8e8806dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4ee93a3_91660457",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-20T16:10:17Z",
+      "side": 1,
+      "message": "else if",
+      "range": {
+        "startLine": 120,
+        "startChar": 6,
+        "endLine": 121,
+        "endChar": 8
+      },
+      "revId": "76788f7fdb59c0e00c8206018f1e6ea8e8806dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4e350db_6c26a48f",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-20T16:10:17Z",
+      "side": 1,
+      "message": "nit: respect 80-char line width",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 83
+      },
+      "revId": "76788f7fdb59c0e00c8206018f1e6ea8e8806dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86603945_8eb6621a",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-20T16:10:17Z",
+      "side": 1,
+      "message": "Directly create am object literal here. Object.create(null) mostly makes sense if you abuse an Object as a Map/Dictionary and add properties in arbitrary order.\n\n  {\n   startTime: parseInt....\n   endTime: ...\n  }",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 67
+      },
+      "revId": "76788f7fdb59c0e00c8206018f1e6ea8e8806dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
