@@ -33,6 +33,24 @@
       "revId": "d8854080563a3973d3dcbc9a6087f407a54df72c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30d8fff5_1586029b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-20T19:20:10Z",
+      "side": 1,
+      "message": "Thanks Georg. Yes, that sounds good. It also makes it clear we don\u0027t use maps / dependencies if we eliminate those fields from these new MinimorphicPropertyAccessFeedback and MinimorphicPropertyInfo. Tomorrow I will try to do update my cl with these changes.",
+      "parentUuid": "d80b9d2a_f479657a",
+      "revId": "d8854080563a3973d3dcbc9a6087f407a54df72c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
