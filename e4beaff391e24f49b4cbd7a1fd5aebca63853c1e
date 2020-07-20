@@ -160,6 +160,30 @@
       "revId": "e4beaff391e24f49b4cbd7a1fd5aebca63853c1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83ea37eb_8cbc66e6",
+        "filename": "tools/system-analyzer/log-file-reader.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-20T08:41:07Z",
+      "side": 1,
+      "message": "yes, you hide all the panels (the CL description is not very clear) when you upload another file.",
+      "parentUuid": "4b9657c6_0d74fc5d",
+      "range": {
+        "startLine": 37,
+        "startChar": 58,
+        "endLine": 37,
+        "endChar": 75
+      },
+      "revId": "e4beaff391e24f49b4cbd7a1fd5aebca63853c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
