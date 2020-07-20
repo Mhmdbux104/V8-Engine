@@ -16,6 +16,114 @@
       "revId": "1df2eaa8b3d503d4d91a053dc8416dfa550b62f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ec85e20e_d7c6311b",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-20T08:26:55Z",
+      "side": 1,
+      "message": "You\u0027re sending the same event for maps and file entries, this doesn\u0027t work.",
+      "revId": "1df2eaa8b3d503d4d91a053dc8416dfa550b62f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ae0b0c3_9071f192",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-20T08:26:55Z",
+      "side": 1,
+      "message": "Let\u0027s add different event listeners already here (handleMapClick, handleFilePositionClick) so you don\u0027t have to distinguish them later",
+      "revId": "1df2eaa8b3d503d4d91a053dc8416dfa550b62f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a28d95e_1dd974b2",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-20T08:26:55Z",
+      "side": 1,
+      "message": "event handlers start with handle*",
+      "revId": "1df2eaa8b3d503d4d91a053dc8416dfa550b62f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a32236d8_480731a8",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-20T08:26:55Z",
+      "side": 1,
+      "message": "events do not start with handle... (see the slides)",
+      "revId": "1df2eaa8b3d503d4d91a053dc8416dfa550b62f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b24c2d6_5d6de37a",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-20T08:26:55Z",
+      "side": 1,
+      "message": "Have a look at the naming of the existing DOM node events.\n\nAnd let\u0027s move them onto the custom element directly like in the slides.\n\n\n \u003cic-panel onTimeFilter\u003d\"globalThis.app.handleTimeFilter(event)\"\n           onSelect\u003d\"globalThis.app.handleSelect(event)\"\u003e",
+      "revId": "1df2eaa8b3d503d4d91a053dc8416dfa550b62f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0a68988_7c9c4338",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-20T08:26:55Z",
+      "side": 1,
+      "message": "please remove uncomment code",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 40
+      },
+      "revId": "1df2eaa8b3d503d4d91a053dc8416dfa550b62f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
