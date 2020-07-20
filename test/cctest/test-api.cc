@@ -27288,9 +27288,9 @@ DEFINE_OPERATORS_FOR_FLAGS(ApiCheckerResultFlags)
 
 template <typename Value, typename Impl>
 struct BasicApiChecker {
-  static void FastCallback(BasicApiChecker<Value, Impl>* receiver,
-                           Value argument, int* fallback) {
-    Impl::FastCallback(static_cast<Impl*>(receiver), argument, fallback);
+  static void FastCallback(v8::ApiObject receiver, Value argument,
+                           int* fallback) {
+    Impl::FastCallback(receiver, argument, fallback);
   }
   static void SlowCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {
     Impl::SlowCallback(info);
@@ -27308,11 +27308,14 @@ struct ApiNumberChecker : BasicApiChecker<T, ApiNumberChecker<T>> {
                             int args_count = 1)
       : raise_exception_(raise_exception), args_count_(args_count) {}
 
-  static void FastCallback(ApiNumberChecker<T>* receiver, T argument,
-                           int* fallback) {
-    receiver->result_ |= ApiCheckerResult::kFastCalled;
-    receiver->fast_value_ = argument;
-    if (receiver->raise_exception_) {
+  static void FastCallback(v8::ApiObject receiver, T argument, int* fallback) {
+    v8::Object* receiver_obj = reinterpret_cast<v8::Object*>(&receiver);
+    ApiNumberChecker<T>* receiver_ptr = static_cast<ApiNumberChecker<T>*>(
+        receiver_obj->GetAlignedPointerFromInternalField(
+            kV8WrapperObjectIndex));
+    receiver_ptr->result_ |= ApiCheckerResult::kFastCalled;
+    receiver_ptr->fast_value_ = argument;
+    if (receiver_ptr->raise_exception_) {
       *fallback = 1;
     }
   }
@@ -27352,8 +27355,7 @@ bool SetupTest(v8::Local<v8::Value> initial_value, LocalContext* env,
 
   v8::CFunction c_func = v8::CFunction::MakeRaisesException(
       BasicApiChecker<Value, Impl>::FastCallback);
-  CHECK_EQ(c_func.ArgumentInfo(0).GetType(),
-           v8::CTypeInfo::Type::kUnwrappedApiObject);
+  CHECK_EQ(c_func.ArgumentInfo(0).GetType(), v8::CTypeInfo::Type::kApiObject);
 
   Local<v8::FunctionTemplate> checker_templ = v8::FunctionTemplate::New(
       isolate, BasicApiChecker<Value, Impl>::SlowCallback,
@@ -27489,7 +27491,7 @@ class TestCFunctionInfo : public v8::CFunctionInfo {
 
   const v8::CTypeInfo& ArgumentInfo(unsigned int index) const override {
     static v8::CTypeInfo type_info0 =
-        v8::CTypeInfo::FromCType(v8::CTypeInfo::Type::kUnwrappedApiObject);
+        v8::CTypeInfo::FromCType(v8::CTypeInfo::Type::kApiObject);
     static v8::CTypeInfo type_info1 =
         v8::CTypeInfo::FromCType(v8::CTypeInfo::Type::kBool);
     switch (index) {
@@ -27510,31 +27512,12 @@ void CheckDynamicTypeInfo() {
   v8::CFunction c_func =
       v8::CFunction::Make(ApiNumberChecker<bool>::FastCallback, &type_info);
   CHECK_EQ(c_func.ArgumentCount(), 2);
-  CHECK_EQ(c_func.ArgumentInfo(0).GetType(),
-           v8::CTypeInfo::Type::kUnwrappedApiObject);
+  CHECK_EQ(c_func.ArgumentInfo(0).GetType(), v8::CTypeInfo::Type::kApiObject);
   CHECK_EQ(c_func.ArgumentInfo(1).GetType(), v8::CTypeInfo::Type::kBool);
   CHECK_EQ(c_func.ReturnInfo().GetType(), v8::CTypeInfo::Type::kVoid);
 }
 }  // namespace
 
-namespace v8 {
-template <typename T>
-class WrapperTraits<BasicApiChecker<T, ApiNumberChecker<T>>> {
- public:
-  static const void* GetTypeInfo() {
-    static const int tag = 0;
-    return reinterpret_cast<const void*>(&tag);
-  }
-};
-template <>
-class WrapperTraits<int> {
- public:
-  static const void* GetTypeInfo() {
-    static const int tag = 0;
-    return reinterpret_cast<const void*>(&tag);
-  }
-};
-}  // namespace v8
 #endif  // V8_LITE_MODE
 
 TEST(FastApiCalls) {

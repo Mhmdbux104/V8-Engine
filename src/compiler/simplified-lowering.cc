@@ -1724,7 +1724,7 @@ class RepresentationSelector {
         return MachineType::Float32();
       case CTypeInfo::Type::kFloat64:
         return MachineType::Float64();
-      case CTypeInfo::Type::kUnwrappedApiObject:
+      case CTypeInfo::Type::kApiObject:
         return MachineType::Pointer();
     }
   }
@@ -1751,8 +1751,8 @@ class RepresentationSelector {
       // fall into that pit, but future changes may break this here.
       case CTypeInfo::Type::kUint64:
         return UseInfo::Word64();
-      case CTypeInfo::Type::kUnwrappedApiObject:
-        return UseInfo::Word();
+      case CTypeInfo::Type::kApiObject:
+        return UseInfo::AnyTagged();
     }
   }
 
