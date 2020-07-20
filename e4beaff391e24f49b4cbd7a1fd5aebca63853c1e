@@ -16,6 +16,40 @@
       "revId": "e4beaff391e24f49b4cbd7a1fd5aebca63853c1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac59a752_7af8f63a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-20T08:14:53Z",
+      "side": 1,
+      "message": "Could make the CL description a bit more clear.\n- It does not reset / restart the app state at all, you just hide all panels when processing a new file",
+      "revId": "e4beaff391e24f49b4cbd7a1fd5aebca63853c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db609f43_d089d893",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-20T08:14:53Z",
+      "side": 1,
+      "message": "Please be consistent: missing #",
+      "revId": "e4beaff391e24f49b4cbd7a1fd5aebca63853c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
