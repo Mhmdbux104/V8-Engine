@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "ce299126_94a9991a",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-07-20T13:47:51Z",
+      "side": 1,
+      "message": "Current issue is that the PageAllocator doing the remapping is not the same as the one doing the allocation.\n\nE.g. we use the BoundedPageAllocator to reserve the memory and allocate it kNoAccess, then we use the platform PageAllocator to actually remap it since that\u0027s the one that created the SharedMemory object in the first place.\n\nI guess these two steps should be merged, with the BoundedPageAllocator allocating and then remapping through the platform PageAllocator, but this way it can make sure that the SharedMemoryMapping contains a reference to the correct BoundedPageAllocator which can actually deallocate the memory.",
+      "parentUuid": "4f7ad6b6_035033e7",
+      "range": {
+        "startLine": 402,
+        "startChar": 55,
+        "endLine": 403,
+        "endChar": 41
+      },
+      "revId": "c5e7304ff285a0b44a0a4d931a2fb62ca892273b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f2dece6c_c103e149",
         "filename": "src/base/page-allocator.cc",
         "patchSetId": 2
