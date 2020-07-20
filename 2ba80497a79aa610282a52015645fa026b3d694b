@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f43d86db_b90375e3",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-20T12:51:16Z",
+      "side": 0,
+      "message": "Can you remind me how this worked when incorrectly passing a Smi? I don\u0027t see how that could have worked before.",
+      "revId": "2ba80497a79aa610282a52015645fa026b3d694b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
