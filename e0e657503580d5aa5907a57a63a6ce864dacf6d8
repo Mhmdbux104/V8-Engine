@@ -123,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "0407f413_701e1cca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-20T11:35:18Z",
+      "side": 1,
+      "message": "\u003e MapInference\nSo we shouldn\u0027t infer any information from DynamicMaps and if we see a DynamicMap check for the receiver we should simply return kNoReceiverMaps. I missed adding that check to this cl. I will fix it now. \n\nIn future, we may want to infer more information from the DynamicMaps as we include more information in the handler. Here\u0027s the prototype cl (not ready for review yet) for inferring elements kind: https://chromium-review.googlesource.com/c/v8/v8/+/2249920/4/src/compiler/node-properties.cc\n\n\u003e RemoveImpossibleReceiverMaps\nI guess we do this to limit the valid receiver maps by using additional information obtained from the TF graph (maybe due to inlining or other information). For minimorphic case, we check the incoming receiver map against the maps in the feedback vector and generate the code for the handler in the feedback vector. Basically the map checks doesn\u0027t actually know which maps it is checking against. It just checks with what is there in the current feedback vector. So we cannot use any other information. This means we may generate inefficient code but  that\u0027s a tradeoff.\n\n\u003e Accesses on the global proxy.\nI will also add a CHECK there and also when determining if an access is minimorphic. We only process DataField handlers for now and the receiver shouldn\u0027t be a global proxy [1]. When we extend it to LoadGlobal handlers we should handle the global proxy case here as well. We don\u0027t have plans to extend it to LoadGlobal handlers at the moment.\n\n\n[1]https://cs.chromium.org/chromium/src/v8/src/ic/ic.cc?sq\u003dpackage:chromium\u0026dr\u0026g\u003d0\u0026l\u003d942",
+      "parentUuid": "eaa89f93_4675c19c",
+      "revId": "e0e657503580d5aa5907a57a63a6ce864dacf6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "84d3da0e_b51d07e4",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 16
