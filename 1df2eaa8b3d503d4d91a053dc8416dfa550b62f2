@@ -104,6 +104,24 @@
     },
     {
       "key": {
+        "uuid": "a2faa229_5bea9aae",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-20T08:42:31Z",
+      "side": 1,
+      "message": "I just realised that setting properties with executable JavaScript in it is quite tricky. Let\u0027s stick with your approach, but change the event names.",
+      "parentUuid": "7b24c2d6_5d6de37a",
+      "revId": "1df2eaa8b3d503d4d91a053dc8416dfa550b62f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0a68988_7c9c4338",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 4
