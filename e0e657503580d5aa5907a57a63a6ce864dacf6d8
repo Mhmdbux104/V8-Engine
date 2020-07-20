@@ -102,6 +102,58 @@
       "revId": "e0e657503580d5aa5907a57a63a6ce864dacf6d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eaa89f93_4675c19c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-20T11:06:03Z",
+      "side": 1,
+      "message": "Hi Mythri,\n\nI see, the PropertyAccessInfo computation is your new path. Yes, please add a check, in fact a CHECK.\n\nWhat about the following aspects:\n1) MapInference\n2) RemoveImpossibleReceiverMaps\n3) Accesses on the global proxy",
+      "parentUuid": "52a5f28f_cdbb7f32",
+      "revId": "e0e657503580d5aa5907a57a63a6ce864dacf6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84d3da0e_b51d07e4",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-20T11:06:03Z",
+      "side": 1,
+      "message": "I\u0027d just use feedback.is_minimorphic() directly.",
+      "revId": "e0e657503580d5aa5907a57a63a6ce864dacf6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba400dbf_53eec84b",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-20T11:06:03Z",
+      "side": 1,
+      "message": "Maybe make it clear that this talks about optimized code.",
+      "revId": "e0e657503580d5aa5907a57a63a6ce864dacf6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
