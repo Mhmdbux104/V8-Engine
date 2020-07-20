@@ -170,6 +170,7 @@ RUNTIME_FUNCTION(Runtime_NotifyDeoptimized) {
   Handle<Code> optimized_code = deoptimizer->compiled_code();
   DeoptimizeKind type = deoptimizer->deopt_kind();
   bool should_reuse_code = deoptimizer->should_reuse_code();
+  DeoptimizeReason reason = deoptimizer->GetDeoptReason();
 
   // TODO(turbofan): We currently need the native context to materialize
   // the arguments object, but only to get to its map.
@@ -186,6 +187,11 @@ RUNTIME_FUNCTION(Runtime_NotifyDeoptimized) {
 
   if (should_reuse_code) {
     optimized_code->increment_deoptimization_count();
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
+
+  if (reason == DeoptimizeReason::kMissingMap) {
+    DCHECK(type == DeoptimizeKind::kEager);
     return ReadOnlyRoots(isolate).undefined_value();
   }
 
