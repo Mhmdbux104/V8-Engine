@@ -67,6 +67,41 @@
       "revId": "e0e657503580d5aa5907a57a63a6ce864dacf6d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52a5f28f_cdbb7f32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-20T08:04:09Z",
+      "side": 1,
+      "message": "I think we shouldn\u0027t be taking any dependencies for minimorphic checks. I could add a DCHECK somewhere to ensure that is indeed the case. \n\nFor minimorphic, we only read the data from the handler. The dynamic map checks verifies that the installed handler is the same as the handler it is expecting to be able to reuse the code. It doesn\u0027t do any additional checks. So, for these new maps we see later on, we cannot depend on anything else other than the fact that handler is the same. That is why we avoid using any information that is not available in the handler. IIUC, we take a dependency when we read a property from map (like the constant value if we are loading same constant on all maps). In this case we wouldn\u0027t do any such optimizations. Without any additional support it isn\u0027t safe to do those optimizations too. So I guess, it is safe to not record any dependencies. Though I agree adding a DCHECk somewhere to ensure that it is the case would be good. I will add a DCHECK here.",
+      "parentUuid": "00ae23ee_61f6f6ee",
+      "revId": "e0e657503580d5aa5907a57a63a6ce864dacf6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "580f75e5_7dd12504",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-20T08:04:09Z",
+      "side": 1,
+      "message": "Thanks Georg! Feel free to ping me if it isn\u0027t clear, we can have a quick chat.",
+      "revId": "e0e657503580d5aa5907a57a63a6ce864dacf6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
