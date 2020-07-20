@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "448b003b_d59848bf",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-20T10:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c03c554_e49c51ce",
+      "revId": "fdf57f90f0a5f1256b771cfa030cc0490ec4a55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c49b541b_69fc7483",
         "filename": "src/wasm/baseline/liftoff-assembler.h",
         "patchSetId": 3
@@ -73,6 +91,30 @@
       "revId": "fdf57f90f0a5f1256b771cfa030cc0490ec4a55c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1265750f_3d391825",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-20T10:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c49b541b_69fc7483",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 479,
+        "endChar": 62
+      },
+      "revId": "fdf57f90f0a5f1256b771cfa030cc0490ec4a55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
