@@ -16,6 +16,69 @@
       "revId": "bbf34f460dd42b52acb8513824a585e3143bc5f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3ab709a_44bebefb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-07-20T10:42:46Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "bbf34f460dd42b52acb8513824a585e3143bc5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad75fa59_bd5af890",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-07-20T10:42:46Z",
+      "side": 1,
+      "message": "Can you put the value of this into a variable with an explanatory name. I think otherwise it could be confusing for a reader.",
+      "range": {
+        "startLine": 1569,
+        "startChar": 10,
+        "endLine": 1569,
+        "endChar": 44
+      },
+      "revId": "bbf34f460dd42b52acb8513824a585e3143bc5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6d76614_7c8142fe",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-07-20T10:42:46Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 1583,
+        "startChar": 10,
+        "endLine": 1583,
+        "endChar": 44
+      },
+      "revId": "bbf34f460dd42b52acb8513824a585e3143bc5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
