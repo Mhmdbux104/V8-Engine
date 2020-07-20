@@ -16,6 +16,24 @@
       "revId": "77fc25f790e57009c8bef528225b6eca8ad2a45b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5afd09c_7b27ed82",
+        "filename": "src/compiler/backend/ppc/code-generator-ppc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3165,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-07-20T16:49:05Z",
+      "side": 1,
+      "message": "Now assuring sp is 16 byte aligned before allocating on the stack.",
+      "parentUuid": "dcccc864_f34cb8c4",
+      "revId": "77fc25f790e57009c8bef528225b6eca8ad2a45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
