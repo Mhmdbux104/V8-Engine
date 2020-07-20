@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "9bea75c7_52793c68",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3242,
+      "author": {
+        "id": 1434130
+      },
+      "writtenOn": "2020-07-20T11:46:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3edb6ced_cfff97d2",
+      "revId": "f94e3a1b847c971db162c07b7dd1e2a84f5c2be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36668b25_3e61a142",
         "filename": "src/snapshot/embedded/embedded-file-writer.cc",
         "patchSetId": 3
@@ -67,6 +85,24 @@
       "revId": "f94e3a1b847c971db162c07b7dd1e2a84f5c2be3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "067d0b3d_cff604bd",
+        "filename": "src/snapshot/embedded/embedded-file-writer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1434130
+      },
+      "writtenOn": "2020-07-20T11:46:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36668b25_3e61a142",
+      "revId": "f94e3a1b847c971db162c07b7dd1e2a84f5c2be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "f2fad218_371b4a32",
+        "filename": "src/snapshot/embedded/embedded-file-writer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1434130
+      },
+      "writtenOn": "2020-07-20T11:46:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac57f70d_38b78c1a",
+      "revId": "f94e3a1b847c971db162c07b7dd1e2a84f5c2be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d09c72f_e41fdd1a",
         "filename": "src/snapshot/embedded/embedded-file-writer.cc",
         "patchSetId": 3
@@ -104,6 +158,24 @@
     },
     {
       "key": {
+        "uuid": "16a1b087_5808c515",
+        "filename": "src/snapshot/embedded/embedded-file-writer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1434130
+      },
+      "writtenOn": "2020-07-20T11:46:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d09c72f_e41fdd1a",
+      "revId": "f94e3a1b847c971db162c07b7dd1e2a84f5c2be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "949ff87f_fa85733b",
         "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.cc",
         "patchSetId": 3
@@ -115,6 +187,24 @@
       "writtenOn": "2020-07-13T05:51:27Z",
       "side": 1,
       "message": "Why these changes?",
+      "revId": "f94e3a1b847c971db162c07b7dd1e2a84f5c2be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "412ff5d2_276dc76c",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1434130
+      },
+      "writtenOn": "2020-07-20T11:46:39Z",
+      "side": 1,
+      "message": "The builtin symbols need to be global so that the allow list in the deoptimizer can see them. As for the .hidden directive, its only purpose is optimization, it is not necessary.",
+      "parentUuid": "949ff87f_fa85733b",
       "revId": "f94e3a1b847c971db162c07b7dd1e2a84f5c2be3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f542b2e6_1c7e6a29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1434130
+      },
+      "writtenOn": "2020-07-20T11:46:39Z",
+      "side": 1,
+      "message": "Addressed the comments on the embedded/ files. PTAL",
+      "revId": "edb6a34828068698cda9c7d22565c6f380a3a472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
