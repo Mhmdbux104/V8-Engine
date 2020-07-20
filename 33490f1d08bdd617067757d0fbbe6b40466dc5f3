@@ -221,6 +221,30 @@
       "revId": "33490f1d08bdd617067757d0fbbe6b40466dc5f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f43b2ea1_ba0da6a6",
+        "filename": "tools/cppgc/gen_cmake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-07-20T22:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "751de4cb_4bb2c56a",
+      "range": {
+        "startLine": 259,
+        "startChar": 20,
+        "endLine": 259,
+        "endChar": 22
+      },
+      "revId": "33490f1d08bdd617067757d0fbbe6b40466dc5f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
