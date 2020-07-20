@@ -185,7 +185,7 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
     for (i = 0; i < callee_inputs; ++i) {
       main_body.push(kExprLocalGet, Math.min(caller_inputs - 1, i));
     }
-    main_body.push(kExprReturnCall, f.index);
+    main_body.push(kExprCallFunction, f.index);
     builder.addFunction("main", main_sig).addBody(main_body).exportFunc();
 
     let module = builder.instantiate();
