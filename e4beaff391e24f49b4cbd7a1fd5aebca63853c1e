@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "08b4183d_2353c977",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-20T10:14:57Z",
+      "side": 1,
+      "message": "Pls rename the events to say fileuploadstart and fileuploadend. `change` vs `fileupload` isn\u0027t clear",
+      "parentUuid": "bcbe20d7_943c5d68",
+      "revId": "e4beaff391e24f49b4cbd7a1fd5aebca63853c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db609f43_d089d893",
         "filename": "tools/system-analyzer/index.html",
         "patchSetId": 3
@@ -247,6 +265,24 @@
         "endLine": 37,
         "endChar": 75
       },
+      "revId": "e4beaff391e24f49b4cbd7a1fd5aebca63853c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5589683e_fc8e6a29",
+        "filename": "tools/system-analyzer/log-file-reader.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-20T10:14:57Z",
+      "side": 1,
+      "message": "handleFileUpload sounds good!",
+      "parentUuid": "ae19a045_b4832930",
       "revId": "e4beaff391e24f49b4cbd7a1fd5aebca63853c1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
