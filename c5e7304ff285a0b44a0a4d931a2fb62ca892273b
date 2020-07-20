@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "deb1a468_ac57f846",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-20T08:31:24Z",
+      "side": 1,
+      "message": "Looking good. Two questions",
+      "revId": "c5e7304ff285a0b44a0a4d931a2fb62ca892273b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f7ad6b6_035033e7",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-20T08:31:24Z",
+      "side": 1,
+      "message": "Where do we make use of this requirement?\n(I wonder if we can express it using Detach() to preserve the conventional resource destruction)",
+      "range": {
+        "startLine": 402,
+        "startChar": 55,
+        "endLine": 403,
+        "endChar": 41
+      },
+      "revId": "c5e7304ff285a0b44a0a4d931a2fb62ca892273b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2dece6c_c103e149",
+        "filename": "src/base/page-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-20T08:31:24Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we munmap this?",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 12
+      },
+      "revId": "c5e7304ff285a0b44a0a4d931a2fb62ca892273b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
