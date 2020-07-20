@@ -51,6 +51,23 @@
       "revId": "6de929947c52f49874a9af9bd3a9749fc26cc781",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c34a15c6_0c519a61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2020-07-20T12:46:38Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "6de929947c52f49874a9af9bd3a9749fc26cc781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
