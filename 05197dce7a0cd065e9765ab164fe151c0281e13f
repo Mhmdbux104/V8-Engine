@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "2aec8b58_a38d8604",
+        "filename": "src/logging/metrics.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-20T16:42:46Z",
+      "side": 1,
+      "message": "I\u0027d prefer a CHECK to only allow the metrics recorder to be set once and simplify the logic here, in particular to avoid the atomic loads when recording metrics which might introduce some performance overhead. For reference, current UMA does something similar, and doesn\u0027t use atomics. In general an embedder should only really be setting the metrics recorder when initializing V8, in which case no other V8 threads have yet been created, so there is an implicit syncrhonization point (i.e., the thread\u0027s creation) between setting the metric recorder and adding any samples to it from another thread. I\u0027m not sure how we enforce this though (it\u0027s effectively an implicit requirement of the current SetAddHistogramSampleFunction, but isn\u0027t enforced).\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:v8/src/logging/counters.h;drc\u003df959aba6099c5d767f885b7f4632955b463dc41d;bpv\u003d1;bpt\u003d1;l\u003d80?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F",
+      "parentUuid": "7a3859f0_effdc32a",
+      "revId": "05197dce7a0cd065e9765ab164fe151c0281e13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7b5a3a8_a459285b",
         "filename": "src/logging/metrics.h",
         "patchSetId": 18
@@ -115,6 +133,30 @@
       "revId": "05197dce7a0cd065e9765ab164fe151c0281e13f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86faf757_469f5ee8",
+        "filename": "src/logging/metrics.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-20T16:42:46Z",
+      "side": 1,
+      "message": "Got it, so this is more about letting the embedded recorder know when it is no longer safe to call Isolate::FromToken, that makes sense, thanks.",
+      "parentUuid": "20c0be24_a5342d0d",
+      "range": {
+        "startLine": 33,
+        "startChar": 26,
+        "endLine": 33,
+        "endChar": 47
+      },
+      "revId": "05197dce7a0cd065e9765ab164fe151c0281e13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
