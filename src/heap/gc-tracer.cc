@@ -1220,6 +1220,8 @@ void GCTracer::RecordGCPhasesHistograms(TimedHistogram* gc_timer) {
         static_cast<int>(current_.scopes[Scope::MC_PROLOGUE]));
     counters->gc_finalize_sweep()->AddSample(
         static_cast<int>(current_.scopes[Scope::MC_SWEEP]));
+    counters->gc_time_to_safepoint()->AddSample(
+        static_cast<int>(current_.scopes[Scope::STOP_THE_WORLD]));
     if (incremental_marking_duration_ > 0) {
       heap_->isolate()->counters()->incremental_marking_sum()->AddSample(
           static_cast<int>(incremental_marking_duration_));
@@ -1253,6 +1255,8 @@ void GCTracer::RecordGCPhasesHistograms(TimedHistogram* gc_timer) {
         static_cast<int>(current_.scopes[Scope::SCAVENGER_SCAVENGE_PARALLEL]));
     counters->gc_scavenger_scavenge_roots()->AddSample(
         static_cast<int>(current_.scopes[Scope::SCAVENGER_SCAVENGE_ROOTS]));
+    counters->gc_time_to_safepoint()->AddSample(
+        static_cast<int>(current_.scopes[Scope::STOP_THE_WORLD]));
   }
 }
 
