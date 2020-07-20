@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1cebe5a_c45b1ca7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-07-20T23:17:36Z",
+      "side": 1,
+      "message": "Hi Bill, this is the first of multiple patches to move SIMD shuffle pattern matching out of instruction-selector, so that we can reuse them. I had to make some changes to the way the helpers are defined (move them into .cc files), due to some linker issues, see https://ci.chromium.org/p/v8/builders/try/v8_linux64_shared_compile_rel/b8874222785510650272?\n\nLMK what you think. I wanted to send this first to keep things small, and then do follow-up changes to clean things up later. Ptal, thanks!",
+      "revId": "a2a32bfa4e91990f07115701b88f97f49e0c867e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
