@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4c23096_11b4d599",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-07-20T05:13:06Z",
+      "side": 1,
+      "message": "Hi Benedikt,\n\nhere\u0027s the test for checking the behavior of setBreakpoint. There is one edge case: if the breakpoint is set outside of a function, getPossibleBrakpoints does not return any locations for that line, while setBreakpoint will return the first breakable location that is outside of all functions; if there\u0027s none, it takes the last script line.\n\nIn DevTools, if we do not get any locations back from getPossibleBreakpoints we will use setBreakpoint anyway.\n\nIs there anyone else that I should add as a reviewer?\n\nPTAL!",
+      "revId": "fc7e7913dad3091b4147fef9831d88f3251667f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
