@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "b5b28427_1ce77623",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-07-20T23:18:49Z",
+      "side": 1,
+      "message": "+Clemens to review this as well, in particular module-instantiate. Would like to make sure that logic to initialize globals make sense, and if it can be improved. Ptal, thanks!",
+      "revId": "cc1204be636129d064d0937145a6d7d77cf37770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8836d461_4e81b647",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 2
