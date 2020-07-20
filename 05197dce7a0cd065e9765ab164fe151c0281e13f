@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "7a3859f0_effdc32a",
+        "filename": "src/logging/metrics.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-20T14:28:17Z",
+      "side": 1,
+      "message": "If we only create the internal recorder once the external recorder is set, then everyone needs to check if the recorder is set while in the current version, one can always use the interface and it simply won\u0027t do anything if no recorder is set.\nRegarding the atomic store/load, that was to prevent unintended uses of the API and give them the freedom to stop metrics recording at any point. But we can put CHECKs in to ensure that the recorder is set only once as suggested which would allow removing some of the precautions I took.",
+      "parentUuid": "70631baf_55947176",
+      "revId": "05197dce7a0cd065e9765ab164fe151c0281e13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7b5a3a8_a459285b",
         "filename": "src/logging/metrics.h",
         "patchSetId": 18
@@ -64,6 +82,30 @@
       "writtenOn": "2020-07-17T14:47:06Z",
       "side": 1,
       "message": "Is this NotifyIsolateDisposal required for the API class? Could we just let the Recorder destructor be the signal for when the recorder is no longer used?",
+      "range": {
+        "startLine": 33,
+        "startChar": 26,
+        "endLine": 33,
+        "endChar": 47
+      },
+      "revId": "05197dce7a0cd065e9765ab164fe151c0281e13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20c0be24_a5342d0d",
+        "filename": "src/logging/metrics.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-20T14:28:17Z",
+      "side": 1,
+      "message": "We can\u0027t really know when a shared_ptr-wrapped object will be destroyed and therefore we don\u0027t know if the embedder recorder will still find a valid state. Like this, we control exactly the time when recording stops and background tasks still holding a shared_ptr to it, do not risk SEGFAULTs but can continue to record, just without any effect.",
+      "parentUuid": "a7b5a3a8_a459285b",
       "range": {
         "startLine": 33,
         "startChar": 26,
