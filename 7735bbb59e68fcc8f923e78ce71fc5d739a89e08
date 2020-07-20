@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6339724_a8a3b9fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-20T17:13:37Z",
+      "side": 1,
+      "message": "Merging to 8.5. PTAL \u0026 CQ. (I can\u0027t set Auto-Submit for some reason?)",
+      "revId": "7735bbb59e68fcc8f923e78ce71fc5d739a89e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
