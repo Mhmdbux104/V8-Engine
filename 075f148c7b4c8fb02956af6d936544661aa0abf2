@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83b7b397_bcc7445c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-20T05:17:13Z",
+      "side": 1,
+      "message": "This CL decouples the timeline view from map view which both previously decoupled in the map-model.js file",
+      "revId": "075f148c7b4c8fb02956af6d936544661aa0abf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
