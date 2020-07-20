@@ -1144,9 +1144,13 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
     DCHECK_EQ(access_infos.size(), 1);
     PropertyAccessInfo access_info = access_infos.front();
     CHECK(!access_info.HasUnrecordedDependencies());
+    CheckMapsFlags flags = CheckMapsFlag::kNone;
+    if (feedback.has_migration_target_maps()) {
+      flags |= CheckMapsFlag::kTryMigrateInstance;
+    }
     effect = graph()->NewNode(
         simplified()->DynamicCheckMaps(
-            feedback.handler(), feedback.feedback_source(),
+            flags, feedback.handler(), feedback.feedback_source(),
             feedback.is_monomorphic()
                 ? DynamicCheckMapsParameters::ICState::kMonomorphic
                 : DynamicCheckMapsParameters::ICState::kPolymorphic),

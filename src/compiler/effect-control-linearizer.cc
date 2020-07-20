@@ -270,6 +270,12 @@ class EffectControlLinearizer {
   void TransitionElementsTo(Node* node, Node* array, ElementsKind from,
                             ElementsKind to);
 
+  void CheckPolymorphic(Node* feedback_slot, Node* frame_state,
+                        bool should_migrate, GraphAssemblerLabel<0>* migrate,
+                        GraphAssemblerLabel<0>* done, Node* value_map,
+                        Node* handler);
+  Node* BuildNotDeprecated(Node* value_map);
+
   bool should_maintain_schedule() const {
     return maintain_schedule_ == MaintainSchedule::kMaintain;
   }
@@ -1851,10 +1857,74 @@ void EffectControlLinearizer::LowerCheckMaps(Node* node, Node* frame_state) {
   }
 }
 
+void EffectControlLinearizer::CheckPolymorphic(Node* feedback_slot,
+                                               Node* frame_state,
+                                               bool should_migrate,
+                                               GraphAssemblerLabel<0>* migrate,
+                                               GraphAssemblerLabel<0>* done,
+                                               Node* value_map, Node* handler) {
+  Node* feedback_slot_map =
+      __ LoadField(AccessBuilder::ForMap(), feedback_slot);
+  Node* is_weak_fixed_array_check =
+      __ TaggedEqual(feedback_slot_map, __ WeakFixedArrayMapConstant());
+  __ DeoptimizeIfNot(DeoptimizeReason::kTransitionedToMegamorphicIC,
+                     FeedbackSource(), is_weak_fixed_array_check, frame_state,
+                     IsSafetyCheck::kCriticalSafetyCheck);
+
+  Node* length =
+      __ LoadField(AccessBuilder::ForWeakFixedArrayLength(), feedback_slot);
+  auto loop = __ MakeLoopLabel(MachineRepresentation::kWord32);
+  __ Goto(&loop, __ Int32Constant(0));
+  __ Bind(&loop);
+  {
+    Node* index = loop.PhiAt(0);
+    Node* check = __ Int32LessThan(index, length);
+    if (should_migrate) {
+      __ Goto(migrate);
+      __ DeoptimizeIfNot(DeoptimizeReason::kMissingMap, FeedbackSource(), check,
+                         frame_state, IsSafetyCheck::kCriticalSafetyCheck);
+    }
+
+    Node* maybe_map = __ LoadElement(AccessBuilder::ForWeakFixedArrayElement(),
+                                     feedback_slot, index);
+    auto continue_loop = __ MakeLabel();
+
+    __ GotoIfNot(BuildIsWeakReferenceTo(maybe_map, value_map), &continue_loop);
+    constexpr int kHandlerOffsetInEntry = 1;
+    Node* maybe_handler = __ LoadElement(
+        AccessBuilder::ForWeakFixedArrayElement(), feedback_slot,
+        __ Int32Add(index, __ Int32Constant(kHandlerOffsetInEntry)));
+    Node* handler_check = __ TaggedEqual(maybe_handler, handler);
+    __ DeoptimizeIfNot(DeoptimizeReason::kWrongHandler, FeedbackSource(),
+                       handler_check, frame_state,
+                       IsSafetyCheck::kCriticalSafetyCheck);
+
+    __ Goto(done);
+
+    __ Bind(&continue_loop);
+    constexpr int kEntrySize = 2;
+    index = __ Int32Add(index, __ Int32Constant(kEntrySize));
+    __ Goto(&loop, index);
+  }
+}
+
+Node* EffectControlLinearizer::BuildNotDeprecated(Node* value_map) {
+  Node* bitfield3 = __ LoadField(AccessBuilder::ForMapBitField3(), value_map);
+  Node* if_not_deprecated = __ Word32Equal(
+      __ Word32And(bitfield3,
+                   __ Int32Constant(Map::Bits3::IsDeprecatedBit::kMask)),
+      __ Int32Constant(0));
+  return if_not_deprecated;
+}
+
 void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
                                                     Node* frame_state) {
   DynamicCheckMapsParameters const& p =
       DynamicCheckMapsParametersOf(node->op());
+  // TODO(mythria): Currently we only migrate deprecated maps when the state is
+  // monomorphic. Also support migrating maps in polymorphic state too.
+  bool should_migrate = p.flags() & CheckMapsFlag::kTryMigrateInstance &&
+                        (p.state() == DynamicCheckMapsParameters::kMonomorphic);
   Node* value = node->InputAt(0);
 
   FeedbackSource const& feedback = p.feedback();
@@ -1891,57 +1961,70 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
 
   __ Bind(&maybe_poly);
   {
-    Node* poly_check = BuildIsStrongReference(feedback_slot);
-    if (p.state() == DynamicCheckMapsParameters::kMonomorphic) {
-      __ DeoptimizeIfNot(DeoptimizeReason::kMissingMap, FeedbackSource(),
-                         poly_check, frame_state,
-                         IsSafetyCheck::kCriticalSafetyCheck);
+    Node* is_strong = BuildIsStrongReference(feedback_slot);
+    if (should_migrate) {
+      auto migrate = __ MakeDeferredLabel();
+      auto check_poly = __ MakeLabel();
+      __ Branch(is_strong, &check_poly, &migrate);
 
+      __ Bind(&migrate);
+      {
+        Node* if_not_deprecated = BuildNotDeprecated(value_map);
+        DCHECK(p.state() != DynamicCheckMapsParameters::kMonomorphic);
+        __ DeoptimizeIf(DeoptimizeReason::kMissingMap, FeedbackSource(),
+                        if_not_deprecated, frame_state,
+                        IsSafetyCheck::kCriticalSafetyCheck);
+
+        Operator::Properties properties =
+            Operator::kNoDeopt | Operator::kNoThrow;
+        Runtime::FunctionId id = Runtime::kTryMigrateInstance;
+        auto call_descriptor = Linkage::GetRuntimeCallDescriptor(
+            graph()->zone(), id, 1, properties, CallDescriptor::kNoFlags);
+        Node* result =
+            __ Call(call_descriptor, __ CEntryStubConstant(1), value,
+                    __ ExternalConstant(ExternalReference::Create(id)),
+                    __ Int32Constant(1), __ NoContextConstant());
+        Node* check = ObjectIsSmi(result);
+        __ DeoptimizeIf(DeoptimizeReason::kInstanceMigrationFailed,
+                        FeedbackSource(), check, frame_state,
+                        IsSafetyCheck::kCriticalSafetyCheck);
+        Node* new_value_map = __ LoadField(AccessBuilder::ForMap(), value);
+
+        // Check Monomorphic match again
+        Node* mono_check = BuildIsWeakReferenceTo(feedback_slot, new_value_map);
+        __ DeoptimizeIfNot(DeoptimizeReason::kMissingMap, FeedbackSource(),
+                           mono_check, frame_state,
+                           IsSafetyCheck::kCriticalSafetyCheck);
+
+        Node* feedback_slot_handler = __ LoadField(
+            AccessBuilder::ForFeedbackVectorSlot(feedback.index() + 1), vector);
+        mono_check = __ TaggedEqual(handler, feedback_slot_handler);
+        __ DeoptimizeIfNot(DeoptimizeReason::kWrongHandler, FeedbackSource(),
+                           mono_check, frame_state,
+                           IsSafetyCheck::kCriticalSafetyCheck);
+        __ Goto(&done);
+      }
+
+      __ Bind(&check_poly);
+      // TODO(mythria): Also handle migrating deprecated maps here.
+      CheckPolymorphic(feedback_slot, frame_state, false, nullptr, &done,
+                       value_map, handler);
     } else {
-      __ DeoptimizeIfNot(DeoptimizeReason::kTransitionedToMonomorphicIC,
-                         FeedbackSource(), poly_check, frame_state,
+      Node* if_not_deprecated = BuildNotDeprecated(value_map);
+      __ DeoptimizeIfNot(DeoptimizeReason::kDeprecatedMap, FeedbackSource(),
+                         if_not_deprecated, frame_state,
                          IsSafetyCheck::kCriticalSafetyCheck);
-    }
-    Node* feedback_slot_map =
-        __ LoadField(AccessBuilder::ForMap(), feedback_slot);
-    Node* is_weak_fixed_array_check =
-        __ TaggedEqual(feedback_slot_map, __ WeakFixedArrayMapConstant());
-    __ DeoptimizeIfNot(DeoptimizeReason::kTransitionedToMegamorphicIC,
-                       FeedbackSource(), is_weak_fixed_array_check, frame_state,
-                       IsSafetyCheck::kCriticalSafetyCheck);
-
-    Node* length =
-        __ LoadField(AccessBuilder::ForWeakFixedArrayLength(), feedback_slot);
-    auto loop = __ MakeLoopLabel(MachineRepresentation::kWord32);
-    __ Goto(&loop, __ Int32Constant(0));
-    __ Bind(&loop);
-    {
-      Node* index = loop.PhiAt(0);
-      Node* check = __ Int32LessThan(index, length);
-      __ DeoptimizeIfNot(DeoptimizeReason::kMissingMap, FeedbackSource(), check,
-                         frame_state, IsSafetyCheck::kCriticalSafetyCheck);
-
-      Node* maybe_map = __ LoadElement(
-          AccessBuilder::ForWeakFixedArrayElement(), feedback_slot, index);
-      auto continue_loop = __ MakeLabel();
-
-      __ GotoIfNot(BuildIsWeakReferenceTo(maybe_map, value_map),
-                   &continue_loop);
-      constexpr int kHandlerOffsetInEntry = 1;
-      Node* maybe_handler = __ LoadElement(
-          AccessBuilder::ForWeakFixedArrayElement(), feedback_slot,
-          __ Int32Add(index, __ Int32Constant(kHandlerOffsetInEntry)));
-
-      Node* handler_check = __ TaggedEqual(maybe_handler, handler);
-      __ DeoptimizeIfNot(DeoptimizeReason::kWrongHandler, FeedbackSource(),
-                         handler_check, frame_state,
-                         IsSafetyCheck::kCriticalSafetyCheck);
-      __ Goto(&done);
-
-      __ Bind(&continue_loop);
-      constexpr int kEntrySize = 2;
-      index = __ Int32Add(index, __ Int32Constant(kEntrySize));
-      __ Goto(&loop, index);
+      if (p.state() != DynamicCheckMapsParameters::kMonomorphic) {
+        __ DeoptimizeIfNot(DeoptimizeReason::kMissingMap, FeedbackSource(),
+                           is_strong, frame_state,
+                           IsSafetyCheck::kCriticalSafetyCheck);
+      } else {
+        __ DeoptimizeIfNot(DeoptimizeReason::kTransitionedToMonomorphicIC,
+                           FeedbackSource(), is_strong, frame_state,
+                           IsSafetyCheck::kCriticalSafetyCheck);
+      }
+      CheckPolymorphic(feedback_slot, frame_state, false, nullptr, &done,
+                       value_map, handler);
     }
   }
 
