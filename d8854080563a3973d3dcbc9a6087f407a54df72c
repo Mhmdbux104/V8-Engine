@@ -16,6 +16,23 @@
       "revId": "d8854080563a3973d3dcbc9a6087f407a54df72c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d80b9d2a_f479657a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-20T18:34:11Z",
+      "side": 1,
+      "message": "Thanks for the explanations. It now seems to me that we should really make clear in the code that the minimorphic accesses are a new concept due to them being tight to the dynamic map checks. I think it makes sense to introduce a MinimorphicPropertyAccess{Feedback,Info} and a ReduceMinimorphicPropertyAccess function. How does that sound?",
+      "revId": "d8854080563a3973d3dcbc9a6087f407a54df72c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
