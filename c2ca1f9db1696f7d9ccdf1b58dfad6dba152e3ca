@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1d5e0c6_2731e904",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-20T12:15:46Z",
+      "side": 1,
+      "message": "Hi everyone, PTAL at this cleanup of the WrapperTraits class, as the Bindings team requested.\nNode.js failure is being worked on in the v8/node repo.",
+      "revId": "c2ca1f9db1696f7d9ccdf1b58dfad6dba152e3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
