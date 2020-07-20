@@ -34,6 +34,24 @@
       "revId": "2ba80497a79aa610282a52015645fa026b3d694b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92e07fc7_d75a6177",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-20T15:09:29Z",
+      "side": 0,
+      "message": "Please add tests where we pass a Smi where the callback expects a kV8Object/kApiObject. Also for some non-JSObject heap objects, e.g. strings and proxies.",
+      "parentUuid": "2346ba82_08b9d783",
+      "revId": "2ba80497a79aa610282a52015645fa026b3d694b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

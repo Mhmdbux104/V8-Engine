@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "88ab9561_4779b127",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-20T15:09:29Z",
+      "side": 1,
+      "message": "Actually, if we don\u0027t even enforce that it\u0027s a JSObject then we should just call it kV8Object.",
+      "parentUuid": "13fb0dba_f8ebb9d6",
+      "range": {
+        "startLine": 277,
+        "startChar": 15,
+        "endLine": 277,
+        "endChar": 34
+      },
+      "revId": "2b38e0a78e5ce2d66efce614d44d9cf7ab4f1ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4c7baf6_f837b015",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 11
