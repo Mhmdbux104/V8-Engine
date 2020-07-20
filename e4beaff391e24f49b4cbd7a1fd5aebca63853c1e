@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "98b3d753_e89e9e09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-20T08:31:52Z",
+      "side": 1,
+      "message": "The log file is emitting two events now - handleFileUpload and change -- why do we need these two different events?",
+      "revId": "e4beaff391e24f49b4cbd7a1fd5aebca63853c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db609f43_d089d893",
         "filename": "tools/system-analyzer/index.html",
         "patchSetId": 3
@@ -81,6 +98,47 @@
       "writtenOn": "2020-07-20T08:17:43Z",
       "side": 1,
       "message": "This is quite confusing: an even should not start with \"handle\", event handlers do.\n\nMaybe fileReceived?",
+      "revId": "e4beaff391e24f49b4cbd7a1fd5aebca63853c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b9657c6_0d74fc5d",
+        "filename": "tools/system-analyzer/log-file-reader.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-20T08:31:52Z",
+      "side": 1,
+      "message": "nit: is this required?",
+      "range": {
+        "startLine": 37,
+        "startChar": 58,
+        "endLine": 37,
+        "endChar": 75
+      },
+      "revId": "e4beaff391e24f49b4cbd7a1fd5aebca63853c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75f767bb_949ae5e7",
+        "filename": "tools/system-analyzer/log-file-reader.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-20T08:31:52Z",
+      "side": 1,
+      "message": "\u0027fileupload\u0027 - present tense and all lower case is the web style for events",
+      "parentUuid": "d8b536b5_62f30baa",
       "revId": "e4beaff391e24f49b4cbd7a1fd5aebca63853c1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
