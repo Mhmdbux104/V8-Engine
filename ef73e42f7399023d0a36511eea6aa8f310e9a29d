@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "278b8279_3890a499",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-20T05:44:36Z",
+      "side": 1,
+      "message": "Might be worth pointing out that csa macros are not included in the stack.",
+      "revId": "ef73e42f7399023d0a36511eea6aa8f310e9a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "930ee40f_ffb5458c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -16,6 +33,57 @@
       "revId": "ef73e42f7399023d0a36511eea6aa8f310e9a29d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca08d18f_f472e218",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-20T05:44:36Z",
+      "side": 1,
+      "message": "good idea :) drive-by nits",
+      "revId": "ef73e42f7399023d0a36511eea6aa8f310e9a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed95808b_b74ac89e",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-20T05:44:36Z",
+      "side": 1,
+      "message": "suggestion: Move the FileAndLine def here? Or better yet, some common place where r-m-asm, code-asm and csa can all access it.",
+      "revId": "ef73e42f7399023d0a36511eea6aa8f310e9a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4020406f_64fb1903",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-20T05:44:36Z",
+      "side": 1,
+      "message": "nit: please match names and signatures of these two functions.",
+      "revId": "ef73e42f7399023d0a36511eea6aa8f310e9a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
