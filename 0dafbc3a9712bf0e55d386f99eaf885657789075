@@ -50,6 +50,120 @@
       "revId": "0dafbc3a9712bf0e55d386f99eaf885657789075",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dde419e1_2af79103",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-20T07:22:40Z",
+      "side": 1,
+      "message": "has?",
+      "range": {
+        "startLine": 158,
+        "startChar": 23,
+        "endLine": 158,
+        "endChar": 25
+      },
+      "revId": "0dafbc3a9712bf0e55d386f99eaf885657789075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31c4c498_b3c38567",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-20T07:22:40Z",
+      "side": 1,
+      "message": "its",
+      "range": {
+        "startLine": 158,
+        "startChar": 56,
+        "endLine": 158,
+        "endChar": 60
+      },
+      "revId": "0dafbc3a9712bf0e55d386f99eaf885657789075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5863f804_00d33394",
+        "filename": "src/compiler/backend/fast-register-allocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-20T07:22:40Z",
+      "side": 1,
+      "message": "Excellent comment! This could even be moved to the top of the file so that it catches the eye immediately.",
+      "revId": "0dafbc3a9712bf0e55d386f99eaf885657789075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29f0cd8d_4bf83e48",
+        "filename": "src/compiler/backend/fast-register-allocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-20T07:22:40Z",
+      "side": 1,
+      "message": "I\u0027d prefer sticking to either \"fast\" or \"mid-tier\" in both names (and also the file names and the pipeline phase).",
+      "revId": "0dafbc3a9712bf0e55d386f99eaf885657789075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb6b7c23_9013d01e",
+        "filename": "src/compiler/backend/fast-register-allocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-20T07:22:40Z",
+      "side": 1,
+      "message": "Something is missing here.",
+      "revId": "0dafbc3a9712bf0e55d386f99eaf885657789075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b06018d0_afd80896",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-20T07:22:40Z",
+      "side": 1,
+      "message": "I believe this syntax for zone allocation is now deprecated in favor of zone-\u003eNew\u003cT\u003e.",
+      "revId": "0dafbc3a9712bf0e55d386f99eaf885657789075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
