@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b1e5dbe_b5b1571a",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-20T08:35:49Z",
+      "side": 1,
+      "message": "Just use one default slot without a name, so you don\u0027t have to specify the slot from the outside.\n\n- The data property won\u0027t work easily this way, you will have to evaluate the javascript and you will only do this once. Let\u0027s set a property directly on the object instead\n- the id should be more like \"maps-track\"",
+      "revId": "df737313a1f06fd5045dae5800a0876bafe701fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "826c8df7_becf66eb",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-20T08:35:49Z",
+      "side": 1,
+      "message": "not needed for now",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 2
+      },
+      "revId": "df737313a1f06fd5045dae5800a0876bafe701fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11c1fd9a_0af163fa",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-20T08:35:49Z",
+      "side": 1,
+      "message": "Please remove debug statement.",
+      "revId": "df737313a1f06fd5045dae5800a0876bafe701fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2c53f36_871c3bf3",
+        "filename": "tools/system-analyzer/timeline-panel-template.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-20T08:35:49Z",
+      "side": 1,
+      "message": "drop the slot name and add a timeline-tracks div",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 37
+      },
+      "revId": "df737313a1f06fd5045dae5800a0876bafe701fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4311c048_126c7650",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-20T08:35:49Z",
+      "side": 1,
+      "message": "As per slides, there is going to be more than one timeline track.",
+      "revId": "df737313a1f06fd5045dae5800a0876bafe701fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5779a5bf_3f26acf9",
+        "filename": "tools/system-analyzer/timeline-track.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-20T08:35:49Z",
+      "side": 1,
+      "message": "not needed, you inherit from V8CustomElement",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 3
+      },
+      "revId": "df737313a1f06fd5045dae5800a0876bafe701fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
