@@ -1254,6 +1254,11 @@ void GCTracer::RecordGCPhasesHistograms(TimedHistogram* gc_timer) {
     counters->gc_scavenger_scavenge_roots()->AddSample(
         static_cast<int>(current_.scopes[Scope::SCAVENGER_SCAVENGE_ROOTS]));
   }
+
+  if (FLAG_local_heaps) {
+    counters->gc_time_to_safepoint()->AddSample(
+        static_cast<int>(current_.scopes[Scope::STOP_THE_WORLD]));
+  }
 }
 
 void GCTracer::RecordGCSumCounters(double atomic_pause_duration) {
