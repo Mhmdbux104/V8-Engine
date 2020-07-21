@@ -53,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "74fa95a9_f43492e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-21T10:12:32Z",
+      "side": 1,
+      "message": "Thanks a lot for tackling this long-standing usability issue!\n\nThere is just on problem: There is a startup performance problem in V8 with having a lot of and big string constants in the snapshot, because they\u0027re re-hashed at startup. So we should make sure not to include this in release builds, as the change would make the strings for check() both bigger and probably more numerous, due to fewer being internalized together. Perhaps we should disable messages in release builds all together...",
+      "revId": "ef73e42f7399023d0a36511eea6aa8f310e9a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed95808b_b74ac89e",
         "filename": "src/compiler/code-assembler.h",
         "patchSetId": 1
