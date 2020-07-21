@@ -16,6 +16,24 @@
       "revId": "4c0e4fe76d64326615764854f5a224ce3785e1ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b03dbaa_93a8a3aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2020-07-21T18:24:52Z",
+      "side": 1,
+      "message": "\u003e jgruber: This seems like a general problem and we\u0027re probably just lucky everywhere else?\n\u003e \n\u003e Mark: This is another place were variable-pagesize stuff might come in -- but since this just tickles a dcheck, maybe it\u0027s not load bearing.\n\nYeah. Are there practical implications of getting the page size too small aside from the DCHECK?\n\nOn the other side, what\u0027s the penalty for setting the page size here larger than it may be at runtime?",
+      "parentUuid": "52537421_67fc8e57",
+      "revId": "4c0e4fe76d64326615764854f5a224ce3785e1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
