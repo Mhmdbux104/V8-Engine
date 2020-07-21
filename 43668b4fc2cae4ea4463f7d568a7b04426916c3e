@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "387e9a08_6ff7a386",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-07-21T13:30:58Z",
+      "side": 1,
+      "message": "PTAL\nThis CL refactors the brute force migration in the previous one.\nAlso I prepare (by refactoring my generator script) the next step: migrating the scheduler while integrating scheduler info in our new starlark abstractions.",
+      "revId": "43668b4fc2cae4ea4463f7d568a7b04426916c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
