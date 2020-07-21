@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fa573cd_ede79b55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-07-21T14:05:54Z",
+      "side": 1,
+      "message": "Does this mean we won\u0027t be able to perform the receiver type check at compile time rather than at runtime?",
+      "revId": "011b65a54d3dfe80715fd3c54b8420fce87310a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
