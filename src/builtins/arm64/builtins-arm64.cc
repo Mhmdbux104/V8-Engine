@@ -3699,6 +3699,10 @@ void Builtins::Generate_DoubleToI(MacroAssembler* masm) {
   __ Ret();
 }
 
+void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
+  UNIMPLEMENTED();
+}
+
 namespace {
 
 // The number of register that CallApiFunctionAndReturn will need to save on
