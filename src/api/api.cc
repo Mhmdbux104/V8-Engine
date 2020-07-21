@@ -990,29 +990,40 @@ i::Address* V8::GlobalizeTracedReference(i::Isolate* isolate, i::Address* obj,
 }
 
 // static
-i::Address i::JSMemberBase::New(v8::Isolate* isolate, i::Address* object,
-                                i::Address* slot) {
+i::Address i::JSMemberBase::New(v8::Isolate* isolate, i::Address* slot) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   LOG_API(i_isolate, JSMemberBase, New);
 #ifdef DEBUG
-  Utils::ApiCheck((object != nullptr), "i::JSMemberBase::New",
-                  "the object must be not null");
   Utils::ApiCheck((slot != nullptr), "i::JSMemberBase::New",
-                  "the address slot must be not null");
+                  "the object must be not null");
 #endif
   i::Handle<i::Object> result = i_isolate->global_handles()->CreateTraced(
-      *object, slot, false /* no destructor */);
+      *slot, nullptr /* parameter is only used in destructor */,
+      false /* no destructor */);
 #ifdef VERIFY_HEAP
   if (i::FLAG_verify_heap) {
-    i::Object(*object).ObjectVerify(i_isolate);
+    i::Object(*slot).ObjectVerify(i_isolate);
   }
 #endif  // VERIFY_HEAP
   return reinterpret_cast<i::Address>(result.location());
 }
 
 // static
-void i::JSMemberBase::Delete(i::Address* slot) {
-  i::GlobalHandles::DestroyTraced(slot);
+void i::JSMemberBase::Delete(i::Address object) {
+  i::GlobalHandles::DestroyTraced(reinterpret_cast<i::Address*>(object));
+}
+
+// static
+void i::JSMemberBase::Copy(const i::Address* from_slot, i::Address* to_slot) {
+  i::GlobalHandles::CopyTracedGlobal(
+      reinterpret_cast<const i::Address* const*>(from_slot),
+      reinterpret_cast<i::Address**>(to_slot));
+}
+
+// static
+void i::JSMemberBase::Move(i::Address* from_slot, i::Address* to_slot) {
+  i::GlobalHandles::MoveTracedGlobal(reinterpret_cast<i::Address**>(from_slot),
+                                     reinterpret_cast<i::Address**>(to_slot));
 }
 
 i::Address* V8::CopyGlobalReference(i::Address* from) {
