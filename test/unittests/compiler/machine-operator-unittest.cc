@@ -345,6 +345,10 @@ TEST_F(MachineOptionalOperatorTest, OptionalOperators) {
 // Pseudo operators.
 
 using MachineOperatorTest = TestWithZone;
+// class MachineOperatorTest : public TestWithZone {
+//  public:
+//   MachineOperatorTest() : TestWithZone(kCompressGraphZone) {}
+// };
 
 TEST_F(MachineOperatorTest, PseudoOperatorsWhenWordSizeIs32Bit) {
   MachineOperatorBuilder machine(zone(), MachineRepresentation::kWord32);

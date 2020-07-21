@@ -24,7 +24,6 @@ Graph::Graph(Zone* zone)
       next_node_id_(0),
       decorators_(zone) {}
 
-
 void Graph::Decorate(Node* node) {
   for (GraphDecorator* const decorator : decorators_) {
     decorator->Decorate(node);
