@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88a62d92_94b16f62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-21T09:24:23Z",
+      "side": 1,
+      "message": "I am not familiar with how deopt kind works. But maybe we need to do something to generate code stub for this new deopt kind as well. Maybe we need to do something in EnsureCodeForDeoptimizationEntry here: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/deoptimizer/deoptimizer.cc;l\u003d1892",
+      "revId": "5a132ebb54a106f6c1581f7be9eb7ac7f2c5787e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
