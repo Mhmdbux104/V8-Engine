@@ -29,8 +29,11 @@ constexpr size_t kASanRedzoneBytes = 0;
 
 }  // namespace
 
-Zone::Zone(AccountingAllocator* allocator, const char* name)
-    : allocator_(allocator), name_(name) {
+Zone::Zone(AccountingAllocator* allocator, const char* name,
+           bool support_compression)
+    : allocator_(allocator),
+      name_(name),
+      supports_compression_(support_compression) {
   allocator_->TraceZoneCreation(this);
 #ifdef V8_ENABLE_PRECISE_ZONE_STATS
   type_stats_ = std::make_unique<TypeStats>();
@@ -96,7 +99,7 @@ void Zone::DeleteAll() {
                                 current->capacity());
 
     segment_bytes_allocated_ -= size;
-    allocator_->ReturnSegment(current);
+    allocator_->ReturnSegment(current, supports_compression());
     current = next;
   }
 
@@ -132,17 +135,14 @@ Address Zone::NewExpand(size_t size) {
     new_size = kMinimumSegmentSize;
   } else if (new_size >= kMaximumSegmentSize) {
     // Limit the size of new segments to avoid growing the segment size
-    // exponentially, thus putting pressure on contiguous virtual address space.
-    // All the while making sure to allocate a segment large enough to hold the
-    // requested size.
+    // exponentially, thus putting pressure on contiguous virtual address
+    // space. All the while making sure to allocate a segment large enough
+    // to hold the requested size.
     new_size = Max(min_new_size, kMaximumSegmentSize);
   }
-  if (new_size > INT_MAX) {
-    V8::FatalProcessOutOfMemory(nullptr, "Zone");
-    return kNullAddress;
-  }
 
-  Segment* segment = allocator_->AllocateSegment(new_size);
+  Segment* segment =
+      allocator_->AllocateSegment(new_size, supports_compression());
   if (segment == nullptr) {
     V8::FatalProcessOutOfMemory(nullptr, "Zone");
     return kNullAddress;
