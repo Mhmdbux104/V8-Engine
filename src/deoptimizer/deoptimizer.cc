@@ -486,14 +486,15 @@ void Deoptimizer::ComputeOutputFrames(Deoptimizer* deoptimizer) {
 
 const char* Deoptimizer::MessageFor(DeoptimizeKind kind, bool reuse_code) {
   switch (kind) {
+    DCHECK_IMPLIES(reuse_code, kind == DeoptimizeKind::kSoft);
     case DeoptimizeKind::kEager:
-      DCHECK(!reuse_code);
       return "deopt-eager";
     case DeoptimizeKind::kSoft:
       return reuse_code ? "bailout-soft" : "deopt-soft";
     case DeoptimizeKind::kLazy:
-      DCHECK(!reuse_code);
       return "deopt-lazy";
+    case DeoptimizeKind::kBailout:
+      return "bailout";
   }
   FATAL("Unsupported deopt kind");
   return nullptr;
