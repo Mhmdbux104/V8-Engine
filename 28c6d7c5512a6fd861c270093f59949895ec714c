@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06c73202_fcc3f5bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-21T07:24:16Z",
+      "side": 1,
+      "message": "lgtm\n\nNot a priority: I think it would be cool to generate the amalgamated sources using this approach and only use a pre-defined build config for CMake.",
+      "revId": "28c6d7c5512a6fd861c270093f59949895ec714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a1cea26_e84183a3",
+        "filename": "tools/cppgc/gen_cmake.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-21T07:24:16Z",
+      "side": 1,
+      "message": "nit: Maybe somehow add a comment (or add to argparse) that we intentionally do not support all of GN but merely what is needed to build cppgc.",
+      "range": {
+        "startLine": 407,
+        "startChar": 4,
+        "endLine": 407,
+        "endChar": 8
+      },
+      "revId": "28c6d7c5512a6fd861c270093f59949895ec714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
