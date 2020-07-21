@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "290708ff_b4d2f4f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-21T14:09:55Z",
+      "side": 1,
+      "message": "LGTM.\n\n+CC DevTools folks FYI.",
+      "revId": "b8b75d0b42440181bc686919102f675e16cd7062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
