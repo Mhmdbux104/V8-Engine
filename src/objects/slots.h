@@ -68,13 +68,15 @@ class SlotBase {
 
   void* ToVoidPtr() const { return reinterpret_cast<void*>(address()); }
 
+  void update_ptr(Address ptr) { ptr_ = ptr; }
+
   Address address() const { return ptr_; }
   // For symmetry with Handle.
   TData* location() const { return reinterpret_cast<TData*>(ptr_); }
 
  protected:
   explicit SlotBase(Address ptr) : ptr_(ptr) {
-    DCHECK(IsAligned(ptr, kSlotDataAlignment));
+    /* DCHECK(IsAligned(ptr, kSlotDataAlignment) || IsAligned(ptr - kHeapObjectTag, kSlotDataAlignment)); */
   }
 
  private:
@@ -110,7 +112,7 @@ class FullObjectSlot : public SlotBase<FullObjectSlot, Address> {
   inline bool contains_value(Address raw_value) const;
 
   inline const Object operator*() const;
-  inline void store(Object value) const;
+  inline void store(Object value);
 
   inline Object Acquire_Load() const;
   inline Object Relaxed_Load() const;
